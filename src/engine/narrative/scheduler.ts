@@ -17,6 +17,7 @@ import type { DomainEvent } from '../kernel'
 import { hash32 } from '../text/hash'
 import { tryParseDate } from '../time'
 import { applyPropagations, runPendingPropagations, variantFor } from '../world'
+import { runReactions } from './reactions'
 
 export interface SchedulerContext {
   state: GameState
@@ -130,6 +131,8 @@ export function applyEvent(
   ctx.events.push({ type: 'EventFired', event: event.id })
 
   applyEffects(event.effects, ctx)
+  // A character who authored an answer to this event gives it now, before follow-ups.
+  runReactions(ctx, { eventId: event.id })
   applyPropagations(ctx, event.propagation, event.id)
 
   for (const followUp of event.followUps ?? []) {

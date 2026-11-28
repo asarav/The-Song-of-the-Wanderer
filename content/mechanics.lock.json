@@ -37,9 +37,9 @@
       "updatedAt": "2026-11-28T00:46:40.339Z"
     },
     "dlg.cyprus.return-letter": {
-      "hash": "2a5e71b5ee534f52",
-      "reason": "Playtest revision: directional promises, result nodes, scene exits and corrected continuity",
-      "updatedAt": "2026-11-28T03:37:37.048Z"
+      "hash": "ce158d69dfbef3f3",
+      "reason": "Shipti answers a broken promise through an authored reaction, and her brother promise now names a due day",
+      "updatedAt": "2026-11-28T22:13:43.644Z"
     },
     "dlg.cyprus.shipti.inn": {
       "hash": "ebbbeb77383f5bd1",

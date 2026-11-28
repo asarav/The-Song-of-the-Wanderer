@@ -36,3 +36,23 @@ Successors are authored on the arc; nothing is generated.
   itself.
 - A beat that cannot legally follow is a validation failure (`narrative:check`), not a
   runtime surprise.
+
+## Amendment — reactions and knowledge (M6-T05)
+
+A beat is not only a scene. When it resolves, the owner's authored `reactionRules` are
+evaluated for the moment it touches: `player-arrives` if the traveller is there,
+`news-arrives` if not. An applied event likewise asks every character who named that event
+for an answer. The vocabulary is closed (`welcome`, `bargain`, `flee`, `report`, `hide`,
+`help`, `challenge`, `refuse`, `warn`, `remember`); a trigger that is neither a structural
+moment, a declared event nor a declared fact is a validation failure, and a response
+outside the list fails parsing. Nothing is generated.
+
+A beat may name one `memory`: a declared fact and a belief. Off-screen or on, that fact
+enters the owner's `narrative.characterStates[id].memory` — the same store a later arc beat
+or recognition reads. The player learns only what the beat's authored `knowledge` effect
+says, so an unseen beat can still leave an obtainable fact behind without handing over the
+scene.
+
+A broken promise is a structural moment too (`promise-broken`). The calendar breaks the
+promise; the creditor's own rule decides the fallout. With no rule authored, the band does
+not move at all — the record says the promise broke and nothing else pretends to react.

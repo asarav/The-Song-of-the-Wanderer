@@ -77,3 +77,28 @@ describe('character validation', () => {
     )
   })
 })
+
+describe('reaction vocabulary', () => {
+  it('accepts the promise-broken moment, because promises are part of the world', () => {
+    const problems = validateCharacters(
+      brokenCharacter({
+        reactionRules: [{ id: 'react.betrayal', trigger: 'promise-broken', response: 'refuse' }],
+      }),
+    )
+    expect(problems.filter((problem) => problem.includes('promise-broken'))).toEqual([])
+  })
+
+  it('rejects a response outside the closed vocabulary at parse time', async () => {
+    const { CharacterSchema } = await import('../content')
+    const base = testContent().characters.get('char.ugarit.amnit')
+    if (!base) throw new Error('the test pack must keep Amnit')
+    const parsed = CharacterSchema.safeParse({
+      ...base,
+      reactionRules: [{ id: 'react.sing', trigger: 'player-arrives', response: 'sing' }],
+    })
+    expect(parsed.success).toBe(false)
+    if (!parsed.success) {
+      expect(parsed.error.issues.some((issue) => issue.path.includes('response'))).toBe(true)
+    }
+  })
+})

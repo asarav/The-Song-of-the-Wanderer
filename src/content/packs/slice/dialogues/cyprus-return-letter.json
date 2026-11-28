@@ -32,7 +32,8 @@
                 "character": "char.cyprus.shipti",
                 "kind": "promise",
                 "owedBy": "player",
-                "text": "Tell Shipti’s brother in Ugarit that she has not forgiven him"
+                "text": "Tell Shipti’s brother in Ugarit that she has not forgiven him",
+                "dueDay": 140
               }
             }
           ],

@@ -11,7 +11,14 @@ import { itemWeight } from '../economy'
 import { deriveFactions, deriveLanguages } from '../journal'
 import type { FactionView, LanguageView } from '../journal'
 import { formatDisplayDate } from '../time'
-import { difficultyConfig, STAMINA_MAX, type Difficulty, type GameState } from '../state'
+import {
+  difficultyConfig,
+  regardBand,
+  STAMINA_MAX,
+  type Difficulty,
+  type GameState,
+  type RegardBand,
+} from '../state'
 
 export interface SelfGoodView {
   id: string
@@ -28,6 +35,29 @@ export interface SelfObligationView {
   kind: 'person' | 'faction'
   /** Who carries the obligation, written for the Status screen. */
   direction: 'owes-you' | 'you-owe' | 'faction' | 'faction-owes-you'
+}
+
+/** A promise reads as the regard band, never as a raw dimension score. */
+export interface SelfPromiseView {
+  id: string
+  text: string
+  name: string
+  band: RegardBand
+  owedBy: 'player' | 'character'
+  status: string
+  opened: string
+  due?: string
+}
+
+/** An arc beat reads the same way: the owner's band, and the beat's own title. */
+export interface SelfArcView {
+  id: string
+  title: string
+  ownerName: string
+  beat: string
+  band: RegardBand
+  visibility: string
+  stranded: boolean
 }
 
 export interface SelfDeedView {
@@ -81,6 +111,8 @@ export interface SelfView {
   factions: FactionView[]
   reputation: SelfReputationView[]
   obligations: SelfObligationView[]
+  promises: SelfPromiseView[]
+  arcs: SelfArcView[]
   deeds: SelfDeedView[]
 }
 
@@ -122,6 +154,37 @@ export function deriveSelf(state: GameState, index: ContentIndex): SelfView {
           faction.obligation > 0 ? ('faction-owes-you' as const) : ('faction' as const),
       })),
   ]
+
+  const bandOf = (id: string): RegardBand =>
+    regardBand(
+      state.narrative.relationships[id] ?? { trust: 0, affection: 0, obligation: 0, respect: 0, fear: 0 },
+    )
+
+  const promises: SelfPromiseView[] = state.narrative.promises.map((promise) => ({
+    id: promise.id,
+    text: promise.text,
+    name: subjectName(index, promise.character),
+    band: bandOf(promise.character),
+    owedBy: promise.owedBy,
+    status: promise.status,
+    opened: formatDisplayDate(promise.openedDay),
+    due: promise.dueDay === undefined ? undefined : formatDisplayDate(promise.dueDay),
+  }))
+
+  const arcs: SelfArcView[] = []
+  for (const arc of index.arcs.values()) {
+    const runtime = state.narrative.arcStates[arc.id]
+    if (!runtime) continue
+    arcs.push({
+      id: arc.id,
+      title: arc.title,
+      ownerName: subjectName(index, arc.owner),
+      beat: runtime.current,
+      band: bandOf(arc.owner),
+      visibility: runtime.visibility,
+      stranded: runtime.stranded,
+    })
+  }
 
   const destination = index.destinations.get(state.player.location)
 
@@ -167,6 +230,8 @@ export function deriveSelf(state: GameState, index: ContentIndex): SelfView {
       band,
     })),
     obligations,
+    promises,
+    arcs,
     deeds: [...state.player.deeds].reverse().map((deed) => ({
       id: deed.id,
       kind: deed.kind,

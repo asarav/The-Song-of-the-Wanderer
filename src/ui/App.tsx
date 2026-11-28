@@ -1813,6 +1813,54 @@ function Status() {
         </ul>
       )}
 
+      <h3>Promises</h3>
+      {view.promises.length === 0 ? (
+        <p className="empty">No promises stand open.</p>
+      ) : (
+        <ul className="list">
+          {view.promises.map((promise) => (
+            <li key={promise.id}>
+              <strong>{promise.text}</strong>
+              <span>
+                {promise.owedBy === 'player' ? 'You promised' : 'Promised to you'} ·{' '}
+                {promise.name} · {promise.band}
+              </span>
+              <span className="note">
+                {promise.status === 'open'
+                  ? promise.due
+                    ? `Due ${promise.due}.`
+                    : 'No day was named.'
+                  : promise.status === 'broken'
+                    ? `Broken; it was due ${promise.due ?? 'with no day named'}.`
+                    : `Settled, from ${promise.opened}.`}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <h3>Stories in motion</h3>
+      {view.arcs.length === 0 ? (
+        <p className="empty">Nothing is moving out of your sight.</p>
+      ) : (
+        <ul className="list">
+          {view.arcs.map((entry) => (
+            <li key={entry.id}>
+              <strong>{entry.title}</strong>
+              <span>
+                {entry.ownerName} · {entry.band}
+                {entry.stranded ? ' · stalled' : ''}
+              </span>
+              <span className="note">
+                {entry.visibility === 'player-present'
+                  ? 'Waiting for you to be there.'
+                  : 'Moving where you are not.'}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+
       <h3>Deeds</h3>
       {view.deeds.length === 0 ? (
         <p className="empty">Nothing yet that anyone would remember.</p>

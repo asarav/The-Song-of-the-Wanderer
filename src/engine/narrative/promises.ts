@@ -2,20 +2,16 @@
  * Promises and debts fall due on the calendar, not on a mood (M6-T03).
  *
  * A promise that is still open once its due day has passed is `broken`: the world records
- * it, the creditor remembers it, and the interface can say so. Nothing decays on its own;
- * a relationship only changes when an authored effect says it did.
+ * it, the creditor answers through an authored `promise-broken` reaction, and the fallout
+ * is whatever that rule says — trust lost, a door closed, a memory kept. Nothing decays on
+ * its own; a relationship only changes when an authored effect says it did.
  */
 
-import type { DomainEvent } from '../kernel'
-import type { GameState } from '../state'
-
-export interface PromiseClock {
-  state: GameState
-  events: DomainEvent[]
-}
+import type { KernelContext } from '../kernel'
+import { runReactions } from './reactions'
 
 /** Break every open promise whose due day is behind us. Returns how many broke. */
-export function expirePromises(ctx: PromiseClock): number {
+export function expirePromises(ctx: KernelContext): number {
   const today = ctx.state.calendar.day
   let broken = 0
   for (const promise of ctx.state.narrative.promises) {
@@ -30,6 +26,9 @@ export function expirePromises(ctx: PromiseClock): number {
       character: promise.character,
       dueDay: promise.dueDay,
     })
+    // The creditor answers through their own authored rules; the band the player reads
+    // moves only because those effects moved it.
+    runReactions(ctx, { moment: 'promise-broken', character: promise.character })
   }
   return broken
 }

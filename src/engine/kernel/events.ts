@@ -60,6 +60,7 @@ export type DomainEvent =
   | { type: 'DestinationStateChanged'; destination: string; state: string; active: boolean }
   | { type: 'MigrationRecorded'; group: string; from: string; to: string }
   | { type: 'ArcAdvanced'; arc: string; beat: string }
+  | { type: 'CharacterReacted'; character: string; rule: string; response: string }
   | { type: 'DeedRecorded'; deed: string; kind: string; subject: string }
   | { type: 'KnowledgeLearned'; fact: string; source: KnowledgeSource; belief: Belief }
   | { type: 'FactAsserted'; fact: string; source: string; day: number }

@@ -57,6 +57,9 @@ export function validateArcs(index: ContentIndex): string[] {
           problems.push(`arc "${arc.id}" beat "${beat.id}" points at unknown beat "${target}"`)
         }
       }
+      if (beat.memory && !index.facts.has(beat.memory.fact)) {
+        problems.push(`arc "${arc.id}" beat "${beat.id}" remembers undeclared fact "${beat.memory.fact}"`)
+      }
       for (const [choice, effects] of Object.entries(beat.consequences ?? {})) {
         if (effects.length === 0) {
           problems.push(`arc "${arc.id}" beat "${beat.id}" has an empty consequence for choice "${choice}"`)

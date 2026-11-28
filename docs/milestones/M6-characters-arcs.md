@@ -33,11 +33,11 @@ with authored arcs that advance whether or not the player is present.
 
 ### M6-T03 — Relationships and obligations
 
-- [ ] Five personal dimensions: trust, affection, obligation, fear, respect.
-- [ ] Narrative bands for UI; raw values hidden.
-- [ ] Explicit promises and debts with due dates and consequences.
-- [ ] Authored decay only; no automatic drift.
-- [ ] Tests: band transitions, obligation expiry, betrayal events.
+- [x] Five personal dimensions: trust, affection, obligation, fear, respect.
+- [x] Narrative bands for UI; raw values hidden.
+- [x] Explicit promises and debts with due dates and consequences.
+- [x] Authored decay only; no automatic drift.
+- [x] Tests: band transitions, obligation expiry, betrayal events.
 
 ### M6-T04 — Arc definitions
 
@@ -53,12 +53,15 @@ with authored arcs that advance whether or not the player is present.
 - [x] Evaluates on time advance, arrival, and major events.
 - [x] Filters by owner status/location, conditions, windows, cooldowns.
 - [x] One beat per character per day; never interrupts an active scene.
-- [ ] Evaluate `ReactionRule` on events, news, arrival, and departure; responses are
+- [x] Evaluate `ReactionRule` on events, news, arrival, and departure; responses are
       authored, never generated.
-- [ ] Off-screen resolution with knowledge delivery.
+- [x] Off-screen resolution with knowledge delivery.
 - [x] Stranded-arc detection.
 - [ ] Tests: ordering, cooldown, off-screen resolution, interruption queue, reactions
-      varying by belief, relationship, allegiance, and fame.
+      varying by belief, relationship, allegiance, and fame. *(Ordering, cooldown,
+      off-screen knowledge, the interruption queue, event firing and band-varied answers
+      are tested; belief-, allegiance- and fame-varied variants wait for the authored
+      content T07/T10 brings.)*
 
 ### M6-T06 — Lineages and generations
 

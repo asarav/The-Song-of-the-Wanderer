@@ -846,7 +846,12 @@ export const ReactionRuleSchema = z
   .strict()
 
 /** The structural moments a reaction rule may fire on, rather than a content id. */
-export const REACTION_MOMENTS = ['player-arrives', 'player-leaves', 'news-arrives'] as const
+export const REACTION_MOMENTS = [
+  'player-arrives',
+  'player-leaves',
+  'news-arrives',
+  'promise-broken',
+] as const
 
 export const CharacterKnowledgeSchema = z
   .object({
@@ -1147,6 +1152,14 @@ export const BeatSchema = z
     once: z.boolean().optional(),
     effects: z.array(effectSchema).optional(),
     consequences: z.record(z.string(), z.array(effectSchema)).optional(),
+    /** What the owner takes away when the beat resolves, including off-screen. */
+    memory: z
+      .object({
+        fact: z.string().min(1),
+        belief: z.enum(['believed', 'doubted', 'disbelieved']).optional(),
+      })
+      .strict()
+      .optional(),
     next: z.union([z.string().min(1), z.array(z.string().min(1))]).optional(),
     cooldownDays: z.int().min(0).optional(),
   })

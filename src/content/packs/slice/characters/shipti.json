@@ -75,5 +75,21 @@
   "appearances": [
     "dlg.cyprus.arrival",
     "dlg.cyprus.shipti.inn"
+  ],
+  "reactionRules": [
+    {
+      "id": "shipti.promise-broken",
+      "trigger": "promise-broken",
+      "response": "refuse",
+      "effects": [
+        {
+          "relationship": {
+            "character": "char.cyprus.shipti",
+            "dimension": "trust",
+            "delta": -3
+          }
+        }
+      ]
+    }
   ]
 }

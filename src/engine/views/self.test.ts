@@ -166,3 +166,81 @@ describe('deriveSelf', () => {
     expect(deriveSelf(state, index)).toEqual(deriveSelf(state, index))
   })
 })
+
+describe('bands on the Status screen', () => {
+  it('reads a promise and an arc beat as the band the player would see', () => {
+    const state = game()
+    state.narrative.relationships['char.ugarit.amnit'] = {
+      trust: 4,
+      affection: 1,
+      obligation: 0,
+      respect: 0,
+      fear: 0,
+    }
+    state.narrative.promises.push({
+      id: 'promise.test',
+      character: 'char.ugarit.amnit',
+      kind: 'promise',
+      owedBy: 'player',
+      text: 'Tell her brother she has not forgiven him.',
+      openedDay: 90,
+      dueDay: 100,
+      status: 'open',
+    })
+    state.narrative.arcStates['arc.ugarit.amnit.contract'] = {
+      arc: 'arc.ugarit.amnit.contract',
+      owner: 'char.ugarit.amnit',
+      current: 'opening',
+      flags: {},
+      lastAdvanced: 90,
+      visibility: 'offscreen',
+      stranded: false,
+    }
+
+    const withArc = {
+      ...index,
+      arcs: new Map([
+        ...index.arcs,
+        [
+          'arc.ugarit.amnit.contract',
+          {
+            id: 'arc.ugarit.amnit.contract',
+            pack: 'pack.test',
+            contentVersion: 1,
+            owner: 'char.ugarit.amnit',
+            title: 'The winter contract',
+            premise: 'A grain contract that has to survive a bad season.',
+            stakes: 'Her household name.',
+            beats: [{ id: 'opening', scene: 'dlg.test.arrival' }],
+            resolutionStates: [{ id: 'resolved', beat: 'opening', text: 'It holds.' }],
+            failureStates: [{ id: 'failed', beat: 'opening', text: 'It fails.' }],
+            provenance: { confidence: 'fictional', sources: [], notes: 'View fixture.' },
+          },
+        ],
+      ]),
+    }
+
+    const view = deriveSelf(state, withArc)
+    expect(view.promises).toEqual([
+      {
+        id: 'promise.test',
+        text: 'Tell her brother she has not forgiven him.',
+        name: 'Amnit',
+        band: 'warm',
+        owedBy: 'player',
+        status: 'open',
+        opened: expect.any(String),
+        due: expect.any(String),
+      },
+    ])
+    expect(view.promises[0]).not.toHaveProperty('trust')
+    expect(view.arcs[0]).toMatchObject({
+      id: 'arc.ugarit.amnit.contract',
+      title: 'The winter contract',
+      ownerName: 'Amnit',
+      beat: 'opening',
+      band: 'warm',
+      stranded: false,
+    })
+  })
+})

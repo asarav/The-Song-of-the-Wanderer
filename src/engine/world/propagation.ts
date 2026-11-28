@@ -186,8 +186,25 @@ const APPLIERS: Record<PropagationDef['to'], Applier> = {
 
   characterArc: (ctx, payload) => {
     if (payload.to !== 'characterArc') return 'wrong payload'
-    const arc = ctx.state.narrative.arcStates[payload.arc]
-    if (!arc) return `arc "${payload.arc}" has not started`
+    let arc = ctx.state.narrative.arcStates[payload.arc]
+    if (!arc) {
+      // The director can author an arc now. A propagation that names a declared arc and a
+      // declared beat opens it at that beat; anything else is a content error, not a
+      // silent clamp. The clamp stays reachable only for unknown arcs and unknown beats.
+      const definition = ctx.index.arcs.get(payload.arc)
+      const target = definition?.beats.find((beat) => beat.id === payload.beat)
+      if (!definition || !target) return `arc "${payload.arc}" has no beat "${payload.beat}"`
+      arc = {
+        arc: definition.id,
+        owner: definition.owner,
+        current: target.id,
+        flags: {},
+        lastAdvanced: ctx.state.calendar.day,
+        visibility: 'offscreen',
+        stranded: false,
+      }
+      ctx.state.narrative.arcStates[payload.arc] = arc
+    }
     arc.current = payload.beat
     arc.lastAdvanced = ctx.state.calendar.day
     arc.stranded = false

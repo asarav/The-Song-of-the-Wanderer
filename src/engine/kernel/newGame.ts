@@ -7,7 +7,7 @@
  */
 
 import { createDslContent, type ContentIndex } from '../content'
-import { applyEvent, isEligible } from '../narrative'
+import { applyEvent, isEligible, openArcs } from '../narrative'
 import { RngCursor } from '../rng'
 import {
   createInitialState,
@@ -38,6 +38,9 @@ export function newGame(input: NewGameInput, index: ContentIndex): NewGameResult
     rng: new RngCursor(state.rng),
     events: [],
   }
+
+  // Every authored arc starts when the world does, not when a scene first asks about it.
+  openArcs(ctx.state, index)
 
   const destination = index.destinations.get(state.player.location)
   const arrival = destination?.onArrival ? index.events.get(destination.onArrival) : undefined

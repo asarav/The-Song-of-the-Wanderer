@@ -111,6 +111,66 @@ describe('arc director', () => {
     expect(dueBeats(ctx.state, index)).toEqual([])
   })
 
+  it('resolves an off-screen beat into knowledge the owner keeps and the player can obtain', () => {
+    const index = indexWith(
+      arc({
+        beats: [
+          {
+            id: 'opening',
+            scene,
+            next: 'turn',
+            effects: [{ knowledge: { fact: 'ugarit.gate-count', source: 'witnessed' } }],
+            memory: { fact: 'ugarit.gate-count' },
+          },
+          { id: 'turn', scene },
+        ],
+      }),
+    )
+    const ctx = context(index, { location: 'dest.cyprus' })
+    const [due] = dueBeats(ctx.state, index)
+    if (!due) throw new Error('the opening beat should be due')
+    advanceBeat(ctx, due, 90)
+
+    expect(ctx.state.knowledge.entries.some((entry) => entry.fact === 'ugarit.gate-count')).toBe(true)
+    expect(ctx.state.narrative.characterStates['char.ugarit.amnit']?.memory?.knows).toContain(
+      'ugarit.gate-count',
+    )
+  })
+
+  it("asks the owner's authored reaction when the beat touches them", () => {
+    const base = indexWith(arc())
+    const amnit = base.characters.get('char.ugarit.amnit')
+    if (!amnit) throw new Error('the test pack must keep Amnit')
+    const index: ContentIndex = {
+      ...base,
+      characters: new Map([
+        ...base.characters,
+        [
+          amnit.id,
+          {
+            ...amnit,
+            reactionRules: [
+              {
+                id: 'amnit.news',
+                trigger: 'news-arrives',
+                response: 'warn',
+                effects: [{ money: 3 }],
+              },
+            ],
+          },
+        ],
+      ]),
+    }
+    const ctx = context(index, { location: 'dest.cyprus' })
+    const money = ctx.state.player.money
+    const [due] = dueBeats(ctx.state, index)
+    if (!due) throw new Error('the opening beat should be due')
+    advanceBeat(ctx, due, 90)
+
+    expect(ctx.state.player.money).toBe(money + 3)
+    expect(ctx.events.some((event) => event.type === 'CharacterReacted')).toBe(true)
+  })
+
   it('marks an arc stranded when its beat has nowhere to go and is not an ending', () => {
     const index = indexWith(
       arc({

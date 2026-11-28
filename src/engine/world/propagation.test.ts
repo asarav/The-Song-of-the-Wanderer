@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import type { PropagationDef } from '../content'
+import type { ArcDef, PropagationDef } from '../content'
 import { createDslContent } from '../content'
 import type { DomainEvent } from '../kernel'
 import { RngCursor } from '../rng'
@@ -76,11 +76,43 @@ describe('propagation kinds', () => {
     expect(ctx.state.world.phaseOverrides['region.cyprus']).toBeUndefined()
   })
 
-  it('clamps an arc that has not started rather than inventing one', () => {
+  it('opens a declared arc at the beat a propagation names', () => {
+    const definition: ArcDef = {
+      id: 'arc.test',
+      pack: 'pack.test',
+      contentVersion: 1,
+      owner: 'char.ugarit.amnit',
+      title: 'The winter contract',
+      premise: 'A grain contract that has to survive a bad season.',
+      stakes: 'Her household name.',
+      beats: [
+        { id: 'opening', scene: 'dlg.test.arrival', next: 'one' },
+        { id: 'one', scene: 'dlg.test.arrival' },
+      ],
+      resolutionStates: [{ id: 'resolved', beat: 'one', text: 'It holds.' }],
+      failureStates: [{ id: 'failed', beat: 'one', text: 'It fails.' }],
+      provenance: { confidence: 'fictional', sources: [], notes: 'Propagation fixture.' },
+    }
+    const withArc = { ...index, arcs: new Map([...index.arcs, [definition.id, definition]]) }
+    const ctx = { ...context(), index: withArc }
+    expect(
+      applyPropagation(ctx, { to: 'characterArc', character: 'char.ugarit.amnit', arc: 'arc.test', beat: 'one' }, 'test'),
+    ).toBeNull()
+    expect(ctx.state.narrative.arcStates['arc.test']).toMatchObject({
+      owner: 'char.ugarit.amnit',
+      current: 'one',
+      stranded: false,
+    })
+    expect(ctx.events.some((event) => event.type === 'ArcAdvanced')).toBe(true)
+  })
+
+  it('still clamps an arc that names no declared beat, because that is a content bug', () => {
+    // The clamp no longer means "the arc has not started" — the director and this applier
+    // both open declared arcs. It survives only for a beat the pack does not define.
     const ctx = context()
     expect(
       applyPropagation(ctx, { to: 'characterArc', character: 'char.ugarit.amnit', arc: 'arc.test', beat: 'one' }, 'test'),
-    ).toMatch(/has not started/)
+    ).toBe('arc "arc.test" has no beat "one"')
   })
 
   it('clamps a character journal entry, which has no reader yet', () => {

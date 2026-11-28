@@ -11,6 +11,7 @@
 import { applyEffects } from '../dsl'
 import type { ArcDef, BeatDef, ContentIndex } from '../content'
 import { placementOn } from './itinerary'
+import { remember, runReactions } from './reactions'
 import type { ArcState, GameState } from '../state'
 import type { KernelContext } from '../kernel'
 import { tryParseDate } from '../time'
@@ -117,6 +118,16 @@ export function advanceBeat(ctx: KernelContext, due: DueBeat, today = ctx.state.
     if (due.beat.effects) applyEffects(due.beat.effects, ctx)
     runtime.visibility = 'offscreen'
   }
+
+  // What the owner takes away, whether or not the player watched. A beat with no memory
+  // still fires the owner's reactions for the moment it touches them.
+  if (due.beat.memory) {
+    remember(ctx.state, ctx.index, due.owner, due.beat.memory.fact, due.beat.memory.belief)
+  }
+  runReactions(ctx, {
+    moment: due.present ? 'player-arrives' : 'news-arrives',
+    character: due.owner,
+  })
 
   runtime.lastAdvanced = today
   ctx.state.narrative.storyletCooldowns[`${due.arc.id}:${due.beat.id}`] = today

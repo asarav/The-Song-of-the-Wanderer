@@ -2061,3 +2061,31 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
 - Arcs: `ArcDef`/`BeatDef`/`ArcEnding` with reachable resolution and failure, resolved `next`, and no beat continuing after an ending. `narrative/director.ts` advances one beat per owner per day, never interrupts a pending scene, queues a present beat, resolves an absent one through its authored effects, honours windows and cooldowns, orders by priority then id, and marks a dead-end arc stranded (ADR-0024).
 - Not done this session and left unticked: T03's band surface and betrayal path, T05's reaction rules and knowledge delivery, and T06–T10.
 - Verification: `pnpm check` 21/21 (1,467 tests), `narrative:check` 0 problems, `prose:lint` 0/0, `content:lint` 0 problems.
+
+## 2026-11-28 — M6-T03 and T05 — the band a player reads, and characters who answer
+- The Status screen gained **Promises** and **Stories in motion**. A promise prints the
+  creditor's band (`warm`, `wary`…) with its due day and outcome; an arc prints its owner's
+  band and whether it is moving where the player is not. No raw dimension score reaches the
+  screen. `deriveSelf` carries `promises` and `arcs`, and a view test pins both.
+- **The betrayal path is real.** Promises can name a due day, and the calendar breaks them
+  the next day. A broken promise is a structural moment (`promise-broken`); the creditor's
+  authored `reactionRules` answer it, so regard falls only through effects someone wrote.
+  Shipti now refuses a traveller who never carried her message, and loses three trust. A
+  test walks made → broken → aftermath, checks the band crossing from `warm` to `wary`, the
+  `PromiseExpired`/`CharacterReacted` record, her memory of the decision, and that a second
+  pass does not charge her twice.
+- **Reactions exist** (`narrative/reactions.ts`): trigger matching for moments, events and
+  facts; conditions evaluated before firing; effects applied; the rule's fact written into
+  the owner's `memory`. The director asks the owner on every beat it resolves
+  (`player-arrives` when present, `news-arrives` when not), `applyEvent` asks anyone who
+  named that event, and a broken promise asks the creditor. Unknown triggers are rejected by
+  `narrative:check`; a response outside the closed vocabulary fails parsing.
+- **Off-screen knowledge.** A beat may name a `memory` (declared fact + belief), which lands
+  in the owner's memory whether or not the player watched; the beat's authored `knowledge`
+  effect is what the player can obtain. Director tests cover both halves.
+- **The arc clamp is gone for authored arcs.** `characterArc` now opens a declared arc at
+  the declared beat; `openArcs` starts every authored arc at new game. The remaining clamp
+  says `arc "…" has no beat "…"` and is tested as a content bug, not a missing start.
+- T06–T10 remain open, and so does the `evt.ugarit.yada-archive` lint warning (it needs the
+  T08 storylet pools to name it).
+- Verification: `pnpm check` 21/21, `pnpm build` green, `narrative:check` 0 problems.
