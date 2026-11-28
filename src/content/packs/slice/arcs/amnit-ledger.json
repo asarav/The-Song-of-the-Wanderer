@@ -13,7 +13,8 @@
       "conditions": {
         "flag": "amnit.met"
       },
-      "next": "island-check"
+      "next": "island-check",
+      "title": "A favour asked in the copper market"
     },
     {
       "id": "island-check",
@@ -21,14 +22,19 @@
       "window": {
         "from": "1230-04-01"
       },
-      "next": ["settled", "bad-credit"]
+      "next": [
+        "settled",
+        "bad-credit"
+      ],
+      "title": "The debt falls due in spring"
     },
     {
       "id": "settled",
       "scene": "dlg.cyprus.amnit.ledger-settled",
       "conditions": {
         "promiseOpen": "promise.amnit.witness"
-      }
+      },
+      "title": "Collected, with a witness"
     },
     {
       "id": "bad-credit",
@@ -37,7 +43,8 @@
         "not": {
           "promiseOpen": "promise.amnit.witness"
         }
-      }
+      },
+      "title": "Collected alone"
     }
   ],
   "resolutionStates": [

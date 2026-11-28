@@ -1304,6 +1304,8 @@ export const CodexSchema = z
 export const BeatSchema = z
   .object({
     id: z.string().min(1),
+    /** What the player reads for this step in the Stories list; never the id. */
+    title: z.string().min(1).optional(),
     scene: z.string().min(1),
     conditions: conditionSchema.optional(),
     window: z.object({ from: z.string().min(1), to: z.string().optional() }).strict().optional(),

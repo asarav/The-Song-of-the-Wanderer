@@ -167,6 +167,7 @@ type ArcDef = {
 
 type BeatDef = {
   id: BeatId
+  title?: string        // what the player reads in Stories, never the id
   scene: SceneId
   conditions: Condition
   window?: { from: Day; to?: Day }

@@ -54,7 +54,10 @@ export interface SelfArcView {
   id: string
   title: string
   ownerName: string
+  /** The beat id; not player-facing. */
   beat: string
+  /** The beat's authored title, or the arc's own when the beat has none. */
+  beatTitle: string
   band: RegardBand
   visibility: string
   stranded: boolean
@@ -175,11 +178,13 @@ export function deriveSelf(state: GameState, index: ContentIndex): SelfView {
   for (const arc of index.arcs.values()) {
     const runtime = state.narrative.arcStates[arc.id]
     if (!runtime) continue
+    const beat = arc.beats.find((entry) => entry.id === runtime.current)
     arcs.push({
       id: arc.id,
       title: arc.title,
       ownerName: subjectName(index, arc.owner),
       beat: runtime.current,
+      beatTitle: beat?.title ?? arc.title,
       band: bandOf(arc.owner),
       visibility: runtime.visibility,
       stranded: runtime.stranded,

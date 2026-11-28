@@ -656,6 +656,23 @@ type ArcDef = {
   provenance: Provenance
 }
 
+type BeatDef = {
+  id: BeatId
+  /** The player-facing line the Stories list prints; the id is never shown. */
+  title?: string
+  scene: SceneId
+  conditions?: Condition
+  window?: { from: GameDate; to?: GameDate }
+  priority?: number
+  optional?: boolean
+  once?: boolean
+  effects?: Effect[]
+  consequences?: Record<string, Effect[]>
+  memory?: { fact: FactId; belief?: Belief }
+  next?: BeatId | BeatId[]
+  cooldownDays?: number
+}
+
 type ArcState = {
   arc: ArcId
   owner: EntityId

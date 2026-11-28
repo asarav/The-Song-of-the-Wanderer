@@ -24,6 +24,10 @@ export default defineConfig({
     // 5 s default on a busy machine (three suite tests flaked this way); 15 s leaves the
     // assertion failing promptly without failing the load.
     testTimeout: 15_000,
+    // `beforeAll` loads the whole pack in several suites. The default 10 s hook timeout is
+    // measured while three other gates compile and lint on the same machine, and it flaked
+    // in `pnpm check` under that load even though the suite passed alone.
+    hookTimeout: 60_000,
     include: ['src/**/*.test.ts', 'src/**/*.test.tsx', 'tools/**/*.test.ts'],
     coverage: {
       include: ['src/engine/**'],

@@ -1,7 +1,7 @@
 # Status
 
 **Updated:** 2026-11-28 · **Phase:** M6 complete — characters, arcs, lineages and the slice port
-**Health:** `pnpm check` green (21 gates) · 1,530 tests in 86 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `prose:lint` 0/0 · `pnpm build` succeeds
+**Health:** `pnpm check` green (21 gates) · 1,536 tests in 87 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `prose:lint` 0/0 · `pnpm build` succeeds
 **Active task:** none — M6 closed; M7 is next
 
 This file is the shared memory between sessions. Rewrite it at the end of a work
@@ -72,7 +72,8 @@ session; do not append. History belongs in `WORKLOG.md`.
 
 - **M7** — factions, culture and economy depth, including the mobile groups and
   transport-derived capacity that left M5.
-- **Visual review** — the new Journal sections for promises and arcs are typechecked and
-  built but were not reviewed in a browser this session.
+- **Visual review** — the Status promises/arcs, People notes, Journal entries and both
+  temple storylet scenes are now rendered by `src/ui/App.render.test.tsx`, but the app has
+  still not been looked at in a browser this session.
 - **Art debt** — 78 legacy borrowings in 10 city dialogue files; unchanged.
 - **Content debt** — 11 legacy scene contracts remain recorded in `coverage.json`.

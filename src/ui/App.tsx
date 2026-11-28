@@ -1476,7 +1476,7 @@ function Place() {
       <p className="eyebrow">{destination.name}</p>
       <h2>{view.name}</h2>
       <p className="tags">
-        <span className="tag">{view.kind}</span>
+        <span className="tag">{placeKindLabel(view.kind)}</span>
       </p>
 
       {hero ? (
@@ -1844,7 +1844,7 @@ function Status() {
             <li key={entry.id}>
               <strong>{entry.title}</strong>
               <span>
-                {entry.ownerName} · {entry.band}
+                {entry.beatTitle} · {entry.ownerName} · {entry.band}
                 {entry.stranded ? ' · stalled' : ''}
               </span>
               <span className="note">

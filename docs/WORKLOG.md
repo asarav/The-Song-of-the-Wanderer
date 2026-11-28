@@ -2121,3 +2121,32 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
   `visibility` when it ends, so a second beat can present on a later day.
 - Verification: `pnpm check` 21/21, `pnpm build` green, `content:lint` 0/0 (214 entities),
   `narrative:check` 0 problems, 1,530 tests in 86 files.
+
+## 2026-11-28 — visible-surface pass — the M6 screens, rendered and read
+- **The app is rendered in tests.** `src/ui/App.render.test.tsx` renders the real `<App />`
+  over the real pack and a seeded save (an open `promise.amnit.witness`, `arc.amnit.ledger`
+  at `island-check`, Amnit's memory and a player-known note, `journal.slice.amnit-met`, and
+  the smithy's second generation after the hundred-year jump). The save is copied onto
+  zustand's initial snapshot, which is the snapshot React's server renderer reads; no
+  component is stubbed.
+- **Sections asserted by text:** Status prints "Promises", the promise's own wording,
+  "Stories in motion", "The winter ledger" and the beat line "The debt falls due in
+  spring"; People prints "She thinks you kept your word about the witness."; Journal prints
+  "Amnit of the harbor" and its entry text. No empty headers, no `arc.amnit.ledger`,
+  `island-check` or journal id, no `undefined`/`NaN`.
+- **Storylets through the pool:** Yada's archive is drawn from Ugarit's temple candidates,
+  rendered with its prose ("Take the other handle"), then put on cooldown — the pool does
+  not draw it again, and the next scene renders. The Cypriot temple storylet is drawn from
+  its own pool and rendered ("a shelf of small clay figures").
+- **Copy audit found a real defect.** The Place screen printed the raw place kind, so the
+  harbor read "harbour" in visible copy. The tag now uses `placeKindLabel(view.kind)`, and a
+  test renders the harbor place and requires "The harbor"/"harbor" and no "harbour". The
+  rendered scan covers 15 in-game screens plus title and world with no British spelling,
+  no disclaiming note, no raw entity id and no `undefined`/`NaN`; `copyRules` now also
+  watches armour, rumour and behaviour.
+- **The Stories list was printing nothing for the beat.** `SelfArcView.beat` held the beat id
+  and the screen never showed it, though the view comment promised "the beat's own title".
+  Beats now carry an authored optional `title`, the view exposes `beatTitle` (falling back
+  to the arc title), and the Status list prints it.
+- Verification: `pnpm check` 21/21, 1,536 tests in 87 files, `content:lint` 0/0,
+  `narrative:check` 0 problems, `docs:check` 0 problems. Nothing pushed.
