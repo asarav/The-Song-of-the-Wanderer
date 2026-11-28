@@ -84,6 +84,17 @@ describe('RouteSchema', () => {
  */
 const samples: Record<EntityFolder, Record<string, unknown>> = {
   climates: { id: 'climate.test', name: 'Coastal Levant', provenance },
+  arcs: {
+    id: 'arc.test',
+    owner: 'char.test',
+    title: 'A test arc',
+    premise: 'A premise under pressure.',
+    stakes: 'What it costs to lose.',
+    beats: [{ id: 'one', scene: 'dlg.test' }],
+    resolutionStates: [{ id: 'resolved', beat: 'one', text: 'It holds.' }],
+    failureStates: [{ id: 'failed', beat: 'one', text: 'It fails.' }],
+    provenance,
+  },
   eras: { id: 'era.test', name: 'A test era', from: '1230-01-01', provenance },
   calendars: { id: 'cal.test', name: 'A test year', regions: ['region.test'], provenance },
   seasons: {
@@ -234,7 +245,7 @@ const folders = Object.keys(ENTITY_SCHEMAS) as EntityFolder[]
 describe('entity schemas', () => {
   it('registers exactly the folders the schemas define', () => {
     expect(folders.sort()).toEqual(Object.keys(samples).sort())
-    expect(folders).toHaveLength(23)
+    expect(folders).toHaveLength(24)
   })
 
   it.each(folders)('accepts a minimal %s entity', (folder) => {

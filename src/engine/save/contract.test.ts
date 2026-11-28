@@ -12,6 +12,7 @@ import { describe, expect, it } from 'vitest'
 
 import { reduce } from '@engine/kernel'
 import { deserialize, inspectSave, MIGRATIONS, SaveError, serialize } from '@engine/save'
+import { SAVE_FORMAT_VERSION } from '@engine/version'
 import { createInitialState, validateState, type GameState } from '@engine/state'
 import { testContent } from '@engine/testing'
 
@@ -88,7 +89,7 @@ describe('save module public surface', () => {
   })
 
   it('registers migrations by version and reaches the current format', () => {
-    expect(Object.keys(MIGRATIONS)).toEqual(['0', '1', '2', '3', '4', '5', '6', '7'])
+    expect(Object.keys(MIGRATIONS)).toEqual(['0', '1', '2', '3', '4', '5', '6', '7', '8'])
     expect(MIGRATIONS[0]).toMatchObject({ from: 0, to: 1 })
     expect(MIGRATIONS[1]).toMatchObject({ from: 1, to: 2 })
     expect(MIGRATIONS[2]).toMatchObject({ from: 2, to: 3 })
@@ -97,7 +98,7 @@ describe('save module public surface', () => {
     expect(loaded.ok).toBe(true)
     if (!loaded.ok) return
     expect(loaded.migratedFrom).toBe(0)
-    expect(loaded.state.meta.saveVersion).toBe(8)
+    expect(loaded.state.meta.saveVersion).toBe(SAVE_FORMAT_VERSION)
     expect(loaded.state.calendar.day).toBe(10)
   })
 

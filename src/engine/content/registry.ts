@@ -17,6 +17,7 @@ import {
   ManifestSchema,
   type AmbientObservationDef,
   type AnyEntity,
+  type ArcDef,
   type CharacterDef,
   type ClimateDef,
   type CodexDef,
@@ -83,6 +84,7 @@ export interface ContentIndex {
   goods: Map<string, GoodDef>
   afflictions: Map<string, AfflictionDef>
   characters: Map<string, CharacterDef>
+  arcs: Map<string, ArcDef>
   events: Map<string, EventDef>
   ambient: Map<string, AmbientObservationDef>
   dialogues: Map<string, DialogueDef>
@@ -121,6 +123,7 @@ const SINGULAR: Record<EntityFolder, string> = {
   goods: 'good',
   afflictions: 'affliction',
   characters: 'character',
+  arcs: 'arc',
   events: 'event',
   ambient: 'ambient observation',
   dialogues: 'dialogue',
@@ -151,6 +154,7 @@ export function emptyContentIndex(): ContentIndex {
     goods: new Map(),
     afflictions: new Map(),
     characters: new Map(),
+    arcs: new Map(),
     events: new Map(),
     ambient: new Map(),
     dialogues: new Map(),
@@ -673,6 +677,7 @@ function folderOf(id: string): EntityFolder {
     region: 'regions',
     route: 'routes',
     char: 'characters',
+    arc: 'arcs',
     good: 'goods',
     faction: 'factions',
     lang: 'languages',

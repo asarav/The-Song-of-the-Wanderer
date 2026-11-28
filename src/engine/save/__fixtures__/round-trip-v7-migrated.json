@@ -1,11 +1,11 @@
 {
-  "saveVersion": 8,
+  "saveVersion": 9,
   "engineVersion": "0.1.0",
   "contentVersions": {},
   "savedAt": "2026-11-26T00:00:00.000Z",
   "state": {
     "meta": {
-      "saveVersion": 8,
+      "saveVersion": 9,
       "engineVersion": "0.1.0",
       "contentVersions": {},
       "seed": "scenario-001",
@@ -98,6 +98,12 @@
           "age": "unknown",
           "relationships": {},
           "flags": {},
+          "fame": {},
+          "allegiances": [],
+          "memory": {
+            "knows": [],
+            "believes": {}
+          },
           "lastSeenByPlayer": {
             "day": 90,
             "location": "dest.ugarit"

@@ -39,6 +39,7 @@ export type DomainEvent =
       dueDay?: number
     }
   | { type: 'PromiseSettled'; id: string; character: string; status: string }
+  | { type: 'PromiseExpired'; id: string; character: string; dueDay: number }
   | { type: 'TopicMarked'; character: string; topic: string }
   | { type: 'FactionChanged'; faction: string; dimension: string; delta: number; value: number }
   | { type: 'FlagSet'; name: string; value: boolean | number | string }

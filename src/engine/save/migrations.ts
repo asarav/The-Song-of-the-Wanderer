@@ -266,6 +266,64 @@ function migrateV7ToV8(input: RawSave): RawSave {
   }
 }
 
+/**
+ * v8 → v9.
+ *
+ * A character now carries fame, position, allegiance and a coarse memory. A v8 run
+ * recorded none of it, so every known character opens with an empty slate: nobody is
+ * famous, nobody owes an allegiance, and nobody remembers a fact or a deed.
+ */
+function migrateV8ToV9(input: RawSave): RawSave {
+  const state = asRecord(input.state)
+  if (!state) return { ...input, saveVersion: 9 }
+
+  const meta = asRecord(state.meta)
+  const narrative = asRecord(state.narrative)
+  const player = asRecord(state.player)
+  const playerFlags = asRecord(player?.flags) ?? {}
+  const characterStates = asRecord(narrative?.characterStates) ?? {}
+  const migratedCharacters = Object.fromEntries(
+    Object.entries(characterStates).map(([id, value]) => {
+      const character = asRecord(value)
+      if (!character) return [id, value]
+      // Slice dialogue said `flag: "amnit.harbour"` on the player. Copy the ones that
+      // name this character onto its own state, leaving the original in place so nothing
+      // that already reads the player's flags changes meaning.
+      const slug = id.split('.').pop() ?? id
+      const existing = asRecord(character.flags) ?? {}
+      const scoped = { ...existing }
+      for (const [name, value] of Object.entries(playerFlags)) {
+        const prefix = `${slug}.`
+        if (!name.startsWith(prefix)) continue
+        const local = name.slice(prefix.length)
+        if (local.length > 0 && !(local in scoped)) scoped[local] = value
+      }
+      return [
+        id,
+        {
+          ...character,
+          flags: scoped,
+          fame: asRecord(character.fame) ?? {},
+          allegiances: Array.isArray(character.allegiances) ? character.allegiances : [],
+          memory: asRecord(character.memory) ?? { knows: [], believes: {} },
+        },
+      ]
+    }),
+  )
+
+  return {
+    ...input,
+    saveVersion: 9,
+    state: {
+      ...state,
+      ...(meta ? { meta: { ...meta, saveVersion: 9 } } : {}),
+      ...(narrative
+        ? { narrative: { ...narrative, characterStates: migratedCharacters } }
+        : {}),
+    },
+  }
+}
+
 /** Keyed by the version it reads, so a lookup is one line and a new version one entry. */
 export const MIGRATIONS: Record<number, Migration> = {
   0: { from: 0, to: 1, migrate: migrateV0ToV1 },
@@ -276,6 +334,7 @@ export const MIGRATIONS: Record<number, Migration> = {
   5: { from: 5, to: 6, migrate: migrateV5ToV6 },
   6: { from: 6, to: 7, migrate: migrateV6ToV7 },
   7: { from: 7, to: 8, migrate: migrateV7ToV8 },
+  8: { from: 8, to: 9, migrate: migrateV8ToV9 },
 }
 
 /**

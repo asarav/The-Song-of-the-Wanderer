@@ -11,7 +11,7 @@ import { applyEffects } from '../dsl'
 import { quoteBuy, quoteSell } from '../economy'
 import { resolveChoice, startDialogue } from '../narrative'
 import { continueJourney, startJourney } from '../narrative'
-import { fireDay, fireDue, fireNight } from '../narrative'
+import { expirePromises, fireDay, fireDue, fireNight, runDirector } from '../narrative'
 import { RngCursor } from '../rng'
 import { cloneState, type GameState } from '../state'
 import { advanceDays } from '../time'
@@ -53,6 +53,8 @@ const advanceTime: Handler = (ctx, command) => {
 
   ctx.state = advanceDays(ctx.state, command.days)
   ctx.events.push({ type: 'TimeAdvanced', days: command.days, day: ctx.state.calendar.day })
+  expirePromises(ctx)
+  runDirector(ctx)
   // Time in a settled place is not only the clock: water, shade and a roof are
   // treatments an ordinary day can supply. It never cures a wound or a curse.
   if (ctx.index.destinations.has(ctx.state.player.location)) {
@@ -71,6 +73,8 @@ const rest: Handler = (ctx, command) => {
 
   ctx.state = advanceDays(ctx.state, command.days)
   ctx.events.push({ type: 'TimeAdvanced', days: command.days, day: ctx.state.calendar.day })
+  expirePromises(ctx)
+  runDirector(ctx)
   // Rest is the only command that restores the one stamina track. Spending a day at a
   // port is errands, not recovery.
   applyEffects([{ stamina: command.days * 2 }], ctx)
@@ -100,6 +104,8 @@ const work: Handler = (ctx, command) => {
 
   ctx.state = advanceDays(ctx.state, command.days)
   ctx.events.push({ type: 'TimeAdvanced', days: command.days, day: ctx.state.calendar.day })
+  expirePromises(ctx)
+  runDirector(ctx)
   applyEffects([{ money: command.days * 3 }, { stamina: -command.days }], ctx)
   applyEffects([{ treatment: 'town' }], ctx)
   return null

@@ -15,6 +15,7 @@ import type { GameState } from '../state'
 import { deriveMarket, type MarketView } from '../economy'
 import { deriveRoute, type RouteView } from '../world'
 import { phaseAt } from '../time'
+import { whereIs } from '../narrative'
 
 /**
  * The destination's content in the phase in force: its authored phase state, or the flat
@@ -87,8 +88,9 @@ export function presentCharacters(
 
     const runtime = state.narrative.characterStates[characterId]
     // Authored presence in a phase can call someone a visitor who is not resident here;
-    // a runtime location still wins, because the world changed after the table was written.
-    const location = runtime?.location ?? character.home
+    // a runtime location still wins, because the world changed after the table was written;
+    // otherwise the itinerary decides where the person is on this day (M6-T02).
+    const location = runtime?.location ?? whereIs(character, state.calendar.day)
     const status = runtime?.status ?? 'alive'
     const authored = presence.get(characterId)
     const here = authored === 'visitor' ? true : location === destinationId

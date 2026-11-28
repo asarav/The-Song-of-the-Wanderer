@@ -49,3 +49,17 @@ event fires when the player arrives, and its `once` cooldown lives in
 - M5 adds fields and a migration; it does not have to re-home the slice's data.
 - Anything derived (route availability, prices, presence) is still computed on read and
   never persisted, so this partition does not become a display cache.
+
+## Amendment — save v9 (M6, 2026-11-28)
+
+Save **v9** adds the character consequences of M6-T01 without changing the partition:
+`narrative.characterStates[id]` gains `fame`, `position`, `allegiances` and `memory`
+(`knows`, `believes`, `aboutPlayer`). The v8 → v9 migration gives every known character an
+empty slate, and copies slice dialogue flags that name that character (`amnit.harbour` on
+the player) onto the character's own `flags` under the local name (`harbour`). The original
+player flag is left in place, so content and saves that read it keep their meaning; the
+copy is the migration, not a second source of truth, and `characterFlag` reads the
+character first and the player second.
+
+No derived value is added: fame bands, positions and beliefs are stored only when an
+authored effect changes them.

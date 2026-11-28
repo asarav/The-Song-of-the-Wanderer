@@ -1,0 +1,170 @@
+/**
+ * The arc director (M6-T05, ADR-0024).
+ *
+ * Beats advance by authored rule, never by a scene improvising. On time passing:
+ * collect beats whose conditions and window hold, whose owner is alive and present or
+ * plausibly absent, skip anything in cooldown, allow one beat per character per day, and
+ * never interrupt a scene that is already on screen. A beat the player cannot see is
+ * resolved off-screen and reported through its own effects and knowledge.
+ */
+
+import { applyEffects } from '../dsl'
+import type { ArcDef, BeatDef, ContentIndex } from '../content'
+import { placementOn } from './itinerary'
+import type { ArcState, GameState } from '../state'
+import type { KernelContext } from '../kernel'
+import { tryParseDate } from '../time'
+
+export interface DueBeat {
+  arc: ArcDef
+  beat: BeatDef
+  owner: string
+  /** True when the traveller is standing where the owner is. */
+  present: boolean
+}
+
+function inWindow(beat: BeatDef, day: number): boolean {
+  if (!beat.window) return true
+  const from = tryParseDate(beat.window.from)
+  const to = beat.window.to ? tryParseDate(beat.window.to) : Number.POSITIVE_INFINITY
+  if (from === null || to === null) return false
+  return day >= from && day <= to
+}
+
+function ownerIsAlive(state: GameState, owner: string, index: ContentIndex): boolean {
+  const runtime = state.narrative.characterStates[owner]
+  if (runtime) return runtime.status === 'alive' || runtime.status === 'displaced'
+  return index.characters.has(owner)
+}
+
+function ownerIsHere(state: GameState, owner: string, index: ContentIndex): boolean {
+  const runtime = state.narrative.characterStates[owner]
+  if (runtime?.location === 'travelling') return false
+  if (runtime?.location) return runtime.location === state.player.location
+  const character = index.characters.get(owner)
+  if (!character) return false
+  const at = placementOn(character, state.calendar.day)?.location ?? character.home
+  return at === state.player.location
+}
+
+/** Every beat that could advance today, in priority then authored order. */
+export function dueBeats(state: GameState, index: ContentIndex): DueBeat[] {
+  const due: DueBeat[] = []
+  for (const arc of index.arcs.values()) {
+    const runtime = state.narrative.arcStates[arc.id]
+    if (!runtime || runtime.stranded || runtime.visibility === 'player-present') continue
+    // One beat per character per day: the day it last advanced is a floor, not a hint.
+    if (runtime.lastAdvanced >= state.calendar.day) continue
+    if (!ownerIsAlive(state, arc.owner, index)) continue
+    const beat = arc.beats.find((entry) => entry.id === runtime.current)
+    if (!beat) continue
+    if (inWindow(beat, state.calendar.day) === false) continue
+    const last = state.narrative.storyletCooldowns[`${arc.id}:${beat.id}`]
+    if (last !== undefined && state.calendar.day <= last + (beat.cooldownDays ?? 0)) continue
+    due.push({ arc, beat, owner: arc.owner, present: ownerIsHere(state, arc.owner, index) })
+  }
+  return due.sort((a, b) => {
+    const priority = (b.beat.priority ?? 0) - (a.beat.priority ?? 0)
+    if (priority !== 0) return priority
+    return a.arc.id.localeCompare(b.arc.id)
+  })
+}
+
+/** Start every arc a character carries, at its opening beat. */
+export function openArcs(state: GameState, index: ContentIndex): void {
+  for (const arc of index.arcs.values()) {
+    if (state.narrative.arcStates[arc.id]) continue
+    const opening = arc.beats[0]
+    if (!opening) continue
+    const started: ArcState = {
+      arc: arc.id,
+      owner: arc.owner,
+      current: opening.id,
+      flags: {},
+      lastAdvanced: state.calendar.day,
+      visibility: 'offscreen',
+      stranded: false,
+    }
+    state.narrative.arcStates[arc.id] = started
+  }
+}
+
+function nextBeat(arc: ArcDef, beat: BeatDef): BeatDef | null {
+  const next = beat.next === undefined ? [] : Array.isArray(beat.next) ? beat.next : [beat.next]
+  for (const id of next) {
+    const candidate = arc.beats.find((entry) => entry.id === id)
+    if (candidate) return candidate
+  }
+  return null
+}
+
+/**
+ * Advance one due beat. A present beat waits in the queue; an absent one resolves now and
+ * reports through its effects. Returns whether anything advanced.
+ */
+export function advanceBeat(ctx: KernelContext, due: DueBeat, today = ctx.state.calendar.day): boolean {
+  const runtime = ctx.state.narrative.arcStates[due.arc.id]
+  if (!runtime) return false
+  const following = nextBeat(due.arc, due.beat)
+
+  if (due.present && ctx.state.narrative.pending) return false // never interrupt a scene
+  if (due.present) {
+    const dialogue = ctx.index.dialogues.get(due.beat.scene)
+    const node = dialogue ? Object.keys(dialogue.nodes)[0] : undefined
+    ctx.state.narrative.pending = { kind: 'dialogue', dialogue: due.beat.scene, node: node ?? 'start' }
+    runtime.visibility = 'player-present'
+  } else {
+    if (due.beat.effects) applyEffects(due.beat.effects, ctx)
+    runtime.visibility = 'offscreen'
+  }
+
+  runtime.lastAdvanced = today
+  ctx.state.narrative.storyletCooldowns[`${due.arc.id}:${due.beat.id}`] = today
+  if (following) {
+    runtime.current = following.id
+  } else {
+    // No authored next step: the beat we just played is where this arc ends.
+    runtime.current = due.beat.id
+    runtime.visibility = due.present ? runtime.visibility : 'offscreen'
+  }
+  ctx.events.push({ type: 'ArcAdvanced', arc: due.arc.id, beat: due.beat.id })
+  return true
+}
+
+/** Run the director for one pass, one beat per owner per day. */
+export function runDirector(ctx: KernelContext): number {
+  let advanced = 0
+  const seen = new Set<string>()
+  for (const due of dueBeats(ctx.state, ctx.index)) {
+    if (seen.has(due.owner)) continue
+    if (advanceBeat(ctx, due)) {
+      seen.add(due.owner)
+      advanced += 1
+    }
+  }
+  markStranded(ctx.state, ctx.index)
+  return advanced
+}
+
+/** An arc whose current beat has no authored step and no ending is stranded, not paused. */
+export function markStranded(state: GameState, index: ContentIndex): string[] {
+  const stranded: string[] = []
+  for (const [id, runtime] of Object.entries(state.narrative.arcStates)) {
+    const arc = index.arcs.get(id)
+    if (!arc) continue
+    const beat = arc.beats.find((entry) => entry.id === runtime.current)
+    if (!beat) continue
+    const endings = [...arc.resolutionStates, ...arc.failureStates]
+    const isEnding = endings.some((ending) => ending.beat === beat.id)
+    runtime.stranded = !isEnding && nextBeat(arc, beat) === null
+    if (runtime.stranded) stranded.push(id)
+  }
+  return stranded
+}
+
+/** Whether the owner's belief makes a reaction rule apply, when the rule names a belief. */
+export function believes(state: GameState, character: string, fact: string, belief: string): boolean {
+  const memory = state.narrative.characterStates[character]?.memory
+  if (!memory) return false
+  return memory.believes[fact] === belief
+}

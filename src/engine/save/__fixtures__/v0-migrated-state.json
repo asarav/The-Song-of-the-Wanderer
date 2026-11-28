@@ -1,6 +1,6 @@
 {
   "meta": {
-    "saveVersion": 8,
+    "saveVersion": 9,
     "engineVersion": "0.1.0",
     "contentVersions": {},
     "seed": "v0-golden",
@@ -15,11 +15,11 @@
     "routeStates": {},
     "migrations": [],
     "scheduled": [],
+    "phaseOverrides": {},
     "facts": [],
-    "marketModifiers": [],
     "pending": [],
-    "rumorDeliveries": [],
-    "phaseOverrides": {}
+    "marketModifiers": [],
+    "rumorDeliveries": []
   },
   "player": {
     "identity": {
@@ -53,10 +53,10 @@
     "characterStates": {},
     "relationships": {},
     "factions": {},
+    "promises": [],
     "pending": null,
     "journey": null,
-    "storyletCooldowns": {},
-    "promises": []
+    "storyletCooldowns": {}
   },
   "rng": {
     "market": 331463759,

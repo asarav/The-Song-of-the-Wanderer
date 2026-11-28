@@ -754,6 +754,100 @@ export const CharacterTieSchema = z
   })
   .strict()
 
+/** Where a person stands in a household or an institution. It can change by event. */
+export const CharacterPositionSchema = z
+  .object({
+    role: z.string().min(1),
+    rank: z.string().optional(),
+    institution: z.string().optional(),
+  })
+  .strict()
+
+/** A tie that is not a team: loyalty, debt, fear and affection can coexist. */
+export const AllegianceSchema = z
+  .object({
+    kind: z.enum(['loyalty', 'debt', 'fear', 'affection']),
+    faction: z.string().optional(),
+    character: z.string().optional(),
+    household: z.string().optional(),
+  })
+  .strict()
+
+/**
+ * What a person is known for, by region, faction and social stratum. A key is a region id,
+ * a faction id, or `stratum:<name>`; the value is a coarse band, not a score to grind.
+ */
+export const CharacterFameSchema = z.record(
+  z.string(),
+  z.int().min(-5).max(5),
+)
+
+/** Values, prejudices and a grievance: the part of a person that decides what is wrong. */
+export const WorldviewSchema = z
+  .object({
+    values: z.array(z.string()).optional(),
+    prejudices: z.array(z.string()).optional(),
+    taboos: z.array(z.string()).optional(),
+    grievance: z.string().optional(),
+  })
+  .strict()
+
+/**
+ * Where a person is, and why. A resident has a default entry; a visitor has an explicit
+ * one. A move between destinations must be reachable by a route in the time allowed.
+ */
+export const ItineraryEntrySchema = z
+  .object({
+    from: z.string().min(1),
+    to: z.string().optional(),
+    location: z.string().min(1),
+    reason: z.enum(['resident', 'trade', 'family', 'exile', 'pilgrimage', 'posting', 'captivity']),
+    route: z.string().optional(),
+    conditions: conditionSchema.optional(),
+  })
+  .strict()
+
+export type ItineraryEntry = z.infer<typeof ItineraryEntrySchema>
+export type ReactionRule = z.infer<typeof ReactionRuleSchema>
+export type CharacterPosition = z.infer<typeof CharacterPositionSchema>
+export type Allegiance = z.infer<typeof AllegianceSchema>
+
+/** The closed vocabulary a character may respond with. Nothing is generated at runtime. */
+export const REACTION_RESPONSES = [
+  'welcome',
+  'bargain',
+  'flee',
+  'report',
+  'hide',
+  'help',
+  'challenge',
+  'refuse',
+  'warn',
+  'remember',
+] as const
+
+/** How a character answers an event, a fact, an arrival or news. Authored, never improvised. */
+export const ReactionRuleSchema = z
+  .object({
+    id: z.string().min(1),
+    /** An event or fact id, or one of the three structural moments. */
+    trigger: z.string().min(1),
+    conditions: conditionSchema.optional(),
+    response: z.enum(REACTION_RESPONSES),
+    effects: z.array(effectSchema).optional(),
+    memory: z
+      .object({
+        fact: z.string().min(1),
+        belief: z.enum(['believed', 'doubted', 'disbelieved']),
+      })
+      .strict()
+      .optional(),
+  })
+  .strict()
+
+/** The structural moments a reaction rule may fire on, rather than a content id. */
+export const REACTION_MOMENTS = ['player-arrives', 'player-leaves', 'news-arrives'] as const
+
 export const CharacterKnowledgeSchema = z
   .object({
     fact: z.string().min(1),
@@ -787,6 +881,19 @@ export const CharacterSchema = z
     appearances: z.array(z.string()).optional(),
     /** Destinations where this character can be met. */
     presence: z.array(z.string()).optional(),
+    /** A household or family id, for inheritance and succession. */
+    household: z.string().optional(),
+    position: CharacterPositionSchema.optional(),
+    allegiances: z.array(AllegianceSchema).optional(),
+    fame: CharacterFameSchema.optional(),
+    worldview: WorldviewSchema.optional(),
+    /** A one-line appearance brief for the dossier, not a generated face. */
+    appearance: z.string().optional(),
+    /** Where this person is, and why. Empty means resident at `home`. */
+    itinerary: z.array(ItineraryEntrySchema).optional(),
+    /** Arcs this character can carry. Each id must resolve to an `arcs/` entity. */
+    arcs: z.array(z.string()).optional(),
+    reactionRules: z.array(ReactionRuleSchema).optional(),
   })
   .strict()
 
@@ -1026,6 +1133,56 @@ export const CodexSchema = z
   })
   .strict()
 
+// --- arcs (M6) ------------------------------------------------------------
+
+/** One authored step of an arc: a scene, a condition, a window, and what follows it. */
+export const BeatSchema = z
+  .object({
+    id: z.string().min(1),
+    scene: z.string().min(1),
+    conditions: conditionSchema.optional(),
+    window: z.object({ from: z.string().min(1), to: z.string().optional() }).strict().optional(),
+    priority: z.int().optional(),
+    optional: z.boolean().optional(),
+    once: z.boolean().optional(),
+    effects: z.array(effectSchema).optional(),
+    consequences: z.record(z.string(), z.array(effectSchema)).optional(),
+    next: z.union([z.string().min(1), z.array(z.string().min(1))]).optional(),
+    cooldownDays: z.int().min(0).optional(),
+  })
+  .strict()
+
+/** An ending: how the arc resolves, or how it fails, and the beat where that happens. */
+export const ArcEndingSchema = z
+  .object({
+    id: z.string().min(1),
+    beat: z.string().min(1),
+    text: z.string().min(1),
+  })
+  .strict()
+
+export const ArcSchema = z
+  .object({
+    ...envelope,
+    owner: z.string().min(1),
+    title: z.string().min(1),
+    premise: z.string().min(1),
+    stakes: z.string().min(1),
+    beats: z.array(BeatSchema).min(1),
+    /** At least one reachable resolution and one reachable failure (M6-T04). */
+    resolutionStates: z.array(ArcEndingSchema).min(1),
+    failureStates: z.array(ArcEndingSchema).min(1),
+    successor: z
+      .object({
+        character: z.string().optional(),
+        family: z.string().optional(),
+        apprentice: z.string().optional(),
+      })
+      .strict()
+      .optional(),
+  })
+  .strict()
+
 // --- pack manifest --------------------------------------------------------
 
 export const ManifestSchema = z
@@ -1078,6 +1235,9 @@ export type DestinationPhaseState = z.infer<typeof DestinationPhaseStateSchema>
 export type FactDef = z.infer<typeof FactSchema>
 export type RumorDef = z.infer<typeof RumorSchema>
 export type Propagation = PropagationDef
+export type BeatDef = z.infer<typeof BeatSchema>
+export type ArcEnding = z.infer<typeof ArcEndingSchema>
+export type ArcDef = z.infer<typeof ArcSchema>
 
 /** Folder name to schema. The loader and the linter both use this table. */
 export const ENTITY_SCHEMAS = {
@@ -1104,6 +1264,7 @@ export const ENTITY_SCHEMAS = {
   dialogues: DialogueSchema,
   journal: JournalSchema,
   codex: CodexSchema,
+  arcs: ArcSchema,
 } as const
 
 export type EntityFolder = keyof typeof ENTITY_SCHEMAS
@@ -1132,3 +1293,4 @@ export type AnyEntity =
   | DialogueDef
   | JournalDef
   | CodexDef
+  | ArcDef

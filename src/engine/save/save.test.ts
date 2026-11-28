@@ -89,13 +89,13 @@ describe('serialize / deserialize', () => {
     expect(loaded.state.player.location).toBe('dest.cyprus')
     expect(loaded.state.player.money).toBe(55)
     expect(loaded.state.meta.seed).toBe('old-run')
-    expect(loaded.state.meta.saveVersion).toBe(8)
+    expect(loaded.state.meta.saveVersion).toBe(SAVE_FORMAT_VERSION)
   })
 
   it('reports a missing migration rather than guessing', () => {
     const envelope = { saveVersion: 0, seed: 'x' }
     expect(migrateOnce(envelope, 0)).not.toBeNull()
-    expect(Object.keys(MIGRATIONS)).toEqual(['0', '1', '2', '3', '4', '5', '6', '7'])
+    expect(Object.keys(MIGRATIONS)).toEqual(['0', '1', '2', '3', '4', '5', '6', '7', '8'])
     expect(migrateOnce(envelope, 42)).toBeNull()
   })
 
@@ -105,7 +105,7 @@ describe('serialize / deserialize', () => {
     expect(loaded.ok).toBe(true)
     if (!loaded.ok) return
     expect(loaded.migratedFrom).toBe(3)
-    expect(loaded.state.meta.saveVersion).toBe(8)
+    expect(loaded.state.meta.saveVersion).toBe(SAVE_FORMAT_VERSION)
     expect(loaded.state.player.afflictions).toEqual([])
   })
 
@@ -115,7 +115,7 @@ describe('serialize / deserialize', () => {
     expect(loaded.ok).toBe(true)
     if (!loaded.ok) return
     expect(loaded.migratedFrom).toBe(4)
-    expect(loaded.state.meta.saveVersion).toBe(8)
+    expect(loaded.state.meta.saveVersion).toBe(SAVE_FORMAT_VERSION)
     expect(loaded.state.meta.difficulty).toBe('wanderer')
   })
 })
@@ -232,6 +232,41 @@ describe('migration registry', () => {
       expect(migrated.saveVersion).toBe(migration.to)
     }
   })
+
+  it('opens a v8 save with an empty character slate and its slice flags scoped', () => {
+    const migrated = migrateOnce(
+      {
+        saveVersion: 8,
+        state: {
+          player: { flags: { 'amnit.harbour': true } },
+          narrative: {
+            characterStates: {
+              'char.ugarit.amnit': {
+                status: 'alive',
+                location: 'dest.ugarit',
+                age: 'unknown',
+                relationships: {},
+                flags: {},
+              },
+            },
+          },
+        },
+      },
+      8,
+    )
+    expect(migrated).not.toBeNull()
+    const state = (migrated?.state ?? {}) as Record<string, never>
+    const character = (state.narrative as unknown as { characterStates: Record<string, unknown> })
+      .characterStates['char.ugarit.amnit']
+    expect(character).toMatchObject({
+      flags: { harbour: true },
+      fame: {},
+      allegiances: [],
+      memory: { knows: [], believes: {} },
+    })
+    const player = state.player as unknown as { flags: Record<string, boolean> }
+    expect(player.flags['amnit.harbour']).toBe(true)
+  })
 })
 
 describe('checked-in fixtures', () => {
@@ -267,7 +302,7 @@ describe('checked-in fixtures', () => {
     expect(loaded.migratedFrom).toBe(5)
     expect(loaded.state.narrative.promises).toEqual([])
     expect(loaded.state.narrative.characterStates['char.ugarit.amnit']?.topics).toEqual([])
-    expect(loaded.state.meta.saveVersion).toBe(8)
+    expect(loaded.state.meta.saveVersion).toBe(SAVE_FORMAT_VERSION)
   })
 
   it('migrates a v6 save by giving every existing promise the player as debtor', () => {
@@ -277,7 +312,7 @@ describe('checked-in fixtures', () => {
     if (!loaded.ok) return
     expect(loaded.migratedFrom).toBe(6)
     expect(loaded.state.narrative.promises).toEqual([])
-    expect(loaded.state.meta.saveVersion).toBe(8)
+    expect(loaded.state.meta.saveVersion).toBe(SAVE_FORMAT_VERSION)
   })
 
   it('migrates the real v7 save into the v8 ledger shape, everything else intact', () => {
@@ -309,7 +344,7 @@ describe('checked-in fixtures', () => {
 describe('inspectSave', () => {
   it('prints the parts of a save a human needs', () => {
     const dump = inspectSave(stateB())
-    expect(dump).toContain('save      v8')
+    expect(dump).toContain(`save      v${SAVE_FORMAT_VERSION}`)
     expect(dump).toContain('road      wanderer')
     expect(dump).toContain('location  dest.cyprus')
     expect(dump).toContain('good.copper x2')

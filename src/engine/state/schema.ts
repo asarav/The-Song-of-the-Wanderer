@@ -387,6 +387,27 @@ export const ArcStateSchema = z
   })
   .strict()
 
+/**
+ * What one character believes, kept coarse on purpose. A character can believe a fact the
+ * world does not hold, and the world ledger is never copied in here.
+ */
+export const CharacterMemorySchema = z
+  .object({
+    /** Fact ids this character has heard of. */
+    knows: z.array(IdSchema),
+    /** Fact id → how far they believe it. */
+    believes: z.record(z.string(), z.enum(BELIEFS)),
+    /** What they think of the traveller, in words they could say aloud. */
+    aboutPlayer: z
+      .object({
+        regard: z.string().optional(),
+        deeds: z.array(z.string()).optional(),
+      })
+      .strict()
+      .optional(),
+  })
+  .strict()
+
 export const CharacterStateSchema = z
   .object({
     status: z.enum(CHARACTER_STATUSES),
@@ -395,6 +416,25 @@ export const CharacterStateSchema = z
     age: z.union([z.int().min(0), z.literal('unknown')]),
     relationships: z.record(z.string(), RelationshipSchema),
     flags: z.record(z.string(), z.union([z.boolean(), z.int(), z.string()])),
+    /** What they are known for, by region, faction and stratum. Derived bands, stored deltas. */
+    fame: z.record(z.string(), z.int().min(-5).max(5)).optional(),
+    position: z
+      .object({ role: z.string().min(1), rank: z.string().optional(), institution: z.string().optional() })
+      .strict()
+      .optional(),
+    allegiances: z
+      .array(
+        z
+          .object({
+            kind: z.enum(['loyalty', 'debt', 'fear', 'affection']),
+            faction: z.string().optional(),
+            character: z.string().optional(),
+            household: z.string().optional(),
+          })
+          .strict(),
+      )
+      .optional(),
+    memory: CharacterMemorySchema.optional(),
     lastSeenByPlayer: z.object({ day: DaySchema, location: IdSchema }).strict().optional(),
     nameUsedByPlayer: z.array(z.string()).optional(),
     /** The first day the traveller met this character. */
@@ -528,6 +568,7 @@ export type Relationship = z.infer<typeof RelationshipSchema>
 export type FactionState = z.infer<typeof FactionStateSchema>
 export type ArcState = z.infer<typeof ArcStateSchema>
 export type CharacterRuntimeState = z.infer<typeof CharacterStateSchema>
+export type CharacterMemory = z.infer<typeof CharacterMemorySchema>
 export type PromiseRecord = z.infer<typeof PromiseSchema>
 export type PendingScene = z.infer<typeof PendingSceneSchema>
 export type JourneySlot = z.infer<typeof JourneySlotSchema>

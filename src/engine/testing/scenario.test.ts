@@ -10,6 +10,7 @@ import {
 } from './scenario'
 import { testContent } from './content'
 import { reduce } from '../kernel'
+import { SAVE_FORMAT_VERSION } from '../version'
 import { deserialize, serialize } from '../save'
 import { createRngState } from '../rng'
 import { formatDate } from '../time'
@@ -178,7 +179,7 @@ describe('a new run', () => {
       { path: 'player.capacity', equals: 20 },
       { path: 'player.inventory', length: 1 },
       { path: 'knowledge.journalEntries', length: 0 },
-      { path: 'meta.saveVersion', equals: 8 },
+      { path: 'meta.saveVersion', equals: SAVE_FORMAT_VERSION },
       { path: 'narrative.pending.dialogue', equals: 'dlg.test.arrival' },
       { path: 'narrative.pending.node', equals: 'gate' },
       { path: 'narrative.storyletCooldowns.evt.test.arrival', equals: 90 },

@@ -1,0 +1,126 @@
+import { describe, expect, it } from 'vitest'
+
+import { createDslContent } from '../content'
+import type { ArcDef, ContentIndex } from '../content'
+import { newGame } from '../kernel'
+import type { KernelContext } from '../kernel'
+import { RngCursor } from '../rng'
+import { testContent } from '../testing'
+import { advanceBeat, dueBeats, markStranded, runDirector } from './director'
+
+const scene = 'dlg.ugarit.amnit.meeting'
+
+function arc(overrides: Partial<ArcDef> = {}): ArcDef {
+  return {
+    id: 'arc.test',
+    pack: 'pack.test',
+    contentVersion: 1,
+    owner: 'char.ugarit.amnit',
+    title: 'The winter contract',
+    premise: 'A grain contract that has to survive a bad season.',
+    stakes: 'Her household name.',
+    beats: [
+      { id: 'opening', scene, priority: 1, next: 'turn' },
+      { id: 'turn', scene },
+    ],
+    resolutionStates: [{ id: 'resolved', beat: 'turn', text: 'The contract holds.' }],
+    failureStates: [{ id: 'failed', beat: 'turn', text: 'The contract is lost.' }],
+    ...overrides,
+    provenance: { confidence: 'fictional', sources: [], notes: 'Director fixture.' },
+  }
+}
+
+function indexWith(entry: ArcDef): ContentIndex {
+  const base = testContent()
+  return { ...base, arcs: new Map([...base.arcs, [entry.id, entry]]) }
+}
+
+function context(index: ContentIndex, options: { day?: number; location?: string } = {}): KernelContext {
+  const state = newGame(
+    { seed: 'director', location: options.location ?? 'dest.ugarit', day: options.day ?? 90 },
+    index,
+  ).state
+  // The opening arrival scene is on screen; the director behaves for the moment after it.
+  state.narrative.pending = null
+  state.narrative.arcStates['arc.test'] = {
+    arc: 'arc.test',
+    owner: 'char.ugarit.amnit',
+    current: 'opening',
+    flags: {},
+    lastAdvanced: 0,
+    visibility: 'offscreen',
+    stranded: false,
+  }
+  return { state, index, content: createDslContent(index), rng: new RngCursor(state.rng), events: [] }
+}
+
+describe('arc director', () => {
+  it('offers the current beat of a started arc', () => {
+    const index = indexWith(arc())
+    const ctx = context(index)
+    expect(dueBeats(ctx.state, index).map((entry) => entry.beat.id)).toEqual(['opening'])
+  })
+
+  it('advances an absent owner off-screen and applies the beat effects', () => {
+    const index = indexWith(
+      arc({
+        beats: [
+          { id: 'opening', scene, next: 'turn', effects: [{ money: 5 }] },
+          { id: 'turn', scene },
+        ],
+      }),
+    )
+    const ctx = context(index, { location: 'dest.cyprus' })
+    const money = ctx.state.player.money
+    const [due] = dueBeats(ctx.state, index)
+    if (!due) throw new Error('the opening beat should be due')
+    expect(due.present).toBe(false)
+    advanceBeat(ctx, due, 90)
+    expect(ctx.state.player.money).toBe(money + 5)
+    expect(ctx.state.narrative.arcStates['arc.test']?.current).toBe('turn')
+    expect(ctx.events.some((event) => event.type === 'ArcAdvanced')).toBe(true)
+  })
+
+  it('queues a scene instead of interrupting when the owner is present', () => {
+    const index = indexWith(arc())
+    const ctx = context(index)
+    const [due] = dueBeats(ctx.state, index)
+    if (!due) throw new Error('the opening beat should be due')
+    expect(due.present).toBe(true)
+    advanceBeat(ctx, due, 90)
+    expect(ctx.state.narrative.pending).toMatchObject({ dialogue: scene })
+    expect(ctx.state.narrative.arcStates['arc.test']?.visibility).toBe('player-present')
+  })
+
+  it('never fires twice for the same owner on the same day', () => {
+    const index = indexWith(arc())
+    const ctx = context(index)
+    expect(runDirector(ctx)).toBe(1)
+    expect(runDirector(ctx)).toBe(0)
+  })
+
+  it('honours a cooldown before the same beat can fire again', () => {
+    const index = indexWith(
+      arc({
+        beats: [{ id: 'opening', scene, cooldownDays: 3, next: 'turn' }, { id: 'turn', scene }],
+      }),
+    )
+    const ctx = context(index)
+    expect(runDirector(ctx)).toBe(1)
+    ctx.state.narrative.arcStates['arc.test']!.current = 'opening'
+    expect(dueBeats(ctx.state, index)).toEqual([])
+  })
+
+  it('marks an arc stranded when its beat has nowhere to go and is not an ending', () => {
+    const index = indexWith(
+      arc({
+        beats: [{ id: 'opening', scene }, { id: 'turn', scene }],
+        resolutionStates: [{ id: 'resolved', beat: 'turn', text: 'It holds.' }],
+        failureStates: [{ id: 'failed', beat: 'turn', text: 'It fails.' }],
+      }),
+    )
+    const state = context(index).state
+    expect(markStranded(state, index)).toEqual(['arc.test'])
+    expect(state.narrative.arcStates['arc.test']?.stranded).toBe(true)
+  })
+})
