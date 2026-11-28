@@ -24,6 +24,11 @@ const REQUIRED = [
   'docs/design/cast-threads.md',
   'docs/design/dialogue-audit.md',
   'docs/milestones/M4b-slice-revision.md',
+  'docs/milestones/M4c-narrative-room.md',
+  'docs/design/canon/README.md',
+  'docs/design/clarity-rubric.md',
+  'docs/design/stories/coverage.json',
+  'docs/design/bench/scenes.json',
   'docs/DECISIONS/ADR-0017-gate-a-evidence-and-revision.md',
   'docs/DECISIONS/ADR-0018-character-scene-model.md',
 ]

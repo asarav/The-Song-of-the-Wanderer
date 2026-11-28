@@ -1,7 +1,7 @@
 # Status
 
-**Updated:** 2026-11-28 · **Phase:** M5 — world model and timeline (M4b closed)
-**Health:** `pnpm check` green (all gates, including `factory:check` and `ambient:check`) · `pnpm build` green (existing chunk warning) · `playtest:review --strict` clean for trader, curious and helper (0 open findings)
+**Updated:** 2026-11-28 · **Phase:** M5 — world model and timeline (M4b and M4c closed)
+**Health:** `pnpm check` green (19 gates, including `canon:check`, `story:check`, `card:check`, `clarity:audit` and `bench:check`) · `pnpm build` green (existing chunk warning) · `playtest:review --strict` clean for trader, curious and helper (0 open findings)
 **Active task:** M5-T01 — eras, phases, regional state and day context
 
 This file is the shared memory between sessions. Rewrite it at the end of a work
@@ -15,6 +15,11 @@ session; do not append. History belongs in `WORKLOG.md`.
   and the fresh reader), T03 (standing), T04 (content factory) and T05 (living time) are
   done. The fresh-reader record is `docs/playtests/human/2026-11-28-fresh-reader.md`: an
   owner attestation, not a transcript, with no invented quotes.
+- **M4c is closed.** The narrative room is real process now: canon is separated from
+  working material (`docs/design/canon/README.md`), four approved stories cover 12 scene
+  contracts with the other 11 recorded as legacy, all 23 contracts have conversation
+  cards, the clarity audit is at zero, briefs are budgeted by tool, and twelve pages are
+  the benchmark. See `docs/milestones/M4c-narrative-room.md` and ADR-0021.
 - **M5 is the active milestone.** T01 is the current task. M6–M8 stay blocked by M5 in
   practice, not by M4b any longer.
 

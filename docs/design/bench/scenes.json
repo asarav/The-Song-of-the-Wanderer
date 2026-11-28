@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "note": "Twelve pages that set the standard. Each is read as prose by the design owner and diffed when it changes; nothing here is scored.",
+  "scenes": [
+    {
+      "id": "charcoal-yard",
+      "dialogue": "dlg.cyprus.charcoal",
+      "node": "yard",
+      "why": "The tightest example of stakes that are domestic rather than dramatic: a child's pride, a workshop's fuel, and a stranger who can help by not helping."
+    },
+    {
+      "id": "smithy-word",
+      "dialogue": "dlg.cyprus.ada.smithy",
+      "node": "word",
+      "why": "Learning a word by being laughed at. The vocabulary the game teaches arrives inside a joke, never as a glossary."
+    },
+    {
+      "id": "sibtu-settle",
+      "dialogue": "dlg.ugarit.sibtu.ask",
+      "node": "settle",
+      "why": "The five shekels change hands in three sentences and the register does not rise. The slice's clearest proof that a resolution can be quiet."
+    },
+    {
+      "id": "hannu-errand",
+      "dialogue": "dlg.ugarit.hannu.gate",
+      "node": "errand",
+      "why": "A favour granted by an institution: the bread moves an inch, the hour is named, and nothing is called trust."
+    },
+    {
+      "id": "night-watch-watch",
+      "dialogue": "dlg.ugarit.night-watch",
+      "node": "watch",
+      "why": "Two people walking the same mole. The model for company without a confession."
+    },
+    {
+      "id": "gate-queue-gate",
+      "dialogue": "dlg.ugarit.gate-queue",
+      "node": "gate",
+      "why": "Bureaucracy as characterisation: Yada reads the seal and not the petitioner, and the reader understands both."
+    },
+    {
+      "id": "kinyras-seal",
+      "dialogue": "dlg.cyprus.kinyras.meeting",
+      "node": "seal",
+      "why": "The count is the language. The best example of a trader whose voice is arithmetic rather than attitude."
+    },
+    {
+      "id": "copper-hard",
+      "dialogue": "dlg.cyprus.copper-offer",
+      "node": "hard",
+      "why": "An argument about a price that is allowed to be an argument and still ends with dinner. Negotiation without a minigame."
+    },
+    {
+      "id": "temple-hymn",
+      "dialogue": "dlg.ugarit.belet.temple",
+      "node": "hymn",
+      "why": "Liturgy inside ordinary speech: the fragment is real work she does, not a clue dispenser."
+    },
+    {
+      "id": "mystery-never",
+      "dialogue": "dlg.ugarit.mystery",
+      "node": "never",
+      "why": "The design's refusal to explain, written so that the refusal reads as a decision rather than a gap."
+    },
+    {
+      "id": "kiln-worth",
+      "dialogue": "dlg.cyprus.night-kiln",
+      "node": "worth",
+      "why": "Craft and inheritance in one exchange at a kiln, with no redemption beat attached."
+    },
+    {
+      "id": "water-queue",
+      "dialogue": "dlg.ugarit.water-line",
+      "node": "queue",
+      "why": "Nothing is decided and everything is shown. The benchmark for scenes that exist to make a place real."
+    }
+  ]
+}

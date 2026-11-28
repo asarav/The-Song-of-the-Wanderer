@@ -41,6 +41,7 @@ feature must first be proven by re-expressing existing slice content through it.
 | M3 | Slice content | Ugarit and Cyprus authored end to end | **Done** |
 | M4 | Playtest and evaluation | Evidence for the seven slice questions; go/no-go | **Done — decision: revise (ADR-0017)** |
 | M4b | Slice revision | Cast through-lines, the first twenty minutes, standing legibility, factory, living time | **Done** |
+| M4c | The narrative room | Canon against drafts, story before scene, conversation cards, clarity audit, budgeted briefs, benchmark | **Done** |
 
 ### Wave 1 — Build for scale (M5–M8)
 

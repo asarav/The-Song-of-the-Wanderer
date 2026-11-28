@@ -1,0 +1,86 @@
+[
+  {
+    "id": "charcoal-yard",
+    "dialogue": "dlg.cyprus.charcoal",
+    "node": "yard",
+    "hash": "f55354433f65d14b",
+    "text": "The girl comes across the yard with the basket against her chest and her chin up. Ada watches from the forge without moving. \"She will drop it,\" Ada says, \"or she will not. It is her basket.\""
+  },
+  {
+    "id": "smithy-word",
+    "dialogue": "dlg.cyprus.ada.smithy",
+    "node": "word",
+    "hash": "cf571723945c60e6",
+    "text": "She says it twice, slowly, and then laughs at your face. \"You will not need it. Nobody buys a tripod twice.\" The girl says it again, quieter, and Ada pretends not to hear, which is as good as saying she is pleased."
+  },
+  {
+    "id": "sibtu-settle",
+    "dialogue": "dlg.ugarit.sibtu.ask",
+    "node": "settle",
+    "hash": "d580361efd4bc273",
+    "text": "\"You sold it, then.\" She sets the shuttle down and holds out her hand, palm up, as if the price were a weight she could check. \"Five. **The market gives five**, and I am not asking for more than the market.\""
+  },
+  {
+    "id": "hannu-errand",
+    "dialogue": "dlg.ugarit.hannu.gate",
+    "node": "errand",
+    "hash": "a1e107d4c273d8cc",
+    "text": "\"Not here.\" He does not look up. \"Come back **at the second hour** and stand where the wall is in shadow. If I am not there, I was never asked.\" He pushes the bread along the wall toward you, an inch. \"Eat something. You look like a man who has been sleeping on the mole. The palace does not bargain with the tired.\""
+  },
+  {
+    "id": "night-watch-watch",
+    "dialogue": "dlg.ugarit.night-watch",
+    "node": "watch",
+    "hash": "42ed40e45ca5092f",
+    "text": "\"Rope,\" he says. \"Tar. A hull sitting too low. The sea takes a boat quietly, and the harbor is blamed in the morning.\"\n\nHe moves the lamp along the next mooring. \"The jars you landed with are **on the second shelf in the warehouse**. The harbor stores what the tide would take. The fee is **a shekel a night**. I have not waived it, whatever the porter told you. Do not make me count them again.\" He coughs. \"Go to bed. One of us should.\""
+  },
+  {
+    "id": "gate-queue-gate",
+    "dialogue": "dlg.ugarit.gate-queue",
+    "node": "gate",
+    "hash": "8921b7b7894ad9bf",
+    "text": "The petitioner has dust on his knees and a tablet wrapped in cloth. Yada has not opened the gate. \"I can read it,\" she says, \"or I can read the seal. I cannot read what is not there.\""
+  },
+  {
+    "id": "kinyras-seal",
+    "dialogue": "dlg.cyprus.kinyras.meeting",
+    "node": "seal",
+    "hash": "dfa13289bb6b6252",
+    "text": "You put the seal on the board between you and say nothing.\n\nHe looks at it for exactly as long as it takes to decide not to look at it. \"Tell the gate **the count is short**. They will know what it means.\" Then, because the boy is listening: \"And tell them Kinyras counted it himself. Twice.\""
+  },
+  {
+    "id": "copper-hard",
+    "dialogue": "dlg.cyprus.copper-offer",
+    "node": "hard",
+    "hash": "c018251f7c18a7e7",
+    "text": "\"**Thirty-six**.\" He says it without heat, the way a man says a number he has already decided on. \"You argue like a man who has been cheated before. Good. Come back when you have more to sell, and bring the same face. I like a man whose face does not change.\"\n\nThe board goes down. The next man is already waiting."
+  },
+  {
+    "id": "temple-hymn",
+    "dialogue": "dlg.ugarit.belet.temple",
+    "node": "hymn",
+    "hash": "159007468324df4d",
+    "text": "\"A hymn to the lady of the evening. My grandmother's version, which is longer and worse than the palace's.\" She sings four lines under her breath, then stops on the last one. \"There is a name in it that does not belong to this city. **Ninshubur**.\"\n\nShe waits for you to say something, and when you do not, she adds, quieter: \"My sister sang it at the funeral. I thought it was grief, making a word strange. It has been a year and the word is still strange.\""
+  },
+  {
+    "id": "mystery-never",
+    "dialogue": "dlg.ugarit.mystery",
+    "node": "never",
+    "hash": "dc111f2fa99522da",
+    "text": "\"No. But the hymn knows you, and I would like to know how.\"\n\nShe does not say it as an accusation. That is somehow worse. \"You are not the first stranger I have sung it at. You are the first who did not ask me to sing it again.\""
+  },
+  {
+    "id": "kiln-worth",
+    "dialogue": "dlg.cyprus.night-kiln",
+    "node": "worth",
+    "hash": "f03799d23bfbad64",
+    "text": "\"Less than tonight and more than the man from Enkomi will say.\" She smiles at the fire. \"That is not a prophecy. That is how a yard works.\""
+  },
+  {
+    "id": "water-queue",
+    "dialogue": "dlg.ugarit.water-line",
+    "node": "queue",
+    "hash": "0b8ef52ed2868d46",
+    "text": "Sibtu is three places from the well with a jar against her hip and a child asleep on her shoulder. The woman ahead of her has set down an empty jar and is arguing with the well keeper about whose turn it is."
+  }
+]

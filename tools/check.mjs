@@ -25,6 +25,7 @@ const TASKS = [
   'story:check',
   'card:check',
   'clarity:audit',
+  'bench:check',
   'factory:check',
   'prose:lint',
   'price:check',

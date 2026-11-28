@@ -119,6 +119,15 @@ pnpm factory -- variants ambient-example --count 4 --seed harbor
 pnpm factory -- audit       # variation coverage and missing families
 pnpm factory:check          # recipes, determinism, duplicate ids, shipped TODO
 pnpm ambient:check          # day/night/travel coverage and selection
+pnpm canon:check            # canon declares its status and is listed in the register
+pnpm story:new story.<id>   # scaffold a story; plan before drafting
+pnpm story:check            # outline, scenes, characters, endings, coverage
+pnpm card:new <dialogue>    # scaffold a conversation card
+pnpm card:sync              # render cards from docs/design/cards/cards.json
+pnpm card:check             # cards against node ids and the effects answers carry
+pnpm clarity:audit          # the seven clarity rules, warning-first
+pnpm room:brief <id>        # budgeted brief for a story or a scene
+pnpm bench:snapshot | diff | check  # the twelve approved pages
 pnpm playtest:review -- --persona helper  # deterministic pre-pass for a playtest
 ```
 

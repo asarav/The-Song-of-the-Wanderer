@@ -459,3 +459,12 @@ consequence, a generational echo, and a connection to the world model.
 - [ ] Knowledge: what they know, what they get wrong.
 - [ ] Voice notes and three concrete details.
 - [ ] Provenance tag.
+
+## 15. The room
+
+A scene is planned before it is written (M4c). The story carries the premise, the arc and
+an ending for every character; the conversation card carries who wants what and what the
+answers change; the brief is the only packet a drafting pass should read; the clarity
+rubric separates communication bugs from chosen mystery; and twelve approved pages are the
+standard, read rather than scored. Start at `docs/design/canon/README.md` for what may be
+assumed and `.agents/skills/sotw-narrative-room/SKILL.md` for the pass itself.

@@ -454,6 +454,25 @@ Rules:
 6. Run `pnpm check`.
 7. Update the destination's section in `docs/design/01-regions.md` if scope changed.
 
+### 8.1 Planning a scene before writing it
+
+Since M4c a scene is the last artefact, not the first:
+
+1. **Story.** `pnpm story:new story.<id>` and fill the seven stages; a scene contract
+   with no story fails `pnpm story:check`. Stories live in `docs/design/stories/`.
+2. **Card.** `pnpm card:new <dialogue id>`, fill every field including what changes, then
+   `pnpm card:sync`. Cards live as data in `docs/design/cards/cards.json`.
+3. **Brief.** `pnpm room:brief <story id | dialogue id>` writes a budgeted brief to
+   `docs/design/briefs/`; draft from the brief and nothing else.
+4. **Draft, critique, revise.** One independent critique of brief against draft, at most
+   two revisions before going back to the story or the card.
+5. **Clarity.** `pnpm clarity:audit` before `pnpm check`; deliberate ambiguity goes in
+   `docs/design/clarity.allowlist.json` with a reason.
+6. **Canon.** Facts a scene relies on must be `status: canon` and listed in
+   `docs/design/canon/README.md`. Drafts and audits are never cited as settled.
+
+The full pass, with the five roles, is `.agents/skills/sotw-narrative-room/SKILL.md`.
+
 ## 9. Localisation readiness
 
 - All player-visible strings come from content, never hard-coded in components.
