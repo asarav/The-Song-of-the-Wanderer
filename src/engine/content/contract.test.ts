@@ -23,7 +23,7 @@ const folders = Object.keys(ENTITY_SCHEMAS) as EntityFolder[]
 
 describe('content module public surface', () => {
   it('publishes one schema for each folder', () => {
-    expect(folders).toHaveLength(24)
+    expect(folders).toHaveLength(25)
     for (const folder of folders) {
       expect(typeof ENTITY_SCHEMAS[folder].safeParse).toBe('function')
     }

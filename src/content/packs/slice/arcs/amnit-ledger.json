@@ -1,0 +1,62 @@
+{
+  "id": "arc.amnit.ledger",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "owner": "char.ugarit.amnit",
+  "title": "The winter ledger",
+  "premise": "Amnit's name is good in Ugarit and thin on Cyprus, and the debt she is owed falls due across the water.",
+  "stakes": "Her household's credit, and whether a witness she asked for ever stood where he could see.",
+  "beats": [
+    {
+      "id": "terms",
+      "scene": "dlg.ugarit.amnit.meeting",
+      "conditions": {
+        "flag": "amnit.met"
+      },
+      "next": "island-check"
+    },
+    {
+      "id": "island-check",
+      "scene": "dlg.cyprus.amnit",
+      "window": {
+        "from": "1230-04-01"
+      },
+      "next": ["settled", "bad-credit"]
+    },
+    {
+      "id": "settled",
+      "scene": "dlg.cyprus.amnit.ledger-settled",
+      "conditions": {
+        "promiseOpen": "promise.amnit.witness"
+      }
+    },
+    {
+      "id": "bad-credit",
+      "scene": "dlg.cyprus.amnit.ledger-bad",
+      "conditions": {
+        "not": {
+          "promiseOpen": "promise.amnit.witness"
+        }
+      }
+    }
+  ],
+  "resolutionStates": [
+    {
+      "id": "collected",
+      "beat": "settled",
+      "text": "Amnit collected in person, with the traveller standing where the debtor could see."
+    }
+  ],
+  "failureStates": [
+    {
+      "id": "unwitnessed",
+      "beat": "bad-credit",
+      "text": "Amnit collected alone, and did not send word afterward."
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Amnit's recurring-merchant thread promoted to an authored arc. The delayed beat waits until spring, and its ending depends on whether the player kept the witness promise."
+  }
+}

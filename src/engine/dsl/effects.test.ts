@@ -303,6 +303,29 @@ describe('world state', () => {
     expect(result.state.world.migrations[0]).toMatchObject({ day: 5, to: 'dest.cyprus' })
   })
 
+  it('displaces the people a migration names, rather than teleporting them', () => {
+    const result = run([
+      {
+        migration: {
+          group: 'migration.amnit-household',
+          from: 'dest.ugarit',
+          to: 'dest.cyprus',
+          characters: ['char.ugarit.amnit'],
+        },
+      },
+    ])
+    expect(result.state.narrative.characterStates['char.ugarit.amnit']).toMatchObject({
+      status: 'displaced',
+      location: 'dest.cyprus',
+    })
+    expect(result.events).toContainEqual({
+      type: 'CharacterMoved',
+      character: 'char.ugarit.amnit',
+      from: 'dest.ugarit',
+      to: 'dest.cyprus',
+    })
+  })
+
   it('advances an arc and keeps its owner', () => {
     const result = run([
       { arc: { arc: 'arc.slice.amnit', beat: 'beat.one', owner: 'char.ugarit.amnit' } },
@@ -431,11 +454,13 @@ describe('effect application rules', () => {
         'deed',
         'destinationState',
         'faction',
+        'fame',
         'flag',
         'items',
         'journal',
         'loseCargo',
         'knowledge',
+        'localName',
         'languageXp',
         'migration',
         'money',
@@ -446,6 +471,7 @@ describe('effect application rules', () => {
         'schedule',
         'settlePromise',
         'stamina',
+        'tell',
         'treatment',
         'unlockRoute',
       ].sort(),
@@ -497,6 +523,9 @@ function sampleEffect(name: string): unknown {
     },
     settlePromise: { id: 'promise.x' },
     markTopic: { character: 'char.ugarit.amnit', topic: 'greet' },
+    localName: { region: 'region.levant', name: 'the tablet-carrier' },
+    tell: { character: 'char.ugarit.amnit', fact: 'fact.x', detail: 'A porter swears it.' },
+    fame: { character: 'char.ugarit.amnit', key: 'region.levant', delta: 1 },
   }
   return samples[name]
 }
@@ -581,6 +610,9 @@ const invalidPayloads: Record<string, unknown> = {
   promise: { id: 'promise.x', character: 'char.ugarit.amnit', kind: 'gift', text: '' },
   settlePromise: { id: '' },
   markTopic: { character: '', topic: '' },
+  localName: { region: '', name: '' },
+  tell: { character: '', fact: '' },
+  fame: { character: 'char.ugarit.amnit', key: '', delta: 1 },
 }
 
 describe('effect rejections', () => {

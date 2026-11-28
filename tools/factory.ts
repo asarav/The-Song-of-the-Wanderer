@@ -102,6 +102,8 @@ export function scaffoldFor(
         priority: 10,
         major: false,
         cooldownDays: 7,
+        pool: 'market',
+        tags: ['TODO'],
         effects: [],
         provenance: provenance(),
       }

@@ -1,0 +1,68 @@
+{
+  "id": "family.cyprus.smithy",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "The smiths of the lower town",
+  "home": "dest.cyprus",
+  "generations": [
+    {
+      "index": 1,
+      "members": [
+        "char.cyprus.kinyras",
+        "char.cyprus.ada"
+      ],
+      "from": "1230-01-01",
+      "notes": "The generation the traveller can meet."
+    },
+    {
+      "index": 2,
+      "members": [
+        "char.cyprus.kinyras.ii"
+      ],
+      "from": "1140-01-01",
+      "notes": "A great-grandson who keeps the name and the anvil, and has only the family story."
+    }
+  ],
+  "inheritance": [
+    {
+      "id": "smithy.name",
+      "kind": "name",
+      "from": "char.cyprus.kinyras",
+      "to": "char.cyprus.kinyras.ii",
+      "value": "Kinyras",
+      "text": "The name is a trade mark in the lower town, and the family does not waste it."
+    },
+    {
+      "id": "smithy.trade",
+      "kind": "trade",
+      "from": "char.cyprus.ada",
+      "to": "char.cyprus.kinyras.ii",
+      "value": "smith",
+      "text": "The yard and the anvil pass to whoever will keep the fire banked."
+    },
+    {
+      "id": "smithy.seal",
+      "kind": "object",
+      "from": "char.cyprus.kinyras",
+      "to": "char.cyprus.kinyras.ii",
+      "value": "good.palace-seal",
+      "text": "A palace seal, worn smooth, kept in a cloth because it still opens a door."
+    },
+    {
+      "id": "smithy.story",
+      "kind": "story",
+      "from": "char.cyprus.ada",
+      "to": "char.cyprus.kinyras.ii",
+      "text": "The family tells of a traveller who traded a blade for a votive, and left before the story was finished.",
+      "memory": {
+        "fact": "cyprus.ada.blade-for-a-votive",
+        "belief": "believed"
+      }
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "An invented smithing family in a documented Cypriot harbor economy. Generations are authored, not generated; names and the hundred-year jump are fiction."
+  }
+}

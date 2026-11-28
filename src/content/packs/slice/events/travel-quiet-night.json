@@ -4,7 +4,6 @@
   "contentVersion": 1,
   "kind": "storylet",
   "title": "A quiet night",
-  "description": "The boat is anchored in the lee of a headland and everyone is asleep but you.",
   "scope": {
     "routes": [
       "route.ugarit-cyprus"
@@ -21,6 +20,12 @@
   },
   "priority": 5,
   "major": false,
+  "cooldownDays": 3,
+  "pool": "road",
+  "tags": [
+    "night",
+    "quiet"
+  ],
   "scene": "dlg.travel.quiet-night",
   "effects": [
     {
@@ -36,5 +41,6 @@
     "confidence": "plausible",
     "sources": [],
     "notes": "An atmospheric vignette."
-  }
+  },
+  "description": "The boat is anchored in the lee of a headland and everyone is asleep but you."
 }

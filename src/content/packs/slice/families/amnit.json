@@ -1,0 +1,22 @@
+{
+  "id": "family.ugarit.amnit",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Amnit's household",
+  "home": "dest.ugarit",
+  "generations": [
+    {
+      "index": 1,
+      "members": [
+        "char.ugarit.amnit"
+      ],
+      "from": "1230-01-01",
+      "notes": "The generation the traveller can meet; the household's women keep its contracts."
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "An invented household attached to the documented merchant quarter of Ugarit. Authored members only; no generated tree."
+  }
+}

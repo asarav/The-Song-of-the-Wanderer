@@ -4,18 +4,33 @@
   "contentVersion": 1,
   "kind": "storylet",
   "title": "News from Enkomi",
-  "description": "A broker has a price from the other harbor and wants to know what you will do with it.",
-  "scope": { "destinations": ["dest.cyprus"] },
-  "conditions": { "all": [] },
+  "scope": {
+    "destinations": [
+      "dest.cyprus"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
   "priority": 12,
   "major": false,
-  "cooldownDays": 10,
+  "cooldownDays": 5,
+  "pool": "harbor",
+  "tags": [
+    "news",
+    "harbor"
+  ],
   "scene": "dlg.cyprus.enkomi-news",
-  "cast": ["char.cyprus.kinyras"],
   "effects": [],
   "provenance": {
     "confidence": "plausible",
-    "sources": ["Late Cypriot copper exchange, general"],
+    "sources": [
+      "Late Cypriot copper exchange, general"
+    ],
     "notes": "Inter-harbor price news is plausible; the broker and quote are invented."
-  }
+  },
+  "description": "A broker has a price from the other harbor and wants to know what you will do with it.",
+  "cast": [
+    "char.cyprus.kinyras"
+  ]
 }

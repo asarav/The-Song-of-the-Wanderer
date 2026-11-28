@@ -7,7 +7,7 @@
  */
 
 import { createDslContent, type ContentIndex } from '../content'
-import { applyEvent, isEligible, openArcs } from '../narrative'
+import { advanceGenerations, applyEvent, isEligible, openArcs, recognise } from '../narrative'
 import { RngCursor } from '../rng'
 import {
   createInitialState,
@@ -41,12 +41,16 @@ export function newGame(input: NewGameInput, index: ContentIndex): NewGameResult
 
   // Every authored arc starts when the world does, not when a scene first asks about it.
   openArcs(ctx.state, index)
+  // The opening generation of every family exists; nobody later has been born yet.
+  advanceGenerations(ctx)
 
   const destination = index.destinations.get(state.player.location)
   const arrival = destination?.onArrival ? index.events.get(destination.onArrival) : undefined
   if (arrival && isEligible(ctx.state, arrival, ctx.content, ctx.rng)) {
     applyEvent(ctx, arrival)
   }
+
+  recognise(ctx)
 
   ctx.state.rng = ctx.rng.snapshot()
   const base = ctx.state.meta.eventSequence

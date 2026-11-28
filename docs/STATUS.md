@@ -1,22 +1,22 @@
 # Status
 
-**Updated:** 2026-11-28 · **Phase:** M6 in progress — T01–T05 done; T06–T10 open
-**Health:** `pnpm check` green (21 gates) · 1,481 tests in 79 files · `content:lint` 0 errors / 1 recorded warning · `narrative:check` 0 problems · `prose:lint` 0/0 · `pnpm build` succeeds
-**Active task:** M6-T06 (lineages and generations)
+**Updated:** 2026-11-28 · **Phase:** M6 complete — characters, arcs, lineages and the slice port
+**Health:** `pnpm check` green (21 gates) · 1,530 tests in 86 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `prose:lint` 0/0 · `pnpm build` succeeds
+**Active task:** none — M6 closed; M7 is next
 
 This file is the shared memory between sessions. Rewrite it at the end of a work
 session; do not append. History belongs in `WORKLOG.md`.
 
 ## Where the project is
 
-- **M4b, M4c and M5 are closed.** Eras, phases, seasons, observances and astronomy are
-  authored data; the day context is derived; facts are declared, asserted and cited; save
-  v8 landed with the fact ledger and propagation.
-- **M6 is halfway.** Characters, itineraries, obligations, arcs, reactions and the director
-  are in. Lineages, recognition, storylets, the recurrence auditor and the slice arc port
-  are not.
-- **Save format is v9.** The v8 → v9 migration gives every known character an empty fame,
-  allegiance and memory slate and scopes slice dialogue flags onto the character.
+- **M4b, M4c, M5 and M6 are closed.** Eras, phases, seasons, observances and astronomy are
+  authored data; facts are declared, asserted and cited; characters have definitions,
+  itineraries, obligations, reactions, memory and authored arcs; families carry generations
+  and inheritance across a hundred-year jump.
+- **Save format is v9.** The v8 → v9 migration gives every known character empty fame,
+  allegiance and memory, and scopes slice dialogue flags onto the character. Lineage,
+  recognition and storylet state reuse existing tables and flags, so no further migration
+  was needed.
 - **The interface speaks one dialect.** `src/ui/labels.ts` renders place and deed kinds;
   `src/ui/copy.test.ts` fails on a British spelling in visible copy or a note that explains
   the drawing instead of the world.
@@ -31,9 +31,11 @@ session; do not append. History belongs in `WORKLOG.md`.
   and prices and road risk that move with the season.
 - Save v9, autosave/manual save, text size, reduced motion, color-name preference.
 - The Status screen shows each promise and each moving arc as a **band** (hostile…close),
-  never a raw score; the People screen and both faction lists read the same way. Shipti's
-  brother promise now names a due day; missing it makes her refuse you and trust falls
-  three points.
+  never a raw score. Promises can break; Shipti's brother promise names a due day.
+- **Amnit's arc** runs from the first Ugarit meeting to a delayed spring beat on Cyprus and
+  ends two ways: `settled` if the witness promise is still open, `bad-credit` if it is not.
+- A hundred-year jump activates Kinyras II, who inherits the name, the trade, a seal and
+  the family's story about the traveller — applied once, and believed rather than known.
 
 ## The machine
 
@@ -43,19 +45,24 @@ session; do not append. History belongs in `WORKLOG.md`.
   wrong; `world.facts` remains the truth ledger.
 - **Characters are authored data** (`characters/`), validated by `pnpm narrative:check`:
   home, culture, languages, ties, itinerary references, reaction triggers, remembered facts,
-  tier budget.
+  recognition bases, family membership, tier budget.
 - **Itineraries** (`narrative/itinerary.ts`) answer `whereIs`, `isAt` and `whoIsAt`;
-  overlapping entries are rejected; a runtime location still wins over the table.
-- **Arcs** (`arcs/`) validate both a reachable resolution and a failure. The director
-  advances one beat per owner per day, queues rather than interrupts, resolves an absent
-  beat through its effects, writes the beat's `memory` into the owner, asks the owner's
-  `reactionRules`, and marks a dead-end arc `stranded` (ADR-0024 and its amendment).
-- **Reactions** (`narrative/reactions.ts`) fire on a beat's moment, an applied event, or a
-  broken promise; the response comes from a closed vocabulary, and a rule naming no known
-  trigger is a validation error rather than a silent no-op.
-- **Obligations** break the day after their due day (`narrative/promises.ts`). A broken
-  promise fires the creditor's authored `promise-broken` answer; with no answer authored,
-  the band does not move.
+  overlapping entries are rejected; a runtime location wins over the table; a character
+  before `born` is nowhere.
+- **Arcs** (`arcs/`) validate a reachable resolution and a failure. The director advances
+  one beat per owner per day, queues rather than interrupts, resolves an absent beat through
+  its effects, and returns visibility to `offscreen` once a presented scene ends
+  (ADR-0024).
+- **Families** (`families/`, `narrative/families.ts`): authored generations only.
+  `advanceGenerations` runs at new game and on every time advance and applies each
+  inheritance rule once.
+- **Recognition** (`narrative/recognition.ts`, ADR-0025): every rule names a mundane basis;
+  `claims-divine` requires an authored ambiguity note; local names live per region.
+- **Storylets** (`narrative/storylets.ts`): events with `kind: "storylet"`, a pool
+  (arrival/market/harbor/road/temple/evening) and tags. The director skips cooldowns,
+  avoids the last two tones, and never repeats a storylet when a fresh one is eligible.
+- **Auditor** (`narrative/audit.ts`): no teleport, no dead speaker, no impossible age, no
+  unborn presence; soft reports for overuse, orphaned introductions and stranded arcs.
 - **Gates** — 21: typecheck, lint, test, content:lint, timeline:validate, narrative:check,
   model:check, ambient:check, canon:check, story:check, card:check, clarity:audit,
   bench:check, factory:check, prose:lint, price:check, content:guard, invariant:check,
@@ -63,15 +70,9 @@ session; do not append. History belongs in `WORKLOG.md`.
 
 ## Open work
 
-- **M6-T06–T10** — lineages, recognition and local names, storylet pools
-  (arrival/market/harbor/road/temple/evening), character memory written by dialogue and
-  rumor, the recurrence auditor and the Amnit slice arc. The recorded
-  `evt.ugarit.yada-archive` warning has no pool, follow-up or schedule to name it; that is
-  storylet work, so it closes with T08.
-- **T05 test breadth** — belief-, allegiance- and fame-varied reaction cases await the
-  authored content T07/T10 brings; the milestone file says so.
-- **T06** — `FamilyDef`, generations and inheritance.
 - **M7** — factions, culture and economy depth, including the mobile groups and
   transport-derived capacity that left M5.
+- **Visual review** — the new Journal sections for promises and arcs are typechecked and
+  built but were not reviewed in a browser this session.
 - **Art debt** — 78 legacy borrowings in 10 city dialogue files; unchanged.
 - **Content debt** — 11 legacy scene contracts remain recorded in `coverage.json`.

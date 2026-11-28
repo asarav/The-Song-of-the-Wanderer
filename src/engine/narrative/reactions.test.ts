@@ -106,6 +106,65 @@ describe('authored reactions', () => {
     expect(runReactions(wary, { moment: 'player-arrives', character: AMNIT })).toEqual([])
   })
 
+  it('answers differently by belief, allegiance and fame', () => {
+    const base = testContent()
+    const amnit = base.characters.get(AMNIT)
+    if (!amnit) throw new Error('the test pack must keep Amnit')
+    const rules: ReactionRule[] = [
+      {
+        id: 'amnit.doubts',
+        trigger: 'player-arrives',
+        conditions: { characterBelieves: { character: AMNIT, fact: FACT, belief: 'doubted' } },
+        response: 'warn',
+      },
+      {
+        id: 'amnit.loyal',
+        trigger: 'player-arrives',
+        conditions: { allegiance: { character: AMNIT, kind: 'loyalty' } },
+        response: 'report',
+      },
+      {
+        id: 'amnit.known',
+        trigger: 'player-arrives',
+        conditions: { fameAtLeast: { character: AMNIT, key: 'region.levant', atLeast: 2 } },
+        response: 'help',
+      },
+    ]
+    const index: ContentIndex = {
+      ...base,
+      characters: new Map([
+        ...base.characters,
+        [
+          AMNIT,
+          {
+            ...amnit,
+            reactionRules: rules,
+            allegiances: [{ kind: 'loyalty', faction: 'faction.ugarit.merchants' }],
+          },
+        ],
+      ]),
+    }
+
+    const quiet = context(index, 0)
+    expect(runReactions(quiet, { moment: 'player-arrives', character: AMNIT }).map((m) => m.rule.id)).toEqual([
+      'amnit.loyal',
+    ])
+
+    const famous = context(index, 0)
+    famous.state.narrative.characterStates[AMNIT] = {
+      status: 'alive',
+      location: 'dest.ugarit',
+      age: 'unknown',
+      relationships: {},
+      flags: {},
+      fame: { 'region.levant': 2 },
+      memory: { knows: [FACT], believes: { [FACT]: 'doubted' } },
+    }
+    expect(
+      runReactions(famous, { moment: 'player-arrives', character: AMNIT }).map((m) => m.rule.id),
+    ).toEqual(['amnit.doubts', 'amnit.known', 'amnit.loyal'])
+  })
+
   it('writes a belief without ever writing world truth', () => {
     const ctx = context(indexWith([]), 0)
     expect(remember(ctx.state, ctx.index, AMNIT, FACT, 'doubted')).toBe(true)

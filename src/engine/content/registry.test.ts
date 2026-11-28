@@ -158,6 +158,8 @@ function baseEntities(): RawEntityFile[] {
       conditions: { all: [] },
       priority: 10,
       major: false,
+      pool: 'road',
+      tags: ['weather'],
       effects: [],
       provenance: fiction,
     }),

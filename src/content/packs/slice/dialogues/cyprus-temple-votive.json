@@ -1,0 +1,50 @@
+{
+  "id": "dlg.cyprus.temple-votive",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "start": "shrine",
+  "nodes": {
+    "shrine": {
+      "text": "The shrine above the harbor keeps a low fire and a shelf of small clay figures, each one a promise somebody could not keep in person. The priestess is elsewhere; the ashes are still warm.\n\nA woman sets down a barley cake and does not look at you. \"If you have brought something, put it where the smoke can reach it. If you have brought a question, the fire is not listening.\"\n\nYou are left with the smell of barley and the sense that a queue forms here even when nobody is standing in it.",
+      "choices": [
+        {
+          "id": "leave-a-pinch",
+          "text": "Leave a pinch of barley where the smoke can reach it.",
+          "intent": "cost",
+          "next": "smoke"
+        },
+        {
+          "id": "watch-the-smoke",
+          "text": "Watch the smoke and say nothing.",
+          "intent": "deflect",
+          "next": "smoke"
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.landing",
+        "art.cyprus.inn",
+        "art.cyprus.shipti-shelf"
+      ]
+    },
+    "smoke": {
+      "text": "The smoke goes sideways, finds the gap under the roof, and is gone. The shelf keeps its figures.\n\nNobody thanks you. The fire keeps burning, which is the only answer it gives.",
+      "choices": [
+        {
+          "id": "step-back-into-the-street",
+          "text": "Step back into the street.",
+          "intent": "deflect",
+          "next": null
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.night",
+        "art.cyprus.shipti-shelf"
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "A Cypriot harbor shrine with votive offerings is plausible; the scene and its people are invented."
+  }
+}

@@ -2091,3 +2091,33 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
 - T06–T10 remain open, and so does the `evt.ugarit.yada-archive` lint warning (it needs the
   T08 storylet pools to name it).
 - Verification: `pnpm check` 21/21, `pnpm build` green, `narrative:check` 0 problems.
+
+## 2026-11-28 — M6-T06–T10 — lineages, recognition, storylets, memory, the auditor and the merchant's arc
+- **Families** are authored entities in `families/` (three in the slice: the Cypriot smithy,
+  Amnit's household, Shipti's household). `advanceGenerations` runs at new game and on every
+  time advance, marks `family.generation`, applies each inheritance rule once
+  (`inherited.*`), writes the rule's memory into the heir, and emits
+  `GenerationActivated`/`InheritanceApplied`. A `born` date keeps a descendant out of every
+  presence query until their day.
+- **Recognition** is a nested rule on the character with a mundane basis (ADR-0025),
+  optional `met-before` elapsed years, `via` fact/item for family stories and tokens, and an
+  ambiguity note required for `claims-divine`. Local names live in
+  `player.identity.localNames`; `localName`, `tell`, `fame`, `characterKnows`,
+  `characterBelieves`, `fameAtLeast`, `allegiance` and `knownAs` extend the DSL.
+- **Storylets** are events with `kind: "storylet"`, a `pool` and `tags`; a schema
+  `superRefine` forbids major status and the five location/time effects. Every destination
+  fills arrival, market, harbor, temple and evening; routes fill road. The director draws by
+  pool, honours cooldowns, avoids the last two tones, and never repeats when a fresh storylet
+  is eligible. `evt.ugarit.yada-archive` is now a temple/archive storylet: the recorded
+  warning is closed by the pool, not by a scheduler exception.
+- **Memory** is written by dialogue `tell`, by beat and reaction `memory`, by recognition,
+  and by `shareEventKnowledge`; `characterBelieves` reads the character's record, so belief
+  can diverge from the fact ledger.
+- **The auditor** rejects teleports, dead or unborn speakers and impossible ages, and reports
+  overused characters, orphaned introductions and stranded arcs.
+- **The merchant is an arc.** `arc.amnit.ledger` opens only after the traveller has met her,
+  waits for its authored spring window, and branches on `promise.amnit.witness`: `settled`
+  or `bad-credit`. A director fix along the way: a presented scene now releases its arc's
+  `visibility` when it ends, so a second beat can present on a later day.
+- Verification: `pnpm check` 21/21, `pnpm build` green, `content:lint` 0/0 (214 entities),
+  `narrative:check` 0 problems, 1,530 tests in 86 files.

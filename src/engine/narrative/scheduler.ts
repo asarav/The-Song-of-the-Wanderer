@@ -18,6 +18,8 @@ import { hash32 } from '../text/hash'
 import { tryParseDate } from '../time'
 import { applyPropagations, runPendingPropagations, variantFor } from '../world'
 import { runReactions } from './reactions'
+import { shareEventKnowledge } from './memory'
+import { storyletCandidates } from './storylets'
 
 export interface SchedulerContext {
   state: GameState
@@ -131,6 +133,8 @@ export function applyEvent(
   ctx.events.push({ type: 'EventFired', event: event.id })
 
   applyEffects(event.effects, ctx)
+  // Everyone the event names was there: they learn what it taught the traveller.
+  shareEventKnowledge(ctx, event)
   // A character who authored an answer to this event gives it now, before follow-ups.
   runReactions(ctx, { eventId: event.id })
   applyPropagations(ctx, event.propagation, event.id)
@@ -235,10 +239,33 @@ export function deliverRumors(ctx: SchedulerContext): void {
 }
 
 /**
+ * The most recently fired storylet, if any. Its tone tags are what the next draw avoids:
+ * three vignettes about the same craft in a row is a rut, not a world.
+ */
+export function lastStorylet(state: GameState, index: ContentIndex): EventDef | undefined {
+  let latest: { event: EventDef; day: number } | undefined
+  for (const event of index.events.values()) {
+    if (event.kind !== 'storylet' || (event.tags ?? []).length === 0) continue
+    const day = state.narrative.storyletCooldowns[event.id]
+    if (day === undefined) continue
+    if (
+      !latest ||
+      day > latest.day ||
+      (day === latest.day && event.id.localeCompare(latest.event.id) < 0)
+    ) {
+      latest = { event, day }
+    }
+  }
+  return latest?.event
+}
+
+/**
  * Choose an encounter for a journey slot.
  *
  * Only eligible, non-major events are drawn, by authored weight, from the seeded
- * `encounters` stream. Major events are scheduled, never random (spec §20.4).
+ * `encounters` stream. Major events are scheduled, never random (spec §20.4). A candidate
+ * that shares a tone tag with the last storylet is held back while another candidate
+ * remains, so pools vary rather than repeat.
  */
 export function selectEncounter(
   ctx: SchedulerContext,
@@ -253,10 +280,17 @@ export function selectEncounter(
 
   if (eligible.length === 0) return null
 
+  const lastTags = new Set(lastStorylet(ctx.state, ctx.index)?.tags ?? [])
+  const fresh =
+    lastTags.size === 0
+      ? eligible
+      : eligible.filter((entry) => !(entry.event.tags ?? []).some((tag) => lastTags.has(tag)))
+  const varied = fresh.length > 0 ? fresh : eligible
+
   // Priority first, then seeded weight within the winning priority. A quiet scene with a
   // higher authored priority must not be drowned out by a larger pool of small ones.
-  const best = Math.max(...eligible.map((entry) => entry.event.priority))
-  const pool = eligible.filter((entry) => entry.event.priority === best)
+  const best = Math.max(...varied.map((entry) => entry.event.priority))
+  const pool = varied.filter((entry) => entry.event.priority === best)
   const picked = ctx.rng.weightedPick(
     'encounters',
     pool.map((entry) => ({ value: entry.event, weight: entry.weight })),
@@ -274,9 +308,22 @@ export function selectEncounter(
 export function fireDay(ctx: SchedulerContext): void {
   if (ctx.state.narrative.pending || ctx.state.narrative.journey) return
   const destination = ctx.index.destinations.get(ctx.state.player.location)
-  if (!destination?.day || destination.day.events.length === 0) return
+  if (!destination) return
 
-  const event = selectEncounter(ctx, destination.day.events)
+  // The place's own table plus its pooled day storylets. A pool can reach an event the
+  // table does not list (a temple scene after a lesson, say), while a listed event keeps
+  // its authored weight.
+  const candidates = new Map<string, number>()
+  for (const entry of destination.day?.events ?? []) candidates.set(entry.event, entry.weight)
+  for (const entry of storyletCandidates(ctx.index, destination.id, ['arrival', 'market', 'harbor', 'temple'])) {
+    if (!candidates.has(entry.event)) candidates.set(entry.event, entry.weight)
+  }
+  if (candidates.size === 0) return
+
+  const event = selectEncounter(
+    ctx,
+    [...candidates].map(([id, weight]) => ({ event: id, weight })),
+  )
   if (!event) return
   if (event.once && lastFiredDay(ctx.state, event.id) !== undefined) return
   applyEvent(ctx, event)
@@ -294,9 +341,19 @@ export function fireDay(ctx: SchedulerContext): void {
 export function fireNight(ctx: SchedulerContext): void {
   if (ctx.state.narrative.pending || ctx.state.narrative.journey) return
   const destination = ctx.index.destinations.get(ctx.state.player.location)
-  if (!destination?.night || destination.night.events.length === 0) return
+  if (!destination) return
 
-  const event = selectEncounter(ctx, destination.night.events)
+  const candidates = new Map<string, number>()
+  for (const entry of destination.night?.events ?? []) candidates.set(entry.event, entry.weight)
+  for (const entry of storyletCandidates(ctx.index, destination.id, ['evening'])) {
+    if (!candidates.has(entry.event)) candidates.set(entry.event, entry.weight)
+  }
+  if (candidates.size === 0) return
+
+  const event = selectEncounter(
+    ctx,
+    [...candidates].map(([id, weight]) => ({ event: id, weight })),
+  )
   if (!event) return
   applyEvent(ctx, event)
 }

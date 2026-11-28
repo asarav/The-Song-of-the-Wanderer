@@ -559,6 +559,8 @@ type CharacterDef = {
   home: DestinationId
   tier: 'major' | 'recurring' | 'local' | 'ambient'
   household?: FamilyId
+  family?: FamilyId                   // a lineage in `families/` (M6-T06)
+  born?: GameDate                     // nobody before this day
   position: { role: RoleId; rank?: RankId; institution?: FactionId }
   allegiances: AllegianceRef[]
   fame: Record<FameKey, number>          // region / faction / social stratum
@@ -573,6 +575,7 @@ type CharacterDef = {
   knowledge: KnownFactRef[]
   relationships: InitialRelationship[]
   reactionRules: ReactionRule[]
+  recognitionRules?: RecognitionRule[]
   provenance: Provenance
 }
 ```
@@ -630,6 +633,11 @@ Location is data, not improvisation: itinerary entries, routes, travel time, and
 Memory is coarse but real: what they know, what they believe, and what they think of the
 player. See `NARRATIVE_SYSTEMS.md` §3, §10.
 
+A character whose `born` day has not arrived has no runtime state and no presence. Family
+generation and inheritance are not stored as entities: they are flags on the member
+(`family.generation`, `inherited.<ruleId>`, `inherited.name|trade|object`), which keeps a
+lineage save-compatible without a new table.
+
 ## 9. Arcs
 
 An arc is a state machine over authored beats.
@@ -662,6 +670,40 @@ type ArcState = {
 The state says where the arc is, who owns it, and whether it has stalled. The definition
 says what can happen next and how it can end. A beat can resolve off-screen and be
 delivered later as a letter, rumor, changed status, or inherited obligation.
+
+A beat may carry `conditions` (checked before it comes due) and each branching target may
+carry its own `conditions`; `nextBeat` takes the first target whose condition holds, in
+authored order. `visibility` returns to `offscreen` once a presented scene has finished, so
+an arc can show a second scene on a later day.
+
+### 9.1 Lineages
+
+```ts
+type FamilyDef = {
+  id: FamilyId
+  name: string
+  home: DestinationId
+  generations: { index: number; members: CharacterId[]; from?: GameDate; notes?: string }[]
+  inheritance?: InheritanceRule[]
+  provenance: Provenance
+}
+
+type InheritanceRule = {
+  id: string
+  kind: 'name' | 'trade' | 'debt' | 'object' | 'story' | 'relationship'
+  from: CharacterId
+  to: CharacterId
+  value?: string
+  text?: string
+  effects?: Effect[]
+  memory?: { fact: FactId; belief?: Belief }
+}
+```
+
+Generation `from` dates must move forward and generations are numbered `1..n`; inheritance
+moves only from an earlier generation to a later one and applies once per person. Every
+member must name a declared character, and a character's `family` must agree with the
+family that lists them. See ADR-0025 for recognition, and `NARRATIVE_SYSTEMS.md` §5, §7.
 
 ## 10. Factions and institutions
 

@@ -426,6 +426,8 @@ export function findEventEnvelopeIssues(index: ContentIndex): ContentIssue[] {
   for (const destination of index.destinations.values()) visit(destination)
   for (const route of index.routes.values()) visit(route)
   for (const dialogue of index.dialogues.values()) visit(dialogue)
+  // A pooled storylet is reached by the director, not by a named reference.
+  for (const event of index.events.values()) if (event.kind === 'storylet' && event.pool) visit(event.id)
   for (const event of index.events.values()) {
     visit(event.effects)
     visit(event.followUps)

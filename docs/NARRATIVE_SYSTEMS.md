@@ -247,8 +247,9 @@ type FamilyDef = {
   id: FamilyId
   name: string
   home: DestinationId
-  generations: GenerationDef[]
+  generations: Generation[]   // { index, members, from?, notes? }
   inheritance: InheritanceRule[]
+  provenance: Provenance
 }
 ```
 
@@ -271,6 +272,16 @@ Generation rules:
 - Intermarriage, adoption, and household membership are authored; no procedural family
   trees.
 
+**Implemented** (`narrative/families.ts`, `families/`): `advanceGenerations` runs at new game
+and on every time advance (day, rest, work, arrival). A generation whose `from` has
+arrived marks each member's runtime flags (`family.generation`), applies each
+`InheritanceRule` once (marker `inherited.<ruleId>`; the value also lands in
+`inherited.name` / `.trade` / `.object`), writes the rule's `memory` fact into the heir's
+beliefs, and emits `GenerationActivated` / `InheritanceApplied`. A character with `born` is
+nobody before that day: `isBorn` gates presence queries, and the director will not present
+an unborn owner. The slice has three authored households — the Cypriot smithy (two
+generations), Amnit's household and Shipti's household — and no generated tree.
+
 ## 6. Recurrence and the auditor
 
 Recurrence is an authored itinerary plus a feasibility check.
@@ -292,19 +303,29 @@ It also reports soft problems:
 - a major character has no appearance after their introduction,
 - an arc has no resolution reachable from any save state.
 
+**Implemented** (`narrative/audit.ts`, surfaced by `pnpm narrative:check`): a character's
+runtime location must be its home, an authored itinerary stop, or a stop its last movement
+reachable by an authored route within the days that passed; a dead, missing or unborn
+character cannot be somewhere present; two runtime locations cannot claim the same
+character on the same day; an age that disagrees with `born` is reported. The soft pass
+reports an owner with more than four appearances and no arc, an introduction with no later
+appearance, and an arc whose current beat is stranded.
+
 ## 7. Recognition and names
 
 Recognition is a rule, not a mood:
 
 ```ts
-type RecognitionRule = {
+type RecognitionRule = {           // nested on CharacterDef.recognitionRules
   id: RecognitionId
-  character: CharacterId
   basis: 'met-before' | 'family-story' | 'token' | 'name' | 'resemblance' | 'ritual'
+  via?: { fact?: FactId; item?: ItemId }
   minYearsSinceMeeting?: number
   requires?: Condition
   outcome: 'recognises-person' | 'recognises-name' | 'mistakes-identity' | 'claims-divine'
-  effects: Effect[]
+  ambiguity?: string              // required for claims-divine (ADR-0025)
+  effects?: Effect[]
+  memory?: { fact: FactId; belief?: Belief }
 }
 ```
 
@@ -318,24 +339,33 @@ Rules:
   right name changes dialogue, never gates the main path.
 - Descendant recognition uses family stories and objects, not face memory.
 
+**Implemented** (`narrative/recognition.ts`, ADR-0025): `recognise` runs at new game and
+on arrival. `met-before` needs a `metDay` and honours `minYearsSinceMeeting`;
+`family-story` and `token` need the fact or item named in `via`; `claims-divine` without an
+`ambiguity` note is a validation error. A rule fires once per character (flag
+`recognised.<ruleId>`), writes its `memory` into that character, applies its effects, and
+emits `CharacterRecognised`. Local names live in `player.identity.localNames` per region
+and are set by the `localName` effect; `knownAs` and `nameUsedByPlayer` let a scene read
+the name a region uses without exposing world truth.
+
 ## 8. Storylets and ambient life
 
 Storylets keep the world inhabited between major beats.
 
 ```ts
-type StoryletDef = {
-  id: EventId
-  pool: StoryletPoolId            // docks, market, temple, road, household, court...
-  conditions: Condition
-  weight: number
-  priority: number
-  cooldownDays: number
-  oncePerRegion?: boolean
+type StoryletDef = EventDef & {
+  kind: 'storylet'
+  pool: 'arrival' | 'market' | 'harbor' | 'road' | 'temple' | 'evening'
   tags: string[]                  // 'food', 'music', 'rumour', 'craft', 'grief'...
-  scene: SceneId
-  effects: Effect[]
+  cooldownDays: number
+  priority: number
 }
 ```
+
+A storylet is an event, not a parallel entity: it uses the event envelope, so its effects,
+conditions and provenance are validated by the same gates. It may not carry `major` and may
+not change `destinationState`, `migration`, `characterStatus`, `arc` or `advanceTime`
+(`STORYLET_FORBIDDEN_EFFECTS`).
 
 Rules:
 
@@ -347,6 +377,14 @@ Rules:
   evening. Quiet vignettes are first-class storylets, not filler.
 - A storylet may plant a seed for a later arc, but the payoff is a separate authored
   event.
+
+**Implemented** (`narrative/storylets.ts`): every destination fills the five local pools
+(arrival, market, harbor, temple, evening); a route's `encounters` supply the road pool. The
+director draws only from pools where the traveller stands, skips a storylet on cooldown
+(`storyletCooldowns`), prefers a tag not used in the last two draws, and never presents the
+same storylet twice in a row when a fresh one is eligible. `evt.ugarit.yada-archive` is a
+temple storylet with `archive`/`craft` tags; `pnpm content:lint` reports 0 warnings now that
+it is pooled and reachable.
 
 ## 9. Relationships
 
@@ -374,16 +412,17 @@ Each character has a coarse belief model:
 
 ```ts
 type CharacterMemory = {
-  knows: KnownFactRef[]           // facts they have learned
-  believes: { fact: FactId; value: string | boolean; confidence: number }[]
-  aboutPlayer: {
-    names: string[]
-    deeds: { deed: string; witnessed: boolean; day: Day }[]
-    suspicion: number
-    reverence: number
-  }
+  knows: FactId[]                        // facts they have heard of
+  believes: Record<FactId, 'believed' | 'doubted' | 'disbelieved'>
+  aboutPlayer?: { regard?: string; deeds?: string[] }
 }
 ```
+
+It is written by `knowledge` effects, by a beat's `memory`, by a recognition rule, by a
+reaction's `memory`, and by `shareEventKnowledge` when the traveller witnesses something a
+present character also sees. A belief is not truth: `characterBelieves` reads the
+character's own record, and an authored `doubted` stays doubted however often the truth is
+asserted.
 
 Use it for:
 

@@ -267,17 +267,22 @@ describe('condition atoms', () => {
   it('registers every atom the milestone names', () => {
     expect(conditionAtomNames()).toEqual(
       [
+        'allegiance',
         'chance',
         'characterAlive',
         'characterAt',
+        'characterBelieves',
+        'characterKnows',
         'dateAfter',
         'dateBefore',
         'deed',
         'factionStanding',
+        'fameAtLeast',
         'flag',
         'hasAffliction',
         'hasJournalEntry',
         'itemAtLeast',
+        'knownAs',
         'knowsFact',
         'languageAtLeast',
         'moneyAtLeast',
@@ -323,6 +328,15 @@ function samplePayload(name: string): unknown {
     promiseOpen: 'promise.test',
     season: 'season.year',
     chance: { p: 0.5 },
+    characterKnows: { character: 'char.ugarit.amnit', fact: 'ugarit.harbor-tax' },
+    characterBelieves: {
+      character: 'char.ugarit.amnit',
+      fact: 'ugarit.harbor-tax',
+      belief: 'doubted',
+    },
+    fameAtLeast: { character: 'char.ugarit.amnit', key: 'region.levant', atLeast: 1 },
+    allegiance: { character: 'char.ugarit.amnit', kind: 'loyalty' },
+    knownAs: { region: 'region.levant', name: 'the tablet-carrier' },
   }
   return samples[name]
 }
@@ -428,6 +442,11 @@ const invalidPayloads: Record<string, unknown> = {
   promiseOpen: '',
   season: '',
   chance: { p: 2 },
+  characterKnows: { character: 'char.ugarit.amnit' },
+  characterBelieves: { character: 'char.ugarit.amnit', fact: 'f', belief: 'certain' },
+  fameAtLeast: { character: 'char.ugarit.amnit', key: 'region.levant', atLeast: 1.5 },
+  allegiance: { character: 'char.ugarit.amnit', kind: 'hatred' },
+  knownAs: { region: 'region.levant' },
 }
 
 describe('condition rejections', () => {

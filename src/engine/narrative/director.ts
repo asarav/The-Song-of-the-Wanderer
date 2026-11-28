@@ -8,8 +8,9 @@
  * resolved off-screen and reported through its own effects and knowledge.
  */
 
-import { applyEffects } from '../dsl'
+import { applyEffects, evaluateCondition } from '../dsl'
 import type { ArcDef, BeatDef, ContentIndex } from '../content'
+import { isBorn } from './families'
 import { placementOn } from './itinerary'
 import { remember, runReactions } from './reactions'
 import type { ArcState, GameState } from '../state'
@@ -33,9 +34,11 @@ function inWindow(beat: BeatDef, day: number): boolean {
 }
 
 function ownerIsAlive(state: GameState, owner: string, index: ContentIndex): boolean {
+  const character = index.characters.get(owner)
+  if (!character || !isBorn(character, state.calendar.day)) return false
   const runtime = state.narrative.characterStates[owner]
   if (runtime) return runtime.status === 'alive' || runtime.status === 'displaced'
-  return index.characters.has(owner)
+  return true
 }
 
 function ownerIsHere(state: GameState, owner: string, index: ContentIndex): boolean {
@@ -49,7 +52,7 @@ function ownerIsHere(state: GameState, owner: string, index: ContentIndex): bool
 }
 
 /** Every beat that could advance today, in priority then authored order. */
-export function dueBeats(state: GameState, index: ContentIndex): DueBeat[] {
+export function dueBeats(state: GameState, index: ContentIndex, ctx?: KernelContext): DueBeat[] {
   const due: DueBeat[] = []
   for (const arc of index.arcs.values()) {
     const runtime = state.narrative.arcStates[arc.id]
@@ -60,6 +63,14 @@ export function dueBeats(state: GameState, index: ContentIndex): DueBeat[] {
     const beat = arc.beats.find((entry) => entry.id === runtime.current)
     if (!beat) continue
     if (inWindow(beat, state.calendar.day) === false) continue
+    // A beat with an authored condition waits for the world to satisfy it.
+    if (
+      beat.conditions &&
+      ctx &&
+      !evaluateCondition(beat.conditions, { state: ctx.state, content: ctx.content, rng: ctx.rng })
+    ) {
+      continue
+    }
     const last = state.narrative.storyletCooldowns[`${arc.id}:${beat.id}`]
     if (last !== undefined && state.calendar.day <= last + (beat.cooldownDays ?? 0)) continue
     due.push({ arc, beat, owner: arc.owner, present: ownerIsHere(state, arc.owner, index) })
@@ -90,11 +101,23 @@ export function openArcs(state: GameState, index: ContentIndex): void {
   }
 }
 
-function nextBeat(arc: ArcDef, beat: BeatDef): BeatDef | null {
+function nextBeat(arc: ArcDef, beat: BeatDef, ctx?: KernelContext): BeatDef | null {
   const next = beat.next === undefined ? [] : Array.isArray(beat.next) ? beat.next : [beat.next]
   for (const id of next) {
     const candidate = arc.beats.find((entry) => entry.id === id)
-    if (candidate) return candidate
+    if (!candidate) continue
+    if (
+      candidate.conditions &&
+      ctx &&
+      !evaluateCondition(candidate.conditions, {
+        state: ctx.state,
+        content: ctx.content,
+        rng: ctx.rng,
+      })
+    ) {
+      continue
+    }
+    return candidate
   }
   return null
 }
@@ -106,7 +129,7 @@ function nextBeat(arc: ArcDef, beat: BeatDef): BeatDef | null {
 export function advanceBeat(ctx: KernelContext, due: DueBeat, today = ctx.state.calendar.day): boolean {
   const runtime = ctx.state.narrative.arcStates[due.arc.id]
   if (!runtime) return false
-  const following = nextBeat(due.arc, due.beat)
+  const following = nextBeat(due.arc, due.beat, ctx)
 
   if (due.present && ctx.state.narrative.pending) return false // never interrupt a scene
   if (due.present) {
@@ -144,9 +167,17 @@ export function advanceBeat(ctx: KernelContext, due: DueBeat, today = ctx.state.
 
 /** Run the director for one pass, one beat per owner per day. */
 export function runDirector(ctx: KernelContext): number {
+  // A beat presented as a scene stops claiming the player's attention once that scene is
+  // finished. Without this, an arc that showed one scene could never show the next.
+  for (const runtime of Object.values(ctx.state.narrative.arcStates)) {
+    if (runtime.visibility === 'player-present' && !ctx.state.narrative.pending) {
+      runtime.visibility = 'offscreen'
+    }
+  }
+
   let advanced = 0
   const seen = new Set<string>()
-  for (const due of dueBeats(ctx.state, ctx.index)) {
+  for (const due of dueBeats(ctx.state, ctx.index, ctx)) {
     if (seen.has(due.owner)) continue
     if (advanceBeat(ctx, due)) {
       seen.add(due.owner)

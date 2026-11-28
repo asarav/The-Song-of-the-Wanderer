@@ -30,6 +30,8 @@ import type { DomainEvent } from '../kernel'
 export interface DslContent {
   hasCharacter(id: string): boolean
   characterHome(id: string): string | undefined
+  /** The faction, household or person a character's authored allegiance names. */
+  characterAllegiance(id: string, kind: 'loyalty' | 'debt' | 'fear' | 'affection'): string | undefined
   routeExists(id: string): boolean
   /** The authored rule that closes a route, if any. */
   routeClosedWhen(id: string): Condition | undefined
@@ -80,6 +82,13 @@ export type Condition =
   | { regardBand: { character: string; band: RegardBand } }
   /** An explicit promise or debt that is still open. */
   | { promiseOpen: string }
+  /** What a named character knows, believes, or is known for. */
+  | { characterKnows: { character: string; fact: string } }
+  | { characterBelieves: { character: string; fact: string; belief: Belief } }
+  | { fameAtLeast: { character: string; key: string; atLeast: number } }
+  | { allegiance: { character: string; kind: 'loyalty' | 'debt' | 'fear' | 'affection' } }
+  /** A local name the traveller is known by in a region. */
+  | { knownAs: { region: string; name: string } }
   /** The authored season in force today (`season.winter`, ...). */
   | { season: string }
   | { chance: { p: number; stream?: RngStream } }
@@ -109,6 +118,12 @@ export type Effect =
       }
     }
   | { settlePromise: { id: string; status?: 'settled' | 'broken' } }
+  /** Records the name a region knows the traveller by, and optionally a character's name for them. */
+  | { localName: { region: string; name: string; character?: string } }
+  /** What a character actually repeats about a fact: their belief, never world truth. */
+  | { tell: { character: string; fact: string; reliability?: number; detail?: string } }
+  /** A character's fame in one region, faction or stratum, as a stored delta. */
+  | { fame: { character: string; key: string; delta: number } }
   | { markTopic: { character: string; topic: string } }
   | { flag: string | { name: string; value: boolean | number | string } }
   | { schedule: { event: string; inDays: number } }
@@ -119,7 +134,16 @@ export type Effect =
   | { unlockRoute: string }
   | { closeRoute: string }
   | { destinationState: { destination: string; state: string; active?: boolean } }
-  | { migration: { group: string; from: string; to: string; outcome?: string } }
+  | {
+      migration: {
+        group: string
+        from: string
+        to: string
+        outcome?: string
+        /** The people this movement displaces, recorded as a group rather than teleported. */
+        characters?: string[]
+      }
+    }
   | { arc: { arc: string; beat: string; owner: string } }
   | {
       deed: {

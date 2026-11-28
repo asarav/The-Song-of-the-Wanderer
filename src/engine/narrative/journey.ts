@@ -14,6 +14,8 @@ import { applyEffects } from '../dsl'
 import type { RouteDef } from '../content'
 import type { Journey, JourneySlot } from '../state'
 import type { KernelContext } from '../kernel'
+import { advanceGenerations } from './families'
+import { recognise } from './recognition'
 import { applyEvent, isEligible, selectEncounter } from './scheduler'
 import { assessHazard } from '../world'
 
@@ -231,6 +233,10 @@ function arrive(ctx: KernelContext): void {
 
   ctx.events.push({ type: 'JourneyArrived', destination: journey.destination, day: ctx.state.calendar.day })
 
+  // A long crossing can outlast an authored generation, so the family clock runs before
+  // anyone is asked whether they know the traveller.
+  advanceGenerations(ctx)
+
   // Arrival scenes are authored on the destination, never drawn at random.
   const destination = ctx.index.destinations.get(journey.destination)
   if (destination?.onArrival) {
@@ -239,6 +245,8 @@ function arrive(ctx: KernelContext): void {
       applyEvent(ctx, event)
     }
   }
+
+  recognise(ctx)
 }
 
 /** Present the next encounter slot without travelling further (used by tests and the UI). */

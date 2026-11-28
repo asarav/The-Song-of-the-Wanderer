@@ -6,7 +6,18 @@ import type { Condition, DslContent } from '../dsl'
 import type { CharacterStatus, GameState } from '../state'
 
 export interface StubContentOptions {
-  characters?: Record<string, { home?: string }>
+  characters?: Record<
+    string,
+    {
+      home?: string
+      allegiances?: {
+        kind: 'loyalty' | 'debt' | 'fear' | 'affection'
+        faction?: string
+        household?: string
+        character?: string
+      }[]
+    }
+  >
   routes?: Record<string, { closedWhen?: Condition }>
   weights?: Record<string, number>
   afflictions?: Record<string, { treatments: string[] }>
@@ -25,6 +36,10 @@ export function stubContent(options: StubContentOptions = {}): DslContent {
   return {
     hasCharacter: (id) => id in characters,
     characterHome: (id) => characters[id]?.home,
+    characterAllegiance: (id, kind) => {
+      const allegiance = characters[id]?.allegiances?.find((entry) => entry.kind === kind)
+      return allegiance?.faction ?? allegiance?.household ?? allegiance?.character
+    },
     routeExists: (id) => id in routes,
     routeClosedWhen: (id) => routes[id]?.closedWhen,
     itemWeight: (id) => weights[id] ?? 1,

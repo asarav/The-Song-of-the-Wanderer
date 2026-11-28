@@ -10,6 +10,7 @@ import type { CharacterDef } from '../content'
 import type { ItineraryEntry } from '../content'
 import type { ContentIndex } from '../content'
 import { tryParseDate } from '../time'
+import { isBorn } from './families'
 
 export interface Placement {
   location: string
@@ -46,6 +47,8 @@ export function whereIs(character: CharacterDef, day: number): string {
 
 /** Whether a character can be met at a destination on a day. */
 export function isAt(character: CharacterDef, destinationId: string, day: number): boolean {
+  // A descendant authored for a later generation is not present before they are born.
+  if (!isBorn(character, day)) return false
   const placement = placementOn(character, day)
   if (!placement) return character.home === destinationId
   if (placement.location === 'at-sea' || placement.location === 'on-road') return false

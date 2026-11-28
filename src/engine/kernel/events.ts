@@ -61,6 +61,9 @@ export type DomainEvent =
   | { type: 'MigrationRecorded'; group: string; from: string; to: string }
   | { type: 'ArcAdvanced'; arc: string; beat: string }
   | { type: 'CharacterReacted'; character: string; rule: string; response: string }
+  | { type: 'CharacterRecognised'; character: string; rule: string; outcome: string }
+  | { type: 'GenerationActivated'; family: string; generation: number; character: string }
+  | { type: 'InheritanceApplied'; family: string; rule: string; character: string }
   | { type: 'DeedRecorded'; deed: string; kind: string; subject: string }
   | { type: 'KnowledgeLearned'; fact: string; source: KnowledgeSource; belief: Belief }
   | { type: 'FactAsserted'; fact: string; source: string; day: number }

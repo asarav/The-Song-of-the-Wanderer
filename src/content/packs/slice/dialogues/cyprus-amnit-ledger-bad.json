@@ -1,0 +1,45 @@
+{
+  "id": "dlg.cyprus.amnit.ledger-bad",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.ugarit.amnit",
+  "start": "yard",
+  "nodes": {
+    "yard": {
+      "text": "Amnit is weighing copper when you find her. She does not stop.\n\n\"I collected it myself,\" she says. \"In person, as I said. It went badly, as I said it would.\" She turns a jar so the mark faces the wall. \"You were not there. I am not asking why. I have stopped asking people why.\"\n\nShe weighs the next lot before she speaks again. \"The name is still good. That is what I have. Do not mistake it for a door.\"",
+      "choices": [
+        {
+          "id": "offer-to-make-it-right",
+          "text": "Offer to make it right.",
+          "intent": "help",
+          "effects": [
+            {
+              "relationship": {
+                "character": "char.ugarit.amnit",
+                "dimension": "trust",
+                "delta": -1
+              }
+            }
+          ],
+          "next": null
+        },
+        {
+          "id": "let-the-ledger-close",
+          "text": "Let the ledger close.",
+          "intent": "deflect",
+          "next": null
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.kinyras",
+        "art.ugarit.archive",
+        "art.cyprus.night"
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The failure ending of Amnit's authored arc. Invented."
+  }
+}

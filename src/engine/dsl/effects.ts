@@ -629,14 +629,16 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
         from: z.string().min(1),
         to: z.string().min(1),
         outcome: z.string().optional(),
+        characters: z.array(z.string().min(1)).optional(),
       })
       .strict(),
     apply: (payload, ctx) => {
-      const { group, from, to, outcome } = payload as {
+      const { group, from, to, outcome, characters } = payload as {
         group: string
         from: string
         to: string
         outcome?: string
+        characters?: string[]
       }
       ctx.state.world.migrations.push({
         group,
@@ -646,6 +648,15 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
         outcome,
       })
       ctx.events.push({ type: 'MigrationRecorded', group, from, to })
+      // People move as the group moves: the record is the reason, not a teleport.
+      for (const character of characters ?? []) {
+        const state = ensureCharacter(ctx, character)
+        const before = state.location
+        state.location = to
+        state.status = 'displaced'
+        ctx.events.push({ type: 'CharacterMoved', character, from: before, to })
+        ctx.events.push({ type: 'CharacterStatusChanged', character, status: 'displaced' })
+      }
     },
   },
 
@@ -697,6 +708,96 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
         consequence,
       })
       ctx.events.push({ type: 'DeedRecorded', deed: id, kind, subject })
+    },
+  },
+
+  /**
+   * A local name. The traveller is known as this in the region, and optionally under this
+   * name by one character. A name changes how a person speaks, never whether they will.
+   */
+  localName: {
+    schema: z
+      .object({
+        region: z.string().min(1),
+        name: z.string().min(1),
+        character: z.string().min(1).optional(),
+      })
+      .strict(),
+    apply: (payload, ctx) => {
+      const { region, name, character } = payload as {
+        region: string
+        name: string
+        character?: string
+      }
+      const names = ctx.state.player.identity.localNames[region] ?? []
+      if (!names.includes(name)) names.push(name)
+      ctx.state.player.identity.localNames[region] = names
+      if (character) {
+        const state = ensureCharacter(ctx, character)
+        state.nameUsedByPlayer = state.nameUsedByPlayer ?? []
+        if (!state.nameUsedByPlayer.includes(name)) state.nameUsedByPlayer.push(name)
+      }
+    },
+  },
+
+  /**
+   * Repeats a fact the way the named character holds it. Their belief becomes the
+   * traveller's report: a rumor can be doubted or disbelieved at the source.
+   */
+  tell: {
+    schema: z
+      .object({
+        character: z.string().min(1),
+        fact: z.string().min(1),
+        reliability: z.number().min(0).max(1).optional(),
+        detail: z.string().min(1).optional(),
+      })
+      .strict(),
+    apply: (payload, ctx) => {
+      const { character, fact, reliability = 0.6, detail } = payload as {
+        character: string
+        fact: string
+        reliability?: number
+        detail?: string
+      }
+      const memory = ctx.state.narrative.characterStates[character]?.memory
+      const belief = memory?.believes[fact]
+      if (!memory || !memory.knows.includes(fact) || !belief) {
+        // A character who does not hold the fact cannot repeat it.
+        ctx.events.push({ type: 'EffectSkipped', effect: 'tell', reason: 'the character does not know this' })
+        return
+      }
+      ctx.state.knowledge.entries.push({
+        fact,
+        learnedAt: ctx.state.calendar.day,
+        source: 'rumor',
+        reliability,
+        belief,
+        ...(detail === undefined ? {} : { detail }),
+      })
+      ctx.events.push({ type: 'KnowledgeLearned', fact, source: 'rumor', belief })
+    },
+  },
+
+  /** Fame is stored as a delta, clamped to the readable range. */
+  fame: {
+    schema: z
+      .object({ character: z.string().min(1), key: z.string().min(1), delta: z.int() })
+      .strict(),
+    apply: (payload, ctx) => {
+      const { character, key, delta } = payload as {
+        character: string
+        key: string
+        delta: number
+      }
+      const state = ensureCharacter(ctx, character)
+      state.fame = state.fame ?? {}
+      const before = state.fame[key] ?? 0
+      const after = Math.max(-5, Math.min(5, before + delta))
+      state.fame[key] = after
+      if (after - before !== delta) {
+        ctx.events.push(clampEvent(`fame.${key}`, delta, after - before, 'fame capped'))
+      }
     },
   },
 

@@ -34,6 +34,8 @@ import {
 const content: DslContent = {
   hasCharacter: (id) => id === 'char.ugarit.amnit',
   characterHome: (id) => (id === 'char.ugarit.amnit' ? 'dest.ugarit' : undefined),
+  characterAllegiance: (id, kind) =>
+    id === 'char.ugarit.amnit' && kind === 'loyalty' ? 'faction.ugarit.merchants' : undefined,
   routeExists: (id) => id === 'route.ugarit-cyprus',
   routeClosedWhen: () => undefined,
   itemWeight: () => 1,
@@ -59,8 +61,8 @@ describe('dsl module public surface', () => {
   it('publishes both vocabularies as { schema, run } registries', () => {
     expect(conditionAtomNames()).toEqual(Object.keys(CONDITION_ATOMS).sort())
     expect(effectAtomNames()).toEqual(Object.keys(EFFECT_ATOMS).sort())
-    expect(conditionAtomNames()).toHaveLength(20)
-    expect(effectAtomNames()).toHaveLength(25)
+    expect(conditionAtomNames()).toHaveLength(25)
+    expect(effectAtomNames()).toHaveLength(28)
 
     for (const atom of Object.values(CONDITION_ATOMS)) {
       expect(typeof atom.schema.safeParse).toBe('function')

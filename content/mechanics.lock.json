@@ -215,6 +215,21 @@
       "hash": "498bee9ff5c00c1d",
       "reason": "M4b-T05 adds four authored daytime storylets and their dialogues; existing mechanics are unchanged.",
       "updatedAt": "2026-11-28T04:45:45.085Z"
+    },
+    "dlg.cyprus.amnit.ledger-bad": {
+      "hash": "4130e35c2c2e0b1f",
+      "reason": "M6 lineages, recognition, storylets, memory, auditor and the Amnit arc",
+      "updatedAt": "2026-11-28T23:04:18.576Z"
+    },
+    "dlg.cyprus.amnit.ledger-settled": {
+      "hash": "f72830a241a418dd",
+      "reason": "M6 lineages, recognition, storylets, memory, auditor and the Amnit arc",
+      "updatedAt": "2026-11-28T23:04:18.576Z"
+    },
+    "dlg.cyprus.temple-votive": {
+      "hash": "1493221182748d3f",
+      "reason": "M6 lineages, recognition, storylets, memory, auditor and the Amnit arc",
+      "updatedAt": "2026-11-28T23:04:18.576Z"
     }
   }
 }

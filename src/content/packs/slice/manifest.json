@@ -16,7 +16,10 @@
     "routes": [
       "route.ugarit-cyprus"
     ],
-    "phases": ["phase.levant.height", "phase.cyprus.harbour"],
+    "phases": [
+      "phase.levant.height",
+      "phase.cyprus.harbour"
+    ],
     "facts": [
       "alashiya.nameless-buyer",
       "amnit.buys-copper-on-the-island",
@@ -42,7 +45,9 @@
       "ugarit.mole.night-watch",
       "ugarit.warehouse.stores-cargo"
     ],
-    "rumors": ["rumor.levant.grain-anxiety"],
+    "rumors": [
+      "rumor.levant.grain-anxiety"
+    ],
     "goods": [
       "good.sibtu-cloth"
     ],
@@ -59,7 +64,8 @@
       "char.ugarit.sibtu",
       "char.cyprus.kinyras",
       "char.cyprus.ada",
-      "char.cyprus.shipti"
+      "char.cyprus.shipti",
+      "char.cyprus.kinyras.ii"
     ],
     "ambient": [
       "ambient.levant.day.market-grain",
@@ -119,7 +125,8 @@
       "evt.ugarit.day-water-line",
       "evt.ugarit.day-gate-queue",
       "evt.cyprus.day-charcoal",
-      "evt.cyprus.day-enkomi-news"
+      "evt.cyprus.day-enkomi-news",
+      "evt.cyprus.temple-votive"
     ],
     "dialogues": [
       "dlg.slice.opening",
@@ -164,7 +171,10 @@
       "dlg.ugarit.water-line",
       "dlg.ugarit.gate-queue",
       "dlg.cyprus.charcoal",
-      "dlg.cyprus.enkomi-news"
+      "dlg.cyprus.enkomi-news",
+      "dlg.cyprus.temple-votive",
+      "dlg.cyprus.amnit.ledger-settled",
+      "dlg.cyprus.amnit.ledger-bad"
     ],
     "journal": [
       "journal.slice.opening",
@@ -197,6 +207,14 @@
       "codex.mina",
       "codex.year",
       "codex.cypriot"
+    ],
+    "families": [
+      "family.cyprus.smithy",
+      "family.cyprus.shipti",
+      "family.ugarit.amnit"
+    ],
+    "arcs": [
+      "arc.amnit.ledger"
     ]
   }
 }

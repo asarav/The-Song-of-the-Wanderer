@@ -853,6 +853,133 @@ export const REACTION_MOMENTS = [
   'promise-broken',
 ] as const
 
+/**
+ * Why a character places the traveller (M6-T07). Every basis is mundane: a face, a
+ * family story, an object, a name, a resemblance, or a ritual. Divinity is a claim a
+ * character can make, never a confirmation the engine grants.
+ */
+export const RECOGNITION_BASES = [
+  'met-before',
+  'family-story',
+  'token',
+  'name',
+  'resemblance',
+  'ritual',
+] as const
+
+export const RECOGNITION_OUTCOMES = [
+  'recognises-person',
+  'recognises-name',
+  'mistakes-identity',
+  'claims-divine',
+] as const
+
+/**
+ * A recognition is authored: the character, the basis, the condition, and what they say.
+ * `via` records the fact or object a family story or token depends on, so validation can
+ * prove the recognition has something the player could eventually understand (ADR-0025).
+ */
+export const RecognitionRuleSchema = z
+  .object({
+    id: z.string().min(1),
+    basis: z.enum(RECOGNITION_BASES),
+    via: z
+      .object({
+        fact: z.string().min(1).optional(),
+        item: z.string().min(1).optional(),
+      })
+      .strict()
+      .optional(),
+    /** Only for `met-before`: recognition needs an older meeting to remember. */
+    minYearsSinceMeeting: z.int().min(0).optional(),
+    requires: conditionSchema.optional(),
+    outcome: z.enum(RECOGNITION_OUTCOMES),
+    /** A `claims-divine` rule must record the ambiguity it rests on (ADR-0025). */
+    ambiguity: z.string().min(1).optional(),
+    effects: z.array(effectSchema).optional(),
+    memory: z
+      .object({
+        fact: z.string().min(1),
+        belief: z.enum(['believed', 'doubted', 'disbelieved']).optional(),
+      })
+      .strict()
+      .optional(),
+  })
+  .strict()
+
+/** What a family passes down when a later generation takes over (M6-T06). */
+const FAMILY_INHERITANCE_KINDS = [
+  'name',
+  'trade',
+  'debt',
+  'object',
+  'story',
+  'relationship',
+] as const
+
+/** One authored generation of one authored family. Members are named, never generated. */
+export const GenerationSchema = z
+  .object({
+    index: z.int().min(1),
+    members: z.array(z.string().min(1)).min(1),
+    /** The day this generation takes over. The first generation may open the world. */
+    from: gameDateSchema.optional(),
+    notes: z.string().optional(),
+  })
+  .strict()
+
+/**
+ * What a generation inherits from its predecessor: a name, a trade, a debt, an object, a
+ * family story, or a reframed relationship with the traveller. Effects are authored; the
+ * engine only applies them once and records that it did.
+ */
+export const InheritanceRuleSchema = z
+  .object({
+    id: z.string().min(1),
+    kind: z.enum(FAMILY_INHERITANCE_KINDS),
+    from: z.string().min(1),
+    to: z.string().min(1),
+    /** A name, a trade, or an object the inheritor takes up. */
+    value: z.string().optional(),
+    effects: z.array(effectSchema).optional(),
+    /** What the inheritor is told about the family's history. */
+    memory: z
+      .object({
+        fact: z.string().min(1),
+        belief: z.enum(['believed', 'doubted', 'disbelieved']).optional(),
+      })
+      .strict()
+      .optional(),
+    text: z.string().min(1).optional(),
+  })
+  .strict()
+
+export const FamilySchema = z
+  .object({
+    ...envelope,
+    name: z.string().min(1),
+    home: z.string().min(1),
+    generations: z.array(GenerationSchema).min(1),
+    inheritance: z.array(InheritanceRuleSchema).optional(),
+  })
+  .strict()
+
+/**
+ * The pools a storylet may belong to (M6-T08). A destination needs each of the five
+ * local pools; a route needs `road`. A storylet is an event whose `kind` is `storylet`.
+ */
+export const STORYLET_POOLS = ['arrival', 'market', 'harbor', 'road', 'temple', 'evening'] as const
+export type StoryletPool = (typeof STORYLET_POOLS)[number]
+
+/** Effects a storylet may never carry: they belong to arcs and the world's own history. */
+export const STORYLET_FORBIDDEN_EFFECTS = [
+  'destinationState',
+  'migration',
+  'characterStatus',
+  'arc',
+  'advanceTime',
+] as const
+
 export const CharacterKnowledgeSchema = z
   .object({
     fact: z.string().min(1),
@@ -888,6 +1015,12 @@ export const CharacterSchema = z
     presence: z.array(z.string()).optional(),
     /** A household or family id, for inheritance and succession. */
     household: z.string().optional(),
+    /** The family whose generations this character belongs to, if any. */
+    family: z.string().optional(),
+    /** The day this person was born. A person not yet born is not present anywhere. */
+    born: gameDateSchema.optional(),
+    /** Authored ways this person can place the traveller. */
+    recognitionRules: z.array(RecognitionRuleSchema).optional(),
     position: CharacterPositionSchema.optional(),
     allegiances: z.array(AllegianceSchema).optional(),
     fame: CharacterFameSchema.optional(),
@@ -941,6 +1074,8 @@ export const EventSchema = z
     major: z.boolean(),
     once: z.boolean().optional(),
     cooldownDays: z.int().min(0).optional(),
+    /** Which storylet pool this event belongs to; required for `kind: "storylet"`. */
+    pool: z.enum(STORYLET_POOLS).optional(),
     scene: z.string().optional(),
     cast: z.array(z.string()).optional(),
     effects: z.array(effectSchema),
@@ -953,6 +1088,31 @@ export const EventSchema = z
     audio: z.string().min(1).optional(),
   })
   .strict()
+  .superRefine((event, ctx) => {
+    if (event.kind === 'storylet') {
+      if (!event.pool) {
+        ctx.addIssue({ code: 'custom', path: ['pool'], message: 'a storylet must name its pool' })
+      }
+      if (!event.tags || event.tags.length === 0) {
+        ctx.addIssue({ code: 'custom', path: ['tags'], message: 'a storylet must name its tags' })
+      }
+      if (event.major) {
+        ctx.addIssue({ code: 'custom', path: ['major'], message: 'a storylet cannot be major' })
+      }
+      for (const effect of event.effects) {
+        const name = Object.keys(effect)[0] ?? ''
+        if ((STORYLET_FORBIDDEN_EFFECTS as readonly string[]).includes(name)) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['effects'],
+            message: `a storylet may not "${name}": it cannot change phase, control or a major status`,
+          })
+        }
+      }
+    } else if (event.pool) {
+      ctx.addIssue({ code: 'custom', path: ['pool'], message: 'only a storylet names a pool' })
+    }
+  })
 
 /**
  * One short piece of time-of-day copy. Ambient observations are presentation only: they
@@ -1251,6 +1411,10 @@ export type Propagation = PropagationDef
 export type BeatDef = z.infer<typeof BeatSchema>
 export type ArcEnding = z.infer<typeof ArcEndingSchema>
 export type ArcDef = z.infer<typeof ArcSchema>
+export type Generation = z.infer<typeof GenerationSchema>
+export type InheritanceRule = z.infer<typeof InheritanceRuleSchema>
+export type FamilyDef = z.infer<typeof FamilySchema>
+export type RecognitionRule = z.infer<typeof RecognitionRuleSchema>
 
 /** Folder name to schema. The loader and the linter both use this table. */
 export const ENTITY_SCHEMAS = {
@@ -1278,6 +1442,7 @@ export const ENTITY_SCHEMAS = {
   journal: JournalSchema,
   codex: CodexSchema,
   arcs: ArcSchema,
+  families: FamilySchema,
 } as const
 
 export type EntityFolder = keyof typeof ENTITY_SCHEMAS
@@ -1307,3 +1472,4 @@ export type AnyEntity =
   | JournalDef
   | CodexDef
   | ArcDef
+  | FamilyDef

@@ -2,15 +2,32 @@
   "id": "evt.ugarit.yada-archive",
   "pack": "pack.slice",
   "contentVersion": 1,
-  "kind": "local",
+  "kind": "storylet",
   "title": "The archive is moving",
-  "scope": { "destinations": ["dest.ugarit"] },
+  "scope": {
+    "destinations": [
+      "dest.ugarit"
+    ]
+  },
   "conditions": {
-    "any": [{ "flag": "yada.paid-lesson" }, { "flag": "yada.free-lesson" }]
+    "any": [
+      {
+        "flag": "yada.paid-lesson"
+      },
+      {
+        "flag": "yada.free-lesson"
+      }
+    ]
   },
   "priority": 35,
   "major": false,
   "once": true,
+  "cooldownDays": 30,
+  "pool": "temple",
+  "tags": [
+    "archive",
+    "craft"
+  ],
   "scene": "dlg.ugarit.yada.archive",
   "effects": [],
   "provenance": {

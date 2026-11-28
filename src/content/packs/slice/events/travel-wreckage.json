@@ -4,16 +4,28 @@
   "contentVersion": 1,
   "kind": "storylet",
   "title": "Wreckage",
-  "description": "A hatch cover, a broken oar, and no boat attached to either.",
-  "scope": { "routes": ["route.ugarit-cyprus"] },
-  "conditions": { "all": [] },
+  "scope": {
+    "routes": [
+      "route.ugarit-cyprus"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
   "priority": 15,
   "major": false,
+  "cooldownDays": 3,
+  "pool": "road",
+  "tags": [
+    "wreck",
+    "sea"
+  ],
   "scene": "dlg.travel.wreckage",
   "effects": [],
   "provenance": {
     "confidence": "plausible",
     "sources": [],
     "notes": "A maritime vignette; the wreck is not evidence of any historical loss."
-  }
+  },
+  "description": "A hatch cover, a broken oar, and no boat attached to either."
 }

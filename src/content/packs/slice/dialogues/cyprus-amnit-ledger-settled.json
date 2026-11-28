@@ -1,0 +1,73 @@
+{
+  "id": "dlg.cyprus.amnit.ledger-settled",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.ugarit.amnit",
+  "start": "yard",
+  "nodes": {
+    "yard": {
+      "text": "\"You stood where he could see you,\" Amnit says. \"He paid. Not because of you. Because he saw that somebody would remember.\"\n\nShe puts a folded scrap of cloth in your hand and closes your fingers over it before you can look. \"Do not open it in the street. It is not silver. It is the name of the man who owed me, and the day he paid. If he ever says otherwise, show that to anyone with a tally board.\"",
+      "choices": [
+        {
+          "id": "keep-the-scrap",
+          "text": "Put the scrap away.",
+          "intent": "reveal",
+          "effects": [
+            {
+              "settlePromise": {
+                "id": "promise.amnit.witness",
+                "status": "settled"
+              }
+            },
+            {
+              "relationship": {
+                "character": "char.ugarit.amnit",
+                "dimension": "trust",
+                "delta": 2
+              }
+            }
+          ],
+          "next": null
+        },
+        {
+          "id": "ask-what-she-owes",
+          "text": "Ask what she thinks she owes you.",
+          "intent": "probe",
+          "effects": [
+            {
+              "settlePromise": {
+                "id": "promise.amnit.witness",
+                "status": "settled"
+              }
+            }
+          ],
+          "next": "answer"
+        }
+      ],
+      "beatArt": [
+        "art.ugarit.amnit",
+        "art.cyprus.copper-board"
+      ]
+    },
+    "answer": {
+      "text": "\"Nothing,\" she says, and means it. \"A witness is not a creditor. That is the whole use of one.\"\n\nShe goes back to the tally board and does not look up again.",
+      "choices": [
+        {
+          "id": "leave-her-to-it",
+          "text": "Leave her to it.",
+          "intent": "deflect",
+          "next": null
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.inn-interior",
+        "art.cyprus.good-copper"
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The resolution of Amnit's authored arc. Invented."
+  }
+}

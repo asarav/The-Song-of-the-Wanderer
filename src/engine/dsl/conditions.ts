@@ -9,6 +9,7 @@ import { z } from 'zod'
 
 import { RNG_STREAMS } from '../rng'
 import {
+  BELIEFS,
   DEED_KINDS,
   FACTION_DIMENSIONS,
   LANGUAGE_TIERS,
@@ -231,6 +232,75 @@ export const CONDITION_ATOMS: Record<string, ConditionAtom> = {
     evaluate: (payload, ctx) => {
       const { p, stream } = payload as { p: number; stream?: (typeof RNG_STREAMS)[number] }
       return ctx.rng.chance(stream ?? 'narrative', p)
+    },
+  },
+
+  /** What a named character has heard of. Their memory, never the world's ledger. */
+  characterKnows: {
+    schema: z.object({ character: z.string().min(1), fact: z.string().min(1) }).strict(),
+    evaluate: (payload, ctx) => {
+      const { character, fact } = payload as { character: string; fact: string }
+      return ctx.state.narrative.characterStates[character]?.memory?.knows.includes(fact) ?? false
+    },
+  },
+
+  /** How a named character holds a fact: believed, doubted or disbelieved. */
+  characterBelieves: {
+    schema: z
+      .object({
+        character: z.string().min(1),
+        fact: z.string().min(1),
+        belief: z.enum(BELIEFS),
+      })
+      .strict(),
+    evaluate: (payload, ctx) => {
+      const { character, fact, belief } = payload as {
+        character: string
+        fact: string
+        belief: (typeof BELIEFS)[number]
+      }
+      return ctx.state.narrative.characterStates[character]?.memory?.believes[fact] === belief
+    },
+  },
+
+  /** The readable fame a character has in one key, read from the stored delta. */
+  fameAtLeast: {
+    schema: z
+      .object({ character: z.string().min(1), key: z.string().min(1), atLeast: z.int() })
+      .strict(),
+    evaluate: (payload, ctx) => {
+      const { character, key, atLeast } = payload as {
+        character: string
+        key: string
+        atLeast: number
+      }
+      return (ctx.state.narrative.characterStates[character]?.fame?.[key] ?? 0) >= atLeast
+    },
+  },
+
+  /** An authored tie a character carries: a loyalty, a debt, a fear or an affection. */
+  allegiance: {
+    schema: z
+      .object({
+        character: z.string().min(1),
+        kind: z.enum(['loyalty', 'debt', 'fear', 'affection']),
+      })
+      .strict(),
+    evaluate: (payload, ctx) => {
+      const { character, kind } = payload as {
+        character: string
+        kind: 'loyalty' | 'debt' | 'fear' | 'affection'
+      }
+      return ctx.content.characterAllegiance(character, kind) !== undefined
+    },
+  },
+
+  /** A name the regions know the traveller by. Using it never gates the main path. */
+  knownAs: {
+    schema: z.object({ region: z.string().min(1), name: z.string().min(1) }).strict(),
+    evaluate: (payload, ctx) => {
+      const { region, name } = payload as { region: string; name: string }
+      return ctx.state.player.identity.localNames[region]?.includes(name) ?? false
     },
   },
 }

@@ -4,16 +4,30 @@
   "contentVersion": 1,
   "kind": "storylet",
   "title": "A squall",
-  "description": "The wind turns in the afternoon and the boat starts to work.",
-  "scope": { "routes": ["route.ugarit-cyprus"] },
-  "conditions": { "all": [] },
+  "scope": {
+    "routes": [
+      "route.ugarit-cyprus"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
   "priority": 10,
   "major": false,
+  "cooldownDays": 3,
+  "pool": "road",
+  "tags": [
+    "weather",
+    "sea"
+  ],
   "scene": "dlg.travel.squall",
   "effects": [],
   "provenance": {
     "confidence": "plausible",
-    "sources": ["Eastern Mediterranean sailing conditions, general"],
+    "sources": [
+      "Eastern Mediterranean sailing conditions, general"
+    ],
     "notes": "A weather event for the crossing; no specific storm is claimed."
-  }
+  },
+  "description": "The wind turns in the afternoon and the boat starts to work."
 }

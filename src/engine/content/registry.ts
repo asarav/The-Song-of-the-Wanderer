@@ -27,6 +27,7 @@ import {
   type EntityFolder,
   type EventDef,
   type FactionDef,
+  type FamilyDef,
   type GoodDef,
   type AfflictionDef,
   type JournalDef,
@@ -85,6 +86,7 @@ export interface ContentIndex {
   afflictions: Map<string, AfflictionDef>
   characters: Map<string, CharacterDef>
   arcs: Map<string, ArcDef>
+  families: Map<string, FamilyDef>
   events: Map<string, EventDef>
   ambient: Map<string, AmbientObservationDef>
   dialogues: Map<string, DialogueDef>
@@ -124,6 +126,7 @@ const SINGULAR: Record<EntityFolder, string> = {
   afflictions: 'affliction',
   characters: 'character',
   arcs: 'arc',
+  families: 'family',
   events: 'event',
   ambient: 'ambient observation',
   dialogues: 'dialogue',
@@ -155,6 +158,7 @@ export function emptyContentIndex(): ContentIndex {
     afflictions: new Map(),
     characters: new Map(),
     arcs: new Map(),
+    families: new Map(),
     events: new Map(),
     ambient: new Map(),
     dialogues: new Map(),
@@ -545,6 +549,23 @@ export function buildContentIndex(packs: RawPack[]): BuildResult {
     }
   }
 
+  for (const [id, family] of index.families) {
+    const path = `families/${id}`
+    requireRef(index, issues, 'destinations', family.home, path, 'home')
+    for (const generation of family.generations) {
+      for (const member of generation.members) {
+        requireRef(index, issues, 'characters', member, path, `generations.${generation.index}`)
+      }
+    }
+    for (const rule of family.inheritance ?? []) {
+      requireRef(index, issues, 'characters', rule.from, path, `inheritance.${rule.id}.from`)
+      requireRef(index, issues, 'characters', rule.to, path, `inheritance.${rule.id}.to`)
+      if (rule.value && rule.kind === 'object') {
+        requireRef(index, issues, 'goods', rule.value, path, `inheritance.${rule.id}.value`)
+      }
+    }
+  }
+
   for (const [id, event] of index.events) {
     const path = `events/${id}`
     for (const destination of event.scope?.destinations ?? [])
@@ -604,6 +625,12 @@ export function createDslContent(index: ContentIndex): DslContent {
   return {
     hasCharacter: (id) => index.characters.has(id),
     characterHome: (id) => index.characters.get(id)?.home,
+    characterAllegiance: (id, kind) => {
+      const allegiance = index.characters
+        .get(id)
+        ?.allegiances?.find((entry) => entry.kind === kind)
+      return allegiance?.faction ?? allegiance?.household ?? allegiance?.character
+    },
     routeExists: (id) => index.routes.has(id),
     routeClosedWhen: (id) => index.routes.get(id)?.closedWhen as Condition | undefined,
     itemWeight: (id) => index.goods.get(id)?.weight ?? 1,
@@ -678,6 +705,7 @@ function folderOf(id: string): EntityFolder {
     route: 'routes',
     char: 'characters',
     arc: 'arcs',
+    family: 'families',
     good: 'goods',
     faction: 'factions',
     lang: 'languages',

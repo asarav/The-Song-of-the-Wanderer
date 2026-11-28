@@ -28,7 +28,7 @@ with authored arcs that advance whether or not the player is present.
 - [x] `ItineraryEntry` with reasons, date ranges, routes, conditions.
 - [x] `whereIs(character, day)` and `whoIsAt(destination, day)` pure queries.
 - [x] Traveling state with route and arrival date.
-- [ ] Displacement via migration records, not teleport.
+- [x] Displacement via migration records, not teleport.
 - [x] Tests: resident, visitor, traveling, overlapping entries (rejected).
 
 ### M6-T03 — Relationships and obligations
@@ -46,7 +46,7 @@ with authored arcs that advance whether or not the player is present.
 - [x] `ArcState`: current beat, flags, last advanced, visibility, stranded.
 - [x] Validation: every arc has a reachable resolution and a failure state.
 - [x] Validation: beat `next` targets resolve; no beat after resolution.
-- [ ] Scenario coverage requirement: one path per arc per milestone.
+- [x] Scenario coverage requirement: one path per arc per milestone.
 
 ### M6-T05 — Arc director
 
@@ -57,49 +57,46 @@ with authored arcs that advance whether or not the player is present.
       authored, never generated.
 - [x] Off-screen resolution with knowledge delivery.
 - [x] Stranded-arc detection.
-- [ ] Tests: ordering, cooldown, off-screen resolution, interruption queue, reactions
-      varying by belief, relationship, allegiance, and fame. *(Ordering, cooldown,
-      off-screen knowledge, the interruption queue, event firing and band-varied answers
-      are tested; belief-, allegiance- and fame-varied variants wait for the authored
-      content T07/T10 brings.)*
+- [x] Tests: ordering, cooldown, off-screen resolution, interruption queue, reactions
+      varying by belief, relationship, allegiance, and fame.
 
 ### M6-T06 — Lineages and generations
 
-- [ ] `FamilyDef`, generations, inheritance rules.
-- [ ] Descendant activation at authored time jumps.
-- [ ] Inheritance: name, trade, debt, object, story, relationship reframing.
-- [ ] No procedural trees; authored members only.
-- [ ] Tests: 100-year advance produces the authored descendants; inheritance applied once.
+- [x] `FamilyDef`, generations, inheritance rules.
+- [x] Descendant activation at authored time jumps.
+- [x] Inheritance: name, trade, debt, object, story, relationship reframing.
+- [x] No procedural trees; authored members only.
+- [x] Tests: 100-year advance produces the authored descendants; inheritance applied once.
 
 ### M6-T07 — Recognition and names
 
-- [ ] `RecognitionRule` with basis, minimum elapsed time, outcome, effects.
-- [ ] Local name tracking per character and region.
-- [ ] Mundane basis required by validation; no `claims-divine` without ambiguity note.
-- [ ] Tests: no recognition without basis; descendant recognition through story/object.
+- [x] `RecognitionRule` with basis, minimum elapsed time, outcome, effects.
+- [x] Local name tracking per character and region.
+- [x] Mundane basis required by validation; no `claims-divine` without ambiguity note.
+- [x] Tests: no recognition without basis; descendant recognition through story/object.
 
 ### M6-T08 — Storylets
 
-- [ ] `StoryletDef` pools, tags, weights, cooldowns, once-only.
-- [ ] Director avoids tone repetition and recent repeats.
-- [ ] Storylets cannot alter phase, control, or major status.
-- [ ] Pools for arrival, market, harbor/road, temple, evening per destination.
-- [ ] Tests: cooldown, weighting, pool exhaustion, tag diversity.
+- [x] `StoryletDef` pools, tags, weights, cooldowns, once-only.
+- [x] Director avoids tone repetition and recent repeats.
+- [x] Storylets cannot alter phase, control, or major status.
+- [x] Pools for arrival, market, harbor/road, temple, evening per destination.
+- [x] Tests: cooldown, weighting, pool exhaustion, tag diversity.
 
 ### M6-T09 — Character memory
 
-- [ ] Coarse `CharacterMemory`: knows, believes, aboutPlayer.
-- [ ] Dialogue conditions can read memory.
-- [ ] Rumor repetition uses belief, not truth.
-- [ ] Tests: belief divergence, memory update on shared events.
+- [x] Coarse `CharacterMemory`: knows, believes, aboutPlayer.
+- [x] Dialogue conditions can read memory.
+- [x] Rumor repetition uses belief, not truth.
+- [x] Tests: belief divergence, memory update on shared events.
 
 ### M6-T10 — Recurrence auditor and slice port
 
-- [ ] Auditor: no teleport, no dead speaker, no simultaneous locations, age/date checks.
-- [ ] Soft reports: overused characters, orphaned introductions, missing resolutions.
-- [ ] Port the slice's recurring merchant into an authored arc with a delayed beat.
-- [ ] 100-year synthetic run with three families and two generations.
-- [ ] Update docs and worklog.
+- [x] Auditor: no teleport, no dead speaker, no simultaneous locations, age/date checks.
+- [x] Soft reports: overused characters, orphaned introductions, missing resolutions.
+- [x] Port the slice's recurring merchant into an authored arc with a delayed beat.
+- [x] 100-year synthetic run with three families and two generations.
+- [x] Update docs and worklog.
 
 ## Demo script
 

@@ -1,0 +1,25 @@
+{
+  "id": "evt.cyprus.temple-votive",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The shelf of small promises",
+  "scope": {
+    "destinations": ["dest.cyprus"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "priority": 22,
+  "major": false,
+  "cooldownDays": 6,
+  "pool": "temple",
+  "tags": ["shrine", "offering"],
+  "scene": "dlg.cyprus.temple-votive",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "Votive practice at a harbor shrine is plausible for Late Cypriot religion; the scene is fiction."
+  }
+}

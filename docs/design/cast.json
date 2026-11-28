@@ -107,6 +107,17 @@
       ]
     },
     {
+      "id": "char.cyprus.kinyras.ii",
+      "name": "Kinyras",
+      "tier": "local",
+      "dialogue": null,
+      "wants": [],
+      "voice": null,
+      "ties": [],
+      "knowledge": [],
+      "appearances": []
+    },
+    {
       "id": "char.cyprus.shipti",
       "name": "Shipti",
       "tier": "local",

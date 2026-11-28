@@ -95,6 +95,13 @@ const samples: Record<EntityFolder, Record<string, unknown>> = {
     failureStates: [{ id: 'failed', beat: 'one', text: 'It fails.' }],
     provenance,
   },
+  families: {
+    id: 'family.test',
+    name: 'A test household',
+    home: 'dest.test',
+    generations: [{ index: 1, members: ['char.test'] }],
+    provenance,
+  },
   eras: { id: 'era.test', name: 'A test era', from: '1230-01-01', provenance },
   calendars: { id: 'cal.test', name: 'A test year', regions: ['region.test'], provenance },
   seasons: {
@@ -245,7 +252,7 @@ const folders = Object.keys(ENTITY_SCHEMAS) as EntityFolder[]
 describe('entity schemas', () => {
   it('registers exactly the folders the schemas define', () => {
     expect(folders.sort()).toEqual(Object.keys(samples).sort())
-    expect(folders).toHaveLength(24)
+    expect(folders).toHaveLength(25)
   })
 
   it.each(folders)('accepts a minimal %s entity', (folder) => {
