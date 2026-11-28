@@ -141,7 +141,12 @@ confidence values from M1 onward and warns when a `destinations`, `routes`, `goo
   recognize, organize*. Content ids, enum values, field names and file names keep whatever
   spelling they were authored with — the stored `favour` dimension and the `harbour`
   place kind are examples — because renaming them changes saves or breaks lookups. Never
-  rename an identifier to match a spelling pass.
+  rename an identifier to match a spelling pass. The interface follows the same dialect:
+  a place or deed kind reaches the screen through its label map (`src/ui/labels.ts`), and
+  `src/ui/copy.test.ts` fails on a British spelling in visible copy.
+- A note teaches a rule or a place. It never disclaims the drawing it sits beside: no "a
+  sketch of", "not a plan of it", "not a survey". `src/ui/copy.test.ts` holds every
+  `<p className="note">` to this.
 - No modern idiom, no anachronistic metaphor, no "okay", "fine", "unit", "economy".
 - Avoid faux-archaic thees and thous. Plain, concrete, sensory prose.
 - Name things specifically: a type of bread, a harbor smell, a tax, a kinship term.

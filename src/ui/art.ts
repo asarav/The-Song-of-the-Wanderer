@@ -58,7 +58,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'good',
     horizon: 'A',
     src: file('good-tin.jpg'),
-    alt: 'Three dull grey tin ingots stacked beside a small clay weight.',
+    alt: 'Three dull gray tin ingots stacked beside a small clay weight.',
   },
   'art.good.cedar': {
     id: 'art.good.cedar',
@@ -149,7 +149,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'good',
     horizon: 'A',
     src: file('cyprus-good-tin.jpg'),
-    alt: 'Three dull grey tin slabs and a small bun-shaped ingot on a stone bench in a whitewashed courtyard.',
+    alt: 'Three dull gray tin slabs and a small bun-shaped ingot on a stone bench in a whitewashed courtyard.',
   },
   'art.cyprus.good-incense': {
     id: 'art.cyprus.good-incense',
@@ -745,7 +745,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'scene',
     horizon: 'A',
     src: file('travel-work-passage.jpg'),
-    alt: "A traveller hauls a wet rope and holds a steering oar on a trader's deck, hands raw, a bailer and water jar nearby.",
+    alt: "A traveler hauls a wet rope and holds a steering oar on a trader's deck, hands raw, a bailer and water jar nearby.",
   },
   'art.travel.cargo-lashing': {
     id: 'art.travel.cargo-lashing',
@@ -794,14 +794,14 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'scene',
     horizon: 'A',
     src: file('travel-crew-bow.jpg'),
-    alt: 'Three crewmen talk among themselves at the bow of a trader under sail while a traveller listens.',
+    alt: 'Three crewmen talk among themselves at the bow of a trader under sail while a traveler listens.',
   },
   'art.travel.words': {
     id: 'art.travel.words',
     kind: 'scene',
     horizon: 'A',
     src: file('travel-words.jpg'),
-    alt: 'A sailor repeats a word with an open hand while a traveller listens hard and two crewmen grin.',
+    alt: 'A sailor repeats a word with an open hand while a traveler listens hard and two crewmen grin.',
   },
   'art.travel.wind-gesture': {
     id: 'art.travel.wind-gesture',
@@ -822,7 +822,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'scene',
     horizon: 'A',
     src: file('travel-night-watch.jpg'),
-    alt: 'A half-awake watchman at the bow talks quietly to a traveller, a single shore light beyond.',
+    alt: 'A half-awake watchman at the bow talks quietly to a traveler, a single shore light beyond.',
   },
   'art.travel.fishing-hull': {
     id: 'art.travel.fishing-hull',
@@ -871,14 +871,14 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'scene',
     horizon: 'A',
     src: file('travel-bread-boy.jpg'),
-    alt: 'After a squall, a boy sits beside a traveller and offers a corner of flat bread without meeting his eye.',
+    alt: 'After a squall, a boy sits beside a traveler and offers a corner of flat bread without meeting his eye.',
   },
   'art.travel.wreckage': {
     id: 'art.travel.wreckage',
     kind: 'scene',
     horizon: 'A',
     src: file('travel-wreckage.jpg'),
-    alt: "A hatch cover, broken oar and coil of rope float together on a flat grey sea beside a trader's gunwale.",
+    alt: "A hatch cover, broken oar and coil of rope float together on a flat gray sea beside a trader's gunwale.",
   },
   'art.ugarit.belet-doorway': {
     id: 'art.ugarit.belet-doorway',

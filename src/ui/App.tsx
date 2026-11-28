@@ -55,6 +55,7 @@ import { filterJournalEntries } from './journal'
 import { filterLogLines, groupLogByDay, logDays } from './log'
 import { cityPath, coastPath, localStreetPath, peakPath, polylinePath } from './sketch'
 import { placeActionFor } from './place'
+import { deedKindLabel, placeKindLabel } from './labels'
 import { beatAt, parseRuns, passageKey, splitBeats } from './story'
 import { minas, shekels } from './units'
 import { writtenFor, writtenForDisplay } from './written'
@@ -554,7 +555,7 @@ function NameToneControl() {
 
   return (
     <label className="comfort">
-      <span>Colour names</span>
+      <span>Color names</span>
       <input
         type="checkbox"
         checked={coloured}
@@ -1329,7 +1330,7 @@ function Destination() {
                       <PlaceThumb art={place.art} name={place.name} index={position} />
                       <span className="map-place-copy">
                         <strong>{place.name}</strong>
-                        <small>{place.kind}</small>
+                        <small>{placeKindLabel(place.kind)}</small>
                         <span>{place.description}</span>
                       </span>
                       <span className="map-place-go">Enter</span>
@@ -1515,7 +1516,7 @@ function Place() {
           <button type="button" className="btn" onClick={() => dispatch({ type: 'work', days: 1 })}>
             Work a day on the quay
           </button>
-          <p className="note">Three shekels for a day's labour, and one reserve spent.</p>
+          <p className="note">Three shekels for a day's labor, and one reserve spent.</p>
         </div>
       ) : null}
 
@@ -1820,7 +1821,7 @@ function Status() {
           {view.deeds.map((deed) => (
             <li key={deed.id}>
               <strong>
-                {deed.kind} · {deed.subjectName}
+                {deedKindLabel(deed.kind)} · {deed.subjectName}
               </strong>
               <span>
                 {deed.placeName}, {deed.date}
@@ -2043,7 +2044,7 @@ function Sketch({
               {place.name}
             </text>
             <text x={place.x} y={place.y + 11} className="map-kind">
-              {place.kind}
+              {placeKindLabel(place.kind)}
             </text>
           </g>
         ))}
@@ -2324,7 +2325,7 @@ function SketchPlaces({ places }: { places: MapPlaceView[] }) {
             <span className="map-place-chip" aria-hidden="true" />
             <strong>{place.name}</strong>
             <small>
-              {place.kind}
+              {placeKindLabel(place.kind)}
               {place.current ? ' · you are here' : ''}
             </small>
           </li>
@@ -2356,8 +2357,8 @@ function Map() {
     <section className="panel map-panel">
       <h2>Maps</h2>
       <p className="note">
-        A working sketch of the ground you know: not a surveyor's chart, but enough to choose where
-        to go next. The filled mark is where you are.
+        Only ground you have stood on or been told about is drawn here. The filled mark is where you
+        are; the rest you have to ask about.
       </p>
 
       <div className="map-tabs" role="group" aria-label="Map scale">
@@ -2431,7 +2432,7 @@ function Map() {
                       <PlaceThumb art={mark.art} name={mark.name} index={position} />
                       <span className="map-place-copy">
                         <strong>{mark.name}</strong>
-                        <small>{mark.kind}</small>
+                        <small>{placeKindLabel(mark.kind)}</small>
                         <span>{mark.description}</span>
                       </span>
                       <span className="map-place-go">Enter</span>
@@ -2440,14 +2441,9 @@ function Map() {
                 ))}
               </ol>
             </div>
-            <p className="note map-footnote">
-              Footprints and streets are a sketch of a quarter, not a plan of it.
-            </p>
           </>
         ) : (
-          <p className="empty">
-            You are between places. There is no quarter to sketch until you land.
-          </p>
+          <p className="empty">There is no quarter to walk until you land.</p>
         )
       ) : null}
 
@@ -2471,10 +2467,9 @@ function Map() {
             />
             <SketchPlaces places={regional.places} />
             <p className="note">
-              This is the region you are standing in: only its places, crossings and known ground.
-              The world sketch places it among the regions you have heard of. Ridges, rivers and
-              border lines are drawn from the region's sketch, not a survey; a border is the edge of
-              what you know, not a treaty line. Blank ground is knowledge you do not have yet.
+              This is the region you are standing in: its places, its crossings, and the ground you
+              know. A border here is the edge of what you know, not a treaty line. Blank ground is
+              knowledge you do not have yet.
             </p>
             {regional.places.length === 1 ? (
               <p className="note">
@@ -3367,7 +3362,7 @@ function Settings() {
       <TextSizeControl />
       <NameToneControl />
       <p className="note">
-        Colour names sets places in bronze and people in ink-blue wherever they are named in
+        Color names sets places in bronze and people in ink-blue wherever they are named in
         the prose. Turn it off for plain text.
       </p>
 

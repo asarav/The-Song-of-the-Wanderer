@@ -2,6 +2,9 @@ import { readFileSync } from 'node:fs'
 
 import { describe, expect, it } from 'vitest'
 
+import { findBritishSpellings, findMetaNotes } from './copyRules'
+import { deedKindLabel, placeKindLabel } from './labels'
+
 /**
  * The interface is read by a trader, not by whoever builds it. Comments may say what they
  * like; the strings and JSX that reach the screen may not mention the build, and no screen
@@ -9,10 +12,38 @@ import { describe, expect, it } from 'vitest'
  * screen).
  */
 const source = readFileSync(new URL('./App.tsx', import.meta.url), 'utf8')
+/** Alt text is read aloud by a screen reader, so it is player-facing copy too. */
+const artSource = readFileSync(new URL('./art.ts', import.meta.url), 'utf8')
 
 const shipped = source
   .replace(/\/\*[\s\S]*?\*\//g, '') // block comments, including JSX comments
   .replace(/(^|[^:])\/\/.*$/gm, '$1') // line comments, leaving `https://` alone
+
+/**
+ * The copy a player can actually read: prose lines in JSX and quoting strings, without
+ * any line that is code (a brace, a quote, a call or a comparison). Content ids carry
+ * their authored spelling and have no spaces, so they drop out of the literal scan.
+ */
+const visible = [
+  ...shipped
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(
+      (line) =>
+        line.length > 3 &&
+        /\s/.test(line) &&
+        !/[;{}()=<>[\]"'`]/.test(line) &&
+        !/^(import|export|const|return|if|else|for|while)\b/.test(line),
+    ),
+  ...[...`${shipped}\n${artSource}`.matchAll(/(['"])([^'"\\\n]{8,})\1/g)]
+    .map((match) => match[2] ?? '')
+    .filter((text) => /\s/.test(text) && !/^[a-z0-9]+(\.[a-z0-9-]+)+$/i.test(text)),
+].join('\n')
+
+/** The text inside every `<p className="note …">`. */
+const notes = [...shipped.matchAll(/<p[^>]*className="note[^"]*"[^>]*>([\s\S]*?)<\/p>/g)]
+  .map((match) => match[1] ?? '')
+  .join('\n')
 
 const DEVELOPER_WORDS: [RegExp, string][] = [
   [/the slice/i, 'the slice'],
@@ -73,5 +104,31 @@ describe('interface copy', () => {
     expect(shipped).not.toMatch(
       /['"`](dest|route|good|char|faction|lang|dlg|evt|journal|name|transport)\.[a-z0-9]/,
     )
+  })
+
+  it('keeps the visible copy in one dialect', () => {
+    expect(findBritishSpellings(visible)).toEqual([])
+  })
+
+  it('labels the kinds the engine stores in British spelling', () => {
+    expect(placeKindLabel('harbour')).toBe('harbor')
+    expect(deedKindLabel('travelled')).toBe('traveled')
+    for (const label of [placeKindLabel('harbour'), deedKindLabel('travelled')]) {
+      expect(findBritishSpellings(label)).toEqual([])
+    }
+  })
+
+  it('never explains the drawing instead of the world', () => {
+    expect(findMetaNotes(notes)).toEqual([])
+  })
+
+  // The broken fixtures prove the two rules above can fail; a rule that never fires is
+  // indistinguishable from a rule that is not wired up.
+  it('catches a British spelling when one is present', () => {
+    expect(findBritishSpellings('The harbour is quiet this morning.')).toEqual(['harbour'])
+  })
+
+  it('catches a note about the drawing when one is present', () => {
+    expect(findMetaNotes('Footprints are a sketch of a quarter.')).toEqual(['"sketch of"'])
   })
 })
