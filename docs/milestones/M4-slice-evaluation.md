@@ -69,3 +69,10 @@ recommendation. Done across the design-owner pass and the fixes that followed it
 
 Findings exist, the decision is recorded, and the next milestone (M4b) is authored.
 Met.
+
+## Known gap
+
+The three priority sessions, the unread-design-docs session, the price/duration tuning and
+the cut decision remain unticked: they need a human playtester and were not run. M4b's
+fresh-reader condition was met separately. `STATUS.md` carries this as open M4 evaluation
+debt; the milestone is deliberately not in the closed list.

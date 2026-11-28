@@ -16,8 +16,8 @@ function arc(overrides: Partial<ArcDef> = {}): ArcDef {
     premise: 'A grain contract that has to survive a bad season.',
     stakes: 'Her household name.',
     beats: [
-      { id: 'opening', scene, next: 'turn' },
-      { id: 'turn', scene },
+      { id: 'opening', title: 'A favour asked', scene, next: 'turn' },
+      { id: 'turn', title: 'The debt falls due', scene },
     ],
     resolutionStates: [{ id: 'resolved', beat: 'turn', text: 'The contract holds.' }],
     failureStates: [{ id: 'failed', beat: 'turn', text: 'The contract is lost.' }],
@@ -38,6 +38,22 @@ function indexWith(entry: ArcDef) {
 describe('arc validation', () => {
   it('passes a two-beat arc with both endings on the terminal beat', () => {
     expect(validateArcs(indexWith(arc()))).toEqual([])
+  })
+
+  it('rejects a beat with no player-facing title', () => {
+    const problems = validateArcs(
+      indexWith(
+        arc({
+          beats: [
+            { id: 'opening', scene, next: 'turn' },
+            { id: 'turn', title: 'The debt falls due', scene },
+          ],
+        }),
+      ),
+    )
+    expect(problems).toContain(
+      'arc "arc.test" beat "opening" has no title; the Stories list would have to print the id',
+    )
   })
 
   it('reaches only what the authored next steps reach', () => {

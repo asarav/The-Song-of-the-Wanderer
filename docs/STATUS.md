@@ -1,7 +1,8 @@
 # Status
 
 **Updated:** 2026-11-28 · **Phase:** M6 complete — characters, arcs, lineages and the slice port
-**Health:** `pnpm check` green (21 gates) · 1,536 tests in 87 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `prose:lint` 0/0 · `pnpm build` succeeds
+**Health:** `pnpm check` green (21 gates) · 1,542 tests in 88 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `prose:lint` 0/0 · `pnpm build` succeeds
+**Closed milestones:** M0, M1, M2, M3, M4b, M4c, M5, M6
 **Active task:** none — M6 closed; M7 is next
 
 This file is the shared memory between sessions. Rewrite it at the end of a work
@@ -17,6 +18,8 @@ session; do not append. History belongs in `WORKLOG.md`.
   allegiance and memory, and scopes slice dialogue flags onto the character. Lineage,
   recognition and storylet state reuse existing tables and flags, so no further migration
   was needed.
+- **The visible surface was reviewed in a browser** (2026-11-28): Status, People, Place
+  (including the corrected harbor tag), a temple storylet scene, and a 390 px layout.
 - **The interface speaks one dialect.** `src/ui/labels.ts` renders place and deed kinds;
   `src/ui/copy.test.ts` fails on a British spelling in visible copy or a note that explains
   the drawing instead of the world.
@@ -70,10 +73,10 @@ session; do not append. History belongs in `WORKLOG.md`.
 
 ## Open work
 
+- **M4 evaluation is open** — three priority sessions, one unread-design-docs session, price
+  and duration tuning, and a cut decision remain unticked in `M4-slice-evaluation.md`.
+  They need a human playtester; no agent can close them.
 - **M7** — factions, culture and economy depth, including the mobile groups and
   transport-derived capacity that left M5.
-- **Visual review** — the Status promises/arcs, People notes, Journal entries and both
-  temple storylet scenes are now rendered by `src/ui/App.render.test.tsx`, but the app has
-  still not been looked at in a browser this session.
 - **Art debt** — 78 legacy borrowings in 10 city dialogue files; unchanged.
 - **Content debt** — 11 legacy scene contracts remain recorded in `coverage.json`.

@@ -8,7 +8,7 @@
  * Usage: `pnpm docs:check`
  */
 
-import { readFile } from 'node:fs/promises'
+import { readFile, readdir } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -32,6 +32,21 @@ const REQUIRED = [
   'docs/DECISIONS/ADR-0017-gate-a-evidence-and-revision.md',
   'docs/DECISIONS/ADR-0018-character-scene-model.md',
 ]
+
+/** Milestone labels as they appear in STATUS → their file. */
+const MILESTONE_FILES: Record<string, string> = {
+  M0: 'docs/milestones/M0-bootstrap.md',
+  M1: 'docs/milestones/M1-engine-spine.md',
+  M2: 'docs/milestones/M2-slice-systems.md',
+  M3: 'docs/milestones/M3-slice-content.md',
+  M4: 'docs/milestones/M4-slice-evaluation.md',
+  M4b: 'docs/milestones/M4b-slice-revision.md',
+  M4c: 'docs/milestones/M4c-narrative-room.md',
+  M5: 'docs/milestones/M5-world-timeline.md',
+  M6: 'docs/milestones/M6-characters-arcs.md',
+  M7: 'docs/milestones/M7-society-culture-economy.md',
+  M8: 'docs/milestones/M8-authoring-qa.md',
+}
 
 export interface DocsSnapshot {
   required: string[]
@@ -57,6 +72,34 @@ export function checkDocs(snapshot: DocsSnapshot): string[] {
   if (!status.includes('M4b')) problems.push('STATUS.md does not name M4b')
   if (!status.includes('Active task')) problems.push('STATUS.md has no active task line')
 
+  // A milestone may be called closed only when its own file has no open task. This is the
+  // rule that keeps a handoff honest: "M6 complete" with an unticked box is a lie a reader
+  // would only discover by opening the file.
+  const closed = /Closed milestones:\*\*(.+)/.exec(status)
+  if (closed) {
+    for (const label of (closed[1] ?? '')
+      .split(/[,·]/)
+      .map((part) => part.trim())
+      .filter(Boolean)) {
+      const path = MILESTONE_FILES[label]
+      if (!path) {
+        problems.push(`STATUS.md calls unknown milestone "${label}" closed`)
+        continue
+      }
+      const text = snapshot.files.get(path)
+      if (text === undefined) {
+        problems.push(`STATUS.md calls ${label} closed but ${path} was not read`)
+        continue
+      }
+      const open = (text.match(/^- \[ \]/gm) ?? []).length
+      if (open > 0) {
+        problems.push(
+          `STATUS.md calls ${label} closed but ${path} has ${String(open)} open task${open === 1 ? '' : 's'}`,
+        )
+      }
+    }
+  }
+
   const tooling = snapshot.files.get('docs/TOOLING.md') ?? ''
   for (const command of ['model:check', 'prose:lint', 'price:check', 'content:guard', 'task:brief']) {
     if (!tooling.includes(command)) {
@@ -77,6 +120,13 @@ async function main(): Promise<void> {
       // Missing files are reported by the predicate; the fixture can leave them absent.
     }
   }
+  // Milestone files are read so the closure rule can check them, not just the required set.
+  for (const file of await readdir(join(process.cwd(), 'docs/milestones'))) {
+    if (!file.endsWith('.md')) continue
+    const path = `docs/milestones/${file}`
+    files.set(path, await readFile(join(process.cwd(), path), 'utf8'))
+  }
+
   const generated = new Map<string, string>()
   for (const [path, render] of Object.entries(GENERATED)) {
     generated.set(path, render(index))

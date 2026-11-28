@@ -48,6 +48,13 @@ export function validateArcs(index: ContentIndex): string[] {
     }
 
     for (const beat of arc.beats) {
+      // The Stories list has to print something a player can read. Without an authored
+      // title it can only print the beat id, which is not copy.
+      if (!beat.title) {
+        problems.push(
+          `arc "${arc.id}" beat "${beat.id}" has no title; the Stories list would have to print the id`,
+        )
+      }
       if (!index.dialogues.has(beat.scene)) {
         problems.push(`arc "${arc.id}" beat "${beat.id}" plays unknown scene "${beat.scene}"`)
       }

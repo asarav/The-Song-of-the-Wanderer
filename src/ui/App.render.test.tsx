@@ -207,14 +207,33 @@ describe('the rendered interface over a seeded save', () => {
     }
   })
 
-  it('names a harbor place in the one dialect the player reads', () => {
-    seeded()
-    useGameStore.setState({ placeId: 'act.ugarit.harbour' })
-    const text = visibleText(render('place'))
-    expect(text).toContain('The harbor')
-    expect(text).toContain('harbor')
-    expect(text).not.toContain('harbour')
-    expect(findBritishSpellings(text)).toEqual([])
+  it('names every place in the one dialect the player reads', () => {
+    const state = seeded()
+    const index = useGameStore.getState().index
+    const problems: string[] = []
+
+    for (const destination of index.destinations.values()) {
+      state.player.location = destination.id
+      for (const place of destination.places) {
+        useGameStore.setState({ placeId: place.id, screen: 'place' })
+        const text = visibleText(render('place'))
+        if (!text.includes(place.name)) problems.push(`${place.id}: missing its own name`)
+        for (const word of findBritishSpellings(text)) problems.push(`${place.id}: ${word}`)
+        for (const phrase of findMetaNotes(text)) problems.push(`${place.id}: ${phrase}`)
+        expect(text).not.toMatch(/\bundefined\b|\bNaN\b/)
+      }
+    }
+
+    expect(problems).toEqual([])
+    // The raw enum used to reach the screen: a harbor place said "harbour" in its tag.
+    const harbour = index.destinations.get('dest.ugarit')?.places.find((p) => p.kind === 'harbour')
+    expect(harbour).toBeDefined()
+    state.player.location = 'dest.ugarit'
+    useGameStore.setState({ placeId: harbour?.id, screen: 'place' })
+    const tag = visibleText(render('place'))
+    expect(tag).toContain('The harbor')
+    expect(tag).toContain('harbor')
+    expect(tag).not.toContain('harbour')
   })
 
   it('renders the Cypriot temple storylet from its pool, with its scene prose', () => {

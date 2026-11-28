@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 
-import type { CharacterDef, ContentIndex } from '../content'
+import type { CharacterDef, ContentIndex, EventDef } from '../content'
 import { newGame } from '../kernel'
 import { testContent } from '../testing'
-import { auditRecurrence } from './audit'
+import { auditRecurrence, validateDisplacements } from './audit'
 import type { GameState } from '../state'
 
 function character(overrides: Partial<CharacterDef> & Pick<CharacterDef, 'id'>): CharacterDef {
@@ -16,6 +16,29 @@ function character(overrides: Partial<CharacterDef> & Pick<CharacterDef, 'id'>):
     provenance: { confidence: 'fictional', sources: [] },
     ...overrides,
   }
+}
+
+function displacementEvent(characters: string[], to: string): EventDef {
+  return {
+    id: 'evt.test.displacement',
+    pack: 'pack.test',
+    contentVersion: 1,
+    kind: 'storylet',
+    title: 'A household moves',
+    scope: { destinations: ['dest.ugarit'] },
+    conditions: { all: [] },
+    major: false,
+    priority: 10,
+    pool: 'market',
+    tags: ['migration'],
+    effects: [{ migration: { group: 'migration.test', from: 'dest.ugarit', to, characters } }],
+    provenance: { confidence: 'fictional', sources: [] },
+  } as EventDef
+}
+
+function withEvent(event: EventDef): ContentIndex {
+  const base = testContent()
+  return { ...base, events: new Map([...base.events, [event.id, event]]) }
 }
 
 function indexWith(extra: CharacterDef[]): ContentIndex {
@@ -112,5 +135,21 @@ describe('recurrence auditor', () => {
       'major character "char.test.major" has no scene after their introduction',
     )
     expect(report.hard).toEqual([])
+  })
+})
+
+describe('displacement content', () => {
+  it('accepts a migration that names a known person and destinations', () => {
+    const index = withEvent(displacementEvent(['char.ugarit.amnit'], 'dest.cyprus'))
+    expect(validateDisplacements(index)).toEqual([])
+  })
+
+  it('rejects a migration that names an unknown person or destination', () => {
+    const index = withEvent(displacementEvent(['char.nobody'], 'dest.nowhere'))
+    const problems = validateDisplacements(index)
+    expect(problems).toContain('event "evt.test.displacement" displaces unknown character "char.nobody"')
+    expect(problems).toContain(
+      'event "evt.test.displacement" displaces people to unknown destination "dest.nowhere"',
+    )
   })
 })

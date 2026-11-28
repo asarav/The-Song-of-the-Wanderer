@@ -17,6 +17,7 @@ import {
   validateArcs,
   validateCharacters,
   validateFamilies,
+  validateDisplacements,
   validateRecognition,
   validateStorylets,
 } from '../src/engine/narrative'
@@ -36,6 +37,7 @@ export function checkNarrative(index: ContentIndex): NarrativeReport {
   problems.push(...validateFamilies(index))
   problems.push(...validateRecognition(index))
   problems.push(...validateStorylets(index))
+  problems.push(...validateDisplacements(index))
   for (const character of index.characters.values()) {
     problems.push(...itineraryProblems(character, index))
   }

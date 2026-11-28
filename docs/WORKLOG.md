@@ -2150,3 +2150,33 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
   to the arc title), and the Status list prints it.
 - Verification: `pnpm check` 21/21, 1,536 tests in 87 files, `content:lint` 0/0,
   `narrative:check` 0 problems, `docs:check` 0 problems. Nothing pushed.
+
+## 2026-11-28 — browser review, milestone audit and the guardrails it produced
+- **Browser review (real app, seeded save).** Continued a save with an open witness promise,
+  a started ledger arc, a character-memory note and an activated second generation. Checked
+  the Status promises/arcs sections, the People note, the Journal entry, the Cypriot
+  harbor place and the temple storylet scene at desktop and phone width. They render and
+  wrap correctly; no layout defect found. The one visual scare was a mojibake promise
+  string caused by injecting the save through `atob` (Latin-1) — re-injecting with
+  `TextDecoder` rendered `Amnit’s` correctly, so this was the review harness, not the app.
+- **Milestone audit.** M0–M3, M4b, M4c, M5 and M6 have no open boxes. M4 still has four
+  unticked evaluation tasks (three priority sessions, one unread-design-docs session,
+  price/duration tuning, and a cut decision); they need a human player and are now stated
+  as open M4 debt in `STATUS.md` and in the M4 file, not quietly treated as closed. M7 and
+  M8 are unwritten future work.
+- **Guardrails, so the same gaps fail a gate:**
+  - `docs:check` now parses `Closed milestones:` from `STATUS.md` and fails if any listed
+    milestone file still has `- [ ]`. A milestone cannot be called closed while its own file
+    disagrees. Covered by `tools/docs-check.test.ts` (open box, closed box, missing file).
+  - `narrative:check` rejects an arc beat without a `title`, so the Stories list can never
+    fall back to printing a beat id (the defect the browser pass found). `arcs.test.ts`
+    covers a missing title.
+  - `narrative:check` validates `migration.characters`: the people displaced and both
+    destinations must exist (`validateDisplacements`, covered in `audit.test.ts`).
+  - `App.render.test.tsx` now renders **every** place of both destinations and scans the
+    text, so a raw `kind` (the “harbour” tag) fails for any place, not only the harbor.
+- **The gate itself was flaky.** `pnpm check` failed about half the time while the whole
+  suite passed alone: `beforeAll` loading the pack hit vitest's default 10 s hook timeout
+  under four concurrent gates. `vite.config.ts` now sets `hookTimeout` to 60 s. Four
+  consecutive `pnpm check` runs passed afterwards.
+- Verification: `pnpm check` 21/21 twice in a row, 1,542 tests in 88 files.

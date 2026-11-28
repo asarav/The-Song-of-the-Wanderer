@@ -56,6 +56,35 @@ function itineraryProblems(character: CharacterDef, index: ContentIndex): string
   return problems
 }
 
+export function validateDisplacements(index: ContentIndex): string[] {
+  const problems: string[] = []
+  const seen = new Set<string>()
+
+  for (const event of index.events.values()) {
+    for (const effect of event.effects) {
+      const migration = (effect as { migration?: { from?: string; to?: string; characters?: string[] } })
+        .migration
+      if (!migration) continue
+      const key = `${event.id}:${migration.from}:${migration.to}`
+      if (seen.has(key)) continue
+      seen.add(key)
+      if (typeof migration.from === 'string' && !index.destinations.has(migration.from)) {
+        problems.push(`event "${event.id}" displaces people from unknown destination "${migration.from}"`)
+      }
+      if (typeof migration.to === 'string' && !index.destinations.has(migration.to)) {
+        problems.push(`event "${event.id}" displaces people to unknown destination "${migration.to}"`)
+      }
+      for (const character of migration.characters ?? []) {
+        if (!index.characters.has(character)) {
+          problems.push(`event "${event.id}" displaces unknown character "${character}"`)
+        }
+      }
+    }
+  }
+
+  return problems
+}
+
 export function auditRecurrence(state: GameState, index: ContentIndex): RecurrenceReport {
   const hard: string[] = []
   const soft: string[] = []
