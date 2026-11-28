@@ -31,8 +31,9 @@ session; do not append. History belongs in `WORKLOG.md`.
   and prices and road risk that move with the season.
 - Save v9, autosave/manual save, text size, reduced motion, color-name preference.
 - The Status screen shows each promise and each moving arc as a **band** (hostile…close),
-  never a raw score. Shipti's brother promise now names a due day; missing it makes her
-  refuse you and trust falls three points.
+  never a raw score; the People screen and both faction lists read the same way. Shipti's
+  brother promise now names a due day; missing it makes her refuse you and trust falls
+  three points.
 
 ## The machine
 

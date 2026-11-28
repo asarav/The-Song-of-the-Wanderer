@@ -2066,7 +2066,9 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
 - The Status screen gained **Promises** and **Stories in motion**. A promise prints the
   creditor's band (`warm`, `wary`…) with its due day and outcome; an arc prints its owner's
   band and whether it is moving where the player is not. No raw dimension score reaches the
-  screen. `deriveSelf` carries `promises` and `arcs`, and a view test pins both.
+  screen. People cards and both faction lists now print the band alone, with the numeric
+  standing and dimension scores gone. `deriveSelf` carries `promises` and `arcs`, and a view
+  test pins both.
 - **The betrayal path is real.** Promises can name a due day, and the calendar breaks them
   the next day. A broken promise is a structural moment (`promise-broken`); the creditor's
   authored `reactionRules` answer it, so regard falls only through effects someone wrote.

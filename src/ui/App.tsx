@@ -42,7 +42,6 @@ import {
   deriveFactions,
   deriveJournal,
   deriveLanguages,
-  formatRegard,
   type LanguageView,
 } from '@engine/journal'
 import { hasSavedJourney, useGameStore, type GameScreen, type TimePassed } from '@store/gameStore'
@@ -1776,10 +1775,7 @@ function Status() {
           {view.factions.map((faction) => (
             <li key={faction.id}>
               <strong>{faction.name}</strong>
-              <span>
-                {faction.band} ({faction.standing})
-                {faction.regard.length > 0 ? ` · ${formatRegard(faction.regard)}` : ''}
-              </span>
+              <span>{faction.band}</span>
             </li>
           ))}
           {view.reputation.map((entry) => (
@@ -3215,9 +3211,7 @@ function People() {
                   ? `Last seen: ${person.lastSeen.placeName}, ${person.lastSeen.date}`
                   : 'Not placed'}
               </span>
-              {person.regard.length > 0 ? (
-                <span className="note">Regard: {formatRegard(person.regard)}</span>
-              ) : null}
+              <span className="note">Regard: {person.band}</span>
               {person.notes.map((note) => (
                 <span key={note} className="note">
                   {note}
@@ -3248,7 +3242,6 @@ function Factions() {
             <th>Faction</th>
             <th>Kind</th>
             <th>Standing</th>
-            <th>Regard</th>
           </tr>
         </thead>
         <tbody>
@@ -3256,10 +3249,7 @@ function Factions() {
             <tr key={faction.id}>
               <td>{faction.name}</td>
               <td>{faction.type}</td>
-              <td>
-                {faction.band} ({faction.standing})
-              </td>
-              <td>{faction.regard.length > 0 ? formatRegard(faction.regard) : '—'}</td>
+              <td>{faction.band}</td>
             </tr>
           ))}
         </tbody>

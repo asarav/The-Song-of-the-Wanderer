@@ -19,8 +19,10 @@ import { RngCursor } from '../rng'
 import {
   FACTION_DIMENSIONS,
   LANGUAGE_TIERS,
+  regardBand,
   RELATIONSHIP_DIMENSIONS,
   type GameState,
+  type RegardBand,
 } from '../state'
 
 export interface JournalEntryView {
@@ -93,6 +95,8 @@ export interface CharacterIndexView {
   status?: string
   notes: string[]
   regard: RegardView[]
+  /** The one word the People screen prints instead of a dimension score. */
+  band: RegardBand
 }
 
 export function deriveCharacterIndex(
@@ -118,6 +122,15 @@ export function deriveCharacterIndex(
       regard: regardOf(
         (state.narrative.relationships[id] ?? {}) as Record<string, number | undefined>,
         RELATIONSHIP_DIMENSIONS,
+      ),
+      band: regardBand(
+        state.narrative.relationships[id] ?? {
+          trust: 0,
+          affection: 0,
+          obligation: 0,
+          respect: 0,
+          fear: 0,
+        },
       ),
     }
   })

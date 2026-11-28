@@ -117,5 +117,7 @@ describe('people regard', () => {
       { dimension: 'obligation', label: 'obligation', value: 2 },
     ])
     expect(formatRegard(amnit?.regard ?? [])).toBe('trust +1 · obligation +2')
+    // The People screen prints this word instead of the scores above.
+    expect(amnit?.band).toBe('neutral')
   })
 })
