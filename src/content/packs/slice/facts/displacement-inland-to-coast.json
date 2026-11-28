@@ -1,0 +1,14 @@
+{
+  "id": "displacement.inland-to-coast",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "region.levant",
+  "predicate": "displacement-inland-to-coast",
+  "value": true,
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented for play."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "market.talk-of-the-road-inland",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.ugarit",
+  "predicate": "talk-of-the-road-inland",
+  "value": true,
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented for play."
+  }
+}

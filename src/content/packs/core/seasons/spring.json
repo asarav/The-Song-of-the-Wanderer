@@ -1,0 +1,32 @@
+{
+  "id": "season.spring",
+  "pack": "pack.core",
+  "contentVersion": 1,
+  "name": "Spring",
+  "calendar": "cal.levant",
+  "fromDay": 90,
+  "toDay": 149,
+  "marketMultiplier": 1,
+  "riskDelta": 0,
+  "weather": [
+    {
+      "id": "green-hills",
+      "text": "The hills behind the town have gone green."
+    },
+    {
+      "id": "wildflowers",
+      "text": "Wildflowers stand in the ditches and the bees are loud."
+    },
+    {
+      "id": "showers",
+      "text": "Brief showers pass and the stones steam afterwards."
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "docs/design/05-the-world-in-1230.md §2"
+    ],
+    "notes": "The five seasons are the design palette, not a palaeoclimate record."
+  }
+}

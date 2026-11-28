@@ -19,6 +19,7 @@ const TASKS = [
   'lint',
   'test',
   'content:lint',
+  'timeline:validate',
   'model:check',
   'ambient:check',
   'canon:check',

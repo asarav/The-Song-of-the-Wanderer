@@ -234,6 +234,38 @@ function migrateV6ToV7(input: RawSave): RawSave {
   }
 }
 
+/**
+ * v7 → v8.
+ *
+ * M5 adds the phase exceptions and the facts ledger. Everything else in the world
+ * partition is untouched: the existing delta tags, route states, migrations and scheduled
+ * events keep their meaning, and nothing derived is written into the save.
+ */
+function migrateV7ToV8(input: RawSave): RawSave {
+  const state = asRecord(input.state)
+  if (!state) return { ...input, saveVersion: 8 }
+
+  const meta = asRecord(state.meta)
+  const world = asRecord(state.world) ?? {}
+
+  return {
+    ...input,
+    saveVersion: 8,
+    state: {
+      ...state,
+      ...(meta ? { meta: { ...meta, saveVersion: 8 } } : {}),
+      world: {
+        ...world,
+        phaseOverrides: asRecord(world.phaseOverrides) ?? {},
+        facts: Array.isArray(world.facts) ? world.facts : [],
+        pending: Array.isArray(world.pending) ? world.pending : [],
+        marketModifiers: Array.isArray(world.marketModifiers) ? world.marketModifiers : [],
+        rumorDeliveries: Array.isArray(world.rumorDeliveries) ? world.rumorDeliveries : [],
+      },
+    },
+  }
+}
+
 /** Keyed by the version it reads, so a lookup is one line and a new version one entry. */
 export const MIGRATIONS: Record<number, Migration> = {
   0: { from: 0, to: 1, migrate: migrateV0ToV1 },
@@ -243,6 +275,7 @@ export const MIGRATIONS: Record<number, Migration> = {
   4: { from: 4, to: 5, migrate: migrateV4ToV5 },
   5: { from: 5, to: 6, migrate: migrateV5ToV6 },
   6: { from: 6, to: 7, migrate: migrateV6ToV7 },
+  7: { from: 7, to: 8, migrate: migrateV7ToV8 },
 }
 
 /**

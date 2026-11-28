@@ -1,0 +1,14 @@
+{
+  "id": "letter.addressed-from-ugarit",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.ugarit",
+  "predicate": "letter-addressed-from-ugarit",
+  "value": true,
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented for play."
+  }
+}

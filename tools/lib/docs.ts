@@ -113,7 +113,7 @@ export function sceneTable(index: ContentIndex): string {
 /** Every file `docs:sync` writes; `docs:check` verifies the same map. */
 export const GENERATED: Record<string, (index: ContentIndex) => string> = {
   'docs/design/cast.json': castJson,
-  'docs/design/facts.json': factsJson,
+  'docs/design/canon/facts.json': factsJson,
   'docs/design/generated/cast.md': castTable,
   'docs/design/generated/flags.md': flagTable,
   'docs/design/generated/scenes.md': sceneTable,

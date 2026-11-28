@@ -1,0 +1,14 @@
+{
+  "id": "kinyras.buys-at-yard-price",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "char.cyprus.kinyras",
+  "predicate": "buys-at-yard-price",
+  "value": true,
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented for play."
+  }
+}

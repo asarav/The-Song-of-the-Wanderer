@@ -1,0 +1,14 @@
+{
+  "id": "sibtu.husband-stayed-inland",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "char.ugarit.sibtu",
+  "predicate": "husband-stayed-inland",
+  "value": true,
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented for play."
+  }
+}

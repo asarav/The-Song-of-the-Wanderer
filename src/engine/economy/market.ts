@@ -11,6 +11,7 @@ import { tierRank } from '../culture'
 import type { DestinationDef, MarketEntry } from '../content'
 import type { ContentIndex } from '../content'
 import { LANGUAGE_TIERS, type GameState, type LanguageTier } from '../state'
+import { marketMultiplierAt } from '../time'
 import {
   cargoEntry,
   cargoWeight,
@@ -104,7 +105,13 @@ export function hagglingTier(state: GameState, destination: DestinationDef): Lan
   return best
 }
 
-function stateMultiplier(state: GameState, destination: DestinationDef, category: string): number {
+function stateMultiplier(
+  state: GameState,
+  destination: DestinationDef,
+  category: string,
+  index: ContentIndex,
+  item: string,
+): number {
   const active = state.world.destinationStates[destination.id] ?? []
   let multiplier = 1
   for (const modifier of destination.stateModifiers ?? []) {
@@ -112,7 +119,28 @@ function stateMultiplier(state: GameState, destination: DestinationDef, category
     if (modifier.categories && !modifier.categories.includes(category)) continue
     multiplier *= modifier.multiplier
   }
+  // The timeline: the region phase, the season and any observance. One arithmetic path
+  // for prices, shared with the reason the interface shows.
+  multiplier *= marketMultiplierAt(index, state.calendar.day, {
+    region: destination.region,
+    destination: destination.id,
+  })
+  // Market consequences of authored events (propagation `to: 'market'`).
+  for (const change of state.world.marketModifiers) {
+    if (change.destination !== destination.id || change.good !== item) continue
+    multiplier *= change.priceMultiplier
+  }
   return multiplier
+}
+
+/** Stock after authored market consequences; never below zero. */
+function stockAt(state: GameState, destination: string, item: string, stock: number): number {
+  let available = stock
+  for (const change of state.world.marketModifiers) {
+    if (change.destination !== destination || change.good !== item) continue
+    available += change.availabilityDelta ?? 0
+  }
+  return Math.max(0, available)
 }
 
 /** The authored price before haggling, in whole units. */
@@ -121,9 +149,12 @@ export function baseUnitPrice(
   destination: DestinationDef,
   entry: MarketEntry,
   category: string,
+  index: ContentIndex,
 ): number {
   const raw =
-    entry.basePrice * destination.market.priceModifier * stateMultiplier(state, destination, category)
+    entry.basePrice *
+    destination.market.priceModifier *
+    stateMultiplier(state, destination, category, index, entry.item)
   return Math.max(1, Math.round(raw))
 }
 
@@ -132,11 +163,13 @@ export function buyPrice(
   destination: DestinationDef,
   entry: MarketEntry,
   category: string,
+  index: ContentIndex,
 ): number {
   // A price the prose quotes is the price, whatever the festival or the bargaining says.
   if (entry.fixedPrice) return entry.fixedPrice
   const tier = hagglingTier(state, destination)
-  const raw = baseUnitPrice(state, destination, entry, category) * (1 - HAGGLE_DISCOUNT[tier])
+  const raw =
+    baseUnitPrice(state, destination, entry, category, index) * (1 - HAGGLE_DISCOUNT[tier])
   return Math.max(1, Math.round(raw))
 }
 
@@ -145,11 +178,14 @@ export function sellPrice(
   destination: DestinationDef,
   entry: MarketEntry,
   category: string,
+  index: ContentIndex,
 ): number {
   if (entry.fixedPrice) return entry.fixedPrice
   const tier = hagglingTier(state, destination)
   const raw =
-    baseUnitPrice(state, destination, entry, category) * SELL_SHARE * (1 + HAGGLE_DISCOUNT[tier])
+    baseUnitPrice(state, destination, entry, category, index) *
+    SELL_SHARE *
+    (1 + HAGGLE_DISCOUNT[tier])
   return Math.max(1, Math.round(raw))
 }
 
@@ -167,8 +203,9 @@ export function deriveMarket(
   const offers: MarketOffer[] = destination.market.goods.map((entry) => {
     const good = index.goods.get(entry.item)
     const category = good?.category ?? 'food'
-    const price = buyPrice(state, destination, entry, category)
-    const sale = sellPrice(state, destination, entry, category)
+    const price = buyPrice(state, destination, entry, category, index)
+    const sale = sellPrice(state, destination, entry, category, index)
+    const stock = stockAt(state, destination.id, entry.item, entry.stock)
     const weight = itemWeight(index, entry.item)
     const owned = sellableQuantity(state, entry.item)
     const cargo = cargoEntry(state, entry.item)
@@ -179,8 +216,8 @@ export function deriveMarket(
           : (cargo.costBasis ?? 0)
         : null
     const profit = costBasis === null ? null : sale * owned - costBasis
-    const fitsByWeight = weight <= 0 ? entry.stock : Math.floor(free / weight)
-    const maxBuy = Math.min(entry.stock, Math.max(0, fitsByWeight), Math.floor(state.player.money / price))
+    const fitsByWeight = weight <= 0 ? stock : Math.floor(free / weight)
+    const maxBuy = Math.min(stock, Math.max(0, fitsByWeight), Math.floor(state.player.money / price))
 
     return {
       item: entry.item,
@@ -189,7 +226,7 @@ export function deriveMarket(
       weight,
       unitPrice: price,
       sellUnitPrice: sale,
-      stock: entry.stock,
+      stock,
       owned,
       art: destination.market.art?.[entry.item] ?? good?.art,
       maxBuy,
@@ -283,10 +320,11 @@ export function quoteBuy(
 
   const entry = destination.market.goods.find((candidate) => candidate.item === item)
   if (!entry) return { ok: false, reason: 'This market does not sell that.' }
-  if (quantity > entry.stock) return { ok: false, reason: 'There is not that much on offer.' }
+  const stock = stockAt(state, destination.id, item, entry.stock)
+  if (quantity > stock) return { ok: false, reason: 'There is not that much on offer.' }
 
   const good = index.goods.get(item)
-  const unit = buyPrice(state, destination, entry, good?.category ?? 'food')
+  const unit = buyPrice(state, destination, entry, good?.category ?? 'food', index)
   const total = unit * quantity
   if (total > state.player.money) return { ok: false, reason: 'You cannot afford that.' }
 
@@ -319,7 +357,7 @@ export function quoteSell(
   if (!entry) return { ok: false, reason: 'Nobody here is buying that.' }
 
   const good = index.goods.get(item)
-  const unit = sellPrice(state, destination, entry, good?.category ?? 'food')
+  const unit = sellPrice(state, destination, entry, good?.category ?? 'food', index)
   return { ok: true, total: unit * quantity, quantity }
 }
 

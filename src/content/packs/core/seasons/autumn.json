@@ -1,0 +1,32 @@
+{
+  "id": "season.autumn",
+  "pack": "pack.core",
+  "contentVersion": 1,
+  "name": "Autumn",
+  "calendar": "cal.levant",
+  "fromDay": 300,
+  "toDay": 364,
+  "marketMultiplier": 1,
+  "riskDelta": 2,
+  "weather": [
+    {
+      "id": "first-rain",
+      "text": "The first rain has come and everyone remarks on it."
+    },
+    {
+      "id": "harvest",
+      "text": "The harvest is in and the carts are heavy."
+    },
+    {
+      "id": "returning-green",
+      "text": "Green is coming back into the fields."
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "docs/design/05-the-world-in-1230.md §2"
+    ],
+    "notes": "The five seasons are the design palette, not a palaeoclimate record."
+  }
+}

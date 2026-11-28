@@ -29,6 +29,7 @@ export function stubContent(options: StubContentOptions = {}): DslContent {
     routeClosedWhen: (id) => routes[id]?.closedWhen,
     itemWeight: (id) => weights[id] ?? 1,
     afflictionTreatments: (id) => afflictions[id]?.treatments ?? [],
+    seasonAt: () => undefined,
   }
 }
 

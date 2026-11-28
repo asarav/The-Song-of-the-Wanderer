@@ -217,6 +217,21 @@
   "routes": [
     "route.ugarit-cyprus"
   ],
+  "phaseStates": [
+    {
+      "phase": "phase.levant.height",
+      "places": [
+        "act.ugarit.market",
+        "act.ugarit.harbour",
+        "act.ugarit.palace-gate",
+        "act.ugarit.temple",
+        "act.ugarit.workshops"
+      ],
+      "routes": [
+        "route.ugarit-cyprus"
+      ]
+    }
+  ],
   "provenance": {
     "confidence": "documented",
     "sources": [

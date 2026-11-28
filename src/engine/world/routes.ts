@@ -12,6 +12,7 @@ import { createDslContent, placeName, type ContentIndex } from '../content'
 import { RngCursor } from '../rng'
 import type { GameState } from '../state'
 import { cargoWeight } from '../economy'
+import { phaseAt, seasonClosureAt } from '../time'
 import { assessHazard, type HazardView } from './hazard'
 
 /** The one good a passage expects in the hold. Its content id belongs here, not in screens. */
@@ -32,6 +33,8 @@ export interface RouteView {
   modes: TravelModeDef[]
   /** The derived road risk for each mode, in the same order as `modes`. */
   hazards: Record<string, HazardView>
+  /** Waypoints that cannot be used today, and the reason each one gives. */
+  waypointNotes: Record<string, string>
   known: boolean
   open: boolean
   usable: boolean
@@ -57,8 +60,28 @@ export function routeProblem(state: GameState, route: RouteDef, index: ContentIn
     return route.closureNote ?? 'This crossing is closed.'
   }
 
+  if (state.world.routeStates[route.id] === 'seasonal') {
+    return route.closureNote ?? 'This crossing is not open in this season.'
+  }
+
+  // The authored season table, through the same explanation path as every other closure.
+  const seasonal = seasonClosureAt(index, state.calendar.day, route.seasonality)
+  if (seasonal?.state === 'closed') {
+    return seasonal.note ?? route.closureNote ?? 'This crossing is not open in this season.'
+  }
+
   if (conditionHolds(state, index, route.closedWhen)) {
     return route.closureNote ?? 'This crossing is closed for now.'
+  }
+
+  // A port that does not exist in its region's phase has no road to it.
+  for (const end of [route.from, route.to]) {
+    const destination = index.destinations.get(end)
+    if (!destination) continue
+    const phase = phaseAt(index, destination.region, state.calendar.day)
+    if (phase?.destinations && !phase.destinations.includes(destination.id)) {
+      return `There is no port at ${destination.name} in this season of its history.`
+    }
   }
 
   if (route.requirements) {
@@ -95,6 +118,14 @@ export function deriveRoute(
     if (hazard) hazards[mode.id] = hazard
   }
 
+  const waypointNotes: Record<string, string> = {}
+  for (const waypoint of waypoints) {
+    if (!waypoint.closedWhen) continue
+    if (conditionHolds(state, index, waypoint.closedWhen)) {
+      waypointNotes[waypoint.id] = waypoint.unavailableNote ?? 'This stop cannot be used today.'
+    }
+  }
+
   return {
     id: route.id,
     name: route.name,
@@ -108,6 +139,7 @@ export function deriveRoute(
     waypoints: reversed ? [...waypoints].reverse() : waypoints,
     modes: route.modes,
     hazards,
+    waypointNotes,
     known,
     open: problem === null,
     usable: problem === null,

@@ -4,6 +4,21 @@
   "requires": [],
   "entities": {
     "climates": ["climate.levant-coast", "climate.cyprus"],
+    "eras": ["era.late-bronze-age"],
+    "calendars": ["cal.levant"],
+    "seasons": [
+      "season.winter",
+      "season.spring",
+      "season.early-summer",
+      "season.late-summer",
+      "season.autumn"
+    ],
+    "observances": [
+      "obs.levant.first-fruits",
+      "obs.cyprus.copper-pouring",
+      "obs.levant.harbor-market-day"
+    ],
+    "astronomy": ["astro.levant.reported-eclipse"],
     "cultures": ["culture.levant.coastal", "culture.cyprus.harbour"],
     "languages": ["lang.akkadian", "lang.ugaritic", "lang.cypriot"],
     "goods": [

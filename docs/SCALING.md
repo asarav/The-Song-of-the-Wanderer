@@ -148,7 +148,7 @@ ownership. Entity shapes are canonical in `DATA_MODEL.md`; this is the save part
 GameState = {
   meta: { saveVersion, engineVersion, contentVersions, seed }
   calendar: { day }
-  world: WorldState            // phases, climate, deltas, facts, routes, waypoints, migrations
+  world: WorldState            // deltas, route states, overrides, facts, pending, modifiers
   player: PlayerState          // identity, location, resources, deeds, reputation, languages
   knowledge: KnowledgeState    // facts learned, rumors, map, index entries
   narrative: NarrativeState    // arcs, characters, factions, pending scene, cooldowns
@@ -159,6 +159,9 @@ GameState = {
 Derivation rules:
 
 - Untouched regions are derived from the timeline; only deltas are stored.
+- Era, phase, season, climate, observances and `DayContext` are functions of the day and
+  authored tables (ADR-0022). The only stored timeline value is an event's phase override.
+- Fact truth is time-bounded records, not booleans: a revision closes the earlier window.
 - `DayContext` = calendar + phases + climate + observances + active events + knowledge.
 - Destination display state = region phase + destination delta + local events.
 - Route display state = route definition + route state + waypoint state + knowledge.
@@ -172,7 +175,8 @@ This keeps saves small and makes content patches apply to untouched regions safe
 
 See ADR-0005. Summary:
 
-- One envelope, versioned. `saveVersion` is global; migrations are ordered.
+- One envelope, versioned. `saveVersion` is global; migrations are ordered. The current
+  format is **v8** (world ledger and overrides); v7 saves migrate by adding empty defaults.
 - Migrations are pure functions from old state to new state, tested against fixtures.
 - A golden save corpus is created at the end of every milestone and kept in
   `src/engine/save/__fixtures__/`.

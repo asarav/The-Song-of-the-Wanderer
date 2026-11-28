@@ -1,6 +1,12 @@
 # ADR-0007 — Save v1 carries a minimal `world` partition
 
-**Status:** accepted · 2026-11-26
+**Status:** accepted · 2026-11-26 · amended 2026-11-28 (save v8)
+
+> **Amendment (M5, save v8).** "v2" below and in the original discussion was the *world
+> partition*, not the save format number. The partition is now `world: { destinationStates,
+> routeStates, migrations, scheduled, phaseOverrides, facts, pending, marketModifiers,
+> rumorDeliveries }` at save format **v8**; see ADR-0022 and ADR-0023. The format number is
+> not renumbered and this ADR is not replaced.
 **Related:** `ARCHITECTURE.md` §3, `DATA_MODEL.md` §14, `src/engine/state/schema.ts`
 
 ## Context

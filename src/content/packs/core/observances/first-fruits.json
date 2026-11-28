@@ -1,0 +1,22 @@
+{
+  "id": "obs.levant.first-fruits",
+  "pack": "pack.core",
+  "contentVersion": 1,
+  "name": "The first fruits",
+  "calendar": "cal.levant",
+  "month": 5,
+  "dayOfMonth": 12,
+  "days": 2,
+  "regions": [
+    "region.levant"
+  ],
+  "text": "Baskets of the first grain are carried to the temple and the market is thin while it lasts.",
+  "marketMultiplier": 1.1,
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Levantine agricultural festival practice, general"
+    ],
+    "notes": "A first-fruits observance is well attested in kind; this date and wording are authored."
+  }
+}

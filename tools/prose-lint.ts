@@ -343,6 +343,22 @@ export function lintProse(index: ContentIndex): ProseIssue[] {
     checkText(entry.id, entry.text, entry.context, undefined, false, sourceOf(index, entry.id))
   }
 
+  // The timeline's copy is read on screen like any other scene, so it is linted like one.
+  for (const phase of index.phases?.values() ?? []) {
+    checkText(phase.id, phase.description, undefined, undefined, false, sourceOf(index, phase.id))
+  }
+  for (const observance of index.observances?.values() ?? []) {
+    checkText(observance.id, observance.text, undefined, undefined, false, sourceOf(index, observance.id))
+  }
+  for (const event of index.astronomy?.values() ?? []) {
+    checkText(event.id, event.text, undefined, undefined, false, sourceOf(index, event.id))
+  }
+  for (const season of index.seasons?.values() ?? []) {
+    for (const weather of season.weather ?? []) {
+      checkText(season.id, weather.text, weather.id, undefined, false, sourceOf(index, season.id))
+    }
+  }
+
   for (const [opening, places] of openings) {
     if (places.length >= 3) {
       add(

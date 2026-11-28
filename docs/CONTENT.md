@@ -24,7 +24,13 @@ Renaming an ID requires a save migration if it appears in existing saves.
 | Arc | `arc.` | `arc.slice.refugee-family` |
 | Family | `family.` | `family.ugarit.amnit` |
 | Phase | `phase.` | `phase.levant.height` |
+| Era | `era.` | `era.late-bronze-age` |
+| Calendar | `cal.` | `cal.levant` |
+| Season | `season.` | `season.late-summer` |
+| Observance | `obs.` | `obs.levant.first-fruits` |
+| Astronomical event | `astro.` | `astro.levant.reported-eclipse` |
 | Rumor | `rumor.` | `rumor.levant.grain` |
+| Fact | propositional, no prefix | `ugarit.harbor-tax` |
 | Language | `lang.` | `lang.akkadian` |
 | Faction | `faction.` | `faction.ugarit.palace` |
 | Culture | `culture.` | `culture.levant.coastal` |
@@ -67,8 +73,13 @@ src/content/packs/<pack>/
   works/*.json
   climates/*.json
   ecologies/*.json
+  eras/*.json
+  calendars/*.json
+  seasons/*.json
   phases/*.json
   observances/*.json
+  astronomy/*.json
+  facts/*.json
   rumors/*.json
   objects/*.json
 ```

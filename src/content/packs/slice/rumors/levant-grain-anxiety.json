@@ -1,0 +1,33 @@
+{
+  "id": "rumor.levant.grain-anxiety",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "aboutKind": "fact",
+  "about": "market.talk-of-the-road-inland",
+  "variants": [
+    {
+      "text": "A carter at the gate says the inland road is slow, and that grain will be dear before the month is out.",
+      "distortion": 0.1
+    },
+    {
+      "text": "A carter at the gate says the inland road is closed and the palace is hoarding what grain it has.",
+      "distortion": 0.5
+    }
+  ],
+  "baseDelayDays": 2,
+  "hops": [
+    {
+      "destination": "dest.ugarit",
+      "delayDays": 2
+    },
+    {
+      "destination": "dest.cyprus",
+      "delayDays": 6
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented for play."
+  }
+}

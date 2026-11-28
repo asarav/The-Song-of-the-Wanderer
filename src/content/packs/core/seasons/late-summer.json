@@ -1,0 +1,32 @@
+{
+  "id": "season.late-summer",
+  "pack": "pack.core",
+  "contentVersion": 1,
+  "name": "Late summer",
+  "calendar": "cal.levant",
+  "fromDay": 210,
+  "toDay": 299,
+  "marketMultiplier": 1.1,
+  "riskDelta": 4,
+  "weather": [
+    {
+      "id": "dust",
+      "text": "Dust hangs over the road and settles on everything."
+    },
+    {
+      "id": "low-streams",
+      "text": "The streams are low and the wells are watched."
+    },
+    {
+      "id": "heat",
+      "text": "The heat sits on the town until the sea breeze arrives."
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "docs/design/05-the-world-in-1230.md §2"
+    ],
+    "notes": "The five seasons are the design palette, not a palaeoclimate record."
+  }
+}

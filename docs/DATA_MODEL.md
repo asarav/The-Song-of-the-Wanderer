@@ -509,14 +509,21 @@ The player never reads a global "world mood." They read a derived `DayContext`:
 ```ts
 type DayContext = {
   day: Day
-  date: { year: number; month: string; dayOfMonth: number; season: SeasonId }
+  date: { year: number; month: number; dayOfMonth: number; dayOfYear: number; season: SeasonId | null }
+  era: EraId | null
   regionPhases: Record<RegionId, RegionPhaseId>
+  phase: RegionPhaseId | null          // the region the traveller is standing in
   climate: ClimatePhaseId[]
-  weather: WeatherView                 // deterministic, presentation only
+  weather: { id: string; text: string } | null   // deterministic presentation
   observances: ObservanceId[]
   astronomical: AstronomicalEventId[]
-  activeEvents: EventId[]
-  modifiers: { market: PriceModifier[]; routes: RouteState[]; encounters: EncounterTag[] }
+  activeEvents: EventId[]              // only events the traveller has learned of
+  modifiers: {
+    market: number                     // one multiplier, not a list of chips
+    risk: number
+    routes: { route: RouteId; state: RouteState; note?: string }[]
+    encounters: EncounterTag[]
+  }
   arrivals: { rumor: RumorId; destination: DestinationId }[]
 }
 ```

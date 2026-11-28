@@ -217,6 +217,15 @@ export const CONDITION_ATOMS: Record<string, ConditionAtom> = {
       ),
   },
 
+  /**
+   * The authored season in force today. Travel, markets and scenes can be gated on the
+   * calendar instead of on a flag a scene had to remember to set.
+   */
+  season: {
+    schema: z.string().min(1),
+    evaluate: (payload, ctx) => ctx.content.seasonAt(ctx.state.calendar.day) === payload,
+  },
+
   chance: {
     schema: z.object({ p: z.number().min(0).max(1), stream: z.enum(RNG_STREAMS).optional() }).strict(),
     evaluate: (payload, ctx) => {

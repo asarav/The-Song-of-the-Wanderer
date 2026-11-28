@@ -16,6 +16,8 @@ confused in the same breath.
 - `01-regions.md` — the regions the timeline reaches, and what each is for.
 - `05-the-world-in-1230.md` — the world as it stands when the slice opens.
 - `04-demography.md` — who lives where, and the age and household profile of each place.
+- `06-observances.md` — the five seasons, local festivals, weather and the one reported
+  sign: what content may assume about the year, and what it must not claim.
 
 ## Story and protagonist
 
@@ -29,7 +31,7 @@ confused in the same breath.
 - `characters/` — one brief per authored character, from the character template.
 - `dossiers/` — one dossier per destination, from the destination template.
 - `cast.json` — the cast summary the generated design tables are built from.
-- `facts.json` — the machine-checked facts the timeline, content and docs agree on.
+- `canon/facts.json` — the machine-checked facts the timeline, content and docs agree on.
 
 ## Systems that shape writing
 

@@ -147,6 +147,10 @@ export function continueJourney(ctx: KernelContext): void {
       journey.nextSlot += 1
       const event = ctx.index.events.get(slot.event)
       if (!event) continue
+      // A slot chosen at departure may have stopped being possible: the once-flag fired
+      // elsewhere, a condition lapsed, the road's season turned. Re-check it here, or the
+      // crossing plays a scene that the world has already ruled out.
+      if (!isEligible(ctx.state, event, ctx.content, ctx.rng, ctx.index)) continue
       const applied = applyEvent(ctx, event)
       if (applied.presented) return
       continue

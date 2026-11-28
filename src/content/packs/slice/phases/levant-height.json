@@ -1,0 +1,21 @@
+{
+  "id": "phase.levant.height",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Ugarit at its height",
+  "region": "region.levant",
+  "from": "1230-01-01",
+  "to": "1185-01-01",
+  "destinations": [
+    "dest.ugarit"
+  ],
+  "climate": "climate.levant-coast",
+  "description": "The harbor works, the palace writes, and the roads inland are open.",
+  "provenance": {
+    "confidence": "strongly-supported",
+    "sources": [
+      "Ugarit before its destruction, general"
+    ],
+    "notes": "One phase for the slice; later phases are authored with Act II."
+  }
+}

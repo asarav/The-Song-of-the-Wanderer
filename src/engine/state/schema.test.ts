@@ -453,7 +453,17 @@ describe('the persisted shape', () => {
         promises: [],
         storyletCooldowns: {},
       },
-      world: { destinationStates: {}, routeStates: {}, migrations: [], scheduled: [] },
+      world: {
+        destinationStates: {},
+        routeStates: {},
+        migrations: [],
+        scheduled: [],
+        phaseOverrides: {},
+        facts: [],
+        pending: [],
+        marketModifiers: [],
+        rumorDeliveries: [],
+      },
       rng: {
         market: 1282736804,
         encounters: 2383210014,

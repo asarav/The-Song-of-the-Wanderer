@@ -1,0 +1,14 @@
+{
+  "id": "ugarit.warehouse.stores-cargo",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.ugarit",
+  "predicate": "warehouse-stores-cargo",
+  "value": true,
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented for play."
+  }
+}

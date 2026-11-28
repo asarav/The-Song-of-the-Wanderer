@@ -1,0 +1,14 @@
+{
+  "id": "sibtu.household-settled",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "char.ugarit.sibtu",
+  "predicate": "household-settled",
+  "value": true,
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented for play."
+  }
+}

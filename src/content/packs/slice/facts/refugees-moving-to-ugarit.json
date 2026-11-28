@@ -1,0 +1,14 @@
+{
+  "id": "refugees.moving-to-ugarit",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "region.levant",
+  "predicate": "refugees-moving-to-ugarit",
+  "value": true,
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented for play."
+  }
+}

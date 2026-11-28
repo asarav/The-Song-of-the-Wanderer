@@ -6,9 +6,12 @@
  * while the real content is still clean.
  */
 
+import { readFileSync } from 'node:fs'
+
 import { describe, expect, it } from 'vitest'
 
 import type { CharacterDef, ContentIndex, DialogueDef } from '../src/engine/content'
+import { checkCanonData } from './canon-check'
 import { auditContent } from './factory'
 import { checkDocs } from './docs-check'
 import { fingerprintAll, guardProblems } from './content-guard'
@@ -16,6 +19,8 @@ import { checkInvariants } from './invariant-check'
 import { checkModel } from './model-check'
 import { checkPrices } from './price-check'
 import { lintProse } from './prose-lint'
+import { checkTimeline } from './timeline-validate'
+import { findEventEnvelopeIssues } from './content-lint'
 
 function indexOf(parts: {
   characters?: CharacterDef[]
@@ -24,6 +29,11 @@ function indexOf(parts: {
   return {
     characters: new Map((parts.characters ?? []).map((entry) => [entry.id, entry])),
     dialogues: new Map((parts.dialogues ?? []).map((entry) => [entry.id, entry])),
+    eras: new Map(),
+    phases: new Map(),
+    seasons: new Map(),
+    observances: new Map(),
+    astronomy: new Map(),
     events: new Map(),
     journal: new Map(),
   } as unknown as ContentIndex
@@ -532,5 +542,99 @@ describe('docs:check rejects missing and stale docs', () => {
     expect(problems).toContain('docs/design/cast-threads.md is stale; run pnpm docs:sync')
     expect(problems).toContain('STATUS.md has no active task line')
     expect(problems).toContain('docs/TOOLING.md does not document model:check')
+  })
+})
+
+describe('timeline:validate', () => {
+  it('passes a region whose single phase opens the calendar', () => {
+    const report = checkTimeline({
+      phases: new Map([['phase.test', { id: 'phase.test', region: 'region.test', from: '1230-01-01' }]]),
+    })
+
+    expect(report.ok).toBe(true)
+    expect(report.problems).toEqual([])
+  })
+
+  it('reports a gap between two phases of one region', () => {
+    const report = checkTimeline({
+      phases: new Map([
+        ['phase.one', { id: 'phase.one', region: 'region.test', from: '1230-01-01', to: '1220-01-01' }],
+        ['phase.two', { id: 'phase.two', region: 'region.test', from: '1200-01-01' }],
+      ]),
+    })
+
+    expect(report.ok).toBe(false)
+    expect(report.problems.join('\n')).toMatch(/phase gap/)
+  })
+
+  it('reports a season table that does not cover the year', () => {
+    const report = checkTimeline({
+      seasons: new Map([
+        ['season.one', { id: 'season.one', calendar: 'cal.test', fromDay: 0, toDay: 99 }],
+      ]),
+    })
+
+    expect(report.ok).toBe(false)
+    expect(report.problems.join('\n')).toMatch(/last 265 days/)
+  })
+})
+
+describe('event envelope lint', () => {
+  function eventsIndex(events: Record<string, unknown>[]): ContentIndex {
+    return {
+      events: new Map(events.map((event) => [String(event.id), event])),
+      destinations: new Map(),
+      routes: new Map(),
+      dialogues: new Map(),
+    } as unknown as ContentIndex
+  }
+
+  const base = {
+    id: 'evt.test.one',
+    kind: 'local',
+    scope: { destinations: ['dest.test'] },
+    effects: { flag: 'seen' },
+  }
+
+  it('flags a follow-up that names no event', () => {
+    const issues = findEventEnvelopeIssues(
+      eventsIndex([{ ...base, followUps: [{ event: 'evt.ghost' }] }]),
+    )
+    expect(issues.map((issue) => issue.message).join('\n')).toMatch(/unknown event "evt.ghost"/)
+  })
+
+  it('flags an event that can do nothing', () => {
+    const issues = findEventEnvelopeIssues(eventsIndex([{ ...base, effects: {} }]))
+    expect(issues.map((issue) => issue.message).join('\n')).toMatch(/can do nothing/)
+  })
+
+  it('flags a world event carrying a destination scope', () => {
+    const issues = findEventEnvelopeIssues(eventsIndex([{ ...base, kind: 'world' }]))
+    expect(issues.map((issue) => issue.message).join('\n')).toMatch(/world event/)
+  })
+
+  it('warns about an event nothing references', () => {
+    const issues = findEventEnvelopeIssues(eventsIndex([base]))
+    expect(issues.some((issue) => issue.level === 'warning' && /no pool/.test(issue.message))).toBe(true)
+  })
+})
+
+describe('canon data validation', () => {
+  it('rejects a canon fact list that is not JSON', () => {
+    const problems = checkCanonData(new Map([['canon/facts.json', '{ not json']]))
+    expect(problems.join('\n')).toMatch(/not valid JSON/)
+  })
+
+  it('rejects a fact row without an id or a taughtBy list', () => {
+    const problems = checkCanonData(
+      new Map([['canon/facts.json', JSON.stringify({ facts: [{ id: '', taughtBy: [] }, { id: 'a.b' }] })]]),
+    )
+    expect(problems.join('\n')).toMatch(/fact 0 has no id/)
+    expect(problems.join('\n')).toMatch(/fact "a\.b" has no taughtBy list/)
+  })
+
+  it('accepts the shipped canon fact list', () => {
+    const text = readFileSync('docs/design/canon/facts.json', 'utf8')
+    expect(checkCanonData(new Map([['canon/facts.json', text]]))).toEqual([])
   })
 })

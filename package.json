@@ -25,6 +25,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "content:lint": "tsx tools/content-lint.ts",
+    "timeline:validate": "tsx tools/timeline-validate.ts",
     "audio:build": "node tools/build-audio.mjs",
     "audio:check": "node tools/check-audio.mjs",
     "simulate": "tsx tools/simulate.ts",

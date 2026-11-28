@@ -61,6 +61,19 @@ export type DomainEvent =
   | { type: 'ArcAdvanced'; arc: string; beat: string }
   | { type: 'DeedRecorded'; deed: string; kind: string; subject: string }
   | { type: 'KnowledgeLearned'; fact: string; source: KnowledgeSource; belief: Belief }
+  | { type: 'FactAsserted'; fact: string; source: string; day: number }
+  | { type: 'PhaseChanged'; region: string; phase: string; source: string }
+  | { type: 'PropagationApplied'; propagation: string; target: string; source: string }
+  | {
+      type: 'PropagationClamped'
+      propagation: string
+      target: string
+      reason: string
+      source: string
+    }
+  | { type: 'RumorScheduled'; rumor: string; destination: string; dueDay: number }
+  | { type: 'RumorArrived'; rumor: string; destination: string; day: number }
+  | { type: 'MarketChanged'; destination: string; good: string; multiplier: number }
   | { type: 'EncounterPresented'; event: string }
   | { type: 'DialoguePresented'; dialogue: string; node: string }
   | { type: 'DialogueEnded'; dialogue: string }

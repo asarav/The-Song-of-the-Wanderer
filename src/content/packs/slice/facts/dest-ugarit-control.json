@@ -1,0 +1,14 @@
+{
+  "id": "dest.ugarit.control",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.ugarit",
+  "predicate": "control",
+  "value": "palace",
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented for play."
+  }
+}

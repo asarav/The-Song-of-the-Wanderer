@@ -1,6 +1,6 @@
 {
   "meta": {
-    "saveVersion": 7,
+    "saveVersion": 8,
     "engineVersion": "0.1.0",
     "contentVersions": {},
     "seed": "v0-golden",
@@ -14,7 +14,12 @@
     "destinationStates": {},
     "routeStates": {},
     "migrations": [],
-    "scheduled": []
+    "scheduled": [],
+    "facts": [],
+    "marketModifiers": [],
+    "pending": [],
+    "rumorDeliveries": [],
+    "phaseOverrides": {}
   },
   "player": {
     "identity": {

@@ -16,6 +16,33 @@
     "routes": [
       "route.ugarit-cyprus"
     ],
+    "phases": ["phase.levant.height", "phase.cyprus.harbour"],
+    "facts": [
+      "alashiya.nameless-buyer",
+      "amnit.buys-copper-on-the-island",
+      "archive.being-moved",
+      "coast.lights-are-farmsteads",
+      "cyprus.ada.blade-for-a-votive",
+      "cyprus.ada.father-sold-yard",
+      "cyprus.copper-by-weight",
+      "cyprus.copper.mold-night",
+      "dest.cyprus.control",
+      "dest.ugarit.control",
+      "displacement.inland-to-coast",
+      "kinyras.buys-at-yard-price",
+      "letter.addressed-from-ugarit",
+      "market.talk-of-the-road-inland",
+      "ninshubur.a-messengers-name",
+      "ninshubur.in-the-hymn",
+      "refugees.moving-to-ugarit",
+      "sibtu.household-settled",
+      "sibtu.husband-stayed-inland",
+      "sibtu.lives-in-workshop-quarter",
+      "ugarit.harbor-tax",
+      "ugarit.mole.night-watch",
+      "ugarit.warehouse.stores-cargo"
+    ],
+    "rumors": ["rumor.levant.grain-anxiety"],
     "goods": [
       "good.sibtu-cloth"
     ],

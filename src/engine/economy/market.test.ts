@@ -40,7 +40,7 @@ describe('deriveMarket', () => {
       ...ugarit,
       market: { ...ugarit.market, priceModifier: 0.1 },
     }
-    expect(buyPrice(state(), cheap, ugarit.market.goods[0]!, 'food')).toBe(1)
+    expect(buyPrice(state(), cheap, ugarit.market.goods[0]!, 'food', index)).toBe(1)
   })
 
   it('keeps a price the prose quotes fixed through a festival and fluent haggling', () => {
@@ -54,9 +54,9 @@ describe('deriveMarket', () => {
     festival.world.destinationStates['dest.ugarit'] = ['festival']
 
     // Untouched, the festival and fluent bargaining pay eight at the yard for this cloth.
-    expect(sellPrice(festival, market, { item: cloth.item, basePrice: 8, stock: 0 }, 'textile')).toBe(8)
-    expect(sellPrice(festival, market, cloth, 'textile')).toBe(5)
-    expect(buyPrice(festival, market, cloth, 'textile')).toBe(5)
+    expect(sellPrice(festival, market, { item: cloth.item, basePrice: 8, stock: 0 }, 'textile', index)).toBe(8)
+    expect(sellPrice(festival, market, cloth, 'textile', index)).toBe(5)
+    expect(buyPrice(festival, market, cloth, 'textile', index)).toBe(5)
   })
 
   it('shows a buying price above the selling price at the same stall', () => {
@@ -73,8 +73,8 @@ describe('deriveMarket', () => {
     if (!cyprus || !cyprusCopper || !ugaritCopper) throw new Error('copper fixture missing')
 
     // Ten to buy on Cyprus, twelve to sell at Ugarit: a real route, not a guaranteed loss.
-    expect(buyPrice(state(), cyprus, cyprusCopper, 'metal')).toBe(10)
-    expect(sellPrice(state(), ugarit, ugaritCopper, 'metal')).toBe(12)
+    expect(buyPrice(state(), cyprus, cyprusCopper, 'metal', index)).toBe(10)
+    expect(sellPrice(state(), ugarit, ugaritCopper, 'metal', index)).toBe(12)
   })
 
   it('says how much one trade can move, from the purse, the stock and the hold', () => {

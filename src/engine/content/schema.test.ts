@@ -84,6 +84,59 @@ describe('RouteSchema', () => {
  */
 const samples: Record<EntityFolder, Record<string, unknown>> = {
   climates: { id: 'climate.test', name: 'Coastal Levant', provenance },
+  eras: { id: 'era.test', name: 'A test era', from: '1230-01-01', provenance },
+  calendars: { id: 'cal.test', name: 'A test year', regions: ['region.test'], provenance },
+  seasons: {
+    id: 'season.test',
+    name: 'A test season',
+    calendar: 'cal.test',
+    fromDay: 0,
+    toDay: 364,
+    provenance,
+  },
+  observances: {
+    id: 'obs.test',
+    name: 'A test feast',
+    calendar: 'cal.test',
+    month: 1,
+    dayOfMonth: 2,
+    text: 'People gather.',
+    provenance,
+  },
+  astronomy: {
+    id: 'astro.test',
+    name: 'A reported sign',
+    day: '1230-02-03',
+    visibleRegions: ['region.test'],
+    reported: true,
+    text: 'Word comes of a sign.',
+    provenance,
+  },
+  phases: {
+    id: 'phase.test',
+    name: 'A test phase',
+    region: 'region.test',
+    from: '1230-01-01',
+    description: 'The region as it is.',
+    provenance,
+  },
+  facts: {
+    id: 'subject.test-predicate',
+    subject: 'subject.test',
+    predicate: 'holds',
+    value: true,
+    certainty: 'authored',
+    provenance,
+  },
+  rumors: {
+    id: 'rumor.test',
+    aboutKind: 'fact',
+    about: 'subject.test-predicate',
+    variants: [{ text: 'They say so.', distortion: 0 }],
+    baseDelayDays: 1,
+    hops: [{ destination: 'dest.test', delayDays: 1 }],
+    provenance,
+  },
   cultures: { id: 'culture.test', name: 'Coastal Levantine', provenance },
   languages: { id: 'lang.test', name: 'A trade tongue', trade: true, provenance },
   factions: {
@@ -181,7 +234,7 @@ const folders = Object.keys(ENTITY_SCHEMAS) as EntityFolder[]
 describe('entity schemas', () => {
   it('registers exactly the folders the schemas define', () => {
     expect(folders.sort()).toEqual(Object.keys(samples).sort())
-    expect(folders).toHaveLength(15)
+    expect(folders).toHaveLength(23)
   })
 
   it.each(folders)('accepts a minimal %s entity', (folder) => {

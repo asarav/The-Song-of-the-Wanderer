@@ -1,0 +1,14 @@
+{
+  "id": "coast.lights-are-farmsteads",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "region.levant",
+  "predicate": "lights-are-farmsteads",
+  "value": true,
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented for play."
+  }
+}

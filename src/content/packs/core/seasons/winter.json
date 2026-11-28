@@ -1,0 +1,32 @@
+{
+  "id": "season.winter",
+  "pack": "pack.core",
+  "contentVersion": 1,
+  "name": "Winter",
+  "calendar": "cal.levant",
+  "fromDay": 0,
+  "toDay": 89,
+  "marketMultiplier": 1.05,
+  "riskDelta": 6,
+  "weather": [
+    {
+      "id": "rain",
+      "text": "Rain comes in from the sea in long gray sheets."
+    },
+    {
+      "id": "cloud",
+      "text": "The sky is low and the light is flat."
+    },
+    {
+      "id": "cold-wind",
+      "text": "A cold wind works through the streets."
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "docs/design/05-the-world-in-1230.md §2"
+    ],
+    "notes": "The five seasons are the design palette, not a palaeoclimate record."
+  }
+}

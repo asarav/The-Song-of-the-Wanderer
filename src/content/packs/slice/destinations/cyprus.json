@@ -176,6 +176,20 @@
   "routes": [
     "route.ugarit-cyprus"
   ],
+  "phaseStates": [
+    {
+      "phase": "phase.cyprus.harbour",
+      "places": [
+        "act.cyprus.market",
+        "act.cyprus.harbour",
+        "act.cyprus.smithy",
+        "act.cyprus.inn"
+      ],
+      "routes": [
+        "route.ugarit-cyprus"
+      ]
+    }
+  ],
   "provenance": {
     "confidence": "strongly-supported",
     "sources": [

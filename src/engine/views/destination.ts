@@ -9,11 +9,24 @@
  * there; a character assigned to no place appears under "Elsewhere in the port".
  */
 
-import type { CharacterDef, PlaceAction, PlaceDef } from '../content'
+import type { CharacterDef, DestinationDef, PlaceAction, PlaceDef } from '../content'
 import type { ContentIndex } from '../content'
 import type { GameState } from '../state'
 import { deriveMarket, type MarketView } from '../economy'
 import { deriveRoute, type RouteView } from '../world'
+import { phaseAt } from '../time'
+
+/**
+ * The destination's content in the phase in force: its authored phase state, or the flat
+ * fields when the destination has not been given phase variants. One rule, one place.
+ */
+function phaseStateFor(state: GameState, destination: DestinationDef, index: ContentIndex) {
+  if (!destination.phaseStates || destination.phaseStates.length === 0) return null
+  const override = state.world.phaseOverrides[destination.region]
+  const phase = override ?? phaseAt(index, destination.region, state.calendar.day)?.id
+  if (!phase) return null
+  return destination.phaseStates.find((entry) => entry.phase === phase) ?? null
+}
 
 export interface PresentCharacter {
   id: string
@@ -33,6 +46,8 @@ export interface PlaceView {
   cast: PresentCharacter[]
   /** Only actions the place actually affords. Empty means the place is a scene, not a menu. */
   actions: PlaceAction[]
+  /** Why nothing here can be done today, when the designer wrote a reason. */
+  unavailableNote?: string
 }
 
 export interface DestinationView {
@@ -59,15 +74,25 @@ export function presentCharacters(
   const destination = index.destinations.get(destinationId)
   if (!destination) return []
 
+  const phase = phaseStateFor(state, destination, index)
+  const presence = new Map(
+    (phase?.cast ?? []).map((entry) => [entry.character, entry.presence] as const),
+  )
+
   const present: PresentCharacter[] = []
   for (const characterId of destination.cast) {
+    if (presence.get(characterId) === 'absent') continue
     const character = index.characters.get(characterId)
     if (!character) continue
 
     const runtime = state.narrative.characterStates[characterId]
+    // Authored presence in a phase can call someone a visitor who is not resident here;
+    // a runtime location still wins, because the world changed after the table was written.
     const location = runtime?.location ?? character.home
     const status = runtime?.status ?? 'alive'
-    if (location !== destinationId || status !== 'alive') continue
+    const authored = presence.get(characterId)
+    const here = authored === 'visitor' ? true : location === destinationId
+    if (!here || status !== 'alive') continue
 
     present.push({
       id: character.id,
@@ -88,6 +113,7 @@ function placeView(place: PlaceDef, present: PresentCharacter[]): PlaceView {
       .map((characterId) => byId.get(characterId))
       .filter((character): character is PresentCharacter => character !== undefined),
     actions: place.actions ?? [],
+    unavailableNote: place.unavailableNote,
   }
 }
 
@@ -99,16 +125,26 @@ export function deriveDestination(
   const destination = index.destinations.get(destinationId)
   if (!destination) return null
 
+  // A destination that does not exist in the region's current phase has no places, no
+  // market and no roads: it is not there yet, or not there any more.
+  const phase = phaseAt(index, destination.region, state.calendar.day)
+  if (phase?.destinations && !phase.destinations.includes(destination.id)) return null
+
+  const phaseState = phaseStateFor(state, destination, index)
   const present = presentCharacters(state, destination.id, index)
-  const assigned = new Set(destination.places.flatMap((place) => place.cast ?? []))
+  const places = phaseState?.places
+    ? destination.places.filter((place) => phaseState.places?.includes(place.id))
+    : destination.places
+  const assigned = new Set(places.flatMap((place) => place.cast ?? []))
   const states = state.world.destinationStates[destination.id] ?? []
+  const routeIds = phaseState?.routes ?? destination.routes
 
   return {
     id: destination.id,
     name: destination.name,
     kind: destination.kind,
-    intro: destination.intro,
-    introBeatArt: destination.beatArt,
+    intro: phaseState?.intro ?? destination.intro,
+    introBeatArt: phaseState?.beatArt ?? destination.beatArt,
     states,
     stateNotes: Object.fromEntries(
       states.flatMap((name) => {
@@ -116,11 +152,11 @@ export function deriveDestination(
         return note ? [[name, note] as const] : []
       }),
     ),
-    places: destination.places.map((place) => placeView(place, present)),
+    places: places.map((place) => placeView(place, present)),
     elsewhere: present.filter((character) => !assigned.has(character.id)),
     // A road the traveller has not learned of is not theirs to see yet: naming it on the
     // port screen would leak a destination before any character, rumor or map disclosed it.
-    routes: destination.routes
+    routes: routeIds
       .map((routeId) => deriveRoute(state, routeId, index))
       .filter((view): view is RouteView => view !== null && view.known),
     market: deriveMarket(state, destination.id, index),

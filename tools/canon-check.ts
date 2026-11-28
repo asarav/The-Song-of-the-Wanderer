@@ -32,9 +32,52 @@ const ROOT = 'docs/design'
 const REGISTER = 'docs/design/canon/README.md'
 const CONTENT = 'src/content/packs'
 /** Canon documents that are data rather than prose, so they cannot carry front matter. */
-const CANON_JSON = ['cast.json', 'facts.json']
+const CANON_JSON = ['cast.json', 'canon/facts.json']
 /** Folders whose documents are produced by a tool or are themselves working material. */
 const EXEMPT = [/^generated\//, /^briefs\//, /^cards\//, /^stories\//, /^bench\//, /^canon\/README\.md$/]
+
+/**
+ * Canon data, not just canon presence. A registered JSON file that does not parse, or a
+ * fact list whose rows have no usable id, is a claim nothing can check — and it used to
+ * pass because only the file name was looked at.
+ */
+export function checkCanonData(documents: Map<string, string>): string[] {
+  const problems: string[] = []
+
+  for (const [path, text] of documents) {
+    let parsed: unknown
+    try {
+      parsed = JSON.parse(text)
+    } catch {
+      problems.push(`${ROOT}/${path} is not valid JSON`)
+      continue
+    }
+
+    if (path === 'canon/facts.json') {
+      const facts = (parsed as { facts?: unknown }).facts
+      if (!Array.isArray(facts)) {
+        problems.push(`${ROOT}/${path} has no facts array`)
+        continue
+      }
+      const seen = new Set<string>()
+      for (const [index, row] of facts.entries()) {
+        const id = (row as { id?: unknown }).id
+        if (typeof id !== 'string' || id.length === 0) {
+          problems.push(`${ROOT}/${path} fact ${index} has no id`)
+          continue
+        }
+        if (seen.has(id)) problems.push(`${ROOT}/${path} lists fact "${id}" twice`)
+        seen.add(id)
+        const taughtBy = (row as { taughtBy?: unknown }).taughtBy
+        if (!Array.isArray(taughtBy) || taughtBy.some((entry) => typeof entry !== 'string')) {
+          problems.push(`${ROOT}/${path} fact "${id}" has no taughtBy list`)
+        }
+      }
+    }
+  }
+
+  return problems
+}
 
 export interface CanonSnapshot {
   /** Path relative to `docs/design`, all slashes forward. */
@@ -157,6 +200,13 @@ async function main(): Promise<void> {
     content: await walkContent(),
     canonJson: CANON_JSON.filter((name) => existsSync(join(ROOT, name))),
   })
+
+  const dataDocuments = new Map<string, string>()
+  for (const name of CANON_JSON) {
+    const path = join(ROOT, name)
+    if (existsSync(path)) dataDocuments.set(name, (await readText(path)) ?? '')
+  }
+  problems.push(...checkCanonData(dataDocuments))
   for (const problem of problems) console.log(`canon:check ${problem}`)
 
   const canon = [...files].filter(([, text]) => statusOf(text) === 'canon').map(([path]) => path)

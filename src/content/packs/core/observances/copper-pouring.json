@@ -1,0 +1,20 @@
+{
+  "id": "obs.cyprus.copper-pouring",
+  "pack": "pack.core",
+  "contentVersion": 1,
+  "name": "The pouring",
+  "calendar": "cal.levant",
+  "month": 6,
+  "dayOfMonth": 3,
+  "days": 1,
+  "regions": [
+    "region.cyprus"
+  ],
+  "text": "The smiths pour a charge for the goddess of the hill and the yard stops work to watch.",
+  "marketMultiplier": 1.05,
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "An invented local observance in a real industry; it claims no attested rite."
+  }
+}

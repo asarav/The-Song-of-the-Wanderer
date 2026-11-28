@@ -10,8 +10,9 @@
  * - the player-facing stores are `knowledge`, never `world` truth.
  *
  * The slice needs `world.destinationStates`, `world.routeStates`, `world.migrations`, and
- * `world.scheduled` because events author them (ADR-0007). Eras, region phases, and the
- * facts ledger arrive with save v2 in M5.
+ * `world.scheduled` because events author them (ADR-0007). Save v8 adds the phase
+ * exceptions and the facts ledger (M5, ADR-0022 / ADR-0023). Eras, region phases and
+ * seasons themselves are derived and are never stored.
  */
 
 import { z } from 'zod'
@@ -170,12 +171,71 @@ export const ScheduledEventSchema = z
   })
   .strict()
 
+/**
+ * One asserted fact with a validity window. Definitions live in content; this is the
+ * world's memory of what was asserted and when (ADR-0023). `certainty` is authored, not a
+ * guess the engine makes.
+ */
+export const FactRecordSchema = z
+  .object({
+    fact: IdSchema,
+    validFrom: DaySchema,
+    validTo: DaySchema.optional(),
+    source: IdSchema,
+  })
+  .strict()
+
+/**
+ * A propagation deferred by `afterDays`. It is stored because it has not happened yet;
+ * once it fires it is removed and its consequences are ordinary state.
+ */
+export const PendingPropagationSchema = z
+  .object({
+    dueDay: DaySchema,
+    source: IdSchema,
+    propagation: z.record(z.string(), z.unknown()),
+  })
+  .strict()
+
+/** An authored market consequence of an event: a multiplier and a stock shift. */
+export const MarketModifierSchema = z
+  .object({
+    destination: IdSchema,
+    good: IdSchema,
+    priceMultiplier: z.number().min(0.1).max(10),
+    availabilityDelta: z.int().optional(),
+    source: IdSchema,
+  })
+  .strict()
+
+/** A rumor that has been sent but has not arrived yet, with its computed reliability. */
+export const RumorDeliverySchema = z
+  .object({
+    rumor: IdSchema,
+    destination: IdSchema,
+    dueDay: DaySchema,
+    reliability: z.number().min(0).max(1),
+    source: IdSchema,
+  })
+  .strict()
+
 export const WorldSchema = z
   .object({
+    /** Authored local deltas (tense, festival, ...); never a derived display value. */
     destinationStates: z.record(z.string(), z.array(z.string())),
     routeStates: z.record(z.string(), z.enum(ROUTE_STATES)),
     migrations: z.array(MigrationRecordSchema),
     scheduled: z.array(ScheduledEventSchema),
+    /** Event-set phase exceptions. A region without one derives its phase from the table. */
+    phaseOverrides: z.record(z.string(), IdSchema),
+    /** Asserted facts with validity windows, including closed revisions. */
+    facts: z.array(FactRecordSchema),
+    /** Consequences scheduled by `afterDays`, not yet applied. */
+    pending: z.array(PendingPropagationSchema),
+    /** Authored market consequences of events. */
+    marketModifiers: z.array(MarketModifierSchema),
+    /** Rumors in transit. */
+    rumorDeliveries: z.array(RumorDeliverySchema),
   })
   .strict()
 
@@ -268,6 +328,8 @@ export const KnowledgeEntrySchema = z
     reliability: z.number().min(0).max(1),
     belief: z.enum(BELIEFS),
     detail: z.string().optional(),
+    /** The rumor that carried it, when the source is `rumor`. */
+    rumor: IdSchema.optional(),
   })
   .strict()
 
@@ -447,6 +509,10 @@ export const GameStateSchema = z
 export type Meta = z.infer<typeof MetaSchema>
 export type Calendar = z.infer<typeof CalendarSchema>
 export type WorldState = z.infer<typeof WorldSchema>
+export type FactRecord = z.infer<typeof FactRecordSchema>
+export type PendingPropagation = z.infer<typeof PendingPropagationSchema>
+export type MarketModifierRecord = z.infer<typeof MarketModifierSchema>
+export type RumorDelivery = z.infer<typeof RumorDeliverySchema>
 export type MigrationRecord = z.infer<typeof MigrationRecordSchema>
 export type ScheduledEvent = z.infer<typeof ScheduledEventSchema>
 export type CargoEntry = z.infer<typeof CargoEntrySchema>

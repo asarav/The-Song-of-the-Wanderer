@@ -38,6 +38,7 @@ const content: DslContent = {
   routeClosedWhen: () => undefined,
   itemWeight: () => 1,
   afflictionTreatments: () => [],
+  seasonAt: () => undefined,
 }
 
 function base(): GameState {
@@ -58,7 +59,7 @@ describe('dsl module public surface', () => {
   it('publishes both vocabularies as { schema, run } registries', () => {
     expect(conditionAtomNames()).toEqual(Object.keys(CONDITION_ATOMS).sort())
     expect(effectAtomNames()).toEqual(Object.keys(EFFECT_ATOMS).sort())
-    expect(conditionAtomNames()).toHaveLength(19)
+    expect(conditionAtomNames()).toHaveLength(20)
     expect(effectAtomNames()).toHaveLength(25)
 
     for (const atom of Object.values(CONDITION_ATOMS)) {

@@ -37,6 +37,8 @@ export interface DslContent {
   itemWeight(id: string): number
   /** The treatment tags that cure an affliction. An unknown id has none. */
   afflictionTreatments(id: string): readonly string[]
+  /** The season id in force on a day, from the authored table. Absent without seasons. */
+  seasonAt(day: number): string | undefined
 }
 
 export interface ConditionContext {
@@ -78,6 +80,8 @@ export type Condition =
   | { regardBand: { character: string; band: RegardBand } }
   /** An explicit promise or debt that is still open. */
   | { promiseOpen: string }
+  /** The authored season in force today (`season.winter`, ...). */
+  | { season: string }
   | { chance: { p: number; stream?: RngStream } }
 
 export type Effect =

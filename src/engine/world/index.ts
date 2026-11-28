@@ -2,3 +2,8 @@
 
 export * from './routes'
 export * from './hazard'
+export * from './dayContext'
+export * from './facts'
+export * from './knowledge'
+export * from './propagation'
+export * from './rumors'

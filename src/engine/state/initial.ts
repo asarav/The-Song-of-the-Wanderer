@@ -78,6 +78,11 @@ export function createInitialState(input: NewGameInput): GameState {
       routeStates: {},
       migrations: [],
       scheduled: [],
+      phaseOverrides: {},
+      facts: [],
+      pending: [],
+      marketModifiers: [],
+      rumorDeliveries: [],
     },
     player: {
       identity: {

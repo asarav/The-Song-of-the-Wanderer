@@ -18,6 +18,7 @@ import {
   buildContentIndex,
   contentErrorCount,
   type ContentCounts,
+  type ContentIndex,
   type ContentIssue,
   type RawEntityFile,
   type RawPack,
@@ -393,6 +394,97 @@ export function findCargoClaimIssues(packs: RawPack[]): ContentIssue[] {
   return issues
 }
 
+/**
+ * The event envelope, where a mistake is invisible until the scene never fires.
+ *
+ * A follow-up to an event that does not exist is an error. An event with no scene, no
+ * effects and no journal is an error: it can do nothing. A kind/scope mismatch is an
+ * error for `world` and `regional` (the tiers whose scope is the point) and a warning for
+ * `local`. An event nothing references is a warning rather than an error until the
+ * coverage tool exists: a storylet may be reached through a mechanism this linter cannot
+ * see yet.
+ */
+export function findEventEnvelopeIssues(index: ContentIndex): ContentIssue[] {
+  const issues: ContentIssue[] = []
+  const ids = new Set(index.events.keys())
+  const referenced = new Set<string>()
+
+  const visit = (value: unknown): void => {
+    if (typeof value === 'string') {
+      if (ids.has(value)) referenced.add(value)
+      return
+    }
+    if (Array.isArray(value)) {
+      for (const entry of value) visit(entry)
+      return
+    }
+    if (isRecord(value)) {
+      for (const entry of Object.values(value)) visit(entry)
+    }
+  }
+
+  for (const destination of index.destinations.values()) visit(destination)
+  for (const route of index.routes.values()) visit(route)
+  for (const dialogue of index.dialogues.values()) visit(dialogue)
+  for (const event of index.events.values()) {
+    visit(event.effects)
+    visit(event.followUps)
+    visit(event.propagation)
+  }
+
+  const scoped = (event: { scope?: { destinations?: string[]; routes?: string[]; waypoints?: string[] } }): boolean =>
+    Boolean(event.scope?.destinations?.length || event.scope?.routes?.length || event.scope?.waypoints?.length)
+
+  for (const event of index.events.values()) {
+    const path = `events/${event.id}`
+    const hasScene = Boolean(event.scene)
+    const hasEffects = Object.keys(event.effects ?? {}).length > 0
+    if (!hasScene && !hasEffects) {
+      issues.push({
+        level: 'error',
+        path,
+        message: 'event has no scene, no effects and no journal entry: it can do nothing',
+      })
+    }
+
+    for (const followUp of event.followUps ?? []) {
+      if (ids.has(followUp.event)) continue
+      issues.push({
+        level: 'error',
+        path,
+        message: `follow-up names unknown event "${followUp.event}"`,
+      })
+    }
+
+    if (event.kind === 'world' && scoped(event)) {
+      issues.push({
+        level: 'error',
+        path,
+        message: 'a world event may not carry a destination, route or waypoint scope',
+      })
+    }
+    if (event.kind === 'regional' && !(event.scope?.regions?.length ?? 0)) {
+      issues.push({ level: 'error', path, message: 'a regional event must name its regions' })
+    }
+    if (event.kind === 'local' && !scoped(event)) {
+      issues.push({
+        level: 'warning',
+        path,
+        message: 'a local event names no destination, route or waypoint',
+      })
+    }
+    if (!referenced.has(event.id)) {
+      issues.push({
+        level: 'warning',
+        path,
+        message: 'no pool, follow-up or schedule names this event',
+      })
+    }
+  }
+
+  return issues
+}
+
 export async function lintContentDirectory(
   root: string,
   options: { skipFixtures?: boolean } = {},
@@ -406,6 +498,7 @@ export async function lintContentDirectory(
       ...findScriptReadingIssues(loaded.packs),
       ...findDeveloperProseIssues(loaded.packs),
       ...findCargoClaimIssues(loaded.packs),
+      ...findEventEnvelopeIssues(built.index),
     ],
     counts: built.counts,
   }

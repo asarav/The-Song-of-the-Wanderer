@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest'
 
 import { createInitialState } from '../state'
+import { testContent } from '../testing'
+import { deriveDayContext } from '../world'
 import { SAVE_FORMAT_VERSION } from '../version'
 import { deserialize, inspectSave, serialize, type SaveErrorCode } from './serialize'
 import { MIGRATIONS, migrateOnce, migrationFrom } from './migrations'
 import roundTripV5Fixture from './__fixtures__/round-trip-v5.json'
 import roundTripV6Fixture from './__fixtures__/round-trip-v6.json'
 import roundTripFixture from './__fixtures__/round-trip-v7.json'
+import roundTripMigrated from './__fixtures__/round-trip-v7-migrated.json'
 import roundTripV4Fixture from './__fixtures__/round-trip-v4.json'
 import roundTripV3Fixture from './__fixtures__/round-trip-v3.json'
 import roundTripV1Fixture from './__fixtures__/round-trip-v1.json'
@@ -86,13 +89,13 @@ describe('serialize / deserialize', () => {
     expect(loaded.state.player.location).toBe('dest.cyprus')
     expect(loaded.state.player.money).toBe(55)
     expect(loaded.state.meta.seed).toBe('old-run')
-    expect(loaded.state.meta.saveVersion).toBe(7)
+    expect(loaded.state.meta.saveVersion).toBe(8)
   })
 
   it('reports a missing migration rather than guessing', () => {
     const envelope = { saveVersion: 0, seed: 'x' }
     expect(migrateOnce(envelope, 0)).not.toBeNull()
-    expect(Object.keys(MIGRATIONS)).toEqual(['0', '1', '2', '3', '4', '5', '6'])
+    expect(Object.keys(MIGRATIONS)).toEqual(['0', '1', '2', '3', '4', '5', '6', '7'])
     expect(migrateOnce(envelope, 42)).toBeNull()
   })
 
@@ -102,7 +105,7 @@ describe('serialize / deserialize', () => {
     expect(loaded.ok).toBe(true)
     if (!loaded.ok) return
     expect(loaded.migratedFrom).toBe(3)
-    expect(loaded.state.meta.saveVersion).toBe(7)
+    expect(loaded.state.meta.saveVersion).toBe(8)
     expect(loaded.state.player.afflictions).toEqual([])
   })
 
@@ -112,7 +115,7 @@ describe('serialize / deserialize', () => {
     expect(loaded.ok).toBe(true)
     if (!loaded.ok) return
     expect(loaded.migratedFrom).toBe(4)
-    expect(loaded.state.meta.saveVersion).toBe(7)
+    expect(loaded.state.meta.saveVersion).toBe(8)
     expect(loaded.state.meta.difficulty).toBe('wanderer')
   })
 })
@@ -264,7 +267,7 @@ describe('checked-in fixtures', () => {
     expect(loaded.migratedFrom).toBe(5)
     expect(loaded.state.narrative.promises).toEqual([])
     expect(loaded.state.narrative.characterStates['char.ugarit.amnit']?.topics).toEqual([])
-    expect(loaded.state.meta.saveVersion).toBe(7)
+    expect(loaded.state.meta.saveVersion).toBe(8)
   })
 
   it('migrates a v6 save by giving every existing promise the player as debtor', () => {
@@ -274,39 +277,100 @@ describe('checked-in fixtures', () => {
     if (!loaded.ok) return
     expect(loaded.migratedFrom).toBe(6)
     expect(loaded.state.narrative.promises).toEqual([])
-    expect(loaded.state.meta.saveVersion).toBe(7)
+    expect(loaded.state.meta.saveVersion).toBe(8)
   })
 
-  it('restores the real round-trip save deep-equal, counter and calendar included', () => {
+  it('migrates the real v7 save into the v8 ledger shape, everything else intact', () => {
     const loaded = deserialize(roundTripFixture)
 
     expect(loaded.ok).toBe(true)
     if (!loaded.ok) return
-    expect(loaded.migratedFrom).toBeUndefined()
-    expect(loaded.state).toEqual(roundTripFixture.state)
+    expect(loaded.migratedFrom).toBe(7)
+    expect(loaded.state).toEqual(roundTripMigrated.state)
+    // The parts a migration must not disturb.
     expect(loaded.state.calendar.day).toBe(93)
     expect(loaded.state.meta.eventSequence).toBe(21)
     expect(loaded.state.player.location).toBe('dest.cyprus')
     expect(loaded.state.meta.seed).toBe('scenario-001')
+    expect(loaded.state.world.facts).toEqual([])
+    expect(loaded.state.world.phaseOverrides).toEqual({})
   })
 
-  it('serialises the restored fixture back to the same bytes', () => {
+  it('serialises the migrated fixture back to the same bytes', () => {
     const loaded = deserialize(roundTripFixture)
     if (!loaded.ok) throw new Error(loaded.error.message)
 
-    const again = serialize(loaded.state, { savedAt: roundTripFixture.savedAt })
-    expect(again).toEqual(roundTripFixture)
-    expect(JSON.stringify(again)).toBe(JSON.stringify(roundTripFixture))
+    const again = serialize(loaded.state, { savedAt: roundTripMigrated.savedAt })
+    expect(again).toEqual(roundTripMigrated)
+    expect(JSON.stringify(again)).toBe(JSON.stringify(roundTripMigrated))
   })
 })
 
 describe('inspectSave', () => {
   it('prints the parts of a save a human needs', () => {
     const dump = inspectSave(stateB())
-    expect(dump).toContain('save      v7')
+    expect(dump).toContain('save      v8')
     expect(dump).toContain('road      wanderer')
     expect(dump).toContain('location  dest.cyprus')
     expect(dump).toContain('good.copper x2')
     expect(dump).toContain('journal   1 entries')
+  })
+})
+
+describe('what a save does not contain', () => {
+  it('never stores the derived timeline', () => {
+    const text = JSON.stringify(serialize(stateA(), { savedAt: '2026-01-01T00:00:00.000Z' }))
+
+    for (const derived of ['"season"', '"era":', '"weather"', '"phase":', '"observances"']) {
+      expect(text).not.toContain(derived)
+    }
+  })
+
+  it('round-trips the v8 world partition, facts and pending and all', () => {
+    const at = stateA()
+    at.world.facts.push({ fact: 'ugarit.gate-count', validFrom: 2, source: 'test' })
+    at.world.phaseOverrides['region.levant'] = 'phase.levant.height'
+    at.world.pending.push({
+      dueDay: 9,
+      source: 'test',
+      propagation: { to: 'routeState', route: 'route.ugarit-cyprus', state: 'closed' },
+    })
+    at.world.rumorDeliveries.push({
+      rumor: 'rumor.test',
+      destination: 'dest.ugarit',
+      dueDay: 6,
+      reliability: 0.5,
+      source: 'test',
+    })
+    at.world.marketModifiers.push({
+      destination: 'dest.ugarit',
+      good: 'good.grain',
+      priceMultiplier: 1.2,
+      source: 'propagation',
+    })
+
+    const envelope = serialize(at, { savedAt: '2026-01-01T00:00:00.000Z' })
+    const loaded = deserialize(envelope)
+    if (!loaded.ok) throw new Error(loaded.error.message)
+
+    expect(loaded.state).toEqual(at)
+  })
+})
+
+describe('derivation survives a save', () => {
+  it('derives the same day context before and after a round trip', () => {
+    const before = stateA()
+    const index = testContent()
+    const first = deriveDayContext(before, 'region.levant', index)
+
+    const loaded = deserialize(serialize(before, { savedAt: '2026-01-01T00:00:00.000Z' }))
+    if (!loaded.ok) throw new Error(loaded.error.message)
+
+    expect(deriveDayContext(loaded.state, 'region.levant', index)).toEqual(first)
+  })
+
+  it('keeps the slice save under 64 KB', () => {
+    const bytes = Buffer.byteLength(JSON.stringify(roundTripMigrated), 'utf8')
+    expect(bytes).toBeLessThan(64 * 1024)
   })
 })

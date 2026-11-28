@@ -285,6 +285,7 @@ describe('condition atoms', () => {
         'regardBand',
         'relationship',
         'routeOpen',
+        'season',
         'topicAsked',
       ].sort(),
     )
@@ -320,6 +321,7 @@ function samplePayload(name: string): unknown {
     knowsFact: 'ugarit.harbor-tax',
     regardBand: { character: 'char.ugarit.amnit', band: 'warm' },
     promiseOpen: 'promise.test',
+    season: 'season.year',
     chance: { p: 0.5 },
   }
   return samples[name]
@@ -424,6 +426,7 @@ const invalidPayloads: Record<string, unknown> = {
   knowsFact: '',
   regardBand: { character: 'char.ugarit.amnit', band: 'fond' },
   promiseOpen: '',
+  season: '',
   chance: { p: 2 },
 }
 

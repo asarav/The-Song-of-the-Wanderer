@@ -327,15 +327,21 @@ the timeline. See ADR-0005 and `SCALING.md` §6.
 
 ```ts
 WorldState = {
-  era: EraId
-  regionPhases: Record<RegionId, PhaseId>
-  destinationDeltas: Record<DestinationId, DestinationDelta>
+  destinationStates: Record<DestinationId, string[]>
   routeStates: Record<RouteId, RouteState>
-  facts: Fact[]                      // asserted, with validity windows
-  scheduled: ScheduledEvent[]
   migrations: MigrationRecord[]
+  scheduled: ScheduledEvent[]
+  phaseOverrides: Record<RegionId, PhaseId>   // the only persisted timeline value
+  facts: FactRecord[]                         // asserted, with validity windows
+  pending: PendingPropagation[]               // deferred application
+  marketModifiers: MarketModifier[]           // event consequences, with a source
+  rumorDeliveries: RumorDelivery[]            // scheduled tellings, not yet knowledge
 }
 ```
+
+Era, phase, season, climate, observance and `DayContext` are **derived** from the day and
+the authored tables and are not in this partition (ADR-0022). Only an event's exception,
+`phaseOverrides`, is stored.
 
 Derivation must be pure and testable: `deriveDestination(world, destinationId, content)`
 returns the current state. A save that stores a derived value as truth is a bug.

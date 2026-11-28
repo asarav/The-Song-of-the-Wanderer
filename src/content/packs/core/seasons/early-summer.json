@@ -1,0 +1,32 @@
+{
+  "id": "season.early-summer",
+  "pack": "pack.core",
+  "contentVersion": 1,
+  "name": "Early summer",
+  "calendar": "cal.levant",
+  "fromDay": 150,
+  "toDay": 209,
+  "marketMultiplier": 0.95,
+  "riskDelta": 0,
+  "weather": [
+    {
+      "id": "golden-grain",
+      "text": "The grain is gold and the threshing floors are busy."
+    },
+    {
+      "id": "dry-wind",
+      "text": "A dry wind carries dust along the quay."
+    },
+    {
+      "id": "clear",
+      "text": "The light is hard and the horizon very far away."
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "docs/design/05-the-world-in-1230.md §2"
+    ],
+    "notes": "The five seasons are the design palette, not a palaeoclimate record."
+  }
+}

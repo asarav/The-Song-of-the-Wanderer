@@ -1,0 +1,14 @@
+{
+  "id": "archive.being-moved",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.ugarit",
+  "predicate": "archive-being-moved",
+  "value": true,
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented for play."
+  }
+}

@@ -14,6 +14,9 @@ import type { ContentIndex } from '../content'
 import type { RngCursor } from '../rng'
 import type { GameState, ScheduledEvent } from '../state'
 import type { DomainEvent } from '../kernel'
+import { hash32 } from '../text/hash'
+import { tryParseDate } from '../time'
+import { applyPropagations, runPendingPropagations, variantFor } from '../world'
 
 export interface SchedulerContext {
   state: GameState
@@ -39,16 +42,34 @@ export function isOnCooldown(state: GameState, event: EventDef): boolean {
 }
 
 /** Where the player is: a destination ID, or a route ID while travelling. */
-function playerScopeMatches(state: GameState, event: EventDef): boolean {
+function playerScopeMatches(state: GameState, event: EventDef, index: ContentIndex): boolean {
   const scope = event.scope
   if (!scope) return true
 
   const location = state.player.location
   const inDestinations = scope.destinations?.includes(location) ?? false
   const onRoute = scope.routes?.includes(location) ?? false
-  const hasScope = Boolean(scope.destinations?.length || scope.routes?.length)
+  const waypoint =
+    scope.waypoints?.some((entry) => {
+      const [routeId, waypointId] = entry.split('#')
+      return routeId === location && Boolean(waypointId)
+    }) ?? false
+  const inRegions =
+    scope.regions?.some((region) => {
+      const destination = index.destinations.get(location)
+      if (destination) return destination.region === region
+      const route = index.routes.get(location)
+      if (!route) return false
+      return (
+        index.destinations.get(route.from)?.region === region ||
+        index.destinations.get(route.to)?.region === region
+      )
+    }) ?? false
+  const hasScope = Boolean(
+    scope.destinations?.length || scope.routes?.length || scope.regions?.length || scope.waypoints?.length,
+  )
   if (!hasScope) return true
-  return inDestinations || onRoute
+  return inDestinations || onRoute || waypoint || inRegions
 }
 
 export function isEligible(
@@ -56,17 +77,35 @@ export function isEligible(
   event: EventDef,
   content: DslContent,
   rng: RngCursor,
+  index?: ContentIndex,
 ): boolean {
   if (isOnCooldown(state, event)) return false
-  if (!playerScopeMatches(state, event)) return false
+  if (event.dateRange) {
+    const from = tryParseDate(event.dateRange.from)
+    const to = event.dateRange.to ? tryParseDate(event.dateRange.to) : Infinity
+    if (from === null || (to !== null && state.calendar.day < from)) return false
+    if (to !== Infinity && to !== null && state.calendar.day > to) return false
+  }
+  if (index && !playerScopeMatches(state, event, index)) return false
   return evaluateCondition(event.conditions, { state, content, rng })
 }
 
-export function dueScheduled(state: GameState): ScheduledEvent[] {
+/**
+ * Due events in firing order: earliest day, then the event's authored priority, then ID.
+ * Priority is authored on every event and used to be ignored; a major event that is due
+ * today must not wait behind a storylet that happens to sort first.
+ */
+export function dueScheduled(state: GameState, index?: ContentIndex): ScheduledEvent[] {
   return state.world.scheduled
     .filter((entry) => entry.dueDay <= state.calendar.day)
     .slice()
-    .sort((a, b) => (a.dueDay === b.dueDay ? a.event.localeCompare(b.event) : a.dueDay - b.dueDay))
+    .sort((a, b) => {
+      if (a.dueDay !== b.dueDay) return a.dueDay - b.dueDay
+      const left = index?.events.get(a.event)?.priority ?? 0
+      const right = index?.events.get(b.event)?.priority ?? 0
+      if (left !== right) return right - left
+      return a.event.localeCompare(b.event)
+    })
 }
 
 function removeScheduled(state: GameState, entry: ScheduledEvent): void {
@@ -80,10 +119,25 @@ export function applyEvent(
   event: EventDef,
   options: { presentScene?: boolean } = {},
 ): { presented: boolean } {
+  // `once` is not re-entered: a scheduled entry that fires twice is a content bug, and the
+  // cooldown record is what makes the second refusal visible instead of silent.
+  if (event.once && lastFiredDay(ctx.state, event.id) !== undefined) {
+    ctx.events.push({ type: 'EffectSkipped', effect: event.id, reason: 'event already fired' })
+    return { presented: false }
+  }
+
   ctx.state.narrative.storyletCooldowns[event.id] = ctx.state.calendar.day
   ctx.events.push({ type: 'EventFired', event: event.id })
 
   applyEffects(event.effects, ctx)
+  applyPropagations(ctx, event.propagation, event.id)
+
+  for (const followUp of event.followUps ?? []) {
+    if (followUp.conditions && !evaluateCondition(followUp.conditions, ctx)) continue
+    const dueDay = ctx.state.calendar.day + (followUp.inDays ?? 0)
+    ctx.state.world.scheduled.push({ event: followUp.event, dueDay, source: event.id })
+    ctx.events.push({ type: 'EventScheduled', event: followUp.event, dueDay })
+  }
 
   if (typeof event.journal === 'string') {
     if (!ctx.state.knowledge.journalEntries.includes(event.journal)) {
@@ -114,8 +168,11 @@ export function applyEvent(
  * due events stay scheduled and fire on the next command.
  */
 export function fireDue(ctx: SchedulerContext): void {
+  runPendingPropagations(ctx)
+  deliverRumors(ctx)
+
   for (let chain = 0; chain < MAX_CHAIN; chain += 1) {
-    const due = dueScheduled(ctx.state)
+    const due = dueScheduled(ctx.state, ctx.index)
     const next = due[0]
     if (!next) return
 
@@ -125,10 +182,52 @@ export function fireDue(ctx: SchedulerContext): void {
       ctx.events.push({ type: 'EffectSkipped', effect: next.event, reason: 'unknown event' })
       continue
     }
-    if (!isEligible(ctx.state, event, ctx.content, ctx.rng)) continue
+    if (!isEligible(ctx.state, event, ctx.content, ctx.rng, ctx.index)) continue
 
     const applied = applyEvent(ctx, event)
     if (applied.presented) return
+  }
+}
+
+/**
+ * Deliver rumors whose day has come. The entry is knowledge, not truth: it records what the
+ * traveller was told, with the variant's own words and its reliability after the hops.
+ */
+export function deliverRumors(ctx: SchedulerContext): void {
+  const due = ctx.state.world.rumorDeliveries
+    .filter((entry) => entry.dueDay <= ctx.state.calendar.day)
+    .sort((a, b) => (a.dueDay === b.dueDay ? a.rumor.localeCompare(b.rumor) : a.dueDay - b.dueDay))
+
+  for (const delivery of due) {
+    const at = ctx.state.world.rumorDeliveries.indexOf(delivery)
+    if (at >= 0) ctx.state.world.rumorDeliveries.splice(at, 1)
+    const rumor = ctx.index.rumors.get(delivery.rumor)
+    if (!rumor) {
+      ctx.events.push({ type: 'EffectSkipped', effect: delivery.rumor, reason: 'unknown rumor' })
+      continue
+    }
+
+    const roll = hash32(`${ctx.state.meta.seed}|${rumor.id}|${delivery.destination}|${delivery.dueDay}`)
+    const variant = variantFor(rumor, (roll % 1000) / 1000, (condition) =>
+      evaluateCondition(condition, ctx),
+    )
+
+    ctx.state.knowledge.entries.push({
+      fact: rumor.about,
+      learnedAt: ctx.state.calendar.day,
+      source: 'rumor',
+      reliability: Math.max(0, Math.min(1, delivery.reliability * (1 - variant.distortion * 0.5))),
+      belief: 'believed',
+      detail: variant.text,
+      rumor: rumor.id,
+    })
+    ctx.events.push({ type: 'KnowledgeLearned', fact: rumor.about, source: 'rumor', belief: 'believed' })
+    ctx.events.push({
+      type: 'RumorArrived',
+      rumor: rumor.id,
+      destination: delivery.destination,
+      day: ctx.state.calendar.day,
+    })
   }
 }
 
@@ -146,13 +245,18 @@ export function selectEncounter(
     .map((candidate) => ({ event: ctx.index.events.get(candidate.event), weight: candidate.weight }))
     .filter((entry): entry is { event: EventDef; weight: number } => Boolean(entry.event))
     .filter((entry) => !entry.event.major)
-    .filter((entry) => isEligible(ctx.state, entry.event, ctx.content, ctx.rng))
+    .filter((entry) => entry.weight > 0)
+    .filter((entry) => isEligible(ctx.state, entry.event, ctx.content, ctx.rng, ctx.index))
 
   if (eligible.length === 0) return null
 
+  // Priority first, then seeded weight within the winning priority. A quiet scene with a
+  // higher authored priority must not be drowned out by a larger pool of small ones.
+  const best = Math.max(...eligible.map((entry) => entry.event.priority))
+  const pool = eligible.filter((entry) => entry.event.priority === best)
   const picked = ctx.rng.weightedPick(
     'encounters',
-    eligible.map((entry) => ({ value: entry.event, weight: entry.weight })),
+    pool.map((entry) => ({ value: entry.event, weight: entry.weight })),
   )
   return picked ?? null
 }
@@ -171,6 +275,7 @@ export function fireDay(ctx: SchedulerContext): void {
 
   const event = selectEncounter(ctx, destination.day.events)
   if (!event) return
+  if (event.once && lastFiredDay(ctx.state, event.id) !== undefined) return
   applyEvent(ctx, event)
 }
 

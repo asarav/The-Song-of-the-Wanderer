@@ -1,0 +1,14 @@
+{
+  "id": "alashiya.nameless-buyer",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.cyprus",
+  "predicate": "nameless-buyer",
+  "value": true,
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented for play."
+  }
+}

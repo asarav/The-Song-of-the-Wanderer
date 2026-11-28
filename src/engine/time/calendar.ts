@@ -138,6 +138,11 @@ export function formatDisplayDate(day: number): string {
   return `Year ${date.year} BCE · ${monthLabel} · day ${date.dayOfMonth}`
 }
 
+/** Day-of-year (0..364) of a month and day. Used by seasons and observances. */
+export function dayOfYearOf(month: number, dayOfMonth: number): number {
+  return dateToDay(START_YEAR_BCE, month, dayOfMonth)
+}
+
 /** Days remaining in the current year after today, used to describe seasonal rules. */
 export function daysUntilYearEnd(day: number): number {
   const { dayOfYear } = dayToDate(day)

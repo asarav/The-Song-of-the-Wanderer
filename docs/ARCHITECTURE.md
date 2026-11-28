@@ -66,13 +66,15 @@ GameState = {
   meta: { saveVersion; engineVersion; contentVersions; seed }
   calendar: { day: number }                    // day 0 = 1230-01-01 (provisional)
   world: {
-    era: EraId
-    regionPhases: Record<RegionId, PhaseId>
-    destinationDeltas: Record<DestinationId, DestinationDelta>
+    destinationStates: Record<DestinationId, string[]>   // local deltas only
     routeStates: Record<RouteId, RouteState>
-    facts: Fact[]
-    scheduled: ScheduledEvent[]
     migrations: MigrationRecord[]
+    scheduled: ScheduledEvent[]
+    phaseOverrides: Record<RegionId, PhaseId>            // event exceptions only
+    facts: FactRecord[]                                  // asserted, with validity windows
+    pending: PendingPropagation[]                        // `afterDays`, not yet happened
+    marketModifiers: MarketModifier[]                    // authored event consequences
+    rumorDeliveries: RumorDelivery[]                     // in transit, not yet knowledge
   }
   player: {
     identity: {

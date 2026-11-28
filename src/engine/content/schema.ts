@@ -10,7 +10,13 @@ import { z } from 'zod'
 
 import { conditionSchema } from '../dsl'
 import { effectSchema, TREATMENT_TAGS } from '../dsl'
+import { tryParseDate } from '../time'
 import { splitBeats } from '../text/beats'
+
+/** A game date, validated against the one calendar table. */
+const gameDateSchema = z
+  .string()
+  .refine((value) => tryParseDate(value) !== null, 'expected a game date like 1230-04-01')
 
 export const PROVENANCE_CONFIDENCES = [
   'documented',
@@ -113,6 +119,260 @@ export const RegionSchema = z
   })
   .strict()
 
+// --- timeline -------------------------------------------------------------
+
+/**
+ * An era bounds what the world can contain. Eras are pure date ranges: the active era is
+ * derived from the day, never stored (ADR-0022).
+ */
+export const EraSchema = z
+  .object({
+    ...envelope,
+    name: z.string().min(1),
+    from: gameDateSchema,
+    to: gameDateSchema.optional(),
+    notes: z.string().optional(),
+  })
+  .strict()
+
+/**
+ * A season is a band of the year, not a mood. The five Mediterranean seasons in
+ * `docs/design/05-the-world-in-1230.md` §2 are one authored table; other regions author
+ * their own. A season may move prices and road risk, and may carry its own weather copy,
+ * which is presentation chosen deterministically from the seed and the day.
+ */
+export const SeasonSchema = z
+  .object({
+    ...envelope,
+    name: z.string().min(1),
+    calendar: z.string().min(1),
+    /** Inclusive day-of-year range, 0..364. The table must cover the year once. */
+    fromDay: z.int().min(0).max(364),
+    toDay: z.int().min(0).max(364),
+    /** Multiplied into market prices while the season is active. */
+    marketMultiplier: z.number().min(0.5).max(2).optional(),
+    /** Added to a road's hazard chance while the season is active. */
+    riskDelta: z.int().min(-20).max(20).optional(),
+    /** Deterministic weather flavour. Copy only; never saved and never a rule. */
+    weather: z
+      .array(z.object({ id: z.string().min(1), text: z.string().min(1) }).strict())
+      .optional(),
+  })
+  .strict()
+
+/** A calendar names its seasons. Local calendars are the rule, not one global festival year. */
+export const CalendarDefSchema = z
+  .object({
+    ...envelope,
+    name: z.string().min(1),
+    regions: z.array(z.string()).optional(),
+  })
+  .strict()
+
+/**
+ * A local observance: a festival, fast, market day or procession. It records what people
+ * do, never a metaphysical fact, and it is local rather than a global festival calendar.
+ */
+export const ObservanceSchema = z
+  .object({
+    ...envelope,
+    name: z.string().min(1),
+    calendar: z.string().min(1),
+    month: z.int().min(1).max(13),
+    dayOfMonth: z.int().min(1).max(30),
+    /** How many days it lasts, starting on that date. */
+    days: z.int().min(1).max(30).optional(),
+    regions: z.array(z.string()).optional(),
+    destinations: z.array(z.string()).optional(),
+    /** What people do, in one or two sentences. Shown as an observance line. */
+    text: z.string().min(1),
+    marketMultiplier: z.number().min(0.5).max(2).optional(),
+  })
+  .strict()
+
+/**
+ * An authored astronomical event. `reported` marks a sighting the traveller hears about
+ * rather than observes; the entity records the claim and who made it, never what it
+ * meant. An eclipse is an omen to the people who watch it, not a metaphysical event.
+ */
+export const AstronomicalEventSchema = z
+  .object({
+    ...envelope,
+    name: z.string().min(1),
+    day: gameDateSchema,
+    visibleRegions: z.array(z.string()).min(1),
+    reported: z.boolean(),
+    text: z.string().min(1),
+  })
+  .strict()
+
+/**
+ * A region's phase: what this region is like between two dates. Phases are authored and
+ * dated; the active one is derived (ADR-0022). Only an event's exception is stored.
+ */
+export const RegionPhaseSchema = z
+  .object({
+    ...envelope,
+    name: z.string().min(1),
+    region: z.string().min(1),
+    from: gameDateSchema,
+    to: gameDateSchema.optional(),
+    /** Destinations that exist in this phase. Omitted means every authored destination. */
+    destinations: z.array(z.string()).optional(),
+    /** The climate band this phase is lived in (`climate.*`). */
+    climate: z.string().optional(),
+    marketMultiplier: z.number().min(0.5).max(2).optional(),
+    riskDelta: z.int().min(-20).max(20).optional(),
+    description: z.string().min(1),
+    /** Authored exits, checked by `timeline:validate`; the date range still governs. */
+    transitions: z
+      .array(z.object({ to: z.string().min(1), when: conditionSchema.optional() }).strict())
+      .optional(),
+  })
+  .strict()
+
+/** A region's authored phase table is its `phases` list; gaps and overlaps are rejected. */
+
+// --- facts and rumors -----------------------------------------------------
+
+/**
+ * A fact is a claim the world can assert, declared in content so knowledge and rumors can
+ * cite it (ADR-0023). Runtime assertions live in the save with validity windows; the
+ * definition says what the claim is about and how it is tagged historically.
+ */
+export const FactSchema = z
+  .object({
+    ...envelope,
+    subject: z.string().min(1),
+    predicate: z.string().min(1),
+    value: z.union([z.string().min(1), z.number(), z.boolean()]),
+    certainty: z.enum(['attested', 'authored', 'inferred']).optional(),
+  })
+  .strict()
+
+/**
+ * A rumor is packaged knowledge with delay and distortion. Its text is reported speech, so
+ * the interface can only show it as something the traveller was told (ADR-0004).
+ */
+export const RumorSchema = z
+  .object({
+    ...envelope,
+    aboutKind: z.enum(['event', 'fact']),
+    about: z.string().min(1),
+    variants: z
+      .array(
+        z
+          .object({
+            text: z.string().min(1),
+            /** 0 is a faithful report; 1 is a wild one. Used by reliability decay. */
+            distortion: z.number().min(0).max(1),
+            requires: conditionSchema.optional(),
+          })
+          .strict(),
+      )
+      .min(1),
+    baseDelayDays: z.int().min(0),
+    hops: z
+      .array(z.object({ destination: z.string().min(1), delayDays: z.int().min(0) }).strict())
+      .min(1),
+    /** Where the report starts, when it is not the event's own scope. */
+    sourceDestination: z.string().optional(),
+  })
+  .strict()
+
+/**
+ * A closed propagation vocabulary (`docs/WORLD_MODEL.md` §4). Every kind targets a lower
+ * tier; `afterDays` defers the same change instead of applying it now.
+ */
+export const PropagationSchema = z.union([
+  z.object({ to: z.literal('regionPhase'), region: z.string().min(1), phase: z.string().min(1) }).strict(),
+  z
+    .object({
+      to: z.literal('destinationState'),
+      destination: z.string().min(1),
+      state: z.string().min(1),
+      active: z.boolean().optional(),
+    })
+    .strict(),
+  z
+    .object({
+      to: z.literal('routeState'),
+      route: z.string().min(1),
+      state: z.enum(['open', 'risky', 'closed', 'seasonal']),
+    })
+    .strict(),
+  z
+    .object({
+      to: z.literal('faction'),
+      faction: z.string().min(1),
+      dimension: z.string().min(1),
+      delta: z.int(),
+    })
+    .strict(),
+  z
+    .object({
+      to: z.literal('factionControl'),
+      destination: z.string().min(1),
+      faction: z.string().min(1).nullable(),
+    })
+    .strict(),
+  z
+    .object({
+      to: z.literal('characterStatus'),
+      character: z.string().min(1),
+      status: z.enum(['alive', 'missing', 'dead', 'displaced', 'unknown']),
+    })
+    .strict(),
+  z
+    .object({
+      to: z.literal('characterMove'),
+      character: z.string().min(1),
+      destination: z.string().min(1),
+      afterDays: z.int().min(0).optional(),
+    })
+    .strict(),
+  z
+    .object({ to: z.literal('characterArc'), character: z.string().min(1), arc: z.string().min(1), beat: z.string().min(1) })
+    .strict(),
+  z
+    .object({
+      to: z.literal('market'),
+      destination: z.string().min(1),
+      good: z.string().min(1),
+      priceMultiplier: z.number().min(0.1).max(10),
+      availabilityDelta: z.int().optional(),
+    })
+    .strict(),
+  z
+    .object({
+      to: z.literal('migration'),
+      group: z.string().min(1),
+      from: z.string().min(1),
+      destination: z.string().min(1),
+      afterDays: z.int().min(0).optional(),
+    })
+    .strict(),
+  z.object({ to: z.literal('schedule'), event: z.string().min(1), inDays: z.int().min(0) }).strict(),
+  z
+    .object({
+      to: z.literal('rumor'),
+      rumor: z.string().min(1),
+      destination: z.string().min(1),
+      afterDays: z.int().min(0).optional(),
+    })
+    .strict(),
+  z
+    .object({
+      to: z.literal('journal'),
+      entry: z.string().min(1),
+      audience: z.enum(['player', 'character']).optional(),
+      character: z.string().min(1).optional(),
+    })
+    .strict(),
+])
+
+export type PropagationDef = z.infer<typeof PropagationSchema>
+
 export const MarketEntrySchema = z
   .object({
     item: z.string().min(1),
@@ -163,6 +423,8 @@ export const PlaceSchema = z
     cast: z.array(z.string()).optional(),
     /** Actions the place actually affords; never a placeholder for an unwritten mechanic. */
     actions: z.array(PlaceActionSchema).optional(),
+    /** Why nothing here can be done today, when the designer wrote a reason. */
+    unavailableNote: z.string().min(1).optional(),
     /** Position on the local sketch, 0–100. Presentation data, not geography. */
     mapPosition: z
       .object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100) })
@@ -175,6 +437,35 @@ export const EncounterEntrySchema = z
   .object({
     event: z.string().min(1),
     weight: z.number().min(0),
+  })
+  .strict()
+
+/**
+ * One destination's content in one region phase. A destination without phase states keeps
+ * its flat fields, so existing content is not ported twice.
+ */
+export const DestinationPhaseStateSchema = z
+  .object({
+    phase: z.string().min(1),
+    intro: z.string().min(1).optional(),
+    beatArt: z.array(z.string().min(1)).min(1).optional(),
+    art: z.string().min(1).optional(),
+    /** Places that exist in this phase; omitted means every authored place. */
+    places: z.array(z.string()).optional(),
+    /** Who is present, and whether at home, visiting or gone. */
+    cast: z
+      .array(
+        z
+          .object({
+            character: z.string().min(1),
+            presence: z.enum(['resident', 'visitor', 'absent']),
+            place: z.string().optional(),
+          })
+          .strict(),
+      )
+      .optional(),
+    routes: z.array(z.string()).optional(),
+    eventPools: z.array(z.string()).optional(),
   })
   .strict()
 
@@ -240,6 +531,12 @@ export const DestinationSchema = z
      * as "tense" is a mood, not an explanation; this is the sentence under it.
      */
     stateNotes: z.record(z.string().min(1), z.string().min(1)).optional(),
+    /**
+     * Phase-specific content, selected by the active region phase (ADR-0022).
+     * A destination without phase states keeps its flat fields, so the slice is not
+     * ported twice. A phase state may narrow the places and routes that exist.
+     */
+    phaseStates: z.array(DestinationPhaseStateSchema).optional(),
     /** Authored price pressure while a local state is active. */
     stateModifiers: z
       .array(
@@ -292,6 +589,9 @@ export const RouteWaypointSchema = z
     afterDays: z.int().min(1),
     description: z.string().min(1),
     event: z.string().min(1).optional(),
+    /** When the waypoint is not available, with the reason the traveller is shown. */
+    closedWhen: conditionSchema.optional(),
+    unavailableNote: z.string().min(1).optional(),
   })
   .strict()
 
@@ -341,6 +641,21 @@ export const RouteSchema = z
     exhaustionDialogue: z.string().min(1).optional(),
     /** A road's own chance of trouble, resolved once per journey. */
     hazard: RouteHazardSchema.optional(),
+    /**
+     * Authored seasonal availability. A closed season reads through the same `routeProblem`
+     * path as any other closure, with the reason the designer wrote.
+     */
+    seasonality: z
+      .array(
+        z
+          .object({
+            season: z.string().min(1),
+            state: z.enum(['open', 'risky', 'closed']).optional(),
+            note: z.string().min(1).optional(),
+          })
+          .strict(),
+      )
+      .optional(),
   })
   .strict()
 
@@ -482,6 +797,8 @@ export const EventScopeSchema = z
     regions: z.array(z.string()).optional(),
     destinations: z.array(z.string()).optional(),
     routes: z.array(z.string()).optional(),
+    /** Waypoints are addressed by `routeId#waypointId`, so a stop can own an event. */
+    waypoints: z.array(z.string()).optional(),
   })
   .strict()
 
@@ -489,6 +806,8 @@ export const FollowUpSchema = z
   .object({
     event: z.string().min(1),
     inDays: z.int().min(0).optional(),
+    /** A follow-up that never becomes true is an orphan; the validator reports it. */
+    conditions: conditionSchema.optional(),
   })
   .strict()
 
@@ -498,8 +817,14 @@ export const EventSchema = z
     kind: z.enum(['world', 'regional', 'local', 'character', 'storylet']),
     title: z.string().min(1),
     description: z.string().optional(),
+    /** An eligible window. Outside it the event can never fire. */
+    dateRange: z
+      .object({ from: gameDateSchema, to: gameDateSchema.optional() })
+      .strict()
+      .optional(),
     scope: EventScopeSchema.optional(),
     conditions: conditionSchema,
+    /** Higher fires first; equal priorities resolve by ID. */
     priority: z.int(),
     major: z.boolean(),
     once: z.boolean().optional(),
@@ -507,8 +832,13 @@ export const EventSchema = z
     scene: z.string().optional(),
     cast: z.array(z.string()).optional(),
     effects: z.array(effectSchema),
+    /** The closed propagation vocabulary. Ordered, applied breadth-first. */
+    propagation: z.array(PropagationSchema).optional(),
     journal: z.string().nullable().optional(),
     followUps: z.array(FollowUpSchema).optional(),
+    /** Presentation only, like every other asset reference. */
+    art: z.string().min(1).optional(),
+    audio: z.string().min(1).optional(),
   })
   .strict()
 
@@ -738,9 +1068,27 @@ export type JournalDef = z.infer<typeof JournalSchema>
 export type CodexDef = z.infer<typeof CodexSchema>
 export type CodexCategory = z.infer<typeof CodexCategorySchema>
 export type Manifest = z.infer<typeof ManifestSchema>
+export type EraDef = z.infer<typeof EraSchema>
+export type CalendarDef = z.infer<typeof CalendarDefSchema>
+export type SeasonDef = z.infer<typeof SeasonSchema>
+export type ObservanceDef = z.infer<typeof ObservanceSchema>
+export type AstronomicalEventDef = z.infer<typeof AstronomicalEventSchema>
+export type RegionPhaseDef = z.infer<typeof RegionPhaseSchema>
+export type DestinationPhaseState = z.infer<typeof DestinationPhaseStateSchema>
+export type FactDef = z.infer<typeof FactSchema>
+export type RumorDef = z.infer<typeof RumorSchema>
+export type Propagation = PropagationDef
 
 /** Folder name to schema. The loader and the linter both use this table. */
 export const ENTITY_SCHEMAS = {
+  eras: EraSchema,
+  calendars: CalendarDefSchema,
+  seasons: SeasonSchema,
+  phases: RegionPhaseSchema,
+  observances: ObservanceSchema,
+  astronomy: AstronomicalEventSchema,
+  facts: FactSchema,
+  rumors: RumorSchema,
   climates: ClimateSchema,
   cultures: CultureSchema,
   languages: LanguageSchema,
@@ -761,6 +1109,14 @@ export const ENTITY_SCHEMAS = {
 export type EntityFolder = keyof typeof ENTITY_SCHEMAS
 
 export type AnyEntity =
+  | EraDef
+  | CalendarDef
+  | SeasonDef
+  | RegionPhaseDef
+  | ObservanceDef
+  | AstronomicalEventDef
+  | FactDef
+  | RumorDef
   | ClimateDef
   | CultureDef
   | LanguageDef

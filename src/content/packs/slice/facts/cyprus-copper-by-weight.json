@@ -1,0 +1,16 @@
+{
+  "id": "cyprus.copper-by-weight",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.cyprus",
+  "predicate": "copper-by-weight",
+  "value": true,
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Late Bronze Age eastern Mediterranean trade practice, general"
+    ],
+    "notes": "The practice is plausible; the specific instance is invented for play."
+  }
+}

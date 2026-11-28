@@ -1,0 +1,14 @@
+{
+  "id": "dest.cyprus.control",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.cyprus",
+  "predicate": "control",
+  "value": "none",
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented for play."
+  }
+}

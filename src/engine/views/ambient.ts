@@ -10,6 +10,7 @@ import { createDslContent, type AmbientObservationDef, type ContentIndex } from 
 import { evaluateCondition } from '../dsl'
 import { RngCursor } from '../rng'
 import type { GameState } from '../state'
+import { hash32 } from '../text/hash'
 
 export type AmbientViewContext = 'day' | 'night' | 'travel'
 
@@ -19,16 +20,6 @@ export interface AmbientView {
   text: string
   beatArt: readonly string[]
   tags: readonly string[]
-}
-
-/** FNV-1a over a stable description of the moment. No wall clock, no state mutation. */
-function hash32(value: string): number {
-  let hash = 0x811c9dc5
-  for (let index = 0; index < value.length; index += 1) {
-    hash ^= value.charCodeAt(index)
-    hash = Math.imul(hash, 0x01000193)
-  }
-  return hash >>> 0
 }
 
 function culturesAt(state: GameState, index: ContentIndex, context: AmbientViewContext): string[] {

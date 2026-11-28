@@ -1,0 +1,14 @@
+{
+  "id": "cyprus.ada.father-sold-yard",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "char.cyprus.ada",
+  "predicate": "father-sold-yard",
+  "value": true,
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented for play."
+  }
+}

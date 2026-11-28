@@ -11,6 +11,7 @@
 import { parseCondition } from '../dsl'
 import { parseEffects } from '../dsl'
 import type { Condition, DslContent } from '../dsl'
+import { seasonAt } from '../time'
 import {
   ENTITY_SCHEMAS,
   ManifestSchema,
@@ -31,6 +32,14 @@ import {
   type LanguageDef,
   type RegionDef,
   type RouteDef,
+  type EraDef,
+  type CalendarDef,
+  type SeasonDef,
+  type RegionPhaseDef,
+  type ObservanceDef,
+  type AstronomicalEventDef,
+  type FactDef,
+  type RumorDef,
 } from './schema'
 
 export interface ContentIssue {
@@ -56,6 +65,14 @@ export interface ContentIndex {
   packs: string[]
   contentVersions: Record<string, number>
   byId: Map<string, { folder: EntityFolder; entity: AnyEntity; path?: string }>
+  eras: Map<string, EraDef>
+  calendars: Map<string, CalendarDef>
+  seasons: Map<string, SeasonDef>
+  phases: Map<string, RegionPhaseDef>
+  observances: Map<string, ObservanceDef>
+  astronomy: Map<string, AstronomicalEventDef>
+  facts: Map<string, FactDef>
+  rumors: Map<string, RumorDef>
   climates: Map<string, ClimateDef>
   cultures: Map<string, CultureDef>
   languages: Map<string, LanguageDef>
@@ -86,6 +103,14 @@ export interface BuildResult {
 }
 
 const SINGULAR: Record<EntityFolder, string> = {
+  eras: 'era',
+  calendars: 'calendar',
+  seasons: 'season',
+  phases: 'region phase',
+  observances: 'observance',
+  astronomy: 'astronomical event',
+  facts: 'fact',
+  rumors: 'rumor',
   climates: 'climate',
   cultures: 'culture',
   languages: 'language',
@@ -108,6 +133,14 @@ export function emptyContentIndex(): ContentIndex {
     packs: [],
     contentVersions: {},
     byId: new Map(),
+    eras: new Map(),
+    calendars: new Map(),
+    seasons: new Map(),
+    phases: new Map(),
+    observances: new Map(),
+    astronomy: new Map(),
+    facts: new Map(),
+    rumors: new Map(),
     climates: new Map(),
     cultures: new Map(),
     languages: new Map(),
@@ -548,6 +581,9 @@ export function buildContentIndex(packs: RawPack[]): BuildResult {
     checkDialogue(dialogue, index, `dialogues/${id}`, issues)
   }
 
+  checkTimelineReferences(index, issues)
+  checkFactCitations(index, issues)
+
   return {
     index,
     issues,
@@ -568,6 +604,123 @@ export function createDslContent(index: ContentIndex): DslContent {
     routeClosedWhen: (id) => index.routes.get(id)?.closedWhen as Condition | undefined,
     itemWeight: (id) => index.goods.get(id)?.weight ?? 1,
     afflictionTreatments: (id) => index.afflictions.get(id)?.treatments ?? [],
+    seasonAt: (day) => seasonAt(index, day)?.id,
+  }
+}
+
+/** Timeline entities are references like any other; this keeps them honest. */
+function checkTimelineReferences(index: ContentIndex, issues: ContentIssue[]): void {
+  for (const [id, phase] of index.phases) {
+    const path = `phases/${id}`
+    requireRef(index, issues, 'regions', phase.region, path, 'region')
+    if (phase.climate) requireRef(index, issues, 'climates', phase.climate, path, 'climate')
+    for (const destination of phase.destinations ?? [])
+      requireRef(index, issues, 'destinations', destination, path, 'destinations')
+    for (const transition of phase.transitions ?? []) {
+      requireRef(index, issues, 'phases', transition.to, path, 'transitions')
+      if (transition.when) {
+        const parsed = parseCondition(transition.when)
+        if (!parsed.ok) issue(issues, path, `transitions: ${parsed.issues.join('; ')}`)
+      }
+    }
+  }
+
+  for (const [id, season] of index.seasons) {
+    requireRef(index, issues, 'calendars', season.calendar, `seasons/${id}`, 'calendar')
+  }
+
+  for (const [id, observance] of index.observances) {
+    const path = `observances/${id}`
+    requireRef(index, issues, 'calendars', observance.calendar, path, 'calendar')
+    for (const region of observance.regions ?? [])
+      requireRef(index, issues, 'regions', region, path, 'regions')
+    for (const destination of observance.destinations ?? [])
+      requireRef(index, issues, 'destinations', destination, path, 'destinations')
+  }
+
+  for (const [id, entry] of index.astronomy) {
+    for (const region of entry.visibleRegions)
+      requireRef(index, issues, 'regions', region, `astronomy/${id}`, 'visibleRegions')
+  }
+
+  for (const [id, fact] of index.facts) {
+    const path = `facts/${id}`
+    if (fact.subject.includes('.')) {
+      requireRef(index, issues, folderOf(fact.subject), fact.subject, path, 'subject')
+    }
+  }
+
+  for (const [id, rumor] of index.rumors) {
+    const path = `rumors/${id}`
+    requireRef(index, issues, rumor.aboutKind === 'event' ? 'events' : 'facts', rumor.about, path, 'about')
+    for (const hop of rumor.hops)
+      requireRef(index, issues, 'destinations', hop.destination, path, 'hops')
+    if (rumor.sourceDestination)
+      requireRef(index, issues, 'destinations', rumor.sourceDestination, path, 'sourceDestination')
+    for (const variant of rumor.variants) {
+      if (!variant.requires) continue
+      const parsed = parseCondition(variant.requires)
+      if (!parsed.ok) issue(issues, path, `variants: ${parsed.issues.join('; ')}`)
+    }
+  }
+}
+
+/** The folder an entity id belongs to, by its stable prefix. Falls back to `events`. */
+function folderOf(id: string): EntityFolder {
+  const prefix = id.split('.')[0]
+  const table: Record<string, EntityFolder> = {
+    dest: 'destinations',
+    region: 'regions',
+    route: 'routes',
+    char: 'characters',
+    good: 'goods',
+    faction: 'factions',
+    lang: 'languages',
+    culture: 'cultures',
+    climate: 'climates',
+    phase: 'phases',
+    evt: 'events',
+    dlg: 'dialogues',
+    journal: 'journal',
+    codex: 'codex',
+    aff: 'afflictions',
+    rumor: 'rumors',
+    era: 'eras',
+    cal: 'calendars',
+    season: 'seasons',
+    obs: 'observances',
+    astro: 'astronomy',
+  }
+  return table[prefix ?? ''] ?? 'events'
+}
+
+/**
+ * Every fact a `knowledge` effect cites must be declared in `facts/` (ADR-0023). A
+ * citation of an undeclared fact is how a false belief gets invented by accident.
+ */
+function checkFactCitations(index: ContentIndex, issues: ContentIssue[]): void {
+  const cites = (path: string, effects: unknown): void => {
+    if (!Array.isArray(effects)) return
+    for (const effect of effects) {
+      if (typeof effect !== 'object' || effect === null) continue
+      const record = effect as Record<string, unknown>
+      const knowledge = record.knowledge
+      if (typeof knowledge !== 'object' || knowledge === null) continue
+      const fact = (knowledge as Record<string, unknown>).fact
+      if (typeof fact !== 'string') continue
+      if (!index.facts.has(fact)) {
+        issue(issues, path, `knowledge cites undeclared fact "${fact}"; add it to facts/`)
+      }
+    }
+  }
+
+  for (const [id, event] of index.events) cites(`events/${id}`, event.effects)
+  for (const [id, dialogue] of index.dialogues) {
+    for (const node of Object.values(dialogue.nodes)) {
+      for (const choice of node.choices) {
+        cites(`dialogues/${id}`, choice.effects)
+      }
+    }
   }
 }
 

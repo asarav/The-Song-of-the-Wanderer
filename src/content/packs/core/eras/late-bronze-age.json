@@ -1,0 +1,15 @@
+{
+  "id": "era.late-bronze-age",
+  "pack": "pack.core",
+  "contentVersion": 1,
+  "name": "The Late Bronze Age",
+  "from": "1230-01-01",
+  "notes": "The only era the slice needs; later eras are authored when their regions arrive.",
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Late Bronze Age eastern Mediterranean chronology, general"
+    ],
+    "notes": "A period label, not a claim about any single year."
+  }
+}
