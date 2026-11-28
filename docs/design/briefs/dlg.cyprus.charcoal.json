@@ -1,0 +1,12 @@
+{
+  "id": "dlg.cyprus.charcoal",
+  "scene": "dlg.cyprus.charcoal",
+  "allowed": [
+    "dlg.cyprus.charcoal",
+    "dlg.cyprus.ada.smithy",
+    "dlg.cyprus.night-kiln",
+    "smithy-word",
+    "sibtu-settle",
+    "hannu-errand"
+  ]
+}

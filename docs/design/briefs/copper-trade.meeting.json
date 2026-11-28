@@ -1,0 +1,12 @@
+{
+  "id": "copper-trade.meeting",
+  "scene": "dlg.cyprus.kinyras.meeting",
+  "allowed": [
+    "dlg.cyprus.kinyras.meeting",
+    "dlg.cyprus.copper-offer",
+    "dlg.cyprus.enkomi-news",
+    "charcoal-yard",
+    "smithy-word",
+    "sibtu-settle"
+  ]
+}

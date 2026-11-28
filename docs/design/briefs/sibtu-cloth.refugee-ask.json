@@ -1,0 +1,12 @@
+{
+  "id": "sibtu-cloth.refugee-ask",
+  "scene": "dlg.ugarit.refugee-ask",
+  "allowed": [
+    "dlg.ugarit.refugee-ask",
+    "dlg.ugarit.sibtu.ask",
+    "dlg.ugarit.water-line",
+    "charcoal-yard",
+    "smithy-word",
+    "sibtu-settle"
+  ]
+}

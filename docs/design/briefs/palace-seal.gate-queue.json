@@ -1,0 +1,12 @@
+{
+  "id": "palace-seal.gate-queue",
+  "scene": "dlg.ugarit.gate-queue",
+  "allowed": [
+    "dlg.ugarit.gate-queue",
+    "dlg.ugarit.hannu.gate",
+    "dlg.ugarit.night-watch",
+    "charcoal-yard",
+    "smithy-word",
+    "sibtu-settle"
+  ]
+}
