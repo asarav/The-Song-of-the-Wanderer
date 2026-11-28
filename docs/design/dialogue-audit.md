@@ -1,3 +1,7 @@
+---
+status: draft
+---
+
 # Dialogue audit — recurring scenes
 
 Every recurring conversation now carries a scene contract and stable answer ids. This is

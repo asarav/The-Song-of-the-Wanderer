@@ -21,6 +21,8 @@ const TASKS = [
   'content:lint',
   'model:check',
   'ambient:check',
+  'canon:check',
+  'story:check',
   'factory:check',
   'prose:lint',
   'price:check',

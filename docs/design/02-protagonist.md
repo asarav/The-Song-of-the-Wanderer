@@ -1,3 +1,7 @@
+---
+status: canon
+---
+
 # The protagonist
 
 Design truth for who the player is, what may be revealed, and what must stay unresolved.

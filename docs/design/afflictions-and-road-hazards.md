@@ -1,3 +1,7 @@
+---
+status: canon
+---
+
 # Afflictions and road hazards
 
 **Status:** implemented in the playable slice · 2026-11-27

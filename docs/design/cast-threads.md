@@ -1,3 +1,7 @@
+---
+status: canon
+---
+
 # Cast threads — the slice
 
 The recurring cast, what each of them wants, and how that want shows across scenes. This is

@@ -1,3 +1,7 @@
+---
+status: canon
+---
+
 # The three roads
 
 **Status:** implemented · 2026-11-27

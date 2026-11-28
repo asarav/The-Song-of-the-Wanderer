@@ -1,3 +1,7 @@
+---
+status: canon
+---
+
 # Timeline (draft)
 
 **Status:** research skeleton. Dates are provisional and must be reviewed per region

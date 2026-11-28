@@ -1,0 +1,59 @@
+{
+  "dlg.ugarit.refugee-ask": { "story": "sibtu-cloth" },
+  "dlg.ugarit.sibtu.ask": { "story": "sibtu-cloth" },
+  "dlg.ugarit.water-line": { "story": "sibtu-cloth" },
+  "dlg.ugarit.gate-queue": { "story": "palace-seal" },
+  "dlg.ugarit.hannu.gate": { "story": "palace-seal" },
+  "dlg.ugarit.night-watch": { "story": "palace-seal" },
+  "dlg.cyprus.ada.smithy": { "story": "ada-tin" },
+  "dlg.cyprus.charcoal": { "story": "ada-tin" },
+  "dlg.cyprus.night-kiln": { "story": "ada-tin" },
+  "dlg.cyprus.kinyras.meeting": { "story": "copper-trade" },
+  "dlg.cyprus.copper-offer": { "story": "copper-trade" },
+  "dlg.cyprus.enkomi-news": { "story": "copper-trade" },
+
+  "dlg.ugarit.amnit.meeting": {
+    "legacy": true,
+    "reason": "Written before the room. Its contract, card and audit intent are enough for a market conversation; it becomes a story when Amnit's arc reaches M6."
+  },
+  "dlg.cyprus.amnit": {
+    "legacy": true,
+    "reason": "The second half of Amnit's slice thread; her debt is the M6 worked example in NARRATIVE_SYSTEMS §13 and is planned there."
+  },
+  "dlg.cyprus.arrival": {
+    "legacy": true,
+    "reason": "Arrival framing, not a story: one innkeeper, one room and one night, with no arc to plan."
+  },
+  "dlg.cyprus.shipti.inn": {
+    "legacy": true,
+    "reason": "Shipti's inn is the island's information desk; the letter thread it carries is planned by the palace-seal story and delivered here."
+  },
+  "dlg.cyprus.tiro": {
+    "legacy": true,
+    "reason": "A harbour courtesy call with Tiro; the crossing it sets up is planned in his passage scene."
+  },
+  "dlg.ugarit.arrival": {
+    "legacy": true,
+    "reason": "The gate that opens the slice; structure enough for one conversation, and the palace-seal story begins on its far side."
+  },
+  "dlg.ugarit.belet.temple": {
+    "legacy": true,
+    "reason": "First half of the hymn thread. The mystery it opens is planned in the protagonist's ladder, which is canon in 02-protagonist.md."
+  },
+  "dlg.ugarit.mystery": {
+    "legacy": true,
+    "reason": "Second half of the hymn thread; its resolution is deliberately outside the slice, so a story would have to invent an ending the design forbids."
+  },
+  "dlg.ugarit.tiro.passage": {
+    "legacy": true,
+    "reason": "A fare negotiation that exists to serve travel; its stakes are the crossing, which the travel scenes already plan."
+  },
+  "dlg.ugarit.yada.archive": {
+    "legacy": true,
+    "reason": "A single-errand conversation about moving tablets; the errand's consequence belongs to the archive's M8 coverage rather than a story."
+  },
+  "dlg.ugarit.yada.lesson": {
+    "legacy": true,
+    "reason": "A lesson scene whose learning curve is the player's literacy; it has a card and a contract, and no arc to resolve."
+  }
+}

@@ -1,3 +1,7 @@
+---
+status: canon
+---
+
 # The world in 1230 BCE: places, landscapes and seasons
 
 The menu and the prologue show places the journey does not sail to, so that Ugarit and

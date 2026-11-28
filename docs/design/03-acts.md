@@ -1,3 +1,7 @@
+---
+status: canon
+---
+
 # Acts and pacing
 
 Source: spec §6, §17. This is the narrative frame the slice must fit into, not a script.

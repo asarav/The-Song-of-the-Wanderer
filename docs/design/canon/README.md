@@ -1,0 +1,46 @@
+# Canon register
+
+Everything content may assume. A document is canon when `status: canon` sits in its front
+matter **and** it is listed here; `pnpm canon:check` fails on either half being missing.
+Anything under `docs/design/drafts/`, or marked `status: draft`, is working material: it
+may contradict canon while it is being worked out, and no story, card or content file may
+cite it as settled.
+
+The distinction is the one the narrative-room pass was built on: approved facts cannot be
+changed casually, working material is expected to churn, and the two must never be
+confused in the same breath.
+
+## World and history
+
+- `00-timeline.md` — the long chronology the game runs through.
+- `01-regions.md` — the regions the timeline reaches, and what each is for.
+- `05-the-world-in-1230.md` — the world as it stands when the slice opens.
+- `04-demography.md` — who lives where, and the age and household profile of each place.
+
+## Story and protagonist
+
+- `02-protagonist.md` — the traveler, the mystery ladder, and what is never explained.
+- `03-acts.md` — the act structure, the thematic spine, and the intended emotional arc.
+- `stakes-and-provisioning.md` — what the player is risking, and what it costs to go on.
+
+## Cast and places
+
+- `cast-threads.md` — each recurring character's want, pressure and through-line.
+- `characters/` — one brief per authored character, from the character template.
+- `dossiers/` — one dossier per destination, from the destination template.
+- `cast.json` — the cast summary the generated design tables are built from.
+- `facts.json` — the machine-checked facts the timeline, content and docs agree on.
+
+## Systems that shape writing
+
+- `afflictions-and-road-hazards.md` — what can go wrong on the road, and how it reads.
+- `clarity-rubric.md` — the seven rules a scene has to pass before a reader sees it.
+- `difficulty.md` — the numbers a scene may lean on without retuning the slice.
+
+## Working material, deliberately not canon
+
+- `dialogue-audit.md` — a post-hoc audit of what each recurring scene is for.
+- `slice-arc-audit.md` — an audit of which threads are complete in the slice.
+- `generated/` — tables written by tools; never cited, always regenerated.
+- `drafts/` — proposals and unfinished work.
+- `stories/`, `cards/`, `briefs/` — the planning pipeline's own artefacts.

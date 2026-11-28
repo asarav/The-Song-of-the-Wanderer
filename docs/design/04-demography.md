@@ -1,3 +1,7 @@
+---
+status: canon
+---
+
 # People and ages
 
 Source: design discussion, 2026-11-27. Claim category: **`plausible`** — a shape chosen

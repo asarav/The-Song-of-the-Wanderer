@@ -1,3 +1,7 @@
+---
+status: draft
+---
+
 # Slice arc and tutorial audit — 2026-11-27
 
 Scope: the two authored destinations, Ugarit and the Cypriot harbour, and the one sea

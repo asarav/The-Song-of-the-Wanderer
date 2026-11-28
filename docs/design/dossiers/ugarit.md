@@ -1,3 +1,7 @@
+---
+status: canon
+---
+
 # Dossier — Ugarit
 
 **Status:** slice destination, authored · **Confidence basis:** excavated city, attested

@@ -1,3 +1,7 @@
+---
+status: canon
+---
+
 # Dossier — Cyprus
 
 **Status:** slice destination, authored · **Confidence basis:** copper production, harbor

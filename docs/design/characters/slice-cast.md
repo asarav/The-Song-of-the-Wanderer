@@ -1,3 +1,7 @@
+---
+status: canon
+---
+
 # Slice cast — briefs
 
 Nine people, all invented, in a documented world. Eight of them follow one rule: they

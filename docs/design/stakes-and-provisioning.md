@@ -1,3 +1,7 @@
+---
+status: canon
+---
+
 # Stakes and provisioning in the slice
 
 **Status:** implemented in the playable slice · 2026-11-27

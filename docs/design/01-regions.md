@@ -1,3 +1,7 @@
+---
+status: canon
+---
+
 # Regions and scope order
 
 The spec defines ten playable regions. They are not all built at once. Each region is
