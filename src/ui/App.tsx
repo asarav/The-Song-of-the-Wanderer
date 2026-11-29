@@ -2682,7 +2682,7 @@ function Market() {
           ? 'You have no language for this market, so you cannot bargain: you pay the buying price and take the selling price shown.'
           : `Your bargaining gets you ${Math.round(view.hagglingDiscount * 100)}% off what you buy and ${Math.round(view.hagglingDiscount * 100)}% more for what you sell.`}{' '}
         Prices are in shekels of silver, per unit. Your purse is silver by weight, so it spends at
-        every harbor; only the asking price changes.
+        every harbor; only the asking price changes. {view.currencyNote ?? ''}
         {view.estimated
           ? ' You can count the silver, but not yet judge whether the price is fair.'
           : ''}
@@ -2719,6 +2719,7 @@ function Market() {
                       <strong>{offer.name}</strong>
                       <small>
                         {offer.category} · {minas(offer.weight)}
+                        {offer.substituteFor ? ` · taken as ${offer.substituteFor}` : ''}
                         {offer.stock <= 0
                           ? ' · none left to buy'
                           : offer.maxBuy <= 0
@@ -2727,7 +2728,9 @@ function Market() {
                       </small>
                     </div>
                   </td>
-                  <td data-label="Buy">{shekels(offer.unitPrice)}</td>
+                  <td data-label="Buy">
+                    {offer.substituteFor ? '—' : shekels(offer.unitPrice)}
+                  </td>
                   <td data-label="Sell">{shekels(offer.sellUnitPrice)}</td>
                   <td className="market-gain" data-label="Gain / loss">
                     {offer.owned <= 0 ? (
@@ -2769,9 +2772,11 @@ function Market() {
                         className="btn small"
                         disabled={offer.maxBuy < 1 || quantity > offer.maxBuy}
                         title={
-                          quantity > offer.maxBuy
-                            ? `Your purse or hold allows only ${offer.maxBuy}.`
-                            : undefined
+                          offer.substituteFor
+                            ? `This stall takes ${offer.name} as ${offer.substituteFor}; it does not sell it.`
+                            : quantity > offer.maxBuy
+                              ? `Your purse or hold allows only ${offer.maxBuy}.`
+                              : undefined
                         }
                         onClick={() => dispatch({ type: 'buy', item: offer.item, quantity })}
                       >

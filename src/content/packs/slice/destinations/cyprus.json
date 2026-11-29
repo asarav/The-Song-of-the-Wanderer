@@ -20,7 +20,7 @@
     "lang.cypriot",
     "lang.akkadian"
   ],
-  "currency": "weighed copper and silver",
+  "currency": "currency.copper-cyprus",
   "mapPosition": {
     "x": 28,
     "y": 42
@@ -167,6 +167,11 @@
         "item": "good.copper",
         "basePrice": 9,
         "stock": 12
+      },
+      {
+        "item": "good.bronze",
+        "basePrice": 6,
+        "stock": 6
       },
       {
         "item": "good.grain",

@@ -29,7 +29,9 @@
       "work.cyprus.harbour-work-song"
     ],
     "languages": ["lang.akkadian", "lang.ugaritic", "lang.cypriot"],
+    "currencies": ["currency.silver-levant", "currency.copper-cyprus"],
     "goods": [
+      "good.bronze",
       "good.grain",
       "good.olive-oil",
       "good.wine",

@@ -637,3 +637,92 @@ describe('buildContentIndex', () => {
     expect(result.issues.some((entry) => entry.path.includes('goods/grain.json'))).toBe(true)
   })
 })
+
+describe('goods taxonomy and currency references', () => {
+  const currency = {
+    id: 'currency.silver',
+    name: 'Silver by weight',
+    basis: 'silver',
+    units: [{ name: 'shekel', shekels: 1 }],
+    coinage: false,
+    acceptance: ['Silver by weight.'],
+    note: 'Silver is weighed here.',
+    provenance: fiction,
+  }
+
+  function withCurrency(
+    overrides: Record<string, unknown> = {},
+    reference = 'currency.silver',
+  ): RawPack {
+    const entities = baseEntities()
+    const ugarit = entities.find(
+      (entry) =>
+        entry.folder === 'destinations' && (entry.data as { id: string }).id === 'dest.ugarit',
+    )
+    if (!ugarit) throw new Error('base destination missing')
+    ugarit.data = { ...(ugarit.data as Record<string, unknown>), currency: reference }
+    entities.push(file('currencies', 'silver', { ...currency, ...overrides }))
+    return pack(entities)
+  }
+
+  function errors(pack: RawPack): string[] {
+    return buildContentIndex([pack])
+      .issues.filter((entry) => entry.level === 'error')
+      .map((entry) => entry.message)
+  }
+
+  it('accepts a defined, unminted currency', () => {
+    expect(errors(withCurrency())).toEqual([])
+  })
+
+  it('refuses a destination that names no defined currency', () => {
+    expect(errors(withCurrency({}, 'currency.missing')).join(' ')).toMatch(/unknown currency/)
+  })
+
+  it('refuses coinage before the period has it', () => {
+    expect(errors(withCurrency({ coinage: true })).join(' ')).toMatch(/no coinage/)
+  })
+
+  const bronze = {
+    id: 'good.bronze',
+    name: 'Bronze scrap',
+    art: 'art.good.copper',
+    category: 'metal',
+    weight: 3,
+    substitutes: [{ good: 'good.copper', ratio: 0.7 }],
+    provenance: fiction,
+  }
+
+  function withBronze(overrides: Record<string, unknown> = {}): RawPack {
+    return pack([...baseEntities(), file('goods', 'bronze', { ...bronze, ...overrides })])
+  }
+
+  it('accepts an authored substitute', () => {
+    expect(errors(withBronze())).toEqual([])
+  })
+
+  it('refuses a substitute that names itself, an unknown good, or the same good twice', () => {
+    expect(errors(withBronze({ substitutes: [{ good: 'good.bronze', ratio: 0.7 }] })).join(' ')).toMatch(
+      /cannot substitute for itself/,
+    )
+    expect(errors(withBronze({ substitutes: [{ good: 'good.peat', ratio: 0.7 }] })).join(' ')).toMatch(
+      /unknown good/,
+    )
+    expect(
+      errors(
+        withBronze({
+          substitutes: [
+            { good: 'good.copper', ratio: 0.7 },
+            { good: 'good.copper', ratio: 0.5 },
+          ],
+        }),
+      ).join(' '),
+    ).toMatch(/twice/)
+  })
+
+  it('requires a perishable to say how long it keeps, and only a perishable', () => {
+    expect(errors(withBronze({ perishable: true })).join(' ')).toMatch(/keepsDays/)
+    expect(errors(withBronze({ keepsDays: 20 })).join(' ')).toMatch(/only meaningful/)
+    expect(errors(withBronze({ perishable: true, keepsDays: 20 }))).toEqual([])
+  })
+})

@@ -107,9 +107,10 @@ are separate passes.
 
 ### M7-T05 — Goods and regional economies
 
-- [ ] Goods taxonomy with categories, substitutes, weight, fragility, perishability.
-- [ ] `CurrencyDef`: units, bases, local acceptance, and exchange conventions. No coinage
+- [x] Goods taxonomy with categories, substitutes, weight, fragility, perishability.
+- [x] `CurrencyDef`: units, bases, local acceptance, and exchange conventions. No coinage
       unless the period and place support it.
+      (T05a done; the regional bands and fixed order are T05b, still open.)
 - [ ] Regional production and consumption profiles with authored bands.
 - [ ] Availability by phase, faction control, and local events.
 - [ ] Price modifiers stack in a fixed order; no unbounded arbitrage in persona runs.

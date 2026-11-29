@@ -98,7 +98,7 @@ const authoredBeatArt = [
 
 describe('art catalog', () => {
   it('covers every place, person and beat the slice shows', () => {
-    expect(referenced.length).toBe(54)
+    expect(referenced.length).toBe(55)
   })
 
   it('illustrates the menu and every prologue beat', () => {

@@ -39,6 +39,7 @@ const content: DslContent = {
   routeExists: (id) => id === 'route.ugarit-cyprus',
   routeClosedWhen: () => undefined,
   itemWeight: () => 1,
+  goodFragile: () => false,
   afflictionTreatments: () => [],
   seasonAt: () => undefined,
   languageRelated: () => [],

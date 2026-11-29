@@ -18,7 +18,8 @@ import type { Effect, EffectContext } from './types'
 const content = stubContent({
   characters: { 'char.ugarit.amnit': { home: 'dest.ugarit' } },
   routes: { 'route.ugarit-cyprus': {} },
-  weights: { 'good.grain': 2, 'good.copper': 4 },
+  weights: { 'good.grain': 2, 'good.copper': 4, 'good.pottery': 1 },
+  fragile: ['good.pottery'],
   afflictions: {
     'aff.fever': { treatments: ['rest', 'healer'] },
     'aff.thirst': { treatments: ['town', 'water'] },
@@ -131,6 +132,21 @@ describe('loseCargo', () => {
       delta: -1,
       quantity: 2,
     })
+  })
+
+  it('loses a fragile good before a larger sound stack', () => {
+    const result = run([{ loseCargo: { quantity: 1 } }], (state) => {
+      state.player.inventory.push(
+        { item: 'good.pottery', quantity: 1 },
+        { item: 'good.grain', quantity: 5 },
+      )
+    })
+    expect(result.state.player.inventory).toEqual(
+      expect.arrayContaining([{ item: 'good.grain', quantity: 5 }]),
+    )
+    expect(result.state.player.inventory.some((entry) => entry.item === 'good.pottery')).toBe(
+      false,
+    )
   })
 
   it('is deterministic when stacks are equal', () => {

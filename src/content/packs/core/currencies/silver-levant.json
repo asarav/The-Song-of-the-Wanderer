@@ -1,0 +1,33 @@
+{
+  "id": "currency.silver-levant",
+  "pack": "pack.core",
+  "contentVersion": 1,
+  "name": "Silver by weight",
+  "basis": "silver",
+  "units": [
+    {
+      "name": "shekel",
+      "shekels": 1,
+      "note": "The traveller's own ledger and the smallest unit the market names."
+    },
+    {
+      "name": "mina",
+      "shekels": 60,
+      "note": "Cargo weight, not a coin; sixty shekels by the harbour's reckoning."
+    }
+  ],
+  "coinage": false,
+  "acceptance": [
+    "Silver, cut and weighed at the stall.",
+    "Goods in kind, valued against the day's silver."
+  ],
+  "exchange": [
+    "A mina is sixty shekels in this ledger; the stalls weigh their own pieces."
+  ],
+  "note": "Silver is weighed here, not counted: the shekel is a weight before it is a price.",
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Late Bronze Age Levantine silver by weight, general"],
+    "notes": "The mina's sixty-shekel count is abstracted for play; no coin is implied."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "good.bronze",
+  "pack": "pack.core",
+  "contentVersion": 1,
+  "name": "Bronze scrap",
+  "art": "art.good.bronze",
+  "category": "metal",
+  "weight": 3,
+  "substitutes": [
+    {
+      "good": "good.copper",
+      "ratio": 0.7
+    }
+  ],
+  "description": "Broken tools and offcuts, kept against the crucible rather than thrown away.",
+  "provenance": {
+    "confidence": "strongly-supported",
+    "sources": ["Late Bronze Age bronze recycling, general"],
+    "notes": "Scrap was re-melted; the 0.7 acceptance share is a play abstraction. The plate is exploratory, like the rest of the goods art."
+  }
+}

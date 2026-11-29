@@ -177,6 +177,15 @@ export function testPackEntities(): RawEntityFile[] {
       weight: 4,
       provenance: fiction,
     }),
+    file('goods', 'bronze', {
+      id: 'good.bronze',
+      name: 'Bronze scrap',
+      art: 'art.good.copper',
+      category: 'metal',
+      weight: 3,
+      substitutes: [{ good: 'good.copper', ratio: 0.7 }],
+      provenance: fiction,
+    }),
     file('goods', 'oil', {
       id: 'good.oil',
       name: 'Olive oil',

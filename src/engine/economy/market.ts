@@ -62,6 +62,11 @@ export interface MarketOffer {
   maxBuy: number
   /** Everything the traveller can sell here in one go. */
   maxSell: number
+  /**
+   * When this row is a carried good the stall takes as another good, the name of the good
+   * it is taken for. The stall does not sell the substitute, so `unitPrice` is zero.
+   */
+  substituteFor?: string
 }
 
 export interface MarketView {
@@ -72,6 +77,8 @@ export interface MarketView {
   estimated: boolean
   hagglingTier: LanguageTier
   hagglingDiscount: number
+  /** One line from the local currency definition, for the header. Never a price. */
+  currencyNote: string | null
 }
 
 export interface MarketComparisonView {
@@ -211,6 +218,43 @@ export function sellPrice(
   return Math.max(1, Math.round(raw))
 }
 
+interface SubstituteOffer {
+  entry: MarketEntry
+  ratio: number
+}
+
+/**
+ * A stall takes a good it does not list only as an authored substitute for one it does.
+ * The relation is directional, and a listed good is always bought at its own price.
+ */
+function substituteOffer(
+  destination: DestinationDef,
+  item: string,
+  index: ContentIndex,
+): SubstituteOffer | null {
+  if (destination.market.goods.some((entry) => entry.item === item)) return null
+  const carried = index.goods.get(item)
+  for (const entry of destination.market.goods) {
+    const substitute = carried?.substitutes?.find(
+      (candidate) => candidate.good === entry.item,
+    )
+    if (substitute) return { entry, ratio: substitute.ratio }
+  }
+  return null
+}
+
+function substituteSalePrice(
+  state: GameState,
+  destination: DestinationDef,
+  offer: SubstituteOffer,
+  index: ContentIndex,
+): number {
+  const good = index.goods.get(offer.entry.item)
+  const raw =
+    sellPrice(state, destination, offer.entry, good?.category ?? 'food', index) * offer.ratio
+  return Math.max(1, Math.round(raw))
+}
+
 export function deriveMarket(
   state: GameState,
   destinationId: string,
@@ -261,6 +305,40 @@ export function deriveMarket(
     }
   })
 
+  // Carried goods the stall does not list, but takes as an authored substitute. The row
+  // exists so the traveller can see the offer without guessing; it cannot be bought.
+  const listed = new Set(offers.map((offer) => offer.item))
+  for (const cargo of state.player.inventory) {
+    if (cargo.quantity <= 0 || cargo.protected || listed.has(cargo.item)) continue
+    const substitute = substituteOffer(destination, cargo.item, index)
+    if (!substitute) continue
+    const good = index.goods.get(cargo.item)
+    const sale = substituteSalePrice(state, destination, substitute, index)
+    const costBasis =
+      cargo.costBasis === null || cargo.costBasis === undefined ? null : cargo.costBasis
+    const profit = costBasis === null ? null : sale * cargo.quantity - costBasis
+    offers.push({
+      item: cargo.item,
+      name: good?.name ?? cargo.item,
+      category: good?.category ?? 'food',
+      weight: itemWeight(index, cargo.item),
+      unitPrice: 0,
+      sellUnitPrice: sale,
+      stock: 0,
+      owned: cargo.quantity,
+      costBasis,
+      profit,
+      profitPerUnit: profit === null ? null : profit / cargo.quantity,
+      affordable: false,
+      fitsCapacity: true,
+      art: destination.market.art?.[cargo.item] ?? good?.art,
+      maxBuy: 0,
+      maxSell: cargo.quantity,
+      substituteFor:
+        index.goods.get(substitute.entry.item)?.name ?? substitute.entry.item,
+    })
+  }
+
   return {
     destination: destination.id,
     destinationName: destination.name,
@@ -268,6 +346,9 @@ export function deriveMarket(
     estimated: tierRank(tier) < tierRank('conversational'),
     hagglingTier: tier,
     hagglingDiscount: HAGGLE_DISCOUNT[tier],
+    currencyNote: destination.currency
+      ? (index.currencies.get(destination.currency)?.note ?? null)
+      : null,
   }
 }
 
@@ -376,7 +457,12 @@ export function quoteSell(
   if (ownable < quantity) return { ok: false, reason: 'You are not carrying that much.' }
 
   const entry = destination.market.goods.find((candidate) => candidate.item === item)
-  if (!entry) return { ok: false, reason: 'Nobody here is buying that.' }
+  if (!entry) {
+    const substitute = substituteOffer(destination, item, index)
+    if (!substitute) return { ok: false, reason: 'Nobody here is buying that.' }
+    const unit = substituteSalePrice(state, destination, substitute, index)
+    return { ok: true, total: unit * quantity, quantity }
+  }
 
   const good = index.goods.get(item)
   const unit = sellPrice(state, destination, entry, good?.category ?? 'food', index)

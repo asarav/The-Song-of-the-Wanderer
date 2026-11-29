@@ -53,6 +53,13 @@ export const ART: Record<string, ArtAsset> = {
     src: file('good-copper.jpg'),
     alt: 'A flat oxhide-shaped copper ingot with green patina on a linen cloth.',
   },
+  'art.good.bronze': {
+    id: 'art.good.bronze',
+    kind: 'good',
+    horizon: 'A',
+    src: file('good-bronze.jpg'),
+    alt: 'Broken bronze axe heads, bent sickle blades and casting offcuts piled on coarse linen.',
+  },
   'art.good.tin': {
     id: 'art.good.tin',
     kind: 'good',

@@ -2576,3 +2576,19 @@ gate.ugarit-crossing-toll but is part of the conversation, not an answer to it` 
   internal until its milestone.
 - Verification: `pnpm depth:audit`, `pnpm check`, `pnpm build`, `pnpm docs:check`.
 - Follow-up: the audit is the cheap first pass; surfacing itself belongs to T06–T08.
+
+## 2026-11-29 — M7-T05a — Goods taxonomy and currency definitions
+
+- `GoodSchema` gains directional `substitutes` (share of the listed good's sell price) and
+  `keepsDays` on perishables; `good.bronze` joins the pack with its own plate. A stall takes
+  a substitute only for a good it does not list, and the row says "taken as copper".
+- Fragility is the one runtime inventory rule: `loseCargo` takes fragile cargo first.
+- `CurrencyDef` (basis, units, acceptance, exchange conventions, no coinage) and two
+  definitions; destinations now reference one and the market header prints its note. One
+  purse, no conversion (ADR-0035); prices documented as an ordered pipeline (ADR-0036).
+- Registry refuses unknown/self/duplicate substitutes, a perishable without `keepsDays`, an
+  unknown destination currency and any minted currency. Tests for all of them, plus
+  substitution quotes and fragile-first loss.
+- Verification: `pnpm check` 21/21, `pnpm build`, 1,744 tests in 99 files.
+- Follow-up: T05b adds regional bands, phase/faction availability, the extracted price
+  pipeline and `pnpm economy:audit`.

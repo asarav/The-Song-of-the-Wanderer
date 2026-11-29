@@ -86,15 +86,20 @@ function ensureCharacter(ctx: EffectContext, characterId: string): CharacterRunt
 }
 
 /**
- * The cargo a scene means when it says "the load": the largest unprotected stack,
- * ties broken by item id so the same state always loses the same thing.
+ * The cargo a scene means when it says "the load": fragile goods first, then the largest
+ * unprotected stack, ties broken by item id so the same state always loses the same thing.
+ * Fragility is the one inventory property the engine reads (spec §9.4): a pot breaks before
+ * a bale goes over the side, and the arrival report says which cargo went.
  */
 export function pickCargoItem(
   inventory: readonly { item: string; quantity: number; protected?: boolean }[],
+  isFragile: (item: string) => boolean = () => false,
 ): string | undefined {
+  const candidates = inventory.filter((entry) => entry.quantity > 0 && !entry.protected)
+  const fragile = candidates.filter((entry) => isFragile(entry.item))
+  const pool = fragile.length > 0 ? fragile : candidates
   let best: { item: string; quantity: number } | undefined
-  for (const entry of inventory) {
-    if (entry.quantity <= 0 || entry.protected) continue
+  for (const entry of pool) {
     if (
       !best ||
       entry.quantity > best.quantity ||
@@ -322,7 +327,9 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
     schema: z.object({ quantity: z.int().min(1) }).strict(),
     apply: (payload, ctx) => {
       const { quantity } = payload as { quantity: number }
-      const item = pickCargoItem(ctx.state.player.inventory)
+      const item = pickCargoItem(ctx.state.player.inventory, (id) =>
+        ctx.content.goodFragile(id),
+      )
       if (!item) {
         ctx.events.push(clampEvent('loseCargo', -quantity, 0, 'nothing in the hold to lose'))
         return

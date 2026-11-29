@@ -105,6 +105,20 @@ describe('deriveMarket', () => {
     expect(sellPrice(state(), ugarit, ugaritCopper, 'metal', index)).toBe(12)
   })
 
+  it('takes a carried substitute at the authored share when the stall does not trade it', () => {
+    const carried = state()
+    carried.player.inventory.push({ item: 'good.bronze', quantity: 2, costBasis: 14 })
+    const view = deriveMarket(carried, 'dest.ugarit', index)
+    const copper = view?.offers.find((offer) => offer.item === 'good.copper')
+    const bronze = view?.offers.find((offer) => offer.item === 'good.bronze')
+
+    expect(bronze?.substituteFor).toBe('Copper')
+    expect(bronze?.unitPrice).toBe(0)
+    expect(bronze?.maxBuy).toBe(0)
+    expect(bronze?.sellUnitPrice).toBe(Math.max(1, Math.round((copper?.sellUnitPrice ?? 0) * 0.7)))
+    expect(bronze?.profitPerUnit).not.toBeNull()
+  })
+
   it('says how much one trade can move, from the purse, the stock and the hold', () => {
     const view = deriveMarket(state({ money: 20 }), 'dest.ugarit', index)
     const grain = view?.offers.find((offer) => offer.item === 'good.grain')
@@ -196,6 +210,22 @@ describe('trade quotes', () => {
     const quote = quoteBuy(state({ money, capacity }), ugarit, index, item, quantity)
     expect(quote.ok).toBe(reason === undefined)
     if (reason) expect(quote.reason).toBe(reason)
+  })
+
+  it('quotes a substitute sale and refuses a good nobody takes', () => {
+    const carried = state()
+    carried.player.inventory.push({ item: 'good.bronze', quantity: 2 })
+    expect(quoteSell(carried, ugarit, index, 'good.bronze', 2)).toMatchObject({
+      ok: true,
+      total: 16,
+      quantity: 2,
+    })
+
+    carried.player.inventory.push({ item: 'good.amber', quantity: 1 })
+    expect(quoteSell(carried, ugarit, index, 'good.amber', 1)).toEqual({
+      ok: false,
+      reason: 'Nobody here is buying that.',
+    })
   })
 
   it('rejects selling protected cargo and accepts sellable cargo', () => {

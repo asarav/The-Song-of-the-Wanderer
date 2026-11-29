@@ -94,11 +94,11 @@ it. A destination references shared climate, culture, language, religion, archit
 economy, and currency profiles; it does not copy them. A route is a corridor with
 waypoints, not a bare edge.
 
-In the slice, a destination's `currency` is **descriptive only**: it says what people here
-weigh when they value a thing. Every price, fare and the traveler's purse are weighed
-silver in the traveler's own ledger, on both shores, and no screen prints the field. A
-place that described itself as valuing something else would promise a second balance the
-rules do not have (ADR-0009).
+A destination's `currency` references a `CurrencyDef`: the units people count in, what the
+place takes, and how it weighs. The definition is **descriptive**. Every price, fare and
+the traveler's purse are weighed silver in their own ledger, on both shores; the market
+header prints one line from the local definition and nothing converts (ADR-0009,
+ADR-0035). There is no coinage in this period, and `coinage: true` fails the registry.
 
 Pack manifests declare `id`, `contentVersion`, `requires`, and the entity lists. The pack
 dependency graph is acyclic. Cross-pack references are validated at build time. Details:
@@ -117,6 +117,12 @@ entry costs its base price less the traveler's haggling discount to buy, and pay
 that base price plus the haggling premium to sell; the market screen shows both columns.
 A `fixedPrice` entry is the exception: the prose price is what you pay and what you are
 paid, so a story good never gains or loses silver by being bought and sold back.
+
+A good may name `substitutes`, each one another good whose stall takes it at an authored
+share of the listed good's selling price. The relation is directional (bronze scrap may be
+taken as copper, not the reverse), and a stall takes a substitute only for a good it does
+not trade itself. `fragile` cargo is lost before the rest; a `perishable` good must declare
+`keepsDays`, which is a declaration, not a spoil clock (spec §9.4).
 
 ## 3. Provenance block
 

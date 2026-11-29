@@ -782,8 +782,8 @@ export const DestinationSchema = z
     cultures: z.array(z.string()).optional(),
     languages: z.array(z.string()).optional(),
     /**
-     * Descriptive: what people here weigh when they value a thing. Never a second purse —
-     * prices and the traveller's money stay in weighed silver (ADR-0009).
+     * A reference to the currency of account here. Descriptive, never a second purse:
+     * prices and the traveller's money stay in weighed silver (ADR-0009, ADR-0035).
      */
     currency: z.string().optional(),
     /** Schematic map position, 0–100 on each axis. Presentation data, not geography. */
@@ -981,7 +981,63 @@ export const GoodSchema = z
     weight: z.int().min(0),
     fragile: z.boolean().optional(),
     perishable: z.boolean().optional(),
+    /**
+     * This good is taken in place of another at a share of that good's local price. The
+     * relation is directional: a stall that buys copper may take bronze scrap as copper,
+     * not the other way round. A market takes a substitute only when it does not trade the
+     * good itself, so a listed good is always bought at its own price.
+     */
+    substitutes: z
+      .array(
+        z
+          .object({
+            good: z.string().min(1),
+            ratio: z.number().min(0.1).max(1),
+          })
+          .strict(),
+      )
+      .optional(),
+    /** Days a perishable stays good. A declaration for now, not a spoil clock. */
+    keepsDays: z.int().min(1).optional(),
     description: z.string().optional(),
+  })
+  .strict()
+
+export const CURRENCY_BASES = ['silver', 'copper', 'barley', 'gold'] as const
+
+/**
+ * A unit of account, not a purse.
+ *
+ * The traveller keeps one ledger of weighed silver on every shore (ADR-0009). A currency
+ * names what a place weighs, what it will take, and how its units compare, for the
+ * reader's sake; nothing here converts, rounds or changes a price. There is no coinage in
+ * this period and the registry refuses a currency that claims otherwise (ADR-0035).
+ */
+export const CurrencySchema = z
+  .object({
+    ...envelope,
+    name: z.string().min(1),
+    basis: z.enum(CURRENCY_BASES),
+    /** Units people count in, each weighed against the traveller's shekel ledger. */
+    units: z
+      .array(
+        z
+          .object({
+            name: z.string().min(1),
+            shekels: z.number().positive(),
+            note: z.string().min(1).optional(),
+          })
+          .strict(),
+      )
+      .min(1),
+    /** Whether the place strikes coin. False here; the registry refuses true. */
+    coinage: z.boolean(),
+    /** What is taken here, in plain language. */
+    acceptance: z.array(z.string().min(1)).min(1),
+    /** How units are weighed against one another: convention, never a rate the engine uses. */
+    exchange: z.array(z.string().min(1)).optional(),
+    /** One line for the market header. */
+    note: z.string().min(1),
   })
   .strict()
 
@@ -1751,6 +1807,7 @@ export type RouteSegmentDef = z.infer<typeof RouteSegmentSchema>
 export type RouteWaypointDef = z.infer<typeof RouteWaypointSchema>
 export type RouteDef = z.infer<typeof RouteSchema>
 export type GoodDef = z.infer<typeof GoodSchema>
+export type CurrencyDef = z.infer<typeof CurrencySchema>
 export type AfflictionDef = z.infer<typeof AfflictionSchema>
 export type CharacterDef = z.infer<typeof CharacterSchema>
 export type EventDef = z.infer<typeof EventSchema>
@@ -1801,6 +1858,7 @@ export const ENTITY_SCHEMAS = {
   destinations: DestinationSchema,
   routes: RouteSchema,
   goods: GoodSchema,
+  currencies: CurrencySchema,
   afflictions: AfflictionSchema,
   characters: CharacterSchema,
   events: EventSchema,
@@ -1834,6 +1892,7 @@ export type AnyEntity =
   | DestinationDef
   | RouteDef
   | GoodDef
+  | CurrencyDef
   | AfflictionDef
   | CharacterDef
   | EventDef

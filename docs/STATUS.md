@@ -1,10 +1,10 @@
 # Status
 
-**Updated:** 2026-11-29 · **Phase:** M7 in progress — T03 and T04 complete; M7-T05 is next
-**Health:** `pnpm check` green (21 gates) · 1,728 tests in 99 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `pnpm build` succeeds
+**Updated:** 2026-11-29 · **Phase:** M7 in progress — T03, T04 and T05a complete; M7-T05b is next
+**Health:** `pnpm check` green (21 gates) · 1,744 tests in 99 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `pnpm build` succeeds
 **Closed milestones:** M0, M1, M2, M3, M4, M4b, M4c, M5, M6
 **Accepted evidence gaps:** M4 — four unticked evaluation items (three persona sessions, the fresh-reader session, price/duration tuning and the cut decision). Gate A passed under ADR-0017; the fresh-reader condition was met in M4b. Recorded and accepted, not open work.
-**Active task:** none — M7-T04 complete; M7-T05 is next
+**Active task:** M7-T05b — regional bands, availability and the fixed price order
 
 This file is the shared memory between sessions. Rewrite it at the end of a work
 session; do not append. History belongs in `WORKLOG.md`.
@@ -64,6 +64,10 @@ session; do not append. History belongs in `WORKLOG.md`.
   (`resolves`), and coverage is computed from those nodes, so a thread counts only where the
   graph answers it; the option is repeatable, costs nothing, and advice can move neither
   money, goods, flags nor promises (ADR-0031). Prose relevance is still review's job.
+- **Goods and money have a model.** Categories, directional substitutes (bronze scrap is
+  taken as copper at a share), fragile cargo lost first, and perishables declaring
+  `keepsDays` without a spoil clock. Destinations reference a currency definition; the
+  market prints one line from it and every price stays in the one silver ledger.
 - **Four knacks** — fare, haggling, customs, reference — earned in four authored beats and
   shown as a "What the road has taught you" band. The haggling step climbs one form for
   every bargain the traveller strikes; a counter records the bargain as a `bargained` deed
@@ -113,8 +117,10 @@ session; do not append. History belongs in `WORKLOG.md`.
 
 ## Open work
 
-- **M7-T05** — the next task: goods and regional economies, `CurrencyDef`, and the fixed
-  order in which price modifiers stack.
+- **M7-T05b** — regional production/consumption bands, phase and faction availability, the
+  extracted price pipeline, and `pnpm economy:audit`. T05a is done: goods taxonomy with
+  directional substitutes, fragile-first cargo loss, and two `CurrencyDef`s on one purse
+  (ADR-0035, ADR-0036).
 - **M7b — the protagonist's own account** — the §5.7 stance (embrace, reject, investigate,
   undecided): one authored record, no meter, no answer. Planned after M7-T10; milestone
   file and ADR-0033 are in the tree.

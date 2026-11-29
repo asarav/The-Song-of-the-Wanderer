@@ -21,7 +21,7 @@
     "lang.akkadian",
     "lang.ugaritic"
   ],
-  "currency": "weighed silver",
+  "currency": "currency.silver-levant",
   "mapPosition": {
     "x": 70,
     "y": 56

@@ -20,6 +20,7 @@ export interface StubContentOptions {
   >
   routes?: Record<string, { closedWhen?: Condition }>
   weights?: Record<string, number>
+  fragile?: string[]
   afflictions?: Record<string, { treatments: string[] }>
 }
 
@@ -43,6 +44,7 @@ export function stubContent(options: StubContentOptions = {}): DslContent {
     routeExists: (id) => id in routes,
     routeClosedWhen: (id) => routes[id]?.closedWhen,
     itemWeight: (id) => weights[id] ?? 1,
+    goodFragile: (id) => (options.fragile ?? []).includes(id),
     afflictionTreatments: (id) => afflictions[id]?.treatments ?? [],
     seasonAt: () => undefined,
     languageRelated: () => [],

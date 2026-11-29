@@ -7,6 +7,7 @@
   "category": "food",
   "weight": 3,
   "perishable": true,
+  "keepsDays": 30,
   "description": "Amphorae packed in straw. The good stuff goes to courts; the rest goes to harbor taverns.",
   "provenance": {
     "confidence": "documented",

@@ -1,0 +1,33 @@
+{
+  "id": "currency.copper-cyprus",
+  "pack": "pack.core",
+  "contentVersion": 1,
+  "name": "Copper by weight",
+  "basis": "copper",
+  "units": [
+    {
+      "name": "shekel",
+      "shekels": 1,
+      "note": "Used for silver when a Cypriot weighs silver against copper."
+    },
+    {
+      "name": "mina",
+      "shekels": 60,
+      "note": "The cargo weight the yard quotes ingots in."
+    }
+  ],
+  "coinage": false,
+  "acceptance": [
+    "Copper by weight, in oxhide ingots or cut pieces.",
+    "Silver, weighed against the copper the yard already counts."
+  ],
+  "exchange": [
+    "The yard quotes in copper and weighs silver against it; the traveller's ledger stays silver."
+  ],
+  "note": "The yard weighs copper; your silver is weighed against it, not changed for it.",
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Cypriot copper and oxhide ingots, Late Bronze Age, general"],
+    "notes": "No Cypriot coinage in this period; the silver ledger is the traveller's, not the island's."
+  }
+}

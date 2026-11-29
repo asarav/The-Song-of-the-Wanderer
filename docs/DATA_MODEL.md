@@ -277,7 +277,8 @@ type DestinationDef = {
 
 The profile list is how a city carries climate, culture, language, currency, architecture,
 art, religion, literature, and music without duplicating them. A local override is for a
-real difference, not a copy.
+real difference, not a copy. A destination's `currency` is a reference to a `CurrencyDef`,
+never a second balance or a prose description of one (ADR-0035).
 
 Ambient observations are a separate content type, not destination truth and not a scene.
 They are selected by a pure view from the seed, day, location and context, and are never
@@ -943,13 +944,19 @@ variant never rewrites the record silently.
 
 ## 12. Economy, objects, and transport
 
-- **Goods** have categories, substitutes, weight, fragility, perishability, and tags.
-- **Currency** is a convenience term for units of account and exchange. Do not assume
-  coinage; use weighed metal, barter units, or palace accounting where the period and place
-  require it. The player reads **shekels** for money and **minas** for cargo; the stored
-  numbers stay abstract integers, and `src/ui/units.ts` is the only place they are named.
-- **Markets** are authored bands plus phase, faction, and event modifiers. No full economic
-  simulation.
+- **Goods** have categories, substitutes, weight, fragility, perishability, and tags. A
+  substitute is directional: another stall may take this good in place of one it lists, at
+  an authored share of that good's selling price. `fragile` cargo is lost before the rest;
+  `perishable` declares `keepsDays` but has no spoil clock yet (ADR-0036).
+- **Currency** is a unit of account, not a purse. A `CurrencyDef` names the basis, units,
+  local acceptance and weighing conventions, and a destination references one. The player
+  reads **shekels** for money and **minas** for cargo; the stored numbers stay abstract
+  integers, `src/ui/units.ts` names them, and every price stays on one silver ledger
+  (ADR-0009, ADR-0035). There is no coinage in this period.
+- **Markets** are authored bands, in one fixed order: `basePrice` × destination modifier ×
+  local state × region phase × season × observance × event consequence, then haggling and
+  the sell share, with one rounding (ADR-0036). No full economic simulation, and stock is
+  what is on offer today rather than a depleted reserve.
 - **Contracts** are promises with deadlines, parties, and failure states.
 - **Transport** has schedules, capacity, cost, reliability, and owners.
 - **Objects** have a holder, a location, a condition, and a knowledge path. A seal, letter,

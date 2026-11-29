@@ -32,6 +32,7 @@ import {
   type FactionDef,
   type FamilyDef,
   type GoodDef,
+  type CurrencyDef,
   type AfflictionDef,
   type JournalDef,
   type LanguageDef,
@@ -89,6 +90,7 @@ export interface ContentIndex {
   destinations: Map<string, DestinationDef>
   routes: Map<string, RouteDef>
   goods: Map<string, GoodDef>
+  currencies: Map<string, CurrencyDef>
   afflictions: Map<string, AfflictionDef>
   characters: Map<string, CharacterDef>
   arcs: Map<string, ArcDef>
@@ -132,6 +134,7 @@ const SINGULAR: Record<EntityFolder, string> = {
   destinations: 'destination',
   routes: 'route',
   goods: 'good',
+  currencies: 'currency',
   afflictions: 'affliction',
   characters: 'character',
   arcs: 'arc',
@@ -167,6 +170,7 @@ export function emptyContentIndex(): ContentIndex {
     destinations: new Map(),
     routes: new Map(),
     goods: new Map(),
+    currencies: new Map(),
     afflictions: new Map(),
     characters: new Map(),
     arcs: new Map(),
@@ -483,6 +487,9 @@ export function buildContentIndex(packs: RawPack[]): BuildResult {
   for (const [id, destination] of index.destinations) {
     const path = `destinations/${id}`
     requireRef(index, issues, 'regions', destination.region, path, 'region')
+    if (destination.currency) {
+      requireRef(index, issues, 'currencies', destination.currency, path, 'currency')
+    }
     for (const culture of destination.cultures ?? [])
       requireRef(index, issues, 'cultures', culture, path, 'cultures')
     for (const language of destination.languages ?? [])
@@ -526,6 +533,31 @@ export function buildContentIndex(packs: RawPack[]): BuildResult {
       requireRef(index, issues, 'goods', entry.item, path, 'market goods')
       if (seen.has(entry.item)) issue(issues, path, `market lists "${entry.item}" twice`)
       seen.add(entry.item)
+    }
+  }
+
+  for (const [id, good] of index.goods) {
+    const path = `goods/${id}`
+    if (good.perishable && good.keepsDays === undefined) {
+      issue(issues, path, 'a perishable good must declare keepsDays')
+    }
+    if (good.keepsDays !== undefined && !good.perishable) {
+      issue(issues, path, 'keepsDays is only meaningful on a perishable good')
+    }
+    const substitutes = new Set<string>()
+    for (const substitute of good.substitutes ?? []) {
+      requireRef(index, issues, 'goods', substitute.good, path, 'substitutes')
+      if (substitute.good === id) issue(issues, path, 'a good cannot substitute for itself')
+      if (substitutes.has(substitute.good)) {
+        issue(issues, path, `substitutes lists "${substitute.good}" twice`)
+      }
+      substitutes.add(substitute.good)
+    }
+  }
+
+  for (const [id, currency] of index.currencies) {
+    if (currency.coinage) {
+      issue(issues, `currencies/${id}`, 'this period has no coinage (ADR-0035)')
     }
   }
 
@@ -773,6 +805,7 @@ export function createDslContent(index: ContentIndex): DslContent {
     routeExists: (id) => index.routes.has(id),
     routeClosedWhen: (id) => index.routes.get(id)?.closedWhen as Condition | undefined,
     itemWeight: (id) => index.goods.get(id)?.weight ?? 1,
+    goodFragile: (id) => index.goods.get(id)?.fragile === true,
     afflictionTreatments: (id) => index.afflictions.get(id)?.treatments ?? [],
     seasonAt: (day) => seasonAt(index, day)?.id,
     languageRelated: (id) => index.languages.get(id)?.related ?? [],

@@ -40,6 +40,8 @@ export interface DslContent {
   routeClosedWhen(id: string): Condition | undefined
   /** Goods weight, used for capacity clamping. Unknown goods weigh 1. */
   itemWeight(id: string): number
+  /** Whether a good is fragile. Fragile cargo is lost before the rest. */
+  goodFragile(id: string): boolean
   /** The treatment tags that cure an affliction. An unknown id has none. */
   afflictionTreatments(id: string): readonly string[]
   /** The season id in force on a day, from the authored table. Absent without seasons. */

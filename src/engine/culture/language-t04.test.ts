@@ -127,6 +127,7 @@ function exposureContent(): DslContent {
     routeExists: () => false,
     routeClosedWhen: () => undefined,
     itemWeight: () => 1,
+    goodFragile: () => false,
     afflictionTreatments: () => [],
     seasonAt: () => undefined,
     languageRelated: () => [],
