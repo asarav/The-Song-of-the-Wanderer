@@ -103,6 +103,7 @@ describe('save module public surface', () => {
       '10',
       '11',
       '12',
+      '13',
     ])
     expect(MIGRATIONS[0]).toMatchObject({ from: 0, to: 1 })
     expect(MIGRATIONS[1]).toMatchObject({ from: 1, to: 2 })

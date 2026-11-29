@@ -1,0 +1,208 @@
+import { describe, expect, it } from 'vitest'
+
+import { createDslContent, type ContractDef } from './content'
+import { runEffects } from './dsl'
+import { RngCursor } from './rng'
+import { createInitialState } from './state'
+import { testContent } from './testing'
+import {
+  abandonContract,
+  contractStatus,
+  expireContracts,
+  findContract,
+} from './contracts'
+
+const provenance = { confidence: 'fictional' as const, sources: [] }
+
+const delivery: ContractDef = {
+  id: 'contract.test.delivery',
+  name: 'Carry the grain',
+  issuer: { kind: 'character', id: 'char.ugarit.amnit' },
+  kind: 'delivery',
+  summary: 'Take two measures of grain to the test yard.',
+  goal: {
+    goods: [{ item: 'good.grain', quantity: 2 }],
+    destination: 'dest.ugarit',
+    recipient: 'char.ugarit.amnit',
+  },
+  terms: [
+    { when: { moneyAtLeast: 50 }, reward: 30, deadlineDays: 20 },
+    { reward: 20, deadlineDays: 10, penalty: 5 },
+  ],
+  onAccept: [{ items: { item: 'good.grain', quantity: 2 } }],
+  onComplete: [{ relationship: { character: 'char.ugarit.amnit', delta: 1 } }],
+  provenance,
+}
+
+const escort: ContractDef = {
+  id: 'contract.test.escort',
+  name: 'See her to the island',
+  issuer: { kind: 'faction', id: 'faction.ugarit.merchants' },
+  kind: 'escort',
+  summary: 'Travel with Sibtu to the island.',
+  goal: { character: 'char.ugarit.sibtu', destination: 'dest.cyprus' },
+  terms: [{ reward: 25, deadlineDays: 12, penalty: 4 }],
+  onAccept: [{ moveCharacter: { character: 'char.ugarit.sibtu', to: 'travelling' } }],
+  onComplete: [{ moveCharacter: { character: 'char.ugarit.sibtu', to: 'dest.cyprus' } }],
+  onFail: [{ moveCharacter: { character: 'char.ugarit.sibtu', to: 'dest.ugarit' } }],
+  provenance,
+}
+
+function content() {
+  const index = testContent()
+  index.contracts.set(delivery.id, delivery as never)
+  index.contracts.set(escort.id, escort as never)
+  return createDslContent(index)
+}
+
+function state(money = 0) {
+  const created = createInitialState({
+    seed: 'contracts',
+    location: 'dest.ugarit',
+    money,
+    capacity: 20,
+  })
+  created.narrative.characterStates['char.ugarit.sibtu'] = {
+    status: 'alive',
+    location: 'dest.ugarit',
+    age: 'unknown',
+    relationships: {},
+    flags: {},
+  }
+  return created
+}
+
+function apply(effects: Parameters<typeof runEffects>[1], from: ReturnType<typeof state>) {
+  return runEffects(from, effects, content(), new RngCursor(from.rng))
+}
+
+describe('contract terms', () => {
+  it('takes the first matching authored term and leaves a signed deal alone', () => {
+    const accepted = apply([{ acceptContract: { contract: delivery.id } }], state(100))
+    expect(findContract(accepted.state, delivery.id)).toMatchObject({
+      reward: 30,
+      dueDay: 20,
+      status: 'open',
+    })
+    accepted.state.player.money = 0
+    expect(findContract(accepted.state, delivery.id)?.reward).toBe(30)
+
+    const poor = apply([{ acceptContract: { contract: delivery.id } }], state(0))
+    expect(findContract(poor.state, delivery.id)).toMatchObject({
+      reward: 20,
+      dueDay: 10,
+      penalty: 5,
+    })
+  })
+})
+
+describe('contract lifecycle', () => {
+  it('accepts once, pays once and consumes the goods at the destination', () => {
+    const accepted = apply([{ acceptContract: { contract: delivery.id } }], state())
+    expect(contractStatus(accepted.state, delivery.id, 'open')).toBe(true)
+    expect(accepted.state.player.inventory).toEqual([
+      { item: 'good.grain', quantity: 2 },
+    ])
+    expect(accepted.events[0]).toMatchObject({ type: 'ContractAccepted', reward: 20, dueDay: 10 })
+
+    const duplicate = apply([{ acceptContract: { contract: delivery.id } }], accepted.state)
+    expect(duplicate.events).toEqual([])
+
+    const completed = apply([{ completeContract: { contract: delivery.id } }], accepted.state)
+    expect(findContract(completed.state, delivery.id)).toMatchObject({
+      status: 'completed',
+      reward: 20,
+      closedDay: 0,
+    })
+    expect(completed.state.player.money).toBe(20)
+    expect(completed.state.player.inventory).toEqual([])
+    expect(completed.state.narrative.relationships['char.ugarit.amnit']?.trust).toBe(1)
+    expect(completed.events).toContainEqual({
+      type: 'ContractCompleted',
+      contract: delivery.id,
+      reward: 20,
+    })
+
+    const again = apply([{ completeContract: { contract: delivery.id } }], completed.state)
+    expect(again.state.player.money).toBe(20)
+    expect(again.events).toEqual([])
+  })
+
+  it('refuses completion in the wrong place or without the goods', () => {
+    const accepted = apply([{ acceptContract: { contract: delivery.id } }], state())
+    const elsewhere = apply([{ completeContract: { contract: delivery.id } }], {
+      ...accepted.state,
+      player: { ...accepted.state.player, location: 'dest.cyprus' },
+    })
+    expect(elsewhere.events).toEqual([])
+    expect(findContract(elsewhere.state, delivery.id)?.status).toBe('open')
+
+    const missing = apply([{ completeContract: { contract: delivery.id } }], {
+      ...accepted.state,
+      player: { ...accepted.state.player, inventory: [] },
+    })
+    expect(missing.events).toEqual([])
+    expect(findContract(missing.state, delivery.id)?.status).toBe('open')
+  })
+
+  it('moves an escorted character and returns them home on failure', () => {
+    const accepted = apply([{ acceptContract: { contract: escort.id } }], state())
+    expect(accepted.state.narrative.characterStates['char.ugarit.sibtu']?.location).toBe(
+      'travelling',
+    )
+    const arrived = apply([{ completeContract: { contract: escort.id } }], {
+      ...accepted.state,
+      player: { ...accepted.state.player, location: 'dest.cyprus' },
+    })
+    expect(findContract(arrived.state, escort.id)?.status).toBe('completed')
+    expect(arrived.state.narrative.characterStates['char.ugarit.sibtu']?.location).toBe(
+      'dest.cyprus',
+    )
+
+    const started = apply([{ acceptContract: { contract: escort.id } }], state())
+    const abandoned = apply([{ abandonContract: { contract: escort.id } }], started.state)
+    expect(findContract(abandoned.state, escort.id)).toMatchObject({
+      status: 'abandoned',
+      closedDay: 0,
+    })
+    expect(abandoned.state.player.money).toBe(0)
+    expect(abandoned.state.narrative.characterStates['char.ugarit.sibtu']?.location).toBe(
+      'dest.ugarit',
+    )
+    expect(abandoned.events).toContainEqual({
+      type: 'ContractFailed',
+      contract: escort.id,
+      reason: 'abandoned',
+    })
+  })
+
+  it('fails an expired contract once, with its penalty', () => {
+    const accepted = apply([{ acceptContract: { contract: escort.id } }], state(10))
+    accepted.state.calendar.day = 13
+
+    expect(expireContracts({ state: accepted.state, events: [] })).toEqual([
+      escort.id,
+    ])
+    expect(findContract(accepted.state, escort.id)).toMatchObject({
+      status: 'failed',
+      closedDay: 13,
+    })
+    expect(accepted.state.player.money).toBe(6)
+    expect(expireContracts({ state: accepted.state, events: [] })).toEqual([])
+  })
+
+  it('is deterministic for the same save', () => {
+    const start = state(100)
+    const first = apply([{ acceptContract: { contract: delivery.id } }], start)
+    const second = apply([{ acceptContract: { contract: delivery.id } }], start)
+    expect(first.state).toEqual(second.state)
+    expect(first.events).toEqual(second.events)
+  })
+
+  it('leaves an unknown contract untouched', () => {
+    const ctx = { state: state(), content: content(), events: [] }
+    const untouched = apply([{ acceptContract: { contract: 'contract.missing' } }], state())
+    expect(untouched.state.narrative.contracts).toEqual([])
+    expect(abandonContract(ctx, 'contract.missing')).toBe(false)
+  })
+})

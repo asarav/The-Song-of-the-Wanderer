@@ -11,6 +11,7 @@ import { z } from 'zod'
 import type { DomainEvent } from '../kernel'
 import { addLanguageXp } from '../culture'
 import { openObligation, settleObligation } from '../society/obligations'
+import { abandonContract, acceptContract, completeContract } from '../contracts'
 import { grantPass, revokePass } from '../society/passes'
 import { createInitialState } from '../state'
 import {
@@ -36,7 +37,24 @@ import {
 } from '../state'
 import { advanceDaysLearning } from '../culture'
 import { MAX_EFFECTS } from './limits'
-import type { Effect, EffectAtom, EffectContext, DslContent } from './types'
+import { evaluateCondition } from './conditions'
+import type { Effect, EffectAtom, EffectContext, DslContent, ContractRule } from './types'
+
+/** The first authored term whose condition holds; the registry guarantees a default. */
+function contractTerms(
+  def: ContractRule,
+  ctx: EffectContext,
+): { reward: number; deadlineDays: number; penalty?: number } | null {
+  for (const term of def.terms) {
+    if (term.when && !evaluateCondition(term.when, ctx)) continue
+    return {
+      reward: term.reward,
+      deadlineDays: term.deadlineDays,
+      ...(term.penalty === undefined ? {} : { penalty: term.penalty }),
+    }
+  }
+  return null
+}
 import type { RngCursor } from '../rng'
 
 const relationshipDimensionSchema = z.enum(RELATIONSHIP_DIMENSIONS)
@@ -552,6 +570,39 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
     schema: z.object({ id: z.string().min(1) }).strict(),
     apply: (payload, ctx) => {
       settleObligation(ctx, (payload as { id: string }).id)
+    },
+  },
+
+  acceptContract: {
+    schema: z.object({ contract: z.string().min(1) }).strict(),
+    apply: (payload, ctx) => {
+      const { contract } = payload as { contract: string }
+      const def = ctx.content.contract(contract)
+      if (!def) return
+      const terms = contractTerms(def, ctx)
+      if (!terms) return
+      if (!acceptContract(ctx, contract, terms)) return
+      applyEffects(def.onAccept ?? [], ctx)
+    },
+  },
+
+  completeContract: {
+    schema: z.object({ contract: z.string().min(1) }).strict(),
+    apply: (payload, ctx) => {
+      const { contract } = payload as { contract: string }
+      const def = ctx.content.contract(contract)
+      if (!def || !completeContract(ctx, contract, def)) return
+      applyEffects(def.onComplete ?? [], ctx)
+    },
+  },
+
+  abandonContract: {
+    schema: z.object({ contract: z.string().min(1) }).strict(),
+    apply: (payload, ctx) => {
+      const { contract } = payload as { contract: string }
+      const def = ctx.content.contract(contract)
+      if (!def || !abandonContract(ctx, contract)) return
+      applyEffects(def.onFail ?? [], ctx)
     },
   },
 

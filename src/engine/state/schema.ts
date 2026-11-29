@@ -548,6 +548,25 @@ export const ObligationSchema = z
 export type ObligationParty = z.infer<typeof ObligationPartySchema>
 export type Obligation = z.infer<typeof ObligationSchema>
 
+/** A contract the traveller has taken on. Terms are snapshotted at acceptance. */
+export const CONTRACT_STATUSES = ['open', 'completed', 'failed', 'abandoned'] as const
+export type ContractStatus = (typeof CONTRACT_STATUSES)[number]
+
+export const ContractStateSchema = z
+  .object({
+    /** The authored contract this record was accepted from. */
+    contract: IdSchema,
+    status: z.enum(CONTRACT_STATUSES),
+    acceptedDay: DaySchema,
+    dueDay: DaySchema,
+    reward: z.int().min(0),
+    penalty: z.int().min(0).optional(),
+    closedDay: DaySchema.optional(),
+  })
+  .strict()
+
+export type ContractState = z.infer<typeof ContractStateSchema>
+
 /**
  * A pass: a right the traveller carries, not a debt and not cargo. A letter from an
  * official, a seal, a token, a permit. It has no weight and no price; a gate reads it.
@@ -616,6 +635,8 @@ export const NarrativeSchema = z
     promises: z.array(PromiseSchema),
     /** Institutional obligations where either side may be a faction or a character. */
     obligations: z.array(ObligationSchema).default([]),
+    /** Contracts the traveller has accepted; the authored definition lives in content. */
+    contracts: z.array(ContractStateSchema).default([]),
     /** Rights the traveller carries: letters, seals, tokens and permits (ADR-0027). */
     passes: z.array(PassSchema).default([]),
     pending: PendingSceneSchema.nullable(),

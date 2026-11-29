@@ -106,6 +106,10 @@ session; do not append. History belongs in `WORKLOG.md`.
   grant day and a revocation. Places and routes carry authored `gates` — one condition, one
   refusal sentence, an optional action and an optional toll fee. A shut gate filters the
   action it closes; a toll is charged once with the fare; nothing resolves by itself.
+- **Contracts have a ledger** (ADR-0037): a player-facing record beside promises and
+  obligations, with a snapshotted due day, reward and penalty. Acceptance, completion and
+  abandonment are effects; `contractStatus` gates scenes; expiry runs with the other
+  ledgers. Turn-ins are authored, never watched market sales. Save v14 adds the empty list.
 - **Powers are local** (ADR-0028): each belongs to one religion, a cult keeps a subset, and
   a duplicate power id is a registry error. Works carry real variants; knowledge remembers
   which one was heard. Names are checked against their culture's stock, with reasoned
@@ -121,9 +125,8 @@ session; do not append. History belongs in `WORKLOG.md`.
 
 ## Open work
 
-- **M7-T06** — contracts on T01 obligations, priced in these goods and units, with letters
-  as T02 passes. T05 is closed: taxonomy, currencies, regional bands, phase/faction
-  availability and the fixed price pipeline.
+- **M7-T06** — T06a is closed (ledger, lifecycle, v14). T06b adds terms, transparency and
+  the Status view; T06c authors the five templates, playable turn-ins and a scenario.
 - **M7b — the protagonist's own account** — the §5.7 stance (embrace, reject, investigate,
   undecided): one authored record, no meter, no answer. Planned after M7-T10; milestone
   file and ADR-0033 are in the tree.

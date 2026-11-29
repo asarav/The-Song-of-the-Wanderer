@@ -437,6 +437,27 @@ function migrateV12ToV13(input: RawSave): RawSave {
   }
 }
 
+/** v13 → v14: the contract ledger. A v13 save had no contracts, so it opens with none. */
+function migrateV13ToV14(input: RawSave): RawSave {
+  const state = asRecord(input.state)
+  if (!state) return { ...input, saveVersion: 14 }
+
+  const meta = asRecord(state.meta)
+  const narrative = asRecord(state.narrative)
+
+  return {
+    ...input,
+    saveVersion: 14,
+    state: {
+      ...state,
+      ...(meta ? { meta: { ...meta, saveVersion: 14 } } : {}),
+      ...(narrative
+        ? { narrative: { ...narrative, contracts: narrative.contracts ?? [] } }
+        : {}),
+    },
+  }
+}
+
 /** Keyed by the version it reads, so a lookup is one line and a new version one entry. */
 export const MIGRATIONS: Record<number, Migration> = {
   0: { from: 0, to: 1, migrate: migrateV0ToV1 },
@@ -452,6 +473,7 @@ export const MIGRATIONS: Record<number, Migration> = {
   10: { from: 10, to: 11, migrate: migrateV10ToV11 },
   11: { from: 11, to: 12, migrate: migrateV11ToV12 },
   12: { from: 12, to: 13, migrate: migrateV12ToV13 },
+  13: { from: 13, to: 14, migrate: migrateV13ToV14 },
 }
 
 /**

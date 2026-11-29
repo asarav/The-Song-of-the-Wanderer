@@ -2620,3 +2620,19 @@ gate.ugarit-crossing-toll but is part of the conversation, not an answer to it` 
   light and single-object scale instead of the bright pile of nails; alt text updated.
 - Closed the audit gaps: category bands, faction-gated rows and a glut-price case now have
   tests; removed the stale milestone note that still called T05b open.
+
+## 2026-11-29 — M7-T06a — Contracts as a player-facing ledger
+
+- ADR-0037: contracts are separate from promises and obligations because neither can name
+  the player and a contract carries a goal and terms. `narrative.contracts` holds one record
+  per accepted definition; the goal and text stay in content.
+- `ContractDef` supports delivery, procurement, escort, letter and find-buyer goals, ordered
+  terms and `onAccept`/`onComplete`/`onFail` effects. The registry checks issuer, goods,
+  destination, recipient refs and requires the last term to be unconditional.
+- `acceptContract` snapshots the first matching terms and due day; `completeContract`
+  verifies the goal, consumes ordinary cargo, revokes a delivered pass or moves an escorted
+  character, and pays once; `abandonContract` and `expireContracts` apply the penalty once.
+  New `contractStatus` condition; expiry runs beside promises and obligations.
+- Save v14 adds an empty contract ledger, with a v13 fixture test. Existing fixtures moved
+  to v14.
+- Verification: `pnpm check` 21/21, 1,788 tests in 102 files; no content contracts yet.

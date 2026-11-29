@@ -34,6 +34,7 @@ import {
   type GoodDef,
   type CurrencyDef,
   type RegionalEconomyDef,
+  type ContractDef,
   type AfflictionDef,
   type JournalDef,
   type LanguageDef,
@@ -93,6 +94,7 @@ export interface ContentIndex {
   goods: Map<string, GoodDef>
   currencies: Map<string, CurrencyDef>
   economies: Map<string, RegionalEconomyDef>
+  contracts: Map<string, ContractDef>
   afflictions: Map<string, AfflictionDef>
   characters: Map<string, CharacterDef>
   arcs: Map<string, ArcDef>
@@ -138,6 +140,7 @@ const SINGULAR: Record<EntityFolder, string> = {
   goods: 'good',
   currencies: 'currency',
   economies: 'regional economy',
+  contracts: 'contract',
   afflictions: 'affliction',
   characters: 'character',
   arcs: 'arc',
@@ -175,6 +178,7 @@ export function emptyContentIndex(): ContentIndex {
     goods: new Map(),
     currencies: new Map(),
     economies: new Map(),
+    contracts: new Map(),
     afflictions: new Map(),
     characters: new Map(),
     arcs: new Map(),
@@ -269,6 +273,21 @@ function checkConditionsAndEffects(
     if (codex.unlockedBy) {
       const parsed = parseCondition(codex.unlockedBy)
       if (!parsed.ok) issue(issues, path, `unlockedBy: ${parsed.issues.join('; ')}`)
+    }
+  }
+
+  if (folder === 'contracts') {
+    const contract = entity as unknown as ContractDef
+    for (const term of contract.terms) {
+      if (!term.when) continue
+      const parsed = parseCondition(term.when)
+      if (!parsed.ok) issue(issues, path, `terms: ${parsed.issues.join('; ')}`)
+    }
+    for (const field of ['onAccept', 'onComplete', 'onFail'] as const) {
+      const effects = contract[field]
+      if (!effects) continue
+      const parsed = parseEffects(effects)
+      if (!parsed.ok) issue(issues, path, `${field}: ${parsed.issues.join('; ')}`)
     }
   }
 }
@@ -640,6 +659,32 @@ export function buildContentIndex(packs: RawPack[]): BuildResult {
     }
   }
 
+  for (const [id, contract] of index.contracts) {
+    const path = `contracts/${id}`
+    requireRef(index, issues, contract.issuer.kind === 'faction' ? 'factions' : 'characters', contract.issuer.id, path, 'issuer')
+    requireRef(index, issues, 'destinations', contract.goal.destination, path, 'goal.destination')
+    if ('goods' in contract.goal) {
+      for (const good of contract.goal.goods) {
+        requireRef(index, issues, 'goods', good.item, path, 'goal.goods')
+      }
+    }
+    if (contract.kind === 'delivery' || contract.kind === 'procurement') {
+      requireRef(index, issues, 'characters', contract.goal.recipient, path, 'goal.recipient')
+    }
+    if (contract.kind === 'escort') {
+      requireRef(index, issues, 'characters', contract.goal.character, path, 'goal.character')
+    }
+    if (contract.kind === 'letter') {
+      requireRef(index, issues, 'characters', contract.goal.recipient, path, 'goal.recipient')
+    }
+    if (contract.kind === 'find-buyer') {
+      requireRef(index, issues, 'characters', contract.goal.buyer, path, 'goal.buyer')
+    }
+    if (contract.terms.at(-1)?.when) {
+      issue(issues, path, 'the last contract term must be unconditional')
+    }
+  }
+
   const obligationIds = new Set<string>()
   for (const [id, faction] of index.factions) {
     const path = `factions/${id}`
@@ -892,6 +937,7 @@ export function createDslContent(index: ContentIndex): DslContent {
     languageThresholds: (id) => index.languages.get(id)?.thresholds,
     languageExposure: (id) => index.languages.get(id)?.learning?.exposure ?? null,
     destinationLanguages: (id) => index.destinations.get(id)?.languages ?? [],
+    contract: (id) => index.contracts.get(id),
   }
 }
 

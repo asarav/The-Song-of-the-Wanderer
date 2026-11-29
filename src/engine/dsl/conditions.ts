@@ -365,6 +365,26 @@ export const CONDITION_ATOMS: Record<string, ConditionAtom> = {
     },
   },
 
+  /** A contract the traveller has taken on; omitted status means any record. */
+  contractStatus: {
+    schema: z
+      .object({
+        contract: z.string().min(1),
+        status: z.enum(['open', 'completed', 'failed', 'abandoned']).optional(),
+      })
+      .strict(),
+    evaluate: (payload, ctx) => {
+      const { contract, status } = payload as {
+        contract: string
+        status?: 'open' | 'completed' | 'failed' | 'abandoned'
+      }
+      return ctx.state.narrative.contracts.some(
+        (entry) =>
+          entry.contract === contract && (status === undefined || entry.status === status),
+      )
+    },
+  },
+
   /** How one place's people read the traveller's name. Never faction standing. */
   reputationBand: {
     schema: z.object({ key: z.string().min(1), band: z.enum(REPUTATION_BANDS) }).strict(),

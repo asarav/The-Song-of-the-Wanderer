@@ -155,6 +155,9 @@ Implementation notes:
 - A market row may carry a `when` condition; `regionPhase` and `factionPhase` let phase
   availability use the same vocabulary as gates and scenes, and evaluation never advances
   the save's random streams.
+- Contracts are a player-facing ledger beside promises and obligations (ADR-0037):
+  `acceptContract`, `completeContract` and `abandonContract` are effects, not commands;
+  `contractStatus` gates offers and turn-ins, and expiry runs beside the other ledgers.
 - Unknown keys fail validation. No `eval`, no script escape hatch.
 - Effects apply in array order, depth-first, deterministically.
 - Clamping emits a domain event rather than throwing.

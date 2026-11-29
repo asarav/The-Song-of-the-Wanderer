@@ -9,6 +9,7 @@
 import { characterName, createDslContent, type ContentIndex } from '../content'
 import { applyEffects } from '../dsl'
 import { quoteBuy, quoteSell } from '../economy'
+import { expireContracts } from '../contracts'
 import { resolveChoice, startDialogue } from '../narrative'
 import { continueJourney, startJourney } from '../narrative'
 import {
@@ -63,6 +64,9 @@ const advanceTime: Handler = (ctx, command) => {
   ctx.events.push({ type: 'TimeAdvanced', days: command.days, day: ctx.state.calendar.day })
   expirePromises(ctx)
   expireObligations(ctx)
+  for (const contract of expireContracts(ctx)) {
+    applyEffects(ctx.content.contract(contract)?.onFail ?? [], ctx)
+  }
   advanceGenerations(ctx)
   runDirector(ctx)
   // Time in a settled place is not only the clock: water, shade and a roof are
@@ -85,6 +89,9 @@ const rest: Handler = (ctx, command) => {
   ctx.events.push({ type: 'TimeAdvanced', days: command.days, day: ctx.state.calendar.day })
   expirePromises(ctx)
   expireObligations(ctx)
+  for (const contract of expireContracts(ctx)) {
+    applyEffects(ctx.content.contract(contract)?.onFail ?? [], ctx)
+  }
   advanceGenerations(ctx)
   runDirector(ctx)
   // Rest is the only command that restores the one stamina track. Spending a day at a
@@ -118,6 +125,9 @@ const work: Handler = (ctx, command) => {
   ctx.events.push({ type: 'TimeAdvanced', days: command.days, day: ctx.state.calendar.day })
   expirePromises(ctx)
   expireObligations(ctx)
+  for (const contract of expireContracts(ctx)) {
+    applyEffects(ctx.content.contract(contract)?.onFail ?? [], ctx)
+  }
   advanceGenerations(ctx)
   runDirector(ctx)
   applyEffects([{ money: command.days * 3 }, { stamina: -command.days }], ctx)

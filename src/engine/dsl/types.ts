@@ -58,7 +58,47 @@ export interface DslContent {
   languageExposure(id: string): { xpPerDay: number; cap: number } | null
   /** The languages spoken at a destination; empty while on a route. */
   destinationLanguages(id: string): readonly string[]
+  /** One authored contract, or undefined. The contract ledger reads this narrow view. */
+  contract(id: string): ContractRule | undefined
 }
+
+export type ContractKind =
+  | 'delivery'
+  | 'procurement'
+  | 'escort'
+  | 'letter'
+  | 'find-buyer'
+
+export type ContractGoal =
+  | { goods: { item: string; quantity: number }[]; destination: string; recipient: string }
+  | { character: string; destination: string }
+  | { pass: string; recipient: string; destination: string }
+  | { goods: { item: string; quantity: number }[]; buyer: string; destination: string }
+
+export interface ContractTermRule {
+  when?: Condition
+  reward: number
+  deadlineDays: number
+  penalty?: number
+}
+
+interface ContractRuleBase {
+  id: string
+  issuer: { kind: 'faction' | 'character'; id: string }
+  terms: readonly ContractTermRule[]
+  onAccept?: readonly Effect[]
+  onComplete?: readonly Effect[]
+  onFail?: readonly Effect[]
+}
+
+/** The authored shape the contract ledger and the DSL are allowed to read. */
+export type ContractRule = ContractRuleBase &
+  (
+    | { kind: 'delivery' | 'procurement'; goal: Extract<ContractGoal, { recipient: string }> }
+    | { kind: 'escort'; goal: Extract<ContractGoal, { character: string }> }
+    | { kind: 'letter'; goal: Extract<ContractGoal, { pass: string }> }
+    | { kind: 'find-buyer'; goal: Extract<ContractGoal, { buyer: string }> }
+  )
 
 export interface ConditionContext {
   state: GameState
@@ -125,6 +165,8 @@ export type Condition =
   | { regionPhase: { region: string; phase: string } }
   /** The phase a faction is currently in. */
   | { factionPhase: { faction: string; phase: string } }
+  /** A contract the traveller has taken on, optionally at one status. */
+  | { contractStatus: { contract: string; status?: 'open' | 'completed' | 'failed' | 'abandoned' } }
   /** Customs the traveller has been taught. */
   | { cultureKnown: string }
   /** A local power the traveller has been told about. */
@@ -184,6 +226,12 @@ export type Effect =
       }
     }
   | { settleObligation: { id: string } }
+  /** Takes an authored contract, snaphotting its terms and due day. */
+  | { acceptContract: { contract: string } }
+  /** Hands in an open contract whose goal is met, pays it once and closes it. */
+  | { completeContract: { contract: string } }
+  /** Gives up an open contract and applies its failure consequences. */
+  | { abandonContract: { contract: string } }
   /** Sets the band one place's people read the traveller by. */
   | { reputation: { key: string; band: ReputationBand } }
   /** Teaches a culture's customs; knowledge only. */

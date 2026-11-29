@@ -245,6 +245,20 @@ const samples: Record<EntityFolder, Record<string, unknown>> = {
     bands: [{ category: 'metal', min: 1, max: 20 }],
     provenance,
   },
+  contracts: {
+    id: 'contract.test',
+    name: 'Carry the copper',
+    issuer: { kind: 'character', id: 'char.test' },
+    kind: 'delivery',
+    summary: 'Take one ingot to the test port.',
+    goal: {
+      goods: [{ item: 'good.test', quantity: 1 }],
+      destination: 'dest.test',
+      recipient: 'char.test',
+    },
+    terms: [{ reward: 10, deadlineDays: 10 }],
+    provenance,
+  },
   afflictions: {
     id: 'aff.test',
     name: 'A fever',
@@ -304,7 +318,7 @@ const folders = Object.keys(ENTITY_SCHEMAS) as EntityFolder[]
 describe('entity schemas', () => {
   it('registers exactly the folders the schemas define', () => {
     expect(folders.sort()).toEqual(Object.keys(samples).sort())
-    expect(folders).toHaveLength(30)
+    expect(folders).toHaveLength(31)
   })
 
   it.each(folders)('accepts a minimal %s entity', (folder) => {

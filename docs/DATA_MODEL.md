@@ -785,6 +785,57 @@ price, charged once with the fare. A pass in `narrative.passes` is a right the t
 carries, not a debt: a checkpoint reads it, and it stays apart from promises and
 institutional obligations (ADR-0027).
 
+### 10.1 Contracts
+
+A contract is a player-facing record beside promises and obligations (ADR-0037). It never
+widens `ObligationParty` and it is not a personal promise: the issuer may be a faction or a
+character, the traveller is always a party, and the goal can name goods, an escorted
+person, a letter or a buyer.
+
+```ts
+type ContractDef = {
+  id: ContractId
+  name: string
+  issuer: { kind: 'faction' | 'character'; id: FactionId | CharacterId }
+  kind: 'delivery' | 'procurement' | 'escort' | 'letter' | 'find-buyer'
+  summary: string
+  goal:
+    | { goods: { item: GoodId; quantity: number }[]; destination: DestinationId; recipient: CharacterId }
+    | { character: CharacterId; destination: DestinationId }
+    | { pass: PassId; recipient: CharacterId; destination: DestinationId }
+    | { goods: { item: GoodId; quantity: number }[]; buyer: CharacterId; destination: DestinationId }
+  terms: {
+    when?: Condition
+    reward: number
+    deadlineDays: number
+    penalty?: number
+  }[]
+  onAccept?: Effect[]
+  onComplete?: Effect[]
+  onFail?: Effect[]
+  provenance: Provenance
+}
+
+type ContractState = {
+  contract: ContractId
+  status: 'open' | 'completed' | 'failed' | 'abandoned'
+  acceptedDay: Day
+  dueDay: Day
+  reward: number              // snapshotted at acceptance
+  penalty?: number            // snapshotted at acceptance
+  closedDay?: Day
+}
+```
+
+The first term whose `when` holds is snapshotted; the last term must be unconditional.
+Acceptance applies `onAccept`, records the due day and emits `ContractAccepted`. Completion
+verifies the goal at the recipient, consumes ordinary cargo, revokes a delivered pass or
+moves an escorted character, pays the reward once and emits `ContractCompleted`. Expiry or
+abandonment applies the penalty once (clamped at zero) and `onFail`, then emits
+`ContractFailed`. Turn-ins are authored scenes: the engine does not watch market sales.
+
+## 11. Culture, language, religion, and works
+
 ## 11. Culture, language, religion, and works
 
 ### 11.1 Culture

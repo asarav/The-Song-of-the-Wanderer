@@ -457,6 +457,7 @@ describe('the persisted shape', () => {
         journey: null,
         promises: [],
         obligations: [],
+        contracts: [],
         passes: [],
         storyletCooldowns: {},
       },

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "saveVersion": 13,
+    "saveVersion": 14,
     "engineVersion": "0.1.0",
     "contentVersions": {},
     "seed": "v0-golden",
@@ -60,6 +60,7 @@
     "factions": {},
     "promises": [],
     "obligations": [],
+    "contracts": [],
     "passes": [],
     "pending": null,
     "journey": null,

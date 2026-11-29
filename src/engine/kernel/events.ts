@@ -50,6 +50,9 @@ export type DomainEvent =
     }
   | { type: 'ObligationSettled'; id: string; status: string }
   | { type: 'ObligationExpired'; id: string; dueDay: number }
+  | { type: 'ContractAccepted'; contract: string; dueDay: number; reward: number }
+  | { type: 'ContractCompleted'; contract: string; reward: number }
+  | { type: 'ContractFailed'; contract: string; reason: 'deadline' | 'abandoned' }
   | { type: 'PassGranted'; id: string; kind: string }
   | { type: 'PassRevoked'; id: string; day: number }
   | { type: 'TollPaid'; route: string; gate: string; amount: number }

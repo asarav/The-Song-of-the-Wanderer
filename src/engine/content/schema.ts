@@ -1081,6 +1081,107 @@ export const RegionalEconomySchema = z
   })
   .strict()
 
+// --- contracts ------------------------------------------------------------
+
+export const CONTRACT_KINDS = [
+  'delivery',
+  'procurement',
+  'escort',
+  'letter',
+  'find-buyer',
+] as const
+export type ContractKind = (typeof CONTRACT_KINDS)[number]
+
+const ContractGoodsSchema = z
+  .object({ item: z.string().min(1), quantity: z.int().min(1) })
+  .strict()
+
+export const ContractTermsSchema = z
+  .object({
+    /** The first matching term wins; the last term must be unconditional. */
+    when: conditionSchema.optional(),
+    reward: z.int().min(0),
+    deadlineDays: z.int().min(1).max(365),
+    penalty: z.int().min(0).optional(),
+  })
+  .strict()
+
+const contractBase = {
+  ...envelope,
+  name: z.string().min(1),
+  issuer: FactionPartySchema,
+  summary: z.string().min(1),
+  terms: z.array(ContractTermsSchema).min(1),
+  onAccept: z.array(effectSchema).max(20).optional(),
+  onComplete: z.array(effectSchema).max(20).optional(),
+  onFail: z.array(effectSchema).max(20).optional(),
+}
+
+export const ContractSchema = z.discriminatedUnion('kind', [
+  z
+    .object({
+      ...contractBase,
+      kind: z.literal('delivery'),
+      goal: z
+        .object({
+          goods: z.array(ContractGoodsSchema).min(1),
+          destination: z.string().min(1),
+          recipient: z.string().min(1),
+        })
+        .strict(),
+    })
+    .strict(),
+  z
+    .object({
+      ...contractBase,
+      kind: z.literal('procurement'),
+      goal: z
+        .object({
+          goods: z.array(ContractGoodsSchema).min(1),
+          destination: z.string().min(1),
+          recipient: z.string().min(1),
+        })
+        .strict(),
+    })
+    .strict(),
+  z
+    .object({
+      ...contractBase,
+      kind: z.literal('escort'),
+      goal: z.object({ character: z.string().min(1), destination: z.string().min(1) }).strict(),
+    })
+    .strict(),
+  z
+    .object({
+      ...contractBase,
+      kind: z.literal('letter'),
+      goal: z
+        .object({
+          pass: z.string().min(1),
+          recipient: z.string().min(1),
+          destination: z.string().min(1),
+        })
+        .strict(),
+    })
+    .strict(),
+  z
+    .object({
+      ...contractBase,
+      kind: z.literal('find-buyer'),
+      goal: z
+        .object({
+          goods: z.array(ContractGoodsSchema).min(1),
+          buyer: z.string().min(1),
+          destination: z.string().min(1),
+        })
+        .strict(),
+    })
+    .strict(),
+])
+
+export type ContractTerms = z.infer<typeof ContractTermsSchema>
+export type ContractDef = z.infer<typeof ContractSchema>
+
 export const AFFLICTION_KINDS = [
   'thirst',
   'hunger',
@@ -1902,6 +2003,7 @@ export const ENTITY_SCHEMAS = {
   goods: GoodSchema,
   currencies: CurrencySchema,
   economies: RegionalEconomySchema,
+  contracts: ContractSchema,
   afflictions: AfflictionSchema,
   characters: CharacterSchema,
   events: EventSchema,
@@ -1937,6 +2039,7 @@ export type AnyEntity =
   | GoodDef
   | CurrencyDef
   | RegionalEconomyDef
+  | ContractDef
   | AfflictionDef
   | CharacterDef
   | EventDef

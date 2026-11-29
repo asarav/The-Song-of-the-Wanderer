@@ -52,6 +52,7 @@ export function stubContent(options: StubContentOptions = {}): DslContent {
     languageThresholds: () => undefined,
     languageExposure: () => null,
     destinationLanguages: () => [],
+    contract: () => undefined,
   }
 }
 
