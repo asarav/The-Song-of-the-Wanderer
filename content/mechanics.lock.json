@@ -230,6 +230,36 @@
       "hash": "1493221182748d3f",
       "reason": "M6 lineages, recognition, storylets, memory, auditor and the Amnit arc",
       "updatedAt": "2026-11-28T23:04:18.576Z"
+    },
+    "dlg.cyprus.harbour.net": {
+      "hash": "2e7ed519fd7ee166",
+      "reason": "bounded slice breadth pass: two places, six scenes, journals and stories",
+      "updatedAt": "2026-11-29T00:27:43.576Z"
+    },
+    "dlg.cyprus.yard.pouring": {
+      "hash": "39fa26b680b7c760",
+      "reason": "bounded slice breadth pass: two places, six scenes, journals and stories",
+      "updatedAt": "2026-11-29T00:27:43.576Z"
+    },
+    "dlg.ugarit.archive.baskets": {
+      "hash": "2075d22ee29e51b9",
+      "reason": "bounded slice breadth pass: two places, six scenes, journals and stories",
+      "updatedAt": "2026-11-29T00:27:43.576Z"
+    },
+    "dlg.ugarit.archive.lamp": {
+      "hash": "01c1992642edd10e",
+      "reason": "bounded slice breadth pass: two places, six scenes, journals and stories",
+      "updatedAt": "2026-11-29T00:27:43.576Z"
+    },
+    "dlg.ugarit.market.weighing": {
+      "hash": "c3483b0a07b866e2",
+      "reason": "bounded slice breadth pass: two places, six scenes, journals and stories",
+      "updatedAt": "2026-11-29T00:27:43.576Z"
+    },
+    "dlg.ugarit.temple.hymn-short": {
+      "hash": "1f6431ab10e2e001",
+      "reason": "bounded slice breadth pass: two places, six scenes, journals and stories",
+      "updatedAt": "2026-11-29T00:27:43.576Z"
     }
   }
 }

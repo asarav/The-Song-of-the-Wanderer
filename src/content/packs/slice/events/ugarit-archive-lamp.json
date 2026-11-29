@@ -1,0 +1,28 @@
+{
+  "id": "evt.ugarit.archive-lamp",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The sealed door",
+  "description": "The archive is shut for the night, and Yada has brought a blank tag.",
+  "scope": {
+    "destinations": ["dest.ugarit"]
+  },
+  "conditions": {
+    "hasJournalEntry": "journal.slice.archive-baskets"
+  },
+  "priority": 19,
+  "major": false,
+  "once": true,
+  "cooldownDays": 30,
+  "pool": "evening",
+  "tags": ["archive", "night"],
+  "cast": ["char.ugarit.yada"],
+  "scene": "dlg.ugarit.archive.lamp",
+  "effects": [],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Ugaritic scribal practice and clay tags, general"],
+    "notes": "The sealed door and the copied tag are invented."
+  }
+}

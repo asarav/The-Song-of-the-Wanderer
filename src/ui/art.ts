@@ -170,7 +170,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'scene',
     horizon: 'A',
     src: file('opening-oil.jpg'),
-    alt: 'Two red-banded Canaanite oil jars and a small linen purse on a reed mat, a harbor scribe\'s hand resting a reed stylus over a blank clay tablet.',
+    alt: 'Two red-banded Canaanite oil jars and a small linen purse on a reed mat, a harbor scribe\'s hand resting a cut reed over a blank clay tablet.',
   },
   'art.ugarit.harbour': {
     id: 'art.ugarit.harbour',
@@ -647,7 +647,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'portrait',
     horizon: 'A',
     src: file('ugarit-yada.jpg'),
-    alt: 'Painted portrait of Yada, a scribe with ink-stained fingers, holding a clay tablet and a reed stylus.',
+    alt: 'Painted portrait of Yada, a scribe with ink-stained fingers, holding a clay tablet and a cut reed for writing.',
   },
   'art.ugarit.tiro': {
     id: 'art.ugarit.tiro',

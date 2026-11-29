@@ -29,12 +29,14 @@ const TEMPLATE = 'docs/templates/story.md'
 
 export const SECTIONS = [
   'Premise',
+  'Reader',
   'Beginning, middle, end',
   'Character arcs',
   'Causal outline',
   'Scene outline',
   'Draft',
   'Audit',
+  'Review',
   'Endings',
 ] as const
 

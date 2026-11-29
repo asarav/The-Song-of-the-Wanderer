@@ -20,7 +20,7 @@
   ],
   "nodes": {
     "greet": {
-      "text": "The woman at the scale does not look up. She has a scoop of emmer in one hand, a weight in the other, and she watches the beam the way a mother watches a child on a roof. A boy waits beside her with a tally board and the patience of someone paid by the day. \"You have the look of someone who slept on a boat,\" she says, to the grain. \"**Stand at the end of the mat**. Not that end. The end where I can see your hands.\"",
+      "text": "The woman at the scale does not look up. She has a scoop of grain in one hand, a weight in the other, and she watches the beam the way a mother watches a child on a roof. A boy waits beside her with a tally board and the patience of someone paid by the day. \"You have the look of someone who slept on a boat,\" she says, to the grain. \"**Stand at the end of the mat**. Not that end. The end where I can see your hands.\"",
       "choices": [
         {
           "text": "Only the last three nights.",
@@ -41,7 +41,7 @@
           "intent": "help"
         },
         {
-          "text": "I slept on the mole. The tide was generous.",
+          "text": "I slept on the harbor wall. The tide was generous.",
           "effects": [
             {
               "flag": "amnit.met"

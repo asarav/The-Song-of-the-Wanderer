@@ -16,6 +16,13 @@ goddess who does not write. The story is about craft as inheritance and as stubb
 she will not sell the yard for a price some man decides on his way to lunch. The player
 should leave understanding that the tin mattered less than being weighed honestly.
 
+## Reader
+
+The workshop is legible from work: tin is weighed, charcoal is sorted, a blade is made.
+The story must teach that tin is the metal bronze needs, that a votive is a gift promised
+to a god rather than goods for sale, and that the girl is learning the trade in front of
+the player. `the-shelf` closes the votive the audit recorded as unseen.
+
 ## Beginning, middle, end
 
 Beginning: the player sells tin at the forge and Ada lets the girl watch the weighing,
@@ -62,6 +69,15 @@ and the charcoal scene is the day storylet added with the ambient layer.
 Met: the tin, the tripod word, the basket and the cracked mould all pay off inside the
 three scenes. Open: the blade's buyer and the goddess's votive are described but never
 seen; the slice does not need them.
+
+## Review
+
+2026-11-29. Read `dlg.cyprus.ada.smithy`, `dlg.cyprus.charcoal`, `dlg.cyprus.night-kiln`.
+Reader test: pass after one fix. Findings: "tripod" was used as if the player knew the
+object; the work node now says "a three-legged stand" first and keeps the island word as
+the thing Ada cannot write. "Votive" is explained where it first matters. Open: the
+goddess's votive was described but never seen; `the-shelf` now stages it. The blade's buyer
+stays off-stage.
 
 ## Endings
 

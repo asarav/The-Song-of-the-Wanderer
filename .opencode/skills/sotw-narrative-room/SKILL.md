@@ -26,21 +26,31 @@ design owner accepts the prose. No model ever owns "does the story work".
 
 1. **Story** — `pnpm story:new story.<id>`, fill all seven stages, `pnpm story:check`.
    The Director marks it `status: approved`. No scene is wired before this.
-2. **Card** — `pnpm card:new <dialogue id>`, fill every field including what changes, then
-   `pnpm card:sync`. The card is the brief for the conversation.
+2. **Card** — first read `docs/design/07-player.md`, then `pnpm card:new <dialogue id>`.
+   Fill every field, including what changes and a plain-language **What the player must
+   understand** line for that reader; then `pnpm card:sync`. The card is the brief for the
+   conversation.
 3. **Brief** — `pnpm room:brief story.<id>` or `pnpm room:brief <dialogue id>`; read
    `docs/design/briefs/<id>.md` and nothing else. The brief names what it left out.
 4. **Draft** — write the prose against the brief.
 5. **Independent critique** — a second pass that sees only the brief and the draft, never
-   the reasoning that produced it, and answers: what does each person want in this beat,
-   what does the player understand, what changed, what is doing work the card did not ask
-   for.
+the reasoning that produced it, and answers: what does each person want in this beat,
+what does the player understand, what changed, what is doing work the card did not ask
+for, and the reader test from `07-player.md` — can a modern player who does not know this
+period say what is happening, what is at stake, and what each answer does from this scene
+and the last?
 6. **Revise** — at most twice. A third failure means the structure is wrong: go back to the
    story or the card, not the sentences.
 7. **Accept** — the Director reads the prose. Acceptance is a human act; the gates only
    say whether the deterministic rules hold.
 
 ## Rules of the room
+
+- Every scene is written for the reader in `docs/design/07-player.md`. The codex may
+  support a fact; the scene must carry it before the player has to choose.
+- An approved story carries `## Reader` (what it assumes and must teach) and `## Review`
+  (date, scenes read, reader-test verdict, findings, fixes, open items). Existing stories
+  are re-read through the room after a content pass, not only the new ones.
 
 - Deterministic editors run before a human reads: `pnpm check` (which includes
   `canon:check`, `story:check`, `card:check`, `clarity:audit`, `bench:check`).

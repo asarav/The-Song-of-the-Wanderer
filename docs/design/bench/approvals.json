@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "id": "smithy-word",
+    "hash": "9fdb0a69736473d7",
+    "date": "2026-11-29",
+    "reason": "Legibility fix: tripod to three-legged stand, per the reader model."
+  },
+  {
+    "id": "hannu-errand",
+    "hash": "9146991cc419c130",
+    "date": "2026-11-29",
+    "reason": "Legibility fix: mole to harbor wall, per the reader model."
+  },
+  {
+    "id": "gate-queue-gate",
+    "hash": "3f3e6a3c2bf066bc",
+    "date": "2026-11-29",
+    "reason": "Continuity and legibility fix: Yada he/him, and the seal anchored in the scene."
+  }
+]

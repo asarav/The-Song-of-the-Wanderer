@@ -1,0 +1,11 @@
+{
+  "id": "dlg.ugarit.archive.baskets",
+  "scene": "dlg.ugarit.archive.baskets",
+  "allowed": [
+    "dlg.ugarit.archive.baskets",
+    "dlg.ugarit.archive.lamp",
+    "charcoal-yard",
+    "smithy-word",
+    "sibtu-settle"
+  ]
+}

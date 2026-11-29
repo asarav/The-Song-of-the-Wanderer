@@ -1,0 +1,117 @@
+{
+  "id": "dlg.ugarit.archive.lamp",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.ugarit.yada",
+  "start": "step",
+  "nodes": {
+    "step": {
+      "text": "The archive door is sealed with a lump of clay and the steward's mark. Yada sits on the step outside with a blank tag on his knee and a reed in his hand. A lamp burns beside him. \"I am copying the room's line,\" he says. \"The catalogue should say who shelved it.\"",
+      "beatArt": ["art.ugarit.archive"],
+      "choices": [
+        {
+          "text": "Hold the lamp steady.",
+          "effects": [
+            { "relationship": { "character": "char.ugarit.yada", "dimension": "trust", "delta": 1 } }
+          ],
+          "next": "writes",
+          "id": "hold-the-lamp",
+          "intent": "help"
+        },
+        {
+          "text": "Tell him a copy will not count.",
+          "next": "counts",
+          "id": "tell-him-it-will-not",
+          "intent": "probe"
+        },
+        {
+          "text": "Offer to take the tag to the steward yourself.",
+          "next": "steward",
+          "id": "take-it-to-the-steward",
+          "intent": "help"
+        }
+      ]
+    },
+    "writes": {
+      "text": "He writes slowly, the way a man writes when the hand is tired and the words matter. Under the room's line he adds his own name, small, as if it were a note and not a claim. \"There,\" he says. \"Now the room says I was here.\"",
+      "beatArt": ["art.ugarit.yada-board"],
+      "choices": [
+        {
+          "text": "Let the clay dry.",
+          "next": "done",
+          "id": "let-the-clay-dry",
+          "intent": "reveal"
+        }
+      ]
+    },
+    "counts": {
+      "text": "\"No,\" he says. \"It will not.\" He keeps writing anyway. \"A copy is not a claim. It is a way of remembering what I did before someone else's list decides I did not.\"",
+      "beatArt": ["art.ugarit.yada-reed"],
+      "choices": [
+        {
+          "text": "Let him finish.",
+          "next": "done",
+          "id": "let-him-finish",
+          "intent": "deflect"
+        }
+      ]
+    },
+    "steward": {
+      "text": "He stops writing. \"You would do that,\" he says, not as a question. Then he shakes his head and finishes the line himself. \"No. If he says no, I want to have written it first.\"",
+      "beatArt": ["art.ugarit.yada"],
+      "choices": [
+        {
+          "text": "Let him finish.",
+          "next": "done",
+          "id": "let-him-finish",
+          "intent": "deflect"
+        }
+      ]
+    },
+    "done": {
+      "text": "He sets the tag on the step to dry. The sealed door does not open. \"Go home,\" he says. \"I will sit with it until the clay hardens.\"",
+      "beatArt": ["art.ugarit.night"],
+      "choices": [
+        {
+          "text": "Leave him the lamp.",
+          "effects": [
+            { "journal": { "entry": "journal.slice.archive-lamp" } },
+            { "flag": "yada.archive-tag" }
+          ],
+          "next": "close",
+          "id": "leave-him-the-lamp",
+          "intent": "help"
+        }
+      ]
+    },
+    "close": {
+      "text": "You walk home by the temple light.\n\nBehind you the lamp stays on the step, and the tag stays under it, drying.",
+      "beatArt": ["art.ugarit.night", "art.ugarit.archive"],
+      "choices": [
+        {
+          "text": "Go home.",
+          "effects": [
+            { "journal": { "entry": "journal.slice.archive-lamp" } },
+            { "flag": "yada.archive-tag" }
+          ],
+          "next": null,
+          "id": "go-home",
+          "intent": "reveal"
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Ugaritic scribal practice and clay tags, general"],
+    "notes": "The sealed room, the catalogue tag and Yada's copy are invented."
+  },
+  "scene": {
+    "goal": "Keep a record of the work",
+    "obstacle": "The room is sealed and the list is not his",
+    "turn": "He writes his own name under the room's line",
+    "stakes": "Whether the room remembers him",
+    "want": "the-text",
+    "callback": "journal:journal.slice.archive-baskets"
+  }
+}

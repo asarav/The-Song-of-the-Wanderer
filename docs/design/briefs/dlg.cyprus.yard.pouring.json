@@ -1,0 +1,10 @@
+{
+  "id": "dlg.cyprus.yard.pouring",
+  "scene": "dlg.cyprus.yard.pouring",
+  "allowed": [
+    "dlg.cyprus.yard.pouring",
+    "charcoal-yard",
+    "smithy-word",
+    "sibtu-settle"
+  ]
+}

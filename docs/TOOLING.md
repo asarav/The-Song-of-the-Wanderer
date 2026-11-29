@@ -71,6 +71,18 @@ acceptance tests, not side projects.
 | `pnpm perf:budget`                                                              | Load, save, memory, pack size                                                          | M8                         | Planned                |
 | `pnpm studio`                                                                   | Development inspector and graph viewer                                                 | M8                         | Planned                |
 
+### 2.1 The room review
+
+The narrative room's deterministic editors run in `pnpm check` (`story:check`, `card:check`,
+`clarity:audit`, `prose:lint`, `bench:check`). The editorial half is written down, not
+remembered: every approved story carries `## Reader` and `## Review`, and
+`pnpm story:check` requires both. `## Reader` states what the story assumes and what it
+must teach the reader in `docs/design/07-player.md`; `## Review` records the date, the
+scenes read, the reader-test verdict, findings, fixes and open items with owners. A
+content pass re-reads the existing stories through the room as well as drafting new ones;
+the independent critique sees only the brief and the draft, and applies the reader test
+before taste.
+
 Every gate's predicate has a deliberately broken fixture in `tools/gates.test.ts`, run by
 `pnpm test`. Fixtures live only in that file: they cannot enter a pack, the manuscript or
 a generated table, and a gate that stops checking fails the suite by expected message.

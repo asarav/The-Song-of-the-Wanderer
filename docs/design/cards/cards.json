@@ -316,5 +316,205 @@
     "understand": "the debt is an excuse to be seen; the answer matters less than the walk over",
     "voice": "the market voice with the crowd removed; slower, more exact",
     "forbidden": "a debt that resolves into money alone; a creditor who is only stern"
+  },
+  "dlg.ugarit.archive.baskets": {
+    "who": "Yada, a palace scribe, and the traveler",
+    "nodes": [
+      "shelves",
+      "truth",
+      "lie",
+      "expects",
+      "north",
+      "dead-man",
+      "kept-tag",
+      "done",
+      "close"
+    ],
+    "wants": "Yada: the text his teacher promised, and a place on the room's tag",
+    "knows": "which basket came from the north; whose hand wrote the dead man's tag; that the steward was his student",
+    "conceals": "that he has already read the tag and asked the player to say it aloud",
+    "wontSay": "that he wants the player to lie for him",
+    "changes": [
+      {
+        "effect": "relationship",
+        "text": "the player either reads the truth, avoids it, or asks what he expected"
+      },
+      {
+        "effect": "journal",
+        "text": "the day ends with the dead teacher's tag in Yada's sleeve"
+      }
+    ],
+    "understand": "the tag names the room's scribes, and Yada is not one; the empty basket holds a promise, not a tablet",
+    "voice": "catalogue cadence, short sentences, dry humor at his own expense",
+    "forbidden": "a speech about merit; a steward who appears to reverse the list"
+  },
+  "dlg.ugarit.archive.lamp": {
+    "who": "Yada, a palace scribe, and the traveler",
+    "nodes": [
+      "step",
+      "writes",
+      "counts",
+      "steward",
+      "done",
+      "close"
+    ],
+    "wants": "Yada: a record that he was there; the traveler: to decide whether a copy counts",
+    "knows": "the room's catalogue line; that the sealed door will not open for him",
+    "conceals": "that writing his name is a small defiance, not a plan",
+    "wontSay": "thank you, or that he is afraid of being forgotten",
+    "changes": [
+      {
+        "effect": "relationship",
+        "text": "holding the lamp or leaving it warms him; arguing does not"
+      },
+      {
+        "effect": "flag",
+        "text": "yada.archive-tag records that the copy exists"
+      },
+      {
+        "effect": "journal",
+        "text": "the journal records the tag he wrote and what the palace's list says"
+      }
+    ],
+    "understand": "a copy has no authority; writing his name is all the room will let him do",
+    "voice": "quiet, precise; speaks to the tag as much as to the player",
+    "forbidden": "a promotion; a steward who relents"
+  },
+  "dlg.ugarit.temple.hymn-short": {
+    "who": "Belet, temple singer, and the traveler",
+    "nodes": [
+      "lamps",
+      "wants",
+      "both",
+      "choice",
+      "keep",
+      "short",
+      "refuse",
+      "done"
+    ],
+    "wants": "Belet: the feast sung properly, and to know what the name is owed",
+    "knows": "both versions; what the temple asked for; what her sister sang",
+    "conceals": "that she has already decided the short version is safer",
+    "wontSay": "that she wants the player to choose so she can blame them",
+    "changes": [
+      {
+        "effect": "flag",
+        "text": "belet.hymn-kept or belet.hymn-cut records what she will sing"
+      },
+      {
+        "effect": "journal",
+        "text": "the journal records which version she chose"
+      },
+      {
+        "effect": "relationship",
+        "text": "keeping the name warms her; cutting it does not"
+      }
+    ],
+    "understand": "the short hymn cuts four lines with Ninshubur; the long one is her sister's; the feast is off-stage",
+    "voice": "singer's pauses; plain words about the temple, careful ones about her sister",
+    "forbidden": "explaining the name; staging the feast; making the goddess answer"
+  },
+  "dlg.cyprus.yard.pouring": {
+    "who": "Ada, smith; her daughter; the traveler",
+    "nodes": [
+      "bench",
+      "promised",
+      "pour",
+      "girl",
+      "watch",
+      "done",
+      "close"
+    ],
+    "wants": "Ada: the votive on the shelf before the buyer comes; the girl: to carry it",
+    "knows": "the buyer's promise; that the blade is deliberately weak; that the oil is for the people who see it",
+    "conceals": "that she is proud of the girl and will not say so",
+    "wontSay": "the goddess's name; that the buyer is getting what he asked for",
+    "changes": [
+      {
+        "effect": "items",
+        "text": "giving oil spends one oil and puts it on the shelf"
+      },
+      {
+        "effect": "relationship",
+        "text": "giving oil or holding the blade warms Ada; watching does not"
+      },
+      {
+        "effect": "flag",
+        "text": "ada.votive records that the blade reached the shelf"
+      },
+      {
+        "effect": "journal",
+        "text": "the journal records the blade, the cup and the girl carrying it"
+      }
+    ],
+    "understand": "a votive is a gift promised to a god, not goods; the blade is beautiful and useless on purpose; the girl carrying it is the point",
+    "voice": "smith's shorthand; measures and edges; no mysticism",
+    "forbidden": "naming a goddess; making the blade magical; a buyer who appears"
+  },
+  "dlg.ugarit.market.weighing": {
+    "who": "Amnit, grain trader; a caravan clerk; the traveler",
+    "nodes": [
+      "scale",
+      "true",
+      "shade",
+      "refuse",
+      "done"
+    ],
+    "wants": "Amnit: the caravan counted and her household's name kept clean",
+    "knows": "the tally is one measure short; the blue thread is Sibtu's; what the clerk will accept",
+    "conceals": "where the missing measure went",
+    "wontSay": "Sibtu's name, or that she is asking the player to choose for her",
+    "changes": [
+      {
+        "effect": "money",
+        "text": "true pays three shekels, shaded five, refused nothing"
+      },
+      {
+        "effect": "relationship",
+        "text": "true and shaded raise Amnit's trust; refused lowers it"
+      },
+      {
+        "effect": "faction",
+        "text": "shading lowers the merchants' standing"
+      },
+      {
+        "effect": "journal",
+        "text": "the journal records the count and what was paid"
+      }
+    ],
+    "understand": "the beam compares the grain to a fixed stone; a measure is a basket; shading is a thumb or an early call; the pay matches the choice",
+    "voice": "tally language; numbers first; no apology",
+    "forbidden": "a confession about Sibtu; a lecture on honesty; a scale that decides for the player"
+  },
+  "dlg.cyprus.harbour.net": {
+    "who": "Shipti, innkeeper; the traveler; an absent neighbor",
+    "nodes": [
+      "shore",
+      "whose",
+      "hold",
+      "knot",
+      "cut",
+      "saved",
+      "ruined",
+      "done",
+      "close"
+    ],
+    "wants": "Shipti: the net freed without her being the one who touched it first",
+    "knows": "the tide; whose net it is; that the owner is inland",
+    "conceals": "that she will not let it be lost if the player does nothing",
+    "wontSay": "thank you; the brother's name",
+    "changes": [
+      {
+        "effect": "relationship",
+        "text": "holding or working the knot warms her; cutting it does not"
+      },
+      {
+        "effect": "journal",
+        "text": "the journal records the net, the tide and Shipti's account"
+      }
+    ],
+    "understand": "the net is a week's catch; the knot is not hers; cutting saves the net and ruins it; the owner cannot be asked",
+    "voice": "flat harbor talk; comments on the water, not on the player",
+    "forbidden": "the brother; a reward; a neighbor who appears to judge"
   }
 }

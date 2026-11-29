@@ -1,0 +1,13 @@
+{
+  "id": "journal.slice.weighing-true",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The weight of a measure",
+  "text": "I held Amnit's beam and called it level when it was level. The tally came up **one measure short**, and she made it up from her own grain. She paid me three shekels for the hour and said it was not for the silence.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Ugaritic grain accounting and beam scales, general"],
+    "notes": "The weighing and the short measure are invented."
+  },
+  "beatArt": ["art.ugarit.market"]
+}

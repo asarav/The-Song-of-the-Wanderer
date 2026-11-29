@@ -1,0 +1,28 @@
+{
+  "id": "evt.ugarit.temple-hymn-short",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The short hymn",
+  "description": "The palace has sent a shorter hymn for the feast, and Belet has to choose what she sings.",
+  "scope": {
+    "destinations": ["dest.ugarit"]
+  },
+  "conditions": {
+    "hasJournalEntry": "journal.slice.mystery"
+  },
+  "priority": 24,
+  "major": false,
+  "once": true,
+  "cooldownDays": 8,
+  "pool": "temple",
+  "tags": ["temple", "hymn", "feast"],
+  "cast": ["char.ugarit.belet"],
+  "scene": "dlg.ugarit.temple.hymn-short",
+  "effects": [],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Ninshubur in Sumerian and Akkadian sources, general"],
+    "notes": "The palace's shortened hymn and Belet's sister are invented; the name stays unexplained."
+  }
+}

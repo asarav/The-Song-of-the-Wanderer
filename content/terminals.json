@@ -66,5 +66,21 @@
   {
     "flag": "refugee.refused",
     "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
+  },
+  {
+    "flag": "yada.archive-tag",
+    "reason": "Terminal slice flag: records which version of the story the player chose; no later slice condition branches on it yet."
+  },
+  {
+    "flag": "belet.hymn-kept",
+    "reason": "Terminal slice flag: records which version of the story the player chose; no later slice condition branches on it yet."
+  },
+  {
+    "flag": "belet.hymn-cut",
+    "reason": "Terminal slice flag: records which version of the story the player chose; no later slice condition branches on it yet."
+  },
+  {
+    "flag": "ada.votive",
+    "reason": "Terminal slice flag: records which version of the story the player chose; no later slice condition branches on it yet."
   }
 ]

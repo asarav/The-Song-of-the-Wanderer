@@ -1,6 +1,6 @@
 # M9–M19 — Production waves
 
-**Status:** Blocked by Gates A–D (M4 playtests come first) · **Depends on:** M8
+**Status:** Future — blocked by Gates B–D (Gate A passed under ADR-0017) · **Depends on:** M8
 
 Directional plan for everything after Gate B (M8). These milestones are specified here
 and split into individual files at the start of each wave, so late content is planned

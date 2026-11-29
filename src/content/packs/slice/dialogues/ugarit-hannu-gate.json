@@ -146,7 +146,7 @@
     },
     "after-burned": {
       "beatArt": ["art.ugarit.hannu-board-down", "art.ugarit.hannu-signs"],
-      "text": "He does not mention the tablet either. He looks at your hands, then at the gate, and writes nothing.\n\n\"You smell of smoke. The gate keeps its own accounts.\" He wets the stylus, then puts it down. \"My son asked me once why the gate keeps **two ledgers**. I told him one is for the palace. He is at the harbor school now, learning to keep the other.\"",
+      "text": "He does not mention the tablet either. He looks at your hands, then at the gate, and writes nothing.\n\n\"You smell of smoke. The gate keeps its own accounts.\" He wets the reed, then puts it down. \"My son asked me once why the gate keeps **two ledgers**. I told him one is for the palace. He is at the harbor school now, learning to keep the other.\"",
       "choices": [
         {
           "text": "Leave him to his board.",
@@ -158,7 +158,7 @@
     },
     "wants": {
       "beatArt": ["art.ugarit.hannu-seal", "art.ugarit.hannu-reed"],
-      "text": "\"A man who can carry a thing from one gate to another **without opening it**.\"\n\nHe wets the stylus at last. \"That is all I will say at this gate. If you repeat it I will say I said nothing. The wall has ears and the wall does not pay for them.\"",
+      "text": "\"A man who can carry a thing from one gate to another **without opening it**.\"\n\nHe wets the reed at last. \"That is all I will say at this gate. If you repeat it I will say I said nothing. The wall has ears and the wall does not pay for them.\"",
       "choices": [
         {
           "text": "Remember it.",
@@ -182,7 +182,7 @@
     },
     "errand": {
       "beatArt": ["art.ugarit.hannu-bread"],
-      "text": "\"Not here.\" He does not look up. \"Come back **at the second hour** and stand where the wall is in shadow. If I am not there, I was never asked.\" He pushes the bread along the wall toward you, an inch. \"Eat something. You look like a man who has been sleeping on the mole. The palace does not bargain with the tired.\"",
+      "text": "\"Not here.\" He does not look up. \"Come back **at the second hour** and stand where the wall is in shadow. If I am not there, I was never asked.\" He pushes the bread along the wall toward you, an inch. \"Eat something. You look like a man who has been sleeping on the harbor wall. The palace does not bargain with the tired.\"",
       "choices": [
         {
           "text": "I will come.",

@@ -22,11 +22,21 @@ const M6_OPEN = `## Tasks
 - [ ] two
 `
 
-function snapshot(milestone: string): Parameters<typeof checkDocs>[0] {
+const M4_CLOSED = `**Accepted evidence gaps:** 2 — recorded and accepted.\n\n## Tasks\n\n- [x] one\n- [ ] two\n- [ ] three\n`
+
+const MILESTONES = {
+  M4: 'docs/milestones/M4-slice-evaluation.md',
+  M6: 'docs/milestones/M6-characters-arcs.md',
+} as const
+
+function snapshot(
+  milestone: string,
+  label: keyof typeof MILESTONES = 'M6',
+): Parameters<typeof checkDocs>[0] {
   const files = new Map<string, string>([
-    ['docs/STATUS.md', STATUS],
+    ['docs/STATUS.md', STATUS.replace('M6', label)],
     ['docs/TOOLING.md', TOOLING],
-    ['docs/milestones/M6-characters-arcs.md', milestone],
+    [MILESTONES[label], milestone],
   ])
   return { required: [], files, generated: new Map() }
 }
@@ -40,6 +50,22 @@ describe('docs check', () => {
     const problems = checkDocs(snapshot(M6_OPEN))
     expect(problems).toContain(
       'STATUS.md calls M6 closed but docs/milestones/M6-characters-arcs.md has 1 open task',
+    )
+  })
+
+  it('accepts a closed milestone whose evidence gaps are explicitly accepted', () => {
+    expect(checkDocs(snapshot(M4_CLOSED, 'M4'))).toEqual([])
+  })
+
+  it('refuses a closed milestone whose accepted-gap count does not match its boxes', () => {
+    const problems = checkDocs(
+      snapshot(
+        M4_CLOSED.replace('**Accepted evidence gaps:** 2', '**Accepted evidence gaps:** 1'),
+        'M4',
+      ),
+    )
+    expect(problems.some((problem) => problem.includes('declares 1 accepted evidence gaps'))).toBe(
+      true,
     )
   })
 

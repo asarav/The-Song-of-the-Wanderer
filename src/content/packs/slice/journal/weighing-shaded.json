@@ -1,0 +1,13 @@
+{
+  "id": "journal.slice.weighing-shaded",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "A finger early",
+  "text": "I kept my thumb on the pan and called the beam level a finger early, so Amnit's grain weighed heavier than it was. She paid me five shekels. **The caravan lost a measure**, and the yard's trust in honest weight lost something smaller that I cannot weigh.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Ugaritic grain accounting and beam scales, general"],
+    "notes": "The weighing and the shaded count are invented."
+  },
+  "beatArt": ["art.ugarit.amnit"]
+}

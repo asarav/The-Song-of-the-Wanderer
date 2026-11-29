@@ -17,6 +17,13 @@ The story is about honesty as a negotiating position: Kinyras will not cheat the
 he will not forgive a man who charms him. The player should learn that in this yard a fair
 price is a number you can repeat.
 
+## Reader
+
+Copper is the island's export and the yard's whole argument. The story must teach that
+copper moves in rough blocks called ingots, that the yard price is a number a man can
+repeat, and that news is worth money only until the next boat. Kinyras explains the price
+by repeating it, not by lecturing.
+
 ## Beginning, middle, end
 
 Beginning: the player meets Kinyras counting a stack that has already been counted; he
@@ -61,6 +68,15 @@ Authored 2026-11-27; emphasis pass 2026-11-28. All three scenes are live.
 Met: the count, the charm and the father's lost yard are all spoken, and the price moves
 in the fiction and in the ledger. Open: Enkomi is a name and a rumor, never a place; that
 is a later region's work, not this slice's.
+
+## Review
+
+2026-11-29. Read `dlg.cyprus.kinyras.meeting`, `dlg.cyprus.copper-offer`,
+`dlg.cyprus.enkomi-news`. Reader test: pass after one fix. Findings: the first ingot
+appeared without a plain anchor; the greeting now calls them the rough copper blocks the
+yard calls ingots. The count, the father's lost yard and the moved price are all on the
+page. Open: Enkomi is a name and a rumor, never a place (M7); that is a later region's
+work.
 
 ## Endings
 

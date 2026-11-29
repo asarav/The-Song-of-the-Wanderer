@@ -1,6 +1,6 @@
 # M6 — Characters, arcs, and lineages
 
-**Status:** Active — next milestone (Gate A and M5 closed) · **Depends on:** M5 · **Architecture:** `NARRATIVE_SYSTEMS.md`
+**Status:** Done — all acceptance criteria met (Gate A and M5 closed) · **Depends on:** M5 · **Architecture:** `NARRATIVE_SYSTEMS.md`
 **Goal:** named people persist, change, move, die, and are remembered across generations,
 with authored arcs that advance whether or not the player is present.
 

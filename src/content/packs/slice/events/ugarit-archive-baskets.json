@@ -1,0 +1,31 @@
+{
+  "id": "evt.ugarit.archive-baskets",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "Baskets in a dry room",
+  "description": "Yada has been given a basket and a room, and not a name on the tag.",
+  "scope": {
+    "destinations": ["dest.ugarit"]
+  },
+  "conditions": {
+    "any": [
+      { "flag": "yada.paid-lesson" },
+      { "flag": "yada.free-lesson" }
+    ]
+  },
+  "priority": 31,
+  "major": false,
+  "once": true,
+  "cooldownDays": 30,
+  "pool": "market",
+  "tags": ["archive", "scribes"],
+  "cast": ["char.ugarit.yada"],
+  "scene": "dlg.ugarit.archive.baskets",
+  "effects": [],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Ugaritic palace archive and scribal administration, general"],
+    "notes": "The archive move and the steward's tag are invented around a plausible palace archive."
+  }
+}

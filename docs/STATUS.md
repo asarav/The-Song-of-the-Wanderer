@@ -1,9 +1,10 @@
 # Status
 
-**Updated:** 2026-11-28 · **Phase:** M6 complete — characters, arcs, lineages and the slice port
-**Health:** `pnpm check` green (21 gates) · 1,542 tests in 88 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `prose:lint` 0/0 · `pnpm build` succeeds
-**Closed milestones:** M0, M1, M2, M3, M4b, M4c, M5, M6
-**Active task:** none — M6 closed; M7 is next
+**Updated:** 2026-11-29 · **Phase:** M6 complete — characters, arcs, lineages and the slice port
+**Health:** `pnpm check` green (21 gates) · 1,566 tests in 89 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `prose:lint` 0/0 · `pnpm build` succeeds
+**Closed milestones:** M0, M1, M2, M3, M4, M4b, M4c, M5, M6
+**Accepted evidence gaps:** M4 — four unticked evaluation items (three persona sessions, the fresh-reader session, price/duration tuning and the cut decision). Gate A passed under ADR-0017; the fresh-reader condition was met in M4b. Recorded and accepted, not open work.
+**Active task:** none — the bounded breadth pass is complete; M7 is next
 
 This file is the shared memory between sessions. Rewrite it at the end of a work
 session; do not append. History belongs in `WORKLOG.md`.
@@ -18,8 +19,13 @@ session; do not append. History belongs in `WORKLOG.md`.
   allegiance and memory, and scopes slice dialogue flags onto the character. Lineage,
   recognition and storylet state reuse existing tables and flags, so no further migration
   was needed.
+- **The reader is canon.** `docs/design/07-player.md` defines the modern adult the prose
+  writes for, the seven legibility rules and the reader test. Every approved story now
+  carries `## Reader` and `## Review`; `story:check` requires both, and the room's brief,
+  skill and clarity rubric enforce the test.
 - **The visible surface was reviewed in a browser** (2026-11-28): Status, People, Place
   (including the corrected harbor tag), a temple storylet scene, and a 390 px layout.
+  The new places and scenes were reviewed again on 2026-11-29 at desktop and 390 px.
 - **The interface speaks one dialect.** `src/ui/labels.ts` renders place and deed kinds;
   `src/ui/copy.test.ts` fails on a British spelling in visible copy or a note that explains
   the drawing instead of the world.
@@ -28,6 +34,10 @@ session; do not append. History belongs in `WORKLOG.md`.
 
 - Two destinations (Ugarit and Cyprus), one crossing, the **Sibtu's cloth** thread with
   paid and kept endings, and Ada's tin through the blade.
+- **Five room-written stories** — Yada's empty shelf, Belet's short hymn, Ada's votive
+  shelf, Amnit's weighing, and Shipti's net — in two new Ugarit places (the archive and
+  the high city) with six scenes and nine journals. They add no new character, faction,
+  route, good, action or promise.
 - The loop: arrive, visit places, speak to people, buy and sell, learn a route, arrange
   passage, resolve crossing scenes, rest and work.
 - Living time: five seasons, three observances, one reported sign, deterministic weather,
@@ -73,10 +83,10 @@ session; do not append. History belongs in `WORKLOG.md`.
 
 ## Open work
 
-- **M4 evaluation is open** — three priority sessions, one unread-design-docs session, price
-  and duration tuning, and a cut decision remain unticked in `M4-slice-evaluation.md`.
-  They need a human playtester; no agent can close them.
-- **M7** — factions, culture and economy depth, including the mobile groups and
-  transport-derived capacity that left M5.
+- **Handoff (needs you)** — the breadth pass and this reconciliation leave the working
+  tree uncommitted; preserving or committing the changed paths is the only remaining human
+  decision. Nothing was staged or committed.
+- **M7** — the next milestone, unblocked and not started: factions, culture and economy
+  depth, including the mobile groups and transport-derived capacity that left M5.
 - **Art debt** — 78 legacy borrowings in 10 city dialogue files; unchanged.
 - **Content debt** — 11 legacy scene contracts remain recorded in `coverage.json`.

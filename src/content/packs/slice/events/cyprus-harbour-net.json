@@ -1,0 +1,28 @@
+{
+  "id": "evt.cyprus.harbour-net",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The tide and the net",
+  "description": "A neighbor's net is caught on the mooring stake, and Shipti is not going to touch it first.",
+  "scope": {
+    "destinations": ["dest.cyprus"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "priority": 12,
+  "major": false,
+  "once": false,
+  "cooldownDays": 7,
+  "pool": "harbor",
+  "tags": ["harbor", "net", "tide"],
+  "cast": ["char.cyprus.shipti"],
+  "scene": "dlg.cyprus.harbour.net",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["Late Cypriot fishing and harbor work, general"],
+    "notes": "The net and the neighbor are invented; the harbor setting is plausible."
+  }
+}

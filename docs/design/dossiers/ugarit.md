@@ -28,6 +28,12 @@ are officials to satisfy, scribes to learn from, and households that remember a 
   older story can be heard and misheard.
 - **The workshop quarter** — weavers, potters, a household that has taken in relatives from
   inland. This is where the slice's refugee thread begins.
+- **The archive** — a dry room off the palace courtyard, baskets of tablets, a clay tag on
+  each basket's cord, one high window and a door sealed at dusk. The room is a record and a
+  workplace, not a library the player browses.
+- **The high city** — the climb above the harbor: painted doorways, steps, the palace wall
+  at the top, and both long stone walls that shelter the boats below. It is a viewpoint and
+  a threshold, not a separate settlement.
 
 ## Trade and money
 

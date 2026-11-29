@@ -1,6 +1,6 @@
 # Development plan
 
-**Status:** living document · **Owner:** whoever holds `docs/STATUS.md` · **Updated:** M0
+**Status:** living document · **Owner:** whoever holds `docs/STATUS.md` · **Updated:** 2026-11-29
 **Horizon:** vertical slice → full multi-region, multi-century game
 
 ## 1. What we are building
@@ -47,10 +47,10 @@ feature must first be proven by re-expressing existing slice content through it.
 
 | ID | Milestone | Outcome | Status |
 |---|---|---|---|
-| M5 | World model and timeline | Eras, regional phases, world/regional/local events, propagation, truth vs knowledge | **In progress** |
-| M6 | Characters, arcs, lineages | Lives that continue off-screen; recurring cast; generations | Blocked by M5 |
-| M7 | Society, culture, economy | Factions, obligations, languages, customs, trade networks at scale | Blocked by M5 |
-| M8 | Authoring and QA utilities | Content studio, coverage, continuity, long-run simulation, prose/locale tools | Blocked by M5 |
+| M5 | World model and timeline | Eras, regional phases, world/regional/local events, propagation, truth vs knowledge | **Done** |
+| M6 | Characters, arcs, lineages | Lives that continue off-screen; recurring cast; generations | **Done** |
+| M7 | Society, culture, economy | Factions, obligations, languages, customs, trade networks at scale | **Next — unblocked** |
+| M8 | Authoring and QA utilities | Content studio, coverage, continuity, long-run simulation, prose/locale tools | Blocked by M7 |
 
 ### Wave 2 — Fill the world (M9–M14)
 

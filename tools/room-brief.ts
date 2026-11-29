@@ -48,7 +48,9 @@ export const TITLES: Record<keyof typeof BUDGETS, string> = {
   notIncluded: 'Not included',
 }
 
-export const STYLE = `- Second person, present tense. The traveler is "you"; the narrator never names them.
+export const STYLE = `- Write for the reader in docs/design/07-player.md: a modern adult who does not know this period. Anchor one unfamiliar term in action or a person's need before a choice, and never explain the world to the reader.
+- After each beat the player must be able to say what is happening, what is at stake and what each answer does, using only this scene and the last.
+- Second person, present tense. The traveler is "you"; the narrator never names them.
 - Beats are one to three sentences. \`prose:lint\` enforces the ceiling; do not test it.
 - Bold marks the one thing to act on in a beat: at most two bold phrases per beat, never
   inside a choice label, never twice in one beat. Most beats get none.
@@ -81,7 +83,7 @@ function cardBody(markdown: string): string {
 
 function storySection(id: string, text: string): string {
   const body = text.replace(/^---[\s\S]*?---\r?\n/, '').replace(/^# .*\r?\n+/, '')
-  const wanted = ['Premise', 'Beginning, middle, end', 'Character arcs']
+  const wanted = ['Premise', 'Reader', 'Beginning, middle, end', 'Character arcs']
   const parts: string[] = []
   for (const heading of wanted) {
     const match = new RegExp(`^## ${heading}\\r?\\n([\\s\\S]*?)(?=^## |$(?![\\s\\S]))`, 'm').exec(body)

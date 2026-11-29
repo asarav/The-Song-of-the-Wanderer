@@ -27,7 +27,8 @@ const CARD: CardData = {
   forbidden: 'a moral',
 }
 
-const TEMPLATE = '## Who speaks\n\n{{who}}\n\n## Nodes\n\n{{nodes}}\n\n## What changes\n\n{{changes}}\n'
+const TEMPLATE =
+  '## Who speaks\n\n{{who}}\n\n## Nodes\n\n{{nodes}}\n\n## What changes\n\n{{changes}}\n'
 
 function storySnapshot(overrides: Partial<StorySnapshot> = {}): StorySnapshot {
   const approved = [
@@ -42,6 +43,9 @@ function storySnapshot(overrides: Partial<StorySnapshot> = {}): StorySnapshot {
     '',
     '## Premise',
     'A premise.',
+    '',
+    '## Reader',
+    'The reader knows nothing of the yard.',
     '',
     '## Beginning, middle, end',
     'A turn.',
@@ -60,6 +64,9 @@ function storySnapshot(overrides: Partial<StorySnapshot> = {}): StorySnapshot {
     '',
     '## Audit',
     'Holds.',
+    '',
+    '## Review',
+    '2026-11-29. Read the scene. Reader test: pass.',
     '',
     '## Endings',
     '- char.test: keeps the yard.',
@@ -83,7 +90,9 @@ describe('canon:check', () => {
       files: new Map([['loose.md', '# loose']]),
       register: '# register',
     })
-    expect(problems.some((problem) => problem.includes('loose.md') && problem.includes('status'))).toBe(true)
+    expect(
+      problems.some((problem) => problem.includes('loose.md') && problem.includes('status')),
+    ).toBe(true)
   })
 
   it('requires canon to be registered and lets a folder line cover it', () => {
@@ -100,16 +109,28 @@ describe('canon:check', () => {
     const register = '- `00-timeline.md`\n- `cast.json`'
     const cite = (text: string) => new Map([['src/content/packs/slice/x.json', text]])
 
-    expect(checkCanon({ files, register, content: cite('see docs/design/00-timeline.md and docs/design/cast.json') })).toEqual([])
-    expect(checkCanon({ files, register, content: cite('see docs/design/dialogue-audit.md') })[0]).toContain('not canon')
-    expect(checkCanon({ files, register, content: cite('see docs/design/ghost.md') })[0]).toContain('does not exist')
+    expect(
+      checkCanon({
+        files,
+        register,
+        content: cite('see docs/design/00-timeline.md and docs/design/cast.json'),
+      }),
+    ).toEqual([])
+    expect(
+      checkCanon({ files, register, content: cite('see docs/design/dialogue-audit.md') })[0],
+    ).toContain('not canon')
+    expect(checkCanon({ files, register, content: cite('see docs/design/ghost.md') })[0]).toContain(
+      'does not exist',
+    )
   })
 
   it('requires canon data files to be registered', () => {
-    expect(checkCanon({ files: new Map(), register: '# register', canonJson: ['facts.json'] })[0]).toContain(
-      'facts.json',
-    )
-    expect(checkCanon({ files: new Map(), register: '- `facts.json`', canonJson: ['facts.json'] })).toEqual([])
+    expect(
+      checkCanon({ files: new Map(), register: '# register', canonJson: ['facts.json'] })[0],
+    ).toContain('facts.json')
+    expect(
+      checkCanon({ files: new Map(), register: '- `facts.json`', canonJson: ['facts.json'] }),
+    ).toEqual([])
   })
 
   it('does not require drafts or machine folders to be registered', () => {
@@ -125,6 +146,17 @@ describe('canon:check', () => {
 describe('story:check', () => {
   it('accepts a complete approved story that covers its scene', () => {
     expect(checkStories(storySnapshot())).toEqual([])
+  })
+
+  it.each(['Reader', 'Review'])('fails an approved story with no %s section', (heading) => {
+    const snapshot = storySnapshot()
+    const text = snapshot.stories.get('test-story.md') ?? ''
+    const start = text.indexOf(`## ${heading}`)
+    expect(start).toBeGreaterThanOrEqual(0)
+    const next = text.indexOf('## ', start + 3)
+    snapshot.stories.set('test-story.md', text.slice(0, start) + (next < 0 ? '' : text.slice(next)))
+    const problems = checkStories(snapshot)
+    expect(problems.some((problem) => problem.includes(`missing "${heading}"`))).toBe(true)
   })
 
   it('fails an approved story that still has a TODO', () => {
@@ -157,12 +189,19 @@ describe('story:check', () => {
 describe('card:check', () => {
   const facts = { hasScene: true, nodes: new Set(['yard']), effectKinds: new Set(['relationship']) }
 
-  function snapshot(overrides: Partial<{ cards: Record<string, CardData>; rendered: string }> = {}) {
+  function snapshot(
+    overrides: Partial<{ cards: Record<string, CardData>; rendered: string }> = {},
+  ) {
     const cards = overrides.cards ?? { 'dlg.test': CARD }
     return {
       cards,
       dialogues: new Map([['dlg.test', facts]]),
-      rendered: new Map([['dlg.test', overrides.rendered ?? renderCard('dlg.test', cards['dlg.test'] as CardData, TEMPLATE)]]),
+      rendered: new Map([
+        [
+          'dlg.test',
+          overrides.rendered ?? renderCard('dlg.test', cards['dlg.test'] as CardData, TEMPLATE),
+        ],
+      ]),
       template: TEMPLATE,
     }
   }
@@ -208,17 +247,23 @@ describe('clarity:audit', () => {
       ['beat', { text: 'You know the word now.', choices: [{ id: 'yes', text: 'Yes.' }] }],
     ])
     const findings = auditDialogue('dlg.test', nodes)
-    expect(findings.some((finding) => finding.rule === 'bare-answer' && finding.severity === 'error')).toBe(true)
+    expect(
+      findings.some((finding) => finding.rule === 'bare-answer' && finding.severity === 'error'),
+    ).toBe(true)
     expect(findings.some((finding) => finding.rule === 'narrator-knowledge')).toBe(true)
     expect(findings.some((finding) => finding.rule === 'pronoun-open')).toBe(false)
   })
 
   it('takes a reasoned allowlist and fails a stale one', () => {
-    const dialogues = new Map([['dlg.test', new Map([['beat', { text: 'It comes later.', choices: [] }]])]])
+    const dialogues = new Map([
+      ['dlg.test', new Map([['beat', { text: 'It comes later.', choices: [] }]])],
+    ])
     const live = audit({
       dialogues,
       names: [],
-      allowlist: [{ dialogue: 'dlg.test', node: 'beat', rule: 'pronoun-open', reason: 'deliberate' }],
+      allowlist: [
+        { dialogue: 'dlg.test', node: 'beat', rule: 'pronoun-open', reason: 'deliberate' },
+      ],
     })
     expect(live.findings).toEqual([])
     expect(live.problems).toEqual([])
@@ -226,7 +271,9 @@ describe('clarity:audit', () => {
     const stale = audit({
       dialogues,
       names: [],
-      allowlist: [{ dialogue: 'dlg.test', node: 'gone', rule: 'pronoun-open', reason: 'deliberate' }],
+      allowlist: [
+        { dialogue: 'dlg.test', node: 'gone', rule: 'pronoun-open', reason: 'deliberate' },
+      ],
     })
     expect(stale.problems.some((problem) => problem.includes('matches nothing'))).toBe(true)
   })
@@ -246,7 +293,12 @@ describe('bench:check', () => {
   it('fails a change without an approval and passes with one', () => {
     const changed = new Map([['page', entry('New.')]])
     expect(checkBench(scenes, [entry('Old.')], changed, [])[0]).toContain('re-approval')
-    const approval = { id: 'page', hash: hashPage('New.', []), date: '2026-11-28', reason: 'better' }
+    const approval = {
+      id: 'page',
+      hash: hashPage('New.', []),
+      date: '2026-11-28',
+      reason: 'better',
+    }
     expect(checkBench(scenes, [entry('Old.')], changed, [approval])).toEqual([])
   })
 
@@ -259,7 +311,8 @@ describe('room:brief', () => {
   const input = {
     id: 'dlg.test',
     storyId: 'test-story',
-    story: '---\nid: test-story\n---\n# test-story\n\n## Premise\nA premise.\n\n## Beginning, middle, end\nA turn.\n\n## Character arcs\nAn arc.\n',
+    story:
+      '---\nid: test-story\n---\n# test-story\n\n## Premise\nA premise.\n\n## Beginning, middle, end\nA turn.\n\n## Character arcs\nAn arc.\n',
     card: '---\ndialogue: dlg.test\n---\n# card\n\n## Who speaks\n\nAda\n',
     contract: 'Scene: `dlg.test`\nGoal: sell tin.',
     examples: [{ id: 'page', why: 'the standard', text: 'A page.' }],
@@ -275,9 +328,16 @@ describe('room:brief', () => {
 
   it('fails a section over its budget and a leaked scene', () => {
     // renderBrief trims to budget, so an over-long section is simulated on disk.
-    const over = renderBrief(input).replace('## Contract\n\n', `## Contract\n\n${'x'.repeat(BUDGETS.contract + 10)}\n`)
-    expect(checkBrief('dlg.test', ['dlg.test'], over).some((problem) => problem.includes('over'))).toBe(true)
+    const over = renderBrief(input).replace(
+      '## Contract\n\n',
+      `## Contract\n\n${'x'.repeat(BUDGETS.contract + 10)}\n`,
+    )
+    expect(
+      checkBrief('dlg.test', ['dlg.test'], over).some((problem) => problem.includes('over')),
+    ).toBe(true)
     const leaked = `${renderBrief(input)}\n\nSee also dlg.other for the other half.\n`
-    expect(checkBrief('dlg.test', ['dlg.test'], leaked).some((problem) => problem.includes('leaks'))).toBe(true)
+    expect(
+      checkBrief('dlg.test', ['dlg.test'], leaked).some((problem) => problem.includes('leaks')),
+    ).toBe(true)
   })
 })

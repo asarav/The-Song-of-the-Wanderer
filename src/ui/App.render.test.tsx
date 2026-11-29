@@ -18,6 +18,7 @@ import {
   isEligible,
   isOnCooldown,
   selectEncounter,
+  startDialogue,
   storyletCandidates,
 } from '@engine/narrative'
 import { RngCursor } from '@engine/rng'
@@ -264,6 +265,33 @@ describe('the rendered interface over a seeded save', () => {
     expect(scene).toContain('a promise somebody could not keep in person')
     expect(scene).toContain('Continue')
     expect(scene).not.toMatch(/\bundefined\b|\bNaN\b/)
+  })
+
+  it.each([
+    ['dlg.ugarit.archive.baskets', 'The new archive smells of straw and dust', 'Read the two names aloud.'],
+    ['dlg.ugarit.archive.lamp', 'The archive door is sealed', 'Hold the lamp steady.'],
+    ['dlg.ugarit.temple.hymn-short', 'The temple is empty except for the lamps', 'Ask her to sing both.'],
+    ['dlg.cyprus.yard.pouring', 'The blade lies on the bench', 'Ask who promised it.'],
+    ['dlg.ugarit.market.weighing', 'Amnit stands at the beam scale', 'Hold the beam and call it level when it is.'],
+    ['dlg.cyprus.harbour.net', 'A net lies spread on the shingle', 'Hold the edge of the net while she works the knot.'],
+  ])('renders %s from its first beat with its first choice', (dialogue, anchor, choice) => {
+    const state = seeded()
+    const index = useGameStore.getState().index
+    state.player.location = dialogue.includes('cyprus') ? 'dest.cyprus' : 'dest.ugarit'
+    state.narrative.pending = null
+    const ctx = {
+      state,
+      index,
+      content: createDslContent(index),
+      rng: new RngCursor(state.rng),
+      events: [],
+    }
+    expect(startDialogue(ctx, dialogue)).toBeNull()
+    useGameStore.setState({ state: ctx.state, screen: 'scene' })
+    const text = visibleText(render('scene'))
+    expect(text).toContain(anchor)
+    expect(text).toContain(choice)
+    expect(text).not.toMatch(/\bundefined\b|\bNaN\b/)
   })
 
   it('renders every seeded screen without a British spelling or a note about the drawing', () => {

@@ -1,0 +1,154 @@
+{
+  "id": "dlg.ugarit.archive.baskets",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.ugarit.yada",
+  "start": "shelves",
+  "nodes": {
+    "shelves": {
+      "text": "The new archive smells of straw and dust. Yada has one basket open on the table and a clay tag in his hand, and he holds the tag at arm's length as if the light were the problem. \"Read this,\" he says. \"The steward's mark is on it, and my eyes are tired.\"",
+      "beatArt": ["art.ugarit.archive"],
+      "choices": [
+        {
+          "text": "Read the two names aloud.",
+          "effects": [
+            { "relationship": { "character": "char.ugarit.yada", "dimension": "trust", "delta": 1 } }
+          ],
+          "next": "truth",
+          "id": "read-it-truly",
+          "intent": "help"
+        },
+        {
+          "text": "Say the light is too poor to read by.",
+          "next": "lie",
+          "id": "say-the-light",
+          "intent": "deflect"
+        },
+        {
+          "text": "Ask what he expected to see.",
+          "next": "expects",
+          "id": "ask-what-he-expects",
+          "intent": "probe"
+        }
+      ]
+    },
+    "truth": {
+      "text": "You read the two names. He listens without moving, then takes the tag back and reads it again with his thumb. \"Two scribes for the room,\" he says. \"Neither of them is me.\"",
+      "beatArt": ["art.ugarit.yada"],
+      "choices": [
+        {
+          "text": "Ask about the basket from the north.",
+          "next": "north",
+          "id": "ask-about-the-north",
+          "intent": "probe"
+        }
+      ]
+    },
+    "lie": {
+      "text": "You hold the tag up to the small window and say the light is bad. He watches your face, not the tag, and after a moment he sets it down. \"Then we will read it tomorrow,\" he says, in a voice that has already read it.",
+      "beatArt": ["art.ugarit.yada"],
+      "choices": [
+        {
+          "text": "Ask about the basket from the north.",
+          "next": "north",
+          "id": "ask-about-the-north",
+          "intent": "probe"
+        }
+      ]
+    },
+    "expects": {
+      "text": "He turns the tag over once. \"My name,\" he says. \"I taught the steward his signs. I thought he would remember the hand that taught him.\"",
+      "beatArt": ["art.ugarit.yada-board"],
+      "choices": [
+        {
+          "text": "Ask about the basket from the north.",
+          "next": "north",
+          "id": "ask-about-the-north",
+          "intent": "probe"
+        }
+      ]
+    },
+    "north": {
+      "text": "The basket from the north is tied with a different cord. He opens it and goes through the tablets one by one, reading the tags and not the writing. At the bottom there is a tag in a hand he knows, and no tablet under it. He keeps the tag.",
+      "beatArt": ["art.ugarit.yada-basket"],
+      "choices": [
+        {
+          "text": "Ask whose hand it is.",
+          "next": "dead-man",
+          "id": "ask-whose-hand",
+          "intent": "probe"
+        },
+        {
+          "text": "Let him keep it.",
+          "next": "kept-tag",
+          "id": "let-him-keep-it",
+          "intent": "deflect"
+        }
+      ]
+    },
+    "dead-man": {
+      "text": "\"The man who taught me,\" he says. \"He promised me a text and died before he copied it. This tag is all that came.\" He puts it in his sleeve.",
+      "beatArt": ["art.ugarit.yada-tablet"],
+      "choices": [
+        {
+          "text": "Leave him the tag.",
+          "next": "done",
+          "id": "leave-him-the-tag",
+          "intent": "deflect"
+        }
+      ]
+    },
+    "kept-tag": {
+      "text": "He puts the tag in his sleeve without explaining. The empty basket stays open between you, and the dust in the light goes on falling.",
+      "beatArt": ["art.ugarit.yada-tablet-stack"],
+      "choices": [
+        {
+          "text": "Leave the basket open.",
+          "next": "done",
+          "id": "leave-the-basket",
+          "intent": "deflect"
+        }
+      ]
+    },
+    "done": {
+      "text": "He ties the basket shut and looks around the room. \"Come back after the gate shuts,\" he says. \"There is one more thing I want copied, and I will not ask the steward for the lamp.\"",
+      "beatArt": ["art.ugarit.yada-shelves"],
+      "choices": [
+        {
+          "text": "Come back after dark.",
+          "next": "close",
+          "id": "come-back-after-dark",
+          "intent": "reveal"
+        }
+      ]
+    },
+    "close": {
+      "text": "The gate shuts behind you and the street empties toward the harbor.\n\nIn the dry room, the baskets wait for morning and the one loose tag waits in Yada's sleeve.",
+      "beatArt": ["art.ugarit.night", "art.ugarit.yada-shelves"],
+      "choices": [
+        {
+          "text": "Go home.",
+          "effects": [
+            { "journal": { "entry": "journal.slice.archive-baskets" } }
+          ],
+          "next": null,
+          "id": "go-home",
+          "intent": "reveal"
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Ugaritic palace archive and scribal administration, general"],
+    "notes": "The archive, steward and Yada's list are invented around a plausible palace archive. The tablet tag is fiction."
+  },
+  "scene": {
+    "goal": "Read the steward's tag without being lied to",
+    "obstacle": "Yada's eyes, his pride and the name that is not on the list",
+    "turn": "He learns the room is not his",
+    "stakes": "Whether he goes with the archive",
+    "want": "the-text",
+    "callback": "flag:yada.paid-lesson"
+  }
+}

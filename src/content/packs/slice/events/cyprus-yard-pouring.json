@@ -1,0 +1,31 @@
+{
+  "id": "evt.cyprus.yard-pouring",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "Oil on the shelf",
+  "description": "Ada's best blade is promised to the goddess, and the girl wants to carry it.",
+  "scope": {
+    "destinations": ["dest.cyprus"]
+  },
+  "conditions": {
+    "any": [
+      { "flag": "ada.blade-asked" },
+      { "flag": "ada.watched-blade" }
+    ]
+  },
+  "priority": 24,
+  "major": false,
+  "once": true,
+  "cooldownDays": 8,
+  "pool": "temple",
+  "tags": ["votive", "craft"],
+  "cast": ["char.cyprus.ada"],
+  "scene": "dlg.cyprus.yard.pouring",
+  "effects": [],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Late Cypriot bronze working and household ritual, general"],
+    "notes": "The votive blade, the shelf and the oil offering are invented; no goddess is named."
+  }
+}

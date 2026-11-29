@@ -126,7 +126,13 @@
       "evt.ugarit.day-gate-queue",
       "evt.cyprus.day-charcoal",
       "evt.cyprus.day-enkomi-news",
-      "evt.cyprus.temple-votive"
+      "evt.cyprus.temple-votive",
+      "evt.ugarit.archive-baskets",
+      "evt.ugarit.archive-lamp",
+      "evt.ugarit.temple-hymn-short",
+      "evt.cyprus.yard-pouring",
+      "evt.ugarit.market-weighing",
+      "evt.cyprus.harbour-net"
     ],
     "dialogues": [
       "dlg.slice.opening",
@@ -174,7 +180,13 @@
       "dlg.cyprus.enkomi-news",
       "dlg.cyprus.temple-votive",
       "dlg.cyprus.amnit.ledger-settled",
-      "dlg.cyprus.amnit.ledger-bad"
+      "dlg.cyprus.amnit.ledger-bad",
+      "dlg.ugarit.archive.baskets",
+      "dlg.ugarit.archive.lamp",
+      "dlg.ugarit.temple.hymn-short",
+      "dlg.cyprus.yard.pouring",
+      "dlg.ugarit.market.weighing",
+      "dlg.cyprus.harbour.net"
     ],
     "journal": [
       "journal.slice.opening",
@@ -194,7 +206,16 @@
       "journal.slice.quiet-night",
       "journal.slice.letter",
       "journal.slice.rumour",
-      "journal.slice.amnit-departed"
+      "journal.slice.amnit-departed",
+      "journal.slice.archive-baskets",
+      "journal.slice.archive-lamp",
+      "journal.slice.hymn-kept",
+      "journal.slice.hymn-cut",
+      "journal.slice.votive",
+      "journal.slice.weighing-true",
+      "journal.slice.weighing-shaded",
+      "journal.slice.weighing-refused",
+      "journal.slice.net"
     ],
     "codex": [
       "codex.ugarit",

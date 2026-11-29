@@ -115,6 +115,30 @@
       "cast": [
         "char.ugarit.sibtu"
       ]
+    },
+    {
+      "id": "act.ugarit.archive",
+      "art": "art.ugarit.archive",
+      "mapPosition": {
+        "x": 64,
+        "y": 28
+      },
+      "name": "The archive",
+      "kind": "archive",
+      "description": "A dry room off the palace courtyard, lined with baskets of clay tablets. Each basket has a clay tag on its cord. The one high window is good for air and bad for reading, and the door is sealed at dusk.",
+      "cast": []
+    },
+    {
+      "id": "act.ugarit.high-city",
+      "art": "art.ugarit.high",
+      "mapPosition": {
+        "x": 38,
+        "y": 22
+      },
+      "name": "The high city",
+      "kind": "quarter",
+      "description": "The climb above the harbor, where painted doorways open onto a maze of steps and the palace wall closes the top of the hill. From the turn, both long stone walls that shelter the boats lie below.",
+      "cast": []
     }
   ],
   "day": {
@@ -132,6 +156,10 @@
     "events": [
       {
         "event": "evt.ugarit.night-watch",
+        "weight": 1
+      },
+      {
+        "event": "evt.ugarit.archive-lamp",
         "weight": 1
       }
     ]
@@ -225,7 +253,9 @@
         "act.ugarit.harbour",
         "act.ugarit.palace-gate",
         "act.ugarit.temple",
-        "act.ugarit.workshops"
+        "act.ugarit.workshops",
+        "act.ugarit.archive",
+        "act.ugarit.high-city"
       ],
       "routes": [
         "route.ugarit-cyprus"

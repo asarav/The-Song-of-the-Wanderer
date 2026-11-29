@@ -1,6 +1,6 @@
 # M8 — Authoring and QA utilities
 
-**Status:** Blocked by Gate A and M5–M7 · **Depends on:** M5–M7 · **Architecture:** `TOOLING.md`
+**Status:** Blocked by M7 (Gate A and M5–M6 closed) · **Depends on:** M5–M7 · **Architecture:** `TOOLING.md`
 **Goal:** the project can grow to thousands of entities without losing continuity, and an
 agent can inspect any state or date without reading the whole world.
 

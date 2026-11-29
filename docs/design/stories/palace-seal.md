@@ -17,6 +17,14 @@ turns a person into a line in a ledger. The story is about what a favour costs w
 granted by an institution rather than a friend, and why the man at the gate keeps two
 ledgers. The player should end it unsure whether they were trusted or used.
 
+## Reader
+
+The palace is explained by what it does, not by a lecture: a gate that reads marks, a seal
+that stands for a name, and an official who cannot afford an incident. The player must
+learn that a seal is pressed into clay and that a tablet without one is not read; the
+gate-queue scene says both in Yada's voice. The story assumes only that a palace is a
+place with a gate and a hall.
+
 ## Beginning, middle, end
 
 Beginning: a petitioner waits at the gate and Yada decides what the seal says, not what
@@ -64,6 +72,15 @@ scenes are live.
 Met: the seal, the second hour and the two ledgers are all on the page, and the errand's
 answer event exists. Open: the palace audience itself is still off-stage; the thread ends
 at Kinyras's board, which the slice can afford.
+
+## Review
+
+2026-11-29. Read `dlg.ugarit.gate-queue`, `dlg.ugarit.hannu.gate`, `dlg.ugarit.night-watch`.
+Reader test: pass after fixes. Findings: gate-queue called Yada "she" and "her" three
+times, against every other scene and the cast brief; fixed to he/him. The seal was named
+but never anchored for a reader who does not know the object; the gate now says a seal is
+a mark pressed into clay and a tablet without one is a man talking to himself. Open: the
+palace audience is still off-stage (M7); the letter's question is for the next act.
 
 ## Endings
 

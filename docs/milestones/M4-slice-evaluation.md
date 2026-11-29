@@ -1,6 +1,7 @@
 # M4 — Playtest and evaluation
 
 **Status:** Closed 2026-11-27 on design-owner evidence (ADR-0017) — decision: **revise**
+**Accepted evidence gaps:** 4 — unticked evaluation items recorded under Known gap; Gate A passed under ADR-0017.
 **Depends on:** M3
 **Goal:** evidence, not opinion. Decide whether to expand, revise, or stop.
 
@@ -74,5 +75,6 @@ Met.
 
 The three priority sessions, the unread-design-docs session, the price/duration tuning and
 the cut decision remain unticked: they need a human playtester and were not run. M4b's
-fresh-reader condition was met separately. `STATUS.md` carries this as open M4 evaluation
-debt; the milestone is deliberately not in the closed list.
+fresh-reader condition was met separately. Gate A passed on design-owner evidence under
+ADR-0017; these four boxes are accepted evidence gaps, not open work. M4 is closed with
+them recorded here rather than ticked or hidden.

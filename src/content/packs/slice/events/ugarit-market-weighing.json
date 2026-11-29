@@ -1,0 +1,28 @@
+{
+  "id": "evt.ugarit.market-weighing",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "One measure short",
+  "description": "A caravan's grain is being weighed, and Amnit's tally does not match the sacks.",
+  "scope": {
+    "destinations": ["dest.ugarit"]
+  },
+  "conditions": {
+    "hasJournalEntry": "journal.slice.amnit-met"
+  },
+  "priority": 31,
+  "major": false,
+  "once": true,
+  "cooldownDays": 30,
+  "pool": "market",
+  "tags": ["market", "grain", "work"],
+  "cast": ["char.ugarit.amnit"],
+  "scene": "dlg.ugarit.market.weighing",
+  "effects": [],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Ugaritic grain accounting and beam scales, general"],
+    "notes": "The caravan, the clerk and the missing measure are invented."
+  }
+}

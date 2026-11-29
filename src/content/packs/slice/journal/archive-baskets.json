@@ -1,0 +1,13 @@
+{
+  "id": "journal.slice.archive-baskets",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "Two names on the tag",
+  "text": "The palace is moving its tablets to a drier room, and the steward's clay tag names the two scribes who will keep it. **Yada is not one of them.** He taught the steward his signs. The tag is the only answer he has been given, and he has not decided what to do with it.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Ugaritic palace archive and scribal administration, general"],
+    "notes": "The move, the tag and Yada's omission are invented."
+  },
+  "beatArt": ["art.ugarit.archive"]
+}

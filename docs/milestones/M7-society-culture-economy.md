@@ -1,6 +1,6 @@
 # M7 — Society, culture, and economy at scale
 
-**Status:** Blocked by Gate A and M5–M6 · **Depends on:** M5–M6 · **Architecture:** `SCALING.md` §3
+**Status:** Next — unblocked (Gate A, M4b, M5 and M6 closed) · **Depends on:** M5–M6 · **Architecture:** `SCALING.md` §3
 **Goal:** regions differ institutionally and culturally, and trade reacts to politics and
 history through authored rules — without an economic simulation.
 

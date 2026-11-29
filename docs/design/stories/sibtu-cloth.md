@@ -19,6 +19,15 @@ herself without becoming merchandise. The story is about the difference between 
 a transaction and a debt — and about whether a stranger can be trusted with a small amount
 of someone else's dignity. The player should feel the weight of five shekels.
 
+## Reader
+
+The player needs no period knowledge to follow the ask: Sibtu names the price, the buyer
+problem and the danger of the market in plain speech. The story must still teach three
+things: a shekel is a weight of silver and five of them is a real sum; a household's
+standing is public, so a woman at the market alone is read as goods; and the bundle is
+Sibtu's, not a gift. The well scene deliberately teaches nothing; it shows the quarter
+going on around the favour.
+
 ## Beginning, middle, end
 
 Beginning: Sibtu asks plainly and hates asking. The player can take the bundle, lend
@@ -62,6 +71,16 @@ Authored 2026-11-27; emphasis and ambient passes 2026-11-28. All three scenes ar
 The outline is met: the ask, the settle and the two failures all exist, and the journals
 record each ending. Open: the kept ending has no later consequence in the slice beyond
 Sibtu's colder greeting; M6 can carry it if the arc runtime reaches her.
+
+## Review
+
+2026-11-29. Read `dlg.ugarit.refugee-ask`, `dlg.ugarit.sibtu.ask`, `dlg.ugarit.water-line`
+and the three cloth journals. Reader test: pass; the ask and the settle both state the
+price, the buyer and the shame before the choice. Findings: the kept ending still has no
+later consequence inside the slice (recorded, M7); lending silver records the same journal
+and flag as taking the bundle, so the story's difference between a favour and a loan is
+not visible in the record (recorded, M7). Fixes: none in this pass. The paid, kept and
+refused endings are all on the page.
 
 ## Endings
 

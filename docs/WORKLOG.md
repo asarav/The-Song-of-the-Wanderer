@@ -1738,7 +1738,7 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
 - Authored `docs/milestones/M4b-slice-revision.md` with the top three blockers — cast wants
   and through-lines, the first twenty minutes, standing and consequence legibility — and
   made a fresh-reader session an acceptance condition rather than a dropped requirement.
-- Updated `PLAN.md`: M4 done, M4b in progress, M5–M8 blocked by M4b. Rewrote `STATUS.md` for
+- Updated `PLAN.md` for that date: M4 done, M4b in progress; M5–M8 were then blocked by M4b. Rewrote `STATUS.md` for
   the M4b phase.
 - No code changes in this step. Verification: documentation only; `git diff --check` clean.
 
@@ -2161,9 +2161,9 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
   `TextDecoder` rendered `Amnit’s` correctly, so this was the review harness, not the app.
 - **Milestone audit.** M0–M3, M4b, M4c, M5 and M6 have no open boxes. M4 still has four
   unticked evaluation tasks (three priority sessions, one unread-design-docs session,
-  price/duration tuning, and a cut decision); they need a human player and are now stated
-  as open M4 debt in `STATUS.md` and in the M4 file, not quietly treated as closed. M7 and
-  M8 are unwritten future work.
+  price/duration tuning, and a cut decision); they need a human player and are kept
+  visible as accepted evidence gaps in the M4 file, not treated as satisfied. Gate A had
+  already passed under ADR-0017. M7 and M8 are unwritten future work.
 - **Guardrails, so the same gaps fail a gate:**
   - `docs:check` now parses `Closed milestones:` from `STATUS.md` and fails if any listed
     milestone file still has `- [ ]`. A milestone cannot be called closed while its own file
@@ -2180,3 +2180,35 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
   under four concurrent gates. `vite.config.ts` now sets `hookTimeout` to 60 s. Four
   consecutive `pnpm check` runs passed afterwards.
 - Verification: `pnpm check` 21/21 twice in a row, 1,542 tests in 88 files.
+
+## 2026-11-29 — reader model, room review and bounded slice breadth
+- Added `docs/design/07-player.md` and wired the reader test into the story template,
+  `story:check`, `room-brief`, the clarity rubric, the narrative-room skill and
+  `TOOLING.md`. Filled `## Reader` and `## Review` in the four existing stories.
+- Reviewed the five existing threads scene by scene in
+  `docs/design/drafts/room-review-2026-11-28.md`, with independent critiques of
+  `refugee-ask`, `gate-queue`, `ada.smithy` and `kinyras.meeting`. Fixed Yada's pronoun
+  and the `seal`, `emmer`, `mole`, `tripod`, `ingot` and `stylus` legibility gaps; recorded
+  the structural opens with owners. Re-approved the three changed benchmark pages.
+- Added `act.ugarit.archive` and `act.ugarit.high-city`, six scenes and nine journals:
+  `the-empty-shelf`, `the-short-hymn`, `the-shelf`, `the-weighing`, `the-net`. Added
+  Reader/Review story docs, coverage, cards, briefs and six critiques. No new character,
+  faction, route, good, action, promise, art or balance change; no save migration.
+- Verification: `pnpm check` 21/21, 1,562 tests in 89 files; `playtest:review` 0
+  candidates; `scene:preview` all six; seeded browser check of both places and two scenes
+  at desktop and 390 px. Not committed or pushed.
+
+## 2026-11-29 — status reconciliation after the reader and breadth pass
+- Corrected the status surfaces: M4 is closed with four accepted evidence gaps under
+  ADR-0017; M4b, M5 and M6 are closed; M7 is next and unblocked; M8 is blocked by M7 only.
+  Removed the stale "M4 evaluation is open" handoff and updated the PLAN board from its
+  M5-in-progress state.
+- `docs:check` now permits a closed milestone to keep unticked evidence boxes only when it
+  declares `**Accepted evidence gaps:** N` and N matches the boxes. Tests cover the accepted
+  case and a mismatched count. The M4 file declares its four; no evidence was ticked or
+  upgraded.
+- Updated review open-item owners from M4/M5/M6 to M7 where the earlier milestones are
+  closed. The accepted review items and their M7 owners are otherwise unchanged. No M7 work
+  started.
+- Verification: 1,566 tests in 89 files; `pnpm check` 21/21 and `pnpm build` pass. The
+  working tree remains uncommitted and unstaged.

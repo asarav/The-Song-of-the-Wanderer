@@ -17,6 +17,13 @@ characters it names.
 TODO: what this story is about, and the emotional experience it is for. One paragraph,
 written for the design owner rather than the player.
 
+## Reader
+
+TODO: what this story assumes the player already knows, and the one or two things about
+this world it must teach them. Write for the reader in `docs/design/07-player.md`: a
+modern adult who has never heard of this place or period. Name the fact needed to follow a
+choice, and where the scene makes it visible.
+
 ## Beginning, middle, end
 
 TODO: the whole arc including the resolution, before any scene is written. Say what the
@@ -46,6 +53,11 @@ is only the record of what has been written against the outline.
 
 TODO: read the finished scenes against this outline. Where the draft departed, say why;
 where it fell short, say what is still open.
+
+## Review
+
+TODO: date, the scenes read, the reader-test verdict, findings, fixes, and any open item
+with its owner. The room review is written here, not remembered in a conversation.
 
 ## Endings
 

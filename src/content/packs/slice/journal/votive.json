@@ -1,0 +1,13 @@
+{
+  "id": "journal.slice.votive",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The blade on the shelf",
+  "text": "Ada's votive blade is on the shelf in the yard, with a cup of oil beside it. It is beautiful and deliberately too weak to use. **The girl carried it there herself**, and Ada let her. The buyer will take it in the morning; tonight it belongs to the goddess.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Late Cypriot bronze working and household ritual, general"],
+    "notes": "The blade, the shelf and the offering are invented; no goddess is named."
+  },
+  "beatArt": ["art.cyprus.yard"]
+}

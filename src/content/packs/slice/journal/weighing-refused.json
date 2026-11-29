@@ -1,0 +1,13 @@
+{
+  "id": "journal.slice.weighing-refused",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "Someone else's weight",
+  "text": "I would not call another person's weight. Amnit took the beam herself and the tally came up **one measure short**. She made it up from her own grain and did not offer me silver. I do not know whether she was angry or only finished with asking.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Ugaritic grain accounting and beam scales, general"],
+    "notes": "The weighing and the refusal are invented."
+  },
+  "beatArt": ["art.ugarit.market"]
+}

@@ -4,6 +4,16 @@ status: canon
 
 # Clarity rubric
 
+## The reader
+
+Every scene is written for the player in `07-player.md`: a modern adult who does not know
+this period. The test is simple. After the beat, can they say what is happening, what is
+at stake, and what each answer does, using only this scene and the scene before it? A fact
+the player needs in order to choose must be sayable plainly in the scene; the codex may
+support it but may not be the only place it exists. Deliberate mystery withholds an
+answer, never the choice. The card's **What the player must understand** is written for
+this reader, not for a historian.
+
 Communication ambiguity is a bug. Mystery is a decision. The two look identical in a
 finished line, so the difference is whether somebody chose it and can say why.
 
@@ -24,7 +34,8 @@ the allowlist cannot outlive the prose it excuses.
 3. **The answer means something.** A choice says what the traveler does, not only how they
    feel about it. Enforced: `bare-answer` (error) for polarity-only labels.
 4. **No essential fact from poetry.** A hymn, a proverb or a fragment may carry mood and
-   may carry a clue, but a fact the player needs to act must also be sayable plainly.
+   may carry a clue, but a fact the player needs to act must also be sayable plainly in the
+   scene — and not only in the codex.
    Reviewed in the card's "what the player must understand" line.
 5. **Character knowledge against narrator knowledge.** The narrator may report what is
    seen and heard; it may not install a fact in the player's head. Enforced:

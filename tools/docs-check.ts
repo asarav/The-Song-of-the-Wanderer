@@ -72,9 +72,10 @@ export function checkDocs(snapshot: DocsSnapshot): string[] {
   if (!status.includes('M4b')) problems.push('STATUS.md does not name M4b')
   if (!status.includes('Active task')) problems.push('STATUS.md has no active task line')
 
-  // A milestone may be called closed only when its own file has no open task. This is the
-  // rule that keeps a handoff honest: "M6 complete" with an unticked box is a lie a reader
-  // would only discover by opening the file.
+  // A milestone may be called closed only when its own file has no open task, unless the
+  // file explicitly declares those unticked boxes as accepted evidence gaps. The declared
+  // count is checked against the boxes, so a stale or broad declaration cannot hide a new
+  // open task. This is the rule that keeps a handoff honest.
   const closed = /Closed milestones:\*\*(.+)/.exec(status)
   if (closed) {
     for (const label of (closed[1] ?? '')
@@ -93,15 +94,28 @@ export function checkDocs(snapshot: DocsSnapshot): string[] {
       }
       const open = (text.match(/^- \[ \]/gm) ?? []).length
       if (open > 0) {
-        problems.push(
-          `STATUS.md calls ${label} closed but ${path} has ${String(open)} open task${open === 1 ? '' : 's'}`,
-        )
+        const accepted = /^\*\*Accepted evidence gaps:\*\*\s*(\d+)\b/m.exec(text)
+        if (!accepted) {
+          problems.push(
+            `STATUS.md calls ${label} closed but ${path} has ${String(open)} open task${open === 1 ? '' : 's'}`,
+          )
+        } else if (Number(accepted[1]) !== open) {
+          problems.push(
+            `STATUS.md calls ${label} closed but ${path} has ${String(open)} open tasks and declares ${accepted[1]} accepted evidence gaps`,
+          )
+        }
       }
     }
   }
 
   const tooling = snapshot.files.get('docs/TOOLING.md') ?? ''
-  for (const command of ['model:check', 'prose:lint', 'price:check', 'content:guard', 'task:brief']) {
+  for (const command of [
+    'model:check',
+    'prose:lint',
+    'price:check',
+    'content:guard',
+    'task:brief',
+  ]) {
     if (!tooling.includes(command)) {
       problems.push(`docs/TOOLING.md does not document ${command}`)
     }

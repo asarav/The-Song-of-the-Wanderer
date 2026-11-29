@@ -21,6 +21,7 @@ confused in the same breath.
 
 ## Story and protagonist
 
+- `07-player.md` — the reader every scene is written for: what they know, what they do not, and the reader test.
 - `02-protagonist.md` — the traveler, the mystery ladder, and what is never explained.
 - `03-acts.md` — the act structure, the thematic spine, and the intended emotional arc.
 - `stakes-and-provisioning.md` — what the player is risking, and what it costs to go on.

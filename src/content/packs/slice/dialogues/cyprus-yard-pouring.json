@@ -1,0 +1,144 @@
+{
+  "id": "dlg.cyprus.yard.pouring",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.cyprus.ada",
+  "start": "bench",
+  "nodes": {
+    "bench": {
+      "text": "The blade lies on the bench with a cloth under it. It is longer than Ada's forearm, and the edge catches the last light. A small shelf is set into the yard wall with a cup and a jar on it. \"The man who promised it comes at dusk,\" Ada says. \"Before he does, it goes on the shelf.\"",
+      "beatArt": ["art.cyprus.smithy"],
+      "choices": [
+        {
+          "text": "Offer oil for the pouring.",
+          "conditions": { "itemAtLeast": { "item": "good.olive-oil", "quantity": 1 } },
+          "unavailableNote": "You have no oil to pour, and she will not take a promise of it.",
+          "effects": [
+            { "items": { "item": "good.olive-oil", "quantity": -1 } },
+            { "relationship": { "character": "char.cyprus.ada", "dimension": "trust", "delta": 1 } }
+          ],
+          "next": "pour",
+          "id": "give-oil",
+          "intent": "cost"
+        },
+        {
+          "text": "Hold the blade while she pours.",
+          "next": "pour",
+          "id": "hold-the-blade",
+          "intent": "help"
+        },
+        {
+          "text": "Ask who promised it.",
+          "next": "promised",
+          "id": "ask-who-promised",
+          "intent": "probe"
+        }
+      ]
+    },
+    "promised": {
+      "text": "\"A man from the harbor,\" she says. \"He promised a blade to the goddess and then did not want to give up a good one. So I made a beautiful bad one.\" She takes the blade back. \"Do not make me say it twice.\"",
+      "beatArt": ["art.cyprus.ada"],
+      "choices": [
+        {
+          "text": "Hold the blade while she pours.",
+          "next": "pour",
+          "id": "hold-the-blade",
+          "intent": "help"
+        },
+        {
+          "text": "Step back and watch.",
+          "next": "watch",
+          "id": "step-back",
+          "intent": "deflect"
+        }
+      ]
+    },
+    "pour": {
+      "text": "She pours a thin line of oil into the cup and sets it on the shelf. \"The goddess does not eat,\" she says. \"The oil is for the people who see it and know the work was done.\" The girl takes the blade in both hands before Ada can reach for it.",
+      "beatArt": ["art.cyprus.yard"],
+      "choices": [
+        {
+          "text": "Let the girl carry it.",
+          "next": "girl",
+          "id": "let-the-girl-carry",
+          "intent": "reveal"
+        },
+        {
+          "text": "Step back and watch.",
+          "next": "watch",
+          "id": "step-back",
+          "intent": "deflect"
+        }
+      ]
+    },
+    "girl": {
+      "text": "Ada watches the girl carry the blade to the shelf. It is too long for her, and she holds it the way a person holds a full jar. \"The best thing I make is the thing nobody uses,\" Ada says. The girl sets it down. \"I know,\" she says.",
+      "beatArt": ["art.cyprus.ada"],
+      "choices": [
+        {
+          "text": "Leave the yard.",
+          "next": "done",
+          "id": "leave-the-yard",
+          "intent": "reveal"
+        }
+      ]
+    },
+    "watch": {
+      "text": "You step back. Ada pours the oil herself and lets the girl carry the blade. Neither of them asks you to stay.",
+      "beatArt": ["art.cyprus.smithy"],
+      "choices": [
+        {
+          "text": "Leave the yard.",
+          "next": "done",
+          "id": "leave-the-yard",
+          "intent": "reveal"
+        }
+      ]
+    },
+    "done": {
+      "text": "The blade lies on the shelf with the cup beside it. Ada picks up her hammer. \"The buyer will take it in the morning,\" she says. \"Tonight it is hers.\"",
+      "beatArt": ["art.cyprus.yard"],
+      "choices": [
+        {
+          "text": "Leave her to the work.",
+          "effects": [
+            { "journal": { "entry": "journal.slice.votive" } },
+            { "flag": "ada.votive" }
+          ],
+          "next": "close",
+          "id": "leave-her-to-the",
+          "intent": "deflect"
+        }
+      ]
+    },
+    "close": {
+      "text": "The yard gate clicks shut behind you.\n\nThe blade keeps the last light on the shelf, and the cup of oil throws a small shadow beside it.",
+      "beatArt": ["art.cyprus.yard", "art.cyprus.smithy"],
+      "choices": [
+        {
+          "text": "Go.",
+          "effects": [
+            { "journal": { "entry": "journal.slice.votive" } },
+            { "flag": "ada.votive" }
+          ],
+          "next": null,
+          "id": "go",
+          "intent": "reveal"
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Late Cypriot bronze working and household ritual, general"],
+    "notes": "Ada, her daughter and the votive blade are invented. A household shelf and an oil offering are plausible; no goddess is named."
+  },
+  "scene": {
+    "goal": "See the votive blade to its shelf",
+    "obstacle": "The girl is small and the blade is not",
+    "turn": "Ada lets the girl carry the best thing she makes",
+    "stakes": "The workshop's best work and the girl's place in it",
+    "want": "daughter",
+    "callback": "flag:ada.blade-asked"
+  }
+}

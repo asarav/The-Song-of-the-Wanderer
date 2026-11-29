@@ -1,0 +1,13 @@
+{
+  "id": "journal.slice.hymn-cut",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The short hymn",
+  "text": "Belet will sing the palace's short version at the feast. The four lines with **Ninshubur** are gone. She says her sister is dead and the feast is not. She did not sound relieved.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Ninshubur in Sumerian and Akkadian sources, general"],
+    "notes": "The choice and its consequence are invented; the name's meaning stays unresolved."
+  },
+  "beatArt": ["art.ugarit.belet-lamp"]
+}
