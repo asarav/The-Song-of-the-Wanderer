@@ -3,6 +3,10 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "speaker": "char.ugarit.sibtu",
+  "counsel": {
+    "ask": "Ask what she needs done, without making her say it twice.",
+    "node": "advice"
+  },
   "start": "greet",
   "entries": [
     {
@@ -93,6 +97,78 @@
     }
   ],
   "nodes": {
+    "advice": {
+      "beatArt": [
+        "art.ugarit.sibtu"
+      ],
+      "text": "The shuttle stops. \"You are asking,\" she says. \"Good. Asking is cheaper than guessing, and I have been guessed at all morning.\"",
+      "choices": [
+        {
+          "id": "counsel-cloth",
+          "intent": "probe",
+          "text": "Where do I take the cloth?",
+          "conditions": {
+            "promiseOpen": "promise.sibtu.cloth"
+          },
+          "hiddenWhenUnavailable": true,
+          "next": "advice-cloth"
+        },
+        {
+          "id": "counsel-quarter",
+          "intent": "probe",
+          "text": "What does the workshop quarter need?",
+          "next": "advice-quarter"
+        },
+        {
+          "id": "counsel-done",
+          "intent": "deflect",
+          "text": "That is all.",
+          "next": null
+        }
+      ]
+    },
+    "advice-cloth": {
+      "beatArt": [
+        "art.ugarit.cloth-table",
+        "art.ugarit.market"
+      ],
+      "text": "\"The market. Not the yard, and not the harbor wall.\" She holds the shuttle still. \"A poor woman's weaving gets one price and does not get to argue for it. Sell it there, and bring me what it went for.\"\n\nShe starts the loom again. \"I will not ask twice, and I will not ask more than the market did.\"",
+      "choices": [
+        {
+          "id": "counsel-again-cloth",
+          "intent": "probe",
+          "text": "Ask something else.",
+          "next": "advice"
+        },
+        {
+          "id": "counsel-leave-cloth",
+          "intent": "deflect",
+          "text": "Leave her to the loom.",
+          "next": null
+        }
+      ],
+      "resolves": "promise.sibtu.cloth"
+    },
+    "advice-quarter": {
+      "beatArt": [
+        "art.ugarit.workshops"
+      ],
+      "text": "\"Flax. Hands. A roof that does the loom no harm.\" The shuttle goes through and comes back. \"Ask at the market what cloth is fetching before you promise anyone anything. And if you see Amnit at the scale, tell her the workshop quarter is still standing. She will know what it means.\"",
+      "choices": [
+        {
+          "id": "counsel-again-quarter",
+          "intent": "probe",
+          "text": "Ask something else.",
+          "next": "advice"
+        },
+        {
+          "id": "counsel-leave-quarter",
+          "intent": "deflect",
+          "text": "Leave her to the loom.",
+          "next": null
+        }
+      ]
+    },
     "greet": {
       "text": "You are the one from the harbor. Sit, if you can sit without being asked twice.\n\nThe loom takes up most of the room. Two children are sorting wool by color, badly, and one of them is winning. The smaller one coughs into the fleece and does not stop working. \"Three more pairs of hands and **no flax to spin**,\" Sibtu says, to the shuttle. \"That is the whole of my news.\"",
       "beatArt": [

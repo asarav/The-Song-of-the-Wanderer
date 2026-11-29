@@ -179,6 +179,9 @@ See ADR-0005. Summary:
   format is **v12** (cultural knowledge and the knack ledger); v11 saves migrate by adding
   empty `knowledge.cultures`, `knowledge.powers`, `knowledge.works` and `player.knacks`, so
   the pass ledger and everything before it keep their existing shape.
+- Pre-release, a save shape that only ever existed inside one milestone is **replaced, not
+  migrated**: the format stays where it is, any save file we keep in the repository is
+  rewritten, and no compatibility code survives for it.
 - Migrations are pure functions from old state to new state, tested against fixtures.
 - A golden save corpus is created at the end of every milestone and kept in
   `src/engine/save/__fixtures__/`.

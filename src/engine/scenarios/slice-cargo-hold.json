@@ -50,6 +50,24 @@
     },
     {
       "type": "chooseChoice",
+      "choiceId": "say-the-word-back",
+      "dialogue": "dlg.travel.harbour-talk",
+      "node": "bow"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "keep-the-four-words",
+      "dialogue": "dlg.travel.harbour-talk",
+      "node": "word"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "watch-the-water",
+      "dialogue": "dlg.travel.harbour-talk",
+      "node": "kept"
+    },
+    {
+      "type": "chooseChoice",
       "choiceId": "drink-from-the-standing",
       "dialogue": "dlg.travel.peril-thirst",
       "node": "skin"

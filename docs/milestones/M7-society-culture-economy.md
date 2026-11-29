@@ -91,8 +91,9 @@ are separate passes.
 - [x] Atoms `hasKnack` and idempotent `grantKnack` with a reason kept for the view.
 - [x] The Status screen shows a "What the road has taught you" band; no new screen.
 - [x] Earned in four authored beats, never by repetition.
-- [x] Tests: fare one shekel lower and never below the toll, bargain one step and capped,
-      idempotent grants, twenty identical trades grant nothing, v11→v12 covers knacks.
+- [x] Tests: fare one shekel lower and never below the toll, the bargain ladder read from
+      the deed ledger and capped, idempotent grants, twenty identical trades grant nothing,
+      v11→v12 covers knacks, and no source path reads the old bargain flags.
 
 ### M7-T04 — Languages, scripts, and interpreters
 

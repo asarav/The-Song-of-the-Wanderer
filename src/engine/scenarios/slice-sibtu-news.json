@@ -116,6 +116,24 @@
     },
     {
       "type": "chooseChoice",
+      "choiceId": "say-the-word-back",
+      "dialogue": "dlg.travel.harbour-talk",
+      "node": "bow"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "keep-the-four-words",
+      "dialogue": "dlg.travel.harbour-talk",
+      "node": "word"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "watch-the-water",
+      "dialogue": "dlg.travel.harbour-talk",
+      "node": "kept"
+    },
+    {
+      "type": "chooseChoice",
       "choiceId": "stay-until-the-light",
       "dialogue": "dlg.travel.quiet-night",
       "node": "night"
@@ -194,13 +212,13 @@
     },
     {
       "target": "events",
-      "step": 26,
+      "step": 29,
       "path": "eventTypes",
       "contains": "JournalEntryAdded"
     },
     {
       "target": "events",
-      "step": 26,
+      "step": 29,
       "path": "eventTypes",
       "contains": "KnowledgeLearned"
     }

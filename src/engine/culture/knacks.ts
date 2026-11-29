@@ -15,11 +15,14 @@ export const KNACK_NAMES: Record<KnackId, { name: string; text: string }> = {
   },
   'knack.bargain': {
     name: 'A tongue for the scale',
-    text: 'One step better at the beam, whatever language you are speaking.',
+    text: 'One step better at the beam, whatever language you are speaking — and every bargain you strike at a counter teaches the next form, up to the top.',
   },
   'knack.customs': {
     name: 'The way in',
-    text: 'You have been taught how people here are greeted, and it opens lines others do not get.',
+    // The forms themselves live here now that the stranger line is not shown on screen:
+    // a traveller taught the customs is told what the three greetings are, and is met
+    // with the guest's.
+    text: 'You know the forms of a house here: a stranger is named by trade, a guest is fed before business, an office is named before the man. Where the forms are known, you are received.',
   },
   'knack.reference': {
     name: 'A story that travels',
@@ -29,6 +32,26 @@ export const KNACK_NAMES: Record<KnackId, { name: string; text: string }> = {
 
 export function knackHeld(state: GameState, id: KnackId): boolean {
   return state.player.knacks.some((knack) => knack.id === id)
+}
+
+/**
+ * How many tiers the knack lifts the best language spoken at this market. One for the
+ * knack itself, then one for each bargain the traveller has struck.
+ *
+ * A bargain is a deed like any other thing the traveller did, so an authored counter
+ * records one with the ordinary `deed` effect (kind `bargained`, id and subject written by
+ * the scene). The engine keeps no list of counters: it counts the distinct bargained deeds
+ * in the ledger. A later region adds a counter with content only, and striking the same
+ * counter twice still counts once, because the deed ledger records it once (spec §16.4:
+ * earned, never ground out). Nothing counts without the knack: the edge is the knack, not
+ * the haggling.
+ */
+export function bargainSteps(state: GameState): number {
+  if (!knackHeld(state, 'knack.bargain')) return 0
+  const struck = new Set(
+    state.player.deeds.filter((deed) => deed.kind === 'bargained').map((deed) => deed.id),
+  ).size
+  return 1 + struck
 }
 
 export function isKnack(id: string): id is KnackId {

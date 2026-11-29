@@ -32,6 +32,14 @@
   ],
   "waypoints": [
     {
+      "id": "way.talk-in-bow",
+      "name": "A word in the bow",
+      "kind": "calm",
+      "afterDays": 1,
+      "description": "One of the crew finds you at the bow with nothing to do and a language you almost understand.",
+      "event": "evt.travel.harbour-talk"
+    },
+    {
       "id": "way.quiet-anchorage",
       "name": "A quiet anchorage",
       "kind": "calm",
@@ -70,6 +78,17 @@
       "provisions": 1,
       "hazardModifier": 5,
       "description": "Straight across. Fewer nights, more weather, and no land to run for."
+    },
+    {
+      "id": "mode.errand",
+      "name": "The port's errand",
+      "days": 7,
+      "baseCost": 1,
+      "capacity": 4,
+      "exertion": 1,
+      "provisions": 1,
+      "hazardModifier": -2,
+      "description": "A berth on the harbor office's own boat, carrying its letters instead of cargo. Slow and cramped, but the master answers to the port and the fare is a token."
     }
   ],
   "requirements": {

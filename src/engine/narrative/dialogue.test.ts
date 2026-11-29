@@ -5,7 +5,14 @@ import type { KernelContext } from '../kernel'
 import { RngCursor } from '../rng'
 import { createInitialState } from '../state'
 import { testContent } from '../testing'
-import { cargoPhrase, choiceCost, deriveScene, renderCargoText, startDialogue } from './dialogue'
+import {
+  cargoPhrase,
+  choiceCost,
+  deriveScene,
+  renderCargoText,
+  resolveChoice,
+  startDialogue,
+} from './dialogue'
 
 const index = testContent()
 
@@ -122,6 +129,67 @@ describe('dialogue openings', () => {
     expect(open?.choices.map((choice) => choice.id)).toContain('secret')
   })
 })
+
+describe('standing counsel', () => {
+  function withAdvice() {
+    const adviceIndex = testContent()
+    const dialogue = adviceIndex.dialogues.get('dlg.test.memory')
+    if (!dialogue) throw new Error('fixture missing')
+    dialogue.counsel = { ask: 'Ask what to do.', node: 'advice' }
+    dialogue.nodes.advice = {
+      text: 'He tells you the way of it.',
+      choices: [
+        { id: 'back', intent: 'probe', text: 'Ask something else.', next: 'advice' },
+        { id: 'out', intent: 'deflect', text: 'Leave.', next: null },
+      ],
+    } as never
+    return adviceIndex
+  }
+
+  it('offers one advice option at the top of the conversation', () => {
+    const adviceIndex = withAdvice()
+    const ctx = context()
+    ctx.index = adviceIndex
+    ctx.content = createDslContent(adviceIndex)
+    startDialogue(ctx, 'dlg.test.memory')
+
+    const scene = deriveScene(ctx.state, adviceIndex, ctx.content)
+    const last = scene?.choices.at(-1)
+    expect(last).toMatchObject({ id: 'counsel', text: 'Ask what to do.', available: true })
+    expect(last?.index).toBe(dialogueChoiceCount(adviceIndex))
+  })
+
+  it('opens the advice node, and stops offering the option inside it', () => {
+    const adviceIndex = withAdvice()
+    const ctx = context()
+    ctx.index = adviceIndex
+    ctx.content = createDslContent(adviceIndex)
+    startDialogue(ctx, 'dlg.test.memory')
+
+    expect(resolveChoice(ctx, dialogueChoiceCount(adviceIndex))).toBeNull()
+    expect(ctx.state.narrative.pending?.node).toBe('advice')
+
+    const scene = deriveScene(ctx.state, adviceIndex, ctx.content)
+    expect(scene?.choices.map((choice) => choice.id)).not.toContain('counsel')
+  })
+
+  it('keeps the authored answers addressable by their own index', () => {
+    const adviceIndex = withAdvice()
+    const ctx = context({ money: 1 })
+    ctx.index = adviceIndex
+    ctx.content = createDslContent(adviceIndex)
+    startDialogue(ctx, 'dlg.test.memory')
+
+    const scene = deriveScene(ctx.state, adviceIndex, ctx.content)
+    expect(scene?.choices[0]).toMatchObject({ available: false })
+    expect(resolveChoice(ctx, 0)).toBe('You cannot follow where this would lead.')
+  })
+})
+
+function dialogueChoiceCount(adviceIndex: ReturnType<typeof testContent>): number {
+  const node = adviceIndex.dialogues.get('dlg.test.memory')?.nodes.first
+  return node?.choices.length ?? 0
+}
 
 describe('choice costs', () => {
   it('reads silver, goods, cargo and days out of effects', () => {

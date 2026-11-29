@@ -20,7 +20,16 @@
           "intent": "bargain",
           "text": "Tell him what the Ugarit market was paying.",
           "next": "trade-result",
-          "effects": [{ "relationship": { "character": "char.cyprus.kinyras", "delta": 1 } }]
+          "effects": [
+            { "relationship": { "character": "char.cyprus.kinyras", "delta": 1 } },
+            {
+              "deed": {
+                "id": "deed.cyprus.enkomi-news",
+                "kind": "bargained",
+                "subject": "char.cyprus.kinyras"
+              }
+            }
+          ]
         },
         {
           "id": "buy-answer",

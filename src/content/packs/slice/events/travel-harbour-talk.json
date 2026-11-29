@@ -13,6 +13,7 @@
     "all": []
   },
   "priority": 10,
+  "once": true,
   "major": false,
   "cooldownDays": 3,
   "pool": "road",

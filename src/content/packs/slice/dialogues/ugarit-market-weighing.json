@@ -24,7 +24,8 @@
           "effects": [
             { "relationship": { "character": "char.ugarit.amnit", "dimension": "trust", "delta": 1 } },
             { "faction": { "faction": "faction.ugarit.merchants", "dimension": "trust", "delta": -1 } },
-            { "journal": { "entry": "journal.slice.weighing-shaded" } }
+            { "journal": { "entry": "journal.slice.weighing-shaded" } },
+            { "deed": { "id": "deed.ugarit.market-weighing", "kind": "bargained", "subject": "char.ugarit.amnit" } }
           ],
           "next": "shade",
           "id": "shade-the-beam",

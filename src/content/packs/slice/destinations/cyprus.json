@@ -115,6 +115,9 @@
                   "dimension": "trust",
                   "atLeast": 2
                 }
+              },
+              {
+                "hasKnack": "knack.reference"
               }
             ]
           },

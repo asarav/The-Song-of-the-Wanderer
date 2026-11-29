@@ -3,6 +3,10 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "speaker": "char.ugarit.amnit",
+  "counsel": {
+    "ask": "Ask her what a person is supposed to do when the stalls close.",
+    "node": "advice"
+  },
   "start": "greet",
   "entries": [
     {
@@ -19,6 +23,74 @@
     }
   ],
   "nodes": {
+    "advice": {
+      "beatArt": [
+        "art.ugarit.amnit"
+      ],
+      "text": "She turns the scale so the beam faces you. \"That is a question with a short answer and a long one,\" she says. \"Ask it properly.\"",
+      "choices": [
+        {
+          "id": "counsel-clerk",
+          "intent": "probe",
+          "text": "Why is there a clerk at the end of the row?",
+          "next": "advice-clerk"
+        },
+        {
+          "id": "counsel-carry",
+          "intent": "probe",
+          "text": "What should a stranger carry out of this market?",
+          "next": "advice-carry"
+        },
+        {
+          "id": "counsel-done",
+          "intent": "deflect",
+          "text": "That is all I wanted.",
+          "next": null
+        }
+      ]
+    },
+    "advice-clerk": {
+      "beatArt": [
+        "art.ugarit.market",
+        "art.ugarit.amnit"
+      ],
+      "text": "\"A clerk stands at the end of the row and writes down who buys and who sells. If the palace is watching you, the stalls shut, and I cannot open them. I am not the palace and I do not pretend to be.\"\n\nShe sets a weight down. \"Work the quay until the writing is about someone else. The harbor does not ask who is watching you, and a day of it pays.\"",
+      "choices": [
+        {
+          "id": "counsel-again-clerk",
+          "intent": "probe",
+          "text": "Ask something else.",
+          "next": "advice"
+        },
+        {
+          "id": "counsel-leave-clerk",
+          "intent": "deflect",
+          "text": "Take the weight off her mat.",
+          "next": null
+        }
+      ],
+      "resolves": "gate.ugarit.market-watch"
+    },
+    "advice-carry": {
+      "beatArt": [
+        "art.ugarit.market"
+      ],
+      "text": "\"Grain, oil, cloth. Copper comes up from the ships and goes back as copper, which is the only honest thing about it.\" She tips the scale with one finger and watches it settle. \"Buy what this yard is short of and sell it where it is short. And keep a measure of grain in your hand before you talk about the sea. A man who sails hungry arrives owing.\"",
+      "choices": [
+        {
+          "id": "counsel-again-carry",
+          "intent": "probe",
+          "text": "Ask something else.",
+          "next": "advice"
+        },
+        {
+          "id": "counsel-leave-carry",
+          "intent": "deflect",
+          "text": "Take the weight off her mat.",
+          "next": null
+        }
+      ]
+    },
     "greet": {
       "text": "The woman at the scale does not look up. She has a scoop of grain in one hand, a weight in the other, and she watches the beam the way a mother watches a child on a roof. A boy waits beside her with a tally board and the patience of someone paid by the day. \"You have the look of someone who slept on a boat,\" she says, to the grain. \"**Stand at the end of the mat**. Not that end. The end where I can see your hands.\"",
       "choices": [

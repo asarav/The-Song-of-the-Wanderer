@@ -290,6 +290,16 @@ function checkDialogue(
     }
   }
 
+  // The counsel node is opened by an option the engine adds to the top of the
+  // conversation, so it is an opening for reachability even though no choice points at it.
+  if (dialogue.counsel) {
+    if (!dialogue.nodes[dialogue.counsel.node]) {
+      issue(issues, path, `counsel node "${dialogue.counsel.node}" does not exist`)
+    } else {
+      openings.push(dialogue.counsel.node)
+    }
+  }
+
   const reached = new Set<string>()
   const queue = [...openings]
   while (queue.length > 0) {

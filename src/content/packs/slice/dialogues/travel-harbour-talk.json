@@ -74,8 +74,22 @@
               }
             }
           ],
-          "next": null,
+          "next": "kept",
           "id": "keep-the-four-words",
+          "intent": "reveal"
+        }
+      ]
+    },
+    "kept": {
+      "text": "You keep the four words, and one of the crew repeats them back to you the way a man checks a knot. The watch changes. The coast goes on being the coast.",
+      "beatArt": [
+        "art.travel.crew-bow"
+      ],
+      "choices": [
+        {
+          "text": "Watch the water.",
+          "next": null,
+          "id": "watch-the-water",
           "intent": "reveal"
         }
       ]

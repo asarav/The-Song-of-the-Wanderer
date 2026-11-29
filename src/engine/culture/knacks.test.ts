@@ -24,6 +24,22 @@ function withKnack(state: GameState, id: 'knack.road-fare' | 'knack.bargain'): G
   return state
 }
 
+function withBargains(state: GameState, ...ids: string[]): GameState {
+  for (const id of ids) {
+    if (state.player.deeds.some((deed) => deed.id === id)) continue
+    state.player.deeds.push({
+      id,
+      kind: 'bargained',
+      day: 0,
+      place: state.player.location,
+      subject: 'char.ugarit.amnit',
+      witnesses: [],
+      knowledge: [],
+    })
+  }
+  return state
+}
+
 describe('the road fare', () => {
   it('takes exactly one shekel off the quoted fare', () => {
     const plain = fresh()
@@ -61,7 +77,7 @@ describe('the road fare', () => {
 })
 
 describe('a tongue for the scale', () => {
-  it('steps the haggling tier once, never twice', () => {
+  it('steps the haggling tier once by itself', () => {
     const state = fresh()
     state.player.languages['lang.akkadian'] = { xp: 25, tier: 'basic' }
     expect(hagglingTier(state, cyprus)).toBe('basic')
@@ -70,14 +86,78 @@ describe('a tongue for the scale', () => {
     expect(hagglingTier(state, cyprus)).toBe('conversational')
   })
 
-  it('caps at the top tier rather than inventing another', () => {
+  it('teaches one more form for every authored bargain struck', () => {
+    const state = withBargains(withKnack(fresh(), 'knack.bargain'), 'deed.ugarit.market-weighing')
+    state.player.languages['lang.akkadian'] = { xp: 25, tier: 'basic' }
+    expect(hagglingTier(state, cyprus)).toBe('fluent')
+
+    withBargains(state, 'deed.cyprus.enkomi-news')
+    expect(hagglingTier(state, cyprus)).toBe('deep')
+  })
+
+  it('counts a bargain at whatever counter content names', () => {
+    // No engine list: any authored bargained deed is a bargain struck.
+    const state = withBargains(
+      withKnack(fresh(), 'knack.bargain'),
+      'deed.cyprus.some-later-counter',
+    )
+    state.player.languages['lang.akkadian'] = { xp: 25, tier: 'basic' }
+    expect(hagglingTier(state, cyprus)).toBe('fluent')
+  })
+
+  it('counts the same bargain once, however often its deed is recorded', () => {
+    const state = withBargains(withKnack(fresh(), 'knack.bargain'), 'deed.ugarit.market-weighing')
+    state.player.deeds.push({
+      id: 'deed.ugarit.market-weighing',
+      kind: 'bargained',
+      day: 1,
+      place: state.player.location,
+      subject: 'char.ugarit.amnit',
+      witnesses: [],
+      knowledge: [],
+    })
+    state.player.languages['lang.akkadian'] = { xp: 25, tier: 'basic' }
+    expect(hagglingTier(state, cyprus)).toBe('fluent')
+  })
+
+  it('gives nothing for a bargain struck without the knack', () => {
+    const state = withBargains(
+      fresh(),
+      'deed.ugarit.market-weighing',
+      'deed.ugarit.gate-fee',
+      'deed.cyprus.enkomi-news',
+      'deed.travel.checkpoint-toll',
+    )
+    state.player.languages['lang.akkadian'] = { xp: 25, tier: 'basic' }
+    expect(hagglingTier(state, cyprus)).toBe('basic')
+  })
+
+  it('caps at the top tier, and a further bargain adds nothing', () => {
+    const state = withBargains(
+      withKnack(fresh(), 'knack.bargain'),
+      'deed.ugarit.market-weighing',
+      'deed.cyprus.enkomi-news',
+    )
+    state.player.languages['lang.akkadian'] = { xp: 25, tier: 'basic' }
+    expect(hagglingTier(state, cyprus)).toBe('deep')
+
+    withBargains(state, 'deed.ugarit.gate-fee', 'deed.travel.checkpoint-toll')
+    expect(hagglingTier(state, cyprus)).toBe('deep')
+  })
+
+  it('caps a traveller already at the top where they stand', () => {
     const state = withKnack(fresh(), 'knack.bargain')
     state.player.languages['lang.akkadian'] = { xp: 400, tier: 'deep' }
     expect(hagglingTier(state, cyprus)).toBe('deep')
   })
 
   it('cannot lift a traveller who speaks nothing here', () => {
-    const state = withKnack(fresh(), 'knack.bargain')
+    const state = withBargains(
+      withKnack(fresh(), 'knack.bargain'),
+      'deed.ugarit.market-weighing',
+      'deed.cyprus.enkomi-news',
+      'deed.ugarit.gate-fee',
+    )
     // No language in common: the knack steps from unfamiliar to basic, not further.
     expect(hagglingTier(state, cyprus)).toBe('basic')
   })

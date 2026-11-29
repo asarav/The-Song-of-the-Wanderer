@@ -153,6 +153,42 @@ export function deriveScene(
   const speaker = dialogue.speaker ?? null
   const speakerName = speaker ? characterName(index, speaker) : null
 
+  const choices: SceneChoiceView[] = node.choices.flatMap((choice, choiceIndex) => {
+    const available = choice.conditions
+      ? evaluateCondition(choice.conditions, {
+          state,
+          content,
+          rng: new RngCursor(state.rng),
+        })
+      : true
+    if (!available && choice.hiddenWhenUnavailable) return []
+    return [{
+      index: choiceIndex,
+      ...(choice.id ? { id: choice.id } : {}),
+      ...(choice.intent ? { intent: choice.intent } : {}),
+      text: choice.text,
+      available,
+      reason: available
+        ? undefined
+        : (choice.unavailableNote ?? 'You cannot follow where this would lead.'),
+      cost: choiceCost(choice.effects, index),
+    }]
+  })
+
+  // Standing counsel: one option, at the top of the conversation, so a traveller who does
+  // not know what to do can ask. It is not a flag and not a counter — the same question is
+  // there on every visit, because being lost is not a thing to spend.
+  const counsel = dialogue.counsel
+  if (counsel && openingNodes(dialogue).has(pending.node) && dialogue.nodes[counsel.node]) {
+    choices.push({
+      index: node.choices.length,
+      id: 'counsel',
+      intent: 'probe',
+      text: counsel.ask,
+      available: true,
+    })
+  }
+
   return {
     dialogue: dialogue.id,
     node: pending.node,
@@ -162,28 +198,17 @@ export function deriveScene(
     art: node.art,
     beatArt: node.beatArt,
     event: pending.event,
-    choices: node.choices.flatMap((choice, choiceIndex) => {
-      const available = choice.conditions
-        ? evaluateCondition(choice.conditions, {
-            state,
-            content,
-            rng: new RngCursor(state.rng),
-          })
-        : true
-      if (!available && choice.hiddenWhenUnavailable) return []
-      return [{
-        index: choiceIndex,
-        ...(choice.id ? { id: choice.id } : {}),
-        ...(choice.intent ? { intent: choice.intent } : {}),
-        text: choice.text,
-        available,
-        reason: available
-          ? undefined
-          : (choice.unavailableNote ?? 'You cannot follow where this would lead.'),
-        cost: choiceCost(choice.effects, index),
-      }]
-    }),
+    choices,
   }
+}
+
+/**
+ * The beats a conversation can open on: the authored start and every remembered entry.
+ * Counsel rides on these, and only these, so an argument halfway through a scene does not
+ * sprout a help option.
+ */
+export function openingNodes(dialogue: DialogueDef): Set<string> {
+  return new Set([dialogue.start, ...(dialogue.entries ?? []).map((entry) => entry.node)])
 }
 
 /** The node a conversation opens on: the first matching entry, else the authored start. */
@@ -265,6 +290,20 @@ export function resolveChoice(ctx: KernelContext, choiceIndex: number): string |
   if (!dialogue) return 'That conversation is missing from the content.'
   const node = dialogue.nodes[pending.node]
   if (!node) return 'That part of the conversation has gone missing.'
+
+  // The counsel option is offered by the engine rather than authored into every beat, so
+  // it resolves by its one-past-the-end index: ask to be told, and the graph answers.
+  const counsel = dialogue.counsel
+  if (
+    counsel &&
+    choiceIndex === node.choices.length &&
+    openingNodes(dialogue).has(pending.node)
+  ) {
+    if (!dialogue.nodes[counsel.node]) return 'That question has no answer in this scene.'
+    ctx.state.narrative.pending = { ...pending, node: counsel.node }
+    ctx.events.push({ type: 'DialoguePresented', dialogue: dialogue.id, node: counsel.node })
+    return null
+  }
 
   const choice = node.choices[choiceIndex]
   if (!choice) return 'That is not one of the answers available.'

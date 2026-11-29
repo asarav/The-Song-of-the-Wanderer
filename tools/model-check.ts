@@ -161,6 +161,9 @@ export function checkModel(index: ContentIndex, terminals: TerminalFlag[] = []):
   const deedsWritten = new Set<string>()
   const relationsWritten = new Set<string>()
   const factsWritten = new Set<string>()
+  /** Every explicit promise the pack writes, and who it is owed to. */
+  const promiseIds = new Set<string>()
+  const promiseOwners = new Map<string, string>()
 
   const noteEffect = (effect: Record<string, unknown>): void => {
     if ('flag' in effect) {
@@ -179,6 +182,12 @@ export function checkModel(index: ContentIndex, terminals: TerminalFlag[] = []):
     }
     if (isObject(effect.knowledge) && typeof effect.knowledge.fact === 'string') {
       factsWritten.add(effect.knowledge.fact)
+    }
+    if (isObject(effect.promise) && typeof effect.promise.id === 'string') {
+      promiseIds.add(effect.promise.id)
+      if (typeof effect.promise.character === 'string') {
+        promiseOwners.set(effect.promise.id, effect.promise.character)
+      }
     }
   }
 
@@ -328,7 +337,13 @@ export function checkModel(index: ContentIndex, terminals: TerminalFlag[] = []):
     }
 
     const reachable = new Set<string>()
-    const queue = [dialogue.start, ...(dialogue.entries ?? []).map((entry) => entry.node)]
+    const queue = [
+      dialogue.start,
+      ...(dialogue.entries ?? []).map((entry) => entry.node),
+      // Counsel is entered by an option the engine offers rather than by a `next` edge,
+      // so its node is a root for the reachability walk too.
+      ...(dialogue.counsel ? [dialogue.counsel.node] : []),
+    ]
     while (queue.length > 0) {
       const nodeId = queue.pop()
       if (!nodeId || reachable.has(nodeId)) continue
@@ -409,6 +424,197 @@ export function checkModel(index: ContentIndex, terminals: TerminalFlag[] = []):
         dialogue.id,
         'recurring graph has no memory entry; a second meeting repeats the first',
       )
+    }
+  }
+
+  // Standing counsel. Two rules, both about the player who is stuck:
+  // a gate or a promise with nobody to ask about it is a thread that can dead-end, and
+  // advice from someone the thread does not concern is a hint that reads as a cheat.
+  const gateHome = new Map<string, { destinations: string[] }>()
+  for (const destination of index.destinations?.values() ?? []) {
+    for (const place of destination.places) {
+      for (const gate of place.gates ?? []) {
+        gateHome.set(gate.id, { destinations: [destination.id] })
+      }
+    }
+  }
+  for (const route of index.routes?.values() ?? []) {
+    for (const gate of route.gates ?? []) {
+      gateHome.set(gate.id, { destinations: [route.from, route.to] })
+    }
+  }
+
+  const resolvedThreads = new Set<string>()
+
+  for (const dialogue of index.dialogues.values()) {
+    const counsel = dialogue.counsel
+    if (!counsel) {
+      for (const [nodeId, node] of Object.entries(dialogue.nodes)) {
+        if (node.resolves) {
+          add(
+            'error',
+            dialogue.id,
+            `node "${nodeId}" declares ${node.resolves} but the dialogue has no counsel`,
+            sourceOf(index, dialogue.id),
+          )
+        }
+      }
+      continue
+    }
+
+    const speaker = dialogue.speaker ? index.characters.get(dialogue.speaker) : undefined
+    if (!speaker) {
+      add('error', dialogue.id, 'counsel has no speaker who could give it', sourceOf(index, dialogue.id))
+    }
+    const root = dialogue.nodes[counsel.node]
+    if (!root) {
+      add('error', dialogue.id, `counsel names missing node "${counsel.node}"`)
+      continue
+    }
+
+    // Advice answers the question and stops. If counsel could pay, unlock, schedule or
+    // promise anything, the help line would become a route through the thread.
+    const seenNodes = new Set<string>()
+    const queue = [counsel.node]
+    while (queue.length > 0) {
+      const nodeId = queue.pop()
+      if (!nodeId || seenNodes.has(nodeId)) continue
+      seenNodes.add(nodeId)
+      const node = dialogue.nodes[nodeId]
+      if (!node) continue
+      for (const choice of node.choices) {
+        if (choice.next) queue.push(choice.next)
+        if (choice.journal) {
+          add('error', dialogue.id, `counsel answer "${choice.id ?? choice.text}" writes a journal entry`)
+        }
+        for (const effect of effectList(choice.effects)) {
+          const keys = Object.keys(effect)
+          const pure = keys.every((key) => key === 'relationship' || key === 'knowledge')
+          if (!pure) {
+            add(
+              'error',
+              dialogue.id,
+              `counsel answer "${choice.id ?? choice.text}" carries ${keys.join(', ')}; advice may not move money, goods, flags, promises, passes or time`,
+              sourceOf(index, dialogue.id),
+            )
+          }
+        }
+      }
+    }
+
+    // The conversation proper, opened without the help option. An answer that lives here is
+    // the scene, not an answer.
+    const conversation = new Set<string>()
+    const openQueue = [dialogue.start, ...(dialogue.entries ?? []).map((entry) => entry.node)]
+    while (openQueue.length > 0) {
+      const nodeId = openQueue.pop()
+      if (!nodeId || conversation.has(nodeId)) continue
+      const node = dialogue.nodes[nodeId]
+      if (!node) continue
+      conversation.add(nodeId)
+      for (const choice of node.choices) {
+        if (choice.next) openQueue.push(choice.next)
+      }
+      if (node.nextDialogue) openQueue.push(dialogue.start)
+    }
+
+    // A declaration is only an answer if it sits on a node the hub actually reaches.
+    for (const [nodeId, node] of Object.entries(dialogue.nodes)) {
+      if (node.resolves && !seenNodes.has(nodeId)) {
+        add(
+          'error',
+          dialogue.id,
+          `node "${nodeId}" declares ${node.resolves} but is not reachable from the advice hub`,
+          sourceOf(index, dialogue.id),
+        )
+      }
+    }
+
+    // Coverage is read from the answer nodes, never from a list beside them.
+    const declarations = new Map<string, string[]>()
+    for (const nodeId of seenNodes) {
+      const thread = dialogue.nodes[nodeId]?.resolves
+      if (!thread) continue
+      if (nodeId === counsel.node) {
+        add(
+          'error',
+          dialogue.id,
+          `the advice hub "${nodeId}" declares ${thread}; the hub asks, it does not answer`,
+          sourceOf(index, dialogue.id),
+        )
+        continue
+      }
+      if (conversation.has(nodeId)) {
+        add(
+          'error',
+          dialogue.id,
+          `node "${nodeId}" declares ${thread} but is part of the conversation, not an answer to it`,
+          sourceOf(index, dialogue.id),
+        )
+        continue
+      }
+      const nodes = declarations.get(thread) ?? []
+      nodes.push(nodeId)
+      declarations.set(thread, nodes)
+    }
+
+    for (const [thread, nodes] of declarations) {
+      if (nodes.length > 1) {
+        add(
+          'error',
+          dialogue.id,
+          `${thread} is declared by two nodes (${[...nodes].sort().join(', ')}); one thread, one answer`,
+          sourceOf(index, dialogue.id),
+        )
+        continue
+      }
+
+      const home = gateHome.get(thread)
+      if (home) {
+        const cast = home.destinations.some((id) =>
+          (index.destinations?.get(id)?.cast ?? []).includes(speaker?.id ?? ''),
+        )
+        if (!cast) {
+          add(
+            'error',
+            dialogue.id,
+            `counsel on ${thread} comes from ${speaker?.id ?? 'nobody'}, who is not cast where it applies`,
+            sourceOf(index, dialogue.id),
+          )
+        }
+        resolvedThreads.add(thread)
+        continue
+      }
+      if (promiseIds.has(thread)) {
+        const owner = promiseOwners.get(thread)
+        if (owner && owner !== speaker?.id) {
+          add(
+            'error',
+            dialogue.id,
+            `counsel on ${thread} comes from ${speaker?.id ?? 'nobody'}, but that promise belongs to ${owner}`,
+            sourceOf(index, dialogue.id),
+          )
+        }
+        resolvedThreads.add(thread)
+        continue
+      }
+      add(
+        'error',
+        dialogue.id,
+        `answer node "${nodes[0] ?? counsel.node}" declares "${thread}", which is neither a gate nor a promise in this pack`,
+        sourceOf(index, dialogue.id),
+      )
+    }
+  }
+
+  for (const gateId of gateHome.keys()) {
+    if (!resolvedThreads.has(gateId)) {
+      add('error', 'counsel', `no one can be asked about ${gateId}`)
+    }
+  }
+  for (const promiseId of promiseIds) {
+    if (!resolvedThreads.has(promiseId)) {
+      add('error', 'counsel', `no one can be asked about ${promiseId}`)
     }
   }
 

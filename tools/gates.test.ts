@@ -25,10 +25,14 @@ import { findEventEnvelopeIssues } from './content-lint'
 function indexOf(parts: {
   characters?: CharacterDef[]
   dialogues?: DialogueDef[]
+  destinations?: { id: string; cast?: string[]; places?: unknown[] }[]
+  routes?: { id: string; from: string; to: string; gates?: unknown[] }[]
 }): ContentIndex {
   return {
     characters: new Map((parts.characters ?? []).map((entry) => [entry.id, entry])),
     dialogues: new Map((parts.dialogues ?? []).map((entry) => [entry.id, entry])),
+    destinations: new Map((parts.destinations ?? []).map((entry) => [entry.id, entry])),
+    routes: new Map((parts.routes ?? []).map((entry) => [entry.id, entry])),
     eras: new Map(),
     phases: new Map(),
     seasons: new Map(),
@@ -180,6 +184,275 @@ describe('model:check rejects broken character and scene models', () => {
     expect(messages(issues)).toContain(
       'every answer is a probe; the scene does nothing but ask',
     )
+  })
+
+  it('rejects a gate that nobody can be asked about', () => {
+    const issues = checkModel(
+      indexOf({
+        characters: [character()],
+        dialogues: [dialogue()],
+        destinations: [
+          {
+            id: 'dest.test',
+            cast: ['char.test'],
+            places: [
+              {
+                id: 'act.test',
+                cast: ['char.test'],
+                gates: [{ id: 'gate.test', kind: 'audience', when: { all: [] }, note: 'Shut.' }],
+              },
+            ],
+          },
+        ],
+      }),
+    )
+    expect(messages(issues)).toContain('no one can be asked about gate.test')
+  })
+
+  it('rejects a promise that nobody can be asked about', () => {
+    const promising = dialogue({
+      nodes: {
+        open: {
+          text: 'A clerk waits with a tally board.',
+          choices: [
+            {
+              id: 'pay',
+              intent: 'bargain',
+              text: 'Pay the tax.',
+              effects: [
+                { flag: 'seen' },
+                {
+                  promise: {
+                    id: 'promise.test',
+                    character: 'char.test',
+                    kind: 'promise',
+                    owedBy: 'player',
+                    text: 'Pay it.',
+                  },
+                },
+              ],
+            },
+          ],
+        },
+      },
+    })
+    const issues = checkModel(indexOf({ characters: [character()], dialogues: [promising] }))
+    expect(messages(issues)).toContain('no one can be asked about promise.test')
+  })
+
+  it('rejects counsel that pays', () => {
+    const paid = dialogue({
+      counsel: { ask: 'Ask what to do.', node: 'advice' },
+      nodes: {
+        open: {
+          text: 'A clerk waits with a tally board.',
+          choices: [{ id: 'pay', intent: 'bargain', text: 'Pay the tax.', effects: [{ flag: 'seen' }] }],
+        },
+        advice: {
+          text: 'He tells you where the hinge is.',
+          choices: [{ id: 'tip', intent: 'probe', text: 'And?', effects: [{ money: 5 }] }],
+        },
+      },
+    })
+    const issues = checkModel(indexOf({ characters: [character()], dialogues: [paid] }))
+    expect(messages(issues)).toContain(
+      'counsel answer "tip" carries money; advice may not move money, goods, flags, promises, passes or time',
+    )
+  })
+
+  it('counts a thread only where the answer node declares it', () => {
+    // The hub reaches the node, but the node says nothing about the gate: the gate is
+    // still unanswered.
+    const silent = dialogue({
+      counsel: { ask: 'Ask what to do.', node: 'advice' },
+      nodes: {
+        open: {
+          text: 'A clerk waits with a tally board.',
+          choices: [{ id: 'pay', intent: 'bargain', text: 'Pay the tax.' }],
+        },
+        advice: {
+          text: 'He tells you where the hinge is.',
+          choices: [{ id: 'ask', intent: 'probe', text: 'And the clerk?', next: 'hint' }],
+        },
+        hint: {
+          text: 'He talks about the weather instead.',
+          choices: [{ id: 'out', intent: 'deflect', text: 'Leave.' }],
+        },
+      },
+    })
+    const issues = checkModel(
+      indexOf({
+        characters: [character()],
+        dialogues: [silent],
+        destinations: [
+          {
+            id: 'dest.test',
+            cast: ['char.test'],
+            places: [{ id: 'act.test', gates: [{ id: 'gate.test' }] }],
+          },
+        ],
+      }),
+    )
+    const text = messages(issues).join('\n')
+    expect(text).toContain('no one can be asked about gate.test')
+  })
+
+  it('refuses a declaration on a node of the conversation itself', () => {
+    const cited = dialogue({
+      counsel: { ask: 'Ask what to do.', node: 'advice' },
+      nodes: {
+        open: {
+          text: 'A clerk waits with a tally board.',
+          choices: [{ id: 'pay', intent: 'bargain', text: 'Pay the tax.' }],
+          resolves: 'gate.test',
+        },
+        advice: {
+          text: 'He tells you where the hinge is.',
+          choices: [{ id: 'ask', intent: 'probe', text: 'Tell me more.', next: 'open' }],
+        },
+      },
+    })
+    const issues = checkModel(
+      indexOf({
+        characters: [character()],
+        dialogues: [cited],
+        destinations: [
+          {
+            id: 'dest.test',
+            cast: ['char.test'],
+            places: [{ id: 'act.test', gates: [{ id: 'gate.test' }] }],
+          },
+        ],
+      }),
+    )
+    const text = messages(issues).join('\n')
+    expect(text).toContain(
+      'node "open" declares gate.test but is part of the conversation, not an answer to it',
+    )
+    expect(text).toContain('no one can be asked about gate.test')
+  })
+
+  it('refuses an answer node declaring a thread no gate or promise names', () => {
+    const stray = dialogue({
+      counsel: { ask: 'Ask what to do.', node: 'advice' },
+      nodes: {
+        open: {
+          text: 'A clerk waits with a tally board.',
+          choices: [{ id: 'pay', intent: 'bargain', text: 'Pay the tax.' }],
+        },
+        advice: {
+          text: 'He tells you where the hinge is.',
+          choices: [{ id: 'ask', intent: 'probe', text: 'And?', next: 'hint' }],
+        },
+        hint: {
+          text: 'He names a gate that does not exist.',
+          choices: [{ id: 'out', intent: 'deflect', text: 'Leave.' }],
+          resolves: 'gate.nowhere',
+        },
+      },
+    })
+    const issues = checkModel(
+      indexOf({
+        characters: [character()],
+        dialogues: [stray],
+        destinations: [
+          {
+            id: 'dest.test',
+            cast: ['char.test'],
+            places: [{ id: 'act.test', gates: [{ id: 'gate.test' }] }],
+          },
+        ],
+      }),
+    )
+    const text = messages(issues).join('\n')
+    expect(text).toContain(
+      'answer node "hint" declares "gate.nowhere", which is neither a gate nor a promise in this pack',
+    )
+    expect(text).toContain('no one can be asked about gate.test')
+  })
+
+  it('refuses two nodes declaring the same thread', () => {
+    const twice = dialogue({
+      counsel: { ask: 'Ask what to do.', node: 'advice' },
+      nodes: {
+        open: {
+          text: 'A clerk waits with a tally board.',
+          choices: [{ id: 'pay', intent: 'bargain', text: 'Pay the tax.' }],
+        },
+        advice: {
+          text: 'He tells you where the hinge is.',
+          choices: [
+            { id: 'one', intent: 'probe', text: 'And the clerk?', next: 'hint-one' },
+            { id: 'two', intent: 'probe', text: 'And the gate?', next: 'hint-two' },
+          ],
+        },
+        'hint-one': {
+          text: 'He names the man to see.',
+          choices: [{ id: 'out', intent: 'deflect', text: 'Leave.' }],
+          resolves: 'gate.test',
+        },
+        'hint-two': {
+          text: 'He names the same man again.',
+          choices: [{ id: 'out', intent: 'deflect', text: 'Leave.' }],
+          resolves: 'gate.test',
+        },
+      },
+    })
+    const issues = checkModel(
+      indexOf({
+        characters: [character()],
+        dialogues: [twice],
+        destinations: [
+          {
+            id: 'dest.test',
+            cast: ['char.test'],
+            places: [{ id: 'act.test', gates: [{ id: 'gate.test' }] }],
+          },
+        ],
+      }),
+    )
+    const text = messages(issues).join('\n')
+    expect(text).toContain(
+      'gate.test is declared by two nodes (hint-one, hint-two); one thread, one answer',
+    )
+    expect(text).toContain('no one can be asked about gate.test')
+  })
+
+  it('counts a thread an answer node declares', () => {
+    const answered = dialogue({
+      counsel: { ask: 'Ask what to do.', node: 'advice' },
+      nodes: {
+        open: {
+          text: 'A clerk waits with a tally board.',
+          choices: [{ id: 'pay', intent: 'bargain', text: 'Pay the tax.' }],
+        },
+        advice: {
+          text: 'He tells you where the hinge is.',
+          choices: [{ id: 'ask', intent: 'probe', text: 'And the clerk?', next: 'hint' }],
+        },
+        hint: {
+          text: 'He names the man to see.',
+          choices: [{ id: 'out', intent: 'deflect', text: 'Leave.' }],
+          resolves: 'gate.test',
+        },
+      },
+    })
+    const issues = checkModel(
+      indexOf({
+        characters: [character()],
+        dialogues: [answered],
+        destinations: [
+          {
+            id: 'dest.test',
+            cast: ['char.test'],
+            places: [{ id: 'act.test', gates: [{ id: 'gate.test' }] }],
+          },
+        ],
+      }),
+    )
+    const counselIssues = messages(issues).filter((message) => message.includes('counsel'))
+    expect(counselIssues).toEqual([])
+    expect(messages(issues)).not.toContain('no one can be asked about gate.test')
   })
 
   it('rejects a duplicate choice id', () => {

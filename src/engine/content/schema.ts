@@ -1474,6 +1474,12 @@ export const DialogueNodeSchema = z
     choices: z.array(DialogueChoiceSchema),
     /** Another graph to enter when the choices resolve. */
     nextDialogue: z.string().optional(),
+    /**
+     * Under a counsel hub: the authored gate or promise thread this node answers. The
+     * declaration lives with the prose, so coverage is read from the graph rather than
+     * from a parallel list (ADR-0031).
+     */
+    resolves: z.string().min(1).optional(),
   })
   .strict()
   .superRefine((node, ctx) => {
@@ -1506,10 +1512,35 @@ export const DialogueNodeSchema = z
     }
   })
 
+/**
+ * Standing counsel: what a person who knows the road tells a traveller who asks.
+ *
+ * The advice is authored prose inside the same graph, reached from a single option the
+ * engine offers at the top of the conversation. It is deliberately not a mechanic: an
+ * advice answer may carry no money, goods, flags, journal entries, promises or schedules,
+ * so counsel can never become a shortcut through a thread.
+ *
+ * Counsel is a conversation, not a list. The option opens a hub node, and each answer the
+ * hub reaches declares the gate or promise it resolves on that node's own `resolves` field.
+ * There is deliberately no separate list of threads: `model:check` reads coverage off the
+ * nodes, refuses a node of the ordinary conversation or a node the hub cannot reach, and
+ * refuses to ship a gate or promise no answer node names.
+ */
+export const CounselSchema = z
+  .object({
+    /** The option at the top of the conversation, in the speaker's own voice. */
+    ask: z.string().min(1),
+    /** The hub node the option opens. Its questions lead to the answer nodes. */
+    node: z.string().min(1),
+  })
+  .strict()
+
 export const DialogueSchema = z
   .object({
     ...envelope,
     speaker: z.string().optional(),
+    /** Advice this speaker will repeat for a traveller who does not know what to do. */
+    counsel: CounselSchema.optional(),
     start: z.string().min(1),
     /** The scene's dramatic contract; required for recurring and major dialogue. */
     scene: SceneContractSchema.optional(),

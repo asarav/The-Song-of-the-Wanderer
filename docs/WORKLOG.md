@@ -410,7 +410,7 @@ openings, so the same complaint still reproduced with everyone else.
   `seed`, `name.aegean.ema-a2` and `wanderer-1` pinned, because a hash change silently
   re-rolls every existing save.
 - **Rejections, 4 cases**: `nextInt` with an inverted, fractional-low, fractional-high or
-  NaN bound throws `RangeError` *without drawing* — the snapshot is unchanged after the
+  NaN bound throws `RangeError` _without drawing_ — the snapshot is unchanged after the
   refusal.
 - **Clamped edges**: `chance` clamps −5 and 7 to false and true; a one-value integer range
   always returns that value; a negative weight counts as zero and is never chosen; a
@@ -727,7 +727,7 @@ openings, so the same complaint still reproduced with everyone else.
   overlap, no counter.
 
 ## 2026-11-26 — Words shown in their own script, with the reading in parentheses
-- Convention (docs/CONTENT.md, *Words in their own script*): a word from a language whose
+- Convention (docs/CONTENT.md, _Words in their own script_): a word from a language whose
   writing is attested appears in that script, followed by its reading in parentheses; a
   name invented for the game stays in transliteration; the sign-level source goes in the
   entry's provenance; a reconstruction stays in the codex and never in dialogue.
@@ -915,16 +915,16 @@ openings, so the same complaint still reproduced with everyone else.
   only what the traveller would say (and its price). Seen at the Ugarit gate and at
   Yada's board.
 - Transcript-level contradictions:
-  * Asking the price of a room at Shipti's inn charged three shekels before the traveller
+  - Asking the price of a room at Shipti's inn charged three shekels before the traveller
     agreed to take it. The charge moved to "Take the room. Costs 3 shekels", with a
     "Not at that price." exit and an unavailable note when short. Verified live: asking
     left the purse at 18; taking it made it 15.
-  * "Say nothing and let the master handle it" took six shekels with no explanation. It
+  - "Say nothing and let the master handle it" took six shekels with no explanation. It
     now leads to its own outcome: the master speaks and takes his fee. Verified 20 → 14.
-  * The cargo-shift scene said the cargo had already gone into the water, then charged a
+  - The cargo-shift scene said the cargo had already gone into the water, then charged a
     cargo item for going after it or letting it go. It is now hanging over the gunwale,
     held by one lashing, so all three answers mean what they say.
-  * "I have no silver for lessons" was offered with a full purse. It now needs the purse
+  - "I have no silver for lessons" was offered with a full purse. It now needs the purse
     to be short, with a narrator note when it is not; the free lesson is still reachable
     at two shekels, the paid one at eighteen.
 - `pnpm check` green, 44 files / 814 tests, content:lint 99 entities 0/0. Nothing
@@ -937,18 +937,18 @@ openings, so the same complaint still reproduced with everyone else.
   The first answer now costs three shekels (label on the button), and the ledger says the
   three shekels are on the board and counted. Live new game: purse 40 → 37, cost shown on
   the answer, ledger text reads 37.
-  * Copper yard: the scene sold twelve ingots and paid in silver. It now sells the grain
+  - Copper yard: the scene sold twelve ingots and paid in silver. It now sells the grain
     measure for the twenty-four (or thirty-six) shekels the effects pay, and the journal no
     longer records ingots. Deed subject follows the grain.
-  * Palace errand: the seal was granted when asking what it was for, while the pouch was
+  - Palace errand: the seal was granted when asking what it was for, while the pouch was
     only taken at the next answer; the errand journal was added by the event even when the
     traveller refused. The seal and the journal now arrive with "Take the pouch."; the
     event carries no effects.
-  * Wreckage: "Take the rope." paid four shekels with no cause. The master now buys the
+  - Wreckage: "Take the rope." paid four shekels with no cause. The master now buys the
     rope for the four shekels before it goes into the locker.
-  * Checkpoint argument: the text claimed the cargo was oil even with an empty hold. It
+  - Checkpoint argument: the text claimed the cargo was oil even with an empty hold. It
     now describes the four shekels the answer charges.
-  * Sibtu: the refusal claimed cargo the hold may not have ("my own affairs" now); taking
+  - Sibtu: the refusal claimed cargo the hold may not have ("my own affairs" now); taking
     her bundle is recorded as `carries.sibtu-cloth`; the helped journal no longer claims a
     yard sale that never happens. The gate journal no longer claims a name the silent
     answer never gave. The Cyprus intro no longer says the crossing took two days.
@@ -2299,3 +2299,234 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
 - Walked in the browser: the address line above Hannu's first beat, the Baal codex entry
   and the powers shelf, and the knacks band on Status; autosave written as v12.
 - Verification: `pnpm check` 21/21; `pnpm build`. Committed as M7-T03a, T03b and T03c.
+
+## 2026-11-29 — M7-T03c playtest — the four knacks proved in play, three defects fixed
+- Played a fresh save through all four beats by ordinary navigation: the temple hymn
+  (customs, day 3), the checkpoint (reference, day 6), the shrine (bargain, day 10) and the
+  harbour talk (road-fare, day 31), each granted once with its reason, all four on Status,
+  and all four still there after a page reload.
+- Defect: the checkpoint had no `knack.customs` line and nothing read `knack.reference`. The
+  checkpoint now offers the customs greeting when the knack is held, and the reference and
+  El moved to the always-available "let the master handle it" choice, so a fresh save can
+  earn them without the palace seal. The address line treats a holder of customs as a guest.
+- Defect: the harbour talk could not be reached. The crossing always schedules the
+  checkpoint waypoint at priority 25, and journey encounters draw by weight, so the talk
+  (priority 10, weight 2 in nineteen) lost every draw. It is now a fixed crossing waypoint,
+  once, after the first day; a fresh save met it on its first crossing.
+- Defect: the Cyprus inn's lodging gate was a note with nothing behind it (no place action,
+  no scene condition). The arrival's room offer now carries the gate's own conditions —
+  merchant standing, Shipti's trust, or the reference — and its refusal sentence.
+- Also closed the harbour talk's open choice (`kept`), which was a `model:check` warning.
+- Verified in play: fares 8 → 7 and 14 → 13 with the tolls still 10 and 4; the market note
+  stepping 2% → 5% in both ports; the customs line available at the checkpoint and refused
+  with "You cannot follow where this would lead" on a save without it; the inn gate shut
+  with its sentence and the room refused, then the same arrival accepting the room on the
+  save whose standing and trust are both below the gate and whose only qualifying branch is
+  the reference. Revisiting the checkpoint granted nothing new.
+- Not observed in play: the haggling cap at the top tier — a fresh save starts at basic with
+  25 xp and `deep` needs 400, so the cap stays covered by `knacks.test.ts` alone. The fare
+  floor at zero is likewise test-only; the authored fares are 7 and 13.
+- Verification: `content:lint` 0/0, `model:check` 0/0, `card:check` 0, `narrative:check` 0,
+  `pnpm check` on the final tree. Left uncommitted; nothing pushed.
+- The crossing's new fixed stop and the inn's enforced gate moved two authored scenario
+  fixtures (the talk's three answers, and the door answer where the room is not kept) and
+  the coherence assertions that indexed checkpoint choices by position; those now find
+  their answers by id. `pnpm check` 21/21 and `pnpm build` on the final tree.
+
+## 2026-11-29 — M7-T03c playtest — the bargain's top tier and the fare that floors at nothing
+- Proved the bargain cap in play on a fresh save taken by ordinary navigation: the market
+  read 2% (basic, no knack), 8% after the shrine's bargain plus the market beam (basic plus
+  the knack's step plus one struck bargain), 12% after the Cyprus broker's news, and still
+  12% after the palace gate fee — the fourth step adds nothing because 12% is the authored
+  top tier. Reloaded and resumed: still 12%, with both knacks and all three struck-bargain
+  flags in the save.
+- Proved the fare floor in the same save: the new "port's errand" mode quoted 1 shekel
+  before the harbour talk and 0 shekels after it (authored base 1, floored rather than
+  negative), while the checkpoint toll options stayed 10 and the argued 4. Reloaded and
+  resumed: errand still 0, coastal 7, open water 13.
+- The top tier was unreachable before: Akkadian starts at 25 xp against `deep` at 300, and
+  nothing in the slice offers the difference. `knack.bargain` now counts the authored
+  counters where a bargain is actually struck — the market beam, the gate queue, the
+  broker's news, the harbour argument — and each one it sees teaches one further form,
+  capped at the top. Bargains struck without the knack teach nothing, and a traveller with
+  no language in common still only reaches basic. The knack's Status text says so.
+- The floor had no surface to appear on: both authored fares were 7 and 13. The crossing
+  gained a third mode, "The port's errand" — 1 shekel, seven days, four minas, low hazard —
+  so the one-shekel edge has a fare it can take to nothing.
+- Tests follow the play: `knacks.test.ts` covers the single step, the per-bargain steps, the
+  cap with a further bargain adding nothing, the no-knack and no-language cases, and the
+  never-below-nothing rule; `content-coherence.test.ts` asserts the authored errand reads
+  1 then 0 with the tolls unchanged and the authored tier ladder from basic to deep.
+- Verification: content:lint 0/0, model:check 0/0, card:check 0, `pnpm check` 21/21,
+  1,690 tests in 98 files, `pnpm build`. Nothing committed, nothing pushed.
+
+## 2026-11-29 — standing counsel: a person to ask when the thread goes quiet
+- The slice could dead-end a player who missed a line. The palace gate names a scribe who
+  wants a name the palace already knows, the inn keeps rooms for people it can name, and a
+  debt sits on the Status screen with nobody to ask about it — each fact authored, none of
+  them in anyone's mouth.
+- Added `DialogueDef.counsel` (`ask`, `node`, `threads`). The engine offers one option at
+  the conversation's opening beats and resolves it by a one-past-the-end index into
+  `counsel.node` inside the same graph, so no content file repeats the line, authored
+  choice indices stay stable for scenarios and cards, and no mid-scene argument grows a
+  help option. Repeatable by construction: no flag, no cost, no cooldown.
+- Advice cannot be progress. `model:check` refuses any answer under the counsel node that
+  carries money, goods, flags, journal entries, promises, passes, schedules or time;
+  `relationship` and `knowledge` are the whole allowance.
+- Appropriateness and coverage are gates, not style notes: every authored gate and promise
+  must appear in someone's `threads`; a gate's counsel must come from someone cast where
+  that gate applies; a promise's counsel must come from the character it belongs to.
+  Three broken fixtures were added to `tools/gates.test.ts` so the rules stay enforced.
+- Wrote six counsel graphs over five people, in their own voices and with the questions
+  gated by `promiseOpen`, palace suspicion, a pass or nothing at all: Tiro on the crossing
+  and the checkpoint, Yada on the palace's hearing, Shipti on a name for the rooms and on
+  her brother, Amnit on the market clerk and on standing witness, Sibtu on where the cloth
+  goes. Each also has a plain "where does a stranger begin" answer for a player lost
+  before they have taken anything on.
+- Content: `pnpm content:lint` 0/0, `model:check` 0/0, `prose:lint` 0/0, `card:check` 0,
+  per-beat plates supplied for every new node. Relocked `content:guard` with a reason.
+- Verified in play on the running dev server: at the Ugarit harbour, Tiro's opening beat
+  offers "Ask what the crossing wants from a person"; it opens his hub, the fare/grain/
+  reserve answer reads in his voice, and the option is there again on the next visit.
+  Hannu, who has no counsel, offers only his authored answers.
+- `pnpm check` 21/21, 1,696 tests in 98 files, `pnpm build`. Changelog documents in
+  `NARRATIVE_SYSTEMS.md` §16, `docs/design/07-player.md` §7 and ADR-0031. Not committed.
+
+## 2026-11-29 — the guest line only: address forms stop captioning every stranger
+- The culture address line was printing on every scene with a named speaker, so every
+  levantine conversation opened with the same ethnographic sentence ("A stranger is named
+  by trade or origin before his own name is asked for") above the beat that was already
+  dramatising it. It read as a caption, and it erased the contrast the feature existed for.
+- Adopted the smaller option: the stranger form is no longer shown. The scene shows the
+  **guest** form only, and only when the traveller is actually received — the speaker's
+  regard at trust 2, or `knack.customs`. Nothing new is flagged and nothing is spent; the
+  line now means "you are being received" instead of "here is an ethnography".
+- The forms themselves moved to the reading that carries them: `knack.customs` now names
+  the three greetings in its Status text ("a stranger is named by trade, a guest is fed
+  before business, an office is named before the man"), so the lore is still taught and
+  still lore, with no numbers.
+- The engine is untouched — `addressFor` still resolves stranger, guest, superior, peer and
+  household, and `plain` still falls back; only the scene's audience changed.
+- Walked in the browser on the running dev server: Ada, not yet received, shows her beat
+  with no address line; Kinyras, at trust, shows "A guest is given the seat nearest the fire
+  and is not asked to explain himself on the first evening." `pnpm check` 21/21 and
+  `pnpm build`. Not committed.
+
+## 2026-11-29 — T03 audit: the religion codex unlocks on a power, and the plan is proved end to end
+- Audited T03a/T03b/T03c against the approved plan rather than against the previous
+  session's summary. Everything numbered in the plan is present: culture names and address
+  forms, labelled notes with observance ids, `PowerSchema`/`ReligionSchema`/`CultSchema`
+  with duplicate/subset/place validation, `CulturalWorkSchema` with variants and facts,
+  the three knowledge fields with a remembered variant, `cultureKnown`/`powerKnown`/
+  `workKnown` and the three idempotent learning effects, `addressFor` with the `plain`
+  fallback, the naming validator inside `narrative:check`, save v12 with its migration, two
+  cultures, two religions (6 and 5 powers), two cults, four works, and four knacks.
+- One gap closed: both religion codex entries were unlocked by `cultureKnown`, not
+  `powerKnown` as the plan says. They now unlock on `any` of that religion's reachable
+  powers (coast: Baal, El, Yam; island: the great goddess, the sea), so the pantheon page
+  appears when a god is actually named to the traveller, not when the customs are taught.
+- `DATA_MODEL.md` §11.1 corrected to describe what the scene does after option B: the guest
+  form only, and only when received; the stranger form is content, not a caption.
+- Proved in play on the dev server with a fresh run (seed `codex-proof`, day 0, empty
+  knowledge and no knacks): the harbour talk at the mast taught `power.cyprus.sea` and the
+  harbour variant of `work.cyprus.harbour-work-song` and granted `knack.road-fare`; the
+  checkpoint scene taught `power.levant.el` and granted `knack.reference`; the shrine above
+  the Cypriot harbour taught `culture.cyprus.harbour` and `power.cyprus.great-goddess` and
+  granted `knack.bargain`. The autosave afterwards held all three knowledge fields, the
+  variant heard, and three knacks with their day and reason; the Journal's Codex shelf
+  listed "The water between", "El, the father of years", "The great goddess of the island",
+  "The powers of the island" and "The powers of the coast" — the last two unlocked by the
+  powers, which is the fix above working.
+- Gates: `pnpm check` 21/21, 1,696 tests in 98 files, `pnpm build`, `narrative:check` 0
+  problems. Not committed.
+
+## 2026-11-29 — counsel coverage proves the answer, not the declaration
+- Review catch: `model:check` counted a gate or promise as covered as soon as its id appeared
+  in a speaker's `threads` list. A person could "cover" the palace gate with an advice hub
+  that never mentioned the palace, and the gate would still pass.
+- `counsel.threads` is now `{ thread, node }[]`. The node is the proof: the check follows the
+  advice hub's questions to it, so the thread must have an answer the player can actually
+  reach. A thread whose node is missing, unreachable from the hub, the hub itself, a node of
+  the ordinary conversation, duplicated, or shared with another thread does not count
+  towards coverage — so "no one can be asked about gate.x" still fires.
+- Six counsel graphs updated (each thread now cites the answer node it already had);
+  `NARRATIVE_SYSTEMS.md` §16 and ADR-0031 record the rule and why the old one was hollow.
+- Tests: three new fixtures in `tools/gates.test.ts` — "does not let a declared thread count
+  unless the hub reaches its answer", "refuses a thread answered by the conversation itself",
+  "accepts a thread whose answer the hub actually reaches". `model:check` reports 0 errors
+  on the real pack; 58 tests in the two affected files pass.
+- What this does and does not prove: it proves the graph holds an answer the hub reaches,
+  so an idle id can no longer buy coverage. It cannot judge whether the prose is on topic —
+  a thread pointed at a different hub answer still passes, and only review catches that.
+  The honest rule is structural: a thread must have a node, and the node must be the
+  conversation's answer or it does not count.
+
+## 2026-11-29 — counsel: the answer node declares its thread
+- Second review catch on the same feature: a `counsel.threads` array, even with node ids, is
+  still a list maintained beside the graph. Pointing the toll thread at the reachable
+  `advice-work` passed, because "a hub answer exists" is not "this person answers this".
+- Inverted the source of truth. `counsel` is now only `{ ask, node }`. Each answer node
+  carries `resolves: 'gate.x' | 'promise.y'` next to its prose, and `model:check` computes
+  coverage by walking the advice hub and reading those declarations. It rejects a
+  `resolves` on the hub itself, on a node of the conversation's ordinary opening, and on a
+  node the hub cannot reach; it rejects two nodes claiming one thread; it rejects a
+  `resolves` naming no authored gate or promise; and a thread no reachable node names is
+  still "no one can be asked about …". The six graphs keep the same answers, now declaring
+  them at `advice-clerk`, `advice-witness`, `advice-roof` + `advice-brother`,
+  `advice-cloth`, `advice-toll` + `advice-checkpoint`, `advice-audience`.
+- Mutation-proved against the real pack, each reverted (no residue): deleting the toll's
+  `resolves` → `counsel: no one can be asked about gate.ugarit-crossing-toll`; moving it to
+  the conversation's `greet` (with a hub route back) → `node "greet" declares
+gate.ugarit-crossing-toll but is part of the conversation, not an answer to it` plus the
+  coverage error; `resolves: gate.ugarit-nowhere` → `answer node "advice-work" declares
+"gate.ugarit-nowhere", which is neither a gate nor a promise in this pack`; a second
+  declaration on `advice-work` → `gate.ugarit-crossing-toll is declared by two nodes
+(advice-toll, advice-work); one thread, one answer`.
+- What is guaranteed: the graph contains an answer that claims the thread, the player can
+  reach it, and it is not the scene's own conversation. What is not: whether the prose is
+  on topic. A `resolves` pointing at a reachable, on-hub node that talks about something
+  else still passes; that stays review's job and neither the ADR nor this log claims more.
+- Tests: `tools/gates.test.ts` now exercises all four rejections plus the positive case
+  ("counts a thread an answer node declares"); 60 tests across the two affected files.
+  `model:check` 0 errors on the real pack.
+
+## 2026-11-29 — M7-T03c — A bargain is a deed, not a flag the engine knows
+- Review fix (ADR-0030): the haggling ladder no longer reads a closed list of content flag
+  names. `bargainSteps` counts distinct `bargained` deeds in the ledger, and the four slice
+  counters record one through the ordinary `deed` effect with their own ids and subjects,
+  so a later region adds a counter in content only. `DEED_KINDS` gains `bargained`, the
+  Status deeds band knows the word, and the `bargain.beat.*` flags are gone from content
+  and `terminals.json`.
+- Proved the rule general, not a renamed list: `knacks.test.ts` counts a bargain at an
+  invented counter and counts a repeated deed once; `content-coherence.test.ts` pins the
+  four authored counters and fails if content authors a `bargain.` flag again.
+- Verification: `pnpm check`, `pnpm build`, the two test files named above.
+
+## 2026-11-29 — M7-T03c — A legacy bargain survives the upgrade, and the rule is proved whole
+
+- Reviewed the whole app for the closed-list pattern: engine, UI and tools read no authored
+  content flag names to gate progress. The only hard-coded flags left are the engine's own
+  records (`road.exhausted`, family inheritance, recognition markers), which it writes and
+  reads itself.
+- Save v13: `migrateV12ToV13` turns each `bargain.beat.*` flag a v12 run carries into the
+  `bargained` deed its counter writes today, then removes the flags. The mapping lives in
+  the migration; `bargainSteps` still counts deeds only (ADR-0032).
+- New fixture `v12-legacy-bargains.json` (a real v12 save with all four flags and basic
+  Akkadian) and `migration-v13.test.ts`: it loads at the top tier, keeps the four deeds,
+  drops the flags, and round-trips as v13 with no second migration. The v12/v13 fixtures and
+  the migration registry were updated with the bump.
+- Walked the market bargain in the running dev build and read Status: "bargained · Amnit"
+  is on the deeds band. The same build loaded the legacy v12 save and showed all four
+  bargained deeds (the tier itself is proven by `migration-v13.test.ts`).
+- `pnpm check` 21/21, `pnpm build`, `docs:check` 0 problems. Nothing committed.
+
+## 2026-11-29 — M7-T03c — Pre-release saves: the legacy bargain shim is withdrawn
+
+- Correction to the two entries above: the game is unreleased, so no compatibility is kept
+  for save data that only ever existed in a development branch. The v12 → v13 migration and
+  its fixture are removed, `SAVE_FORMAT_VERSION` stays **12**, no source-resident save
+  carries the old flags, and `bargainSteps` still counts `bargained` deeds only.
+- The repo-wide guard now forbids `bargain.beat` anywhere in engine, UI or tooling, with no
+  migration exception; the policy (replace, do not migrate, while unreleased) is in
+  `SCALING.md` §6.
+- `pnpm check`, `pnpm build` and `docs:check` on the final tree.

@@ -1,7 +1,7 @@
 # Status
 
 **Updated:** 2026-11-29 · **Phase:** M7 in progress — M7-T03a, T03b and T03c complete; M7-T04 is next
-**Health:** `pnpm check` green (21 gates) · 1,684 tests in 98 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `pnpm build` succeeds
+**Health:** `pnpm check` green (21 gates) · 1,706 tests in 98 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `pnpm build` succeeds
 **Closed milestones:** M0, M1, M2, M3, M4, M4b, M4c, M5, M6
 **Accepted evidence gaps:** M4 — four unticked evaluation items (three persona sessions, the fresh-reader session, price/duration tuning and the cut decision). Gate A passed under ADR-0017; the fresh-reader condition was met in M4b. Recorded and accepted, not open work.
 **Active task:** none — M7-T03 complete; M7-T04 is next
@@ -19,7 +19,8 @@ session; do not append. History belongs in `WORKLOG.md`.
 - **Save format is v12.** The v11 → v12 migration adds cultural knowledge and the knack
   ledger, both empty. Earlier migrations add the pass ledger, the institutional obligation
   ledger, character slate and slice flag scoping; personal promises have kept their shape
-  throughout.
+  throughout. The game is unreleased, so no compatibility shim is kept for save data that
+  only ever lived in a development branch.
 - **The reader is canon.** `docs/design/07-player.md` defines the modern adult the prose
   writes for, the seven legibility rules and the reader test. Every approved story now
   carries `## Reader` and `## Review`; `story:check` requires both.
@@ -43,10 +44,21 @@ session; do not append. History belongs in `WORKLOG.md`.
 - Living time: five seasons, three observances, one reported sign, deterministic weather.
 - Save v12, autosave/manual save, text size, reduced motion, color-name preference.
 - **Culture, powers and works:** five reachable powers, two religions, two cults and four
-  works; the codex has `religion` and `work` shelves, and an address line names how a
-  speaker greets the traveller. Knowing something is lore only.
+  works; the codex has `religion` and `work` shelves. A speaker shows a **guest line** only
+  when the traveller is actually received (their regard, or `knack.customs`, which carries
+  the forms); a stranger is not handed a caption about strangers. Knowing something is
+  lore only.
+- **Standing counsel** — every gate and promise in the slice has someone who will say
+  where the hinge is, in their own voice. Each answer node declares the thread it resolves
+  (`resolves`), and coverage is computed from those nodes, so a thread counts only where the
+  graph answers it; the option is repeatable, costs nothing, and advice can move neither
+  money, goods, flags nor promises (ADR-0031). Prose relevance is still review's job.
 - **Four knacks** — fare, haggling, customs, reference — earned in four authored beats and
-  shown as a "What the road has taught you" band.
+  shown as a "What the road has taught you" band. The haggling step climbs one form for
+  every bargain the traveller strikes; a counter records the bargain as a `bargained` deed
+  and the engine counts deeds, so content names the counters and the ladder stops at the
+  top tier and no further. The crossing's token-fare harbour errand shows the fare edge
+  flooring at nothing.
 - The Status screen shows each promise and each moving arc as a **band**, never a raw score.
 - **Amnit's arc** runs from the first Ugarit meeting to a delayed spring beat on Cyprus.
 - A hundred-year jump activates Kinyras II, who inherits the name, the trade, a seal and the
@@ -55,9 +67,9 @@ session; do not append. History belongs in `WORKLOG.md`.
 ## The machine
 
 - **State** is partitioned (ADR-0005). v12 adds `knowledge.cultures/powers/works` and
-  `player.knacks`; v11 added `narrative.passes`; v10 added
-  `narrative.obligations`; v9 added `characterStates[id].fame/position/allegiances/memory`.
-  Derived values are still never stored.
+  `player.knacks`; v11 added `narrative.passes`; v10 added `narrative.obligations`; v9 added
+  `characterStates[id].fame/position/allegiances/memory`. Derived values are still never
+  stored.
 - **Truth and knowledge stay apart** (ADR-0004). Character memory is coarse and may be
   wrong; `world.facts` remains the truth ledger.
 - **Characters are authored data** (`characters/`), validated by `pnpm narrative:check`.
@@ -90,6 +102,8 @@ session; do not append. History belongs in `WORKLOG.md`.
 
 - **M7-T04** — the next task: languages, scripts, mutual intelligibility, interpreters and
   learning paths.
+- **Counsel coverage is a gate now** — a later region adding a gate or a promise without
+  someone to ask about it fails `model:check`; write the advice with the thread.
 - **M7-T05–T10** — languages and interpreters, goods and regional economies, contracts,
   transport, hospitality and law, the slice port with `ObjectDef`, and balance remain.
 - **Art debt** — 78 legacy borrowings in 10 city dialogue files; unchanged.

@@ -36,9 +36,8 @@
     },
     {
       "type": "chooseChoice",
-      "choiceId": "take-the-room",
-      "dialogue": "dlg.cyprus.arrival",
-      "node": "room"
+      "choiceId": "not-at-that-price",
+      "dialogue": "dlg.cyprus.arrival"
     },
     {
       "type": "talkTo",

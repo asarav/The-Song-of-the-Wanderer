@@ -59,7 +59,7 @@ describe('v11 to v12', () => {
     expect(loaded.state).toEqual(state)
   })
 
-  it('round-trips as v12 after migrating', () => {
+  it('round-trips as the current version after migrating', () => {
     const { envelope } = v11Save()
     const loaded = deserialize(envelope)
     if (!loaded.ok) throw new Error(loaded.error.message)

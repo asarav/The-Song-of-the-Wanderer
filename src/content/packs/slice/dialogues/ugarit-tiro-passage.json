@@ -3,6 +3,10 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "speaker": "char.ugarit.tiro",
+  "counsel": {
+    "ask": "Ask what the crossing wants from a person.",
+    "node": "advice"
+  },
   "start": "greet",
   "entries": [
     {
@@ -19,6 +23,111 @@
     }
   ],
   "nodes": {
+    "advice": {
+      "beatArt": [
+        "art.ugarit.tiro"
+      ],
+      "text": "He puts the splice down. \"Asking is free,\" he says. \"It is the only thing on this mole that is.\"",
+      "choices": [
+        {
+          "id": "counsel-toll",
+          "intent": "probe",
+          "text": "What does the crossing take out of me?",
+          "next": "advice-toll"
+        },
+        {
+          "id": "counsel-checkpoint",
+          "intent": "probe",
+          "text": "Why would the palace hold a person at the water?",
+          "conditions": {
+            "factionStanding": {
+              "faction": "faction.ugarit.palace",
+              "dimension": "suspicion",
+              "atLeast": 2
+            }
+          },
+          "hiddenWhenUnavailable": true,
+          "next": "advice-checkpoint"
+        },
+        {
+          "id": "counsel-work",
+          "intent": "probe",
+          "text": "And a man with no silver?",
+          "next": "advice-work"
+        },
+        {
+          "id": "counsel-done",
+          "intent": "deflect",
+          "text": "That is all I wanted.",
+          "next": null
+        }
+      ]
+    },
+    "advice-toll": {
+      "beatArt": [
+        "art.ugarit.tiro",
+        "art.ugarit.mole"
+      ],
+      "text": "\"Fare, grain, and a reserve. The fare is mine to name. The grain is the boat's, one measure and not cargo. The reserve is what keeps you awake and working when the night is wet.\" He turns the rope over. \"And the clerk at the mole takes his own fee before we are let out. That one is not mine, and I cannot wave it away for you.\"\n\nHe says all of it without sympathy, which is how he says things that are true.",
+      "choices": [
+        {
+          "id": "counsel-again-toll",
+          "intent": "probe",
+          "text": "Ask something else.",
+          "next": "advice"
+        },
+        {
+          "id": "counsel-leave-toll",
+          "intent": "deflect",
+          "text": "Leave him to the rope.",
+          "next": null
+        }
+      ],
+      "resolves": "gate.ugarit-crossing-toll"
+    },
+    "advice-checkpoint": {
+      "beatArt": [
+        "art.ugarit.palace-gate",
+        "art.ugarit.mole"
+      ],
+      "text": "\"The palace puts a boat across the water and counts who leaves. A clerk with a board decides whether your name is a name or a question.\"\n\nHe spits over the side and watches the water take it. \"A letter with a seal cuts through. I have carried men with letters and men without. The ones without sat on the mole a long time, and the tide did not care which of them was honest.\"",
+      "choices": [
+        {
+          "id": "counsel-again-checkpoint",
+          "intent": "probe",
+          "text": "Ask something else.",
+          "next": "advice"
+        },
+        {
+          "id": "counsel-leave-checkpoint",
+          "intent": "deflect",
+          "text": "Leave him to the rope.",
+          "next": null
+        }
+      ],
+      "resolves": "gate.ugarit-crossing-checkpoint"
+    },
+    "advice-work": {
+      "beatArt": [
+        "art.ugarit.harbour",
+        "art.ugarit.mole"
+      ],
+      "text": "\"Work the quay. A day of your back is a day you are not spending, and the harbor does not ask who is watching you.\"\n\nHe jerks his chin at the water. \"Or carry for a merchant. Amnit pays on the mat and does not call it charity. Either way, get a measure of grain in your hand before you think about the sea. A man who sails hungry arrives owing.\"",
+      "choices": [
+        {
+          "id": "counsel-again-work",
+          "intent": "probe",
+          "text": "Ask something else.",
+          "next": "advice"
+        },
+        {
+          "id": "counsel-leave-work",
+          "intent": "deflect",
+          "text": "Leave him to the rope.",
+          "next": null
+        }
+      ]
+    },
     "greet": {
       "text": "He is mending a rope that does not need mending, which is what a man does when he is deciding whether to like you. The boat behind him is hauled up and leaking at a seam he has not caulked. \"You want the island. Everyone wants the island, and the island does not want any of us.\"",
       "choices": [

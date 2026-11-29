@@ -7,7 +7,7 @@
  * they can trade at all.
  */
 
-import { knackHeld, nextTier, tierRank } from '../culture'
+import { bargainSteps, nextTier, tierRank } from '../culture'
 import type { DestinationDef, MarketEntry } from '../content'
 import type { ContentIndex } from '../content'
 import { LANGUAGE_TIERS, type GameState, type LanguageTier } from '../state'
@@ -102,8 +102,15 @@ export function hagglingTier(state: GameState, destination: DestinationDef): Lan
       bestRank = rank
     }
   }
-  // A knack for the scale is worth one step, never more, and caps at the top tier.
-  return knackHeld(state, 'knack.bargain') ? (nextTier(best) ?? best) : best
+  // A knack for the scale is worth one step, then one more for every authored bargain
+  // struck, and it caps at the top tier rather than inventing another. In a tongue the
+  // traveller does not speak at all, the knack is only worth the one step: you cannot
+  // bargain in words you do not have.
+  const steps = bargainSteps(state)
+  if (steps === 0) return best
+  if (best === 'unfamiliar') return nextTier(best) ?? best
+  const target = Math.min(tierRank(best) + steps, LANGUAGE_TIERS.length - 1)
+  return LANGUAGE_TIERS[target] ?? best
 }
 
 function stateMultiplier(

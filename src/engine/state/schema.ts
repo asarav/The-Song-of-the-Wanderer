@@ -70,6 +70,7 @@ export type Belief = (typeof BELIEFS)[number]
 
 export const DEED_KINDS = [
   'traded',
+  'bargained',
   'helped',
   'refused',
   'learned',

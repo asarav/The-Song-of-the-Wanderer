@@ -3,6 +3,10 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "speaker": "char.ugarit.amnit",
+  "counsel": {
+    "ask": "Ask her what she needs from you, plainly.",
+    "node": "advice"
+  },
   "start": "yard",
   "entries": [
     {
@@ -13,6 +17,78 @@
     }
   ],
   "nodes": {
+    "advice": {
+      "beatArt": [
+        "art.cyprus.yard"
+      ],
+      "text": "\"Plainly?\" She hands the tally board to a boy and gives you her whole attention, which she does not do often. \"Then ask plainly.\"",
+      "choices": [
+        {
+          "id": "counsel-witness",
+          "intent": "probe",
+          "text": "What do I do when the time comes to stand?",
+          "conditions": {
+            "promiseOpen": "promise.amnit.witness"
+          },
+          "hiddenWhenUnavailable": true,
+          "next": "advice-witness"
+        },
+        {
+          "id": "counsel-debt",
+          "intent": "probe",
+          "text": "Why does the debt have to be collected in person?",
+          "next": "advice-debt"
+        },
+        {
+          "id": "counsel-done",
+          "intent": "deflect",
+          "text": "That is all.",
+          "next": null
+        }
+      ]
+    },
+    "advice-witness": {
+      "beatArt": [
+        "art.cyprus.copper-board",
+        "art.cyprus.yard"
+      ],
+      "text": "\"Stand where he can see you and say nothing. That is the whole of it.\" She counts something off on her fingers. \"A man pays a witness the way he pays a god: because someone is watching. If he asks your name, give it. If he asks what you are owed, say nothing. You are not owed. You are standing.\"\n\nShe takes the board back. \"When it is done, I will tell you it is done.\"",
+      "choices": [
+        {
+          "id": "counsel-again-witness",
+          "intent": "probe",
+          "text": "Ask something else.",
+          "next": "advice"
+        },
+        {
+          "id": "counsel-leave-witness",
+          "intent": "deflect",
+          "text": "Let her work.",
+          "next": null
+        }
+      ],
+      "resolves": "promise.amnit.witness"
+    },
+    "advice-debt": {
+      "beatArt": [
+        "art.cyprus.yard"
+      ],
+      "text": "\"A man who pays a messenger has already decided not to pay me. It has to be a face he can be ashamed in front of.\" She shrugs. \"So I am here, in the yard, in the morning, counting somebody else's copper until he comes. It is not clever. It is only patient.\"",
+      "choices": [
+        {
+          "id": "counsel-again-debt",
+          "intent": "probe",
+          "text": "Ask something else.",
+          "next": "advice"
+        },
+        {
+          "id": "counsel-leave-debt",
+          "intent": "deflect",
+          "text": "Let her work.",
+          "next": null
+        }
+      ]
+    },
     "yard": {
       "text": "She is already in the yard with her sleeves tied back, arguing about the weight of somebody else's copper, and she sees you before you decide whether to interrupt.\n\n\"You took the fast boat and I took the cheap one, and here we both are.\" She does not smile until the argument is finished, and then she smiles at you and not at the copper. \"**Do not tell the yard we know each other**. I am here to collect a debt, and a friendly face makes a debtor brave.\"",
       "choices": [

@@ -29,7 +29,16 @@
           "next": "accepted",
           "conditions": { "moneyAtLeast": 2 },
           "unavailableNote": "The gate fee is two shekels. You have less than that.",
-          "effects": [{ "money": -2 }]
+          "effects": [
+            { "money": -2 },
+            {
+              "deed": {
+                "id": "deed.ugarit.gate-fee",
+                "kind": "bargained",
+                "subject": "char.ugarit.yada"
+              }
+            }
+          ]
         },
         {
           "id": "leave-waiting",

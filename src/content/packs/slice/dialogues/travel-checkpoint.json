@@ -12,6 +12,15 @@
       ],
       "choices": [
         {
+          "text": "Give them the harbour's own greeting, the way the temple taught it.",
+          "conditions": {
+            "hasKnack": "knack.customs"
+          },
+          "next": "customs",
+          "id": "greet-them-properly",
+          "intent": "probe"
+        },
+        {
           "text": "Say nothing and let the master handle it.",
           "conditions": {
             "moneyAtLeast": 6
@@ -20,6 +29,13 @@
           "effects": [
             {
               "money": -6
+            },
+            { "learnPower": "power.levant.el" },
+            {
+              "grantKnack": {
+                "id": "knack.reference",
+                "reason": "The master spoke for you, and the account of it went down the coast"
+              }
             }
           ],
           "next": "settled",
@@ -45,13 +61,6 @@
             },
             {
               "flag": "passed.checkpoint.by-seal"
-            },
-            { "learnPower": "power.levant.el" },
-            {
-              "grantKnack": {
-                "id": "knack.reference",
-                "reason": "A palace seal and a named scribe got you through a checkpoint"
-              }
             }
           ],
           "next": "seal",
@@ -85,6 +94,13 @@
           "effects": [
             {
               "money": -4
+            },
+            {
+              "deed": {
+                "id": "deed.travel.checkpoint-toll",
+                "kind": "bargained",
+                "subject": "route.ugarit-cyprus"
+              }
             }
           ],
           "next": "argued",
@@ -106,6 +122,18 @@
           "next": "worked",
           "id": "keep-your-silver-and",
           "intent": "reveal"
+        }
+      ]
+    },
+    "customs": {
+      "text": "You use the words the temple uses at the door: the water first, the business after, the man's own name left alone until he offers it.\n\nThe speaker's stylus stops. He answers in the same form, badly but in earnest, and the men behind him sit back down. \"Bound where, carrying what?\" he asks again, and this time it is a question and not a threat.",
+      "beatArt": ["art.travel.patrol-speaker", "art.travel.words"],
+      "choices": [
+        {
+          "text": "Let the master answer the question.",
+          "next": "hail",
+          "id": "let-the-master-answer",
+          "intent": "deflect"
         }
       ]
     },

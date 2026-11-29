@@ -7,14 +7,17 @@
  * not apply fails here.
  */
 
+import { readFileSync, readdirSync, statSync } from 'node:fs'
+
 import { describe, expect, it } from 'vitest'
 
 import { createDslContent, type ContentIndex } from '../src/engine/content'
-import { quoteSell } from '../src/engine/economy'
+import { hagglingTier, quoteSell } from '../src/engine/economy'
 import { reduce, type KernelContext } from '../src/engine/kernel'
 import { deriveScene, resolveChoice, startDialogue, type SceneView } from '../src/engine/narrative'
 import { RngCursor } from '../src/engine/rng'
-import { createInitialState } from '../src/engine/state'
+import { createInitialState, type GameState } from '../src/engine/state'
+import { journeyFare, routeTolls } from '../src/engine/world'
 import { loadContent } from './simulate'
 
 interface Setup {
@@ -71,6 +74,140 @@ function count(ctx: KernelContext, item: string): number {
   return ctx.state.player.inventory.find((entry) => entry.item === item)?.quantity ?? 0
 }
 
+/** A bargain struck at an authored counter, as the `deed` effect records it. */
+function struck(state: GameState, ...ids: string[]): void {
+  for (const id of ids) {
+    state.player.deeds.push({
+      id,
+      kind: 'bargained',
+      day: state.calendar.day,
+      place: state.player.location,
+      subject: 'char.ugarit.amnit',
+      witnesses: [],
+      knowledge: [],
+    })
+  }
+}
+
+describe('the edges the knacks actually give', () => {
+  it("quotes the port's errand at one shekel, and none once the fare is known", async () => {
+    const index = await content()
+    const route = index.routes.get('route.ugarit-cyprus')!
+    const errand = route.modes.find((mode) => mode.id === 'mode.errand')!
+    const start = { seed: 'errand-001', location: 'dest.ugarit' as const }
+    const plain = createInitialState(start)
+    const taught = createInitialState(start)
+    taught.player.knacks.push({ id: 'knack.road-fare', day: 0, reason: 'A test beat' })
+
+    expect(errand.baseCost).toBe(1)
+    expect(journeyFare(plain, errand)).toBe(1)
+    expect(journeyFare(taught, errand)).toBe(0)
+    expect(routeTolls(taught, route, index)).toEqual(routeTolls(plain, route, index))
+  })
+
+  it('reaches the top haggling tier through the authored bargains, then stops', async () => {
+    const index = await content()
+    const cyprus = index.destinations.get('dest.cyprus')!
+    const state = createInitialState({
+      seed: 'bargain-001',
+      location: 'dest.cyprus',
+      languages: { 'lang.akkadian': { xp: 25, tier: 'basic' } },
+    })
+
+    expect(hagglingTier(state, cyprus)).toBe('basic')
+    state.player.knacks.push({ id: 'knack.bargain', day: 0, reason: 'A test beat' })
+    expect(hagglingTier(state, cyprus)).toBe('conversational')
+
+    struck(state, 'deed.ugarit.market-weighing')
+    expect(hagglingTier(state, cyprus)).toBe('fluent')
+
+    struck(state, 'deed.cyprus.enkomi-news')
+    expect(hagglingTier(state, cyprus)).toBe('deep')
+
+    struck(state, 'deed.ugarit.gate-fee')
+    expect(hagglingTier(state, cyprus)).toBe('deep')
+  })
+
+  it('gives a bargain struck without the knack nothing at the beam', async () => {
+    const index = await content()
+    const cyprus = index.destinations.get('dest.cyprus')!
+    const state = createInitialState({
+      seed: 'bargain-002',
+      location: 'dest.cyprus',
+      languages: { 'lang.akkadian': { xp: 25, tier: 'basic' } },
+    })
+
+    struck(state, 'deed.ugarit.market-weighing', 'deed.cyprus.enkomi-news')
+    expect(hagglingTier(state, cyprus)).toBe('basic')
+  })
+
+  it('reads a bargain struck in a real scene as a deed, and the tier moves', async () => {
+    const index = await content()
+    const cyprus = index.destinations.get('dest.cyprus')!
+    const ctx = open(index, 'dlg.ugarit.market.weighing')
+    ctx.state.player.knacks.push({ id: 'knack.bargain', day: 0, reason: 'A test beat' })
+
+    expect(hagglingTier(ctx.state, cyprus)).toBe('conversational')
+    choose(ctx, 1)
+
+    expect(ctx.state.player.deeds.filter((deed) => deed.kind === 'bargained')).toHaveLength(1)
+    expect(hagglingTier(ctx.state, cyprus)).toBe('fluent')
+  })
+
+  it('has content name every bargain counter as a deed, not an engine-known flag', async () => {
+    const index = await content()
+    const bargains: string[] = []
+    const flagNamed: string[] = []
+
+    for (const dialogue of index.dialogues.values()) {
+      for (const node of Object.values(dialogue.nodes)) {
+        for (const choice of node.choices) {
+          for (const effect of choice.effects ?? []) {
+            const record = effect as unknown as Record<string, unknown>
+            const deed = record.deed as { id?: string; kind?: string } | undefined
+            if (deed?.kind === 'bargained' && deed.id) bargains.push(deed.id)
+            if (typeof record.flag === 'string' && record.flag.startsWith('bargain.')) {
+              flagNamed.push(record.flag)
+            }
+          }
+        }
+      }
+    }
+
+    expect(bargains.sort()).toEqual([
+      'deed.cyprus.enkomi-news',
+      'deed.travel.checkpoint-toll',
+      'deed.ugarit.gate-fee',
+      'deed.ugarit.market-weighing',
+    ])
+    expect(flagNamed).toEqual([])
+  })
+
+  it('names the legacy bargain flags nowhere in engine, UI or tooling', () => {
+    // The closed list is gone for good: the game is unreleased, so no runtime path and no
+    // migration keeps the old flag names alive.
+    const offenders: string[] = []
+
+    for (const root of ['src/engine', 'src/ui', 'tools']) {
+      for (const file of sourceFiles(root)) {
+        const path = file.replace(/\\/g, '/')
+        if (path.includes('.test.')) continue
+        if (readFileSync(file, 'utf8').includes('bargain.beat')) offenders.push(path)
+      }
+    }
+
+    expect(offenders).toEqual([])
+  })
+})
+
+function sourceFiles(directory: string): string[] {
+  return readdirSync(directory).flatMap((entry) => {
+    const path = `${directory}/${entry}`
+    if (statSync(path).isDirectory()) return sourceFiles(path)
+    return /\.(ts|tsx)$/.test(entry) ? [path] : []
+  })
+}
+
 describe('the harbour gate tax', () => {
   it('charges the three shekels the gate announces, on the answer that declares the oil', async () => {
     const index = await content()
@@ -116,18 +253,26 @@ describe('the harbour gate tax', () => {
 })
 
 describe('scenes corrected for cost and possession', () => {
-  it('charges the room on the answer that takes it, not on the question about the price', async () => {
+  it('charges the room on the answer that takes it, once the inn will keep it for you', async () => {
     const index = await content()
+    const shut = open(index, 'dlg.cyprus.arrival', { money: 18 })
+
+    choose(shut, 1)
+    const refused = scene(shut).choices.find((choice) => choice.text === 'Take the room.')
+    expect(refused?.available).toBe(false)
+    expect(refused?.reason).toContain('Shipti keeps the rooms')
+
     const ctx = open(index, 'dlg.cyprus.arrival', { money: 18 })
+    ctx.state.player.knacks.push({ id: 'knack.reference', day: 0, reason: 'A test beat' })
 
     choose(ctx, 1)
     expect(scene(ctx).node).toBe('room')
     expect(ctx.state.player.money).toBe(18)
 
-    const room = scene(ctx)
-    expect(room.choices[0]?.cost).toEqual({ money: 3, days: 1 })
-    expect(room.choices[0]?.text).toBe('Take the room.')
-    choose(ctx, 0)
+    const room = scene(ctx).choices.find((choice) => choice.text === 'Take the room.')
+    expect(room?.available).toBe(true)
+    expect(room?.cost).toEqual({ money: 3, days: 1 })
+    choose(ctx, room?.index ?? 0)
     expect(ctx.state.player.money).toBe(15)
   })
 
@@ -135,8 +280,9 @@ describe('scenes corrected for cost and possession', () => {
     const index = await content()
     const ctx = open(index, 'dlg.travel.checkpoint', { money: 20 })
 
-    expect(scene(ctx).choices[0]?.cost).toEqual({ money: 6 })
-    choose(ctx, 0)
+    const master = scene(ctx).choices.find((choice) => choice.id === 'say-nothing-and-let')
+    expect(master?.cost).toEqual({ money: 6 })
+    choose(ctx, master?.index ?? 0)
     expect(ctx.state.player.money).toBe(14)
     expect(scene(ctx).text).toContain('takes his fee')
   })
@@ -156,10 +302,10 @@ describe('scenes corrected for cost and possession', () => {
     const ctx = open(index, 'dlg.travel.checkpoint', { money: 20 })
     ctx.state.player.languages['lang.akkadian'] = { xp: 60, tier: 'conversational' }
 
-    const argued = scene(ctx).choices[3]
+    const argued = scene(ctx).choices.find((choice) => choice.id === 'argue-the-toll-in')
     expect(argued?.available).toBe(true)
     expect(argued?.cost).toEqual({ money: 4 })
-    choose(ctx, 3)
+    choose(ctx, argued?.index ?? 0)
     expect(ctx.state.player.money).toBe(16)
     expect(scene(ctx).text).toContain('four shekels')
   })
@@ -298,7 +444,9 @@ describe('scenes corrected for cost and possession', () => {
     const sale = reduce(ctx.state, { type: 'sell', item: 'good.sibtu-cloth', quantity: 1 }, index)
     expect(sale.rejected).toBeUndefined()
     expect(sale.state.player.money).toBe(10)
-    expect(sale.state.player.inventory.some((cargo) => cargo.item === 'good.sibtu-cloth')).toBe(false)
+    expect(sale.state.player.inventory.some((cargo) => cargo.item === 'good.sibtu-cloth')).toBe(
+      false,
+    )
   })
 
   it('offers the return only once the cloth is out of the hold', async () => {

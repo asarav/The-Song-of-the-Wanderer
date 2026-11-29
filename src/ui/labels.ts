@@ -22,6 +22,7 @@ const PLACE_KIND_LABELS: Record<PlaceDef['kind'], string> = {
 
 const DEED_KIND_LABELS: Record<DeedKind, string> = {
   traded: 'traded',
+  bargained: 'bargained',
   helped: 'helped',
   refused: 'refused',
   learned: 'learned',

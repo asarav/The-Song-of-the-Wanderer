@@ -129,7 +129,7 @@ type AfflictionState = {
 ```ts
 type DeedRecord = {
   id: DeedId
-  kind: 'traded' | 'helped' | 'refused' | 'learned' | 'preserved' | 'betrayed' | ...
+  kind: 'traded' | 'bargained' | 'helped' | 'refused' | 'learned' | 'preserved' | 'betrayed' | ...
   day: Day
   place: DestinationId | RouteId
   subject: EntityId
@@ -142,6 +142,10 @@ type DeedRecord = {
 A flag can answer "did this happen?" A deed answers "who saw it, who heard about it, and
 what did it change?" Names, fame, obligations, and endings read deeds, not a single
 reputation number.
+
+A bargain struck at an authored counter is a `bargained` deed: the scene writes its id and
+subject, and the haggling knack reads the count of distinct bargains from this ledger. The
+engine holds no list of counters (ADR-0030).
 
 ### 4.2 Reputation and names
 
@@ -821,8 +825,11 @@ type CultureDef = {
 
 A `LabeledNote` is `{ id, text }`: one authored statement with a stable id, so a review can
 cite it and a later phase can supersede it. Address forms are chosen, not generated
-(ADR-0028): the scene shows the form for its audience, falling back to familiar at trust 4
-or more and to plain otherwise.
+(ADR-0028). The scene shows only the **guest** form, and only when the traveller is actually
+received (the speaker's regard at trust 2, or `knack.customs`); a stranger gets no form
+above a beat, and the three greetings live in the customs knack's own text instead.
+`addressFor` still resolves every audience, with `plain` as the fallback when a culture
+authored no form for it.
 
 Destinations and characters reference cultures; they do not copy them. A city can contain
 several cultures, and a character can move between them.

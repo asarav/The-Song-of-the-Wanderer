@@ -34,7 +34,7 @@ import {
 import type { LocalMapView, LocalMarkView, MapFeatureView, MapPlaceView } from '@engine/views'
 import { deriveJourney } from '@engine/views'
 import { deriveMarket, deriveMarketComparison } from '@engine/economy'
-import { addressFor } from '@engine/culture'
+import { addressFor, knackHeld } from '@engine/culture'
 import {
   deriveKnownRoutes,
   exertionOf,
@@ -1089,16 +1089,15 @@ function Scene() {
     )
 
   const speakerArt = artFor(scene.speaker ? index.characters.get(scene.speaker)?.art : undefined)
-  // How this speaker's people greet a person like the traveller. A received guest is
-  // addressed as one; a stranger is not. Nothing here rewrites the authored line.
-  const addressLine = scene.speaker
-    ? addressFor(
-        state,
-        index,
-        scene.speaker,
-        (state.narrative.relationships[scene.speaker]?.trust ?? 0) >= 2 ? 'guest' : 'stranger',
-      )
-    : null
+  // Only the form that means something. A stranger is not told how strangers are greeted;
+  // the guest line appears when the traveller is actually received — by this person's
+  // regard, or by the customs knack — so it reads as a small welcome, never a caption.
+  // The stranger form stays authored, for the reading that carries the forms (knack.customs).
+  const speakerId = scene.speaker
+  const received =
+    (speakerId ? (state.narrative.relationships[speakerId]?.trust ?? 0) : 0) >= 2 ||
+    knackHeld(state, 'knack.customs')
+  const addressLine = speakerId && received ? addressFor(state, index, speakerId, 'guest') : null
   // The beat's own picture, then the speaker's portrait. The stage never borrows the
   // place's hero, because the world behind this scene already shows that place.
   const sceneArt = artFor(scene.art)

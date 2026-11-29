@@ -58,9 +58,30 @@
         {
           "text": "Take the room.",
           "conditions": {
-            "moneyAtLeast": 3
+            "all": [
+              { "moneyAtLeast": 3 },
+              {
+                "any": [
+                  {
+                    "factionStanding": {
+                      "faction": "faction.ugarit.merchants",
+                      "dimension": "standing",
+                      "atLeast": 1
+                    }
+                  },
+                  {
+                    "relationship": {
+                      "character": "char.cyprus.shipti",
+                      "dimension": "trust",
+                      "atLeast": 2
+                    }
+                  },
+                  { "hasKnack": "knack.reference" }
+                ]
+              }
+            ]
           },
-          "unavailableNote": "You do not have three shekels for a room, and she is not running a charity.",
+          "unavailableNote": "Three shekels is not enough on its own: Shipti keeps the rooms for people she can name, and she cannot name you yet.",
           "effects": [
             {
               "money": -3

@@ -82,6 +82,10 @@ may withhold an answer; it may not withhold the choice.
 
 ## 7. Where this is enforced
 
+- **Standing counsel.** Every gate and every promise the slice ships has a person who
+  will answer for it, offered as one option at the top of that person's conversation and
+  repeated on every visit. The answer names a place, a person or a cost in plain words;
+  counsel may not pay, unlock or promise anything (ADR-0031).
 - Every approved story carries `## Reader`: what it assumes and what it must teach.
 - Every scene card's **What the player must understand** is written for this reader, in
   plain words.

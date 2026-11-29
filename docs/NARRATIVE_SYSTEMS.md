@@ -514,3 +514,58 @@ answers change; the brief is the only packet a drafting pass should read; the cl
 rubric separates communication bugs from chosen mystery; and twelve approved pages are the
 standard, read rather than scored. Start at `docs/design/canon/README.md` for what may be
 assumed and `.agents/skills/sotw-narrative-room/SKILL.md` for the pass itself.
+
+## 16. Standing counsel
+
+A traveller who does not know what to do next can ask a person who would know. This is
+not a tutorial, a hint button or a quest log; it is dialogue, and the person has a reason
+to answer.
+
+```ts
+// on DialogueDef
+counsel?: {
+  ask: string   // the option at the top of the conversation, in the speaker's voice
+  node: string  // the hub node it opens; its questions lead to the answer nodes
+}
+
+// on the answer node itself, next to the prose that answers it:
+resolves?: string  // the gate or promise thread this answer resolves
+```
+
+**One option, not a menu of hints.** The engine adds `counsel.ask` to the conversation's
+opening beats — the authored start and every `entries` target — and resolves it by an
+index one past the last authored answer, so no content file repeats the line and no
+mid-scene argument grows a help option. Choosing it moves the pending node to
+`counsel.node` inside the same graph.
+
+**Repeatable by construction.** Counsel sets no flag and spends nothing. The same question
+is there on the next visit, because being lost is not a resource and a player who is stuck
+twice must not be rationed.
+
+**Advice may not move the world.** An answer under the counsel node may carry only
+`relationship` and `knowledge`; `model:check` refuses money, goods, flags, journal
+entries, promises, passes, schedules and time. Counsel tells you where the hinge is, never
+opens the door.
+
+**A thread is proven where the prose is.** There is no list of threads beside the graph.
+The answer node itself carries `resolves`, naming the gate a traveller cannot pass or the
+promise they still owe. Coverage is read from those nodes: `model:check` walks the advice
+hub, and only a `resolves` on a node the hub reaches counts — not the hub itself, not a
+node of the conversation's ordinary opening, not a declaration the hub cannot reach. A
+thread may be answered by one node only (two nodes claiming it are an error), and a
+`resolves` naming something that is not an authored gate or promise is an error. Delete the
+answer and the thread becomes uncovered again; that is the point.
+
+**The right person.** Each proven thread must resolve to an authored gate or an authored
+promise, and the speaker must be the one the thread concerns: cast where a gate applies, or
+the character a promise belongs to. The union across all counsel graphs must cover every
+gate and every promise in the pack, so a thread can never ship without someone who will
+answer for it. Advice topics are gated by ordinary conditions (`promiseOpen`, standing, a
+pass) and hidden while they do not apply, so the questions offered match the trouble the
+traveller is actually in.
+
+**Authoring.** Write the option as a thing this person would let you ask, not as UI copy.
+Write the answers as what they would say — a place, a person, a cost, a reason — and let
+the player infer the plan. A general "where does a stranger begin" answer is worth having
+beside the thread-specific ones: it is the answer for a player who is lost before they
+have accepted anything.
