@@ -1,7 +1,7 @@
 # Status
 
 **Updated:** 2026-11-29 · **Phase:** M7 in progress — T01–T05 complete; M7-T06 is next
-**Health:** `pnpm check` green (21 gates) · 1,763 tests in 100 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `pnpm build` succeeds
+**Health:** `pnpm check` green (21 gates) · 1,765 tests in 100 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `pnpm build` succeeds
 **Closed milestones:** M0, M1, M2, M3, M4, M4b, M4c, M5, M6
 **Accepted evidence gaps:** M4 — four unticked evaluation items (three persona sessions, the fresh-reader session, price/duration tuning and the cut decision). Gate A passed under ADR-0017; the fresh-reader condition was met in M4b. Recorded and accepted, not open work.
 **Active task:** none — M7-T05 complete; M7-T06 (contracts) is next

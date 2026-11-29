@@ -795,6 +795,29 @@ describe('regional economies', () => {
     ).toMatch(/no band covers "good.grain"/)
   })
 
+  it('applies one band to a whole category when it names a category', () => {
+    expect(
+      errors(
+        withEconomy({
+          bands: [
+            { category: 'metal', min: 10, max: 14 },
+            { category: 'food', min: 2, max: 5 },
+          ],
+        }),
+      ),
+    ).toEqual([])
+    expect(
+      errors(
+        withEconomy({
+          bands: [
+            { category: 'metal', min: 1, max: 2 },
+            { category: 'food', min: 2, max: 5 },
+          ],
+        }),
+      ).join(' '),
+    ).toMatch(/outside its band/)
+  })
+
   it('refuses a produced good no market stocks and a currency the destination does not use', () => {
     expect(errors(withEconomy({ produces: ['good.tin'] })).join(' ')).toMatch(
       /stocked by no market/,

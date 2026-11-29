@@ -42,6 +42,30 @@ describe('deriveMarket', () => {
     expect(tenseCopper?.unitPrice).toBe(calmCopper?.unitPrice)
   })
 
+  it('moves the same category the other way when a glut arrives', () => {
+    const glut = {
+      ...ugarit,
+      states: ['glut'],
+      stateModifiers: [{ state: 'glut', multiplier: 0.7, categories: ['food'] }],
+    }
+    const glutIndex = {
+      ...index,
+      destinations: new Map(index.destinations).set('dest.ugarit', glut),
+    }
+    const glutState = state()
+    glutState.world.destinationStates['dest.ugarit'] = ['glut']
+    const calm = deriveMarket(state(), 'dest.ugarit', index)
+    const cheap = deriveMarket(glutState, 'dest.ugarit', glutIndex)
+
+    const calmGrain = calm?.offers.find((offer) => offer.item === 'good.grain')
+    const cheapGrain = cheap?.offers.find((offer) => offer.item === 'good.grain')
+    const calmCopper = calm?.offers.find((offer) => offer.item === 'good.copper')
+    const cheapCopper = cheap?.offers.find((offer) => offer.item === 'good.copper')
+
+    expect(cheapGrain?.unitPrice).toBeLessThan(calmGrain?.unitPrice ?? 0)
+    expect(cheapCopper?.unitPrice).toBe(calmCopper?.unitPrice)
+  })
+
   it('clamps an authored price at one silver rather than zero', () => {
     const cheap = {
       ...ugarit,
@@ -275,6 +299,44 @@ describe('trade quotes', () => {
     const closed = state()
     closed.world.phaseOverrides['region.levant'] = 'phase.levant.late'
     expect(quoteBuy(closed, gated, index, 'good.copper', 1)).toEqual({
+      ok: false,
+      reason: 'This market does not sell that.',
+    })
+  })
+
+  it('closes a row when the controlling faction is in another phase', () => {
+    const gated = {
+      ...ugarit,
+      market: {
+        ...ugarit.market,
+        goods: [
+          {
+            item: 'good.copper',
+            basePrice: 15,
+            stock: 3,
+            when: {
+              factionPhase: {
+                faction: 'faction.ugarit.palace',
+                phase: 'phase.levant.height',
+              },
+            },
+          },
+        ],
+      },
+    }
+    const open = state()
+    open.narrative.factions['faction.ugarit.palace'] = {
+      trust: 0,
+      favour: 0,
+      obligation: 0,
+      standing: 0,
+      suspicion: 0,
+      phase: 'phase.levant.height',
+    }
+    expect(quoteBuy(open, gated, index, 'good.copper', 1)).toMatchObject({ ok: true })
+
+    open.narrative.factions['faction.ugarit.palace']!.phase = 'phase.levant.late'
+    expect(quoteBuy(open, gated, index, 'good.copper', 1)).toEqual({
       ok: false,
       reason: 'This market does not sell that.',
     })

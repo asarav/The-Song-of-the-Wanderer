@@ -2608,3 +2608,15 @@ gate.ugarit-crossing-toll but is part of the conversation, not an answer to it` 
   1.25/weight, inside the 2/day and 5/weight ceiling. Checked-in `slice-copper-run` buys
   bronze in Cyprus, crosses and sells in Ugarit for a net 3 shekels after fare, toll and grain.
 - Verification: `pnpm check` 21/21, `pnpm build`, 1,763 tests in 100 files.
+
+## 2026-11-29 — M7-T05 verification — the market as it actually renders
+
+- Drove the running app with real saves at both ports. Ugarit (silver) shows the silver
+  definition line and a bronze row labelled "taken as Copper" at 8 against copper's 12;
+  selling one credited 8. Cyprus (copper) shows its copper note and lists bronze at its own
+  7 buy / 5 sell; selling one credited 5. The requested copper-basis destination with a
+  substitute row cannot coexist with the authored content, because that port lists bronze.
+- Regenerated `good-bronze.jpg` against the copper plate: same burlap, dark ground, warm low
+  light and single-object scale instead of the bright pile of nails; alt text updated.
+- Closed the audit gaps: category bands, faction-gated rows and a glut-price case now have
+  tests; removed the stale milestone note that still called T05b open.
