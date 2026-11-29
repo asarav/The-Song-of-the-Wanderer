@@ -95,7 +95,7 @@ describe('serialize / deserialize', () => {
   it('reports a missing migration rather than guessing', () => {
     const envelope = { saveVersion: 0, seed: 'x' }
     expect(migrateOnce(envelope, 0)).not.toBeNull()
-    expect(Object.keys(MIGRATIONS)).toEqual(['0', '1', '2', '3', '4', '5', '6', '7', '8'])
+    expect(Object.keys(MIGRATIONS)).toEqual(['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'])
     expect(migrateOnce(envelope, 42)).toBeNull()
   })
 
@@ -231,6 +231,45 @@ describe('migration registry', () => {
       const migrated = migration.migrate({ saveVersion: migration.from })
       expect(migrated.saveVersion).toBe(migration.to)
     }
+  })
+
+  it('migrates and round-trips a v9 envelope with no obligation ledger', () => {
+    const state = stateA()
+    const envelope = serialize(state, { savedAt })
+    const legacy = JSON.parse(JSON.stringify(envelope)) as {
+      saveVersion: number
+      state: { meta: { saveVersion: number }; narrative: Record<string, unknown> }
+    }
+    legacy.saveVersion = 9
+    legacy.state.meta.saveVersion = 9
+    delete legacy.state.narrative.obligations
+
+    const loaded = deserialize(legacy)
+    expect(loaded.ok).toBe(true)
+    if (!loaded.ok) return
+    expect(loaded.migratedFrom).toBe(9)
+    expect(loaded.state.narrative.obligations).toEqual([])
+    expect(loaded.state.meta.saveVersion).toBe(SAVE_FORMAT_VERSION)
+    expect(deserialize(JSON.parse(JSON.stringify(serialize(loaded.state, { savedAt })))).ok).toBe(
+      true,
+    )
+  })
+
+  it('opens a v9 save with an empty institutional obligation ledger', () => {
+    const migrated = migrateOnce(
+      {
+        saveVersion: 9,
+        state: {
+          narrative: { promises: [] },
+        },
+      },
+      9,
+    )
+    expect(migrated).not.toBeNull()
+    const state = (migrated?.state ?? {}) as Record<string, never>
+    const narrative = state.narrative as unknown as { obligations: unknown[] }
+    expect(narrative.obligations).toEqual([])
+    expect(migrated?.saveVersion).toBe(10)
   })
 
   it('opens a v8 save with an empty character slate and its slice flags scoped', () => {

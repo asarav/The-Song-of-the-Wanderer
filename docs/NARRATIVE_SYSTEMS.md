@@ -403,6 +403,9 @@ Rules:
 
 - Faction standing is separate from personal relationships (`WORLD_MODEL.md` §8).
 - Promises and debts are explicit records with due dates, not hidden numbers.
+- Institutional obligations are a separate ledger (`narrative.obligations`) because
+  either side may be a faction or a character (ADR-0026). They do not rewrite a personal
+  promise, and a faction dimension named `obligation` is not a substitute for a record.
 - Decay is authored, not automatic: absence can cool a friendship only where a scene or
   event says so.
 - Betrayal and forgiveness are events, not a meter crossing a threshold.

@@ -19,13 +19,7 @@ import { z } from 'zod'
 
 import { RNG_STREAMS } from '../rng'
 
-export const LANGUAGE_TIERS = [
-  'unfamiliar',
-  'basic',
-  'conversational',
-  'fluent',
-  'deep',
-] as const
+export const LANGUAGE_TIERS = ['unfamiliar', 'basic', 'conversational', 'fluent', 'deep'] as const
 export type LanguageTier = (typeof LANGUAGE_TIERS)[number]
 
 export const RELATIONSHIP_DIMENSIONS = [
@@ -46,13 +40,7 @@ export const FACTION_DIMENSIONS = [
 ] as const
 export type FactionDimension = (typeof FACTION_DIMENSIONS)[number]
 
-export const CHARACTER_STATUSES = [
-  'alive',
-  'missing',
-  'dead',
-  'displaced',
-  'unknown',
-] as const
+export const CHARACTER_STATUSES = ['alive', 'missing', 'dead', 'displaced', 'unknown'] as const
 export type CharacterStatus = (typeof CHARACTER_STATUSES)[number]
 
 export const KNOWLEDGE_SOURCES = [
@@ -419,7 +407,11 @@ export const CharacterStateSchema = z
     /** What they are known for, by region, faction and stratum. Derived bands, stored deltas. */
     fame: z.record(z.string(), z.int().min(-5).max(5)).optional(),
     position: z
-      .object({ role: z.string().min(1), rank: z.string().optional(), institution: z.string().optional() })
+      .object({
+        role: z.string().min(1),
+        rank: z.string().optional(),
+        institution: z.string().optional(),
+      })
       .strict()
       .optional(),
     allegiances: z
@@ -470,6 +462,40 @@ export const PromiseSchema = z
   })
   .strict()
 
+/**
+ * An institutional obligation: one institution or named person owes another. Personal
+ * promises stay in `promises`; this record exists so a palace can owe a merchant house
+ * without making the traveller a party to it.
+ */
+export const OBLIGATION_KINDS = ['duty', 'debt', 'favour'] as const
+export type ObligationKind = (typeof OBLIGATION_KINDS)[number]
+export const OBLIGATION_STATUSES = ['open', 'settled', 'broken'] as const
+export type ObligationStatus = (typeof OBLIGATION_STATUSES)[number]
+
+export const ObligationPartySchema = z
+  .object({
+    kind: z.enum(['faction', 'character']),
+    id: IdSchema,
+  })
+  .strict()
+
+export const ObligationSchema = z
+  .object({
+    id: IdSchema,
+    debtor: ObligationPartySchema,
+    creditor: ObligationPartySchema,
+    kind: z.enum(OBLIGATION_KINDS),
+    text: z.string().min(1),
+    openedDay: DaySchema,
+    dueDay: DaySchema.optional(),
+    status: z.enum(OBLIGATION_STATUSES),
+    closedDay: DaySchema.optional(),
+  })
+  .strict()
+
+export type ObligationParty = z.infer<typeof ObligationPartySchema>
+export type Obligation = z.infer<typeof ObligationSchema>
+
 export const PendingSceneSchema = z
   .object({
     kind: z.literal('dialogue'),
@@ -508,6 +534,8 @@ export const NarrativeSchema = z
     factions: z.record(z.string(), FactionStateSchema),
     /** Explicit promises and debts, owned by the character who is owed. */
     promises: z.array(PromiseSchema),
+    /** Institutional obligations where either side may be a faction or a character. */
+    obligations: z.array(ObligationSchema).default([]),
     pending: PendingSceneSchema.nullable(),
     journey: JourneySchema.nullable(),
     storyletCooldowns: z.record(z.string(), DaySchema),

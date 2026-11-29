@@ -14,13 +14,13 @@ history through authored rules — without an economic simulation.
 
 ### M7-T01 — Factions and obligations
 
-- [ ] `FactionDef`: type, ideology, interests, goals, resources, hierarchy, territory,
+- [x] `FactionDef`: type, ideology, interests, goals, resources, hierarchy, territory,
       members, symbols, rituals, parent faction, phase state.
-- [ ] Internal currents and sub-factions; no faction is a monolith.
-- [ ] Relationship fields: trust, favor, obligation, standing, suspicion.
-- [ ] Obligations between factions and between factions and characters.
-- [ ] Conflicts with authored goals; no automatic war resolution.
-- [ ] Tests: obligation creation/expiry, relationship changes, nested factions, currents.
+- [x] Internal currents and sub-factions; no faction is a monolith.
+- [x] Relationship fields: trust, favor, obligation, standing, suspicion.
+- [x] Obligations between factions and between factions and characters.
+- [x] Conflicts with authored goals; no automatic war resolution.
+- [x] Tests: obligation creation/expiry, relationship changes, nested factions, currents.
 
 ### M7-T02 — Political consequences
 

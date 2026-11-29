@@ -1,10 +1,10 @@
 # Status
 
-**Updated:** 2026-11-29 · **Phase:** M6 complete — characters, arcs, lineages and the slice port
-**Health:** `pnpm check` green (21 gates) · 1,566 tests in 89 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `prose:lint` 0/0 · `pnpm build` succeeds
+**Updated:** 2026-11-29 · **Phase:** M7 in progress — M7-T01 complete; M7-T02 is next
+**Health:** `pnpm check` green (21 gates) · 1,577 tests in 90 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `prose:lint` 0/0 · `pnpm build` succeeds
 **Closed milestones:** M0, M1, M2, M3, M4, M4b, M4c, M5, M6
 **Accepted evidence gaps:** M4 — four unticked evaluation items (three persona sessions, the fresh-reader session, price/duration tuning and the cut decision). Gate A passed under ADR-0017; the fresh-reader condition was met in M4b. Recorded and accepted, not open work.
-**Active task:** none — the bounded breadth pass is complete; M7 is next
+**Active task:** none — M7-T01 complete; M7-T02 is next
 
 This file is the shared memory between sessions. Rewrite it at the end of a work
 session; do not append. History belongs in `WORKLOG.md`.
@@ -15,10 +15,10 @@ session; do not append. History belongs in `WORKLOG.md`.
   authored data; facts are declared, asserted and cited; characters have definitions,
   itineraries, obligations, reactions, memory and authored arcs; families carry generations
   and inheritance across a hundred-year jump.
-- **Save format is v9.** The v8 → v9 migration gives every known character empty fame,
-  allegiance and memory, and scopes slice dialogue flags onto the character. Lineage,
-  recognition and storylet state reuse existing tables and flags, so no further migration
-  was needed.
+- **Save format is v10.** The v9 → v10 migration adds the institutional obligation ledger
+  and leaves personal promises untouched. Earlier migrations still give every known
+  character empty fame, allegiance and memory and scope slice dialogue flags onto the
+  character.
 - **The reader is canon.** `docs/design/07-player.md` defines the modern adult the prose
   writes for, the seven legibility rules and the reader test. Every approved story now
   carries `## Reader` and `## Review`; `story:check` requires both, and the room's brief,
@@ -42,7 +42,7 @@ session; do not append. History belongs in `WORKLOG.md`.
   passage, resolve crossing scenes, rest and work.
 - Living time: five seasons, three observances, one reported sign, deterministic weather,
   and prices and road risk that move with the season.
-- Save v9, autosave/manual save, text size, reduced motion, color-name preference.
+- Save v10, autosave/manual save, text size, reduced motion, color-name preference.
 - The Status screen shows each promise and each moving arc as a **band** (hostile…close),
   never a raw score. Promises can break; Shipti's brother promise names a due day.
 - **Amnit's arc** runs from the first Ugarit meeting to a delayed spring beat on Cyprus and
@@ -52,8 +52,9 @@ session; do not append. History belongs in `WORKLOG.md`.
 
 ## The machine
 
-- **State** is partitioned (ADR-0005). v9 adds `characterStates[id].fame/position/
-  allegiances/memory` (ADR-0007 amendment). Derived values are still never stored.
+- **State** is partitioned (ADR-0005). v10 adds `narrative.obligations` for institutional
+  debts; v9 added `characterStates[id].fame/position/allegiances/memory` (ADR-0007
+  amendment). Derived values are still never stored.
 - **Truth and knowledge stay apart** (ADR-0004). Character memory is coarse and may be
   wrong; `world.facts` remains the truth ledger.
 - **Characters are authored data** (`characters/`), validated by `pnpm narrative:check`:
@@ -71,6 +72,11 @@ session; do not append. History belongs in `WORKLOG.md`.
   inheritance rule once.
 - **Recognition** (`narrative/recognition.ts`, ADR-0025): every rule names a mundane basis;
   `claims-divine` requires an authored ambiguity note; local names live per region.
+- **Factions are institutions** (`society/`, ADR-0026): authored goals, resources,
+  hierarchy, members, territory, symbols, rituals, parent/currents, relationships and
+  conflicts are validated. Institutional obligations live in their own ledger; a conflict
+  is a report and never starts a war. The five player-facing faction dimensions are
+  unchanged.
 - **Storylets** (`narrative/storylets.ts`): events with `kind: "storylet"`, a pool
   (arrival/market/harbor/road/temple/evening) and tags. The director skips cooldowns,
   avoids the last two tones, and never repeats a storylet when a fresh one is eligible.
@@ -83,10 +89,9 @@ session; do not append. History belongs in `WORKLOG.md`.
 
 ## Open work
 
-- **Handoff (needs you)** — the breadth pass and this reconciliation leave the working
-  tree uncommitted; preserving or committing the changed paths is the only remaining human
-  decision. Nothing was staged or committed.
-- **M7** — the next milestone, unblocked and not started: factions, culture and economy
-  depth, including the mobile groups and transport-derived capacity that left M5.
+- **M7-T02** — the next task: political consequences, access gates, route permissions and
+  the first use of institutional obligations for permission and checkpoints.
+- **M7-T03–T10** — culture, languages, goods/economy, contracts, transport, hospitality,
+  the slice port and balance remain unstarted.
 - **Art debt** — 78 legacy borrowings in 10 city dialogue files; unchanged.
 - **Content debt** — 11 legacy scene contracts remain recorded in `coverage.json`.

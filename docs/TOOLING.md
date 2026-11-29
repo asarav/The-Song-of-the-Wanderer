@@ -170,6 +170,9 @@ For each pack and region:
 - characters missing position, allegiance, wants, fears, or reaction rules,
 - characters appearing once with no narrative function,
 - factions missing interests, territory, obligations, or phase states,
+- factions with dangling members, territories, parents or currents; parent/current mismatches
+  and cycles; conflicts naming a goal the target faction does not hold; duplicate
+  institutional obligation ids,
 - major arcs with no reachable resolution,
 - storylet pools with fewer than N entries,
 - observances without a calendar; works without variants or knowledge paths,

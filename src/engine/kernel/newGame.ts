@@ -9,6 +9,7 @@
 import { createDslContent, type ContentIndex } from '../content'
 import { advanceGenerations, applyEvent, isEligible, openArcs, recognise } from '../narrative'
 import { RngCursor } from '../rng'
+import { seedFactionObligations } from '../society'
 import {
   createInitialState,
   DEFAULT_DIFFICULTY,
@@ -43,6 +44,8 @@ export function newGame(input: NewGameInput, index: ContentIndex): NewGameResult
   openArcs(ctx.state, index)
   // The opening generation of every family exists; nobody later has been born yet.
   advanceGenerations(ctx)
+  // Authored institutional obligations become live records once, at the start of the run.
+  seedFactionObligations(ctx)
 
   const destination = index.destinations.get(state.player.location)
   const arrival = destination?.onArrival ? index.events.get(destination.onArrival) : undefined

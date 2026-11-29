@@ -20,6 +20,7 @@ import {
   runDirector,
 } from '../narrative'
 import { RngCursor } from '../rng'
+import { expireObligations } from '../society'
 import { cloneState, type GameState } from '../state'
 import { advanceDays } from '../time'
 import { exertionOf, quoteTravel } from '../world'
@@ -61,6 +62,7 @@ const advanceTime: Handler = (ctx, command) => {
   ctx.state = advanceDays(ctx.state, command.days)
   ctx.events.push({ type: 'TimeAdvanced', days: command.days, day: ctx.state.calendar.day })
   expirePromises(ctx)
+  expireObligations(ctx)
   advanceGenerations(ctx)
   runDirector(ctx)
   // Time in a settled place is not only the clock: water, shade and a roof are
@@ -82,6 +84,7 @@ const rest: Handler = (ctx, command) => {
   ctx.state = advanceDays(ctx.state, command.days)
   ctx.events.push({ type: 'TimeAdvanced', days: command.days, day: ctx.state.calendar.day })
   expirePromises(ctx)
+  expireObligations(ctx)
   advanceGenerations(ctx)
   runDirector(ctx)
   // Rest is the only command that restores the one stamina track. Spending a day at a
@@ -114,6 +117,7 @@ const work: Handler = (ctx, command) => {
   ctx.state = advanceDays(ctx.state, command.days)
   ctx.events.push({ type: 'TimeAdvanced', days: command.days, day: ctx.state.calendar.day })
   expirePromises(ctx)
+  expireObligations(ctx)
   advanceGenerations(ctx)
   runDirector(ctx)
   applyEffects([{ money: command.days * 3 }, { stamina: -command.days }], ctx)
@@ -143,9 +147,7 @@ const travel: Handler = (ctx, command) => {
     [
       { money: -quote.mode.baseCost },
       { stamina: -exertion },
-      ...(provisions > 0
-        ? [{ items: { item: 'good.grain', quantity: -provisions } }]
-        : []),
+      ...(provisions > 0 ? [{ items: { item: 'good.grain', quantity: -provisions } }] : []),
     ],
     ctx,
   )
@@ -190,10 +192,7 @@ const sell: Handler = (ctx, command) => {
   if (!quote.ok) return quote.reason ?? 'That trade is not possible.'
 
   applyEffects(
-    [
-      { items: { item: command.item, quantity: -command.quantity } },
-      { money: quote.total ?? 0 },
-    ],
+    [{ items: { item: command.item, quantity: -command.quantity } }, { money: quote.total ?? 0 }],
     ctx,
   )
   return null

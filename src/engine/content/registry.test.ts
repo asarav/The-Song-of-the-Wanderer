@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { buildContentIndex, createDslContent, type RawEntityFile, type RawPack } from './registry'
-import type { EntityFolder } from './schema'
+import { FactionSchema, type EntityFolder } from './schema'
 
 const fiction = { confidence: 'fictional' as const, sources: [] }
 
@@ -413,6 +413,167 @@ describe('buildContentIndex', () => {
     )
     const result = buildContentIndex([pack(entities)])
     expect(result.issues.some((entry) => entry.message.startsWith('effects:'))).toBe(true)
+  })
+
+  it('accepts a fully authored faction with currents, relationships and obligations', () => {
+    const entities = baseEntities().map((entity) =>
+      entity.folder === 'factions'
+        ? file('factions', 'palace', {
+            ...(entity.data as Record<string, unknown>),
+            goals: [{ id: 'goal.harbour', text: 'Keep the harbour dues' }],
+            currents: ['faction.ugarit.harbour'],
+          })
+        : entity,
+    )
+    entities.push(
+      file('factions', 'harbour', {
+        id: 'faction.ugarit.harbour',
+        name: 'The harbour office',
+        type: 'guild',
+        interests: ['pilots and moorings'],
+        ideology: { id: 'ideology.service', text: 'The harbour belongs to those who keep it' },
+        goals: [{ id: 'goal.pilots', text: 'Keep the pilots paid' }],
+        resources: [{ id: 'resource.boats', text: 'Two pilot boats' }],
+        hierarchy: [{ id: 'rank.harbourmaster', name: 'Harbourmaster', authority: 'moorings' }],
+        members: ['char.ugarit.amnit'],
+        territory: ['dest.ugarit'],
+        relationships: [
+          {
+            faction: 'faction.ugarit.palace',
+            trust: 1,
+            favour: 0,
+            obligation: 1,
+            standing: 1,
+            suspicion: 0,
+          },
+        ],
+        obligations: [
+          {
+            id: 'obligation.harbour-palace',
+            counterpart: { kind: 'faction', id: 'faction.ugarit.palace' },
+            direction: 'owed',
+            kind: 'favour',
+            text: 'The palace owes the harbour office a pilot',
+            dueInDays: 5,
+          },
+          {
+            id: 'obligation.harbour-amnit',
+            counterpart: { kind: 'character', id: 'char.ugarit.amnit' },
+            direction: 'owes',
+            kind: 'duty',
+            text: 'The harbour office owes Amnit a mooring',
+          },
+        ],
+        conflicts: [
+          { faction: 'faction.ugarit.palace', goal: 'goal.harbour', text: 'Who sets the dues' },
+        ],
+        symbols: [{ id: 'symbol.pilot-mark', text: 'A blue mark on the prow' }],
+        rituals: [{ id: 'ritual.opening', text: 'The harbour is opened at dawn' }],
+        parent: 'faction.ugarit.palace',
+        provenance: fiction,
+      }),
+    )
+
+    const result = buildContentIndex([pack(entities)])
+    expect(result.issues).toEqual([])
+    expect(result.index.factions.get('faction.ugarit.harbour')?.parent).toBe(
+      'faction.ugarit.palace',
+    )
+  })
+
+  it('rejects a current whose parent does not agree and a dangling member', () => {
+    const entities = baseEntities().map((entity) =>
+      entity.folder === 'factions'
+        ? file('factions', 'palace', {
+            ...(entity.data as Record<string, unknown>),
+            currents: ['faction.ugarit.harbour'],
+          })
+        : entity,
+    )
+    entities.push(
+      file('factions', 'harbour', {
+        id: 'faction.ugarit.harbour',
+        name: 'The harbour office',
+        type: 'guild',
+        interests: ['pilots'],
+        members: ['char.nowhere'],
+        provenance: fiction,
+      }),
+    )
+    const messages = buildContentIndex([pack(entities)]).issues.map((entry) => entry.message)
+    expect(messages).toContain(
+      'current "faction.ugarit.harbour" must name "faction.ugarit.palace" as parent',
+    )
+    expect(
+      messages.some((message) => message.includes('members references unknown character')),
+    ).toBe(true)
+  })
+
+  it('rejects a parent cycle', () => {
+    const entities = baseEntities().map((entity) =>
+      entity.folder === 'factions'
+        ? file('factions', 'palace', {
+            ...(entity.data as Record<string, unknown>),
+            parent: 'faction.ugarit.harbour',
+            currents: ['faction.ugarit.harbour'],
+          })
+        : entity,
+    )
+    entities.push(
+      file('factions', 'harbour', {
+        id: 'faction.ugarit.harbour',
+        name: 'The harbour office',
+        type: 'guild',
+        interests: ['pilots'],
+        parent: 'faction.ugarit.palace',
+        currents: ['faction.ugarit.palace'],
+        provenance: fiction,
+      }),
+    )
+    const messages = buildContentIndex([pack(entities)]).issues.map((entry) => entry.message)
+    expect(messages.some((message) => message.startsWith('parent cycle includes'))).toBe(true)
+  })
+
+  it('accepts the full faction schema including phase states', () => {
+    const parsed = FactionSchema.safeParse({
+      id: 'faction.test',
+      name: 'A test court',
+      type: 'court',
+      interests: ['the harbour'],
+      ideology: { id: 'ideology.test', text: 'Order is a debt' },
+      goals: [{ id: 'goal.test', text: 'Hold the gate' }],
+      resources: [{ id: 'resource.test', text: 'One gate' }],
+      hierarchy: [{ id: 'rank.test', name: 'Keeper' }],
+      members: ['char.test'],
+      territory: ['dest.test'],
+      relationships: [
+        {
+          faction: 'faction.other',
+          trust: 1,
+          favour: 2,
+          obligation: 3,
+          standing: 4,
+          suspicion: 5,
+        },
+      ],
+      obligations: [
+        {
+          id: 'obligation.test',
+          counterpart: { kind: 'character', id: 'char.test' },
+          direction: 'owes',
+          kind: 'debt',
+          text: 'A measure of grain',
+        },
+      ],
+      conflicts: [{ faction: 'faction.other', goal: 'goal.other' }],
+      symbols: [{ id: 'symbol.test', text: 'A sealed door' }],
+      rituals: [{ id: 'ritual.test', text: 'The gate is closed at dusk' }],
+      phaseStates: [{ phase: 'phase.test' }],
+      parent: 'faction.root',
+      currents: ['faction.child'],
+      provenance: fiction,
+    })
+    expect(parsed.success).toBe(true)
   })
 
   it('warns when content is not declared in the manifest', () => {

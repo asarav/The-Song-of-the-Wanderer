@@ -6,7 +6,7 @@
  * pre-release shape used to prove the chain works and to keep the checked-in fixture
  * honest; v1 introduced the partitioned state, v2 added the cargo cost basis, v3 the
  * reserve, v4 afflictions plus the hazard RNG stream, v5 the chosen road, v6 remembered
- * topics, and v7 the direction of every promise.
+ * topics, v7 the direction of every promise, and v10 institutional obligations.
  */
 
 import { createInitialState, DEFAULT_DIFFICULTY, STAMINA_MAX } from '../state'
@@ -155,9 +155,7 @@ function migrateV4ToV5(input: RawSave): RawSave {
     saveVersion: 5,
     state: {
       ...state,
-      ...(meta
-        ? { meta: { ...meta, saveVersion: 5, difficulty: DEFAULT_DIFFICULTY } }
-        : {}),
+      ...(meta ? { meta: { ...meta, saveVersion: 5, difficulty: DEFAULT_DIFFICULTY } } : {}),
     },
   }
 }
@@ -317,9 +315,31 @@ function migrateV8ToV9(input: RawSave): RawSave {
     state: {
       ...state,
       ...(meta ? { meta: { ...meta, saveVersion: 9 } } : {}),
-      ...(narrative
-        ? { narrative: { ...narrative, characterStates: migratedCharacters } }
-        : {}),
+      ...(narrative ? { narrative: { ...narrative, characterStates: migratedCharacters } } : {}),
+    },
+  }
+}
+
+/**
+ * v9 → v10.
+ *
+ * Institutional obligations are a new ledger. A v9 run had personal promises but no
+ * faction-to-faction records, so the only truthful migration is an empty list.
+ */
+function migrateV9ToV10(input: RawSave): RawSave {
+  const state = asRecord(input.state)
+  if (!state) return { ...input, saveVersion: 10 }
+
+  const meta = asRecord(state.meta)
+  const narrative = asRecord(state.narrative)
+
+  return {
+    ...input,
+    saveVersion: 10,
+    state: {
+      ...state,
+      ...(meta ? { meta: { ...meta, saveVersion: 10 } } : {}),
+      ...(narrative ? { narrative: { ...narrative, obligations: [] } } : {}),
     },
   }
 }
@@ -335,6 +355,7 @@ export const MIGRATIONS: Record<number, Migration> = {
   6: { from: 6, to: 7, migrate: migrateV6ToV7 },
   7: { from: 7, to: 8, migrate: migrateV7ToV8 },
   8: { from: 8, to: 9, migrate: migrateV8ToV9 },
+  9: { from: 9, to: 10, migrate: migrateV9ToV10 },
 }
 
 /**

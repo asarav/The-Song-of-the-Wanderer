@@ -2212,3 +2212,22 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
   started.
 - Verification: 1,566 tests in 89 files; `pnpm check` 21/21 and `pnpm build` pass. The
   working tree remains uncommitted and unstaged.
+
+## 2026-11-29 — M7-T01 factions, currents and institutional obligations
+- Extended `FactionDef` with ideology, goals, resources, hierarchy, territory, members,
+  symbols, rituals, phase states, parent/currents, relationships, authored institutional
+  obligations and conflicts. Existing minimal faction files remain valid until T09.
+- Added registry validation for dangling members, territories, factions and phases;
+  parent/current mismatches and cycles; duplicate definition ids; conflicts whose goal the
+  target faction does not hold; and duplicate institutional obligation ids.
+- Added the `society` module: currents, lineage and conflict queries, plus a separate
+  `narrative.obligations` ledger where either side may be a faction or character. Authored
+  obligations seed once; open/settle/expire events are deterministic. Conflicts never
+  change standing or declare war.
+- Save v10 adds the empty obligation ledger for v9 saves. Personal promises are unchanged.
+  Updated the save fixtures and the golden opening-state projection.
+- ADR-0026 records the separation from personal promises and the no-automatic-war rule.
+  No new character, scene, card, story, arc or route was added; no character or arc canon
+  was rewritten.
+- Verification: 1,577 tests in 90 files; `pnpm check` 21/21; `pnpm build` passes. Not
+  pushed and no PR opened.

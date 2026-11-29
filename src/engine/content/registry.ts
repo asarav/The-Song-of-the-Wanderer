@@ -480,6 +480,99 @@ export function buildContentIndex(packs: RawPack[]): BuildResult {
     }
   }
 
+  const factionGoals = new Map<string, Set<string>>()
+  const obligationIds = new Set<string>()
+  for (const [id, faction] of index.factions) {
+    const path = `factions/${id}`
+    for (const member of faction.members ?? [])
+      requireRef(index, issues, 'characters', member, path, 'members')
+    for (const territory of faction.territory ?? [])
+      requireRef(index, issues, 'destinations', territory, path, 'territory')
+    for (const phase of faction.phaseStates ?? [])
+      requireRef(index, issues, 'phases', phase.phase, path, 'phaseStates')
+    for (const relationship of faction.relationships ?? [])
+      requireRef(index, issues, 'factions', relationship.faction, path, 'relationships')
+
+    const seen = new Set<string>()
+    for (const goal of faction.goals ?? []) {
+      if (seen.has(goal.id)) issue(issues, path, `duplicate goal "${goal.id}"`)
+      seen.add(goal.id)
+    }
+    factionGoals.set(id, new Set(seen))
+
+    for (const [field, entries] of [
+      ['hierarchy', faction.hierarchy ?? []],
+      ['symbols', faction.symbols ?? []],
+      ['rituals', faction.rituals ?? []],
+    ] as const) {
+      const local = new Set<string>()
+      for (const entry of entries) {
+        if (local.has(entry.id)) issue(issues, path, `duplicate ${field} "${entry.id}"`)
+        local.add(entry.id)
+      }
+    }
+
+    if (faction.parent) {
+      requireRef(index, issues, 'factions', faction.parent, path, 'parent')
+      if (faction.parent === id) issue(issues, path, 'a faction cannot be its own parent')
+    }
+    for (const current of faction.currents ?? [])
+      requireRef(index, issues, 'factions', current, path, 'currents')
+
+    for (const obligation of faction.obligations ?? []) {
+      if (obligationIds.has(obligation.id)) {
+        issue(issues, path, `duplicate institutional obligation "${obligation.id}"`)
+      }
+      obligationIds.add(obligation.id)
+      requireRef(
+        index,
+        issues,
+        obligation.counterpart.kind === 'faction' ? 'factions' : 'characters',
+        obligation.counterpart.id,
+        path,
+        `obligations.${obligation.id}.counterpart`,
+      )
+    }
+  }
+
+  for (const [id, faction] of index.factions) {
+    const path = `factions/${id}`
+    for (const current of faction.currents ?? []) {
+      const child = index.factions.get(current)
+      if (child && child.parent !== id) {
+        issue(issues, path, `current "${current}" must name "${id}" as parent`)
+      }
+    }
+    if (faction.parent) {
+      const parent = index.factions.get(faction.parent)
+      if (parent && !(parent.currents ?? []).includes(id)) {
+        issue(issues, path, `parent "${faction.parent}" must list "${id}" as a current`)
+      }
+    }
+
+    const lineage = new Set<string>()
+    let cursor: string | undefined = id
+    while (cursor) {
+      if (lineage.has(cursor)) {
+        issue(issues, path, `parent cycle includes "${cursor}"`)
+        break
+      }
+      lineage.add(cursor)
+      cursor = index.factions.get(cursor)?.parent
+    }
+
+    for (const conflict of faction.conflicts ?? []) {
+      requireRef(index, issues, 'factions', conflict.faction, path, 'conflicts')
+      if (!factionGoals.get(conflict.faction)?.has(conflict.goal)) {
+        issue(
+          issues,
+          path,
+          `conflict goal "${conflict.goal}" is not a goal of "${conflict.faction}"`,
+        )
+      }
+    }
+  }
+
   for (const [id, route] of index.routes) {
     const path = `routes/${id}`
     requireRef(index, issues, 'destinations', route.from, path, 'from')
@@ -626,9 +719,7 @@ export function createDslContent(index: ContentIndex): DslContent {
     hasCharacter: (id) => index.characters.has(id),
     characterHome: (id) => index.characters.get(id)?.home,
     characterAllegiance: (id, kind) => {
-      const allegiance = index.characters
-        .get(id)
-        ?.allegiances?.find((entry) => entry.kind === kind)
+      const allegiance = index.characters.get(id)?.allegiances?.find((entry) => entry.kind === kind)
       return allegiance?.faction ?? allegiance?.household ?? allegiance?.character
     },
     routeExists: (id) => index.routes.has(id),
@@ -683,7 +774,14 @@ function checkTimelineReferences(index: ContentIndex, issues: ContentIssue[]): v
 
   for (const [id, rumor] of index.rumors) {
     const path = `rumors/${id}`
-    requireRef(index, issues, rumor.aboutKind === 'event' ? 'events' : 'facts', rumor.about, path, 'about')
+    requireRef(
+      index,
+      issues,
+      rumor.aboutKind === 'event' ? 'events' : 'facts',
+      rumor.about,
+      path,
+      'about',
+    )
     for (const hop of rumor.hops)
       requireRef(index, issues, 'destinations', hop.destination, path, 'hops')
     if (rumor.sourceDestination)

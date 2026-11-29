@@ -727,29 +727,46 @@ family that lists them. See ADR-0025 for recognition, and `NARRATIVE_SYSTEMS.md`
 ```ts
 type FactionDef = {
   id: FactionId
-  type: 'court' | 'temple' | 'household' | 'guild' | 'army' | 'cult' | 'community' | ...
-  ideology: IdeologyRef
+  type: 'court' | 'temple' | 'household' | 'guild' | 'army' | 'cult' | 'community'
   interests: string[]
-  goals: GoalId[]
-  resources: ResourceRef[]
-  hierarchy: RankDef[]
-  members: CharacterId[]
-  territory: DestinationId[]
-  relationships: FactionRelationship[]
-  obligations: ObligationRef[]
-  conflicts: ConflictRef[]
-  secrets: SecretRef[]
-  symbols: SymbolRef[]
-  rituals: RitualRef[]
-  phaseStates: FactionPhaseState[]
+  ideology?: { id: string; text: string }
+  goals?: { id: string; text: string }[]
+  resources?: { id: string; text: string }[]
+  hierarchy?: { id: string; name: string; authority?: string }[]
+  members?: CharacterId[]
+  territory?: DestinationId[]
+  relationships?: FactionRelationship[]
+  obligations?: FactionObligationSeed[]
+  conflicts?: { faction: FactionId; goal: string; text?: string }[]
+  symbols?: { id: string; text: string }[]
+  rituals?: { id: string; text: string }[]
+  phaseStates?: { phase: PhaseId; note?: string }[]
+  parent?: FactionId
   currents?: FactionId[]          // internal tendencies, not monoliths
   provenance: Provenance
 }
+
+type FactionObligationSeed = {
+  id: string
+  counterpart: { kind: 'faction' | 'character'; id: string }
+  direction: 'owes' | 'owed'
+  kind: 'duty' | 'debt' | 'favour'
+  text: string
+  dueInDays?: number
+}
 ```
 
-Faction state records standing, control, obligations, conflicts, membership, and phase.
+Faction state records trust, favour, obligation, standing, suspicion and phase. The five
+player-facing dimensions are unchanged. Institutional obligations are not personal
+promises: `narrative.obligations` records a debtor and creditor that may each be a faction
+or a character, plus a due day and status (ADR-0026). An authored `obligations` entry seeds
+that ledger once at the start of a run.
+
 Factions are not monolithic: `currents` lets a court contain a rival faction, a temple
-contain a reform movement, or a merchant house contain a cadet branch.
+contain a reform movement, or a merchant house contain a cadet branch. A current names the
+containing faction as its `parent`, and the parent lists the current; cycles are rejected.
+A conflict names another faction's authored goal. It is a report, never an automatic war
+or a standing change.
 
 ## 11. Culture, language, religion, and works
 

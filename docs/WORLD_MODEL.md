@@ -298,6 +298,11 @@ designer stays in control of the map.
 | Dialogue | character knowledge, local state, phase | relationship and flag effects only |
 | Journal | facts the player learned, events witnessed | entries, map/character index updates |
 | Factions | control, obligations, conflict state | access, tolls, route permissions |
+
+Faction-to-faction and faction-to-character obligations live in
+`narrative.obligations`, not in the personal promise list. Authored faction conflicts name
+another faction's goal and remain reports until an event or scene acts on them; the model
+never declares war by comparing prose.
 | Arcs | phase, local pressure, world events | character beats, migrations, status |
 | Codex | phase-appropriate context | nothing (read-only) |
 
