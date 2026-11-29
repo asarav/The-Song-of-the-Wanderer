@@ -202,12 +202,17 @@ export function exertionOf(mode: TravelModeDef): number {
   return mode.exertion ?? Math.max(1, Math.ceil(mode.days / 2))
 }
 
-/** Validate a departure: known, open, requirements met, mode exists, cargo and fare fit. */
+/**
+ * Validate a departure: known, open, requirements met, mode exists, cargo and fare fit.
+ * `paidFare` is silver already spent on a booked place, so boarding does not charge it
+ * twice.
+ */
 export function quoteTravel(
   state: GameState,
   routeId: string,
   modeId: string,
   index: ContentIndex,
+  paidFare = 0,
 ): TravelQuote {
   const route = index.routes.get(routeId)
   if (!route) return { ok: false, reason: 'There is no such crossing.' }
@@ -224,7 +229,7 @@ export function quoteTravel(
   }
 
   const tolls = routeTolls(state, route, index).reduce((sum, toll) => sum + toll.amount, 0)
-  if (journeyFare(state, mode) + tolls > state.player.money) {
+  if (Math.max(0, journeyFare(state, mode) - paidFare) + tolls > state.player.money) {
     return { ok: false, reason: 'You cannot pay the passage.' }
   }
 

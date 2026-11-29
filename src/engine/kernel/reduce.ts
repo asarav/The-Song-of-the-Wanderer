@@ -8,7 +8,7 @@
 
 import { characterName, createDslContent, type ContentIndex } from '../content'
 import { applyEffects } from '../dsl'
-import { quoteBuy, quoteSell } from '../economy'
+import { cargoWeight, deriveService, quoteBuy, quoteSell } from '../economy'
 import { expireContracts } from '../contracts'
 import { resolveChoice, startDialogue } from '../narrative'
 import { continueJourney, startJourney } from '../narrative'
@@ -24,7 +24,7 @@ import { RngCursor } from '../rng'
 import { blockingGate, expireObligations } from '../society'
 import { cloneState, type GameState } from '../state'
 import { advanceDaysLearning } from '../culture'
-import { exertionOf, journeyFare, quoteTravel, routeTolls } from '../world'
+import { exertionOf, journeyFare, quoteTravel, routeProblem, routeTolls } from '../world'
 import {
   COMMAND_SCHEMAS,
   commandTypeOf,
@@ -51,6 +51,93 @@ function guardTravel(ctx: KernelContext): string | null {
   return null
 }
 
+/**
+ * A booked place is good for its departure day only. Waiting past the day loses the fare;
+ * a carrier that does not sail returns it. The record is cleared once, so no later command
+ * can charge or refund the same booking twice.
+ */
+function settleBooking(ctx: KernelContext): void {
+  const booking = ctx.state.narrative.booking
+  if (!booking) return
+  if (ctx.state.calendar.day < booking.departureDay) return
+
+  const route = ctx.index.routes.get(booking.route)
+  const service = route?.services?.find((candidate) => candidate.id === booking.service)
+  if (!route || !service) {
+    ctx.state.narrative.booking = null
+    return
+  }
+
+  if (deriveService(ctx.state, route, service, ctx.index).cancelled) {
+    ctx.state.narrative.booking = null
+    applyEffects([{ money: booking.farePaid }], ctx)
+    ctx.events.push({
+      type: 'PassageCancelled',
+      route: route.id,
+      service: service.id,
+      refund: booking.farePaid,
+    })
+    return
+  }
+
+  if (ctx.state.calendar.day > booking.departureDay) {
+    ctx.state.narrative.booking = null
+    ctx.events.push({
+      type: 'PassageMissed',
+      route: route.id,
+      service: service.id,
+      day: booking.departureDay,
+    })
+  }
+}
+
+/** Take a place aboard a scheduled passage; the fare is paid now, not at the rail. */
+const book: Handler = (ctx, command) => {
+  if (command.type !== 'book') return 'Wrong command.'
+  const blocked = guardTravel(ctx)
+  if (blocked) return blocked
+  if (ctx.state.narrative.pending) return 'Finish what is in front of you first.'
+  if (ctx.state.narrative.booking) return 'You have already taken a place aboard.'
+
+  const route = ctx.index.routes.get(command.route)
+  if (!route) return 'There is no such crossing.'
+  const problem = routeProblem(ctx.state, route, ctx.index)
+  if (problem) return problem
+  if (ctx.state.player.location !== route.from && ctx.state.player.location !== route.to) {
+    return 'You are not at either end of this crossing.'
+  }
+
+  const service = route.services?.find((candidate) => candidate.id === command.service)
+  if (!service) return 'No passage leaves this crossing under that name.'
+  const mode = route.modes.find((candidate) => candidate.id === service.mode)
+  if (!mode) return 'That passage has no boat.'
+
+  const view = deriveService(ctx.state, route, service, ctx.index)
+  if (view.cancelled) return view.cancelNote ?? 'That passage is not sailing.'
+  if (cargoWeight(ctx.state, ctx.index) > service.capacity) {
+    return 'Your cargo is too heavy for this passage.'
+  }
+  if (view.fare > ctx.state.player.money) return 'You cannot pay the passage.'
+
+  applyEffects([{ money: -view.fare }], ctx)
+  ctx.state.narrative.booking = {
+    service: service.id,
+    route: route.id,
+    mode: mode.id,
+    owner: service.owner.id,
+    departureDay: view.nextDeparture,
+    farePaid: view.fare,
+  }
+  ctx.events.push({
+    type: 'PassageBooked',
+    route: route.id,
+    service: service.id,
+    departureDay: view.nextDeparture,
+    fare: view.fare,
+  })
+  return null
+}
+
 const advanceTime: Handler = (ctx, command) => {
   if (command.type !== 'advanceTime') return 'Wrong command.'
   if (!Number.isInteger(command.days) || command.days < 0 || command.days > MAX_JUMP_DAYS) {
@@ -62,6 +149,7 @@ const advanceTime: Handler = (ctx, command) => {
 
   advanceDaysLearning(ctx, command.days)
   ctx.events.push({ type: 'TimeAdvanced', days: command.days, day: ctx.state.calendar.day })
+  settleBooking(ctx)
   expirePromises(ctx)
   expireObligations(ctx)
   for (const contract of expireContracts(ctx)) {
@@ -87,6 +175,7 @@ const rest: Handler = (ctx, command) => {
 
   advanceDaysLearning(ctx, command.days)
   ctx.events.push({ type: 'TimeAdvanced', days: command.days, day: ctx.state.calendar.day })
+  settleBooking(ctx)
   expirePromises(ctx)
   expireObligations(ctx)
   for (const contract of expireContracts(ctx)) {
@@ -123,6 +212,7 @@ const work: Handler = (ctx, command) => {
 
   advanceDaysLearning(ctx, command.days)
   ctx.events.push({ type: 'TimeAdvanced', days: command.days, day: ctx.state.calendar.day })
+  settleBooking(ctx)
   expirePromises(ctx)
   expireObligations(ctx)
   for (const contract of expireContracts(ctx)) {
@@ -141,11 +231,59 @@ const travel: Handler = (ctx, command) => {
   if (blocked) return blocked
   if (ctx.state.narrative.pending) return 'Finish what is in front of you first.'
 
-  const quote = quoteTravel(ctx.state, command.route, command.mode, ctx.index)
-  if (!quote.ok || !quote.mode) return quote.reason ?? 'You cannot travel that way.'
-
   const route = ctx.index.routes.get(command.route)
   if (!route) return 'There is no such crossing.'
+
+  const booking = ctx.state.narrative.booking
+  if (booking && booking.route !== route.id) {
+    return 'You have taken a place aboard another crossing.'
+  }
+
+  let delayDays = 0
+  if (booking) {
+    if (booking.mode !== command.mode) return 'That is not the passage you booked.'
+    const service = route.services?.find((candidate) => candidate.id === booking.service)
+    if (!service) {
+      ctx.state.narrative.booking = null
+      return 'That passage is no longer sailing, and the silver is gone.'
+    }
+    const view = deriveService(ctx.state, route, service, ctx.index)
+    if (view.cancelled) {
+      ctx.state.narrative.booking = null
+      applyEffects([{ money: booking.farePaid }], ctx)
+      ctx.events.push({
+        type: 'PassageCancelled',
+        route: route.id,
+        service: service.id,
+        refund: booking.farePaid,
+      })
+      return view.cancelNote ?? 'That passage is not sailing. Your fare is returned.'
+    }
+    if (ctx.state.calendar.day < booking.departureDay) return 'Your passage has not left yet.'
+    if (ctx.state.calendar.day > booking.departureDay) {
+      ctx.state.narrative.booking = null
+      ctx.events.push({
+        type: 'PassageMissed',
+        route: route.id,
+        service: service.id,
+        day: booking.departureDay,
+      })
+      return 'The passage left without you.'
+    }
+    if (cargoWeight(ctx.state, ctx.index) > service.capacity) {
+      return 'Your cargo is too heavy for this passage.'
+    }
+    delayDays = view.delayDays
+  } else if ((route.services ?? []).length > 0) {
+    return 'Take a place aboard before you travel.'
+  }
+
+  // A booked fare was paid at the desk. The quote checks the rest of the passage without
+  // asking for it again, and only the toll at the gate is still owed.
+  const bookedMode = booking ? route.modes.find((mode) => mode.id === booking.mode) : undefined
+  const paidFare = booking && bookedMode ? journeyFare(ctx.state, bookedMode) : 0
+  const quote = quoteTravel(ctx.state, command.route, command.mode, ctx.index, paidFare)
+  if (!quote.ok || !quote.mode) return quote.reason ?? 'You cannot travel that way.'
 
   // The corridor runs both ways: from its authored end you sail to the other end,
   // and from the other end you sail home.
@@ -161,9 +299,10 @@ const travel: Handler = (ctx, command) => {
 
   const exertion = exertionOf(quote.mode)
   const provisions = quote.mode.provisions ?? 0
+  const remainingFare = booking ? 0 : journeyFare(ctx.state, quote.mode)
   applyEffects(
     [
-      { money: -(journeyFare(ctx.state, quote.mode) + tollTotal) },
+      { money: -(remainingFare + tollTotal) },
       { stamina: -exertion },
       ...(provisions > 0
         ? [{ items: { item: 'good.grain', quantity: -provisions } }]
@@ -171,10 +310,19 @@ const travel: Handler = (ctx, command) => {
     ],
     ctx,
   )
+  if (delayDays > 0 && booking) {
+    ctx.events.push({
+      type: 'PassageDelayed',
+      route: route.id,
+      service: booking.service,
+      days: delayDays,
+    })
+  }
+  ctx.state.narrative.booking = null
   // Spending the last of one's strength to get aboard is not a collapse at sea; the
   // return only becomes a scene when a choice spends it on the road itself.
   delete ctx.state.player.flags['road.exhausted']
-  startJourney(ctx, route, quote.mode.id, quote.mode.days, destination)
+  startJourney(ctx, route, quote.mode.id, quote.mode.days + delayDays, destination)
   continueJourney(ctx)
   return null
 }
@@ -326,6 +474,7 @@ export const COMMAND_REGISTRY: Record<CommandType, CommandDefinition> = {
   rest: { schema: COMMAND_SCHEMAS.rest, run: rest },
   work: { schema: COMMAND_SCHEMAS.work, run: work },
   travel: { schema: COMMAND_SCHEMAS.travel, run: travel },
+  book: { schema: COMMAND_SCHEMAS.book, run: book },
   buy: { schema: COMMAND_SCHEMAS.buy, run: buy },
   sell: { schema: COMMAND_SCHEMAS.sell, run: sell },
   talkTo: { schema: COMMAND_SCHEMAS.talkTo, run: talkTo },

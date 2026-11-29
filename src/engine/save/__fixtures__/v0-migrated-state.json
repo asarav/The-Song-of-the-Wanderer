@@ -1,6 +1,6 @@
 {
   "meta": {
-    "saveVersion": 14,
+    "saveVersion": 15,
     "engineVersion": "0.1.0",
     "contentVersions": {},
     "seed": "v0-golden",
@@ -64,6 +64,7 @@
     "passes": [],
     "pending": null,
     "journey": null,
+    "booking": null,
     "storyletCooldowns": {}
   },
   "rng": {

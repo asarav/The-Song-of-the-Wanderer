@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { deriveScene } from '../narrative'
-import { createDslContent } from '../content'
+import { createDslContent, type ContentIndex } from '../content'
 import { createInitialState } from '../state'
 import { deepFreeze } from '../state'
 import { commandNames, commandTypeOf, type Command, type CommandType } from './commands'
@@ -24,8 +24,30 @@ function start(overrides: Partial<Parameters<typeof createInitialState>[0]> = {}
   })
 }
 
-function run(state: GameState, command: Command): CommandResult {
-  return reduce(state, command, index)
+function run(state: GameState, command: Command, content: ContentIndex = index): CommandResult {
+  return reduce(state, command, content)
+}
+
+/** A content index with one scheduled service, for the command table's `book` row. */
+function withFerry(): ContentIndex {
+  const content = testContent()
+  const route = content.routes.get('route.ugarit-cyprus')
+  if (!route) throw new Error('test route missing')
+  content.routes.set(route.id, {
+    ...route,
+    services: [
+      {
+        id: 'service.test-ferry',
+        name: 'The morning ferry',
+        mode: 'mode.coastal',
+        owner: { kind: 'faction', id: 'faction.ugarit.palace' },
+        capacity: 20,
+        every: 7,
+        offset: 2,
+      },
+    ],
+  })
+  return content
 }
 
 function apply(state: GameState, command: Command): GameState {
@@ -530,6 +552,8 @@ describe('reducer guarantees', () => {
  */
 const commandTable: {
   type: CommandType
+  /** A command may need its own content index, as `book` needs an authored service. */
+  index?: ContentIndex
   state: () => GameState
   accepted: Command
   rejected: Command
@@ -556,6 +580,14 @@ const commandTable: {
     accepted: { type: 'advanceTime', days: 2 },
     rejected: { type: 'advanceTime', days: 400 },
     reason: 'Time cannot pass that way.',
+  },
+  {
+    type: 'book',
+    index: withFerry(),
+    state: () => start(),
+    accepted: { type: 'book', route: 'route.ugarit-cyprus', service: 'service.test-ferry' },
+    rejected: { type: 'book', route: 'route.none', service: 'service.test-ferry' },
+    reason: 'There is no such crossing.',
   },
   {
     type: 'rest',
@@ -620,10 +652,10 @@ describe('every command', () => {
     expect(commandTable.map((entry) => entry.type).sort()).toEqual(commandNames())
   })
 
-  it.each(commandTable)('applies $type and numbers its events', ({ state, accepted }) => {
+  it.each(commandTable)('applies $type and numbers its events', ({ state, accepted, index: content }) => {
     const before = state()
     const base = before.meta.eventSequence
-    const result = run(before, accepted)
+    const result = run(before, accepted, content)
 
     expect(result.rejected).toBeUndefined()
     expect(result.events.length).toBeGreaterThan(0)
@@ -633,27 +665,30 @@ describe('every command', () => {
     expect(result.state.meta.eventSequence).toBe(base + result.events.length)
   })
 
-  it.each(commandTable)('refuses $type with its reason and no side effects', ({ rejected, reason }) => {
+  it.each(commandTable)('refuses $type with its reason and no side effects', ({ rejected, reason, index: content }) => {
     // Every refusal in the table is one a fresh state produces, so the accepted path's
     // extra setup (a scene, a journey) cannot make the rejected intent legal.
     const before = start({ inventory: [] })
-    const result = run(before, rejected)
+    const result = run(before, rejected, content)
 
     expect(result.rejected?.reason).toBe(reason)
     expect(result.events).toEqual([])
     expect(result.state).toBe(before)
   })
 
-  it.each(commandTable)('runs $type identically twice from one state', ({ state, accepted }) => {
-    expect(JSON.stringify(run(state(), accepted))).toBe(JSON.stringify(run(state(), accepted)))
+  it.each(commandTable)('runs $type identically twice from one state', ({ state, accepted, index: content }) => {
+    expect(JSON.stringify(run(state(), accepted, content))).toBe(
+      JSON.stringify(run(state(), accepted, content)),
+    )
   })
 
-  it.each(commandTable)('leaves a deep-frozen state untouched for $type', ({ state, accepted, rejected }) => {
+  it.each(commandTable)('leaves a deep-frozen state untouched for $type', ({ state, accepted, rejected, index: content }) => {
     const frozen = deepFreeze(state())
     const before = JSON.stringify(frozen)
+    const active = content ?? index
 
-    expect(() => reduce(frozen, accepted, index)).not.toThrow()
-    expect(() => reduce(frozen, rejected, index)).not.toThrow()
+    expect(() => reduce(frozen, accepted, active)).not.toThrow()
+    expect(() => reduce(frozen, rejected, active)).not.toThrow()
     expect(JSON.stringify(frozen)).toBe(before)
   })
 })
@@ -709,6 +744,7 @@ describe('the command registry', () => {
   it('registers every command with a schema and a handler', () => {
     expect(commandNames()).toEqual([
       'advanceTime',
+      'book',
       'buy',
       'chooseChoice',
       'chooseDialogue',

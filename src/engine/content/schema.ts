@@ -922,6 +922,41 @@ export const RouteHazardSchema = z
   })
   .strict()
 
+/**
+ * A scheduled passage on a corridor: an owner, a cadence, a hold and authored trouble.
+ * The cadence is authored, never simulated; the next departure is derived from the day.
+ * See ADR-0038.
+ */
+export const RouteServiceSchema = z
+  .object({
+    id: z.string().min(1),
+    name: z.string().min(1),
+    /** One of the route's travel modes. The service cannot invent a way to cross. */
+    mode: z.string().min(1),
+    owner: z.object({ kind: z.enum(['faction', 'character']), id: z.string().min(1) }).strict(),
+    /** Minas of cargo this departure will take. Never more than the mode's hold. */
+    capacity: z.int().min(1),
+    /** The fare in shekels; omitted means the mode's own base cost. */
+    fare: z.int().min(0).optional(),
+    /** One departure every `every` days, on days where `day % every === offset`. */
+    every: z.int().min(1).max(90),
+    offset: z.int().min(0),
+    /** Evaluated on the departure day; true means the carrier does not sail. */
+    cancelWhen: conditionSchema.optional(),
+    cancelNote: z.string().min(1).optional(),
+    /** An authored delay to this departure, applied once when the traveller boards. */
+    delay: z
+      .object({
+        when: conditionSchema,
+        days: z.int().min(1).max(30),
+        note: z.string().min(1).optional(),
+      })
+      .strict()
+      .optional(),
+    description: z.string().min(1).optional(),
+  })
+  .strict()
+
 export const RouteSchema = z
   .object({
     ...envelope,
@@ -933,6 +968,8 @@ export const RouteSchema = z
     waypoints: z.array(RouteWaypointSchema).optional(),
     risk: z.enum(ROUTE_RISKS).optional(),
     modes: z.array(TravelModeSchema).min(1),
+    /** Authored scheduled passages; a route with none is taken whenever it is open. */
+    services: z.array(RouteServiceSchema).optional(),
     /** What the traveller must satisfy before departure. */
     requirements: conditionSchema.optional(),
     /** Authored closure rule, evaluated when the route is read. */
@@ -1942,6 +1979,7 @@ export type PlaceDef = z.infer<typeof PlaceSchema>
 export type PlaceAction = z.infer<typeof PlaceActionSchema>
 export type DestinationDef = z.infer<typeof DestinationSchema>
 export type TravelModeDef = z.infer<typeof TravelModeSchema>
+export type RouteServiceDef = z.infer<typeof RouteServiceSchema>
 export type RouteHazardDef = z.infer<typeof RouteHazardSchema>
 export type HazardOutcomeDef = z.infer<typeof HazardOutcomeSchema>
 export type RouteSegmentDef = z.infer<typeof RouteSegmentSchema>

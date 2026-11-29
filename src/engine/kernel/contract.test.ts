@@ -39,6 +39,7 @@ function fresh(overrides: Partial<Parameters<typeof createInitialState>[0]> = {}
 
 const intents: Command[] = [
   { type: 'advanceTime', days: 1 },
+  { type: 'book', route: 'route.ugarit-cyprus', service: 'service.none' },
   { type: 'rest', days: 1 },
   { type: 'travel', route: 'route.ugarit-cyprus', mode: 'mode.coastal' },
   { type: 'buy', item: 'good.grain', quantity: 1 },
@@ -53,6 +54,7 @@ describe('kernel module public surface', () => {
   it('publishes the command vocabulary as a registry', () => {
     expect(commandNames()).toEqual([
       'advanceTime',
+      'book',
       'buy',
       'chooseChoice',
       'chooseDialogue',

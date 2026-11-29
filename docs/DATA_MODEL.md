@@ -485,6 +485,35 @@ Exertion and provisions are saved only through the journey that already records 
 the player's reserve is persisted, the passage's price is authored. A route may name an
 `exhaustionDialogue` for the return when reserve reaches zero on the road. See ADR-0014.
 
+A route may also author scheduled **services**. A service is not a second kind of mode: it
+is one owner's departure on a mode the route already has.
+
+```ts
+type RouteService = {
+  id: RouteServiceId
+  name: string
+  mode: TravelModeId           // must be one of this route's modes
+  owner: { kind: 'faction' | 'character'; id: FactionId | CharacterId }
+  capacity: number             // minas of cargo; never more than the mode's hold
+  fare?: number                // shekels; omitted means the mode's baseCost
+  every: number                // one departure every N days
+  offset: number               // sails when day % every === offset
+  cancelWhen?: Condition       // read on the departure day; true means no sailing
+  cancelNote?: string
+  delay?: { when: Condition; days: number; note?: string }
+  description?: string
+}
+```
+
+The next departure is derived from the day and the cadence; nothing schedules a sailing in
+advance and no carrier is simulated. A route with no services is taken whenever it is open,
+as before. Content validation keeps the mode on its route and the capacity within that
+mode's hold (ADR-0038).
+
+`narrative.booking` is the one stored part: service, route, mode, owner, departure day and
+the fare already paid. It belongs to the traveller alone and is cleared once by boarding,
+by missing the day, or by an authored cancellation, which returns the fare.
+
 A route may also author a `hazard`: a base percent chance and a weighted list of scene
 events. The chance is **derived**, never stored: route risk, mode, destination language,
 known destinations, local trust, active afflictions, low reserve, route state, and local

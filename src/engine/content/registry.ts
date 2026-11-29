@@ -266,6 +266,16 @@ function checkConditionsAndEffects(
     if (route.encountersPerJourney.max < route.encountersPerJourney.min) {
       issue(issues, path, 'encountersPerJourney.max is below min')
     }
+    for (const service of route.services ?? []) {
+      if (service.cancelWhen) {
+        const parsed = parseCondition(service.cancelWhen)
+        if (!parsed.ok) issue(issues, path, `services.${service.id}.cancelWhen: ${parsed.issues.join('; ')}`)
+      }
+      if (service.delay) {
+        const parsed = parseCondition(service.delay.when)
+        if (!parsed.ok) issue(issues, path, `services.${service.id}.delay.when: ${parsed.issues.join('; ')}`)
+      }
+    }
   }
 
   if (folder === 'codex') {
@@ -779,9 +789,36 @@ export function buildContentIndex(packs: RawPack[]): BuildResult {
     if (route.from === route.to)
       issue(issues, path, 'a route cannot start and end at the same place')
     const modes = new Set<string>()
+    const modeById = new Map(route.modes.map((mode) => [mode.id, mode]))
     for (const mode of route.modes) {
       if (modes.has(mode.id)) issue(issues, path, `travel mode "${mode.id}" is listed twice`)
       modes.add(mode.id)
+    }
+    const serviceIds = new Set<string>()
+    for (const service of route.services ?? []) {
+      if (serviceIds.has(service.id))
+        issue(issues, path, `service "${service.id}" is listed twice`)
+      serviceIds.add(service.id)
+      const mode = modeById.get(service.mode)
+      if (!mode) {
+        issue(issues, path, `service "${service.id}" uses unknown mode "${service.mode}"`)
+      } else if (service.capacity > mode.capacity) {
+        issue(
+          issues,
+          path,
+          `service "${service.id}" takes ${service.capacity} minas but its mode holds ${mode.capacity}`,
+        )
+      }
+      if (service.offset >= service.every)
+        issue(issues, path, `service "${service.id}" has an offset outside its cadence`)
+      requireRef(
+        index,
+        issues,
+        service.owner.kind === 'faction' ? 'factions' : 'characters',
+        service.owner.id,
+        path,
+        `services.${service.id}.owner`,
+      )
     }
     for (const encounter of route.encounters) {
       requireRef(index, issues, 'events', encounter.event, path, 'encounters')

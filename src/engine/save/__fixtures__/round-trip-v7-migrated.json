@@ -1,11 +1,11 @@
 {
-  "saveVersion": 14,
+  "saveVersion": 15,
   "engineVersion": "0.1.0",
   "contentVersions": {},
   "savedAt": "2026-11-26T00:00:00.000Z",
   "state": {
     "meta": {
-      "saveVersion": 14,
+      "saveVersion": 15,
       "engineVersion": "0.1.0",
       "contentVersions": {},
       "seed": "scenario-001",
@@ -132,6 +132,7 @@
       "passes": [],
       "pending": null,
       "journey": null,
+      "booking": null,
       "storyletCooldowns": {
         "evt.squall": 92,
         "evt.fellow-traveller": 92

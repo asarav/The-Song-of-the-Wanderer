@@ -2721,3 +2721,24 @@ gate.ugarit-crossing-toll but is part of the conversation, not an answer to it` 
 - Audited all `v13`, `v14`, `SAVE_FORMAT_VERSION` and save-version references. Remaining
   v13 mentions are the migration chain, its test, the v13 → v14 migration notes, clearly
   dated WORKLOG history, and historical ADR context.
+
+## 2026-11-29 — T07a — crossings keep a timetable
+
+- A route may now author `services`: an owner (faction or character), one of the route's
+  travel modes, a cargo hold, an optional fare, and a cadence (`every` days, `offset`).
+  Content validation keeps the mode on the route, the hold within that mode, the offset
+  inside the cadence, the owner real, and both conditions parseable.
+- The next departure is a derivation, not a record: `nextDeparture(day, every, offset)`.
+  No carrier moves in the background and no departure list is stored. `deriveServices`
+  reads owner, fare, capacity, next sailing, authored cancellation and authored delay for
+  today (ADR-0038).
+- `book` pays the service fare once and stores `narrative.booking`; boarding through the
+  existing `travel` command does not charge it again, while a toll at the gate still
+  applies. Waiting past the departure day clears the booking and reports `PassageMissed`
+  once; an authored cancellation refunds and reports `PassageCancelled` once; an authored
+  delay shifts the arrival and reports `PassageDelayed`.
+- Save v15 adds `narrative.booking: null` with a v14 fixture test; the checked-in
+  current-format fixtures and SCALING §6 moved to v15. `DATA_MODEL.md` §6.4 records the
+  service shape and the booking.
+- No slice content authors a service yet, so play is unchanged until T07b. Verification:
+  `pnpm check`, `pnpm build`.

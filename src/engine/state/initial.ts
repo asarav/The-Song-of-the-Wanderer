@@ -127,6 +127,7 @@ export function createInitialState(input: NewGameInput): GameState {
       passes: [],
       pending: null,
       journey: null,
+      booking: null,
       storyletCooldowns: {},
     },
     rng: createRngState(input.seed),

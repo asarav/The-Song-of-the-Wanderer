@@ -80,7 +80,7 @@ overdue once its due day has passed, and shows completed and failed rows with th
 day. A penalty is only legible when the destination's speech is at least conversational;
 otherwise the clause says it cannot be read.
 
-Save v14 adds `narrative.contracts`. A v13 save has no contract history and opens with an
+Save v14 added `narrative.contracts`. A v13 save has no contract history and opens with an
 empty ledger; the migration claims nothing more.
 
 ## The merchant and the palace

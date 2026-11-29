@@ -176,10 +176,11 @@ This keeps saves small and makes content patches apply to untouched regions safe
 See ADR-0005. Summary:
 
 - One envelope, versioned. `saveVersion` is global; migrations are ordered. The current
-  format is **v14** (the contract ledger); v13 saves migrate by adding an empty
-  `narrative.contracts`; v12 saves add an empty `player.languageExposure`; and the v11
-  chain still adds cultural knowledge and the knack ledger, so the pass ledger and
-  everything before it keep their existing shape.
+  format is **v15** (the passage booking); v14 saves migrate by adding an empty
+  `narrative.booking`; v13 saves add an empty `narrative.contracts`; v12 saves add an
+  empty `player.languageExposure`; and the v11 chain still adds cultural knowledge and
+  the knack ledger, so the pass ledger and everything before it keep their existing
+  shape.
 - Per-language thresholds and related-language comprehension are **content and derived
   state**, not save fields: study XP is stored, understanding is recomputed. Only the
   exposure allowance is persisted, because it bounds what waiting can teach.

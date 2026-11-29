@@ -458,6 +458,30 @@ function migrateV13ToV14(input: RawSave): RawSave {
   }
 }
 
+/**
+ * v14 → v15: the scheduled passage booking.
+ *
+ * A v14 save was not waiting on a departure, so it opens with no place taken. The booking
+ * is a record, not a derived value: the fare was paid and the departure day is fixed.
+ */
+function migrateV14ToV15(input: RawSave): RawSave {
+  const state = asRecord(input.state)
+  if (!state) return { ...input, saveVersion: 15 }
+
+  const meta = asRecord(state.meta)
+  const narrative = asRecord(state.narrative)
+
+  return {
+    ...input,
+    saveVersion: 15,
+    state: {
+      ...state,
+      ...(meta ? { meta: { ...meta, saveVersion: 15 } } : {}),
+      ...(narrative ? { narrative: { ...narrative, booking: narrative.booking ?? null } } : {}),
+    },
+  }
+}
+
 /** Keyed by the version it reads, so a lookup is one line and a new version one entry. */
 export const MIGRATIONS: Record<number, Migration> = {
   0: { from: 0, to: 1, migrate: migrateV0ToV1 },
@@ -474,6 +498,7 @@ export const MIGRATIONS: Record<number, Migration> = {
   11: { from: 11, to: 12, migrate: migrateV11ToV12 },
   12: { from: 12, to: 13, migrate: migrateV12ToV13 },
   13: { from: 13, to: 14, migrate: migrateV13ToV14 },
+  14: { from: 14, to: 15, migrate: migrateV14ToV15 },
 }
 
 /**

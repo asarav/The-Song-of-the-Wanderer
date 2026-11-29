@@ -625,6 +625,23 @@ export const JourneySchema = z
   })
   .strict()
 
+/**
+ * A place taken aboard a scheduled passage. The fare is paid at booking; the departure,
+ * mode and owner are snapshotted so a content patch cannot silently change the trip.
+ */
+export const BookingSchema = z
+  .object({
+    service: IdSchema,
+    route: IdSchema,
+    mode: IdSchema,
+    owner: IdSchema,
+    departureDay: DaySchema,
+    farePaid: z.int().min(0),
+  })
+  .strict()
+
+export type Booking = z.infer<typeof BookingSchema>
+
 export const NarrativeSchema = z
   .object({
     arcStates: z.record(z.string(), ArcStateSchema),
@@ -641,6 +658,8 @@ export const NarrativeSchema = z
     passes: z.array(PassSchema).default([]),
     pending: PendingSceneSchema.nullable(),
     journey: JourneySchema.nullable(),
+    /** A booked place on a scheduled passage; `journey` starts only when it boards. */
+    booking: BookingSchema.nullable(),
     storyletCooldowns: z.record(z.string(), DaySchema),
   })
   .strict()

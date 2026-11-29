@@ -2,3 +2,4 @@
 
 export * from './inventory'
 export * from './market'
+export * from './transport'

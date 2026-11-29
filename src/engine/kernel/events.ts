@@ -108,6 +108,10 @@ export type DomainEvent =
   | { type: 'EncounterPresented'; event: string }
   | { type: 'DialoguePresented'; dialogue: string; node: string }
   | { type: 'DialogueEnded'; dialogue: string }
+  | { type: 'PassageBooked'; route: string; service: string; departureDay: number; fare: number }
+  | { type: 'PassageMissed'; route: string; service: string; day: number }
+  | { type: 'PassageCancelled'; route: string; service: string; refund: number }
+  | { type: 'PassageDelayed'; route: string; service: string; days: number }
   | { type: 'JourneyStarted'; route: string; mode: string; arrivesAt: number }
   | { type: 'HazardRolled'; route: string; mode: string; chance: number; roll: number }
   | { type: 'HazardTriggered'; route: string; event: string }

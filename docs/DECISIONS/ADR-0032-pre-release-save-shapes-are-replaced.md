@@ -3,9 +3,9 @@
 **Status:** Accepted · **Date:** 2026-11-29 · **Milestone:** M7-T03c (review follow-up)
 
 > **Historical note.** This ADR records a decision made when the save format was v12. The
-> current save version is **v14**. The statement below that the format stayed where it was
-> describes that moment, not the current build; later milestones added the v12 → v13 and
-> v13 → v14 migrations.
+> current save version is **v15**. The statement below that the format stayed where it was
+> describes that moment, not the current build; later milestones added the v12 → v13,
+> v13 → v14 and v14 → v15 migrations.
 
 ## Context
 

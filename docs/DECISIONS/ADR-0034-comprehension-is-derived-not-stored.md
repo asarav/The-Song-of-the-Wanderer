@@ -3,8 +3,8 @@
 **Status:** Accepted · **Date:** 2026-11-29 · **Milestone:** M7-T04
 
 > **Historical note.** This ADR explains why the v12 → v13 step remains in the migration
-> chain. The current save version is **v14**; the "current-format" fixtures mentioned below
-> were v13 at the time and have since moved to v14.
+> chain. The current save version is **v15**; the "current-format" fixtures mentioned below
+> were v13 at the time and have since moved to v15.
 
 ## Context
 
@@ -85,4 +85,5 @@ The step is therefore kept, and it is a structural default: an old save opens wi
 empty exposure allowance, which is true of it. Nothing is reinterpreted, and no legacy
 content flag is read. At the time, the current-format check-in fixtures
 (`round-trip-v7-migrated.json`, `v0-migrated-state.json`) were rewritten to v13 with
-`languageExposure: {}`; they have since moved to v14 with the contract ledger.
+`languageExposure: {}`; they have since moved to v15 with the contract ledger and the
+passage booking.

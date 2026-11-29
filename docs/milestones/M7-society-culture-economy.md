@@ -132,6 +132,13 @@ are separate passes.
 - [ ] Transport upgrades authored by route and period.
 - [ ] Tests: schedule determinism, capacity, cancellation, delay propagation.
 
+**Progress — T07a (engine model) is done.** A route may author `services` (owner, mode,
+capacity, fare, cadence, authored cancellation and delay). The next departure is derived
+from the day; `book` pays the fare once and stores `narrative.booking`; boarding keeps the
+fare, a missed day loses it once, a cancellation returns it once, and a delay moves the
+arrival. Save v15 adds the empty booking. See ADR-0038. T07b authors the slice's services
+and the Travel-screen booking and waiting flow; T07c closes the remaining criteria.
+
 ### M7-T08 — Hospitality, lodging, and local law
 
 - [ ] Hospitality customs by culture; obligations incurred.

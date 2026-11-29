@@ -18,6 +18,7 @@ import type { KernelContext } from './context'
 export type Command =
   | { type: 'advanceTime'; days: number }
   | { type: 'travel'; route: string; mode: string }
+  | { type: 'book'; route: string; service: string }
   | { type: 'buy'; item: string; quantity: number }
   | { type: 'sell'; item: string; quantity: number }
   | { type: 'talkTo'; character: string }
@@ -39,6 +40,9 @@ export const COMMAND_SCHEMAS: Record<CommandType, ZodType<Command>> = {
   work: z.object({ type: z.literal('work'), days: z.int() }).strict(),
   travel: z
     .object({ type: z.literal('travel'), route: z.string().min(1), mode: z.string().min(1) })
+    .strict(),
+  book: z
+    .object({ type: z.literal('book'), route: z.string().min(1), service: z.string().min(1) })
     .strict(),
   buy: z.object({ type: z.literal('buy'), item: z.string().min(1), quantity: z.int() }).strict(),
   sell: z.object({ type: z.literal('sell'), item: z.string().min(1), quantity: z.int() }).strict(),

@@ -1,17 +1,17 @@
 # Status
 
-**Updated:** 2026-11-29 · **Phase:** M7 in progress — T01–T06 complete; T07 is next
-**Health:** `pnpm check` green (21 gates) · 1,807 tests in 103 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `pnpm build` succeeds
+**Updated:** 2026-11-29 · **Phase:** M7 in progress — T01–T06 and T07a complete; T07b is next
+**Health:** `pnpm check` green (21 gates) · 1,831 tests in 106 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `pnpm build` succeeds
 **Closed milestones:** M0, M1, M2, M3, M4, M4b, M4c, M5, M6
 **Accepted evidence gaps:** M4 — four unticked evaluation items (three persona sessions, the fresh-reader session, price/duration tuning and the cut decision). Gate A passed under ADR-0017; the fresh-reader condition was met in M4b. Recorded and accepted, not open work.
-**Active task:** none — M7-T06 complete; M7-T07 (transport schedules) is next
+**Active task:** none — M7-T07a complete; M7-T07b (authored services and the booking screen) is next
 
 This file is the shared memory between sessions. Rewrite it at the end of a work
 session; do not append. History belongs in `WORKLOG.md`.
 
 ## Where the project is
 
-- **M4b, M4c, M5, M6 and M7-T01–T06 are closed.** Eras, phases, seasons, observances
+- **M4b, M4c, M5, M6 and M7-T01–T06 are closed; M7-T07a is the first half of T07.** Eras, phases, seasons, observances
   and astronomy are authored data; facts are declared, asserted and cited; characters have
   definitions, itineraries, obligations, reactions, memory and authored arcs; families
   carry generations and inheritance across a hundred-year jump; two regions have their own
@@ -21,12 +21,13 @@ session; do not append. History belongs in `WORKLOG.md`.
   derived at read time and never written into study (ADR-0034). Two recurring characters
   interpret for a fee and an authored omission; living among speakers teaches only to a
   cap, so tutors, documents, ritual and work remain the way past it.
-- **Save format is v14.** The v13 → v14 migration adds the empty contract ledger. The
-  v12 → v13 step adds the empty language-exposure allowance; v11 → v12 adds cultural
-  knowledge and the knack ledger, both empty. Earlier migrations add the pass ledger, the
-  institutional obligation ledger, character slate and slice flag scoping; personal
-  promises have kept their shape throughout. Pre-release, a save shape that only lived in
-  a branch is replaced rather than migrated (ADR-0032).
+- **Save format is v15.** The v14 → v15 migration adds the empty passage booking. The
+  v13 → v14 step added the empty contract ledger; v12 → v13 added the empty
+  language-exposure allowance; v11 → v12 added cultural knowledge and the knack ledger,
+  both empty. Earlier migrations add the pass ledger, the institutional obligation ledger,
+  character slate and slice flag scoping; personal promises have kept their shape
+  throughout. Pre-release, a save shape that only lived in a branch is replaced rather
+  than migrated (ADR-0032).
 - **The reader is canon.** `docs/design/07-player.md` defines the modern adult the prose
   writes for, the seven legibility rules and the reader test. Every approved story now
   carries `## Reader` and `## Review`; `story:check` requires both.
@@ -48,7 +49,7 @@ session; do not append. History belongs in `WORKLOG.md`.
 - **One authored conflicting-loyalty event** fires when both houses think well of the
   traveller, raising suspicion on both and settling nothing.
 - Living time: five seasons, three observances, one reported sign, deterministic weather.
-- Save v14, autosave/manual save, text size, reduced motion, color-name preference.
+- Save v15, autosave/manual save, text size, reduced motion, color-name preference.
 - **Languages and understanding:** the Languages screen shows family, script, the studied
   tier, the distance to the next and any comprehension borrowed from a related tongue.
   Fluent Akkadian reads basic Ugaritic; Cypriot has no shortcut and no readable document.
@@ -85,9 +86,9 @@ session; do not append. History belongs in `WORKLOG.md`.
 
 ## The machine
 
-- **State** is partitioned (ADR-0005). v14 adds `narrative.contracts`; v13 added
-  `player.languageExposure` (the spent exposure allowance only; study XP is
-  `player.languages`); v12 adds
+- **State** is partitioned (ADR-0005). v15 adds `narrative.booking`; v14 added
+  `narrative.contracts`; v13 added `player.languageExposure` (the spent exposure
+  allowance only; study XP is `player.languages`); v12 adds
   `knowledge.cultures/powers/works` and `player.knacks`; v11 added `narrative.passes`; v10
   added `narrative.obligations`; v9 added
   `characterStates[id].fame/position/allegiances/memory`. Derived values — including
@@ -110,7 +111,7 @@ session; do not append. History belongs in `WORKLOG.md`.
 - **Contracts have a ledger** (ADR-0037): a player-facing record beside promises and
   obligations, with a snapshotted due day, reward and penalty. Acceptance, completion and
   abandonment are effects; `contractStatus` gates scenes; expiry runs with the other
-  ledgers. Turn-ins are authored, never watched market sales. Save v14 adds the empty list.
+  ledgers. Turn-ins are authored, never watched market sales. Save v14 added the empty list.
 - **Contract terms are signed, not current** (T06b): the first matching authored term is
   snapshotted at acceptance, so reputation or language cannot rewrite a deal. The Status
   screen lists active contracts before closed ones and marks an active one overdue once
@@ -120,6 +121,12 @@ session; do not append. History belongs in `WORKLOG.md`.
   escorted to Cyprus, Hannu's letter for Shipti, and a buyer for Kinyras's copper. Grain
   and tin are playable from existing conversations; the merchant/palace tension has one
   scheduled storylet. `docs/design/contracts.md` is the canon note.
+- **Crossings can keep a timetable** (T07a, ADR-0038): a route may author `services` —
+  an owner, a mode, a hold, a fare and a cadence (`every` days, `offset`). The next
+  departure is derived from the day, never stored or simulated. `book` pays the fare once;
+  the place is good for its departure day only, a missed sailing keeps the silver, an
+  authored cancellation returns it, and an authored delay moves the arrival. No route in
+  the slice has a service yet, so play is unchanged until T07b authors one.
 - **A stall actually closes** (T05 follow-up): Ugarit's incense seller shuts once the
   palace's suspicion reaches 1, while the market gate still holds until 2. The authored
   condition is covered against the real slice, not only synthetic test content.
@@ -138,8 +145,9 @@ session; do not append. History belongs in `WORKLOG.md`.
 
 ## Open work
 
-- **M7-T07** — transport schedules and bookable departures. Contract turn-ins stay
-  authored scenes; no market watcher will complete a contract in the background.
+- **M7-T07b** — authored services in the slice and the Travel-screen booking, waiting and
+  boarding flow. The engine model (T07a) is in place; contract turn-ins stay authored
+  scenes, and no market watcher will complete a contract in the background.
 - **M7b — the protagonist's own account** — the §5.7 stance (embrace, reject, investigate,
   undecided): one authored record, no meter, no answer. Planned after M7-T10; milestone
   file and ADR-0033 are in the tree.
