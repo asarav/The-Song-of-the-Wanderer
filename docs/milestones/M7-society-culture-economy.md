@@ -157,6 +157,28 @@ are separate passes.
       as internal until its milestone (`pnpm depth:audit`).
 - [ ] Update `STATUS`, `WORKLOG`, docs.
 
+### M7-T11 — Loans and temple depositories (proposal only)
+
+**Status:** parked after T10 and the T09 object model; not part of the T07–T10 sequence.
+The proposal is [`docs/design/loans-and-temple-depositories.md`](../design/loans-and-temple-depositories.md).
+Do not begin until the proposal is approved, a separate plan is written, and a new ledger
+shape has an ADR. No engine or content work is implied by this entry.
+
+- [ ] Decide whether a loan is a new player-facing record beside contracts or a reviewed
+      contract kind with an explicit money goal; do not widen obligations.
+- [ ] Decide whether the first version charges a fixed, disclosed fee or nothing; no
+      accruing rate, compounding or background collection, and no passive return on a
+      deposit. If a fee is used, the customary benchmark may inform the authored total,
+      but the record stores a total, not a live rate.
+- [ ] Settle the depository claim against the T09 object model: a pass, an object, or a
+      small deposit record, not a second inventory.
+- [ ] Author at most one temple loan and one depository in the existing slice; no new
+      region, cast or currency.
+- [ ] Model institutional failure as an authored closure or suspension with a visible
+      consequence, not a bank-run simulation or an interest clock that keeps running.
+- [ ] If implemented later: Status visibility, exactly-once failure, save migration and
+      deterministic tests are acceptance criteria.
+
 ## Demo script
 
 Play the slice with the general systems: language changes a negotiation, a palace favor
@@ -193,6 +215,9 @@ The order matters because T09 rewrites the slice's IDs.
    generality. Depends on T03–T08 so that IDs settle first.
 8. **T10 Validators and balance** — culture, language and economy validators, the price,
    language and contract bands, and tuning against them. Last.
+
+T11 is parked outside that order. It records a future proposal, not an approved task; it
+waits for T09's objects and a separate plan.
 
 T05's currency work is not independent of T04: price transparency reads language tiers
 today, so keep the order. Each task still gets its own plan and its own commit.

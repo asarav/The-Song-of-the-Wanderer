@@ -1,7 +1,7 @@
 # Status
 
 **Updated:** 2026-11-29 · **Phase:** M7 in progress — T01–T06 complete; T07 is next
-**Health:** `pnpm check` green (21 gates) · 1,801 tests in 103 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `pnpm build` succeeds
+**Health:** `pnpm check` green (21 gates) · 1,807 tests in 103 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `pnpm build` succeeds
 **Closed milestones:** M0, M1, M2, M3, M4, M4b, M4c, M5, M6
 **Accepted evidence gaps:** M4 — four unticked evaluation items (three persona sessions, the fresh-reader session, price/duration tuning and the cut decision). Gate A passed under ADR-0017; the fresh-reader condition was met in M4b. Recorded and accepted, not open work.
 **Active task:** none — M7-T06 complete; M7-T07 (transport schedules) is next
@@ -21,12 +21,12 @@ session; do not append. History belongs in `WORKLOG.md`.
   derived at read time and never written into study (ADR-0034). Two recurring characters
   interpret for a fee and an authored omission; living among speakers teaches only to a
   cap, so tutors, documents, ritual and work remain the way past it.
-- **Save format is v13.** The v12 → v13 migration adds the empty language-exposure
-  allowance. The v11 → v12 step adds cultural knowledge and the knack ledger, both empty;
-  earlier migrations add the pass ledger, the institutional obligation ledger, character
-  slate and slice flag scoping; personal promises have kept their shape throughout. Pre-
-  release, a save shape that only lived in a branch is replaced rather than migrated
-  (ADR-0032).
+- **Save format is v14.** The v13 → v14 migration adds the empty contract ledger. The
+  v12 → v13 step adds the empty language-exposure allowance; v11 → v12 adds cultural
+  knowledge and the knack ledger, both empty. Earlier migrations add the pass ledger, the
+  institutional obligation ledger, character slate and slice flag scoping; personal
+  promises have kept their shape throughout. Pre-release, a save shape that only lived in
+  a branch is replaced rather than migrated (ADR-0032).
 - **The reader is canon.** `docs/design/07-player.md` defines the modern adult the prose
   writes for, the seven legibility rules and the reader test. Every approved story now
   carries `## Reader` and `## Review`; `story:check` requires both.
@@ -48,7 +48,7 @@ session; do not append. History belongs in `WORKLOG.md`.
 - **One authored conflicting-loyalty event** fires when both houses think well of the
   traveller, raising suspicion on both and settling nothing.
 - Living time: five seasons, three observances, one reported sign, deterministic weather.
-- Save v13, autosave/manual save, text size, reduced motion, color-name preference.
+- Save v14, autosave/manual save, text size, reduced motion, color-name preference.
 - **Languages and understanding:** the Languages screen shows family, script, the studied
   tier, the distance to the next and any comprehension borrowed from a related tongue.
   Fluent Akkadian reads basic Ugaritic; Cypriot has no shortcut and no readable document.
@@ -85,8 +85,9 @@ session; do not append. History belongs in `WORKLOG.md`.
 
 ## The machine
 
-- **State** is partitioned (ADR-0005). v13 adds `player.languageExposure` (the spent
-  exposure allowance only; study XP is `player.languages`); v12 adds
+- **State** is partitioned (ADR-0005). v14 adds `narrative.contracts`; v13 added
+  `player.languageExposure` (the spent exposure allowance only; study XP is
+  `player.languages`); v12 adds
   `knowledge.cultures/powers/works` and `player.knacks`; v11 added `narrative.passes`; v10
   added `narrative.obligations`; v9 added
   `characterStates[id].fame/position/allegiances/memory`. Derived values — including
@@ -112,12 +113,16 @@ session; do not append. History belongs in `WORKLOG.md`.
   ledgers. Turn-ins are authored, never watched market sales. Save v14 adds the empty list.
 - **Contract terms are signed, not current** (T06b): the first matching authored term is
   snapshotted at acceptance, so reputation or language cannot rewrite a deal. The Status
-  screen lists open contracts before closed; a penalty is shown only when the destination's
-  speech is at least conversational, and otherwise says the clause cannot be read.
+  screen lists active contracts before closed ones and marks an active one overdue once
+  its due day has passed; a penalty is shown only when the destination's speech is at
+  least conversational, and otherwise says the clause cannot be read.
 - **Five contracts bind the slice** (T06c): grain for the palace, tin for Ada, Sibtu
   escorted to Cyprus, Hannu's letter for Shipti, and a buyer for Kinyras's copper. Grain
   and tin are playable from existing conversations; the merchant/palace tension has one
   scheduled storylet. `docs/design/contracts.md` is the canon note.
+- **A stall actually closes** (T05 follow-up): Ugarit's incense seller shuts once the
+  palace's suspicion reaches 1, while the market gate still holds until 2. The authored
+  condition is covered against the real slice, not only synthetic test content.
 - **Powers are local** (ADR-0028): each belongs to one religion, a cult keeps a subset, and
   a duplicate power id is a registry error. Works carry real variants; knowledge remembers
   which one was heard. Names are checked against their culture's stock, with reasoned
@@ -140,7 +145,10 @@ session; do not append. History belongs in `WORKLOG.md`.
   file and ADR-0033 are in the tree.
 - **Counsel coverage is a gate now** — a later region adding a gate or a promise without
   someone to ask about it fails `model:check`; write the advice with the thread.
-- **M7-T06–T10** — contracts, transport, hospitality and law, the slice port with
-  `ObjectDef`, and balance remain.
+- **M7-T07–T10** — transport, hospitality and law, the slice port with `ObjectDef`, and
+  balance remain.
+- **M7-T11 — loans and temple depositories** — proposal only, parked after T10 and the
+  T09 object model. See `docs/design/loans-and-temple-depositories.md`; no engine or
+  content work is approved.
 - **Art debt** — 78 legacy borrowings in 10 city dialogue files; unchanged.
 - **Content debt** — 11 legacy scene contracts remain recorded in `coverage.json`.

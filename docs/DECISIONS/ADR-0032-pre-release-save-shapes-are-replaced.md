@@ -2,6 +2,11 @@
 
 **Status:** Accepted · **Date:** 2026-11-29 · **Milestone:** M7-T03c (review follow-up)
 
+> **Historical note.** This ADR records a decision made when the save format was v12. The
+> current save version is **v14**. The statement below that the format stayed where it was
+> describes that moment, not the current build; later milestones added the v12 → v13 and
+> v13 → v14 migrations.
+
 ## Context
 
 The bargain ladder moved from four authored `bargain.beat.*` flags to `bargained` deeds
@@ -19,11 +24,12 @@ distinguish "a flag the game records" from "a flag only a migration remembers".
 1. **While unreleased, a state shape that only ever existed in a milestone branch is
    replaced.** The format stays where it is, any save file the repository keeps is rewritten
    to the current shape, and no runtime compatibility code survives for it.
-2. **This instance follows the rule.** `SAVE_FORMAT_VERSION` stays **12**. The v12 → v13
-   migration, its fixture and the legacy flag table are removed, and no source path names
-   `bargain.beat`. The repo-wide guard in `content-coherence.test.ts` fails if the name
-   reappears in engine, UI or tooling. A development save that still carries the flags loads
-   at v12; it simply has no bargained deeds, because the deeds are now the record.
+2. **This instance followed the rule at the time.** The save format then stayed where it
+   was. The short-lived v12 → v13 migration, its fixture and the legacy flag table were removed, and
+   no source path names `bargain.beat`. The repo-wide guard in `content-coherence.test.ts`
+   fails if the name reappears in engine, UI or tooling. A development save that still
+   carried the flags loaded at v12; it simply had no bargained deeds, because the deeds are
+   now the record.
 3. **Once the game is published, the rule stops.** From the first public build onward every
    format change gets a migration and a fixture, as ADR-0003 and the existing chain already
    require. The migrations that predate publication stay as regression tests, not as

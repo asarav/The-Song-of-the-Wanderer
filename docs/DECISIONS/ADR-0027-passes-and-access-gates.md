@@ -72,8 +72,8 @@ Three things were missing.
 
 ## Consequences
 
-- Save format is **v11**; the v10 → v11 migration adds `passes: []` and leaves promises and
-  obligations untouched.
+- At the time, the save format was **v11**; the v10 → v11 migration added `passes: []` and
+  left promises and obligations untouched.
 - A place's actions are filtered by its shut gates, and the shut notes render under them;
   a route's shut gate reads as its `reason`, which every route screen already shows.
 - Gate notes are interface copy: `prose:lint`, `clarity:audit` and the visible-copy rules

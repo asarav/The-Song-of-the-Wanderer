@@ -2664,3 +2664,60 @@ gate.ugarit-crossing-toll but is part of the conversation, not an answer to it` 
   `pnpm simulate -- slice-contract-grain`, `pnpm simulate -- slice-contract-breach`,
   `depth:audit` (15/35 conditions, 28/40 effects used), `card:sync`. The UI was rendered in
   the existing App render test, not opened in a browser.
+
+## 2026-11-29 — T05 follow-up — one authored stall closes
+
+- T05's availability checkbox had engine tests for phase/faction closure, but the real
+  slice authored no row that could disappear in play: Ugarit's only conditioned row was
+  pinned to the one phase that is always active.
+- Ugarit's incense seller now closes at palace suspicion 1, before the market gate shuts at
+  2. A slice-breadth test reads the real pack, shows the row, raises suspicion, and shows
+  it gone. `pnpm check` 21/21, 1,802 tests in 103 files.
+
+## 2026-11-29 — T06 close-out — prove the contract edges
+
+- Added direct coverage for the letter lifecycle (grant on acceptance, revoke on delivery
+  and on failure), escort failure consequences, contractStatus-gated palace turn-in, and a
+  registry refusal for a goal missing a kind field.
+- Expiry now has an integration test through `advanceTime`: onFail runs once, the escorted
+  character goes home, the relationship changes once, and a second time advance emits no
+  new ContractFailed event and pays no second penalty. Abandonment is likewise idempotent.
+- The contract view marks an open contract overdue once `dueDay < day`, and the Status
+  screen renders active, overdue and completed rows with their closed day.
+- Verification: `pnpm check` 21/21, 1,807 tests in 103 files, `pnpm build`. Committed as the
+  M7-T06 close-out.
+
+## 2026-11-29 — Proposal — loans and temple depositories
+
+- Added `docs/design/loans-and-temple-depositories.md`, a draft proposal only: historical
+  frame and provenance, a temple loan with a named creditor and fixed disclosed terms, and
+  a narrow depository that waits for the T09 object model. No bank, second purse, accruing
+  interest, background collection or content was added.
+- Parked M7-T11 in the M7 milestone after T10 and the T09 object model. It is explicitly
+  not approved or scheduled and needs a separate plan and, for a new ledger, an ADR.
+- Corrected STATUS's stale save-format line to v14 and recorded the empty contract ledger
+  migration.
+
+## 2026-11-29 — Proposal revision — credit at 1230 BCE
+
+- Corrected the remaining stale “Save v13” line in STATUS; the playable list now says v14.
+- Expanded the loans proposal with the late-Bronze-Age credit frame: no passive interest on
+  stored wealth, interest-bearing loans with the Mesopotamian 20% silver / 33.3% grain
+  benchmarks, Ugaritic credit instruments, and the pressure of debt and institutional
+  failure before the collapse.
+- Kept the game translation simple: deposits earn nothing; a loan has one fixed disclosed
+  fee if any; no compounding, daily tick, bank run or automatic seizure. Institutional
+  failure is an authored closure or suspension with a visible consequence.
+
+## 2026-11-29 — Save-version audit — current format is v14
+
+- Corrected `SCALING.md` §6, which still called the current format v13; it now says v14 and
+  describes the v13 → v14 contract-ledger step separately.
+- Marked ADR-0032 and ADR-0034 as historical where their original v12/v13 wording could be
+  mistaken for the current build, and moved their tense to the time of the decision.
+- Marked ADR-0007's v8 amendment and ADR-0027's v11 consequence as statements about their
+  own dates, not the current build.
+- Removed the stale `(v13)` parenthetical from ADR-0036's consequences.
+- Audited all `v13`, `v14`, `SAVE_FORMAT_VERSION` and save-version references. Remaining
+  v13 mentions are the migration chain, its test, the v13 → v14 migration notes, clearly
+  dated WORKLOG history, and historical ADR context.

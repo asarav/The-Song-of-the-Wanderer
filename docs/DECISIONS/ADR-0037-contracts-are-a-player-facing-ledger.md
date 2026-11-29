@@ -15,10 +15,16 @@ terms are not properties of an obligation, and an obligation cannot name the pla
 
 ## Decision
 
-1. **Contracts are their own runtime ledger.** `narrative.contracts` holds one record per
-   accepted definition: the definition id, status, accepted day, due day, and snapshotted
-   reward and penalty. The authored `ContractDef` holds the issuer, goal, term variants and
-   effects; the runtime record never copies the goal or the text.
+1. **Contracts are a player-facing ledger beside promises and obligations, not a widened
+   obligation record.** `narrative.contracts` holds one record per accepted definition:
+   the definition id, status, accepted day, due day, and snapshotted reward and penalty.
+   The authored `ContractDef` holds the issuer, goal, term variants and effects; the
+   runtime record never copies the goal or the text.
+   The five kinds have fixed goal fields: delivery and procurement name goods, a
+   destination and a recipient; escort names a character and a destination; letter names
+   a pass, a recipient and a destination; find-buyer names goods, a buyer and a
+   destination. The registry refuses a goal missing a field its kind requires or naming an
+   unknown item, place, character or pass.
 2. **Obligations keep their meaning.** `narrative.obligations` remains the NPC/institution
    ledger. A contract may open or settle an institutional obligation through authored
    effects, but it does not widen `ObligationParty` or change `obligationOpen`.
@@ -50,8 +56,9 @@ terms are not properties of an obligation, and an obligation cannot name the pla
 ## Consequences
 
 - Contracts can be listed without exposing NPC obligations the traveller has not learned.
-- T07 can add companions and schedules without changing the contract ledger; the escort
-  template currently marks the character `travelling` and moves them on completion.
+- T07 adds schedules without changing the contract ledger; the escort template currently
+  marks the character `travelling` and moves them on completion. A real companion system
+  is a separate future decision.
 - T10 can measure contract profitability from the authored terms without a simulation.
 - A future contract type that needs per-sale progress would need a new decision, not a
   hidden counter in this one.

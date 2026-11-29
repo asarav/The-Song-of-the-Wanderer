@@ -39,7 +39,7 @@ market.
 
 ## Consequences
 
-- No new dependency, no save format change (v13), no stock state.
+- No new dependency, no save format change at the time, no stock state.
 - Reversing the order, adding a multiplier source or simulating stock needs a new ADR.
 - The slice's cross-port copper trade stays intentional: the audit, not a hidden mechanic,
   is where unbounded profit would show up.

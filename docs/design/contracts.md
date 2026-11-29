@@ -21,6 +21,68 @@ for Late Bronze Age Ugarit and are marked `fictional` in the JSON.
 | A letter for Shipti | letter | Hannu | the palace's sealed pass | Shipti's inn in Cyprus |
 | Find the yard a buyer | find-buyer | Kinyras | 2 copper | Ada's smithy in Cyprus |
 
+## What each kind asks
+
+The registry refuses a goal that omits a field its kind requires, or names a goods item,
+destination, character or pass the pack does not know. The goal checks the traveller's
+location and what they carry; the authored turn-in is what puts the recipient in front of
+them.
+
+| Kind | Goal fields | Handed in when | What the engine does |
+| --- | --- | --- | --- |
+| delivery | `goods[]`, `destination`, `recipient` | At the destination with the ordinary goods | Consumes the goods, pays the snapshotted reward |
+| procurement | `goods[]`, `destination`, `recipient` | At the destination with the ordinary goods | Consumes the goods, pays the snapshotted reward |
+| escort | `character`, `destination` | At the destination with the character alive | Moves the character to the destination, pays the reward |
+| letter | `pass`, `recipient`, `destination` | At the destination with the pass unrevoked | Revokes the pass, pays the reward |
+| find-buyer | `goods[]`, `buyer`, `destination` | At the destination with the ordinary goods | Consumes the goods, pays the reward; the sale is the authored scene |
+
+Delivery and procurement share a goal shape because both are goods carried to a person;
+the authored contract carries the social difference. Protected cargo never counts as goods
+for a contract, and a hand-in consumes only ordinary cargo.
+
+## Terms and deadlines
+
+Each definition carries ordered terms: an optional `when` condition, a non-negative
+`reward`, a `deadlineDays` from 1 to 365, and an optional non-negative `penalty`. The first
+term whose condition holds is the one signed; the last term must be unconditional, so a
+contract always has a fallback. In the slice only two terms use a condition: the grain
+contract pays more once Ugarit's `reputationBand` is `noted`, and the tin contract pays
+more at Cypriot `conversational`.
+
+Acceptance snapshots the reward, penalty and deadline into the contract record. The due day
+is `acceptedDay + deadlineDays`; later reputation or language changes cannot alter a signed
+deal. There is one record per definition and no repeatables.
+
+A contract is `open` until it is completed, failed at its deadline, or abandoned. Expiry
+runs when time advances past the due day: the penalty is charged once, clamped at zero, and
+the authored `onFail` effects run once. Abandonment charges the same penalty and applies
+the same `onFail` once. Completion pays the reward once, applies `onComplete`, and closes
+the record; a completed or failed contract is never paid or penalised again.
+
+Escorting Sibtu marks her `travelling` when the contract is accepted, puts her in Cyprus on
+completion, and returns her to Ugarit through `onFail`. A letter is a pass, not an object:
+acceptance grants `pass.ugarit.shipti-letter`, delivery revokes it in Shipti's hand, and
+failure revokes it through `onFail`. Neither has a follower or object system behind it; no
+companion system exists in the milestone, and letters remain passes. T07 adds schedules,
+not companions.
+
+## Offers, turn-ins and the record
+
+There are no contract commands. `acceptContract`, `completeContract` and `abandonContract`
+are authored effects, and every offer or turn-in is a dialogue choice gated by
+`contractStatus` (open, completed, failed or abandoned). The turn-in also checks location,
+goods or pass in its own conditions, so the scene and the engine agree. Completion still
+verifies the goal in the engine, so a broken gate cannot pay a contract twice or from the
+wrong place.
+
+The Status screen lists active contracts before closed ones, marks an active contract
+overdue once its due day has passed, and shows completed and failed rows with their closed
+day. A penalty is only legible when the destination's speech is at least conversational;
+otherwise the clause says it cannot be read.
+
+Save v14 adds `narrative.contracts`. A v13 save has no contract history and opens with an
+empty ledger; the migration claims nothing more.
+
 ## The merchant and the palace
 
 The palace wants grain kept in the city against a bad year; the merchant house wants it
@@ -37,7 +99,7 @@ contract keeps the reward and deadline it was signed with.
 
 - No transport schedule: the crossing still uses the existing route and its hazards.
 - No follower system: Sibtu is marked `travelling` on acceptance, moved to Cyprus on
-  completion and returned home on failure. T07 owns real companions.
+  completion and returned home on failure. T07 adds schedules, not companions.
 - No sale tracking: the tin and copper turn-ins are authored at Ada's bench, not observed
   from the market ledger.
 - No profitability tuning: T10 measures the terms; this milestone only makes them honest.

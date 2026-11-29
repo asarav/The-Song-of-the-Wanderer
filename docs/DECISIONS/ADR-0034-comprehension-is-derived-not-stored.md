@@ -2,6 +2,10 @@
 
 **Status:** Accepted · **Date:** 2026-11-29 · **Milestone:** M7-T04
 
+> **Historical note.** This ADR explains why the v12 → v13 step remains in the migration
+> chain. The current save version is **v14**; the "current-format" fixtures mentioned below
+> were v13 at the time and have since moved to v14.
+
 ## Context
 
 M7-T04 asks for language families, scripts, a mutual-intelligibility matrix, per-language
@@ -79,5 +83,6 @@ The only way to have no step and still load the v0–v7 inputs is to delete thos
 or raise their versions, which removes the v0–v11 regression coverage the plan requires.
 The step is therefore kept, and it is a structural default: an old save opens with an
 empty exposure allowance, which is true of it. Nothing is reinterpreted, and no legacy
-content flag is read. The current-format check-in fixtures (`round-trip-v7-migrated.json`,
-`v0-migrated-state.json`) are rewritten to v13 with `languageExposure: {}`.
+content flag is read. At the time, the current-format check-in fixtures
+(`round-trip-v7-migrated.json`, `v0-migrated-state.json`) were rewritten to v13 with
+`languageExposure: {}`; they have since moved to v14 with the contract ledger.
