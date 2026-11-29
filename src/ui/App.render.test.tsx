@@ -208,6 +208,117 @@ describe('the rendered interface over a seeded save', () => {
     }
   })
 
+  it('renders a shut palace audience note, and drops it once the letter is held', () => {
+    const state = seeded()
+    // A traveller the palace does not know, and no letter in hand.
+    state.narrative.factions['faction.ugarit.palace'] = {
+      trust: 0,
+      favour: 0,
+      obligation: 0,
+      standing: 0,
+      suspicion: 0,
+    }
+    state.narrative.passes = []
+    state.player.location = 'dest.ugarit'
+    useGameStore.setState({ placeId: 'act.ugarit.palace-gate', screen: 'place' })
+
+    const shutMarkup = render('place')
+    const shut = visibleText(shutMarkup)
+    expect(shut).toContain('The palace gate')
+    expect(shut).toContain(
+      'The scribe takes your name and asks you to come back when the palace has heard of you.',
+    )
+    // The sentence belongs to the gate that refused, in its own note paragraph.
+    expect(shutMarkup).toContain('data-gate="gate.ugarit.palace-audience"')
+
+    state.narrative.passes.push({
+      id: 'pass.ugarit.palace-letter',
+      kind: 'letter',
+      text: 'The tablet with your name on the outside.',
+      grantedDay: 0,
+    })
+    const open = visibleText(render('place'))
+    expect(open).toContain('The palace gate')
+    expect(open).not.toContain('The scribe takes your name')
+  })
+
+  it('hides the market trade action and says why when the palace is watching', () => {
+    const state = seeded()
+    state.player.location = 'dest.ugarit'
+    useGameStore.setState({ placeId: 'act.ugarit.market', screen: 'place' })
+
+    const clear = visibleText(render('place'))
+    expect(clear).toContain('Trade at the market')
+    expect(clear).not.toContain('The stalls are closed to anyone the palace is watching.')
+
+    state.narrative.factions['faction.ugarit.palace'] = {
+      trust: 0,
+      favour: 0,
+      obligation: 0,
+      standing: 0,
+      suspicion: 2,
+    }
+    const watchedMarkup = render('place')
+    const watched = visibleText(watchedMarkup)
+    expect(watched).toContain('The stalls are closed to anyone the palace is watching.')
+    expect(watched).not.toContain('Trade at the market')
+    expect(watchedMarkup).toContain('data-gate="gate.ugarit.market-watch"')
+    // One paragraph per shut gate, so two refusals in one place do not merge into one note.
+    expect(watchedMarkup.match(/<p class="note" data-gate=/g)?.length).toBe(1)
+  })
+
+  it('refuses trade on the Market screen while the palace has the stalls shut', () => {
+    const state = seeded()
+    state.player.location = 'dest.ugarit'
+    useGameStore.setState({ screen: 'market' })
+
+    const clear = visibleText(render('market'))
+    expect(clear).toContain('The market at Ugarit')
+    expect(clear).toContain('Quantity')
+
+    state.narrative.factions['faction.ugarit.palace'] = {
+      trust: 0,
+      favour: 0,
+      obligation: 0,
+      standing: 0,
+      suspicion: 2,
+    }
+    const watched = visibleText(render('market'))
+    expect(watched).toContain('The stalls are closed to anyone the palace is watching.')
+    expect(watched).not.toContain('Quantity')
+  })
+
+  it('shows the crossing checkpoint note and drops it on the sealed letter', () => {
+    const state = seeded()
+    state.player.location = 'dest.ugarit'
+    state.narrative.passes = []
+    state.knowledge.knownRoutes = ['route.ugarit-cyprus']
+    state.narrative.factions['faction.ugarit.palace'] = {
+      trust: 0,
+      favour: 0,
+      obligation: 0,
+      standing: 0,
+      suspicion: 2,
+    }
+    useGameStore.setState({ screen: 'routes' })
+
+    const held = visibleText(render('routes'))
+    expect(held).toContain('The Cyprus crossing')
+    expect(held).toContain(
+      'The palace checkpoint holds the crossing for anyone it is watching, unless a sealed letter says otherwise.',
+    )
+
+    state.narrative.passes.push({
+      id: 'pass.ugarit.palace-letter',
+      kind: 'letter',
+      text: 'The tablet with your name on the outside.',
+      grantedDay: 0,
+    })
+    const open = visibleText(render('routes'))
+    expect(open).toContain('The Cyprus crossing')
+    expect(open).not.toContain('palace checkpoint holds the crossing')
+  })
+
   it('names every place in the one dialect the player reads', () => {
     const state = seeded()
     const index = useGameStore.getState().index

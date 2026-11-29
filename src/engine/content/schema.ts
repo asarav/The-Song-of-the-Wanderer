@@ -77,15 +77,8 @@ export const LanguageSchema = z
 
 const factionDimension = z.int().min(-5).max(5)
 
-export const FactionIdeologySchema = z
-  .object({ id: z.string().min(1), text: z.string().min(1) })
-  .strict()
-
-export const FactionGoalSchema = z
-  .object({ id: z.string().min(1), text: z.string().min(1) })
-  .strict()
-
-export const FactionResourceSchema = z
+/** A named authored statement: an ideology, a goal, a resource, a symbol or a ritual. */
+const factionStatement = z
   .object({ id: z.string().min(1), text: z.string().min(1) })
   .strict()
 
@@ -95,14 +88,6 @@ export const FactionRankSchema = z
     name: z.string().min(1),
     authority: z.string().min(1).optional(),
   })
-  .strict()
-
-export const FactionSymbolSchema = z
-  .object({ id: z.string().min(1), text: z.string().min(1) })
-  .strict()
-
-export const FactionRitualSchema = z
-  .object({ id: z.string().min(1), text: z.string().min(1) })
   .strict()
 
 export const FactionPhaseStateSchema = z
@@ -151,17 +136,17 @@ export const FactionSchema = z
     type: z.enum(['court', 'temple', 'household', 'guild', 'army', 'cult', 'community']),
     interests: z.array(z.string()),
     description: z.string().optional(),
-    ideology: FactionIdeologySchema.optional(),
-    goals: z.array(FactionGoalSchema).optional(),
-    resources: z.array(FactionResourceSchema).optional(),
+    ideology: factionStatement.optional(),
+    goals: z.array(factionStatement).optional(),
+    resources: z.array(factionStatement).optional(),
     hierarchy: z.array(FactionRankSchema).optional(),
     members: z.array(z.string().min(1)).optional(),
     territory: z.array(z.string().min(1)).optional(),
     relationships: z.array(FactionRelationshipSchema).optional(),
     obligations: z.array(FactionObligationSchema).optional(),
     conflicts: z.array(FactionConflictSchema).optional(),
-    symbols: z.array(FactionSymbolSchema).optional(),
-    rituals: z.array(FactionRitualSchema).optional(),
+    symbols: z.array(factionStatement).optional(),
+    rituals: z.array(factionStatement).optional(),
     phaseStates: z.array(FactionPhaseStateSchema).optional(),
     parent: z.string().min(1).optional(),
     currents: z.array(z.string().min(1)).optional(),
@@ -368,9 +353,7 @@ export const RumorSchema = z
  * tier; `afterDays` defers the same change instead of applying it now.
  */
 export const PropagationSchema = z.union([
-  z
-    .object({ to: z.literal('regionPhase'), region: z.string().min(1), phase: z.string().min(1) })
-    .strict(),
+  z.object({ to: z.literal('regionPhase'), region: z.string().min(1), phase: z.string().min(1) }).strict(),
   z
     .object({
       to: z.literal('destinationState'),
@@ -417,12 +400,7 @@ export const PropagationSchema = z.union([
     })
     .strict(),
   z
-    .object({
-      to: z.literal('characterArc'),
-      character: z.string().min(1),
-      arc: z.string().min(1),
-      beat: z.string().min(1),
-    })
+    .object({ to: z.literal('characterArc'), character: z.string().min(1), arc: z.string().min(1), beat: z.string().min(1) })
     .strict(),
   z
     .object({
@@ -442,9 +420,7 @@ export const PropagationSchema = z.union([
       afterDays: z.int().min(0).optional(),
     })
     .strict(),
-  z
-    .object({ to: z.literal('schedule'), event: z.string().min(1), inDays: z.int().min(0) })
-    .strict(),
+  z.object({ to: z.literal('schedule'), event: z.string().min(1), inDays: z.int().min(0) }).strict(),
   z
     .object({
       to: z.literal('rumor'),
@@ -496,6 +472,36 @@ export const DestinationMarketSchema = z
 export const PLACE_ACTIONS = ['trade', 'passage'] as const
 export const PlaceActionSchema = z.enum(PLACE_ACTIONS)
 
+/** What a gate controls. A gate refuses; it never resolves a conflict (ADR-0027). */
+export const GATE_KINDS = [
+  'audience',
+  'market',
+  'toll',
+  'passage',
+  'lodging',
+  'checkpoint',
+] as const
+
+/**
+ * One authored access rule on a place or a route. `when` is a condition like any other,
+ * so a gate needs no bespoke logic; `note` is the sentence shown when it shuts.
+ */
+export const GateSchema = z
+  .object({
+    id: z.string().min(1),
+    kind: z.enum(GATE_KINDS),
+    /** The place action this gate closes. Routes have no actions, so they omit it. */
+    action: PlaceActionSchema.optional(),
+    when: conditionSchema,
+    note: z.string().min(1),
+    /** Silver charged when the gate is passed. Tolls only. */
+    fee: z.int().min(0).optional(),
+  })
+  .strict()
+
+export type GateDef = z.infer<typeof GateSchema>
+export type GateKind = (typeof GATE_KINDS)[number]
+
 /**
  * A place within a destination: the market, the harbor, the temple. This is the unit of
  * arrival and presence; its `cast` is a subset of its destination's cast.
@@ -515,6 +521,8 @@ export const PlaceSchema = z
     cast: z.array(z.string()).optional(),
     /** Actions the place actually affords; never a placeholder for an unwritten mechanic. */
     actions: z.array(PlaceActionSchema).optional(),
+    /** Authored access rules for this place: an audience, a market, a lodging. */
+    gates: z.array(GateSchema).optional(),
     /** Why nothing here can be done today, when the designer wrote a reason. */
     unavailableNote: z.string().min(1).optional(),
     /** Position on the local sketch, 0–100. Presentation data, not geography. */
@@ -727,6 +735,8 @@ export const RouteSchema = z
     encountersPerJourney: z.object({ min: z.int().min(0), max: z.int().min(0) }).strict(),
     /** Shown when a traveller does not satisfy `requirements`. */
     requirementsNote: z.string().optional(),
+    /** Authored checkpoints and tolls. A shut gate explains itself in its own note. */
+    gates: z.array(GateSchema).optional(),
     /** Shown when the route is closed. */
     closureNote: z.string().optional(),
     /** The scene shown if exertion leaves the traveller with nothing in reserve. */
@@ -776,7 +786,14 @@ export const GoodSchema = z
   })
   .strict()
 
-export const AFFLICTION_KINDS = ['thirst', 'hunger', 'wound', 'fever', 'poison', 'curse'] as const
+export const AFFLICTION_KINDS = [
+  'thirst',
+  'hunger',
+  'wound',
+  'fever',
+  'poison',
+  'curse',
+] as const
 
 /**
  * A lasting condition on the traveller, not a meter. It is cured by an authored tag:
@@ -862,7 +879,10 @@ export const AllegianceSchema = z
  * What a person is known for, by region, faction and social stratum. A key is a region id,
  * a faction id, or `stratum:<name>`; the value is a coarse band, not a score to grind.
  */
-export const CharacterFameSchema = z.record(z.string(), z.int().min(-5).max(5))
+export const CharacterFameSchema = z.record(
+  z.string(),
+  z.int().min(-5).max(5),
+)
 
 /** Values, prejudices and a grievance: the part of a person that decides what is wrong. */
 export const WorldviewSchema = z
@@ -1223,11 +1243,7 @@ export const AmbientObservationSchema = z
   .superRefine((entry, ctx) => {
     const beats = splitBeats(entry.text).length
     if (beats > 2) {
-      ctx.addIssue({
-        code: 'custom',
-        message: 'ambient copy may have at most two beats',
-        path: ['text'],
-      })
+      ctx.addIssue({ code: 'custom', message: 'ambient copy may have at most two beats', path: ['text'] })
     }
     if (entry.beatArt.length !== beats) {
       ctx.addIssue({
@@ -1394,10 +1410,7 @@ export const BeatSchema = z
     title: z.string().min(1).optional(),
     scene: z.string().min(1),
     conditions: conditionSchema.optional(),
-    window: z
-      .object({ from: z.string().min(1), to: z.string().optional() })
-      .strict()
-      .optional(),
+    window: z.object({ from: z.string().min(1), to: z.string().optional() }).strict().optional(),
     priority: z.int().optional(),
     optional: z.boolean().optional(),
     once: z.boolean().optional(),

@@ -17,8 +17,10 @@ import type {
   GameState,
   KnowledgeSource,
   LanguageTier,
+  PassKind,
   RegardBand,
   RelationshipDimension,
+  ReputationBand,
 } from '../state'
 import type { DomainEvent } from '../kernel'
 
@@ -82,6 +84,19 @@ export type Condition =
   | { regardBand: { character: string; band: RegardBand } }
   /** An explicit promise or debt that is still open. */
   | { promiseOpen: string }
+  /** A right the traveller carries: a letter, seal, token or permit. */
+  | { hasPass: string }
+  /** An institutional obligation still open, narrowed by id, either party, or kind. */
+  | {
+      obligationOpen: {
+        id?: string
+        debtor?: string
+        creditor?: string
+        kind?: 'duty' | 'debt' | 'favour'
+      }
+    }
+  /** How one place reads the traveller's name, as a band. Never faction standing. */
+  | { reputationBand: { key: string; band: ReputationBand } }
   /** What a named character knows, believes, or is known for. */
   | { characterKnows: { character: string; fact: string } }
   | { characterBelieves: { character: string; fact: string; belief: Belief } }
@@ -118,6 +133,32 @@ export type Effect =
       }
     }
   | { settlePromise: { id: string; status?: 'settled' | 'broken' } }
+  /** Records a right the traveller carries. */
+  | {
+      grantPass: {
+        id: string
+        kind: PassKind
+        text: string
+        issuer?: { kind: 'faction' | 'character'; id: string }
+        authority?: string
+      }
+    }
+  /** Takes a carried right back. */
+  | { revokePass: string }
+  /** Opens an institutional obligation between a faction and a faction or person. */
+  | {
+      openObligation: {
+        id: string
+        debtor: { kind: 'faction' | 'character'; id: string }
+        creditor: { kind: 'faction' | 'character'; id: string }
+        kind: 'duty' | 'debt' | 'favour'
+        text: string
+        dueDay?: number
+      }
+    }
+  | { settleObligation: { id: string } }
+  /** Sets the band one place's people read the traveller by. */
+  | { reputation: { key: string; band: ReputationBand } }
   /** Records the name a region knows the traveller by, and optionally a character's name for them. */
   | { localName: { region: string; name: string; character?: string } }
   /** What a character actually repeats about a fact: their belief, never world truth. */

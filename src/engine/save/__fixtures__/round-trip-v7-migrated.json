@@ -1,11 +1,11 @@
 {
-  "saveVersion": 10,
+  "saveVersion": 11,
   "engineVersion": "0.1.0",
   "contentVersions": {},
   "savedAt": "2026-11-26T00:00:00.000Z",
   "state": {
     "meta": {
-      "saveVersion": 10,
+      "saveVersion": 11,
       "engineVersion": "0.1.0",
       "contentVersions": {},
       "seed": "scenario-001",
@@ -123,6 +123,7 @@
       "factions": {},
       "promises": [],
       "obligations": [],
+      "passes": [],
       "pending": null,
       "journey": null,
       "storyletCooldowns": {

@@ -118,6 +118,7 @@ export function createInitialState(input: NewGameInput): GameState {
       factions: {},
       promises: [],
       obligations: [],
+      passes: [],
       pending: null,
       journey: null,
       storyletCooldowns: {},

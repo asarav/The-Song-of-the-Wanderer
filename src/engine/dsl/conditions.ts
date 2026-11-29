@@ -15,11 +15,13 @@ import {
   LANGUAGE_TIERS,
   REGARD_BANDS,
   RELATIONSHIP_DIMENSIONS,
+  REPUTATION_BANDS,
   regardBand,
   type DeedKind,
   type FactionDimension,
   type RegardBand,
   type RelationshipDimension,
+  type ReputationBand,
 } from '../state'
 import { tryParseDate } from '../time'
 import { COMBINATORS, MAX_CONDITION_DEPTH, conditionLimitIssue } from './limits'
@@ -301,6 +303,52 @@ export const CONDITION_ATOMS: Record<string, ConditionAtom> = {
     evaluate: (payload, ctx) => {
       const { region, name } = payload as { region: string; name: string }
       return ctx.state.player.identity.localNames[region]?.includes(name) ?? false
+    },
+  },
+
+  /** A right the traveller carries: a letter, a seal, a token or a permit. */
+  hasPass: {
+    schema: z.string().min(1),
+    evaluate: (payload, ctx) =>
+      ctx.state.narrative.passes.some(
+        (pass) => pass.id === payload && pass.revokedDay === undefined,
+      ),
+  },
+
+  /** An institutional obligation still open, narrowed by either party, an id or a kind. */
+  obligationOpen: {
+    schema: z
+      .object({
+        id: z.string().min(1).optional(),
+        debtor: z.string().min(1).optional(),
+        creditor: z.string().min(1).optional(),
+        kind: z.enum(['duty', 'debt', 'favour']).optional(),
+      })
+      .strict(),
+    evaluate: (payload, ctx) => {
+      const { id, debtor, creditor, kind } = payload as {
+        id?: string
+        debtor?: string
+        creditor?: string
+        kind?: 'duty' | 'debt' | 'favour'
+      }
+      return ctx.state.narrative.obligations.some(
+        (entry) =>
+          entry.status === 'open' &&
+          (id === undefined || entry.id === id) &&
+          (debtor === undefined || entry.debtor.id === debtor) &&
+          (creditor === undefined || entry.creditor.id === creditor) &&
+          (kind === undefined || entry.kind === kind),
+      )
+    },
+  },
+
+  /** How one place's people read the traveller's name. Never faction standing. */
+  reputationBand: {
+    schema: z.object({ key: z.string().min(1), band: z.enum(REPUTATION_BANDS) }).strict(),
+    evaluate: (payload, ctx) => {
+      const { key, band } = payload as { key: string; band: ReputationBand }
+      return (ctx.state.player.reputation[key] ?? 'unknown') === band
     },
   },
 }

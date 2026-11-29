@@ -6,7 +6,13 @@
  * adding a field is fine, renaming one is a breaking change for scenarios and tests.
  */
 
-import type { Belief, CharacterStatus, KnowledgeSource, LanguageTier, RouteState } from '../state'
+import type {
+  Belief,
+  CharacterStatus,
+  KnowledgeSource,
+  LanguageTier,
+  RouteState,
+} from '../state'
 
 export type DomainEvent =
   | { type: 'TimeAdvanced'; days: number; day: number }
@@ -44,6 +50,10 @@ export type DomainEvent =
     }
   | { type: 'ObligationSettled'; id: string; status: string }
   | { type: 'ObligationExpired'; id: string; dueDay: number }
+  | { type: 'PassGranted'; id: string; kind: string }
+  | { type: 'PassRevoked'; id: string; day: number }
+  | { type: 'TollPaid'; route: string; gate: string; amount: number }
+  | { type: 'ReputationSet'; key: string; band: string }
   | { type: 'TopicMarked'; character: string; topic: string }
   | { type: 'FactionChanged'; faction: string; dimension: string; delta: number; value: number }
   | { type: 'FlagSet'; name: string; value: boolean | number | string }

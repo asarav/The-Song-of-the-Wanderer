@@ -10,6 +10,8 @@ import { z } from 'zod'
 
 import type { DomainEvent } from '../kernel'
 import { addLanguageXp } from '../culture'
+import { openObligation, settleObligation } from '../society/obligations'
+import { grantPass, revokePass } from '../society/passes'
 import { createInitialState } from '../state'
 import {
   cloneState,
@@ -22,12 +24,14 @@ import {
   KNOWLEDGE_SOURCES,
   BELIEFS,
   RELATIONSHIP_DIMENSIONS,
+  REPUTATION_BANDS,
   STAMINA_MAX,
   regardBand,
   type CharacterRuntimeState,
   type FactionState,
   type GameState,
   type Relationship,
+  type ReputationBand,
 } from '../state'
 import { advanceDays } from '../time'
 import { MAX_EFFECTS } from './limits'
@@ -471,6 +475,85 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
         character: promise.character,
         status,
       })
+    },
+  },
+
+  /** A right the traveller now carries. Granting the same id twice changes nothing. */
+  grantPass: {
+    schema: z
+      .object({
+        id: z.string().min(1),
+        kind: z.enum(['letter', 'seal', 'token', 'permit']),
+        text: z.string().min(1),
+        issuer: z
+          .object({ kind: z.enum(['faction', 'character']), id: z.string().min(1) })
+          .strict()
+          .optional(),
+        authority: z.string().min(1).optional(),
+      })
+      .strict(),
+    apply: (payload, ctx) => {
+      const { id, kind, text, issuer, authority } = payload as {
+        id: string
+        kind: 'letter' | 'seal' | 'token' | 'permit'
+        text: string
+        issuer?: { kind: 'faction' | 'character'; id: string }
+        authority?: string
+      }
+      grantPass(ctx, { id, kind, text, issuer, authority })
+    },
+  },
+
+  revokePass: {
+    schema: z.string().min(1),
+    apply: (payload, ctx) => {
+      revokePass(ctx, payload as string)
+    },
+  },
+
+  /** One institution or person now owes another. Idempotent by id. */
+  openObligation: {
+    schema: z
+      .object({
+        id: z.string().min(1),
+        debtor: z
+          .object({ kind: z.enum(['faction', 'character']), id: z.string().min(1) })
+          .strict(),
+        creditor: z
+          .object({ kind: z.enum(['faction', 'character']), id: z.string().min(1) })
+          .strict(),
+        kind: z.enum(['duty', 'debt', 'favour']),
+        text: z.string().min(1),
+        dueDay: z.int().min(0).optional(),
+      })
+      .strict(),
+    apply: (payload, ctx) => {
+      const input = payload as {
+        id: string
+        debtor: { kind: 'faction' | 'character'; id: string }
+        creditor: { kind: 'faction' | 'character'; id: string }
+        kind: 'duty' | 'debt' | 'favour'
+        text: string
+        dueDay?: number
+      }
+      openObligation(ctx, input)
+    },
+  },
+
+  settleObligation: {
+    schema: z.object({ id: z.string().min(1) }).strict(),
+    apply: (payload, ctx) => {
+      settleObligation(ctx, (payload as { id: string }).id)
+    },
+  },
+
+  /** A local band, never a score: the traveller is now 'noted', 'suspect', or unknown. */
+  reputation: {
+    schema: z.object({ key: z.string().min(1), band: z.enum(REPUTATION_BANDS) }).strict(),
+    apply: (payload, ctx) => {
+      const { key, band } = payload as { key: string; band: ReputationBand }
+      ctx.state.player.reputation[key] = band
+      ctx.events.push({ type: 'ReputationSet', key, band })
     },
   },
 

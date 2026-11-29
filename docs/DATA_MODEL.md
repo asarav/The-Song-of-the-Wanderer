@@ -68,6 +68,7 @@ Rules:
 | Family | name, home, generations, inheritance | active generation, inherited debts/objects/stories | descendant eligibility |
 | Arc | premise, stakes, beats, branches, resolutions, failure, successor | current beat, flags, last advanced, stranded | available beats, arc summary |
 | Faction | type, ideology, interests, resources, hierarchy, territory, members, symbols, rituals, conflicts | standing, control, obligations, membership, phase | access, tolls, permissions, faction view |
+| Pass | none; granted by an event or scene effect | `{id, kind, issuer?, authority?, text, grantedDay, revokedDay?}` | whether a gate opens |
 | Culture | naming, address, hospitality, taboos, festivals, dress, food, art, music, literature, law, currency conventions | local variant and phase | how people speak, what is polite, what is taboo |
 | Language | family, script, related languages, registers, tiers, learning sources | player/character tiers and XP | comprehension, interpreter need |
 | Religion / cult | deities or powers, practices, festivals, sacred places, clergy, texts, secrecy | local phase, public/secret status | observance, taboo, knowledge options |
@@ -767,6 +768,13 @@ contain a reform movement, or a merchant house contain a cadet branch. A current
 containing faction as its `parent`, and the parent lists the current; cycles are rejected.
 A conflict names another faction's authored goal. It is a report, never an automatic war
 or a standing change.
+
+A place or a route may carry authored `gates`: one condition, one refusal sentence, and an
+action or a fee only where it needs them. A shut gate filters the action it closes and says
+why; it never changes standing, starts a war or moves anyone. A toll is the one gate with a
+price, charged once with the fare. A pass in `narrative.passes` is a right the traveller
+carries, not a debt: a checkpoint reads it, and it stays apart from promises and
+institutional obligations (ADR-0027).
 
 ## 11. Culture, language, religion, and works
 

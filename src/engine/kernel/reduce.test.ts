@@ -253,6 +253,46 @@ describe('travel', () => {
     expect(result.events.map((entry) => entry.event.type)).toContain('JourneyStarted')
   })
 
+  it('pays an open toll once, on top of the fare, and reports it', () => {
+    const tolled = testContent()
+    const route = tolled.routes.get('route.ugarit-cyprus')
+    if (!route) throw new Error('test route missing')
+    tolled.routes.set(route.id, {
+      ...route,
+      gates: [
+        {
+          id: 'gate.test.toll',
+          kind: 'toll',
+          when: { all: [] },
+          note: 'The harbour toll is unpaid.',
+          fee: 3,
+        },
+      ],
+    })
+
+    const charged = reduce(
+      start(),
+      { type: 'travel', route: 'route.ugarit-cyprus', mode: 'mode.coastal' },
+      tolled,
+    )
+    const baseline = run(start(), {
+      type: 'travel',
+      route: 'route.ugarit-cyprus',
+      mode: 'mode.coastal',
+    })
+
+    expect(charged.rejected).toBeUndefined()
+    expect(charged.state.player.money).toBe(baseline.state.player.money - 3)
+    const paid = charged.events.filter((entry) => entry.event.type === 'TollPaid')
+    expect(paid).toHaveLength(1)
+    expect(paid[0]?.event).toMatchObject({
+      type: 'TollPaid',
+      route: 'route.ugarit-cyprus',
+      gate: 'gate.test.toll',
+      amount: 3,
+    })
+  })
+
   it('resolves every encounter and arrives at the destination', () => {
     let state = apply(start(), { type: 'travel', route: 'route.ugarit-cyprus', mode: 'mode.open' })
 

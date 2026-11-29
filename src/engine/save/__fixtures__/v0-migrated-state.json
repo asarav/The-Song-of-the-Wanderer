@@ -1,6 +1,6 @@
 {
   "meta": {
-    "saveVersion": 10,
+    "saveVersion": 11,
     "engineVersion": "0.1.0",
     "contentVersions": {},
     "seed": "v0-golden",
@@ -55,6 +55,7 @@
     "factions": {},
     "promises": [],
     "obligations": [],
+    "passes": [],
     "pending": null,
     "journey": null,
     "storyletCooldowns": {}

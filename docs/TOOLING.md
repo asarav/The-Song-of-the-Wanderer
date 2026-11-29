@@ -173,6 +173,8 @@ For each pack and region:
 - factions with dangling members, territories, parents or currents; parent/current mismatches
   and cycles; conflicts naming a goal the target faction does not hold; duplicate
   institutional obligation ids,
+- gates naming an action their place does not offer, a fee on a non-toll gate, a place action
+  closed by a route gate, or a duplicate gate id on one host,
 - major arcs with no reachable resolution,
 - storylet pools with fewer than N entries,
 - observances without a calendar; works without variants or knowledge paths,

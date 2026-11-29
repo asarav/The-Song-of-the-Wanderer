@@ -95,7 +95,19 @@ describe('serialize / deserialize', () => {
   it('reports a missing migration rather than guessing', () => {
     const envelope = { saveVersion: 0, seed: 'x' }
     expect(migrateOnce(envelope, 0)).not.toBeNull()
-    expect(Object.keys(MIGRATIONS)).toEqual(['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'])
+    expect(Object.keys(MIGRATIONS)).toEqual([
+      '0',
+      '1',
+      '2',
+      '3',
+      '4',
+      '5',
+      '6',
+      '7',
+      '8',
+      '9',
+      '10',
+    ])
     expect(migrateOnce(envelope, 42)).toBeNull()
   })
 
@@ -253,6 +265,24 @@ describe('migration registry', () => {
     expect(deserialize(JSON.parse(JSON.stringify(serialize(loaded.state, { savedAt })))).ok).toBe(
       true,
     )
+  })
+
+  it('opens a v10 save with an empty pass ledger', () => {
+    const migrated = migrateOnce(
+      {
+        saveVersion: 10,
+        state: {
+          narrative: { promises: [], obligations: [] },
+        },
+      },
+      10,
+    )
+    expect(migrated).not.toBeNull()
+    const state = (migrated?.state ?? {}) as Record<string, never>
+    const narrative = state.narrative as unknown as { passes: unknown[]; obligations: unknown[] }
+    expect(narrative.passes).toEqual([])
+    expect(narrative.obligations).toEqual([])
+    expect(migrated?.saveVersion).toBe(11)
   })
 
   it('opens a v9 save with an empty institutional obligation ledger', () => {

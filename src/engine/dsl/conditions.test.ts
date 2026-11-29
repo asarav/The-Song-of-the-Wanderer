@@ -281,13 +281,16 @@ describe('condition atoms', () => {
         'flag',
         'hasAffliction',
         'hasJournalEntry',
+        'hasPass',
         'itemAtLeast',
         'knownAs',
         'knowsFact',
         'languageAtLeast',
         'moneyAtLeast',
+        'obligationOpen',
         'promiseOpen',
         'regardBand',
+        'reputationBand',
         'relationship',
         'routeOpen',
         'season',
@@ -337,6 +340,9 @@ function samplePayload(name: string): unknown {
     fameAtLeast: { character: 'char.ugarit.amnit', key: 'region.levant', atLeast: 1 },
     allegiance: { character: 'char.ugarit.amnit', kind: 'loyalty' },
     knownAs: { region: 'region.levant', name: 'the tablet-carrier' },
+    hasPass: 'pass.test.letter',
+    obligationOpen: { creditor: 'faction.ugarit.palace' },
+    reputationBand: { key: 'dest.ugarit', band: 'noted' },
   }
   return samples[name]
 }
@@ -447,6 +453,9 @@ const invalidPayloads: Record<string, unknown> = {
   fameAtLeast: { character: 'char.ugarit.amnit', key: 'region.levant', atLeast: 1.5 },
   allegiance: { character: 'char.ugarit.amnit', kind: 'hatred' },
   knownAs: { region: 'region.levant' },
+  hasPass: '',
+  obligationOpen: { kind: 'gift' },
+  reputationBand: { key: 'dest.ugarit', band: 'fond' },
 }
 
 describe('condition rejections', () => {

@@ -406,6 +406,9 @@ Rules:
 - Institutional obligations are a separate ledger (`narrative.obligations`) because
   either side may be a faction or a character (ADR-0026). They do not rewrite a personal
   promise, and a faction dimension named `obligation` is not a substitute for a record.
+- A carried right is its own record (`narrative.passes`): a letter, seal, token or permit
+  with an issuer and a grant day. It opens a gate; it is not a promise, a debt or cargo
+  (ADR-0027).
 - Decay is authored, not automatic: absence can cool a friendship only where a scene or
   event says so.
 - Betrayal and forgiveness are events, not a meter crossing a threshold.

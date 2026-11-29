@@ -20,10 +20,10 @@ import {
   runDirector,
 } from '../narrative'
 import { RngCursor } from '../rng'
-import { expireObligations } from '../society'
+import { blockingGate, expireObligations } from '../society'
 import { cloneState, type GameState } from '../state'
 import { advanceDays } from '../time'
-import { exertionOf, quoteTravel } from '../world'
+import { exertionOf, quoteTravel, routeTolls } from '../world'
 import {
   COMMAND_SCHEMAS,
   commandTypeOf,
@@ -141,13 +141,23 @@ const travel: Handler = (ctx, command) => {
   // and from the other end you sail home.
   const destination = ctx.state.player.location === route.to ? route.from : route.to
 
+  // The fare is quoted and the toll is taken at the gate. Each open toll gate is paid
+  // once, at departure, so a crossing with three gates is not paid three times over.
+  const tolls = routeTolls(ctx.state, route, ctx.index)
+  const tollTotal = tolls.reduce((sum, toll) => sum + toll.amount, 0)
+  for (const toll of tolls) {
+    ctx.events.push({ type: 'TollPaid', route: route.id, gate: toll.gate, amount: toll.amount })
+  }
+
   const exertion = exertionOf(quote.mode)
   const provisions = quote.mode.provisions ?? 0
   applyEffects(
     [
-      { money: -quote.mode.baseCost },
+      { money: -(quote.mode.baseCost + tollTotal) },
       { stamina: -exertion },
-      ...(provisions > 0 ? [{ items: { item: 'good.grain', quantity: -provisions } }] : []),
+      ...(provisions > 0
+        ? [{ items: { item: 'good.grain', quantity: -provisions } }]
+        : []),
     ],
     ctx,
   )
@@ -159,10 +169,28 @@ const travel: Handler = (ctx, command) => {
   return null
 }
 
+/**
+ * A shut market gate refuses the trade itself, not only the button that reaches it.
+ *
+ * The Market screen is one caller; a scenario or a script may dispatch `buy` directly, and
+ * a market the palace has closed must refuse there too, with the gate's own sentence.
+ */
+function marketRefusal(ctx: KernelContext): string | null {
+  const destination = ctx.index.destinations.get(ctx.state.player.location)
+  for (const place of destination?.places ?? []) {
+    if (!(place.actions ?? []).includes('trade')) continue
+    const gate = blockingGate(ctx.state, ctx.index, place.gates, 'trade')
+    if (gate) return gate.note ?? 'The market is closed to you.'
+  }
+  return null
+}
+
 const buy: Handler = (ctx, command) => {
   if (command.type !== 'buy') return 'Wrong command.'
   const destination = ctx.index.destinations.get(ctx.state.player.location)
   if (!destination) return 'You are not in a market.'
+  const shut = marketRefusal(ctx)
+  if (shut) return shut
 
   const quote = quoteBuy(ctx.state, destination, ctx.index, command.item, command.quantity)
   if (!quote.ok) return quote.reason ?? 'That trade is not possible.'
@@ -188,11 +216,17 @@ const sell: Handler = (ctx, command) => {
   const destination = ctx.index.destinations.get(ctx.state.player.location)
   if (!destination) return 'You are not in a market.'
 
+  const shut = marketRefusal(ctx)
+  if (shut) return shut
+
   const quote = quoteSell(ctx.state, destination, ctx.index, command.item, command.quantity)
   if (!quote.ok) return quote.reason ?? 'That trade is not possible.'
 
   applyEffects(
-    [{ items: { item: command.item, quantity: -command.quantity } }, { money: quote.total ?? 0 }],
+    [
+      { items: { item: command.item, quantity: -command.quantity } },
+      { money: quote.total ?? 0 },
+    ],
     ctx,
   )
   return null

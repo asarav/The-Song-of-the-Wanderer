@@ -6,7 +6,8 @@
  * pre-release shape used to prove the chain works and to keep the checked-in fixture
  * honest; v1 introduced the partitioned state, v2 added the cargo cost basis, v3 the
  * reserve, v4 afflictions plus the hazard RNG stream, v5 the chosen road, v6 remembered
- * topics, v7 the direction of every promise, and v10 institutional obligations.
+ * topics, v7 the direction of every promise, v10 institutional obligations, and v11 the
+ * passes a traveller carries.
  */
 
 import { createInitialState, DEFAULT_DIFFICULTY, STAMINA_MAX } from '../state'
@@ -155,7 +156,9 @@ function migrateV4ToV5(input: RawSave): RawSave {
     saveVersion: 5,
     state: {
       ...state,
-      ...(meta ? { meta: { ...meta, saveVersion: 5, difficulty: DEFAULT_DIFFICULTY } } : {}),
+      ...(meta
+        ? { meta: { ...meta, saveVersion: 5, difficulty: DEFAULT_DIFFICULTY } }
+        : {}),
     },
   }
 }
@@ -315,7 +318,9 @@ function migrateV8ToV9(input: RawSave): RawSave {
     state: {
       ...state,
       ...(meta ? { meta: { ...meta, saveVersion: 9 } } : {}),
-      ...(narrative ? { narrative: { ...narrative, characterStates: migratedCharacters } } : {}),
+      ...(narrative
+        ? { narrative: { ...narrative, characterStates: migratedCharacters } }
+        : {}),
     },
   }
 }
@@ -344,6 +349,30 @@ function migrateV9ToV10(input: RawSave): RawSave {
   }
 }
 
+/**
+ * v10 → v11.
+ *
+ * A pass is a right the traveller carries. A v10 run was never given one, so it opens
+ * with an empty list and every existing promise and obligation untouched.
+ */
+function migrateV10ToV11(input: RawSave): RawSave {
+  const state = asRecord(input.state)
+  if (!state) return { ...input, saveVersion: 11 }
+
+  const meta = asRecord(state.meta)
+  const narrative = asRecord(state.narrative)
+
+  return {
+    ...input,
+    saveVersion: 11,
+    state: {
+      ...state,
+      ...(meta ? { meta: { ...meta, saveVersion: 11 } } : {}),
+      ...(narrative ? { narrative: { ...narrative, passes: [] } } : {}),
+    },
+  }
+}
+
 /** Keyed by the version it reads, so a lookup is one line and a new version one entry. */
 export const MIGRATIONS: Record<number, Migration> = {
   0: { from: 0, to: 1, migrate: migrateV0ToV1 },
@@ -356,6 +385,7 @@ export const MIGRATIONS: Record<number, Migration> = {
   7: { from: 7, to: 8, migrate: migrateV7ToV8 },
   8: { from: 8, to: 9, migrate: migrateV8ToV9 },
   9: { from: 9, to: 10, migrate: migrateV9ToV10 },
+  10: { from: 10, to: 11, migrate: migrateV10ToV11 },
 }
 
 /**

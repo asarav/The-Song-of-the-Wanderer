@@ -176,8 +176,8 @@ This keeps saves small and makes content patches apply to untouched regions safe
 See ADR-0005. Summary:
 
 - One envelope, versioned. `saveVersion` is global; migrations are ordered. The current
-  format is **v10** (the institutional obligation ledger); v9 saves migrate by adding an
-  empty obligation list, so personal promises keep their existing shape.
+  format is **v11** (the pass ledger); v10 saves migrate by adding an empty pass list, so
+  personal promises and institutional obligations keep their existing shape.
 - Migrations are pure functions from old state to new state, tested against fixtures.
 - A golden save corpus is created at the end of every milestone and kept in
   `src/engine/save/__fixtures__/`.

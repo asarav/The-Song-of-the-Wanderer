@@ -20,6 +20,7 @@ import {
 } from '@engine/state'
 import { itemWeight } from '@engine/economy'
 import {
+  actionClosedNote,
   deriveAmbient,
   deriveDestination,
   deriveLocalMap,
@@ -53,7 +54,7 @@ import { groupCodex } from './codex'
 import { filterJournalEntries } from './journal'
 import { filterLogLines, groupLogByDay, logDays } from './log'
 import { cityPath, coastPath, localStreetPath, peakPath, polylinePath } from './sketch'
-import { placeActionFor } from './place'
+import { gateNotes, placeActionFor } from './place'
 import { deedKindLabel, placeKindLabel } from './labels'
 import { beatAt, parseRuns, passageKey, splitBeats } from './story'
 import { minas, shekels } from './units'
@@ -1470,6 +1471,7 @@ function Place() {
   }
 
   const hero = artFor(view.art ?? destination.art)
+  const shutGates = gateNotes(view.gates)
 
   return (
     <section className="panel">
@@ -1486,6 +1488,14 @@ function Place() {
       ) : null}
 
       <p className="place-description">{view.description}</p>
+
+      {/* One paragraph per shut gate, directly under the description, so a refusal is read
+          where the closed action or audience would be, not after the day's ambient card. */}
+      {shutGates.map((gate) => (
+        <p key={gate.id} className="note" data-gate={gate.id}>
+          {gate.note}
+        </p>
+      ))}
 
       <AmbientPassage entry={deriveAmbient(state, index, 'day')} label="Today" />
 
@@ -2614,6 +2624,18 @@ function Market() {
   if (!state) return null
   const view = deriveMarket(state, state.player.location, index)
   if (!view) return <p className="empty">There is no market here.</p>
+
+  // Trade is reachable from the navigation, not only from the place menu a gate filters.
+  // A market the palace has shut must refuse here too, with the gate's own sentence.
+  const shut = actionClosedNote(state, state.player.location, 'trade', index)
+  if (shut)
+    return (
+      <section className="panel">
+        <h2>The market at {view.destinationName}</h2>
+        <PlaceBack />
+        <p className="note">{shut}</p>
+      </section>
+    )
 
   return (
     <section className="panel">

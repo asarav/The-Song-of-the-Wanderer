@@ -3,7 +3,13 @@ import { describe, expect, it } from 'vitest'
 import { ENGINE_VERSION, SAVE_FORMAT_VERSION } from '../version'
 import { DEFAULT_CAPACITY, DEFAULT_SELF_NAME, createInitialState } from './initial'
 import { PROTAGONIST_NAME } from './protagonist'
-import { DIMENSION_MAX, DIMENSION_MIN, GameStateSchema, RngSchema, type GameState } from './schema'
+import {
+  DIMENSION_MAX,
+  DIMENSION_MIN,
+  GameStateSchema,
+  RngSchema,
+  type GameState,
+} from './schema'
 import { RNG_STREAMS } from '../rng'
 import { stateIssues, validateState } from './validate'
 
@@ -100,9 +106,9 @@ describe('validateState', () => {
       fear: 0,
       respect: 0,
     }
-    expect(
-      stateIssues(broken).some((issue) => issue.path.startsWith('narrative.relationships')),
-    ).toBe(true)
+    expect(stateIssues(broken).some((issue) => issue.path.startsWith('narrative.relationships'))).toBe(
+      true,
+    )
   })
 
   it('rejects an unknown language tier', () => {
@@ -343,13 +349,7 @@ describe('validateState boundaries', () => {
         const state = fresh()
         state.knowledge.entries.push(
           { fact: 'fact.zero', learnedAt: 0, source: 'told', reliability: 0, belief: 'doubted' },
-          {
-            fact: 'fact.one',
-            learnedAt: 0,
-            source: 'witnessed',
-            reliability: 1,
-            belief: 'believed',
-          },
+          { fact: 'fact.one', learnedAt: 0, source: 'witnessed', reliability: 1, belief: 'believed' },
         )
         return state
       },
@@ -452,6 +452,7 @@ describe('the persisted shape', () => {
         journey: null,
         promises: [],
         obligations: [],
+        passes: [],
         storyletCooldowns: {},
       },
       world: {

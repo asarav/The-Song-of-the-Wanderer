@@ -12,6 +12,7 @@ import { createDslContent, placeName, type ContentIndex } from '../content'
 import { RngCursor } from '../rng'
 import type { GameState } from '../state'
 import { cargoWeight } from '../economy'
+import { gateOpen, gateViews, type GateView } from '../society/access'
 import { phaseAt, seasonClosureAt } from '../time'
 import { assessHazard, type HazardView } from './hazard'
 
@@ -35,6 +36,8 @@ export interface RouteView {
   hazards: Record<string, HazardView>
   /** Waypoints that cannot be used today, and the reason each one gives. */
   waypointNotes: Record<string, string>
+  /** The authored checkpoints and tolls on this crossing, read for today. */
+  gates: GateView[]
   known: boolean
   open: boolean
   usable: boolean
@@ -93,7 +96,29 @@ export function routeProblem(state: GameState, route: RouteDef, index: ContentIn
     if (!met) return route.requirementsNote ?? 'You do not have what this crossing asks for.'
   }
 
+  // A checkpoint reads a pass or a standing; a toll reads a purse. Neither resolves
+  // anything else, so a shut gate returns its own authored sentence and stops there.
+  for (const gate of route.gates ?? []) {
+    if (gateOpen(state, index, gate)) continue
+    return gate.note
+  }
+
   return null
+}
+
+/** The tolls this crossing charges today: one entry per open toll gate with a fee. */
+export function routeTolls(
+  state: GameState,
+  route: RouteDef,
+  index: ContentIndex,
+): { gate: string; amount: number }[] {
+  const tolls: { gate: string; amount: number }[] = []
+  for (const gate of route.gates ?? []) {
+    if (gate.kind !== 'toll' || gate.fee === undefined) continue
+    if (!gateOpen(state, index, gate)) continue
+    tolls.push({ gate: gate.id, amount: gate.fee })
+  }
+  return tolls
 }
 
 export function deriveRoute(
@@ -140,6 +165,7 @@ export function deriveRoute(
     modes: route.modes,
     hazards,
     waypointNotes,
+    gates: gateViews(state, index, route.gates),
     known,
     open: problem === null,
     usable: problem === null,
@@ -187,7 +213,8 @@ export function quoteTravel(
     return { ok: false, reason: 'You are not at either end of this crossing.' }
   }
 
-  if (mode.baseCost > state.player.money) {
+  const tolls = routeTolls(state, route, index).reduce((sum, toll) => sum + toll.amount, 0)
+  if (mode.baseCost + tolls > state.player.money) {
     return { ok: false, reason: 'You cannot pay the passage.' }
   }
 

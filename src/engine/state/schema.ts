@@ -19,7 +19,13 @@ import { z } from 'zod'
 
 import { RNG_STREAMS } from '../rng'
 
-export const LANGUAGE_TIERS = ['unfamiliar', 'basic', 'conversational', 'fluent', 'deep'] as const
+export const LANGUAGE_TIERS = [
+  'unfamiliar',
+  'basic',
+  'conversational',
+  'fluent',
+  'deep',
+] as const
 export type LanguageTier = (typeof LANGUAGE_TIERS)[number]
 
 export const RELATIONSHIP_DIMENSIONS = [
@@ -40,7 +46,13 @@ export const FACTION_DIMENSIONS = [
 ] as const
 export type FactionDimension = (typeof FACTION_DIMENSIONS)[number]
 
-export const CHARACTER_STATUSES = ['alive', 'missing', 'dead', 'displaced', 'unknown'] as const
+export const CHARACTER_STATUSES = [
+  'alive',
+  'missing',
+  'dead',
+  'displaced',
+  'unknown',
+] as const
 export type CharacterStatus = (typeof CHARACTER_STATUSES)[number]
 
 export const KNOWLEDGE_SOURCES = [
@@ -407,11 +419,7 @@ export const CharacterStateSchema = z
     /** What they are known for, by region, faction and stratum. Derived bands, stored deltas. */
     fame: z.record(z.string(), z.int().min(-5).max(5)).optional(),
     position: z
-      .object({
-        role: z.string().min(1),
-        rank: z.string().optional(),
-        institution: z.string().optional(),
-      })
+      .object({ role: z.string().min(1), rank: z.string().optional(), institution: z.string().optional() })
       .strict()
       .optional(),
     allegiances: z
@@ -496,6 +504,34 @@ export const ObligationSchema = z
 export type ObligationParty = z.infer<typeof ObligationPartySchema>
 export type Obligation = z.infer<typeof ObligationSchema>
 
+/**
+ * A pass: a right the traveller carries, not a debt and not cargo. A letter from an
+ * official, a seal, a token, a permit. It has no weight and no price; a gate reads it.
+ */
+export const PASS_KINDS = ['letter', 'seal', 'token', 'permit'] as const
+export type PassKind = (typeof PASS_KINDS)[number]
+
+export const PassIssuerSchema = z
+  .object({ kind: z.enum(['faction', 'character']), id: IdSchema })
+  .strict()
+
+export const PassSchema = z
+  .object({
+    id: IdSchema,
+    kind: z.enum(PASS_KINDS),
+    text: z.string().min(1),
+    /** Who gave it. Optional: a pass can be inherited, found, or of no known hand. */
+    issuer: PassIssuerSchema.optional(),
+    /** The institution whose authority it carries, when that is not the issuer. */
+    authority: IdSchema.optional(),
+    grantedDay: DaySchema,
+    revokedDay: DaySchema.optional(),
+  })
+  .strict()
+
+export type PassIssuer = z.infer<typeof PassIssuerSchema>
+export type PassRecord = z.infer<typeof PassSchema>
+
 export const PendingSceneSchema = z
   .object({
     kind: z.literal('dialogue'),
@@ -536,6 +572,8 @@ export const NarrativeSchema = z
     promises: z.array(PromiseSchema),
     /** Institutional obligations where either side may be a faction or a character. */
     obligations: z.array(ObligationSchema).default([]),
+    /** Rights the traveller carries: letters, seals, tokens and permits (ADR-0027). */
+    passes: z.array(PassSchema).default([]),
     pending: PendingSceneSchema.nullable(),
     journey: JourneySchema.nullable(),
     storyletCooldowns: z.record(z.string(), DaySchema),

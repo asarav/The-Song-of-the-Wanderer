@@ -456,6 +456,7 @@ describe('effect application rules', () => {
         'faction',
         'fame',
         'flag',
+        'grantPass',
         'items',
         'journal',
         'loseCargo',
@@ -466,9 +467,13 @@ describe('effect application rules', () => {
         'money',
         'moveCharacter',
         'markTopic',
+        'openObligation',
         'promise',
         'relationship',
+        'reputation',
+        'revokePass',
         'schedule',
+        'settleObligation',
         'settlePromise',
         'stamina',
         'tell',
@@ -526,6 +531,17 @@ function sampleEffect(name: string): unknown {
     localName: { region: 'region.levant', name: 'the tablet-carrier' },
     tell: { character: 'char.ugarit.amnit', fact: 'fact.x', detail: 'A porter swears it.' },
     fame: { character: 'char.ugarit.amnit', key: 'region.levant', delta: 1 },
+    grantPass: { id: 'pass.x', kind: 'letter', text: 'A letter with a seal on it.' },
+    revokePass: 'pass.x',
+    openObligation: {
+      id: 'obligation.x',
+      debtor: { kind: 'faction', id: 'faction.ugarit.palace' },
+      creditor: { kind: 'character', id: 'char.ugarit.amnit' },
+      kind: 'favour',
+      text: 'A pilot for the palace boat',
+    },
+    settleObligation: { id: 'obligation.x' },
+    reputation: { key: 'dest.ugarit', band: 'noted' },
   }
   return samples[name]
 }
@@ -613,6 +629,17 @@ const invalidPayloads: Record<string, unknown> = {
   localName: { region: '', name: '' },
   tell: { character: '', fact: '' },
   fame: { character: 'char.ugarit.amnit', key: '', delta: 1 },
+  grantPass: { id: 'pass.x', kind: 'letter' },
+  revokePass: '',
+  openObligation: {
+    id: 'obligation.x',
+    debtor: { kind: 'faction', id: 'f' },
+    creditor: { kind: 'faction', id: 'f' },
+    kind: 'gift',
+    text: 'x',
+  },
+  settleObligation: { id: '' },
+  reputation: { key: 'dest.ugarit', band: 'fond' },
 }
 
 describe('effect rejections', () => {

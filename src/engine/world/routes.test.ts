@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest'
 
+import type { ContentIndex, GateDef, RouteDef } from '../content'
 import { createInitialState, type GameState } from '../state'
 import { testContent } from '../testing'
-import { deriveRoute, quoteTravel, routeProblem } from './routes'
+import { deriveRoute, quoteTravel, routeProblem, routeTolls } from './routes'
 
 const index = testContent()
 const route = index.routes.get('route.ugarit-cyprus')
@@ -110,5 +111,68 @@ describe('quoteTravel', () => {
         index,
       ).reason,
     ).toBe('Your cargo is too heavy for this passage.')
+  })
+})
+
+describe('gates and tolls', () => {
+  function withGates(gates: GateDef[]): { index: ContentIndex; route: RouteDef } {
+    const local = testContent()
+    const base = local.routes.get('route.ugarit-cyprus')
+    if (!base) throw new Error('test route missing')
+    const gated: RouteDef = { ...base, gates }
+    local.routes.set(gated.id, gated)
+    return { index: local, route: gated }
+  }
+
+  it('keeps a crossing shut on its authored note, and opens it on the pass', () => {
+    const { index: local, route: gated } = withGates([
+      {
+        id: 'gate.test.checkpoint',
+        kind: 'checkpoint',
+        when: { hasPass: 'pass.test.letter' },
+        note: 'The checkpoint wants a letter with a seal.',
+      },
+    ])
+
+    expect(routeProblem(state(), gated, local)).toBe(
+      'The checkpoint wants a letter with a seal.',
+    )
+    expect(deriveRoute(state(), gated.id, local)?.gates).toEqual([
+      {
+        id: 'gate.test.checkpoint',
+        kind: 'checkpoint',
+        open: false,
+        note: 'The checkpoint wants a letter with a seal.',
+      },
+    ])
+
+    const holding = state()
+    holding.narrative.passes.push({
+      id: 'pass.test.letter',
+      kind: 'letter',
+      text: 'A letter with a seal on it.',
+      grantedDay: 0,
+    })
+    expect(routeProblem(holding, gated, local)).toBeNull()
+    expect(deriveRoute(holding, gated.id, local)?.usable).toBe(true)
+  })
+
+  it('adds open toll fees to the fare, and ignores shut or non-toll gates', () => {
+    const { index: local, route: gated } = withGates([
+      { id: 'gate.test.toll', kind: 'toll', when: { all: [] }, note: 'The toll is unpaid.', fee: 3 },
+      { id: 'gate.test.shut', kind: 'toll', when: { flag: 'never' }, note: 'Closed.', fee: 5 },
+      { id: 'gate.test.watch', kind: 'checkpoint', when: { all: [] }, note: 'A watch.' },
+    ])
+
+    // A shut toll is not charged because the crossing it guards is shut outright.
+    expect(routeTolls(state(), gated, local)).toEqual([{ gate: 'gate.test.toll', amount: 3 }])
+
+    const { index: openOnly, route: tolled } = withGates([
+      { id: 'gate.test.toll', kind: 'toll', when: { all: [] }, note: 'The toll is unpaid.', fee: 3 },
+    ])
+    expect(quoteTravel(state({ money: 10 }), tolled.id, 'mode.coastal', openOnly).reason).toBe(
+      'You cannot pay the passage.',
+    )
+    expect(quoteTravel(state({ money: 11 }), tolled.id, 'mode.coastal', openOnly).ok).toBe(true)
   })
 })

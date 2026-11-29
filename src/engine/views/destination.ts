@@ -12,6 +12,7 @@
 import type { CharacterDef, DestinationDef, PlaceAction, PlaceDef } from '../content'
 import type { ContentIndex } from '../content'
 import type { GameState } from '../state'
+import { gateViews, type GateView } from '../society'
 import { deriveMarket, type MarketView } from '../economy'
 import { deriveRoute, type RouteView } from '../world'
 import { phaseAt } from '../time'
@@ -47,6 +48,8 @@ export interface PlaceView {
   cast: PresentCharacter[]
   /** Only actions the place actually affords. Empty means the place is a scene, not a menu. */
   actions: PlaceAction[]
+  /** The authored gates on this place, open or shut, with the sentence for each. */
+  gates: GateView[]
   /** Why nothing here can be done today, when the designer wrote a reason. */
   unavailableNote?: string
 }
@@ -107,14 +110,26 @@ export function presentCharacters(
   return present
 }
 
-function placeView(place: PlaceDef, present: PresentCharacter[]): PlaceView {
+function placeView(
+  place: PlaceDef,
+  present: PresentCharacter[],
+  state: GameState,
+  index: ContentIndex,
+): PlaceView {
   const byId = new Map(present.map((character) => [character.id, character]))
+  const gates = gateViews(state, index, place.gates)
+  // A shut gate hides the verb it closes. Its note is still shown, so the place is never
+  // silent about why the market or the passage is not on offer.
+  const closed = new Set(
+    gates.flatMap((gate) => (!gate.open && gate.action ? [gate.action] : [])),
+  )
   return {
     ...place,
     cast: (place.cast ?? [])
       .map((characterId) => byId.get(characterId))
       .filter((character): character is PresentCharacter => character !== undefined),
-    actions: place.actions ?? [],
+    actions: (place.actions ?? []).filter((action) => !closed.has(action)),
+    gates,
     unavailableNote: place.unavailableNote,
   }
 }
@@ -154,7 +169,7 @@ export function deriveDestination(
         return note ? [[name, note] as const] : []
       }),
     ),
-    places: places.map((place) => placeView(place, present)),
+    places: places.map((place) => placeView(place, present, state, index)),
     elsewhere: present.filter((character) => !assigned.has(character.id)),
     // A road the traveller has not learned of is not theirs to see yet: naming it on the
     // port screen would leak a destination before any character, rumor or map disclosed it.
@@ -163,6 +178,27 @@ export function deriveDestination(
       .filter((view): view is RouteView => view !== null && view.known),
     market: deriveMarket(state, destination.id, index),
   }
+}
+
+/**
+ * The authored sentence for a shut gate that closes this action at the destination, if any.
+ *
+ * The place screen gets this from the place's own view. The market screen needs it too: the
+ * Trade navigation reaches the market without passing the place menu, so a market the palace
+ * has shut would otherwise still sell, and the gate's sentence would be a lie.
+ */
+export function actionClosedNote(
+  state: GameState,
+  destinationId: string,
+  action: PlaceAction,
+  index: ContentIndex,
+): string | null {
+  const destination = deriveDestination(state, destinationId, index)
+  for (const place of destination?.places ?? []) {
+    const gate = place.gates.find((entry) => !entry.open && entry.action === action)
+    if (gate?.note) return gate.note
+  }
+  return null
 }
 
 /** A single place, for the place screen. Null when either the port or place is unknown. */

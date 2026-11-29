@@ -22,11 +22,7 @@ export interface OpenObligationInput {
 type ObligationContext = Pick<KernelContext, 'state' | 'events'>
 
 /** Open one record. A duplicate id is left untouched, so replay is idempotent. */
-export function openObligation(
-  ctx: ObligationContext,
-  input: OpenObligationInput,
-  openedDay = ctx.state.calendar.day,
-): Obligation | null {
+export function openObligation(ctx: ObligationContext, input: OpenObligationInput): Obligation | null {
   if (ctx.state.narrative.obligations.some((entry) => entry.id === input.id)) return null
   const obligation: Obligation = {
     id: input.id,
@@ -34,7 +30,7 @@ export function openObligation(
     creditor: { ...input.creditor },
     kind: input.kind,
     text: input.text,
-    openedDay,
+    openedDay: ctx.state.calendar.day,
     ...(input.dueDay === undefined ? {} : { dueDay: input.dueDay }),
     status: 'open',
   }
@@ -51,16 +47,12 @@ export function openObligation(
 }
 
 /** Close an open obligation. Settling one that is already closed changes nothing. */
-export function settleObligation(
-  ctx: ObligationContext,
-  id: string,
-  status: 'settled' | 'broken' = 'settled',
-): boolean {
+export function settleObligation(ctx: ObligationContext, id: string): boolean {
   const obligation = ctx.state.narrative.obligations.find((entry) => entry.id === id)
   if (!obligation || obligation.status !== 'open') return false
-  obligation.status = status
+  obligation.status = 'settled'
   obligation.closedDay = ctx.state.calendar.day
-  ctx.events.push({ type: 'ObligationSettled', id, status })
+  ctx.events.push({ type: 'ObligationSettled', id, status: 'settled' })
   return true
 }
 
