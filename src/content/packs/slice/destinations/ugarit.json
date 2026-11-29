@@ -260,7 +260,16 @@
       {
         "item": "good.incense",
         "basePrice": 14,
-        "stock": 5
+        "stock": 5,
+        "when": {
+          "not": {
+            "factionStanding": {
+              "faction": "faction.ugarit.palace",
+              "dimension": "suspicion",
+              "atLeast": 1
+            }
+          }
+        }
       }
     ]
   },

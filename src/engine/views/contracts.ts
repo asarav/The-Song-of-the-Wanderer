@@ -18,8 +18,11 @@ export interface ContractView {
   summary: string
   destinationName: string
   status: ContractState['status']
+  /** Open and past its due day; the next time advance will fail it. */
+  overdue: boolean
   accepted: string
   due: string
+  closed?: string
   reward: number
   /** Present only when the clause is legible at the destination's speech. */
   penalty?: number
@@ -74,8 +77,12 @@ export function deriveContractView(state: GameState, index: ContentIndex): Contr
       summary: goalSummary(def, index),
       destinationName: destination?.name ?? placeName(index, def.goal.destination),
       status: record.status,
+      overdue: record.status === 'open' && record.dueDay < state.calendar.day,
       accepted: formatDisplayDate(record.acceptedDay),
       due: formatDisplayDate(record.dueDay),
+      ...(record.closedDay === undefined
+        ? {}
+        : { closed: formatDisplayDate(record.closedDay) }),
       reward: record.reward,
       ...(record.penalty !== undefined && readable ? { penalty: record.penalty } : {}),
       penaltyUnreadable: record.penalty !== undefined && !readable,

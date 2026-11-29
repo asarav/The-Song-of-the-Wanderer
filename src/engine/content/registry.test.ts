@@ -895,4 +895,17 @@ describe('contract definitions', () => {
       0,
     )
   })
+
+  it('refuses a goal that omits a field its kind requires', () => {
+    const missingRecipient = delivery()
+    delete (missingRecipient.goal as { recipient?: string }).recipient
+    expect(errorsWith(missingRecipient).length).toBeGreaterThan(0)
+
+    const missingPass = {
+      ...delivery(),
+      kind: 'letter',
+      goal: { recipient: 'char.ugarit.amnit', destination: 'dest.ugarit' },
+    }
+    expect(errorsWith(missingPass).length).toBeGreaterThan(0)
+  })
 })

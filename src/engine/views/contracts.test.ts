@@ -105,6 +105,19 @@ describe('contract view', () => {
     expect(deriveSelf(view, index).contracts[0]?.reward).toBe(20)
   })
 
+  it('marks an open contract as overdue once its due day has passed', () => {
+    const index = testContent()
+    index.contracts.set(delivery.id, delivery)
+    const view = state()
+    view.calendar.day = 12
+    const row = deriveSelf(view, index).contracts[0]
+    expect(row?.status).toBe('open')
+    expect(row?.overdue).toBe(true)
+
+    view.calendar.day = 11
+    expect(deriveSelf(view, index).contracts[0]?.overdue).toBe(false)
+  })
+
   it('omits a contract whose definition has left the content', () => {
     const view = state()
     expect(deriveSelf(view, testContent()).contracts).toEqual([])

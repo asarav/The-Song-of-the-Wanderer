@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { createDslContent, type ContractDef } from './content'
 import { runEffects } from './dsl'
+import { reduce } from './kernel'
 import { RngCursor } from './rng'
 import { createInitialState } from './state'
 import { testContent } from './testing'
@@ -44,7 +45,29 @@ const escort: ContractDef = {
   terms: [{ reward: 25, deadlineDays: 12, penalty: 4 }],
   onAccept: [{ moveCharacter: { character: 'char.ugarit.sibtu', to: 'travelling' } }],
   onComplete: [{ moveCharacter: { character: 'char.ugarit.sibtu', to: 'dest.cyprus' } }],
-  onFail: [{ moveCharacter: { character: 'char.ugarit.sibtu', to: 'dest.ugarit' } }],
+  onFail: [
+    { moveCharacter: { character: 'char.ugarit.sibtu', to: 'dest.ugarit' } },
+    { relationship: { character: 'char.ugarit.sibtu', delta: -1 } },
+  ],
+  provenance,
+}
+
+const letter: ContractDef = {
+  id: 'contract.test.letter',
+  name: 'Carry the sealed letter',
+  issuer: { kind: 'character', id: 'char.ugarit.hannu' },
+  kind: 'letter',
+  summary: 'Put the sealed letter in the recipient\'s hand.',
+  goal: {
+    pass: 'pass.test.letter',
+    recipient: 'char.cyprus.shipti',
+    destination: 'dest.cyprus',
+  },
+  terms: [{ reward: 12, deadlineDays: 14, penalty: 3 }],
+  onAccept: [
+    { grantPass: { id: 'pass.test.letter', kind: 'letter', text: 'A sealed test letter.' } },
+  ],
+  onFail: [{ revokePass: 'pass.test.letter' }],
   provenance,
 }
 
@@ -67,12 +90,17 @@ const negotiated: ContractDef = {
   ],
 }
 
-function content() {
+function index() {
   const index = testContent()
   index.contracts.set(delivery.id, delivery as never)
   index.contracts.set(escort.id, escort as never)
+  index.contracts.set(letter.id, letter as never)
   index.contracts.set(negotiated.id, negotiated as never)
-  return createDslContent(index)
+  return index
+}
+
+function content() {
+  return createDslContent(index())
 }
 
 function state(money = 0) {
@@ -216,11 +244,41 @@ describe('contract lifecycle', () => {
     expect(abandoned.state.narrative.characterStates['char.ugarit.sibtu']?.location).toBe(
       'dest.ugarit',
     )
+    expect(abandoned.state.narrative.relationships['char.ugarit.sibtu']?.trust).toBe(-1)
     expect(abandoned.events).toContainEqual({
       type: 'ContractFailed',
       contract: escort.id,
       reason: 'abandoned',
     })
+
+    const again = apply([{ abandonContract: { contract: escort.id } }], abandoned.state)
+    expect(again.events).toEqual([])
+    expect(again.state.narrative.relationships['char.ugarit.sibtu']?.trust).toBe(-1)
+  })
+
+  it('grants a letter on acceptance and revokes it on delivery or failure', () => {
+    const accepted = apply([{ acceptContract: { contract: letter.id } }], state())
+    expect(
+      accepted.state.narrative.passes.find((pass) => pass.id === 'pass.test.letter')
+        ?.revokedDay,
+    ).toBeUndefined()
+
+    const delivered = apply([{ completeContract: { contract: letter.id } }], {
+      ...accepted.state,
+      player: { ...accepted.state.player, location: 'dest.cyprus' },
+    })
+    expect(findContract(delivered.state, letter.id)?.status).toBe('completed')
+    expect(
+      delivered.state.narrative.passes.find((pass) => pass.id === 'pass.test.letter')
+        ?.revokedDay,
+    ).toBe(0)
+
+    const failed = apply([{ abandonContract: { contract: letter.id } }], accepted.state)
+    expect(findContract(failed.state, letter.id)?.status).toBe('abandoned')
+    expect(
+      failed.state.narrative.passes.find((pass) => pass.id === 'pass.test.letter')
+        ?.revokedDay,
+    ).toBe(0)
   })
 
   it('fails an expired contract once, with its penalty', () => {
@@ -236,6 +294,24 @@ describe('contract lifecycle', () => {
     })
     expect(accepted.state.player.money).toBe(6)
     expect(expireContracts({ state: accepted.state, events: [] })).toEqual([])
+  })
+
+  it('applies onFail exactly once on expiry, even when time advances again', () => {
+    const accepted = apply([{ acceptContract: { contract: escort.id } }], state(10))
+
+    const expired = reduce(accepted.state, { type: 'advanceTime', days: 13 }, index())
+    expect(expired.rejected).toBeUndefined()
+    expect(findContract(expired.state, escort.id)?.status).toBe('failed')
+    expect(expired.state.narrative.characterStates['char.ugarit.sibtu']?.location).toBe(
+      'dest.ugarit',
+    )
+    expect(expired.state.narrative.relationships['char.ugarit.sibtu']?.trust).toBe(-1)
+    expect(expired.state.player.money).toBe(6)
+
+    const again = reduce(expired.state, { type: 'advanceTime', days: 10 }, index())
+    expect(again.state.narrative.relationships['char.ugarit.sibtu']?.trust).toBe(-1)
+    expect(again.state.player.money).toBe(6)
+    expect(again.events.filter((entry) => entry.event.type === 'ContractFailed')).toEqual([])
   })
 
   it('is deterministic for the same save', () => {

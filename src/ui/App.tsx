@@ -1891,15 +1891,18 @@ function Status() {
             <li key={contract.id}>
               <strong>{contract.name}</strong>
               <span>
-                {contract.issuerName} · {contract.kind} · {contract.status}
+                {contract.issuerName} · {contract.kind} ·{' '}
+                {contract.overdue ? 'overdue' : contract.status}
               </span>
               <span className="note">
                 {contract.summary}. {contract.reward} shekels
                 {contract.status === 'open'
-                  ? `, due ${contract.due}.`
+                  ? contract.overdue
+                    ? `, due ${contract.due}; the day has passed.`
+                    : `, due ${contract.due}.`
                   : contract.status === 'completed'
-                    ? `, paid on ${contract.due}.`
-                    : `; closed on ${contract.due}.`}
+                    ? `, paid ${contract.closed ?? contract.due}.`
+                    : `; closed ${contract.closed ?? contract.due}.`}
               </span>
               {contract.penalty !== undefined ? (
                 <span className="note">Penalty {contract.penalty} shekels.</span>

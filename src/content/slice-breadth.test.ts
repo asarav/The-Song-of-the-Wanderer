@@ -2,10 +2,11 @@ import { describe, expect, it } from 'vitest'
 
 import { loadContentIndex } from '@store/content'
 import { createDslContent } from '@engine/content'
+import { deriveMarket } from '@engine/economy'
 import type { KernelContext } from '@engine/kernel'
 import { RngCursor } from '@engine/rng'
 import { createInitialState } from '@engine/state'
-import { resolveChoice, startDialogue } from '@engine/narrative/dialogue'
+import { deriveScene, resolveChoice, startDialogue } from '@engine/narrative/dialogue'
 
 const index = loadContentIndex()
 const dialogues = [
@@ -66,6 +67,51 @@ describe('slice breadth', () => {
       schedule: { event: 'evt.ugarit.contract-merchant-word', inDays: 2 },
     })
     expect(index.events.has('evt.ugarit.contract-merchant-word')).toBe(true)
+  })
+
+  it('closes the incense stall once the palace is watching the market', () => {
+    const market = index.destinations.get('dest.ugarit')
+    expect(market).toBeDefined()
+    if (!market) return
+
+    const watched = context()
+    expect(
+      deriveMarket(watched.state, 'dest.ugarit', index)?.offers.map((offer) => offer.item),
+    ).toContain('good.incense')
+
+    watched.state.narrative.factions['faction.ugarit.palace'] = {
+      trust: 0,
+      favour: 0,
+      obligation: 0,
+      standing: 0,
+      suspicion: 1,
+    }
+    expect(
+      deriveMarket(watched.state, 'dest.ugarit', index)?.offers.map((offer) => offer.item),
+    ).not.toContain('good.incense')
+  })
+
+  it('gates the palace grain turn-in on an open contract', () => {
+    const ctx = context({ items: [{ item: 'good.grain', quantity: 2 }] })
+    expect(startDialogue(ctx, 'dlg.ugarit.hannu.gate')).toBeNull()
+
+    const choice = () =>
+      deriveScene(ctx.state, index, ctx.content)?.choices.find(
+        (entry) => entry.id === 'i-have-two-measures',
+      )
+    expect(choice()?.available).toBe(false)
+
+    ctx.state.narrative.contracts.push({
+      contract: 'contract.ugarit.grain-palace',
+      status: 'open',
+      acceptedDay: 0,
+      dueDay: 12,
+      reward: 18,
+    })
+    expect(choice()?.available).toBe(true)
+
+    ctx.state.narrative.contracts[0]!.status = 'completed'
+    expect(choice()?.available).toBe(false)
   })
 
   it.each(dialogues)('has no unreachable node or broken answer in %s', (dialogueId) => {

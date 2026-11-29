@@ -94,6 +94,22 @@ function seeded(): GameState {
     reward: 18,
     penalty: 4,
   })
+  state.narrative.contracts.push({
+    contract: 'contract.cyprus.tin-ada',
+    status: 'open',
+    acceptedDay: 0,
+    dueDay: 3,
+    reward: 34,
+  })
+  state.narrative.contracts.push({
+    contract: 'contract.ugarit.escort-sibtu',
+    status: 'completed',
+    acceptedDay: 0,
+    dueDay: 8,
+    reward: 20,
+    closedDay: 4,
+  })
+  state.calendar.day = 5
 
   // A character's own memory: she has heard the family story and doubts it. The player
   // has been told her impression, which is what the People screen may show.
@@ -144,6 +160,8 @@ describe('the rendered interface over a seeded save', () => {
     expect(text).toContain('Contracts')
     expect(text).toContain('Two measures for the palace')
     expect(text).toContain('18 shekels')
+    expect(text).toContain('overdue')
+    expect(text).toContain('completed')
     expect(text).not.toContain('contract.ugarit.grain-palace')
   })
 
