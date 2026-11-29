@@ -1882,6 +1882,38 @@ function Status() {
       )}
 
       <h3>Stories in motion</h3>
+      <h3>Contracts</h3>
+      {view.contracts.length === 0 ? (
+        <p className="empty">No contract binds you.</p>
+      ) : (
+        <ul className="list">
+          {view.contracts.map((contract) => (
+            <li key={contract.id}>
+              <strong>{contract.name}</strong>
+              <span>
+                {contract.issuerName} · {contract.kind} · {contract.status}
+              </span>
+              <span className="note">
+                {contract.summary}. {contract.reward} shekels
+                {contract.status === 'open'
+                  ? `, due ${contract.due}.`
+                  : contract.status === 'completed'
+                    ? `, paid on ${contract.due}.`
+                    : `; closed on ${contract.due}.`}
+              </span>
+              {contract.penalty !== undefined ? (
+                <span className="note">Penalty {contract.penalty} shekels.</span>
+              ) : contract.penaltyUnreadable ? (
+                <span className="note">
+                  A penalty clause is written here in a hand you cannot read.
+                </span>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <h3>Stories in motion</h3>
       {view.arcs.length === 0 ? (
         <p className="empty">Nothing is moving out of your sight.</p>
       ) : (

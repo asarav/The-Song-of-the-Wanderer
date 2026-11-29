@@ -48,10 +48,30 @@ const escort: ContractDef = {
   provenance,
 }
 
+const negotiated: ContractDef = {
+  ...delivery,
+  id: 'contract.test.negotiated',
+  name: 'Grain on better terms',
+  terms: [
+    {
+      when: { reputationBand: { key: 'dest.ugarit', band: 'noted' } },
+      reward: 30,
+      deadlineDays: 20,
+    },
+    {
+      when: { languageAtLeast: { language: 'lang.akkadian', tier: 'conversational' } },
+      reward: 25,
+      deadlineDays: 15,
+    },
+    { reward: 15, deadlineDays: 10, penalty: 5 },
+  ],
+}
+
 function content() {
   const index = testContent()
   index.contracts.set(delivery.id, delivery as never)
   index.contracts.set(escort.id, escort as never)
+  index.contracts.set(negotiated.id, negotiated as never)
   return createDslContent(index)
 }
 
@@ -93,6 +113,33 @@ describe('contract terms', () => {
       dueDay: 10,
       penalty: 5,
     })
+  })
+
+  it('selects terms by reputation and by language, in authored order', () => {
+    const noted = state()
+    noted.player.reputation['dest.ugarit'] = 'noted'
+    expect(
+      findContract(
+        apply([{ acceptContract: { contract: negotiated.id } }], noted).state,
+        negotiated.id,
+      )?.reward,
+    ).toBe(30)
+
+    const speaker = state()
+    speaker.player.languages['lang.akkadian'] = { xp: 70, tier: 'conversational' }
+    expect(
+      findContract(
+        apply([{ acceptContract: { contract: negotiated.id } }], speaker).state,
+        negotiated.id,
+      )?.reward,
+    ).toBe(25)
+
+    expect(
+      findContract(
+        apply([{ acceptContract: { contract: negotiated.id } }], state()).state,
+        negotiated.id,
+      )?.reward,
+    ).toBe(15)
   })
 })
 

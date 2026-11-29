@@ -11,6 +11,7 @@ import { KNACK_NAMES } from '../culture'
 import { itemWeight } from '../economy'
 import { deriveFactions, deriveLanguages } from '../journal'
 import type { FactionView, LanguageView } from '../journal'
+import { deriveContractView, type ContractView } from './contracts'
 import { formatDisplayDate } from '../time'
 import {
   difficultyConfig,
@@ -126,6 +127,7 @@ export interface SelfView {
   knacks: SelfKnackView[]
   obligations: SelfObligationView[]
   promises: SelfPromiseView[]
+  contracts: ContractView[]
   arcs: SelfArcView[]
   deeds: SelfDeedView[]
 }
@@ -254,6 +256,7 @@ export function deriveSelf(state: GameState, index: ContentIndex): SelfView {
     })),
     obligations,
     promises,
+    contracts: deriveContractView(state, index),
     arcs,
     deeds: [...state.player.deeds].reverse().map((deed) => ({
       id: deed.id,

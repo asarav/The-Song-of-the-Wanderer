@@ -827,3 +827,72 @@ describe('regional economies', () => {
     )
   })
 })
+
+describe('contract definitions', () => {
+  function errorsWith(contract: unknown): string[] {
+    return buildContentIndex([
+      pack([
+        ...baseEntities(),
+        file('contracts', 'test', contract),
+      ]),
+    ])
+      .issues.filter((entry) => entry.level === 'error')
+      .map((entry) => entry.message)
+  }
+
+  function delivery(overrides: Record<string, unknown> = {}) {
+    return {
+      id: 'contract.test.grain',
+      name: 'Grain for the yard',
+      issuer: { kind: 'character', id: 'char.ugarit.amnit' },
+      kind: 'delivery',
+      summary: 'Carry grain.',
+      goal: {
+        goods: [{ item: 'good.grain', quantity: 1 }],
+        destination: 'dest.ugarit',
+        recipient: 'char.ugarit.amnit',
+      },
+      terms: [{ reward: 10, deadlineDays: 7 }],
+      provenance: fiction,
+      ...overrides,
+    }
+  }
+
+  it('accepts a contract whose refs and terms resolve', () => {
+    expect(errorsWith(delivery())).toEqual([])
+  })
+
+  it('refuses a last term that still has a condition', () => {
+    expect(
+      errorsWith(
+        delivery({
+          terms: [
+            { reward: 10, deadlineDays: 7 },
+            { when: { flag: 'x' }, reward: 5, deadlineDays: 3 },
+          ],
+        }),
+      ).join(' '),
+    ).toMatch(/last contract term must be unconditional/)
+  })
+
+  it('refuses unknown goods, recipients and destinations', () => {
+    const messages = errorsWith(
+      delivery({
+        goal: {
+          goods: [{ item: 'good.unknown', quantity: 1 }],
+          destination: 'dest.unknown',
+          recipient: 'char.unknown',
+        },
+      }),
+    ).join(' ')
+    expect(messages).toMatch(/good\.unknown/)
+    expect(messages).toMatch(/dest\.unknown/)
+    expect(messages).toMatch(/char\.unknown/)
+  })
+
+  it('refuses a negative reward and a deadline outside its bound', () => {
+    expect(errorsWith(delivery({ terms: [{ reward: -1, deadlineDays: 0 }] })).length).toBeGreaterThan(
+      0,
+    )
+  })
+})

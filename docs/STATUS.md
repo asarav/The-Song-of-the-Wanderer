@@ -1,10 +1,10 @@
 # Status
 
-**Updated:** 2026-11-29 · **Phase:** M7 in progress — T01–T05 complete; M7-T06 is next
-**Health:** `pnpm check` green (21 gates) · 1,766 tests in 100 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `pnpm build` succeeds
+**Updated:** 2026-11-29 · **Phase:** M7 in progress — T01–T05 complete; T06a–T06b complete, T06c next
+**Health:** `pnpm check` green (21 gates) · 1,793 tests in 104 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `pnpm build` succeeds
 **Closed milestones:** M0, M1, M2, M3, M4, M4b, M4c, M5, M6
 **Accepted evidence gaps:** M4 — four unticked evaluation items (three persona sessions, the fresh-reader session, price/duration tuning and the cut decision). Gate A passed under ADR-0017; the fresh-reader condition was met in M4b. Recorded and accepted, not open work.
-**Active task:** none — M7-T05 complete; M7-T06 (contracts) is next
+**Active task:** M7-T06c — five contract templates, the slice and a scenario
 
 This file is the shared memory between sessions. Rewrite it at the end of a work
 session; do not append. History belongs in `WORKLOG.md`.
@@ -110,6 +110,10 @@ session; do not append. History belongs in `WORKLOG.md`.
   obligations, with a snapshotted due day, reward and penalty. Acceptance, completion and
   abandonment are effects; `contractStatus` gates scenes; expiry runs with the other
   ledgers. Turn-ins are authored, never watched market sales. Save v14 adds the empty list.
+- **Contract terms are signed, not current** (T06b): the first matching authored term is
+  snapshotted at acceptance, so reputation or language cannot rewrite a deal. The Status
+  screen lists open contracts before closed; a penalty is shown only when the destination's
+  speech is at least conversational, and otherwise says the clause cannot be read.
 - **Powers are local** (ADR-0028): each belongs to one religion, a cult keeps a subset, and
   a duplicate power id is a registry error. Works carry real variants; knowledge remembers
   which one was heard. Names are checked against their culture's stock, with reasoned
@@ -125,8 +129,8 @@ session; do not append. History belongs in `WORKLOG.md`.
 
 ## Open work
 
-- **M7-T06** — T06a is closed (ledger, lifecycle, v14). T06b adds terms, transparency and
-  the Status view; T06c authors the five templates, playable turn-ins and a scenario.
+- **M7-T06** — T06a and T06b are closed. T06c authors the five templates, playable
+  turn-ins and a scenario, and adds the design note before its JSON.
 - **M7b — the protagonist's own account** — the §5.7 stance (embrace, reject, investigate,
   undecided): one authored record, no meter, no answer. Planned after M7-T10; milestone
   file and ADR-0033 are in the tree.

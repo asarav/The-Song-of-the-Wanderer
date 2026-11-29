@@ -2636,3 +2636,14 @@ gate.ugarit-crossing-toll but is part of the conversation, not an answer to it` 
 - Save v14 adds an empty contract ledger, with a v13 fixture test. Existing fixtures moved
   to v14.
 - Verification: `pnpm check` 21/21, 1,788 tests in 102 files; no content contracts yet.
+
+## 2026-11-29 — M7-T06b — signed terms and a legible Status section
+
+- The first matching term is chosen by the effect layer and snapshotted into the record;
+  `deriveContractView` reads only the record and authored names, never NPC obligations.
+- The penalty clause follows comprehension of the destination's speech: at basic tier the
+  view says a clause exists but cannot be read; reward and deadline stay visible.
+- Status lists open contracts first, then closed. The view test covers reputation/language
+  term selection, snapshot stability, transparency and missing definitions; registry tests
+  cover the unconditional last term, unknown refs and numeric bounds.
+- Verification: `pnpm check` 21/21, 1,793 tests in 104 files; UI not opened.
