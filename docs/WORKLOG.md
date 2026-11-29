@@ -2255,5 +2255,14 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
 - ADR-0027 records passes, inline gates, the no-resolution rule and the deferral of
   `ObjectDef` to T09. No region, route, character, faction, good or scene was added beyond
   that one effects-only event.
-- Verification: 1,612 tests in 92 files; `pnpm check` 21/21; `pnpm build` passes. Committed
+- Review pass: a shut `trade` gate now refuses the command as well as the button — the
+  kernel's `buy` and `sell` answer with the gate's own sentence, so a script cannot trade
+  where a place menu would not — and the Market screen shows that sentence instead of the
+  offers. The place screen gives each shut gate its own note paragraph directly under the
+  description, rather than one merged note below the day's ambient card.
+- Added rendered assertions for the shut and open palace audience, the market place, the
+  crossing checkpoint and the Market screen, plus a kernel refusal test; each was checked by
+  removing the code it covers and watching it fail. The palace gate was also walked in the
+  running app.
+- Verification: 1,616 tests in 92 files; `pnpm check` 21/21; `pnpm build` passes. Committed
   as M7-T02a and M7-T02b; not pushed and no PR opened.

@@ -139,3 +139,29 @@ synthetic second region demonstrates a different culture and language without ne
 - A second synthetic region works with content only.
 - Price and language pacing within documented bands.
 - No new engine dependency added.
+
+## Sequencing for T03–T10
+
+The order matters because T09 rewrites the slice's IDs.
+
+1. **T03 Culture, religion, works** — two sessions: the models, then Levant content.
+   Address forms and taboos use the existing five language tiers, so this does not wait
+   for T04.
+2. **T04 Languages** — families, scripts, per-language thresholds, mutual intelligibility,
+   interpreters and fees, learning paths. Uses T03's register and address vocabulary.
+3. **T05 Goods and regional economies** — two sessions: the taxonomy and `CurrencyDef`,
+   then the regional bands and the fixed order in which modifiers stack.
+4. **T06 Contracts** — templates on T01 obligations, priced in T05 currency, letters as T02
+   passes, with completion, breach and deadline consequences.
+5. **T07 Transport** — departures, capacity, reliability and owners, on the existing route
+   quotes and T06 contracts.
+6. **T08 Hospitality and local law** — T03 customs plus T01 obligations; law outcomes are
+   authored events, not a meter.
+7. **T09 Port the slice** — `ObjectDef` lands here, flags become objects, Ugarit is
+   re-expressed on the general model, and a synthetic second region proves content-only
+   generality. Depends on T03–T08 so that IDs settle first.
+8. **T10 Validators and balance** — culture, language and economy validators, the price,
+   language and contract bands, and tuning against them. Last.
+
+T05's currency work is not independent of T04: price transparency reads language tiers
+today, so keep the order. Each task still gets its own plan and its own commit.
