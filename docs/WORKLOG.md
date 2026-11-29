@@ -2742,3 +2742,26 @@ gate.ugarit-crossing-toll but is part of the conversation, not an answer to it` 
   service shape and the booking.
 - No slice content authors a service yet, so play is unchanged until T07b. Verification:
   `pnpm check`, `pnpm build`.
+
+## 2026-11-29 — Design pass — aims, means and situations
+
+- ADR-0039: aims are chosen and light; means stay implicit in the existing ledgers; no
+  commitment dashboard, power score or passive income; endings read aims, means, deeds and
+  arc outcomes.
+- ADR-0040: situations are authored decision points inside arcs, contracts and missions,
+  with two or three plausible routes, subsets and combinations, and five practical families
+  plus Providence. Force is a beat sequence over existing means; no tactical combat.
+- ADR-0041: a situation is a door, not a wall. Every situation has an exit, a return path
+  or an authored closure, a visible preparation path, and a stated deadline when
+  time-critical. No XP or repetition grind.
+- Added draft notes `design/aims-and-means.md` (scale, first hour, endgame, historical
+  frame, anti-patterns) and `design/ways-through.md` (routes, Providence, beats,
+  preparation, slice audit, coverage).
+- Staged M7-T12 (first stake, first retainer, aims, scale) and added M7-T13 (situations in
+  the checkpoint, palace gate and salt caravan; one deferrable, one time-critical, one
+  Providence event). Added the T07b scope note.
+- Extended M8-T05 coverage, added the M8b situations milestone stub, and updated PLAN,
+  03-acts, the loans proposal (merchant creditor, `plausible` local debt, no foreclosure
+  wave, banking correction) and STATUS.
+- No engine, save, content or UI changes. Verification: `pnpm check` 21/21, `docs:check`
+  included; `git diff --check` clean. The UI was not opened because nothing visual changed.

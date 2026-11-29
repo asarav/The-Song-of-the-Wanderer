@@ -52,6 +52,7 @@ feature must first be proven by re-expressing existing slice content through it.
 | M7 | Society, culture, economy | Factions, obligations, languages, customs, trade networks at scale | **Next — unblocked** |
 | M7b | The protagonist's own account | One authored stance on the protagonist's nature; no meter, no answer | Planned — after M7-T10 |
 | M8 | Authoring and QA utilities | Content studio, coverage, continuity, long-run simulation, prose/locale tools | Blocked by M7 |
+| M8b | Situations and confrontations | Authored arc situations, route coverage, confrontations as beats | Planned — after M8 |
 
 ### Wave 2 — Fill the world (M9–M14)
 
@@ -82,7 +83,7 @@ route changes, phase-specific destination content — not just its opening state
 | M18 | Presentation, accessibility, localisation | Art/audio pipeline, UI polish, access options, translation readiness | Planned |
 | M19 | Release engineering | Tauri build, Steam integration, save compatibility, QA, store materials | Planned |
 
-Detailed files exist for M0–M8 and M7b. M9–M19 are specified in
+Detailed files exist for M0–M8, M7b and M8b. M9–M19 are specified in
 `docs/milestones/M9-M19-production-waves.md` and split into individual files at the
 start of each wave, so late content is planned with the knowledge gained earlier.
 
@@ -186,6 +187,7 @@ was not met; the missing fresh-reader session is an M4b acceptance condition.
 - Dossiers complete; provenance clean.
 - Every destination has content for every phase it exists in.
 - Every major character has an arc with at least one resolution.
+- Each major arc has at least one multi-route situation with a non-violent route.
 - Continuity and coverage reports clean.
 - A persona playthrough reaches the region and returns.
 
@@ -199,7 +201,9 @@ was not met; the missing fresh-reader session is an M4b acceptance condition.
 
 ### Gate E — ending (end of M17)
 
-- At least six ending families reachable by different play patterns.
+- At least six ending families reachable by different play patterns and situation histories.
+- Endings are composed from aims, means, arc outcomes and the ways situations were
+  navigated; there is no power score.
 - No ending confirms or denies the protagonist's divinity.
 - Post-ending travel reflects the ending.
 
@@ -226,6 +230,14 @@ class systems, grinding, live generated story.
 
 The scale layer is not an exception. World events are authored, propagation is authored,
 and characters are authored. We simulate *consequences*, not history.
+
+Situations are the same discipline. They are authored decision points inside arcs,
+storylines, contracts and missions, not a regional system and not a per-scene menu. A
+major arc offers at least one situation with two or three plausible routes and one
+non-violent route; it never offers all six. A situation is a door, not a wall: the player
+can leave, prepare concrete means, and return, unless the scene states a deadline and what
+it will close. No systemic stealth, hacking, physics, AI or tactical combat. Trade,
+relationships and travel remain the core loop.
 
 ## 9. Risks
 

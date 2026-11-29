@@ -29,6 +29,9 @@ Every region milestone delivers its **full chronology**, not just an opening sta
 13. **Knowledge plan** — what can be learned, from whom, how it distorts.
 14. **Scenarios and coverage** — one scenario per major arc; coverage report clean.
 15. **Historical review** — provenance and reviewer recorded.
+16. **Situations** — each major arc includes at least one situation with two or three
+    routes and one non-violent route; additional situations as the story needs; no
+    per-region quota. Situations support deferral or state a deadline.
 
 ### Content budget per region
 
@@ -73,7 +76,8 @@ protagonist's local names begin to diverge.
 
 **Exit (Gate C):** 8–10 destinations, two language families, one regional arc with three
 outcomes, a full travel chain from Ugarit to the Aegean, and a persona run that completes
-Act I without the main mystery.
+Act I without the main mystery. At least one confrontation and one deferrable situation
+are playable; each major situation has a non-violent route.
 
 ---
 
@@ -278,8 +282,9 @@ character teleports across generations.
 
 **Deliverables:**
 
-- Ending composition from state: relationships, regions visited, languages, preserved
-  knowledge, home or movement, faction ties, mystery stance.
+- Ending composition from state: aims, means, relationships, regions visited, languages,
+  preserved knowledge, home or movement, faction ties, mystery stance, arc outcomes and
+  the ways situations were navigated.
 - At least six reachable ending families: Keeper of Names, Friend of Peoples, King's
   Companion, Merchant Beyond the Horizon, The One Who Stayed, The Unremembered Traveler,
   plus Divine Name variations.
@@ -290,9 +295,9 @@ character teleports across generations.
 - Mystery payoff: encounters with apparent gods, contradictory interpretations, and a
   final choice about meaning — never confirmation.
 
-**Exit (Gate E):** six endings reachable by different personas; no ending confirms or
-denies divinity; post-ending state playable; all major arcs have a resolvable or
-deliberately unresolved outcome recorded.
+**Exit (Gate E):** six endings reachable by different personas and different situation
+histories; no ending confirms or denies divinity; post-ending state playable; all major
+arcs have a resolvable or deliberately unresolved outcome recorded.
 
 ---
 

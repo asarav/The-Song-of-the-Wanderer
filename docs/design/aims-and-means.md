@@ -1,0 +1,148 @@
+---
+status: draft
+---
+
+# Aims and means — proposal
+
+**Status:** draft · 2026-11-29 · not implemented, not scheduled
+**Related:** [ADR-0039](../DECISIONS/ADR-0039-aims-are-chosen-means-stay-implicit.md) · [Ways through](ways-through.md) · [Acts](03-acts.md)
+
+This is a design note, not canon. It records how the traveller gets a direction and how
+late-game capability grows without a second economy.
+
+## 1. The triad
+
+- **Aims — why.** One or two active aims, chosen by the player, that say what this run is
+  for.
+- **Means — what.** Silver, goods, people, knowledge and standing, all already in the save.
+- **Ways through — how.** The routes a situation offers; see `ways-through.md`.
+
+The three are related but not interchangeable. An aim without means is a wish; means
+without an aim is accumulation; a situation tests whether the means and the aim are enough.
+
+## 2. Aims
+
+- Chosen in dialogue at authored moments, beginning in the opening. One or two active.
+- Shown as a journal entry in the traveller's own words, with the next place or person that
+  might matter. Not a quest log, not a checklist, not a score.
+- Revisable at an authored moment at a cost (time, a relationship, a promise). Changing an
+  aim is a decision, not a settings toggle.
+- An aim steers which authored scenes, offers and situations the director favours. It never
+  guarantees a route and never makes an irrelevant scene impossible.
+- Aims are not classes. There is no aim menu at character creation, no aim points, and no
+  aim that unlocks a family of checks.
+
+Open: whether T12c stores one small aim record or expresses an aim as an ordinary journal
+entry plus flags. The first is clearer; the second needs no state. Either way, no
+commitment dashboard.
+
+## 3. Means stay implicit
+
+The save already holds what the traveller can bring to a situation:
+
+| Mean | Where it lives | What it does |
+| --- | --- | --- |
+| Silver | `player.money` | pays, bribes, buys passage, invests |
+| Goods and capacity | `player.inventory`, `player.capacity` | cargo, gifts, tools, trade |
+| Reserve | `player.stamina` | physical effort, travel, force |
+| Knacks | `player.knacks` | fare, bargain, customs, reference |
+| Languages | `player.languages` | comprehension, speech, documents |
+| Knowledge | `knowledge` | culture, powers, works, routes, who owes whom |
+| Passes | `narrative.passes` | access, standing, a seal or letter |
+| Relationships | `narrative.relationships` | favours, trust, fear, obligation |
+| Reputation | `player.reputation` | local standing, not a global score |
+| Retinue (T12b) | future named people | guards, guides, caravan hands |
+
+There is no commitment ledger, power screen or readiness score. A stake in a cargo is a
+storylet or contract and appears where it was gained; a retainer is a person with a wage; a
+caravan is cargo plus guards.
+
+Physical development follows ADR-0014: authored training may raise the reserve maximum,
+raise capacity, or reduce a route's exertion. It does not become a Body/Mind/Grace block.
+A true attribute system would need its own decision and ADR.
+
+## 4. Scaling without passive income
+
+The same verbs work at every scale:
+
+| Scale | Example | What changes |
+| --- | --- | --- |
+| Personal | a fare, a small stake, a guide for one crossing | one payment, one due day |
+| Household | a standing share in a caravan, a retainer on wages, a warehouse claim | a named counterpart, a recurring obligation |
+| Network | a caravan company, a ship share, a coalition of households | several counterparts, authored resolutions |
+
+No daily income, no compounding, no background collection, no passive return. A commitment
+resolves once in an authored scene; a wage is an obligation the traveller must meet. The
+economy remains the one-purse, price-band model in ADR-0009 and ADR-0036.
+
+## 5. The first hour
+
+The opening should offer, in ordinary interactions:
+
+- a first aim, chosen in conversation, that gives the run a direction;
+- a small stake with Amnit or another existing character, offered as a storylet or
+  contract, that can be refused;
+- a first situation where the route depends on what the traveller already has.
+
+The aim and the stake are not tutorials with a separate UI. They are the same kind of
+conversation the rest of the game uses. A player who refuses both still has a coherent run.
+
+## 6. Endgame composition
+
+M17's ending families read:
+
+- active and past aims;
+- means accumulated (silver, people, knowledge, standing);
+- deeds and arc outcomes;
+- the ways situations were navigated, including deferrals and returns;
+- Providence events embraced, rejected, investigated or ignored.
+
+No ending reads a single power total. The final choice may spend or preserve commitments,
+but the ending is composed from the run, not unlocked by a threshold. Partial and failed
+endings remain possible.
+
+## 7. Historical frame
+
+| Claim | Confidence | Use |
+| --- | --- | --- |
+| Late Bronze Age merchant firms kept ships, cargo and agents, and could act as creditors. | documented / strongly-supported | merchant houses are credible actors; no new institution needed |
+| Hired guards, guides and caravan hands were part of trade. | plausible | a retainer is a person with a wage, not a soldier in an army |
+| Household and craft debt to a merchant or temple was part of the economy. | plausible | debt is social and local; a scene, not a market |
+| A documented foreclosure wave at Ugarit is not attested. | unresolved | no foreclosure system, land market or title registry |
+| Banking houses, branches, paper credit and deposit interest are not attested for this place and period. | unresolved / excluded | no bank, no second purse, no interest clock |
+| Silver circulated by weight, not coinage. | documented | all amounts stay in the existing silver ledger |
+
+Merchant firms and ships are attested; the specific people and cargoes in the slice are
+invented. The loans proposal (`loans-and-temple-depositories.md`) carries the sources and
+the merchant-creditor variant. Do not cite Egibi, Murashu or the Old Assyrian firms as
+Ugarit-period precedents; they belong to later or earlier worlds, and Egibi were not
+bankers.
+
+## 8. Anti-patterns
+
+- A commitment dashboard, power score or readiness bar.
+- Passive income, daily interest, compounding, background collection.
+- A second purse, coin type or exchange-rate simulation.
+- Land market, title registry, foreclosure meter, debt spiral.
+- A private army, unit management, tactical combat or a militia screen.
+- Aims as a quest log with rewards, or as a class chosen at character creation.
+- A stake or retainer that exists only to raise a number.
+
+## 9. Open decisions
+
+1. Is T12a's first stake a storylet, a contract, or a scheduled consequence? Prefer the
+   lightest existing record; do not add a ledger by default.
+2. Does T12b's retainer need a `following` field or can an existing character location
+   carry it? Any new state follows the pre-release save policy (ADR-0032) or a migration.
+3. Is T12c's aim one record, a journal entry plus flags, or a promise-like record?
+4. What does changing an aim cost, and how often may it happen?
+5. Does an ending spend a commitment, preserve it, or only read it?
+6. Which milestone owns the scale-up: T12d after T09/T10, or a later M8b/M9 task?
+
+## 10. Sources consulted
+
+- `docs/design/loans-and-temple-depositories.md` and its bibliography for credit, debt and
+  the no-banking correction.
+- `docs/HISTORY.md` for the confidence vocabulary.
+- `docs/DATA_MODEL.md` §4 for the player's actual state; no stat block exists.
+- ADR-0014 (one reserve), ADR-0029 (knacks), ADR-0037 (contracts), ADR-0039 (this note).

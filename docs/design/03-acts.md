@@ -71,7 +71,10 @@ craft, food, music, and hospitality carry equal weight.
 
 ## 5. Endgame logic
 
-- Endings are composed from flags and state, not chosen from a menu.
+- Endings are composed from aims, means, arc outcomes, the ways situations were navigated
+  and Providence encounters — not chosen from a menu and not read from one power score.
+- A situation the traveller deferred, prepared for, or walked away from is part of the
+  ending's history; no arc is silently closed by a deferral.
 - Regional endings vary: a Mediterranean-focused run ends differently from one that
   reached Nubia, South Asia, or Anyang.
 - No region is mandatory for every ending.

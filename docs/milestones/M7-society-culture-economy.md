@@ -139,6 +139,13 @@ fare, a missed day loses it once, a cancellation returns it once, and a delay mo
 arrival. Save v15 adds the empty booking. See ADR-0038. T07b authors the slice's services
 and the Travel-screen booking and waiting flow; T07c closes the remaining criteria.
 
+**T07b scope.** Author two or three NPC-owned services on the Ugarit–Cyprus crossing (the
+merchant house's sailing and a palace errand, at minimum), expose `services` on
+`RouteView`, and add the Travel-screen Book / Wait / Board flow with the existing
+missed, cancelled and delayed outcomes. A voluntary give-up-place path and tests for
+schedule determinism, capacity, cancellation and delay belong here. No new engine state
+beyond the booking record is expected.
+
 ### M7-T08 — Hospitality, lodging, and local law
 
 - [ ] Hospitality customs by culture; obligations incurred.
@@ -185,6 +192,42 @@ shape has an ADR. No engine or content work is implied by this entry.
       consequence, not a bank-run simulation or an interest clock that keeps running.
 - [ ] If implemented later: Status visibility, exactly-once failure, save migration and
       deterministic tests are acceptance criteria.
+
+### M7-T12 — Aims, means and scale (staged, not approved)
+
+**Status:** proposal and staged tasks; T12a–T12d are not approved until the design notes
+are reviewed. No new commitment ledger, power score or passive income is implied.
+
+- [ ] **T12a — First stake.** Author one small stake with an existing character (Amnit's
+      grain or a share in a shipment) as a storylet or contract. No new ledger by default;
+      one due day, one authored resolution, one consequence through existing state.
+- [ ] **T12b — First retainer.** A named guide or guard who follows the traveller, with a
+      wage expressed as an existing promise or obligation and one authored edge in travel
+      or a force situation. Any new state needs an ADR and the pre-release save decision.
+- [ ] **T12c — Aims.** One or two active aims chosen in dialogue in the opening, shown as a
+      journal entry, revisable at an authored cost. No aim points, class or quest log.
+- [ ] **T12d — Scale.** After T09/T10, let the same records grow to a caravan company, a
+      ship share or a coalition; no daily income, compounding or background collection.
+- [ ] Test the refusal, the resolution and the "step back and prepare" path for T12a before
+      adding a second stake.
+
+### M7-T13 — Situations in the slice arcs
+
+**Status:** next implementation after this design pass. Uses existing dialogue, gates and
+effects; a new engine type is not assumed.
+
+- [ ] Audit the checkpoint, the palace gate and the salt caravan against the five practical
+      families; keep Amnit's weighing a character scene unless a route is genuinely additive.
+- [ ] Give the checkpoint one force/threat route with an authored consequence; keep its
+      silver, seal, knowledge and labour routes.
+- [ ] Make the palace gate queue the deferrable teacher: the player can leave, prepare a
+      pass, standing, silver or language, and return; the refusal says what might help.
+- [ ] Make the salt caravan time-critical and give it two or three routes, including one
+      non-violent route; state what changes if the player walks away.
+- [ ] Stage one authored Providence event (omen, stranger, incubation or festival) in the
+      temple mystery; it is not a standard option and keeps a mundane reading.
+- [ ] Test that no situation offers all six families, the deferral returns, the time-critical
+      closure is reported, and the Providence event cannot be farmed.
 
 ## Demo script
 

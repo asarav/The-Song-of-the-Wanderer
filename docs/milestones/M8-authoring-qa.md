@@ -65,6 +65,10 @@ This milestone is the Gate B deliverable. Do not start regional expansion withou
 - [ ] Orphaned and overused characters.
 - [ ] Arcs without reachable resolutions.
 - [ ] Route graph islands; languages without learning paths; goods without markets.
+- [ ] Situations by route family; single-route situations; no non-violent route.
+- [ ] All-six dumps; force without consequence; Providence used as a generic option.
+- [ ] Situations with no exit, no preparation path and no authored closure; hidden
+      requirements; unannounced deadlines.
 - [ ] JSON and human output; CI exit code configurable by severity.
 
 ### M8-T06 — Continuity checker v2

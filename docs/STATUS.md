@@ -1,10 +1,10 @@
 # Status
 
-**Updated:** 2026-11-29 · **Phase:** M7 in progress — T01–T06 and T07a complete; T07b is next
+**Updated:** 2026-11-29 · **Phase:** M7 in progress — T01–T06 and T07a complete; the aims/means/situations design pass is in; T13 is next
 **Health:** `pnpm check` green (21 gates) · 1,831 tests in 106 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `pnpm build` succeeds
 **Closed milestones:** M0, M1, M2, M3, M4, M4b, M4c, M5, M6
 **Accepted evidence gaps:** M4 — four unticked evaluation items (three persona sessions, the fresh-reader session, price/duration tuning and the cut decision). Gate A passed under ADR-0017; the fresh-reader condition was met in M4b. Recorded and accepted, not open work.
-**Active task:** none — M7-T07a complete; M7-T07b (authored services and the booking screen) is next
+**Active task:** none — design pass complete; M7-T13 (situations in the slice arcs) is next
 
 This file is the shared memory between sessions. Rewrite it at the end of a work
 session; do not append. History belongs in `WORKLOG.md`.
@@ -16,6 +16,10 @@ session; do not append. History belongs in `WORKLOG.md`.
   definitions, itineraries, obligations, reactions, memory and authored arcs; families
   carry generations and inheritance across a hundred-year jump; two regions have their own
   cultures, powers, cults and works, and the road teaches four knacks.
+- **Aims and situations are design truth now.** ADR-0039–0041 and two draft notes
+  (`design/aims-and-means.md`, `design/ways-through.md`) define chosen aims, implicit means
+  and authored situations inside arcs. No engine, save or content changed; T13 is the first
+  implementation.
 - **Languages are a model now.** Three languages with families, scripts, per-language XP
   thresholds and a symmetric intelligibility matrix; comprehension of a related language is
   derived at read time and never written into study (ADR-0034). Two recurring characters
@@ -145,12 +149,17 @@ session; do not append. History belongs in `WORKLOG.md`.
 
 ## Open work
 
+- **M7-T13 — situations in the slice arcs** — next: checkpoint, palace gate and salt
+  caravan; one deferrable, one time-critical, one Providence event; tests and clarity.
+- **M7-T12 — aims, means and scale** — staged proposal only: first stake, first retainer,
+  aims, then scale. No commitment dashboard, power score or passive income.
 - **M7-T07b** — authored services in the slice and the Travel-screen booking, waiting and
-  boarding flow. The engine model (T07a) is in place; contract turn-ins stay authored
-  scenes, and no market watcher will complete a contract in the background.
+  boarding flow. Follows T13; the engine model (T07a) is in place.
 - **M7b — the protagonist's own account** — the §5.7 stance (embrace, reject, investigate,
   undecided): one authored record, no meter, no answer. Planned after M7-T10; milestone
   file and ADR-0033 are in the tree.
+- **M8b — situations and confrontations** — planned after M8: authoring pattern, beat
+  confrontations, coverage and one slice prototype. Stub in `milestones/M8b-situations.md`.
 - **Counsel coverage is a gate now** — a later region adding a gate or a promise without
   someone to ask about it fails `model:check`; write the advice with the thread.
 - **M7-T07–T10** — transport, hospitality and law, the slice port with `ObjectDef`, and
