@@ -12,6 +12,7 @@ import { createDslContent, placeName, type ContentIndex } from '../content'
 import { RngCursor } from '../rng'
 import type { GameState } from '../state'
 import { cargoWeight } from '../economy'
+import { knackHeld } from '../culture'
 import { gateOpen, gateViews, type GateView } from '../society/access'
 import { phaseAt, seasonClosureAt } from '../time'
 import { assessHazard, type HazardView } from './hazard'
@@ -107,6 +108,15 @@ export function routeProblem(state: GameState, route: RouteDef, index: ContentIn
 }
 
 /** The tolls this crossing charges today: one entry per open toll gate with a fee. */
+/**
+ * The fare one mode asks, after any authored edge. Never below zero, and the tolls are
+ * still paid at the gate, so a knack cannot waive a checkpoint.
+ */
+export function journeyFare(state: GameState, mode: TravelModeDef): number {
+  const discount = knackHeld(state, 'knack.road-fare') ? 1 : 0
+  return Math.max(0, mode.baseCost - discount)
+}
+
 export function routeTolls(
   state: GameState,
   route: RouteDef,
@@ -214,7 +224,7 @@ export function quoteTravel(
   }
 
   const tolls = routeTolls(state, route, index).reduce((sum, toll) => sum + toll.amount, 0)
-  if (mode.baseCost + tolls > state.player.money) {
+  if (journeyFare(state, mode) + tolls > state.player.money) {
     return { ok: false, reason: 'You cannot pay the passage.' }
   }
 

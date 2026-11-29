@@ -1,6 +1,6 @@
 {
   "meta": {
-    "saveVersion": 11,
+    "saveVersion": 12,
     "engineVersion": "0.1.0",
     "contentVersions": {},
     "seed": "v0-golden",
@@ -39,6 +39,7 @@
     "deeds": [],
     "reputation": {},
     "obligations": [],
+    "knacks": [],
     "flags": {}
   },
   "knowledge": {
@@ -46,7 +47,10 @@
     "knownRoutes": [],
     "knownDestinations": [],
     "characterIndex": {},
-    "journalEntries": []
+    "journalEntries": [],
+    "cultures": [],
+    "powers": [],
+    "works": {}
   },
   "narrative": {
     "arcStates": {},

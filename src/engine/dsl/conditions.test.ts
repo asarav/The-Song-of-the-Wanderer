@@ -273,6 +273,7 @@ describe('condition atoms', () => {
         'characterAt',
         'characterBelieves',
         'characterKnows',
+        'cultureKnown',
         'dateAfter',
         'dateBefore',
         'deed',
@@ -281,6 +282,7 @@ describe('condition atoms', () => {
         'flag',
         'hasAffliction',
         'hasJournalEntry',
+        'hasKnack',
         'hasPass',
         'itemAtLeast',
         'knownAs',
@@ -288,6 +290,7 @@ describe('condition atoms', () => {
         'languageAtLeast',
         'moneyAtLeast',
         'obligationOpen',
+        'powerKnown',
         'promiseOpen',
         'regardBand',
         'reputationBand',
@@ -295,6 +298,7 @@ describe('condition atoms', () => {
         'routeOpen',
         'season',
         'topicAsked',
+        'workKnown',
       ].sort(),
     )
   })
@@ -343,6 +347,10 @@ function samplePayload(name: string): unknown {
     hasPass: 'pass.test.letter',
     obligationOpen: { creditor: 'faction.ugarit.palace' },
     reputationBand: { key: 'dest.ugarit', band: 'noted' },
+    cultureKnown: 'culture.levant.coastal',
+    powerKnown: 'power.levant.baal',
+    workKnown: 'work.levant.hymn-ninshubur',
+    hasKnack: 'knack.road-fare',
   }
   return samples[name]
 }
@@ -456,6 +464,10 @@ const invalidPayloads: Record<string, unknown> = {
   hasPass: '',
   obligationOpen: { kind: 'gift' },
   reputationBand: { key: 'dest.ugarit', band: 'fond' },
+  cultureKnown: '',
+  powerKnown: '',
+  workKnown: '',
+  hasKnack: 'knack.none',
 }
 
 describe('condition rejections', () => {

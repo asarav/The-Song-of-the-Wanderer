@@ -261,6 +261,27 @@ export const LanguageStateSchema = z
   })
   .strict()
 
+/**
+ * The traveller's knacks: modest, contextual edges the road has taught (spec §16.3).
+ * Closed set, no levels, no stacking, and never earned by repetition (spec §16.4).
+ */
+export const KNACKS = [
+  'knack.road-fare',
+  'knack.bargain',
+  'knack.customs',
+  'knack.reference',
+] as const
+export type KnackId = (typeof KNACKS)[number]
+
+export const KnackRecordSchema = z
+  .object({
+    id: z.enum(KNACKS),
+    day: DaySchema,
+    /** Why the road taught it, in words the Status screen may show. */
+    reason: z.string().min(1),
+  })
+  .strict()
+
 export const DeedKnowledgeSchema = z
   .object({
     fact: IdSchema,
@@ -314,6 +335,8 @@ export const PlayerSchema = z
     deeds: z.array(DeedRecordSchema),
     reputation: z.record(z.string(), z.enum(REPUTATION_BANDS)),
     obligations: z.array(IdSchema),
+    /** Authored edges, granted by story beats, never by repeating an action. */
+    knacks: z.array(KnackRecordSchema),
     flags: z.record(z.string(), z.union([z.boolean(), z.int(), z.string()])),
   })
   .strict()
@@ -349,6 +372,21 @@ export const KnowledgeSchema = z
     knownDestinations: z.array(IdSchema),
     characterIndex: z.record(z.string(), KnownCharacterEntrySchema),
     journalEntries: z.array(IdSchema),
+    /** Cultures whose customs the traveller has been taught. */
+    cultures: z.array(IdSchema),
+    /** Powers (local deities) the traveller has been told about. */
+    powers: z.array(IdSchema),
+    /** Works heard, and which variant: a misquote stays the misquote. */
+    works: z.record(
+      z.string(),
+      z
+        .object({
+          learnedDay: DaySchema,
+          variant: IdSchema,
+          misquoted: z.boolean().optional(),
+        })
+        .strict(),
+    ),
   })
   .strict()
 

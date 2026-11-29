@@ -102,6 +102,7 @@ export function createInitialState(input: NewGameInput): GameState {
       deeds: [],
       reputation: {},
       obligations: [],
+      knacks: [],
       flags: {},
     },
     knowledge: {
@@ -110,6 +111,9 @@ export function createInitialState(input: NewGameInput): GameState {
       knownDestinations: input.knownDestinations ?? [],
       characterIndex: {},
       journalEntries: [],
+      cultures: [],
+      powers: [],
+      works: {},
     },
     narrative: {
       arcStates: {},

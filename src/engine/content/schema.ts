@@ -54,13 +54,168 @@ export const ClimateSchema = z
   })
   .strict()
 
+/** A named, authored note: one custom, one garment, one rule of law. */
+export const LabeledNoteSchema = z
+  .object({
+    id: z.string().min(1),
+    text: z.string().min(1),
+  })
+  .strict()
+
+/** Who is being addressed. The scene picks one; `plain` is the fallback. */
+export const ADDRESS_AUDIENCES = ['stranger', 'guest', 'superior', 'peer', 'household'] as const
+export const ADDRESS_REGISTERS = ['plain', 'formal', 'familiar'] as const
+
+/**
+ * A culture's name stock, cited like any other claim. An exception is allowed only with a
+ * reason, so a name that does not fit is a decision rather than an accident (M7-T03).
+ */
+export const NamingConventionSchema = z
+  .object({
+    order: z.enum(['given-first', 'theophoric-first']),
+    elements: z.array(z.string().min(1)).min(1),
+    theophoric: z.array(z.string().min(1)),
+    /** One sentence: how a name is built from the stock above. */
+    pattern: z.string().min(1),
+    exceptions: z.array(
+      z
+        .object({
+          character: z.string().min(1),
+          reason: z.string().min(1),
+        })
+        .strict(),
+    ),
+  })
+  .strict()
+
+export const AddressFormSchema = z
+  .object({
+    id: z.string().min(1),
+    audience: z.enum(ADDRESS_AUDIENCES),
+    /** What is said, as the player would hear it rendered. */
+    text: z.string().min(1),
+    register: z.enum(ADDRESS_REGISTERS),
+  })
+  .strict()
+
 export const CultureSchema = z
   .object({
     ...envelope,
     name: z.string().min(1),
-    /** How people address a stranger, a guest, a superior. */
-    address: z.array(z.string()).optional(),
+    /** How names are built here, and the exceptions with their reasons. */
+    names: NamingConventionSchema.optional(),
+    /** How people address a stranger, a guest, a superior, a peer, a household. */
+    address: z.array(AddressFormSchema).optional(),
     notes: z.string().optional(),
+    kinship: z.array(LabeledNoteSchema).optional(),
+    hospitality: z.array(LabeledNoteSchema).optional(),
+    /** A custom, a law, or a purity rule. Breaking one is authored on a choice. */
+    taboos: z.array(LabeledNoteSchema).optional(),
+    purity: z.array(LabeledNoteSchema).optional(),
+    dress: z.array(LabeledNoteSchema).optional(),
+    food: z.array(LabeledNoteSchema).optional(),
+    bodyLanguage: z.array(LabeledNoteSchema).optional(),
+    law: z.array(LabeledNoteSchema).optional(),
+    materialCulture: z.array(LabeledNoteSchema).optional(),
+    currencyConventions: z.array(LabeledNoteSchema).optional(),
+    /** Observances this culture keeps. */
+    festivals: z.array(z.string().min(1)).optional(),
+    art: z.array(z.string().min(1)).optional(),
+    music: z.array(z.string().min(1)).optional(),
+    literature: z.array(z.string().min(1)).optional(),
+    /** Religions practised here. A culture may hold more than one. */
+    religions: z.array(z.string().min(1)).optional(),
+  })
+  .strict()
+
+/**
+ * One power of one religion. Powers are local: a storm here is not the storm next door,
+ * and the registry rejects the same power id in two religions (spec §13.1, §21).
+ */
+export const PowerSchema = z
+  .object({
+    id: z.string().min(1),
+    name: z.string().min(1),
+    /** Names this power is also called by, in the same tradition. */
+    epithets: z.array(z.string().min(1)).optional(),
+    domains: z.array(z.string().min(1)).min(1),
+    /** One sentence on character and temperament, from the tradition. */
+    character: z.string().min(1),
+    provenance: ProvenanceSchema,
+  })
+  .strict()
+
+export const ReligionSchema = z
+  .object({
+    ...envelope,
+    name: z.string().min(1),
+    culture: z.string().min(1),
+    powers: z.array(PowerSchema).min(1),
+    practices: z.array(LabeledNoteSchema).optional(),
+    festivals: z.array(z.string().min(1)).optional(),
+    sacredPlaces: z.array(z.string().min(1)).optional(),
+    clergy: z
+      .array(
+        z
+          .object({ role: z.string().min(1), who: z.string().min(1).optional() })
+          .strict(),
+      )
+      .optional(),
+    texts: z.array(z.string().min(1)).optional(),
+    taboos: z.array(LabeledNoteSchema).optional(),
+    secrecy: z.enum(['open', 'reserved', 'hidden']),
+    /** Disagreements inside the tradition. Nothing in the engine settles them. */
+    disagreement: z.array(LabeledNoteSchema).optional(),
+  })
+  .strict()
+
+/** A local practice: one place, one religion, some of its powers. */
+export const CultSchema = z
+  .object({
+    ...envelope,
+    name: z.string().min(1),
+    religion: z.string().min(1),
+    /** A place id, e.g. `act.ugarit.temple`. */
+    place: z.string().min(1),
+    /** Powers this cult keeps; must belong to `religion`. */
+    powers: z.array(z.string().min(1)).min(1),
+    practices: z.array(LabeledNoteSchema).optional(),
+    offerings: z.array(LabeledNoteSchema).optional(),
+    secrecy: z.enum(['open', 'reserved', 'hidden']).optional(),
+  })
+  .strict()
+
+/** One authored version of a work: the temple's wording, a tablet's, a misremembering. */
+export const WorkVariantSchema = z
+  .object({
+    id: z.string().min(1),
+    text: z.string().min(1),
+    context: z.string().min(1).optional(),
+    performer: z.string().min(1).optional(),
+  })
+  .strict()
+
+export const CULTURAL_WORK_KINDS = [
+  'song',
+  'poem',
+  'inscription',
+  'myth',
+  'motif',
+  'performance',
+] as const
+
+export const CulturalWorkSchema = z
+  .object({
+    ...envelope,
+    name: z.string().min(1),
+    kind: z.enum(CULTURAL_WORK_KINDS),
+    culture: z.string().min(1),
+    language: z.string().min(1),
+    medium: z.string().min(1),
+    variants: z.array(WorkVariantSchema).min(1),
+    /** Facts this work carries; the player learns the variant, the fact is world truth. */
+    knowledge: z.array(z.string().min(1)).optional(),
+    performanceContext: z.string().min(1).optional(),
   })
   .strict()
 
@@ -1383,7 +1538,15 @@ export const JournalSchema = z
  * The shelves of the codex, in the order a reader meets them. A closed list: an entry
  * that belongs nowhere is a sign the content needs a shelf, not a free-text label.
  */
-export const CODEX_CATEGORIES = ['place', 'people', 'language', 'road', 'measure'] as const
+export const CODEX_CATEGORIES = [
+  'place',
+  'people',
+  'language',
+  'road',
+  'measure',
+  'religion',
+  'work',
+] as const
 
 export const CodexCategorySchema = z.enum(CODEX_CATEGORIES)
 
@@ -1475,6 +1638,14 @@ export const ManifestSchema = z
 export type Provenance = z.infer<typeof ProvenanceSchema>
 export type ClimateDef = z.infer<typeof ClimateSchema>
 export type CultureDef = z.infer<typeof CultureSchema>
+export type LabeledNote = z.infer<typeof LabeledNoteSchema>
+export type NamingConvention = z.infer<typeof NamingConventionSchema>
+export type AddressForm = z.infer<typeof AddressFormSchema>
+export type PowerDef = z.infer<typeof PowerSchema>
+export type ReligionDef = z.infer<typeof ReligionSchema>
+export type CultDef = z.infer<typeof CultSchema>
+export type WorkVariant = z.infer<typeof WorkVariantSchema>
+export type CulturalWorkDef = z.infer<typeof CulturalWorkSchema>
 export type LanguageDef = z.infer<typeof LanguageSchema>
 export type FactionDef = z.infer<typeof FactionSchema>
 export type RegionDef = z.infer<typeof RegionSchema>
@@ -1532,6 +1703,9 @@ export const ENTITY_SCHEMAS = {
   rumors: RumorSchema,
   climates: ClimateSchema,
   cultures: CultureSchema,
+  religions: ReligionSchema,
+  cults: CultSchema,
+  works: CulturalWorkSchema,
   languages: LanguageSchema,
   factions: FactionSchema,
   regions: RegionSchema,
@@ -1562,6 +1736,9 @@ export type AnyEntity =
   | RumorDef
   | ClimateDef
   | CultureDef
+  | ReligionDef
+  | CultDef
+  | CulturalWorkDef
   | LanguageDef
   | FactionDef
   | RegionDef

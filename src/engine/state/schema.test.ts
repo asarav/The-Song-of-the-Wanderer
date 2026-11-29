@@ -394,6 +394,7 @@ describe('the persisted shape', () => {
         reputation: state.player.reputation,
         obligations: state.player.obligations,
         flags: state.player.flags,
+        knacks: state.player.knacks,
       },
       knowledge: state.knowledge,
       narrative: state.narrative,
@@ -435,6 +436,7 @@ describe('the persisted shape', () => {
         reputation: {},
         obligations: [],
         flags: {},
+        knacks: [],
       },
       knowledge: {
         entries: [],
@@ -442,6 +444,9 @@ describe('the persisted shape', () => {
         knownDestinations: [],
         characterIndex: {},
         journalEntries: [],
+        cultures: [],
+        powers: [],
+        works: {},
       },
       narrative: {
         arcStates: {},

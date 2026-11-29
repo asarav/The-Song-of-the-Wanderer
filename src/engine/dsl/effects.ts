@@ -16,6 +16,7 @@ import { createInitialState } from '../state'
 import {
   cloneState,
   CHARACTER_STATUSES,
+  KNACKS,
   DEED_KINDS,
   DIMENSION_MAX,
   DIMENSION_MIN,
@@ -554,6 +555,70 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
       const { key, band } = payload as { key: string; band: ReputationBand }
       ctx.state.player.reputation[key] = band
       ctx.events.push({ type: 'ReputationSet', key, band })
+    },
+  },
+
+  /** Teaches a culture's customs. Knowledge only: no number moves. */
+  learnCulture: {
+    schema: z.string().min(1),
+    apply: (payload, ctx) => {
+      const culture = payload as string
+      if (ctx.state.knowledge.cultures.includes(culture)) return
+      ctx.state.knowledge.cultures.push(culture)
+      ctx.events.push({ type: 'CultureLearned', culture })
+    },
+  },
+
+  /** Learns about one local power. It is a codex entry, not a favour. */
+  learnPower: {
+    schema: z.string().min(1),
+    apply: (payload, ctx) => {
+      const power = payload as string
+      if (ctx.state.knowledge.powers.includes(power)) return
+      ctx.state.knowledge.powers.push(power)
+      ctx.events.push({ type: 'PowerLearned', power })
+    },
+  },
+
+  /** Hears a work, and remembers which variant was heard. A misquote stays a misquote. */
+  learnWork: {
+    schema: z
+      .object({
+        work: z.string().min(1),
+        variant: z.string().min(1),
+        misquoted: z.boolean().optional(),
+      })
+      .strict(),
+    apply: (payload, ctx) => {
+      const { work, variant, misquoted } = payload as {
+        work: string
+        variant: string
+        misquoted?: boolean
+      }
+      const known = ctx.state.knowledge.works[work]
+      if (known) {
+        // A second, correct hearing of the same variant clears the misquote; it never
+        // rewrites the variant silently.
+        if (known.variant === variant && misquoted === false) delete known.misquoted
+        return
+      }
+      ctx.state.knowledge.works[work] = {
+        learnedDay: ctx.state.calendar.day,
+        variant,
+        ...(misquoted ? { misquoted: true } : {}),
+      }
+      ctx.events.push({ type: 'WorkLearned', work, variant, misquoted: misquoted ?? false })
+    },
+  },
+
+  /** An authored edge, granted by a story beat. Idempotent and never by repetition. */
+  grantKnack: {
+    schema: z.object({ id: z.enum(KNACKS), reason: z.string().min(1) }).strict(),
+    apply: (payload, ctx) => {
+      const { id, reason } = payload as { id: (typeof KNACKS)[number]; reason: string }
+      if (ctx.state.player.knacks.some((knack) => knack.id === id)) return
+      ctx.state.player.knacks.push({ id, day: ctx.state.calendar.day, reason })
+      ctx.events.push({ type: 'KnackGranted', knack: id, reason })
     },
   },
 

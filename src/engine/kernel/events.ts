@@ -80,6 +80,15 @@ export type DomainEvent =
   | { type: 'InheritanceApplied'; family: string; rule: string; character: string }
   | { type: 'DeedRecorded'; deed: string; kind: string; subject: string }
   | { type: 'KnowledgeLearned'; fact: string; source: KnowledgeSource; belief: Belief }
+  | { type: 'CultureLearned'; culture: string }
+  | { type: 'PowerLearned'; power: string }
+  | {
+      type: 'WorkLearned'
+      work: string
+      variant: string
+      misquoted: boolean
+    }
+  | { type: 'KnackGranted'; knack: string; reason: string }
   | { type: 'FactAsserted'; fact: string; source: string; day: number }
   | { type: 'PhaseChanged'; region: string; phase: string; source: string }
   | { type: 'PropagationApplied'; propagation: string; target: string; source: string }

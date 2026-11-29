@@ -16,6 +16,7 @@ import type {
   FactionDimension,
   GameState,
   KnowledgeSource,
+  KnackId,
   LanguageTier,
   PassKind,
   RegardBand,
@@ -106,6 +107,14 @@ export type Condition =
   | { knownAs: { region: string; name: string } }
   /** The authored season in force today (`season.winter`, ...). */
   | { season: string }
+  /** Customs the traveller has been taught. */
+  | { cultureKnown: string }
+  /** A local power the traveller has been told about. */
+  | { powerKnown: string }
+  /** A work the traveller has heard, in some variant. */
+  | { workKnown: string }
+  /** An authored edge (`knack.road-fare`, ...). */
+  | { hasKnack: KnackId }
   | { chance: { p: number; stream?: RngStream } }
 
 export type Effect =
@@ -159,6 +168,14 @@ export type Effect =
   | { settleObligation: { id: string } }
   /** Sets the band one place's people read the traveller by. */
   | { reputation: { key: string; band: ReputationBand } }
+  /** Teaches a culture's customs; knowledge only. */
+  | { learnCulture: string }
+  /** Learns about one local power; a codex entry, never a favour. */
+  | { learnPower: string }
+  /** Hears a work and which variant. */
+  | { learnWork: { work: string; variant: string; misquoted?: boolean } }
+  /** Grants an authored edge. Idempotent, never by repetition. */
+  | { grantKnack: { id: KnackId; reason: string } }
   /** Records the name a region knows the traveller by, and optionally a character's name for them. */
   | { localName: { region: string; name: string; character?: string } }
   /** What a character actually repeats about a fact: their belief, never world truth. */

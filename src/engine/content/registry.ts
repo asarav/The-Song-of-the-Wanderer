@@ -22,6 +22,9 @@ import {
   type ClimateDef,
   type CodexDef,
   type CultureDef,
+  type CultDef,
+  type CulturalWorkDef,
+  type ReligionDef,
   type DestinationDef,
   type DialogueDef,
   type EntityFolder,
@@ -77,6 +80,9 @@ export interface ContentIndex {
   rumors: Map<string, RumorDef>
   climates: Map<string, ClimateDef>
   cultures: Map<string, CultureDef>
+  religions: Map<string, ReligionDef>
+  cults: Map<string, CultDef>
+  works: Map<string, CulturalWorkDef>
   languages: Map<string, LanguageDef>
   factions: Map<string, FactionDef>
   regions: Map<string, RegionDef>
@@ -117,6 +123,9 @@ const SINGULAR: Record<EntityFolder, string> = {
   rumors: 'rumor',
   climates: 'climate',
   cultures: 'culture',
+  religions: 'religion',
+  cults: 'cult',
+  works: 'cultural work',
   languages: 'language',
   factions: 'faction',
   regions: 'region',
@@ -149,6 +158,9 @@ export function emptyContentIndex(): ContentIndex {
     rumors: new Map(),
     climates: new Map(),
     cultures: new Map(),
+    religions: new Map(),
+    cults: new Map(),
+    works: new Map(),
     languages: new Map(),
     factions: new Map(),
     regions: new Map(),
@@ -702,8 +714,10 @@ export function buildContentIndex(packs: RawPack[]): BuildResult {
     checkDialogue(dialogue, index, `dialogues/${id}`, issues)
   }
 
+  checkCultureGraph(index, issues)
   checkTimelineReferences(index, issues)
   checkFactCitations(index, issues)
+  checkLearningCitations(index, issues)
 
   return {
     index,
@@ -792,6 +806,157 @@ function checkTimelineReferences(index: ContentIndex, issues: ContentIssue[]): v
   }
 }
 
+/** A place id is nested in a destination, so a cult's sacred place is checked that way. */
+function placeExists(index: ContentIndex, id: string): boolean {
+  for (const destination of index.destinations.values()) {
+    if (destination.places.some((place) => place.id === id)) return true
+  }
+  return false
+}
+
+/**
+ * Culture, religion, cult and work references (M7-T03).
+ *
+ * Powers are local: the same power id in two religions is an error, because that is how a
+ * game quietly invents one universal pantheon (spec §13.1, §21).
+ */
+function checkCultureGraph(index: ContentIndex, issues: ContentIssue[]): void {
+  const powerOwners = new Map<string, string>()
+
+  for (const [id, culture] of index.cultures) {
+    const path = `cultures/${id}`
+    for (const observance of culture.festivals ?? []) {
+      requireRef(index, issues, 'observances', observance, path, 'festivals')
+    }
+    for (const work of [
+      ...(culture.art ?? []),
+      ...(culture.music ?? []),
+      ...(culture.literature ?? []),
+    ]) {
+      requireRef(index, issues, 'works', work, path, 'works')
+    }
+    for (const religion of culture.religions ?? []) {
+      requireRef(index, issues, 'religions', religion, path, 'religions')
+    }
+    for (const exception of culture.names?.exceptions ?? []) {
+      if (!index.characters.has(exception.character)) {
+        issue(issues, path, `names.exceptions cites unknown character "${exception.character}"`)
+        continue
+      }
+      const character = index.characters.get(exception.character)
+      if (character?.culture !== id) {
+        issue(
+          issues,
+          path,
+          `names.exceptions excuses "${exception.character}", who belongs to "${character?.culture ?? 'no culture'}"`,
+        )
+      }
+    }
+  }
+
+  for (const [id, religion] of index.religions) {
+    const path = `religions/${id}`
+    requireRef(index, issues, 'cultures', religion.culture, path, 'culture')
+    for (const observance of religion.festivals ?? []) {
+      requireRef(index, issues, 'observances', observance, path, 'festivals')
+    }
+    for (const place of religion.sacredPlaces ?? []) {
+      if (!placeExists(index, place)) issue(issues, path, `sacredPlaces cites unknown place "${place}"`)
+    }
+    for (const work of religion.texts ?? []) {
+      requireRef(index, issues, 'works', work, path, 'texts')
+    }
+    for (const role of religion.clergy ?? []) {
+      if (role.who) requireRef(index, issues, 'characters', role.who, path, 'clergy.who')
+    }
+    for (const power of religion.powers) {
+      const owner = powerOwners.get(power.id)
+      if (owner) {
+        issue(
+          issues,
+          path,
+          `power "${power.id}" is already declared by "${owner}"; powers are local, never shared`,
+        )
+      } else {
+        powerOwners.set(power.id, id)
+      }
+    }
+  }
+
+  for (const [id, cult] of index.cults) {
+    const path = `cults/${id}`
+    requireRef(index, issues, 'religions', cult.religion, path, 'religion')
+    if (!placeExists(index, cult.place)) {
+      issue(issues, path, `place "${cult.place}" is not a place in any destination`)
+    }
+    const religion = index.religions.get(cult.religion)
+    for (const power of cult.powers) {
+      if (religion && !religion.powers.some((entry) => entry.id === power)) {
+        issue(
+          issues,
+          path,
+          `power "${power}" does not belong to religion "${cult.religion}"`,
+        )
+      }
+    }
+  }
+
+  for (const [id, work] of index.works) {
+    const path = `works/${id}`
+    requireRef(index, issues, 'cultures', work.culture, path, 'culture')
+    requireRef(index, issues, 'languages', work.language, path, 'language')
+    for (const fact of work.knowledge ?? []) {
+      requireRef(index, issues, 'facts', fact, path, 'knowledge')
+    }
+  }
+}
+
+/**
+ * A learning effect must cite what it teaches: a culture, a power, a work and one of its
+ * variants. Without this, a typo records knowledge of nothing.
+ */
+function checkLearningCitations(index: ContentIndex, issues: ContentIssue[]): void {
+  // Powers are nested inside a religion, not top-level entities.
+  const powerIds = new Set<string>()
+  for (const religion of index.religions.values()) {
+    for (const power of religion.powers) powerIds.add(power.id)
+  }
+
+  const inspect = (path: string, effects: unknown): void => {
+    if (!Array.isArray(effects)) return
+    for (const effect of effects) {
+      if (typeof effect !== 'object' || effect === null) continue
+      const record = effect as Record<string, unknown>
+      if (typeof record.learnCulture === 'string' && !index.cultures.has(record.learnCulture)) {
+        issue(issues, path, `learnCulture cites unknown culture "${record.learnCulture}"`)
+      }
+      if (typeof record.learnPower === 'string' && !powerIds.has(record.learnPower)) {
+        issue(issues, path, `learnPower cites unknown power "${record.learnPower}"`)
+      }
+      const work = record.learnWork as { work?: unknown; variant?: unknown } | undefined
+      if (work && typeof work === 'object') {
+        const definition = typeof work.work === 'string' ? index.works.get(work.work) : undefined
+        if (!definition) {
+          issue(issues, path, `learnWork cites unknown work "${String(work.work)}"`)
+        } else if (!definition.variants.some((variant) => variant.id === work.variant)) {
+          issue(
+            issues,
+            path,
+            `learnWork cites variant "${String(work.variant)}", which "${definition.id}" does not have`,
+          )
+        }
+      }
+    }
+  }
+
+  for (const [id, event] of index.events) inspect(`events/${id}`, event.effects)
+  for (const [id, dialogue] of index.dialogues) {
+    for (const node of Object.values(dialogue.nodes)) {
+      for (const choice of node.choices) inspect(`dialogues/${id}`, choice.effects)
+    }
+  }
+}
+
 /** The folder an entity id belongs to, by its stable prefix. Falls back to `events`. */
 function folderOf(id: string): EntityFolder {
   const prefix = id.split('.')[0]
@@ -806,6 +971,9 @@ function folderOf(id: string): EntityFolder {
     faction: 'factions',
     lang: 'languages',
     culture: 'cultures',
+    religion: 'religions',
+    cult: 'cults',
+    work: 'works',
     climate: 'climates',
     phase: 'phases',
     evt: 'events',

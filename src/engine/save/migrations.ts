@@ -373,6 +373,42 @@ function migrateV10ToV11(input: RawSave): RawSave {
   }
 }
 
+/**
+ * v11 → v12.
+ *
+ * M7-T03 adds what the traveller has heard about cultures, powers and works, and the
+ * knacks the road has taught. A v11 run carries none of them, so it opens with empty
+ * lists and an empty work record. Nothing else is touched.
+ */
+function migrateV11ToV12(input: RawSave): RawSave {
+  const state = asRecord(input.state)
+  if (!state) return { ...input, saveVersion: 12 }
+
+  const meta = asRecord(state.meta)
+  const knowledge = asRecord(state.knowledge)
+  const player = asRecord(state.player)
+
+  return {
+    ...input,
+    saveVersion: 12,
+    state: {
+      ...state,
+      ...(meta ? { meta: { ...meta, saveVersion: 12 } } : {}),
+      ...(knowledge
+        ? {
+            knowledge: {
+              ...knowledge,
+              cultures: knowledge.cultures ?? [],
+              powers: knowledge.powers ?? [],
+              works: knowledge.works ?? {},
+            },
+          }
+        : {}),
+      ...(player ? { player: { ...player, knacks: player.knacks ?? [] } } : {}),
+    },
+  }
+}
+
 /** Keyed by the version it reads, so a lookup is one line and a new version one entry. */
 export const MIGRATIONS: Record<number, Migration> = {
   0: { from: 0, to: 1, migrate: migrateV0ToV1 },
@@ -386,6 +422,7 @@ export const MIGRATIONS: Record<number, Migration> = {
   8: { from: 8, to: 9, migrate: migrateV8ToV9 },
   9: { from: 9, to: 10, migrate: migrateV9ToV10 },
   10: { from: 10, to: 11, migrate: migrateV10ToV11 },
+  11: { from: 11, to: 12, migrate: migrateV11ToV12 },
 }
 
 /**

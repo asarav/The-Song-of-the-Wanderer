@@ -7,6 +7,7 @@
  */
 
 import { goodName, placeName, subjectName, type ContentIndex } from '../content'
+import { KNACK_NAMES } from '../culture'
 import { itemWeight } from '../economy'
 import { deriveFactions, deriveLanguages } from '../journal'
 import type { FactionView, LanguageView } from '../journal'
@@ -79,6 +80,15 @@ export interface SelfReputationView {
   band: string
 }
 
+/** One authored edge the road has taught. A band of the traveller, never a score. */
+export interface SelfKnackView {
+  id: string
+  name: string
+  text: string
+  reason: string
+  since: string
+}
+
 export interface SelfAfflictionView {
   id: string
   name: string
@@ -113,6 +123,7 @@ export interface SelfView {
   languages: LanguageView[]
   factions: FactionView[]
   reputation: SelfReputationView[]
+  knacks: SelfKnackView[]
   obligations: SelfObligationView[]
   promises: SelfPromiseView[]
   arcs: SelfArcView[]
@@ -233,6 +244,13 @@ export function deriveSelf(state: GameState, index: ContentIndex): SelfView {
       id,
       name: subjectName(index, id),
       band,
+    })),
+    knacks: state.player.knacks.map((knack) => ({
+      id: knack.id,
+      name: KNACK_NAMES[knack.id].name,
+      text: KNACK_NAMES[knack.id].text,
+      reason: knack.reason,
+      since: formatDisplayDate(knack.day),
     })),
     obligations,
     promises,

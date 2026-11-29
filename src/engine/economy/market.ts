@@ -7,7 +7,7 @@
  * they can trade at all.
  */
 
-import { tierRank } from '../culture'
+import { knackHeld, nextTier, tierRank } from '../culture'
 import type { DestinationDef, MarketEntry } from '../content'
 import type { ContentIndex } from '../content'
 import { LANGUAGE_TIERS, type GameState, type LanguageTier } from '../state'
@@ -102,7 +102,8 @@ export function hagglingTier(state: GameState, destination: DestinationDef): Lan
       bestRank = rank
     }
   }
-  return best
+  // A knack for the scale is worth one step, never more, and caps at the top tier.
+  return knackHeld(state, 'knack.bargain') ? (nextTier(best) ?? best) : best
 }
 
 function stateMultiplier(

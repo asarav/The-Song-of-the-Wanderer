@@ -23,7 +23,7 @@ import { RngCursor } from '../rng'
 import { blockingGate, expireObligations } from '../society'
 import { cloneState, type GameState } from '../state'
 import { advanceDays } from '../time'
-import { exertionOf, quoteTravel, routeTolls } from '../world'
+import { exertionOf, journeyFare, quoteTravel, routeTolls } from '../world'
 import {
   COMMAND_SCHEMAS,
   commandTypeOf,
@@ -153,7 +153,7 @@ const travel: Handler = (ctx, command) => {
   const provisions = quote.mode.provisions ?? 0
   applyEffects(
     [
-      { money: -(quote.mode.baseCost + tollTotal) },
+      { money: -(journeyFare(ctx.state, quote.mode) + tollTotal) },
       { stamina: -exertion },
       ...(provisions > 0
         ? [{ items: { item: 'good.grain', quantity: -provisions } }]

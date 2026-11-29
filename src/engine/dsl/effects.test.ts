@@ -456,11 +456,15 @@ describe('effect application rules', () => {
         'faction',
         'fame',
         'flag',
+        'grantKnack',
         'grantPass',
         'items',
         'journal',
         'loseCargo',
         'knowledge',
+        'learnCulture',
+        'learnPower',
+        'learnWork',
         'localName',
         'languageXp',
         'migration',
@@ -541,6 +545,10 @@ function sampleEffect(name: string): unknown {
       text: 'A pilot for the palace boat',
     },
     settleObligation: { id: 'obligation.x' },
+    learnCulture: 'culture.levant.coastal',
+    learnPower: 'power.levant.baal',
+    learnWork: { work: 'work.levant.hymn-ninshubur', variant: 'long' },
+    grantKnack: { id: 'knack.road-fare', reason: 'A master named a price before it was asked' },
     reputation: { key: 'dest.ugarit', band: 'noted' },
   }
   return samples[name]
@@ -640,6 +648,10 @@ const invalidPayloads: Record<string, unknown> = {
   },
   settleObligation: { id: '' },
   reputation: { key: 'dest.ugarit', band: 'fond' },
+  learnCulture: '',
+  learnPower: '',
+  learnWork: { work: 'work.x' },
+  grantKnack: { id: 'knack.none', reason: '' },
 }
 
 describe('effect rejections', () => {

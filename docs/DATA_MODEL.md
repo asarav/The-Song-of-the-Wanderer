@@ -786,26 +786,43 @@ historical interpretation that can overlap with others and change by phase.
 ```ts
 type CultureDef = {
   id: CultureId
-  names: NamingConvention
-  address: AddressConvention
-  kinship: KinshipNotes
-  hospitality: HospitalityRule[]
-  taboos: TabooRule[]
-  purity: PurityRule[]
-  festivals: FestivalId[]
-  dress: DressNotes
-  food: FoodNotes
-  bodyLanguage: BodyLanguageNotes
-  law: LawNotes
-  currencyConventions: CurrencyConvention[]
-  art: CulturalWorkRef[]
-  music: CulturalWorkRef[]
-  literature: CulturalWorkRef[]
-  religion: ReligionRef[]
-  materialCulture: MaterialCultureNotes
+  name: string
+  names?: {
+    order: 'given-first' | 'theophoric-first'
+    elements: string[]
+    theophoric: string[]
+    pattern: string
+    exceptions: { character: CharacterId; reason: string }[]
+  }
+  address?: {
+    id: string
+    audience: 'stranger' | 'guest' | 'superior' | 'peer' | 'household'
+    text: string
+    register: 'plain' | 'formal' | 'familiar'
+  }[]
+  kinship?: LabeledNote[]
+  hospitality?: LabeledNote[]
+  taboos?: LabeledNote[]
+  purity?: LabeledNote[]
+  dress?: LabeledNote[]
+  food?: LabeledNote[]
+  bodyLanguage?: LabeledNote[]
+  law?: LabeledNote[]
+  materialCulture?: LabeledNote[]
+  currencyConventions?: LabeledNote[]
+  festivals?: ObservanceId[]
+  art?: CulturalWorkId[]
+  music?: CulturalWorkId[]
+  literature?: CulturalWorkId[]
+  religions?: ReligionId[]
   provenance: Provenance
 }
 ```
+
+A `LabeledNote` is `{ id, text }`: one authored statement with a stable id, so a review can
+cite it and a later phase can supersede it. Address forms are chosen, not generated
+(ADR-0028): the scene shows the form for its audience, falling back to familiar at trust 4
+or more and to plain otherwise.
 
 Destinations and characters reference cultures; they do not copy them. A city can contain
 several cultures, and a character can move between them.
@@ -818,9 +835,52 @@ Interpreters are characters with fees, loyalties, omissions, and availability.
 
 ### 11.3 Religion and cult
 
-Religion is local and plural. A `ReligionDef` or `CultDef` covers powers, practices,
-festivals, sacred places, clergy, texts, taboos, secrecy, and internal disagreement. Do not
-build a universal pantheon; do not equate similar domains across cultures.
+Religion is local and plural. A power belongs to one religion and lives inside it;
+there is no shared pantheon and no top-level power entity (ADR-0028).
+
+```ts
+type PowerDef = {
+  id: string
+  name: string
+  epithets?: string[]
+  domains: string[]
+  character: string
+  provenance: Provenance
+}
+
+type ReligionDef = {
+  id: ReligionId
+  name: string
+  culture: CultureId
+  powers: PowerDef[]
+  practices?: LabeledNote[]
+  festivals?: ObservanceId[]
+  sacredPlaces?: PlaceId[]
+  clergy?: { role: string; who?: CharacterId }[]
+  texts?: CulturalWorkId[]
+  taboos?: LabeledNote[]
+  secrecy: 'open' | 'reserved' | 'hidden'
+  disagreement?: LabeledNote[]
+  provenance: Provenance
+}
+
+type CultDef = {
+  id: CultId
+  name: string
+  religion: ReligionId
+  place: PlaceId
+  powers: string[] // a subset of that religion's powers
+  practices?: LabeledNote[]
+  offerings?: LabeledNote[]
+  secrecy?: 'open' | 'reserved' | 'hidden'
+  provenance: Provenance
+}
+```
+
+The registry rejects a power id declared by two religions, a cult power that does not
+belong to its religion, and a sacred or cult place that no destination holds. Knowing a
+power is a reading record, never a modifier: `knowledge.powers[]` grows by `learnPower`
+and nothing else changes.
 
 ### 11.4 Cultural works
 
@@ -843,6 +903,11 @@ type CulturalWorkDef = {
 
 A work can carry a memory of the player, a faction's propaganda, a family's grief, or a
 false story about the protagonist. It can be learned, misquoted, translated, or lost.
+
+`knowledge.works[workId] = { learnedDay, variant, misquoted? }` remembers which variant
+was heard, because the temple's wording and the palace's cut are different authored texts
+(ADR-0028). A correct re-hearing of the same variant may clear `misquoted`; a different
+variant never rewrites the record silently.
 
 ## 12. Economy, objects, and transport
 

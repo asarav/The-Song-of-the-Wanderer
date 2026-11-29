@@ -12,6 +12,7 @@ import {
   BELIEFS,
   DEED_KINDS,
   FACTION_DIMENSIONS,
+  KNACKS,
   LANGUAGE_TIERS,
   REGARD_BANDS,
   RELATIONSHIP_DIMENSIONS,
@@ -350,6 +351,30 @@ export const CONDITION_ATOMS: Record<string, ConditionAtom> = {
       const { key, band } = payload as { key: string; band: ReputationBand }
       return (ctx.state.player.reputation[key] ?? 'unknown') === band
     },
+  },
+
+  /** Customs the traveller has been taught, never a culture's whole truth. */
+  cultureKnown: {
+    schema: z.string().min(1),
+    evaluate: (payload, ctx) => ctx.state.knowledge.cultures.includes(payload as string),
+  },
+
+  /** A local power the traveller has been told about. Lore only: no favour, no numbers. */
+  powerKnown: {
+    schema: z.string().min(1),
+    evaluate: (payload, ctx) => ctx.state.knowledge.powers.includes(payload as string),
+  },
+
+  /** A work the traveller has heard, in one variant or another. */
+  workKnown: {
+    schema: z.string().min(1),
+    evaluate: (payload, ctx) => (payload as string) in ctx.state.knowledge.works,
+  },
+
+  /** An authored edge the road has taught (spec §16.3). Closed set, no levels. */
+  hasKnack: {
+    schema: z.enum(KNACKS),
+    evaluate: (payload, ctx) => ctx.state.player.knacks.some((knack) => knack.id === payload),
   },
 }
 

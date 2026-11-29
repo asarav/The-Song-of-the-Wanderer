@@ -34,7 +34,13 @@ import {
 import type { LocalMapView, LocalMarkView, MapFeatureView, MapPlaceView } from '@engine/views'
 import { deriveJourney } from '@engine/views'
 import { deriveMarket, deriveMarketComparison } from '@engine/economy'
-import { deriveKnownRoutes, exertionOf, PASSAGE_PROVISION } from '@engine/world'
+import { addressFor } from '@engine/culture'
+import {
+  deriveKnownRoutes,
+  exertionOf,
+  journeyFare,
+  PASSAGE_PROVISION,
+} from '@engine/world'
 import { deriveScene } from '@engine/narrative'
 import type { SceneChoiceCost } from '@engine/narrative'
 import {
@@ -1083,6 +1089,16 @@ function Scene() {
     )
 
   const speakerArt = artFor(scene.speaker ? index.characters.get(scene.speaker)?.art : undefined)
+  // How this speaker's people greet a person like the traveller. A received guest is
+  // addressed as one; a stranger is not. Nothing here rewrites the authored line.
+  const addressLine = scene.speaker
+    ? addressFor(
+        state,
+        index,
+        scene.speaker,
+        (state.narrative.relationships[scene.speaker]?.trust ?? 0) >= 2 ? 'guest' : 'stranger',
+      )
+    : null
   // The beat's own picture, then the speaker's portrait. The stage never borrows the
   // place's hero, because the world behind this scene already shows that place.
   const sceneArt = artFor(scene.art)
@@ -1105,6 +1121,7 @@ function Scene() {
             <img className="portrait speaker-portrait" src={speakerArt.src} alt={speakerArt.alt} />
           ) : null}
           <p className="speaker">{scene.speakerName}</p>
+          {addressLine ? <p className="note address-line">{addressLine}</p> : null}
         </div>
       ) : null}
       <Story
@@ -1813,6 +1830,23 @@ function Status() {
                     : obligation.direction === 'faction-owes-you'
                       ? `Faction obligation to you ${obligation.amount}`
                       : `Faction obligation ${Math.abs(obligation.amount)}`}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <h3>What the road has taught you</h3>
+      {view.knacks.length === 0 ? (
+        <p className="empty">Nothing yet that a stranger would not also know.</p>
+      ) : (
+        <ul className="list">
+          {view.knacks.map((knack) => (
+            <li key={knack.id}>
+              <strong>{knack.name}</strong>
+              <span>{knack.text}</span>
+              <span className="note">
+                {knack.reason} · since {knack.since}
               </span>
             </li>
           ))}
@@ -2848,6 +2882,7 @@ function Roads() {
                   ?.quantity ?? 0
               const tooWeary = state.player.stamina < exertion
               const unfed = grain < provisions
+              const fare = journeyFare(state, mode)
               const hazard = route.hazards[mode.id]
               return (
                 <li key={mode.id} className="passage-card">
@@ -2855,7 +2890,7 @@ function Roads() {
                   <dl className="passage-facts">
                     <div>
                       <dt>Fare</dt>
-                      <dd>{shekels(mode.baseCost)}</dd>
+                      <dd>{shekels(fare)}</dd>
                     </div>
                     <div>
                       <dt>Days</dt>
@@ -2892,7 +2927,7 @@ function Roads() {
                         : ''}
                     </span>
                   ) : null}
-                  {state.player.money < mode.baseCost ? (
+                  {state.player.money < fare ? (
                     <span className="note">You cannot pay this fare yet.</span>
                   ) : null}
                   {tooWeary ? (
@@ -2910,7 +2945,7 @@ function Roads() {
                     type="button"
                     className="btn small"
                     disabled={
-                      !route.usable || state.player.money < mode.baseCost || tooWeary || unfed
+                      !route.usable || state.player.money < fare || tooWeary || unfed
                     }
                     onClick={() => dispatch({ type: 'travel', route: route.id, mode: mode.id })}
                   >
