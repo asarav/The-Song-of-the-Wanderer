@@ -246,6 +246,18 @@ it is a state, not a one-time event. `onset` and `recovery` are for the day it a
 lifts. Keep all three consistent with `description` and `remedyNote`. The fields are
 optional; the report falls back to generic condition text when one is absent.
 
+### Depth must reach the player
+
+A system earns its place only when an authored use makes the traveller do something
+through it: a gate that turns them back, a price that changes with a language, a promise
+that falls due. State the reader only sees on Status is not depth yet; mark it internal
+until a scene reads it. Put the cause and the cost on the same screen as the choice, and
+surface one system at a time rather than a dashboard of meters.
+
+`pnpm depth:audit` lists condition and effect atoms no slice content uses. Zero use is a
+question, not a failure: it means the system is either waiting for its milestone or should
+be surfaced where the slice already pinches.
+
 ### World content
 
 Phases, world/regional/local events, propagation, rumors, destination states, and route

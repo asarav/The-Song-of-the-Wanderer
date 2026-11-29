@@ -6,6 +6,7 @@
   "climate": "climate.cyprus",
   "cultures": ["culture.cyprus.harbour"],
   "languages": ["lang.cypriot", "lang.akkadian"],
+  "tradeLanguage": "lang.akkadian",
   "destinations": ["dest.cyprus"],
   "routes": ["route.ugarit-cyprus"],
   "mapPosition": { "x": 26, "y": 44 },

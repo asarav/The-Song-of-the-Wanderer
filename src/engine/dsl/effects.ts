@@ -34,7 +34,7 @@ import {
   type Relationship,
   type ReputationBand,
 } from '../state'
-import { advanceDays } from '../time'
+import { advanceDaysLearning } from '../culture'
 import { MAX_EFFECTS } from './limits'
 import type { Effect, EffectAtom, EffectContext, DslContent } from './types'
 import type { RngCursor } from '../rng'
@@ -336,7 +336,7 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
     apply: (payload, ctx) => {
       const { days } = payload as { days: number }
       if (days === 0) return
-      ctx.state = advanceDays(ctx.state, days)
+      advanceDaysLearning(ctx, days)
       ctx.events.push({ type: 'TimeAdvanced', days, day: ctx.state.calendar.day })
     },
   },

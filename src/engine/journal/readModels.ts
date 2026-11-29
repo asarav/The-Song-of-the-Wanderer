@@ -14,7 +14,7 @@ import {
   type ContentIndex,
 } from '../content'
 import { evaluateCondition } from '../dsl'
-import { nextTier, xpToNextTier } from '../culture'
+import { comprehensionFor, nextTier, thresholdsOrDefault, xpToNextTier } from '../culture'
 import { RngCursor } from '../rng'
 import {
   FACTION_DIMENSIONS,
@@ -168,21 +168,57 @@ export function deriveCodex(state: GameState, index: ContentIndex): CodexEntryVi
 export interface LanguageView {
   id: string
   name: string
+  /** What the traveller actually understands, related languages included. */
   tier: string
+  /** The tier actually studied, for the distance to the next one. */
+  ownTier: string
   xp: number
   nextTier: string | null
   xpToNext: number | null
+  family: string | null
+  script: string | null
+  /** The related language supplying the better reading, if it is not the studied one. */
+  through: string | null
+  /** True when the entry is study; false when the reading is borrowed from a relative. */
+  studied: boolean
 }
 
+/**
+ * Every language the traveller can follow at all: the ones studied, plus the ones a
+ * related language opens. A borrowed reading is never listed as study (ADR-0034), and a
+ * language nobody nearby speaks is not suddenly on the list just because a distant cousin
+ * was learned.
+ */
 export function deriveLanguages(state: GameState, index: ContentIndex): LanguageView[] {
-  return Object.entries(state.player.languages).map(([id, progress]) => ({
-    id,
-    name: languageName(index, id),
-    tier: progress.tier,
-    xp: progress.xp,
-    nextTier: nextTier(progress.tier),
-    xpToNext: xpToNextTier(progress),
-  }))
+  const studied = Object.keys(state.player.languages)
+  const borrowed = [...index.languages.keys()]
+    .filter((id) => !studied.includes(id))
+    .filter(
+      (id) =>
+        comprehensionFor(state, id, index.languages.get(id)?.related ?? []).tier !== 'unfamiliar',
+    )
+    .sort()
+
+  return [...studied, ...borrowed].map((id) => {
+    const progress = state.player.languages[id]
+    const definition = index.languages.get(id)
+    const comprehension = comprehensionFor(state, id, definition?.related ?? [])
+    return {
+      id,
+      name: languageName(index, id),
+      tier: comprehension.tier,
+      ownTier: progress?.tier ?? 'unfamiliar',
+      xp: progress?.xp ?? 0,
+      nextTier: progress ? nextTier(progress.tier) : null,
+      xpToNext: progress
+        ? xpToNextTier(progress, thresholdsOrDefault(definition?.thresholds))
+        : null,
+      family: definition?.family ?? null,
+      script: definition?.script ?? null,
+      through: comprehension.source ? languageName(index, comprehension.source) : null,
+      studied: progress !== undefined,
+    }
+  })
 }
 
 export interface FactionView {

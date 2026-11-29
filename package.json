@@ -66,6 +66,7 @@
     "scene:preview": "tsx tools/scene-preview.ts",
     "manuscript": "tsx tools/manuscript.ts",
     "coverage:choices": "tsx tools/coverage-choices.ts",
+    "depth:audit": "tsx tools/depth-audit.ts",
     "affected": "tsx tools/affected.ts",
     "docs:sync": "tsx tools/docs-sync.ts",
     "docs:check": "tsx tools/docs-check.ts",

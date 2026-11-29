@@ -409,6 +409,34 @@ function migrateV11ToV12(input: RawSave): RawSave {
   }
 }
 
+/**
+ * v12 → v13: the exposure record.
+ *
+ * T04 lets a place teach a language by being lived in. The allowance is stored so waiting
+ * cannot farm it. This is a structural default, not a reinterpretation of anyone's data:
+ * a v12 run opens with nothing spent from the allowance, which is exactly true of it.
+ * The pre-release policy (ADR-0032) would allow replacing the shape outright, but the
+ * v0-v11 fixture chain still loads through this registry and must reach the current
+ * format, so the field gets its one-line default.
+ */
+function migrateV12ToV13(input: RawSave): RawSave {
+  const state = asRecord(input.state)
+  if (!state) return { ...input, saveVersion: 13 }
+
+  const meta = asRecord(state.meta)
+  const player = asRecord(state.player)
+
+  return {
+    ...input,
+    saveVersion: 13,
+    state: {
+      ...state,
+      ...(meta ? { meta: { ...meta, saveVersion: 13 } } : {}),
+      ...(player ? { player: { ...player, languageExposure: player.languageExposure ?? {} } } : {}),
+    },
+  }
+}
+
 /** Keyed by the version it reads, so a lookup is one line and a new version one entry. */
 export const MIGRATIONS: Record<number, Migration> = {
   0: { from: 0, to: 1, migrate: migrateV0ToV1 },
@@ -423,6 +451,7 @@ export const MIGRATIONS: Record<number, Migration> = {
   9: { from: 9, to: 10, migrate: migrateV9ToV10 },
   10: { from: 10, to: 11, migrate: migrateV10ToV11 },
   11: { from: 11, to: 12, migrate: migrateV11ToV12 },
+  12: { from: 12, to: 13, migrate: migrateV12ToV13 },
 }
 
 /**

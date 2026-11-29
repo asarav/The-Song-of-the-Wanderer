@@ -22,7 +22,7 @@ import {
 import { RngCursor } from '../rng'
 import { blockingGate, expireObligations } from '../society'
 import { cloneState, type GameState } from '../state'
-import { advanceDays } from '../time'
+import { advanceDaysLearning } from '../culture'
 import { exertionOf, journeyFare, quoteTravel, routeTolls } from '../world'
 import {
   COMMAND_SCHEMAS,
@@ -59,7 +59,7 @@ const advanceTime: Handler = (ctx, command) => {
   if (blocked) return blocked
   if (command.days === 0) return null
 
-  ctx.state = advanceDays(ctx.state, command.days)
+  advanceDaysLearning(ctx, command.days)
   ctx.events.push({ type: 'TimeAdvanced', days: command.days, day: ctx.state.calendar.day })
   expirePromises(ctx)
   expireObligations(ctx)
@@ -81,7 +81,7 @@ const rest: Handler = (ctx, command) => {
   const blocked = guardTravel(ctx)
   if (blocked) return blocked
 
-  ctx.state = advanceDays(ctx.state, command.days)
+  advanceDaysLearning(ctx, command.days)
   ctx.events.push({ type: 'TimeAdvanced', days: command.days, day: ctx.state.calendar.day })
   expirePromises(ctx)
   expireObligations(ctx)
@@ -114,7 +114,7 @@ const work: Handler = (ctx, command) => {
     return 'You do not have the strength for that many days of work.'
   }
 
-  ctx.state = advanceDays(ctx.state, command.days)
+  advanceDaysLearning(ctx, command.days)
   ctx.events.push({ type: 'TimeAdvanced', days: command.days, day: ctx.state.calendar.day })
   expirePromises(ctx)
   expireObligations(ctx)

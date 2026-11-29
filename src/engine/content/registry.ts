@@ -460,6 +460,24 @@ export function buildContentIndex(packs: RawPack[]): BuildResult {
       requireRef(index, issues, 'cultures', culture, path, 'cultures')
     for (const language of region.languages)
       requireRef(index, issues, 'languages', language, path, 'languages')
+    if (region.tradeLanguage) {
+      requireRef(index, issues, 'languages', region.tradeLanguage, path, 'tradeLanguage')
+      if (!region.languages.includes(region.tradeLanguage)) {
+        issue(
+          issues,
+          path,
+          `trade language "${region.tradeLanguage}" must also be one of the region's languages`,
+        )
+      }
+      const trade = index.languages.get(region.tradeLanguage)
+      if (trade && !trade.trade) {
+        issue(
+          issues,
+          path,
+          `trade language "${region.tradeLanguage}" is not marked as a trade language`,
+        )
+      }
+    }
   }
 
   for (const [id, destination] of index.destinations) {
@@ -728,6 +746,7 @@ export function buildContentIndex(packs: RawPack[]): BuildResult {
   checkTimelineReferences(index, issues)
   checkFactCitations(index, issues)
   checkLearningCitations(index, issues)
+  checkLanguageGraph(index, issues)
 
   return {
     index,
@@ -756,6 +775,45 @@ export function createDslContent(index: ContentIndex): DslContent {
     itemWeight: (id) => index.goods.get(id)?.weight ?? 1,
     afflictionTreatments: (id) => index.afflictions.get(id)?.treatments ?? [],
     seasonAt: (day) => seasonAt(index, day)?.id,
+    languageRelated: (id) => index.languages.get(id)?.related ?? [],
+    languageThresholds: (id) => index.languages.get(id)?.thresholds,
+    languageExposure: (id) => index.languages.get(id)?.learning?.exposure ?? null,
+    destinationLanguages: (id) => index.destinations.get(id)?.languages ?? [],
+  }
+}
+
+/**
+ * Related languages must exist, must not name themselves, and must agree both ways.
+ * Interpreters must translate between two real, distinct languages.
+ */
+function checkLanguageGraph(index: ContentIndex, issues: ContentIssue[]): void {
+  for (const [id, language] of index.languages) {
+    const path = `languages/${id}`
+    for (const edge of language.related ?? []) {
+      if (edge.language === id) {
+        issue(issues, path, 'related must not name the language itself')
+        continue
+      }
+      requireRef(index, issues, 'languages', edge.language, path, 'related')
+      const back = index.languages
+        .get(edge.language)
+        ?.related?.find((candidate) => candidate.language === id)
+      if (back && Math.abs(back.intelligibility - edge.intelligibility) > 0.01) {
+        issue(issues, path, `related ${edge.language} must state the same intelligibility both ways`)
+      }
+    }
+  }
+
+  for (const [id, character] of index.characters) {
+    for (const pair of character.interpreter?.pairs ?? []) {
+      const path = `characters/${id}`
+      if (pair.from === pair.to) {
+        issue(issues, path, 'an interpreter pair needs two different languages')
+        continue
+      }
+      requireRef(index, issues, 'languages', pair.from, path, 'interpreter.pairs.from')
+      requireRef(index, issues, 'languages', pair.to, path, 'interpreter.pairs.to')
+    }
   }
 }
 

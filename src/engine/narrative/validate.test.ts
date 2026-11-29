@@ -30,6 +30,30 @@ describe('character validation', () => {
     expect(problems).toContain('character "char.test.broken" speaks unknown language "lang.nowhere"')
   })
 
+  it('rejects an interpreter pair in one language or in a language that does not exist', () => {
+    const same = validateCharacters(
+      brokenCharacter({
+        interpreter: {
+          pairs: [{ from: 'lang.akkadian', to: 'lang.akkadian' }],
+          fee: 2,
+        },
+      }),
+    )
+    expect(same).toContain(
+      'character "char.test.broken" has an interpreter pair in one language',
+    )
+
+    const unknown = validateCharacters(
+      brokenCharacter({
+        interpreter: {
+          pairs: [{ from: 'lang.akkadian', to: 'lang.nowhere' }],
+          fee: 2,
+        },
+      }),
+    )
+    expect(unknown).toContain('character "char.test.broken" interprets unknown language "lang.nowhere"')
+  })
+
   it('rejects a reaction to a trigger that is neither a moment nor an event', () => {
     const problems = validateCharacters(
       brokenCharacter({

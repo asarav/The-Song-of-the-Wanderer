@@ -44,6 +44,16 @@ export interface DslContent {
   afflictionTreatments(id: string): readonly string[]
   /** The season id in force on a day, from the authored table. Absent without seasons. */
   seasonAt(day: number): string | undefined
+  /** Related languages and their mutual intelligibility, if the content authored any. */
+  languageRelated(id: string): readonly { language: string; intelligibility: number }[]
+  /** XP thresholds for one language; absent when the language uses the default table. */
+  languageThresholds(id: string):
+    | { basic: number; conversational: number; fluent: number; deep: number }
+    | undefined
+  /** Exposure learning for one language; null when the language teaches by study only. */
+  languageExposure(id: string): { xpPerDay: number; cap: number } | null
+  /** The languages spoken at a destination; empty while on a route. */
+  destinationLanguages(id: string): readonly string[]
 }
 
 export interface ConditionContext {

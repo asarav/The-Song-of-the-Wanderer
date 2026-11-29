@@ -67,8 +67,23 @@
       "fact": "archive.being-moved"
     }
   ],
+  "interpreter": {
+    "pairs": [
+      {
+        "from": "lang.akkadian",
+        "to": "lang.ugaritic"
+      },
+      {
+        "from": "lang.ugaritic",
+        "to": "lang.akkadian"
+      }
+    ],
+    "fee": 2,
+    "note": "Will render the gate's Ugaritic into Akkadian, and the trade tongue into Ugaritic, for two shekels a conversation. He edits what he repeats."
+  },
   "appearances": [
     "dlg.ugarit.yada.lesson",
-    "dlg.ugarit.yada.archive"
+    "dlg.ugarit.yada.archive",
+    "dlg.ugarit.gate-queue"
   ]
 }

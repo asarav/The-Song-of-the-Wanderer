@@ -198,6 +198,8 @@ type RegionDef = {
   ecology: EcologyId
   cultures: CultureId[]
   languages: LanguageId[]
+  /** The language strangers trade in here; must be listed and marked `trade: true`. */
+  tradeLanguage?: LanguageId
   resources: GoodId[]
   destinations: DestinationId[]
   routes: RouteId[]
@@ -836,9 +838,32 @@ several cultures, and a character can move between them.
 
 ### 11.2 Language
 
-Languages define family, script, related languages, mutual intelligibility, registers,
-tiers, and learning sources. Comprehension of a related language is reduced, not free.
-Interpreters are characters with fees, loyalties, omissions, and availability.
+Languages define family, script, related languages, mutual intelligibility, per-language
+XP thresholds, and learning sources. The stored record is study only; comprehension is
+derived at read time (ADR-0034).
+
+```ts
+type LanguageDef = {
+  id: LanguageId
+  name: string
+  family?: string
+  script?: string
+  trade?: boolean
+  related?: { language: LanguageId; intelligibility: number }[] // 0–1, symmetric
+  thresholds?: { basic: number; conversational: number; fluent: number; deep: number }
+  learning?: { exposure: { xpPerDay: number; cap: number } }
+}
+```
+
+A related edge at 0.75+ keeps the related tier, 0.41–0.74 drops one, 0.40 or below drops
+two, and never exceeds the language it was learned from. `languageAtLeast`, haggling, the
+`textByLanguage` variant and the Languages screen all read `comprehensionFor`. Exposure
+XP is stored in `player.languageExposure` only as the spent allowance against the cap.
+
+Interpreters are recurring characters with `interpreter.pairs`, a fee and a note. The
+scene that mediates is authored: the fee is a choice, and every omission or softening is
+written prose. A pair declares `from` (the language spoken) and `to` (the language rendered
+for the traveller).
 
 ### 11.3 Religion and cult
 

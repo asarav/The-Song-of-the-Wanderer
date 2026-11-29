@@ -462,7 +462,10 @@ The continuity checker (M8) enforces:
 - ages consistent with dates,
 - no scene before its prerequisites,
 - no route used while closed or unknown,
-- no language-dependent line above the player's tier,
+- no language-dependent line above the player's *derived* comprehension (own tier plus
+  related languages at their reduced band, ADR-0034);
+- no interpreter fee or omission that the scene does not state, and no interpreter pair
+  naming a language the registry does not hold;
 - no arc left stranded without an authored failure state,
 - no descendant before their birth window,
 - no object in two places,

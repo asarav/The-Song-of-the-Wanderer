@@ -1,26 +1,32 @@
 # Status
 
-**Updated:** 2026-11-29 · **Phase:** M7 in progress — M7-T03a, T03b and T03c complete; M7-T04 is next
-**Health:** `pnpm check` green (21 gates) · 1,706 tests in 98 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `pnpm build` succeeds
+**Updated:** 2026-11-29 · **Phase:** M7 in progress — T03 and T04 complete; M7-T05 is next
+**Health:** `pnpm check` green (21 gates) · 1,728 tests in 99 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `pnpm build` succeeds
 **Closed milestones:** M0, M1, M2, M3, M4, M4b, M4c, M5, M6
 **Accepted evidence gaps:** M4 — four unticked evaluation items (three persona sessions, the fresh-reader session, price/duration tuning and the cut decision). Gate A passed under ADR-0017; the fresh-reader condition was met in M4b. Recorded and accepted, not open work.
-**Active task:** none — M7-T03 complete; M7-T04 is next
+**Active task:** none — M7-T04 complete; M7-T05 is next
 
 This file is the shared memory between sessions. Rewrite it at the end of a work
 session; do not append. History belongs in `WORKLOG.md`.
 
 ## Where the project is
 
-- **M4b, M4c, M5, M6 and M7-T01/T02/T03 are closed.** Eras, phases, seasons, observances
+- **M4b, M4c, M5, M6 and M7-T01–T04 are closed.** Eras, phases, seasons, observances
   and astronomy are authored data; facts are declared, asserted and cited; characters have
   definitions, itineraries, obligations, reactions, memory and authored arcs; families
   carry generations and inheritance across a hundred-year jump; two regions have their own
   cultures, powers, cults and works, and the road teaches four knacks.
-- **Save format is v12.** The v11 → v12 migration adds cultural knowledge and the knack
-  ledger, both empty. Earlier migrations add the pass ledger, the institutional obligation
-  ledger, character slate and slice flag scoping; personal promises have kept their shape
-  throughout. The game is unreleased, so no compatibility shim is kept for save data that
-  only ever lived in a development branch.
+- **Languages are a model now.** Three languages with families, scripts, per-language XP
+  thresholds and a symmetric intelligibility matrix; comprehension of a related language is
+  derived at read time and never written into study (ADR-0034). Two recurring characters
+  interpret for a fee and an authored omission; living among speakers teaches only to a
+  cap, so tutors, documents, ritual and work remain the way past it.
+- **Save format is v13.** The v12 → v13 migration adds the empty language-exposure
+  allowance. The v11 → v12 step adds cultural knowledge and the knack ledger, both empty;
+  earlier migrations add the pass ledger, the institutional obligation ledger, character
+  slate and slice flag scoping; personal promises have kept their shape throughout. Pre-
+  release, a save shape that only lived in a branch is replaced rather than migrated
+  (ADR-0032).
 - **The reader is canon.** `docs/design/07-player.md` defines the modern adult the prose
   writes for, the seven legibility rules and the reader test. Every approved story now
   carries `## Reader` and `## Review`; `story:check` requires both.
@@ -42,7 +48,12 @@ session; do not append. History belongs in `WORKLOG.md`.
 - **One authored conflicting-loyalty event** fires when both houses think well of the
   traveller, raising suspicion on both and settling nothing.
 - Living time: five seasons, three observances, one reported sign, deterministic weather.
-- Save v12, autosave/manual save, text size, reduced motion, color-name preference.
+- Save v13, autosave/manual save, text size, reduced motion, color-name preference.
+- **Languages and understanding:** the Languages screen shows family, script, the studied
+  tier, the distance to the next and any comprehension borrowed from a related tongue.
+  Fluent Akkadian reads basic Ugaritic; Cypriot has no shortcut and no readable document.
+  Yada (gate) and Kinyras (copper yard) will translate for two and three shekels, each
+  softening what the other party actually said.
 - **Culture, powers and works:** five reachable powers, two religions, two cults and four
   works; the codex has `religion` and `work` shelves. A speaker shows a **guest line** only
   when the traveller is actually received (their regard, or `knack.customs`, which carries
@@ -66,10 +77,12 @@ session; do not append. History belongs in `WORKLOG.md`.
 
 ## The machine
 
-- **State** is partitioned (ADR-0005). v12 adds `knowledge.cultures/powers/works` and
-  `player.knacks`; v11 added `narrative.passes`; v10 added `narrative.obligations`; v9 added
-  `characterStates[id].fame/position/allegiances/memory`. Derived values are still never
-  stored.
+- **State** is partitioned (ADR-0005). v13 adds `player.languageExposure` (the spent
+  exposure allowance only; study XP is `player.languages`); v12 adds
+  `knowledge.cultures/powers/works` and `player.knacks`; v11 added `narrative.passes`; v10
+  added `narrative.obligations`; v9 added
+  `characterStates[id].fame/position/allegiances/memory`. Derived values — including
+  related-language comprehension — are still never stored.
 - **Truth and knowledge stay apart** (ADR-0004). Character memory is coarse and may be
   wrong; `world.facts` remains the truth ledger.
 - **Characters are authored data** (`characters/`), validated by `pnpm narrative:check`.
@@ -100,11 +113,14 @@ session; do not append. History belongs in `WORKLOG.md`.
 
 ## Open work
 
-- **M7-T04** — the next task: languages, scripts, mutual intelligibility, interpreters and
-  learning paths.
+- **M7-T05** — the next task: goods and regional economies, `CurrencyDef`, and the fixed
+  order in which price modifiers stack.
+- **M7b — the protagonist's own account** — the §5.7 stance (embrace, reject, investigate,
+  undecided): one authored record, no meter, no answer. Planned after M7-T10; milestone
+  file and ADR-0033 are in the tree.
 - **Counsel coverage is a gate now** — a later region adding a gate or a promise without
   someone to ask about it fails `model:check`; write the advice with the thread.
-- **M7-T05–T10** — languages and interpreters, goods and regional economies, contracts,
-  transport, hospitality and law, the slice port with `ObjectDef`, and balance remain.
+- **M7-T06–T10** — contracts, transport, hospitality and law, the slice port with
+  `ObjectDef`, and balance remain.
 - **Art debt** — 78 legacy borrowings in 10 city dialogue files; unchanged.
 - **Content debt** — 11 legacy scene contracts remain recorded in `coverage.json`.

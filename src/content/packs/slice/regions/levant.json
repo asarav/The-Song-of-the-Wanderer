@@ -6,6 +6,7 @@
   "climate": "climate.levant-coast",
   "cultures": ["culture.levant.coastal"],
   "languages": ["lang.akkadian", "lang.ugaritic"],
+  "tradeLanguage": "lang.akkadian",
   "destinations": ["dest.ugarit"],
   "routes": ["route.ugarit-cyprus"],
   "mapPosition": { "x": 70, "y": 58 },

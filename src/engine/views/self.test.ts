@@ -65,9 +65,14 @@ describe('deriveSelf', () => {
         id: 'lang.akkadian',
         name: 'Akkadian',
         tier: 'basic',
+        ownTier: 'basic',
         xp: 25,
         nextTier: 'conversational',
         xpToNext: expect.any(Number),
+        family: null,
+        script: null,
+        through: null,
+        studied: true,
       },
     ])
   })

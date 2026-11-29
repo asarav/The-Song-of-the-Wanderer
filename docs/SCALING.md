@@ -176,12 +176,19 @@ This keeps saves small and makes content patches apply to untouched regions safe
 See ADR-0005. Summary:
 
 - One envelope, versioned. `saveVersion` is global; migrations are ordered. The current
-  format is **v12** (cultural knowledge and the knack ledger); v11 saves migrate by adding
-  empty `knowledge.cultures`, `knowledge.powers`, `knowledge.works` and `player.knacks`, so
-  the pass ledger and everything before it keep their existing shape.
+  format is **v13** (the language exposure allowance); v12 saves migrate by adding an empty
+  `player.languageExposure`, and the v11 chain still adds cultural knowledge and the knack
+  ledger, so the pass ledger and everything before it keep their existing shape.
+- Per-language thresholds and related-language comprehension are **content and derived
+  state**, not save fields: study XP is stored, understanding is recomputed. Only the
+  exposure allowance is persisted, because it bounds what waiting can teach.
 - Pre-release, a save shape that only ever existed inside one milestone is **replaced, not
   migrated**: the format stays where it is, any save file we keep in the repository is
-  rewritten, and no compatibility code survives for it.
+  rewritten, and no compatibility code survives for it. One narrow exception is recorded
+  in ADR-0034: an **additive field every older save needs** gets a one-line default step,
+  because the versioned v0–v7 fixtures must still traverse the whole chain. Removing that
+  step was tried and the real load fails with `No migration from save version 12.`; the
+  evidence is in the ADR. The exception does not license reinterpretation.
 - Migrations are pure functions from old state to new state, tested against fixtures.
 - A golden save corpus is created at the end of every milestone and kept in
   `src/engine/save/__fixtures__/`.

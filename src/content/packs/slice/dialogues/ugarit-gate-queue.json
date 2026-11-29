@@ -41,6 +41,69 @@
           ]
         },
         {
+          "id": "read-tablet",
+          "intent": "probe",
+          "text": "Read the tablet yourself.",
+          "conditions": {
+            "languageAtLeast": {
+              "language": "lang.ugaritic",
+              "tier": "basic"
+            }
+          },
+          "unavailableNote": "You know too little Ugaritic to read a petitioner's hand.",
+          "effects": [
+            {
+              "languageXp": {
+                "language": "lang.ugaritic",
+                "amount": 4
+              }
+            }
+          ],
+          "next": "read-it"
+        },
+        {
+          "id": "pay-to-hear",
+          "intent": "bargain",
+          "text": "Pay Yada two shekels to say it in Akkadian.",
+          "conditions": {
+            "all": [
+              {
+                "not": {
+                  "languageAtLeast": {
+                    "language": "lang.ugaritic",
+                    "tier": "basic"
+                  }
+                }
+              },
+              {
+                "moneyAtLeast": 2
+              },
+              {
+                "characterAlive": "char.ugarit.yada"
+              },
+              {
+                "characterAt": {
+                  "character": "char.ugarit.yada",
+                  "destination": "dest.ugarit"
+                }
+              }
+            ]
+          },
+          "unavailableNote": "You either follow the gate's Ugaritic already, lack the two shekels, or Yada is not at his gate.",
+          "effects": [
+            {
+              "money": -2
+            },
+            {
+              "languageXp": {
+                "language": "lang.ugaritic",
+                "amount": 3
+              }
+            }
+          ],
+          "next": "translated"
+        },
+        {
           "id": "leave-waiting",
           "intent": "refuse",
           "text": "Leave him to the gate.",
@@ -48,7 +111,35 @@
         }
       ]
     },
-    "accepted": {
+    "read-it": {
+   "text": "The hand is a hired scribe's, cramped at the edge where the tablet dried too fast. It names a household you do not know and a debt you cannot check, and the seal is pressed by a brother, not the petitioner. Yada watches you read and says nothing, which is its own correction. \"You have the signs,\" he says at last. \"Now you need the names.\"",
+   "beatArt": [
+    "art.ugarit.palace-gate"
+   ],
+   "choices": [
+    {
+     "id": "leave-read-it",
+     "intent": "deflect",
+     "text": "Go on.",
+     "next": null
+    }
+   ]
+  },
+  "translated": {
+   "text": "Yada takes the fee, counts it without looking, and turns to you. \"The man says the seal is his brother's and the debt is his father's. He says the household is known at the gate.\" He pauses exactly long enough for the pause to mean something. \"The seal is his brother's. The rest is what he would like written down.\" The petitioner waits, understanding none of it and all of it.",
+   "beatArt": [
+    "art.ugarit.yada"
+   ],
+   "choices": [
+    {
+     "id": "leave-translated",
+     "intent": "probe",
+     "text": "Go on.",
+     "next": null
+    }
+   ]
+  },
+  "accepted": {
       "text": "Yada turns the tablet over, reads the seal, and writes a mark on his board. \"He can wait inside,\" he says. \"That is not the same as being heard.\" The petitioner bows to him, then to you, and does not say which one he means.",
       "beatArt": ["art.ugarit.palace-gate"],
       "choices": [{ "id": "leave-accepted", "intent": "probe", "text": "Go on.", "next": null }]
@@ -59,9 +150,11 @@
       "choices": [{ "id": "leave-closed", "intent": "deflect", "text": "Go on.", "next": null }]
     }
   },
-  "provenance": {
-    "confidence": "plausible",
-    "sources": ["Ugaritic palace gate and scribal practice, general"],
-    "notes": "Sealed tablets and gate fees are plausible; the petitioner, Yada’s exchange and the fee are invented."
+    "provenance": {
+   "confidence": "plausible",
+   "sources": [
+    "Ugaritic palace gate and scribal practice, general"
+   ],
+   "notes": "Sealed tablets and gate fees are plausible; the petitioner, Yada’s exchange, the translation fee and the omission are invented. Yada’s translation is authored, not generated: he softens the household claim, and the traveller cannot verify it."
   }
 }

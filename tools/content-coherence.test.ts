@@ -25,6 +25,7 @@ interface Setup {
   inventory?: { item: string; quantity: number }[]
   flags?: string[]
   journal?: string[]
+  languages?: Record<string, { xp: number; tier: 'unfamiliar' | 'basic' | 'conversational' | 'fluent' | 'deep' }>
 }
 
 let cached: ContentIndex | null = null
@@ -40,7 +41,7 @@ function open(index: ContentIndex, dialogue: string, setup: Setup = {}): KernelC
     money: setup.money ?? 20,
     capacity: 20,
     inventory: setup.inventory ?? [],
-    languages: { 'lang.akkadian': { xp: 25, tier: 'basic' } },
+    languages: setup.languages ?? { 'lang.akkadian': { xp: 25, tier: 'basic' } },
     knownDestinations: ['dest.ugarit'],
     knownRoutes: [],
   })
@@ -517,5 +518,73 @@ describe('scenes corrected for cost and possession', () => {
     const opening = index.journal.get('journal.slice.opening')?.text ?? ''
     expect(opening).not.toContain('wrote my name')
     expect(opening).toContain('wrote something down')
+  })
+})
+
+describe('languages, interpreters and the gate', () => {
+  it('states every intelligibility edge both ways', async () => {
+    const index = await content()
+    for (const language of index.languages.values()) {
+      for (const edge of language.related ?? []) {
+        expect(edge.language).not.toBe(language.id)
+        const back = index.languages.get(edge.language)?.related?.find((candidate) => candidate.language === language.id)
+        expect(back, `${language.id} → ${edge.language}`).toBeDefined()
+        expect(Math.abs((back?.intelligibility ?? 0) - edge.intelligibility)).toBeLessThanOrEqual(0.01)
+      }
+    }
+  })
+
+  it('gives each recurring interpreter two real languages and a fee', async () => {
+    const index = await content()
+    for (const id of ['char.ugarit.yada', 'char.cyprus.kinyras']) {
+      const interpreter = index.characters.get(id)?.interpreter
+      expect(interpreter, id).toBeDefined()
+      expect(interpreter?.fee ?? -1).toBeGreaterThan(0)
+      for (const pair of interpreter?.pairs ?? []) {
+        expect(index.languages.has(pair.from), `${id}: ${pair.from}`).toBe(true)
+        expect(index.languages.has(pair.to), `${id}: ${pair.to}`).toBe(true)
+        expect(pair.from).not.toBe(pair.to)
+      }
+    }
+  })
+
+  it('offers the mediated gate answer only to a traveller who cannot follow the Ugaritic', async () => {
+    const index = await content()
+    const outsider = open(index, 'dlg.ugarit.gate-queue', { money: 20 })
+    const before = outsider.state.player.money
+    const choices = scene(outsider).choices
+    const mediated = choices.findIndex((choice) => choice.text === 'Pay Yada two shekels to say it in Akkadian.')
+    expect(mediated).toBeGreaterThanOrEqual(0)
+    expect(choices.find((choice) => choice.text === 'Read the tablet yourself.')?.available).toBe(false)
+
+    choose(outsider, mediated)
+    const view = scene(outsider)
+    expect(view.node).toBe('translated')
+    expect(outsider.state.player.money).toBe(before - 2)
+    expect(outsider.state.player.languages['lang.ugaritic']?.xp).toBe(3)
+    // The interpreter repeats the household claim and withholds his own doubt.
+    expect(view.text).toContain('The rest is what he would like written down')
+
+    const reader = open(index, 'dlg.ugarit.gate-queue', {
+      money: 20,
+      languages: { 'lang.akkadian': { xp: 25, tier: 'basic' }, 'lang.ugaritic': { xp: 25, tier: 'basic' } },
+    })
+    const readerChoices = scene(reader).choices
+    expect(readerChoices.find((choice) => choice.text === 'Read the tablet yourself.')?.available).toBe(true)
+    expect(
+      readerChoices.find((choice) => choice.text === 'Pay Yada two shekels to say it in Akkadian.')?.available,
+    ).toBe(false)
+  })
+
+  it('reads Ugaritic through Akkadian at the gate, one kind of understanding lower', async () => {
+    const index = await content()
+    const viaAkkadian = open(index, 'dlg.ugarit.gate-queue', {
+      money: 20,
+      languages: { 'lang.akkadian': { xp: 140, tier: 'fluent' } },
+    })
+    // Fluent Akkadian drops two tiers against Ugaritic: basic, enough to read the tablet.
+    expect(
+      scene(viaAkkadian).choices.find((choice) => choice.text === 'Read the tablet yourself.')?.available,
+    ).toBe(true)
   })
 })

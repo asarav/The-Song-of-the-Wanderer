@@ -1559,6 +1559,9 @@ function Place() {
               {art ? <img className="portrait" src={art.src} alt={art.alt} loading="lazy" /> : null}
               <strong>{person.name}</strong>
               <span>{person.roles.join(' · ')}</span>
+              {interpreterLine(index, person.id) ? (
+                <span className="note">{interpreterLine(index, person.id)}</span>
+              ) : null}
               <button
                 type="button"
                 className="btn small"
@@ -3314,6 +3317,21 @@ function Factions() {
   )
 }
 
+/** One line for a character who will speak for the traveller, or null. */
+function interpreterLine(index: ContentIndex, id: string): string | null {
+  const interpreter = index.characters.get(id)?.interpreter
+  if (!interpreter) return null
+  const names = [
+    ...new Set(
+      interpreter.pairs.flatMap((pair) => [
+        index.languages.get(pair.from)?.name ?? pair.from,
+        index.languages.get(pair.to)?.name ?? pair.to,
+      ]),
+    ),
+  ]
+  return `Interpreter: ${names.join(' ↔ ')} · ${interpreter.fee} shekels`
+}
+
 function LanguageRow({
   language,
   showProgress = false,
@@ -3326,12 +3344,17 @@ function LanguageRow({
     <li>
       <strong>{language.name}</strong>
       <span>
-        {language.tier} · {language.xp} xp
-        {showProgress
+        {showProgress && language.family ? `${language.family} · ` : ''}
+        {showProgress && language.script ? `${language.script} · ` : ''}
+        {language.tier}
+        {showProgress && language.through ? ` (through ${language.through})` : ''}{' · '}
+        {language.xp} xp
+        {showProgress && language.studied
           ? language.nextTier
             ? ` · ${language.xpToNext ?? 0} to ${language.nextTier}`
             : ' · no further tier'
           : null}
+        {showProgress && !language.studied ? ' · not studied' : null}
       </span>
     </li>
   )

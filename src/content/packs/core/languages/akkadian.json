@@ -1,15 +1,33 @@
 {
   "id": "lang.akkadian",
   "pack": "pack.core",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "name": "Akkadian",
   "family": "Semitic",
   "script": "cuneiform",
   "trade": true,
-  "notes": "The language of diplomatic and commercial correspondence across the eastern Mediterranean. Merchants meet it before they meet each other's gods.",
+  "related": [
+    {
+      "language": "lang.ugaritic",
+      "intelligibility": 0.35
+    }
+  ],
+  "thresholds": {
+    "basic": 15,
+    "conversational": 45,
+    "fluent": 110,
+    "deep": 240
+  },
+  "learning": {
+    "exposure": {
+      "xpPerDay": 2,
+      "cap": 30
+    }
+  },
+  "notes": "The language of diplomatic and commercial correspondence across the eastern Mediterranean. Merchants meet it before they meet each other's gods. Its daily use in the ports makes it the cheapest tongue to learn by living among speakers.",
   "provenance": {
     "confidence": "documented",
     "sources": ["Amarna and Ugaritic correspondence, general"],
-    "notes": "Akkadian's use as a diplomatic lingua franca in this period is well attested."
+    "notes": "Akkadian's use as a diplomatic lingua franca in this period is well attested; the thresholds are a play balance decision, not a historical claim."
   }
 }

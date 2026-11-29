@@ -7,6 +7,7 @@
 
 import { z } from 'zod'
 
+import { comprehensionFor } from '../culture'
 import { RNG_STREAMS } from '../rng'
 import {
   BELIEFS,
@@ -21,6 +22,7 @@ import {
   type DeedKind,
   type FactionDimension,
   type RegardBand,
+  type LanguageTier,
   type RelationshipDimension,
   type ReputationBand,
 } from '../state'
@@ -44,12 +46,13 @@ export const CONDITION_ATOMS: Record<string, ConditionAtom> = {
   languageAtLeast: {
     schema: z.object({ language: z.string().min(1), tier: z.enum(LANGUAGE_TIERS) }).strict(),
     evaluate: (payload, ctx) => {
-      const { language, tier } = payload as { language: string; tier: string }
-      const known = ctx.state.player.languages[language]
-      if (!known) return false
-      const required = LANGUAGE_TIERS.indexOf(tier as (typeof LANGUAGE_TIERS)[number])
-      const current = LANGUAGE_TIERS.indexOf(known.tier)
-      return current >= required && required >= 0
+      const { language, tier } = payload as { language: string; tier: LanguageTier }
+      // Comprehension includes related languages at their reduced tier; a scene that asks
+      // for conversational Ugaritic is satisfied by fluent Akkadian where content says the
+      // two are close enough to follow.
+      const understood = comprehensionFor(ctx.state, language, ctx.content.languageRelated(language))
+      const required = LANGUAGE_TIERS.indexOf(tier)
+      return LANGUAGE_TIERS.indexOf(understood.tier) >= required && required >= 0
     },
   },
 

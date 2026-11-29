@@ -333,6 +333,11 @@ export const PlayerSchema = z
     afflictions: z.array(AfflictionStateSchema).max(AFFLICTION_MAX),
     transport: IdSchema,
     languages: z.record(z.string(), LanguageStateSchema),
+    /**
+     * XP already earned by living among speakers, per language. The cap lives in
+     * `LanguageDef.learning.exposure`; the record exists only so waiting cannot farm XP.
+     */
+    languageExposure: z.record(z.string(), z.int().min(0)),
     deeds: z.array(DeedRecordSchema),
     reputation: z.record(z.string(), z.enum(REPUTATION_BANDS)),
     obligations: z.array(IdSchema),

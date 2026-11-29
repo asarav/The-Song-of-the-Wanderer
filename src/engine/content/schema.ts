@@ -219,6 +219,23 @@ export const CulturalWorkSchema = z
   })
   .strict()
 
+/** XP thresholds for one language. Strictly increasing, so no tier is unreachable. */
+export const LanguageThresholdsSchema = z
+  .object({
+    basic: z.int().min(1),
+    conversational: z.int().min(1),
+    fluent: z.int().min(1),
+    deep: z.int().min(1),
+  })
+  .strict()
+  .refine(
+    (value) =>
+      value.basic < value.conversational &&
+      value.conversational < value.fluent &&
+      value.fluent < value.deep,
+    { message: 'language thresholds must strictly increase' },
+  )
+
 export const LanguageSchema = z
   .object({
     ...envelope,
@@ -226,6 +243,28 @@ export const LanguageSchema = z
     family: z.string().optional(),
     script: z.string().optional(),
     trade: z.boolean().optional(),
+    /** Related languages and how much of one reads another. Symmetry is checked at load. */
+    related: z
+      .array(
+        z
+          .object({
+            language: z.string().min(1),
+            intelligibility: z.number().min(0).max(1),
+          })
+          .strict(),
+      )
+      .optional(),
+    /** Per-language pacing; absent means the engine default table. */
+    thresholds: LanguageThresholdsSchema.optional(),
+    /** Living among speakers; the cap is the whole lifetime allowance per language. */
+    learning: z
+      .object({
+        exposure: z
+          .object({ xpPerDay: z.int().min(0), cap: z.int().min(0) })
+          .strict(),
+      })
+      .strict()
+      .optional(),
     notes: z.string().optional(),
   })
   .strict()
@@ -329,6 +368,11 @@ export const RegionSchema = z
     climate: z.string().optional(),
     cultures: z.array(z.string()),
     languages: z.array(z.string()),
+    /**
+     * The language strangers use to trade in this region. It must be one of
+     * `languages`, and that language must declare `trade: true`.
+     */
+    tradeLanguage: z.string().min(1).optional(),
     destinations: z.array(z.string()).optional(),
     routes: z.array(z.string()).optional(),
     /** Schematic map centre and radius, 0–100. Presentation data, not geography. */
@@ -1266,6 +1310,20 @@ export const CharacterSchema = z
     voice: CharacterVoiceSchema.optional(),
     ties: z.array(CharacterTieSchema).optional(),
     knowledge: z.array(CharacterKnowledgeSchema).optional(),
+    /**
+     * A recurring character who will speak for the traveller, for a fee. The pairs are
+     * validated against the language registry; acting as an interpreter stays authored.
+     */
+    interpreter: z
+      .object({
+        pairs: z
+          .array(z.object({ from: z.string().min(1), to: z.string().min(1) }).strict())
+          .min(1),
+        fee: z.int().min(0),
+        note: z.string().optional(),
+      })
+      .strict()
+      .optional(),
     /** Scenes this character appears in, for coverage; checked by `model:check`. */
     appearances: z.array(z.string()).optional(),
     /** Destinations where this character can be met. */

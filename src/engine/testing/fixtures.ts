@@ -45,6 +45,10 @@ export function stubContent(options: StubContentOptions = {}): DslContent {
     itemWeight: (id) => weights[id] ?? 1,
     afflictionTreatments: (id) => afflictions[id]?.treatments ?? [],
     seasonAt: () => undefined,
+    languageRelated: () => [],
+    languageThresholds: () => undefined,
+    languageExposure: () => null,
+    destinationLanguages: () => [],
   }
 }
 

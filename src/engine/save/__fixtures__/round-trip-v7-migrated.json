@@ -1,11 +1,11 @@
 {
-  "saveVersion": 12,
+  "saveVersion": 13,
   "engineVersion": "0.1.0",
   "contentVersions": {},
   "savedAt": "2026-11-26T00:00:00.000Z",
   "state": {
     "meta": {
-      "saveVersion": 12,
+      "saveVersion": 13,
       "engineVersion": "0.1.0",
       "contentVersions": {},
       "seed": "scenario-001",
@@ -52,6 +52,7 @@
           "tier": "basic"
         }
       },
+      "languageExposure": {},
       "deeds": [
         {
           "id": "deed.travelled.route.ugarit-cyprus.93",

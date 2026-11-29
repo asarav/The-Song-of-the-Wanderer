@@ -7,6 +7,7 @@ import {
   deriveCodex,
   deriveFactions,
   deriveJournal,
+  deriveLanguages,
   formatRegard,
 } from './readModels'
 
@@ -22,6 +23,34 @@ function state() {
     knownRoutes: [],
   })
 }
+
+describe('language read model', () => {
+  it('lists a language the traveller only follows through a relative, as not studied', () => {
+    const akkadian = index.languages.get('lang.akkadian')
+    const ugaritic = index.languages.get('lang.ugaritic')
+    if (!akkadian || !ugaritic) throw new Error('the test pack must keep both languages')
+    const related = {
+      ...index,
+      languages: new Map(index.languages).set('lang.ugaritic', {
+        ...ugaritic,
+        related: [{ language: 'lang.akkadian', intelligibility: 0.5 }],
+      }),
+    }
+    const game = state()
+    game.player.languages = { 'lang.akkadian': { xp: 140, tier: 'fluent' } }
+
+    const languages = deriveLanguages(game, related)
+    expect(languages.map((entry) => entry.id)).toEqual(['lang.akkadian', 'lang.ugaritic'])
+    expect(languages[1]).toMatchObject({
+      tier: 'conversational',
+      ownTier: 'unfamiliar',
+      through: 'Akkadian',
+      studied: false,
+      xp: 0,
+      nextTier: null,
+    })
+  })
+})
 
 describe('faction standing', () => {
   it('surfaces a dimension even when standing itself is still zero', () => {

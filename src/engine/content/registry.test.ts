@@ -44,6 +44,7 @@ function baseEntities(): RawEntityFile[] {
       climate: 'climate.levant',
       cultures: ['culture.levant.coastal'],
       languages: ['lang.akkadian'],
+      tradeLanguage: 'lang.akkadian',
       provenance: fiction,
     }),
     file('goods', 'copper', {
@@ -350,6 +351,45 @@ describe('buildContentIndex', () => {
     const result = buildContentIndex([pack(entities)])
     expect(result.issues.map((entry) => entry.message)).toContain(
       'to references unknown destination "dest.atlantis"',
+    )
+  })
+
+  it('rejects a region trade language that is not marked as one', () => {
+    const entities = baseEntities().map((entity) => {
+      if (entity.folder === 'languages') {
+        return file('languages', 'akkadian', {
+          id: 'lang.akkadian',
+          name: 'Akkadian',
+          provenance: { confidence: 'documented', sources: ['RS 20.238'] },
+        })
+      }
+      return entity
+    })
+    const result = buildContentIndex([pack(entities)])
+    expect(result.issues.map((entry) => entry.message)).toContain(
+      'trade language "lang.akkadian" is not marked as a trade language',
+    )
+  })
+
+  it('rejects a region trade language the region does not list', () => {
+    const entities = [
+      ...baseEntities(),
+      file('languages', 'cypriot', {
+        id: 'lang.cypriot',
+        name: 'Cypriot',
+        provenance: fiction,
+      }),
+    ].map((entity) =>
+      entity.folder === 'regions'
+        ? file('regions', 'levant', {
+            ...(entity.data as Record<string, unknown>),
+            tradeLanguage: 'lang.cypriot',
+          })
+        : entity,
+    )
+    const result = buildContentIndex([pack(entities)])
+    expect(result.issues.map((entry) => entry.message)).toContain(
+      'trade language "lang.cypriot" must also be one of the region\'s languages',
     )
   })
 

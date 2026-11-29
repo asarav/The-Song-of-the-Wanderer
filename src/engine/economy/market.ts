@@ -7,7 +7,7 @@
  * they can trade at all.
  */
 
-import { bargainSteps, nextTier, tierRank } from '../culture'
+import { bargainSteps, bestComprehension, nextTier, tierRank } from '../culture'
 import type { DestinationDef, MarketEntry } from '../content'
 import type { ContentIndex } from '../content'
 import { LANGUAGE_TIERS, type GameState, type LanguageTier } from '../state'
@@ -89,17 +89,31 @@ export interface MarketComparisonView {
   difference: number | null
 }
 
-/** The best tier the player holds among the languages spoken here. */
-export function hagglingTier(state: GameState, destination: DestinationDef): LanguageTier {
+/**
+ * The best tier the player understands among the languages spoken here. With the
+ * registry, a related language counts at its reduced tier; without it, only the languages
+ * actually studied count.
+ */
+export function hagglingTier(
+  state: GameState,
+  destination: DestinationDef,
+  index?: ContentIndex,
+): LanguageTier {
   let best: LanguageTier = 'unfamiliar'
-  let bestRank = -1
-  for (const languageId of destination.languages ?? []) {
-    const tier = state.player.languages[languageId]?.tier
-    if (!tier) continue
-    const rank = tierRank(tier)
-    if (rank > bestRank) {
-      best = tier
-      bestRank = rank
+  if (index) {
+    best = bestComprehension(state, destination.languages ?? [], (id) =>
+      index.languages.get(id)?.related ?? [],
+    ).tier
+  } else {
+    let bestRank = -1
+    for (const languageId of destination.languages ?? []) {
+      const tier = state.player.languages[languageId]?.tier
+      if (!tier) continue
+      const rank = tierRank(tier)
+      if (rank > bestRank) {
+        best = tier
+        bestRank = rank
+      }
     }
   }
   // A knack for the scale is worth one step, then one more for every authored bargain
@@ -175,7 +189,7 @@ export function buyPrice(
 ): number {
   // A price the prose quotes is the price, whatever the festival or the bargaining says.
   if (entry.fixedPrice) return entry.fixedPrice
-  const tier = hagglingTier(state, destination)
+  const tier = hagglingTier(state, destination, index)
   const raw =
     baseUnitPrice(state, destination, entry, category, index) * (1 - HAGGLE_DISCOUNT[tier])
   return Math.max(1, Math.round(raw))
@@ -189,7 +203,7 @@ export function sellPrice(
   index: ContentIndex,
 ): number {
   if (entry.fixedPrice) return entry.fixedPrice
-  const tier = hagglingTier(state, destination)
+  const tier = hagglingTier(state, destination, index)
   const raw =
     baseUnitPrice(state, destination, entry, category, index) *
     SELL_SHARE *
@@ -205,7 +219,7 @@ export function deriveMarket(
   const destination = index.destinations.get(destinationId)
   if (!destination) return null
 
-  const tier = hagglingTier(state, destination)
+  const tier = hagglingTier(state, destination, index)
   const free = freeCapacity(state, index)
 
   const offers: MarketOffer[] = destination.market.goods.map((entry) => {
@@ -370,8 +384,12 @@ export function quoteSell(
 }
 
 /** How many tiers the player is short of exact prices, for the interface note. */
-export function priceConfidence(state: GameState, destination: DestinationDef): string {
-  const tier = hagglingTier(state, destination)
+export function priceConfidence(
+  state: GameState,
+  destination: DestinationDef,
+  index?: ContentIndex,
+): string {
+  const tier = hagglingTier(state, destination, index)
   if (tierRank(tier) >= tierRank('conversational')) return 'You can follow the bargaining.'
   const next = LANGUAGE_TIERS[tierRank(tier) + 1]
   return next

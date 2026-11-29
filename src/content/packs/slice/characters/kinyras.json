@@ -73,6 +73,20 @@
       "fact": "kinyras.buys-at-yard-price"
     }
   ],
+  "interpreter": {
+    "pairs": [
+      {
+        "from": "lang.cypriot",
+        "to": "lang.akkadian"
+      },
+      {
+        "from": "lang.akkadian",
+        "to": "lang.cypriot"
+      }
+    ],
+    "fee": 3,
+    "note": "Will put the yard's Cypriot into Akkadian for three shekels. He is loyal to the yard first, and translates its troubles into terms the yard can live with."
+  },
   "appearances": [
     "dlg.cyprus.kinyras.meeting",
     "dlg.cyprus.copper-offer"

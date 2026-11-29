@@ -41,6 +41,10 @@ const content: DslContent = {
   itemWeight: () => 1,
   afflictionTreatments: () => [],
   seasonAt: () => undefined,
+  languageRelated: () => [],
+  languageThresholds: () => undefined,
+  languageExposure: () => null,
+  destinationLanguages: () => [],
 }
 
 function base(): GameState {

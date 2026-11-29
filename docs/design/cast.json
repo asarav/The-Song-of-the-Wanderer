@@ -480,7 +480,8 @@
       ],
       "appearances": [
         "dlg.ugarit.yada.lesson",
-        "dlg.ugarit.yada.archive"
+        "dlg.ugarit.yada.archive",
+        "dlg.ugarit.gate-queue"
       ]
     }
   ]

@@ -99,15 +99,72 @@
           "id": "thirty-six-or-i",
           "intent": "cost"
         },
-        {
-          "text": "Not today.",
-          "next": null,
-          "id": "not-today",
-          "intent": "deflect"
+            {
+     "text": "Ask him to put the yard's Cypriot into Akkadian.",
+     "conditions": {
+      "all": [
+       {
+        "not": {
+         "languageAtLeast": {
+          "language": "lang.cypriot",
+          "tier": "basic"
+         }
         }
+       },
+       {
+        "moneyAtLeast": 3
+       },
+       {
+        "characterAlive": "char.cyprus.kinyras"
+       },
+       {
+        "characterAt": {
+         "character": "char.cyprus.kinyras",
+         "destination": "dest.cyprus"
+        }
+       }
+      ]
+     },
+     "unavailableNote": "You either follow the yard's Cypriot already, lack the three shekels, or Kinyras is not in the yard.",
+     "effects": [
+      {
+       "money": -3
+      },
+      {
+       "languageXp": {
+        "language": "lang.cypriot",
+        "amount": 4
+       }
+      }
+     ],
+     "next": "mediated",
+     "id": "ask-him-to-translate",
+     "intent": "probe"
+    },
+    {
+     "text": "Not today.",
+     "next": null,
+     "id": "not-today",
+     "intent": "deflect"
+    }
       ]
     },
-    "done": {
+    "mediated": {
+   "text": "Kinyras takes his fee and turns to the porters without changing his face. Their Cypriot comes fast and low; his Akkadian comes back slower, and shorter. \"They say the last load was wet and the weights ran heavy. They say the yard will hear about it.\" One of the porters says something else, sharply. Kinyras does not repeat it. \"That one,\" he says pleasantly, \"is a man with a large family and a poor memory.\"\n\nThe porters go back to the ingots. Whatever the yard decides, it will decide it in a language you have just begun to hear.",
+   "beatArt": [
+    "art.cyprus.yard",
+    "art.cyprus.kinyras"
+   ],
+   "choices": [
+    {
+     "text": "Weigh the grain again.",
+     "next": "offer",
+     "id": "back-to-offer",
+     "intent": "bargain"
+    }
+   ]
+  },
+  "done": {
       "text": "\"Then we are both richer and neither of us is happy. That is a good deal.\" He makes a mark on the board and does not offer to write anything else down. \"If the yard asks, **you sold to me at the price I said**. If your friend asks, you did better.\"\n\nHe turns the board face down and goes to the next seller.",
       "beatArt": [
         "art.cyprus.copper-board",
@@ -193,7 +250,7 @@
   "provenance": {
     "confidence": "fictional",
     "sources": [],
-    "notes": "The trade beat; invented. Copper by weight is period-plausible."
+    "notes": "The trade beat; invented. Copper by weight is period-plausible. Kinyras's translation is authored, not generated: he repeats the complaint about wet copper and suppresses the sharper charge. The omission is a loyalty, not a random failure."
   },
   "scene": {
     "goal": "Sell the grain at the yard price",

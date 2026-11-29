@@ -50,6 +50,7 @@ feature must first be proven by re-expressing existing slice content through it.
 | M5 | World model and timeline | Eras, regional phases, world/regional/local events, propagation, truth vs knowledge | **Done** |
 | M6 | Characters, arcs, lineages | Lives that continue off-screen; recurring cast; generations | **Done** |
 | M7 | Society, culture, economy | Factions, obligations, languages, customs, trade networks at scale | **Next — unblocked** |
+| M7b | The protagonist's own account | One authored stance on the protagonist's nature; no meter, no answer | Planned — after M7-T10 |
 | M8 | Authoring and QA utilities | Content studio, coverage, continuity, long-run simulation, prose/locale tools | Blocked by M7 |
 
 ### Wave 2 — Fill the world (M9–M14)
@@ -81,7 +82,7 @@ route changes, phase-specific destination content — not just its opening state
 | M18 | Presentation, accessibility, localisation | Art/audio pipeline, UI polish, access options, translation readiness | Planned |
 | M19 | Release engineering | Tauri build, Steam integration, save compatibility, QA, store materials | Planned |
 
-Detailed files exist for M0–M8. M9–M19 are specified in
+Detailed files exist for M0–M8 and M7b. M9–M19 are specified in
 `docs/milestones/M9-M19-production-waves.md` and split into individual files at the
 start of each wave, so late content is planned with the knowledge gained earlier.
 

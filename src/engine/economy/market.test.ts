@@ -43,6 +43,34 @@ describe('deriveMarket', () => {
     expect(buyPrice(state(), cheap, ugarit.market.goods[0]!, 'food', index)).toBe(1)
   })
 
+  it('bargains through a related language at its reduced tier', () => {
+    const akkadian = index.languages.get('lang.akkadian')
+    if (!akkadian) throw new Error('the test pack must keep Akkadian')
+    const cousin = {
+      ...akkadian,
+      id: 'lang.cousin',
+      name: 'Cousin tongue',
+      trade: false,
+      related: [{ language: 'lang.akkadian', intelligibility: 0.5 }],
+    }
+    const destination = {
+      ...ugarit,
+      id: 'dest.cousin',
+      languages: ['lang.cousin'],
+      market: { ...ugarit.market, goods: [{ item: 'good.grain', basePrice: 100, stock: 5 }] },
+    }
+    const relatedIndex = {
+      ...index,
+      languages: new Map(index.languages).set('lang.cousin', cousin),
+    }
+    const fluent = state({ languages: { 'lang.akkadian': { xp: 140, tier: 'fluent' } } })
+    const entry = destination.market.goods[0]!
+
+    const unheard = buyPrice(fluent, destination, entry, 'food', index)
+    const understood = buyPrice(fluent, destination, entry, 'food', relatedIndex)
+    expect(understood).toBeLessThan(unheard)
+  })
+
   it('keeps a price the prose quotes fixed through a festival and fluent haggling', () => {
     const cloth = { item: 'good.sibtu-cloth', basePrice: 8, stock: 0, fixedPrice: 5 }
     const market = {

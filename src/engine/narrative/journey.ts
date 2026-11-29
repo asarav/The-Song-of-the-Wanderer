@@ -9,7 +9,7 @@
  * that sets it back to a destination.
  */
 
-import { advanceDays } from '../time'
+import { advanceDaysLearning } from '../culture'
 import { applyEffects } from '../dsl'
 import type { RouteDef } from '../content'
 import type { Journey, JourneySlot } from '../state'
@@ -161,7 +161,7 @@ export function continueJourney(ctx: KernelContext): void {
     const target = slot ? Math.min(slot.atDay, journey.arrivesAt) : journey.arrivesAt
     if (ctx.state.calendar.day < target) {
       const days = target - ctx.state.calendar.day
-      ctx.state = advanceDays(ctx.state, days)
+      advanceDaysLearning(ctx, days)
       ctx.events.push({ type: 'TimeAdvanced', days, day: ctx.state.calendar.day })
       continue
     }
@@ -182,7 +182,7 @@ function collapseJourney(ctx: KernelContext, journey: Journey): void {
   ctx.state.player.flags['road.exhausted'] = false
   ctx.state.player.location = journey.origin
   ctx.state.player.stamina = 2
-  ctx.state = advanceDays(ctx.state, 2)
+  advanceDaysLearning(ctx, 2)
   ctx.events.push({ type: 'TimeAdvanced', days: 2, day: ctx.state.calendar.day })
   applyEffects([{ loseCargo: { quantity: 1 } }], ctx)
   ctx.events.push({

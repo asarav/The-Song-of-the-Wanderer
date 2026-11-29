@@ -2530,3 +2530,49 @@ gate.ugarit-crossing-toll but is part of the conversation, not an answer to it` 
   migration exception; the policy (replace, do not migrate, while unreleased) is in
   `SCALING.md` §6.
 - `pnpm check`, `pnpm build` and `docs:check` on the final tree.
+
+## 2026-11-29 — M7-T03 closed on the record; M7b planned; M7-T04 languages
+
+- T03's review work is committed and pushed (one commit on top of the three T03 task
+  commits): the deed-ledger bargain counter, the withdrawn legacy shim, ADR-0030–0032 and
+  the doc corrections. `main` is level with `origin/main`.
+- New milestone **M7b — The protagonist's own account** (`docs/milestones/M7b-protagonist-nature.md`)
+  schedules spec §5.7: one authored stance (embraced, rejected, investigating, undecided),
+  no meter, no answer. ADR-0033 records the rule; the milestone is planned only.
+- M7-T04: `LanguageDef` gains related languages with a symmetric intelligibility matrix,
+  per-language thresholds and a capped exposure band; comprehension is derived at read time
+  (ADR-0034) and feeds `languageAtLeast`, haggling, `textByLanguage` and the Languages
+  screen. Akkadian reads Ugaritic at Basic through a 0.35 edge; Cypriot has no relation and
+  no readable script.
+- Two interpreters from the existing cast: Yada at the gate (2 shekels, Akkadian↔Ugaritic)
+  and Kinyras in the copper yard (3 shekels, Akkadian↔Cypriot). Both mediated scenes are
+  authored; each softens what the other party said. Learning paths: exposure (engine, 2 XP a
+  day to a cap), tutor (Yada's lesson), documents (the gate tablet, gated on tier), ritual
+  (temple scenes) and work (harbour days accrue exposure).
+- Save format **v13**: `player.languageExposure` only, because the allowance must survive a
+  reload. The v12 → v13 migration is a one-line empty default; the older fixture chain still
+  loads through the registry, so the pre-release "replace, do not migrate" rule (ADR-0032)
+  applies to shapes, not to a field every older save needs.
+- `pnpm check` 21/21, `pnpm build`, `docs:check` 0 problems, 1,721 tests in 99 files.
+- Follow-up: regions now declare `tradeLanguage`, validated to exist, to be one of the
+  region's languages and to be marked `trade`; the two slice regions name Akkadian.
+  `narrative:check` validates interpreter pairs (two real, different languages). New tests:
+  trade-language refusals, interpreter pair refusals, related-language market pricing, and
+  no stacking of two intelligibility edges.
+- Save evidence: with the 12→13 registry entry removed, the checked-in fixture chain fails
+  on the real load with `No migration from save version 12.` (save.test.ts:407). The step is
+  kept and the exact failure is recorded in ADR-0034 and `SCALING.md` §6; the current-format
+  fixtures are v13 with `languageExposure: {}`. 1,728 tests in 99 files. The Languages read
+  model now also lists a language followed only through a relative, marked "not studied".
+
+## 2026-11-29 — M7 — Make engine depth reach a decision
+
+- Added `pnpm depth:audit` (`tools/depth-audit.ts`): scans pack conditions and effects against
+  `CONDITION_ATOMS` / `EFFECT_ATOMS`, reports unused atoms, and flags unknown keys in content.
+  Read-only on purpose, so it informs a session without becoming a gate. Current slice uses
+  12/32 condition atoms and 26/37 effect atoms.
+- Made the surfacing rule explicit in `CONTENT.md` §4 ("Depth must reach the player") and added
+  the audit to M7-T10 acceptance: an atom is either read by slice content or recorded as
+  internal until its milestone.
+- Verification: `pnpm depth:audit`, `pnpm check`, `pnpm build`, `pnpm docs:check`.
+- Follow-up: the audit is the cheap first pass; surfacing itself belongs to T06–T08.

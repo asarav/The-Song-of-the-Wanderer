@@ -99,6 +99,7 @@ export function createInitialState(input: NewGameInput): GameState {
       afflictions: input.afflictions ?? [],
       transport: input.transport ?? DEFAULT_TRANSPORT,
       languages: input.languages ?? {},
+      languageExposure: {},
       deeds: [],
       reputation: {},
       obligations: [],

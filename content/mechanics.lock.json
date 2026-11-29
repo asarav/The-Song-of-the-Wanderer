@@ -22,9 +22,9 @@
       "updatedAt": "2026-11-29T03:28:56.214Z"
     },
     "dlg.cyprus.copper-offer": {
-      "hash": "b4887a34a614a7c6",
-      "reason": "M4b model migration: stable choice ids, intents and scene contracts",
-      "updatedAt": "2026-11-28T00:46:40.339Z"
+      "hash": "79022388bde61938",
+      "reason": "M7-T04: interpreter scenes require the interpreter alive and at the place",
+      "updatedAt": "2026-11-29T16:47:46.776Z"
     },
     "dlg.cyprus.kinyras.meeting": {
       "hash": "b850be68c4b7b8cc",
@@ -207,9 +207,9 @@
       "updatedAt": "2026-11-29T15:51:42.755Z"
     },
     "dlg.ugarit.gate-queue": {
-      "hash": "57278f10142b9caa",
-      "reason": "the bargain ladder now counts bargained deeds, so the four counters record a deed instead of a bargain.beat flag",
-      "updatedAt": "2026-11-29T15:51:42.755Z"
+      "hash": "fb61f0aaacee62cd",
+      "reason": "M7-T04: interpreter scenes require the interpreter alive and at the place",
+      "updatedAt": "2026-11-29T16:47:46.776Z"
     },
     "dlg.ugarit.water-line": {
       "hash": "498bee9ff5c00c1d",

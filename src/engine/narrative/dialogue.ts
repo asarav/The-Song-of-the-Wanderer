@@ -18,7 +18,7 @@ import {
   type DialogueDef,
   type DialogueNodeDef,
 } from '../content'
-import { tierRank } from '../culture'
+import { comprehensionFor, tierRank } from '../culture'
 import type { GameState } from '../state'
 import type { KernelContext } from '../kernel'
 import { continueJourney } from './journey'
@@ -119,13 +119,23 @@ export function renderCargoText(text: string, state: GameState, index: ContentIn
   return text.split('{cargo}').join(cargoPhrase(state, index))
 }
 
-/** The node's text in the best language the player actually understands. */
-export function localizedText(state: GameState, node: DialogueNodeDef): string {
+/**
+ * The node's text in the best language the player actually understands. With the
+ * registry, comprehension of a related language counts at its reduced tier, so fluent
+ * Akkadian can surface the Ugaritic line a traveller could follow without studying it.
+ */
+export function localizedText(
+  state: GameState,
+  node: DialogueNodeDef,
+  index?: ContentIndex,
+): string {
   let best = node.text
   let bestRank = -1
 
   for (const [languageId, variants] of Object.entries(node.textByLanguage ?? {})) {
-    const tier = state.player.languages[languageId]?.tier
+    const tier = index
+      ? comprehensionFor(state, languageId, index.languages.get(languageId)?.related ?? []).tier
+      : state.player.languages[languageId]?.tier
     if (!tier) continue
     const variant = variants[tier]
     if (variant && tierRank(tier) > bestRank) {
@@ -194,7 +204,7 @@ export function deriveScene(
     node: pending.node,
     speaker,
     speakerName,
-    text: renderCargoText(localizedText(state, node), state, index),
+    text: renderCargoText(localizedText(state, node, index), state, index),
     art: node.art,
     beatArt: node.beatArt,
     event: pending.event,

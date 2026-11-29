@@ -97,13 +97,13 @@ are separate passes.
 
 ### M7-T04 — Languages, scripts, and interpreters
 
-- [ ] `LanguageDef`: family, script, related languages, mutual intelligibility matrix,
+- [x] `LanguageDef`: family, script, related languages, mutual intelligibility matrix,
       trade-language role.
-- [ ] Five tiers and XP thresholds per language.
-- [ ] Comprehension of related languages at reduced tier.
-- [ ] Interpreter characters with fees, loyalties, omissions, availability.
-- [ ] Language learning paths: exposure, tutor, documents, ritual, work.
-- [ ] Tests: tier transitions, mutual intelligibility, interpreter mediated dialogue.
+- [x] Five tiers and XP thresholds per language.
+- [x] Comprehension of related languages at reduced tier.
+- [x] Interpreter characters with fees, loyalties, omissions, availability.
+- [x] Language learning paths: exposure, tutor, documents, ritual, work.
+- [x] Tests: tier transitions, mutual intelligibility, interpreter mediated dialogue.
 
 ### M7-T05 — Goods and regional economies
 
@@ -152,6 +152,8 @@ are separate passes.
 - [ ] Culture/language/faction/economy validators.
 - [ ] Balance report: price bands, route costs, language pacing, contract profitability.
 - [ ] Document thresholds and tune the slice against them.
+- [ ] Depth audit: every condition/effect atom is either read by slice content or recorded
+      as internal until its milestone (`pnpm depth:audit`).
 - [ ] Update `STATUS`, `WORKLOG`, docs.
 
 ## Demo script
@@ -174,8 +176,9 @@ The order matters because T09 rewrites the slice's IDs.
 1. **T03 Culture, religion, works, knacks** — three sessions: the models, the two
    regions' content, then the traveller's knacks. Address forms and taboos use the
    existing five language tiers, so this does not wait for T04.
-2. **T04 Languages** — families, scripts, per-language thresholds, mutual intelligibility,
-   interpreters and fees, learning paths. Uses T03's register and address vocabulary.
+2. **T04 Languages** — **done.** Families, scripts, per-language thresholds, mutual
+   intelligibility (ADR-0034), two recurring interpreters and fees, and the five learning
+   paths. Uses T03's register and address vocabulary.
 3. **T05 Goods and regional economies** — two sessions: the taxonomy and `CurrencyDef`,
    then the regional bands and the fixed order in which modifiers stack.
 4. **T06 Contracts** — templates on T01 obligations, priced in T05 currency, letters as T02
@@ -192,3 +195,8 @@ The order matters because T09 rewrites the slice's IDs.
 
 T05's currency work is not independent of T04: price transparency reads language tiers
 today, so keep the order. Each task still gets its own plan and its own commit.
+
+**After T10**, `M7b — The protagonist's own account` builds spec §5.7's self-understanding
+stance (`docs/milestones/M7b-protagonist-nature.md`, ADR-0033). It needs this milestone's
+powers, cults, registers and recurring cast, so it is not a T03 gap and is not scheduled
+inside M7.

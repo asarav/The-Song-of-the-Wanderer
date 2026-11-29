@@ -1,14 +1,27 @@
 {
   "id": "lang.cypriot",
   "pack": "pack.core",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "name": "Cypriot",
-  "notes": "The language spoken on the island. Its own name is not recorded, and its undeciphered script is not read aloud in play.",
+  "script": "Cypro-Minoan (undeciphered)",
+  "thresholds": {
+    "basic": 30,
+    "conversational": 90,
+    "fluent": 200,
+    "deep": 400
+  },
+  "learning": {
+    "exposure": {
+      "xpPerDay": 1,
+      "cap": 20
+    }
+  },
+  "notes": "The language spoken on the island. Its own name is not recorded, and its undeciphered script is not read aloud in play: writing on the island is a picture the traveller can recognise but not read. Nothing related to it is attested, so no other tongue helps.",
   "provenance": {
     "confidence": "unresolved",
     "sources": [
       "Cypro-Minoan corpus, general"
     ],
-    "notes": "The language and its Cypro-Minoan script are attested; neither the language’s own name nor a reading of the script survives. The name Cypriot is a modern label used by the interface."
+    "notes": "The language and its Cypro-Minoan script are attested; neither the language’s own name nor a reading of the script survives. The name Cypriot is a modern label used by the interface. No intelligibility edge is authored because none is known, not because none existed."
   }
 }

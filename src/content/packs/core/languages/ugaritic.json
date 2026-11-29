@@ -1,14 +1,32 @@
 {
   "id": "lang.ugaritic",
   "pack": "pack.core",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "name": "Ugaritic",
   "family": "Semitic",
   "script": "alphabetic cuneiform",
-  "notes": "The local tongue of Ugarit, written in an alphabetic cuneiform script. Spoken in households and workshops; Akkadian carries the palace's business.",
+  "related": [
+    {
+      "language": "lang.akkadian",
+      "intelligibility": 0.35
+    }
+  ],
+  "thresholds": {
+    "basic": 20,
+    "conversational": 60,
+    "fluent": 140,
+    "deep": 300
+  },
+  "learning": {
+    "exposure": {
+      "xpPerDay": 2,
+      "cap": 35
+    }
+  },
+  "notes": "The local tongue of Ugarit, written in an alphabetic cuneiform script. Spoken in households and workshops; Akkadian carries the palace's business. A trader who reads Akkadian follows the shape of a Ugaritic sentence, not its idioms.",
   "provenance": {
     "confidence": "documented",
     "sources": ["Ugaritic alphabetic tablets, general"],
-    "notes": "Attested script and language; everyday speech registers are inferred."
+    "notes": "Attested script and language; everyday speech registers are inferred. The shared Semitic root makes Akkadian a partial help."
   }
 }

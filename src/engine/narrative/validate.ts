@@ -31,6 +31,22 @@ export function validateCharacters(index: ContentIndex): string[] {
         problems.push(`character "${character.id}" speaks unknown language "${language}"`)
       }
     }
+    for (const pair of character.interpreter?.pairs ?? []) {
+      if (pair.from === pair.to) {
+        problems.push(`character "${character.id}" has an interpreter pair in one language`)
+        continue
+      }
+      for (const language of [pair.from, pair.to]) {
+        if (!index.languages.has(language)) {
+          problems.push(
+            `character "${character.id}" interprets unknown language "${language}"`,
+          )
+        }
+      }
+    }
+    if (character.interpreter && character.interpreter.fee < 0) {
+      problems.push(`character "${character.id}" charges a negative interpreter fee`)
+    }
     if (character.culture && !index.cultures.has(character.culture)) {
       problems.push(`character "${character.id}" belongs to unknown culture "${character.culture}"`)
     }
