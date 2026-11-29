@@ -2266,3 +2266,36 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
   running app.
 - Verification: 1,616 tests in 92 files; `pnpm check` 21/21; `pnpm build` passes. Committed
   as M7-T02a and M7-T02b; not pushed and no PR opened.
+
+## 2026-11-29 — M7-T03a — Culture, religion, works, and the knowledge ledger
+
+- `CultureSchema` gained names, address forms and labelled notes; new religion, cult and
+  work entities with power ids local to one religion, cult subsets, and real work variants.
+- Knowledge gained `cultures`, `powers` and `works[{learnedDay, variant, misquoted}]`; four
+  conditions and four effects, all knowledge-only and idempotent, with a test that learning
+  a power moves nothing but knowledge and its event.
+- Name validator in `narrative:check` (reasoned exceptions only); address selection and
+  fallback; codex categories `religion` and `work`.
+- Save v12 with migration; the real v0 and v7 fixtures regenerated through the chain.
+- Verification: 1,684 tests in 98 files; `pnpm check` 21/21; `pnpm build`.
+
+## 2026-11-29 — M7-T03b — The two coasts' pantheons, cults and works
+
+- Completed both cultures; authored `religion.levant.coastal` (6 powers, 3 reachable) and
+  `religion.cyprus.harbour` (5 powers, 2 reachable), two cults at existing places, and four
+  works with variants.
+- Taught five powers, two cultures and both works in five existing scenes; seven codex
+  entries and one work entry behind `powerKnown` / `cultureKnown` / `workKnown`.
+- `content:guard --update`; `DATA_MODEL.md` §11 rewritten; ADR-0028.
+- Verification: content:lint 0/0, narrative:check 0, `pnpm check` 21/21.
+
+## 2026-11-29 — M7-T03c — The traveller's knacks
+
+- `player.knacks` against a closed enum of four, granted only by authored beats; `hasKnack`
+  and idempotent `grantKnack` with a reason kept for the view.
+- Fare one shekel lower (never below zero, tolls untouched), one haggling step capped at the
+  top tier, a customs line, and a reference gate; twenty identical trades grant nothing.
+- The Status screen shows "What the road has taught you"; no new screen. ADR-0029.
+- Walked in the browser: the address line above Hannu's first beat, the Baal codex entry
+  and the powers shelf, and the knacks band on Status; autosave written as v12.
+- Verification: `pnpm check` 21/21; `pnpm build`. Committed as M7-T03a, T03b and T03c.

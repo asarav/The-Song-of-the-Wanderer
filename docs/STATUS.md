@@ -1,23 +1,25 @@
 # Status
 
-**Updated:** 2026-11-29 · **Phase:** M7 in progress — M7-T02a and T02b complete; M7-T03 is next
-**Health:** `pnpm check` green (21 gates) · 1,612 tests in 92 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `pnpm build` succeeds
+**Updated:** 2026-11-29 · **Phase:** M7 in progress — M7-T03a, T03b and T03c complete; M7-T04 is next
+**Health:** `pnpm check` green (21 gates) · 1,684 tests in 98 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `pnpm build` succeeds
 **Closed milestones:** M0, M1, M2, M3, M4, M4b, M4c, M5, M6
 **Accepted evidence gaps:** M4 — four unticked evaluation items (three persona sessions, the fresh-reader session, price/duration tuning and the cut decision). Gate A passed under ADR-0017; the fresh-reader condition was met in M4b. Recorded and accepted, not open work.
-**Active task:** none — M7-T02 complete; M7-T03 is next
+**Active task:** none — M7-T03 complete; M7-T04 is next
 
 This file is the shared memory between sessions. Rewrite it at the end of a work
 session; do not append. History belongs in `WORKLOG.md`.
 
 ## Where the project is
 
-- **M4b, M4c, M5, M6 and M7-T01/T02 are closed.** Eras, phases, seasons, observances and
-  astronomy are authored data; facts are declared, asserted and cited; characters have
+- **M4b, M4c, M5, M6 and M7-T01/T02/T03 are closed.** Eras, phases, seasons, observances
+  and astronomy are authored data; facts are declared, asserted and cited; characters have
   definitions, itineraries, obligations, reactions, memory and authored arcs; families
-  carry generations and inheritance across a hundred-year jump.
-- **Save format is v11.** The v10 → v11 migration adds the pass ledger. Earlier migrations
-  add the institutional obligation ledger, character slate and slice flag scoping; personal
-  promises have kept their shape throughout.
+  carry generations and inheritance across a hundred-year jump; two regions have their own
+  cultures, powers, cults and works, and the road teaches four knacks.
+- **Save format is v12.** The v11 → v12 migration adds cultural knowledge and the knack
+  ledger, both empty. Earlier migrations add the pass ledger, the institutional obligation
+  ledger, character slate and slice flag scoping; personal promises have kept their shape
+  throughout.
 - **The reader is canon.** `docs/design/07-player.md` defines the modern adult the prose
   writes for, the seven legibility rules and the reader test. Every approved story now
   carries `## Reader` and `## Review`; `story:check` requires both.
@@ -39,7 +41,12 @@ session; do not append. History belongs in `WORKLOG.md`.
 - **One authored conflicting-loyalty event** fires when both houses think well of the
   traveller, raising suspicion on both and settling nothing.
 - Living time: five seasons, three observances, one reported sign, deterministic weather.
-- Save v11, autosave/manual save, text size, reduced motion, color-name preference.
+- Save v12, autosave/manual save, text size, reduced motion, color-name preference.
+- **Culture, powers and works:** five reachable powers, two religions, two cults and four
+  works; the codex has `religion` and `work` shelves, and an address line names how a
+  speaker greets the traveller. Knowing something is lore only.
+- **Four knacks** — fare, haggling, customs, reference — earned in four authored beats and
+  shown as a "What the road has taught you" band.
 - The Status screen shows each promise and each moving arc as a **band**, never a raw score.
 - **Amnit's arc** runs from the first Ugarit meeting to a delayed spring beat on Cyprus.
 - A hundred-year jump activates Kinyras II, who inherits the name, the trade, a seal and the
@@ -47,7 +54,8 @@ session; do not append. History belongs in `WORKLOG.md`.
 
 ## The machine
 
-- **State** is partitioned (ADR-0005). v11 adds `narrative.passes`; v10 added
+- **State** is partitioned (ADR-0005). v12 adds `knowledge.cultures/powers/works` and
+  `player.knacks`; v11 added `narrative.passes`; v10 added
   `narrative.obligations`; v9 added `characterStates[id].fame/position/allegiances/memory`.
   Derived values are still never stored.
 - **Truth and knowledge stay apart** (ADR-0004). Character memory is coarse and may be
@@ -65,6 +73,12 @@ session; do not append. History belongs in `WORKLOG.md`.
   grant day and a revocation. Places and routes carry authored `gates` — one condition, one
   refusal sentence, an optional action and an optional toll fee. A shut gate filters the
   action it closes; a toll is charged once with the fare; nothing resolves by itself.
+- **Powers are local** (ADR-0028): each belongs to one religion, a cult keeps a subset, and
+  a duplicate power id is a registry error. Works carry real variants; knowledge remembers
+  which one was heard. Names are checked against their culture's stock, with reasoned
+  exceptions only.
+- **Knacks are authored edges** (ADR-0029): a closed enum, granted only by authored beats,
+  each touching one existing system; no levels, no stacking, no meter.
 - **Storylets** have a pool and tags; the director skips cooldowns and avoids repeats.
 - **Auditor** (`narrative/audit.ts`): no teleport, no dead speaker, no impossible age.
 - **Gates** — 21: typecheck, lint, test, content:lint, timeline:validate, narrative:check,
@@ -74,9 +88,9 @@ session; do not append. History belongs in `WORKLOG.md`.
 
 ## Open work
 
-- **M7-T03** — the next task: `CultureDef`, religion and cult, cultural works, local
-  variants, and the name-convention validator.
-- **M7-T04–T10** — languages and interpreters, goods and regional economies, contracts,
+- **M7-T04** — the next task: languages, scripts, mutual intelligibility, interpreters and
+  learning paths.
+- **M7-T05–T10** — languages and interpreters, goods and regional economies, contracts,
   transport, hospitality and law, the slice port with `ObjectDef`, and balance remain.
 - **Art debt** — 78 legacy borrowings in 10 city dialogue files; unchanged.
 - **Content debt** — 11 legacy scene contracts remain recorded in `coverage.json`.

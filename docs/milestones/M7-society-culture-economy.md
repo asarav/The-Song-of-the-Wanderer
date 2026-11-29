@@ -50,23 +50,49 @@ are separate passes.
 - [x] Tests: the crossing holds a watched traveller and opens on the letter; the market
       shuts; the inn asks to be able to name you; the loyalty event resolves nothing.
 
-### M7-T03 — Culture, religion, and cultural works
+### M7-T03a — Culture, religion and works (engine)
 
-- [ ] `CultureDef`: naming, address, kinship, hospitality, taboos, purity, festivals,
+- [x] `CultureDef`: naming, address, kinship, hospitality, taboos, purity, festivals,
       dress, food, body language, law, material culture, currency conventions.
-- [ ] Architecture, art, literature, music, and religion are referenced shared entities,
+- [x] Architecture, art, literature, music, and religion are referenced shared entities,
       not strings copied into every city.
-- [ ] `ReligionDef` / `CultDef`: powers, practices, festivals, sacred places, clergy,
+- [x] `ReligionDef` / `CultDef`: powers, practices, festivals, sacred places, clergy,
       texts, taboos, secrecy, internal disagreement.
-- [ ] `CulturalWorkDef`: song, poem, inscription, myth, motif, performance; variants,
+- [x] `CulturalWorkDef`: song, poem, inscription, myth, motif, performance; variants,
       language, knowledge, performance context.
-- [ ] No universal pantheon; similar domains across cultures are not the same being.
-- [ ] Regions may contain multiple cultures; destinations reference local variants.
-- [ ] Dialogue and events can require cultural knowledge or respect.
-- [ ] Validation: every named character's name fits their culture's convention or is
+- [x] No universal pantheon; a power id declared by two religions is a registry error.
+- [x] Dialogue and events can require `cultureKnown`, `powerKnown` and `workKnown`.
+- [x] Validation: every named character's name fits their culture's convention or is
       marked as an exception with a reason.
-- [ ] Tests: address form selection, taboo violations, hospitality outcomes, local
-      variant composition, cult knowledge, work variants.
+- [x] Save v12: `knowledge.cultures`, `knowledge.powers`, `knowledge.works`; migration and
+      the real v0 and v7 fixtures regenerated.
+- [x] Tests: address selection and fallback, naming pass/fail/exception, foreign cult
+      power and duplicate power id rejected, `learnPower` changes only knowledge and its
+      event, learned power unlocks its codex entry, work variant and misquote.
+
+### M7-T03b — The two regions' cultures and pantheons (content)
+
+- [x] Both existing cultures completed; no new culture, region, destination or character.
+- [x] `religion.levant.coastal` (6 powers, 3 reachable) and `religion.cyprus.harbour`
+      (5 powers, 2 reachable). The unreachable powers are authored for M9.
+- [x] Two cults at existing places, each keeping a subset of its religion.
+- [x] Four works with variants: the temple hymn, the gate inscription, the lament, the
+      harbour work song.
+- [x] Sampling on existing surfaces: temple dialogue, harbour talk, checkpoint, shrine and
+      net scene. One codex entry per reachable power and per religion, unlocked by
+      `powerKnown` / `cultureKnown`.
+- [x] `content:guard --update --reason`; `DATA_MODEL.md` §11 rewritten.
+
+### M7-T03c — The traveller's knacks
+
+- [x] `player.knacks` against a closed engine enum, no levels, no stacking.
+- [x] Four knacks touching one existing system each: fare, haggling tier, customs line,
+      reference at a gate.
+- [x] Atoms `hasKnack` and idempotent `grantKnack` with a reason kept for the view.
+- [x] The Status screen shows a "What the road has taught you" band; no new screen.
+- [x] Earned in four authored beats, never by repetition.
+- [x] Tests: fare one shekel lower and never below the toll, bargain one step and capped,
+      idempotent grants, twenty identical trades grant nothing, v11→v12 covers knacks.
 
 ### M7-T04 — Languages, scripts, and interpreters
 
@@ -144,9 +170,9 @@ synthetic second region demonstrates a different culture and language without ne
 
 The order matters because T09 rewrites the slice's IDs.
 
-1. **T03 Culture, religion, works** — two sessions: the models, then Levant content.
-   Address forms and taboos use the existing five language tiers, so this does not wait
-   for T04.
+1. **T03 Culture, religion, works, knacks** — three sessions: the models, the two
+   regions' content, then the traveller's knacks. Address forms and taboos use the
+   existing five language tiers, so this does not wait for T04.
 2. **T04 Languages** — families, scripts, per-language thresholds, mutual intelligibility,
    interpreters and fees, learning paths. Uses T03's register and address vocabulary.
 3. **T05 Goods and regional economies** — two sessions: the taxonomy and `CurrencyDef`,
