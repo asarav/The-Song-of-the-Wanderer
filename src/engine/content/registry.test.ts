@@ -726,3 +726,81 @@ describe('goods taxonomy and currency references', () => {
     expect(errors(withBronze({ perishable: true, keepsDays: 20 }))).toEqual([])
   })
 })
+
+describe('regional economies', () => {
+  const fictionCurrency = {
+    id: 'currency.silver',
+    name: 'Silver by weight',
+    basis: 'silver',
+    units: [{ name: 'shekel', shekels: 1 }],
+    coinage: false,
+    acceptance: ['Silver by weight.'],
+    note: 'Silver is weighed here.',
+    provenance: fiction,
+  }
+
+  const economy = {
+    id: 'economy.test',
+    name: 'The test coast',
+    region: 'region.levant',
+    currency: 'currency.silver',
+    produces: ['good.copper'],
+    consumes: ['good.grain'],
+    bands: [
+      { good: 'good.copper', min: 10, max: 14 },
+      { good: 'good.grain', min: 2, max: 5 },
+    ],
+    provenance: fiction,
+  }
+
+  function withEconomy(
+    economyOverrides: Record<string, unknown> = {},
+    destinationCurrency = 'currency.silver',
+  ): RawPack {
+    const entities = baseEntities()
+    const region = entities.find(
+      (entry) => entry.folder === 'regions' && (entry.data as { id: string }).id === 'region.levant',
+    )
+    if (!region) throw new Error('base region missing')
+    region.data = { ...(region.data as Record<string, unknown>), economy: 'economy.test' }
+    const ugarit = entities.find(
+      (entry) =>
+        entry.folder === 'destinations' && (entry.data as { id: string }).id === 'dest.ugarit',
+    )
+    if (!ugarit) throw new Error('base destination missing')
+    ugarit.data = { ...(ugarit.data as Record<string, unknown>), currency: destinationCurrency }
+    entities.push(
+      file('currencies', 'silver', fictionCurrency),
+      file('economies', 'test', { ...economy, ...economyOverrides }),
+    )
+    return pack(entities)
+  }
+
+  function errors(pack: RawPack): string[] {
+    return buildContentIndex([pack])
+      .issues.filter((entry) => entry.level === 'error')
+      .map((entry) => entry.message)
+  }
+
+  it('accepts a profile whose produced goods are stocked and prices are inside their bands', () => {
+    expect(errors(withEconomy())).toEqual([])
+  })
+
+  it('refuses a market price outside its band and a good with no band', () => {
+    expect(
+      errors(withEconomy({ bands: [{ good: 'good.copper', min: 1, max: 2 }] })).join(' '),
+    ).toMatch(/outside its band/)
+    expect(
+      errors(withEconomy({ bands: [{ good: 'good.copper', min: 10, max: 14 }] })).join(' '),
+    ).toMatch(/no band covers "good.grain"/)
+  })
+
+  it('refuses a produced good no market stocks and a currency the destination does not use', () => {
+    expect(errors(withEconomy({ produces: ['good.tin'] })).join(' ')).toMatch(
+      /stocked by no market/,
+    )
+    expect(errors(withEconomy({}, 'currency.other')).join(' ')).toMatch(
+      /but the economy names/,
+    )
+  })
+})

@@ -1,10 +1,10 @@
 # Status
 
-**Updated:** 2026-11-29 · **Phase:** M7 in progress — T03, T04 and T05a complete; M7-T05b is next
-**Health:** `pnpm check` green (21 gates) · 1,744 tests in 99 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `pnpm build` succeeds
+**Updated:** 2026-11-29 · **Phase:** M7 in progress — T01–T05 complete; M7-T06 is next
+**Health:** `pnpm check` green (21 gates) · 1,763 tests in 100 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `pnpm build` succeeds
 **Closed milestones:** M0, M1, M2, M3, M4, M4b, M4c, M5, M6
 **Accepted evidence gaps:** M4 — four unticked evaluation items (three persona sessions, the fresh-reader session, price/duration tuning and the cut decision). Gate A passed under ADR-0017; the fresh-reader condition was met in M4b. Recorded and accepted, not open work.
-**Active task:** M7-T05b — regional bands, availability and the fixed price order
+**Active task:** none — M7-T05 complete; M7-T06 (contracts) is next
 
 This file is the shared memory between sessions. Rewrite it at the end of a work
 session; do not append. History belongs in `WORKLOG.md`.
@@ -68,6 +68,10 @@ session; do not append. History belongs in `WORKLOG.md`.
   taken as copper at a share), fragile cargo lost first, and perishables declaring
   `keepsDays` without a spoil clock. Destinations reference a currency definition; the
   market prints one line from it and every price stays in the one silver ledger.
+- **Regional economies are authored bands, not a simulation.** Two profiles declare what
+  each shore produces and consumes and the band every base price must sit in; market rows
+  can close on a region or faction phase. The price pipeline is labelled and ordered, and
+  `pnpm economy:audit` keeps the best same-day margin (1.67/day, copper) under its ceiling.
 - **Four knacks** — fare, haggling, customs, reference — earned in four authored beats and
   shown as a "What the road has taught you" band. The haggling step climbs one form for
   every bargain the traveller strikes; a counter records the bargain as a `bargained` deed
@@ -117,10 +121,9 @@ session; do not append. History belongs in `WORKLOG.md`.
 
 ## Open work
 
-- **M7-T05b** — regional production/consumption bands, phase and faction availability, the
-  extracted price pipeline, and `pnpm economy:audit`. T05a is done: goods taxonomy with
-  directional substitutes, fragile-first cargo loss, and two `CurrencyDef`s on one purse
-  (ADR-0035, ADR-0036).
+- **M7-T06** — contracts on T01 obligations, priced in these goods and units, with letters
+  as T02 passes. T05 is closed: taxonomy, currencies, regional bands, phase/faction
+  availability and the fixed price pipeline.
 - **M7b — the protagonist's own account** — the §5.7 stance (embrace, reject, investigate,
   undecided): one authored record, no meter, no answer. Planned after M7-T10; milestone
   file and ADR-0033 are in the tree.

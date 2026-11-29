@@ -2592,3 +2592,19 @@ gate.ugarit-crossing-toll but is part of the conversation, not an answer to it` 
 - Verification: `pnpm check` 21/21, `pnpm build`, 1,744 tests in 99 files.
 - Follow-up: T05b adds regional bands, phase/faction availability, the extracted price
   pipeline and `pnpm economy:audit`.
+
+## 2026-11-29 — M7-T05b — Regional bands, availability and the fixed price order
+
+- Two `RegionalEconomyDef`s declare production, consumption and a band per good; the region
+  references one. The registry checks produced goods are stocked, consumed goods bought, the
+  currency matches every destination, and every authored base price sits inside its band.
+- `MarketEntry.when` and the `regionPhase` / `factionPhase` atoms let a phase close a row;
+  a closed row disappears from the view and from every quote. Local events keep using
+  `availabilityDelta`.
+- `priceFactors` now returns the labelled pipeline (destination, state, phase, season,
+  observance, event, haggling, sell share); one rounding at the end. The sell share is 0.78,
+  so a deep speaker can no longer buy and sell at one stall for a profit.
+- `pnpm economy:audit` reports same-day margins; the copper crossing leads at 1.67/day and
+  1.25/weight, inside the 2/day and 5/weight ceiling. Checked-in `slice-copper-run` buys
+  bronze in Cyprus, crosses and sells in Ugarit for a net 3 shekels after fare, toll and grain.
+- Verification: `pnpm check` 21/21, `pnpm build`, 1,763 tests in 100 files.

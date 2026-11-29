@@ -1,0 +1,26 @@
+{
+  "id": "economy.levant-coast",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "The Levantine coast",
+  "region": "region.levant",
+  "currency": "currency.silver-levant",
+  "produces": ["good.grain", "good.olive-oil", "good.wine", "good.cedar", "good.pottery", "good.textile"],
+  "consumes": ["good.copper", "good.tin", "good.incense"],
+  "bands": [
+    { "good": "good.grain", "min": 3, "max": 6 },
+    { "good": "good.olive-oil", "min": 6, "max": 9 },
+    { "good": "good.wine", "min": 8, "max": 12 },
+    { "good": "good.copper", "min": 13, "max": 17 },
+    { "good": "good.tin", "min": 16, "max": 20 },
+    { "good": "good.cedar", "min": 9, "max": 13 },
+    { "good": "good.pottery", "min": 2, "max": 5 },
+    { "good": "good.textile", "min": 6, "max": 10 },
+    { "good": "good.incense", "min": 12, "max": 16 }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["Late Bronze Age Levantine trade, general"],
+    "notes": "The bands are play bands around the authored prices, not recovered price lists."
+  }
+}

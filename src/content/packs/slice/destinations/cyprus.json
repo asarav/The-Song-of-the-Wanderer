@@ -191,7 +191,13 @@
       {
         "item": "good.tin",
         "basePrice": 20,
-        "stock": 2
+        "stock": 2,
+        "when": {
+          "regionPhase": {
+            "region": "region.cyprus",
+            "phase": "phase.cyprus.harbour"
+          }
+        }
       },
       {
         "item": "good.textile",

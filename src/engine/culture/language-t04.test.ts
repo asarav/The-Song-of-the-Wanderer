@@ -130,6 +130,7 @@ function exposureContent(): DslContent {
     goodFragile: () => false,
     afflictionTreatments: () => [],
     seasonAt: () => undefined,
+    phaseOf: () => undefined,
     languageRelated: () => [],
     languageThresholds: (id) => (id === 'lang.akkadian' ? AKT : undefined),
     languageExposure: (id) =>

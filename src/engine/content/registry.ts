@@ -11,7 +11,7 @@
 import { parseCondition } from '../dsl'
 import { parseEffects } from '../dsl'
 import type { Condition, DslContent } from '../dsl'
-import { seasonAt } from '../time'
+import { phaseAt, seasonAt } from '../time'
 import {
   ENTITY_SCHEMAS,
   ManifestSchema,
@@ -33,6 +33,7 @@ import {
   type FamilyDef,
   type GoodDef,
   type CurrencyDef,
+  type RegionalEconomyDef,
   type AfflictionDef,
   type JournalDef,
   type LanguageDef,
@@ -91,6 +92,7 @@ export interface ContentIndex {
   routes: Map<string, RouteDef>
   goods: Map<string, GoodDef>
   currencies: Map<string, CurrencyDef>
+  economies: Map<string, RegionalEconomyDef>
   afflictions: Map<string, AfflictionDef>
   characters: Map<string, CharacterDef>
   arcs: Map<string, ArcDef>
@@ -135,6 +137,7 @@ const SINGULAR: Record<EntityFolder, string> = {
   routes: 'route',
   goods: 'good',
   currencies: 'currency',
+  economies: 'regional economy',
   afflictions: 'affliction',
   characters: 'character',
   arcs: 'arc',
@@ -171,6 +174,7 @@ export function emptyContentIndex(): ContentIndex {
     routes: new Map(),
     goods: new Map(),
     currencies: new Map(),
+    economies: new Map(),
     afflictions: new Map(),
     characters: new Map(),
     arcs: new Map(),
@@ -484,6 +488,12 @@ export function buildContentIndex(packs: RawPack[]): BuildResult {
     }
   }
 
+  for (const [id, region] of index.regions) {
+    if (region.economy) {
+      requireRef(index, issues, 'economies', region.economy, `regions/${id}`, 'economy')
+    }
+  }
+
   for (const [id, destination] of index.destinations) {
     const path = `destinations/${id}`
     requireRef(index, issues, 'regions', destination.region, path, 'region')
@@ -533,6 +543,12 @@ export function buildContentIndex(packs: RawPack[]): BuildResult {
       requireRef(index, issues, 'goods', entry.item, path, 'market goods')
       if (seen.has(entry.item)) issue(issues, path, `market lists "${entry.item}" twice`)
       seen.add(entry.item)
+      if (entry.when) {
+        const parsed = parseCondition(entry.when)
+        if (!parsed.ok) {
+          issue(issues, path, `market ${entry.item} when: ${parsed.issues.join('; ')}`)
+        }
+      }
     }
   }
 
@@ -558,6 +574,69 @@ export function buildContentIndex(packs: RawPack[]): BuildResult {
   for (const [id, currency] of index.currencies) {
     if (currency.coinage) {
       issue(issues, `currencies/${id}`, 'this period has no coinage (ADR-0035)')
+    }
+  }
+
+  for (const [id, economy] of index.economies) {
+    const path = `economies/${id}`
+    requireRef(index, issues, 'regions', economy.region, path, 'region')
+    requireRef(index, issues, 'currencies', economy.currency, path, 'currency')
+    const markets = [...index.destinations.values()].filter(
+      (destination) => destination.region === economy.region,
+    )
+    if (markets.length === 0) {
+      issue(issues, path, `region "${economy.region}" has no destination market`)
+    }
+    for (const destination of markets) {
+      if (destination.currency && destination.currency !== economy.currency) {
+        issue(
+          issues,
+          path,
+          `destination "${destination.id}" uses "${destination.currency}" but the economy names "${economy.currency}"`,
+        )
+      }
+    }
+    for (const good of economy.produces ?? []) {
+      requireRef(index, issues, 'goods', good, path, 'produces')
+      if (!markets.some((market) => market.market.goods.some((entry) => entry.item === good))) {
+        issue(issues, path, `produced good "${good}" is stocked by no market in the region`)
+      }
+    }
+    for (const good of economy.consumes ?? []) {
+      requireRef(index, issues, 'goods', good, path, 'consumes')
+      if (!markets.some((market) => market.market.goods.some((entry) => entry.item === good))) {
+        issue(issues, path, `consumed good "${good}" is bought by no market in the region`)
+      }
+    }
+    const seenBands = new Set<string>()
+    for (const band of economy.bands) {
+      const key = band.good ? `good:${band.good}` : `category:${band.category}`
+      if (seenBands.has(key)) issue(issues, path, `band "${key}" appears twice`)
+      seenBands.add(key)
+      if (band.good) requireRef(index, issues, 'goods', band.good, path, 'bands')
+    }
+    for (const destination of markets) {
+      for (const entry of destination.market.goods) {
+        if (entry.fixedPrice) continue
+        const good = index.goods.get(entry.item)
+        const bands = economy.bands.filter((band) =>
+          band.good ? band.good === entry.item : good?.category === band.category,
+        )
+        if (bands.length === 0) {
+          issue(issues, path, `no band covers "${entry.item}" at ${destination.id}`)
+          continue
+        }
+        const raw = Math.max(1, Math.round(entry.basePrice * destination.market.priceModifier))
+        if (!bands.some((band) => raw >= band.min && raw <= band.max)) {
+          issue(
+            issues,
+            path,
+            `"${entry.item}" at ${destination.id} is ${raw}, outside its band (${bands
+              .map((band) => `${band.min}-${band.max}`)
+              .join(', ')})`,
+          )
+        }
+      }
     }
   }
 
@@ -808,6 +887,7 @@ export function createDslContent(index: ContentIndex): DslContent {
     goodFragile: (id) => index.goods.get(id)?.fragile === true,
     afflictionTreatments: (id) => index.afflictions.get(id)?.treatments ?? [],
     seasonAt: (day) => seasonAt(index, day)?.id,
+    phaseOf: (region, day) => phaseAt(index, region, day)?.id,
     languageRelated: (id) => index.languages.get(id)?.related ?? [],
     languageThresholds: (id) => index.languages.get(id)?.thresholds,
     languageExposure: (id) => index.languages.get(id)?.learning?.exposure ?? null,

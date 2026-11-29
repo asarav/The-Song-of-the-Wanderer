@@ -1,0 +1,25 @@
+{
+  "id": "economy.cyprus-harbour",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "The Cypriot harbour towns",
+  "region": "region.cyprus",
+  "currency": "currency.copper-cyprus",
+  "produces": ["good.copper", "good.bronze", "good.pottery", "good.olive-oil"],
+  "consumes": ["good.grain", "good.tin", "good.textile", "good.incense"],
+  "bands": [
+    { "good": "good.copper", "min": 8, "max": 12 },
+    { "good": "good.bronze", "min": 5, "max": 9 },
+    { "good": "good.grain", "min": 5, "max": 9 },
+    { "good": "good.pottery", "min": 3, "max": 6 },
+    { "good": "good.olive-oil", "min": 9, "max": 13 },
+    { "good": "good.tin", "min": 18, "max": 24 },
+    { "good": "good.textile", "min": 6, "max": 10 },
+    { "good": "good.incense", "min": 13, "max": 19 }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["Late Cypriot copper exchange, general"],
+    "notes": "The bands are play bands around the authored prices, not recovered price lists."
+  }
+}

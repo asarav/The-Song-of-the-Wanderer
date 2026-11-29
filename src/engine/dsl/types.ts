@@ -46,6 +46,8 @@ export interface DslContent {
   afflictionTreatments(id: string): readonly string[]
   /** The season id in force on a day, from the authored table. Absent without seasons. */
   seasonAt(day: number): string | undefined
+  /** The region phase in force on a day, by the authored table. */
+  phaseOf(region: string, day: number): string | undefined
   /** Related languages and their mutual intelligibility, if the content authored any. */
   languageRelated(id: string): readonly { language: string; intelligibility: number }[]
   /** XP thresholds for one language; absent when the language uses the default table. */
@@ -119,6 +121,10 @@ export type Condition =
   | { knownAs: { region: string; name: string } }
   /** The authored season in force today (`season.winter`, ...). */
   | { season: string }
+  /** The region phase in force in a region today. */
+  | { regionPhase: { region: string; phase: string } }
+  /** The phase a faction is currently in. */
+  | { factionPhase: { faction: string; phase: string } }
   /** Customs the traveller has been taught. */
   | { cultureKnown: string }
   /** A local power the traveller has been told about. */

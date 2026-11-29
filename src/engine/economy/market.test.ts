@@ -2,7 +2,14 @@ import { describe, expect, it } from 'vitest'
 
 import { createInitialState, type GameState } from '../state'
 import { testContent } from '../testing'
-import { buyPrice, deriveMarket, quoteBuy, quoteSell, sellPrice } from './market'
+import {
+  buyPrice,
+  deriveMarket,
+  priceFactors,
+  quoteBuy,
+  quoteSell,
+  sellPrice,
+} from './market'
 
 const index = testContent()
 const ugarit = index.destinations.get('dest.ugarit')
@@ -81,8 +88,8 @@ describe('deriveMarket', () => {
     const festival = state({ languages: { 'lang.akkadian': { xp: 100, tier: 'fluent' } } })
     festival.world.destinationStates['dest.ugarit'] = ['festival']
 
-    // Untouched, the festival and fluent bargaining pay eight at the yard for this cloth.
-    expect(sellPrice(festival, market, { item: cloth.item, basePrice: 8, stock: 0 }, 'textile', index)).toBe(8)
+    // Untouched, the festival and fluent bargaining pay seven at the yard for this cloth.
+    expect(sellPrice(festival, market, { item: cloth.item, basePrice: 8, stock: 0 }, 'textile', index)).toBe(7)
     expect(sellPrice(festival, market, cloth, 'textile', index)).toBe(5)
     expect(buyPrice(festival, market, cloth, 'textile', index)).toBe(5)
   })
@@ -119,6 +126,32 @@ describe('deriveMarket', () => {
     expect(bronze?.profitPerUnit).not.toBeNull()
   })
 
+  it('labels the price pipeline in its fixed order', () => {
+    const grain = ugarit.market.goods.find((entry) => entry.item === 'good.grain')
+    if (!grain) throw new Error('grain fixture missing')
+    const buy = priceFactors(state(), ugarit, grain, 'food', index, 'buy')
+    const sell = priceFactors(state(), ugarit, grain, 'food', index, 'sell')
+
+    expect(buy.map((factor) => factor.kind)[0]).toBe('destination')
+    expect(buy.at(-1)?.kind).toBe('haggling')
+    expect(sell.at(-2)?.kind).toBe('haggling')
+    expect(sell.at(-1)?.kind).toBe('sellShare')
+    const raw = buy.reduce((total, factor) => total * factor.multiplier, 1)
+    expect(buyPrice(state(), ugarit, grain, 'food', index)).toBe(
+      Math.max(1, Math.round(grain.basePrice * raw)),
+    )
+  })
+
+  it('never pays more at one stall than it charges, even for a deep speaker', () => {
+    const copper = ugarit.market.goods.find((entry) => entry.item === 'good.copper')
+    if (!copper) throw new Error('copper fixture missing')
+    const deep = state({ languages: { 'lang.akkadian': { xp: 1000, tier: 'deep' } } })
+    const view = deriveMarket(deep, 'dest.ugarit', index)
+    const offer = view?.offers.find((entry) => entry.item === 'good.copper')
+    if (!offer) throw new Error('copper offer missing')
+    expect(offer.sellUnitPrice).toBeLessThanOrEqual(offer.unitPrice)
+  })
+
   it('says how much one trade can move, from the purse, the stock and the hold', () => {
     const view = deriveMarket(state({ money: 20 }), 'dest.ugarit', index)
     const grain = view?.offers.find((offer) => offer.item === 'good.grain')
@@ -147,6 +180,12 @@ describe('deriveMarket', () => {
     } finally {
       delete market.art
     }
+  })
+
+  it('gives the same prices on the same day whatever the seed', () => {
+    const first = deriveMarket(state({ seed: 'market-a' }), 'dest.ugarit', index)
+    const second = deriveMarket(state({ seed: 'market-b' }), 'dest.ugarit', index)
+    expect(first?.offers).toEqual(second?.offers)
   })
 
   it('is deterministic for the same state', () => {
@@ -210,6 +249,35 @@ describe('trade quotes', () => {
     const quote = quoteBuy(state({ money, capacity }), ugarit, index, item, quantity)
     expect(quote.ok).toBe(reason === undefined)
     if (reason) expect(quote.reason).toBe(reason)
+  })
+
+  it('closes a stall row whose authored condition is false', () => {
+    const gated = {
+      ...ugarit,
+      market: {
+        ...ugarit.market,
+        goods: [
+          {
+            item: 'good.copper',
+            basePrice: 15,
+            stock: 3,
+            when: {
+              regionPhase: { region: 'region.levant', phase: 'phase.levant.height' },
+            },
+          },
+        ],
+      },
+    }
+    const open = state()
+    open.world.phaseOverrides['region.levant'] = 'phase.levant.height'
+    expect(quoteBuy(open, gated, index, 'good.copper', 1)).toMatchObject({ ok: true })
+
+    const closed = state()
+    closed.world.phaseOverrides['region.levant'] = 'phase.levant.late'
+    expect(quoteBuy(closed, gated, index, 'good.copper', 1)).toEqual({
+      ok: false,
+      reason: 'This market does not sell that.',
+    })
   })
 
   it('quotes a substitute sale and refuses a good nobody takes', () => {

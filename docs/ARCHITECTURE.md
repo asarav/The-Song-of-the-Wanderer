@@ -152,6 +152,9 @@ Implementation notes:
 - `evaluate(condition, state, content) → boolean`
 - `apply(effects[], state, content) → { state, events }`
 - Every atom and effect has a Zod schema and a unit test.
+- A market row may carry a `when` condition; `regionPhase` and `factionPhase` let phase
+  availability use the same vocabulary as gates and scenes, and evaluation never advances
+  the save's random streams.
 - Unknown keys fail validation. No `eval`, no script escape hatch.
 - Effects apply in array order, depth-first, deterministically.
 - Clamping emits a domain event rather than throwing.

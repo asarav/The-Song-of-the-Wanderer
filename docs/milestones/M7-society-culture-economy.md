@@ -111,10 +111,11 @@ are separate passes.
 - [x] `CurrencyDef`: units, bases, local acceptance, and exchange conventions. No coinage
       unless the period and place support it.
       (T05a done; the regional bands and fixed order are T05b, still open.)
-- [ ] Regional production and consumption profiles with authored bands.
-- [ ] Availability by phase, faction control, and local events.
-- [ ] Price modifiers stack in a fixed order; no unbounded arbitrage in persona runs.
-- [ ] Tests: price bands across seeds, substitution, scarcity and glut.
+- [x] Regional production and consumption profiles with authored bands.
+- [x] Availability by phase, faction control, and local events.
+- [x] Price modifiers stack in a fixed order; no unbounded arbitrage in persona runs.
+- [x] Tests: price bands across seeds, substitution, scarcity and glut.
+      (T05a and T05b both done; see WORKLOG.)
 
 ### M7-T06 — Contracts and commercial relationships
 
@@ -180,8 +181,8 @@ The order matters because T09 rewrites the slice's IDs.
 2. **T04 Languages** — **done.** Families, scripts, per-language thresholds, mutual
    intelligibility (ADR-0034), two recurring interpreters and fees, and the five learning
    paths. Uses T03's register and address vocabulary.
-3. **T05 Goods and regional economies** — two sessions: the taxonomy and `CurrencyDef`,
-   then the regional bands and the fixed order in which modifiers stack.
+3. **T05 Goods and regional economies** — **done.** Two sessions: the taxonomy and
+   `CurrencyDef`, then the regional bands and the fixed order in which modifiers stack.
 4. **T06 Contracts** — templates on T01 obligations, priced in T05 currency, letters as T02
    passes, with completion, breach and deadline consequences.
 5. **T07 Transport** — departures, capacity, reliability and owners, on the existing route

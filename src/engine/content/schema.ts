@@ -373,6 +373,8 @@ export const RegionSchema = z
      * `languages`, and that language must declare `trade: true`.
      */
     tradeLanguage: z.string().min(1).optional(),
+    /** The authored production, consumption and price bands for this region. */
+    economy: z.string().min(1).optional(),
     destinations: z.array(z.string()).optional(),
     routes: z.array(z.string()).optional(),
     /** Schematic map centre and radius, 0–100. Presentation data, not geography. */
@@ -644,6 +646,11 @@ export const MarketEntrySchema = z
   .object({
     item: z.string().min(1),
     basePrice: z.int().min(1),
+    /**
+     * Whether this stall has the good today. A phase, a faction's phase or a local event
+     * can close a row; a false condition removes it from the view and from every quote.
+     */
+    when: conditionSchema.optional(),
     /**
      * A story-priced good: this exact price is charged and paid in every local state and
      * at every language tier, so a scene that quotes a number cannot be undercut by a
@@ -960,24 +967,26 @@ export const RouteSchema = z
   })
   .strict()
 
+export const GOOD_CATEGORIES = [
+  'food',
+  'textile',
+  'metal',
+  'timber',
+  'ceramic',
+  'luxury',
+  'aromatic',
+  'livestock',
+  'tool',
+  'writing',
+] as const
+
 export const GoodSchema = z
   .object({
     ...envelope,
     name: z.string().min(1),
     /** Thumbnail for the market and cargo lists (`docs/ASSETS.md` §3). Presentation only. */
     art: z.string().min(1),
-    category: z.enum([
-      'food',
-      'textile',
-      'metal',
-      'timber',
-      'ceramic',
-      'luxury',
-      'aromatic',
-      'livestock',
-      'tool',
-      'writing',
-    ]),
+    category: z.enum(GOOD_CATEGORIES),
     weight: z.int().min(0),
     fragile: z.boolean().optional(),
     perishable: z.boolean().optional(),
@@ -1038,6 +1047,37 @@ export const CurrencySchema = z
     exchange: z.array(z.string().min(1)).optional(),
     /** One line for the market header. */
     note: z.string().min(1),
+  })
+  .strict()
+
+export const EconomyBandSchema = z
+  .object({
+    /** One band names a good or a category, never both. */
+    good: z.string().min(1).optional(),
+    category: z.enum(GOOD_CATEGORIES).optional(),
+    min: z.int().min(1),
+    max: z.int().min(1),
+  })
+  .strict()
+  .refine((band) => (band.good === undefined) !== (band.category === undefined), {
+    message: 'a band names a good or a category, not both',
+  })
+  .refine((band) => band.min <= band.max, { message: 'a band min is above its max' })
+
+/**
+ * What a region makes, what it buys, and the band each good's base price should sit in.
+ * The profile declares intent; the authored `basePrice` remains the number, and the
+ * registry checks it inside the band (ADR-0036). No multiplier is added here.
+ */
+export const RegionalEconomySchema = z
+  .object({
+    ...envelope,
+    name: z.string().min(1),
+    region: z.string().min(1),
+    currency: z.string().min(1),
+    produces: z.array(z.string().min(1)).optional(),
+    consumes: z.array(z.string().min(1)).optional(),
+    bands: z.array(EconomyBandSchema).min(1),
   })
   .strict()
 
@@ -1808,6 +1848,8 @@ export type RouteWaypointDef = z.infer<typeof RouteWaypointSchema>
 export type RouteDef = z.infer<typeof RouteSchema>
 export type GoodDef = z.infer<typeof GoodSchema>
 export type CurrencyDef = z.infer<typeof CurrencySchema>
+export type EconomyBand = z.infer<typeof EconomyBandSchema>
+export type RegionalEconomyDef = z.infer<typeof RegionalEconomySchema>
 export type AfflictionDef = z.infer<typeof AfflictionSchema>
 export type CharacterDef = z.infer<typeof CharacterSchema>
 export type EventDef = z.infer<typeof EventSchema>
@@ -1859,6 +1901,7 @@ export const ENTITY_SCHEMAS = {
   routes: RouteSchema,
   goods: GoodSchema,
   currencies: CurrencySchema,
+  economies: RegionalEconomySchema,
   afflictions: AfflictionSchema,
   characters: CharacterSchema,
   events: EventSchema,
@@ -1893,6 +1936,7 @@ export type AnyEntity =
   | RouteDef
   | GoodDef
   | CurrencyDef
+  | RegionalEconomyDef
   | AfflictionDef
   | CharacterDef
   | EventDef

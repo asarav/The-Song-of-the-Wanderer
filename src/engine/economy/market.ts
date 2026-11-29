@@ -8,10 +8,12 @@
  */
 
 import { bargainSteps, bestComprehension, nextTier, tierRank } from '../culture'
-import type { DestinationDef, MarketEntry } from '../content'
-import type { ContentIndex } from '../content'
+import { createDslContent } from '../content'
+import type { ContentIndex, DestinationDef, MarketEntry } from '../content'
+import { evaluateCondition } from '../dsl'
+import { RngCursor } from '../rng'
 import { LANGUAGE_TIERS, type GameState, type LanguageTier } from '../state'
-import { marketMultiplierAt } from '../time'
+import { activeObservancesAt, phaseAt, seasonAt } from '../time'
 import {
   cargoEntry,
   cargoWeight,
@@ -21,12 +23,12 @@ import {
 } from './inventory'
 
 /**
- * A stall pays this share of its base price when it buys, before haggling. The 20% gap
- * keeps same-stall speculation unprofitable while leaving room for a real cross-port
- * trade when one harbour values a good well above what another asks. `fixedPrice`
- * entries are the deliberate exception: the prose price is both.
+ * A stall pays this share of its base price when it buys, before haggling. The gap must
+ * stay wider than the best haggling premium or a deep speaker could buy and sell at the
+ * same stall for a profit: 0.78 × 1.12 = 0.8736, below the 0.88 a deep speaker pays.
+ * `fixedPrice` entries are the deliberate exception: the prose price is both.
  */
-export const SELL_SHARE = 0.8
+export const SELL_SHARE = 0.78
 
 /** Best haggling discount per tier. */
 export const HAGGLE_DISCOUNT: Record<LanguageTier, number> = {
@@ -134,32 +136,117 @@ export function hagglingTier(
   return LANGUAGE_TIERS[target] ?? best
 }
 
-function stateMultiplier(
+export type PriceFactorKind =
+  | 'destination'
+  | 'localState'
+  | 'regionPhase'
+  | 'season'
+  | 'observance'
+  | 'event'
+  | 'haggling'
+  | 'sellShare'
+
+/** One labelled step in the price. The order is the pipeline (ADR-0036). */
+export interface PriceFactor {
+  kind: PriceFactorKind
+  source: string
+  multiplier: number
+}
+
+/**
+ * Whether a stall has a good today. A false condition removes the row from the view and
+ * from every quote; deriving a price never advances the save's random streams.
+ */
+function entryAvailable(
+  state: GameState,
+  entry: MarketEntry,
+  index: ContentIndex,
+): boolean {
+  if (!entry.when) return true
+  return evaluateCondition(entry.when, {
+    state,
+    content: createDslContent(index),
+    rng: new RngCursor(state.rng),
+  })
+}
+
+/** The authored factors before haggling, in the fixed order the docs state. */
+function basePriceFactors(
   state: GameState,
   destination: DestinationDef,
   category: string,
   index: ContentIndex,
   item: string,
-): number {
+): PriceFactor[] {
+  const factors: PriceFactor[] = [
+    { kind: 'destination', source: destination.id, multiplier: destination.market.priceModifier },
+  ]
+
   const active = state.world.destinationStates[destination.id] ?? []
-  let multiplier = 1
   for (const modifier of destination.stateModifiers ?? []) {
     if (!active.includes(modifier.state)) continue
     if (modifier.categories && !modifier.categories.includes(category)) continue
-    multiplier *= modifier.multiplier
+    factors.push({ kind: 'localState', source: modifier.state, multiplier: modifier.multiplier })
   }
-  // The timeline: the region phase, the season and any observance. One arithmetic path
-  // for prices, shared with the reason the interface shows.
-  multiplier *= marketMultiplierAt(index, state.calendar.day, {
+
+  const phase = phaseAt(index, destination.region, state.calendar.day)
+  if (phase?.marketMultiplier) {
+    factors.push({ kind: 'regionPhase', source: phase.id, multiplier: phase.marketMultiplier })
+  }
+  const season = seasonAt(index, state.calendar.day)
+  if (season?.marketMultiplier) {
+    factors.push({ kind: 'season', source: season.id, multiplier: season.marketMultiplier })
+  }
+  for (const observance of activeObservancesAt(index, state.calendar.day, {
     region: destination.region,
     destination: destination.id,
-  })
-  // Market consequences of authored events (propagation `to: 'market'`).
+  })) {
+    if (observance.marketMultiplier) {
+      factors.push({
+        kind: 'observance',
+        source: observance.id,
+        multiplier: observance.marketMultiplier,
+      })
+    }
+  }
+
   for (const change of state.world.marketModifiers) {
     if (change.destination !== destination.id || change.good !== item) continue
-    multiplier *= change.priceMultiplier
+    factors.push({ kind: 'event', source: change.source, multiplier: change.priceMultiplier })
   }
-  return multiplier
+  return factors
+}
+
+/**
+ * The whole buy or sell pipeline, labelled. `fixedPrice` entries bypass it; the prose price
+ * is the price.
+ */
+export function priceFactors(
+  state: GameState,
+  destination: DestinationDef,
+  entry: MarketEntry,
+  category: string,
+  index: ContentIndex,
+  side: 'buy' | 'sell',
+): PriceFactor[] {
+  const factors = basePriceFactors(state, destination, category, index, entry.item)
+  if (entry.fixedPrice) return factors
+
+  const tier = hagglingTier(state, destination, index)
+  const discount = HAGGLE_DISCOUNT[tier]
+  factors.push({
+    kind: 'haggling',
+    source: tier,
+    multiplier: side === 'buy' ? 1 - discount : 1 + discount,
+  })
+  if (side === 'sell') {
+    factors.push({ kind: 'sellShare', source: 'stall', multiplier: SELL_SHARE })
+  }
+  return factors
+}
+
+function product(factors: readonly PriceFactor[]): number {
+  return factors.reduce((total, factor) => total * factor.multiplier, 1)
 }
 
 /** Stock after authored market consequences; never below zero. */
@@ -180,10 +267,7 @@ export function baseUnitPrice(
   category: string,
   index: ContentIndex,
 ): number {
-  const raw =
-    entry.basePrice *
-    destination.market.priceModifier *
-    stateMultiplier(state, destination, category, index, entry.item)
+  const raw = entry.basePrice * product(basePriceFactors(state, destination, category, index, entry.item))
   return Math.max(1, Math.round(raw))
 }
 
@@ -196,9 +280,7 @@ export function buyPrice(
 ): number {
   // A price the prose quotes is the price, whatever the festival or the bargaining says.
   if (entry.fixedPrice) return entry.fixedPrice
-  const tier = hagglingTier(state, destination, index)
-  const raw =
-    baseUnitPrice(state, destination, entry, category, index) * (1 - HAGGLE_DISCOUNT[tier])
+  const raw = entry.basePrice * product(priceFactors(state, destination, entry, category, index, 'buy'))
   return Math.max(1, Math.round(raw))
 }
 
@@ -210,11 +292,7 @@ export function sellPrice(
   index: ContentIndex,
 ): number {
   if (entry.fixedPrice) return entry.fixedPrice
-  const tier = hagglingTier(state, destination, index)
-  const raw =
-    baseUnitPrice(state, destination, entry, category, index) *
-    SELL_SHARE *
-    (1 + HAGGLE_DISCOUNT[tier])
+  const raw = entry.basePrice * product(priceFactors(state, destination, entry, category, index, 'sell'))
   return Math.max(1, Math.round(raw))
 }
 
@@ -228,13 +306,15 @@ interface SubstituteOffer {
  * The relation is directional, and a listed good is always bought at its own price.
  */
 function substituteOffer(
+  state: GameState,
   destination: DestinationDef,
   item: string,
   index: ContentIndex,
 ): SubstituteOffer | null {
-  if (destination.market.goods.some((entry) => entry.item === item)) return null
+  const available = destination.market.goods.filter((entry) => entryAvailable(state, entry, index))
+  if (available.some((entry) => entry.item === item)) return null
   const carried = index.goods.get(item)
-  for (const entry of destination.market.goods) {
+  for (const entry of available) {
     const substitute = carried?.substitutes?.find(
       (candidate) => candidate.good === entry.item,
     )
@@ -266,7 +346,9 @@ export function deriveMarket(
   const tier = hagglingTier(state, destination, index)
   const free = freeCapacity(state, index)
 
-  const offers: MarketOffer[] = destination.market.goods.map((entry) => {
+  const offers: MarketOffer[] = destination.market.goods
+    .filter((entry) => entryAvailable(state, entry, index))
+    .map((entry) => {
     const good = index.goods.get(entry.item)
     const category = good?.category ?? 'food'
     const price = buyPrice(state, destination, entry, category, index)
@@ -310,7 +392,7 @@ export function deriveMarket(
   const listed = new Set(offers.map((offer) => offer.item))
   for (const cargo of state.player.inventory) {
     if (cargo.quantity <= 0 || cargo.protected || listed.has(cargo.item)) continue
-    const substitute = substituteOffer(destination, cargo.item, index)
+    const substitute = substituteOffer(state, destination, cargo.item, index)
     if (!substitute) continue
     const good = index.goods.get(cargo.item)
     const sale = substituteSalePrice(state, destination, substitute, index)
@@ -421,7 +503,9 @@ export function quoteBuy(
     return { ok: false, reason: 'Choose a whole number of goods to buy.' }
   }
 
-  const entry = destination.market.goods.find((candidate) => candidate.item === item)
+  const entry = destination.market.goods.find(
+    (candidate) => candidate.item === item && entryAvailable(state, candidate, index),
+  )
   if (!entry) return { ok: false, reason: 'This market does not sell that.' }
   const stock = stockAt(state, destination.id, item, entry.stock)
   if (quantity > stock) return { ok: false, reason: 'There is not that much on offer.' }
@@ -456,9 +540,11 @@ export function quoteSell(
   const ownable = sellableQuantity(state, item)
   if (ownable < quantity) return { ok: false, reason: 'You are not carrying that much.' }
 
-  const entry = destination.market.goods.find((candidate) => candidate.item === item)
+  const entry = destination.market.goods.find(
+    (candidate) => candidate.item === item && entryAvailable(state, candidate, index),
+  )
   if (!entry) {
-    const substitute = substituteOffer(destination, item, index)
+    const substitute = substituteOffer(state, destination, item, index)
     if (!substitute) return { ok: false, reason: 'Nobody here is buying that.' }
     const unit = substituteSalePrice(state, destination, substitute, index)
     return { ok: true, total: unit * quantity, quantity }

@@ -233,6 +233,24 @@ export const CONDITION_ATOMS: Record<string, ConditionAtom> = {
     evaluate: (payload, ctx) => ctx.content.seasonAt(ctx.state.calendar.day) === payload,
   },
 
+  regionPhase: {
+    schema: z.object({ region: z.string().min(1), phase: z.string().min(1) }).strict(),
+    evaluate: (payload, ctx) => {
+      const { region, phase } = payload as { region: string; phase: string }
+      const override = ctx.state.world.phaseOverrides[region]
+      if (override) return override === phase
+      return ctx.content.phaseOf(region, ctx.state.calendar.day) === phase
+    },
+  },
+
+  factionPhase: {
+    schema: z.object({ faction: z.string().min(1), phase: z.string().min(1) }).strict(),
+    evaluate: (payload, ctx) => {
+      const { faction, phase } = payload as { faction: string; phase: string }
+      return ctx.state.narrative.factions[faction]?.phase === phase
+    },
+  },
+
   chance: {
     schema: z.object({ p: z.number().min(0).max(1), stream: z.enum(RNG_STREAMS).optional() }).strict(),
     evaluate: (payload, ctx) => {

@@ -32,6 +32,26 @@ function context(
 
 const cases: { name: string; condition: Condition; expected: boolean; mutate?: (s: GameState) => void }[] = [
   { name: 'flag set', condition: { flag: 'helped' }, expected: true, mutate: (s) => (s.player.flags['helped'] = true) },
+  {
+    name: 'region phase through the override',
+    condition: { regionPhase: { region: 'region.levant', phase: 'phase.levant.height' } },
+    expected: true,
+    mutate: (s) => (s.world.phaseOverrides['region.levant'] = 'phase.levant.height'),
+  },
+  {
+    name: 'faction phase',
+    condition: { factionPhase: { faction: 'faction.ugarit.palace', phase: 'phase.levant.height' } },
+    expected: true,
+    mutate: (s) =>
+      (s.narrative.factions['faction.ugarit.palace'] = {
+        trust: 0,
+        favour: 0,
+        obligation: 0,
+        standing: 0,
+        suspicion: 0,
+        phase: 'phase.levant.height',
+      }),
+  },
   { name: 'flag absent', condition: { flag: 'helped' }, expected: false },
   { name: 'flag false', condition: { flag: 'helped' }, expected: false, mutate: (s) => (s.player.flags['helped'] = false) },
   {
@@ -277,6 +297,7 @@ describe('condition atoms', () => {
         'dateAfter',
         'dateBefore',
         'deed',
+        'factionPhase',
         'factionStanding',
         'fameAtLeast',
         'flag',
@@ -292,6 +313,7 @@ describe('condition atoms', () => {
         'obligationOpen',
         'powerKnown',
         'promiseOpen',
+        'regionPhase',
         'regardBand',
         'reputationBand',
         'relationship',
@@ -334,6 +356,8 @@ function samplePayload(name: string): unknown {
     regardBand: { character: 'char.ugarit.amnit', band: 'warm' },
     promiseOpen: 'promise.test',
     season: 'season.year',
+    regionPhase: { region: 'region.levant', phase: 'phase.levant.height' },
+    factionPhase: { faction: 'faction.ugarit.palace', phase: 'phase.levant.height' },
     chance: { p: 0.5 },
     characterKnows: { character: 'char.ugarit.amnit', fact: 'ugarit.harbor-tax' },
     characterBelieves: {
@@ -455,6 +479,8 @@ const invalidPayloads: Record<string, unknown> = {
   regardBand: { character: 'char.ugarit.amnit', band: 'fond' },
   promiseOpen: '',
   season: '',
+  regionPhase: { region: 'region.levant' },
+  factionPhase: { faction: 'faction.ugarit.palace' },
   chance: { p: 2 },
   characterKnows: { character: 'char.ugarit.amnit' },
   characterBelieves: { character: 'char.ugarit.amnit', fact: 'f', belief: 'certain' },

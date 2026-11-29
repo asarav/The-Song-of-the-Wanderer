@@ -16,6 +16,10 @@
     "routes": [
       "route.ugarit-cyprus"
     ],
+    "economies": [
+      "economy.levant-coast",
+      "economy.cyprus-harbour"
+    ],
     "phases": [
       "phase.levant.height",
       "phase.cyprus.harbour"

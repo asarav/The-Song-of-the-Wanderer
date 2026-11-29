@@ -47,6 +47,7 @@ export function stubContent(options: StubContentOptions = {}): DslContent {
     goodFragile: (id) => (options.fragile ?? []).includes(id),
     afflictionTreatments: (id) => afflictions[id]?.treatments ?? [],
     seasonAt: () => undefined,
+    phaseOf: () => undefined,
     languageRelated: () => [],
     languageThresholds: () => undefined,
     languageExposure: () => null,

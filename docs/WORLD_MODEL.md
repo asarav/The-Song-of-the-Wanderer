@@ -38,6 +38,8 @@ Rules:
 
 - A region has exactly one active phase at a time. Phases have date ranges and optional
   preconditions; the timeline validator rejects gaps and overlaps for a region.
+- Market rows may be gated by the region phase or a faction's phase (`when`), so a
+  phase can withhold a good as well as move its price; the same condition closes the quote.
 - A destination's content is a function of its region phase plus local deltas. A
   destination that does not exist in a phase has no activities, routes, or market.
 - World events may be scheduled by date, by condition, or by another event. Major events

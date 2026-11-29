@@ -200,6 +200,8 @@ type RegionDef = {
   languages: LanguageId[]
   /** The language strangers trade in here; must be listed and marked `trade: true`. */
   tradeLanguage?: LanguageId
+  /** The region's authored production, consumption and price bands. */
+  economy?: RegionalEconomyId
   resources: GoodId[]
   destinations: DestinationId[]
   routes: RouteId[]
@@ -957,6 +959,14 @@ variant never rewrites the record silently.
   local state × region phase × season × observance × event consequence, then haggling and
   the sell share, with one rounding (ADR-0036). No full economic simulation, and stock is
   what is on offer today rather than a depleted reserve.
+- **A market row may carry `when`**, a condition like any other: a region phase, a faction's
+  phase or a local event can remove the good from the view and from every quote. Local
+  events close rows through the existing `availabilityDelta`.
+- **A regional economy** (`RegionalEconomyDef`, referenced by a region) declares what the
+  region produces and consumes and the band each good's base price should sit in. It adds
+  no multiplier; the registry checks every authored `basePrice` inside its band.
+- **`pnpm economy:audit`** reports same-day margins per unit, per weight and per route day
+  against a documented ceiling. It is a read-only tuning report, not a gate.
 - **Contracts** are promises with deadlines, parties, and failure states.
 - **Transport** has schedules, capacity, cost, reliability, and owners.
 - **Objects** have a holder, a location, a condition, and a knowledge path. A seal, letter,
