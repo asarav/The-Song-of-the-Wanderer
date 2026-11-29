@@ -1,0 +1,34 @@
+{
+  "id": "scenario.slice.contract-breach",
+  "seed": "slice-contract-breach-001",
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.ugarit",
+    "money": 10,
+    "capacity": 20,
+    "languages": { "lang.akkadian": { "xp": 25, "tier": "basic" } },
+    "knownDestinations": ["dest.ugarit"],
+    "inventory": [{ "item": "good.grain", "quantity": 2 }]
+  },
+  "commands": [
+    { "type": "talkTo", "character": "char.ugarit.amnit" },
+    {
+      "type": "chooseChoice",
+      "choiceId": "the-palace-is-buying",
+      "dialogue": "dlg.ugarit.amnit.meeting",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "i-will-bring-two",
+      "dialogue": "dlg.ugarit.amnit.meeting",
+      "node": "contract-grain"
+    },
+    { "type": "advanceTime", "days": 13 }
+  ],
+  "assert": [
+    { "path": "narrative.contracts.0.status", "equals": "failed" },
+    { "path": "narrative.contracts.0.penalty", "equals": 4 },
+    { "path": "player.money", "equals": 6 }
+  ]
+}

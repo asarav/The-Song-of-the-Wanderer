@@ -118,11 +118,11 @@ are separate passes.
 
 ### M7-T06 — Contracts and commercial relationships
 
-- [ ] Contract templates: delivery, procurement, escort, letter, find buyer.
-- [ ] Contracts tied to characters and factions, with deadlines and failure states.
-- [ ] Reputation and language affect terms and transparency.
-- [ ] Contracts create story hooks and follow-ups, not fetch loops.
-- [ ] Tests: completion, breach, deadline, relationship consequences.
+- [x] Contract templates: delivery, procurement, escort, letter, find buyer.
+- [x] Contracts tied to characters and factions, with deadlines and failure states.
+- [x] Reputation and language affect terms and transparency.
+- [x] Contracts create story hooks and follow-ups, not fetch loops.
+- [x] Tests: completion, breach, deadline, relationship consequences.
 
 ### M7-T07 — Transport and scheduled services
 

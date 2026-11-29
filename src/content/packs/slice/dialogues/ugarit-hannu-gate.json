@@ -79,9 +79,49 @@
           "intent": "reveal"
         },
         {
+          "text": "I have two measures of grain for the palace.",
+          "conditions": {
+            "all": [
+              {
+                "contractStatus": {
+                  "contract": "contract.ugarit.grain-palace",
+                  "status": "open"
+                }
+              },
+              {
+                "itemAtLeast": { "item": "good.grain", "quantity": 2 }
+              }
+            ]
+          },
+          "unavailableNote": "You have no grain to show him, and he does not count promises.",
+          "effects": [
+            {
+              "completeContract": { "contract": "contract.ugarit.grain-palace" }
+            }
+          ],
+          "next": "grain-delivered",
+          "id": "i-have-two-measures",
+          "intent": "help"
+        },
+        {
           "text": "Only passing.",
           "next": "passing",
           "id": "only-passing",
+          "intent": "reveal"
+        }
+      ]
+    },
+    "grain-delivered": {
+      "beatArt": [
+        "art.ugarit.hannu-gate",
+        "art.good.grain"
+      ],
+      "text": "He counts the measures twice, then writes a mark beside your name that is not a name. \"The palace has it,\" he says. \"**Do not tell Amnit I counted twice**. She will say I do not trust her. Then I will have to explain that I do not trust anyone.\"\n\nThe silver comes from a drawer, not a purse, and he counts that twice too.",
+      "choices": [
+        {
+          "text": "Take the silver.",
+          "next": null,
+          "id": "take-the-grain-silver",
           "intent": "reveal"
         }
       ]
@@ -119,6 +159,31 @@
           "intent": "probe"
         },
         {
+          "text": "I have two measures of grain for the palace.",
+          "conditions": {
+            "all": [
+              {
+                "contractStatus": {
+                  "contract": "contract.ugarit.grain-palace",
+                  "status": "open"
+                }
+              },
+              {
+                "itemAtLeast": { "item": "good.grain", "quantity": 2 }
+              }
+            ]
+          },
+          "unavailableNote": "You have no grain to show him, and he does not count promises.",
+          "effects": [
+            {
+              "completeContract": { "contract": "contract.ugarit.grain-palace" }
+            }
+          ],
+          "next": "grain-delivered",
+          "id": "i-have-two-measures",
+          "intent": "help"
+        },
+        {
           "text": "Only passing.",
           "next": "passing",
           "id": "only-passing",
@@ -135,6 +200,31 @@
           "next": "finished",
           "id": "ask-whether-the-errand",
           "intent": "probe"
+        },
+        {
+          "text": "I have two measures of grain for the palace.",
+          "conditions": {
+            "all": [
+              {
+                "contractStatus": {
+                  "contract": "contract.ugarit.grain-palace",
+                  "status": "open"
+                }
+              },
+              {
+                "itemAtLeast": { "item": "good.grain", "quantity": 2 }
+              }
+            ]
+          },
+          "unavailableNote": "You have no grain to show him, and he does not count promises.",
+          "effects": [
+            {
+              "completeContract": { "contract": "contract.ugarit.grain-palace" }
+            }
+          ],
+          "next": "grain-delivered",
+          "id": "i-have-two-measures",
+          "intent": "help"
         },
         {
           "text": "Only passing.",

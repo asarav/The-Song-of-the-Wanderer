@@ -131,10 +131,41 @@
           "intent": "help"
         },
         {
+          "text": "The palace is buying grain?",
+          "conditions": {
+            "not": {
+              "contractStatus": { "contract": "contract.ugarit.grain-palace" }
+            }
+          },
+          "effects": [
+            {
+              "acceptContract": { "contract": "contract.ugarit.grain-palace" }
+            }
+          ],
+          "next": "contract-grain",
+          "id": "the-palace-is-buying",
+          "intent": "probe"
+        },
+        {
           "text": "(Say nothing.)",
           "next": null,
           "id": "say-nothing",
           "intent": "deflect"
+        }
+      ]
+    },
+    "contract-grain": {
+      "beatArt": [
+        "art.ugarit.amnit",
+        "art.ugarit.market"
+      ],
+      "text": "\"The palace is buying grain and holding it,\" she says, and does not look pleased about it. \"Two measures to Hannu at the gate. He will count them and I will hear about it if they are short.\"\n\nShe turns the scale. \"Bring your own grain. I am not your warehouse and I am not the palace's.\"",
+      "choices": [
+        {
+          "text": "I will bring two measures.",
+          "next": null,
+          "id": "i-will-bring-two",
+          "intent": "help"
         }
       ]
     },
@@ -187,6 +218,22 @@
           ],
           "next": "harbour",
           "id": "what-is-moving-through",
+          "intent": "probe"
+        },
+        {
+          "text": "The palace is buying grain?",
+          "conditions": {
+            "not": {
+              "contractStatus": { "contract": "contract.ugarit.grain-palace" }
+            }
+          },
+          "effects": [
+            {
+              "acceptContract": { "contract": "contract.ugarit.grain-palace" }
+            }
+          ],
+          "next": "contract-grain",
+          "id": "the-palace-is-buying",
           "intent": "probe"
         },
         {

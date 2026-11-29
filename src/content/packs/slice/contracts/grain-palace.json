@@ -1,0 +1,31 @@
+{
+  "id": "contract.ugarit.grain-palace",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Two measures for the palace",
+  "issuer": { "kind": "character", "id": "char.ugarit.amnit" },
+  "kind": "delivery",
+  "summary": "Carry two measures of grain to Hannu at the palace gate.",
+  "goal": {
+    "goods": [{ "item": "good.grain", "quantity": 2 }],
+    "destination": "dest.ugarit",
+    "recipient": "char.ugarit.hannu"
+  },
+  "terms": [
+    {
+      "when": { "reputationBand": { "key": "dest.ugarit", "band": "noted" } },
+      "reward": 22,
+      "deadlineDays": 10
+    },
+    { "reward": 18, "deadlineDays": 12, "penalty": 4 }
+  ],
+  "onAccept": [{ "schedule": { "event": "evt.ugarit.contract-merchant-word", "inDays": 2 } }],
+  "onComplete": [
+    { "relationship": { "character": "char.ugarit.amnit", "dimension": "trust", "delta": 1 } }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Amnit brokers grain the palace wants held in the city; the amounts are play scale."
+  }
+}

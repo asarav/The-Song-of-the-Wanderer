@@ -86,6 +86,15 @@ function seeded(): GameState {
     status: 'open',
   })
 
+  state.narrative.contracts.push({
+    contract: 'contract.ugarit.grain-palace',
+    status: 'open',
+    acceptedDay: 0,
+    dueDay: 12,
+    reward: 18,
+    penalty: 4,
+  })
+
   // A character's own memory: she has heard the family story and doubts it. The player
   // has been told her impression, which is what the People screen may show.
   state.narrative.characterStates['char.ugarit.amnit'] = {
@@ -129,6 +138,15 @@ function seeded(): GameState {
 }
 
 describe('the rendered interface over a seeded save', () => {
+  it('renders the open contract and its terms on the Status screen', () => {
+    seeded()
+    const text = visibleText(render('status'))
+    expect(text).toContain('Contracts')
+    expect(text).toContain('Two measures for the palace')
+    expect(text).toContain('18 shekels')
+    expect(text).not.toContain('contract.ugarit.grain-palace')
+  })
+
   it('renders the promise, the running arc and its current beat on the Status screen', () => {
     seeded()
     const text = visibleText(render('status'))

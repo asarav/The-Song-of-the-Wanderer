@@ -2647,3 +2647,20 @@ gate.ugarit-crossing-toll but is part of the conversation, not an answer to it` 
   term selection, snapshot stability, transparency and missing definitions; registry tests
   cover the unconditional last term, unknown refs and numeric bounds.
 - Verification: `pnpm check` 21/21, 1,793 tests in 104 files; UI not opened.
+
+## 2026-11-29 — M7-T06c — five contracts, the merchant/palace hook and scenarios
+
+- `docs/design/contracts.md` fixes the five slice contracts and the merchant/palace
+  tension before their JSON. Amnit offers grain for Hannu; Ada asks for two tin; the
+  merchant house pays for Sibtu's crossing; Hannu's letter is a palace pass; Kinyras wants
+  his copper placed with Ada.
+- Playable turn-ins are authored choices in Amnit's, Ada's and Hannu's existing
+  conversations, gated by `contractStatus` and inventory. Accepting the grain contract
+  schedules one Ugarit storylet about who the grain is for.
+- Checked-in scenarios: `slice-contract-grain` accepts, crosses to Cyprus, returns, and
+  hands two measures to Hannu for the reward; `slice-contract-breach` waits past the due
+  day and takes the penalty once.
+- Verification: `pnpm check` 21/21, 1,801 tests in 103 files, `pnpm build`, `docs:check`,
+  `pnpm simulate -- slice-contract-grain`, `pnpm simulate -- slice-contract-breach`,
+  `depth:audit` (15/35 conditions, 28/40 effects used), `card:sync`. The UI was rendered in
+  the existing App render test, not opened in a browser.

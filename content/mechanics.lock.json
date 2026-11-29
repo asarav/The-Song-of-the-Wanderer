@@ -2,14 +2,14 @@
   "version": 1,
   "dialogues": {
     "dlg.ugarit.amnit.meeting": {
-      "hash": "971d366de17ab992",
-      "reason": "M7-T04 prep: standing counsel — every gate and promise now has a person who will answer for it, offered as one option at the top of that conversation and repeatable on every visit",
-      "updatedAt": "2026-11-29T04:07:41.189Z"
+      "hash": "746ee7c7909e70ad",
+      "reason": "M7-T06c contract offers and turn-ins are authored choices in Amnit's, Ada's and Hannu's conversations",
+      "updatedAt": "2026-11-29T21:19:00.045Z"
     },
     "dlg.cyprus.ada.smithy": {
-      "hash": "c965546fc0d60d05",
-      "reason": "Playtest revision: directional promises, result nodes, scene exits and corrected continuity",
-      "updatedAt": "2026-11-28T03:37:37.048Z"
+      "hash": "15fa290ad60c502d",
+      "reason": "M7-T06c contract offers and turn-ins are authored choices in Amnit's, Ada's and Hannu's conversations",
+      "updatedAt": "2026-11-29T21:19:00.045Z"
     },
     "dlg.cyprus.amnit": {
       "hash": "9c65cd209cec67ec",
@@ -147,9 +147,9 @@
       "updatedAt": "2026-11-29T01:49:28.205Z"
     },
     "dlg.ugarit.hannu.gate": {
-      "hash": "ae882772460d03c7",
-      "reason": "M4b model migration: stable choice ids, intents and scene contracts",
-      "updatedAt": "2026-11-28T00:46:40.339Z"
+      "hash": "86bab75ba9e9d664",
+      "reason": "M7-T06c contract offers and turn-ins are authored choices in Amnit's, Ada's and Hannu's conversations",
+      "updatedAt": "2026-11-29T21:19:00.045Z"
     },
     "dlg.ugarit.letter": {
       "hash": "353b5fbeceb20512",

@@ -50,6 +50,24 @@ function assertJournal(ctx: KernelContext, entry: string): void {
 }
 
 describe('slice breadth', () => {
+  it('authors one contract of every kind and schedules the merchant follow-up', () => {
+    const contracts = [...index.contracts.values()]
+    expect(contracts.map((contract) => contract.kind).sort()).toEqual([
+      'delivery',
+      'escort',
+      'find-buyer',
+      'letter',
+      'procurement',
+    ])
+    expect(contracts.every((contract) => contract.terms.at(-1)?.when === undefined)).toBe(true)
+
+    const grain = index.contracts.get('contract.ugarit.grain-palace')
+    expect(grain?.onAccept).toContainEqual({
+      schedule: { event: 'evt.ugarit.contract-merchant-word', inDays: 2 },
+    })
+    expect(index.events.has('evt.ugarit.contract-merchant-word')).toBe(true)
+  })
+
   it.each(dialogues)('has no unreachable node or broken answer in %s', (dialogueId) => {
     const dialogue = index.dialogues.get(dialogueId)
     expect(dialogue, `${dialogueId} is declared but missing`).toBeDefined()

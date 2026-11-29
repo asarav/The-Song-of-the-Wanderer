@@ -1,0 +1,30 @@
+{
+  "id": "contract.cyprus.tin-ada",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Two ingots for the smith",
+  "issuer": { "kind": "character", "id": "char.cyprus.ada" },
+  "kind": "procurement",
+  "summary": "Find two ingots of tin and bring them to Ada's bench.",
+  "goal": {
+    "goods": [{ "item": "good.tin", "quantity": 2 }],
+    "destination": "dest.cyprus",
+    "recipient": "char.cyprus.ada"
+  },
+  "terms": [
+    {
+      "when": { "languageAtLeast": { "language": "lang.cypriot", "tier": "conversational" } },
+      "reward": 38,
+      "deadlineDays": 10
+    },
+    { "reward": 34, "deadlineDays": 10, "penalty": 6 }
+  ],
+  "onComplete": [
+    { "relationship": { "character": "char.cyprus.ada", "dimension": "trust", "delta": 1 } }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Late Cypriot bronze working, general"],
+    "notes": "Ada needs tin for the season's bronze. The price is play scale."
+  }
+}

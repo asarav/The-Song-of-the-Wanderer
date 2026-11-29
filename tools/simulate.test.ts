@@ -8,6 +8,8 @@ import { formatTrace, runScenario } from '../src/engine/testing'
 const scenarios = [
   'slice-ada-tin',
   'slice-cargo-hold',
+  'slice-contract-breach',
+  'slice-contract-grain',
   'slice-crossing',
   'slice-cyprus-counter',
   'slice-cyprus-return',

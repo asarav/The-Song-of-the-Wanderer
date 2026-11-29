@@ -1,0 +1,28 @@
+{
+  "id": "evt.ugarit.contract-merchant-word",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "A word about the grain",
+  "scope": {
+    "destinations": ["dest.ugarit"]
+  },
+  "conditions": {
+    "all": [
+      { "contractStatus": { "contract": "contract.ugarit.grain-palace" } }
+    ]
+  },
+  "priority": 35,
+  "major": false,
+  "once": true,
+  "pool": "market",
+  "tags": ["contract", "trade", "palace"],
+  "effects": [
+    { "journal": { "entry": "journal.slice.rumour" } }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The merchant house's answer to the palace's grain buying; it is talk, not a standing change."
+  }
+}

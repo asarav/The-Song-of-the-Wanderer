@@ -1,17 +1,17 @@
 # Status
 
-**Updated:** 2026-11-29 · **Phase:** M7 in progress — T01–T05 complete; T06a–T06b complete, T06c next
-**Health:** `pnpm check` green (21 gates) · 1,793 tests in 104 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `pnpm build` succeeds
+**Updated:** 2026-11-29 · **Phase:** M7 in progress — T01–T06 complete; T07 is next
+**Health:** `pnpm check` green (21 gates) · 1,801 tests in 103 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `pnpm build` succeeds
 **Closed milestones:** M0, M1, M2, M3, M4, M4b, M4c, M5, M6
 **Accepted evidence gaps:** M4 — four unticked evaluation items (three persona sessions, the fresh-reader session, price/duration tuning and the cut decision). Gate A passed under ADR-0017; the fresh-reader condition was met in M4b. Recorded and accepted, not open work.
-**Active task:** M7-T06c — five contract templates, the slice and a scenario
+**Active task:** none — M7-T06 complete; M7-T07 (transport schedules) is next
 
 This file is the shared memory between sessions. Rewrite it at the end of a work
 session; do not append. History belongs in `WORKLOG.md`.
 
 ## Where the project is
 
-- **M4b, M4c, M5, M6 and M7-T01–T04 are closed.** Eras, phases, seasons, observances
+- **M4b, M4c, M5, M6 and M7-T01–T06 are closed.** Eras, phases, seasons, observances
   and astronomy are authored data; facts are declared, asserted and cited; characters have
   definitions, itineraries, obligations, reactions, memory and authored arcs; families
   carry generations and inheritance across a hundred-year jump; two regions have their own
@@ -114,6 +114,10 @@ session; do not append. History belongs in `WORKLOG.md`.
   snapshotted at acceptance, so reputation or language cannot rewrite a deal. The Status
   screen lists open contracts before closed; a penalty is shown only when the destination's
   speech is at least conversational, and otherwise says the clause cannot be read.
+- **Five contracts bind the slice** (T06c): grain for the palace, tin for Ada, Sibtu
+  escorted to Cyprus, Hannu's letter for Shipti, and a buyer for Kinyras's copper. Grain
+  and tin are playable from existing conversations; the merchant/palace tension has one
+  scheduled storylet. `docs/design/contracts.md` is the canon note.
 - **Powers are local** (ADR-0028): each belongs to one religion, a cult keeps a subset, and
   a duplicate power id is a registry error. Works carry real variants; knowledge remembers
   which one was heard. Names are checked against their culture's stock, with reasoned
@@ -129,8 +133,8 @@ session; do not append. History belongs in `WORKLOG.md`.
 
 ## Open work
 
-- **M7-T06** — T06a and T06b are closed. T06c authors the five templates, playable
-  turn-ins and a scenario, and adds the design note before its JSON.
+- **M7-T07** — transport schedules and bookable departures. Contract turn-ins stay
+  authored scenes; no market watcher will complete a contract in the background.
 - **M7b — the protagonist's own account** — the §5.7 stance (embrace, reject, investigate,
   undecided): one authored record, no meter, no answer. Planned after M7-T10; milestone
   file and ADR-0033 are in the tree.

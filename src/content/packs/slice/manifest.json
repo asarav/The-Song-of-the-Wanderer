@@ -117,6 +117,7 @@
       "evt.ugarit.refugee-ask",
       "evt.ugarit.letter-followup",
       "evt.ugarit.market-rumour",
+      "evt.ugarit.contract-merchant-word",
       "evt.cyprus.arrival",
       "evt.cyprus.copper-offer",
       "evt.cyprus.return-letter",
@@ -241,6 +242,13 @@
       "codex.religion.levant",
       "codex.religion.cyprus",
       "codex.work.hymn-ninshubur"
+    ],
+    "contracts": [
+      "contract.ugarit.grain-palace",
+      "contract.cyprus.tin-ada",
+      "contract.ugarit.escort-sibtu",
+      "contract.ugarit.letter-shipti",
+      "contract.cyprus.copper-buyer"
     ],
     "families": [
       "family.cyprus.smithy",

@@ -1,0 +1,37 @@
+{
+  "id": "contract.ugarit.letter-shipti",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "A letter for Shipti",
+  "issuer": { "kind": "character", "id": "char.ugarit.hannu" },
+  "kind": "letter",
+  "summary": "Carry Hannu's sealed letter across to Shipti's inn and put it in her hand.",
+  "goal": {
+    "pass": "pass.ugarit.shipti-letter",
+    "recipient": "char.cyprus.shipti",
+    "destination": "dest.cyprus"
+  },
+  "terms": [{ "reward": 12, "deadlineDays": 14, "penalty": 3 }],
+  "onAccept": [
+    {
+      "grantPass": {
+        "id": "pass.ugarit.shipti-letter",
+        "kind": "letter",
+        "text": "Hannu's sealed letter, addressed to Shipti and stamped with the palace mark.",
+        "issuer": { "kind": "character", "id": "char.ugarit.hannu" },
+        "authority": "faction.ugarit.palace"
+      }
+    }
+  ],
+  "onComplete": [
+    {
+      "relationship": { "character": "char.cyprus.shipti", "dimension": "trust", "delta": 1 }
+    }
+  ],
+  "onFail": [{ "revokePass": "pass.ugarit.shipti-letter" }],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "A letter is a pass in this build, not an object; the seal makes it a palace right."
+  }
+}

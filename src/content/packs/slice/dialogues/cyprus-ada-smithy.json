@@ -47,6 +47,47 @@
       "text": "You are standing in the light.\n\nShe does not stop working. The hammer comes down, the piece turns, the hammer comes down. A girl of about nine — her daughter — is sorting charcoal by size and watching you instead. \"If you are buying, **the price is on the wall**. If you are selling, put it on the scale. If you are admiring, admire from the door; the sparks have opinions.\"",
       "choices": [
         {
+          "text": "Do you need tin brought in?",
+          "conditions": {
+            "not": {
+              "contractStatus": { "contract": "contract.cyprus.tin-ada" }
+            }
+          },
+          "effects": [
+            {
+              "acceptContract": { "contract": "contract.cyprus.tin-ada" }
+            }
+          ],
+          "next": "contract-tin",
+          "id": "do-you-need-tin",
+          "intent": "probe"
+        },
+        {
+          "text": "I have the two ingots.",
+          "conditions": {
+            "all": [
+              {
+                "contractStatus": {
+                  "contract": "contract.cyprus.tin-ada",
+                  "status": "open"
+                }
+              },
+              {
+                "itemAtLeast": { "item": "good.tin", "quantity": 2 }
+              }
+            ]
+          },
+          "unavailableNote": "You do not have two ingots to put on her scale.",
+          "effects": [
+            {
+              "completeContract": { "contract": "contract.cyprus.tin-ada" }
+            }
+          ],
+          "next": "contract-tin-paid",
+          "id": "i-have-the-two",
+          "intent": "help"
+        },
+        {
           "text": "I have tin.",
           "conditions": {
             "itemAtLeast": {
@@ -102,6 +143,47 @@
     "again-tin": {
       "text": "She remembers the weight before she remembers your face.\n\n\"More tin? **Put it on the scale**. Do not tell me it is good; the scale decides.\" The girl has stopped sorting and is watching the pan, and Ada does not tell her to look away. \"You can watch,\" she says, to the girl. \"You will be weighing it yourself soon enough.\"",
       "choices": [
+        {
+          "text": "Do you need tin brought in?",
+          "conditions": {
+            "not": {
+              "contractStatus": { "contract": "contract.cyprus.tin-ada" }
+            }
+          },
+          "effects": [
+            {
+              "acceptContract": { "contract": "contract.cyprus.tin-ada" }
+            }
+          ],
+          "next": "contract-tin",
+          "id": "do-you-need-tin",
+          "intent": "probe"
+        },
+        {
+          "text": "I have the two ingots.",
+          "conditions": {
+            "all": [
+              {
+                "contractStatus": {
+                  "contract": "contract.cyprus.tin-ada",
+                  "status": "open"
+                }
+              },
+              {
+                "itemAtLeast": { "item": "good.tin", "quantity": 2 }
+              }
+            ]
+          },
+          "unavailableNote": "You do not have two ingots to put on her scale.",
+          "effects": [
+            {
+              "completeContract": { "contract": "contract.cyprus.tin-ada" }
+            }
+          ],
+          "next": "contract-tin-paid",
+          "id": "i-have-the-two",
+          "intent": "help"
+        },
         {
           "text": "I have tin.",
           "conditions": {
@@ -307,6 +389,35 @@
           "text": "Try to remember it anyway.",
           "next": null,
           "id": "try-to-remember-it",
+          "intent": "reveal"
+        }
+      ]
+    },
+    "contract-tin": {
+      "beatArt": [
+        "art.cyprus.smithy"
+      ],
+      "text": "She does not stop the hammer. \"Two ingots. Not the gray stuff.\" The girl writes a mark on the charcoal board and Ada lets her. \"You bring them here, I weigh them, and the yard hears that I paid before it hears what I paid. **Ten days**. After that I buy from someone who is standing in front of me.\"",
+      "choices": [
+        {
+          "text": "Two ingots in ten days.",
+          "next": null,
+          "id": "two-ingots-in-ten",
+          "intent": "help"
+        }
+      ]
+    },
+    "contract-tin-paid": {
+      "beatArt": [
+        "art.cyprus.ada",
+        "art.cyprus.smithy"
+      ],
+      "text": "She weighs both ingots, then the two together, then one alone. \"Good.\" The silver is counted onto the bench in a stack she does not bother to hide. \"Tell the yard you sold to Ada. They will not believe you, but it will make them ask.\"\n\nThe girl has already taken the ingots to the rack.",
+      "choices": [
+        {
+          "text": "Take the silver.",
+          "next": null,
+          "id": "take-the-contract-silver",
           "intent": "reveal"
         }
       ]
