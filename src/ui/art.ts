@@ -58,7 +58,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'good',
     horizon: 'A',
     src: file('good-bronze.jpg'),
-    alt: 'Broken bronze axe heads, bent sickle blades and casting offcuts piled on coarse linen.',
+    alt: 'A broken bronze axe head and casting offcuts resting on coarse burlap.',
   },
   'art.good.tin': {
     id: 'art.good.tin',
