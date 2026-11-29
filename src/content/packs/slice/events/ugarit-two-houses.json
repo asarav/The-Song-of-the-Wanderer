@@ -1,0 +1,54 @@
+{
+  "id": "evt.ugarit.two-houses",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "local",
+  "title": "Two houses, one errand",
+  "scope": {
+    "destinations": [
+      "dest.ugarit"
+    ]
+  },
+  "conditions": {
+    "all": [
+      {
+        "factionStanding": {
+          "faction": "faction.ugarit.palace",
+          "dimension": "standing",
+          "atLeast": 1
+        }
+      },
+      {
+        "factionStanding": {
+          "faction": "faction.ugarit.merchants",
+          "dimension": "standing",
+          "atLeast": 1
+        }
+      }
+    ]
+  },
+  "priority": 40,
+  "major": true,
+  "once": true,
+  "effects": [
+    {
+      "faction": {
+        "faction": "faction.ugarit.palace",
+        "dimension": "suspicion",
+        "delta": 1
+      }
+    },
+    {
+      "faction": {
+        "faction": "faction.ugarit.merchants",
+        "dimension": "suspicion",
+        "delta": 1
+      }
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Conflicting loyalties, authored: both houses notice a traveller who is useful to both, and neither resolves the tension by itself. Invented."
+  }
+}

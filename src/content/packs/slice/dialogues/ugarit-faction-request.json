@@ -42,6 +42,12 @@
                 "dimension": "standing",
                 "delta": -1
               }
+            },
+            {
+              "reputation": {
+                "key": "dest.ugarit",
+                "band": "suspect"
+              }
             }
           ],
           "next": "refuse",
@@ -70,6 +76,18 @@
             {
               "journal": {
                 "entry": "journal.slice.faction-request"
+              }
+            },
+            {
+              "reputation": {
+                "key": "dest.ugarit",
+                "band": "noted"
+              }
+            },
+            {
+              "schedule": {
+                "event": "evt.ugarit.two-houses",
+                "inDays": 3
               }
             }
           ],

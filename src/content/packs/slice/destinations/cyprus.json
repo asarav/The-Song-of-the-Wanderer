@@ -95,13 +95,44 @@
       "description": "Two rooms and a courtyard where travelers are fed and quietly assessed.",
       "cast": [
         "char.cyprus.shipti"
+      ],
+      "gates": [
+        {
+          "id": "gate.cyprus.inn-lodging",
+          "kind": "lodging",
+          "when": {
+            "any": [
+              {
+                "factionStanding": {
+                  "faction": "faction.ugarit.merchants",
+                  "dimension": "standing",
+                  "atLeast": 1
+                }
+              },
+              {
+                "relationship": {
+                  "character": "char.cyprus.shipti",
+                  "dimension": "trust",
+                  "atLeast": 2
+                }
+              }
+            ]
+          },
+          "note": "Shipti keeps the rooms for people she can name. She cannot name you yet."
+        }
       ]
     }
   ],
   "day": {
     "events": [
-      { "event": "evt.cyprus.day-charcoal", "weight": 2 },
-      { "event": "evt.cyprus.day-enkomi-news", "weight": 1 }
+      {
+        "event": "evt.cyprus.day-charcoal",
+        "weight": 2
+      },
+      {
+        "event": "evt.cyprus.day-enkomi-news",
+        "weight": 1
+      }
     ]
   },
   "night": {

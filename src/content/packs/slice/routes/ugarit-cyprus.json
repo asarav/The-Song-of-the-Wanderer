@@ -74,40 +74,137 @@
   ],
   "requirements": {
     "any": [
-      { "flag": "met.tiro" },
-      { "languageAtLeast": { "language": "lang.akkadian", "tier": "basic" } }
+      {
+        "flag": "met.tiro"
+      },
+      {
+        "languageAtLeast": {
+          "language": "lang.akkadian",
+          "tier": "basic"
+        }
+      }
     ]
   },
   "requirementsNote": "No master will take you without a word in Akkadian or a captain who knows your face.",
+  "gates": [
+    {
+      "id": "gate.ugarit-crossing-checkpoint",
+      "kind": "checkpoint",
+      "when": {
+        "any": [
+          {
+            "hasPass": "pass.ugarit.palace-letter"
+          },
+          {
+            "not": {
+              "factionStanding": {
+                "faction": "faction.ugarit.palace",
+                "dimension": "suspicion",
+                "atLeast": 2
+              }
+            }
+          }
+        ]
+      },
+      "note": "The palace checkpoint holds the crossing for anyone it is watching, unless a sealed letter says otherwise."
+    },
+    {
+      "id": "gate.ugarit-crossing-toll",
+      "kind": "toll",
+      "when": {
+        "all": []
+      },
+      "fee": 1,
+      "note": "A clerk takes his fee at the mole before the boat is allowed out."
+    }
+  ],
   "exhaustionDialogue": "dlg.travel.exhaustion",
-  "closedWhen": { "flag": "route.ugarit-cyprus.closed" },
+  "closedWhen": {
+    "flag": "route.ugarit-cyprus.closed"
+  },
   "closureNote": "The harbor is closed to departures.",
   "encounters": [
-    { "event": "evt.travel.squall", "weight": 3 },
-    { "event": "evt.travel.fellow-sailor", "weight": 3 },
-    { "event": "evt.travel.wreckage", "weight": 1 },
-    { "event": "evt.travel.checkpoint", "weight": 2 },
-    { "event": "evt.travel.quiet-night", "weight": 3 },
-    { "event": "evt.travel.refugees", "weight": 1 },
-    { "event": "evt.travel.cargo-shift", "weight": 2 },
-    { "event": "evt.travel.harbour-talk", "weight": 2 },
-    { "event": "evt.travel.spring", "weight": 2 }
+    {
+      "event": "evt.travel.squall",
+      "weight": 3
+    },
+    {
+      "event": "evt.travel.fellow-sailor",
+      "weight": 3
+    },
+    {
+      "event": "evt.travel.wreckage",
+      "weight": 1
+    },
+    {
+      "event": "evt.travel.checkpoint",
+      "weight": 2
+    },
+    {
+      "event": "evt.travel.quiet-night",
+      "weight": 3
+    },
+    {
+      "event": "evt.travel.refugees",
+      "weight": 1
+    },
+    {
+      "event": "evt.travel.cargo-shift",
+      "weight": 2
+    },
+    {
+      "event": "evt.travel.harbour-talk",
+      "weight": 2
+    },
+    {
+      "event": "evt.travel.spring",
+      "weight": 2
+    }
   ],
-  "encountersPerJourney": { "min": 1, "max": 2 },
+  "encountersPerJourney": {
+    "min": 1,
+    "max": 2
+  },
   "hazard": {
     "baseChance": 14,
     "outcomes": [
-      { "event": "evt.travel.rescue-caravan", "weight": 2, "kind": "rescue" },
-      { "event": "evt.travel.rescue-patrol", "weight": 2, "kind": "rescue" },
-      { "event": "evt.travel.rescue-healer", "weight": 2, "kind": "rescue" },
-      { "event": "evt.travel.peril-thirst", "weight": 2, "kind": "setback" },
-      { "event": "evt.travel.peril-fever", "weight": 1, "kind": "setback" },
-      { "event": "evt.travel.peril-wreck", "weight": 1, "kind": "grave" }
+      {
+        "event": "evt.travel.rescue-caravan",
+        "weight": 2,
+        "kind": "rescue"
+      },
+      {
+        "event": "evt.travel.rescue-patrol",
+        "weight": 2,
+        "kind": "rescue"
+      },
+      {
+        "event": "evt.travel.rescue-healer",
+        "weight": 2,
+        "kind": "rescue"
+      },
+      {
+        "event": "evt.travel.peril-thirst",
+        "weight": 2,
+        "kind": "setback"
+      },
+      {
+        "event": "evt.travel.peril-fever",
+        "weight": 1,
+        "kind": "setback"
+      },
+      {
+        "event": "evt.travel.peril-wreck",
+        "weight": 1,
+        "kind": "grave"
+      }
     ]
   },
   "provenance": {
     "confidence": "strongly-supported",
-    "sources": ["Late Bronze Age eastern Mediterranean maritime exchange, general"],
+    "sources": [
+      "Late Bronze Age eastern Mediterranean maritime exchange, general"
+    ],
     "notes": "A sea crossing between the Levantine coast and Cyprus is plausible and well attested in general terms. The specific route, timings, and fares are game abstraction."
   }
 }

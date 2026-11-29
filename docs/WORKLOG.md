@@ -2231,3 +2231,29 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
   was rewritten.
 - Verification: 1,577 tests in 90 files; `pnpm check` 21/21; `pnpm build` passes. Not
   pushed and no PR opened.
+
+## 2026-11-29 — M7-T02a/T02b passes, gates and political consequences
+- Split M7-T02 into two sessions in the milestone file, the way M4b and M4c were split,
+  because the model and the slice content are separate passes.
+- Added `narrative.passes`: a right with an issuer, authority, grant day and revocation,
+  granted and revoked idempotently with `PassGranted`/`PassRevoked`. It stays apart from
+  personal promises and institutional obligations.
+- Added authored `gates` inline on places and routes: one DSL condition, one refusal
+  sentence, an optional place action and an optional toll fee. A shut gate filters the
+  action it closes and reports why; it changes no state. A toll is charged once at
+  departure with the fare and reported as `TollPaid`.
+- Added condition atoms `hasPass`, `obligationOpen` and `reputationBand`, and effects
+  `grantPass`, `revokePass`, `openObligation`, `settleObligation` and `reputation`. Local
+  reputation stays a band and never touches faction standing.
+- Save v11 adds the pass ledger for v10 saves. Updated the save fixtures and the golden
+  opening-state projection; promises and obligations are untouched.
+- Authored the slice's access: a palace audience, a market the palace can shut, a harbour
+  toll, the Cyprus inn's lodging, and a crossing checkpoint. The palace letter now grants a
+  pass (burning it does not); two existing outcomes set Ugarit's local band; one
+  conflicting-loyalty event is scheduled by the palace errand, raises suspicion on both
+  houses, and settles nothing.
+- ADR-0027 records passes, inline gates, the no-resolution rule and the deferral of
+  `ObjectDef` to T09. No region, route, character, faction, good or scene was added beyond
+  that one effects-only event.
+- Verification: 1,612 tests in 92 files; `pnpm check` 21/21; `pnpm build` passes. Committed
+  as M7-T02a and M7-T02b; not pushed and no PR opened.

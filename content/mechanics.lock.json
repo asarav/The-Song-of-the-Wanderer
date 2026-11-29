@@ -142,9 +142,9 @@
       "updatedAt": "2026-11-28T00:46:40.339Z"
     },
     "dlg.ugarit.faction-request": {
-      "hash": "e811448511b4e744",
-      "reason": "M4b model migration: stable choice ids, intents and scene contracts",
-      "updatedAt": "2026-11-28T00:46:40.339Z"
+      "hash": "6c450c28d987d694",
+      "reason": "M7-T02b: the palace letter grants a pass, and the palace errand schedules the two-houses loyalty event",
+      "updatedAt": "2026-11-29T01:49:28.205Z"
     },
     "dlg.ugarit.hannu.gate": {
       "hash": "ae882772460d03c7",
@@ -152,9 +152,9 @@
       "updatedAt": "2026-11-28T00:46:40.339Z"
     },
     "dlg.ugarit.letter": {
-      "hash": "57dfd570b6e8effe",
-      "reason": "M4b model migration: stable choice ids, intents and scene contracts",
-      "updatedAt": "2026-11-28T00:46:40.339Z"
+      "hash": "353b5fbeceb20512",
+      "reason": "M7-T02b: the palace letter grants a pass, and the palace errand schedules the two-houses loyalty event",
+      "updatedAt": "2026-11-29T01:49:28.205Z"
     },
     "dlg.ugarit.mystery": {
       "hash": "4d03b1f0eec167a5",

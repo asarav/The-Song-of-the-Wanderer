@@ -24,11 +24,31 @@ history through authored rules — without an economic simulation.
 
 ### M7-T02 — Political consequences
 
-- [ ] Access gates: audience, market restrictions, tolls, safe passage, lodging.
-- [ ] Route permissions and checkpoints driven by faction control and letters.
-- [ ] Conflicting loyalties with authored suspicion effects.
-- [ ] Local reputation distinct from faction standing.
-- [ ] Tests: a favor opens one route and closes another; a letter changes a checkpoint.
+Split into two sessions the way M4b and M4c were, because the model and the slice content
+are separate passes.
+
+#### M7-T02a — Passes, gates and access (engine model)
+
+- [x] `narrative.passes`: a right with an issuer, a grant day and a revocation; save v11.
+- [x] `gates` inline on places and routes: one condition, one refusal sentence, an optional
+      action and an optional toll fee.
+- [x] Conditions `hasPass`, `obligationOpen`, `reputationBand`; effects `grantPass`,
+      `revokePass`, `openObligation`, `settleObligation`, `reputation`.
+- [x] A toll is charged once at departure with the fare and reported as `TollPaid`.
+- [x] A shut gate filters the action it closes and explains itself; it changes no state.
+- [x] Tests: a favour opens one route and closes another, a letter opens a checkpoint, local
+      reputation apart from faction standing, v10 → v11 migration.
+
+#### M7-T02b — Political consequences in the slice
+
+- [x] Access gates: the palace audience, a market the palace can shut, the harbour toll, the
+      inn's lodging, the crossing checkpoint.
+- [x] The palace letter becomes a pass; burning it leaves the traveller without one.
+- [x] One authored conflicting-loyalty event, scheduled by the palace errand, raising
+      suspicion on both houses and resolving nothing.
+- [x] Local reputation set by two existing outcomes, apart from palace standing.
+- [x] Tests: the crossing holds a watched traveller and opens on the letter; the market
+      shuts; the inn asks to be able to name you; the loyalty event resolves nothing.
 
 ### M7-T03 — Culture, religion, and cultural works
 

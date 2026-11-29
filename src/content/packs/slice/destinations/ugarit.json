@@ -54,6 +54,23 @@
       ],
       "actions": [
         "trade"
+      ],
+      "gates": [
+        {
+          "id": "gate.ugarit.market-watch",
+          "kind": "market",
+          "action": "trade",
+          "when": {
+            "not": {
+              "factionStanding": {
+                "faction": "faction.ugarit.palace",
+                "dimension": "suspicion",
+                "atLeast": 2
+              }
+            }
+          },
+          "note": "A palace clerk stands at the end of the row. The stalls are closed to anyone the palace is watching."
+        }
       ]
     },
     {
@@ -86,6 +103,27 @@
       "description": "Officials, petitioners, and a scribe who decides who is worth the gate's time.",
       "cast": [
         "char.ugarit.yada"
+      ],
+      "gates": [
+        {
+          "id": "gate.ugarit.palace-audience",
+          "kind": "audience",
+          "when": {
+            "any": [
+              {
+                "hasPass": "pass.ugarit.palace-letter"
+              },
+              {
+                "factionStanding": {
+                  "faction": "faction.ugarit.palace",
+                  "dimension": "standing",
+                  "atLeast": 1
+                }
+              }
+            ]
+          },
+          "note": "The scribe takes your name and asks you to come back when the palace has heard of you."
+        }
       ]
     },
     {
@@ -143,8 +181,14 @@
   ],
   "day": {
     "events": [
-      { "event": "evt.ugarit.day-water-line", "weight": 2 },
-      { "event": "evt.ugarit.day-gate-queue", "weight": 1 }
+      {
+        "event": "evt.ugarit.day-water-line",
+        "weight": 2
+      },
+      {
+        "event": "evt.ugarit.day-gate-queue",
+        "weight": 1
+      }
     ]
   },
   "night": {

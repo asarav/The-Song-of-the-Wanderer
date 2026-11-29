@@ -132,7 +132,8 @@
       "evt.ugarit.temple-hymn-short",
       "evt.cyprus.yard-pouring",
       "evt.ugarit.market-weighing",
-      "evt.cyprus.harbour-net"
+      "evt.cyprus.harbour-net",
+      "evt.ugarit.two-houses"
     ],
     "dialogues": [
       "dlg.slice.opening",

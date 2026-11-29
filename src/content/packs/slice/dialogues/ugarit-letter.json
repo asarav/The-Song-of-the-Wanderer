@@ -24,6 +24,24 @@
                 "dimension": "suspicion",
                 "delta": 1
               }
+            },
+            {
+              "grantPass": {
+                "id": "pass.ugarit.palace-letter",
+                "kind": "letter",
+                "text": "The tablet with your name on the outside and Hannu’s hand inside, kept as proof that the palace called you.",
+                "issuer": {
+                  "kind": "character",
+                  "id": "char.ugarit.hannu"
+                },
+                "authority": "faction.ugarit.palace"
+              }
+            },
+            {
+              "reputation": {
+                "key": "dest.ugarit",
+                "band": "noted"
+              }
             }
           ],
           "next": "gate",
