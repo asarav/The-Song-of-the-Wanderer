@@ -3,10 +3,125 @@
   "pack": "pack.core",
   "contentVersion": 1,
   "name": "Cypriot harbor",
+  "names": {
+    "order": "given-first",
+    "elements": ["ada", "kiny", "shipt", "kinyr"],
+    "theophoric": ["ada", "shipt"],
+    "pattern": "A short name of the household or the workshop, with the divine element carried in a few families only; the island writes fewer names than the coast does.",
+    "exceptions": []
+  },
+  "address": [
+    {
+      "id": "address.cyprus.stranger",
+      "audience": "stranger",
+      "text": "A stranger is asked what he has come to buy before he is asked his name.",
+      "register": "plain"
+    },
+    {
+      "id": "address.cyprus.guest",
+      "audience": "guest",
+      "text": "A guest is given the seat nearest the fire and is not asked to explain himself on the first evening.",
+      "register": "formal"
+    },
+    {
+      "id": "address.cyprus.superior",
+      "audience": "superior",
+      "text": "The master of a yard is addressed by the yard's name, not his own, while work is in front of him.",
+      "register": "formal"
+    },
+    {
+      "id": "address.cyprus.peer",
+      "audience": "peer",
+      "text": "Equals are called by name and by the work they are doing at that moment.",
+      "register": "plain"
+    },
+    {
+      "id": "address.cyprus.household",
+      "audience": "household",
+      "text": "Inside the household the short name is used, and the yard name is left at the door.",
+      "register": "familiar"
+    }
+  ],
   "notes": "Copper-working settlements tied to Aegean, Anatolian, and Levantine traffic. Obligations run through workshops and households rather than a single court.",
+  "kinship": [
+    {
+      "id": "kinship.cyprus.workshop",
+      "text": "A workshop is a household with a furnace: the master's people, his apprentices, and whoever he has taken in from inland."
+    },
+    {
+      "id": "kinship.cyprus.widow",
+      "text": "A widow keeps her husband's yard and its debts if she keeps its people; the island has no palace to decide otherwise."
+    }
+  ],
+  "hospitality": [
+    {
+      "id": "hospitality.cyprus.fire",
+      "text": "A traveller is given the fire and a place to sleep before the household asks what he is carrying."
+    },
+    {
+      "id": "hospitality.cyprus.leave",
+      "text": "A guest who stays past three days is expected to work or to say why he is staying."
+    }
+  ],
+  "taboos": [
+    {
+      "id": "taboo.cyprus.furnace",
+      "text": "A stranger does not touch the furnace mouth; the smith's word for the metal is not spoken while the slag is running."
+    },
+    {
+      "id": "taboo.cyprus.shrine",
+      "text": "Nothing is taken from the shrine shelf, not even a broken figure; what is left there stays there."
+    }
+  ],
+  "purity": [
+    {
+      "id": "purity.cyprus.sea",
+      "text": "A body taken from the sea is buried outside the wall, and the household keeps away from the water for a day."
+    }
+  ],
+  "dress": [
+    {
+      "id": "dress.cyprus.workshop",
+      "text": "Leather apron and bare arms in the yard; a cloak and a bronze pin mean a man is going to the harbor to talk to strangers."
+    }
+  ],
+  "food": [
+    {
+      "id": "food.cyprus.pulse",
+      "text": "Pulse, cheese, and bread; the copper work is fed on what keeps, and fresh meat follows a sacrifice."
+    }
+  ],
+  "bodyLanguage": [
+    {
+      "id": "body.cyprus.scale",
+      "text": "A bargain is closed by both hands on the beam, not by a handshake; letting go first is the concession."
+    }
+  ],
+  "law": [
+    {
+      "id": "law.cyprus.yard",
+      "text": "The yard master hears what happens in the yard; the harbor's elders hear what crosses between yards, and their word is a report, not a sentence."
+    }
+  ],
+  "materialCulture": [
+    {
+      "id": "material.cyprus.ingot",
+      "text": "Copper is cast into oxhide ingots and stamped with the yard's mark before it is weighed."
+    }
+  ],
+  "currencyConventions": [
+    {
+      "id": "currency.cyprus.copper",
+      "text": "Copper by weight and silver by weight, with the yard's own count for both; a price in shekels is a coast habit."
+    }
+  ],
+  "festivals": ["obs.cyprus.copper-pouring"],
+  "art": ["work.cyprus.harbour-work-song"],
+  "music": ["work.cyprus.harbour-work-song"],
+  "religions": ["religion.cyprus.harbour"],
   "provenance": {
     "confidence": "plausible",
     "sources": ["Late Cypriot material culture, general"],
-    "notes": "A composite harbor culture; the island held several polities."
+    "notes": "A composite harbor culture; the island held several polities. The customs are plausible for a copper-working community."
   }
 }

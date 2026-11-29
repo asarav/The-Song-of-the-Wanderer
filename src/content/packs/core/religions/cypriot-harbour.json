@@ -1,0 +1,99 @@
+{
+  "id": "religion.cyprus.harbour",
+  "pack": "pack.core",
+  "contentVersion": 1,
+  "name": "The powers of the island",
+  "culture": "culture.cyprus.harbour",
+  "powers": [
+    {
+      "id": "power.cyprus.great-goddess",
+      "name": "the great goddess of the island",
+      "epithets": ["the one above the harbor"],
+      "domains": ["fertility", "the harbor", "the household's dead"],
+      "character": "Generous to those who leave something and silent to those who ask for a sign; the shrine's fire is her answer.",
+      "provenance": {
+        "confidence": "plausible",
+        "sources": ["Late Cypriot figurine and sanctuary evidence, general"],
+        "notes": "A great female power is widely inferred from Cypriot material; her name is not recorded and is not invented here."
+      }
+    },
+    {
+      "id": "power.cyprus.storm",
+      "name": "the weather over the ridge",
+      "domains": ["storm", "the mountain", "the year's water"],
+      "character": "Comes down from the ridge without warning and is spoken of with the same word as a bad temper.",
+      "provenance": {
+        "confidence": "plausible",
+        "sources": ["Late Cypriot material culture, general"],
+        "notes": "Weather powers are plausible in the island's traditions; this one is a composite, unnamed in the sources."
+      }
+    },
+    {
+      "id": "power.cyprus.smith",
+      "name": "the one at the furnace",
+      "domains": ["copper", "craft", "the yard"],
+      "character": "Judged by the ingot, not the prayer; a bad cast is a fault in the man, not in the power.",
+      "provenance": {
+        "confidence": "plausible",
+        "sources": ["Late Cypriot copper production, general"],
+        "notes": "A craft power attached to copper working is a plausible reconstruction; the yard's cult is invented."
+      }
+    },
+    {
+      "id": "power.cyprus.sea",
+      "name": "the water between",
+      "domains": ["the strait", "crossing", "what the current keeps"],
+      "character": "Not the whole sea and not the weather: the water a crossing has to be argued with, called by the name sailors use for it.",
+      "provenance": {
+        "confidence": "plausible",
+        "sources": ["Eastern Mediterranean maritime practice, general"],
+        "notes": "A local power of the crossing is invented; the practice of naming the water a crew must cross is plausible."
+      }
+    },
+    {
+      "id": "power.cyprus.ancestor",
+      "name": "the household's own dead",
+      "domains": ["inheritance", "the yard", "the name"],
+      "character": "Present at the pouring and at the reading of a will; a household that forgets them is said to cast badly.",
+      "provenance": {
+        "confidence": "plausible",
+        "sources": ["Late Cypriot burial and household evidence, general"],
+        "notes": "Ancestor observance in a workshop household is plausible; the specifics are invented."
+      }
+    }
+  ],
+  "practices": [
+    {
+      "id": "practice.cyprus.votive",
+      "text": "A promise is left at the shrine as a small clay figure; what is left is not taken back."
+    },
+    {
+      "id": "practice.cyprus.pouring",
+      "text": "At the copper pouring the yard's master speaks for the household and the fire is given the first of the metal."
+    }
+  ],
+  "festivals": ["obs.cyprus.copper-pouring"],
+  "sacredPlaces": ["act.cyprus.harbour"],
+  "clergy": [
+    { "role": "priestess of the shrine", "who": "char.cyprus.shipti" }
+  ],
+  "texts": ["work.cyprus.harbour-work-song"],
+  "taboos": [
+    {
+      "id": "taboo.cyprus.shelf",
+      "text": "The shelf of figures belongs to the shrine; a man who takes one is not fined, he is simply not given work."
+    }
+  ],
+  "secrecy": "reserved",
+  "disagreement": [
+    {
+      "id": "disagreement.cyprus.sea",
+      "text": "The crews call the water between by its own name; the shrine calls it part of the goddess's gift and does not use the sailors' word."
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["Late Cypriot material culture, general", "Cypro-Minoan corpus, general"],
+    "notes": "A composite island tradition. The goddess is not named because no name survives; the other powers are invented for play."
+  }
+}

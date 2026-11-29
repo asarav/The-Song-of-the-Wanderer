@@ -1,0 +1,36 @@
+{
+  "id": "work.levant.hymn-ninshubur",
+  "pack": "pack.core",
+  "contentVersion": 1,
+  "name": "The hymn of the messenger",
+  "kind": "song",
+  "culture": "culture.levant.coastal",
+  "language": "lang.ugaritic",
+  "medium": "voice and a small drum",
+  "variants": [
+    {
+      "id": "long",
+      "text": "The long version names Ninshubur in the fourth line and again at the end, and the room holds the name twice.",
+      "context": "The temple's own wording, kept by the singer.",
+      "performer": "char.ugarit.belet"
+    },
+    {
+      "id": "short",
+      "text": "The palace's version is four lines shorter and the name does not survive the cut; what is left is a hymn about a road.",
+      "context": "Sent by the palace for the feast.",
+      "performer": "char.ugarit.belet"
+    },
+    {
+      "id": "misremembered",
+      "text": "A man in the market sings it with the name in the wrong place, and the line still works, which is the troubling part.",
+      "context": "Heard from a porter, not from the temple."
+    }
+  ],
+  "knowledge": ["ninshubur.in-the-hymn", "ninshubur.a-messengers-name"],
+  "performanceContext": "Sung at the feast, and hummed while working; the temple owns the words and the palace owns the occasion.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Ninshubur in Sumerian and Akkadian sources, general"],
+    "notes": "The name and the messenger role are documented; this hymn, its variants and its dispute are invented for play."
+  }
+}

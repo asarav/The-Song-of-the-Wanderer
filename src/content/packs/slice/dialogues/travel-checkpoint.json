@@ -45,6 +45,13 @@
             },
             {
               "flag": "passed.checkpoint.by-seal"
+            },
+            { "learnPower": "power.levant.el" },
+            {
+              "grantKnack": {
+                "id": "knack.reference",
+                "reason": "A palace seal and a named scribe got you through a checkpoint"
+              }
             }
           ],
           "next": "seal",

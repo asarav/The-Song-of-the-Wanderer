@@ -1,0 +1,15 @@
+{
+  "id": "codex.power.el",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "El, the father of years",
+  "category": "religion",
+  "text": "The palace calls its authority his, and the temple is careful not to speak for him. El is old in the way a wall is old: not because he was built that way but because nobody has been able to move him.\n\nAt the gate they say an oath is heard by the gate's own power. The scribes write the words down anyway, because a power who is patient enough to remember is also patient enough not to.",
+  "unlockedBy": { "powerKnown": "power.levant.el" },
+  "beatArt": ["art.ugarit.palace-gate", "art.ugarit.archive"],
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Ugaritic Baal cycle, general"],
+    "notes": "El as the senior power of the Ugaritic pantheon is attested; the gate's use of him is a plausible reconstruction."
+  }
+}

@@ -11,6 +11,16 @@
           "id": "leave-a-pinch",
           "text": "Leave a pinch of barley where the smoke can reach it.",
           "intent": "cost",
+          "effects": [
+            { "learnPower": "power.cyprus.great-goddess" },
+            { "learnCulture": "culture.cyprus.harbour" },
+            {
+              "grantKnack": {
+                "id": "knack.bargain",
+                "reason": "You watched how an offering is made here, and how a price is opened"
+              }
+            }
+          ],
           "next": "smoke"
         },
         {

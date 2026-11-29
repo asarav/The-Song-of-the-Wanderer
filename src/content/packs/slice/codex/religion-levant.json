@@ -1,0 +1,15 @@
+{
+  "id": "codex.religion.levant",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The powers of the coast",
+  "category": "religion",
+  "text": "The temple at the gate keeps Baal and El; the harbor keeps its own account of the sea; the palace keeps the authority that El is said to lend it. These are not three religions in the modern sense. They are one town's arguments, kept in different buildings.\n\nA man may swear at the gate and pour at the temple and call the sea by a name the temple does not use, and nobody finds this contradictory. What the coast will not do is say that a power here is the same being as a power somewhere else under another name.",
+  "unlockedBy": { "cultureKnown": "culture.levant.coastal" },
+  "beatArt": ["art.ugarit.temple", "art.ugarit.palace-gate"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["Ugaritic Baal cycle, general", "Ugaritic administrative texts, general"],
+    "notes": "A composite coastal tradition; local practice is reconstructed rather than documented town by town."
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "id": "religion.levant.coastal",
+  "pack": "pack.core",
+  "contentVersion": 1,
+  "name": "The powers of the coast",
+  "culture": "culture.levant.coastal",
+  "powers": [
+    {
+      "id": "power.levant.el",
+      "name": "El",
+      "epithets": ["the father of years", "the kind one"],
+      "domains": ["kingship", "oath", "counsel"],
+      "character": "Old, patient, and slow to decide; the palace calls its authority his and the temple is careful not to speak for him.",
+      "provenance": {
+        "confidence": "documented",
+        "sources": ["Ugaritic Baal cycle, general"],
+        "notes": "El as the senior power of the Ugaritic pantheon is attested; his character here is a summary, not a quotation."
+      }
+    },
+    {
+      "id": "power.levant.baal",
+      "name": "Baal",
+      "epithets": ["the rider of the clouds"],
+      "domains": ["storm", "rain", "the year's turning"],
+      "character": "Young, loud, and necessary: the rain is his, and so is the argument with the sea and with death.",
+      "provenance": {
+        "confidence": "documented",
+        "sources": ["Ugaritic Baal cycle, general"],
+        "notes": "The storm power and his cycle are attested; the temple's use of him in this harbor is a plausible reconstruction."
+      }
+    },
+    {
+      "id": "power.levant.yam",
+      "name": "Yam",
+      "epithets": ["the sea", "the judge of the river"],
+      "domains": ["sea", "flood", "the wealth that comes by water"],
+      "character": "Not evil and not kind: the sea takes what is not tied down and returns what the current decides to return.",
+      "provenance": {
+        "confidence": "documented",
+        "sources": ["Ugaritic Baal cycle, general"],
+        "notes": "Yam as sea and as a power in the cycle is attested; sailors' practice here is inferred."
+      }
+    },
+    {
+      "id": "power.levant.mot",
+      "name": "Mot",
+      "epithets": ["the beloved of El"],
+      "domains": ["death", "drought", "the dry season"],
+      "character": "Hungry and unhurried; the dead belong to him and the living are only early.",
+      "provenance": {
+        "confidence": "documented",
+        "sources": ["Ugaritic Baal cycle, general"],
+        "notes": "Mot's role in the cycle is attested; funeral custom in this harbor is plausible reconstruction."
+      }
+    },
+    {
+      "id": "power.levant.kothar",
+      "name": "Kothar",
+      "epithets": ["the skilled one", "he of the two hands"],
+      "domains": ["craft", "metal", "the making of things"],
+      "character": "A worker first and a power second; he is praised by what he has made, not by what he has said.",
+      "provenance": {
+        "confidence": "documented",
+        "sources": ["Ugaritic Baal cycle, general"],
+        "notes": "Kothar-wa-Khasis as craftsman of the gods is attested; the workshop's version is invented."
+      }
+    },
+    {
+      "id": "power.levant.shapsh",
+      "name": "Shapsh",
+      "epithets": ["the lamp of the gods"],
+      "domains": ["sun", "justice", "the dead below"],
+      "character": "Sees what is done in daylight and keeps a place for the dead; an oath sworn in the open is sworn before her.",
+      "provenance": {
+        "confidence": "documented",
+        "sources": ["Ugaritic texts referring to Shapsh, general"],
+        "notes": "Shapsh as sun and as a witness in Ugaritic material is attested; the gate oath is a plausible use."
+      }
+    }
+  ],
+  "practices": [
+    {
+      "id": "practice.levant.feast",
+      "text": "The year's feasts are kept at the temple with bread, oil, and a song; the palace sends its own version of the words."
+    },
+    {
+      "id": "practice.levant.oath",
+      "text": "An oath at the gate is spoken standing, with the hand open; the scribe writes it down and the temple hears it if it is broken."
+    }
+  ],
+  "festivals": ["obs.levant.first-fruits", "obs.levant.harbor-market-day"],
+  "sacredPlaces": ["act.ugarit.temple", "act.ugarit.palace-gate"],
+  "clergy": [
+    { "role": "temple singer", "who": "char.ugarit.belet" },
+    { "role": "scribe of the gate", "who": "char.ugarit.yada" }
+  ],
+  "texts": ["work.levant.hymn-ninshubur", "work.levant.gate-inscription"],
+  "taboos": [
+    {
+      "id": "taboo.levant.temple",
+      "text": "Nothing is carried out of the temple that was given to it; the singer will stop a man at the door for a handful of barley."
+    }
+  ],
+  "secrecy": "open",
+  "disagreement": [
+    {
+      "id": "disagreement.levant.hymn",
+      "text": "The temple keeps the long hymn and the palace has asked for a shorter one. Nobody has said which version the feast will hear."
+    },
+    {
+      "id": "disagreement.levant.sea",
+      "text": "The harbor's masters call the sea by its own name and leave the temple's language out of it; the temple has noticed."
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["Ugaritic Baal cycle, general", "Ugaritic administrative texts, general"],
+    "notes": "A composite coastal tradition built from Ugaritic material. Local practice is reconstructed; no claim is made that any one town kept exactly this."
+  }
+}

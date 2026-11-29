@@ -1,0 +1,15 @@
+{
+  "id": "codex.religion.cyprus",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The powers of the island",
+  "category": "religion",
+  "text": "The shrine above the harbor belongs to a goddess nobody has named for the record, and the yards belong to a power at the furnace who is judged by the ingot. Between them sits the household's own dead, who are present at a pouring and at the reading of a will.\n\nThe island has no palace to settle which account is official. A yard master speaks for his household at the fire, and the priestess keeps the shelf, and the crews keep their own word for the water. This is not a pantheon with a head; it is a set of obligations that happen to be religious.",
+  "unlockedBy": { "cultureKnown": "culture.cyprus.harbour" },
+  "beatArt": ["art.cyprus.shipti-shelf", "art.cyprus.smithy"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["Late Cypriot material culture, general"],
+    "notes": "A composite island tradition; the goddess is unnamed because no name survives, and the other powers are invented."
+  }
+}

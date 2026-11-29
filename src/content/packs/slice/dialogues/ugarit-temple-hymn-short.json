@@ -47,6 +47,20 @@
       "choices": [
         {
           "text": "Wait for her to ask.",
+          "effects": [
+            { "learnPower": "power.levant.baal" },
+            { "learnPower": "power.levant.yam" },
+            {
+              "learnWork": { "work": "work.levant.hymn-ninshubur", "variant": "long" }
+            },
+            { "learnCulture": "culture.levant.coastal" },
+            {
+              "grantKnack": {
+                "id": "knack.customs",
+                "reason": "Belet taught you what the temple expects before it is asked"
+              }
+            }
+          ],
           "next": "choice",
           "id": "wait-for-her",
           "intent": "reveal"

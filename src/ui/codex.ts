@@ -20,6 +20,8 @@ export const CODEX_SHELVES: readonly CodexShelf[] = [
   { id: 'people', label: 'Peoples and names' },
   { id: 'language', label: 'Languages' },
   { id: 'road', label: 'Roads and the sea' },
+  { id: 'religion', label: 'Powers and cults' },
+  { id: 'work', label: 'Songs and inscriptions' },
   { id: 'measure', label: 'Money and measure' },
 ] as const
 

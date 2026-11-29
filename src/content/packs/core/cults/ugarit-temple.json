@@ -1,0 +1,27 @@
+{
+  "id": "cult.ugarit.temple",
+  "pack": "pack.core",
+  "contentVersion": 1,
+  "name": "The temple of the gate",
+  "religion": "religion.levant.coastal",
+  "place": "act.ugarit.temple",
+  "powers": ["power.levant.baal", "power.levant.el"],
+  "practices": [
+    {
+      "id": "practice.ugarit.temple.singing",
+      "text": "A singer keeps the long hymn for the feast; the palace has sent a shorter version and the temple has not refused it."
+    }
+  ],
+  "offerings": [
+    {
+      "id": "offering.ugarit.temple.bread",
+      "text": "Bread, oil, and the first of the harvest, left where the smoke reaches them."
+    }
+  ],
+  "secrecy": "open",
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["Ugaritic Baal cycle, general", "Ugaritic administrative texts, general"],
+    "notes": "A temple of Baal at a harbor town is plausible; this building, its singer and its dispute with the palace are invented."
+  }
+}

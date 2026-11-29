@@ -39,10 +39,23 @@ describe('codex shelves', () => {
 
   it('puts every authored entry on a named shelf', () => {
     const shelves = new Set(CODEX_SHELVES.map((shelf) => shelf.id))
-    const entries = deriveCodex(state(), index)
+    const learned = state()
+    learned.knowledge.cultures.push('culture.levant.coastal', 'culture.cyprus.harbour')
+    learned.knowledge.powers.push('power.levant.baal')
+    const entries = deriveCodex(learned, index)
 
     expect(entries.length).toBeGreaterThan(0)
     for (const item of entries) expect(shelves.has(item.category), item.id).toBe(true)
+  })
+
+  it('opens a shelf for powers and one for works', () => {
+    const learned = state()
+    learned.knowledge.powers.push('power.levant.baal')
+    learned.knowledge.works['work.levant.hymn-ninshubur'] = { learnedDay: 1, variant: 'long' }
+    const groups = groupCodex(deriveCodex(learned, index))
+
+    expect(groups.find((group) => group.id === 'religion')?.entries.length).toBeGreaterThan(0)
+    expect(groups.find((group) => group.id === 'work')?.entries.length).toBeGreaterThan(0)
   })
 
   it('has something to read on the shelf of measures', () => {

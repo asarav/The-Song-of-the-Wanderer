@@ -1,0 +1,15 @@
+{
+  "id": "codex.power.baal",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "Baal, the rider of the clouds",
+  "category": "religion",
+  "text": "The rain is his, and so is the argument with the sea and with death. The temple keeps his cycle in the long hymn and the palace has asked for a shorter one, which is the sort of thing that happens to a power whose story belongs to somebody else's feast.\n\nHe is loud where El is patient. The harbor does not say he is the same as any storm of any other coast: a power belongs to the people who keep him, and this one keeps this town.",
+  "unlockedBy": { "powerKnown": "power.levant.baal" },
+  "beatArt": ["art.ugarit.temple", "art.ugarit.high"],
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Ugaritic Baal cycle, general"],
+    "notes": "The storm power and his cycle are attested; the temple's short version is invented."
+  }
+}

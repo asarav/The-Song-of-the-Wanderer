@@ -1,0 +1,29 @@
+{
+  "id": "work.levant.gate-inscription",
+  "pack": "pack.core",
+  "contentVersion": 1,
+  "name": "The words cut above the gate",
+  "kind": "inscription",
+  "culture": "culture.levant.coastal",
+  "language": "lang.ugaritic",
+  "medium": "cut letters in the gate's stone, filled with lamp-black",
+  "variants": [
+    {
+      "id": "gate",
+      "text": "The gate names the king who raised it and the power who keeps oaths sworn beneath it; the letters are cut deep enough to be read by touch.",
+      "context": "Above the palace gate."
+    },
+    {
+      "id": "copied",
+      "text": "The archive's copy adds a line of blessing the gate does not carry, or the gate has lost it to weather.",
+      "context": "A scribe's copy on a tablet."
+    }
+  ],
+  "knowledge": ["dest.ugarit.control"],
+  "performanceContext": "Read aloud by the scribe to anyone who cannot read it, which is most of the queue.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Ugaritic monumental inscriptions, general"],
+    "notes": "Gate inscriptions are attested in the region; this wording, and the archive's variant, are invented."
+  }
+}

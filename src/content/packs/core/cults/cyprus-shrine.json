@@ -1,0 +1,27 @@
+{
+  "id": "cult.cyprus.shrine",
+  "pack": "pack.core",
+  "contentVersion": 1,
+  "name": "The shrine above the harbour",
+  "religion": "religion.cyprus.harbour",
+  "place": "act.cyprus.harbour",
+  "powers": ["power.cyprus.great-goddess", "power.cyprus.smith"],
+  "practices": [
+    {
+      "id": "practice.cyprus.shrine.figures",
+      "text": "A clay figure is left for a promise; the priestess keeps the shelf and the fire, and is often elsewhere."
+    }
+  ],
+  "offerings": [
+    {
+      "id": "offering.cyprus.shrine.barley",
+      "text": "A barley cake, a little oil, or a figure made badly on purpose."
+    }
+  ],
+  "secrecy": "reserved",
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["Late Cypriot figurine and sanctuary evidence, general"],
+    "notes": "Votive figures at a harbor shrine are plausible; the shrine, its priestess and this shelf are invented."
+  }
+}

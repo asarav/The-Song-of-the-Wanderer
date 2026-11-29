@@ -3,14 +3,129 @@
   "pack": "pack.core",
   "contentVersion": 1,
   "name": "Coastal Levantine",
+  "names": {
+    "order": "given-first",
+    "elements": ["amn", "belet", "sib", "tir", "yad", "han", "ilu", "baal", "yam", "mot"],
+    "theophoric": ["ilu", "baal", "yam", "mot", "shapsh", "kotar"],
+    "pattern": "A short household or trade name, sometimes joined to the name of a power: the town writes a person the way it writes a jar, by what the household is known for.",
+    "exceptions": []
+  },
   "address": [
-    "A stranger is addressed by trade or origin before name.",
-    "A guest is offered water and bread before business."
+    {
+      "id": "address.levant.stranger",
+      "audience": "stranger",
+      "text": "A stranger is named by trade or origin before his own name is asked for.",
+      "register": "plain"
+    },
+    {
+      "id": "address.levant.guest",
+      "audience": "guest",
+      "text": "A guest is offered water and bread before business, and is called by the household's word for one who has been received.",
+      "register": "formal"
+    },
+    {
+      "id": "address.levant.superior",
+      "audience": "superior",
+      "text": "A superior is addressed by office first: the scribe, the master of the gate, the one who keeps the account.",
+      "register": "formal"
+    },
+    {
+      "id": "address.levant.peer",
+      "audience": "peer",
+      "text": "Equals bargain without titles, by trade and by the goods in front of them.",
+      "register": "plain"
+    },
+    {
+      "id": "address.levant.household",
+      "audience": "household",
+      "text": "Inside a household people are called by the short name the family uses, without the trade attached.",
+      "register": "familiar"
+    }
   ],
   "notes": "Harbor society: scribes, shipmasters, brokers, and household workshops. Obligation is spoken aloud, not assumed.",
+  "kinship": [
+    {
+      "id": "kinship.levant.household",
+      "text": "The household, not the individual, answers for a debt; a man's brother may be asked to pay it before a court is mentioned."
+    },
+    {
+      "id": "kinship.levant.inheritance",
+      "text": "Sons inherit the trade and its obligations together; a daughter carries the household's name out of it."
+    }
+  ],
+  "hospitality": [
+    {
+      "id": "hospitality.levant.bread",
+      "text": "Bread and water come before any question of business, and refusing them is a statement in itself."
+    },
+    {
+      "id": "hospitality.levant.roof",
+      "text": "A guest under a roof is the household's responsibility until he leaves the threshold; what happens outside it is not."
+    }
+  ],
+  "taboos": [
+    {
+      "id": "taboo.levant.threshold",
+      "text": "A guest does not cross a threshold backwards, and does not step on it while speaking of the dead."
+    },
+    {
+      "id": "taboo.levant.oath",
+      "text": "An oath sworn at the gate is heard by the gate's power; a broken one is a matter for the temple before it is a matter for the palace."
+    }
+  ],
+  "purity": [
+    {
+      "id": "purity.levant.death",
+      "text": "The house of a death is avoided for seven days by everyone except the household and the mourners."
+    }
+  ],
+  "dress": [
+    {
+      "id": "dress.levant.cloth",
+      "text": "Undyed linen for work; a dyed hem and a seal mark a man who speaks for someone else."
+    }
+  ],
+  "food": [
+    {
+      "id": "food.levant.bread",
+      "text": "Barley bread, oil, and a little wine; meat belongs to a feast or a sacrifice, not to a weekday."
+    }
+  ],
+  "bodyLanguage": [
+    {
+      "id": "body.levant.gate",
+      "text": "A man states his business at the gate with his hands open; a closed fist is understood before a word is said."
+    }
+  ],
+  "law": [
+    {
+      "id": "law.levant.gate",
+      "text": "The gate hears ordinary disputes and the palace hears the ones the gate cannot settle; the temple hears the ones that touch an oath."
+    }
+  ],
+  "materialCulture": [
+    {
+      "id": "material.levant.jar",
+      "text": "Jars are stamped and counted; the size of the jar is the measure the port argues about."
+    }
+  ],
+  "currencyConventions": [
+    {
+      "id": "currency.levant.shekel",
+      "text": "Silver by weight, counted in shekels at the gate and in the palace's own units in the accounts."
+    }
+  ],
+  "festivals": ["obs.levant.first-fruits", "obs.levant.harbor-market-day"],
+  "art": ["work.levant.gate-inscription"],
+  "music": ["work.levant.hymn-ninshubur", "work.levant.lament-for-the-inland"],
+  "literature": ["work.levant.hymn-ninshubur"],
+  "religions": ["religion.levant.coastal"],
   "provenance": {
     "confidence": "plausible",
-    "sources": ["Ugaritic letters and administrative texts, general"],
-    "notes": "A composite of coastal Levantine harbor life; not a claim about any single town."
+    "sources": [
+      "Ugaritic letters and administrative texts, general",
+      "Ugaritic Baal cycle, general"
+    ],
+    "notes": "A composite of coastal Levantine harbor life; not a claim about any single town. The customs here are plausible reconstructions, not a code of law."
   }
 }

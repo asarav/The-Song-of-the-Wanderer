@@ -65,11 +65,14 @@
       "choices": [
         {
           "text": "Let the net go.",
-          "effects": [
-            { "relationship": { "character": "char.cyprus.shipti", "dimension": "trust", "delta": 1 } }
-          ],
           "next": "saved",
           "id": "let-the-net-go",
+          "effects": [
+            { "relationship": { "character": "char.cyprus.shipti", "dimension": "trust", "delta": 1 } },
+            {
+              "learnWork": { "work": "work.cyprus.harbour-work-song", "variant": "yard" }
+            }
+          ],
           "intent": "reveal"
         }
       ]

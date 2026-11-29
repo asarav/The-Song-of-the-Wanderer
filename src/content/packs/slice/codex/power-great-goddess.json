@@ -1,0 +1,15 @@
+{
+  "id": "codex.power.great-goddess",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The great goddess of the island",
+  "category": "religion",
+  "text": "The shrine above the harbor keeps a low fire and a shelf of small clay figures, each one a promise somebody could not keep in person. The priestess is often elsewhere; the fire is not.\n\nHer name is not recorded. People here call her the one above the harbor, or the great goddess, and both are descriptions rather than names. A trader from the coast may hear in her something like a power he already knows, and that resemblance is his reading, not a fact about her.",
+  "unlockedBy": { "powerKnown": "power.cyprus.great-goddess" },
+  "beatArt": ["art.cyprus.shipti-shelf", "art.cyprus.landing"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["Late Cypriot figurine and sanctuary evidence, general"],
+    "notes": "A great female power is widely inferred from Cypriot material; no name survives, and none is invented."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "work.cyprus.harbour-work-song",
+  "pack": "pack.core",
+  "contentVersion": 1,
+  "name": "The hauling song",
+  "kind": "performance",
+  "culture": "culture.cyprus.harbour",
+  "language": "lang.cypriot",
+  "medium": "voice and rope",
+  "variants": [
+    {
+      "id": "harbour",
+      "text": "One man calls the count and the rest answer on the pull; the words are about the water and mean nothing else.",
+      "context": "Hauling a boat up the shingle."
+    },
+    {
+      "id": "yard",
+      "text": "The yard's version keeps the count and changes the words to the furnace and the weight of the ingot.",
+      "context": "Moving copper at the yard."
+    }
+  ],
+  "knowledge": ["cyprus.copper-by-weight"],
+  "performanceContext": "Work music: it exists to make eight men pull at once, and the words are secondary to the count.",
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["Eastern Mediterranean maritime practice, general", "Late Cypriot copper production, general"],
+    "notes": "Work songs are attested in many periods; this one is invented for play."
+  }
+}

@@ -20,6 +20,14 @@
     ],
     "astronomy": ["astro.levant.reported-eclipse"],
     "cultures": ["culture.levant.coastal", "culture.cyprus.harbour"],
+    "religions": ["religion.levant.coastal", "religion.cyprus.harbour"],
+    "cults": ["cult.ugarit.temple", "cult.cyprus.shrine"],
+    "works": [
+      "work.levant.hymn-ninshubur",
+      "work.levant.gate-inscription",
+      "work.levant.lament-for-the-inland",
+      "work.cyprus.harbour-work-song"
+    ],
     "languages": ["lang.akkadian", "lang.ugaritic", "lang.cypriot"],
     "goods": [
       "good.grain",

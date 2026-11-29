@@ -57,9 +57,9 @@
       "updatedAt": "2026-11-28T00:46:40.339Z"
     },
     "dlg.travel.checkpoint": {
-      "hash": "3a7d8db097b7dd3f",
-      "reason": "M4b model migration: stable choice ids, intents and scene contracts",
-      "updatedAt": "2026-11-28T00:46:40.339Z"
+      "hash": "0291e975f3193371",
+      "reason": "M7-T03 teaches powers, cultures, works and knacks in five existing scenes",
+      "updatedAt": "2026-11-29T02:45:58.246Z"
     },
     "dlg.travel.exhaustion": {
       "hash": "8eaccc4632616522",
@@ -72,9 +72,9 @@
       "updatedAt": "2026-11-28T00:46:40.339Z"
     },
     "dlg.travel.harbour-talk": {
-      "hash": "5bd48165b166913a",
-      "reason": "M4b model migration: stable choice ids, intents and scene contracts",
-      "updatedAt": "2026-11-28T00:46:40.339Z"
+      "hash": "1e3fcd4610e0f985",
+      "reason": "M7-T03 teaches powers, cultures, works and knacks in five existing scenes",
+      "updatedAt": "2026-11-29T02:45:58.246Z"
     },
     "dlg.travel.peril-fever": {
       "hash": "e572d10be9215aaf",
@@ -227,14 +227,14 @@
       "updatedAt": "2026-11-28T23:04:18.576Z"
     },
     "dlg.cyprus.temple-votive": {
-      "hash": "1493221182748d3f",
-      "reason": "M6 lineages, recognition, storylets, memory, auditor and the Amnit arc",
-      "updatedAt": "2026-11-28T23:04:18.576Z"
+      "hash": "90c6f4b1b181ced8",
+      "reason": "M7-T03 teaches powers, cultures, works and knacks in five existing scenes",
+      "updatedAt": "2026-11-29T02:45:58.246Z"
     },
     "dlg.cyprus.harbour.net": {
-      "hash": "2e7ed519fd7ee166",
-      "reason": "bounded slice breadth pass: two places, six scenes, journals and stories",
-      "updatedAt": "2026-11-29T00:27:43.576Z"
+      "hash": "717a43c222a7079f",
+      "reason": "M7-T03 teaches powers, cultures, works and knacks in five existing scenes",
+      "updatedAt": "2026-11-29T02:45:58.246Z"
     },
     "dlg.cyprus.yard.pouring": {
       "hash": "39fa26b680b7c760",
@@ -257,9 +257,9 @@
       "updatedAt": "2026-11-29T00:27:43.576Z"
     },
     "dlg.ugarit.temple.hymn-short": {
-      "hash": "1f6431ab10e2e001",
-      "reason": "bounded slice breadth pass: two places, six scenes, journals and stories",
-      "updatedAt": "2026-11-29T00:27:43.576Z"
+      "hash": "1854c63347011cc2",
+      "reason": "M7-T03 teaches powers, cultures, works and knacks in five existing scenes",
+      "updatedAt": "2026-11-29T02:45:58.246Z"
     }
   }
 }

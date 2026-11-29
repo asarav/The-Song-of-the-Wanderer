@@ -62,6 +62,18 @@
       "choices": [
         {
           "text": "Keep the four words.",
+          "effects": [
+            { "learnPower": "power.cyprus.sea" },
+            {
+              "learnWork": { "work": "work.cyprus.harbour-work-song", "variant": "harbour" }
+            },
+            {
+              "grantKnack": {
+                "id": "knack.road-fare",
+                "reason": "A crew taught you what a fare sounds like before it is said aloud"
+              }
+            }
+          ],
           "next": null,
           "id": "keep-the-four-words",
           "intent": "reveal"

@@ -1,0 +1,29 @@
+{
+  "id": "work.levant.lament-for-the-inland",
+  "pack": "pack.core",
+  "contentVersion": 1,
+  "name": "The lament for the inland",
+  "kind": "song",
+  "culture": "culture.levant.coastal",
+  "language": "lang.ugaritic",
+  "medium": "voice, no drum",
+  "variants": [
+    {
+      "id": "household",
+      "text": "Sung in the house of the dead, it names the dead and the road they did not take; the household answers the last line.",
+      "context": "A household mourning."
+    },
+    {
+      "id": "market",
+      "text": "Sung in the market for money, it drops the names and keeps the road, and the men who pay for it do not stay to the end.",
+      "context": "A paid singer at the edge of the stalls."
+    }
+  ],
+  "knowledge": ["sibtu.husband-stayed-inland"],
+  "performanceContext": "A funeral song that has become a market song, which is its own comment on the road inland.",
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["Ugaritic funerary and mourning material, general"],
+    "notes": "Laments for the dead are attested in the region; this song and its market version are invented."
+  }
+}
