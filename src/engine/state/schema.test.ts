@@ -422,6 +422,11 @@ describe('the persisted shape', () => {
         presentation: 'weathered',
         background: [],
         localNames: {},
+        selfUnderstanding: {
+          stance: 'undecided',
+          sinceDay: 0,
+          reason: 'You have not put it into words yet.',
+        },
       },
       player: {
         location: 'dest.ugarit',
@@ -446,6 +451,7 @@ describe('the persisted shape', () => {
         journalEntries: [],
         cultures: [],
         powers: [],
+        objects: {},
         works: {},
       },
       narrative: {
@@ -463,6 +469,7 @@ describe('the persisted shape', () => {
         storyletCooldowns: {},
       },
       world: {
+        objects: [],
         destinationStates: {},
         routeStates: {},
         migrations: [],

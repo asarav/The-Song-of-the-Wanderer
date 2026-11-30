@@ -1,11 +1,11 @@
 {
-  "saveVersion": 15,
+  "saveVersion": 17,
   "engineVersion": "0.1.0",
   "contentVersions": {},
   "savedAt": "2026-11-26T00:00:00.000Z",
   "state": {
     "meta": {
-      "saveVersion": 15,
+      "saveVersion": 17,
       "engineVersion": "0.1.0",
       "contentVersions": {},
       "seed": "scenario-001",
@@ -16,6 +16,7 @@
       "day": 93
     },
     "world": {
+      "objects": [],
       "destinationStates": {},
       "routeStates": {},
       "migrations": [],
@@ -31,7 +32,12 @@
         "selfName": "e-ma-a₂",
         "presentation": "weathered",
         "background": [],
-        "localNames": {}
+        "localNames": {},
+        "selfUnderstanding": {
+          "stance": "undecided",
+          "sinceDay": 93,
+          "reason": "You have not put it into words yet."
+        }
       },
       "location": "dest.cyprus",
       "money": 98,
@@ -92,6 +98,7 @@
       ],
       "cultures": [],
       "powers": [],
+      "objects": {},
       "works": {}
     },
     "narrative": {

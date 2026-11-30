@@ -1053,6 +1053,57 @@ export const GoodSchema = z
   })
   .strict()
 
+export const OBJECT_KINDS = ['writing', 'seal', 'token', 'relic', 'tool', 'vessel'] as const
+export const OBJECT_CONDITIONS = ['sound', 'worn', 'damaged', 'broken'] as const
+
+/**
+ * Who or what holds an object. The player is one holder without an id; a character, a
+ * faction or a place names the thing that holds it. A place holder is a location.
+ */
+export const ObjectHolderSchema = z
+  .object({
+    kind: z.enum(['player', 'character', 'faction', 'place']),
+    id: z.string().min(1).optional(),
+  })
+  .strict()
+  .refine((holder) => holder.kind === 'player' || holder.id !== undefined, {
+    message: 'a non-player holder needs an id',
+  })
+
+/**
+ * A thing that can be held, carried, shown or lost: a tablet, seal, token or relic. It is
+ * not cargo: it has no weight and no price. The authored placement is its starting truth;
+ * later movement is saved as an override (ADR-0043).
+ */
+export const ObjectSchema = z
+  .object({
+    ...envelope,
+    name: z.string().min(1),
+    description: z.string().min(1),
+    kind: z.enum(OBJECT_KINDS),
+    /** Starting holder, or `location` for an object left at a destination. */
+    holder: ObjectHolderSchema.optional(),
+    location: z.string().min(1).optional(),
+    condition: z.enum(OBJECT_CONDITIONS).optional(),
+  })
+  .strict()
+  .refine((object) => !(object.holder !== undefined && object.location !== undefined), {
+    message: 'an object starts with a holder or a location, not both',
+  })
+
+/** Who carries it after play has moved it. Saved only where it differs from the definition. */
+export const ObjectStateSchema = z
+  .object({
+    id: z.string().min(1),
+    holder: ObjectHolderSchema.optional(),
+    location: z.string().min(1).optional(),
+    condition: z.enum(OBJECT_CONDITIONS).optional(),
+  })
+  .strict()
+  .refine((object) => !(object.holder !== undefined && object.location !== undefined), {
+    message: 'a held object cannot also be at a location',
+  })
+
 export const CURRENCY_BASES = ['silver', 'copper', 'barley', 'gold'] as const
 
 /**
@@ -1990,6 +2041,9 @@ export type RouteSegmentDef = z.infer<typeof RouteSegmentSchema>
 export type RouteWaypointDef = z.infer<typeof RouteWaypointSchema>
 export type RouteDef = z.infer<typeof RouteSchema>
 export type GoodDef = z.infer<typeof GoodSchema>
+export type ObjectDef = z.infer<typeof ObjectSchema>
+export type ObjectHolder = z.infer<typeof ObjectHolderSchema>
+export type ObjectState = z.infer<typeof ObjectStateSchema>
 export type CurrencyDef = z.infer<typeof CurrencySchema>
 export type EconomyBand = z.infer<typeof EconomyBandSchema>
 export type RegionalEconomyDef = z.infer<typeof RegionalEconomySchema>
@@ -2043,6 +2097,7 @@ export const ENTITY_SCHEMAS = {
   destinations: DestinationSchema,
   routes: RouteSchema,
   goods: GoodSchema,
+  objects: ObjectSchema,
   currencies: CurrencySchema,
   economies: RegionalEconomySchema,
   contracts: ContractSchema,
@@ -2079,6 +2134,7 @@ export type AnyEntity =
   | DestinationDef
   | RouteDef
   | GoodDef
+  | ObjectDef
   | CurrencyDef
   | RegionalEconomyDef
   | ContractDef

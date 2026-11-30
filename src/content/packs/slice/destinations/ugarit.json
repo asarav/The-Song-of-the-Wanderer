@@ -304,7 +304,8 @@
     }
   ],
   "routes": [
-    "route.ugarit-cyprus"
+    "route.ugarit-cyprus",
+    "route.ugarit-emar"
   ],
   "phaseStates": [
     {
@@ -319,7 +320,8 @@
         "act.ugarit.high-city"
       ],
       "routes": [
-        "route.ugarit-cyprus"
+        "route.ugarit-cyprus",
+        "route.ugarit-emar"
       ]
     }
   ],

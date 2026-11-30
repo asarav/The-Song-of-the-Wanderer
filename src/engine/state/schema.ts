@@ -91,6 +91,14 @@ export type Presentation = (typeof PRESENTATIONS)[number]
 export const DIFFICULTIES = ['gentle', 'wanderer', 'perilous'] as const
 export type Difficulty = (typeof DIFFICULTIES)[number]
 
+export const SELF_UNDERSTANDINGS = [
+  'embraced',
+  'rejected',
+  'investigating',
+  'undecided',
+] as const
+export type SelfUnderstanding = (typeof SELF_UNDERSTANDINGS)[number]
+
 export const REPUTATION_BANDS = ['unknown', 'noted', 'trusted', 'honoured', 'suspect'] as const
 export type ReputationBand = (typeof REPUTATION_BANDS)[number]
 
@@ -220,8 +228,34 @@ export const RumorDeliverySchema = z
   })
   .strict()
 
+/** Object holder in saved state. The player is one holder without an id. */
+export const ObjectHolderStateSchema = z
+  .object({
+    kind: z.enum(['player', 'character', 'faction', 'place']),
+    id: IdSchema.optional(),
+  })
+  .strict()
+  .refine((holder) => holder.kind === 'player' || holder.id !== undefined, {
+    message: 'a non-player holder needs an id',
+  })
+
+/** An object whose placement differs from its authored definition. */
+export const ObjectRecordSchema = z
+  .object({
+    id: IdSchema,
+    holder: ObjectHolderStateSchema.optional(),
+    location: IdSchema.optional(),
+    condition: z.enum(['sound', 'worn', 'damaged', 'broken']).optional(),
+  })
+  .strict()
+  .refine((object) => !(object.holder !== undefined && object.location !== undefined), {
+    message: 'a held object cannot also be at a location',
+  })
+
 export const WorldSchema = z
   .object({
+    /** Saved overrides for objects; an object with no record still sits where authored. */
+    objects: z.array(ObjectRecordSchema).default([]),
     /** Authored local deltas (tense, festival, ...); never a derived display value. */
     destinationStates: z.record(z.string(), z.array(z.string())),
     routeStates: z.record(z.string(), z.enum(ROUTE_STATES)),
@@ -303,12 +337,22 @@ export const DeedRecordSchema = z
   })
   .strict()
 
+/** The protagonist's own account of their nature. One record, no meter (ADR-0033). */
+export const SelfUnderstandingSchema = z
+  .object({
+    stance: z.enum(SELF_UNDERSTANDINGS),
+    sinceDay: DaySchema,
+    reason: z.string().min(1),
+  })
+  .strict()
+
 export const IdentitySchema = z
   .object({
     selfName: z.string().min(1),
     presentation: z.enum(PRESENTATIONS),
     background: z.array(IdSchema),
     localNames: z.record(z.string(), z.array(z.string())),
+    selfUnderstanding: SelfUnderstandingSchema,
   })
   .strict()
 
@@ -382,6 +426,18 @@ export const KnowledgeSchema = z
     cultures: z.array(IdSchema),
     /** Powers (local deities) the traveller has been told about. */
     powers: z.array(IdSchema),
+    /** Objects the traveller has actually seen or been told about, never world truth. */
+    objects: z
+      .record(
+        z.string(),
+        z
+          .object({
+            learnedAt: DaySchema,
+            source: z.enum(KNOWLEDGE_SOURCES),
+          })
+          .strict(),
+      )
+      .default({}),
     /** Works heard, and which variant: a misquote stays the misquote. */
     works: z.record(
       z.string(),
@@ -699,6 +755,8 @@ export const GameStateSchema = z
 export type Meta = z.infer<typeof MetaSchema>
 export type Calendar = z.infer<typeof CalendarSchema>
 export type WorldState = z.infer<typeof WorldSchema>
+export type ObjectHolderState = z.infer<typeof ObjectHolderStateSchema>
+export type ObjectRecord = z.infer<typeof ObjectRecordSchema>
 export type FactRecord = z.infer<typeof FactRecordSchema>
 export type PendingPropagation = z.infer<typeof PendingPropagationSchema>
 export type MarketModifierRecord = z.infer<typeof MarketModifierSchema>
@@ -710,6 +768,7 @@ export type AfflictionState = z.infer<typeof AfflictionStateSchema>
 export type LanguageState = z.infer<typeof LanguageStateSchema>
 export type DeedRecord = z.infer<typeof DeedRecordSchema>
 export type Identity = z.infer<typeof IdentitySchema>
+export type SelfUnderstandingRecord = z.infer<typeof SelfUnderstandingSchema>
 export type PlayerState = z.infer<typeof PlayerSchema>
 export type KnowledgeEntry = z.infer<typeof KnowledgeEntrySchema>
 export type KnownCharacterEntry = z.infer<typeof KnownCharacterEntrySchema>

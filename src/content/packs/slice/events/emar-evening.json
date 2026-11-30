@@ -1,0 +1,41 @@
+{
+  "id": "evt.emar.evening",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "Evening",
+  "description": "The evening meal is bread, onions and a little fish. Someone says the river is low this year, and the table agrees without any of them having measured it.",
+  "scope": {
+    "destinations": [
+      "dest.emar"
+    ]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "emar.seen.evening"
+        }
+      }
+    ]
+  },
+  "priority": 20,
+  "major": false,
+  "cooldownDays": 5,
+  "pool": "evening",
+  "tags": [
+    "evening"
+  ],
+  "effects": [
+    {
+      "flag": "emar.seen.evening"
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Emar tablets and Late Bronze Age Euphrates trade, general"
+    ],
+    "notes": "Daily detail and people are invented; the setting is documented."
+  }
+}

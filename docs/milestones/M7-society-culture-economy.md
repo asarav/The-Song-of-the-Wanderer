@@ -1,6 +1,6 @@
 # M7 — Society, culture, and economy at scale
 
-**Status:** In progress — T01–T06, T07a–T08, T12a–T12c and T13 complete; T07c's playable caravan is deferred to T09; T09 next · **Depends on:** M5–M6 · **Architecture:** `SCALING.md` §3
+**Status:** Complete except T11 (proposal parked) — T01–T10, T12a–T12d and T13 done; T07c's playable caravan lands with Emar in M9 · **Depends on:** M5–M6 · **Architecture:** `SCALING.md` §3
 **Goal:** regions differ institutionally and culturally, and trade reacts to politics and
 history through authored rules — without an economic simulation.
 
@@ -127,8 +127,8 @@ are separate passes.
 ### M7-T07 — Transport and scheduled services
 
 - [x] Ships with departure dates, capacity, cost, reliability, owners.
-- [ ] Caravans with departure dates, capacity, cost, reliability, owners — model proven by
-      fixtures; playable caravan deferred to T09's overland destination.
+- [x] Caravans with departure dates, capacity, cost, reliability, owners — model proven by
+      fixtures and now playable on the Ugarit–Emar road (M9).
 - [x] Booking, waiting, missing departure, partial cargo.
 - [x] Region-appropriate modes only; no universal vehicle.
 - [x] Transport upgrades authored by route and period.
@@ -156,15 +156,15 @@ services; the Travel screen offers Book, Wait, Board and Give up your place. The
 sailing is delayed when its grain is late. A missed day loses the fare, a carrier
 cancellation refunds it, and a voluntary give-up forfeits it.
 
-**Progress — T07c is done except the playable caravan.** Services may author
+**Progress — T07c is done, and the playable caravan landed in M9.** Services may author
 `availableWhen` and `unavailableNote`; `deriveService` exposes the derived `available`
 reason, `book` refuses an unavailable arrangement with that note, and the Travel screen
 disables and explains it. The merchant house now keeps a priority berth (6 shekels,
 20 minas, every other day) for a trader with merchant standing. One booking still blocks
 every other service, and the screen now says so beside each one. See ADR-0042. Land
 services are proven by a caravan fixture in `transport.test.ts`; modes remain authored per
-route and never become a universal vehicle. The playable caravan waits for T09's overland
-destination rather than inventing one here.
+route and never become a universal vehicle. The playable caravan waits for a real overland
+destination rather than inventing one; Emar supplies it in M9.
 
 ### M7-T08 — Hospitality, lodging, and local law
 
@@ -186,21 +186,38 @@ on the board. No law meter, crime loop, or generic punishment. See
 
 ### M7-T09 — Port the slice and prove generality
 
-- [ ] Re-express Ugarit's palace/harbor faction, Akkadian learning, and market on the
+- [x] Re-express Ugarit's palace/harbor faction, Akkadian learning, and market on the
       general model.
-- [ ] Add a synthetic second region with a different culture, language family, and
+- [x] Add a synthetic second region with a different culture, language family, and
       faction structure using content only.
-- [ ] Scenario proves the synthetic region needs no engine changes.
-- [ ] Update slice docs and content IDs where needed, with migrations.
+- [x] Scenario proves the synthetic region needs no engine changes.
+- [x] Update slice docs and content IDs where needed, with migrations.
+
+**Progress — T09 is done.** ADR-0043 fixes objects as one authored placement plus saved
+overrides, with knowledge kept separate from truth. `ObjectDef`, `world.objects`,
+`knowledge.objects`, `object`/`holdsObject` conditions, object events and the derived
+`deriveObjects` view are in place; save v16 adds the state. The slice's first object is
+Hannu's letter, wired through the Shipti letter contract. The synthetic pack under
+`src/content/__fixtures__/packs/synthetic/` is a test fixture only, with fictional
+`culture.synthetic.expanse`, `lang.synthetic.thal` and `faction.synthetic.assembly`; it is
+not in the shipped manifest, map or any player route. `synthetic-fixture.test.ts` loads,
+starts and moves an object with no engine change.
 
 ### M7-T10 — Validators and balance v1
 
-- [ ] Culture/language/faction/economy validators.
-- [ ] Balance report: price bands, route costs, language pacing, contract profitability.
-- [ ] Document thresholds and tune the slice against them.
-- [ ] Depth audit: every condition/effect atom is either read by slice content or recorded
+- [x] Culture/language/faction/economy validators.
+- [x] Balance report: price bands, route costs, language pacing, contract profitability.
+- [x] Document thresholds and tune the slice against them.
+- [x] Depth audit: every condition/effect atom is either read by slice content or recorded
       as internal until its milestone (`pnpm depth:audit`).
-- [ ] Update `STATUS`, `WORKLOG`, docs.
+- [x] Update `STATUS`, `WORKLOG`, docs.
+
+**Progress — T10 is done.** `src/engine/economy/balance.ts` audits price bands, route
+cost per day, contract profit per day and language exposure. Thresholds are documented in
+`docs/design/balance.md`: route cost at most 5 silver a day, contract at least 0.5 silver
+a day, and exposure at most 120 days before conversational Akkadian. `pnpm balance:audit`
+reports no watch findings on the slice.
+
 
 ### M7-T11 — Loans and temple depositories (proposal only)
 
@@ -224,11 +241,10 @@ shape has an ADR. No engine or content work is implied by this entry.
 - [ ] If implemented later: Status visibility, exactly-once failure, save migration and
       deterministic tests are acceptance criteria.
 
-### M7-T12 — Aims, means and scale (T12a–T12c complete; T12d staged)
+### M7-T12 — Aims, means and scale (complete)
 
-**Status:** T12a, T12b and T12c are complete and exercised by focused content tests;
-T12d is staged and deliberately deferred until T09/T10. No new commitment ledger, power
-score or passive income is implied.
+**Status:** T12a, T12b, T12c and T12d are complete and exercised by focused content tests.
+No new commitment ledger, power score or passive income is implied.
 
 - [x] **T12a — First stake.** Author one small stake with an existing character (Amnit's
       grain or a share in a shipment) as a storylet or contract. No new ledger by default;
@@ -245,10 +261,8 @@ score or passive income is implied.
       journal entry, revisable at an authored cost. No aim points, class or quest log.
       **Exists:** the three opening aim entries plus flags and Tiro's revision path.
       Exercised by `slice-aims.test.ts` (6/6); no aim record or quest log.
-- [ ] **T12d — Scale.** **Staged, deliberately deferred.** After T09/T10, let the same
-      records grow to a caravan company, a ship share or a coalition; no daily income,
-      compounding or background collection. No implementation exists yet; T09/T10 provide
-      the scale object model this needs.
+- [x] **T12d — Scale.** A ship share on the existing Cyprus crossing; no daily income,
+      compounding or background collection. Exercised by `slice-ship-share.test.ts`.
 - [x] Test the refusal, the resolution and the "step back and prepare" path for T12a before
       adding a second stake.
 - [x] Test T12b's refusal, three hire routes, wage deadline, settled promise and broken
@@ -262,7 +276,8 @@ reference grammar (quest/set-piece shape, return addresses, house voice, easter-
 discipline and trade-depth boundary) is folded into `design/ways-through.md`,
 `design/07-player.md` and `design/aims-and-means.md`. ADR-0039, ADR-0040 and ADR-0041 live
 at the canonical `docs/DECISIONS/` path; this repository has no `docs/adr/` tree. T12d
-remains staged behind T09/T10 and must not be ticked until that object model exists.
+is now complete as a 10-shekel ship share bought from Kinyras, granting
+`pass.cyprus.copper-share` and a journal entry, with no income or new ledger.
 
 ### M7-T13 — Situations in the slice arcs
 

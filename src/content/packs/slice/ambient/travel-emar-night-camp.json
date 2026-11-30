@@ -1,0 +1,34 @@
+{
+  "id": "ambient.travel.emar-night-camp",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "travel",
+  "cultures": [
+    "culture.syria.emar",
+    "culture.levant.coastal"
+  ],
+  "scope": {
+    "routes": [
+      "route.ugarit-emar"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": [
+    "travel",
+    "inland"
+  ],
+  "text": "The caravan camps in a hollow with the animals inside the ring of carts. Someone plays a reed badly and stops when the wind picks up.",
+  "beatArt": [
+    "art.travel.night-watch"
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Orontes–Aleppo–Euphrates corridor, general"
+    ],
+    "notes": "The corridor is documented; the drivers and incidents are invented."
+  }
+}

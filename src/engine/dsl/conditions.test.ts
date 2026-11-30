@@ -306,6 +306,7 @@ describe('condition atoms', () => {
         'hasJournalEntry',
         'hasKnack',
         'hasPass',
+        'holdsObject',
         'itemAtLeast',
         'knownAs',
         'knowsFact',
@@ -320,6 +321,7 @@ describe('condition atoms', () => {
         'relationship',
         'routeOpen',
         'season',
+        'selfUnderstanding',
         'topicAsked',
         'workKnown',
       ].sort(),
@@ -377,6 +379,8 @@ function samplePayload(name: string): unknown {
     powerKnown: 'power.levant.baal',
     workKnown: 'work.levant.hymn-ninshubur',
     hasKnack: 'knack.road-fare',
+    holdsObject: 'obj.test.letter',
+    selfUnderstanding: 'undecided',
   }
   return samples[name]
 }
@@ -497,6 +501,8 @@ const invalidPayloads: Record<string, unknown> = {
   powerKnown: '',
   workKnown: '',
   hasKnack: 'knack.none',
+  holdsObject: '',
+  selfUnderstanding: 'certain',
 }
 
 describe('condition rejections', () => {

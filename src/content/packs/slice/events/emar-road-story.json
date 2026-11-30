@@ -1,0 +1,40 @@
+{
+  "id": "evt.emar.road-story",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The road's bargain",
+  "description": "A driver offers to carry a parcel the rest of the way for two shekels. He will not open it, and he will not say who asked him to offer.",
+  "scope": {
+    "routes": [
+      "route.ugarit-emar"
+    ]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "emar.seen.road-story"
+        }
+      }
+    ]
+  },
+  "priority": 20,
+  "major": false,
+  "cooldownDays": 5,
+  "pool": "road",
+  "tags": [
+    "road",
+    "caravan"
+  ],
+  "effects": [
+    {
+      "flag": "emar.seen.road-story"
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The driver and parcel are invented; no historical claim is made."
+  }
+}

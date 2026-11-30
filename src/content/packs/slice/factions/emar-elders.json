@@ -1,0 +1,14 @@
+{
+  "id": "faction.emar.elders",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "The elders of Emar",
+  "type": "community",
+  "interests": ["the city's debts", "the river landing", "the terms of the Hittite peace"],
+  "description": "A council of household heads and local notables who share power with Emar's king. The Hittite king at Carchemish is the overlord; the elders are the people who actually read the debts.",
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Yamada, 'The King of Carchemish and the Hittite Rule of Emar', Orient 55 (2020)", "Bryce, The Kingdom of the Hittites (2005)"],
+    "notes": "The existence of a local ruler and a council of elders is documented; named members and interests are invented."
+  }
+}

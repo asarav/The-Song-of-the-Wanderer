@@ -27,9 +27,9 @@
       "updatedAt": "2026-11-29T16:47:46.776Z"
     },
     "dlg.cyprus.kinyras.meeting": {
-      "hash": "b850be68c4b7b8cc",
-      "reason": "Enforce a second recurring graph for Tiro and Yada, and add entry branches for one-shot flags",
-      "updatedAt": "2026-11-28T01:30:06.207Z"
+      "hash": "86af68d83f1faabe",
+      "reason": "M7b stance moves, T12d Cyprus ship share, and M9 Tiro inland-road question",
+      "updatedAt": "2026-11-30T02:45:42.482Z"
     },
     "dlg.cyprus.night-kiln": {
       "hash": "c5d0469f7dfd9a17",
@@ -137,9 +137,9 @@
       "updatedAt": "2026-11-28T00:46:40.339Z"
     },
     "dlg.ugarit.belet.temple": {
-      "hash": "3f60e80d61c072dc",
-      "reason": "M4b model migration: stable choice ids, intents and scene contracts",
-      "updatedAt": "2026-11-28T00:46:40.339Z"
+      "hash": "455ad984a62aca20",
+      "reason": "M7b stance moves, T12d Cyprus ship share, and M9 Tiro inland-road question",
+      "updatedAt": "2026-11-30T02:45:42.482Z"
     },
     "dlg.ugarit.faction-request": {
       "hash": "6c450c28d987d694",
@@ -177,9 +177,9 @@
       "updatedAt": "2026-11-30T01:40:15.189Z"
     },
     "dlg.ugarit.tiro.passage": {
-      "hash": "d820f4e751bf78e3",
-      "reason": "M7-T12c: opening aims as journal entries plus flags, revised at Tiro for trust",
-      "updatedAt": "2026-11-30T00:12:46.258Z"
+      "hash": "c7db714d5175c3df",
+      "reason": "M7b stance moves, T12d Cyprus ship share, and M9 Tiro inland-road question",
+      "updatedAt": "2026-11-30T02:45:42.482Z"
     },
     "dlg.ugarit.yada.lesson": {
       "hash": "b3716c4a4b965f71",
@@ -227,9 +227,9 @@
       "updatedAt": "2026-11-28T23:04:18.576Z"
     },
     "dlg.cyprus.temple-votive": {
-      "hash": "90c6f4b1b181ced8",
-      "reason": "M7-T03 teaches powers, cultures, works and knacks in five existing scenes",
-      "updatedAt": "2026-11-29T02:45:58.246Z"
+      "hash": "c1afcb27cbdb8acb",
+      "reason": "M7b stance moves, T12d Cyprus ship share, and M9 Tiro inland-road question",
+      "updatedAt": "2026-11-30T02:45:42.482Z"
     },
     "dlg.cyprus.harbour.net": {
       "hash": "717a43c222a7079f",

@@ -1,0 +1,14 @@
+{
+  "id": "pack.__synthetic",
+  "contentVersion": 1,
+  "requires": [],
+  "entities": {
+    "cultures": ["culture.synthetic.expanse"],
+    "languages": ["lang.synthetic.thal"],
+    "factions": ["faction.synthetic.assembly"],
+    "regions": ["region.synthetic.expanse"],
+    "destinations": ["dest.synthetic.expanse"],
+    "goods": ["good.synthetic.salt"],
+    "objects": ["obj.synthetic.ledger"]
+  }
+}

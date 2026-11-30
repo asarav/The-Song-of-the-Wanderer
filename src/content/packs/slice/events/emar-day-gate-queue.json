@@ -1,0 +1,36 @@
+{
+  "id": "evt.emar.day-gate-queue",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "local",
+  "title": "Gate queue",
+  "scope": {
+    "destinations": [
+      "dest.emar"
+    ]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "emar.seen.day-gate-queue"
+        }
+      }
+    ]
+  },
+  "priority": 15,
+  "major": false,
+  "cooldownDays": 3,
+  "effects": [
+    {
+      "flag": "emar.seen.day-gate-queue"
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Emar tablets and Late Bronze Age Euphrates trade, general"
+    ],
+    "notes": "Daily detail and people are invented; the setting is documented."
+  }
+}

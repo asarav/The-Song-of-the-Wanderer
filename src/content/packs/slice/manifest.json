@@ -9,12 +9,19 @@
       "region.levant",
       "region.cyprus"
     ],
+    "cultures": [
+      "culture.levant.coastal",
+      "culture.cyprus.harbour",
+      "culture.syria.emar"
+    ],
     "destinations": [
       "dest.ugarit",
-      "dest.cyprus"
+      "dest.cyprus",
+      "dest.emar"
     ],
     "routes": [
-      "route.ugarit-cyprus"
+      "route.ugarit-cyprus",
+      "route.ugarit-emar"
     ],
     "economies": [
       "economy.levant-coast",
@@ -55,9 +62,14 @@
     "goods": [
       "good.sibtu-cloth"
     ],
+    "objects": [
+      "obj.ugarit.hannu-letter"
+    ],
     "factions": [
       "faction.ugarit.palace",
-      "faction.ugarit.merchants"
+      "faction.ugarit.merchants",
+      "faction.emar.elders",
+      "faction.carchemish.court"
     ],
     "characters": [
       "char.ugarit.amnit",
@@ -94,7 +106,21 @@
       "ambient.travel.kings-ships",
       "ambient.travel.dolphins",
       "ambient.travel.weather-sign",
-      "ambient.travel.passenger-story"
+      "ambient.travel.passenger-story",
+      "ambient.emar.day.grain-measure",
+      "ambient.emar.day.river-gate",
+      "ambient.emar.day.river-smoke",
+      "ambient.emar.day.wool-bales",
+      "ambient.emar.night.bread-and-salt",
+      "ambient.emar.night.elders-late",
+      "ambient.emar.night.lamps-at-gate",
+      "ambient.emar.night.river-dark",
+      "ambient.travel.emar-aleppo-hills",
+      "ambient.travel.emar-dust-road",
+      "ambient.travel.emar-euphrates-first",
+      "ambient.travel.emar-night-camp",
+      "ambient.travel.emar-orontes-ford",
+      "ambient.travel.emar-well-queue"
     ],
     "events": [
       "evt.travel.squall",
@@ -143,7 +169,16 @@
       "evt.cyprus.yard-pouring",
       "evt.ugarit.market-weighing",
       "evt.cyprus.harbour-net",
-      "evt.ugarit.two-houses"
+      "evt.ugarit.two-houses",
+      "evt.emar.arrival",
+      "evt.emar.day-gate-queue",
+      "evt.emar.day-market-argument",
+      "evt.emar.evening",
+      "evt.emar.harbor",
+      "evt.emar.market",
+      "evt.emar.night-guard-lamp",
+      "evt.emar.road-story",
+      "evt.emar.temple"
     ],
     "dialogues": [
       "dlg.slice.opening",
@@ -219,6 +254,7 @@
       "journal.slice.mystery",
       "journal.slice.cyprus-arrival",
       "journal.slice.copper-deal",
+      "journal.slice.ship-share",
       "journal.slice.quiet-night",
       "journal.slice.letter",
       "journal.slice.rumour",

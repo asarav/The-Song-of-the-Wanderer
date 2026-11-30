@@ -74,6 +74,7 @@ export function createInitialState(input: NewGameInput): GameState {
     },
     calendar: { day: input.day ?? 0 },
     world: {
+      objects: [],
       destinationStates: {},
       routeStates: {},
       migrations: [],
@@ -90,6 +91,11 @@ export function createInitialState(input: NewGameInput): GameState {
         presentation: input.presentation ?? 'weathered',
         background: input.background ?? [],
         localNames: {},
+        selfUnderstanding: {
+          stance: 'undecided',
+          sinceDay: input.day ?? 0,
+          reason: 'You have not put it into words yet.',
+        },
       },
       location: input.location,
       money: input.money ?? 0,
@@ -114,6 +120,7 @@ export function createInitialState(input: NewGameInput): GameState {
       journalEntries: [],
       cultures: [],
       powers: [],
+      objects: {},
       works: {},
     },
     narrative: {

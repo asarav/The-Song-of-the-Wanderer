@@ -106,8 +106,17 @@ export interface SelfDifficultyView {
   hazardShift: number
 }
 
+export interface SelfUnderstandingView {
+  stance: 'embraced' | 'rejected' | 'investigating' | 'undecided'
+  label: string
+  text: string
+  reason: string
+  since: string
+}
+
 export interface SelfView {
   name: string
+  understanding: SelfUnderstandingView
   presentation: string
   locationName: string
   travelling: boolean
@@ -140,7 +149,31 @@ function transportLabel(id: string): string {
   return TRANSPORT_LABELS[id] ?? id.replace(/^transport\./, '').replace(/-/g, ' ')
 }
 
+const STANCES: Record<
+  'embraced' | 'rejected' | 'investigating' | 'undecided',
+  { label: string; text: string }
+> = {
+  embraced: {
+    label: 'Embraced',
+    text: 'You have chosen to live as the name says you are.',
+  },
+  rejected: {
+    label: 'Rejected',
+    text: 'You have chosen to live as a person, whatever the name says.',
+  },
+  investigating: {
+    label: 'Investigating',
+    text: 'You are still testing what the name might mean.',
+  },
+  undecided: {
+    label: 'Undecided',
+    text: 'You have not put it into words. That is allowed.',
+  },
+}
+
 export function deriveSelf(state: GameState, index: ContentIndex): SelfView {
+  const understanding = state.player.identity.selfUnderstanding
+  const stance = STANCES[understanding.stance]
   const goods = state.player.inventory.map((entry) => ({
     id: entry.item,
     name: goodName(index, entry.item),
@@ -222,6 +255,13 @@ export function deriveSelf(state: GameState, index: ContentIndex): SelfView {
 
   return {
     name: state.player.identity.selfName,
+    understanding: {
+      stance: understanding.stance,
+      label: stance.label,
+      text: stance.text,
+      reason: understanding.reason,
+      since: formatDisplayDate(understanding.sinceDay),
+    },
     presentation: state.player.identity.presentation,
     locationName: destination?.name ?? placeName(index, state.player.location),
     travelling: !destination,

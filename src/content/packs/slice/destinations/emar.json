@@ -1,0 +1,151 @@
+{
+  "id": "dest.emar",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Emar",
+  "kind": "city",
+  "art": "art.land.levant",
+  "beatArt": [
+    "art.land.levant",
+    "art.prologue.gate",
+    "art.ugarit.market",
+    "art.travel.passenger"
+  ],
+  "region": "region.levant",
+  "intro": "The road comes down to the Euphrates through fields that have been counted for generations. Emar is a walled city on the river's bend, its mudbrick the color of the water in late afternoon. Boats work the current; carts come in from the west with wool and oil and go back with grain.\n\nAt the gate a man writes names on a tablet and another man watches him write. Neither is in a hurry. The Hittite king is far away at Carchemish, but his peace is here in the clerk's hand and in the careful way people say **the king** when they mean two different kings.\n\nIn the market the talk is of the river, the road and who has been called before the elders. A woman weighs silver against a stone and does not look up. The temple is close enough that the smoke of its offerings crosses the street when the wind changes.\n\nThis is not a Hattusan city. The names are local, the tablets are Akkadian, and the law is read aloud by people who have to live here afterward.",
+  "cultures": [
+    "culture.syria.emar"
+  ],
+  "languages": [
+    "lang.akkadian"
+  ],
+  "currency": "currency.silver-levant",
+  "mapPosition": {
+    "x": 84,
+    "y": 54
+  },
+  "institutions": [
+    "faction.emar.elders",
+    "faction.carchemish.court"
+  ],
+  "cast": [],
+  "places": [
+    {
+      "id": "act.emar.gate",
+      "art": "art.prologue.gate",
+      "mapPosition": {
+        "x": 50,
+        "y": 22
+      },
+      "name": "The river gate",
+      "kind": "quarter",
+      "description": "A clerk, a tablet, and a guard who has heard every story about the road and believes none of them.",
+      "actions": []
+    },
+    {
+      "id": "act.emar.market",
+      "art": "art.ugarit.market",
+      "mapPosition": {
+        "x": 44,
+        "y": 54
+      },
+      "name": "The market",
+      "kind": "market",
+      "description": "Grain, oil, wool and river fish, weighed in silver. The coast's copper is welcome and its prices are argued over.",
+      "actions": [
+        "trade"
+      ]
+    },
+    {
+      "id": "act.emar.landing",
+      "art": "art.travel.passenger",
+      "mapPosition": {
+        "x": 66,
+        "y": 72
+      },
+      "name": "The river landing",
+      "kind": "harbour",
+      "description": "Boats working up and down the Euphrates, and a caravan yard where the west road begins.",
+      "actions": [
+        "passage"
+      ]
+    }
+  ],
+  "market": {
+    "priceModifier": 1,
+    "goods": [
+      {
+        "item": "good.grain",
+        "basePrice": 4,
+        "stock": 24
+      },
+      {
+        "item": "good.olive-oil",
+        "basePrice": 7,
+        "stock": 8
+      },
+      {
+        "item": "good.wine",
+        "basePrice": 10,
+        "stock": 6
+      },
+      {
+        "item": "good.textile",
+        "basePrice": 8,
+        "stock": 10
+      },
+      {
+        "item": "good.copper",
+        "basePrice": 14,
+        "stock": 4
+      },
+      {
+        "item": "good.tin",
+        "basePrice": 18,
+        "stock": 3
+      },
+      {
+        "item": "good.pottery",
+        "basePrice": 3,
+        "stock": 12
+      }
+    ]
+  },
+  "day": {
+    "events": [
+      {
+        "event": "evt.emar.day-gate-queue",
+        "weight": 1
+      },
+      {
+        "event": "evt.emar.day-market-argument",
+        "weight": 1
+      }
+    ]
+  },
+  "routes": [
+    "route.ugarit-emar"
+  ],
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Yamada, 'The King of Carchemish and the Hittite Rule of Emar', Orient 55 (2020)",
+      "Bryce, The Kingdom of the Hittites (2005)",
+      "Emar tablets, Akkadian legal and administrative corpus"
+    ],
+    "notes": "Emar's political position, Akkadian tablets and local kingship with elders are documented. The market stock, prices, gate scene and prose are authored for play."
+  },
+  "night": {
+    "art": "art.land.levant",
+    "text": "The river is a broad darkness with lanterns on it. The gate is shut, the market is empty, and the temple smoke has settled into the street.",
+    "events": [
+      {
+        "event": "evt.emar.night-guard-lamp",
+        "weight": 1
+      }
+    ],
+    "beatArt": [
+      "art.land.levant"
+    ]
+  }
+}

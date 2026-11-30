@@ -1,0 +1,20 @@
+{
+  "id": "scenario.synthetic.expanse",
+  "seed": "synthetic-expanse-001",
+  "newGame": true,
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.synthetic.expanse",
+    "money": 20,
+    "knownDestinations": ["dest.synthetic.expanse"]
+  },
+  "commands": [
+    { "type": "advanceTime", "days": 1 },
+    { "kind": "save" }
+  ],
+  "assert": [
+    { "path": "player.location", "equals": "dest.synthetic.expanse" },
+    { "path": "calendar.day", "equals": 91 },
+    { "path": "world.objects", "length": 0 }
+  ]
+}

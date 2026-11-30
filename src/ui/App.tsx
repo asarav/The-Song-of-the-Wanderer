@@ -1744,6 +1744,14 @@ function Status() {
         </div>
       </dl>
 
+      <h3>Your own account</h3>
+      <p>
+        <strong>{view.understanding.label}.</strong> {view.understanding.text}
+      </p>
+      <p className="note">
+        {view.understanding.reason} · since {view.understanding.since}
+      </p>
+
       <h3>Conditions</h3>
       {view.afflictions.length === 0 ? (
         <p className="empty">Nothing is working on you just now.</p>

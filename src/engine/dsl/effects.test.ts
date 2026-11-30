@@ -490,6 +490,7 @@ describe('effect application rules', () => {
         'money',
         'moveCharacter',
         'markTopic',
+        'object',
         'openObligation',
         'promise',
         'relationship',
@@ -499,6 +500,7 @@ describe('effect application rules', () => {
         'settleObligation',
         'settlePromise',
         'stamina',
+        'takeStance',
         'tell',
         'treatment',
         'unlockRoute',
@@ -572,6 +574,8 @@ function sampleEffect(name: string): unknown {
     learnWork: { work: 'work.levant.hymn-ninshubur', variant: 'long' },
     grantKnack: { id: 'knack.road-fare', reason: 'A master named a price before it was asked' },
     reputation: { key: 'dest.ugarit', band: 'noted' },
+    object: { id: 'obj.test.letter', holder: { kind: 'player' }, learn: true },
+    takeStance: { stance: 'investigating', reason: 'A test declaration' },
   }
   return samples[name]
 }
@@ -677,6 +681,8 @@ const invalidPayloads: Record<string, unknown> = {
   learnPower: '',
   learnWork: { work: 'work.x' },
   grantKnack: { id: 'knack.none', reason: '' },
+  object: { id: 'obj.test.letter', holder: { kind: 'character' } },
+  takeStance: { stance: 'certain', reason: '' },
 }
 
 describe('effect rejections', () => {

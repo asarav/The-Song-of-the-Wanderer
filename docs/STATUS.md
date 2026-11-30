@@ -1,22 +1,23 @@
 # Status
 
-**Updated:** 2026-11-30 · **Phase:** M7 in progress — T01–T06, T07a–T08, T12a–T12c and T13 complete; T07c's playable caravan is deferred to T09; T09 next
-**Health:** `pnpm check` green (22 gates) · 1,896 tests in 112 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `copy:check` 0 errors / 5 warnings · `pnpm build` succeeds
+**Updated:** 2026-11-30 · **Phase:** M7 core and M7b complete (T11 proposal parked); M9's first inland destination (Emar) done; M8 authoring/QA and M8b remain
+**Health:** `pnpm check` green (22 gates) · 1,933 tests in 119 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `copy:check` 0 errors / 5 warnings · `pnpm build` succeeds
 **Closed milestones:** M0, M1, M2, M3, M4, M4b, M4c, M5, M6
 **Accepted evidence gaps:** M4 — four unticked evaluation items (three persona sessions, the fresh-reader session, price/duration tuning and the cut decision). Gate A passed under ADR-0017; the fresh-reader condition was met in M4b. Recorded and accepted, not open work.
-**Active task:** none — M7-T07c (except the deferred playable caravan) and M7-T08 are complete; M7-T09 is next
+**Active task:** M8 authoring/QA, then M8b; M9's first inland destination is Emar
 
 This file is the shared memory between sessions. Rewrite it at the end of a work
 session; do not append. History belongs in `WORKLOG.md`.
 
 ## Where the project is
 
-- **M4b, M4c, M5, M6 and M7-T01–T08 are closed.** T07c's playable caravan waits for T09's
-  overland destination; everything else in T07 is done. Eras, phases, seasons, observances
-  and astronomy are authored data; facts are declared, asserted and cited; characters have
-  definitions, itineraries, obligations, reactions, memory and authored arcs; families
-  carry generations and inheritance across a hundred-year jump; two regions have their own
-  cultures, powers, cults and works, and the road teaches four knacks.
+- **M4b, M4c, M5, M6, M7 and M7b are closed.** T09 ports the slice onto authored objects,
+  T10 adds the balance report, T12d adds a Cyprus ship share and M7b adds the
+  protagonist's own account. Eras, phases, seasons, observances and astronomy are authored
+  data; facts are declared, asserted and cited; characters have definitions, itineraries,
+  obligations, reactions, memory and authored arcs; families carry generations and
+  inheritance across a hundred-year jump; two coastal regions have their own cultures,
+  powers, cults and works, and the road teaches four knacks.
 - **Aims and situations are design truth, and the slice now plays them.** ADR-0039–0041 and
   two notes (`design/aims-and-means.md`, `design/ways-through.md`) define chosen aims,
   implicit means and authored situations inside arcs. T13 added the checkpoint force beat,
@@ -43,6 +44,18 @@ session; do not append. History belongs in `WORKLOG.md`.
   promise, while a refusal costs nothing. The harbour board offers a fine, Amnit as a
   witness, or a refusal that writes itself on Hannu's trust. No lodging system, law meter
   or punishment loop.
+- **Objects have one placement and a separate knowledge path (T09).** `ObjectDef` stores
+  kind, name, description and an optional holder or place; `world.objects` holds saved
+  overrides and `knowledge.objects` holds what the traveller has learned. The letter to
+  Shipti is the first object, and the synthetic pack proves the model without touching the
+  engine. ADR-0043.
+- **The protagonist has an account of themselves (M7b).** One stance — embraced, rejected,
+  investigating or undecided — with the day and the reason. It is shown once on Status and
+  never read as evidence about the mystery. Save v17.
+- **The first inland destination is Emar (M9).** A real Euphrates city under the Hittite
+  king at Carchemish, with a local king, elders, Akkadian tablets and a mixed Syrian
+  culture. The inland road from Ugarit runs through the Orontes and Aleppo corridor, with
+  a caravan service and an own-pace mode. No fake Hittite region and no new currency.
 - **Languages are a model now.** Three languages with families, scripts, per-language XP
   thresholds and a symmetric intelligibility matrix; comprehension of a related language is
   derived at read time and never written into study (ADR-0034). Two recurring characters
@@ -69,7 +82,7 @@ session; do not append. History belongs in `WORKLOG.md`.
 
 ## What is playable
 
-- Two destinations (Ugarit and Cyprus), one crossing, the **Sibtu's cloth** thread with
+- Three destinations (Ugarit, Cyprus and Emar), a crossing and an inland caravan road, the **Sibtu's cloth** thread with
   paid and kept endings, and Ada's tin through the blade.
 - **Five room-written stories** in two Ugarit places (the archive and the high city).
 - The loop: arrive, visit places, speak to people, buy and sell, learn a route, arrange
@@ -81,7 +94,7 @@ session; do not append. History belongs in `WORKLOG.md`.
 - **One authored conflicting-loyalty event** fires when both houses think well of the
   traveller, raising suspicion on both and settling nothing.
 - Living time: five seasons, three observances, one reported sign, deterministic weather.
-- Save v15, autosave/manual save, text size, reduced motion, color-name preference.
+- Save v17, autosave/manual save, text size, reduced motion, color-name preference.
 - **Languages and understanding:** the Languages screen shows family, script, the studied
   tier, the distance to the next and any comprehension borrowed from a related tongue.
   Fluent Akkadian reads basic Ugaritic; Cypriot has no shortcut and no readable document.
@@ -118,7 +131,8 @@ session; do not append. History belongs in `WORKLOG.md`.
 
 ## The machine
 
-- **State** is partitioned (ADR-0005). v15 adds `narrative.booking`; v14 added
+- **State** is partitioned (ADR-0005). v17 adds `identity.selfUnderstanding`; v16 added
+  `world.objects` and `knowledge.objects`; v15 adds `narrative.booking`; v14 added
   `narrative.contracts`; v13 added `player.languageExposure` (the spent exposure
   allowance only; study XP is `player.languages`); v12 adds
   `knowledge.cultures/powers/works` and `player.knacks`; v11 added `narrative.passes`; v10
@@ -180,21 +194,15 @@ session; do not append. History belongs in `WORKLOG.md`.
 
 ## Open work
 
-- **M7-T12 — aims, means and scale** — T12a first stake, T12b first retainer and T12c aims
-  complete; T12d (scale) remains staged until T09/T10. No commitment dashboard, power
-  score or passive income.
-- **M7-T09/T10** — next: port the slice onto `ObjectDef`, add the synthetic second region,
-  then run the culture/language/faction/economy validators and the balance report.
-  T07c's playable caravan lands on T09's overland route; T12d follows T09/T10.
-- **M7b — the protagonist's own account** — the §5.7 stance (embrace, reject, investigate,
-  undecided): one authored record, no meter, no answer. Planned after M7-T10; milestone
-  file and ADR-0033 are in the tree.
-- **M8b — situations and confrontations** — planned after M8: authoring pattern, beat
+- **M8 — authoring and QA** — the next milestone: content build/indexes, read-only studio,
+  graph viewers, state inspector, coverage, continuity, long-run simulation, personas,
+  generators. Gate B. See `milestones/M8-authoring-qa.md`.
+- **M8b — situations and confrontations** — after M8: authoring pattern, beat
   confrontations, coverage and one slice prototype. Stub in `milestones/M8b-situations.md`.
+- **M9 — Act I** — its first real inland destination (Emar) and caravan road are done;
+  the rest of Act I remains future wave work.
 - **Counsel coverage is a gate now** — a later region adding a gate or a promise without
   someone to ask about it fails `model:check`; write the advice with the thread.
-- **M7-T09/T10** — the slice port with `ObjectDef`, the synthetic region, and balance
-  remain. Transport (except the deferred caravan) and hospitality/law are complete.
 - **M7-T11 — loans and temple depositories** — proposal only, parked after T10 and the
   T09 object model. See `docs/design/loans-and-temple-depositories.md`; no engine or
   content work is approved.

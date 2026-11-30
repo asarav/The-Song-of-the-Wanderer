@@ -22,6 +22,7 @@ export interface StubContentOptions {
   weights?: Record<string, number>
   fragile?: string[]
   afflictions?: Record<string, { treatments: string[] }>
+  objects?: Record<string, { holder?: { kind: 'player' | 'character' | 'faction' | 'place'; id?: string }; location?: string }>
 }
 
 /**
@@ -53,6 +54,8 @@ export function stubContent(options: StubContentOptions = {}): DslContent {
     languageExposure: () => null,
     destinationLanguages: () => [],
     contract: () => undefined,
+    hasObject: (id) => id in (options.objects ?? {}),
+    objectInitial: (id) => options.objects?.[id],
   }
 }
 

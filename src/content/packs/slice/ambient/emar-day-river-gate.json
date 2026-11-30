@@ -1,0 +1,33 @@
+{
+  "id": "ambient.emar.day.river-gate",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "day",
+  "cultures": [
+    "culture.syria.emar"
+  ],
+  "scope": {
+    "destinations": [
+      "dest.emar"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": [
+    "day",
+    "emar"
+  ],
+  "text": "At the river gate a porter sets down a jar to argue with the clerk about its weight, and the clerk lets him, because the jar is not going anywhere.",
+  "beatArt": [
+    "art.prologue.gate"
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Emar tablets and Late Bronze Age Euphrates trade, general"
+    ],
+    "notes": "Daily detail and people are invented; the setting is documented."
+  }
+}

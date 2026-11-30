@@ -1,0 +1,33 @@
+{
+  "id": "ambient.emar.day.river-smoke",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "day",
+  "cultures": [
+    "culture.syria.emar"
+  ],
+  "scope": {
+    "destinations": [
+      "dest.emar"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": [
+    "day",
+    "emar"
+  ],
+  "text": "Smoke from the temple crosses the street and settles in the low places. Nobody waves it away; it is only the morning offering.",
+  "beatArt": [
+    "art.land.levant"
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Emar tablets and Late Bronze Age Euphrates trade, general"
+    ],
+    "notes": "Daily detail and people are invented; the setting is documented."
+  }
+}

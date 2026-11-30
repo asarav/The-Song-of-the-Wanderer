@@ -48,6 +48,8 @@ const content: DslContent = {
   languageExposure: () => null,
   destinationLanguages: () => [],
   contract: () => undefined,
+  hasObject: () => false,
+  objectInitial: () => undefined,
 }
 
 function base(): GameState {
@@ -68,8 +70,8 @@ describe('dsl module public surface', () => {
   it('publishes both vocabularies as { schema, run } registries', () => {
     expect(conditionAtomNames()).toEqual(Object.keys(CONDITION_ATOMS).sort())
     expect(effectAtomNames()).toEqual(Object.keys(EFFECT_ATOMS).sort())
-    expect(conditionAtomNames()).toHaveLength(35)
-    expect(effectAtomNames()).toHaveLength(40)
+    expect(conditionAtomNames()).toHaveLength(37)
+    expect(effectAtomNames()).toHaveLength(42)
 
     for (const atom of Object.values(CONDITION_ATOMS)) {
       expect(typeof atom.schema.safeParse).toBe('function')

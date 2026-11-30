@@ -32,6 +32,8 @@ import {
   type FactionDef,
   type FamilyDef,
   type GoodDef,
+  type ObjectDef,
+  type ObjectHolder,
   type CurrencyDef,
   type RegionalEconomyDef,
   type ContractDef,
@@ -92,6 +94,7 @@ export interface ContentIndex {
   destinations: Map<string, DestinationDef>
   routes: Map<string, RouteDef>
   goods: Map<string, GoodDef>
+  objects: Map<string, ObjectDef>
   currencies: Map<string, CurrencyDef>
   economies: Map<string, RegionalEconomyDef>
   contracts: Map<string, ContractDef>
@@ -138,6 +141,7 @@ const SINGULAR: Record<EntityFolder, string> = {
   destinations: 'destination',
   routes: 'route',
   goods: 'good',
+  objects: 'object',
   currencies: 'currency',
   economies: 'regional economy',
   contracts: 'contract',
@@ -176,6 +180,7 @@ export function emptyContentIndex(): ContentIndex {
     destinations: new Map(),
     routes: new Map(),
     goods: new Map(),
+    objects: new Map(),
     currencies: new Map(),
     economies: new Map(),
     contracts: new Map(),
@@ -224,6 +229,19 @@ function requireRef(
       `${field} expects a ${SINGULAR[folder]} but "${id}" is a ${SINGULAR[found.folder]}`,
     )
   }
+}
+
+/** An object holder names a character, faction or destination; the player needs no id. */
+function requireHolder(
+  index: ContentIndex,
+  issues: ContentIssue[],
+  holder: ObjectHolder | undefined,
+  path: string,
+  field: string,
+): void {
+  if (!holder || holder.kind === 'player') return
+  const folder = holder.kind === 'character' ? 'characters' : holder.kind === 'faction' ? 'factions' : 'destinations'
+  requireRef(index, issues, folder, holder.id ?? '', path, field)
 }
 
 /** `documented` and `strongly-supported` claims must name a source (HISTORY.md §2). */
@@ -355,6 +373,12 @@ function checkDialogue(
       if (choice.effects) {
         const parsed = parseEffects(choice.effects)
         if (!parsed.ok) issue(issues, path, `${nodeId} choice effects: ${parsed.issues.join('; ')}`)
+        else {
+          const stances = (parsed.effects ?? []).filter((effect) => 'takeStance' in effect).length
+          if (stances > 1) {
+            issue(issues, path, `${nodeId} choice takes more than one stance in a conversation`)
+          }
+        }
       }
       if (choice.journal) {
         requireRef(index, issues, 'journal', choice.journal, path, `${nodeId} choice journal`)
@@ -579,6 +603,12 @@ export function buildContentIndex(packs: RawPack[]): BuildResult {
         }
       }
     }
+  }
+
+  for (const [id, object] of index.objects) {
+    const path = `objects/${id}`
+    requireHolder(index, issues, object.holder, path, 'holder')
+    if (object.location) requireRef(index, issues, 'destinations', object.location, path, 'location')
   }
 
   for (const [id, good] of index.goods) {
@@ -975,6 +1005,11 @@ export function createDslContent(index: ContentIndex): DslContent {
     languageExposure: (id) => index.languages.get(id)?.learning?.exposure ?? null,
     destinationLanguages: (id) => index.destinations.get(id)?.languages ?? [],
     contract: (id) => index.contracts.get(id),
+    hasObject: (id) => index.objects.has(id),
+    objectInitial: (id) => {
+      const object = index.objects.get(id)
+      return object ? { holder: object.holder, location: object.location } : undefined
+    },
   }
 }
 

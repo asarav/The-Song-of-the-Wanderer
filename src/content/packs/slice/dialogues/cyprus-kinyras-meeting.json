@@ -121,6 +121,19 @@
           "intent": "probe"
         },
         {
+          "text": "What would a share in the crossing cost?",
+          "conditions": {
+            "all": [
+              { "moneyAtLeast": 10 },
+              { "not": { "hasPass": "pass.cyprus.copper-share" } }
+            ]
+          },
+          "unavailableNote": "You have no ten shekels to put into his cargo, or you already hold a share.",
+          "next": "share",
+          "id": "what-would-a-share",
+          "intent": "probe"
+        },
+        {
           "text": "Show him the seal and say nothing.",
           "conditions": {
             "all": [
@@ -246,6 +259,63 @@
           "text": "Remember it.",
           "next": null,
           "id": "remember-it",
+          "intent": "reveal"
+        }
+      ]
+    },
+    "share": {
+      "beatArt": ["art.cyprus.kinyras", "art.cyprus.yard"],
+      "text": "\"A share.\" He puts the charcoal down. \"Ten shekels buys you one fifth of the copper I put aboard the merchant sailing. Not a promise of profit. A **right to be counted** when the cargo is weighed at Ugarit, and to argue with me if the count is short.\"\n\nThe boy writes something on the tally stick. Kinyras does not stop him. \"If the boat goes down, your ten shekels go with it. If I sell cheap, you may wish they had.\"",
+      "choices": [
+        {
+          "text": "Ten shekels. Count me.",
+          "conditions": {
+            "all": [
+              { "moneyAtLeast": 10 },
+              { "not": { "hasPass": "pass.cyprus.copper-share" } }
+            ]
+          },
+          "unavailableNote": "You have no ten shekels to put into his cargo, or you already hold a share.",
+          "effects": [
+            { "money": -10 },
+            {
+              "grantPass": {
+                "id": "pass.cyprus.copper-share",
+                "kind": "token",
+                "text": "One fifth of the copper stowed on Kinyras's merchant sailing, to be counted at Ugarit.",
+                "issuer": { "kind": "character", "id": "char.cyprus.kinyras" },
+                "authority": "faction.ugarit.merchants"
+              }
+            },
+            { "journal": { "entry": "journal.slice.ship-share" } },
+            {
+              "relationship": {
+                "character": "char.cyprus.kinyras",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "next": "share-done",
+          "id": "ten-shekels-count-me",
+          "intent": "help"
+        },
+        {
+          "text": "I will think about it.",
+          "next": null,
+          "id": "i-will-think-about-it",
+          "intent": "deflect"
+        }
+      ]
+    },
+    "share-done": {
+      "beatArt": ["art.cyprus.yard"],
+      "text": "He takes the silver, weighs it once, and does not weigh it again. \"Then you are on the manifest.\" He turns the board around so you can see the row where your name has been added in charcoal. \"Do not lose the token. I will not remember your face at the count.\"",
+      "choices": [
+        {
+          "text": "Leave him to the count.",
+          "next": null,
+          "id": "leave-him-after-share",
           "intent": "reveal"
         }
       ]

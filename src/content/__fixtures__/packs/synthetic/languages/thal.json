@@ -1,0 +1,12 @@
+{
+  "id": "lang.synthetic.thal",
+  "name": "Thal (test fixture)",
+  "family": "synthetic-thalic",
+  "script": "knotted cords",
+  "trade": true,
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Synthetic test fixture; no relation to any attested language family."
+  }
+}

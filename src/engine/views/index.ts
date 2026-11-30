@@ -5,6 +5,7 @@ export * from './destination'
 export * from './day'
 export * from './journey'
 export * from './map'
+export * from './objects'
 export * from './self'
 export {
   deriveKnownRoutes,

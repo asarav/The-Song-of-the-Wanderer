@@ -1,0 +1,33 @@
+{
+  "id": "ambient.emar.night.elders-late",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "night",
+  "cultures": [
+    "culture.syria.emar"
+  ],
+  "scope": {
+    "destinations": [
+      "dest.emar"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": [
+    "night",
+    "emar"
+  ],
+  "text": "A light burns late in the elders' court. Two men leave without speaking, and one of them is still counting something on his fingers.",
+  "beatArt": [
+    "art.ugarit.market"
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Emar tablets and Late Bronze Age Euphrates trade, general"
+    ],
+    "notes": "Daily detail and people are invented; the setting is documented."
+  }
+}

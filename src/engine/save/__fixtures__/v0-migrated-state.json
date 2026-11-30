@@ -1,6 +1,6 @@
 {
   "meta": {
-    "saveVersion": 15,
+    "saveVersion": 17,
     "engineVersion": "0.1.0",
     "contentVersions": {},
     "seed": "v0-golden",
@@ -11,6 +11,7 @@
     "day": 45
   },
   "world": {
+    "objects": [],
     "destinationStates": {},
     "routeStates": {},
     "migrations": [],
@@ -26,7 +27,12 @@
       "selfName": "e-ma-a₂",
       "presentation": "weathered",
       "background": [],
-      "localNames": {}
+      "localNames": {},
+      "selfUnderstanding": {
+        "stance": "undecided",
+        "sinceDay": 45,
+        "reason": "You have not put it into words yet."
+      }
     },
     "location": "dest.cyprus",
     "money": 63,
@@ -51,6 +57,7 @@
     "journalEntries": [],
     "cultures": [],
     "powers": [],
+    "objects": {},
     "works": {}
   },
   "narrative": {

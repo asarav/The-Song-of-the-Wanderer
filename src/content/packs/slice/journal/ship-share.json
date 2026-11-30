@@ -1,0 +1,13 @@
+{
+  "id": "journal.slice.ship-share",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "A share in the copper",
+  "text": "Ten shekels bought me one fifth of the copper on Kinyras's merchant sailing. It is not income and it is not a promise of profit: it is a right to be counted when the cargo is weighed at Ugarit, and to argue if the count comes short.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "T12d ship share. It uses the existing pass ledger; no daily income or new commitment record."
+  },
+  "beatArt": ["art.cyprus.kinyras"]
+}

@@ -14,6 +14,13 @@
   "terms": [{ "reward": 12, "deadlineDays": 14, "penalty": 3 }],
   "onAccept": [
     {
+      "object": {
+        "id": "obj.ugarit.hannu-letter",
+        "holder": { "kind": "player" },
+        "learn": true
+      }
+    },
+    {
       "grantPass": {
         "id": "pass.ugarit.shipti-letter",
         "kind": "letter",
@@ -25,13 +32,27 @@
   ],
   "onComplete": [
     {
+      "object": {
+        "id": "obj.ugarit.hannu-letter",
+        "holder": { "kind": "character", "id": "char.cyprus.shipti" }
+      }
+    },
+    {
       "relationship": { "character": "char.cyprus.shipti", "dimension": "trust", "delta": 1 }
     }
   ],
-  "onFail": [{ "revokePass": "pass.ugarit.shipti-letter" }],
+  "onFail": [
+    { "revokePass": "pass.ugarit.shipti-letter" },
+    {
+      "object": {
+        "id": "obj.ugarit.hannu-letter",
+        "holder": { "kind": "character", "id": "char.ugarit.hannu" }
+      }
+    }
+  ],
   "provenance": {
     "confidence": "fictional",
     "sources": [],
-    "notes": "A letter is a pass in this build, not an object; the seal makes it a palace right."
+    "notes": "The letter is one object that grants a palace pass; the seal makes the right, the tablet makes it a thing that can be carried or lost."
   }
 }

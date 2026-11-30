@@ -43,6 +43,22 @@ export const CONDITION_ATOMS: Record<string, ConditionAtom> = {
     evaluate: (payload, ctx) => Boolean(ctx.state.player.flags[payload as string]),
   },
 
+  selfUnderstanding: {
+    schema: z.enum(['embraced', 'rejected', 'investigating', 'undecided']),
+    evaluate: (payload, ctx) => ctx.state.player.identity.selfUnderstanding.stance === payload,
+  },
+
+  holdsObject: {
+    schema: z.string().min(1),
+    evaluate: (payload, ctx) => {
+      const id = payload as string
+      if (!ctx.content.hasObject(id)) return false
+      const record = ctx.state.world.objects.find((entry) => entry.id === id)
+      const holder = record?.holder ?? ctx.content.objectInitial(id)?.holder
+      return holder?.kind === 'player'
+    },
+  },
+
   languageAtLeast: {
     schema: z.object({ language: z.string().min(1), tier: z.enum(LANGUAGE_TIERS) }).strict(),
     evaluate: (payload, ctx) => {

@@ -1,0 +1,33 @@
+{
+  "id": "ambient.emar.night.bread-and-salt",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "night",
+  "cultures": [
+    "culture.syria.emar"
+  ],
+  "scope": {
+    "destinations": [
+      "dest.emar"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": [
+    "night",
+    "emar"
+  ],
+  "text": "A boy carries bread through the dark with a cloth over it. He will not say where it is going, and the smell follows him.",
+  "beatArt": [
+    "art.travel.bread-boy"
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Emar tablets and Late Bronze Age Euphrates trade, general"
+    ],
+    "notes": "Daily detail and people are invented; the setting is documented."
+  }
+}

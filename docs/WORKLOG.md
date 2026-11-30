@@ -2956,3 +2956,16 @@ gate.ugarit-crossing-toll but is part of the conversation, not an answer to it` 
 - Verification: `pnpm check` 22/22; 1,896 tests in 112 files; `pnpm build`; `copy:check` 0/5;
   `docs:check`, `canon:check`, `model:check`, `story:check`, `card:check` and `price:check`
   clean.
+
+## 2026-11-30 — M7-T09/T10/T12d and M7b — objects, balance, share, stance
+
+- T09 adds `ObjectDef`, saved placement, separate object knowledge, object atoms/events and
+  the letter object; the synthetic pack is a fixture only. ADR-0043.
+- T10 adds the balance audit and threshold note; T12d adds Kinyras's 10-shekel Cyprus ship
+  share with a pass and journal beat, no income; M7b adds one self-understanding stance,
+  Status band and eight authored moves; save v17.
+- M9 adds Emar, its Syrian/Hittite political dossier, two institutions and the Ugarit–Emar
+  caravan road, reachable through Tiro's inland-road question.
+- Verification: `pnpm test` 119 files / 1,933 tests; content:lint 291 entities, 0/0;
+  docs:sync, docs:check, canon:check and copy:check (0 errors / 5 warnings).
+- Notes: no synthetic region in shipped canon, no second currency, no passive income.

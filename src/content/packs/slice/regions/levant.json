@@ -4,14 +4,14 @@
   "contentVersion": 1,
   "name": "The Levantine coast",
   "climate": "climate.levant-coast",
-  "cultures": ["culture.levant.coastal"],
+  "cultures": ["culture.levant.coastal", "culture.syria.emar"],
   "languages": ["lang.akkadian", "lang.ugaritic"],
   "tradeLanguage": "lang.akkadian",
   "economy": "economy.levant-coast",
-  "destinations": ["dest.ugarit"],
-  "routes": ["route.ugarit-cyprus"],
+  "destinations": ["dest.ugarit", "dest.emar"],
+  "routes": ["route.ugarit-cyprus", "route.ugarit-emar"],
   "mapPosition": { "x": 70, "y": 58 },
-  "mapRadius": 26,
+  "mapRadius": 30,
   "mapFeatures": [
     {
       "id": "feature.levant.ridge",

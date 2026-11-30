@@ -70,6 +70,7 @@
     "coverage:choices": "tsx tools/coverage-choices.ts",
     "depth:audit": "tsx tools/depth-audit.ts",
     "economy:audit": "tsx tools/economy-audit.ts",
+    "balance:audit": "tsx tools/balance-audit.ts",
     "affected": "tsx tools/affected.ts",
     "docs:sync": "tsx tools/docs-sync.ts",
     "docs:check": "tsx tools/docs-check.ts",

@@ -1,0 +1,15 @@
+{
+  "id": "region.synthetic.expanse",
+  "name": "The Salt Expanse (test fixture)",
+  "cultures": ["culture.synthetic.expanse"],
+  "languages": ["lang.synthetic.thal"],
+  "tradeLanguage": "lang.synthetic.thal",
+  "destinations": ["dest.synthetic.expanse"],
+  "mapPosition": { "x": 50, "y": 50 },
+  "mapRadius": 8,
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Synthetic test fixture. Never added to the shipped manifest, map or routes."
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "ambient.emar.night.lamps-at-gate",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "night",
+  "cultures": [
+    "culture.syria.emar"
+  ],
+  "scope": {
+    "destinations": [
+      "dest.emar"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": [
+    "night",
+    "emar"
+  ],
+  "text": "The gate lamps are lit, and the clerk has gone home. A guard shares the step with a dog that has decided this is its post too.",
+  "beatArt": [
+    "art.prologue.gate"
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Emar tablets and Late Bronze Age Euphrates trade, general"
+    ],
+    "notes": "Daily detail and people are invented; the setting is documented."
+  }
+}

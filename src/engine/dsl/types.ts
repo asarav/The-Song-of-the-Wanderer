@@ -60,6 +60,17 @@ export interface DslContent {
   destinationLanguages(id: string): readonly string[]
   /** One authored contract, or undefined. The contract ledger reads this narrow view. */
   contract(id: string): ContractRule | undefined
+  /** Whether an object definition exists. Unknown ids are skipped, never created. */
+  hasObject(id: string): boolean
+  /** An object's authored starting placement, before any saved override. */
+  objectInitial(
+    id: string,
+  ): { holder?: ObjectHolder; location?: string } | undefined
+}
+
+export interface ObjectHolder {
+  kind: 'player' | 'character' | 'faction' | 'place'
+  id?: string
 }
 
 export type ContractKind =
@@ -139,8 +150,12 @@ export type Condition =
   | { regardBand: { character: string; band: RegardBand } }
   /** An explicit promise or debt that is still open. */
   | { promiseOpen: string }
+  /** The protagonist's own declared account of their nature. */
+  | { selfUnderstanding: 'embraced' | 'rejected' | 'investigating' | 'undecided' }
   /** A right the traveller carries: a letter, seal, token or permit. */
   | { hasPass: string }
+  /** The traveller physically carries an authored object. */
+  | { holdsObject: string }
   /** An institutional obligation still open, narrowed by id, either party, or kind. */
   | {
       obligationOpen: {
@@ -202,6 +217,23 @@ export type Effect =
       }
     }
   | { settlePromise: { id: string; status?: 'settled' | 'broken' } }
+  /** Rewrites the one stance, its day and the authored reason. Idempotent. */
+  | {
+      takeStance: {
+        stance: 'embraced' | 'rejected' | 'investigating' | 'undecided'
+        reason: string
+      }
+    }
+  /** Moves an authored object and optionally records that the traveller has seen it. */
+  | {
+      object: {
+        id: string
+        holder?: ObjectHolder
+        location?: string
+        condition?: 'sound' | 'worn' | 'damaged' | 'broken'
+        learn?: boolean
+      }
+    }
   /** Records a right the traveller carries. */
   | {
       grantPass: {

@@ -28,6 +28,62 @@
           "text": "Watch the smoke and say nothing.",
           "intent": "deflect",
           "next": "smoke"
+        },
+        {
+          "id": "let-the-smoke-hear-yes",
+          "text": "If the smoke is listening, let it hear me say yes.",
+          "intent": "reveal",
+          "effects": [
+            {
+              "takeStance": {
+                "stance": "embraced",
+                "reason": "At the harbor shrine you let the smoke hear you accept the name."
+              }
+            }
+          ],
+          "next": "smoke"
+        },
+        {
+          "id": "i-am-not-an-offering",
+          "text": "I am not an offering, and neither is the barley.",
+          "intent": "deflect",
+          "effects": [
+            {
+              "takeStance": {
+                "stance": "rejected",
+                "reason": "At the harbor shrine you refused to be read as an offering."
+              }
+            }
+          ],
+          "next": "smoke"
+        },
+        {
+          "id": "watch-before-i-answer",
+          "text": "I will watch what the smoke does before I answer.",
+          "intent": "probe",
+          "effects": [
+            {
+              "takeStance": {
+                "stance": "investigating",
+                "reason": "At the harbor shrine you chose to test the smoke before answering."
+              }
+            }
+          ],
+          "next": "smoke"
+        },
+        {
+          "id": "i-do-not-know-what-i-am",
+          "text": "I do not know what I am.",
+          "intent": "deflect",
+          "effects": [
+            {
+              "takeStance": {
+                "stance": "undecided",
+                "reason": "At the harbor shrine you said plainly that you did not know."
+              }
+            }
+          ],
+          "next": "smoke"
         }
       ],
       "beatArt": [

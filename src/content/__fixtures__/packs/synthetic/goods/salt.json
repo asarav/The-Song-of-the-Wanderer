@@ -1,0 +1,13 @@
+{
+  "id": "good.synthetic.salt",
+  "name": "Salt (test fixture)",
+  "art": "art.test.salt",
+  "category": "food",
+  "weight": 1,
+  "description": "A test good from the synthetic expanse.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Synthetic test fixture."
+  }
+}

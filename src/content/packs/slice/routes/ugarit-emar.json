@@ -1,0 +1,102 @@
+{
+  "id": "route.ugarit-emar",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "The inland road",
+  "kind": "road",
+  "from": "dest.ugarit",
+  "to": "dest.emar",
+  "risk": "moderate",
+  "segments": [
+    {
+      "id": "leg.orontes-gate",
+      "name": "The Orontes gate",
+      "kind": "road",
+      "days": 3,
+      "notes": "Inland from the coast, through the gap in the coastal range and up the Orontes valley."
+    },
+    {
+      "id": "leg.alepo-road",
+      "name": "The Aleppo road",
+      "kind": "road",
+      "days": 5,
+      "notes": "The dry road east of the Aleppo hills, where the caravan keeps its own hours and water is counted."
+    },
+    {
+      "id": "leg.euphrates-approach",
+      "name": "The Euphrates approach",
+      "kind": "road",
+      "days": 4,
+      "notes": "Down to the river bend, past fields and irrigation channels, with Emar's walls ahead."
+    }
+  ],
+  "waypoints": [
+    {
+      "id": "way.orontes-ford",
+      "name": "The Orontes ford",
+      "kind": "ford",
+      "afterDays": 2,
+      "description": "A shallow crossing where a carter argues about the load and a boy sells water to people who have already drunk.",
+      "event": "evt.travel.quiet-night"
+    },
+    {
+      "id": "way.alepo-well",
+      "name": "The well east of Aleppo",
+      "kind": "camp",
+      "afterDays": 6,
+      "description": "A well, a rope, and a caravan that will not share the rope until it has shared the news.",
+      "event": "evt.travel.harbour-talk"
+    }
+  ],
+  "modes": [
+    {
+      "id": "mode.caravan",
+      "name": "Caravan",
+      "days": 12,
+      "baseCost": 10,
+      "capacity": 20,
+      "exertion": 2,
+      "provisions": 2,
+      "hazardModifier": 0,
+      "description": "Join a donkey caravan on the inland road. Slow, dusty and scheduled by water and daylight rather than by a shipmaster."
+    },
+    {
+      "id": "mode.own-pace",
+      "name": "On your own pace",
+      "days": 16,
+      "baseCost": 4,
+      "capacity": 12,
+      "exertion": 3,
+      "provisions": 2,
+      "hazardModifier": 5,
+      "description": "Walk with your own load and buy water as you go. Cheaper than a caravan place, and with nobody to stand watch while you sleep."
+    }
+  ],
+  "services": [
+    {
+      "id": "service.emar.caravan",
+      "name": "The elders' caravan",
+      "mode": "mode.caravan",
+      "owner": { "kind": "faction", "id": "faction.emar.elders" },
+      "capacity": 20,
+      "fare": 9,
+      "every": 7,
+      "offset": 2,
+      "description": "The city's caravan leaves the river landing every seventh day. Nine shekels buys a place and twenty minas on the inland road."
+    }
+  ],
+  "encounters": [
+    { "event": "evt.travel.checkpoint", "weight": 1 },
+    { "event": "evt.travel.quiet-night", "weight": 2 },
+    { "event": "evt.travel.rescue-caravan", "weight": 1 }
+  ],
+  "encountersPerJourney": { "min": 1, "max": 2 },
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Bryce, The Kingdom of the Hittites (2005), Emar and the Euphrates",
+      "Ugarit–Emar commercial links in the Urtenu and Emar archives, general"
+    ],
+    "notes": "The corridor is documented; the exact stages, fares and mode durations are authored for play. The route goes inland through the Orontes and Aleppo corridor rather than inventing a direct desert track."
+  }
+}

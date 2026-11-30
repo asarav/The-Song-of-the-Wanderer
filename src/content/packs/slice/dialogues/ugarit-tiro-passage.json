@@ -211,9 +211,35 @@
         }
       ]
     },
+    "inland": {
+      "text": "\"The inland road?\" He looks at you properly for the first time. \"East, up the Orontes and past Aleppo, then down to the river at Emar. A caravan goes when it is full, not when you are ready. The elders there keep the yard, and the Hittite king's peace keeps the road.\"\n\nHe takes up the rope again. \"It is a slower way to be somewhere. But it is a way.\"",
+      "choices": [
+        {
+          "text": "Then I will ask about it when the caravan is full.",
+          "next": "again",
+          "id": "inland-noted",
+          "intent": "probe",
+          "effects": [
+            {
+              "unlockRoute": "route.ugarit-emar"
+            }
+          ]
+        }
+      ],
+      "beatArt": [
+        "art.ugarit.mole",
+        "art.land.levant"
+      ]
+    },
     "again": {
       "text": "\"The mole is still there. So is the price.\" He does not look up from the rope. The splice in his hands is neat and old, and he is undoing it. \"Say what you came to say before the wind turns.\"",
       "choices": [
+        {
+          "text": "What about the road inland?",
+          "next": "inland",
+          "id": "ask-inland-road",
+          "intent": "probe"
+        },
         {
           "text": "What will it cost?",
           "next": "price",

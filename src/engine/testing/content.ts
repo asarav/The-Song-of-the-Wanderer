@@ -133,6 +133,14 @@ export function testPackEntities(): RawEntityFile[] {
       weight: 2,
       provenance: fiction,
     }),
+    file('objects', 'letter', {
+      id: 'obj.test.letter',
+      name: 'A test letter',
+      description: 'A tablet under a seal.',
+      kind: 'writing',
+      holder: { kind: 'character', id: 'char.ugarit.amnit' },
+      provenance: fiction,
+    }),
     file('afflictions', 'fever', {
       id: 'aff.fever',
       name: 'Fever',

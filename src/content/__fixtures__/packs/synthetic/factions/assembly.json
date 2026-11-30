@@ -1,0 +1,12 @@
+{
+  "id": "faction.synthetic.assembly",
+  "name": "The Salt Assembly (test fixture)",
+  "type": "community",
+  "interests": ["the salt pans", "the reading of debts"],
+  "description": "A rotating assembly of household speakers, with no single ruler. Deliberately unlike the palace and merchant house of the slice.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Synthetic test fixture, not canon."
+  }
+}

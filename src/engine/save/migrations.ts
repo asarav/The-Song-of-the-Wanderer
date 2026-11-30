@@ -482,6 +482,73 @@ function migrateV14ToV15(input: RawSave): RawSave {
   }
 }
 
+/**
+ * v15 → v16: objects and what the traveller knows of them.
+ *
+ * An older save had no object records because every object-shaped thing was a flag or a
+ * pass. It opens with no moved objects and no object knowledge; definitions supply the
+ * starting placement until an effect moves one.
+ */
+function migrateV15ToV16(input: RawSave): RawSave {
+  const state = asRecord(input.state)
+  if (!state) return { ...input, saveVersion: 16 }
+
+  const meta = asRecord(state.meta)
+  const world = asRecord(state.world) ?? {}
+  const knowledge = asRecord(state.knowledge) ?? {}
+
+  return {
+    ...input,
+    saveVersion: 16,
+    state: {
+      ...state,
+      ...(meta ? { meta: { ...meta, saveVersion: 16 } } : {}),
+      world: { ...world, objects: Array.isArray(world.objects) ? world.objects : [] },
+      knowledge: {
+        ...knowledge,
+        objects: asRecord(knowledge.objects) ?? {},
+      },
+    },
+  }
+}
+
+/**
+ * v16 → v17: the protagonist's own account.
+ *
+ * A save written before the stance existed never recorded one. It opens `undecided` on the
+ * day it was saved: silence is a position, not a missing answer (ADR-0033).
+ */
+function migrateV16ToV17(input: RawSave): RawSave {
+  const state = asRecord(input.state)
+  if (!state) return { ...input, saveVersion: 17 }
+
+  const meta = asRecord(state.meta)
+  const player = asRecord(state.player) ?? {}
+  const identity = asRecord(player.identity) ?? {}
+  const calendar = asRecord(state.calendar) ?? {}
+  const day = typeof calendar.day === 'number' ? calendar.day : 0
+
+  return {
+    ...input,
+    saveVersion: 17,
+    state: {
+      ...state,
+      ...(meta ? { meta: { ...meta, saveVersion: 17 } } : {}),
+      player: {
+        ...player,
+        identity: {
+          ...identity,
+          selfUnderstanding: identity.selfUnderstanding ?? {
+            stance: 'undecided',
+            sinceDay: day,
+            reason: 'You have not put it into words yet.',
+          },
+        },
+      },
+    },
+  }
+}
+
 /** Keyed by the version it reads, so a lookup is one line and a new version one entry. */
 export const MIGRATIONS: Record<number, Migration> = {
   0: { from: 0, to: 1, migrate: migrateV0ToV1 },
@@ -499,6 +566,8 @@ export const MIGRATIONS: Record<number, Migration> = {
   12: { from: 12, to: 13, migrate: migrateV12ToV13 },
   13: { from: 13, to: 14, migrate: migrateV13ToV14 },
   14: { from: 14, to: 15, migrate: migrateV14ToV15 },
+  15: { from: 15, to: 16, migrate: migrateV15ToV16 },
+  16: { from: 16, to: 17, migrate: migrateV16ToV17 },
 }
 
 /**

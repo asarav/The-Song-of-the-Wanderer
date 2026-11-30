@@ -1,0 +1,13 @@
+{
+  "id": "obj.synthetic.ledger",
+  "name": "The knotted debt ledger (test fixture)",
+  "description": "A cord of knots read aloud at the assembly. The object is held by the assembly, not by a palace.",
+  "kind": "writing",
+  "holder": { "kind": "faction", "id": "faction.synthetic.assembly" },
+  "condition": "worn",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Synthetic test fixture."
+  }
+}

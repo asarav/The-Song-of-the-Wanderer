@@ -32,6 +32,7 @@ import {
   type CharacterRuntimeState,
   type FactionState,
   type GameState,
+  type ObjectRecord,
   type Relationship,
   type ReputationBand,
 } from '../state'
@@ -505,6 +506,105 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
   },
 
   /** A right the traveller now carries. Granting the same id twice changes nothing. */
+  /** Rewrite the one stance. Taking the stance already held changes nothing. */
+  takeStance: {
+    schema: z
+      .object({
+        stance: z.enum(['embraced', 'rejected', 'investigating', 'undecided']),
+        reason: z.string().min(1),
+      })
+      .strict(),
+    apply: (payload, ctx) => {
+      const { stance, reason } = payload as {
+        stance: 'embraced' | 'rejected' | 'investigating' | 'undecided'
+        reason: string
+      }
+      const current = ctx.state.player.identity.selfUnderstanding
+      if (current.stance === stance) return
+      const from = current.stance
+      ctx.state.player.identity.selfUnderstanding = {
+        stance,
+        sinceDay: ctx.state.calendar.day,
+        reason,
+      }
+      ctx.events.push({ type: 'StanceTaken', from, to: stance, reason })
+    },
+  },
+
+  /** Move an authored object and, optionally, let the traveller see it. */
+  object: {
+    schema: z
+      .object({
+        id: z.string().min(1),
+        holder: z
+          .object({
+            kind: z.enum(['player', 'character', 'faction', 'place']),
+            id: z.string().min(1).optional(),
+          })
+          .strict()
+          .refine((holder) => holder.kind === 'player' || holder.id !== undefined, {
+            message: 'a non-player holder needs an id',
+          })
+          .optional(),
+        location: z.string().min(1).optional(),
+        condition: z.enum(['sound', 'worn', 'damaged', 'broken']).optional(),
+        learn: z.boolean().optional(),
+      })
+      .strict()
+      .refine((payload) => !(payload.holder !== undefined && payload.location !== undefined), {
+        message: 'an object is held or placed, not both',
+      }),
+    apply: (payload, ctx) => {
+      const { id, holder, location, condition, learn } = payload as {
+        id: string
+        holder?: { kind: 'player' | 'character' | 'faction' | 'place'; id?: string }
+        location?: string
+        condition?: 'sound' | 'worn' | 'damaged' | 'broken'
+        learn?: boolean
+      }
+      if (!ctx.content.hasObject(id)) {
+        ctx.events.push({ type: 'EffectSkipped', effect: 'object', reason: 'unknown object' })
+        return
+      }
+
+      const existing = ctx.state.world.objects.find((entry) => entry.id === id)
+      const initial = ctx.content.objectInitial(id)
+      const next: ObjectRecord = existing ?? { id }
+      if (holder !== undefined) {
+        next.holder = { ...holder }
+        delete next.location
+      } else if (location !== undefined) {
+        next.location = location
+        delete next.holder
+      } else if (!existing && initial) {
+        if (initial.holder) next.holder = { ...initial.holder }
+        if (initial.location) next.location = initial.location
+      }
+      if (condition !== undefined) next.condition = condition
+      if (!existing) ctx.state.world.objects.push(next)
+
+      const holderLabel = next.holder
+        ? next.holder.kind === 'player'
+          ? 'player'
+          : `${next.holder.kind}:${next.holder.id ?? ''}`
+        : `place:${next.location ?? 'unknown'}`
+      ctx.events.push({
+        type: 'ObjectMoved',
+        object: id,
+        holder: holderLabel,
+        ...(next.condition === undefined ? {} : { condition: next.condition }),
+      })
+
+      if (learn === true && ctx.state.knowledge.objects[id] === undefined) {
+        ctx.state.knowledge.objects[id] = {
+          learnedAt: ctx.state.calendar.day,
+          source: 'witnessed',
+        }
+        ctx.events.push({ type: 'ObjectLearned', object: id, source: 'witnessed' })
+      }
+    },
+  },
+
   grantPass: {
     schema: z
       .object({

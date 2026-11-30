@@ -137,6 +137,8 @@ function exposureContent(): DslContent {
       id === 'lang.akkadian' ? { xpPerDay: 2, cap: 30 } : null,
     destinationLanguages: (id) => (id === 'dest.ugarit' ? ['lang.akkadian'] : []),
     contract: () => undefined,
+    hasObject: () => false,
+    objectInitial: () => undefined,
   }
 }
 

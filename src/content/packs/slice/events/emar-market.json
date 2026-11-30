@@ -1,0 +1,41 @@
+{
+  "id": "evt.emar.market",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "Market",
+  "description": "A copper seller turns an ingot over in his hand and names a price before he has looked at you. The price is for the coast's copper, not for you.",
+  "scope": {
+    "destinations": [
+      "dest.emar"
+    ]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "emar.seen.market"
+        }
+      }
+    ]
+  },
+  "priority": 20,
+  "major": false,
+  "cooldownDays": 5,
+  "pool": "market",
+  "tags": [
+    "market"
+  ],
+  "effects": [
+    {
+      "flag": "emar.seen.market"
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Emar tablets and Late Bronze Age Euphrates trade, general"
+    ],
+    "notes": "Daily detail and people are invented; the setting is documented."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "dest.synthetic.expanse",
+  "name": "The salt pans (test fixture)",
+  "kind": "camp",
+  "region": "region.synthetic.expanse",
+  "intro": "A test fixture settlement beside shallow pans, reached by no shipped route.",
+  "cultures": ["culture.synthetic.expanse"],
+  "languages": ["lang.synthetic.thal"],
+  "institutions": ["faction.synthetic.assembly"],
+  "cast": [],
+  "places": [
+    {
+      "id": "act.synthetic.pans",
+      "name": "The pans",
+      "kind": "market",
+      "description": "Salt drying in the sun, weighed by the assembly's cord.",
+      "actions": ["trade"]
+    }
+  ],
+  "market": {
+    "priceModifier": 1,
+    "goods": [{ "item": "good.synthetic.salt", "basePrice": 3, "stock": 10 }]
+  },
+  "routes": [],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Synthetic test fixture. Not playable and not in shipped canon."
+  }
+}

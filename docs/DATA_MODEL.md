@@ -1051,7 +1051,14 @@ variant never rewrites the record silently.
 - **Contracts** are promises with deadlines, parties, and failure states.
 - **Transport** has schedules, capacity, cost, reliability, and owners.
 - **Objects** have a holder, a location, a condition, and a knowledge path. A seal, letter,
-  token, or relic must not be in two places at once.
+  token, or relic must not be in two places at once. `ObjectDef` authors one starting
+  placement; `world.objects` stores only movement away from it. `knowledge.objects` records
+  what the traveller has seen or been told, never world truth (ADR-0043). An object is not
+  cargo: it has no weight and no price. A letter may grant an ordinary pass, but the pass
+  remains a separate right.
+- **Synthetic fixtures are not canon.** A pack under `src/content/__fixtures__/packs/` may
+  prove the general model with a different culture, language family and faction structure;
+  it is never declared in a shipped manifest, map or route.
 
 ## 13. Knowledge, rumor, and deeds
 

@@ -111,6 +111,8 @@ describe('serialize / deserialize', () => {
       '12',
       '13',
       '14',
+      '15',
+      '16',
     ])
     expect(migrateOnce(envelope, 42)).toBeNull()
   })

@@ -1,0 +1,18 @@
+{
+  "id": "obj.ugarit.hannu-letter",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Hannu's sealed letter",
+  "description": "A clay tablet the length of your hand, facedown under a lump of clay pressed over its cord. The seal is Ugarit's; the hand is cramped, as if written quickly.",
+  "kind": "writing",
+  "holder": {
+    "kind": "character",
+    "id": "char.ugarit.hannu"
+  },
+  "condition": "sound",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented for the slice. A physical letter can also carry a pass, but the object and the right are separate records."
+  }
+}

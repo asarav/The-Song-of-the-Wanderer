@@ -74,6 +74,76 @@
           "intent": "cost"
         },
         {
+          "text": "Then I will carry the name as a duty, not a story.",
+          "effects": [
+            {
+              "takeStance": {
+                "stance": "embraced",
+                "reason": "In Belet's temple you accepted the name as a duty."
+              }
+            },
+            {
+              "relationship": {
+                "character": "char.ugarit.belet",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "next": null,
+          "id": "carry-it-as-a-duty",
+          "intent": "reveal"
+        },
+        {
+          "text": "I am a person, whatever the lamp hears.",
+          "effects": [
+            {
+              "takeStance": {
+                "stance": "rejected",
+                "reason": "In Belet's temple you refused the name as a description of yourself."
+              }
+            },
+            {
+              "relationship": {
+                "character": "char.ugarit.belet",
+                "dimension": "trust",
+                "delta": -1
+              }
+            }
+          ],
+          "next": null,
+          "id": "a-person-whatever-the-lamp",
+          "intent": "deflect"
+        },
+        {
+          "text": "Teach me what the temple thinks a name is, and I will test it.",
+          "effects": [
+            {
+              "takeStance": {
+                "stance": "investigating",
+                "reason": "In Belet's temple you asked to test what the name means."
+              }
+            }
+          ],
+          "next": null,
+          "id": "teach-me-and-i-will-test",
+          "intent": "probe"
+        },
+        {
+          "text": "I have no answer to give the lamp.",
+          "effects": [
+            {
+              "takeStance": {
+                "stance": "undecided",
+                "reason": "In Belet's temple you said you had no answer."
+              }
+            }
+          ],
+          "next": null,
+          "id": "no-answer-for-the-lamp",
+          "intent": "deflect"
+        },
+        {
           "text": "(Leave her to it.)",
           "next": null,
           "id": "leave-her-to-it",

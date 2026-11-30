@@ -1,0 +1,36 @@
+{
+  "id": "evt.emar.day-market-argument",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "local",
+  "title": "Market argument",
+  "scope": {
+    "destinations": [
+      "dest.emar"
+    ]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "emar.seen.day-market-argument"
+        }
+      }
+    ]
+  },
+  "priority": 15,
+  "major": false,
+  "cooldownDays": 3,
+  "effects": [
+    {
+      "flag": "emar.seen.day-market-argument"
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Emar tablets and Late Bronze Age Euphrates trade, general"
+    ],
+    "notes": "Daily detail and people are invented; the setting is documented."
+  }
+}
