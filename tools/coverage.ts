@@ -1,0 +1,215 @@
+/**
+ * Coverage report for authored data. It reads the same index the game loads and names
+ * missing profiles, thin roads and unreachable pools. It does not invent a situation model:
+ * situation coverage lands with M8b.
+ *
+ * Usage: `pnpm coverage` (warnings) or `pnpm coverage --strict` (exit 1 on any finding).
+ */
+
+import type { ContentIndex } from '../src/engine/content'
+import { validateStorylets } from '../src/engine/narrative/storylets'
+import { loadContent } from './simulate'
+
+export interface Finding {
+  level: 'error' | 'warning'
+  area: string
+  entity: string
+  message: string
+}
+
+function push(
+  findings: Finding[],
+  level: Finding['level'],
+  area: string,
+  entity: string,
+  message: string,
+): void {
+  findings.push({ level, area, entity, message })
+}
+
+function outboundCount(index: ContentIndex, id: string): number {
+  let count = 0
+  for (const [, entry] of index.byId) {
+    if (entry.entity === undefined) continue
+    if (JSON.stringify(entry.entity).includes(`"${id}"`)) count += 1
+  }
+  return Math.max(0, count - 1)
+}
+
+export function coverage(index: ContentIndex): Finding[] {
+  const findings: Finding[] = []
+  const phases = [...index.phases.values()]
+  const ambient = [...index.ambient.values()]
+  const events = [...index.events.values()]
+
+  for (const [id, destination] of index.destinations) {
+    if (!(destination.cultures ?? []).length) {
+      push(findings, 'error', 'destination', id, 'has no culture profile')
+    }
+    if (!(destination.languages ?? []).length) {
+      push(findings, 'error', 'destination', id, 'has no language profile')
+    }
+    if (!destination.currency) {
+      push(findings, 'warning', 'destination', id, 'has no currency profile')
+    }
+    if (!destination.art) {
+      push(findings, 'warning', 'destination', id, 'has no destination art')
+    }
+    if (!destination.places.length) {
+      push(findings, 'error', 'destination', id, 'has no places')
+    }
+    const inPhase = phases.some((phase) => phase.destinations?.includes(id))
+    if (!inPhase) push(findings, 'warning', 'destination', id, 'is in no region phase')
+    for (const culture of destination.cultures ?? []) {
+      if (!index.cultures.has(culture)) continue
+      const day = ambient.filter(
+        (entry) =>
+          entry.context === 'day' &&
+          entry.cultures.includes(culture) &&
+          entry.scope?.destinations?.includes(id),
+      )
+      const night = ambient.filter(
+        (entry) =>
+          entry.context === 'night' &&
+          entry.cultures.includes(culture) &&
+          entry.scope?.destinations?.includes(id),
+      )
+      if (day.length < 4) {
+        push(findings, 'warning', 'ambient', id, `has ${day.length}/4 day observations for ${culture}`)
+      }
+      if (night.length < 4) {
+        push(findings, 'warning', 'ambient', id, `has ${night.length}/4 night observations for ${culture}`)
+      }
+    }
+    for (const route of destination.routes) {
+      if (!index.routes.has(route)) {
+        push(findings, 'error', 'destination', id, `names missing route ${route}`)
+      }
+    }
+  }
+
+  for (const [id, route] of index.routes) {
+    if (!index.destinations.has(route.from)) {
+      push(findings, 'error', 'route', id, `starts at unknown destination ${route.from}`)
+    }
+    if (!index.destinations.has(route.to)) {
+      push(findings, 'error', 'route', id, `ends at unknown destination ${route.to}`)
+    }
+    if (!route.segments?.length) push(findings, 'warning', 'route', id, 'has no segments')
+    if (!route.waypoints?.length) push(findings, 'warning', 'route', id, 'has no waypoints')
+    if (!route.encounters.length) push(findings, 'warning', 'route', id, 'has no encounters')
+    const travel = ambient.filter(
+      (entry) => entry.context === 'travel' && entry.scope?.routes?.includes(id),
+    )
+    if (travel.length < 6) {
+      push(findings, 'warning', 'ambient', id, `has ${travel.length}/6 travel observations`)
+    }
+    const road = events.some(
+      (event) =>
+        event.kind === 'storylet' &&
+        event.pool === 'road' &&
+        (event.scope?.routes?.includes(id) || route.encounters.some((e) => e.event === event.id)),
+    )
+    if (!road) push(findings, 'warning', 'storylet', id, 'has no road storylet')
+  }
+
+  for (const [id, character] of index.characters) {
+    if (character.tier === 'ambient') continue
+    if (!character.presence?.length && !character.home) {
+      push(findings, 'warning', 'character', id, 'has no home or presence')
+    }
+    if (!character.wants?.length) push(findings, 'warning', 'character', id, 'has no wants')
+    if (!character.fears?.length) push(findings, 'warning', 'character', id, 'has no fears')
+    if (!character.dialogue) push(findings, 'warning', 'character', id, 'has no dialogue')
+    const uses = outboundCount(index, id)
+    if (uses === 0) push(findings, 'warning', 'character', id, 'is orphaned')
+    if (uses > 20) push(findings, 'warning', 'character', id, `is referenced ${uses} times`)
+  }
+
+  for (const [id, faction] of index.factions) {
+    if (!faction.interests.length) push(findings, 'warning', 'faction', id, 'has no interests')
+    if (!faction.territory?.length) push(findings, 'warning', 'faction', id, 'has no territory')
+  }
+
+  for (const [id, work] of index.works) {
+    if (!work.variants?.length) push(findings, 'warning', 'work', id, 'has no variants')
+  }
+
+  for (const [id, observance] of index.observances) {
+    if (!observance.calendar) push(findings, 'warning', 'observance', id, 'has no calendar')
+  }
+
+  for (const id of index.goods.keys()) {
+    const markets = [...index.destinations.values()].filter((destination) =>
+      destination.market?.goods.some((entry) => entry.item === id),
+    )
+    if (!markets.length) push(findings, 'warning', 'good', id, 'appears in no market')
+  }
+
+  for (const id of index.languages.keys()) {
+    const learned = [...index.dialogues.values()].some((dialogue) =>
+      JSON.stringify(dialogue).includes(id) && JSON.stringify(dialogue).includes('language'),
+    )
+    if (!learned) push(findings, 'warning', 'language', id, 'has no visible learning path')
+  }
+
+  for (const problem of validateStorylets(index)) {
+    push(findings, 'error', 'storylet', 'storylets', problem)
+  }
+
+  const routeIds = new Set(index.routes.keys())
+  const seen = new Set<string>()
+  const walk = (id: string): void => {
+    if (seen.has(id)) return
+    seen.add(id)
+    const route = index.routes.get(id)
+    if (!route) return
+    for (const next of routeIds) {
+      if (next === id) continue
+      const candidate = index.routes.get(next)
+      if (
+        candidate &&
+        (candidate.from === route.from ||
+          candidate.from === route.to ||
+          candidate.to === route.from ||
+          candidate.to === route.to)
+      ) {
+        walk(next)
+      }
+    }
+  }
+  const first = [...routeIds][0]
+  if (first) walk(first)
+  for (const id of routeIds) {
+    if (!seen.has(id)) push(findings, 'warning', 'route', id, 'is on a disconnected route island')
+  }
+
+  return findings
+}
+
+async function main(): Promise<void> {
+  const index = await loadContent()
+  const findings = coverage(index)
+  const json = process.argv.includes('--json')
+  const strict = process.argv.includes('--strict')
+
+  if (json) {
+    process.stdout.write(
+      `${JSON.stringify({ ok: findings.length === 0, findings }, null, 2)}\n`,
+    )
+  } else {
+    for (const finding of findings) {
+      process.stdout.write(
+        `coverage ${finding.level} [${finding.area}] ${finding.entity}: ${finding.message}\n`,
+      )
+    }
+    const errors = findings.filter((entry) => entry.level === 'error').length
+    const warnings = findings.length - errors
+    process.stdout.write(
+      `coverage - ${index.destinations.size} destinations, ${index.routes.size} routes, ${index.characters.size} characters; ${errors} errors, ${warnings} warnings\n`,
+    )
+  }
+  if (strict && findings.some((entry) => entry.level === 'error')) process.exitCode = 1
+}
+
+void main()

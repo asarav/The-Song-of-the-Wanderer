@@ -1,10 +1,10 @@
 # Status
 
 **Updated:** 2026-11-30 · **Phase:** M7 core and M7b complete (T11 proposal parked); M9's first inland destination (Emar) done; M8 authoring/QA and M8b remain
-**Health:** `pnpm check` green (22 gates) · 1,933 tests in 119 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `copy:check` 0 errors / 5 warnings · `pnpm build` succeeds
+**Health:** `pnpm check` green (22 gates) · 1,934 tests in 119 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `copy:check` 0 errors / 5 warnings · `pnpm build` succeeds
 **Closed milestones:** M0, M1, M2, M3, M4, M4b, M4c, M5, M6
 **Accepted evidence gaps:** M4 — four unticked evaluation items (three persona sessions, the fresh-reader session, price/duration tuning and the cut decision). Gate A passed under ADR-0017; the fresh-reader condition was met in M4b. Recorded and accepted, not open work.
-**Active task:** M8 authoring/QA, then M8b; M9's first inland destination is Emar
+**Active task:** M8 authoring/QA v1 is in; continuity, long-run simulation, personas and M8b remain
 
 This file is the shared memory between sessions. Rewrite it at the end of a work
 session; do not append. History belongs in `WORKLOG.md`.

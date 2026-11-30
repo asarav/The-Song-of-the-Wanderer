@@ -21,7 +21,7 @@ acceptance tests, not side projects.
 | Command                                                                         | Purpose                                                                                | Milestone                  | Status                 |
 | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------- | ---------------------- |
 | `pnpm content:lint`                                                             | Schema, IDs, provenance, references, script readings, player-facing copy, fact citations | M0 (shallow) → M5 (full)   | **Done**               |
-| `pnpm content:build`                                                            | Validate all packs, generate indexes and TS types                                      | M1, extended M5            | Planned                |
+| `pnpm content:build`                                                            | Validate all packs, write the deterministic index and entity budget                   | M1, extended M8            | **Done**               |
 | `pnpm typecheck` / `lint` / `test`                                              | Code health                                                                            | M0                         | **Done**               |
 | `pnpm simulate -- --scenario <id>`                                              | Run a headless scenario                                                                | M1                         | **Done**               |
 | `pnpm playtest:build`                                                           | Replay checkpoint scenarios into browser-loadable saves (`playtest.html`)              | M4                         | **Done**               |
@@ -32,11 +32,11 @@ acceptance tests, not side projects.
 | `pnpm timeline:validate`                                                        | Phase gaps, overlaps, transitions, season tiling, observances, visibility             | M5                         | **Done**               |
 | `pnpm timeline:view`                                                            | HTML timeline of phases and events                                                     | M8                         | Planned                |
 | `pnpm content:graph`                                                            | Export dialogue, arc, route, and event graphs                                          | M8                         | Planned                |
-| `pnpm content:coverage`                                                         | Unreachable scenes, orphan characters, missing phase content                           | M8                         | Planned                |
+| `pnpm coverage`                                                                 | Structural coverage, thin roads, orphan characters, unreachable pools                  | M8                         | **Done (v1)**          |
 | `pnpm content:continuity`                                                       | Fact contradictions, dates, ages, locations, dead speakers                             | M6, hardened M8            | Planned                |
 | `pnpm simulate:long -- --years 200 --seeds 10`                                  | Fast-forward the world, assert invariants                                              | M8                         | Planned                |
 | `pnpm simulate:personas`                                                        | Auto-play trader, curious, helper                                                      | M8                         | Planned                |
-| `pnpm balance`                                                                  | Monte Carlo markets, travel durations, language pacing                                 | M8                         | Planned                |
+| `pnpm balance:audit`                                                            | Price bands, route cost, contract profit and language exposure against thresholds     | M7                         | **Done**               |
 | `pnpm new:pack` / `new:destination` / `new:character` / `new:arc` / `new:event` | Scaffold from templates                                                                | M8                         | Planned                |
 | `pnpm model:check`                                                              | Wants reach scenes, contracts, choice ids, callbacks, ties, promise direction, closing beats, terminal flags | M4b                        | **Done**               |
 | `pnpm prose:lint`                                                               | First person in narration, anachronisms, British spellings, stale time anchors, beat length, voice ceilings, probe-only nodes | M4b                        | **Done**               |
@@ -72,7 +72,7 @@ acceptance tests, not side projects.
 | `pnpm audio:build`                                                              | Download/cache CC0 beds, generate original cues, normalize, write the audio manifest   | M4 exploratory / M18 final | **Done (exploratory)** |
 | `pnpm audio:check`                                                              | Audio IDs, files, loop flags, licenses, source records                                 | M4 exploratory             | **Done**               |
 | `pnpm perf:budget`                                                              | Load, save, memory, pack size                                                          | M8                         | Planned                |
-| `pnpm studio`                                                                   | Development inspector and graph viewer                                                 | M8                         | Planned                |
+| `pnpm studio`                                                                   | Read-only entity browser, reference and graph viewer, save inspector                  | M8                         | **Done (v1)**          |
 
 ### 2.1 The room review
 

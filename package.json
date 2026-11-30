@@ -78,7 +78,10 @@
     "factory": "tsx tools/factory.ts",
     "factory:check": "tsx tools/factory.ts check",
     "art:ledger": "tsx tools/art-ledger.ts",
-    "task:finish": "tsx tools/task-finish.ts"
+    "task:finish": "tsx tools/task-finish.ts",
+    "content:build": "tsx tools/content-build.ts",
+    "studio": "tsx tools/studio.ts",
+    "coverage": "tsx tools/coverage.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

@@ -2969,3 +2969,17 @@ gate.ugarit-crossing-toll but is part of the conversation, not an answer to it` 
 - Verification: `pnpm test` 119 files / 1,933 tests; content:lint 291 entities, 0/0;
   docs:sync, docs:check, canon:check and copy:check (0 errors / 5 warnings).
 - Notes: no synthetic region in shipped canon, no second currency, no passive income.
+
+## 2026-11-30 — M8 — content build, studio, coverage v1
+
+- `pnpm content:build` writes the deterministic index and entity budget; it builds in
+  under a second and keeps the game's own pack load as the source of truth.
+- `pnpm studio` writes a read-only entity browser with references, dialogue/route/timeline
+  sketches and a client-side save inspector. It writes no content and needs no server.
+- `pnpm coverage` reports missing destination profiles, thin routes and ambient pools,
+  orphan characters, factions without territory and disconnected route islands; `--strict`
+  exits on errors.
+- Verification: `pnpm check` 22/22; `pnpm build`; `content:build` 314 entities in 199ms;
+  `coverage` 0 errors, 10 warnings.
+- Notes: continuity v2, long-run simulation, personas, locale and performance budgets
+  still belong to M8; M8b confrontations are still open.
