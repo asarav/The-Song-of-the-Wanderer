@@ -5,6 +5,8 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * *'
 
 permissions:
   contents: read
@@ -14,10 +16,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  check:
-    name: Gates, build and playtest pre-pass
+  fast:
+    name: Tier 1 — fast gates
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     env:
       CI: true
     steps:
@@ -30,8 +33,28 @@ jobs:
           cache-dependency-path: pnpm-lock.yaml
       - name: Install
         run: pnpm install --frozen-lockfile
-      - name: Gates
-        run: pnpm check
+      - name: Fast tier
+        run: pnpm check:fast
+
+  full:
+    name: Tier 2 — full gates, build and playtest
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CI: true
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: pnpm/action-setup@v6.1.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Merge tier — full gates and three seeded long runs
+        run: pnpm check:merge
       - name: Build
         run: pnpm build
       - name: Playtest pre-pass — trader
@@ -40,3 +63,32 @@ jobs:
         run: pnpm playtest:review -- --persona curious --strict
       - name: Playtest pre-pass — helper
         run: pnpm playtest:review -- --persona helper --strict
+
+  nightly:
+    name: Tier 3 — nightly long run
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CI: true
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: pnpm/action-setup@v6.1.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Nightly tier
+        run: pnpm check:nightly
+      - name: Golden save report
+        run: pnpm golden:saves -- --json > golden-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nightly-report
+          path: |
+            golden-report.json
+            dist/golden/**
+          if-no-files-found: error

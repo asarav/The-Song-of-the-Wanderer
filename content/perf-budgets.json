@@ -1,0 +1,7 @@
+{
+  "contentLoadMs": 3000,
+  "saveRoundTripMs": 250,
+  "saveBytes": 2500000,
+  "longRun200YearsMs": 30000,
+  "bundleGzipBytes": 400000
+}

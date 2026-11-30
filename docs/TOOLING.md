@@ -33,11 +33,12 @@ acceptance tests, not side projects.
 | `pnpm timeline:view`                                                            | HTML timeline of phases and events                                                     | M8                         | Planned                |
 | `pnpm content:graph`                                                            | Export dialogue, arc, route, and event graphs                                          | M8                         | Planned                |
 | `pnpm coverage`                                                                 | Structural coverage, thin roads, orphan characters, unreachable pools                  | M8                         | **Done (v1)**          |
-| `pnpm content:continuity`                                                       | Fact contradictions, dates, ages, locations, dead speakers                             | M6, hardened M8            | Planned                |
-| `pnpm simulate:long -- --years 200 --seeds 10`                                  | Fast-forward the world, assert invariants                                              | M8                         | Planned                |
-| `pnpm simulate:personas`                                                        | Auto-play trader, curious, helper                                                      | M8                         | Planned                |
+| `pnpm content:continuity` / `pnpm continuity [save]`                            | Fact contradictions, dates, ages, locations, dead speakers, object uniqueness          | M6, hardened M8            | **Done**               |
+| `pnpm simulate:long -- --years 200 --seeds 10`                                  | Fast-forward the world, assert invariants; `--json`, `--runs` for determinism          | M8                         | **Done**               |
+| `pnpm golden:saves`                                                             | Replay every scenario, write a golden save corpus and round-trip each save             | M8                         | **Done**               |
+| `pnpm simulate:personas`                                                        | Auto-play trader, curious, helper; report destinations, scenes, arcs, languages, money | M8                         | **Done**               |
 | `pnpm balance:audit`                                                            | Price bands, route cost, contract profit and language exposure against thresholds     | M7                         | **Done**               |
-| `pnpm new:pack` / `new:destination` / `new:character` / `new:arc` / `new:event` | Scaffold from templates                                                                | M8                         | Planned                |
+| `pnpm new:pack` / `new:region` / `new:destination` / `new:character` / `new:arc` / `new:event` / `new:object` / `new:route` / `new:scenario` | Fixture-only, schema-valid scaffolds with fictional provenance; never added to a manifest | M8 | **Done** |
 | `pnpm model:check`                                                              | Wants reach scenes, contracts, choice ids, callbacks, ties, promise direction, closing beats, terminal flags | M4b                        | **Done**               |
 | `pnpm prose:lint`                                                               | First person in narration, anachronisms, British spellings, stale time anchors, beat length, voice ceilings, probe-only nodes | M4b                        | **Done**               |
 | `pnpm price:check`                                                              | Every named price matches a money effect, or is allowlisted with a reason              | M4b                        | **Done**               |
@@ -67,14 +68,35 @@ acceptance tests, not side projects.
 | `pnpm copy:review` / `copy:check`                                               | AI-slop errors, vague/generic warnings, thin scene contracts; full report and structure view | M7                         | **Done**               |
 | `pnpm room:brief`                                                              | Budgeted brief per story or scene, with an explicit "not included" list                | M4c                        | **Done**               |
 | `pnpm bench:snapshot` / `diff` / `check`                                        | Twelve approved pages; a change needs a dated, reasoned re-approval                    | M4c                        | **Done**               |
-| `pnpm locale:extract` / `locale:check`                                          | String catalog and placeholder validation                                              | M8                         | Planned                |
+| `pnpm locale:extract` / `locale:check`                                          | 1,373-key catalog; missing, extra and drifted values fail the gate                     | M8                         | **Done**               |
 | `pnpm assets:check`                                                             | Missing asset IDs, fallback coverage                                                   | M8                         | Planned                |
 | `pnpm audio:build`                                                              | Download/cache CC0 beds, generate original cues, normalize, write the audio manifest   | M4 exploratory / M18 final | **Done (exploratory)** |
 | `pnpm audio:check`                                                              | Audio IDs, files, loop flags, licenses, source records                                 | M4 exploratory             | **Done**               |
-| `pnpm perf:budget`                                                              | Load, save, memory, pack size                                                          | M8                         | Planned                |
-| `pnpm studio`                                                                   | Read-only entity browser, reference and graph viewer, save inspector                  | M8                         | **Done (v1)**          |
+| `pnpm perf:budget`                                                              | Content load, save round trip, save size, 200-year run, bundle gzip                    | M8                         | **Done**               |
+| `pnpm studio` / `studio:serve`                                                   | Read-only entity browser, graphs and a live save/derived/truth/knowledge inspector     | M8                         | **Done**               |
 
-### 2.1 The room review
+### 2.1 Measured budgets
+
+`content/perf-budgets.json` holds the enforced ceilings. `pnpm perf:budget` measures on
+this machine and exits non-zero above any of them; the bundle row is skipped with a note
+when `dist/assets` does not exist (run `pnpm build` first).
+
+| Measure | Budget | Last measured |
+| --- | ---: | ---: |
+| Content load | 3,000ms | 249ms |
+| 25 save round trips | 250ms | 2ms |
+| Largest save | 2,500,000 bytes | 1,401 bytes |
+| 200-year simulation | 30,000ms | 32ms |
+| Bundle gzip | 400,000 bytes | 290,564 bytes |
+
+The save figure is the initial slice save; the long-run checkpoints carry the larger
+world. These are measurements, not targets: a machine that misses them should be
+investigated before the budget is raised.
+
+`pnpm build` clears `dist/`. Run `pnpm studio` after a build, then `pnpm studio:serve`;
+the server reads the generated page once at startup.
+
+### 2.2 The room review
 
 The narrative room's deterministic editors run in `pnpm check` (`story:check`, `card:check`,
 `clarity:audit`, `copy:check`, `prose:lint`, `bench:check`). The editorial half is written down, not
@@ -347,12 +369,12 @@ playthrough needs neither.
 
 ## 11. CI tiers
 
-| Tier | When          | Contents                                                             | Budget   |
-| ---- | ------------- | -------------------------------------------------------------------- | -------- |
-| 1    | Every commit  | typecheck, lint, unit, changed-pack schema, fast scenarios           | < 60 s   |
-| 2    | Merge to main | full validation, continuity, coverage, save corpus, 3 seeded replays | < 10 min |
-| 3    | Nightly       | long-run 200y × 10, personas, balance, prose, locale, perf           | < 60 min |
-| 4    | Wave gate     | human playtests, historical review, accessibility, full save matrix  | manual   |
+| Tier | When          | Command | Contents | Budget |
+| ---- | ------------- | ------- | -------- | ------ |
+| 1 | Every commit | `pnpm check:fast` | typecheck, lint, content lint, continuity, locale | ~10 s |
+| 2 | Merge to main | `pnpm check:merge` | all 27 gates plus three seeded 200-year runs, then build and playtest pre-passes in CI | < 3 min |
+| 3 | Nightly | `pnpm check:nightly` | full gates, golden corpus, 200y × 10, personas; artifact uploaded | < 60 min |
+| 4 | Wave gate | manual | human playtests, historical review, accessibility, full save matrix | — |
 
 ## 12. Tool acceptance criteria
 

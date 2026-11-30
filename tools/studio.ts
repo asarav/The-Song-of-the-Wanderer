@@ -182,14 +182,7 @@ function tab(name) {
     for (const b of out.querySelectorAll('button[data-id]')) b.onclick = () => show(b.dataset.id);
   }
   if (name==='graph') out.innerHTML = graphHtml(selected);
-  if (name==='save') out.innerHTML = '<p class="hint">Choose a JSON save. Nothing is uploaded or changed.</p><input type="file" accept="application/json" id="savefile"><div id="saved"></div>';
-  if (name==='save') document.querySelector('#savefile').onchange = async (ev) => {
-    const file = ev.target.files[0]; if (!file) return;
-    try {
-      const save = JSON.parse(await file.text());
-      document.querySelector('#saved').innerHTML = saveHtml(save);
-    } catch (error) { document.querySelector('#saved').innerHTML = '<p>Not a readable save: '+esc(error.message)+'</p>'; }
-  };
+  if (name==='save') renderSaveTab(out);
 }
 function graphHtml(id) {
   const g = DATA.graphs;
@@ -218,9 +211,105 @@ function routeSvg(r) {
 function timelineSvg(phases) {
   return '<h3>Timeline</h3><table><thead><tr><th>Phase</th><th>Region</th><th>From</th><th>To</th><th>Destinations</th></tr></thead><tbody>'+phases.map(p=>'<tr><td>'+esc(p.id)+'</td><td>'+esc(p.region)+'</td><td>'+esc(String(p.from))+'</td><td>'+esc(String(p.to))+'</td><td>'+esc((p.destinations||[]).join(', '))+'</td></tr>').join('')+'</tbody></table>';
 }
-function saveHtml(save) {
-  const pick = (v) => '<pre>'+esc(JSON.stringify(v,null,2))+'</pre>';
-  return '<div class="grid"><div class="card"><h3>Calendar</h3>'+pick(save.calendar)+'</div><div class="card"><h3>Player</h3>'+pick(save.player)+'</div><div class="card"><h3>World (truth)</h3>'+pick(save.world)+'</div><div class="card"><h3>Knowledge</h3>'+pick(save.knowledge)+'</div><div class="card"><h3>Narrative</h3>'+pick(save.narrative)+'</div></div>';
+let currentSave = null;
+let currentInspection = null;
+function renderSaveTab(out) {
+  out.innerHTML = '<p class="hint">The inspector runs the real save loader and derivations on this machine. Nothing is uploaded or written.</p>'+
+    '<p><input type="file" accept="application/json" id="savefile"> <button id="reloadinitial">Load initial state</button></p>'+
+    '<div id="jumpbar" class="hint"></div><div id="inspectout"></div><div id="saveerror"></div>';
+  document.querySelector('#savefile').onchange = async (ev) => {
+    const file = ev.target.files[0]; if (!file) return;
+    try {
+      const save = JSON.parse(await file.text());
+      await inspectSave(save);
+    } catch (error) { document.querySelector('#saveerror').innerHTML = '<p>Not a readable save: '+esc(error.message)+'</p>'; }
+  };
+  document.querySelector('#reloadinitial').onclick = () => loadInitial();
+  loadInitial();
+}
+async function postJson(path, body) {
+  const response = await fetch(path, { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(body) });
+  const data = await response.json().catch(() => ({ error:'The server returned no JSON.' }));
+  if (!response.ok) throw new Error(data.error || ('HTTP '+response.status));
+  return data;
+}
+async function loadInitial() {
+  try {
+    const data = await fetch('/api/initial').then(r => { if (!r.ok) throw new Error('HTTP '+r.status); return r.json(); });
+    currentSave = data.save; currentInspection = data.inspection;
+    document.querySelector('#saveerror').innerHTML = '';
+    renderInspection();
+  } catch {
+    document.querySelector('#inspectout').innerHTML = '<p class="hint">The live inspector needs <code>pnpm studio:serve</code>. The page itself is static and read-only.</p>';
+  }
+}
+async function inspectSave(save) {
+  const data = await postJson('/api/inspect', { save });
+  currentSave = data.save; currentInspection = data.inspection;
+  document.querySelector('#saveerror').innerHTML = data.migratedFrom ? '<p class="hint">Migrated from save version '+data.migratedFrom+'.</p>' : '';
+  renderInspection();
+}
+function renderInspection() {
+  if (!currentInspection) return;
+  const insp = currentInspection;
+  const bar = document.querySelector('#jumpbar');
+      bar.innerHTML = '<strong>Day '+insp.savedAtDay+'</strong> · '+esc(insp.date)+' · '+esc(insp.location)+' · '+insp.continuity.length+' continuity findings · '+
+    '<label>advance <input id="jumpdays" type="number" value="30" min="1" max="365" style="width:5rem"> days</label> <button id="jump">Advance clock</button>';
+  document.querySelector('#jump').onclick = async () => {
+    const days = Number(document.querySelector('#jumpdays').value);
+    try {
+      const data = await postJson('/api/advance', { save:currentSave, days });
+      currentSave = data.save; currentInspection = data.inspection;
+      document.querySelector('#saveerror').innerHTML = '<p class="hint">Advanced '+days+' day'+(days===1?'':'s')+' deterministically through advanceTime; '+data.events.length+' events.</p>';
+      renderInspection();
+    } catch (error) {
+      document.querySelector('#saveerror').innerHTML = '<p>Clock did not advance: '+esc(error.message)+'</p>';
+    }
+  };
+  const out = document.querySelector('#inspectout');
+  out.innerHTML = '<div class="tabs" id="itabs"><button data-view="saved" aria-pressed="true">Saved state</button><button data-view="derived">Derived state</button><button data-view="truth">Truth vs knowledge</button><button data-view="findings">Continuity</button></div><div id="iview"></div>';
+  for (const b of out.querySelectorAll('#itabs button')) b.onclick = () => saveView(b.dataset.view);
+  saveView('saved');
+}
+function saveView(name) {
+  for (const b of document.querySelectorAll('#itabs button')) b.setAttribute('aria-pressed', String(b.dataset.view===name));
+  const insp = currentInspection; const view = document.querySelector('#iview');
+  if (name==='saved') {
+    view.innerHTML = '<div class="grid">'+card('Calendar',insp.saved.calendar)+card('Meta',insp.saved.meta)+card('Player',insp.saved.player)+card('World (saved truth)',insp.saved.world)+card('Narrative',insp.saved.narrative)+card('Knowledge (saved)',insp.saved.knowledge)+'</div>';
+  }
+  if (name==='derived') {
+    view.innerHTML = '<div class="grid">'+card('Day context',insp.derived.day)+card('Self view',insp.derived.self)+card('Destination view',insp.derived.destination)+card('Market view',insp.derived.market)+card('Objects known',insp.derived.objects)+card('Journal',insp.derived.journal)+card('People',insp.derived.people)+card('Codex',insp.derived.codex)+card('Languages',insp.derived.languages)+card('Factions',insp.derived.factions)+card('Known routes',insp.derived.routes)+'</div>';
+  }
+  if (name==='truth') view.innerHTML = truthKnowledgeHtml(insp);
+  if (name==='findings') {
+    view.innerHTML = insp.continuity.length ? '<table><thead><tr><th>Severity</th><th>Code</th><th>Entity</th><th>Day</th><th>Message</th></tr></thead><tbody>'+insp.continuity.map(f=>'<tr><td>'+esc(f.severity)+'</td><td>'+esc(f.code)+'</td><td>'+esc(f.entity)+'</td><td>'+f.day+'</td><td>'+esc(f.message)+'</td></tr>').join('')+'</tbody></table>' : '<p class="hint">No continuity findings in this save.</p>';
+  }
+  if (name==='truth') {
+    const picker = document.querySelector('#holder');
+    picker.onchange = (ev) => showHolder(ev.target.value);
+    showHolder(picker.value);
+  }
+}
+function card(title, value) {
+  return '<div class="card"><h3>'+esc(title)+'</h3><pre>'+esc(JSON.stringify(value,null,2))+'</pre></div>';
+}
+function truthKnowledgeHtml(insp) {
+  const holders = [insp.knowledge.player].concat(insp.knowledge.holders);
+  return '<div class="grid"><div class="card"><h3>World truth</h3><p>'+insp.truth.facts.length+' active facts</p>'+
+    factsTable(insp.truth.facts)+'<h3>Objects, wherever they are</h3><pre>'+esc(JSON.stringify(insp.truth.objects,null,2))+'</pre>'+
+    '<h3>Route states</h3><pre>'+esc(JSON.stringify(insp.truth.routeStates,null,2))+'</pre></div>'+
+    '<div class="card"><h3>What one holder knows</h3><p class="hint">The traveller and every character with a memory. A belief is not truth.</p>'+
+    '<select id="holder">'+holders.map(h=>'<option value="'+esc(h.id)+'">'+esc(h.name)+' ('+h.kind+')</option>').join('')+'</select><div id="holderout"></div></div></div>';
+}
+function factsTable(facts) {
+  if (!facts.length) return '<p class="hint">No active facts.</p>';
+  return '<table><thead><tr><th>Fact</th><th>Belief</th><th>Source</th></tr></thead><tbody>'+facts.map(f=>'<tr><td>'+esc(f.fact)+'</td><td>'+esc(String(f.value))+'</td><td>'+esc(f.source)+'</td></tr>').join('')+'</tbody></table>';
+}
+function showHolder(id) {
+  const insp = currentInspection; const holders = [insp.knowledge.player].concat(insp.knowledge.holders);
+  const holder = holders.find(h => h.id===id) || insp.knowledge.player;
+  document.querySelector('#holderout').innerHTML = '<p><strong>'+esc(holder.name)+'</strong> · '+esc(holder.status)+' · '+esc(holder.location)+'</p>'+
+    (holder.knows.length ? '<table><thead><tr><th>Fact</th><th>Belief</th><th>Reliability</th><th>Source</th></tr></thead><tbody>'+holder.knows.map(f=>'<tr><td>'+esc(f.fact)+'</td><td>'+esc(f.belief)+'</td><td>'+esc(String(f.reliability))+'</td><td>'+esc(f.source)+'</td></tr>').join('')+'</tbody></table>' : '<p class="hint">This holder knows no facts.</p>');
 }
 document.querySelector('#search').oninput = renderList;
 folder.onchange = renderList;

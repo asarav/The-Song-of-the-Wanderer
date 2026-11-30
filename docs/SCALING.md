@@ -61,6 +61,11 @@ internals; cross-cutting work goes through kernel types.
 
 ### Stage C — pnpm workspace (when a trigger hits)
 
+Workspace-split decision at M8: **deferred**. The trigger conditions below are not met, so
+the repository stays one package. Gate B passed with the studio inspector, fixture
+generators and CI tiers in place; the measured build, save and 200-year budgets still leave
+no pressure that a workspace split would remove.
+
 Split only if at least one is true:
 
 - typecheck or test suite exceeds 60 seconds locally,

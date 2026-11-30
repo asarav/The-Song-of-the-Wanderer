@@ -2983,3 +2983,78 @@ gate.ugarit-crossing-toll but is part of the conversation, not an answer to it` 
   `coverage` 0 errors, 10 warnings.
 - Notes: continuity v2, long-run simulation, personas, locale and performance budgets
   still belong to M8; M8b confrontations are still open.
+
+## 2026-11-30 — M8 — continuity v2, long run, personas, locale, perf and Gate B review
+
+- Continuity v2 is a pure `src/engine/qa/continuity.ts` module over definitions plus state:
+  fact contradictions, dead speakers, speakers elsewhere, closed routes in use, language
+  tier drift, object uniqueness, birth windows and arc successors. `pnpm continuity [save]`
+  reads a save or the initial state; `pnpm check` runs the initial-state form.
+- The 200-year run uses the ordinary `advanceTime` command in 365-day chunks and resolves
+  pending scenes through a persona policy; save/load equality is checked every 10 years and
+  failures name the entity and day. `pnpm simulate:long -- --years 200 --seeds 10` passed
+  10/10 in 24–41ms per run. Personas are author-picked openings plus scene-choice intent;
+  `simulate:personas` reports destinations, scenes, arcs, languages, exposure and money.
+- Locale extraction covers destinations, events, ambient, dialogue nodes/choices, characters,
+  journal, codex, goods, objects, cultures, factions, regions, languages, routes, services and
+  contracts: 1,373 keys in `content/locale/en.json`. `locale:check` fails missing, extra and
+  drifted keys; the catalog is not a silent fallback.
+- Performance budgets are enforced by `pnpm perf:budget` from `content/perf-budgets.json`:
+  content load 249–305ms/3,000ms, 25 save round trips 2–3ms/250ms, largest save
+  1,401/2,500,000 bytes, 200-year run 24–33ms/30,000ms, bundle gzip 290,564/400,000 bytes.
+- Gate B review: **not passed**. 200 years × 10 seeds, coverage/continuity and the synthetic
+  fixture meet their criteria; “every scale system inspectable” does not, because T04 has no
+  state inspector, date jump, truth/knowledge split or condition explanation. T09 generators
+  and T11 CI tiers are also deferred. The studio was opened at
+  `http://127.0.0.1:5210/` and inspected: search, folder filter, definition, references,
+  route graph, timeline sketch and save inspector render; no breakage found, and the
+  definition pane scrolls horizontally rather than clipping.
+- Coverage keeps 10 accepted warnings (two thin secondary characters, four factions without
+  territory, two goods without market rows); continuity is 0 errors / 0 warnings.
+- Verification: `pnpm check` 27/27; 1,942 tests in 120 files; `pnpm build`; docs/canon/copy
+  gates; `git diff --check` clean. All work left uncommitted.
+
+## 2026-11-30 — M8 — second Gate B review: state inspector, generators, CI tiers
+
+- Closed M8-T04 with a real save inspector. `src/engine/qa/inspect.ts` composes the existing
+  derived views (`deriveDayContextFor`, `deriveSelf`, `deriveDestination`, `deriveMarket`,
+  objects, journal, people, codex, languages, factions, routes) with saved partitions,
+  world truth, player knowledge and character memory. `pnpm studio:serve` runs the real
+  `deserialize` and `advanceTime` on loopback; the studio page adds Saved state, Derived
+  state, Truth vs knowledge, Continuity and a 1–365 day deterministic clock jump.
+- Added nine fixture-only generators (`new:pack`, `new:region`, `new:destination`,
+  `new:character`, `new:arc`, `new:event`, `new:object`, `new:route`, `new:scenario`).
+  Every output validates against the entity schema, carries `fictional` provenance and a
+  `fixture` tag, is written under `src/content/fixtures` or `src/engine/fixtures/scenarios`,
+  and never touches a manifest or a player route. Tests cover all nine kinds, scenario
+  replay, deterministic writes, overwrite refusal and a shipped-looking id.
+- Added CI tiers. `check:fast` is five gates, `check:full` all 27, `check:nightly` adds
+  `golden:saves`, a 10-seed 200-year run and all personas. The workflow has fast, full and
+  nightly jobs; nightly uploads `nightly-report` with the golden corpus. `golden:saves`
+  replays all 17 scenarios and round-trips each final save; the historical milestone
+  archive is explicitly out of scope because those saves were never kept.
+- Studio was opened and exercised at `http://127.0.0.1:5210/`: initial state rendered,
+  truth/knowledge rendered, Advance clock moved day 0 to day 30, network 200, console clean,
+  no rendering breakage. The only overlap is the Freebuff panel badge, not the page.
+- Gate B review rerun: **passed** on all four criteria. Remaining exclusions are documented
+  in the milestone and do not block a criterion: T02 facets, T03 faction/culture graph
+  exports, T04 condition explanation/scene preview, T10 hard-coded UI string detection and
+  the historical golden archive.
+- Verification: `pnpm check` 27/27; 1,947 tests in 121 files; `pnpm check:fast` 5/5 in 8.3s;
+  `pnpm golden:saves` 17 scenarios 0 problems; `pnpm build`; docs/canon/copy gates;
+  `git diff --check` clean. All work left uncommitted.
+
+## 2026-11-30 — M7/M8 — close-out audit and truthful CI claim
+
+- Added `check:merge`: the full 27-gate suite plus three seeded 200-year runs. The CI full
+  job now runs that path, so M8-T07's "3 seeds on merge" is true rather than aspirational.
+  Locally: 3/3 seeds, 0 failed; nightly 10/10 remains green.
+- Audited every open M7/M8 box. M7-T11 stays a parked, unapproved proposal. M8's remaining
+  open items are recorded in `STATUS.md` §Deferred and parked with a reason and target
+  (M8b, M9, M18 or unrecoverable); no checkbox was ticked without its work.
+- Corrected stale claims: M8-T04 now says "load any save or the initial state", M8-T12
+  says the inspector has a 1–365 day jump but no 1185 preset, and `PLAN.md` no longer calls
+  M7 "next" or M7b "planned".
+- Verification: `pnpm check:merge` (27/27 + 3 seeds), `pnpm check:nightly` (10 seeds),
+  `pnpm test`, `pnpm build`, `pnpm docs:check`, `pnpm canon:check`, `pnpm copy:check`,
+  `git diff --check`.

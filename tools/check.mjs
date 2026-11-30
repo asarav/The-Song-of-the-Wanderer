@@ -35,13 +35,27 @@ const TASKS = [
   'content:guard',
   'invariant:check',
   'docs:check',
+  'continuity',
+  'coverage',
+  'locale:check',
+  'perf:budget',
+  'simulate:long',
   'audio:check',
   'skills:check',
 ]
 
+const TASKS_FAST = ['typecheck', 'lint', 'content:lint', 'continuity', 'locale:check']
+
 const args = process.argv.slice(2)
 const json = args.includes('--json')
 const sequential = args.includes('--sequential')
+const tierIndex = args.indexOf('--tier')
+const tier = tierIndex >= 0 ? args[tierIndex + 1] : 'full'
+if (tier !== 'fast' && tier !== 'full') {
+  process.stderr.write('check - --tier must be fast or full\n')
+  process.exit(2)
+}
+const selected = tier === 'fast' ? TASKS_FAST : TASKS
 const requested = Number(process.env.CHECK_CONCURRENCY ?? '')
 const concurrency = sequential
   ? 1
@@ -104,7 +118,7 @@ function runTask(task) {
   })
 }
 
-const results = new Array(TASKS.length)
+const results = new Array(selected.length)
 let next = 0
 let failed = false
 
@@ -112,9 +126,9 @@ async function worker() {
   for (;;) {
     const index = next
     next += 1
-    if (index >= TASKS.length) return
+    if (index >= selected.length) return
 
-    const result = await runTask(TASKS[index])
+    const result = await runTask(selected[index])
     results[index] = result
     if (result.ok) {
       if (!json) process.stdout.write(`  ok  ${result.task} (${result.seconds.toFixed(1)}s)\n`)
@@ -127,7 +141,7 @@ async function worker() {
 
 if (!json) {
   process.stdout.write(
-    `check - ${TASKS.length} gates, concurrency ${concurrency}${
+    `check - ${tier} tier, ${selected.length} gates, concurrency ${concurrency}${
       sequential ? ' (sequential)' : ''
     }\n`,
   )

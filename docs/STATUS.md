@@ -1,10 +1,10 @@
 # Status
 
-**Updated:** 2026-11-30 · **Phase:** M7 core and M7b complete (T11 proposal parked); M9's first inland destination (Emar) done; M8 authoring/QA and M8b remain
-**Health:** `pnpm check` green (22 gates) · 1,934 tests in 119 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `copy:check` 0 errors / 5 warnings · `pnpm build` succeeds
+**Updated:** 2026-11-30 · **Phase:** M8 Gate B passed with documented exclusions; M7 core/M7b and Emar are done; M8b and the rest of Act I remain
+**Health:** `pnpm check` green (27 gates) · 1,947 tests in 121 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `copy:check` 0 errors / 5 warnings · `continuity` 0/0 · `coverage` 0 errors / 10 warnings · `locale:check` 1,373 keys 0 problems · `perf:budget` 5/5 · `pnpm build` succeeds
 **Closed milestones:** M0, M1, M2, M3, M4, M4b, M4c, M5, M6
 **Accepted evidence gaps:** M4 — four unticked evaluation items (three persona sessions, the fresh-reader session, price/duration tuning and the cut decision). Gate A passed under ADR-0017; the fresh-reader condition was met in M4b. Recorded and accepted, not open work.
-**Active task:** M8 authoring/QA v1 is in; continuity, long-run simulation, personas and M8b remain
+**Active task:** M8 Gate B passed; next is M8b situations and the rest of Act I
 
 This file is the shared memory between sessions. Rewrite it at the end of a work
 session; do not append. History belongs in `WORKLOG.md`.
@@ -52,6 +52,14 @@ session; do not append. History belongs in `WORKLOG.md`.
 - **The protagonist has an account of themselves (M7b).** One stance — embraced, rejected,
   investigating or undecided — with the day and the reason. It is shown once on Status and
   never read as evidence about the mystery. Save v17.
+- **M8 Gate B passed on the second review.** The studio now has a real save inspector
+  (`pnpm studio:serve`): Saved state, Derived state, Truth vs knowledge and Continuity,
+  plus a deterministic 1–365 day clock jump. Nine `new:*` generators emit schema-valid,
+  fixture-only stubs. CI has fast/full/nightly tiers, with the nightly tier running the
+  golden save corpus and uploading a report. The 200-year run still passes 10/10 seeds.
+  Coverage’s 10 warnings are accepted slice thinness; T02 facets, T03 graph exports, the
+  atom-level condition explanation, hard-coded UI string detection and a historical golden
+  archive are explicitly out of scope. Details in `milestones/M8-authoring-qa.md`.
 - **The first inland destination is Emar (M9).** A real Euphrates city under the Hittite
   king at Carchemish, with a local king, elders, Akkadian tablets and a mixed Syrian
   culture. The inland road from Ugarit runs through the Orontes and Aleppo corridor, with
@@ -61,7 +69,8 @@ session; do not append. History belongs in `WORKLOG.md`.
   derived at read time and never written into study (ADR-0034). Two recurring characters
   interpret for a fee and an authored omission; living among speakers teaches only to a
   cap, so tutors, documents, ritual and work remain the way past it.
-- **Save format is v15.** The v14 → v15 migration adds the empty passage booking. The
+- **Save format is v17.** v17 adds `identity.selfUnderstanding`; v16 added object placement
+  and object knowledge. The v14 → v15 migration adds the empty passage booking. The
   v13 → v14 step added the empty contract ledger; v12 → v13 added the empty
   language-exposure allowance; v11 → v12 added cultural knowledge and the knack ledger,
   both empty. Earlier migrations add the pass ledger, the institutional obligation ledger,
@@ -187,16 +196,44 @@ session; do not append. History belongs in `WORKLOG.md`.
   each touching one existing system; no levels, no stacking, no meter.
 - **Storylets** have a pool and tags; the director skips cooldowns and avoids repeats.
 - **Auditor** (`narrative/audit.ts`): no teleport, no dead speaker, no impossible age.
-- **Gates** — 22: typecheck, lint, test, content:lint, timeline:validate, narrative:check,
+- **Gates** — 27: typecheck, lint, test, content:lint, timeline:validate, narrative:check,
   model:check, ambient:check, canon:check, story:check, card:check, clarity:audit,
   copy:check, bench:check, factory:check, prose:lint, price:check, content:guard,
-  invariant:check, docs:check, audio:check, skills:check.
+  invariant:check, docs:check, continuity, coverage, locale:check, perf:budget,
+  simulate:long, audio:check, skills:check.
+
+## Deferred and parked
+
+These are intentionally not done; each names why and where it belongs. An unchecked box in
+the milestone matches this table.
+
+| Item | Reason | Target |
+| --- | --- | --- |
+| M7-T11 loans and temple depositories | Proposal only; needs an approved plan and an ADR before any ledger shape exists | Not scheduled |
+| M8-T01 generated TypeScript types | Zod inference is the single source; hand-exported types are still accurate for the slice | M9 regional expansion |
+| M8-T01 lazy loading | One eager pack load is 249ms against a 3s budget; lazy loading would add a second loading path | M9 if a second shipped pack lands |
+| M8-T02 region/phase/tag facets | Search and folder filter cover discovery; the extra facets need index metadata the studio does not carry yet | M9 studio pass |
+| M8-T03 faction/culture graphs and SVG/JSON export | Definitions, references and the state inspector cover review; the two remaining views are presentation work | M9 studio pass |
+| M8-T04 eligibility explanation and forced scene preview | Needs a DSL trace model; `pnpm scene:preview` already forces language, regard and phase | M8b |
+| M8-T05 situation coverage | The situation model is M8b's deliverable, not M8's | M8b |
+| M8-T06 descendant birth windows and derived-value detector | Family/content validation already catches current data; a general detector needs save-shape metadata | M9 continuity hardening |
+| M8-T10 hard-coded UI string detection | The UI is not localised yet; content locale extraction is complete | M18 localisation |
+| M8-T11 historical golden archive | Saves from M0–M6 were never archived and cannot be recovered; the 17-scenario current corpus is the baseline | None — unrecoverable |
+| M8-T12 one-click 1185 BCE demo | The inspector advances deterministically and the phase timeline is visible; a 45-year preset needs Act I scene resolution | M9 Act I |
 
 ## Open work
 
-- **M8 — authoring and QA** — the next milestone: content build/indexes, read-only studio,
-  graph viewers, state inspector, coverage, continuity, long-run simulation, personas,
-  generators. Gate B. See `milestones/M8-authoring-qa.md`.
+- **M8 — authoring and QA** — Gate B passed; explicit exclusions are listed in the milestone.
+  Content build, studio and state
+  inspector, graph sketches, coverage, continuity v2, deterministic long-run, personas,
+  locale, perf budgets, fixture generators and CI tiers are in. See
+  `milestones/M8-authoring-qa.md`.
+- **QA v2 commands** — `pnpm continuity`, `pnpm simulate:long`, `pnpm simulate:personas`,
+  `pnpm locale:extract` / `locale:check`, `pnpm perf:budget`, `pnpm studio:serve`,
+  `pnpm new:*`, `pnpm golden:saves`. `pnpm check:fast` is the 5-gate tier;
+  `pnpm check:full` is all 27; `pnpm check:nightly` adds the golden corpus, 10-seed run and
+  personas. Budgets are `content/perf-budgets.json`; the locale catalog is
+  `content/locale/en.json` (1,373 keys).
 - **M8b — situations and confrontations** — after M8: authoring pattern, beat
   confrontations, coverage and one slice prototype. Stub in `milestones/M8b-situations.md`.
 - **M9 — Act I** — its first real inland destination (Emar) and caravan road are done;
