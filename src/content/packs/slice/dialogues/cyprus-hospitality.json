@@ -1,0 +1,98 @@
+{
+  "id": "dlg.cyprus.hospitality",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.cyprus.ada",
+  "start": "bench",
+  "scene": {
+    "goal": "Sleep without paying an inn price, if the yard will have you.",
+    "obstacle": "Ada's daughter is awake, the kiln is still hot, and the dog has opinions about strangers.",
+    "turn": "Ada offers the bench by the kiln on terms that are either money or a place in the yard's ledger.",
+    "stakes": "A night's sleep, the child's rest, and what Ada owes the yard's patron for your keep."
+  },
+  "nodes": {
+    "bench": {
+      "text": "The smithy is open to the yard and the kiln has not been let down. Ada is quenching something small; her daughter is asleep on a folded sack behind the anvil, and the dog has stopped barking but has not stopped watching.\n\n\"Shipti sent word that you were looking for a bed,\" Ada says. \"She has already priced you, so I will not pretend this is charity. The bench is out of the wind. Three coppers, or you can owe the yard a morning.\"\n\nShe turns the piece in the quench and does not look at you for an answer.",
+      "beatArt": ["art.cyprus.smithy", "art.cyprus.inn", "art.cyprus.yard"],
+      "choices": [
+        {
+          "id": "pay-for-the-bench",
+          "intent": "cost",
+          "text": "Pay her the three coppers.",
+          "conditions": { "moneyAtLeast": 3 },
+          "unavailableNote": "You do not have three coppers to put on the bench.",
+          "effects": [
+            { "money": -3 },
+            { "stamina": 2 },
+            { "flag": "ada.hosted-paid" },
+            { "relationship": { "character": "char.cyprus.ada", "dimension": "trust", "delta": 1 } }
+          ],
+          "next": "paid"
+        },
+        {
+          "id": "owe-the-yard-a-morning",
+          "intent": "help",
+          "text": "Owe the yard a morning.",
+          "effects": [
+            { "stamina": 3 },
+            { "flag": "ada.hosted-guest" },
+            {
+              "openObligation": {
+                "id": "obligation.ada.bench",
+                "debtor": { "kind": "character", "id": "char.cyprus.ada" },
+                "creditor": { "kind": "character", "id": "char.cyprus.kinyras" },
+                "kind": "favour",
+                "text": "Ada put a traveller up on the yard's account; Kinyras will call the morning due."
+              }
+            },
+            {
+              "promise": {
+                "id": "promise.ada.bench",
+                "character": "char.cyprus.ada",
+                "kind": "promise",
+                "owedBy": "player",
+                "text": "Give Ada the morning she names for the bench by the kiln"
+              }
+            }
+          ],
+          "next": "guest"
+        },
+        {
+          "id": "take-the-inn",
+          "intent": "refuse",
+          "text": "Leave the yard and take the inn.",
+          "next": null
+        }
+      ]
+    },
+    "paid": {
+      "text": "Ada counts the coppers into a bowl of charcoal and does not thank you. The bench is warm at one end and cold at the other. The dog lies down between you and the yard gate.\n\nAt first light the daughter is already sorting charcoal, and Ada has begun before the sun has cleared the wall. Nobody wakes you. The work simply starts around you until you get up.",
+      "beatArt": ["art.cyprus.smithy", "art.cyprus.yard"],
+      "choices": [
+        {
+          "id": "leave-paid",
+          "intent": "deflect",
+          "text": "Get up before the hammer starts.",
+          "next": null
+        }
+      ]
+    },
+    "guest": {
+      "text": "Ada moves the sack so the child is further from the kiln and gives you the bench without another word about copper. \"A morning,\" she says. \"Not a day. A morning.\"\n\nThe child wakes once and asks whether you are the one who brought the tin. Ada tells her to go back to sleep. In the morning there is a hammer in your hand before you have asked for one, and Ada is already at the anvil.",
+      "beatArt": ["art.cyprus.smithy", "art.cyprus.inn"],
+      "choices": [
+        {
+          "id": "leave-guest",
+          "intent": "deflect",
+          "text": "Set the hammer down and go.",
+          "next": null
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Late Cypriot workshop households, general"],
+    "notes": "A smith's household putting up a traveller is plausible; Ada, her daughter, the dog and the terms are invented."
+  }
+}

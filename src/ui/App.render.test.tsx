@@ -364,6 +364,8 @@ describe('the rendered interface over a seeded save', () => {
 
     const offered = visibleText(render('routes'))
     expect(offered).toContain("The merchant house's sailing")
+    expect(offered).toContain("The house's priority berth")
+    expect(offered).toContain('keeps this berth for traders it has counted with')
     expect(offered).toContain('Book a place')
     expect(offered).toContain('Eight shekels buys a place')
     expect(offered).toContain('Book one of the passages above')
@@ -381,6 +383,7 @@ describe('the rendered interface over a seeded save', () => {
     expect(booked).toContain('Wait one day')
     expect(booked).toContain('Give up your place')
     expect(booked).toContain('Giving up a place forfeits the fare.')
+    expect(booked).toContain('You already hold a place aboard.')
   })
 
   it('names every place in the one dialect the player reads', () => {

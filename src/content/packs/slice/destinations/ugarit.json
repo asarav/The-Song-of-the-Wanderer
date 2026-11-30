@@ -188,6 +188,10 @@
       {
         "event": "evt.ugarit.day-gate-queue",
         "weight": 1
+      },
+      {
+        "event": "evt.ugarit.day-law",
+        "weight": 1
       }
     ]
   },
@@ -204,6 +208,10 @@
       },
       {
         "event": "evt.ugarit.archive-lamp",
+        "weight": 1
+      },
+      {
+        "event": "evt.ugarit.night-roof",
         "weight": 1
       }
     ]

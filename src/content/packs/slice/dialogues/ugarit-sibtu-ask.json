@@ -120,6 +120,16 @@
           "next": "advice-quarter"
         },
         {
+          "id": "counsel-roof",
+          "intent": "probe",
+          "text": "What morning do you want for the corner?",
+          "conditions": {
+            "promiseOpen": "promise.sibtu.roof"
+          },
+          "hiddenWhenUnavailable": true,
+          "next": "advice-roof"
+        },
+        {
           "id": "counsel-done",
           "intent": "deflect",
           "text": "That is all.",
@@ -168,6 +178,28 @@
           "next": null
         }
       ]
+    },
+    "advice-roof": {
+      "beatArt": [
+        "art.ugarit.workshops",
+        "art.ugarit.sibtu"
+      ],
+      "text": "\"A morning,\" she says, and does not stop the shuttle. \"Sweep the loom room. Carry the wool to the market and bring back what it fetches. Keep the little one away from the kiln while I finish this warp. I will tell you when it is done.\"\n\nShe cuts the thread with her teeth. \"That is the whole of it. Do not make it a speech.\"",
+      "choices": [
+        {
+          "id": "counsel-again-roof",
+          "intent": "probe",
+          "text": "Ask something else.",
+          "next": "advice"
+        },
+        {
+          "id": "counsel-leave-roof",
+          "intent": "deflect",
+          "text": "Leave her to the warp.",
+          "next": null
+        }
+      ],
+      "resolves": "promise.sibtu.roof"
     },
     "greet": {
       "text": "You are the one from the harbor. Sit, if you can sit without being asked twice.\n\nThe loom takes up most of the room. Two children are sorting wool by color, badly, and one of them is winning. The smaller one coughs into the fleece and does not stop working. \"Three more pairs of hands and **no flax to spin**,\" Sibtu says, to the shuttle. \"That is the whole of my news.\"",

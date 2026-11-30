@@ -94,6 +94,12 @@ it. A destination references shared climate, culture, language, religion, archit
 economy, and currency profiles; it does not copy them. A route is a corridor with
 waypoints, not a bare edge.
 
+Modes and scheduled services are authored on the route itself. A mode belongs to its
+corridor, not to a global transport catalog: there is no universal vehicle. A service may
+only use a mode on its own route, and its hold may not exceed that mode's. T07c's priority
+berth is a second authored arrangement with its own fare, cadence and access condition, not
+a transport rank, upgrade tree or new ledger.
+
 A destination's `currency` references a `CurrencyDef`: the units people count in, what the
 place takes, and how it weighs. The definition is **descriptive**. Every price, fare and
 the traveler's purse are weighed silver in their own ledger, on both shores; the market

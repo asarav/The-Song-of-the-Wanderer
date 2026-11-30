@@ -2934,3 +2934,25 @@ gate.ugarit-crossing-toll but is part of the conversation, not an answer to it` 
   services, the six-contract canon register, and contracts not owning transport schedules.
 - Verification: `pnpm check` 22/22, 1,884 tests in 111 files; `pnpm build`; `docs:check` and
   `canon:check` 0 problems; `git diff --check` clean.
+
+## 2026-11-30 — M7 — T07c transport upgrades and T08 hospitality/law
+
+- Expanded `copy:review` to contract, route, segment, waypoint, mode, service, destination,
+  place and event copy. The broader run exposed two pre-existing destination warnings, so
+  the documented baseline is now 0 errors / 5 warnings; the original three scenes were not
+  rewritten.
+- Added `availableWhen`/`unavailableNote` to route services. `deriveService` exposes the
+  derived `available` reason, `book` rejects an unavailable arrangement with that note, and
+  the Travel screen disables and explains it. Added the merchant house's priority berth
+  (6 shekels, every other day, merchant standing 1). ADR-0042 records the decision.
+- Proved a land caravan through a synthetic route fixture; the playable caravan remains
+  deferred to T09's overland destination. Documented the per-route mode policy and the
+  booking-state explanation in the Travel screen.
+- Added Sibtu's and Ada's paid-versus-host lodging scenes and one harbour-board law scene:
+  a fine, a witness route and a refusal. Hospitality opens an ordinary obligation plus the
+  traveller's promise; no new state, lodging system, law meter or punishment loop.
+- Added terminal declarations for the seven new record flags, counsel answers for the three
+  new promises, cards and legacy coverage for the scenes, and regenerated docs.
+- Verification: `pnpm check` 22/22; 1,896 tests in 112 files; `pnpm build`; `copy:check` 0/5;
+  `docs:check`, `canon:check`, `model:check`, `story:check`, `card:check` and `price:check`
+  clean.

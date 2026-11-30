@@ -2,14 +2,14 @@
   "version": 1,
   "dialogues": {
     "dlg.ugarit.amnit.meeting": {
-      "hash": "64c37d174f35ec2c",
-      "reason": "M7-T12a: Amnit's winter grain share adds the first stake contract and authored offer, routes and turn-in",
-      "updatedAt": "2026-11-29T23:41:55.766Z"
+      "hash": "7cb0d89a3ac3213a",
+      "reason": "T07c/T08 add availability, hospitality scenes and a harbour-board outcome",
+      "updatedAt": "2026-11-30T01:40:15.189Z"
     },
     "dlg.cyprus.ada.smithy": {
-      "hash": "15fa290ad60c502d",
-      "reason": "M7-T06c contract offers and turn-ins are authored choices in Amnit's, Ada's and Hannu's conversations",
-      "updatedAt": "2026-11-29T21:19:00.045Z"
+      "hash": "bf33db8c3b31ae54",
+      "reason": "T07c/T08 add availability, hospitality scenes and a harbour-board outcome",
+      "updatedAt": "2026-11-30T01:40:15.189Z"
     },
     "dlg.cyprus.amnit": {
       "hash": "9c65cd209cec67ec",
@@ -172,9 +172,9 @@
       "updatedAt": "2026-11-30T01:05:35.819Z"
     },
     "dlg.ugarit.sibtu.ask": {
-      "hash": "4decb8cddd4693a6",
-      "reason": "M7-T04 prep: standing counsel — every gate and promise now has a person who will answer for it, offered as one option at the top of that conversation and repeatable on every visit",
-      "updatedAt": "2026-11-29T04:07:41.189Z"
+      "hash": "bf92691393e9a4fa",
+      "reason": "T07c/T08 add availability, hospitality scenes and a harbour-board outcome",
+      "updatedAt": "2026-11-30T01:40:15.189Z"
     },
     "dlg.ugarit.tiro.passage": {
       "hash": "d820f4e751bf78e3",
@@ -270,6 +270,21 @@
       "hash": "ffa45336e27f8e1d",
       "reason": "M7-T12b: Ilu-habdu's named retainer, wage promise and patrol edge",
       "updatedAt": "2026-11-30T00:03:29.121Z"
+    },
+    "dlg.cyprus.hospitality": {
+      "hash": "fcab3fa30c90054c",
+      "reason": "T07c/T08 add availability, hospitality scenes and a harbour-board outcome",
+      "updatedAt": "2026-11-30T01:40:15.189Z"
+    },
+    "dlg.ugarit.hospitality": {
+      "hash": "0e5d5bf7ddfc8496",
+      "reason": "T07c/T08 add availability, hospitality scenes and a harbour-board outcome",
+      "updatedAt": "2026-11-30T01:40:15.189Z"
+    },
+    "dlg.ugarit.law": {
+      "hash": "484902b5acee767a",
+      "reason": "T07c/T08 add availability, hospitality scenes and a harbour-board outcome",
+      "updatedAt": "2026-11-30T01:40:15.189Z"
     }
   }
 }

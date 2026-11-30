@@ -1,17 +1,18 @@
 # Status
 
-**Updated:** 2026-11-30 · **Phase:** M7 in progress — T01–T06, T07a, T07b, T12a–T12c and T13 complete; T07c is next
-**Health:** `pnpm check` green (22 gates) · 1,884 tests in 111 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `copy:check` 0 errors / 3 warnings · `pnpm build` succeeds
+**Updated:** 2026-11-30 · **Phase:** M7 in progress — T01–T06, T07a–T08, T12a–T12c and T13 complete; T07c's playable caravan is deferred to T09; T09 next
+**Health:** `pnpm check` green (22 gates) · 1,896 tests in 112 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `copy:check` 0 errors / 5 warnings · `pnpm build` succeeds
 **Closed milestones:** M0, M1, M2, M3, M4, M4b, M4c, M5, M6
 **Accepted evidence gaps:** M4 — four unticked evaluation items (three persona sessions, the fresh-reader session, price/duration tuning and the cut decision). Gate A passed under ADR-0017; the fresh-reader condition was met in M4b. Recorded and accepted, not open work.
-**Active task:** none — M7-T07b complete; M7-T07c (remaining transport criteria) is next
+**Active task:** none — M7-T07c (except the deferred playable caravan) and M7-T08 are complete; M7-T09 is next
 
 This file is the shared memory between sessions. Rewrite it at the end of a work
 session; do not append. History belongs in `WORKLOG.md`.
 
 ## Where the project is
 
-- **M4b, M4c, M5, M6 and M7-T01–T06 are closed; M7-T07a and T07b are done.** Eras, phases, seasons, observances
+- **M4b, M4c, M5, M6 and M7-T01–T08 are closed.** T07c's playable caravan waits for T09's
+  overland destination; everything else in T07 is done. Eras, phases, seasons, observances
   and astronomy are authored data; facts are declared, asserted and cited; characters have
   definitions, itineraries, obligations, reactions, memory and authored arcs; families
   carry generations and inheritance across a hundred-year jump; two regions have their own
@@ -29,12 +30,19 @@ session; do not append. History belongs in `WORKLOG.md`.
   save or UI change.
   The notes now also carry the quest/set-piece grammar, the three house-voice registers,
   the easter-egg rule and the boundary between this trade loop and Frontier-level trading.
-- **Scheduled passages are playable (T07b).** The Cyprus crossing has a merchant house
-  sailing, Tiro's open-water packet and a palace letter errand. The Travel screen books a
-  place, waits, boards or gives it up; missing the day loses the fare, a carrier
-  cancellation refunds it, and the merchant sailing waits a day for its late grain.
-  Booking still uses only the existing booking record; `giveUpBooking` clears it without
-  new state.
+- **Scheduled passages are playable (T07b/T07c).** The Cyprus crossing has a merchant house
+  sailing, Tiro's open-water packet, a palace letter errand and a merchant-house priority
+  berth. The Travel screen books a place, waits, boards or gives it up; missing the day
+  loses the fare, a carrier cancellation refunds it, and the merchant sailing waits a day
+  for its late grain. A service may author `availableWhen`; the view derives availability,
+  `book` refuses it with the authored note, and the screen explains both that and the
+  existing one-booking rule. Booking still uses only the existing booking record; no new
+  save state.
+- **Hospitality and local law are authored (T08).** Sibtu's workshop room and Ada's yard
+  offer a paid bed or a host's bed; a host opens an ordinary obligation and the traveller's
+  promise, while a refusal costs nothing. The harbour board offers a fine, Amnit as a
+  witness, or a refusal that writes itself on Hannu's trust. No lodging system, law meter
+  or punishment loop.
 - **Languages are a model now.** Three languages with families, scripts, per-language XP
   thresholds and a symmetric intelligibility matrix; comprehension of a related language is
   derived at read time and never written into study (ADR-0034). Two recurring characters
@@ -175,8 +183,9 @@ session; do not append. History belongs in `WORKLOG.md`.
 - **M7-T12 — aims, means and scale** — T12a first stake, T12b first retainer and T12c aims
   complete; T12d (scale) remains staged until T09/T10. No commitment dashboard, power
   score or passive income.
-- **M7-T07c** — next: the remaining transport criteria (caravans, region-specific modes
-  and authored transport upgrades). The service and booking model is in place.
+- **M7-T09/T10** — next: port the slice onto `ObjectDef`, add the synthetic second region,
+  then run the culture/language/faction/economy validators and the balance report.
+  T07c's playable caravan lands on T09's overland route; T12d follows T09/T10.
 - **M7b — the protagonist's own account** — the §5.7 stance (embrace, reject, investigate,
   undecided): one authored record, no meter, no answer. Planned after M7-T10; milestone
   file and ADR-0033 are in the tree.
@@ -184,8 +193,8 @@ session; do not append. History belongs in `WORKLOG.md`.
   confrontations, coverage and one slice prototype. Stub in `milestones/M8b-situations.md`.
 - **Counsel coverage is a gate now** — a later region adding a gate or a promise without
   someone to ask about it fails `model:check`; write the advice with the thread.
-- **M7-T07–T10** — transport, hospitality and law, the slice port with `ObjectDef`, and
-  balance remain.
+- **M7-T09/T10** — the slice port with `ObjectDef`, the synthetic region, and balance
+  remain. Transport (except the deferred caravan) and hospitality/law are complete.
 - **M7-T11 — loans and temple depositories** — proposal only, parked after T10 and the
   T09 object model. See `docs/design/loans-and-temple-depositories.md`; no engine or
   content work is approved.

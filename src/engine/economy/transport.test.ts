@@ -93,6 +93,62 @@ describe('service view', () => {
     })
   })
 
+  it('reads an authored availability condition and its note', () => {
+    const gated = {
+      ...ferry,
+      availableWhen: { factionStanding: { faction: 'faction.ugarit.merchants', atLeast: 1 } },
+      unavailableNote: 'The house keeps this berth for its own traders.',
+    }
+    const stranger = state()
+    const first = deriveService(stranger, route, gated, index)
+    expect(first).toMatchObject({
+      available: false,
+      unavailableNote: 'The house keeps this berth for its own traders.',
+    })
+    expect(first).toEqual(deriveService(stranger, route, gated, index))
+
+    const trusted = state()
+    trusted.narrative.factions['faction.ugarit.merchants'] = {
+      trust: 0,
+      favour: 0,
+      obligation: 0,
+      standing: 1,
+      suspicion: 0,
+    }
+    expect(deriveService(trusted, route, gated, index).available).toBe(true)
+  })
+
+  it('reads a land caravan through the same service model', () => {
+    const caravanMode = {
+      ...mode,
+      id: 'mode.caravan',
+      name: 'Caravan',
+      days: 8,
+      baseCost: 3,
+      capacity: 8,
+    }
+    const caravan: RouteServiceDef = {
+      ...ferry,
+      id: 'service.test-caravan',
+      name: 'The inland caravan',
+      mode: 'mode.caravan',
+      capacity: 8,
+      every: 5,
+      offset: 1,
+    }
+    const landRoute = { ...route, kind: 'road' as const, modes: [caravanMode], services: [caravan] }
+    expect(deriveService(state(5), landRoute, caravan, index)).toMatchObject({
+      modeName: 'Caravan',
+      capacity: 8,
+      fare: 3,
+      nextDeparture: 6,
+      available: true,
+    })
+    expect(deriveServices(state(5), landRoute, index)).toEqual([
+      deriveService(state(5), landRoute, caravan, index),
+    ])
+  })
+
   it('is deterministic for the same save', () => {
     const withServices = { ...route, services: [ferry] }
     expect(deriveServices(state(4), withServices, index)).toEqual(

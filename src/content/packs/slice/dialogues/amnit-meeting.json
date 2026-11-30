@@ -42,6 +42,16 @@
           "next": "advice-carry"
         },
         {
+          "id": "counsel-board",
+          "intent": "probe",
+          "text": "What do you want for the morning at the board?",
+          "conditions": {
+            "promiseOpen": "promise.law.amnit"
+          },
+          "hiddenWhenUnavailable": true,
+          "next": "advice-board"
+        },
+        {
           "id": "counsel-done",
           "intent": "deflect",
           "text": "That is all I wanted.",
@@ -90,6 +100,28 @@
           "next": null
         }
       ]
+    },
+    "advice-board": {
+      "beatArt": [
+        "art.ugarit.market",
+        "art.ugarit.amnit"
+      ],
+      "text": "\"The board's copy,\" she says, without turning from her scale. \"Hannu writes one and keeps one. Bring me the one he keeps, and do not tell him I asked. The clerk at the end of the row will not stop you if he is not looking.\"\n\nShe sets a weight down. \"A morning. Not a favour. A favour would make us even, and I do not want us even.\"",
+      "choices": [
+        {
+          "id": "counsel-again-board",
+          "intent": "probe",
+          "text": "Ask something else.",
+          "next": "advice"
+        },
+        {
+          "id": "counsel-leave-board",
+          "intent": "deflect",
+          "text": "Leave the scale alone.",
+          "next": null
+        }
+      ],
+      "resolves": "promise.law.amnit"
     },
     "greet": {
       "text": "The woman at the scale does not look up. She has a scoop of grain in one hand, a weight in the other, and she watches the beam the way a mother watches a child on a roof. A boy waits beside her with a tally board and the patience of someone paid by the day. \"You have the look of someone who slept on a boat,\" she says, to the grain. \"**Stand at the end of the mat**. Not that end. The end where I can see your hands.\"",

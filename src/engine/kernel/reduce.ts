@@ -114,6 +114,7 @@ const book: Handler = (ctx, command) => {
 
   const view = deriveService(ctx.state, route, service, ctx.index)
   if (view.cancelled) return view.cancelNote ?? 'That passage is not sailing.'
+  if (!view.available) return view.unavailableNote ?? 'That passage is not open to you.'
   if (cargoWeight(ctx.state, ctx.index) > service.capacity) {
     return 'Your cargo is too heavy for this passage.'
   }

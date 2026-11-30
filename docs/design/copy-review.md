@@ -148,6 +148,15 @@ These can be literal or deliberate, so they warn rather than fail:
 `story:check` or `playtest:review`. They cover the gap those gates leave: whether the
 authored copy has a purpose, an edge and a reason to exist.
 
+## Scope
+
+The gate reviews player-facing prose in dialogue nodes and answers, journal entries,
+ambient observations, codex entries, phase/observance/astronomy/weather copy, contract names
+and summaries, route/segment/waypoint/mode/service copy, destination introductions, night
+and place descriptions, and event titles and descriptions. It does not review IDs, provenance
+notes, condition text, generated tables or design documents; those are checked by
+`content:lint`, `docs:check` and human review.
+
 ## Status
 
 At adoption (2026-11-30): 0 errors and 3 warnings across 54 dialogues, 286 nodes, 1,088
@@ -155,3 +164,10 @@ beats, 520 choices and 29 scene contracts. The warnings are the first editorial 
 a claim that the copy is finished. The three are two literal uses of "the weight of" and
 one deliberate "a kind of work". The one thin stakes field the first run found was
 rewritten to name what Sibtu can lose.
+
+After the scope expansion (2026-11-30), the same run covers 57 dialogues, 300 nodes, 1,311
+beats, 546 choices, 32 scene contracts, 6 contracts, 1 route, 4 services, 2 destinations
+and 47 events. It reports 0 errors and 5 warnings. The two additions are the destination
+introductions: Cyprus's "a kind of writing" and Ugarit's "the weight of" are intentional
+or literal in their scenes, so both are held rather than rewritten. The original three
+remain the editorial baseline; no prose was changed to make the broader scan quiet.

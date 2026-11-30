@@ -16,6 +16,7 @@ import { createInitialState, type GameState } from '@engine/state'
 const ROUTE = 'route.ugarit-cyprus'
 const MERCHANT = 'service.ugarit.merchant-sailing'
 const MASTER = 'service.ugarit.master-packet'
+const PRIORITY = 'service.ugarit.merchant-priority'
 const PALACE = 'service.ugarit.palace-errand'
 const index: ContentIndex = loadContentIndex()
 
@@ -46,7 +47,7 @@ function route() {
 describe('the Cyprus crossing services', () => {
   it('authors a merchant sailing and a palace errand with prices, holds and cadences', () => {
     const services = route().services ?? []
-    expect(services.map((service) => service.id)).toEqual([MERCHANT, MASTER, PALACE])
+    expect(services.map((service) => service.id)).toEqual([MERCHANT, MASTER, PRIORITY, PALACE])
     expect(services.find((service) => service.id === MERCHANT)).toMatchObject({
       mode: 'mode.coastal',
       capacity: 20,
@@ -60,6 +61,13 @@ describe('the Cyprus crossing services', () => {
       fare: 14,
       every: 3,
       offset: 0,
+    })
+    expect(services.find((service) => service.id === PRIORITY)).toMatchObject({
+      mode: 'mode.coastal',
+      capacity: 20,
+      fare: 6,
+      every: 2,
+      offset: 1,
     })
     expect(services.find((service) => service.id === PALACE)).toMatchObject({
       mode: 'mode.errand',
@@ -79,6 +87,9 @@ describe('the Cyprus crossing services', () => {
     )
     expect(services.find((service) => service.id === MASTER)?.description).toContain(
       'sailing day passes without you',
+    )
+    expect(services.find((service) => service.id === PRIORITY)?.description).toContain(
+      'counted with',
     )
     expect(services.find((service) => service.id === PALACE)?.description).toContain(
       'token shekel',
@@ -101,6 +112,35 @@ describe('the Cyprus crossing services', () => {
     })
     expect(result.state.player.money).toBe(12)
     expect(result.events.map((entry) => entry.event.type)).toContain('PassageBooked')
+  })
+
+  it('keeps the priority berth for a trader the merchant house has counted with', () => {
+    const stranger = book(state(), PRIORITY)
+    expect(stranger.rejected?.reason).toContain('counted with')
+    expect(stranger.state.player.money).toBe(20)
+    expect(stranger.state.narrative.booking).toBeNull()
+
+    const trusted = state()
+    trusted.narrative.factions['faction.ugarit.merchants'] = {
+      trust: 0,
+      favour: 0,
+      obligation: 0,
+      standing: 1,
+      suspicion: 0,
+    }
+    const booked = book(trusted, PRIORITY)
+    expect(booked.rejected).toBeUndefined()
+    expect(booked.state.narrative.booking).toMatchObject({
+      service: PRIORITY,
+      mode: 'mode.coastal',
+      departureDay: 1,
+      farePaid: 6,
+    })
+    expect(booked.state.player.money).toBe(14)
+
+    const twice = book(booked.state, MERCHANT)
+    expect(twice.rejected?.reason).toBe('You have already taken a place aboard.')
+    expect(twice.state.player.money).toBe(14)
   })
 
   it('refuses cargo above the service hold and money below the fare', () => {

@@ -11,6 +11,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 import type { CharacterDef, ContentIndex, DialogueDef } from '../src/engine/content'
+import { testContent } from '../src/engine/testing'
 import { checkCanonData } from './canon-check'
 import { auditContent } from './factory'
 import { checkDocs } from './docs-check'
@@ -18,7 +19,7 @@ import { fingerprintAll, guardProblems } from './content-guard'
 import { checkInvariants } from './invariant-check'
 import { checkModel } from './model-check'
 import { checkPrices } from './price-check'
-import { contractIssues, copyIssues, type CopyUnit } from './copy-review'
+import { contractIssues, copyIssues, unitsFromIndex, type CopyUnit } from './copy-review'
 import { lintProse } from './prose-lint'
 import { checkTimeline } from './timeline-validate'
 import { findEventEnvelopeIssues } from './content-lint'
@@ -552,6 +553,13 @@ describe('model:check rejects broken character and scene models', () => {
 })
 
 describe('copy:check rejects editorial slop', () => {
+  it('reviews route, destination and event copy, not only dialogue', () => {
+    const units = unitsFromIndex(testContent())
+    expect(units.some((entry) => entry.kind === 'route')).toBe(true)
+    expect(units.some((entry) => entry.kind === 'destination')).toBe(true)
+    expect(units.some((entry) => entry.kind === 'event')).toBe(true)
+  })
+
   const unit = (text: string): CopyUnit => ({
     entity: 'dlg.test',
     node: 'open',

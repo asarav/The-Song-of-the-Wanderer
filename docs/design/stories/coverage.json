@@ -61,5 +61,17 @@
   "dlg.ugarit.yada.lesson": {
     "legacy": true,
     "reason": "A lesson scene whose learning curve is the player's literacy; it has a card and a contract, and no arc to resolve."
+  },
+  "dlg.ugarit.hospitality": {
+    "legacy": true,
+    "reason": "A one-night household scene; its outcome is a promise, an obligation and a rest, not an arc."
+  },
+  "dlg.cyprus.hospitality": {
+    "legacy": true,
+    "reason": "A one-night yard scene; its outcome is a promise, an obligation and a rest, not an arc."
+  },
+  "dlg.ugarit.law": {
+    "legacy": true,
+    "reason": "A single harbour-board outcome with a fine, a witness and a refusal; no arc to resolve."
   }
 }

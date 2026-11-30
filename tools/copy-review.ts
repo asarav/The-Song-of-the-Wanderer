@@ -30,6 +30,11 @@ export type CopyKind =
   | 'observance'
   | 'astronomy'
   | 'weather'
+  | 'contract'
+  | 'route'
+  | 'service'
+  | 'destination'
+  | 'event'
 
 export interface CopyUnit {
   entity: string
@@ -80,6 +85,11 @@ export interface CopyStats {
   journals: number
   ambient: number
   codex: number
+  contracts: number
+  routes: number
+  services: number
+  destinations: number
+  events: number
 }
 
 export interface CopyReport {
@@ -352,7 +362,7 @@ export function contractIssues(dialogue: string, contract: SceneContractView): C
   return issues
 }
 
-function unitsFromIndex(index: ContentIndex): CopyUnit[] {
+export function unitsFromIndex(index: ContentIndex): CopyUnit[] {
   const units: CopyUnit[] = []
 
   for (const dialogue of index.dialogues.values()) {
@@ -448,6 +458,181 @@ function unitsFromIndex(index: ContentIndex): CopyUnit[] {
     }
   }
 
+  for (const contract of index.contracts.values()) {
+    const source = sourceOf(index, contract.id)
+    units.push({ entity: contract.id, kind: 'contract', text: contract.name, source })
+    units.push({ entity: contract.id, kind: 'contract', text: contract.summary, source })
+  }
+
+  for (const route of index.routes.values()) {
+    const source = sourceOf(index, route.id)
+    units.push({ entity: route.id, kind: 'route', text: route.name, source })
+    for (const field of ['requirementsNote', 'closureNote'] as const) {
+      const text = route[field]
+      if (text) units.push({ entity: route.id, node: field, kind: 'route', text, source })
+    }
+    for (const segment of route.segments ?? []) {
+      units.push({
+        entity: route.id,
+        node: segment.id,
+        kind: 'route',
+        text: segment.name,
+        source,
+      })
+      if (segment.notes) {
+        units.push({
+          entity: route.id,
+          node: segment.id,
+          kind: 'route',
+          text: segment.notes,
+          source,
+        })
+      }
+    }
+    for (const waypoint of route.waypoints ?? []) {
+      units.push({
+        entity: route.id,
+        node: waypoint.id,
+        kind: 'route',
+        text: waypoint.name,
+        source,
+      })
+      units.push({
+        entity: route.id,
+        node: waypoint.id,
+        kind: 'route',
+        text: waypoint.description,
+        source,
+      })
+      if (waypoint.unavailableNote) {
+        units.push({
+          entity: route.id,
+          node: waypoint.id,
+          kind: 'route',
+          text: waypoint.unavailableNote,
+          source,
+        })
+      }
+    }
+    for (const gate of route.gates ?? []) {
+      units.push({ entity: route.id, node: gate.id, kind: 'route', text: gate.note, source })
+    }
+    for (const season of route.seasonality ?? []) {
+      if (season.note) {
+        units.push({
+          entity: route.id,
+          node: season.season,
+          kind: 'route',
+          text: season.note,
+          source,
+        })
+      }
+    }
+    for (const mode of route.modes) {
+      units.push({ entity: route.id, node: mode.id, kind: 'route', text: mode.name, source })
+      units.push({
+        entity: route.id,
+        node: mode.id,
+        kind: 'route',
+        text: mode.description,
+        source,
+      })
+    }
+    for (const service of route.services ?? []) {
+      units.push({ entity: route.id, node: service.id, kind: 'service', text: service.name, source })
+      if (service.description) {
+        units.push({
+          entity: route.id,
+          node: service.id,
+          kind: 'service',
+          text: service.description,
+          source,
+        })
+      }
+      if (service.cancelNote) {
+        units.push({
+          entity: route.id,
+          node: service.id,
+          kind: 'service',
+          text: service.cancelNote,
+          source,
+        })
+      }
+      if (service.unavailableNote) {
+        units.push({
+          entity: route.id,
+          node: service.id,
+          kind: 'service',
+          text: service.unavailableNote,
+          source,
+        })
+      }
+      if (service.delay?.note) {
+        units.push({
+          entity: route.id,
+          node: service.id,
+          kind: 'service',
+          text: service.delay.note,
+          source,
+        })
+      }
+    }
+  }
+
+  for (const destination of index.destinations.values()) {
+    const source = sourceOf(index, destination.id)
+    units.push({ entity: destination.id, kind: 'destination', text: destination.name, source })
+    units.push({ entity: destination.id, kind: 'destination', text: destination.intro, source })
+    if (destination.night?.text) {
+      units.push({
+        entity: destination.id,
+        node: 'night',
+        kind: 'destination',
+        text: destination.night.text,
+        source,
+      })
+    }
+    for (const [state, note] of Object.entries(destination.stateNotes ?? {})) {
+      units.push({ entity: destination.id, node: state, kind: 'destination', text: note, source })
+    }
+    for (const place of destination.places) {
+      units.push({ entity: destination.id, node: place.id, kind: 'destination', text: place.name, source })
+      units.push({
+        entity: destination.id,
+        node: place.id,
+        kind: 'destination',
+        text: place.description,
+        source,
+      })
+      if (place.unavailableNote) {
+        units.push({
+          entity: destination.id,
+          node: place.id,
+          kind: 'destination',
+          text: place.unavailableNote,
+          source,
+        })
+      }
+      for (const gate of place.gates ?? []) {
+        units.push({
+          entity: destination.id,
+          node: gate.id,
+          kind: 'destination',
+          text: gate.note,
+          source,
+        })
+      }
+    }
+  }
+
+  for (const event of index.events.values()) {
+    const source = sourceOf(index, event.id)
+    units.push({ entity: event.id, kind: 'event', text: event.title, source })
+    if (event.description) {
+      units.push({ entity: event.id, kind: 'event', text: event.description, source })
+    }
+  }
+
   return units
 }
 
@@ -483,6 +668,14 @@ export function reviewIndex(index: ContentIndex): CopyReport {
     journals: index.journal.size,
     ambient: index.ambient?.size ?? 0,
     codex: index.codex.size,
+    contracts: index.contracts.size,
+    routes: index.routes.size,
+    services: [...index.routes.values()].reduce(
+      (sum, route) => sum + (route.services?.length ?? 0),
+      0,
+    ),
+    destinations: index.destinations.size,
+    events: index.events.size,
   }
 
   for (const unit of units) {
@@ -549,7 +742,7 @@ function main(): void {
         }
       }
       process.stdout.write(
-        `copy:review - ${errors.length} errors, ${warnings.length} warnings; ${report.stats.dialogues} dialogues, ${report.stats.nodes} nodes, ${report.stats.beats} beats, ${report.stats.choices} choices, ${report.stats.sceneContracts} scene contracts\n`,
+        `copy:review - ${errors.length} errors, ${warnings.length} warnings; ${report.stats.dialogues} dialogues, ${report.stats.nodes} nodes, ${report.stats.beats} beats, ${report.stats.choices} choices, ${report.stats.sceneContracts} scene contracts, ${report.stats.contracts} contracts, ${report.stats.routes} routes, ${report.stats.services} services, ${report.stats.destinations} destinations, ${report.stats.events} events\n`,
       )
     }
 

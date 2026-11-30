@@ -110,5 +110,33 @@
   {
     "flag": "omen.temple.poured",
     "reason": "Terminal slice flag: records one answer to the omen; the scene keeps the interpretation unresolved."
+  },
+  {
+    "flag": "sibtu.hosted-paid",
+    "reason": "Terminal slice flag: records that the traveller paid for Sibtu's corner; the one-time scene and the obligation ledger carry the outcome."
+  },
+  {
+    "flag": "sibtu.hosted-guest",
+    "reason": "Terminal slice flag: records that Sibtu took the traveller in as a guest; the promise and obligation carry the outcome."
+  },
+  {
+    "flag": "ada.hosted-paid",
+    "reason": "Terminal slice flag: records that the traveller paid for Ada's bench; the one-time scene carries the outcome."
+  },
+  {
+    "flag": "ada.hosted-guest",
+    "reason": "Terminal slice flag: records that Ada took the traveller in on the yard's account; the promise and obligation carry the outcome."
+  },
+  {
+    "flag": "law.fine-paid",
+    "reason": "Terminal slice flag: records the harbour-board fine; the money and Hannu trust changes are the visible consequence."
+  },
+  {
+    "flag": "law.witness-spoke",
+    "reason": "Terminal slice flag: records that Amnit answered for the traveller; the promise and the absent fine carry the outcome."
+  },
+  {
+    "flag": "law.fine-refused",
+    "reason": "Terminal slice flag: records that the traveller refused the board's fine; Hannu's trust and the refused node carry the consequence."
   }
 ]

@@ -29,6 +29,9 @@ export interface ServiceView {
   nextDeparture: number
   cancelled: boolean
   cancelNote?: string
+  /** Whether this arrangement is open to the traveller's current means. */
+  available: boolean
+  unavailableNote?: string
   delayDays: number
   delayNote?: string
   description?: string
@@ -92,6 +95,7 @@ export function deriveService(
 ): ServiceView {
   const mode = route.modes.find((candidate) => candidate.id === service.mode)
   const cancelled = mode ? serviceCancelled(state, service, index) : true
+  const available = !service.availableWhen || conditionHolds(state, index, service.availableWhen)
   const delayDays = mode ? serviceDelayDays(state, service, index) : 0
   return {
     id: service.id,
@@ -105,6 +109,8 @@ export function deriveService(
     nextDeparture: nextDeparture(state.calendar.day, service.every, service.offset),
     cancelled,
     ...(cancelled && service.cancelNote ? { cancelNote: service.cancelNote } : {}),
+    available,
+    ...(!available && service.unavailableNote ? { unavailableNote: service.unavailableNote } : {}),
     delayDays,
     ...(delayDays > 0 && service.delay?.note ? { delayNote: service.delay.note } : {}),
     ...(service.description ? { description: service.description } : {}),

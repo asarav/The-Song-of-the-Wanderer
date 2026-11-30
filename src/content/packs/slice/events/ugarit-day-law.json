@@ -1,0 +1,28 @@
+{
+  "id": "evt.ugarit.day-law",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The board at the scale",
+  "description": "A porter says a tally was moved, and the harbour board has your name.",
+  "scope": {
+    "destinations": ["dest.ugarit"]
+  },
+  "conditions": {
+    "all": [{ "hasJournalEntry": "journal.slice.opening" }]
+  },
+  "priority": 20,
+  "major": false,
+  "once": true,
+  "cooldownDays": 30,
+  "pool": "market",
+  "tags": ["law", "harbour", "market"],
+  "cast": ["char.ugarit.hannu", "char.ugarit.amnit"],
+  "scene": "dlg.ugarit.law",
+  "effects": [],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Ugaritic harbour administration and beam scales, general"],
+    "notes": "A moved tally and a harbour fine are plausible; the porter, the amount and the scene are invented."
+  }
+}

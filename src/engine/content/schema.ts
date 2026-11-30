@@ -953,6 +953,10 @@ export const RouteServiceSchema = z
       })
       .strict()
       .optional(),
+    /** Authored access to this arrangement; omitted means open to every traveller. */
+    availableWhen: conditionSchema.optional(),
+    /** Shown when the arrangement is not open to this traveller. */
+    unavailableNote: z.string().min(1).optional(),
     description: z.string().min(1).optional(),
   })
   .strict()

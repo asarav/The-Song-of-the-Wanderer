@@ -3,6 +3,10 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "speaker": "char.cyprus.ada",
+  "counsel": {
+    "ask": "Ask what the morning she named actually is.",
+    "node": "advice"
+  },
   "start": "light",
   "entries": [
     {
@@ -43,6 +47,47 @@
     }
   ],
   "nodes": {
+    "advice": {
+      "beatArt": ["art.cyprus.smithy"],
+      "text": "Ada sets the hammer down on the anvil and looks at you the way she looks at a piece of metal that has not decided what it is. \"Ask,\" she says. \"The yard has already heard everything else.\"",
+      "choices": [
+        {
+          "id": "counsel-bench",
+          "intent": "probe",
+          "text": "What is the morning you named?",
+          "conditions": {
+            "promiseOpen": "promise.ada.bench"
+          },
+          "hiddenWhenUnavailable": true,
+          "next": "advice-bench"
+        },
+        {
+          "id": "counsel-leave",
+          "intent": "deflect",
+          "text": "Nothing. Keep working.",
+          "next": null
+        }
+      ]
+    },
+    "advice-bench": {
+      "beatArt": ["art.cyprus.smithy", "art.cyprus.yard"],
+      "text": "\"Bellows,\" she says. \"Not the hammer; you would break it. The bellows until the charcoal is white, then the charcoal until the boy comes back with the water. When the sun is over the wall, you are done.\"\n\nShe picks the hammer up again. \"If you are late, the morning is still owed. The work does not shrink because you did.\"",
+      "choices": [
+        {
+          "id": "counsel-again-bench",
+          "intent": "probe",
+          "text": "Ask something else.",
+          "next": "advice"
+        },
+        {
+          "id": "counsel-leave-bench",
+          "intent": "deflect",
+          "text": "Leave her to the bronze.",
+          "next": null
+        }
+      ],
+      "resolves": "promise.ada.bench"
+    },
     "light": {
       "text": "You are standing in the light.\n\nShe does not stop working. The hammer comes down, the piece turns, the hammer comes down. A girl of about nine — her daughter — is sorting charcoal by size and watching you instead. \"If you are buying, **the price is on the wall**. If you are selling, put it on the scale. If you are admiring, admire from the door; the sparks have opinions.\"",
       "choices": [

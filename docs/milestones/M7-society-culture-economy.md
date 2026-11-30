@@ -1,6 +1,6 @@
 # M7 — Society, culture, and economy at scale
 
-**Status:** In progress — T01–T06, T07a, T07b, T12a–T12c and T13 complete; T07c next · **Depends on:** M5–M6 · **Architecture:** `SCALING.md` §3
+**Status:** In progress — T01–T06, T07a–T08, T12a–T12c and T13 complete; T07c's playable caravan is deferred to T09; T09 next · **Depends on:** M5–M6 · **Architecture:** `SCALING.md` §3
 **Goal:** regions differ institutionally and culturally, and trade reacts to politics and
 history through authored rules — without an economic simulation.
 
@@ -126,10 +126,12 @@ are separate passes.
 
 ### M7-T07 — Transport and scheduled services
 
-- [ ] Ships and caravans with departure dates, capacity, cost, reliability, owners.
+- [x] Ships with departure dates, capacity, cost, reliability, owners.
+- [ ] Caravans with departure dates, capacity, cost, reliability, owners — model proven by
+      fixtures; playable caravan deferred to T09's overland destination.
 - [x] Booking, waiting, missing departure, partial cargo.
-- [ ] Region-appropriate modes only; no universal vehicle.
-- [ ] Transport upgrades authored by route and period.
+- [x] Region-appropriate modes only; no universal vehicle.
+- [x] Transport upgrades authored by route and period.
 - [x] Tests: schedule determinism, capacity, cancellation, delay propagation.
 
 **Progress — T07a (engine model) is done.** A route may author `services` (owner, mode,
@@ -152,15 +154,35 @@ every third day) and the palace's letter errand (1 shekel, 4 minas, every sevent
 cancelled for a traveller who forced the checkpoint). `RouteView` carries the derived
 services; the Travel screen offers Book, Wait, Board and Give up your place. The merchant
 sailing is delayed when its grain is late. A missed day loses the fare, a carrier
-cancellation refunds it, and a voluntary give-up forfeits it. T07c still owns the
-remaining transport criteria (caravans, region-specific modes and upgrades).
+cancellation refunds it, and a voluntary give-up forfeits it.
+
+**Progress — T07c is done except the playable caravan.** Services may author
+`availableWhen` and `unavailableNote`; `deriveService` exposes the derived `available`
+reason, `book` refuses an unavailable arrangement with that note, and the Travel screen
+disables and explains it. The merchant house now keeps a priority berth (6 shekels,
+20 minas, every other day) for a trader with merchant standing. One booking still blocks
+every other service, and the screen now says so beside each one. See ADR-0042. Land
+services are proven by a caravan fixture in `transport.test.ts`; modes remain authored per
+route and never become a universal vehicle. The playable caravan waits for T09's overland
+destination rather than inventing one here.
 
 ### M7-T08 — Hospitality, lodging, and local law
 
-- [ ] Hospitality customs by culture; obligations incurred.
-- [ ] Paid lodging vs host household; quality and safety differences.
-- [ ] Local law and customs affecting behavior, fines, disputes.
-- [ ] Tests: accepting hospitality creates an obligation; law violation consequences.
+- [x] Hospitality customs by culture; obligations incurred.
+- [x] Paid lodging vs host household; quality and safety differences.
+- [x] Local law and customs affecting behavior, fines, disputes.
+- [x] Tests: accepting hospitality creates an obligation; law violation consequences.
+
+**Progress — T08 is done.** Sibtu's workshop-quarter room and Ada's yard offer a paid bed
+or a host's bed: paying costs 2 or 3 and restores 2 stamina; accepting restores 3 and
+opens an ordinary obligation between the host and their patron, plus the traveller's
+promise to the host. Paid buys privacy and no claim; the host's floor buys warmth and the
+household's watch, at the cost of the obligation. (The obligation ledger has no player party, so the player-facing side
+is the existing promise ledger; no new state was added.) Refusing leaves both untouched.
+The harbour board scene offers a 3-shekel fine, a witness route that requires Amnit's
+trust and creates a promise, or a refusal that costs Hannu's trust and writes the refusal
+on the board. No law meter, crime loop, or generic punishment. See
+`slice-hospitality.test.ts`.
 
 ### M7-T09 — Port the slice and prove generality
 

@@ -1,0 +1,28 @@
+{
+  "id": "evt.ugarit.night-roof",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "A corner by the loom",
+  "description": "Sibtu has one dry corner left and a household that will notice whether you pay for it.",
+  "scope": {
+    "destinations": ["dest.ugarit"]
+  },
+  "conditions": {
+    "all": [{ "flag": "sibtu.met" }]
+  },
+  "priority": 16,
+  "major": false,
+  "once": true,
+  "cooldownDays": 6,
+  "pool": "evening",
+  "tags": ["household", "lodging", "night"],
+  "cast": ["char.ugarit.sibtu"],
+  "scene": "dlg.ugarit.hospitality",
+  "effects": [],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Ugaritic household and guest practice, general"],
+    "notes": "A crowded workshop-quarter household offering a floor is plausible; Sibtu, her children and the terms are invented."
+  }
+}

@@ -529,5 +529,53 @@
     "understand": "the net is a week's catch; the knot is not hers; cutting saves the net and ruins it; the owner cannot be asked",
     "voice": "flat harbor talk; comments on the water, not on the player",
     "forbidden": "the brother; a reward; a neighbor who appears to judge"
+  },
+  "dlg.ugarit.hospitality": {
+    "who": "Sibtu, the traveler",
+    "nodes": ["roof", "paid", "guest"],
+    "wants": "Sibtu: the corner filled without a scene about charity; the household: the morning fed",
+    "knows": "that Amnit's name is on her door; what a night's keep costs in flour",
+    "conceals": "which of the children is coughing and how long it has gone on",
+    "wontSay": "thank you, or that she needs the two shekels more than the company",
+    "changes": [
+      { "effect": "money", "text": "paying takes two shekels; guesting takes none" },
+      { "effect": "stamina", "text": "the floor is a real rest, warmer as a guest" },
+      { "effect": "promise", "text": "guesting opens a promise to Sibtu and an obligation between her and Amnit" }
+    ],
+    "understand": "the floor is already given; the question is whether it is paid, owed, or left alone",
+    "voice": "terse household talk; the loom keeps moving",
+    "forbidden": "making the children adorable; a speech about hospitality"
+  },
+  "dlg.cyprus.hospitality": {
+    "who": "Ada, the traveler",
+    "nodes": ["bench", "paid", "guest"],
+    "wants": "Ada: the traveller housed without the yard thinking her soft",
+    "knows": "what Shipti charges; how much charcoal a night of company burns",
+    "conceals": "that the child has been sleeping behind the anvil for a week",
+    "wontSay": "that she would rather have the morning than the coppers",
+    "changes": [
+      { "effect": "money", "text": "paying takes three coppers; guesting takes none" },
+      { "effect": "stamina", "text": "the bench is a real rest, warmer when the yard owes it" },
+      { "effect": "promise", "text": "guesting opens a promise to Ada and an obligation between her and Kinyras" }
+    ],
+    "understand": "the bench is not charity; it is a price or a morning, and Ada will collect either",
+    "voice": "workshop talk; metal before people",
+    "forbidden": "a grateful child; a lesson about the dignity of work"
+  },
+  "dlg.ugarit.law": {
+    "who": "Hannu, Amnit, the porter, the traveler",
+    "nodes": ["board", "receipt", "witness", "refused"],
+    "wants": "Hannu: the board closed without an inquiry; Amnit: the mark answered without a fine",
+    "knows": "who moved the mark; that the board will ask again whoever writes today",
+    "conceals": "that he does not believe the porter and cannot say so",
+    "wontSay": "that the fine is arbitrary; that he is sorry",
+    "changes": [
+      { "effect": "money", "text": "paying the fine takes three shekels" },
+      { "effect": "promise", "text": "Amnit's witness opens a promise to her" },
+      { "effect": "relationship", "text": "refusing costs Hannu's trust" }
+    ],
+    "understand": "the board is not a trial; every answer closes it, and each leaves a different record",
+    "voice": "bureaucratic, numbers before names, dry mercy",
+    "forbidden": "a speech about justice; a hidden true culprit; a punishment loop"
   }
 }

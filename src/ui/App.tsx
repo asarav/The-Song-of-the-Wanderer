@@ -2970,7 +2970,12 @@ function Roads() {
                 const tooHeavy = cargoWeight(state, index) > service.capacity
                 const shortFare = state.player.money < service.fare
                 const disabled =
-                  Boolean(booking) || !route.usable || service.cancelled || shortFare || tooHeavy
+                  Boolean(booking) ||
+                  !route.usable ||
+                  service.cancelled ||
+                  !service.available ||
+                  shortFare ||
+                  tooHeavy
                 return (
                   <div key={service.id} className="service-card">
                     <strong>{service.name}</strong>
@@ -2983,6 +2988,16 @@ function Roads() {
                       <span className="note">
                         This passage is shut to you: {route.reason ?? 'the crossing is not open'}.
                         Prepare what the road asks for, or choose another road.
+                      </span>
+                    ) : null}
+                    {booking && !bookedHere ? (
+                      <span className="note">
+                        You already hold a place aboard. Give it up before booking another.
+                      </span>
+                    ) : null}
+                    {!service.available ? (
+                      <span className="note">
+                        {service.unavailableNote ?? 'This passage is not open to you yet.'}
                       </span>
                     ) : null}
                     {service.cancelled ? (

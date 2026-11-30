@@ -1,0 +1,28 @@
+{
+  "id": "evt.cyprus.night-roof",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The bench by the kiln",
+  "description": "Ada has a bench out of the wind, and the yard keeps accounts.",
+  "scope": {
+    "destinations": ["dest.cyprus"]
+  },
+  "conditions": {
+    "all": [{ "hasJournalEntry": "journal.slice.cyprus-arrival" }]
+  },
+  "priority": 16,
+  "major": false,
+  "once": true,
+  "cooldownDays": 6,
+  "pool": "evening",
+  "tags": ["household", "lodging", "night"],
+  "cast": ["char.cyprus.ada"],
+  "scene": "dlg.cyprus.hospitality",
+  "effects": [],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Late Cypriot workshop households, general"],
+    "notes": "A smith's household putting up a traveller is plausible; Ada, her daughter and the terms are invented."
+  }
+}

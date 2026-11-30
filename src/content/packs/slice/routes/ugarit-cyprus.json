@@ -120,6 +120,25 @@
       "description": "Tiro's open-water packet leaves every third day. Fourteen shekels buys a place and twenty minas of cargo. It is the fastest way across; if the sailing day passes without you, the place and the fare are gone."
     },
     {
+      "id": "service.ugarit.merchant-priority",
+      "name": "The house's priority berth",
+      "mode": "mode.coastal",
+      "owner": { "kind": "faction", "id": "faction.ugarit.merchants" },
+      "capacity": 20,
+      "fare": 6,
+      "every": 2,
+      "offset": 1,
+      "availableWhen": {
+        "factionStanding": {
+          "faction": "faction.ugarit.merchants",
+          "dimension": "standing",
+          "atLeast": 1
+        }
+      },
+      "unavailableNote": "The house keeps this berth for traders it has counted with. Do the merchant house an honest turn and ask again.",
+      "description": "A cheaper berth on the house's coastal boat, kept for traders the house has counted with. Six shekels, twenty minas, every other day. It is the same water as the common sailing, with less room for strangers."
+    },
+    {
       "id": "service.ugarit.palace-errand",
       "name": "The port's errand",
       "mode": "mode.errand",
