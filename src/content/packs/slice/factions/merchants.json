@@ -4,6 +4,7 @@
   "contentVersion": 1,
   "name": "The merchant households",
   "type": "guild",
+  "territory": ["dest.ugarit", "dest.cyprus"],
   "interests": [
     "keeping the crossing open",
     "prices that survive a bad harvest",

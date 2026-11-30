@@ -13,6 +13,7 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { GENERATED } from './lib/docs'
+import { resolveHandoff } from './lib/active-task'
 import { loadContent } from './simulate'
 
 const REQUIRED = [
@@ -45,7 +46,10 @@ const MILESTONE_FILES: Record<string, string> = {
   M5: 'docs/milestones/M5-world-timeline.md',
   M6: 'docs/milestones/M6-characters-arcs.md',
   M7: 'docs/milestones/M7-society-culture-economy.md',
+  M7b: 'docs/milestones/M7b-protagonist-nature.md',
   M8: 'docs/milestones/M8-authoring-qa.md',
+  M8b: 'docs/milestones/M8b-situations.md',
+  M8c: 'docs/milestones/M8c-foundation-pass.md',
 }
 
 export interface DocsSnapshot {
@@ -69,8 +73,8 @@ export function checkDocs(snapshot: DocsSnapshot): string[] {
   }
 
   const status = snapshot.files.get('docs/STATUS.md') ?? ''
-  if (!status.includes('M4b')) problems.push('STATUS.md does not name M4b')
-  if (!status.includes('Active task')) problems.push('STATUS.md has no active task line')
+  const handoff = resolveHandoff(status, snapshot.files)
+  problems.push(...handoff.problems)
 
   // A milestone may be called closed only when its own file has no open task, unless the
   // file explicitly declares those unticked boxes as accepted evidence gaps. The declared
@@ -115,6 +119,9 @@ export function checkDocs(snapshot: DocsSnapshot): string[] {
     'price:check',
     'content:guard',
     'task:brief',
+    'schema:check',
+    'region:status',
+    'affected',
   ]) {
     if (!tooling.includes(command)) {
       problems.push(`docs/TOOLING.md does not document ${command}`)

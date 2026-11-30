@@ -1,10 +1,13 @@
 /**
  * Changed files → the exact checks to run.
  *
- * Usage: `pnpm affected`
+ * Usage:
+ *   pnpm affected            print the commands
+ *   pnpm affected --run      run them in order, stopping at the first failure
+ *   pnpm affected --json     machine output
  */
 
-import { execFileSync } from 'node:child_process'
+import { execFileSync, execSync } from 'node:child_process'
 
 function git(args: string[]): string[] {
   try {
@@ -17,15 +20,14 @@ function git(args: string[]): string[] {
   }
 }
 
-function main(): void {
-  const changed = [
-    ...git(['diff', '--name-only', 'HEAD']),
-    ...git(['ls-files', '--others', '--exclude-standard']),
-  ]
-
+function commandsFor(changed: readonly string[]): string[] {
   const commands = new Set<string>()
   for (const file of changed) {
-    if (file.startsWith('src/engine/') || file.startsWith('src/store/') || file.startsWith('src/ui/')) {
+    if (
+      file.startsWith('src/engine/') ||
+      file.startsWith('src/store/') ||
+      file.startsWith('src/ui/')
+    ) {
       commands.add('pnpm typecheck')
       commands.add('pnpm test')
     }
@@ -45,12 +47,50 @@ function main(): void {
     if (file.startsWith('docs/')) commands.add('pnpm docs:check')
     if (file.startsWith('src/engine/scenarios/')) commands.add('pnpm test')
   }
+  return [...commands].sort()
+}
 
-  process.stdout.write(`affected: ${changed.length} changed files\n`)
-  for (const file of changed) process.stdout.write(`  ${file}\n`)
-  process.stdout.write(`\nrun\n`)
-  for (const command of [...commands].sort()) process.stdout.write(`  ${command}\n`)
-  if (commands.size === 0) process.stdout.write('  (nothing changed)\n')
+function main(): void {
+  const args = process.argv.slice(2)
+  const run = args.includes('--run')
+  const json = args.includes('--json')
+  const changed = [
+    ...git(['diff', '--name-only', 'HEAD']),
+    ...git(['ls-files', '--others', '--exclude-standard']),
+  ]
+  const commands = commandsFor(changed)
+
+  if (json) {
+    process.stdout.write(`${JSON.stringify({ changed, commands }, null, 2)}\n`)
+  } else {
+    process.stdout.write(`affected: ${changed.length} changed files\n`)
+    for (const file of changed) process.stdout.write(`  ${file}\n`)
+    process.stdout.write(`\nrun\n`)
+    for (const command of commands) process.stdout.write(`  ${command}\n`)
+    if (commands.length === 0) process.stdout.write('  (nothing changed)\n')
+  }
+
+  if (!run) return
+
+  if (commands.length === 0) {
+    process.stdout.write('\naffected - nothing to run\n')
+    return
+  }
+
+  const started = Date.now()
+  for (const command of commands) {
+    process.stdout.write(`\n=== ${command} ===\n`)
+    try {
+      execSync(command, { stdio: 'inherit' })
+    } catch {
+      process.stderr.write(`\naffected refused: ${command} failed. Fix it and run again.\n`)
+      process.exitCode = 1
+      return
+    }
+  }
+  process.stdout.write(
+    `\naffected - ${commands.length}/${commands.length} checks passed in ${((Date.now() - started) / 1000).toFixed(1)}s\n`,
+  )
 }
 
 main()

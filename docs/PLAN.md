@@ -49,16 +49,17 @@ feature must first be proven by re-expressing existing slice content through it.
 |---|---|---|---|
 | M5 | World model and timeline | Eras, regional phases, world/regional/local events, propagation, truth vs knowledge | **Done** |
 | M6 | Characters, arcs, lineages | Lives that continue off-screen; recurring cast; generations | **Done** |
-| M7 | Society, culture, economy | Factions, obligations, languages, customs, trade networks at scale | Done — T11 proposal parked |
+| M7 | Society, culture, economy | Factions, obligations, languages, customs, trade networks at scale | Done — T11 moved to M9 |
 | M7b | The protagonist's own account | One authored stance on the protagonist's nature; no meter, no answer | Done |
 | M8 | Authoring and QA utilities | Content studio, coverage, continuity, long-run simulation, prose/locale tools | Done — Gate B passed |
-| M8b | Situations and confrontations | Authored arc situations, route coverage, confrontations as beats | Planned — after M8 |
+| M8c | Foundation pass | Active-task handoff, quality baseline, whole-slice scenario, faster check, schema export, region readiness | Done — M8b is the active milestone |
+| M8b | Situations and confrontations | Authored arc situations, route coverage, confrontations as beats | Planned — after M8c |
 
 ### Wave 2 — Fill the world (M9–M14)
 
 | ID | Milestone | Outcome | Status |
 |---|---|---|---|
-| M9 | Act I — Eastern Mediterranean | Aegean, Anatolia, inland Levant, deeper Cyprus; the connected world | In progress — Emar and the inland road done |
+| M9 | Act I — Eastern Mediterranean | Aegean, Anatolia, inland Levant, deeper Cyprus; the connected world | In progress — Emar and the inland road done; loans proposal parked as follow-up |
 | M10 | Egypt and the Nile | Multiple Egyptian destinations; court, temple, army, frontier | Planned |
 | M11 | Nubia, Red Sea, Punt | Southern expansion; river and maritime networks; Punt's uncertainty | Planned |
 | M12 | Mesopotamia and Iran | Urban commerce, temple economies, caravan corridors | Planned |

@@ -4,6 +4,7 @@
   "contentVersion": 1,
   "name": "The elders of Emar",
   "type": "community",
+  "territory": ["dest.emar"],
   "interests": ["the city's debts", "the river landing", "the terms of the Hittite peace"],
   "description": "A council of household heads and local notables who share power with Emar's king. The Hittite king at Carchemish is the overlord; the elders are the people who actually read the debts.",
   "provenance": {

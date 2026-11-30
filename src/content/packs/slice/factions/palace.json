@@ -4,6 +4,7 @@
   "contentVersion": 1,
   "name": "The palace at Ugarit",
   "type": "court",
+  "territory": ["dest.ugarit"],
   "interests": [
     "control of the harbor and its dues",
     "good relations with the Hittite court",

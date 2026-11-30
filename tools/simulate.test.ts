@@ -2,10 +2,12 @@ import { describe, expect, it } from 'vitest'
 
 import { reduce } from '../src/engine/kernel'
 import { createInitialState } from '../src/engine/state'
+import { deserialize, serialize } from '../src/engine/save'
 import { loadContent, loadScenario, reportScenario } from './simulate'
-import { formatTrace, runScenario } from '../src/engine/testing'
+import { SCENARIO_SAVED_AT, formatTrace, runScenario } from '../src/engine/testing'
 
 const scenarios = [
+  'slice-act-one',
   'slice-ada-tin',
   'slice-cargo-hold',
   'slice-contract-breach',
@@ -48,6 +50,29 @@ describe('authored scenarios', () => {
 
     expect(trace).toContain('scenario scenario.slice.crossing (seed "slice-001") — ok')
     expect(trace).toContain('travel')
+  })
+})
+
+describe('the whole-slice act-one scenario', () => {
+  it('replays identically across three save checkpoints', async () => {
+    const index = await loadContent()
+    const scenario = await loadScenario('slice-act-one')
+    const first = runScenario(scenario, index)
+    const second = runScenario(scenario, index)
+
+    expect(first.failures).toEqual([])
+    const saves = first.steps.filter((step) => step.kind === 'save')
+    expect(saves).toHaveLength(3)
+    expect(saves.every((step) => step.accepted)).toBe(true)
+
+    const text = JSON.stringify(serialize(first.finalState, { savedAt: SCENARIO_SAVED_AT }))
+    const again = JSON.stringify(serialize(second.finalState, { savedAt: SCENARIO_SAVED_AT }))
+    expect(again).toBe(text)
+
+    const loaded = deserialize(JSON.parse(text) as unknown)
+    expect(loaded.ok).toBe(true)
+    if (!loaded.ok) return
+    expect(JSON.stringify(loaded.state)).toBe(JSON.stringify(first.finalState))
   })
 })
 

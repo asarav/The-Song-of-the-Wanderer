@@ -1,6 +1,6 @@
 # M7 — Society, culture, and economy at scale
 
-**Status:** Complete except T11 (proposal parked) — T01–T10, T12a–T12d and T13 done; T07c's playable caravan lands with Emar in M9 · **Depends on:** M5–M6 · **Architecture:** `SCALING.md` §3
+**Status:** Complete — T11 moved to M9; T01–T10, T12a–T12d and T13 done; T07c's playable caravan lands with Emar in M9 · **Depends on:** M5–M6 · **Architecture:** `SCALING.md` §3
 **Goal:** regions differ institutionally and culturally, and trade reacts to politics and
 history through authored rules — without an economic simulation.
 
@@ -219,27 +219,13 @@ a day, and exposure at most 120 days before conversational Akkadian. `pnpm balan
 reports no watch findings on the slice.
 
 
-### M7-T11 — Loans and temple depositories (proposal only)
+### M7-T11 — Loans and temple depositories (moved to M9)
 
-**Status:** parked after T10 and the T09 object model; not part of the T07–T10 sequence.
-The proposal is [`docs/design/loans-and-temple-depositories.md`](../design/loans-and-temple-depositories.md).
-Do not begin until the proposal is approved, a separate plan is written, and a new ledger
-shape has an ADR. No engine or content work is implied by this entry.
-
-- [ ] Decide whether a loan is a new player-facing record beside contracts or a reviewed
-      contract kind with an explicit money goal; do not widen obligations.
-- [ ] Decide whether the first version charges a fixed, disclosed fee or nothing; no
-      accruing rate, compounding or background collection, and no passive return on a
-      deposit. If a fee is used, the customary benchmark may inform the authored total,
-      but the record stores a total, not a live rate.
-- [ ] Settle the depository claim against the T09 object model: a pass, an object, or a
-      small deposit record, not a second inventory.
-- [ ] Author at most one temple loan and one depository in the existing slice; no new
-      region, cast or currency.
-- [ ] Model institutional failure as an authored closure or suspension with a visible
-      consequence, not a bank-run simulation or an interest clock that keeps running.
-- [ ] If implemented later: Status visibility, exactly-once failure, save migration and
-      deterministic tests are acceptance criteria.
+**Status:** moved out of M7 after T10 and the T09 object model. The six scoping decisions
+and the proposal now live in the M9 follow-up in
+[`M9–M19 production waves`](M9-M19-production-waves.md). This is not open M7 work and
+implies no engine or content change here. Do not begin it without an approved proposal, a
+separate plan, and an ADR for any new ledger shape.
 
 ### M7-T12 — Aims, means and scale (complete)
 

@@ -79,6 +79,30 @@ outcomes, a full travel chain from Ugarit to the Aegean, and a persona run that 
 Act I without the main mystery. At least one confrontation and one deferrable situation
 are playable; each major situation has a non-violent route.
 
+### M9 follow-up — Loans and temple depositories (carried from M7-T11)
+
+**Status:** proposal only, not scheduled, and not part of the Gate C exit. The proposal is
+[`docs/design/loans-and-temple-depositories.md`](../design/loans-and-temple-depositories.md).
+It waits for the T09 object model, an approved proposal, a separate plan, and an ADR for
+any new ledger shape. The existing Ugarit temple and cast are the intended scope; no new
+region, currency or bank is implied. The six decisions below moved here so they do not sit
+as open M7 work.
+
+- [ ] Decide whether a loan is a new player-facing record beside contracts or a reviewed
+      contract kind with an explicit money goal; do not widen obligations.
+- [ ] Decide whether the first version charges a fixed, disclosed fee or nothing; no
+      accruing rate, compounding or background collection, and no passive return on a
+      deposit. If a fee is used, the customary benchmark may inform the authored total,
+      but the record stores a total, not a live rate.
+- [ ] Settle the depository claim against the T09 object model: a pass, an object, or a
+      small deposit record, not a second inventory.
+- [ ] Author at most one temple loan and one depository in the existing slice; no new
+      region, cast or currency.
+- [ ] Model institutional failure as an authored closure or suspension with a visible
+      consequence, not a bank-run simulation or an interest clock that keeps running.
+- [ ] If implemented later: Status visibility, exactly-once failure, save migration and
+      deterministic tests are acceptance criteria.
+
 ---
 
 ## M10 — Egypt and the Nile

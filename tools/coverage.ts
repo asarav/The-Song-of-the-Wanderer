@@ -8,6 +8,13 @@
 
 import type { ContentIndex } from '../src/engine/content'
 import { validateStorylets } from '../src/engine/narrative/storylets'
+import {
+  applyBaseline,
+  loadBaseline,
+  nextEntries,
+  reasonArgument,
+  saveBaseline,
+} from './lib/quality-baseline'
 import { loadContent } from './simulate'
 
 export interface Finding {
@@ -190,26 +197,75 @@ export function coverage(index: ContentIndex): Finding[] {
 async function main(): Promise<void> {
   const index = await loadContent()
   const findings = coverage(index)
-  const json = process.argv.includes('--json')
-  const strict = process.argv.includes('--strict')
+  const args = process.argv.slice(2)
+  const json = args.includes('--json')
+  const strict = args.includes('--strict')
+  const update = args.includes('--update')
+
+  const errors = findings.filter((entry) => entry.level === 'error')
+  const warnings = findings.filter((entry) => entry.level === 'warning').map((entry) => ({
+    level: entry.level,
+    rule: entry.area,
+    entity: entry.entity,
+    message: entry.message,
+  }))
+  const baseline = await loadBaseline()
+
+  if (update) {
+    const reason = reasonArgument(args)
+    if (!reason) {
+      process.stderr.write(
+        'coverage - --update requires --reason "why this exception is accepted"\n',
+      )
+      process.exitCode = 2
+      return
+    }
+    const entries = nextEntries('coverage', warnings, baseline, reason)
+    await saveBaseline({ version: 1, entries })
+    process.stdout.write(
+      `coverage - baseline updated: ${entries.filter((entry) => entry.tool === 'coverage').length} accepted exceptions\n`,
+    )
+    return
+  }
+
+  const report = applyBaseline('coverage', warnings, baseline)
+  const ok = errors.length === 0 && (strict ? findings.length === 0 : report.unexpected.length === 0)
 
   if (json) {
     process.stdout.write(
-      `${JSON.stringify({ ok: findings.length === 0, findings }, null, 2)}\n`,
+      `${JSON.stringify(
+        {
+          ok,
+          errors,
+          unexpected: report.unexpected,
+          accepted: report.accepted.length,
+          stale: report.stale,
+        },
+        null,
+        2,
+      )}\n`,
     )
   } else {
-    for (const finding of findings) {
+    for (const finding of errors) {
       process.stdout.write(
-        `coverage ${finding.level} [${finding.area}] ${finding.entity}: ${finding.message}\n`,
+        `coverage error [${finding.area}] ${finding.entity}: ${finding.message}\n`,
       )
     }
-    const errors = findings.filter((entry) => entry.level === 'error').length
-    const warnings = findings.length - errors
+    for (const finding of strict ? warnings : report.unexpected) {
+      process.stdout.write(
+        `coverage warning [${finding.rule}] ${finding.entity}: ${finding.message}\n`,
+      )
+    }
+    for (const entry of report.stale) {
+      process.stdout.write(
+        `coverage stale [${entry.rule}] ${entry.entity}: ${entry.message} (accepted finding is gone; remove it with --update)\n`,
+      )
+    }
     process.stdout.write(
-      `coverage - ${index.destinations.size} destinations, ${index.routes.size} routes, ${index.characters.size} characters; ${errors} errors, ${warnings} warnings\n`,
+      `coverage - ${index.destinations.size} destinations, ${index.routes.size} routes, ${index.characters.size} characters; ${errors.length} errors, ${findings.length - errors.length} warnings (${report.accepted.length} accepted, ${report.unexpected.length} new, ${report.stale.length} stale)\n`,
     )
   }
-  if (strict && findings.some((entry) => entry.level === 'error')) process.exitCode = 1
+  if (!ok) process.exitCode = 1
 }
 
 void main()

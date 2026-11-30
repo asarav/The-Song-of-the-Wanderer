@@ -4,6 +4,7 @@
   "contentVersion": 1,
   "name": "The court at Carchemish",
   "type": "court",
+  "territory": ["dest.emar"],
   "interests": ["Hittite oversight of Aštata", "the Euphrates crossings", "tribute and justice"],
   "description": "The Hittite viceroy's court at Carchemish, the direct overlord of Emar. It rules through the local king and elders but keeps diplomacy, commerce and appeals in its own hands.",
   "provenance": {

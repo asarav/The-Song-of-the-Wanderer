@@ -337,7 +337,20 @@
       "name": "Ilu-habdu",
       "tier": "local",
       "dialogue": "dlg.ugarit.ilu-habdu",
-      "wants": [],
+      "wants": [
+        {
+          "id": "want-ilu-paid",
+          "text": "Be paid what he named before the boat is out of sight.",
+          "stake": "Two shekels, and a name the mole can trust next season.",
+          "scene": "dlg.ugarit.ilu-habdu"
+        },
+        {
+          "id": "want-ilu-useful",
+          "text": "Be the guide the harbor sends for, not the man it pities.",
+          "stake": "The work that keeps him on the water rather than hauling for it.",
+          "scene": "dlg.ugarit.ilu-habdu"
+        }
+      ],
       "voice": null,
       "ties": [],
       "knowledge": [],

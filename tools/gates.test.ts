@@ -859,7 +859,7 @@ describe('factory audit rejects a missing ambient family', () => {
 describe('docs:check rejects missing and stale docs', () => {
   it('reports a missing required file, a missing generated table and a stale table', () => {
     const files = new Map<string, string>([
-      ['docs/STATUS.md', 'M4b\n'],
+      ['docs/STATUS.md', 'M8b\n'],
       ['docs/TOOLING.md', ''],
       ['docs/design/cast-threads.md', 'old table'],
     ])
@@ -874,7 +874,7 @@ describe('docs:check rejects missing and stale docs', () => {
     expect(problems).toContain('missing required file docs/WORKLOG.md')
     expect(problems).toContain('missing generated file docs/design/facts.md')
     expect(problems).toContain('docs/design/cast-threads.md is stale; run pnpm docs:sync')
-    expect(problems).toContain('STATUS.md has no active task line')
+    expect(problems).toContain('STATUS.md has no **Active task:** line')
     expect(problems).toContain('docs/TOOLING.md does not document model:check')
   })
 })

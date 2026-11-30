@@ -18,6 +18,13 @@ import { fileURLToPath } from 'node:url'
 
 import type { ContentIndex } from '../src/engine/content'
 import { splitBeats } from '../src/engine/text/beats'
+import {
+  applyBaseline,
+  loadBaseline,
+  nextEntries,
+  reasonArgument,
+  saveBaseline,
+} from './lib/quality-baseline'
 import { loadContent } from './simulate'
 
 export type CopyKind =
@@ -704,6 +711,8 @@ function main(): void {
   const args = process.argv.slice(2)
   const json = args.includes('--json')
   const strict = args.includes('--strict')
+  const check = args.includes('--check')
+  const update = args.includes('--update')
   const structure = args.includes('--structure')
   const onlyIndex = args.indexOf('--only')
   const only = onlyIndex >= 0 ? args[onlyIndex + 1] : undefined
@@ -718,18 +727,44 @@ function main(): void {
       (entry) => !only || entry.dialogue === only || entry.dialogue.startsWith(`${only}:`),
     )
     const errors = issues.filter((issue) => issue.level === 'error')
-    const warnings = issues.filter((issue) => issue.level === 'warning')
+    const allWarnings = report.issues.filter((issue) => issue.level === 'warning')
+    const baseline = await loadBaseline()
+
+    if (update) {
+      const reason = reasonArgument(args)
+      if (!reason) {
+        process.stderr.write('copy:review - --update requires --reason "why this exception is accepted"\n')
+        process.exitCode = 2
+        return
+      }
+      const entries = nextEntries('copy', allWarnings, baseline, reason)
+      await saveBaseline({ version: 1, entries })
+      process.stdout.write(
+        `copy:review - baseline updated: ${entries.filter((entry) => entry.tool === 'copy').length} accepted warnings\n`,
+      )
+      return
+    }
+
+    const accepted = applyBaseline('copy', allWarnings, baseline)
+    const warnings = check ? accepted.unexpected : issues.filter((issue) => issue.level === 'warning')
 
     if (json) {
       process.stdout.write(
         `${JSON.stringify(
-          { ok: errors.length === 0 && (!strict || warnings.length === 0), stats: report.stats, issues, structure: structureEntries },
+          {
+            ok: errors.length === 0 && (!strict || warnings.length === 0),
+            stats: report.stats,
+            issues: check ? [...errors, ...warnings] : issues,
+            accepted: accepted.accepted.length,
+            stale: accepted.stale,
+            structure: structureEntries,
+          },
           null,
           2,
         )}\n`,
       )
     } else {
-      for (const issue of issues) {
+      for (const issue of check ? [...errors, ...warnings] : issues) {
         process.stdout.write(
           `copy:review ${issue.level} ${issue.source ? `${issue.source}: ` : ''}${issue.entity}${issue.node ? `:${issue.node}` : ''} [${issue.rule}] ${issue.message}\n  hint: ${issue.hint}\n`,
         )
@@ -741,12 +776,19 @@ function main(): void {
           )
         }
       }
+      if (check) {
+        for (const entry of accepted.stale) {
+          process.stdout.write(
+            `copy:review stale ${entry.entity}${entry.node ? `:${entry.node}` : ''} [${entry.rule}] ${entry.message} (accepted warning is gone; remove it with --update)\n`,
+          )
+        }
+      }
       process.stdout.write(
         `copy:review - ${errors.length} errors, ${warnings.length} warnings; ${report.stats.dialogues} dialogues, ${report.stats.nodes} nodes, ${report.stats.beats} beats, ${report.stats.choices} choices, ${report.stats.sceneContracts} scene contracts, ${report.stats.contracts} contracts, ${report.stats.routes} routes, ${report.stats.services} services, ${report.stats.destinations} destinations, ${report.stats.events} events\n`,
       )
     }
 
-    if (errors.length > 0 || (strict && warnings.length > 0)) process.exitCode = 1
+    if (errors.length > 0 || ((check || strict) && warnings.length > 0)) process.exitCode = 1
   })()
 }
 

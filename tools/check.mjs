@@ -35,6 +35,7 @@ const TASKS = [
   'content:guard',
   'invariant:check',
   'docs:check',
+  'schema:check',
   'continuity',
   'coverage',
   'locale:check',
@@ -63,6 +64,14 @@ const concurrency = sequential
     ? Math.min(requested, TASKS.length)
     : Math.min(4, Math.max(1, availableParallelism()))
 
+// The test gate is the long pole and the one that suffered from contention: vitest
+// defaulted to nearly every core while typecheck and lint were running beside it, which
+// produced 15s per-test timeouts on work that took a fraction of that alone. Leave the
+// other gates their share of the machine instead of raising the timeout alone.
+const testWorkers = sequential
+  ? Math.max(1, availableParallelism() - 1)
+  : Math.max(1, Math.min(8, availableParallelism() - concurrency))
+
 const pnpm = process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm'
 const started = Date.now()
 
@@ -81,11 +90,16 @@ function stripAnsi(value) {
   return out
 }
 
+function commandFor(task) {
+  if (task === 'test') return `${pnpm} run test -- --maxWorkers=${testWorkers}`
+  return `${pnpm} run ${task}`
+}
+
 function runTask(task) {
   return new Promise((resolve) => {
     const at = Date.now()
     // Task names are fixed above; the command string avoids Node's shell+args warning.
-    const child = spawn(`${pnpm} run ${task}`, {
+    const child = spawn(commandFor(task), {
       cwd: process.cwd(),
       env: { ...process.env, FORCE_COLOR: '0', NO_COLOR: '1' },
       shell: true,
@@ -142,7 +156,7 @@ async function worker() {
 if (!json) {
   process.stdout.write(
     `check - ${tier} tier, ${selected.length} gates, concurrency ${concurrency}${
-      sequential ? ' (sequential)' : ''
+      sequential ? ' (sequential)' : `, test workers ${testWorkers}`
     }\n`,
   )
 }

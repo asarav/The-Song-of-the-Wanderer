@@ -3040,7 +3040,7 @@ gate.ugarit-crossing-toll but is part of the conversation, not an answer to it` 
   in the milestone and do not block a criterion: T02 facets, T03 faction/culture graph
   exports, T04 condition explanation/scene preview, T10 hard-coded UI string detection and
   the historical golden archive.
-- Verification: `pnpm check` 27/27; 1,947 tests in 121 files; `pnpm check:fast` 5/5 in 8.3s;
+- Verification: `pnpm check` 27/27; 1,948 tests in 121 files; `pnpm check:fast` 5/5 in 8.3s;
   `pnpm golden:saves` 17 scenarios 0 problems; `pnpm build`; docs/canon/copy gates;
   `git diff --check` clean. All work left uncommitted.
 
@@ -3058,3 +3058,107 @@ gate.ugarit-crossing-toll but is part of the conversation, not an answer to it` 
 - Verification: `pnpm check:merge` (27/27 + 3 seeds), `pnpm check:nightly` (10 seeds),
   `pnpm test`, `pnpm build`, `pnpm docs:check`, `pnpm canon:check`, `pnpm copy:check`,
   `git diff --check`.
+
+## 2026-11-30 — Playtest: Ugarit to Cyprus and the night
+
+- Played a fresh browser run from the opening through the harbor, market, Tiro's
+  conversation, booking, boarding, the crossing scenes, the patrol, Shipti's room, and the
+  Cypriot copper yard. The loop held together: money, reserve and grain moved; the crossing
+  scenes read; the port's work, market and room all opened; every control on the path responded.
+- Found and fixed four issues.
+  - Asking Hannu about oil left only "go up the hill" and permanently lost the opening's
+    "name what I am here for" choice. The aim choice is now also on the price node.
+  - The scene-exit card said "Next: Ugarit" or "Next: The Cypriot harbor" for conversations
+    that did not move the player. It now says "Now" when no journey is underway, and keeps
+    "Next" only during travel.
+  - The night screen's "Sleep until morning" returned to the same dated day; the clock had
+    already advanced. The button now says "Wake to the day", which is what it does.
+  - Market gain now reads "on 2 carried" rather than "all 2".
+- Deliberately left alone: the tablet name (ADR-0006), the empty-Roads explanation before a
+  route is learned, the booking-before-grain path (grain is checked at boarding), and the
+  scene-exit card itself as a deliberate breath between scenes.
+- Verification: `pnpm check -- --sequential` 27/27, `pnpm test` 1,948 in 121 files,
+  `pnpm content:lint` 314 entities 0/0, `pnpm locale:check` 1,374 keys 0 problems,
+  `pnpm copy:check` 0 errors/5 warnings, `git diff --check`. A parallel `pnpm check` run
+  hit two 15s test timeouts under load; both passed alone and in the sequential run.
+
+## 2026-11-30 — Moved the loans proposal out of M7
+
+- M7 is complete. Its T11 loans/temple-depository proposal was the only item still carrying
+  unchecked boxes, so those six scoping decisions moved to an explicitly unscheduled M9
+  follow-up in `docs/milestones/M9-M19-production-waves.md`.
+- M7-T11 is now a short move note with no acceptance claim. It points to the proposal, the
+  M9 follow-up, and the separate-plan/ADR requirement.
+- Updated `STATUS.md` and `PLAN.md` so M7 reads complete and the proposal is listed as an
+  M9 follow-up outside Gate C, not as open M7 or open M9 work. Updated the proposal's
+  status and future-milestone section to match.
+- Verification: `pnpm docs:check`, `pnpm check -- --sequential`, `git diff --check`.
+
+## 2026-11-30 — M8c: the foundation pass
+
+- **The handoff is data now.** `STATUS.md` carries `Active milestone`, `Active milestone
+  file` and `Active task: M8b-T01`. A shared `tools/lib/active-task.ts` parser resolves the
+  task against its milestone file; `task:brief` prints that task and its unchecked
+  acceptance (with `--json`), `task:finish` names the resolved file and refuses a missing
+  or closed task, and `docs:check` fails a handoff that cannot resolve. Tests cover a prose
+  task line, a task from the wrong milestone, a missing file, a missing task and a closed
+  task.
+- **Quality debt is visible.** `content/quality-baseline.json` keys each accepted finding by
+  tool, rule/area, entity, node and message, with a reason and a 180-day review date.
+  `coverage` and `copy:check` fail an unaccepted finding and report a stale entry without
+  failing; `--update --reason "…"` is the only way to accept a new one. Triage authored
+  Ilu-habdu's two wants and two fears and gave all four factions territory, leaving only
+  reasoned exceptions: Kinyras II's off-screen role, silver as the ledger, the palace seal
+  as a right, and five literal copy phrases.
+- **One whole-slice scenario.** `slice-act-one` runs a fresh game through the opening and
+  aim choice, Ugarit and Tiro's inland-road unlock, the Cyprus crossing and return, the
+  Emar caravan and the return leg, using stable choice IDs for authored scenes. It saves
+  and reloads at Ugarit, Cyprus and Emar and asserts location, day 126, 15 shekels, stamina,
+  both learned routes, both destinations, Akkadian XP, the aim/met flags, journal entries,
+  carried grain and four travel deeds. A test also replays it twice and compares the
+  serialized final state byte for byte after unloading the save. It joins the normal suite
+  and the golden corpus.
+- **A faster, steadier loop.** `task:finish` now runs `check`, `build` and `docs` instead of
+  re-running the gates `check` already covers. `tsc` is incremental (`.cache/tsconfig.tsbuildinfo`)
+  and ESLint is cached (`.cache/eslintcache`). `affected --run` executes the changed-file
+  checks and stops at the first failure. `check` gives vitest
+  `max(1, cores − concurrency)` workers so typecheck and lint keep their share of the
+  machine, and the per-test timeout moved to 30s only as headroom.
+- **Measured:** warm `pnpm check` is 17.2s, 17.5s and 15.9s on three consecutive runs,
+  28/28 gates each, with the test gate at 17.1s/15.8s and no timeout. Before the pass a
+  sequential check was 47.7s and a parallel one about 24s with two 15s test timeouts.
+- The ratchet was exercised end to end: dropping one accepted copy entry from the baseline
+  made `copy:check` fail on that warning; adding a baseline entry with no matching finding
+  made `coverage` report it stale and still exit 0.
+- **Content scale tools.** `schema:export`/`schema:check` derive `docs/design/schema.json`
+  (28 content schemas plus `GameStateSchema`) from Zod and fail on drift. `region:status`
+  reports present/missing against the sixteen common deliverables for `region.levant` and
+  `region.cyprus`, read-only and without inventing canon.
+- Verification: `pnpm check` twice (28/28, 17.2s/17.5s), `pnpm test` 1,972 in 124 files,
+  `pnpm build`, `pnpm docs:check`, `pnpm task:finish`, `pnpm schema:check`,
+  `pnpm region:status`, `pnpm simulate -- slice-act-one`. No commit or push.
+
+## 2026-11-30 — M8c follow-up: one shared schema table
+
+- The first `schema:export` derived each of the 29 schemas independently, so every nested
+  definition (conditions, effects, envelopes) was inlined once per schema and the checked-in
+  file reached 1.58 MB.
+- The exporter now converts all 29 schemas inside one `z.object` root with
+  `reused: 'ref'`. Zod hoists the definitions they share into a single root `$defs` table
+  (147 entries); the exporter then moves each named schema body into that same table and
+  exposes `schemas` as nothing but `$ref` pointers. No per-schema `$defs`, no duplicated
+  definitions, no schema excluded.
+- `docs/design/schema.json` is now 231 KiB. `schema:check` still compares the exact
+  generated text, so drift fails. New `tools/schema-export.test.ts` asserts every entry is a
+  `$ref` into the shared table, every local `$ref` resolves, no definition nests its own
+  `$defs`, rendering is deterministic, and the output stays under 400 KiB.
+- Verification: `pnpm schema:export`, `pnpm schema:check`, `pnpm vitest run
+  tools/schema-export.test.ts` (5 tests).
+- M8c confirmed end to end after the change: `task:brief --json` resolves `M8b-T01` in
+  `docs/milestones/M8b-situations.md` with five open criteria and no problems;
+  `task:finish` prints that file and task. Removing one accepted copy entry from the
+  baseline made `copy:check` exit 1 on it; adding an unmatched coverage entry made
+  `coverage` report it stale and exit 0; the baseline was restored byte for byte.
+  `slice-act-one` passes in the default suite (replay/save test) and the full suite is
+  green. `pnpm check` 28/28 twice (17.2s, 18.0s) with no timeout; `pnpm test` 1,972 in 124
+  files; `pnpm build`; `pnpm docs:check` 0 problems; `git diff --check` clean.

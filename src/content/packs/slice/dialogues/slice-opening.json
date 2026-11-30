@@ -50,6 +50,12 @@
           "next": null,
           "id": "go-up-the-hill",
           "intent": "reveal"
+        },
+        {
+          "text": "Stand a moment, and name what I am here for.",
+          "next": "aim",
+          "id": "name-what-i-came-for-after-price",
+          "intent": "reveal"
         }
       ],
       "nextDialogue": "dlg.ugarit.arrival"

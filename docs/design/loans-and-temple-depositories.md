@@ -4,7 +4,7 @@ status: draft
 
 # Loans and temple depositories — proposal
 
-**Status:** proposal only · 2026-11-29 · not implemented, not scheduled
+**Status:** proposal only · 2026-11-29 · not implemented, not scheduled · carried as an M9 follow-up
 **Related:** [Contracts](contracts.md) · [Aims and means](aims-and-means.md) · [Ways through](ways-through.md) · [ADR-0037](../DECISIONS/ADR-0037-contracts-are-a-player-facing-ledger.md) · M7-T06
 **Scope:** at most one temple depository at Ugarit's existing temple; no new region, place, cast, currency or trade simulation
 
@@ -157,12 +157,13 @@ interest clock that keeps running while the world falls apart.
 
 ## Future milestone item
 
-Parked as M7-T11 in `docs/milestones/M7-society-culture-economy.md`, after T10 and after
-the T09 object model. The merchant-creditor variant belongs to this proposal; it does not
-add a second loan system. It is not part of the T07–T10 sequence and has no acceptance
-claim yet. A separate plan and, if the ledger shape is new, an ADR are required before
-code. The aims and situations that surround it are in M7-T12–T13; this proposal does not
-schedule them.
+Parked as an M9 follow-up in
+[`docs/milestones/M9-M19-production-waves.md`](../milestones/M9-M19-production-waves.md),
+after the T09 object model. It is not part of M9's Gate C exit, the M7 sequence, or any
+accepted scope, and has no acceptance claim yet. The merchant-creditor variant belongs to
+this proposal; it does not add a second loan system. A separate plan and, if the ledger
+shape is new, an ADR are required before code. The aims and situations that surround it
+were M7-T12–T13; this proposal does not schedule them.
 
 ## Sources consulted
 

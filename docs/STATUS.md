@@ -1,10 +1,12 @@
 # Status
 
-**Updated:** 2026-11-30 · **Phase:** M8 Gate B passed with documented exclusions; M7 core/M7b and Emar are done; M8b and the rest of Act I remain
-**Health:** `pnpm check` green (27 gates) · 1,947 tests in 121 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `copy:check` 0 errors / 5 warnings · `continuity` 0/0 · `coverage` 0 errors / 10 warnings · `locale:check` 1,373 keys 0 problems · `perf:budget` 5/5 · `pnpm build` succeeds
-**Closed milestones:** M0, M1, M2, M3, M4, M4b, M4c, M5, M6
+**Updated:** 2026-11-30 · **Phase:** M8 Gate B passed with documented exclusions; M7 core/M7b, Emar and the M8c foundation pass are done; M8b and the rest of Act I remain
+**Health:** `pnpm check` green (28 gates, 15.9–18.5s warm) · 1,972 tests in 124 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `copy:check` 0 errors / 0 unaccepted warnings · `continuity` 0/0 · `coverage` 0 errors / 0 unaccepted warnings (4 baseline entries) · `schema:check` in sync (231 KiB, one shared `$defs` table) · `locale:check` 1,378 keys 0 problems · `perf:budget` 5/5 · `pnpm build` succeeds
+**Closed milestones:** M0, M1, M2, M3, M4, M4b, M4c, M5, M6, M8c
 **Accepted evidence gaps:** M4 — four unticked evaluation items (three persona sessions, the fresh-reader session, price/duration tuning and the cut decision). Gate A passed under ADR-0017; the fresh-reader condition was met in M4b. Recorded and accepted, not open work.
-**Active task:** M8 Gate B passed; next is M8b situations and the rest of Act I
+**Active milestone:** M8b — Situations and confrontations
+**Active milestone file:** docs/milestones/M8b-situations.md
+**Active task:** M8b-T01
 
 This file is the shared memory between sessions. Rewrite it at the end of a work
 session; do not append. History belongs in `WORKLOG.md`.
@@ -49,6 +51,19 @@ session; do not append. History belongs in `WORKLOG.md`.
   overrides and `knowledge.objects` holds what the traveller has learned. The letter to
   Shipti is the first object, and the synthetic pack proves the model without touching the
   engine. ADR-0043.
+- **The handoff and the quality ratchet are machine-checked (M8c).** `STATUS.md` now
+  carries `Active milestone`, `Active milestone file` and `Active task`; `task:brief`,
+  `task:finish` and `docs:check` resolve that task against the milestone file and refuse a
+  missing or closed one. Coverage and copy warnings pass only when they are in
+  `content/quality-baseline.json`, keyed by tool, rule, entity, node and message, with a
+  reason and a review date; a new warning fails and a stale entry is reported. Ilu-habdu
+  gained his wants and fears, the four factions gained territory, and only reasoned
+  exceptions are baselined. `slice-act-one` is the whole-slice regression: fresh opening,
+  Ugarit, Cyprus, Emar and the return leg, with three save/load checkpoints and durable
+  assertions. `pnpm affected --run`, TypeScript/ESLint caches and a bounded test-worker
+  budget cut a warm `pnpm check` from 47.7s sequential (about 24s parallel with timeout
+  flakes) to a stable 17.2–17.5s. `schema:check` keeps a Zod-derived JSON Schema document
+  in step, and `region:status` reports the sixteen region deliverables read-only.
 - **The protagonist has an account of themselves (M7b).** One stance — embraced, rejected,
   investigating or undecided — with the day and the reason. It is shown once on Status and
   never read as evidence about the mystery. Save v17.
@@ -209,7 +224,7 @@ the milestone matches this table.
 
 | Item | Reason | Target |
 | --- | --- | --- |
-| M7-T11 loans and temple depositories | Proposal only; needs an approved plan and an ADR before any ledger shape exists | Not scheduled |
+| M7-T11 loans and temple depositories | Proposal only; moved to the M9 follow-up, outside Gate C. Needs an approved plan and an ADR before any ledger shape exists | M9 follow-up |
 | M8-T01 generated TypeScript types | Zod inference is the single source; hand-exported types are still accurate for the slice | M9 regional expansion |
 | M8-T01 lazy loading | One eager pack load is 249ms against a 3s budget; lazy loading would add a second loading path | M9 if a second shipped pack lands |
 | M8-T02 region/phase/tag facets | Search and folder filter cover discovery; the extra facets need index metadata the studio does not carry yet | M9 studio pass |
@@ -233,15 +248,13 @@ the milestone matches this table.
   `pnpm new:*`, `pnpm golden:saves`. `pnpm check:fast` is the 5-gate tier;
   `pnpm check:full` is all 27; `pnpm check:nightly` adds the golden corpus, 10-seed run and
   personas. Budgets are `content/perf-budgets.json`; the locale catalog is
-  `content/locale/en.json` (1,373 keys).
+  `content/locale/en.json` (1,374 keys).
 - **M8b — situations and confrontations** — after M8: authoring pattern, beat
   confrontations, coverage and one slice prototype. Stub in `milestones/M8b-situations.md`.
 - **M9 — Act I** — its first real inland destination (Emar) and caravan road are done;
-  the rest of Act I remains future wave work.
+  the rest of Act I remains future wave work. A separate loans/temple-depository proposal
+  is carried as an M9 follow-up; it is not open M9 work.
 - **Counsel coverage is a gate now** — a later region adding a gate or a promise without
   someone to ask about it fails `model:check`; write the advice with the thread.
-- **M7-T11 — loans and temple depositories** — proposal only, parked after T10 and the
-  T09 object model. See `docs/design/loans-and-temple-depositories.md`; no engine or
-  content work is approved.
 - **Art debt** — 78 legacy borrowings in 10 city dialogue files; unchanged.
 - **Content debt** — 11 legacy scene contracts remain recorded in `coverage.json`.

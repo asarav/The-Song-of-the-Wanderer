@@ -64,6 +64,21 @@ describe('the first aims', () => {
     expect(ctx.state.knowledge.journalEntries).toEqual([])
   })
 
+  it('keeps the aim choice after asking the harbor what oil fetches', () => {
+    const ctx = context()
+    expect(startDialogue(ctx, 'dlg.slice.opening')).toBeNull()
+    choose(ctx, 'ask-the-man-with')
+    expect(ctx.state.narrative.pending?.node).toBe('price')
+
+    choose(ctx, 'name-what-i-came-for-after-price')
+    expect(ctx.state.narrative.pending?.node).toBe('aim')
+    choose(ctx, 'aim-house')
+    choose(ctx, 'aim-second-enough')
+
+    expect(ctx.state.player.flags['aim.house']).toBe(true)
+    expect(ctx.state.narrative.pending?.dialogue).toBe('dlg.ugarit.arrival')
+  })
+
   it('records one chosen aim in the journal', () => {
     const ctx = context()
     open(ctx)

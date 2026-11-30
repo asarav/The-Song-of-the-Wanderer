@@ -8,6 +8,8 @@
     "types": ["vite/client", "node"],
     "strict": true,
     "noUncheckedIndexedAccess": true,
+    "incremental": true,
+    "tsBuildInfoFile": ".cache/tsconfig.tsbuildinfo",
     "noImplicitOverride": true,
     "noFallthroughCasesInSwitch": true,
     "noUnusedLocals": true,

@@ -805,6 +805,7 @@ function Feedback() {
  */
 function SceneExitCard() {
   const exit = useGameStore((s) => s.sceneExit)
+  const onRoad = useGameStore((s) => Boolean(s.state?.narrative.journey))
   const dismiss = useGameStore((s) => s.dismissSceneExit)
   if (!exit) return null
 
@@ -820,7 +821,9 @@ function SceneExitCard() {
         <h2 id={`scene-exit-title-${exit.id}`}>{exit.speaker ?? 'The road'}</h2>
         <p className="scene-exit-line">“{exit.line}”</p>
         {exit.destination ? (
-          <p className="note scene-exit-next">Next: {exit.destination}</p>
+          <p className="note scene-exit-next">
+            {onRoad ? 'Next' : 'Now'}: {exit.destination}
+          </p>
         ) : null}
         {exit.night ? (
           <p className="note scene-exit-night">
@@ -1652,7 +1655,7 @@ function Night() {
       ) : null}
       <div className="actions">
         <button type="button" className="btn primary" onClick={() => setScreen('destination')}>
-          Sleep until morning
+          Wake to the day
         </button>
       </div>
     </section>
@@ -2786,7 +2789,7 @@ function Market() {
                           {signedShekels(offer.profit)}
                         </strong>
                         <small>
-                          all {offer.owned} ·{' '}
+                          on {offer.owned} carried ·{' '}
                           {offer.costBasis === 0
                             ? 'no purchase cost'
                             : `paid ${averageShekels(offer.costBasis / offer.owned)} each`}

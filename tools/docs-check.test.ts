@@ -5,10 +5,13 @@ import { checkDocs } from './docs-check'
 const STATUS = `# Status
 
 **Closed milestones:** M6
-**Active task:** none · M4b
+**Active milestone:** M8b — Situations and confrontations
+**Active milestone file:** docs/milestones/M8b-situations.md
+**Active task:** M8b-T01
 `
 
-const TOOLING = 'model:check prose:lint price:check content:guard task:brief'
+const TOOLING =
+  'model:check prose:lint price:check content:guard task:brief schema:check region:status affected'
 
 const M6_CLOSED = `## Tasks
 
@@ -22,7 +25,21 @@ const M6_OPEN = `## Tasks
 - [ ] two
 `
 
-const M4_CLOSED = `**Accepted evidence gaps:** 2 — recorded and accepted.\n\n## Tasks\n\n- [x] one\n- [ ] two\n- [ ] three\n`
+const M4_CLOSED = `**Accepted evidence gaps:** 2 — recorded and accepted.
+
+## Tasks
+
+- [x] one
+- [ ] two
+- [ ] three
+`
+
+const ACTIVE = `## Tasks
+
+### M8b-T01 — The situation pattern
+
+- [ ] Define the shape.
+`
 
 const MILESTONES = {
   M4: 'docs/milestones/M4-slice-evaluation.md',
@@ -32,11 +49,13 @@ const MILESTONES = {
 function snapshot(
   milestone: string,
   label: keyof typeof MILESTONES = 'M6',
+  status = STATUS,
 ): Parameters<typeof checkDocs>[0] {
   const files = new Map<string, string>([
-    ['docs/STATUS.md', STATUS.replace('M6', label)],
+    ['docs/STATUS.md', status.replace('M6', label)],
     ['docs/TOOLING.md', TOOLING],
     [MILESTONES[label], milestone],
+    ['docs/milestones/M8b-situations.md', ACTIVE],
   ])
   return { required: [], files, generated: new Map() }
 }
@@ -76,5 +95,30 @@ describe('docs check', () => {
     ])
     const problems = checkDocs({ required: [], files, generated: new Map() })
     expect(problems.some((problem) => problem.includes('was not read'))).toBe(true)
+  })
+
+  it('refuses an active task that is not in its milestone file', () => {
+    const problems = checkDocs(
+      snapshot(M6_CLOSED, 'M6', STATUS.replace('**Active task:** M8b-T01', '**Active task:** M8b-T99')),
+    )
+    expect(problems).toContain(
+      'docs/milestones/M8b-situations.md has no task M8b-T99 (tasks: M8b-T01)',
+    )
+  })
+
+  it('refuses an active task that names a missing milestone file', () => {
+    const problems = checkDocs(
+      snapshot(
+        M6_CLOSED,
+        'M6',
+        STATUS.replace(
+          'docs/milestones/M8b-situations.md',
+          'docs/milestones/M8b-missing.md',
+        ),
+      ),
+    )
+    expect(problems).toContain(
+      'STATUS.md names docs/milestones/M8b-missing.md, which does not exist',
+    )
   })
 })

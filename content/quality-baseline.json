@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "tool": "copy",
+      "rule": "soft-kind-of",
+      "entity": "dest.cyprus",
+      "message": "generic phrasing \"a kind of\"",
+      "reason": "Literal: 'a kind of writing' names a real script the traveller cannot read, not a vague intensifier.",
+      "reviewBy": "2027-05-29"
+    },
+    {
+      "tool": "copy",
+      "rule": "soft-kind-of",
+      "entity": "dlg.ugarit.belet.temple",
+      "node": "changed",
+      "message": "generic phrasing \"a kind of\"",
+      "reason": "Literal: 'a kind of work' is Belet naming what stopping is to her, not filler.",
+      "reviewBy": "2027-05-29"
+    },
+    {
+      "tool": "copy",
+      "rule": "soft-weight-of",
+      "entity": "dest.ugarit",
+      "message": "generic phrasing \"the weight of\"",
+      "reason": "Literal: the clerk and the sailor argue over the weight of an actual jar.",
+      "reviewBy": "2027-05-29"
+    },
+    {
+      "tool": "copy",
+      "rule": "soft-weight-of",
+      "entity": "dlg.cyprus.amnit",
+      "node": "yard",
+      "message": "generic phrasing \"the weight of\"",
+      "reason": "Literal: Amnit argues about the weight of copper on the yard scale.",
+      "reviewBy": "2027-05-29"
+    },
+    {
+      "tool": "copy",
+      "rule": "soft-weight-of",
+      "entity": "journal.slice.sibtu-cloth-kept",
+      "message": "generic phrasing \"the weight of\"",
+      "reason": "Literal: Sibtu knew the weight of the purse, meaning the coins in it.",
+      "reviewBy": "2027-05-29"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.cyprus.kinyras.ii",
+      "message": "has no dialogue",
+      "reason": "Off-screen hundred-year descendant. He is met through the seal he inherits and the family's story about the traveller, so the slice gives him no scene and no dialogue by design.",
+      "reviewBy": "2027-05-29"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.cyprus.kinyras.ii",
+      "message": "has no wants",
+      "reason": "Off-screen hundred-year descendant. Wants would be invented for a character the player never meets; the inherited seal and the believed family story are his whole authored role.",
+      "reviewBy": "2027-05-29"
+    },
+    {
+      "tool": "coverage",
+      "rule": "good",
+      "entity": "good.palace-seal",
+      "message": "appears in no market",
+      "reason": "Not a market good. The palace seal is a right carried in a letter and shown at a gate; no stall sells it.",
+      "reviewBy": "2027-05-29"
+    },
+    {
+      "tool": "coverage",
+      "rule": "good",
+      "entity": "good.silver",
+      "message": "appears in no market",
+      "reason": "Not a market good. Silver is the ledger every price is kept in and the currency the markets quote; it is never a row on a stall.",
+      "reviewBy": "2027-05-29"
+    }
+  ]
+}
