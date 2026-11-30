@@ -37,8 +37,9 @@ confused in the same breath.
 ## Systems that shape writing
 
 - `afflictions-and-road-hazards.md` — what can go wrong on the road, and how it reads.
-- `contracts.md` — the five slice contracts, their parties and the merchant/palace tension.
+- `contracts.md` — the six slice contracts, their parties and the merchant/palace tension.
 - `clarity-rubric.md` — the seven rules a scene has to pass before a reader sees it.
+- `copy-review.md` — the editorial pass: economy, AI-slop shapes, scene contracts and the forest/tree review pipeline.
 - `difficulty.md` — the numbers a scene may lean on without retuning the slice.
 
 ## Working material, deliberately not canon

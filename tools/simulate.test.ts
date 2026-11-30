@@ -67,6 +67,7 @@ describe('the day-and-save fixture scenario', () => {
       'command',
       'save',
       'command',
+      'command',
     ])
     const commands = result.steps.map((step) => step.command?.type ?? step.kind)
     expect(commands).toEqual([
@@ -76,10 +77,11 @@ describe('the day-and-save fixture scenario', () => {
       'advanceTime',
       'buy',
       'save',
+      'book',
       'travel',
     ])
     expect(result.steps.every((step) => step.accepted)).toBe(true)
-    expect(result.steps[6]?.eventTypes).toContain('JourneyStarted')
+    expect(result.steps[7]?.eventTypes).toContain('JourneyStarted')
   })
 
   it('prints the whole run, one line per step', async () => {

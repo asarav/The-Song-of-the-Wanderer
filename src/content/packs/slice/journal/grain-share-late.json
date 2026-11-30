@@ -1,0 +1,13 @@
+{
+  "id": "journal.slice.grain-share-late",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The fifth day",
+  "text": "The fifth day passed before the measure reached Amnit's scale. She kept the share and took my name off the tally. She did not say it was a lesson, which was worse.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The first stake's authored failure, recorded so the deadline is not a silent closure."
+  },
+  "beatArt": ["art.ugarit.amnit"]
+}

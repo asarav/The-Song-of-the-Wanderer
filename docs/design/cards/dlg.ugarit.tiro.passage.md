@@ -10,7 +10,7 @@ node that does not exist, or claims a change the node's answers do not carry.
 
 ## Who speaks
 
-Tiro, the traveler
+Tiro, Ilu-habdu, the traveler
 
 ## Nodes
 
@@ -20,6 +20,9 @@ Tiro, the traveler
 - `sailing`
 - `price`
 - `work`
+- `guide-offer`
+- `guide-hired`
+- `aim-revise`
 
 ## Wants
 
@@ -27,7 +30,7 @@ Tiro: the fare agreed and the boat loaded before the wind turns
 
 ## Knows
 
-the fare; which cargo is late; who works for passage
+the fare; which cargo is late; who works for passage; the patrol's officer
 
 ## Conceals
 
@@ -40,7 +43,11 @@ a berth for nothing
 ## What changes
 
 - `unlockRoute` — the crossing is opened or left unbooked
-- `flag` — passage is paid in silver or in work
+- `flag` — passage is paid in silver or in work; the guide is hired
+- `promise` — Ilu-habdu's wage is promised as silver or a favor
+- `journal` — the guide's hire is recorded
+- `flag` — a chosen aim is set, or cleared and replaced at the cost of Tiro's trust
+- `relationship` — changing an aim costs one point of Tiro's trust
 
 ## What the player must understand
 

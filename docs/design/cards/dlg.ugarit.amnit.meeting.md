@@ -21,6 +21,10 @@ Amnit, the traveler
 - `copper`
 - `harbour`
 - `sibtu`
+- `grain-share`
+- `grain-share-taken`
+- `grain-share-deferred`
+- `grain-share-paid`
 
 ## Wants
 
@@ -42,6 +46,11 @@ a price she has not decided
 
 - `relationship` — the quarter's regard for the traveler shifts
 - `knowledge` — the harbour price and the copper buyer are named
+- `acceptContract` — the winter grain share is taken on, with its fifth-day deadline
+- `money` — the silver route puts three shekels into the lot
+- `languageXp` — reading the tally before signing teaches a little Ugaritic
+- `completeContract` — one measure closes the share at Amnit's scale
+- `journal` — the journal records the stake, its settlement, or its lateness
 
 ## What the player must understand
 

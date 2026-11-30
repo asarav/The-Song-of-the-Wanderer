@@ -66,6 +66,7 @@
       "dialogue": "dlg.ugarit.amnit.meeting",
       "node": "laughs"
     },
+    {"type": "book", "route": "route.ugarit-cyprus", "service": "service.ugarit.merchant-sailing"},
     {
       "type": "travel",
       "route": "route.ugarit-cyprus",

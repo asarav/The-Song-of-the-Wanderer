@@ -49,9 +49,9 @@ languages, knowledge, passes, relationships, reputation and, later, a retinue.
 
 ## Consequences
 
-- T12c may need a small aim record and a journal surface; if it does, it follows the
-  pre-release save policy (ADR-0032) or its own migration decision. No commitment record is
-  implied.
+- T12c resolves aims as ordinary journal entries plus a flag per aim; there is no aim
+  record, points track or commitment record, and no save migration. The old entry remains
+  visible as a past aim when a direction is revised.
 - T12a's stake and T12b's retainer must be expressed through existing ledgers first; a new
   record needs its own ADR.
 - M17's ending tables must name the aims and means they read, and no ending may require a

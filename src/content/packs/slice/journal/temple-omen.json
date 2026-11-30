@@ -1,0 +1,13 @@
+{
+  "id": "journal.slice.temple-omen",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The woman at the threshold",
+  "text": "A woman in a salt-stained cloak asked at the temple for a man who owed her a cup. The lamp behind her made two shadows, and then one. I gave her water, or I did not; she was gone before I could ask her name twice.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The Providence beat, recorded without settling what it was."
+  },
+  "beatArt": ["art.ugarit.temple"]
+}

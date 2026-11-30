@@ -1,25 +1,40 @@
 # Status
 
-**Updated:** 2026-11-29 · **Phase:** M7 in progress — T01–T06 and T07a complete; the aims/means/situations design pass is in; T13 is next
-**Health:** `pnpm check` green (21 gates) · 1,831 tests in 106 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `pnpm build` succeeds
+**Updated:** 2026-11-30 · **Phase:** M7 in progress — T01–T06, T07a, T07b, T12a–T12c and T13 complete; T07c is next
+**Health:** `pnpm check` green (22 gates) · 1,884 tests in 111 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `copy:check` 0 errors / 3 warnings · `pnpm build` succeeds
 **Closed milestones:** M0, M1, M2, M3, M4, M4b, M4c, M5, M6
 **Accepted evidence gaps:** M4 — four unticked evaluation items (three persona sessions, the fresh-reader session, price/duration tuning and the cut decision). Gate A passed under ADR-0017; the fresh-reader condition was met in M4b. Recorded and accepted, not open work.
-**Active task:** none — design pass complete; M7-T13 (situations in the slice arcs) is next
+**Active task:** none — M7-T07b complete; M7-T07c (remaining transport criteria) is next
 
 This file is the shared memory between sessions. Rewrite it at the end of a work
 session; do not append. History belongs in `WORKLOG.md`.
 
 ## Where the project is
 
-- **M4b, M4c, M5, M6 and M7-T01–T06 are closed; M7-T07a is the first half of T07.** Eras, phases, seasons, observances
+- **M4b, M4c, M5, M6 and M7-T01–T06 are closed; M7-T07a and T07b are done.** Eras, phases, seasons, observances
   and astronomy are authored data; facts are declared, asserted and cited; characters have
   definitions, itineraries, obligations, reactions, memory and authored arcs; families
   carry generations and inheritance across a hundred-year jump; two regions have their own
   cultures, powers, cults and works, and the road teaches four knacks.
-- **Aims and situations are design truth now.** ADR-0039–0041 and two draft notes
-  (`design/aims-and-means.md`, `design/ways-through.md`) define chosen aims, implicit means
-  and authored situations inside arcs. No engine, save or content changed; T13 is the first
-  implementation.
+- **Aims and situations are design truth, and the slice now plays them.** ADR-0039–0041 and
+  two notes (`design/aims-and-means.md`, `design/ways-through.md`) define chosen aims,
+  implicit means and authored situations inside arcs. T13 added the checkpoint force beat,
+  the deferrable palace gate queue, the time-critical salt caravan routes and the one-shot
+  temple omen. T12a adds Amnit's winter grain share as a sixth contract on the existing
+  ledger, with three ways in and a five-day resolution. T12b adds Ilu-habdu, a named
+  harbor guide hired through Tiro's passage conversation, with the wage as an ordinary
+  promise (silver now, two shekels later, or a favor) and a patrol edge at the crossing.
+  T12c adds the opening aims as ordinary journal entries plus flags, with a one- or two-aim
+  choice, a skipped-aim path and a revision at Tiro for one point of his trust. No engine,
+  save or UI change.
+  The notes now also carry the quest/set-piece grammar, the three house-voice registers,
+  the easter-egg rule and the boundary between this trade loop and Frontier-level trading.
+- **Scheduled passages are playable (T07b).** The Cyprus crossing has a merchant house
+  sailing, Tiro's open-water packet and a palace letter errand. The Travel screen books a
+  place, waits, boards or gives it up; missing the day loses the fare, a carrier
+  cancellation refunds it, and the merchant sailing waits a day for its late grain.
+  Booking still uses only the existing booking record; `giveUpBooking` clears it without
+  new state.
 - **Languages are a model now.** Three languages with families, scripts, per-language XP
   thresholds and a symmetric intelligibility matrix; comprehension of a related language is
   derived at read time and never written into study (ADR-0034). Two recurring characters
@@ -35,6 +50,11 @@ session; do not append. History belongs in `WORKLOG.md`.
 - **The reader is canon.** `docs/design/07-player.md` defines the modern adult the prose
   writes for, the seven legibility rules and the reader test. Every approved story now
   carries `## Reader` and `## Review`; `story:check` requires both.
+- **Copy has an editorial gate.** `docs/design/copy-review.md` defines the forest pass
+  (promise, change, earned length, causality, return, voice) and the tree pass (economy
+  test, hard slop, vague filler, thin contracts, terminology). `pnpm copy:review` prints
+  the report and contracts; `copy:check` fails hard slop in `pnpm check` while leaving
+  literal/deliberate warnings visible.
 - **The interface speaks one dialect.** `src/ui/labels.ts` renders place and deed kinds;
   `src/ui/copy.test.ts` fails on a British spelling in visible copy or a note that explains
   the drawing instead of the world.
@@ -121,16 +141,19 @@ session; do not append. History belongs in `WORKLOG.md`.
   screen lists active contracts before closed ones and marks an active one overdue once
   its due day has passed; a penalty is shown only when the destination's speech is at
   least conversational, and otherwise says the clause cannot be read.
-- **Five contracts bind the slice** (T06c): grain for the palace, tin for Ada, Sibtu
+- **Six contracts bind the slice** (T06c, T12a): grain for the palace, tin for Ada, Sibtu
   escorted to Cyprus, Hannu's letter for Shipti, and a buyer for Kinyras's copper. Grain
   and tin are playable from existing conversations; the merchant/palace tension has one
   scheduled storylet. `docs/design/contracts.md` is the canon note.
+  **T12a adds a sixth:** Amnit's winter grain share, a five-day stake with silver, name and
+  reading routes, a turn-in at her scale and a recorded late failure. No new ledger.
 - **Crossings can keep a timetable** (T07a, ADR-0038): a route may author `services` —
   an owner, a mode, a hold, a fare and a cadence (`every` days, `offset`). The next
   departure is derived from the day, never stored or simulated. `book` pays the fare once;
   the place is good for its departure day only, a missed sailing keeps the silver, an
-  authored cancellation returns it, and an authored delay moves the arrival. No route in
-  the slice has a service yet, so play is unchanged until T07b authors one.
+  authored cancellation returns it, and an authored delay moves the arrival. T07b now
+  authors three services on the crossing — the merchant sailing, Tiro's packet and the
+  palace errand — with booking, waiting, boarding, refunds and a voluntary give-up.
 - **A stall actually closes** (T05 follow-up): Ugarit's incense seller shuts once the
   palace's suspicion reaches 1, while the market gate still holds until 2. The authored
   condition is covered against the real slice, not only synthetic test content.
@@ -142,19 +165,18 @@ session; do not append. History belongs in `WORKLOG.md`.
   each touching one existing system; no levels, no stacking, no meter.
 - **Storylets** have a pool and tags; the director skips cooldowns and avoids repeats.
 - **Auditor** (`narrative/audit.ts`): no teleport, no dead speaker, no impossible age.
-- **Gates** — 21: typecheck, lint, test, content:lint, timeline:validate, narrative:check,
+- **Gates** — 22: typecheck, lint, test, content:lint, timeline:validate, narrative:check,
   model:check, ambient:check, canon:check, story:check, card:check, clarity:audit,
-  bench:check, factory:check, prose:lint, price:check, content:guard, invariant:check,
-  docs:check, audio:check, skills:check.
+  copy:check, bench:check, factory:check, prose:lint, price:check, content:guard,
+  invariant:check, docs:check, audio:check, skills:check.
 
 ## Open work
 
-- **M7-T13 — situations in the slice arcs** — next: checkpoint, palace gate and salt
-  caravan; one deferrable, one time-critical, one Providence event; tests and clarity.
-- **M7-T12 — aims, means and scale** — staged proposal only: first stake, first retainer,
-  aims, then scale. No commitment dashboard, power score or passive income.
-- **M7-T07b** — authored services in the slice and the Travel-screen booking, waiting and
-  boarding flow. Follows T13; the engine model (T07a) is in place.
+- **M7-T12 — aims, means and scale** — T12a first stake, T12b first retainer and T12c aims
+  complete; T12d (scale) remains staged until T09/T10. No commitment dashboard, power
+  score or passive income.
+- **M7-T07c** — next: the remaining transport criteria (caravans, region-specific modes
+  and authored transport upgrades). The service and booking model is in place.
 - **M7b — the protagonist's own account** — the §5.7 stance (embrace, reject, investigate,
   undecided): one authored record, no meter, no answer. Planned after M7-T10; milestone
   file and ADR-0033 are in the tree.

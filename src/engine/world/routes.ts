@@ -11,7 +11,7 @@ import type { RouteDef, TravelModeDef } from '../content'
 import { createDslContent, placeName, type ContentIndex } from '../content'
 import { RngCursor } from '../rng'
 import type { GameState } from '../state'
-import { cargoWeight } from '../economy'
+import { cargoWeight, deriveServices, type ServiceView } from '../economy'
 import { knackHeld } from '../culture'
 import { gateOpen, gateViews, type GateView } from '../society/access'
 import { phaseAt, seasonClosureAt } from '../time'
@@ -33,6 +33,8 @@ export interface RouteView {
   segments: NonNullable<RouteDef['segments']>
   waypoints: NonNullable<RouteDef['waypoints']>
   modes: TravelModeDef[]
+  /** Authored departures on this route, read for today (ADR-0038). */
+  services: ServiceView[]
   /** The derived road risk for each mode, in the same order as `modes`. */
   hazards: Record<string, HazardView>
   /** Waypoints that cannot be used today, and the reason each one gives. */
@@ -173,6 +175,7 @@ export function deriveRoute(
     segments: reversed ? [...segments].reverse() : segments,
     waypoints: reversed ? [...waypoints].reverse() : waypoints,
     modes: route.modes,
+    services: deriveServices(state, route, index),
     hazards,
     waypointNotes,
     gates: gateViews(state, index, route.gates),

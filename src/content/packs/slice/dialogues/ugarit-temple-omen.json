@@ -1,0 +1,99 @@
+{
+  "id": "dlg.ugarit.temple.omen",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "start": "threshold",
+  "nodes": {
+    "threshold": {
+      "text": "The temple is between lamps. A woman in a salt-stained cloak stands at the threshold with a bowl in both hands, though the street behind her is empty. She says she is waiting for a man who owes her a cup, and asks whether you are him.\n\nThe lamp behind her makes two shadows on the wall. When you look again, there is one.",
+      "beatArt": [
+        "art.ugarit.temple",
+        "art.ugarit.belet-lamp"
+      ],
+      "choices": [
+        {
+          "text": "Tell her you owe no one here.",
+          "effects": [
+            {
+              "flag": "omen.temple.cup"
+            }
+          ],
+          "next": "answer",
+          "id": "owe-no-one",
+          "intent": "refuse"
+        },
+        {
+          "text": "Pour a little water into her bowl.",
+          "effects": [
+            {
+              "flag": "omen.temple.poured"
+            },
+            {
+              "deed": {
+                "id": "deed.ugarit.temple-omen",
+                "kind": "helped",
+                "subject": "dest.ugarit"
+              }
+            }
+          ],
+          "next": "poured",
+          "id": "pour-water",
+          "intent": "help"
+        },
+        {
+          "text": "Ask her name.",
+          "next": "name",
+          "id": "ask-her-name",
+          "intent": "probe"
+        },
+        {
+          "text": "Step back into the street.",
+          "next": null,
+          "id": "step-back",
+          "intent": "deflect"
+        }
+      ]
+    },
+    "answer": {
+      "text": "She says the man she waits for is not late; he is early, and that is the difficulty. She sets the bowl down on the threshold and does not ask again. The lamp does not move.",
+      "beatArt": ["art.ugarit.temple"],
+      "choices": [
+        {
+          "text": "Leave her to her waiting.",
+          "next": null,
+          "id": "leave-answer",
+          "intent": "deflect"
+        }
+      ]
+    },
+    "poured": {
+      "text": "The water goes into the bowl. She looks at it for a moment, then at you, and says the cup is paid. She does not say by whom. When you look up, the threshold is empty and the bowl is dry.",
+      "beatArt": ["art.ugarit.belet-lamp"],
+      "choices": [
+        {
+          "text": "Go in.",
+          "next": null,
+          "id": "leave-poured",
+          "intent": "reveal"
+        }
+      ]
+    },
+    "name": {
+      "text": "She says a name that is also the word for a lamp, or a word that sounds like one. The lamp gutters. By the time you have decided what you heard, the threshold is empty and the street is only a street.",
+      "beatArt": ["art.ugarit.temple"],
+      "choices": [
+        {
+          "text": "Go in.",
+          "next": null,
+          "id": "leave-name",
+          "intent": "probe"
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "An authored Providence encounter: a stranger, a lamp and a name that may be misheard. Every beat keeps a mundane reading, and no line confirms an identity."
+  }
+}

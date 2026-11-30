@@ -1,0 +1,35 @@
+{
+  "id": "contract.ugarit.grain-share",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "A measure in the winter lot",
+  "issuer": { "kind": "character", "id": "char.ugarit.amnit" },
+  "kind": "delivery",
+  "summary": "Put a stake into Amnit's grain lot and bring one measure back before the tally closes.",
+  "goal": {
+    "goods": [{ "item": "good.grain", "quantity": 1 }],
+    "destination": "dest.ugarit",
+    "recipient": "char.ugarit.amnit"
+  },
+  "terms": [{ "reward": 7, "deadlineDays": 5, "penalty": 0 }],
+  "onAccept": [
+    { "journal": { "entry": "journal.slice.grain-share" } }
+  ],
+  "onComplete": [
+    {
+      "relationship": { "character": "char.ugarit.amnit", "dimension": "trust", "delta": 1 }
+    },
+    { "journal": { "entry": "journal.slice.grain-share-settled" } }
+  ],
+  "onFail": [
+    {
+      "relationship": { "character": "char.ugarit.amnit", "dimension": "trust", "delta": -1 }
+    },
+    { "journal": { "entry": "journal.slice.grain-share-late" } }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Amnit's grain share is invented at play scale. The stake and return use money, goods, the contract deadline and a relationship; no new ledger, interest or passive income exists."
+  }
+}

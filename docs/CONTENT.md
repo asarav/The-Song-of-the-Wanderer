@@ -502,7 +502,10 @@ Since M4c a scene is the last artefact, not the first:
    two revisions before going back to the story or the card.
 5. **Clarity.** `pnpm clarity:audit` before `pnpm check`; deliberate ambiguity goes in
    `docs/design/clarity.allowlist.json` with a reason.
-6. **Canon.** Facts a scene relies on must be `status: canon` and listed in
+6. **Copy.** `pnpm copy:review` for the editorial pass: hard slop fails `pnpm copy:check`
+   in `pnpm check`; generic phrasing, thin contracts and scene-economy candidates are
+   warnings. Read `docs/design/copy-review.md` before drafting.
+7. **Canon.** Facts a scene relies on must be `status: canon` and listed in
    `docs/design/canon/README.md`. Drafts and audits are never cited as settled.
 
 The full pass, with the five roles, is `.agents/skills/sotw-narrative-room/SKILL.md`.

@@ -54,6 +54,7 @@
               "learnWork": { "work": "work.levant.hymn-ninshubur", "variant": "long" }
             },
             { "learnCulture": "culture.levant.coastal" },
+            { "schedule": { "event": "evt.ugarit.temple-omen", "inDays": 1 } },
             {
               "grantKnack": {
                 "id": "knack.customs",
@@ -152,7 +153,7 @@
   "provenance": {
     "confidence": "fictional",
     "sources": ["Ninshubur in Sumerian and Akkadian sources, general"],
-    "notes": "Belet, her sister and the palace's shortened hymn are invented. The name is documented; its meaning and any identity remain unresolved."
+    "notes": "Belet, her sister and the palace's shortened hymn are invented. The name is documented; its meaning and any identity remain unresolved. Waiting for her also sets the temple omen for the next day; the omen is authored once and keeps a mundane reading."
   },
   "scene": {
     "goal": "Hear both versions and say which is true",

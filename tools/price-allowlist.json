@@ -22,5 +22,21 @@
   {
     "place": "dlg.ugarit.sibtu.ask:after-cloth-kept",
     "reason": "The five shekels were deliberately not paid on the choice that led here."
+  },
+  {
+    "place": "dlg.ugarit.gate-queue:preparing",
+    "reason": "The deferral names the existing two-shekel gate fee as one possible preparation; no payment is made in this node."
+  },
+  {
+    "place": "dlg.ugarit.amnit.meeting:grain-share-deferred",
+    "reason": "The deferral repeats the three-shekel stake Amnit named on the offer node; no payment is made here."
+  },
+  {
+    "place": "dlg.ugarit.ilu-habdu:rail-wage",
+    "reason": "The guide states the wage he is owed; payment happens at the checkpoint rail."
+  },
+  {
+    "place": "dlg.ugarit.ilu-habdu:advice-wage",
+    "reason": "The guide repeats the wage in counsel; advice may not move money."
   }
 ]

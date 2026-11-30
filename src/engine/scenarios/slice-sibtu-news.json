@@ -109,6 +109,7 @@
       "item": "good.grain",
       "quantity": 2
     },
+    {"type": "book", "route": "route.ugarit-cyprus", "service": "service.ugarit.merchant-sailing"},
     {
       "type": "travel",
       "route": "route.ugarit-cyprus",
@@ -212,13 +213,13 @@
     },
     {
       "target": "events",
-      "step": 29,
+      "step": 30,
       "path": "eventTypes",
       "contains": "JournalEntryAdded"
     },
     {
       "target": "events",
-      "step": 29,
+      "step": 30,
       "path": "eventTypes",
       "contains": "KnowledgeLearned"
     }

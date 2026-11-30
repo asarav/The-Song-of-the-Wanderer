@@ -29,7 +29,7 @@ punctuate it. There is no systemic stealth, hacking, physics, AI or tactical com
    prayer button, a luck stat, a reroll or a generic solution. Every Providence event keeps
    at least one mundane reading and never confirms or denies divinity.
 4. **Coverage is at arc level.** Each major arc includes at least one situation with two or
-   three routes and at least one non-violent route. Not every arc, and never all six.
+   three routes and at least one non-violent route. Not every situation, and never all six.
 5. **Force is a beat sequence, not a combat system.** Three to five authored beats, each
    offering a subset of options and deterministic checks over existing means: reserve,
    capacity, gear, fear/reputation and retinue size. There is no grid, initiative, HP bar or
@@ -42,6 +42,12 @@ punctuate it. There is no systemic stealth, hacking, physics, AI or tactical com
    meter or "chaos" score is added.
 7. **This is not an immersive sim.** No systemic stealth, hacking, physics, AI or generated
    situations. The routes are authored content, not a simulation.
+8. **Quests and set pieces are framing, not a second system.** A situation may be presented
+   as a local job, a contract, a mission or a set piece, but its grammar stays the same: a
+   local want, a public obstacle with a private pressure, two or three routes, a witness,
+   and a trace in existing ledgers. There is no quest log, objective marker, mission-select
+   screen or separate quest state. A set piece is a short authored sequence with a named
+   place, a clear stake and a human voice, not a combat layer.
 
 ## Alternatives considered
 

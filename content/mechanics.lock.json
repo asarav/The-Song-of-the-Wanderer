@@ -2,9 +2,9 @@
   "version": 1,
   "dialogues": {
     "dlg.ugarit.amnit.meeting": {
-      "hash": "746ee7c7909e70ad",
-      "reason": "M7-T06c contract offers and turn-ins are authored choices in Amnit's, Ada's and Hannu's conversations",
-      "updatedAt": "2026-11-29T21:19:00.045Z"
+      "hash": "64c37d174f35ec2c",
+      "reason": "M7-T12a: Amnit's winter grain share adds the first stake contract and authored offer, routes and turn-in",
+      "updatedAt": "2026-11-29T23:41:55.766Z"
     },
     "dlg.cyprus.ada.smithy": {
       "hash": "15fa290ad60c502d",
@@ -47,9 +47,9 @@
       "updatedAt": "2026-11-29T04:07:41.189Z"
     },
     "dlg.slice.opening": {
-      "hash": "4e49cbb066ccd1fc",
-      "reason": "M4b model migration: stable choice ids, intents and scene contracts",
-      "updatedAt": "2026-11-28T00:46:40.339Z"
+      "hash": "c2b4ad12c89a2834",
+      "reason": "M7-T12c: opening aims as journal entries plus flags, revised at Tiro for trust",
+      "updatedAt": "2026-11-30T00:14:11.390Z"
     },
     "dlg.travel.cargo-shift": {
       "hash": "e83df8bc650f9151",
@@ -57,9 +57,9 @@
       "updatedAt": "2026-11-28T00:46:40.339Z"
     },
     "dlg.travel.checkpoint": {
-      "hash": "491d365872399d80",
-      "reason": "the bargain ladder now counts bargained deeds, so the four counters record a deed instead of a bargain.beat flag",
-      "updatedAt": "2026-11-29T15:51:42.755Z"
+      "hash": "aace62f8deea1159",
+      "reason": "M7-T12b: Ilu-habdu's named retainer, wage promise and patrol edge",
+      "updatedAt": "2026-11-30T00:03:29.121Z"
     },
     "dlg.travel.exhaustion": {
       "hash": "8eaccc4632616522",
@@ -102,9 +102,9 @@
       "updatedAt": "2026-11-28T00:46:40.339Z"
     },
     "dlg.travel.rescue-caravan": {
-      "hash": "0d1e1b9afb961e6f",
-      "reason": "M4b model migration: stable choice ids, intents and scene contracts",
-      "updatedAt": "2026-11-28T00:46:40.339Z"
+      "hash": "60b5e7639a3aaf3f",
+      "reason": "M7-T13: checkpoint force route, gate deferral and salt-caravan routes change dialogue mechanics",
+      "updatedAt": "2026-11-29T23:31:06.034Z"
     },
     "dlg.travel.rescue-healer": {
       "hash": "2128f3f30d23c72e",
@@ -167,9 +167,9 @@
       "updatedAt": "2026-11-28T03:37:37.048Z"
     },
     "dlg.ugarit.refugee-ask": {
-      "hash": "cf512ef6662159d0",
-      "reason": "Sibtu's cloth goes to the Ugarit market, not the island copper yard: scene goal and obstacle name the market",
-      "updatedAt": "2026-11-28T15:41:00.400Z"
+      "hash": "4f7b324873515a71",
+      "reason": "name Sibtu's household stake instead of the generic phrase the new copy review flags",
+      "updatedAt": "2026-11-30T01:05:35.819Z"
     },
     "dlg.ugarit.sibtu.ask": {
       "hash": "4decb8cddd4693a6",
@@ -177,9 +177,9 @@
       "updatedAt": "2026-11-29T04:07:41.189Z"
     },
     "dlg.ugarit.tiro.passage": {
-      "hash": "501afe6a6d86ca55",
-      "reason": "M7-T04 prep: standing counsel — every gate and promise now has a person who will answer for it, offered as one option at the top of that conversation and repeatable on every visit",
-      "updatedAt": "2026-11-29T04:07:41.189Z"
+      "hash": "d820f4e751bf78e3",
+      "reason": "M7-T12c: opening aims as journal entries plus flags, revised at Tiro for trust",
+      "updatedAt": "2026-11-30T00:12:46.258Z"
     },
     "dlg.ugarit.yada.lesson": {
       "hash": "b3716c4a4b965f71",
@@ -207,9 +207,9 @@
       "updatedAt": "2026-11-29T15:51:42.755Z"
     },
     "dlg.ugarit.gate-queue": {
-      "hash": "fb61f0aaacee62cd",
-      "reason": "M7-T04: interpreter scenes require the interpreter alive and at the place",
-      "updatedAt": "2026-11-29T16:47:46.776Z"
+      "hash": "77421f70372bfa2b",
+      "reason": "M7-T13: checkpoint force route, gate deferral and salt-caravan routes change dialogue mechanics",
+      "updatedAt": "2026-11-29T23:31:06.034Z"
     },
     "dlg.ugarit.water-line": {
       "hash": "498bee9ff5c00c1d",
@@ -257,9 +257,19 @@
       "updatedAt": "2026-11-29T15:51:42.755Z"
     },
     "dlg.ugarit.temple.hymn-short": {
-      "hash": "1854c63347011cc2",
-      "reason": "M7-T03 teaches powers, cultures, works and knacks in five existing scenes",
-      "updatedAt": "2026-11-29T02:45:58.246Z"
+      "hash": "7da39930b57cfef6",
+      "reason": "M7-T13: checkpoint force route, gate deferral and salt-caravan routes change dialogue mechanics",
+      "updatedAt": "2026-11-29T23:31:06.034Z"
+    },
+    "dlg.ugarit.temple.omen": {
+      "hash": "7f943e3fbe0abc03",
+      "reason": "M7-T13: checkpoint force route, gate deferral and salt-caravan routes change dialogue mechanics",
+      "updatedAt": "2026-11-29T23:31:06.034Z"
+    },
+    "dlg.ugarit.ilu-habdu": {
+      "hash": "ffa45336e27f8e1d",
+      "reason": "M7-T12b: Ilu-habdu's named retainer, wage promise and patrol edge",
+      "updatedAt": "2026-11-30T00:03:29.121Z"
     }
   }
 }

@@ -1,0 +1,13 @@
+{
+  "id": "journal.slice.guide-wage-broken",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The wage unpaid",
+  "text": "I told Ilu-habdu I could not settle what I owed him at the rail. He watched the patrol boat go small and said he would remember which one I chose. The debt is broken, not forgotten.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The guide's wage failure is authored and recorded; the promise is marked broken."
+  },
+  "beatArt": ["art.travel.patrol-leaving"]
+}

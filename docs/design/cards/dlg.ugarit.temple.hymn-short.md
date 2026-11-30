@@ -44,6 +44,7 @@ that she wants the player to choose so she can blame them
 - `flag` — belet.hymn-kept or belet.hymn-cut records what she will sing
 - `journal` — the journal records which version she chose
 - `relationship` — keeping the name warms her; cutting it does not
+- `schedule` — waiting for her sets the temple omen for the next day
 
 ## What the player must understand
 

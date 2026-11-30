@@ -138,6 +138,22 @@ const book: Handler = (ctx, command) => {
   return null
 }
 
+/** Give up a booked place on purpose. The fare is forfeited; the record is cleared. */
+const giveUpBooking: Handler = (ctx, command) => {
+  if (command.type !== 'giveUpBooking') return 'Wrong command.'
+  const booking = ctx.state.narrative.booking
+  if (!booking) return 'You have not taken a place aboard.'
+
+  ctx.state.narrative.booking = null
+  ctx.events.push({
+    type: 'PassageGivenUp',
+    route: booking.route,
+    service: booking.service,
+    farePaid: booking.farePaid,
+  })
+  return null
+}
+
 const advanceTime: Handler = (ctx, command) => {
   if (command.type !== 'advanceTime') return 'Wrong command.'
   if (!Number.isInteger(command.days) || command.days < 0 || command.days > MAX_JUMP_DAYS) {
@@ -475,6 +491,7 @@ export const COMMAND_REGISTRY: Record<CommandType, CommandDefinition> = {
   work: { schema: COMMAND_SCHEMAS.work, run: work },
   travel: { schema: COMMAND_SCHEMAS.travel, run: travel },
   book: { schema: COMMAND_SCHEMAS.book, run: book },
+  giveUpBooking: { schema: COMMAND_SCHEMAS.giveUpBooking, run: giveUpBooking },
   buy: { schema: COMMAND_SCHEMAS.buy, run: buy },
   sell: { schema: COMMAND_SCHEMAS.sell, run: sell },
   talkTo: { schema: COMMAND_SCHEMAS.talkTo, run: talkTo },

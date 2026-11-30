@@ -31,6 +31,7 @@
       "item": "good.bronze",
       "quantity": 2
     },
+    {"type": "book", "route": "route.ugarit-cyprus", "service": "service.ugarit.merchant-sailing"},
     {
       "type": "travel",
       "route": "route.ugarit-cyprus",

@@ -17,6 +17,7 @@ Yada, a petitioner, the traveler
 - `gate`
 - `accepted`
 - `closed`
+- `preparing`
 
 ## Wants
 
@@ -40,7 +41,7 @@ that the gate is a machine and he is a part of it
 
 ## What the player must understand
 
-the gate reads marks, not appeals; Yada is not cruel, he is procedural
+the gate reads marks, not appeals; Yada is not cruel, he is procedural; stepping back names the seal, name, fee or language that would open it
 
 ## Voice
 

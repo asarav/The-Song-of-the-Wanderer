@@ -590,6 +590,24 @@ const commandTable: {
     reason: 'There is no such crossing.',
   },
   {
+    type: 'giveUpBooking',
+    state: () => {
+      const state = start()
+      state.narrative.booking = {
+        service: 'service.test-ferry',
+        route: 'route.ugarit-cyprus',
+        mode: 'mode.coastal',
+        owner: 'faction.ugarit.palace',
+        departureDay: 2,
+        farePaid: 8,
+      }
+      return state
+    },
+    accepted: { type: 'giveUpBooking' },
+    rejected: { type: 'giveUpBooking' },
+    reason: 'You have not taken a place aboard.',
+  },
+  {
     type: 'rest',
     state: () => start(),
     accepted: { type: 'rest', days: 2 },
@@ -748,6 +766,7 @@ describe('the command registry', () => {
       'buy',
       'chooseChoice',
       'chooseDialogue',
+      'giveUpBooking',
       'resolveEncounter',
       'rest',
       'sell',

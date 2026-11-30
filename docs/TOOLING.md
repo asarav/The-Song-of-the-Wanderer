@@ -64,6 +64,7 @@ acceptance tests, not side projects.
 | `pnpm story:new` / `story:check`                                               | Seven-stage story scaffolds; outline, scenes, characters, endings, coverage            | M4c                        | **Done**               |
 | `pnpm card:new` / `card:sync` / `card:check`                                   | Conversation cards as data, rendered; node ids and effect kinds verified               | M4c                        | **Done**               |
 | `pnpm clarity:audit`                                                           | Pronoun, bare answer, narrator knowledge, time jump; allowlist for deliberate mystery  | M4c                        | **Done**               |
+| `pnpm copy:review` / `copy:check`                                               | AI-slop errors, vague/generic warnings, thin scene contracts; full report and structure view | M7                         | **Done**               |
 | `pnpm room:brief`                                                              | Budgeted brief per story or scene, with an explicit "not included" list                | M4c                        | **Done**               |
 | `pnpm bench:snapshot` / `diff` / `check`                                        | Twelve approved pages; a change needs a dated, reasoned re-approval                    | M4c                        | **Done**               |
 | `pnpm locale:extract` / `locale:check`                                          | String catalog and placeholder validation                                              | M8                         | Planned                |
@@ -76,7 +77,7 @@ acceptance tests, not side projects.
 ### 2.1 The room review
 
 The narrative room's deterministic editors run in `pnpm check` (`story:check`, `card:check`,
-`clarity:audit`, `prose:lint`, `bench:check`). The editorial half is written down, not
+`clarity:audit`, `copy:check`, `prose:lint`, `bench:check`). The editorial half is written down, not
 remembered: every approved story carries `## Reader` and `## Review`, and
 `pnpm story:check` requires both. `## Reader` states what the story assumes and what it
 must teach the reader in `docs/design/07-player.md`; `## Review` records the date, the

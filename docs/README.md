@@ -23,6 +23,10 @@ opened the repository.
 | `milestones/` | Task lists, acceptance criteria, demo scripts | Every working session |
 | `templates/` | Destination dossier, region timeline, character, arc, event, route | Creating new content |
 
+**ADR location:** `DECISIONS/` is the canonical ADR directory. There is no `docs/adr/`
+tree; ADR-0039, ADR-0040 and ADR-0041, like every other ADR, live under `DECISIONS/`, and
+the links in this index and in `design/` point there.
+
 ## Authority order
 
 1. `The Song of the Wanderer Spec.md` — design intent.
@@ -40,6 +44,8 @@ If two conflict, the higher entry wins and the lower one is corrected in the sam
 | Engine kernel, DSL, saves | `ARCHITECTURE.md` §2–6, `DATA_MODEL.md` §1–4, §14, ADR-0003, ADR-0005 |
 | Timeline, phases, events, rumors | `WORLD_MODEL.md`, `DATA_MODEL.md` §7, §13, ADR-0004, `design/00-timeline.md` |
 | Character, arc, lineage, storylet | `NARRATIVE_SYSTEMS.md`, `DATA_MODEL.md` §8–9, `templates/character.md`, `templates/arc.md`, `design/slice-arc-audit.md` |
+| Aims, situations, quest/set-piece grammar | [Aims and means](design/aims-and-means.md), [Ways through](design/ways-through.md), [ADR-0039](DECISIONS/ADR-0039-aims-are-chosen-means-stay-implicit.md), [ADR-0040](DECISIONS/ADR-0040-situations-are-decision-points-within-arcs.md), [ADR-0041](DECISIONS/ADR-0041-a-situation-is-a-door-not-a-wall.md) |
+| Reader rules and house voice | [The player](design/07-player.md), [Ways through](design/ways-through.md), [Copy review](design/copy-review.md) |
 | Ages, crowds, settlement population | `design/04-demography.md` |
 | The wider world and its landscapes | `design/05-the-world-in-1230.md` |
 | New region or destination | `design/01-regions.md`, `HISTORY.md`, `DATA_MODEL.md` §5–6, `templates/destination-dossier.md`, `templates/region-timeline.md` |

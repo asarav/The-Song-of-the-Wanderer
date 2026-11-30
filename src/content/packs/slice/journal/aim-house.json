@@ -1,0 +1,13 @@
+{
+  "id": "journal.slice.aim-house",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "What I came to find",
+  "text": "I mean to find a house that will stand for me, so that my name is worth writing down twice. **Amnit of the harbor** is the first door; she remembers who pays late.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "An active aim recorded in the traveller's own words. No aim points or quest log."
+  },
+  "beatArt": ["art.ugarit.amnit"]
+}

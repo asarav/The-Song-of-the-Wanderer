@@ -1,0 +1,13 @@
+{
+  "id": "journal.slice.grain-share",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "A measure in the winter lot",
+  "text": "I put a stake into Amnit's winter grain lot. She wrote the terms and gave me until the fifth day. One measure back before then, or the share is hers.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The first stake (M7-T12a); the journal records the due day and the measure, not a second ledger."
+  },
+  "beatArt": ["art.ugarit.amnit"]
+}

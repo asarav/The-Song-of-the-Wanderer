@@ -5,7 +5,7 @@
   "start": "hail",
   "nodes": {
     "hail": {
-      "text": "A low hull with too many men in it comes alongside without hurrying, which is its own kind of threat.\n\n\"Bound where, carrying what, and by whose leave?\" The speaker's Akkadian is careful and bad.",
+      "text": "A low hull with too many men in it comes alongside without hurrying, which is its own kind of threat.\n\n\"Bound where, carrying what, and by whose leave?\" The speaker's Akkadian is careful and bad. The patrol boat does not slow; whatever you say, you say it now.",
       "beatArt": [
         "art.travel.patrol-hail",
         "art.travel.patrol-speaker"
@@ -41,6 +41,14 @@
           "next": "settled",
           "id": "say-nothing-and-let",
           "intent": "cost"
+        },
+        {
+          "text": "Let Ilu-habdu speak to the patrol.",
+          "conditions": { "flag": "guide.hired" },
+          "hiddenWhenUnavailable": true,
+          "next": "guide-answers",
+          "id": "let-ilu-habdu-speak",
+          "intent": "help"
         },
         {
           "text": "Show the palace seal.",
@@ -121,6 +129,160 @@
           ],
           "next": "worked",
           "id": "keep-your-silver-and",
+          "intent": "reveal"
+        },
+        {
+          "text": "Stand at the rail and tell them the first man aboard loses the hand that takes the gunwale.",
+          "effects": [
+            {
+              "stamina": -2
+            },
+            {
+              "faction": {
+                "faction": "faction.ugarit.palace",
+                "dimension": "suspicion",
+                "delta": 1
+              }
+            },
+            {
+              "flag": "passed.checkpoint.by-force"
+            },
+            {
+              "deed": {
+                "id": "deed.travel.checkpoint-force",
+                "kind": "refused",
+                "subject": "route.ugarit-cyprus"
+              }
+            }
+          ],
+          "next": "stood-your-ground",
+          "id": "stand-your-ground",
+          "intent": "refuse"
+        }
+      ]
+    },
+    "guide-answers": {
+      "text": "Ilu-habdu steps to the rail before you can answer. He speaks to the patrol in the harbor's own form, names the officer once, and waits. The patrol boat turns away without asking for the toll.\n\n\"At the rail,\" he says. The low hull is still in sight. \"Two shekels, or the favor.\"",
+      "beatArt": ["art.travel.patrol-speaker", "art.travel.patrol-leaving"],
+      "choices": [
+        {
+          "text": "Put two shekels in his hand.",
+          "conditions": {
+            "all": [
+              { "flag": "guide.wage-owed" },
+              { "not": { "flag": "guide.wage-favor" } },
+              { "moneyAtLeast": 2 }
+            ]
+          },
+          "unavailableNote": "You do not have two shekels to settle the wage.",
+          "effects": [
+            { "money": -2 },
+            { "settlePromise": { "id": "promise.ugarit.ilu-habdu-wage" } },
+            { "flag": { "name": "guide.wage-owed", "value": false } },
+            {
+              "relationship": {
+                "character": "char.ugarit.ilu-habdu",
+                "dimension": "trust",
+                "delta": 1
+              }
+            },
+            { "journal": { "entry": "journal.slice.guide-wage-paid" } }
+          ],
+          "next": null,
+          "id": "guide-wage-paid",
+          "intent": "cost"
+        },
+        {
+          "text": "Tell him you cannot pay.",
+          "conditions": {
+            "all": [
+              { "flag": "guide.wage-owed" },
+              { "not": { "flag": "guide.wage-favor" } }
+            ]
+          },
+          "effects": [
+            {
+              "settlePromise": {
+                "id": "promise.ugarit.ilu-habdu-wage",
+                "status": "broken"
+              }
+            },
+            { "flag": { "name": "guide.wage-owed", "value": false } },
+            {
+              "relationship": {
+                "character": "char.ugarit.ilu-habdu",
+                "dimension": "trust",
+                "delta": -1
+              }
+            },
+            { "journal": { "entry": "journal.slice.guide-wage-broken" } }
+          ],
+          "next": "guide-unpaid",
+          "id": "guide-wage-broken",
+          "intent": "refuse"
+        },
+        {
+          "text": "Do the favor now, before the boat is out of sight.",
+          "conditions": { "flag": "guide.wage-favor" },
+          "effects": [
+            { "settlePromise": { "id": "promise.ugarit.ilu-habdu-wage" } },
+            { "flag": { "name": "guide.wage-owed", "value": false } },
+            { "flag": { "name": "guide.wage-favor", "value": false } },
+            {
+              "relationship": {
+                "character": "char.ugarit.ilu-habdu",
+                "dimension": "trust",
+                "delta": 1
+              }
+            },
+            { "journal": { "entry": "journal.slice.guide-wage-paid" } }
+          ],
+          "next": null,
+          "id": "guide-favor-kept",
+          "intent": "help"
+        },
+        {
+          "text": "Tell him you cannot do it.",
+          "conditions": { "flag": "guide.wage-favor" },
+          "effects": [
+            {
+              "settlePromise": {
+                "id": "promise.ugarit.ilu-habdu-wage",
+                "status": "broken"
+              }
+            },
+            { "flag": { "name": "guide.wage-owed", "value": false } },
+            { "flag": { "name": "guide.wage-favor", "value": false } },
+            {
+              "relationship": {
+                "character": "char.ugarit.ilu-habdu",
+                "dimension": "trust",
+                "delta": -1
+              }
+            },
+            { "journal": { "entry": "journal.slice.guide-wage-broken" } }
+          ],
+          "next": "guide-unpaid",
+          "id": "guide-favor-broken",
+          "intent": "refuse"
+        },
+        {
+          "text": "Thank him. The wage is already paid.",
+          "conditions": { "not": { "flag": "guide.wage-owed" } },
+          "next": null,
+          "id": "guide-thanked",
+          "intent": "reveal"
+        }
+      ]
+    },
+    "guide-unpaid": {
+      "text": "He watches the patrol boat until it is small. \"Then we are not even,\" he says. \"I will remember which one you chose.\"\n\nHe does not ask again, and he does not step back from the rail while the boat is still in sight.",
+      "beatArt": ["art.travel.patrol-speaker", "art.travel.patrol-leaving"],
+      "choices": [
+        {
+          "text": "Let the boat go on.",
+          "next": null,
+          "id": "guide-let-it-go",
           "intent": "reveal"
         }
       ]
@@ -207,6 +369,20 @@
           "intent": "reveal"
         }
       ]
+    },
+    "stood-your-ground": {
+      "text": "The patrol does not come aboard. The speaker looks at the hook, then at the men behind him, and says something that makes them laugh without humor. The low hull turns away. **The master writes nothing**, but he watches your hands for the rest of the crossing, and the palace will hear that a toll was refused.",
+      "beatArt": [
+        "art.travel.patrol-leaving"
+      ],
+      "choices": [
+        {
+          "text": "Watch them go.",
+          "next": null,
+          "id": "watch-them-go",
+          "intent": "reveal"
+        }
+      ]
     }
   },
   "provenance": {
@@ -214,6 +390,6 @@
     "sources": [
       "Late Bronze Age maritime tolls and patrols, general"
     ],
-    "notes": "Tolls and patrols are plausible; this encounter is invented."
+    "notes": "Tolls and patrols are plausible; this encounter is invented. The force answer is a threat and a cost in reserve, not a combat exchange."
   }
 }

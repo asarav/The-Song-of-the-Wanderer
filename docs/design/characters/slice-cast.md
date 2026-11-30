@@ -4,7 +4,7 @@ status: canon
 
 # Slice cast — briefs
 
-Nine people, all invented, in a documented world. Eight of them follow one rule: they
+Ten people, all invented, in a documented world. Nine of them follow one rule: they
 want something that is not the protagonist, and they can be understood without the
 protagonist's mystery. Belet is the deliberate exception: her craft, fear and first want
 stand on their own, but her second want belongs to the recognition thread. She offers a
@@ -49,6 +49,17 @@ Ages are briefs for voice and casting, not stored data: see
 - **Contradiction:** complains about passengers, cannot afford to lose them.
 - **Voice:** imperatives, weather, and a refusal to explain twice.
 - **Limits:** the crossing is work. He is not an oracle and does not know the plot.
+
+## Ilu-habdu — harbor guide (`char.ugarit.ilu-habdu`)
+
+- **Wants:** a wage settled at the rail; work that does not put his name in the palace's
+  ledger.
+- **Fears:** a passenger who speaks first and makes the patrol look twice.
+- **Contradiction:** sells his name to strangers and guards it carefully.
+- **Voice:** harbor shorthand, one instruction at a time, no story until the wage is
+  settled.
+- **Limits:** he knows the patrol officer and the water, not the plot. He follows the boat
+  for one crossing; he is a named person with a wage, not a follower system.
 
 ## Belet — temple singer (`char.ugarit.belet`)
 

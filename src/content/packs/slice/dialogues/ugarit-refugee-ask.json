@@ -171,7 +171,7 @@
     "goal": "Find a buyer without going to the market",
     "obstacle": "No flax, no protector, and a cousin with a roof",
     "turn": "She hands over the cloth",
-    "stakes": "The household",
+    "stakes": "Sibtu's place in the household",
     "want": "not-a-burden",
     "callback": "flag:sibtu.met"
   }

@@ -18,6 +18,7 @@ import { fingerprintAll, guardProblems } from './content-guard'
 import { checkInvariants } from './invariant-check'
 import { checkModel } from './model-check'
 import { checkPrices } from './price-check'
+import { contractIssues, copyIssues, type CopyUnit } from './copy-review'
 import { lintProse } from './prose-lint'
 import { checkTimeline } from './timeline-validate'
 import { findEventEnvelopeIssues } from './content-lint'
@@ -546,6 +547,58 @@ describe('model:check rejects broken character and scene models', () => {
     const issues = checkModel(indexOf({ characters: [character()], dialogues: [unread] }))
     expect(messages(issues)).toContain(
       'flag is written but never read, and not declared terminal',
+    )
+  })
+})
+
+describe('copy:check rejects editorial slop', () => {
+  const unit = (text: string): CopyUnit => ({
+    entity: 'dlg.test',
+    node: 'open',
+    kind: 'dialogue',
+    text,
+  })
+
+  it('rejects a modern summary voice', () => {
+    const findings = copyIssues(unit('It was a testament to the harbor\'s patience.'))
+    expect(findings).toContainEqual(
+      expect.objectContaining({ level: 'error', rule: 'slop-testament' }),
+    )
+  })
+
+  it('reports generic filler without failing a literal use', () => {
+    const findings = copyIssues(unit('The weight of the grain bent the carrying pole.'))
+    expect(findings).toContainEqual(
+      expect.objectContaining({ level: 'warning', rule: 'soft-weight-of' }),
+    )
+    expect(findings.some((finding) => finding.level === 'error')).toBe(false)
+  })
+
+  it('leaves concrete prose alone', () => {
+    expect(copyIssues(unit('The clerk sets the copper on the scale. "Four minas," he says.'))).toEqual([])
+  })
+
+  it('flags a scene contract that only restates itself', () => {
+    const findings = contractIssues('dlg.test', {
+      goal: 'Get through the gate without an incident',
+      obstacle: 'The guard wants a name',
+      turn: 'Get through the gate without an incident',
+      stakes: 'The road east',
+    })
+    expect(findings).toContainEqual(
+      expect.objectContaining({ level: 'warning', rule: 'contract-repeat' }),
+    )
+  })
+
+  it('flags a contract field too thin to direct a scene', () => {
+    const findings = contractIssues('dlg.test', {
+      goal: 'Something',
+      obstacle: 'The guard wants a name',
+      turn: 'The guard names a price',
+      stakes: 'The road east',
+    })
+    expect(findings).toContainEqual(
+      expect.objectContaining({ level: 'warning', rule: 'thin-contract' }),
     )
   })
 })

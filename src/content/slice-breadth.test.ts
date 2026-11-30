@@ -53,13 +53,10 @@ function assertJournal(ctx: KernelContext, entry: string): void {
 describe('slice breadth', () => {
   it('authors one contract of every kind and schedules the merchant follow-up', () => {
     const contracts = [...index.contracts.values()]
-    expect(contracts.map((contract) => contract.kind).sort()).toEqual([
-      'delivery',
-      'escort',
-      'find-buyer',
-      'letter',
-      'procurement',
-    ])
+    expect(contracts).toHaveLength(6)
+    expect(new Set(contracts.map((contract) => contract.kind))).toEqual(
+      new Set(['delivery', 'escort', 'find-buyer', 'letter', 'procurement']),
+    )
     expect(contracts.every((contract) => contract.terms.at(-1)?.when === undefined)).toBe(true)
 
     const grain = index.contracts.get('contract.ugarit.grain-palace')

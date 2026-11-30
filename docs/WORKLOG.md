@@ -2765,3 +2765,172 @@ gate.ugarit-crossing-toll but is part of the conversation, not an answer to it` 
   wave, banking correction) and STATUS.
 - No engine, save, content or UI changes. Verification: `pnpm check` 21/21, `docs:check`
   included; `git diff --check` clean. The UI was not opened because nothing visual changed.
+
+## 2026-11-29 — M7-T13 — situations in the slice arcs
+
+- Checkpoint: `stand-your-ground` is the force/threat route. It spends two reserve, raises
+  palace suspicion, records `passed.checkpoint.by-force` and a refused deed; the patrol
+  states that it will not wait. The silver, seal, knowledge and labour routes remain.
+- Palace gate queue: `leave-waiting` now reaches `preparing`, which names a seal, a name
+  the gate knows, two shekels or Ugaritic. `go-and-prepare` returns to play; the authored
+  `closed` outcome remains available after the deferral.
+- Salt caravan: the line leaves before the sun moves off the water. Speech, silver and
+  labour are non-violent routes with flags and deeds; `walk-on-before` reaches the authored
+  `gone` closure and records `road.caravan-gone`.
+- Temple: `evt.ugarit.temple-omen` is a one-shot Providence event scheduled by the hymn.
+  The stranger, the lamp and the misheard name keep a mundane reading; the journal records
+  once and no dialogue option schedules it again.
+- Added `src/content/slice-situations.test.ts` (11 tests), the event/dialogue/journal,
+  manifest entries, card updates and the T13 audit in `ways-through.md`.
+- Verification: `pnpm check` 21/21; focused situations test 11/11; `content:lint` 0/0;
+  `card:check` 0. No engine, save or UI change. Left staged, not committed: the approved
+  plan's commit step covered the design pass, not T13.
+
+## 2026-11-29 — M7-T12a — the first stake
+
+- Added `contract.ugarit.grain-share`, a sixth contract on the existing ledger: one measure
+  of grain back to Amnit within five days, reward 7, no new state or second purse.
+- Amnit's market conversation now offers the stake and names why she will not write a
+  stranger into the tally: three shekels, a name she can write, or Ugaritic enough to read
+  the measure. Refusal exits; the step-back node repeats those preparations and the fifth
+  day, then returns to play with no record, so the offer can be taken later.
+- Silver, name and reading each open the same contract through authored choices. One
+  measure at Amnit's scale completes it; expiry records the late measure and cools her.
+  Three journal entries make the stake, settlement and failure visible.
+- Added `src/content/slice-stake.test.ts` (8 tests) covering the offer, refusal, step-back
+  and return, all three routes, the five-day contract, completion and the authored failure.
+- Updated `M7-T12`, `STATUS`, `WORKLOG`, `contracts.md`, `aims-and-means.md`,
+  `ways-through.md`, the Amnit card, generated docs and the content/price guards.
+- Verification: `pnpm check` 21/21; 1,850 tests in 108 files; focused stake test 8/8;
+  `content:lint` 0/0; `card:check` 0; `price:check` 0. No engine, save or UI change.
+- Left staged, not committed: the approved plan's commit step covered the design pass,
+  not T12a.
+
+## 2026-11-29 — M7-T12b — the first retainer
+
+- Added `char.ugarit.ilu-habdu`, a named harbor guide, hired through Tiro's existing
+  passage conversation. He follows via the existing `moveCharacter` effect to
+  `travelling`; no follower field, new ledger or save change.
+- The wage is an ordinary promise (`promise.ugarit.ilu-habdu-wage`). Three hire routes:
+  two shekels now (no promise), a two-shekel promise due when the patrol is past, or a
+  favor when the traveller knows the harbor's forms. Refusal exits without hiring,
+  paying or opening a promise.
+- At the crossing, `let-ilu-habdu-speak` is authored only when `guide.hired`. Ilu-habdu
+  answers the patrol and the toll is avoided. The wage scene states its deadline (before
+  the patrol boat is out of sight) and offers pay, favor, or an authored broken promise
+  that cools trust and returns the traveller to the ordinary unpaid crossing.
+- Added `dlg.ugarit.ilu-habdu` so the promise's owner carries his own counsel;
+  `model:check` requires the owner to resolve it. Added three journal entries and
+  `src/content/slice-retainer.test.ts` (7 tests) covering the refusal, all three hire
+  routes, the deadline, settled promise and broken promise.
+- Updated `M7-T12`, `STATUS`, `WORKLOG`, `contracts.md`, `aims-and-means.md`,
+  `ways-through.md`, `slice-cast.md`, the Tiro card, generated docs, the price allowlist
+  and the art catalog count. No engine, save or UI change.
+- Verification: `pnpm check` 21/21; 1,858 tests in 109 files; focused retainer test 7/7;
+  `content:lint` 0/0; `model:check` 0/0; `prose:lint` 0/0; `price:check` 0 errors / 10
+  allowlisted; `card:check` 0; focused situations test 11/11. The UI was not opened
+  because nothing visual changed.
+- Left staged, not committed: the approved plan's commit step covered the design pass,
+  not T12b.
+
+## 2026-11-29 — M7-T12c — the first aims
+
+- Added three opening aims, chosen in `dlg.slice.opening`: make the crossing pay, learn
+  what the scribes write, or find a house that will stand for a name. The traveller may
+  name one, add a second from the remaining two, or walk to the gate without an aim.
+- Each aim is an ordinary journal entry in the traveller's own words plus a flag
+  (`aim.crossing`, `aim.letters`, `aim.house`). There is no aim record, points track,
+  class, quest log or dashboard, and no save or UI change.
+- Tiro's passage conversation can revise an aim at the authored cost of one point of his
+  trust. The revision clears all active aim flags, sets the new one, records its journal
+  entry, and leaves the old entry visible as a past aim. `aim-revise-keep` exits without
+  paying or changing anything.
+- Added `src/content/slice-aims.test.ts` (6 tests) covering the skipped aim, one aim, two
+  aims, the journal's next person or place, the revision cost and the free exit.
+- Updated `M7-T12`, `STATUS`, `WORKLOG`, `aims-and-means.md`, the Tiro card, generated
+  docs, the manifest and the content guard.
+- Verification: `pnpm check` 21/21; 1,864 tests in 110 files; focused aims test 6/6;
+  `content:lint` 0/0; `model:check` 0/0; `prose:lint` 0/0; `card:check` 0; `price:check`
+  0 errors / 10 allowlisted. No engine, save or UI change. The UI was not opened because
+  nothing visual changed.
+- Left staged, not committed: the approved plan does not authorize a T12c commit.
+
+## 2026-11-29 — M7-T07b — scheduled services and booking
+
+- Authored three services on `route.ugarit-cyprus`: the merchant house's coastal sailing
+  (8 shekels, 20 minas, every morning), Tiro's open-water packet (14 shekels, 20 minas,
+  every third day) and the palace letter errand (1 shekel, 4 minas, every seventh day,
+  day 3). The merchant sailing is delayed one day by
+  `journal.slice.grain-share-late`; the palace errand is cancelled by
+  `passed.checkpoint.by-force` and refunds its fare.
+- Exposed `services` on `RouteView`; the Travel screen now offers Book, Wait one day,
+  Board the boat and Give up your place. Unbooked routes with services explain that the
+  boat will not take an unbooked traveller. Mode cards remain for comparison.
+- Added `giveUpBooking`, a command with no new state: it clears the existing booking and
+  forfeits the fare, with a `PassageGivenUp` event. Missing the day still loses the fare;
+  an authored cancellation still refunds it; boarding still applies the authored delay.
+- Added `src/content/slice-services.test.ts` (10 tests) covering the authored fares,
+  holds and stated deadlines, schedule determinism, booking, partial cargo, capacity and
+  fare gates, boarding all three passages, cancellation/refund both before and after
+  booking, delay, missed day and voluntary give-up. Added an App render test for the service
+  cards, booked-place panel, Wait and Give up paths.
+- Updated `M7-T07`, `STATUS`, `WORKLOG`, `DATA_MODEL.md` and the content guard. T07c still
+  owns caravans, region-specific modes and authored transport upgrades.
+- Verification: `pnpm check` 21/21; 1,879 tests in 111 files; focused services test 10/10;
+  `content:lint` 0/0; `model:check` 0/0; `prose:lint` 0/0; `price:check` 0 errors /
+  10 allowlisted; `card:check` 0. The UI was exercised through the real server-rendered
+  App test, not opened in a browser.
+- Left staged, not committed: the approved plan does not authorize a T07b commit.
+
+## 2026-11-30 — reference grammar for aims, situations and voice
+
+- Kept ADR-0039, ADR-0040 and ADR-0041 in `docs/DECISIONS/`, the repository's existing ADR
+  location; `docs/adr/` is not used here and no duplicate index was added.
+- Folded the reference grammar into the existing notes rather than adding a system: the
+  quest/set-piece shape (local want, public obstacle with private pressure, two or three
+  routes, a witness, return or closure, a ledger trace), the named return address for every
+  deferral, the three house-voice registers, the period-plausible easter-egg rule, and the
+  boundary between this narrative trade loop and Frontier-level price optimization.
+- Added the house-voice rules to `design/07-player.md` §8: no faux-archaic diction, no
+  modern therapy-speak or quips, and one concrete detail that only belongs in this scene.
+- Added the trade-depth section to `design/aims-and-means.md` §9. Frontier-level trading is
+  called out as a separate pillar decision and ADR, not a quiet expansion.
+- Added the quest/set-piece and easter-egg sections to `design/ways-through.md`, cross-linked
+  the reader rules, and linked the new material from `docs/README.md`.
+- Updated the M7-T12 progress note, `STATUS.md` and `WORKLOG.md`; T12d remains staged behind
+  T09/T10.
+- Verification: `pnpm check` 21/21; 1,879 tests in 111 files; docs links resolve.
+
+## 2026-11-30 — T12 status reconciliation
+
+- Re-checked T12a, T12b and T12c against the tree rather than the previous turn's summary.
+  `contract.ugarit.grain-share`, `char.ugarit.ilu-habdu` and the three aim journal entries
+  are real authored content, and the focused tests `slice-stake.test.ts` (8),
+  `slice-retainer.test.ts` (7) and `slice-aims.test.ts` (6) exercise them. Those three
+  entries remain complete; no implementation was added in this turn.
+- T12d remains unchecked and is labeled staged/deliberately deferred, unblocked by the
+  T09/T10 scale object model. No T12d implementation exists.
+- Recorded in `docs/README.md` and the M7 T12 progress note that ADR-0039, ADR-0040 and
+  ADR-0041 live at the canonical `docs/DECISIONS/` path and that the repository has no
+  `docs/adr/` tree.
+- Verification: focused T12 tests 21/21; `pnpm check` 21/21; docs links 0 broken.
+
+## 2026-11-30 — M7 — Copy review: forest and trees
+
+- Added `docs/design/copy-review.md`: economy test, hard slop shapes, vague/generic queue,
+  thin-contract checks, terminology/voice rules and the forest questions for arcs.
+- Added `tools/copy-review.ts` (`copy:review` / `copy:check`) and the 22nd check gate;
+  added broken fixtures in `tools/gates.test.ts`.
+- Rewrote one thin stakes field in `dlg.ugarit.refugee-ask` to name Sibtu's household place.
+- Verification: `pnpm check` 22/22; 1,884 tests in 111 files; `copy:check` 0 errors / 3 warnings.
+- Notes: warnings are an editorial queue, not a build failure; the three are two literal
+  "the weight of" uses and one deliberate "a kind of work".
+
+## 2026-11-30 — M7 — pre-commit reconciliation
+
+- Recorded the comedic easter-egg tone rule in `design/ways-through.md` §12: keep the joke
+  inside the fiction's frame, never a literal Ea-Nasir, Odysseus or second impossible person.
+- Fixed stale reconciliation text: the 22-gate list and `copy:check`, T07b's three crossing
+  services, the six-contract canon register, and contracts not owning transport schedules.
+- Verification: `pnpm check` 22/22, 1,884 tests in 111 files; `pnpm build`; `docs:check` and
+  `canon:check` 0 problems; `git diff --check` clean.

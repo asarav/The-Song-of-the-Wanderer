@@ -4,18 +4,19 @@ status: canon
 
 # Contracts of the slice
 
-**Status:** authored for M7-T06c · **Scope:** Ugarit and Cyprus only
+**Status:** authored for M7-T06c; T12a adds the first stake · **Scope:** Ugarit and Cyprus only
 
-Five contracts make the new ledger playable with people and goods already in the slice.
+Six contracts make the ledger playable with people and goods already in the slice.
 They do not add a character, a region or a historical claim. Amnit and Ada are invented;
 the palace's interest in grain and the merchant house's interest in copper are plausible
 for Late Bronze Age Ugarit and are marked `fictional` in the JSON.
 
-## The five
+## The six
 
 | Contract | Kind | Issuer | What is carried | Where it ends |
 | --- | --- | --- | --- | --- |
 | Two measures for the palace | delivery | Amnit | 2 grain | Hannu at the Ugarit gate |
+| A measure in the winter lot | delivery | Amnit | 1 grain | Amnit at the Ugarit market |
 | Two ingots for the smith | procurement | Ada | 2 tin | Ada's smithy in Cyprus |
 | See Sibtu to the island | escort | the merchant house | Sibtu herself | the Cypriot harbour |
 | A letter for Shipti | letter | Hannu | the palace's sealed pass | Shipti's inn in Cyprus |
@@ -95,11 +96,26 @@ The grain contract pays a little more once Ugarit has noticed the traveller
 two authored term variants; every other contract has one unconditional term. A signed
 contract keeps the reward and deadline it was signed with.
 
+## The first stake
+
+**A measure in the winter lot** is T12a's small stake. It is a sixth contract on the
+existing ledger, not a new one. Amnit will not write a stranger into the tally for nothing:
+the traveller can put in three shekels, put a name on the tally, or read the measure before
+signing. The offer stays open until the fifth day; stepping back closes the conversation,
+not the offer, because no contract record exists yet. Accepting writes a five-day contract
+for one measure at Amnit's scale. Completion pays the return and warms her; expiry records
+the late measure and cools her. The stake therefore has one due day, one authored
+resolution, and consequences in money, goods, the contract record, relationship and journal.
+
 ## What the contracts deliberately are not
 
-- No transport schedule: the crossing still uses the existing route and its hazards.
+- No transport contract: T07b's scheduled services are route data, not a contract term,
+  carrier relationship or second ledger.
 - No follower system: Sibtu is marked `travelling` on acceptance, moved to Cyprus on
   completion and returned home on failure. T07 adds schedules, not companions.
+- No retainer system: T12b's Ilu-habdu is a named guide with an ordinary promise for a
+  wage and one authored patrol edge. He is not a contract, a follower field or a retinue
+  ledger.
 - No sale tracking: the tin and copper turn-ins are authored at Ada's bench, not observed
   from the market ledger.
 - No profitability tuning: T10 measures the terms; this milestone only makes them honest.

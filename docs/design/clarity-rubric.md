@@ -17,6 +17,10 @@ this reader, not for a historian.
 Communication ambiguity is a bug. Mystery is a decision. The two look identical in a
 finished line, so the difference is whether somebody chose it and can say why.
 
+This rubric keeps a scene legible. It does not decide whether the scene is worth reading;
+that is the editorial pass in `copy-review.md`, which covers economy, slop shapes and the
+forest-level review.
+
 `pnpm clarity:audit` applies the deterministic half of this rubric to every beat and every
 answer in content. Findings are node-level and carry a fix hint. `error` findings fail
 `pnpm check`; `warning` findings are printed and do not. Deliberate ambiguity is allowed by

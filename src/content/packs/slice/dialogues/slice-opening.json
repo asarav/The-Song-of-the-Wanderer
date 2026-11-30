@@ -28,6 +28,12 @@
           "next": "price",
           "id": "ask-the-man-with",
           "intent": "probe"
+        },
+        {
+          "text": "Stand a moment, and name what I am here for.",
+          "next": "aim",
+          "id": "name-what-i-came-for",
+          "intent": "reveal"
         }
       ],
       "nextDialogue": "dlg.ugarit.arrival"
@@ -43,6 +49,91 @@
           "text": "Go up the hill to the gate.",
           "next": null,
           "id": "go-up-the-hill",
+          "intent": "reveal"
+        }
+      ],
+      "nextDialogue": "dlg.ugarit.arrival"
+    },
+    "aim": {
+      "text": "Before the gate, you make yourself say it plainly. You did not cross a sea to stand still. There is room in a life for one direction before the harbor starts spending it for you.",
+      "beatArt": ["art.prologue.purse"],
+      "choices": [
+        {
+          "text": "Make the crossing pay.",
+          "effects": [
+            { "flag": "aim.crossing" },
+            { "journal": { "entry": "journal.slice.aim-crossing" } }
+          ],
+          "next": "aim-second",
+          "id": "aim-crossing",
+          "intent": "reveal"
+        },
+        {
+          "text": "Learn what the scribes write.",
+          "effects": [
+            { "flag": "aim.letters" },
+            { "journal": { "entry": "journal.slice.aim-letters" } }
+          ],
+          "next": "aim-second",
+          "id": "aim-letters",
+          "intent": "reveal"
+        },
+        {
+          "text": "Find a house that will stand for me.",
+          "effects": [
+            { "flag": "aim.house" },
+            { "journal": { "entry": "journal.slice.aim-house" } }
+          ],
+          "next": "aim-second",
+          "id": "aim-house",
+          "intent": "reveal"
+        }
+      ]
+    },
+    "aim-second": {
+      "text": "One direction is a beginning, not a whole life. There is room for one more, if you are honest about it. Or the first can stand alone.",
+      "beatArt": ["art.ugarit.harbour"],
+      "choices": [
+        {
+          "text": "Make the crossing pay.",
+          "conditions": { "not": { "flag": "aim.crossing" } },
+          "unavailableNote": "That is already the direction you chose.",
+          "effects": [
+            { "flag": "aim.crossing" },
+            { "journal": { "entry": "journal.slice.aim-crossing" } }
+          ],
+          "next": null,
+          "id": "aim-second-crossing",
+          "intent": "reveal"
+        },
+        {
+          "text": "Learn what the scribes write.",
+          "conditions": { "not": { "flag": "aim.letters" } },
+          "unavailableNote": "That is already the direction you chose.",
+          "effects": [
+            { "flag": "aim.letters" },
+            { "journal": { "entry": "journal.slice.aim-letters" } }
+          ],
+          "next": null,
+          "id": "aim-second-letters",
+          "intent": "reveal"
+        },
+        {
+          "text": "Find a house that will stand for me.",
+          "conditions": { "not": { "flag": "aim.house" } },
+          "unavailableNote": "That is already the direction you chose.",
+          "effects": [
+            { "flag": "aim.house" },
+            { "journal": { "entry": "journal.slice.aim-house" } }
+          ],
+          "next": null,
+          "id": "aim-second-house",
+          "intent": "reveal"
+        },
+        {
+          "text": "One is enough for now.",
+          "next": null,
+          "id": "aim-second-enough",
           "intent": "reveal"
         }
       ],

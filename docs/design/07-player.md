@@ -7,6 +7,9 @@ status: canon
 Every scene is written for one reader. This document says who that is, so a writer does not
 have to guess and a reviewer does not have to correct the same mistake twice.
 
+**Related:** [Ways through](ways-through.md) · [Aims and means](aims-and-means.md) ·
+[ADR-0041](../DECISIONS/ADR-0041-a-situation-is-a-door-not-a-wall.md)
+
 ## 1. Who they are
 
 A modern adult who has never heard of Ugarit and does not know the Late Bronze Age. They
@@ -94,3 +97,36 @@ may withhold an answer; it may not withhold the choice.
 - The independent critique applies the reader test before it discusses taste.
 - The clarity rubric repeats the test; `playtest:review` and the room review record where
   existing prose fails it.
+
+## 8. House voice
+
+The reader rules are the floor, not the style. Clear prose can still read like a museum
+label. Every scene should sound as though it was written by someone who has an attitude
+about the world, while still letting the player make the choice.
+
+| Register | Sound | Use |
+| --- | --- | --- |
+| Narrator | dry, tactile, present; short sentences; concrete verbs | what is seen, weighed, carried, broken or waited for |
+| Character | shaped by work, status, place and need | argument, negotiation, humor, grief, counsel |
+| Archive / ritual | formal, repetitive, translated-feeling | tablets, hymns, legal phrases, remembered stories |
+
+Rules:
+
+- **No faux-archaic diction.** No "thee", "thou", "mayhap" or invented Olde Speech.
+  Period texture comes from what people care about and how they argue, not from costume
+  language.
+- **No modern therapy-speak or quips.** A character may be funny, but the joke should come
+  from their work, status or world, not from the writer's sitting room.
+- **One detail that only belongs here.** Every scene carries at least one concrete detail
+  that could not be moved to another harbor, market or temple without changing it. That
+  detail is the edge.
+- **Attitude is not cruelty.** The narrator can be wry, impatient or tender, but not
+  nihilistic, exotic or triumphal. The tone guardrails in `03-acts.md` still apply.
+- **The choice stays legible.** Voice may color a line; it may not hide the stake, the cost
+  or what an answer does.
+
+Illustration, not canon: "The harbor is busy" is a label. "The clerk has counted your
+silver twice and is pretending not to look at your shoes" is a scene.
+
+The editorial pass that applies this voice line by line and arc by arc is
+`copy-review.md`; `pnpm copy:review` prints its evidence.

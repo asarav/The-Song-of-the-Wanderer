@@ -1,0 +1,13 @@
+{
+  "id": "journal.slice.guide-hired",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "A guide at the rail",
+  "text": "I hired Ilu-habdu for the crossing. He knows the patrol's officer and will speak for me when the boat comes alongside. His wage is due at the rail, before the patrol boat is out of sight.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The first retainer (M7-T12b); the wage is an ordinary promise, not a new ledger."
+  },
+  "beatArt": ["art.ugarit.tiro"]
+}

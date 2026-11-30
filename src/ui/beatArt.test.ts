@@ -123,13 +123,13 @@ describe('beat art', () => {
     }
   })
 
-  it('illustrates all ten beats of the opening', () => {
+  it('illustrates all twelve beats of the opening', () => {
     const opening = beats.filter(
       (beat) =>
         beat.key.startsWith('dialogue:dlg.slice.opening:') &&
         !beat.key.includes(':language:'),
     )
-    expect(opening).toHaveLength(10)
+    expect(opening).toHaveLength(12)
     expect(opening.every((beat) => Boolean(beat.art))).toBe(true)
     expect(new Set(opening.map((beat) => beat.art)).size).toBe(opening.length)
     expect(opening.map((beat) => beat.art)).toEqual([
@@ -143,6 +143,8 @@ describe('beat art', () => {
       'art.ugarit.night',
       'art.ugarit.hannu',
       'art.good.palace-seal',
+      'art.prologue.purse',
+      'art.ugarit.harbour',
     ])
   })
 })

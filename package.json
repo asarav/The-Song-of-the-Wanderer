@@ -48,6 +48,8 @@
     "card:sync": "tsx tools/cards.ts sync",
     "card:check": "tsx tools/cards.ts check",
     "clarity:audit": "tsx tools/clarity-audit.ts",
+    "copy:review": "tsx tools/copy-review.ts",
+    "copy:check": "tsx tools/copy-review.ts",
     "room:brief": "tsx tools/room-brief.ts",
     "bench:snapshot": "tsx tools/bench.ts snapshot",
     "bench:diff": "tsx tools/bench.ts diff",

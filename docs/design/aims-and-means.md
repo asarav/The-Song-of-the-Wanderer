@@ -4,8 +4,8 @@ status: draft
 
 # Aims and means — proposal
 
-**Status:** draft · 2026-11-29 · not implemented, not scheduled
-**Related:** [ADR-0039](../DECISIONS/ADR-0039-aims-are-chosen-means-stay-implicit.md) · [Ways through](ways-through.md) · [Acts](03-acts.md)
+**Status:** T12a–T12c implemented; reference grammar folded in; scale still draft · 2026-11-30
+**Related:** [ADR-0039](../DECISIONS/ADR-0039-aims-are-chosen-means-stay-implicit.md) · [Ways through](ways-through.md) · [Reader rules](07-player.md) · [Acts](03-acts.md)
 
 This is a design note, not canon. It records how the traveller gets a direction and how
 late-game capability grows without a second economy.
@@ -32,9 +32,11 @@ without an aim is accumulation; a situation tests whether the means and the aim 
 - Aims are not classes. There is no aim menu at character creation, no aim points, and no
   aim that unlocks a family of checks.
 
-Open: whether T12c stores one small aim record or expresses an aim as an ordinary journal
-entry plus flags. The first is clearer; the second needs no state. Either way, no
-commitment dashboard.
+T12c resolves this as an ordinary journal entry plus a flag per aim. There is no aim
+record, points track or dashboard: the journal is the surface, and the flags let the
+opening and Tiro read which directions are active. Choosing a second aim adds a second
+journal entry; revising at Tiro clears the active flags and adds the new entry, leaving the
+old entry visible as a past aim.
 
 ## 3. Means stay implicit
 
@@ -51,7 +53,7 @@ The save already holds what the traveller can bring to a situation:
 | Passes | `narrative.passes` | access, standing, a seal or letter |
 | Relationships | `narrative.relationships` | favours, trust, fear, obligation |
 | Reputation | `player.reputation` | local standing, not a global score |
-| Retinue (T12b) | future named people | guards, guides, caravan hands |
+| Retinue | `narrative.characterStates`, `narrative.promises` | a named guide follows one crossing; his wage is a promise |
 
 There is no commitment ledger, power screen or readiness score. A stake in a cargo is a
 storylet or contract and appears where it was gained; a retainer is a person with a wage; a
@@ -86,6 +88,22 @@ The opening should offer, in ordinary interactions:
 
 The aim and the stake are not tutorials with a separate UI. They are the same kind of
 conversation the rest of the game uses. A player who refuses both still has a coherent run.
+
+T12a's stake is now authored: Amnit's winter grain share is a sixth contract on the
+existing ledger, with a five-day due day, three ways in, a turn-in and a recorded failure.
+
+T12b's retainer is also authored. Ilu-habdu is a named harbor guide hired for one
+crossing. He is moved to `travelling`, his wage is an ordinary promise (silver or a
+favor), and the patrol scene is his one authored edge. Refusal and the wage's settled or
+broken outcomes are ordinary dialogue; there is no follower field, follower screen or
+retinue ledger.
+
+T12c's aims are authored in the opening: the traveller can name one direction, add a
+second, or walk to the gate without one. The three aims are making the crossing pay,
+learning the scribes' work, and finding a house that will stand for a name. Each is a
+journal entry in the traveller's own words with a next person or place. Tiro can revise an
+aim at the cost of his trust; the revision clears the active flags, records the new aim and
+leaves the old entry as a past aim. There are no aim points, classes or quest log.
 
 ## 6. Endgame composition
 
@@ -127,19 +145,50 @@ bankers.
 - A private army, unit management, tactical combat or a militia screen.
 - Aims as a quest log with rewards, or as a class chosen at character creation.
 - A stake or retainer that exists only to raise a number.
+- Frontier-level price optimization or a transport-upgrade tree smuggled into the current
+  trade loop without a pillar decision.
 
-## 9. Open decisions
+## 9. Trade depth and its limits
 
-1. Is T12a's first stake a storylet, a contract, or a scheduled consequence? Prefer the
-   lightest existing record; do not add a ledger by default.
-2. Does T12b's retainer need a `following` field or can an existing character location
-   carry it? Any new state follows the pre-release save policy (ADR-0032) or a migration.
-3. Is T12c's aim one record, a journal entry plus flags, or a promise-like record?
-4. What does changing an aim cost, and how often may it happen?
+Trade is the ordinary loop that makes aims and situations possible: it gives a reason to
+move, a reason to meet people and a practical way to prepare. It is not the game's
+optimization layer.
+
+The Frontier and Space Trader pleasure is legible route optimization: know the price,
+judge the risk, fill the hold, find one more port. That is a different pillar from this
+game's authored travel narrative. We should borrow its **clarity** — visible prices,
+capacity, risk and a next opportunity — without importing its spreadsheet.
+
+Depth inside the current pillar means:
+
+- a named counterpart for the cargo, not an anonymous market row;
+- a local pressure that changes what a good is worth to a person;
+- a cargo whose value is not only its sale price: a promise, a gift, a household's need;
+- a contract that turns a commodity into a relationship and a later scene;
+- a rumor or letter that makes the next port worth trying.
+
+If the project wants Frontier-level trading — price discovery as the main loop, route
+arbitrage, transport upgrades that trivialize distance — that is a new pillar decision and
+needs its own ADR. It should not be smuggled in as "more goods" or a quiet expansion of a
+situation. Starcom: Nexus is a useful example of legibility and pacing, not of depth we
+should copy wholesale.
+
+## 10. Open decisions
+
+1. **Resolved by T12a:** the first stake is a contract on the existing ledger, with no new
+   state. The offer, refusal, step-back and resolution are authored dialogue nodes.
+2. **Resolved by T12b:** no `following` field is needed. The guide uses the existing
+   character location (`travelling`), a flag for the hire, and an ordinary promise for the
+   wage. No save migration or new state shape.
+3. **Resolved by T12c:** a journal entry plus a flag per aim, not a record or a promise-like
+   shape. The opening chooses one or two; there is no aim ledger.
+4. **Resolved by T12c:** changing an aim at Tiro costs one point of his trust and clears the
+   active aim flags. The old journal entry remains as a past aim; there is no cooldown
+   clock or repeatable free toggle.
 5. Does an ending spend a commitment, preserve it, or only read it?
 6. Which milestone owns the scale-up: T12d after T09/T10, or a later M8b/M9 task?
 
-## 10. Sources consulted
+## 11. Sources consulted
 
 - `docs/design/loans-and-temple-depositories.md` and its bibliography for credit, debt and
   the no-banking correction.

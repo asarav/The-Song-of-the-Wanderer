@@ -91,6 +91,48 @@
       "description": "A berth on the harbor office's own boat, carrying its letters instead of cargo. Slow and cramped, but the master answers to the port and the fare is a token."
     }
   ],
+  "services": [
+    {
+      "id": "service.ugarit.merchant-sailing",
+      "name": "The merchant house's sailing",
+      "mode": "mode.coastal",
+      "owner": { "kind": "faction", "id": "faction.ugarit.merchants" },
+      "capacity": 20,
+      "fare": 8,
+      "every": 1,
+      "offset": 0,
+      "delay": {
+        "when": { "hasJournalEntry": "journal.slice.grain-share-late" },
+        "days": 1,
+        "note": "The house is still waiting for its late grain; the sailing is a day behind."
+      },
+      "description": "The merchant house's coastal boat leaves the mole every morning at first light. Eight shekels buys a place and twenty minas of cargo. If the sailing day passes without you, the place and the fare are gone."
+    },
+    {
+      "id": "service.ugarit.master-packet",
+      "name": "The master's packet",
+      "mode": "mode.open",
+      "owner": { "kind": "character", "id": "char.ugarit.tiro" },
+      "capacity": 20,
+      "fare": 14,
+      "every": 3,
+      "offset": 0,
+      "description": "Tiro's open-water packet leaves every third day. Fourteen shekels buys a place and twenty minas of cargo. It is the fastest way across; if the sailing day passes without you, the place and the fare are gone."
+    },
+    {
+      "id": "service.ugarit.palace-errand",
+      "name": "The port's errand",
+      "mode": "mode.errand",
+      "owner": { "kind": "faction", "id": "faction.ugarit.palace" },
+      "capacity": 4,
+      "fare": 1,
+      "every": 7,
+      "offset": 3,
+      "cancelWhen": { "flag": "passed.checkpoint.by-force" },
+      "cancelNote": "The palace will not sign a berth for a traveller who forced its checkpoint.",
+      "description": "The port's own boat leaves every seventh day with letters, not cargo. A token shekel buys a cramped berth for four minas. If the day passes without you, the place is gone. The palace cancels the berth of anyone who forced its checkpoint."
+    }
+  ],
   "requirements": {
     "any": [
       {

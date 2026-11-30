@@ -333,6 +333,21 @@
       ]
     },
     {
+      "id": "char.ugarit.ilu-habdu",
+      "name": "Ilu-habdu",
+      "tier": "local",
+      "dialogue": "dlg.ugarit.ilu-habdu",
+      "wants": [],
+      "voice": null,
+      "ties": [],
+      "knowledge": [],
+      "appearances": [
+        "dlg.ugarit.ilu-habdu",
+        "dlg.ugarit.tiro.passage",
+        "dlg.travel.checkpoint"
+      ]
+    },
+    {
       "id": "char.ugarit.sibtu",
       "name": "Sibtu",
       "tier": "major",

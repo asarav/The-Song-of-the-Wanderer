@@ -512,7 +512,8 @@ mode's hold (ADR-0038).
 
 `narrative.booking` is the one stored part: service, route, mode, owner, departure day and
 the fare already paid. It belongs to the traveller alone and is cleared once by boarding,
-by missing the day, or by an authored cancellation, which returns the fare.
+by missing the day, by an authored cancellation, which returns the fare, or by the
+traveller giving up the place voluntarily (`giveUpBooking`), which forfeits the fare.
 
 A route may also author a `hazard`: a base percent chance and a weighted list of scene
 events. The chance is **derived**, never stored: route risk, mode, destination language,

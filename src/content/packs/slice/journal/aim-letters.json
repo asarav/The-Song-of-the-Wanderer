@@ -1,0 +1,13 @@
+{
+  "id": "journal.slice.aim-letters",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "What I came to learn",
+  "text": "I mean to learn what the scribes write — not enough to be useful at a gate, enough to read a tablet and know what it costs me. **Yada in the archive** is the name I have for that.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "An active aim recorded in the traveller's own words. No aim points or quest log."
+  },
+  "beatArt": ["art.ugarit.yada"]
+}

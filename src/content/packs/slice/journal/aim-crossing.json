@@ -1,0 +1,13 @@
+{
+  "id": "journal.slice.aim-crossing",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "What I came to do",
+  "text": "I mean to make this crossing pay — not only the fare, but a margin I can carry to the next harbor. **Amnit's stall** is where I begin; she knows what the market will bear.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "An active aim recorded in the traveller's own words. No aim points or quest log."
+  },
+  "beatArt": ["art.prologue.purse"]
+}

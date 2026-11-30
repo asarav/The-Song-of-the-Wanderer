@@ -1,0 +1,84 @@
+{
+  "id": "dlg.ugarit.ilu-habdu",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.ugarit.ilu-habdu",
+  "counsel": {
+    "ask": "Ask what he expects at the rail.",
+    "node": "advice"
+  },
+  "start": "rail",
+  "entries": [
+    { "when": { "flag": "guide.wage-favor" }, "node": "rail-wage" },
+    { "when": { "flag": "guide.wage-owed" }, "node": "rail-wage" },
+    { "when": { "flag": "guide.hired" }, "node": "rail" }
+  ],
+  "nodes": {
+    "rail": {
+      "text": "Ilu-habdu is coiling a rope that already lies neat. He does not stop. \"If you want the patrol behind you, Tiro knows where I sit. If you want to talk about the wage first, talk.\"",
+      "beatArt": ["art.ugarit.mole"],
+      "choices": [
+        {
+          "id": "ask-the-wage",
+          "intent": "probe",
+          "text": "What do you expect at the rail?",
+          "next": "rail-wage"
+        },
+        {
+          "id": "leave-the-rail",
+          "intent": "deflect",
+          "text": "Leave him to the rope.",
+          "next": null
+        }
+      ]
+    },
+    "rail-wage": {
+      "text": "\"Two shekels when the patrol is past,\" he says. \"Or the favor, if you know the forms. The boat does not wait for either. Pay before it is out of sight, or tell me you cannot. I will remember which one you chose.\"\n\nHe runs the rope through his hand once and lets it fall straight.",
+      "beatArt": ["art.ugarit.mole", "art.travel.patrol-leaving"],
+      "choices": [
+        {
+          "id": "rail-understand-the-wage",
+          "intent": "reveal",
+          "text": "I understand.",
+          "next": null
+        }
+      ]
+    },
+    "advice": {
+      "text": "He waits with the rope in his hands. \"Ask it plainly. The tide is not listening, but I am.\"",
+      "beatArt": ["art.ugarit.mole"],
+      "choices": [
+        {
+          "id": "counsel-ask-the-wage",
+          "intent": "probe",
+          "text": "What do you expect at the rail?",
+          "next": "advice-wage"
+        },
+        {
+          "id": "counsel-leave-the-rail",
+          "intent": "deflect",
+          "text": "Leave him to the rope.",
+          "next": null
+        }
+      ]
+    },
+    "advice-wage": {
+      "text": "\"Two shekels when the patrol is past,\" he says. \"Or the favor, if you know the forms. The boat does not wait for either. Pay before it is out of sight, or tell me you cannot. I will remember which one you chose.\"\n\nHe runs the rope through his hand once and lets it fall straight.",
+      "beatArt": ["art.ugarit.mole", "art.travel.patrol-leaving"],
+      "choices": [
+        {
+          "id": "understand-the-wage",
+          "intent": "reveal",
+          "text": "I understand.",
+          "next": null
+        }
+      ],
+      "resolves": "promise.ugarit.ilu-habdu-wage"
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Ilu-habdu's own words before the crossing. The wage is an ordinary promise; his counsel resolves it without a new ledger."
+  }
+}

@@ -4,8 +4,8 @@ status: draft
 
 # Ways through — situations in arcs
 
-**Status:** draft · 2026-11-29 · not implemented, not scheduled
-**Related:** [ADR-0040](../DECISIONS/ADR-0040-situations-are-decision-points-within-arcs.md) · [ADR-0041](../DECISIONS/ADR-0041-a-situation-is-a-door-not-a-wall.md) · [Aims and means](aims-and-means.md)
+**Status:** implemented in the slice (M7-T13, T12a, T12b) · 2026-11-30
+**Related:** [ADR-0040](../DECISIONS/ADR-0040-situations-are-decision-points-within-arcs.md) · [ADR-0041](../DECISIONS/ADR-0041-a-situation-is-a-door-not-a-wall.md) · [Aims and means](aims-and-means.md) · [Reader rules](07-player.md)
 
 This is working material, not canon. It defines the grammar for a situation and audits
 what the slice already offers.
@@ -66,9 +66,41 @@ Rules:
 - A missing family needs a reason in the scene, not an apology. "These men are not for sale"
   is a reason.
 - Coverage: each major arc has at least one situation with two or three routes and at least
-  one non-violent route. Never all six.
+  one non-violent route. Not every situation, and never all six.
 
-## 5. Preparation and return
+## 5. Quest and set-piece grammar
+
+A situation can look like a quest or a set piece without becoming a quest log. Borrow the
+shape of a good hand-authored quest, not its interface:
+
+1. **A local want.** A person, household or place needs something now, for a reason that
+   belongs to them.
+2. **A public obstacle and a private pressure.** The gate, debt, patrol, harvest or missing
+   letter is what the world sees; the private pressure is why the person cannot simply walk
+   away.
+3. **Two or three plausible routes.** Each reads an existing mean and has a visible cost.
+   At least one is non-violent; never all six.
+4. **A witness.** Someone sees how it was done, and that changes what they think or ask
+   next. Consequences are social before they are numerical.
+5. **A return or an authored closure.** The door stays open, or it closes for a stated
+   reason with its consequence reported.
+6. **A trace.** A journal line, relationship, obligation, deed, rumor or changed access.
+   There is no separate quest record, objective list, marker or reward track.
+
+A set piece uses the same grammar with a tighter frame: one named place, one clear stake, a
+stated deadline if time-critical, and a human voice that makes the moment belong to someone.
+Three to five beats is the useful ceiling. The references for this are immersive-sim and
+character-led RPG set pieces, not mission-select screens, radiant quests or combat arenas.
+The question is always "who wanted this, who saw it, and what remains?"
+The prose register for these scenes is in `07-player.md` §8.
+
+The useful emotional grammar is **loyalty-sized**, **weight-bearing**, **set-piece** and
+**after-action**: one person with one ask and one quiet aftermath; cargo that matters to
+someone; a named place with a countdown and a human voice; and a letter, rumor or journal
+line that shows what remained. These are pacing references, not systems. There is no
+companion meter, delivery score, mission-select screen or combat layer behind them.
+
+## 6. Preparation and return
 
 A situation is a door, not a wall (ADR-0041).
 
@@ -85,13 +117,15 @@ A situation is a door, not a wall (ADR-0041).
   authored scene.
 - A situation shows why it is blocked and what might help, in plain words.
 - It has an exit. It either stays available or states that it has closed and why.
+- Every deferral names the person or place to return to, and leaves a visible trace in the
+  journal or in standing counsel. A door with no address is still a wall.
 - Time-critical situations state the deadline and the likely change before the player
   leaves. Stepping back may cost the opportunity.
 - The relevant arc pauses rather than silently closing a deferred beat. The director does
   not advance past an open deferral; a time-critical closure is authored and reported.
 - No hidden requirements and no unannounced deadlines.
 
-## 6. Confrontation beats
+## 7. Confrontation beats
 
 Force is a beat sequence, not a combat screen in the tactical sense.
 
@@ -112,58 +146,122 @@ Force is a beat sequence, not a combat screen in the tactical sense.
 - A true attribute block is out of scope. Force reads what the traveller has; physical
   development stays on ADR-0014's reserve/capacity path.
 
-## 7. The larger game
+## 8. The larger game
 
 Most content remains trade, relationships and travel. A situation is not the loop; it is a
 test inside it. The preparation for a situation is often the ordinary game: a contract that
 pays the bribe, a language lesson that opens the checkpoint, a favour that brings a guard,
 a road that teaches the custom.
 
-## 8. Slice audit
+Trade keeps the loop moving. It is a narrative reason to travel and meet people, not a
+price-optimization game; see `aims-and-means.md` §9 for the boundary. Frontier-level trading
+depth would be a separate pillar decision, not a quiet expansion of a situation.
 
-Current slice content, read from the authored JSON on 2026-11-29:
+## 9. Slice audit
+
+Current slice content, read from the authored JSON on 2026-11-30:
 
 | Situation | Where | Routes present | Missing | T13 treatment |
 | --- | --- | --- | --- | --- |
-| Palace gate queue | Ugarit gate | pass/standing, a name or reference, refusal | a practical alternative and an explicit leave/return | make deferrable: leave, prepare, return |
-| Crossing checkpoint | `dlg.travel.checkpoint` | silver (toll, master's fee), palace seal, customs knack, Akkadian argument, labour for passage | force, craft as a distinct route, Providence | time-critical; add one force/threat route with a consequence |
+| Palace gate queue | Ugarit gate | pass/standing, a name or reference, silver, Ugaritic | force, craft, Providence | **done:** `preparing` names a seal, a name, two shekels or Ugaritic; leaving closes only this visit |
+| Crossing checkpoint | `dlg.travel.checkpoint` | silver (toll, master's fee), palace seal, customs knack, Akkadian argument, labour for passage, force | craft as a distinct route, Providence | **done:** `stand-your-ground` spends two reserve, raises palace suspicion and records a refused deed |
 | Amnit's weighing | `dlg.ugarit.market.weighing` | speech (honest, shaded, refusal), silver reward | knowledge, craft, force | keep as a character scene with subsets; do not force six routes |
-| Salt caravan | `dlg.travel.rescue-caravan` | accept water or shade | force, speech, silver, craft | time-critical; add two or three routes, one non-violent |
-| Temple mystery | temple and shrine scenes | knowledge, speech | Providence | stage one Providence event (omen, stranger, incubation), not a standard option |
+| Amnit's winter grain share | `dlg.ugarit.amnit.meeting` / `contract.ugarit.grain-share` | silver stake, a name on the tally, or reading the measure | force, craft, Providence | **T12a:** five-day contract; refusal and step-back both return to the offer; one measure resolves it |
+| Ilu-habdu at the rail | `dlg.ugarit.tiro.passage` / `dlg.travel.checkpoint` | silver now, a two-shekel promise, or a favor with the customs knack | force, craft, Providence | **T12b:** named guide follows one crossing; refusal exits; the wage is due while the patrol boat is in sight, with a settled or broken promise |
+| Salt caravan | `dlg.travel.rescue-caravan` | water, shade, speech, silver, labour, walk on | force, knowledge, Providence | **done:** deadline stated; speech, silver and labour are non-violent routes; walking on sets `road.caravan-gone` and closes the scene |
+| Temple mystery | temple and shrine scenes | knowledge, speech, Providence omen | force, silver, craft | **done:** one-shot `evt.ugarit.temple-omen` scheduled by the hymn; journal once; a lamp, a stranger and a name that may be misheard |
 
-The checkpoint is mid-crossing, so it is naturally time-critical. The deferrable teacher
-should be a pre-departure gate (the palace gate queue), where leaving and returning is
-legible. T13 may use the checkpoint, the palace gate and the salt caravan; Amnit's weighing
-stays a character scene unless a route can be added without turning it into a puzzle.
+The checkpoint is mid-crossing, so it is naturally time-critical. T13 used the palace gate
+queue as the deferrable teacher, where leaving and returning is legible, and used the
+checkpoint and salt caravan for the time-critical closures. Amnit's weighing stays a
+character scene unless a route can be added without turning it into a puzzle.
 
-## 9. Coverage checklist
+**T13 evidence.** Checkpoint: the patrol will not wait; force is a threat with a reserve
+cost and a palace consequence, not a combat exchange. Gate queue: `leave-waiting` reaches
+`preparing`, which names the concrete means, then `go-and-prepare` returns to play. Caravan:
+the line leaves before the sun moves off the water; speech, silver and labour each record a
+flag and a deed, and `walk-on-before` reaches the authored `gone` closure. Temple: the omen
+is scheduled once by `wait-for-her`, is not a dialogue option, records its journal once, and
+keeps the mundane reading. Amnit's weighing was audited and left a character scene.
 
-- [ ] The situation belongs to a named arc, contract or mission.
-- [ ] Two or three plausible routes, not all six.
-- [ ] At least one non-violent route.
-- [ ] Each route names what it reads and what it costs.
-- [ ] A blocked route says why and points to at least one preparation path.
-- [ ] The situation has an exit and either a return path or an authored closure.
-- [ ] Time-critical situations state the deadline and the likely change.
-- [ ] Consequences use existing ledgers; no route meter.
-- [ ] Providence, if present, is authored, ambiguous and not a standard option.
+**T12a evidence.** The offer states why Amnit will not write a stranger into the tally and
+names the three preparations: three shekels, a name, or Ugaritic enough to read the hand.
+The fifth day is stated in the offer and the contract. Refusal ends the conversation with
+no record; the step-back node names the same preparations and exits; the offer is still
+there on return because no contract has been accepted. Silver, name and reading each open
+the one contract, and one measure at Amnit's scale closes it. Late expiry records the
+failure in the journal and cools the relationship.
+
+**T12b evidence.** Tiro states why the patrol will not take the traveller's word and names
+the concrete preparations: two shekels now, a promised wage, or a favor if the traveller
+knows the harbor's forms. Refusal ends the conversation with no hire, no payment and no
+promise. Silver, promise and favor each write the hire and move Ilu-habdu to `travelling`.
+At the checkpoint he speaks for the traveller and the patrol turns away; the wage is then
+due before the boat is out of sight. Paying, keeping the favor, or admitting the failure
+settles or breaks the ordinary promise and records it. No route meter, no follower field
+and no new ledger.
+
+## 10. Coverage checklist
+
+- [x] The situation belongs to a named arc, contract or mission.
+- [x] Two or three plausible routes, not all six.
+- [x] At least one non-violent route.
+- [x] Each route names what it reads and what it costs.
+- [x] A blocked route says why and points to at least one preparation path.
+- [x] The situation has an exit and either a return path or an authored closure.
+- [x] Every deferral names who or where to return to and leaves a visible journal or
+  counsel trace.
+- [x] Time-critical situations state the deadline and the likely change.
+- [x] Consequences use existing ledgers; no route meter.
+- [x] Providence, if present, is authored, ambiguous and not a standard option.
 - [ ] Force, if present, is a beat sequence with consequences, not a combat system.
-- [ ] The arc's other scenes remain scenes; the situation is not the whole arc.
+  The checkpoint's force answer is a single threat beat; M8b owns full confrontations.
+- [x] The arc's other scenes remain scenes; the situation is not the whole arc.
 
-## 10. Violence tone
+## 11. Violence tone
 
 Violence is a choice with a cost, not spectacle. Threat, escort, law, feud and injury are
 the vocabulary. No gratuitous description, no torture, no glorified conquest, no body-count
 reward. The Bronze Age collapse is backdrop and consequence, never a combat loop. A named
 death is authored and matters to the people who remain.
 
-## 11. Open decisions
+## 12. Easter eggs and recognition
 
-1. Does T13 add a force route to the checkpoint and a non-violent alternative to the salt
-   caravan, or the reverse?
-2. Is the palace gate queue the deferrable teacher, or should the checkpoint gain a
-   pre-departure warning and a turn-back?
-3. Does the first Providence event belong to the temple mystery or to a road encounter?
+An easter egg is a reward for recognition, not a puzzle the player must solve with outside
+knowledge.
+
+- **Period-plausible on the surface.** It must work as an ordinary object, name, story or
+  person in 1230 BCE. A reference that only makes sense as a modern joke is out of place.
+- **Rewarding to the historically literate.** A scribe's copy of an Old Babylonian complaint
+  about bad copper can be a funny, plausible archive scene; a living Ea-Nasir in 1230 would
+  be a five-hundred-year anachronism. Use the tablet, the reputation or the story, not the
+  impossible cameo.
+- **Never required to understand the scene.** A player who misses the reference still gets
+  the want, the stake and the choice.
+- **Comedy is allowed; canon confusion is not.** When an egg is played for humor, the joke
+  belongs inside the fiction's own frame. A merchant's clerk can keep a scribe's copy of an
+  old complaint about bad copper because it is too good a story to throw away, and can be
+  plainly delighted that the grudge has outlived everyone involved. Nobody in the scene
+  thinks the complainant is present, and the game never asks the player to believe the
+  archive is five hundred years younger than it is. The surface stays plausible; the
+  comedy comes from the people treating the relic as gossip, not from a modern wink.
+- **Ambiguity is preserved.** Mycenaean story-tellers may tell a tale that later ages attach
+  to Odysseus; the game does not need a character wearing the name. The tale can be funny
+  and obviously embellished, but it stays a local story about a man who blinded a giant,
+  not a costumed cameo. Literal time travellers and aliens are not part of the historical
+  frame. Providence is the sanctioned lane for a stranger who knows too much, an omen, a
+  dream, a god in disguise or a metal object no one can name, and even then the mundane
+  reading survives.
+- **No collectible layer.** An egg is an authored moment, not a hidden checklist of
+  references.
+
+## 13. Open decisions
+
+1. **Resolved by T13:** the checkpoint gained the force route and the salt caravan gained
+   speech, silver and labour routes, all non-violent.
+2. **Resolved by T13:** the palace gate queue is the deferrable teacher; the checkpoint
+   states that the patrol will not wait.
+3. **Resolved by T13:** the first Providence event belongs to the temple mystery.
 4. Does M8b need a new content type, or can situations be authored as dialogue nodes plus
    gates and scheduled events? Prefer the latter until a prototype proves otherwise.
 5. How does a deferred arc beat interact with the director's one-beat-per-owner-per-day

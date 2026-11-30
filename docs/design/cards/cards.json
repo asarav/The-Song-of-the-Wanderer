@@ -40,13 +40,13 @@
   },
   "dlg.ugarit.gate-queue": {
     "who": "Yada, a petitioner, the traveler",
-    "nodes": ["gate", "accepted", "closed"],
+    "nodes": ["gate", "accepted", "closed", "preparing"],
     "wants": "Yada: the tablet read correctly; the petitioner: admission",
     "knows": "the marks on the seal; what the hall will and will not hear",
     "conceals": "that he could admit the petitioner and chooses not to",
     "wontSay": "that the gate is a machine and he is a part of it",
     "changes": [{ "effect": "money", "text": "the fee is paid, waived, or the queue keeps its shape" }],
-    "understand": "the gate reads marks, not appeals; Yada is not cruel, he is procedural",
+    "understand": "the gate reads marks, not appeals; Yada is not cruel, he is procedural; stepping back names the seal, name, fee or language that would open it",
     "voice": "catalogue cadence; names things by their record",
     "forbidden": "a bureaucrat who is secretly kind; a petitioner who is only a lesson"
   },
@@ -246,15 +246,19 @@
     "forbidden": "an explanation of the mystery; a promise that it will be solved later"
   },
   "dlg.ugarit.tiro.passage": {
-    "who": "Tiro, the traveler",
-    "nodes": ["greet", "again", "again-booked", "sailing", "price", "work"],
+    "who": "Tiro, Ilu-habdu, the traveler",
+    "nodes": ["greet", "again", "again-booked", "sailing", "price", "work", "guide-offer", "guide-hired", "aim-revise"],
     "wants": "Tiro: the fare agreed and the boat loaded before the wind turns",
-    "knows": "the fare; which cargo is late; who works for passage",
+    "knows": "the fare; which cargo is late; who works for passage; the patrol's officer",
     "conceals": "that the hold is not as full as he says",
     "wontSay": "a berth for nothing",
     "changes": [
       { "effect": "unlockRoute", "text": "the crossing is opened or left unbooked" },
-      { "effect": "flag", "text": "passage is paid in silver or in work" }
+      { "effect": "flag", "text": "passage is paid in silver or in work; the guide is hired" },
+      { "effect": "promise", "text": "Ilu-habdu's wage is promised as silver or a favor" },
+      { "effect": "journal", "text": "the guide's hire is recorded" },
+      { "effect": "flag", "text": "a chosen aim is set, or cleared and replaced at the cost of Tiro's trust" },
+      { "effect": "relationship", "text": "changing an aim costs one point of Tiro's trust" }
     ],
     "understand": "the fare is the scene; work for passage is the alternative, not a discount",
     "voice": "harbor shorthand; the sea in the verbs",
@@ -289,14 +293,19 @@
   },
   "dlg.ugarit.amnit.meeting": {
     "who": "Amnit, the traveler",
-    "nodes": ["greet", "again", "again-harbour", "laughs", "copper", "harbour", "sibtu"],
+    "nodes": ["greet", "again", "again-harbour", "laughs", "copper", "harbour", "sibtu", "grain-share", "grain-share-taken", "grain-share-deferred", "grain-share-paid"],
     "wants": "Amnit: to sell grain at her price without being cheated by a stranger",
     "knows": "the market's real prices; who is owed what in the quarter",
     "conceals": "how much of the grain is spoken for before it is sold",
     "wontSay": "a price she has not decided",
     "changes": [
       { "effect": "relationship", "text": "the quarter's regard for the traveler shifts" },
-      { "effect": "knowledge", "text": "the harbour price and the copper buyer are named" }
+      { "effect": "knowledge", "text": "the harbour price and the copper buyer are named" },
+      { "effect": "acceptContract", "text": "the winter grain share is taken on, with its fifth-day deadline" },
+      { "effect": "money", "text": "the silver route puts three shekels into the lot" },
+      { "effect": "languageXp", "text": "reading the tally before signing teaches a little Ugaritic" },
+      { "effect": "completeContract", "text": "one measure closes the share at Amnit's scale" },
+      { "effect": "journal", "text": "the journal records the stake, its settlement, or its lateness" }
     ],
     "understand": "she is the quarter's ledger in person; the talk is the transaction",
     "voice": "market cadence, quick deflections, laughs where a price is",
@@ -408,6 +417,10 @@
       {
         "effect": "relationship",
         "text": "keeping the name warms her; cutting it does not"
+      },
+      {
+        "effect": "schedule",
+        "text": "waiting for her sets the temple omen for the next day"
       }
     ],
     "understand": "the short hymn cuts four lines with Ninshubur; the long one is her sister's; the feast is off-stage",

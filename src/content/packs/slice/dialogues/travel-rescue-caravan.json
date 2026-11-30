@@ -9,7 +9,7 @@
         "art.land.levant",
         "art.ugarit.mole"
       ],
-      "text": "The bells arrive over the water before the animals do. A salt caravan has come down to the shingle while the boat waits out the afternoon: six donkeys, a boy running ahead to clear the path, and a master who looks at your face, then at the empty skin at your belt, and says nothing about either. He lifts a hand, and the line stops.\n\n\"You are ashore dry,\" he says. \"That is a choice, or it is bad planning. Which?\"",
+      "text": "The bells arrive over the water before the animals do. A salt caravan has come down to the shingle while the boat waits out the afternoon: six donkeys, a boy running ahead to clear the path, and a master who looks at your face, then at the empty skin at your belt, and says nothing about either. He lifts a hand, and the line stops.\n\n\"You are ashore dry,\" he says. \"That is a choice, or it is bad planning. Which?\" The line is already moving; **it will be gone before the sun moves off the water.**",
       "choices": [
         {
           "text": "Drink, and give thanks to whatever brought them.",
@@ -44,6 +44,159 @@
           "next": null,
           "id": "ask-for-a-place",
           "intent": "cost"
+        },
+        {
+          "text": "Offer to carry word of his salt to the harbor, where a buyer is waiting and does not know it.",
+          "effects": [
+            {
+              "stamina": 1
+            },
+            {
+              "treatment": "water"
+            },
+            {
+              "flag": {
+                "name": "road.caravan-word",
+                "value": true
+              }
+            },
+            {
+              "deed": {
+                "id": "deed.travel.caravan-word",
+                "kind": "helped",
+                "subject": "route.ugarit-cyprus"
+              }
+            }
+          ],
+          "next": "word",
+          "id": "speak-for-the-caravan",
+          "intent": "bargain"
+        },
+        {
+          "text": "Buy a full skin from him.",
+          "conditions": {
+            "moneyAtLeast": 2
+          },
+          "unavailableNote": "A full skin costs two shekels. You have less than that.",
+          "effects": [
+            {
+              "money": -2
+            },
+            {
+              "stamina": 2
+            },
+            {
+              "treatment": "water"
+            },
+            {
+              "flag": {
+                "name": "road.caravan-paid",
+                "value": true
+              }
+            },
+            {
+              "deed": {
+                "id": "deed.travel.caravan-paid",
+                "kind": "traded",
+                "subject": "route.ugarit-cyprus"
+              }
+            }
+          ],
+          "next": "paid",
+          "id": "buy-a-full-skin",
+          "intent": "cost"
+        },
+        {
+          "text": "Take the boy's place at the lead rope until the heat passes.",
+          "effects": [
+            {
+              "stamina": -1
+            },
+            {
+              "stamina": 2
+            },
+            {
+              "treatment": "water"
+            },
+            {
+              "flag": {
+                "name": "road.caravan-labour",
+                "value": true
+              }
+            },
+            {
+              "deed": {
+                "id": "deed.travel.caravan-labour",
+                "kind": "helped",
+                "subject": "route.ugarit-cyprus"
+              }
+            }
+          ],
+          "next": "labour",
+          "id": "take-the-lead-rope",
+          "intent": "help"
+        },
+        {
+          "text": "Walk on before the caravan moves.",
+          "effects": [
+            {
+              "flag": {
+                "name": "road.caravan-gone",
+                "value": true
+              }
+            }
+          ],
+          "next": "gone",
+          "id": "walk-on-before",
+          "intent": "refuse"
+        }
+      ]
+    },
+    "word": {
+      "text": "The master listens with his hand on the lead rope. He says the harbor buyer has been waiting three days and has begun to look inland. **He gives you water and a place at the tail of the line until the next bend.** He does not say the word is a promise, but he watches you drink.",
+      "beatArt": ["art.travel.words"],
+      "choices": [
+        {
+          "text": "Walk with them to the bend.",
+          "next": null,
+          "id": "walk-with-them",
+          "intent": "help"
+        }
+      ]
+    },
+    "paid": {
+      "text": "He takes the silver, fills the skin from a jar wrapped in wet cloth, and hands it over without counting. The boy looks at the silver until the master clicks his tongue. **The water is cold and tastes of the jar, not the road.**",
+      "beatArt": ["art.travel.toll-silver"],
+      "choices": [
+        {
+          "text": "Drink.",
+          "next": null,
+          "id": "drink-the-paid-water",
+          "intent": "cost"
+        }
+      ]
+    },
+    "labour": {
+      "text": "You take the lead rope and the boy falls back to the tail, watching you with the open suspicion of someone whose job has just been given away. The rope burns your palm. When the line stops at the bend, the master gives you water and says, **\"You work like a man who has not eaten.\"** It is not thanks. It is close enough.",
+      "beatArt": ["art.travel.work-passage"],
+      "choices": [
+        {
+          "text": "Drink and let the line go on.",
+          "next": null,
+          "id": "drink-and-let-the-line",
+          "intent": "help"
+        }
+      ]
+    },
+    "gone": {
+      "text": "You walk on. When you look back, the caravan is a line of dust and bells already too far to call to. **The water you did not ask for is still in their jars.**",
+      "beatArt": ["art.land.levant"],
+      "choices": [
+        {
+          "text": "Keep walking.",
+          "next": null,
+          "id": "keep-walking",
+          "intent": "refuse"
         }
       ]
     }
@@ -51,6 +204,6 @@
   "provenance": {
     "confidence": "plausible",
     "sources": [],
-    "notes": "Travelers sharing water is a plausible road custom; the scene is invented."
+    "notes": "Travelers sharing water is a plausible road custom; the scene is invented. Speech, silver and labour are the offered routes. Walking on is an authored closure: the caravan leaves, and the chance does not wait."
   }
 }

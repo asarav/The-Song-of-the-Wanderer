@@ -57,6 +57,7 @@
     {
       "kind": "save"
     },
+    {"type": "book", "route": "route.ugarit-cyprus", "service": "service.ugarit.merchant-sailing"},
     {
       "type": "travel",
       "route": "route.ugarit-cyprus",
@@ -99,7 +100,7 @@
       "equals": true
     },
     {
-      "step": 6,
+      "step": 7,
       "path": "eventTypes",
       "contains": "JourneyStarted"
     },

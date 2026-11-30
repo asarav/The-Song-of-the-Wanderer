@@ -20,7 +20,9 @@ not a repeatable action that raises a number.
    silent dead end.
 2. **A return path or an authored closed outcome.** A situation either remains available
    for a later attempt or states clearly that it has closed and why. There is no state in
-   which the player is simply stuck.
+   which the player is simply stuck. A deferral names the person or place to return to, and
+   leaves a visible trace in the journal or in standing counsel. The absence of a quest log
+   is never an excuse to hide the return address.
 3. **Show why and what might help.** A blocked route names the missing thing in plain
    words and, where possible, one concrete preparation path: earn silver, learn the
    language or custom, find a pass, hire a guard, build a relationship, buy or make a tool.
@@ -52,9 +54,11 @@ not a repeatable action that raises a number.
 
 - Situations need authored refusal and preparation text, which is content work, not a new
   engine.
+- Every deferral needs a return address and a visible journal or counsel trace; the room
+  review checks that the trace is present, not only that the option exists.
 - T13 must include one deferrable situation and one time-critical situation so the grammar
   is taught honestly.
 - M8-T05 and M8b gain dead-end and deadline checks; M9–M14 situations must support
   deferral or state a deadline.
 - The arc pauses only where content says it does; the director's ordinary scheduling is
-unchanged.
+  unchanged.

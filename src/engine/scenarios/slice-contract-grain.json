@@ -25,6 +25,7 @@
       "dialogue": "dlg.ugarit.amnit.meeting",
       "node": "contract-grain"
     },
+    {"type": "book", "route": "route.ugarit-cyprus", "service": "service.ugarit.master-packet"},
     { "type": "travel", "route": "route.ugarit-cyprus", "mode": "mode.open" },
     {
       "type": "chooseChoice",
@@ -98,6 +99,7 @@
       "dialogue": "dlg.cyprus.arrival",
       "node": "room"
     },
+    {"type": "book", "route": "route.ugarit-cyprus", "service": "service.ugarit.master-packet"},
     { "type": "travel", "route": "route.ugarit-cyprus", "mode": "mode.open" },
     {
       "type": "chooseChoice",

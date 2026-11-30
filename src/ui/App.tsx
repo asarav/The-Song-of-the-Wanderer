@@ -18,7 +18,7 @@ import {
   type Difficulty,
   type GameState,
 } from '@engine/state'
-import { itemWeight } from '@engine/economy'
+import { cargoWeight, itemWeight } from '@engine/economy'
 import {
   actionClosedNote,
   deriveAmbient,
@@ -2859,6 +2859,11 @@ function Roads() {
 
   if (!state) return null
   const routes = deriveKnownRoutes(state, index)
+  const booking = state.narrative.booking
+  const bookedRoute = booking ? routes.find((route) => route.id === booking.route) : undefined
+  const bookedService = booking
+    ? bookedRoute?.services.find((service) => service.id === booking.service)
+    : undefined
   if (routes.length === 0) {
     return (
       <section className="panel">
@@ -2897,6 +2902,48 @@ function Roads() {
         food, water and nerve in one number; your reserve is {state.player.stamina} of {STAMINA_MAX}{' '}
         now, and Rest restores it.
       </p>
+      {booking ? (
+        <aside className="passage-booking" aria-label="Booked passage">
+          <h3>Your place aboard</h3>
+          <p>
+            {bookedService?.name ?? 'A scheduled passage'} ·{' '}
+            {bookedRoute?.fromName ?? 'this port'} → {bookedRoute?.toName ?? 'the far end'}.
+          </p>
+          <p className="note">
+            Departs {formatDisplayDate(booking.departureDay)}. Fare paid:{' '}
+            {shekels(booking.farePaid)}. The boat will not wait past its sailing day.
+          </p>
+          <div className="actions">
+            {state.calendar.day < booking.departureDay ? (
+              <button
+                type="button"
+                className="btn small"
+                onClick={() => dispatch({ type: 'advanceTime', days: 1 })}
+              >
+                Wait one day
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="btn small"
+                onClick={() =>
+                  dispatch({ type: 'travel', route: booking.route, mode: booking.mode })
+                }
+              >
+                Board the boat
+              </button>
+            )}
+            <button
+              type="button"
+              className="btn small"
+              onClick={() => dispatch({ type: 'giveUpBooking' })}
+            >
+              Give up your place
+            </button>
+          </div>
+          <p className="note">Giving up a place forfeits the fare.</p>
+        </aside>
+      ) : null}
       {routes.map((route) => (
         <article key={route.id} className="route">
           <h3>{route.name}</h3>
@@ -2914,6 +2961,66 @@ function Roads() {
             <p className="note">
               Stops: {route.waypoints.map((waypoint) => waypoint.name).join(' · ')}
             </p>
+          ) : null}
+          {route.services.length > 0 ? (
+            <div className="passages">
+              <h4>Scheduled passages</h4>
+              {route.services.map((service) => {
+                const bookedHere = booking?.service === service.id
+                const tooHeavy = cargoWeight(state, index) > service.capacity
+                const shortFare = state.player.money < service.fare
+                const disabled =
+                  Boolean(booking) || !route.usable || service.cancelled || shortFare || tooHeavy
+                return (
+                  <div key={service.id} className="service-card">
+                    <strong>{service.name}</strong>
+                    <p className="note">
+                      {service.ownerName} · leaves {formatDisplayDate(service.nextDeparture)} · fare{' '}
+                      {shekels(service.fare)} · cargo up to {service.capacity} minas
+                    </p>
+                    <p>{service.description}</p>
+                    {!route.usable ? (
+                      <span className="note">
+                        This passage is shut to you: {route.reason ?? 'the crossing is not open'}.
+                        Prepare what the road asks for, or choose another road.
+                      </span>
+                    ) : null}
+                    {service.cancelled ? (
+                      <span className="note">
+                        {service.cancelNote ?? 'The carrier has cancelled this sailing.'}
+                      </span>
+                    ) : null}
+                    {service.delayDays > 0 ? (
+                      <span className="note">
+                        {service.delayNote ?? `This sailing is ${service.delayDays} day late.`}
+                      </span>
+                    ) : null}
+                    {tooHeavy ? (
+                      <span className="note">
+                        Your cargo is too heavy for this passage; it takes {service.capacity}{' '}
+                        minas. Sell some cargo or choose a larger passage.
+                      </span>
+                    ) : null}
+                    {shortFare ? (
+                      <span className="note">
+                        You cannot pay this fare yet. Sell cargo, take work, or choose a cheaper{' '}
+                        passage.
+                      </span>
+                    ) : null}
+                    <button
+                      type="button"
+                      className="btn small"
+                      disabled={disabled}
+                      onClick={() =>
+                        dispatch({ type: 'book', route: route.id, service: service.id })
+                      }
+                    >
+                      {bookedHere ? 'Your place is booked' : 'Book a place'}
+                    </button>
+                  </div>
+                )
+              })}
+            </div>
           ) : null}
           <ul className="list">
             {route.modes.map((mode) => {
@@ -2983,20 +3090,28 @@ function Roads() {
                       market.
                     </span>
                   ) : null}
-                  <button
-                    type="button"
-                    className="btn small"
-                    disabled={
-                      !route.usable || state.player.money < fare || tooWeary || unfed
-                    }
-                    onClick={() => dispatch({ type: 'travel', route: route.id, mode: mode.id })}
-                  >
-                    Take passage to {route.toName}
-                  </button>
+                  {route.services.length === 0 ? (
+                    <button
+                      type="button"
+                      className="btn small"
+                      disabled={
+                        !route.usable || state.player.money < fare || tooWeary || unfed
+                      }
+                      onClick={() => dispatch({ type: 'travel', route: route.id, mode: mode.id })}
+                    >
+                      Take passage to {route.toName}
+                    </button>
+                  ) : null}
                 </li>
               )
             })}
           </ul>
+          {route.services.length > 0 ? (
+            <p className="note">
+              This crossing runs to a schedule. Book one of the passages above; an unbooked boat
+              will not take you.
+            </p>
+          ) : null}
         </article>
       ))}
       <aside className="closed-road" aria-label="Closed road">

@@ -1,6 +1,6 @@
 # M7 — Society, culture, and economy at scale
 
-**Status:** Next — unblocked (Gate A, M4b, M5 and M6 closed) · **Depends on:** M5–M6 · **Architecture:** `SCALING.md` §3
+**Status:** In progress — T01–T06, T07a, T07b, T12a–T12c and T13 complete; T07c next · **Depends on:** M5–M6 · **Architecture:** `SCALING.md` §3
 **Goal:** regions differ institutionally and culturally, and trade reacts to politics and
 history through authored rules — without an economic simulation.
 
@@ -127,10 +127,10 @@ are separate passes.
 ### M7-T07 — Transport and scheduled services
 
 - [ ] Ships and caravans with departure dates, capacity, cost, reliability, owners.
-- [ ] Booking, waiting, missing departure, partial cargo.
+- [x] Booking, waiting, missing departure, partial cargo.
 - [ ] Region-appropriate modes only; no universal vehicle.
 - [ ] Transport upgrades authored by route and period.
-- [ ] Tests: schedule determinism, capacity, cancellation, delay propagation.
+- [x] Tests: schedule determinism, capacity, cancellation, delay propagation.
 
 **Progress — T07a (engine model) is done.** A route may author `services` (owner, mode,
 capacity, fare, cadence, authored cancellation and delay). The next departure is derived
@@ -145,6 +145,15 @@ merchant house's sailing and a palace errand, at minimum), expose `services` on
 missed, cancelled and delayed outcomes. A voluntary give-up-place path and tests for
 schedule determinism, capacity, cancellation and delay belong here. No new engine state
 beyond the booking record is expected.
+
+**Progress — T07b is done.** The crossing now authors the merchant house's coastal sailing
+(8 shekels, 20 minas, every morning), Tiro's open-water packet (14 shekels, 20 minas,
+every third day) and the palace's letter errand (1 shekel, 4 minas, every seventh day,
+cancelled for a traveller who forced the checkpoint). `RouteView` carries the derived
+services; the Travel screen offers Book, Wait, Board and Give up your place. The merchant
+sailing is delayed when its grain is late. A missed day loses the fare, a carrier
+cancellation refunds it, and a voluntary give-up forfeits it. T07c still owns the
+remaining transport criteria (caravans, region-specific modes and upgrades).
 
 ### M7-T08 — Hospitality, lodging, and local law
 
@@ -193,40 +202,62 @@ shape has an ADR. No engine or content work is implied by this entry.
 - [ ] If implemented later: Status visibility, exactly-once failure, save migration and
       deterministic tests are acceptance criteria.
 
-### M7-T12 — Aims, means and scale (staged, not approved)
+### M7-T12 — Aims, means and scale (T12a–T12c complete; T12d staged)
 
-**Status:** proposal and staged tasks; T12a–T12d are not approved until the design notes
-are reviewed. No new commitment ledger, power score or passive income is implied.
+**Status:** T12a, T12b and T12c are complete and exercised by focused content tests;
+T12d is staged and deliberately deferred until T09/T10. No new commitment ledger, power
+score or passive income is implied.
 
-- [ ] **T12a — First stake.** Author one small stake with an existing character (Amnit's
+- [x] **T12a — First stake.** Author one small stake with an existing character (Amnit's
       grain or a share in a shipment) as a storylet or contract. No new ledger by default;
       one due day, one authored resolution, one consequence through existing state.
-- [ ] **T12b — First retainer.** A named guide or guard who follows the traveller, with a
+      **Exists:** `contract.ugarit.grain-share`, the offer/step-back/three-route dialogue,
+      and its journal entries. Exercised by `slice-stake.test.ts` (8/8).
+- [x] **T12b — First retainer.** A named guide or guard who follows the traveller, with a
       wage expressed as an existing promise or obligation and one authored edge in travel
       or a force situation. Any new state needs an ADR and the pre-release save decision.
-- [ ] **T12c — Aims.** One or two active aims chosen in dialogue in the opening, shown as a
+      **Exists:** `char.ugarit.ilu-habdu`, his hire dialogue, the checkpoint edge and the
+      silver/favor/settled/broken wage promises. Exercised by `slice-retainer.test.ts`
+      (7/7); no follower field or new ledger.
+- [x] **T12c — Aims.** One or two active aims chosen in dialogue in the opening, shown as a
       journal entry, revisable at an authored cost. No aim points, class or quest log.
-- [ ] **T12d — Scale.** After T09/T10, let the same records grow to a caravan company, a
-      ship share or a coalition; no daily income, compounding or background collection.
-- [ ] Test the refusal, the resolution and the "step back and prepare" path for T12a before
+      **Exists:** the three opening aim entries plus flags and Tiro's revision path.
+      Exercised by `slice-aims.test.ts` (6/6); no aim record or quest log.
+- [ ] **T12d — Scale.** **Staged, deliberately deferred.** After T09/T10, let the same
+      records grow to a caravan company, a ship share or a coalition; no daily income,
+      compounding or background collection. No implementation exists yet; T09/T10 provide
+      the scale object model this needs.
+- [x] Test the refusal, the resolution and the "step back and prepare" path for T12a before
       adding a second stake.
+- [x] Test T12b's refusal, three hire routes, wage deadline, settled promise and broken
+      promise before adding a second retainer.
+- [x] Test T12c's one-aim and two-aim paths, the skipped aim, both journal entries and the
+      Tiro revision cost before treating aims as complete.
+
+**Progress — T12a–T12c are done and verified.** Aims are journal entries plus flags, the
+stake is on the existing contract ledger, and the retainer uses an ordinary promise. The
+reference grammar (quest/set-piece shape, return addresses, house voice, easter-egg
+discipline and trade-depth boundary) is folded into `design/ways-through.md`,
+`design/07-player.md` and `design/aims-and-means.md`. ADR-0039, ADR-0040 and ADR-0041 live
+at the canonical `docs/DECISIONS/` path; this repository has no `docs/adr/` tree. T12d
+remains staged behind T09/T10 and must not be ticked until that object model exists.
 
 ### M7-T13 — Situations in the slice arcs
 
-**Status:** next implementation after this design pass. Uses existing dialogue, gates and
-effects; a new engine type is not assumed.
+**Status:** complete (2026-11-29). Uses existing dialogue, gates and effects; no new engine
+type, save change or UI change.
 
-- [ ] Audit the checkpoint, the palace gate and the salt caravan against the five practical
+- [x] Audit the checkpoint, the palace gate and the salt caravan against the five practical
       families; keep Amnit's weighing a character scene unless a route is genuinely additive.
-- [ ] Give the checkpoint one force/threat route with an authored consequence; keep its
+- [x] Give the checkpoint one force/threat route with an authored consequence; keep its
       silver, seal, knowledge and labour routes.
-- [ ] Make the palace gate queue the deferrable teacher: the player can leave, prepare a
+- [x] Make the palace gate queue the deferrable teacher: the player can leave, prepare a
       pass, standing, silver or language, and return; the refusal says what might help.
-- [ ] Make the salt caravan time-critical and give it two or three routes, including one
+- [x] Make the salt caravan time-critical and give it two or three routes, including one
       non-violent route; state what changes if the player walks away.
-- [ ] Stage one authored Providence event (omen, stranger, incubation or festival) in the
+- [x] Stage one authored Providence event (omen, stranger, incubation or festival) in the
       temple mystery; it is not a standard option and keeps a mundane reading.
-- [ ] Test that no situation offers all six families, the deferral returns, the time-critical
+- [x] Test that no situation offers all six families, the deferral returns, the time-critical
       closure is reported, and the Providence event cannot be farmed.
 
 ## Demo script

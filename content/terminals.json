@@ -82,5 +82,33 @@
   {
     "flag": "ada.votive",
     "reason": "Terminal slice flag: records which version of the story the player chose; no later slice condition branches on it yet."
+  },
+  {
+    "flag": "passed.checkpoint.by-force",
+    "reason": "Terminal slice flag: records that the checkpoint was refused by threat; the palace suspicion and the deed carry the consequence."
+  },
+  {
+    "flag": "road.caravan-word",
+    "reason": "Terminal slice flag: records the caravan bargain; the deed and the scene carry the consequence."
+  },
+  {
+    "flag": "road.caravan-paid",
+    "reason": "Terminal slice flag: records the water bought from the caravan; the money and the deed carry the consequence."
+  },
+  {
+    "flag": "road.caravan-labour",
+    "reason": "Terminal slice flag: records the labour given for water; the deed and the scene carry the consequence."
+  },
+  {
+    "flag": "road.caravan-gone",
+    "reason": "Terminal slice flag: records the authored closure of the caravan opportunity; the gone node is the visible outcome."
+  },
+  {
+    "flag": "omen.temple.cup",
+    "reason": "Terminal slice flag: records one answer to the omen; the scene keeps the interpretation unresolved."
+  },
+  {
+    "flag": "omen.temple.poured",
+    "reason": "Terminal slice flag: records one answer to the omen; the scene keeps the interpretation unresolved."
   }
 ]

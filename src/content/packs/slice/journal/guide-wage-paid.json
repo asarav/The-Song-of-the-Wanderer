@@ -1,0 +1,13 @@
+{
+  "id": "journal.slice.guide-wage-paid",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The wage at the rail",
+  "text": "I settled Ilu-habdu's wage while the patrol boat was still in sight. He counted it once, nodded, and went forward.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The guide's wage is settled, not accrued."
+  },
+  "beatArt": ["art.travel.patrol-leaving"]
+}

@@ -355,6 +355,34 @@ describe('the rendered interface over a seeded save', () => {
     expect(open).not.toContain('palace checkpoint holds the crossing')
   })
 
+  it('shows the scheduled passages, a booked place, a wait and a give-up path', () => {
+    const state = seeded()
+    state.player.location = 'dest.ugarit'
+    state.knowledge.knownRoutes = ['route.ugarit-cyprus']
+    state.player.flags['met.tiro'] = true
+    useGameStore.setState({ screen: 'routes' })
+
+    const offered = visibleText(render('routes'))
+    expect(offered).toContain("The merchant house's sailing")
+    expect(offered).toContain('Book a place')
+    expect(offered).toContain('Eight shekels buys a place')
+    expect(offered).toContain('Book one of the passages above')
+
+    state.narrative.booking = {
+      service: 'service.ugarit.merchant-sailing',
+      route: 'route.ugarit-cyprus',
+      mode: 'mode.coastal',
+      owner: 'faction.ugarit.merchants',
+      departureDay: 7,
+      farePaid: 8,
+    }
+    const booked = visibleText(render('routes'))
+    expect(booked).toContain('Your place aboard')
+    expect(booked).toContain('Wait one day')
+    expect(booked).toContain('Give up your place')
+    expect(booked).toContain('Giving up a place forfeits the fare.')
+  })
+
   it('names every place in the one dialect the player reads', () => {
     const state = seeded()
     const index = useGameStore.getState().index
