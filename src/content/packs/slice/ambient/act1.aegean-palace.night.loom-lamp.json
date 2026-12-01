@@ -1,0 +1,37 @@
+{
+  "id": "ambient.act1.aegean-palace.night.loom-lamp",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "night",
+  "cultures": [
+    "culture.aegean.palace"
+  ],
+  "scope": {
+    "destinations": [
+      "dest.rhodes",
+      "dest.knossos",
+      "dest.pylos",
+      "dest.mycena"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": [
+    "act1",
+    "night",
+    "loom-lamp"
+  ],
+  "text": "One loom lamp stays lit after the household has gone to bed.",
+  "beatArt": [
+    "art.land.levant"
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 destination dossiers, general"
+    ],
+    "notes": "Road-opening ambient detail. Specific people are invented."
+  }
+}

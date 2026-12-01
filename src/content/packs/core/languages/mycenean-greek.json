@@ -1,0 +1,28 @@
+{
+  "id": "lang.mycenean-greek",
+  "pack": "pack.core",
+  "contentVersion": 1,
+  "name": "Mycenaean Greek",
+  "family": "Indo-European",
+  "script": "Linear B",
+  "thresholds": {
+    "basic": 25,
+    "conversational": 75,
+    "fluent": 170,
+    "deep": 360
+  },
+  "learning": {
+    "exposure": {
+      "xpPerDay": 1,
+      "cap": 20
+    }
+  },
+  "notes": "The Greek of the palace tablets, written in Linear B. The tablets record commodities and obligations, not conversation; a traveller who learns the speech still cannot read the archive without a scribe.",
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Linear B tablets from Knossos, Pylos and Mycenae, general"
+    ],
+    "notes": "The language and script are documented; thresholds are play balance."
+  }
+}

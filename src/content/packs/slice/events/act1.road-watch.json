@@ -1,0 +1,49 @@
+{
+  "id": "evt.act1.road-watch",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The road watch",
+  "description": "A pair of armed men are sitting where the road narrows, sharing bread and pretending not to watch the traffic. One of them asks where you are going before he asks your name.",
+  "scope": {
+    "routes": [
+      "route.cyprus-byblos",
+      "route.byblos-kadesh",
+      "route.kadesh-hattusa",
+      "route.hattusa-rhodes",
+      "route.rhodes-knossos",
+      "route.knossos-pylos",
+      "route.pylos-mycenae"
+    ]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "act1.storylet.road"
+        }
+      }
+    ]
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 5,
+  "pool": "road",
+  "tags": [
+    "act1",
+    "road",
+    "road"
+  ],
+  "effects": [
+    {
+      "flag": "act1.storylet.road"
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 road dossiers, general"
+    ],
+    "notes": "Shared road-opening road storylet. Destination-specific pools are M9-T06 work."
+  }
+}

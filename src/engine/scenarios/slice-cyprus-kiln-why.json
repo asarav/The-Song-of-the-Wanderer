@@ -13,10 +13,7 @@
         "tier": "basic"
       }
     },
-    "knownDestinations": [
-      "dest.ugarit",
-      "dest.cyprus"
-    ],
+    "knownDestinations": ["dest.ugarit", "dest.cyprus"],
     "inventory": [
       {
         "item": "good.grain",
@@ -50,32 +47,8 @@
       "days": 1
     },
     {
-      "type": "chooseChoice",
-      "choiceId": "steady",
-      "dialogue": "dlg.cyprus.charcoal",
-      "node": "yard"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "leave-steady",
-      "dialogue": "dlg.cyprus.charcoal",
-      "node": "steady-result"
-    },
-    {
       "type": "advanceTime",
       "days": 1
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "trade-news",
-      "dialogue": "dlg.cyprus.enkomi-news",
-      "node": "news"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "leave-trade",
-      "dialogue": "dlg.cyprus.enkomi-news",
-      "node": "trade-result"
     },
     {
       "type": "advanceTime",
@@ -114,24 +87,6 @@
     {
       "type": "advanceTime",
       "days": 1
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "ask-why-she-is",
-      "dialogue": "dlg.cyprus.night-kiln",
-      "node": "greet"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "ask-what-she-thinks",
-      "dialogue": "dlg.cyprus.night-kiln",
-      "node": "why"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "leave-her-the-dark",
-      "dialogue": "dlg.cyprus.night-kiln",
-      "node": "worth"
     }
   ],
   "assert": [

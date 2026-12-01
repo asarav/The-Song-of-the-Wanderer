@@ -8,7 +8,9 @@
   "to": "1185-01-01",
   "destinations": [
     "dest.ugarit",
-    "dest.emar"
+    "dest.emar",
+    "dest.byblos",
+    "dest.kadesh"
   ],
   "climate": "climate.levant-coast",
   "description": "The harbor works, the palace writes, and the roads inland are open.",

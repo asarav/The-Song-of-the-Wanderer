@@ -1,0 +1,110 @@
+{
+  "id": "dest.pylos",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Pylos",
+  "kind": "port",
+  "art": "art.land.levant",
+  "region": "region.aegean",
+  "intro": "The palace sits inland from a bay that is almost a lake, on a ridge above olive trees and a road that turns before it reaches the sea. From the gate you can see the whole Messenian plain; from the archive you can see only the next tablet.\\n\\nThe kingdom is small and carefully counted. Oil, perfume, wool, bronze and barley move through storerooms that smell of clay and cedar. A scribe writes down a flock of sheep while the shepherd waits, and neither of them thinks this is strange.\\n\\nAt the harbor below, a ship from Knossos is unloading. The master says the crossing was easy. The man beside him does not look up.",
+  "languages": [
+    "lang.mycenean-greek"
+  ],
+  "mapPosition": {
+    "x": 19,
+    "y": 56
+  },
+  "cast": [],
+  "places": [
+    {
+      "id": "act.pylos.palace",
+      "name": "The palace gate",
+      "kind": "palace",
+      "description": "A megaron above the plain, an archive of tablets, and a road that turns down toward the bay.",
+      "actions": [],
+      "art": "art.prologue.gate"
+    },
+    {
+      "id": "act.pylos.harbour",
+      "name": "The bay landing",
+      "kind": "harbour",
+      "description": "A sheltered bay, a beach for drawing up hulls, and a passage clerk with a tablet and no shade.",
+      "actions": [
+        "passage",
+        "trade"
+      ],
+      "art": "art.travel.passenger"
+    }
+  ],
+  "market": {
+    "priceModifier": 1,
+    "goods": [
+      {
+        "item": "good.olive-oil",
+        "basePrice": 5,
+        "stock": 16
+      },
+      {
+        "item": "good.wine",
+        "basePrice": 8,
+        "stock": 8
+      },
+      {
+        "item": "good.textile",
+        "basePrice": 7,
+        "stock": 9
+      },
+      {
+        "item": "good.pottery",
+        "basePrice": 4,
+        "stock": 12
+      }
+    ]
+  },
+  "routes": [
+    "route.knossos-pylos",
+    "route.pylos-mycenae"
+  ],
+  "onArrival": "evt.pylos.arrival",
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Pylos / Ano Englianos excavation reports, general",
+      "Linear B tablets from Pylos, general",
+      "Late Bronze Age Messenian palace economy, general"
+    ],
+    "notes": "The palace, archive and palatial economy are documented. The harbor scene and prices are authored for play."
+  },
+  "cultures": [
+    "culture.aegean.palace"
+  ],
+  "currency": "currency.silver-levant",
+  "beatArt": [
+    "art.land.levant"
+  ],
+  "day": {
+    "events": [
+      {
+        "event": "evt.act1.road-market",
+        "weight": 1
+      },
+      {
+        "event": "evt.act1.road-harbour",
+        "weight": 1
+      }
+    ]
+  },
+  "night": {
+    "art": "art.land.levant",
+    "text": "The gate is shut, the market is empty, and the last lamp is carried in from the road.",
+    "events": [
+      {
+        "event": "evt.act1.road-evening",
+        "weight": 1
+      }
+    ],
+    "beatArt": [
+      "art.land.levant"
+    ]
+  }
+}

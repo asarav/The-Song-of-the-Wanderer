@@ -1,0 +1,110 @@
+{
+  "id": "dest.kadesh",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Kadesh",
+  "kind": "city",
+  "art": "art.land.levant",
+  "region": "region.levant",
+  "intro": "The tell rises above the Orontes ford in a long brown ridge, its walls following the ground rather than correcting it. Chariots are kept in the open by the north gate, wheels off, and a man is counting them aloud while a boy moves a peg for each count.\\n\\nKadesh is a name that has been fought over. The treaty that ended the last war is older than most of the soldiers here, but the ford, the grain and the road north are not. Egyptian and Hittite words are both understood at the gate, and neither is spoken first.\\n\\nThe river is low. Everyone at the market has an opinion about what that means for the road.",
+  "languages": [
+    "lang.canaanite",
+    "lang.akkadian"
+  ],
+  "mapPosition": {
+    "x": 80,
+    "y": 48
+  },
+  "cast": [],
+  "places": [
+    {
+      "id": "act.kadesh.gate",
+      "name": "The north gate",
+      "kind": "quarter",
+      "description": "Chariot sheds, a muster list, and a road that points north toward the Hittite country.",
+      "actions": [],
+      "art": "art.prologue.gate"
+    },
+    {
+      "id": "act.kadesh.market",
+      "name": "The ford market",
+      "kind": "market",
+      "description": "Grain, oil, horses and river fish, priced by people who have seen armies eat.",
+      "actions": [
+        "trade"
+      ],
+      "art": "art.ugarit.market"
+    }
+  ],
+  "market": {
+    "priceModifier": 1,
+    "goods": [
+      {
+        "item": "good.grain",
+        "basePrice": 5,
+        "stock": 18
+      },
+      {
+        "item": "good.olive-oil",
+        "basePrice": 6,
+        "stock": 10
+      },
+      {
+        "item": "good.textile",
+        "basePrice": 8,
+        "stock": 6
+      },
+      {
+        "item": "good.copper",
+        "basePrice": 13,
+        "stock": 2
+      }
+    ]
+  },
+  "routes": [
+    "route.byblos-kadesh",
+    "route.kadesh-hattusa"
+  ],
+  "onArrival": "evt.kadesh.arrival",
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Tell Nebi Mend / Kadesh excavation reports, general",
+      "Egyptian-Hittite treaty of c. 1259 BCE, general",
+      "Late Bronze Age Orontes corridor studies, general"
+    ],
+    "notes": "Kadesh on the Orontes and its strategic importance are documented. The gate, market and prices are authored for play."
+  },
+  "cultures": [
+    "culture.levant.canaanite"
+  ],
+  "currency": "currency.silver-levant",
+  "beatArt": [
+    "art.land.levant"
+  ],
+  "day": {
+    "events": [
+      {
+        "event": "evt.act1.road-market",
+        "weight": 1
+      },
+      {
+        "event": "evt.act1.road-harbour",
+        "weight": 1
+      }
+    ]
+  },
+  "night": {
+    "art": "art.land.levant",
+    "text": "The gate is shut, the market is empty, and the last lamp is carried in from the road.",
+    "events": [
+      {
+        "event": "evt.act1.road-evening",
+        "weight": 1
+      }
+    ],
+    "beatArt": [
+      "art.land.levant"
+    ]
+  }
+}

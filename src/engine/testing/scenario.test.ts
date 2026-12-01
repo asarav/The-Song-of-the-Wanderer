@@ -20,6 +20,8 @@ const index = testContent()
 const crossing: Scenario = {
   id: 'scenario.test.crossing',
   seed: 'scenario-001',
+  // The fixture keeps one extra resolve beyond the encounters this seed draws.
+  expectRejected: 1,
   start: {
     date: '1230-04-01',
     location: 'dest.ugarit',
@@ -71,7 +73,12 @@ describe('runScenario', () => {
 
   it('saves mid-crossing, reloads, and finishes exactly as the live run does', () => {
     const opening = runScenario(
-      { ...crossing, id: 'scenario.test.crossing-first-half', commands: crossing.commands.slice(0, 5), assert: [] },
+      {
+        ...crossing,
+        id: 'scenario.test.crossing-first-half',
+        commands: crossing.commands.slice(0, 5),
+        assert: [],
+      },
       index,
     )
     const text = JSON.stringify(
@@ -100,17 +107,21 @@ describe('runScenario', () => {
     expect(resumed.calendar.day).toBe(93)
   })
 
-  it('records a rejected command without failing the run', () => {
+  it('records a rejected command and fails unless the scenario expects it', () => {
     const scenario: Scenario = {
       ...crossing,
       id: 'scenario.test.rejected',
+      expectRejected: 0,
       commands: [{ type: 'buy', item: 'good.nothing', quantity: 1 }],
       assert: [{ path: 'calendar.day', equals: 90 }],
     }
     const result = runScenario(scenario, index)
-    expect(result.ok).toBe(true)
+    expect(result.ok).toBe(false)
+    expect(result.failures[0]?.path).toBe('expectRejected')
+    expect(result.failures[0]?.message).toBe('expected 0 rejected step(s), found 1')
     expect(result.steps[0]?.accepted).toBe(false)
     expect(result.steps[0]?.reason).toBe('This market does not sell that.')
+    expect(runScenario({ ...scenario, expectRejected: 1 }, index).ok).toBe(true)
   })
 
   it('fails with a readable diff when an assertion is wrong', () => {
@@ -148,6 +159,37 @@ describe('runScenario', () => {
     )
     expect(result.ok).toBe(false)
     expect(result.failures[0]?.message).toContain('expected length 0')
+  })
+
+  it('counts and orders matching events, and checks an arc beat once per day', () => {
+    const result = runScenario(
+      {
+        ...crossing,
+        id: 'scenario.test.event-shape',
+        assert: [
+          {
+            target: 'events',
+            path: 'events',
+            count: { match: { type: 'JourneyStarted' }, equals: 1 },
+          },
+          {
+            target: 'events',
+            path: 'events',
+            order: [{ type: 'MoneyChanged' }, { type: 'JourneyStarted' }],
+          },
+          {
+            target: 'steps',
+            path: '',
+            noRepeatPerDay: { event: 'ArcAdvanced', key: 'arc' },
+          },
+        ],
+      },
+      index,
+    )
+
+    expect(result.failures).toEqual([])
+    expect(result.ok).toBe(true)
+    expect(result.steps[0]?.day).toBe(90)
   })
 })
 
@@ -223,6 +265,7 @@ describe('the calendar across a year boundary', () => {
     id: 'scenario.test.year-end',
     seed: 'scenario-clock',
     start: { date: '1230-13-04', location: 'dest.ugarit' },
+    expectRejected: 2,
     commands: [
       { type: 'advanceTime', days: 1 },
       { type: 'advanceTime', days: 1 },
@@ -260,6 +303,7 @@ describe('seeded draws across a crossing', () => {
     ...crossing,
     id: 'scenario.test.seeded-draws',
     seed: 'scenario-seed-a',
+    expectRejected: 2,
     commands: [
       { type: 'travel', route: 'route.ugarit-cyprus', mode: 'mode.open' },
       { type: 'resolveEncounter', choice: 0 },
@@ -347,6 +391,7 @@ describe('a trade decided by pack data', () => {
   const registry: Scenario = {
     id: 'scenario.test.registry',
     seed: 'scenario-registry',
+    expectRejected: 1,
     start: {
       date: '1230-04-01',
       location: 'dest.ugarit',
@@ -393,11 +438,7 @@ describe('the runner', () => {
   const saveStep: Scenario = {
     ...crossing,
     id: 'scenario.test.save-step',
-    commands: [
-      ...crossing.commands.slice(0, 5),
-      { kind: 'save' },
-      ...crossing.commands.slice(5),
-    ],
+    commands: [...crossing.commands.slice(0, 5), { kind: 'save' }, ...crossing.commands.slice(5)],
   }
 
   it('round-trips a save step inside a run and finishes where the plain run does', () => {
@@ -423,6 +464,7 @@ describe('the runner', () => {
     const unknown = {
       ...crossing,
       id: 'scenario.test.unknown-action',
+      expectRejected: 1,
       commands: [{ kind: 'teleport' }],
       assert: [{ step: 0, path: 'reason', equals: 'Unknown scenario action "teleport".' }],
     } as unknown as Scenario
@@ -510,8 +552,8 @@ describe('the runner', () => {
   })
 
   it('keeps assertions true across a different seed when the seed cannot matter', () => {
-    const one = runScenario({ ...crossing, seed: 'seed-a' }, index)
-    const two = runScenario({ ...crossing, seed: 'seed-b' }, index)
+    const one = runScenario({ ...crossing, seed: 'seed-a', expectRejected: 2 }, index)
+    const two = runScenario({ ...crossing, seed: 'seed-b', expectRejected: 2 }, index)
 
     expect(one.ok).toBe(true)
     expect(two.ok).toBe(true)
@@ -531,9 +573,14 @@ describe('the runner against malformed scenarios', () => {
     expect(result.ok).toBe(false)
     expect(result.steps).toEqual([])
     expect(result.failures).toEqual([
-      { path: 'start.date', message: '"not-a-date" is not a valid game date (expected YYYY-MM-DD)' },
+      {
+        path: 'start.date',
+        message: '"not-a-date" is not a valid game date (expected YYYY-MM-DD)',
+      },
     ])
-    expect(formatTrace(result)).toContain('scenario scenario.test.bad-date (seed "scenario-001") — FAILED')
+    expect(formatTrace(result)).toContain(
+      'scenario scenario.test.bad-date (seed "scenario-001") — FAILED',
+    )
 
     const badOverride = {
       ...crossing,
@@ -556,6 +603,7 @@ describe('the runner against malformed scenarios', () => {
     const scenario: Scenario = {
       ...crossing,
       id: 'scenario.test.throwing-step',
+      expectRejected: 1,
       commands: [throwing],
       assert: [{ step: 0, path: 'reason', equals: 'The runner could not run this step: boom' }],
     }

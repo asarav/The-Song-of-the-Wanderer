@@ -1,0 +1,109 @@
+{
+  "id": "dest.knossos",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Knossos",
+  "kind": "city",
+  "art": "art.land.levant",
+  "region": "region.aegean",
+  "intro": "The palace is not one building. It is a worked hill: courts inside courts, stairs that turn back on themselves, storerooms with jars taller than a man, and a throne room that keeps the cold of the earth.\\n\\nThe administration is Mycenaean now, or the people who write the tablets are. They count sheep, wool, oil and chariot wheels in a script that is legible to a mainland scribe and opaque to everyone else. The old rooms do not care who is counting.\\n\\nIn the town below, a wool factor is arguing with a shepherd in two languages and losing in both.",
+  "languages": [
+    "lang.mycenean-greek"
+  ],
+  "mapPosition": {
+    "x": 31,
+    "y": 49
+  },
+  "cast": [],
+  "places": [
+    {
+      "id": "act.knossos.palace",
+      "name": "The palace court",
+      "kind": "palace",
+      "description": "A court with a sacred stone, storerooms behind it, and scribes counting wool by the flock.",
+      "actions": [],
+      "art": "art.prologue.gate"
+    },
+    {
+      "id": "act.knossos.market",
+      "name": "The town market",
+      "kind": "market",
+      "description": "Wool, oil, wine and pottery, with the palace wall above and the road to the harbor below.",
+      "actions": [
+        "trade"
+      ],
+      "art": "art.ugarit.market"
+    }
+  ],
+  "market": {
+    "priceModifier": 1,
+    "goods": [
+      {
+        "item": "good.olive-oil",
+        "basePrice": 6,
+        "stock": 14
+      },
+      {
+        "item": "good.wine",
+        "basePrice": 8,
+        "stock": 9
+      },
+      {
+        "item": "good.textile",
+        "basePrice": 7,
+        "stock": 11
+      },
+      {
+        "item": "good.pottery",
+        "basePrice": 4,
+        "stock": 10
+      }
+    ]
+  },
+  "routes": [
+    "route.rhodes-knossos",
+    "route.knossos-pylos"
+  ],
+  "onArrival": "evt.knossos.arrival",
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Knossos excavation reports, general",
+      "Linear B tablets from Knossos, general",
+      "Late Bronze Age Aegean palace administration, general"
+    ],
+    "notes": "The palace, storerooms and Mycenaean Linear B administration are documented. The factor, market and prose are invented."
+  },
+  "cultures": [
+    "culture.aegean.palace"
+  ],
+  "currency": "currency.silver-levant",
+  "beatArt": [
+    "art.land.levant"
+  ],
+  "day": {
+    "events": [
+      {
+        "event": "evt.act1.road-market",
+        "weight": 1
+      },
+      {
+        "event": "evt.act1.road-harbour",
+        "weight": 1
+      }
+    ]
+  },
+  "night": {
+    "art": "art.land.levant",
+    "text": "The gate is shut, the market is empty, and the last lamp is carried in from the road.",
+    "events": [
+      {
+        "event": "evt.act1.road-evening",
+        "weight": 1
+      }
+    ],
+    "beatArt": [
+      "art.land.levant"
+    ]
+  }
+}

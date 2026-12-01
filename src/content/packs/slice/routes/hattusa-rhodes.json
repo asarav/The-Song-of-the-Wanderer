@@ -1,0 +1,100 @@
+{
+  "id": "route.hattusa-rhodes",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "The seaward road",
+  "kind": "road",
+  "from": "dest.hattusa",
+  "to": "dest.rhodes",
+  "risk": "high",
+  "segments": [
+    {
+      "id": "leg.hattusa-south",
+      "name": "The south road",
+      "kind": "road",
+      "days": 5,
+      "notes": "Down from the plateau through pine and limestone, toward the coast roads."
+    },
+    {
+      "id": "leg.anatolian-coast",
+      "name": "The Anatolian coast",
+      "kind": "coast",
+      "days": 4,
+      "notes": "A narrow road above the water, with harbors that answer to no one city."
+    },
+    {
+      "id": "leg.rhodes-crossing",
+      "name": "The island crossing",
+      "kind": "open-water",
+      "days": 2,
+      "notes": "A short, exposed passage to the island road, timed by the master and the wind."
+    }
+  ],
+  "modes": [
+    {
+      "id": "mode.road-sea",
+      "name": "Road and ship",
+      "days": 11,
+      "baseCost": 15,
+      "capacity": 20,
+      "exertion": 3,
+      "provisions": 2,
+      "hazardModifier": 3,
+      "description": "A caravan to the coast and a berth on a coaster. The fare covers both, and the master keeps to his own sailing day."
+    },
+    {
+      "id": "mode.own-pace",
+      "name": "On your own pace",
+      "days": 16,
+      "baseCost": 7,
+      "capacity": 12,
+      "exertion": 4,
+      "provisions": 3,
+      "hazardModifier": 7,
+      "description": "Walk to the coast and bargain for a crossing. Cheaper, slower, and no one owes you a berth."
+    }
+  ],
+  "services": [
+    {
+      "id": "service.hattusa.seaward",
+      "name": "The seaward carrier",
+      "mode": "mode.road-sea",
+      "owner": {
+        "kind": "faction",
+        "id": "faction.carchemish.court"
+      },
+      "capacity": 20,
+      "fare": 15,
+      "every": 1,
+      "offset": 0,
+      "description": "The court's carrier goes down to the coast every third day and holds a berth on the island boat. Fifteen shekels covers the road and the crossing."
+    }
+  ],
+  "encounters": [
+    {
+      "event": "evt.act1.road-watch",
+      "weight": 1
+    }
+  ],
+  "encountersPerJourney": {
+    "min": 0,
+    "max": 0
+  },
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Hittite southern road and Aegean maritime contacts, general"
+    ],
+    "notes": "The road-and-sea corridor is plausible in general terms; the service, fare and toll are game abstraction."
+  },
+  "waypoints": [
+    {
+      "id": "way.hattusa-rhodes.coast",
+      "name": "The coast road",
+      "kind": "camp",
+      "afterDays": 6,
+      "description": "A stop on the Act I road, with room for a word and a change of watch.",
+      "event": "evt.act1.road-watch"
+    }
+  ]
+}

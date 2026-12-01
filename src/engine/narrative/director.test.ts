@@ -234,7 +234,32 @@ describe('arc director', () => {
       }),
     )
     const state = context(index).state
+    state.narrative.storyletCooldowns['arc.test:opening'] = state.calendar.day
     expect(markStranded(state, index)).toEqual(['arc.test'])
     expect(state.narrative.arcStates['arc.test']?.stranded).toBe(true)
+  })
+
+  it('does not strand an unplayed beat whose successors are all condition-blocked', () => {
+    const index = indexWith(
+      arc({
+        beats: [
+          { id: 'opening', scene, next: 'turn' },
+          { id: 'turn', scene, next: 'settled' },
+          { id: 'settled', scene, conditions: { flag: 'ledger.collected' } },
+        ],
+        resolutionStates: [{ id: 'resolved', beat: 'settled', text: 'It holds.' }],
+        failureStates: [],
+      }),
+    )
+    const ctx = context(index)
+    ctx.state.narrative.arcStates['arc.test']!.current = 'turn'
+
+    expect(markStranded(ctx.state, index, ctx)).toEqual([])
+    expect(dueBeats(ctx.state, index).map((entry) => entry.beat.id)).toEqual(['turn'])
+
+    // Once the beat has played, the same condition-blocked exit is a dead end, not a
+    // beat to repeat every morning.
+    ctx.state.narrative.storyletCooldowns['arc.test:turn'] = ctx.state.calendar.day
+    expect(markStranded(ctx.state, index, ctx)).toEqual(['arc.test'])
   })
 })

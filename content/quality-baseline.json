@@ -74,6 +74,30 @@
       "message": "appears in no market",
       "reason": "Not a market good. Silver is the ledger every price is kept in and the currency the markets quote; it is never a row on a stall.",
       "reviewBy": "2027-05-29"
+    },
+    {
+      "tool": "coverage",
+      "rule": "language",
+      "entity": "lang.canaanite",
+      "message": "has no visible learning path",
+      "reason": "M9-T05: language learning paths for Canaanite, Hittite and Mycenaean Greek are authored with the destination cast, not in the road-opening pass",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "language",
+      "entity": "lang.hittite",
+      "message": "has no visible learning path",
+      "reason": "M9-T05: language learning paths for Canaanite, Hittite and Mycenaean Greek are authored with the destination cast, not in the road-opening pass",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "language",
+      "entity": "lang.mycenean-greek",
+      "message": "has no visible learning path",
+      "reason": "M9-T05: language learning paths for Canaanite, Hittite and Mycenaean Greek are authored with the destination cast, not in the road-opening pass",
+      "reviewBy": "2027-05-30"
     }
   ]
 }

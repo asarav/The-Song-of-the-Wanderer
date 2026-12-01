@@ -91,6 +91,8 @@ export interface RunReview {
   steps: number
   accepted: number
   rejected: { step: number; label: string; reason: string }[]
+  /** Rejections the scenario declares as deliberate. */
+  expectedRejected: number
   final: {
     location: string
     day: number
@@ -427,9 +429,7 @@ export function analyseRun(result: ScenarioResult, index: ContentIndex): RunRevi
 
   const characters = [
     ...new Set(
-      scenes
-        .map((scene) => scene.speaker)
-        .filter((speaker): speaker is string => speaker !== null),
+      scenes.map((scene) => scene.speaker).filter((speaker): speaker is string => speaker !== null),
     ),
   ]
   const firstChoice = result.steps.find(
@@ -452,11 +452,12 @@ export function analyseRun(result: ScenarioResult, index: ContentIndex): RunRevi
     }
   }
 
-  for (const step of rejected) {
+  for (const [index, step] of rejected.entries()) {
+    const expected = index < result.expectedRejected
     findings.push({
       category: 'mechanics',
-      level: 'error',
-      title: 'Action rejected',
+      level: expected ? 'note' : 'error',
+      title: expected ? 'Expected refusal' : 'Action rejected',
       where: `${result.id} step ${step.step} · ${step.label}`,
       evidence: step.reason,
     })
@@ -470,7 +471,8 @@ export function analyseRun(result: ScenarioResult, index: ContentIndex): RunRevi
             category: 'mechanics',
             title: 'Rest at full stamina is clamped',
             where: `${result.id} step ${step.index}`,
-            rationale: 'The traveller was already at maximum stamina; the clamp is the guard working, not a content defect.',
+            rationale:
+              'The traveller was already at maximum stamina; the clamp is the guard working, not a content defect.',
             source: 'src/engine/dsl/effects.ts',
           })
         } else {
@@ -613,6 +615,7 @@ export function analyseRun(result: ScenarioResult, index: ContentIndex): RunRevi
     steps: result.steps.length,
     accepted: result.steps.filter((step) => step.accepted).length,
     rejected,
+    expectedRejected: result.expectedRejected,
     final: {
       location,
       day: result.finalState.calendar.day,
@@ -709,7 +712,8 @@ export function contentFindings(index: ContentIndex): ReviewFinding[] {
           level: 'note',
           title: 'Abrupt scene handoff',
           where,
-          evidence: 'The scene leaves for another dialogue without a closing beat; the exit card must carry it.',
+          evidence:
+            'The scene leaves for another dialogue without a closing beat; the exit card must carry it.',
           ...(source ? { source } : {}),
         })
       }

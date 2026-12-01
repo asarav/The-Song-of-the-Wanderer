@@ -1,0 +1,14 @@
+{
+  "id": "culture.aegean.palace",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Aegean palace society",
+  "notes": "Palace-centered towns tied by wool, oil, wine and chariot service, with scribes counting what households owe.",
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Linear B archives and Aegean palace archaeology, general"
+    ],
+    "notes": "Palace administration is documented; the harbor and town customs are reconstructed."
+  }
+}

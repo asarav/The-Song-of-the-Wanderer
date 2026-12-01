@@ -36,6 +36,14 @@ export function terminalBeats(arc: ArcDef): string[] {
 export function validateArcs(index: ContentIndex): string[] {
   const problems: string[] = []
 
+  // A scene belongs to the arc that authored it. An event that presents the same scene
+  // would consume the beat's next step, so the director and the event scheduler would
+  // both believe they own it.
+  const arcScenes = new Map<string, string>()
+  for (const arc of index.arcs.values()) {
+    for (const beat of arc.beats) arcScenes.set(beat.scene, `${arc.id} beat "${beat.id}"`)
+  }
+
   for (const arc of index.arcs.values()) {
     if (!index.characters.has(arc.owner)) {
       problems.push(`arc "${arc.id}" is owned by unknown character "${arc.owner}"`)
@@ -98,6 +106,15 @@ export function validateArcs(index: ContentIndex): string[] {
     }
     if (reachableFailures.length === 0) {
       problems.push(`arc "${arc.id}" has no failure reachable from the opening beat`)
+    }
+  }
+
+  for (const event of index.events.values()) {
+    const owner = event.scene ? arcScenes.get(event.scene) : undefined
+    if (owner) {
+      problems.push(
+        `event "${event.id}" presents arc-owned scene "${event.scene}" (${owner}); an arrival event must not claim an arc's scene`,
+      )
     }
   }
 

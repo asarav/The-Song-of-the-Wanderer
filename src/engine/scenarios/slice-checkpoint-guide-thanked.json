@@ -13,13 +13,8 @@
         "tier": "basic"
       }
     },
-    "knownDestinations": [
-      "dest.ugarit",
-      "dest.cyprus"
-    ],
-    "knownRoutes": [
-      "route.ugarit-cyprus"
-    ],
+    "knownDestinations": ["dest.ugarit", "dest.cyprus"],
+    "knownRoutes": ["route.ugarit-cyprus"],
     "inventory": [
       {
         "item": "good.grain",
@@ -62,12 +57,6 @@
     },
     {
       "type": "chooseChoice",
-      "choiceId": "let-it-pass",
-      "dialogue": "dlg.travel.harbour-talk",
-      "node": "bow"
-    },
-    {
-      "type": "chooseChoice",
       "choiceId": "wake-the-crew-properly",
       "dialogue": "dlg.travel.cargo-shift",
       "node": "shift"
@@ -95,18 +84,6 @@
       "choiceId": "go-below-as-the",
       "dialogue": "dlg.travel.quiet-night",
       "node": "watched"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "mark-it-and-say",
-      "dialogue": "dlg.travel.wreckage",
-      "node": "sight"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "nod",
-      "dialogue": "dlg.travel.wreckage",
-      "node": "marked"
     },
     {
       "type": "chooseChoice",

@@ -1,0 +1,93 @@
+{
+  "id": "route.knossos-pylos",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "The western sea",
+  "kind": "sea",
+  "from": "dest.knossos",
+  "to": "dest.pylos",
+  "risk": "moderate",
+  "segments": [
+    {
+      "id": "leg.crete-west",
+      "name": "The Cretan west",
+      "kind": "coast",
+      "days": 2,
+      "notes": "Along the lee of the island, past bays with no names on any tablet."
+    },
+    {
+      "id": "leg.messenian-approach",
+      "name": "The Messenian approach",
+      "kind": "approach",
+      "days": 3,
+      "notes": "Open water to a long low coast, then the bay that shelters the palace harbor."
+    }
+  ],
+  "modes": [
+    {
+      "id": "mode.coastal",
+      "name": "Coastal",
+      "days": 5,
+      "baseCost": 9,
+      "capacity": 20,
+      "exertion": 2,
+      "provisions": 1,
+      "hazardModifier": 0,
+      "description": "Keep the island in sight as long as possible, then run for the bay."
+    },
+    {
+      "id": "mode.open",
+      "name": "Open water",
+      "days": 4,
+      "baseCost": 13,
+      "capacity": 20,
+      "exertion": 3,
+      "provisions": 1,
+      "hazardModifier": 5,
+      "description": "A direct crossing with no landfall. Faster when the weather holds."
+    }
+  ],
+  "services": [
+    {
+      "id": "service.knossos.pylos-packet",
+      "name": "The western packet",
+      "mode": "mode.coastal",
+      "owner": {
+        "kind": "faction",
+        "id": "faction.ugarit.merchants"
+      },
+      "capacity": 20,
+      "fare": 9,
+      "every": 1,
+      "offset": 0,
+      "description": "The palace packet leaves the harbor every morning. Nine shekels buys a place and twenty minas of cargo."
+    }
+  ],
+  "encounters": [
+    {
+      "event": "evt.act1.road-watch",
+      "weight": 1
+    }
+  ],
+  "encountersPerJourney": {
+    "min": 0,
+    "max": 0
+  },
+  "provenance": {
+    "confidence": "strongly-supported",
+    "sources": [
+      "Late Bronze Age Aegean sea routes, general"
+    ],
+    "notes": "Crete-Messenia shipping is strongly supported in general terms; the service and fare are game abstraction."
+  },
+  "waypoints": [
+    {
+      "id": "way.knossos-pylos.bay",
+      "name": "The western bay",
+      "kind": "anchorage",
+      "afterDays": 3,
+      "description": "A stop on the Act I road, with room for a word and a change of watch.",
+      "event": "evt.act1.road-watch"
+    }
+  ]
+}

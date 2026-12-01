@@ -1,0 +1,557 @@
+{
+  "id": "scenario.m9.act1-road",
+  "seed": "slice-001",
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.ugarit",
+    "money": 320,
+    "capacity": 60,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownRoutes": ["route.ugarit-cyprus"],
+    "knownDestinations": ["dest.ugarit"],
+    "inventory": [],
+    "stamina": 8
+  },
+  "commands": [
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-up-the-hill",
+      "dialogue": "dlg.slice.opening",
+      "node": "shore"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "give-your-name-and",
+      "dialogue": "dlg.ugarit.arrival",
+      "node": "gate"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-up-the-hill",
+      "dialogue": "dlg.ugarit.arrival",
+      "node": "ledger"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.amnit"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "only-the-last-three",
+      "dialogue": "dlg.ugarit.amnit.meeting",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "what-is-moving-through",
+      "dialogue": "dlg.ugarit.amnit.meeting",
+      "node": "laughs"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-which-household",
+      "dialogue": "dlg.ugarit.amnit.meeting",
+      "node": "harbour"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "remember-the-name",
+      "dialogue": "dlg.ugarit.amnit.meeting",
+      "node": "sibtu"
+    },
+    {
+      "type": "buy",
+      "item": "good.grain",
+      "quantity": 2
+    },
+    {
+      "type": "book",
+      "route": "route.ugarit-cyprus",
+      "service": "service.ugarit.master-packet"
+    },
+    {
+      "type": "travel",
+      "route": "route.ugarit-cyprus",
+      "mode": "mode.open"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "say-the-word-back",
+      "dialogue": "dlg.travel.harbour-talk",
+      "node": "bow"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "keep-the-four-words",
+      "dialogue": "dlg.travel.harbour-talk",
+      "node": "word"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "watch-the-water",
+      "dialogue": "dlg.travel.harbour-talk",
+      "node": "kept"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "drink-and-give-thanks",
+      "dialogue": "dlg.travel.rescue-caravan",
+      "node": "dust"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "stay-until-the-light",
+      "dialogue": "dlg.travel.quiet-night",
+      "node": "night"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-below-as-the",
+      "dialogue": "dlg.travel.quiet-night",
+      "node": "watched"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "fill-every-skin-at",
+      "dialogue": "dlg.travel.spring",
+      "node": "seep"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "push-off-with-the",
+      "dialogue": "dlg.travel.spring",
+      "node": "watered"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "say-nothing-and-let",
+      "dialogue": "dlg.travel.checkpoint",
+      "node": "hail"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "count-what-is-left",
+      "dialogue": "dlg.travel.checkpoint",
+      "node": "settled"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "in-a-small-boat",
+      "dialogue": "dlg.cyprus.arrival",
+      "node": "door"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "not-at-that-price",
+      "dialogue": "dlg.cyprus.arrival",
+      "node": "room"
+    },
+    {
+      "type": "rest",
+      "days": 1
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "what-is-worth-the",
+      "dialogue": "dlg.cyprus.amnit",
+      "node": "yard"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "let-her-go",
+      "dialogue": "dlg.cyprus.amnit",
+      "node": "answer"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.amnit"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "does-the-debt-get",
+      "dialogue": "dlg.cyprus.amnit",
+      "node": "again"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "remember-it",
+      "dialogue": "dlg.cyprus.amnit",
+      "node": "debt"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "follow-her-to-the-yard",
+      "dialogue": "dlg.cyprus.amnit",
+      "node": "to-the-yard"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "threaten-the-yard",
+      "dialogue": "dlg.cyprus.amnit.collection",
+      "node": "yard"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "hold-the-yard",
+      "dialogue": "dlg.cyprus.amnit.collection",
+      "node": "bluff"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "let-it-close",
+      "dialogue": "dlg.cyprus.amnit.collection",
+      "node": "done"
+    },
+    {
+      "type": "advanceTime",
+      "days": 1
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "watch-the-smoke",
+      "dialogue": "dlg.cyprus.temple-votive",
+      "node": "shrine"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "step-back-into-the-street",
+      "dialogue": "dlg.cyprus.temple-votive",
+      "node": "smoke"
+    },
+    {
+      "type": "advanceTime",
+      "days": 1
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "take-the-thanks",
+      "dialogue": "dlg.cyprus.amnit.ledger-settled",
+      "node": "force-after"
+    },
+    {
+      "type": "buy",
+      "item": "good.grain",
+      "quantity": 6
+    },
+    {
+      "type": "book",
+      "route": "route.ugarit-cyprus",
+      "service": "service.ugarit.merchant-sailing"
+    },
+    {
+      "type": "travel",
+      "route": "route.ugarit-cyprus",
+      "mode": "mode.coastal"
+    },
+    {
+      "type": "resolveEncounter",
+      "choice": 0
+    },
+    {
+      "type": "resolveEncounter",
+      "choice": 0
+    },
+    {
+      "type": "resolveEncounter",
+      "choice": 1
+    },
+    {
+      "type": "resolveEncounter",
+      "choice": 0
+    },
+    {
+      "type": "resolveEncounter",
+      "choice": 1
+    },
+    {
+      "type": "resolveEncounter",
+      "choice": 0
+    },
+    {
+      "type": "rest",
+      "days": 3
+    },
+    {
+      "type": "book",
+      "route": "route.ugarit-cyprus",
+      "service": "service.ugarit.merchant-sailing"
+    },
+    {
+      "type": "travel",
+      "route": "route.ugarit-cyprus",
+      "mode": "mode.coastal"
+    },
+    {
+      "type": "resolveEncounter",
+      "choice": 0
+    },
+    {
+      "type": "resolveEncounter",
+      "choice": 0
+    },
+    {
+      "type": "resolveEncounter",
+      "choice": 1
+    },
+    {
+      "type": "resolveEncounter",
+      "choice": 0
+    },
+    {
+      "type": "book",
+      "route": "route.cyprus-byblos",
+      "service": "service.cyprus.byblos-packet"
+    },
+    {
+      "type": "travel",
+      "route": "route.cyprus-byblos",
+      "mode": "mode.coastal"
+    },
+    {
+      "type": "rest",
+      "days": 1
+    },
+    {
+      "type": "book",
+      "route": "route.byblos-kadesh",
+      "service": "service.byblos.caravan"
+    },
+    {
+      "type": "travel",
+      "route": "route.byblos-kadesh",
+      "mode": "mode.caravan"
+    },
+    {
+      "type": "rest",
+      "days": 1
+    },
+    {
+      "type": "buy",
+      "item": "good.grain",
+      "quantity": 4
+    },
+    {
+      "type": "book",
+      "route": "route.kadesh-hattusa",
+      "service": "service.kadesh.royal-road"
+    },
+    {
+      "type": "travel",
+      "route": "route.kadesh-hattusa",
+      "mode": "mode.caravan"
+    },
+    {
+      "type": "rest",
+      "days": 1
+    },
+    {
+      "type": "buy",
+      "item": "good.grain",
+      "quantity": 6
+    },
+    {
+      "type": "book",
+      "route": "route.hattusa-rhodes",
+      "service": "service.hattusa.seaward"
+    },
+    {
+      "type": "travel",
+      "route": "route.hattusa-rhodes",
+      "mode": "mode.road-sea"
+    },
+    {
+      "type": "rest",
+      "days": 1
+    },
+    {
+      "type": "book",
+      "route": "route.rhodes-knossos",
+      "service": "service.rhodes.knossos-packet"
+    },
+    {
+      "type": "travel",
+      "route": "route.rhodes-knossos",
+      "mode": "mode.coastal"
+    },
+    {
+      "type": "rest",
+      "days": 1
+    },
+    {
+      "type": "book",
+      "route": "route.knossos-pylos",
+      "service": "service.knossos.pylos-packet"
+    },
+    {
+      "type": "travel",
+      "route": "route.knossos-pylos",
+      "mode": "mode.coastal"
+    },
+    {
+      "type": "rest",
+      "days": 1
+    },
+    {
+      "type": "book",
+      "route": "route.pylos-mycenae",
+      "service": "service.pylos.argolid-caravan"
+    },
+    {
+      "type": "travel",
+      "route": "route.pylos-mycenae",
+      "mode": "mode.caravan"
+    },
+    {
+      "type": "rest",
+      "days": 1
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    },
+    {
+      "path": "player.flags.act1.seen.byblos",
+      "equals": true
+    },
+    {
+      "path": "player.flags.act1.seen.kadesh",
+      "equals": true
+    },
+    {
+      "path": "player.flags.act1.seen.hattusa",
+      "equals": true
+    },
+    {
+      "path": "player.flags.act1.seen.rhodes",
+      "equals": true
+    },
+    {
+      "path": "player.flags.act1.seen.knossos",
+      "equals": true
+    },
+    {
+      "path": "player.flags.act1.seen.pylos",
+      "equals": true
+    },
+    {
+      "path": "player.flags.act1.seen.mycena",
+      "equals": true
+    },
+    {
+      "path": "knowledge.knownRoutes",
+      "contains": "route.pylos-mycenae"
+    },
+    {
+      "target": "events",
+      "path": "events",
+      "count": {
+        "match": {
+          "type": "EventFired",
+          "event": "evt.cyprus.arrival"
+        },
+        "equals": 1
+      }
+    },
+    {
+      "target": "events",
+      "path": "events",
+      "count": {
+        "match": {
+          "type": "JourneyArrived",
+          "destination": "dest.cyprus"
+        },
+        "equals": 2
+      }
+    },
+    {
+      "target": "events",
+      "path": "events",
+      "order": [
+        {
+          "type": "EventFired",
+          "event": "evt.cyprus.arrival"
+        },
+        {
+          "type": "RouteStateChanged",
+          "route": "route.cyprus-byblos"
+        },
+        {
+          "type": "DialoguePresented",
+          "dialogue": "dlg.cyprus.arrival"
+        }
+      ]
+    },
+    {
+      "target": "steps",
+      "path": "",
+      "noRepeatPerDay": {
+        "event": "ArcAdvanced",
+        "key": "arc"
+      }
+    },
+    {
+      "target": "events",
+      "path": "events",
+      "count": {
+        "match": {
+          "type": "DialoguePresented",
+          "dialogue": "dlg.cyprus.arrival",
+          "node": "door"
+        },
+        "equals": 1
+      }
+    },
+    {
+      "target": "events",
+      "path": "events",
+      "order": [
+        {
+          "type": "FlagSet",
+          "name": "amnit.ledger-collected"
+        },
+        {
+          "type": "ArcAdvanced",
+          "arc": "arc.amnit.ledger",
+          "beat": "settled"
+        }
+      ]
+    },
+    {
+      "path": "player.location",
+      "equals": "dest.mycena"
+    },
+    {
+      "target": "events",
+      "path": "events",
+      "order": [
+        {
+          "type": "EventFired",
+          "event": "evt.cyprus.amnit-arrives"
+        },
+        {
+          "type": "CharacterMoved",
+          "character": "char.ugarit.amnit",
+          "to": "dest.cyprus"
+        },
+        {
+          "type": "DialoguePresented",
+          "dialogue": "dlg.cyprus.amnit",
+          "node": "yard"
+        },
+        {
+          "type": "ArcAdvanced",
+          "arc": "arc.amnit.ledger",
+          "beat": "settled"
+        }
+      ]
+    }
+  ],
+  "newGame": true
+}

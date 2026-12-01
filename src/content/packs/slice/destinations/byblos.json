@@ -1,0 +1,112 @@
+{
+  "id": "dest.byblos",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Byblos",
+  "kind": "port",
+  "art": "art.land.levant",
+  "region": "region.levant",
+  "intro": "The harbor is older than the warehouses around it. Cedar lies in long stacks under reed matting, and the smell of cut timber follows the street up from the water. A temple terrace looks down on the roofs; below it, porters move between the mole and the yards without ever quite getting in one another's way.\\n\\nThis is a town that has been written to by kings for longer than it has been ruled by any one of them. The Egyptian names on old jars are not history here; they are the ordinary furniture of a port that has learned to keep several accounts of itself.\\n\\nAt the landing a clerk asks where you have come from, writes the answer, and asks again in Akkadian as if testing which answer you mean.",
+  "languages": [
+    "lang.canaanite",
+    "lang.akkadian"
+  ],
+  "mapPosition": {
+    "x": 72,
+    "y": 65
+  },
+  "cast": [],
+  "places": [
+    {
+      "id": "act.byblos.harbour",
+      "name": "The cedar landing",
+      "kind": "harbour",
+      "description": "Timber stacked under matting, a weighed anchor, and a passage clerk who keeps two lists.",
+      "actions": [
+        "passage"
+      ],
+      "art": "art.travel.passenger"
+    },
+    {
+      "id": "act.byblos.market",
+      "name": "The lower market",
+      "kind": "market",
+      "description": "Oil, grain, cedar and copper, with the temple steps above and the sea at the end of every street.",
+      "actions": [
+        "trade"
+      ],
+      "art": "art.ugarit.market"
+    }
+  ],
+  "market": {
+    "priceModifier": 1,
+    "goods": [
+      {
+        "item": "good.cedar",
+        "basePrice": 10,
+        "stock": 9
+      },
+      {
+        "item": "good.olive-oil",
+        "basePrice": 7,
+        "stock": 8
+      },
+      {
+        "item": "good.grain",
+        "basePrice": 5,
+        "stock": 12
+      },
+      {
+        "item": "good.copper",
+        "basePrice": 14,
+        "stock": 3
+      }
+    ]
+  },
+  "routes": [
+    "route.cyprus-byblos",
+    "route.byblos-kadesh"
+  ],
+  "onArrival": "evt.byblos.arrival",
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Byblos excavation reports and harbor studies, general",
+      "Egyptian and Mesopotamian references to Byblos, general",
+      "Late Bronze Age cedar trade, general"
+    ],
+    "notes": "The harbor, cedar trade and long-distance political contacts are documented. The clerk, prices and prose are authored for play."
+  },
+  "cultures": [
+    "culture.levant.canaanite"
+  ],
+  "currency": "currency.silver-levant",
+  "beatArt": [
+    "art.land.levant"
+  ],
+  "day": {
+    "events": [
+      {
+        "event": "evt.act1.road-market",
+        "weight": 1
+      },
+      {
+        "event": "evt.act1.road-harbour",
+        "weight": 1
+      }
+    ]
+  },
+  "night": {
+    "art": "art.land.levant",
+    "text": "The gate is shut, the market is empty, and the last lamp is carried in from the road.",
+    "events": [
+      {
+        "event": "evt.act1.road-evening",
+        "weight": 1
+      }
+    ],
+    "beatArt": [
+      "art.land.levant"
+    ]
+  }
+}

@@ -40,8 +40,6 @@ const crossing: Scenario = {
   commands: [
     { type: 'buy', item: 'good.grain', quantity: 2 },
     { type: 'travel', route: 'route.ugarit-cyprus', mode: 'mode.open' },
-    { type: 'resolveEncounter', choice: 0 },
-    { type: 'resolveEncounter', choice: 0 },
   ],
   assert: [
     { path: 'player.location', equals: 'dest.cyprus' },
@@ -57,6 +55,7 @@ const yearEnd: Scenario = {
     { type: 'advanceTime', days: 2 },
     { type: 'advanceTime', days: 400 },
   ],
+  expectRejected: 1,
   assert: [
     { path: 'calendar.day', equals: 365 },
     { step: 1, path: 'accepted', equals: false },
@@ -80,7 +79,14 @@ const arrival: Scenario = {
 describe('scenario runner public surface', () => {
   it('publishes both registries and the trace helpers', () => {
     expect(Object.keys(SCENARIO_ACTIONS)).toEqual(['save'])
-    expect(Object.keys(ASSERTION_MATCHERS).sort()).toEqual(['contains', 'equals', 'length'])
+    expect(Object.keys(ASSERTION_MATCHERS).sort()).toEqual([
+      'contains',
+      'count',
+      'equals',
+      'length',
+      'noRepeatPerDay',
+      'order',
+    ])
     expect(typeof formatTrace).toBe('function')
     expect(resolvePath({ a: [{ b: 1 }] }, 'a.0.b')).toBe(1)
     expect(SCENARIO_SAVED_AT).toBe('1970-01-01T00:00:00.000Z')

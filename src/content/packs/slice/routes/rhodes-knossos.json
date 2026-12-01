@@ -1,0 +1,93 @@
+{
+  "id": "route.rhodes-knossos",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "The island road",
+  "kind": "sea",
+  "from": "dest.rhodes",
+  "to": "dest.knossos",
+  "risk": "moderate",
+  "segments": [
+    {
+      "id": "leg.rhodes-north",
+      "name": "The northern islands",
+      "kind": "coast",
+      "days": 2,
+      "notes": "Island to island, with a shrine on a headland and a wind that never quite settles."
+    },
+    {
+      "id": "leg.crete-approach",
+      "name": "The Cretan approach",
+      "kind": "approach",
+      "days": 2,
+      "notes": "The island rises as a long mountain wall, then a harbor, then a road inland."
+    }
+  ],
+  "modes": [
+    {
+      "id": "mode.coastal",
+      "name": "Coastal",
+      "days": 4,
+      "baseCost": 8,
+      "capacity": 20,
+      "exertion": 2,
+      "provisions": 1,
+      "hazardModifier": 0,
+      "description": "Follow the islands and anchor at night. The master knows where the Meltemi will let him go."
+    },
+    {
+      "id": "mode.open",
+      "name": "Open water",
+      "days": 3,
+      "baseCost": 12,
+      "capacity": 20,
+      "exertion": 3,
+      "provisions": 1,
+      "hazardModifier": 5,
+      "description": "Straight across. Faster, if the wind agrees, and there is nowhere to hide if it does not."
+    }
+  ],
+  "services": [
+    {
+      "id": "service.rhodes.knossos-packet",
+      "name": "The Knossos packet",
+      "mode": "mode.coastal",
+      "owner": {
+        "kind": "faction",
+        "id": "faction.ugarit.merchants"
+      },
+      "capacity": 20,
+      "fare": 8,
+      "every": 1,
+      "offset": 0,
+      "description": "The island packet leaves the twin harbor every morning. Eight shekels buys a place and twenty minas of cargo."
+    }
+  ],
+  "encounters": [
+    {
+      "event": "evt.act1.road-watch",
+      "weight": 1
+    }
+  ],
+  "encountersPerJourney": {
+    "min": 0,
+    "max": 0
+  },
+  "provenance": {
+    "confidence": "strongly-supported",
+    "sources": [
+      "Late Bronze Age Aegean sea routes, general"
+    ],
+    "notes": "Rhodes-Crete shipping is strongly supported in general terms; the service and fare are game abstraction."
+  },
+  "waypoints": [
+    {
+      "id": "way.rhodes-knossos.island",
+      "name": "The island shrine",
+      "kind": "shrine",
+      "afterDays": 2,
+      "description": "A stop on the Act I road, with room for a word and a change of watch.",
+      "event": "evt.act1.road-watch"
+    }
+  ]
+}

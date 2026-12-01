@@ -1,0 +1,35 @@
+{
+  "id": "ambient.act1.levant-canaanite.day.gate-list",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "day",
+  "cultures": [
+    "culture.levant.canaanite"
+  ],
+  "scope": {
+    "destinations": [
+      "dest.byblos",
+      "dest.kadesh"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": [
+    "act1",
+    "day",
+    "gate-list"
+  ],
+  "text": "A clerk reads a list of names at the gate and keeps his thumb on the place he has reached.",
+  "beatArt": [
+    "art.land.levant"
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 destination dossiers, general"
+    ],
+    "notes": "Road-opening ambient detail. Specific people are invented."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "ambient.act1.anatolia-hittite.night.temple-light",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "night",
+  "cultures": [
+    "culture.anatolia.hittite"
+  ],
+  "scope": {
+    "destinations": [
+      "dest.hattusa"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": [
+    "act1",
+    "night",
+    "temple-light"
+  ],
+  "text": "One lamp burns above the temple door; the rest of the quarter is dark.",
+  "beatArt": [
+    "art.land.levant"
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 destination dossiers, general"
+    ],
+    "notes": "Road-opening ambient detail. Specific people are invented."
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "id": "route.kadesh-hattusa",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "The king's north road",
+  "kind": "road",
+  "from": "dest.kadesh",
+  "to": "dest.hattusa",
+  "risk": "high",
+  "segments": [
+    {
+      "id": "leg.orontes-north",
+      "name": "The Orontes north",
+      "kind": "road",
+      "days": 4,
+      "notes": "Upstream through villages that pay two taxes and admit to one."
+    },
+    {
+      "id": "leg.amanus-pass",
+      "name": "The pass",
+      "kind": "pass",
+      "days": 4,
+      "notes": "A high road between rock and pine, where the wind is colder than the season."
+    },
+    {
+      "id": "leg.anatolian-plateau",
+      "name": "The plateau",
+      "kind": "road",
+      "days": 5,
+      "notes": "Open country, barley stubble, and the Hittite road running straight toward the ridge."
+    }
+  ],
+  "modes": [
+    {
+      "id": "mode.caravan",
+      "name": "Caravan",
+      "days": 13,
+      "baseCost": 12,
+      "capacity": 20,
+      "exertion": 3,
+      "provisions": 3,
+      "hazardModifier": 2,
+      "description": "A royal road with tolls, patrols and a caravan master who knows which villages will sell water."
+    },
+    {
+      "id": "mode.own-pace",
+      "name": "On your own pace",
+      "days": 18,
+      "baseCost": 5,
+      "capacity": 12,
+      "exertion": 4,
+      "provisions": 3,
+      "hazardModifier": 8,
+      "description": "Walk the road alone. The pass is not kind to travellers without a caravan."
+    }
+  ],
+  "services": [
+    {
+      "id": "service.kadesh.royal-road",
+      "name": "The king's caravan",
+      "mode": "mode.caravan",
+      "owner": {
+        "kind": "faction",
+        "id": "faction.carchemish.court"
+      },
+      "capacity": 20,
+      "fare": 12,
+      "every": 1,
+      "offset": 0,
+      "description": "The court's carrier leaves the north gate every other day. Twelve shekels buys a place, a toll receipt and twenty minas of cargo."
+    }
+  ],
+  "requirements": {
+    "any": [
+      {
+        "languageAtLeast": {
+          "language": "lang.akkadian",
+          "tier": "basic"
+        }
+      },
+      {
+        "factionStanding": {
+          "faction": "faction.carchemish.court",
+          "dimension": "standing",
+          "atLeast": 1
+        }
+      }
+    ]
+  },
+  "requirementsNote": "The road clerk will not pass you without a word of Akkadian or a court that will vouch for you.",
+  "encounters": [
+    {
+      "event": "evt.act1.road-watch",
+      "weight": 1
+    }
+  ],
+  "encountersPerJourney": {
+    "min": 0,
+    "max": 0
+  },
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Hittite road and frontier administration, general",
+      "Late Bronze Age Orontes-Anatolia corridor, general"
+    ],
+    "notes": "The Hittite road system and northern corridor are documented; the tolls, stages and fares are authored for play."
+  },
+  "waypoints": [
+    {
+      "id": "way.kadesh-hattusa.pass",
+      "name": "The pass shrine",
+      "kind": "pass",
+      "afterDays": 6,
+      "description": "A stop on the Act I road, with room for a word and a change of watch.",
+      "event": "evt.act1.road-watch"
+    }
+  ]
+}

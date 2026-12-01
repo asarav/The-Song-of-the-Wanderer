@@ -1,0 +1,24 @@
+{
+  "id": "phase.aegean.palaces",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "The Aegean palaces",
+  "region": "region.aegean",
+  "from": "1230-01-01",
+  "to": "1185-01-01",
+  "destinations": [
+    "dest.rhodes",
+    "dest.knossos",
+    "dest.pylos",
+    "dest.mycena"
+  ],
+  "climate": "climate.levant-coast",
+  "description": "The palace centers count wool, oil and chariots while the sea roads stay open.",
+  "provenance": {
+    "confidence": "strongly-supported",
+    "sources": [
+      "Aegean palace archives and Late Helladic chronology, general"
+    ],
+    "notes": "One play phase for the road opening; later phases belong to Act II."
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "id": "dest.rhodes",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Rhodes",
+  "kind": "port",
+  "art": "art.land.levant",
+  "region": "region.aegean",
+  "intro": "The island comes up as three ridges and a harbor that faces both ways. Boats from the Anatolian coast are drawn up beside boats from the south, and the yard between them is full of cargo waiting for a wind that will suit somebody.\\n\\nPeople here speak a Greek that is not the Greek of the mainland courts, and a trade Akkadian that is nobody's home tongue. A Rhodian master will take a passenger to Knossos and ask, before the fare, whether you have been to Mycenae.\\n\\nThe sea road bends here. Nothing about the harbor says so; the harbor is simply busy.",
+  "languages": [
+    "lang.mycenean-greek",
+    "lang.akkadian"
+  ],
+  "mapPosition": {
+    "x": 40,
+    "y": 31
+  },
+  "cast": [],
+  "places": [
+    {
+      "id": "act.rhodes.harbour",
+      "name": "The twin harbor",
+      "kind": "harbour",
+      "description": "Coastal ships, a repair beach, and a master who knows every shallow between the islands.",
+      "actions": [
+        "passage"
+      ],
+      "art": "art.travel.passenger"
+    },
+    {
+      "id": "act.rhodes.market",
+      "name": "The harbor market",
+      "kind": "market",
+      "description": "Oil, wine, wool and Anatolian copper, sold under awnings that move with the wind.",
+      "actions": [
+        "trade"
+      ],
+      "art": "art.ugarit.market"
+    }
+  ],
+  "market": {
+    "priceModifier": 1,
+    "goods": [
+      {
+        "item": "good.olive-oil",
+        "basePrice": 6,
+        "stock": 12
+      },
+      {
+        "item": "good.wine",
+        "basePrice": 8,
+        "stock": 10
+      },
+      {
+        "item": "good.textile",
+        "basePrice": 7,
+        "stock": 8
+      },
+      {
+        "item": "good.copper",
+        "basePrice": 14,
+        "stock": 5
+      }
+    ]
+  },
+  "routes": [
+    "route.hattusa-rhodes",
+    "route.rhodes-knossos"
+  ],
+  "onArrival": "evt.rhodes.arrival",
+  "provenance": {
+    "confidence": "strongly-supported",
+    "sources": [
+      "Late Bronze Age Aegean maritime exchange, general",
+      "Rhodes / Ialysos Late Bronze Age contacts, general"
+    ],
+    "notes": "Aegean and Anatolian traffic through Rhodes is strongly supported in general terms. The harbor, people and prices are a composite for play."
+  },
+  "cultures": [
+    "culture.aegean.palace"
+  ],
+  "currency": "currency.silver-levant",
+  "beatArt": [
+    "art.land.levant"
+  ],
+  "day": {
+    "events": [
+      {
+        "event": "evt.act1.road-market",
+        "weight": 1
+      },
+      {
+        "event": "evt.act1.road-harbour",
+        "weight": 1
+      }
+    ]
+  },
+  "night": {
+    "art": "art.land.levant",
+    "text": "The gate is shut, the market is empty, and the last lamp is carried in from the road.",
+    "events": [
+      {
+        "event": "evt.act1.road-evening",
+        "weight": 1
+      }
+    ],
+    "beatArt": [
+      "art.land.levant"
+    ]
+  }
+}

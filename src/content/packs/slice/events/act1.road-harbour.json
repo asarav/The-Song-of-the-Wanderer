@@ -1,0 +1,49 @@
+{
+  "id": "evt.act1.road-harbour",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The landing clerk",
+  "description": "A clerk at the landing writes down a boat that has not arrived and a cargo that has not been unloaded. He is not wrong yet; he is simply early.",
+  "scope": {
+    "destinations": [
+      "dest.byblos",
+      "dest.kadesh",
+      "dest.hattusa",
+      "dest.rhodes",
+      "dest.knossos",
+      "dest.pylos",
+      "dest.mycena"
+    ]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "act1.storylet.harbor"
+        }
+      }
+    ]
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 5,
+  "pool": "harbor",
+  "tags": [
+    "act1",
+    "road",
+    "harbor"
+  ],
+  "effects": [
+    {
+      "flag": "act1.storylet.harbor"
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 road dossiers, general"
+    ],
+    "notes": "Shared road-opening harbor storylet. Destination-specific pools are M9-T06 work."
+  }
+}

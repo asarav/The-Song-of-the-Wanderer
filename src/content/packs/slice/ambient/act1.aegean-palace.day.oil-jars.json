@@ -1,0 +1,37 @@
+{
+  "id": "ambient.act1.aegean-palace.day.oil-jars",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "day",
+  "cultures": [
+    "culture.aegean.palace"
+  ],
+  "scope": {
+    "destinations": [
+      "dest.rhodes",
+      "dest.knossos",
+      "dest.pylos",
+      "dest.mycena"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": [
+    "act1",
+    "day",
+    "oil-jars"
+  ],
+  "text": "A porter rolls an oil jar along the storeroom floor, tipping it at every turn.",
+  "beatArt": [
+    "art.land.levant"
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 destination dossiers, general"
+    ],
+    "notes": "Road-opening ambient detail. Specific people are invented."
+  }
+}

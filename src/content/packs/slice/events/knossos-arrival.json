@@ -1,0 +1,39 @@
+{
+  "id": "evt.knossos.arrival",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "local",
+  "title": "Arrival at Knossos",
+  "scope": {
+    "destinations": [
+      "dest.knossos"
+    ]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "act1.seen.knossos"
+        }
+      }
+    ]
+  },
+  "priority": 100,
+  "major": true,
+  "once": true,
+  "effects": [
+    {
+      "flag": "act1.seen.knossos"
+    },
+    {
+      "unlockRoute": "route.knossos-pylos"
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 road-opening research pass; destination dossier is draft"
+    ],
+    "notes": "Arrival bookkeeping is authored for play; the place is documented in its dossier."
+  }
+}

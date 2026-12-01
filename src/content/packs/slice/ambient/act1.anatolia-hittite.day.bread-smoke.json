@@ -1,0 +1,34 @@
+{
+  "id": "ambient.act1.anatolia-hittite.day.bread-smoke",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "day",
+  "cultures": [
+    "culture.anatolia.hittite"
+  ],
+  "scope": {
+    "destinations": [
+      "dest.hattusa"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": [
+    "act1",
+    "day",
+    "bread-smoke"
+  ],
+  "text": "Bread smoke rises from the temple quarter and bends toward the lower town.",
+  "beatArt": [
+    "art.land.levant"
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 destination dossiers, general"
+    ],
+    "notes": "Road-opening ambient detail. Specific people are invented."
+  }
+}

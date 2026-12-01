@@ -1,0 +1,100 @@
+{
+  "id": "route.pylos-mycenae",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "The Argolid road",
+  "kind": "road",
+  "from": "dest.pylos",
+  "to": "dest.mycena",
+  "risk": "moderate",
+  "segments": [
+    {
+      "id": "leg.messenian-plain",
+      "name": "The Messenian plain",
+      "kind": "road",
+      "days": 3,
+      "notes": "Through olive and barley, with the palace ridge behind and the mountains ahead."
+    },
+    {
+      "id": "leg.argolid-pass",
+      "name": "The Argolid pass",
+      "kind": "pass",
+      "days": 3,
+      "notes": "A road between limestone ridges, where carts must wait for one another."
+    },
+    {
+      "id": "leg.mycena-approach",
+      "name": "The citadel road",
+      "kind": "road",
+      "days": 2,
+      "notes": "Down into the Argolid with the Lion Gate above the road and the sea behind."
+    }
+  ],
+  "modes": [
+    {
+      "id": "mode.caravan",
+      "name": "Caravan",
+      "days": 8,
+      "baseCost": 7,
+      "capacity": 20,
+      "exertion": 2,
+      "provisions": 2,
+      "hazardModifier": 0,
+      "description": "Join the palace caravan on the Argolid road. Slow and scheduled by the carts."
+    },
+    {
+      "id": "mode.own-pace",
+      "name": "On your own pace",
+      "days": 11,
+      "baseCost": 3,
+      "capacity": 12,
+      "exertion": 3,
+      "provisions": 2,
+      "hazardModifier": 4,
+      "description": "Walk with your own load. Cheaper, with nobody to stand watch."
+    }
+  ],
+  "services": [
+    {
+      "id": "service.pylos.argolid-caravan",
+      "name": "The Argolid caravan",
+      "mode": "mode.caravan",
+      "owner": {
+        "kind": "faction",
+        "id": "faction.carchemish.court"
+      },
+      "capacity": 20,
+      "fare": 7,
+      "every": 1,
+      "offset": 0,
+      "description": "The palace caravan leaves the bay every morning. Seven shekels buys a place and twenty minas on the Argolid road."
+    }
+  ],
+  "encounters": [
+    {
+      "event": "evt.act1.road-watch",
+      "weight": 1
+    }
+  ],
+  "encountersPerJourney": {
+    "min": 0,
+    "max": 0
+  },
+  "provenance": {
+    "confidence": "strongly-supported",
+    "sources": [
+      "Late Bronze Age Messenia-Argolid routes, general"
+    ],
+    "notes": "The overland corridor is strongly supported in general terms; the service and fare are game abstraction."
+  },
+  "waypoints": [
+    {
+      "id": "way.pylos-mycenae.pass",
+      "name": "The Argolid pass",
+      "kind": "pass",
+      "afterDays": 4,
+      "description": "A stop on the Act I road, with room for a word and a change of watch.",
+      "event": "evt.act1.road-watch"
+    }
+  ]
+}

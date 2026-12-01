@@ -1,0 +1,28 @@
+{
+  "id": "lang.canaanite",
+  "pack": "pack.core",
+  "contentVersion": 1,
+  "name": "Canaanite",
+  "family": "Semitic",
+  "script": "alphabetic",
+  "thresholds": {
+    "basic": 20,
+    "conversational": 60,
+    "fluent": 140,
+    "deep": 300
+  },
+  "learning": {
+    "exposure": {
+      "xpPerDay": 2,
+      "cap": 25
+    }
+  },
+  "notes": "The local Northwest Semitic speech of the Levantine coast and upland. Its alphabetic writing is attested; the game treats the spoken varieties as overlapping rather than as one standard.",
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Late Bronze Age Northwest Semitic and alphabetic inscriptions, general"
+    ],
+    "notes": "The language family and alphabetic writing are documented; thresholds are play balance."
+  }
+}

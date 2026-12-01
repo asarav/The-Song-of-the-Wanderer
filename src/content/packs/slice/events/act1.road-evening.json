@@ -1,0 +1,49 @@
+{
+  "id": "evt.act1.road-evening",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The lamp and the list",
+  "description": "At the end of the day a household counts what it has and what it owes. The lamp is pulled closer; the list does not get shorter.",
+  "scope": {
+    "destinations": [
+      "dest.byblos",
+      "dest.kadesh",
+      "dest.hattusa",
+      "dest.rhodes",
+      "dest.knossos",
+      "dest.pylos",
+      "dest.mycena"
+    ]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "act1.storylet.evening"
+        }
+      }
+    ]
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 5,
+  "pool": "evening",
+  "tags": [
+    "act1",
+    "road",
+    "evening"
+  ],
+  "effects": [
+    {
+      "flag": "act1.storylet.evening"
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 road dossiers, general"
+    ],
+    "notes": "Shared road-opening evening storylet. Destination-specific pools are M9-T06 work."
+  }
+}

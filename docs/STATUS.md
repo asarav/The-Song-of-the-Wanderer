@@ -1,12 +1,25 @@
 # Status
 
-**Updated:** 2026-12-01 · **Phase:** M8 Gate B passed with documented exclusions; M7 core/M7b, Emar, the M8c foundation pass and the M8b situation pattern are done; M9 Act I planning is open and the M8b human sign-off is deferred until its roads are playable
-**Health:** `pnpm check` green (28 gates, 35.7s warm) · 2,185 tests in 128 files · `coverage:choices` 200 scenarios, 74 unvisited nodes, 165 untried answers · `coverage:reach` 165/165 chain-reachable, 1 structural exclusion documented · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `copy:check` 0 errors / 0 unaccepted warnings · `continuity` 0/0 · `coverage` 0 errors / 0 unaccepted warnings (4 baseline entries) · `schema:check` in sync (235 KiB, one shared `$defs` table) · `locale:check` 1,432 keys 0 problems · `perf:budget` 5/5 · `golden:saves` 19 scenarios 0 problems · `check:nightly` green · `pnpm build` succeeds
+**Updated:** 2026-12-01 · **Phase:** M9 Act I road opening is playable; M8b human sign-off is deferred to the consolidated Act I session
+**Health:** `pnpm check` green (28 gates) · 2,219 tests in 128 files · `coverage:choices` 202 scenarios, 75 unvisited nodes, 162 untried answers · `coverage:reach` 162/162 chain-reachable, 1 structural exclusion documented · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `copy:check` 0 errors / 0 unaccepted warnings · `continuity` 0/0 · `coverage` 0 errors / 0 unaccepted warnings (7 baseline entries) · `schema:check` in sync (235 KiB, one shared `$defs` table) · `locale:check` 1,641 keys 0 problems · `perf:budget` 5/5 · `golden:saves` 19 scenarios 0 problems · `check:nightly` green · `pnpm build` succeeds
 **Closed milestones:** M0, M1, M2, M3, M4, M4b, M4c, M5, M6, M8c
 **Accepted evidence gaps:** M4 — four unticked evaluation items (three persona sessions, the fresh-reader session, price/duration tuning and the cut decision). Gate A passed under ADR-0017; the fresh-reader condition was met in M4b. Recorded and accepted, not open work.
 **Active milestone:** M9 — Act I: The Connected World
 **Active milestone file:** docs/milestones/M9-act-i.md
-**Active task:** M9-T01; research gate and destination slate. M8b-T06 human sign-off is deferred until the M9 roads are playable
+**Active task:** M9-T03; destination activities and full pack texture. M9-T01's dossiers/phase tables and M9-T02's road spine are complete; the road replay now asserts single arrival presentation, effects-before-advance ordering and one arc beat per day. Independent historical review remains T07. M8b-T06 human sign-off stays deferred to the consolidated Act I session
+
+**M9 road evidence:** the four travel-chain invariants are asserted in the existing
+verification harness (replay plus `narrative:check`). `scenario.m9.act1-road` proves one
+arrival-scene presentation across two Cyprus
+arrivals, arrival effects before the director advances, no arc beat twice in one day, and
+full-chain arrival unlocks; `scenario.m9.act1-road-gate` proves the Kadesh refusal;
+`scenario.slice.amnit-collection`, `scenario.slice.amnit-silver` and
+`scenario.slice.amnit-witness` prove settlement still holds. A
+`narrative:check` guard refuses an event whose scene is owned by an arc beat. This is
+agent evidence only: no human playtest was performed. Separate browser passes covered the
+opening and the Cyprus crossing/inn, but not this full road chain; `M8b-T06` stays
+unchecked and deferred, and nothing was committed, pushed, merged or opened as a pull
+request.
 
 This file is the shared memory between sessions. Rewrite it at the end of a work
 session; do not append. History belongs in `WORKLOG.md`.
@@ -222,19 +235,19 @@ session; do not append. History belongs in `WORKLOG.md`.
 These are intentionally not done; each names why and where it belongs. An unchecked box in
 the milestone matches this table.
 
-| Item | Reason | Target |
-| --- | --- | --- |
-| M7-T11 loans and temple depositories | Proposal only; moved to the M9 follow-up, outside Gate C. Needs an approved plan and an ADR before any ledger shape exists | M9 follow-up |
-| M8-T01 generated TypeScript types | Zod inference is the single source; hand-exported types are still accurate for the slice | M9 regional expansion |
-| M8-T01 lazy loading | One eager pack load is 249ms against a 3s budget; lazy loading would add a second loading path | M9 if a second shipped pack lands |
-| M8-T02 region/phase/tag facets | Search and folder filter cover discovery; the extra facets need index metadata the studio does not carry yet | M9 studio pass |
-| M8-T03 faction/culture graphs and SVG/JSON export | Definitions, references and the state inspector cover review; the two remaining views are presentation work | M9 studio pass |
-| M8-T04 eligibility explanation and forced scene preview | Needs a DSL trace model; `pnpm scene:preview` already forces language, regard and phase | M8b |
-| M8-T05 situation coverage | The situation model is M8b's deliverable, not M8's | M8b |
-| M8-T06 descendant birth windows and derived-value detector | Family/content validation already catches current data; a general detector needs save-shape metadata | M9 continuity hardening |
-| M8-T10 hard-coded UI string detection | The UI is not localised yet; content locale extraction is complete | M18 localisation |
-| M8-T11 historical golden archive | Saves from M0–M6 were never archived and cannot be recovered; the 17-scenario current corpus is the baseline | None — unrecoverable |
-| M8-T12 one-click 1185 BCE demo | The inspector advances deterministically and the phase timeline is visible; a 45-year preset needs Act I scene resolution | M9 Act I |
+| Item                                                       | Reason                                                                                                                     | Target                            |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| M7-T11 loans and temple depositories                       | Proposal only; moved to the M9 follow-up, outside Gate C. Needs an approved plan and an ADR before any ledger shape exists | M9 follow-up                      |
+| M8-T01 generated TypeScript types                          | Zod inference is the single source; hand-exported types are still accurate for the slice                                   | M9 regional expansion             |
+| M8-T01 lazy loading                                        | One eager pack load is 249ms against a 3s budget; lazy loading would add a second loading path                             | M9 if a second shipped pack lands |
+| M8-T02 region/phase/tag facets                             | Search and folder filter cover discovery; the extra facets need index metadata the studio does not carry yet               | M9 studio pass                    |
+| M8-T03 faction/culture graphs and SVG/JSON export          | Definitions, references and the state inspector cover review; the two remaining views are presentation work                | M9 studio pass                    |
+| M8-T04 eligibility explanation and forced scene preview    | Needs a DSL trace model; `pnpm scene:preview` already forces language, regard and phase                                    | M8b                               |
+| M8-T05 situation coverage                                  | The situation model is M8b's deliverable, not M8's                                                                         | M8b                               |
+| M8-T06 descendant birth windows and derived-value detector | Family/content validation already catches current data; a general detector needs save-shape metadata                       | M9 continuity hardening           |
+| M8-T10 hard-coded UI string detection                      | The UI is not localised yet; content locale extraction is complete                                                         | M18 localisation                  |
+| M8-T11 historical golden archive                           | Saves from M0–M6 were never archived and cannot be recovered; the 17-scenario current corpus is the baseline               | None — unrecoverable              |
+| M8-T12 one-click 1185 BCE demo                             | The inspector advances deterministically and the phase timeline is visible; a 45-year preset needs Act I scene resolution  | M9 Act I                          |
 
 ## Open work
 
@@ -248,16 +261,19 @@ the milestone matches this table.
   `pnpm new:*`, `pnpm golden:saves`. `pnpm check:fast` is the 5-gate tier;
   `pnpm check:full` is all 28; `pnpm check:nightly` adds the golden corpus, 10-seed run and
   personas. Budgets are `content/perf-budgets.json`; the locale catalog is
-  `content/locale/en.json` (1,432 keys).
+  `content/locale/en.json` (1,641 keys).
 - **M8b — situations and confrontations** — the situation block (ADR-0044), coverage,
   `pnpm why:is`, the Cyprus collection confrontation and its tests are in; every route and
   both deferral outcomes now play in scenarios, and `coverage:choices` reports no untried
   answer there. Only the human playtest sign-off in `M8b-T06` remains open; see
   `milestones/M8b-situations.md`.
-- **M9 — Act I** — the active milestone is now `docs/milestones/M9-act-i.md`. Its first
-  real inland destination (Emar) and caravan road are done; the 8–10 destination slate,
-  dossiers, phase table and road opening come first. A separate loans/temple-depository
-  proposal is carried as an M9 follow-up; it is not open M9 work.
+- **M9 — Act I** — `docs/milestones/M9-act-i.md` records the nine-destination slate, a
+  dossier and phase table for every destination, and the playable road spine from Ugarit
+  through Cyprus, Byblos, Kadesh, Hattusa, Rhodes, Knossos and Pylos to Mycenae. The road
+  uses existing routes, services, gates and arrival events; the intended and gate-blocked
+  replays pass. Per-destination activities, full cast/arcs, factions and storylet pools are
+  still M9-T03–T07. The loans/temple-depository proposal remains parked and is not open M9
+  work.
 - **Counsel coverage is a gate now** — a later region adding a gate or a promise without
   someone to ask about it fails `model:check`; write the advice with the thread.
 - **Art debt** — 78 legacy borrowings in 10 city dialogue files; unchanged.

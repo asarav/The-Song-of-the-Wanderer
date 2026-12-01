@@ -7,6 +7,8 @@ import { loadContent, loadScenario, reportScenario } from './simulate'
 import { SCENARIO_SAVED_AT, formatTrace, runScenario } from '../src/engine/testing'
 
 const scenarios = [
+  'm9-act1-road',
+  'm9-act1-road-gate',
   'slice-act-one',
   'slice-ada-again-ask',
   'slice-ada-blade',

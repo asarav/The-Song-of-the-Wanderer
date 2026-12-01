@@ -93,3 +93,9 @@ biographies are fiction. Briefs in `design/characters/slice-cast.md`.
 - Amarna and Ugaritic Akkadian correspondence (diplomacy, trade, language use).
 - General surveys of Late Bronze Age eastern Mediterranean trade (copper, tin, cedar, oil).
 - The Baal Cycle and Ugaritic liturgical material, used only for atmosphere.
+
+## M9 phase table
+
+| Phase | From | To | What changes here | Evidence |
+|---|---|---|---|---|
+| `phase.levant.height` | 1230-01-01 | 1185-01-01 | The harbor and palace checkpoint remain open; the Cyprus crossing is the first leg of the Act I road. | Play phase boundary; the city's wider chronology is documented. |

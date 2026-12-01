@@ -1,0 +1,14 @@
+{
+  "id": "culture.anatolia.hittite",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Hittite Anatolia",
+  "notes": "Court, temple and provincial households on the plateau, where written obligation and local custom are both enforceable.",
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Hittite archives and Anatolian archaeology, general"
+    ],
+    "notes": "Court and provincial institutions are documented; daily customs are reconstructed."
+  }
+}

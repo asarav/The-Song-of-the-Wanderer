@@ -1,0 +1,35 @@
+{
+  "id": "ambient.act1.levant-canaanite.night.yard-dog",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "night",
+  "cultures": [
+    "culture.levant.canaanite"
+  ],
+  "scope": {
+    "destinations": [
+      "dest.byblos",
+      "dest.kadesh"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": [
+    "act1",
+    "night",
+    "yard-dog"
+  ],
+  "text": "A dog barks in the cedar yard, then stops as if it has remembered something.",
+  "beatArt": [
+    "art.land.levant"
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 destination dossiers, general"
+    ],
+    "notes": "Road-opening ambient detail. Specific people are invented."
+  }
+}

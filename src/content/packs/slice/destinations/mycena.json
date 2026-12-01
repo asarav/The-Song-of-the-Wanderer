@@ -1,0 +1,108 @@
+{
+  "id": "dest.mycena",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Mycenae",
+  "kind": "city",
+  "art": "art.land.levant",
+  "region": "region.aegean",
+  "intro": "The road comes up through the Argolid between olive slopes and dry stone walls, and then the citadel is above you: a wall of enormous blocks, a gate with two lions over it, and a ramp that turns before it lets you in.\\n\\nInside, the palace is smaller than the wall promises and busier than it looks from below. A steward counts jars; a smith argues about tin; a woman in a blue robe waits beside a doorway and does not say for whom.\\n\\nFrom the top of the citadel you can see the whole plain to the sea. This is the far end of the road you have been travelling. It does not feel like an end.",
+  "languages": [
+    "lang.mycenean-greek"
+  ],
+  "mapPosition": {
+    "x": 25,
+    "y": 39
+  },
+  "cast": [],
+  "places": [
+    {
+      "id": "act.mycena.gate",
+      "name": "The Lion Gate",
+      "kind": "quarter",
+      "description": "Cyclopean walls, a ramp that turns, and guards who have seen every kind of arrival.",
+      "actions": [],
+      "art": "art.prologue.gate"
+    },
+    {
+      "id": "act.mycena.market",
+      "name": "The lower town market",
+      "kind": "market",
+      "description": "Oil, wine, wool, pottery and bronze, under the wall and within sight of the road.",
+      "actions": [
+        "trade"
+      ],
+      "art": "art.ugarit.market"
+    }
+  ],
+  "market": {
+    "priceModifier": 1,
+    "goods": [
+      {
+        "item": "good.olive-oil",
+        "basePrice": 5,
+        "stock": 15
+      },
+      {
+        "item": "good.wine",
+        "basePrice": 7,
+        "stock": 10
+      },
+      {
+        "item": "good.textile",
+        "basePrice": 7,
+        "stock": 9
+      },
+      {
+        "item": "good.bronze",
+        "basePrice": 8,
+        "stock": 6
+      }
+    ]
+  },
+  "routes": [
+    "route.pylos-mycenae"
+  ],
+  "onArrival": "evt.mycena.arrival",
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Mycenae excavation reports, general",
+      "Linear B tablets and Late Helladic IIIA-B pottery, general",
+      "Late Bronze Age Argolid palace economy, general"
+    ],
+    "notes": "The citadel, Lion Gate and palatial economy are documented. The market, people and prose are invented."
+  },
+  "cultures": [
+    "culture.aegean.palace"
+  ],
+  "currency": "currency.silver-levant",
+  "beatArt": [
+    "art.land.levant"
+  ],
+  "day": {
+    "events": [
+      {
+        "event": "evt.act1.road-market",
+        "weight": 1
+      },
+      {
+        "event": "evt.act1.road-harbour",
+        "weight": 1
+      }
+    ]
+  },
+  "night": {
+    "art": "art.land.levant",
+    "text": "The gate is shut, the market is empty, and the last lamp is carried in from the road.",
+    "events": [
+      {
+        "event": "evt.act1.road-evening",
+        "weight": 1
+      }
+    ],
+    "beatArt": [
+      "art.land.levant"
+    ]
+  }
+}

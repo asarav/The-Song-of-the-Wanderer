@@ -13,10 +13,7 @@
         "tier": "basic"
       }
     },
-    "knownDestinations": [
-      "dest.ugarit",
-      "dest.cyprus"
-    ],
+    "knownDestinations": ["dest.ugarit", "dest.cyprus"],
     "inventory": [
       {
         "item": "good.grain",
@@ -68,12 +65,6 @@
       "choiceId": "only-passing",
       "dialogue": "dlg.ugarit.hannu.gate",
       "node": "again"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "leave-him-to-it",
-      "dialogue": "dlg.ugarit.hannu.gate",
-      "node": "finished"
     },
     {
       "type": "chooseChoice",

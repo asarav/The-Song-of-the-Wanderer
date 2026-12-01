@@ -1,0 +1,93 @@
+{
+  "id": "route.byblos-kadesh",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "The Orontes road",
+  "kind": "road",
+  "from": "dest.byblos",
+  "to": "dest.kadesh",
+  "risk": "moderate",
+  "segments": [
+    {
+      "id": "leg.byblos-hills",
+      "name": "The cedar hills",
+      "kind": "road",
+      "days": 3,
+      "notes": "Inland through cut cedar and terraced olive, with the sea behind and the valley ahead."
+    },
+    {
+      "id": "leg.orontes-ford-road",
+      "name": "The Orontes ford",
+      "kind": "river",
+      "days": 4,
+      "notes": "Down to the river and across at the shallow, where the road to the north begins."
+    }
+  ],
+  "modes": [
+    {
+      "id": "mode.caravan",
+      "name": "Caravan",
+      "days": 7,
+      "baseCost": 8,
+      "capacity": 20,
+      "exertion": 2,
+      "provisions": 2,
+      "hazardModifier": 0,
+      "description": "Join a donkey caravan on the inland road. Slow, dusty and scheduled by water."
+    },
+    {
+      "id": "mode.own-pace",
+      "name": "On your own pace",
+      "days": 10,
+      "baseCost": 3,
+      "capacity": 12,
+      "exertion": 3,
+      "provisions": 2,
+      "hazardModifier": 5,
+      "description": "Walk with your own load and buy water as you go. Cheaper, with nobody to stand watch."
+    }
+  ],
+  "services": [
+    {
+      "id": "service.byblos.caravan",
+      "name": "The cedar caravan",
+      "mode": "mode.caravan",
+      "owner": {
+        "kind": "faction",
+        "id": "faction.ugarit.merchants"
+      },
+      "capacity": 20,
+      "fare": 8,
+      "every": 1,
+      "offset": 0,
+      "description": "The harbor's caravan leaves the lower market every morning. Eight shekels buys a place and twenty minas on the Orontes road."
+    }
+  ],
+  "encounters": [
+    {
+      "event": "evt.act1.road-watch",
+      "weight": 1
+    }
+  ],
+  "encountersPerJourney": {
+    "min": 0,
+    "max": 0
+  },
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Late Bronze Age Levantine overland transport, general"
+    ],
+    "notes": "The corridor is documented in general terms; stages, fares and durations are authored for play."
+  },
+  "waypoints": [
+    {
+      "id": "way.byblos-kadesh.ford",
+      "name": "The Orontes ford",
+      "kind": "ford",
+      "afterDays": 5,
+      "description": "A stop on the Act I road, with room for a word and a change of watch.",
+      "event": "evt.act1.road-watch"
+    }
+  ]
+}

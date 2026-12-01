@@ -9,6 +9,7 @@ function step(
   overrides: Partial<ScenarioStep> & Pick<ScenarioStep, 'index' | 'kind'>,
 ): ScenarioStep {
   return {
+    day: 0,
     accepted: true,
     eventTypes: [],
     events: [],
@@ -91,6 +92,7 @@ describe('automated playtest review', () => {
           eventTypes: ['DialoguePresented'],
         }),
       ],
+      expectedRejected: 0,
       finalState,
     }
 
@@ -119,6 +121,14 @@ describe('automated playtest review', () => {
       ),
     ).toBe(true)
     expect(review.findings.some((finding) => finding.title === 'Action rejected')).toBe(true)
+
+    const expectedReview = analyseRun({ ...result, expectedRejected: 1 }, index)
+    expect(expectedReview.findings.some((finding) => finding.title === 'Action rejected')).toBe(
+      false,
+    )
+    expect(expectedReview.findings.some((finding) => finding.title === 'Expected refusal')).toBe(
+      true,
+    )
   })
 
   it('flags a conditional answer without an unavailable note', () => {

@@ -1,0 +1,39 @@
+{
+  "id": "evt.hattusa.arrival",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "local",
+  "title": "Arrival at Hattusa",
+  "scope": {
+    "destinations": [
+      "dest.hattusa"
+    ]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "act1.seen.hattusa"
+        }
+      }
+    ]
+  },
+  "priority": 100,
+  "major": true,
+  "once": true,
+  "effects": [
+    {
+      "flag": "act1.seen.hattusa"
+    },
+    {
+      "unlockRoute": "route.hattusa-rhodes"
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 road-opening research pass; destination dossier is draft"
+    ],
+    "notes": "Arrival bookkeeping is authored for play; the place is documented in its dossier."
+  }
+}

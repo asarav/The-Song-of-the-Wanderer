@@ -1,0 +1,34 @@
+{
+  "id": "ambient.act1.anatolia-hittite.day.sheep-road",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "day",
+  "cultures": [
+    "culture.anatolia.hittite"
+  ],
+  "scope": {
+    "destinations": [
+      "dest.hattusa"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": [
+    "act1",
+    "day",
+    "sheep-road"
+  ],
+  "text": "Sheep are moving along the road below the wall, their bells out of step.",
+  "beatArt": [
+    "art.land.levant"
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 destination dossiers, general"
+    ],
+    "notes": "Road-opening ambient detail. Specific people are invented."
+  }
+}

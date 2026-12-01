@@ -1,0 +1,39 @@
+{
+  "id": "evt.pylos.arrival",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "local",
+  "title": "Arrival at Pylos",
+  "scope": {
+    "destinations": [
+      "dest.pylos"
+    ]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "act1.seen.pylos"
+        }
+      }
+    ]
+  },
+  "priority": 100,
+  "major": true,
+  "once": true,
+  "effects": [
+    {
+      "flag": "act1.seen.pylos"
+    },
+    {
+      "unlockRoute": "route.pylos-mycenae"
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 road-opening research pass; destination dossier is draft"
+    ],
+    "notes": "Arrival bookkeeping is authored for play; the place is documented in its dossier."
+  }
+}

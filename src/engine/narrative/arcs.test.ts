@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import type { ArcDef } from '../content'
+import type { ArcDef, EventDef } from '../content'
 import { testContent } from '../testing'
 import { reachableBeats, terminalBeats, validateArcs } from './arcs'
 
@@ -38,6 +38,18 @@ function indexWith(entry: ArcDef) {
 describe('arc validation', () => {
   it('passes a two-beat arc with both endings on the terminal beat', () => {
     expect(validateArcs(indexWith(arc()))).toEqual([])
+  })
+
+  it('rejects an event that presents a scene an arc owns', () => {
+    const index = indexWith(arc())
+    const arrival = index.events.get('evt.test.arrival')
+    if (!arrival) throw new Error('the fixture arrival event is missing')
+    const claiming: EventDef = { ...arrival, scene }
+    index.events.set(claiming.id, claiming)
+
+    expect(validateArcs(index)).toContain(
+      `event "${claiming.id}" presents arc-owned scene "${scene}" (arc.test beat "turn"); an arrival event must not claim an arc's scene`,
+    )
   })
 
   it('rejects a beat with no player-facing title', () => {

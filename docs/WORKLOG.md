@@ -181,6 +181,7 @@ openings, so the same complaint still reproduced with everyone else.
   hiding it; the sketch draws only lines it can place, and the list says why.
 
 ## 2026-11-26 — M3 follow-up — local, regional and world maps with fog
+
 - Split `deriveMap` into `deriveLocalMap`, `deriveRegionalMap` and `deriveWorldMap`; the Map
   screen gains three tabs. Local sketches use new `activities[].mapPosition` and a numbered
   key; regional sketches restrict known places and crossings to the current region (or the
@@ -197,6 +198,7 @@ openings, so the same complaint still reproduced with everyone else.
   knowledge of Cyprus lifted the fog and drew the 3-day crossing. Save restored afterwards.
 
 ## 2026-11-26 — M3 follow-up — navigable codex
+
 - Codex screen is now a two-pane reader: a sticky sidebar lists every unlocked entry and
   shows the active one; the reading pane renders only that entry. Empty state added.
   Responsive layout turns the sidebar into a wrapped row on narrow screens.
@@ -206,6 +208,7 @@ openings, so the same complaint still reproduced with everyone else.
   entries in the index and switching from Akkadian to Cyprus replaced the reading pane.
 
 ## 2026-11-26 — Exploratory illustration set for places and people
+
 - Generated 19 exploratory illustrations in the `ASSETS.md` style: ten places (Ugarit
   harbour, market, palace gate, temple, workshops; Cyprus arrival, copper yard, landing,
   smithy, inn) and nine character portraits. Early generations were discarded for modern
@@ -224,6 +227,7 @@ openings, so the same complaint still reproduced with everyone else.
 - Not done: no M18 manifest, no `assets:check`, no promotion to production art.
 
 ## 2026-11-26 — Illustrated layer walked in the running app and repaired
+
 - Audited every art-bearing screen at 1280px and 390px: both destination place screens, the
   People screen with all nine recurring characters, and scenes with Hannu, Tiro, Kinyras and
   Ada. All images loaded; every hero, card and portrait used `object-fit: cover`; no card or
@@ -242,6 +246,7 @@ openings, so the same complaint still reproduced with everyone else.
 - Verification: `pnpm check` green (18 files / 309 tests), content lint 98 entities 0/0.
 
 ## 2026-11-26 — Slice — Player status and fixed protagonist name
+
 - Added `views/self.ts` (`deriveSelf`) and a Status screen: identity, date and place, purse,
   load and transport, goods, languages, faction standing, personal reputation, obligations
   and deeds, all derived from existing state with no new simulation.
@@ -252,6 +257,7 @@ openings, so the same complaint still reproduced with everyone else.
   Status walked in-app at 1280 and 390, empty and populated (faction, obligation, deed).
 
 ## 2026-11-26 — M4-T04 — Accessibility and comfort baseline
+
 - Added a persisted text-size control, a skip link with focus outlines, text reasons for
   unavailable market purchases, a session conversation log on the Journal, and a
   reduced-motion CSS rule.
@@ -265,6 +271,7 @@ openings, so the same complaint still reproduced with everyone else.
   size, skip link, log and market reasons at 1280 and 390.
 
 ## 2026-11-26 — Slice closeout — audit, route corridor, settings, playthrough
+
 - Audited M0–M19 against code and tests: M0–M3 done, M4-T04 done, M4-T01/T02/T03/T05
   blocked on human playtesters, M5–M19 blocked behind Gate A/B and left untouched.
 - Implemented the missing route corridor: segments, waypoints, risk band, authored stops
@@ -276,6 +283,7 @@ openings, so the same complaint still reproduced with everyone else.
 - Verification: `pnpm check` green (23 files / 345 tests, 98 entities 0/0).
 
 ## 2026-11-26 — Claim audit — illustration, route proof, screen fix
+
 - Opened the actual Ugarit hero: the earlier kept image had tiled roofs, so it was
   regenerated through the project's image tool with a square sail and flat roofs; the
   shipped file now matches the review and loads in the app (hash checked).
@@ -291,6 +299,7 @@ openings, so the same complaint still reproduced with everyone else.
 - Verification: `pnpm check` green (26 files / 370 tests; 98 entities 0/0).
 
 ## 2026-11-26 — Paced narrative — beats, bold key words, guided opening
+
 - Added `src/ui/story.ts`: blank lines split authored prose into beats, `**…**` becomes a
   bold run, and an unpaired marker stays readable as typed. Table-driven tests cover both.
 - Scenes, destination introductions, journal entries and codex entries now reveal one beat
@@ -308,6 +317,7 @@ openings, so the same complaint still reproduced with everyone else.
   intro stayed whole.
 
 ## 2026-11-26 — Paced reading, everywhere — proof, focus, large text
+
 - Extended the beat reader beyond scenes and place introductions: journal entries, codex
   entries and the conversation log now pace too, each with its own counter and Continue.
   Session memory was generalised from `readPlaces` to `readPassages` with stable keys
@@ -337,6 +347,7 @@ openings, so the same complaint still reproduced with everyone else.
 - Verification: `pnpm check` green (27 files / 384 tests, 99 entities 0/0).
 
 ## 2026-11-26 — M1-T01 held to the test contract
+
 - Audited M1-T01 (state construction and validation) against the plan's test contract
   instead of rewriting working code: every milestone box was already ticked, so the work
   was the missing evidence.
@@ -370,6 +381,7 @@ openings, so the same complaint still reproduced with everyone else.
   `src/store/gameStore.test.ts`).
 
 ## 2026-11-26 — M1-T02 (calendar) held to the test contract
+
 - Audited the calendar against the plan instead of rewriting it: the single month table,
   the 365-day year, `advanceDays` as the only mutation point and the display formatter
   were already right (the reducer, the `advanceTime` effect and the journey all call
@@ -401,6 +413,7 @@ openings, so the same complaint still reproduced with everyone else.
 - Verification: `pnpm check` green (29 files / 460 tests, 99 entities 0/0, skills check).
 
 ## 2026-11-26 — M1-T03 (seeded RNG streams) held to the test contract
+
 - Audited the RNG module: six named streams with one 32-bit number each inside `state.rng`,
   FNV-1a seeding from the save seed, mulberry32 steps, and a cursor whose only write-back
   is `snapshot()`. Generator, goldens and independence were already right (the journey
@@ -434,6 +447,7 @@ openings, so the same complaint still reproduced with everyone else.
 - Verification: `pnpm check` green (30 files / 488 tests, 99 entities 0/0, skills check).
 
 ## 2026-11-26 — M1-T04 (condition and effect DSL) held to the test contract
+
 - Audited the DSL: 13 condition atoms and 18 effect atoms, each one `{ schema, run }` in
   its registry, one `evaluateCondition`, one `applyEffects`, and no `switch` anywhere —
   `reduce` gains nothing from an atom. The approved additions were already shipped
@@ -442,7 +456,7 @@ openings, so the same complaint still reproduced with everyone else.
 - **Fixed a real gap**: the `languageXp` effect clipped xp at zero without reporting it,
   which contradicted the milestone's "clamping emits `EffectClamped`" line. It now pushes
   `EffectClamped { effect: 'languageXp', requested, applied, reason: 'xp cannot fall below
-  zero' }` before the gain event, and the existing "never below zero" test asserts it.
+zero' }` before the gain event, and the existing "never below zero" test asserts it.
 - `conditions.test.ts` grew to 69 tests: a `dimension: 'suspicion'` faction case; a
   per-atom rejection table (13 rows — each payload refused with a non-empty message, a
   `false` from evaluation and no throw); a per-atom determinism table; and the node-count
@@ -466,6 +480,7 @@ openings, so the same complaint still reproduced with everyone else.
 - Verification: `pnpm check` green (31 files / 569 tests, 99 entities 0/0, skills check).
 
 ## 2026-11-26 — M1-T05 (content registry and content lint) held to the test contract
+
 - Audited the registry: thirteen entity schemas, one `buildContentIndex` that indexes by
   id and per folder, `createDslContent` as the DSL's read-only view, provenance rules,
   pack cycles, duplicate ids, wrong-kind references, waypoint bounds, effect limits and
@@ -494,6 +509,7 @@ openings, so the same complaint still reproduced with everyone else.
 - Verification: `pnpm check` green (32 files / 631 tests, 99 entities 0/0, skills check).
 
 ## 2026-11-26 — M1-T06 (commands and domain events) held to the test contract
+
 - The eight commands already behaved, but the vocabulary was split: `commandTypeOf` picked
   a name with a `switch`, `COMMAND_HANDLERS` held the handlers without schemas, and the
   `CommandDefinition` type carried a schema nothing validated against.
@@ -516,6 +532,7 @@ openings, so the same complaint still reproduced with everyone else.
 - Verification: `pnpm check` green (33 files / 675 tests, 99 entities 0/0, skills check).
 
 ## 2026-11-26 — M1-T07 (save, load, migrations) held to the test contract
+
 - The module already wrote a v1 envelope and refused bad input with a typed `SaveError`,
   but the migration table was a bare `Record<version, fn>`, the v0 save was an inline
   object, and no save was ever checked in.
@@ -541,6 +558,7 @@ openings, so the same complaint still reproduced with everyone else.
 - Verification: `pnpm check` green (34 files / 697 tests, 99 entities 0/0, skills check).
 
 ## 2026-11-26 — M1-T08 (scenario runner) held to the test contract
+
 - The runner already played a `commands` list through `reduce`, checked `path` assertions
   against the final state and printed a trace, but it had no entry kinds beyond commands,
   no event or per-step assertions, if-chains instead of matcher registries, and a trace
@@ -567,6 +585,7 @@ openings, so the same complaint still reproduced with everyone else.
 - Verification: `pnpm check` green (35 files / 711 tests, 99 entities 0/0, skills check).
 
 ## 2026-11-26 — M1-T08 closed out against the milestone bullets
+
 - Audited each bullet against the repo: scenario JSON with overrides, commands, state and
   event assertions and per-step assertions (`scenario.slice.day-and-save`); both
   registries; the runner under Vitest; the fixture scenario; `tools/simulate.ts`.
@@ -584,6 +603,7 @@ openings, so the same complaint still reproduced with everyone else.
 - Verification: `pnpm check` green (35 files / 716 tests, 99 entities 0/0, skills check).
 
 ## 2026-11-26 — M1 close-out audit (no new task remains in M1)
+
 - Walked every M1 bullet against the repo instead of the previous summaries: `state` (v1
   Zod schema, readable paths, 2 public-surface contracts), `time` (day counter, one month
   table, year-boundary vector), `rng` (six streams, seed-hash vector), `dsl` (13 condition
@@ -601,6 +621,7 @@ openings, so the same complaint still reproduced with everyone else.
 - Verification: `pnpm check` green (35 files / 716 tests, 99 entities 0/0, skills check).
 
 ## 2026-11-26 — Maps carry buildings, terrain and borders
+
 - The three sketches gained visible structure, all presentation over knowledge. The
   quarter sketch draws a footprint per activity (size by kind) with its number on the
   building instead of a numbered dot; regional and world sketches draw authored
@@ -616,6 +637,7 @@ openings, so the same complaint still reproduced with everyone else.
 - Verification: `pnpm check` green (36 files / 730 tests, 99 entities 0/0, skills check).
 
 ## 2026-11-26 — Reconciliation before Gate A (no code task)
+
 - Compared the approved plan to the tree rather than to STATUS: M0–M3 have zero unchecked
   boxes and everything they name is on disk (fifteen engine modules, two packs, tools,
   save fixtures, five scenarios); M4-T04 is done; M4-T01, M4-T03 and M4-T05 need recorded
@@ -628,6 +650,7 @@ openings, so the same complaint still reproduced with everyone else.
 - Verification: `pnpm check` green (36 files / 730 tests, 99 entities 0/0, skills check).
 
 ## 2026-11-26 — A playtester agent (supplementary evidence)
+
 - Added the first canonical agent, `.agents/agents/sotw-playtester/`: it plays the slice in
   the running app as one of the three M4 personas (trader, curious traveller, helper),
   records bugs with severity and reproduction, friction, ideas with pillar/cost, and
@@ -642,6 +665,7 @@ openings, so the same complaint still reproduced with everyone else.
 - Verification: `pnpm check` green (36 files / 730 tests, 99 entities 0/0, skills check).
 
 ## 2026-11-26 — First agent playtest session (curious traveller)
+
 - Ran the slice as a first-time curious traveller in the real app (dev server, seed
   `curious-1126`, uncommitted tree on `35d5426`): title → opening → Hannu → Ugarit place,
   Yada and Tiro → crossing known → coastal passage → anchorage, patrol toll, anchorage
@@ -649,7 +673,7 @@ openings, so the same complaint still reproduced with everyone else.
   Seven in-game days, ~35 minutes. Report:
   `docs/playtests/agent/2026-11-26-curious-traveller.md`.
 - Documented the run path in `docs/playtests/README.md` ("Starting a session"): `pnpm
-  install`, `pnpm dev`, open `http://127.0.0.1:5173`, Begin → seed → Step ashore, with a
+install`, `pnpm dev`, open `http://127.0.0.1:5173`, Begin → seed → Step ashore, with a
   pre-session `pnpm simulate` smoke check that is explicitly not a session.
 - Findings came from the build, not the design: 7 bugs, 8 friction rows, 6 ideas and
   seven §22.1 verdicts (1 strong, 2 promising, 1 weak, 3 not enough evidence). The two
@@ -661,6 +685,7 @@ openings, so the same complaint still reproduced with everyone else.
 - Verification: `pnpm check` green (36 files / 730 tests, 99 entities 0/0, skills check).
 
 ## 2026-11-26 — Period units on screen
+
 - Money now reads in shekels of silver and cargo in minas, the units Ugarit actually
   weighed: purse, Status, Save summary, market column and prices, route fares and
   capacity, cargo totals and per-good weight. New `src/ui/units.ts` (`shekels`, `minas`,
@@ -677,6 +702,7 @@ openings, so the same complaint still reproduced with everyone else.
 - Verification: `pnpm check` green (37 files / 738 tests, 99 entities 0/0, skills check).
 
 ## 2026-11-26 — Beats as pages: one line, one picture, no counter
+
 - Paced prose no longer accumulates or counts itself. A passage shows one beat beside the
   picture that belongs to it (speaker portrait in a scene, the place's hero on arrival,
   nothing where no art exists), with progress as a row of bronze dots instead of "1 of 8".
@@ -692,6 +718,7 @@ openings, so the same complaint still reproduced with everyone else.
 - Verification: `pnpm check` green (37 files / 745 tests, 99 entities 0/0, skills check).
 
 ## 2026-11-26 — Reader verified and repaired at phone, mid and desktop widths
+
 - Drove the running slice at 390, 768 and 1280 and measured each reader state (place
   introduction pacing and complete, scene pacing and complete, journal entry, conversation
   log): one beat, image beside it, bronze dots, no counter, no growth across Continues,
@@ -727,6 +754,7 @@ openings, so the same complaint still reproduced with everyone else.
   overlap, no counter.
 
 ## 2026-11-26 — Words shown in their own script, with the reading in parentheses
+
 - Convention (docs/CONTENT.md, _Words in their own script_): a word from a language whose
   writing is attested appears in that script, followed by its reading in parentheses; a
   name invented for the game stays in transliteration; the sign-level source goes in the
@@ -749,6 +777,7 @@ openings, so the same complaint still reproduced with everyone else.
   (3) carry every sign with its reading, no entry overflow, no horizontal scroll.
 
 ## 2026-11-26 — Proven glyphs and the written name in play
+
 - Rendering proved against a deliberate placeholder instead of inferred from widths: each
   script word was drawn to canvas in the app's computed prose font at 64px beside a
   private-use glyph (U+E000), and checked three ways — word bitmap differs from the
@@ -770,6 +799,7 @@ openings, so the same complaint still reproduced with everyone else.
   adds the reading/place styles. 40 files / 764 tests.
 
 ## 2026-11-26 — The world before the traveller, and no copy for the developer
+
 - Title screen opens with the state of the world (inherited cities, law, writing,
   temples; bronze, copper from Cyprus, tin from the ends of the earth), then the
   arrival, the powers and the trader. `src/ui/title.ts` holds the five paragraphs.
@@ -782,6 +812,7 @@ openings, so the same complaint still reproduced with everyone else.
 - Verification: pnpm check green, 41 files / 771 tests, content:lint 0/0.
 
 ## 2026-11-26 — The crossing, played end to end and repaired
+
 - Played a new run with the real controls at 390 and 1280: title, name, opening scene,
   Ugarit market (bought oil), Tiro (worked the passage), coastal crossing with anchorage
   and harbour-check scenes, Cyprus market (sold oil, bought copper), Kinyras and the
@@ -798,6 +829,7 @@ openings, so the same complaint still reproduced with everyone else.
   42 files / 778 tests, content:lint 0/0.
 
 ## 2026-11-26 — Non-oil holds, cargo-aware scenes and visible regard
+
 - Played seed `wanderer-4` twice with cargo that was not oil jars: grain at 390 px, copper
   and a measure of grain at 1280 px. Both reached the cargo-loss vignette on the first
   night ("the grain has gone into the water", "the copper has gone into the water"), lost
@@ -812,6 +844,7 @@ openings, so the same complaint still reproduced with everyone else.
   pnpm check green, 43 files / 798 tests, content:lint 0/0. Nothing committed.
 
 ## 2026-11-26 — Cargo fix locked into a scenario; playtesting budget cut
+
 - Added `scenario.slice.cargo-hold`: sails with two copper and one grain, resolves the
   cargo-loss scene, and asserts the copper dropped to one while the grain survived. This
   locks the hard-coded-cargo repair without a browser run; `tools/simulate.test.ts` now
@@ -822,6 +855,7 @@ openings, so the same complaint still reproduced with everyone else.
 - pnpm check green: 43 files / 799 tests, content:lint 0/0. Nothing committed.
 
 ## 2026-11-26 — The world behind the text: backdrop, palette, motion
+
 - Added `src/ui/backdrop.tsx`: one fixed backdrop with two cross-fading layers, slow drift
   and a tinted scrim. `backdropFor` picks the speaker's portrait in a scene, then the
   current place's art, then the destination of a journey, then the harbour.
@@ -838,6 +872,7 @@ openings, so the same complaint still reproduced with everyone else.
   portrait; no console errors. Nothing committed.
 
 ## 2026-11-26 — Visual language and flow held up in two real playthroughs
+
 - Ran the slice at 1280 and 390 from Begin to the return sale: title, creation, both
   harbours, journey scenes and waypoints, both markets, journal, codex, save, reload and
   loading back in. Backdrops tracked place and speaker; art returned 200/304; no console
@@ -853,6 +888,7 @@ openings, so the same complaint still reproduced with everyone else.
   green, 44 files / 806 tests, content:lint 99 entities, 0/0. Nothing committed.
 
 ## 2026-11-26 — Reduced motion proven over CDP; Continue made honest
+
 - Drove a headless Chromium via CDP at 1280 and 390, emulating
   `prefers-reduced-motion: reduce` with `Emulation.setEmulatedMedia`. Backdrop drift,
   crossfade (`transition: 0s`) and screen entrance were all suppressed; opacity stayed
@@ -865,6 +901,7 @@ openings, so the same complaint still reproduced with everyone else.
 - `pnpm check` green, 44 files / 807 tests, content:lint 0/0. Nothing committed.
 
 ## 2026-11-26 — Sibtu's promised tomorrow is actually queued
+
 - Reproduced the loop against the authored pack: the story branch reached the “Tomorrow.
   Ask me tomorrow…” node without scheduling `evt.ugarit.refugee-ask`; only the two “Do
   you need anything?” choices scheduled it.
@@ -875,6 +912,7 @@ openings, so the same complaint still reproduced with everyone else.
   `pnpm check` green, 44 files / 808 tests. Nothing committed.
 
 ## 2026-11-27 — What an answer costs is said beside it
+
 - Scene answers now carry a derived cost: silver, goods given up, cargo lost and days
   spent, read from the choice's effects by `choiceCost()` in the narrative module. The
   scene view hands it to the UI and the choice shows `Costs …` under its line, visible
@@ -886,10 +924,11 @@ openings, so the same complaint still reproduced with everyone else.
   44 files / 814 tests, content:lint 99 entities 0/0. Nothing committed.
 
 ## 2026-11-27 — Every spend is priced where it is decided (live pass)
+
 - Drove the running dev build in the thread preview. Priced dialogue answers now show a
   bold bronze line under the answer: the Yada lesson (`Costs 5 shekels`, purse 40 → 35),
   Shipti's room (`Costs 3 shekels`), the checkpoint (`Costs 6`, `Costs 10`, `Costs 4
-  shekels`), Belet's oil (`Costs 1 olive oil`), Ada's tin (`Costs 1 tin`), Sibtu's loan
+shekels`), Belet's oil (`Costs 1 olive oil`), Ada's tin (`Costs 1 tin`), Sibtu's loan
   (`Costs 15 shekels`), and the cargo shift (`Costs 1 cargo item`). Unavailable answers
   show the cost and the requirement reason, in that order.
 - Fixes this pass: cost line raised to 0.84rem/600 for legibility; market price cells now
@@ -908,6 +947,7 @@ openings, so the same complaint still reproduced with everyone else.
   content:lint 99 entities 0/0. Nothing committed.
 
 ## 2026-11-27 — Protagonist answers that contradicted themselves
+
 - A locked answer's reason was rendered inside the answer button, so the traveller's line
   and the narrator's denial were one utterance: "I have tin. / Costs 1 tin / You have no
   tin, and she does not buy the idea of tin." The reason now sits below the button, in
@@ -931,6 +971,7 @@ openings, so the same complaint still reproduced with everyone else.
   committed.
 
 ## 2026-11-27 — Scenes that charged nothing for what they announced
+
 - Swept every dialogue, event and journal in the slice for narration that claims a payment,
   handover, possession or state change the effects never apply, and made each one true.
 - Harbour gate: the ledger announced a two- or three-shekel tax on oil that no effect took.
@@ -979,6 +1020,7 @@ openings, so the same complaint still reproduced with everyone else.
   `pnpm check` green, 45 files / 829 tests; content lint 0/0. Nothing committed.
 
 ## 2026-11-27 — Who is speaking, and why the rail is closed
+
 - The sidebar said "A scene is waiting" without a name, while its navigation buttons
   stayed enabled; the store silently held the scene, so a click looked broken and the
   refusal "There is already someone speaking." named nobody. The rail now reads
@@ -997,6 +1039,7 @@ openings, so the same complaint still reproduced with everyone else.
   0 warnings. Nothing committed.
 
 ## 2026-11-27 — Sibtu's cloth: cargo, sale, and return
+
 - The bundle was only the flag `carries.sibtu-cloth`: no good, no market row, so taking it
   changed nothing the player could see and the yard had nothing to sell. The earlier fix
   had removed the journal's claim of a sale rather than modelling the errand.
@@ -1543,7 +1586,7 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
   §4 and §6.4.
 - Verification: `pnpm check` green (52 files / 995 tests, 111 entities, 16 audio assets, 0
   errors / 0 warnings); `pnpm build` green (existing >500 kB chunk warning); `pnpm
-  playtest:build` wrote 10 checkpoints. Loaded the real v2 Run A autosave, migrated it,
+playtest:build` wrote 10 checkpoints. Loaded the real v2 Run A autosave, migrated it,
   finished the return crossing in the browser, and read Reserve 8/8 in Status and the new
   route costs on the Roads screen. Loaded the crossing checkpoint, set reserve to 1, bailed
   in the squall, and confirmed the return scene, two days, cargo loss and reserve 2. Run B
@@ -1581,7 +1624,7 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
 - Save format v4 (`player.afflictions`, `rng.hazard`) with a pure migration; Status shows
   Conditions and Roads shows risk and factors.
 - Decision: ADR-0015. Design note: `docs/design/afflictions-and-road-hazards.md`.
-- Verification:   `pnpm check` green, 53 files / 1023 tests, content lint 131 entities,
+- Verification: `pnpm check` green, 53 files / 1023 tests, content lint 131 entities,
   0 errors / 0 warnings; `pnpm build` green (existing chunk warning). Browser: Roads showed
   the risk line and factors; Status showed injected thirst and fever with day and remedy.
   No natural hazard scene was walked in the browser; the scenario trace and tests cover
@@ -1979,6 +2022,7 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
   and named: net, shelf, gate desk and the archive board have no approved source plate.
 - Verification: art and beat-art tests 207 passed; `pnpm check`, `pnpm build`,
   `pnpm art:ledger`.
+
 ## 2026-11-28 — M4b art debt — Shipti, Hannu and Yada
 
 - Finished `dlg.cyprus.shipti.inn` (14), `dlg.ugarit.hannu.gate` (12) and
@@ -1994,6 +2038,7 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
   browser pass over Shipti, Hannu, Yada and Belet’s unverified beats.
 
 ## 2026-11-28 — M4b art debt — figure pass on the new plates
+
 - Replaced five generated Cypriot plates that failed on anatomy (`shipti-mend-net`,
   `shipti-net-knot`, `shipti-net-lap`, `shipti-net-idle`, `shipti-thread`) with
   figure-free takes from the same approved reference; alt text rewritten.
@@ -2004,26 +2049,31 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
 - Notes: the archive's tablet stacks still read slightly like bound books (M18).
 
 ## 2026-11-28 — M4b — the cloth goes to the market, not the yard
+
 - Clarified where Sibtu's cloth is sold: `dlg.ugarit.refugee-ask` (ask text, answer, scene goal), `dlg.ugarit.sibtu.ask` (answer, settle and news lines, obstacle), the two cloth journals and `journal.slice.sibtu-news` now say the market in Ugarit instead of "the yard", which was also the name of the island's copper yard. `sibtu-cloth` provenance note and `dlg.ugarit.arrival`'s work line follow; `dlg.ugarit.yada-archive` says courtyard.
 - Regenerated `docs/design/generated/{scenes,prices}.md`; re-locked the two scene contracts in `content/mechanics.lock.json` with a reason.
 - Verification: `pnpm check -- --sequential` 14/14; `pnpm art:ledger` 383 beats, debt 78; the handover scene read in the app.
 
 ## 2026-11-28 — M4b art debt — Hannu's three writing beats
+
 - `after-burned:1`, `wants:2` and `finished:1` shared near-identical crops of one bench. `hannu-board` keeps the low wide crop for `finished:1`; `hannu-reed` and `hannu-board-down` were generated against `prologue-gate.jpg` as a stylus-alone macro and a closed tablet with the tools laid down and a cord over the edge. Alts rewritten; a wet-slip take that read as wet dough was rejected.
 - Verification: `pnpm art:ledger` 383 beats, debt 78; `pnpm check -- --sequential` 14/14; both beats read in the app with the new plates.
 
 ## 2026-11-28 — M4b art debt — Hannu's written board
+
 - `finished:1` still read as the same bench-with-tablet as `after-burned:1`, so `hannu-board` was regenerated as a worked board leaning back against the gate jamb with sparse wedge cuts pressed across its face — upright and leaning, unlike the flat closed tablet. Rejected takes: a raised-bezel board that read as a modern framed panel (and the earlier wet-slip board-down).
 - Hannu's tally is now nine cropped plates and three generated. Alts for `finished:1` rewritten; the other plates' alts untouched.
 - Verification: all three writing beats read in the app with their own files and alts; `pnpm art:ledger` 383 beats, 0 missing, 0 stale, debt 78; `pnpm check -- --sequential` 14/14.
 
 ## 2026-11-28 — M4b — names carry a colour, and the emphasis comes back
+
 - The prose now distinguishes what a reader has to keep track of: a place is set in bronze, a person in ink-blue. The lists are derived (`src/ui/terms.ts`): destination and character names from the content index, plus the five neighbouring places the copy already names (Alashiya, Enkomi, Egypt, Thebes, Giza). Matching is case sensitive and whole-word, so "the market" and "the yard" stay body colour, a name inside an authorial bold stays bold, and a possessive reads as its name. `parseRuns` takes an optional terms argument; `Rich` renders `.name-place` / `.name-person`. Settings carries a "Colour names" switch, on by default, stored per device and applied from the first screen.
 - Restored the authored bold that the prose passes had thinned: prices, sums and day counts in 35 text fields across 29 files, plus one hand-picked phrase per journal entry (`**the debt**`, `**the count is short**`, `**Ninshubur**`). Choice labels were left plain on purpose: a button already stands out, and the label is part of the mechanics the guard hashes.
 - `docs/CONTENT.md` §"Pacing and emphasis" now states the rule: spend the two or three bolds on a price or a deadline, never on a choice label, and tone is presentation, never content.
 - Verification: story tests 27 (six new tone cases); `pnpm check -- --sequential` 14/14; `pnpm content:guard` unchanged; browser pass — Ugarit bronze in the destination intro, Sibtu lapis in the journal, the switch turning bronze off and on, codex bolds visible.
 
 ## 2026-11-28 — M4b — the bolds are chosen, not counted
+
 - Walked all 43 dialogue files, 10 codex entries, 2 destination intros, 34 events and 18 journals beat by beat and chose 85 phrases by hand: the person to see, the place to go, the object to carry, the debt, the hour, the obligation. Spread over 38 files (31 dialogues, 5 codex entries, the follow-up event, the opening journal); the automatic price/day pass from earlier in the day stays underneath.
 - One or two per beat at most, never a phrase twice in a beat, never a choice label. Beats that only set a scene, show a habit or land a joke were left plain on purpose: the ambient observations (22), both night passages, the travel reaction beats (cargo shift, squall, spring, wreckage, quiet night), the charcoal and gate-queue results, the mystery's emotional beats, and the `passing`/`again` lines that repeat a bold already given.
 - Trimmed three beats that had grown past the cap (`codex/shekel` had three, two prologue beats had four and five): the prologue now relies on the name tone for places and keeps `**Passage to Cyprus**` and `**a hinge**` as its guidance. Un-bolded the one choice label the earlier price pass had caught (`Pay her two shekels.`) and moved `travel-checkpoint`'s bold off `his fee` so the coherence test still reads the sentence as written.
@@ -2031,11 +2081,13 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
 - Verification: `pnpm check -- --sequential` 14/14 (content:guard 43 dialogues unchanged, prose:lint clean, 1272 tests); a beat-by-beat audit script reports 403 beats, 134 with a bold, 269 plain, 0 beats over two bolds, 0 repeated phrases, 0 bolded choice labels; `pnpm art:ledger` 383 beats 0 missing 0 stale; browser pass on `dlg.ugarit.hannu.gate` greet ("**the market is up the hill**" now shown in the prose) and the Colour names switch off/on around it.
 
 ## 2026-11-28 — the journal and the conversation log become navigable
+
 - The journal was one long column of every entry, each paced behind its own Continue, with the transcript folded into a `<details>` at the bottom. It is now an index beside the entry, the same two-pane reading the codex already uses: newest entry open by default, every other entry one click away, a count, and a filter over titles and text (`filterJournalEntries` in `src/ui/journal.ts`). At a narrow stage the index stacks above the entry, as the codex does.
 - The conversation log is a peer view rather than a footnote: its own tab with a live count, a search over speakers and words said (`filterLogLines`), and a day picker built from the days the log actually holds (`logDays`). Each day is a section under its own heading, and the transcript now reads as text rather than one paced beat per line, since it is a record of what was already read.
 - Verification: `pnpm check -- --sequential` 14/14 (eleven new tests across `src/ui/journal.test.ts` and `src/ui/log.test.ts`); browser pass — 8 entries indexed, filter "cloth" narrowing to 2 of 8 with the right entry open, the log tab showing 3 lines over 1 day, search "light" narrowing to one line and an honest empty state for a miss, and the narrow layout stacking the index above the entry.
 
 ## 2026-11-28 — M4c — the narrative room
+
 - Canon is a field now: `docs/design/canon/README.md` registers what content may assume, every design document declares `status: canon|draft` in front matter (15 canon, 2 drafts, generated/briefs/cards/stories/bench exempt), and `canon:check` fails a missing status or an unregistered canon document.
 - Four approved stories (Sibtu's cloth, the palace seal, Ada's tin, the copper trade) plan 12 of the 23 scene contracts; the other 11 are legacy entries in `coverage.json` with a reason each, so a new contract without a story fails. All 23 contracts have conversation cards with node ids and effect kinds verified against the content.
 - Clarity audit at zero: two real findings fixed in prose (an inference narrated at Ada's forge, a memory the shrine should not have had) rather than allowlisted; the allowlist is empty and fails if an entry matches nothing. Briefs are budgeted by tool (5.5k characters each, 14k ceiling, packet file for leak checks), five exist, and twelve pages are the benchmark with a re-approval requirement.
@@ -2043,6 +2095,7 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
 - Verification: `pnpm clarity:audit` 0/0/0, `pnpm card:check` 23 cards 0 problems, `pnpm story:check` 0 problems, `pnpm bench:check` 12 pages 0 problems, `pnpm room:brief --check` 5 briefs 0 problems, `pnpm check -- --sequential` 19/19.
 
 ## 2026-11-28 — M5 — the world model and the timeline
+
 - Time is derived, not stored (ADR-0022). `eras/`, `calendars/`, `seasons/`, `phases/`, `observances/` and `astronomy/` are authored content; `src/engine/time/timeline.ts` answers `eraAt`, `phaseAt`, `seasonAt`, active observances, astronomy, market multiplier, risk delta and seasonal closure from the day alone, over structural read-only maps so content can call it without an import cycle. `deriveDayContext` composes the date, phase, climate, weather, observances, the one reported sign, the events the traveller has actually learned of, and the modifier summary. Weather is `hash32(seed|day|weather|region)` over authored copy: stable, never a draw.
 - Facts are declared in `facts/*`, asserted into `world.facts` with validity windows, and cited by knowledge and rumors (ADR-0023). Asserting a revision closes the earlier window the day before; an undeclared id returns a reason; `contradictions` reports two live values or an exclusive pair instead of picking a winner. `content:lint` now fails a `knowledge` or rumor citation of an undeclared fact — which is how the 21 previously unchecked ids got definitions.
 - Propagation is a closed vocabulary with one applier per kind: thirteen kinds, authored order, a `PropagationClamped` event on refusal, `afterDays` deferred into `world.pending` (stripped of its own delay, so a deferred change applies when it fires rather than waiting again). The scheduler fires pending work and due rumors before due events, orders the queue by day, then authored `priority`, then id, and `continueJourney` re-checks a road slot's eligibility instead of playing a scene the world has ruled out.
@@ -2053,6 +2106,7 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
 - Verification: `pnpm check` 20/20 (1,423 tests), `pnpm build` green, `pnpm timeline:validate` 0 problems, `content:lint` 205 entities 0 problems, `canon:check` 0 problems (it now parses the canon JSON and checks every fact row carries an id and a taughtBy list; the fact list lives at `docs/design/canon/facts.json`, beside the register).
 
 ## 2026-11-28 — M6 opening — one dialect, characters, itineraries, obligations, arcs
+
 - Interface copy is now held to two rules by `src/ui/copyRules.ts` and `src/ui/copy.test.ts`: American spelling in everything a player reads (JSX text, sentences, alt text) and notes that teach a rule or a place instead of disclaiming the drawing. Place and deed kinds render through `src/ui/labels.ts`, because `harbour` and `travelled` stay ids; the map footnote and two map notes that described the sketch were rewritten or removed, `Colour names` and `a day's labour` were fixed, and the alt text lost its `grey`/`traveller`.
 - `CharacterDef` gained position, allegiances, fame, household, worldview, appearance brief, itinerary, arcs and `reactionRules` (a closed response vocabulary); `CharacterState` gained fame, position, allegiances and a coarse memory. `narrative/validate.ts` checks home, culture, languages, ties, itinerary references, reaction triggers (moment, event or declared fact), remembered facts and the per-region tier budget. `narrative:check` is the twenty-first gate.
 - Save **v9**: `migrateV8ToV9` gives every known character an empty slate and copies slice dialogue flags that name them (`amnit.harbour` → `characterStates[id].flags.harbour`), leaving the player flag alone; `characterFlag` reads the character first. Fixtures regenerated, v7/v0 goldens updated, ADR-0007 amended.
@@ -2063,6 +2117,7 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
 - Verification: `pnpm check` 21/21 (1,467 tests), `narrative:check` 0 problems, `prose:lint` 0/0, `content:lint` 0 problems.
 
 ## 2026-11-28 — M6-T03 and T05 — the band a player reads, and characters who answer
+
 - The Status screen gained **Promises** and **Stories in motion**. A promise prints the
   creditor's band (`warm`, `wary`…) with its due day and outcome; an arc prints its owner's
   band and whether it is moving where the player is not. No raw dimension score reaches the
@@ -2093,6 +2148,7 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
 - Verification: `pnpm check` 21/21, `pnpm build` green, `narrative:check` 0 problems.
 
 ## 2026-11-28 — M6-T06–T10 — lineages, recognition, storylets, memory, the auditor and the merchant's arc
+
 - **Families** are authored entities in `families/` (three in the slice: the Cypriot smithy,
   Amnit's household, Shipti's household). `advanceGenerations` runs at new game and on every
   time advance, marks `family.generation`, applies each inheritance rule once
@@ -2123,6 +2179,7 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
   `narrative:check` 0 problems, 1,530 tests in 86 files.
 
 ## 2026-11-28 — visible-surface pass — the M6 screens, rendered and read
+
 - **The app is rendered in tests.** `src/ui/App.render.test.tsx` renders the real `<App />`
   over the real pack and a seeded save (an open `promise.amnit.witness`, `arc.amnit.ledger`
   at `island-check`, Amnit's memory and a player-known note, `journal.slice.amnit-met`, and
@@ -2152,6 +2209,7 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
   `narrative:check` 0 problems, `docs:check` 0 problems. Nothing pushed.
 
 ## 2026-11-28 — browser review, milestone audit and the guardrails it produced
+
 - **Browser review (real app, seeded save).** Continued a save with an open witness promise,
   a started ledger arc, a character-memory note and an activated second generation. Checked
   the Status promises/arcs sections, the People note, the Journal entry, the Cypriot
@@ -2182,6 +2240,7 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
 - Verification: `pnpm check` 21/21 twice in a row, 1,542 tests in 88 files.
 
 ## 2026-11-29 — reader model, room review and bounded slice breadth
+
 - Added `docs/design/07-player.md` and wired the reader test into the story template,
   `story:check`, `room-brief`, the clarity rubric, the narrative-room skill and
   `TOOLING.md`. Filled `## Reader` and `## Review` in the four existing stories.
@@ -2199,6 +2258,7 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
   at desktop and 390 px. Not committed or pushed.
 
 ## 2026-11-29 — status reconciliation after the reader and breadth pass
+
 - Corrected the status surfaces: M4 is closed with four accepted evidence gaps under
   ADR-0017; M4b, M5 and M6 are closed; M7 is next and unblocked; M8 is blocked by M7 only.
   Removed the stale "M4 evaluation is open" handoff and updated the PLAN board from its
@@ -2214,6 +2274,7 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
   working tree remains uncommitted and unstaged.
 
 ## 2026-11-29 — M7-T01 factions, currents and institutional obligations
+
 - Extended `FactionDef` with ideology, goals, resources, hierarchy, territory, members,
   symbols, rituals, phase states, parent/currents, relationships, authored institutional
   obligations and conflicts. Existing minimal faction files remain valid until T09.
@@ -2233,6 +2294,7 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
   pushed and no PR opened.
 
 ## 2026-11-29 — M7-T02a/T02b passes, gates and political consequences
+
 - Split M7-T02 into two sessions in the milestone file, the way M4b and M4c were split,
   because the model and the slice content are separate passes.
 - Added `narrative.passes`: a right with an issuer, authority, grant day and revocation,
@@ -2301,6 +2363,7 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
 - Verification: `pnpm check` 21/21; `pnpm build`. Committed as M7-T03a, T03b and T03c.
 
 ## 2026-11-29 — M7-T03c playtest — the four knacks proved in play, three defects fixed
+
 - Played a fresh save through all four beats by ordinary navigation: the temple hymn
   (customs, day 3), the checkpoint (reference, day 6), the shrine (bargain, day 10) and the
   harbour talk (road-fare, day 31), each granted once with its reason, all four on Status,
@@ -2334,6 +2397,7 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
   their answers by id. `pnpm check` 21/21 and `pnpm build` on the final tree.
 
 ## 2026-11-29 — M7-T03c playtest — the bargain's top tier and the fare that floors at nothing
+
 - Proved the bargain cap in play on a fresh save taken by ordinary navigation: the market
   read 2% (basic, no knack), 8% after the shrine's bargain plus the market beam (basic plus
   the knack's step plus one struck bargain), 12% after the Cyprus broker's news, and still
@@ -2361,6 +2425,7 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
   1,690 tests in 98 files, `pnpm build`. Nothing committed, nothing pushed.
 
 ## 2026-11-29 — standing counsel: a person to ask when the thread goes quiet
+
 - The slice could dead-end a player who missed a line. The palace gate names a scribe who
   wants a name the palace already knows, the inn keeps rooms for people it can name, and a
   debt sits on the Status screen with nobody to ask about it — each fact authored, none of
@@ -2393,6 +2458,7 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
   `NARRATIVE_SYSTEMS.md` §16, `docs/design/07-player.md` §7 and ADR-0031. Not committed.
 
 ## 2026-11-29 — the guest line only: address forms stop captioning every stranger
+
 - The culture address line was printing on every scene with a named speaker, so every
   levantine conversation opened with the same ethnographic sentence ("A stranger is named
   by trade or origin before his own name is asked for") above the beat that was already
@@ -2413,6 +2479,7 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
   `pnpm build`. Not committed.
 
 ## 2026-11-29 — T03 audit: the religion codex unlocks on a power, and the plan is proved end to end
+
 - Audited T03a/T03b/T03c against the approved plan rather than against the previous
   session's summary. Everything numbered in the plan is present: culture names and address
   forms, labelled notes with observance ids, `PowerSchema`/`ReligionSchema`/`CultSchema`
@@ -2441,6 +2508,7 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
   problems. Not committed.
 
 ## 2026-11-29 — counsel coverage proves the answer, not the declaration
+
 - Review catch: `model:check` counted a gate or promise as covered as soon as its id appeared
   in a speaker's `threads` list. A person could "cover" the palace gate with an advice hub
   that never mentioned the palace, and the gate would still pass.
@@ -2462,6 +2530,7 @@ smithy illustration showed a man, contradicting Ada's dialogue and portrait.
   conversation's answer or it does not count.
 
 ## 2026-11-29 — counsel: the answer node declares its thread
+
 - Second review catch on the same feature: a `counsel.threads` array, even with node ids, is
   still a list maintained beside the graph. Pointing the toll thread at the reachable
   `advice-work` passed, because "a hub answer exists" is not "this person answers this".
@@ -2491,6 +2560,7 @@ gate.ugarit-crossing-toll but is part of the conversation, not an answer to it` 
   `model:check` 0 errors on the real pack.
 
 ## 2026-11-29 — M7-T03c — A bargain is a deed, not a flag the engine knows
+
 - Review fix (ADR-0030): the haggling ladder no longer reads a closed list of content flag
   names. `bargainSteps` counts distinct `bargained` deeds in the ledger, and the four slice
   counters record one through the ordinary `deed` effect with their own ids and subjects,
@@ -2670,8 +2740,7 @@ gate.ugarit-crossing-toll but is part of the conversation, not an answer to it` 
 - T05's availability checkbox had engine tests for phase/faction closure, but the real
   slice authored no row that could disappear in play: Ugarit's only conditioned row was
   pinned to the one phase that is always active.
-- Ugarit's incense seller now closes at palace suspicion 1, before the market gate shuts at
-  2. A slice-breadth test reads the real pack, shows the row, raises suspicion, and shows
+- Ugarit's incense seller now closes at palace suspicion 1, before the market gate shuts at 2. A slice-breadth test reads the real pack, shows the row, raises suspicion, and shows
   it gone. `pnpm check` 21/21, 1,802 tests in 103 files.
 
 ## 2026-11-29 — T06 close-out — prove the contract edges
@@ -3097,7 +3166,7 @@ gate.ugarit-crossing-toll but is part of the conversation, not an answer to it` 
 ## 2026-11-30 — M8c: the foundation pass
 
 - **The handoff is data now.** `STATUS.md` carries `Active milestone`, `Active milestone
-  file` and `Active task: M8b-T01`. A shared `tools/lib/active-task.ts` parser resolves the
+file` and `Active task: M8b-T01`. A shared `tools/lib/active-task.ts` parser resolves the
   task against its milestone file; `task:brief` prints that task and its unchecked
   acceptance (with `--json`), `task:finish` names the resolved file and refuses a missing
   or closed task, and `docs:check` fails a handoff that cannot resolve. Tests cover a prose
@@ -3153,7 +3222,7 @@ gate.ugarit-crossing-toll but is part of the conversation, not an answer to it` 
   `$ref` into the shared table, every local `$ref` resolves, no definition nests its own
   `$defs`, rendering is deterministic, and the output stays under 400 KiB.
 - Verification: `pnpm schema:export`, `pnpm schema:check`, `pnpm vitest run
-  tools/schema-export.test.ts` (5 tests).
+tools/schema-export.test.ts` (5 tests).
 - M8c confirmed end to end after the change: `task:brief --json` resolves `M8b-T01` in
   `docs/milestones/M8b-situations.md` with five open criteria and no problems;
   `task:finish` prints that file and task. Removing one accepted copy entry from the
@@ -3416,3 +3485,73 @@ gate.ugarit-crossing-toll but is part of the conversation, not an answer to it` 
   the arc/director tests and the Status render fixture.
 - This is an agent speedrun, not human evidence: M8b-T06 remains open for the deferred
   post-M9 session. `pnpm check` 28/28, 2,186 tests in 128 files, 35.7s.
+
+### M9 road opening — dossiers, phase tables and playable spine (2026-12-01)
+
+- Chose the final nine-destination slate: Ugarit, Cyprus, Byblos, Kadesh, Hattusa, Rhodes,
+  Knossos, Pylos and Mycenae. Kadesh is the researched Canaanite inland node; Rhodes is the
+  sea-road hinge; the paired Cypriot, Cretan and mainland candidates are resolved to the
+  existing or named destinations.
+- Wrote a dossier with all ten template sections and a phase table for every in-scope
+  destination. The dossiers record sources, unresolved claims and the fact that independent
+  historical review is still open (M9-T07). No reviewer is invented.
+- Authored the road as eight existing route atoms with scheduled services, one hard
+  Kadesh–Hattusa requirement (Akkadian basic or Carchemish court standing) and one-time
+  arrival events that unlock the next route. There is no new travel subsystem, clock,
+  currency or reputation meter.
+- Added Byblos, Kadesh, Hattusa, Rhodes, Knossos, Pylos and Mycenae as route nodes with
+  markets, passage and phase membership; added the Anatolian and Aegean regions and phases,
+  plus Canaanite, Hittite and Mycenaean Greek language families. The wider destination
+  activities, cast, factions and per-destination storylets remain open.
+- Added shared road-opening storylet pools and replayed the chain. The intended scenario
+  runs Ugarit → Cyprus → Byblos → Kadesh → Hattusa → Rhodes → Knossos → Pylos → Mycenae
+  with every arrival flag set and no pending scene; the gate scenario is refused at Kadesh
+  without Akkadian or court standing. The three M8b Cyprus collection routes were replayed
+  after the travel changes and still reach settlement.
+- This is agent scenario evidence only. No human playtest or browser session was performed;
+  M8b-T06 remains unchecked and deferred to the single consolidated session after the roads
+  are playable.
+
+### M9 road invariants — replay-asserted arrival and director order (2026-12-01)
+
+- The M9 road replay now opens through `newGame`, follows the Cyprus arrival into the Amnit
+  collection, settles it, returns to Cyprus and arrives a second time, then walks the full
+  Byblos–Mycenae chain. It asserts two `JourneyArrived` events at Cyprus against one
+  `evt.cyprus.arrival` firing and one arrival-scene presentation, so a second arrival cannot
+  silently replay the scene.
+- Added replay assertion matchers for partial-event counts, ordered event subsequences and
+  no-repeat-per-day checks. The road asserts the collection's `FlagSet` precedes its
+  `ArcAdvanced`, and no arc advances twice on one in-world day.
+- Fixed the director cause this exposed: a beat whose successors were all condition-blocked
+  was advanced again every day. The stranded check now evaluates conditions and only strands
+  a beat after it has played, so an unplayed collection remains presentable while a played
+  dead end stops repeating.
+- Added a `narrative:check` guard that refuses any event whose scene belongs to an arc beat,
+  closing the `evt.cyprus.amnit-arrives` defect class. No current event claims an arc scene.
+- Together the road replay and that gate assert all four invariants: single arrival-scene
+  presentation, effects-before-advance ordering, one arc beat per day, and no event claiming
+  an arc-owned scene.
+- Re-ran the intended road (`scenario.m9.act1-road`), the Kadesh gate refusal
+  (`scenario.m9.act1-road-gate`) and the three M8b collection routes
+  (`scenario.slice.amnit-collection`, `-silver`, `-witness`) in the same session; all pass.
+  The road also orders the arrival event's `CharacterMoved` effect before its scene and the
+  collection's `FlagSet` before `ArcAdvanced`. `pnpm check` 28/28, 2,219 tests in 128 files;
+  `pnpm docs:check` green. Agent evidence only: no human playtest or browser session, and
+  M8b-T06 remains unchecked and deferred. Nothing was committed, pushed, merged or opened as
+  a pull request.
+
+### Speedrun branch sweep — 20 headless and 3 browser passes (2026-12-01)
+
+- Ran 20 distinct authored branches end to end: the M9 road and Kadesh gate, the act-one
+  slice, seven Amnit collection/deferral routes, both Shipti counsel routes, the three
+  checkpoint routes, Ada's blade, Tiro's revised crossing and Sibtu's news. Every run now
+  has zero errors; the only refusals are the Kadesh gate's two deliberate refusals.
+- The sweep exposed silent scenario drift: 13 scenarios had commands that no longer matched
+  the pending scene, and `pnpm check` still called them green. The runner now fails on any
+  rejected step unless the scenario declares `expectRejected`. Trimmed 22 stale commands from
+  the M9 road and 57 more from 12 other stale branches; marked the gate's two refusals as expected.
+  `playtest:review` now reports declared refusals as notes, not errors.
+- Browser passes covered the opening arrival, buying grain and booking/boarding the Cyprus
+  crossing, the harbor check, the inn room, and Shipti's held-letter branch. The repeated
+  scene warnings are travel/re-entry repeats; the stamina clamp is the guard working at full
+  reserve. No new content or route was added.

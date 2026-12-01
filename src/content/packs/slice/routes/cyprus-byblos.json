@@ -1,0 +1,93 @@
+{
+  "id": "route.cyprus-byblos",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "The cedar coast",
+  "kind": "sea",
+  "from": "dest.cyprus",
+  "to": "dest.byblos",
+  "risk": "moderate",
+  "segments": [
+    {
+      "id": "leg.cyprus-north",
+      "name": "The north coast",
+      "kind": "coast",
+      "days": 2,
+      "notes": "Working north with the island behind and the Anatolian haze ahead."
+    },
+    {
+      "id": "leg.byblos-approach",
+      "name": "The cedar coast",
+      "kind": "approach",
+      "days": 2,
+      "notes": "The land rises in long brown folds; cedar stacks appear before the town does."
+    }
+  ],
+  "modes": [
+    {
+      "id": "mode.coastal",
+      "name": "Coastal",
+      "days": 4,
+      "baseCost": 7,
+      "capacity": 20,
+      "exertion": 2,
+      "provisions": 1,
+      "hazardModifier": 0,
+      "description": "Keep the coast in sight and anchor at night. Slower, cheaper, and the master knows the shallows."
+    },
+    {
+      "id": "mode.open",
+      "name": "Open water",
+      "days": 3,
+      "baseCost": 11,
+      "capacity": 20,
+      "exertion": 3,
+      "provisions": 1,
+      "hazardModifier": 5,
+      "description": "Cut across the bend. Fewer nights, more weather, and no land to run for."
+    }
+  ],
+  "services": [
+    {
+      "id": "service.cyprus.byblos-packet",
+      "name": "The Byblos packet",
+      "mode": "mode.coastal",
+      "owner": {
+        "kind": "faction",
+        "id": "faction.ugarit.merchants"
+      },
+      "capacity": 20,
+      "fare": 7,
+      "every": 1,
+      "offset": 0,
+      "description": "The merchant house's coastal packet leaves the landing every morning. Seven shekels buys a place and twenty minas of cargo."
+    }
+  ],
+  "encounters": [
+    {
+      "event": "evt.act1.road-watch",
+      "weight": 1
+    }
+  ],
+  "encountersPerJourney": {
+    "min": 0,
+    "max": 0
+  },
+  "provenance": {
+    "confidence": "strongly-supported",
+    "sources": [
+      "Late Bronze Age Levantine coastal shipping, general"
+    ],
+    "notes": "Coastal shipping between Cyprus and Byblos is strongly supported in general terms. Times, fares and services are game abstraction."
+  },
+  "waypoints": [
+    {
+      "id": "way.cyprus-byblos.anchorage",
+      "name": "A quiet anchorage",
+      "kind": "calm",
+      "afterDays": 2,
+      "description": "A stop on the Act I road, with room for a word and a change of watch.",
+      "event": "evt.act1.road-watch"
+    }
+  ]
+}

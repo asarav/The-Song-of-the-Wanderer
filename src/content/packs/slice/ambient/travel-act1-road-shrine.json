@@ -1,0 +1,41 @@
+{
+  "id": "ambient.travel.act1-road-shrine",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "travel",
+  "cultures": [
+    "culture.levant.canaanite",
+    "culture.anatolia.hittite",
+    "culture.aegean.palace"
+  ],
+  "scope": {
+    "routes": [
+      "route.cyprus-byblos",
+      "route.byblos-kadesh",
+      "route.kadesh-hattusa",
+      "route.hattusa-rhodes",
+      "route.rhodes-knossos",
+      "route.knossos-pylos",
+      "route.pylos-mycenae"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": [
+    "road",
+    "road-shrine"
+  ],
+  "text": "A small shrine stands where two roads meet, its shelf holding a broken cup and a twist of wool. Someone has swept the step.",
+  "beatArt": [
+    "art.travel.passenger"
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 travel dossiers, general"
+    ],
+    "notes": "Roadside detail is authored for play; no specific event is claimed."
+  }
+}

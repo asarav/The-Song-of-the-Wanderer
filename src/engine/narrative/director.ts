@@ -201,12 +201,16 @@ export function runDirector(ctx: KernelContext): number {
       advanced += 1
     }
   }
-  markStranded(ctx.state, ctx.index)
+  markStranded(ctx.state, ctx.index, ctx)
   return advanced
 }
 
 /** An arc whose current beat has no authored step and no ending is stranded, not paused. */
-export function markStranded(state: GameState, index: ContentIndex): string[] {
+export function markStranded(
+  state: GameState,
+  index: ContentIndex,
+  ctx?: KernelContext,
+): string[] {
   const stranded: string[] = []
   for (const [id, runtime] of Object.entries(state.narrative.arcStates)) {
     const arc = index.arcs.get(id)
@@ -215,7 +219,10 @@ export function markStranded(state: GameState, index: ContentIndex): string[] {
     if (!beat) continue
     const endings = [...arc.resolutionStates, ...arc.failureStates]
     const isEnding = endings.some((ending) => ending.beat === beat.id)
-    runtime.stranded = !isEnding && nextBeat(arc, beat) === null
+    // A beat that has not been played yet is still presentable, even if every successor is
+    // condition-blocked. Once it has been played and has nowhere to go, it is stranded.
+    const played = state.narrative.storyletCooldowns[`${arc.id}:${beat.id}`] !== undefined
+    runtime.stranded = played && !isEnding && nextBeat(arc, beat, ctx) === null
     if (runtime.stranded) stranded.push(id)
   }
   return stranded

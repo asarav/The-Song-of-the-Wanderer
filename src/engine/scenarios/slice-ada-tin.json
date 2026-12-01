@@ -17,10 +17,7 @@
         "tier": "basic"
       }
     },
-    "knownDestinations": [
-      "dest.ugarit",
-      "dest.cyprus"
-    ],
+    "knownDestinations": ["dest.ugarit", "dest.cyprus"],
     "inventory": [
       {
         "item": "good.grain",
@@ -52,12 +49,6 @@
       "choiceId": "two-ingots-in-ten",
       "dialogue": "dlg.cyprus.ada.smithy",
       "node": "contract-tin"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "take-the-contract-silver",
-      "dialogue": "dlg.cyprus.ada.smithy",
-      "node": "contract-tin-paid"
     }
   ],
   "assert": [

@@ -1,0 +1,35 @@
+{
+  "id": "ambient.act1.levant-canaanite.night.last-cart",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "night",
+  "cultures": [
+    "culture.levant.canaanite"
+  ],
+  "scope": {
+    "destinations": [
+      "dest.byblos",
+      "dest.kadesh"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": [
+    "act1",
+    "night",
+    "last-cart"
+  ],
+  "text": "A cart comes in after dark and the gate is opened just wide enough for it.",
+  "beatArt": [
+    "art.land.levant"
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 destination dossiers, general"
+    ],
+    "notes": "Road-opening ambient detail. Specific people are invented."
+  }
+}

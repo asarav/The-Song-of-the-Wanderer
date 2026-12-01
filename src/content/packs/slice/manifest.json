@@ -7,21 +7,40 @@
   "entities": {
     "regions": [
       "region.levant",
-      "region.cyprus"
+      "region.cyprus",
+      "region.anatolia",
+      "region.aegean"
     ],
     "cultures": [
       "culture.levant.coastal",
       "culture.cyprus.harbour",
-      "culture.syria.emar"
+      "culture.syria.emar",
+      "culture.levant.canaanite",
+      "culture.anatolia.hittite",
+      "culture.aegean.palace"
     ],
     "destinations": [
       "dest.ugarit",
       "dest.cyprus",
-      "dest.emar"
+      "dest.emar",
+      "dest.byblos",
+      "dest.kadesh",
+      "dest.hattusa",
+      "dest.rhodes",
+      "dest.knossos",
+      "dest.pylos",
+      "dest.mycena"
     ],
     "routes": [
       "route.ugarit-cyprus",
-      "route.ugarit-emar"
+      "route.ugarit-emar",
+      "route.cyprus-byblos",
+      "route.byblos-kadesh",
+      "route.kadesh-hattusa",
+      "route.hattusa-rhodes",
+      "route.rhodes-knossos",
+      "route.knossos-pylos",
+      "route.pylos-mycenae"
     ],
     "economies": [
       "economy.levant-coast",
@@ -29,7 +48,9 @@
     ],
     "phases": [
       "phase.levant.height",
-      "phase.cyprus.harbour"
+      "phase.cyprus.harbour",
+      "phase.anatolia.empire",
+      "phase.aegean.palaces"
     ],
     "facts": [
       "alashiya.nameless-buyer",
@@ -120,7 +141,37 @@
       "ambient.travel.emar-euphrates-first",
       "ambient.travel.emar-night-camp",
       "ambient.travel.emar-orontes-ford",
-      "ambient.travel.emar-well-queue"
+      "ambient.travel.emar-well-queue",
+      "ambient.travel.act1-road-coast",
+      "ambient.travel.act1-road-water",
+      "ambient.travel.act1-road-camp",
+      "ambient.travel.act1-road-shrine",
+      "ambient.travel.act1-road-weather",
+      "ambient.travel.act1-road-night",
+      "ambient.act1.levant-canaanite.day.market-weight",
+      "ambient.act1.levant-canaanite.day.gate-list",
+      "ambient.act1.levant-canaanite.day.cedar-dust",
+      "ambient.act1.levant-canaanite.day.road-dust",
+      "ambient.act1.levant-canaanite.night.gate-lamp",
+      "ambient.act1.levant-canaanite.night.yard-dog",
+      "ambient.act1.levant-canaanite.night.roof-talk",
+      "ambient.act1.levant-canaanite.night.last-cart",
+      "ambient.act1.anatolia-hittite.day.scribe-steps",
+      "ambient.act1.anatolia-hittite.day.sheep-road",
+      "ambient.act1.anatolia-hittite.day.bread-smoke",
+      "ambient.act1.anatolia-hittite.day.gate-count",
+      "ambient.act1.anatolia-hittite.night.wall-wind",
+      "ambient.act1.anatolia-hittite.night.temple-light",
+      "ambient.act1.anatolia-hittite.night.dog-plateau",
+      "ambient.act1.anatolia-hittite.night.archive-quiet",
+      "ambient.act1.aegean-palace.day.loom-count",
+      "ambient.act1.aegean-palace.day.harbor-sails",
+      "ambient.act1.aegean-palace.day.oil-jars",
+      "ambient.act1.aegean-palace.day.palace-steps",
+      "ambient.act1.aegean-palace.night.feast-drum",
+      "ambient.act1.aegean-palace.night.bay-water",
+      "ambient.act1.aegean-palace.night.loom-lamp",
+      "ambient.act1.aegean-palace.night.gate-watch"
     ],
     "events": [
       "evt.travel.squall",
@@ -178,7 +229,20 @@
       "evt.emar.market",
       "evt.emar.night-guard-lamp",
       "evt.emar.road-story",
-      "evt.emar.temple"
+      "evt.emar.temple",
+      "evt.byblos.arrival",
+      "evt.kadesh.arrival",
+      "evt.hattusa.arrival",
+      "evt.rhodes.arrival",
+      "evt.knossos.arrival",
+      "evt.pylos.arrival",
+      "evt.mycena.arrival",
+      "evt.act1.road-arrival",
+      "evt.act1.road-market",
+      "evt.act1.road-harbour",
+      "evt.act1.road-temple",
+      "evt.act1.road-evening",
+      "evt.act1.road-watch"
     ],
     "dialogues": [
       "dlg.slice.opening",

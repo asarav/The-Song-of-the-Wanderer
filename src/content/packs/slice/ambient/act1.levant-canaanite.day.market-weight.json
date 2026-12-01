@@ -1,0 +1,35 @@
+{
+  "id": "ambient.act1.levant-canaanite.day.market-weight",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "day",
+  "cultures": [
+    "culture.levant.canaanite"
+  ],
+  "scope": {
+    "destinations": [
+      "dest.byblos",
+      "dest.kadesh"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": [
+    "act1",
+    "day",
+    "market-weight"
+  ],
+  "text": "A woman weighs a basket of grain, then weighs the stone. Nobody in the queue thinks this is strange.",
+  "beatArt": [
+    "art.land.levant"
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 destination dossiers, general"
+    ],
+    "notes": "Road-opening ambient detail. Specific people are invented."
+  }
+}

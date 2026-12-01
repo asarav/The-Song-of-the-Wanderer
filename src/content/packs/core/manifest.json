@@ -3,9 +3,16 @@
   "contentVersion": 1,
   "requires": [],
   "entities": {
-    "climates": ["climate.levant-coast", "climate.cyprus"],
-    "eras": ["era.late-bronze-age"],
-    "calendars": ["cal.levant"],
+    "climates": [
+      "climate.levant-coast",
+      "climate.cyprus"
+    ],
+    "eras": [
+      "era.late-bronze-age"
+    ],
+    "calendars": [
+      "cal.levant"
+    ],
     "seasons": [
       "season.winter",
       "season.spring",
@@ -18,18 +25,39 @@
       "obs.cyprus.copper-pouring",
       "obs.levant.harbor-market-day"
     ],
-    "astronomy": ["astro.levant.reported-eclipse"],
-    "cultures": ["culture.levant.coastal", "culture.cyprus.harbour"],
-    "religions": ["religion.levant.coastal", "religion.cyprus.harbour"],
-    "cults": ["cult.ugarit.temple", "cult.cyprus.shrine"],
+    "astronomy": [
+      "astro.levant.reported-eclipse"
+    ],
+    "cultures": [
+      "culture.levant.coastal",
+      "culture.cyprus.harbour"
+    ],
+    "religions": [
+      "religion.levant.coastal",
+      "religion.cyprus.harbour"
+    ],
+    "cults": [
+      "cult.ugarit.temple",
+      "cult.cyprus.shrine"
+    ],
     "works": [
       "work.levant.hymn-ninshubur",
       "work.levant.gate-inscription",
       "work.levant.lament-for-the-inland",
       "work.cyprus.harbour-work-song"
     ],
-    "languages": ["lang.akkadian", "lang.ugaritic", "lang.cypriot"],
-    "currencies": ["currency.silver-levant", "currency.copper-cyprus"],
+    "languages": [
+      "lang.akkadian",
+      "lang.ugaritic",
+      "lang.cypriot",
+      "lang.canaanite",
+      "lang.hittite",
+      "lang.mycenean-greek"
+    ],
+    "currencies": [
+      "currency.silver-levant",
+      "currency.copper-cyprus"
+    ],
     "goods": [
       "good.bronze",
       "good.grain",

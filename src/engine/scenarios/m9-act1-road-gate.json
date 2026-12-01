@@ -1,0 +1,52 @@
+{
+  "id": "scenario.m9.act1-road-gate",
+  "seed": "m9-road-gate-001",
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.kadesh",
+    "money": 80,
+    "capacity": 20,
+    "stamina": 8,
+    "knownRoutes": ["route.kadesh-hattusa"],
+    "knownDestinations": ["dest.kadesh"],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 4
+      }
+    ]
+  },
+  "expectRejected": 2,
+  "commands": [
+    {
+      "type": "book",
+      "route": "route.kadesh-hattusa",
+      "service": "service.kadesh.royal-road"
+    },
+    {
+      "type": "travel",
+      "route": "route.kadesh-hattusa",
+      "mode": "mode.caravan"
+    }
+  ],
+  "assert": [
+    {
+      "path": "player.location",
+      "equals": "dest.kadesh"
+    },
+    {
+      "step": 0,
+      "path": "accepted",
+      "equals": false
+    },
+    {
+      "step": 0,
+      "path": "reason",
+      "contains": "Akkadian"
+    },
+    {
+      "path": "knowledge.knownDestinations",
+      "contains": "dest.kadesh"
+    }
+  ]
+}

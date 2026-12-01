@@ -44,7 +44,7 @@ export interface ScenarioStart extends Omit<NewGameInput, 'seed'> {
   date?: string
 }
 
-export type AssertionTarget = 'state' | 'events'
+export type AssertionTarget = 'state' | 'events' | 'steps'
 
 export interface ScenarioAssertion {
   /** Resolve against the final state (default) or the run's emitted events. */
@@ -55,6 +55,12 @@ export interface ScenarioAssertion {
   equals?: unknown
   contains?: unknown
   length?: number
+  /** Count array entries matching a partial object. */
+  count?: { match: Record<string, unknown>; equals: number }
+  /** Require matching entries to appear in this order, with others between them allowed. */
+  order?: Record<string, unknown>[]
+  /** No two events of one type and key may share an in-world day. */
+  noRepeatPerDay?: { event: string; key: string }
 }
 
 export interface Scenario {
@@ -63,12 +69,16 @@ export interface Scenario {
   start: ScenarioStart
   /** When true the run opens through `newGame`, so arrival scenes fire. */
   newGame?: boolean
+  /** Rejections this branch deliberately tests. Every other rejection fails the run. */
+  expectRejected?: number
   commands: ScenarioEntry[]
   assert: ScenarioAssertion[]
 }
 
 export interface ScenarioStep {
   index: number
+  /** The in-world day after the step. */
+  day: number
   /** `command` for engine intents, otherwise the action kind. */
   kind: string
   command?: Command
@@ -92,6 +102,8 @@ export interface ScenarioResult {
   ok: boolean
   steps: ScenarioStep[]
   failures: ScenarioFailure[]
+  /** Rejections this run deliberately expected. */
+  expectedRejected: number
   finalState: GameState
 }
 
@@ -168,7 +180,7 @@ export function resolvePath(value: unknown, path: string): unknown {
   return current
 }
 
-export type AssertionKind = 'equals' | 'contains' | 'length'
+export type AssertionKind = 'equals' | 'contains' | 'length' | 'count' | 'order' | 'noRepeatPerDay'
 
 interface AssertionMatcher {
   /** `null` when the assertion holds, otherwise the readable reason it does not. */
@@ -176,6 +188,15 @@ interface AssertionMatcher {
 }
 
 const show = (value: unknown): string => JSON.stringify(value) ?? String(value)
+
+/** True when every field named by `expected` matches the corresponding field of `actual`. */
+function matchesSubset(actual: unknown, expected: unknown): boolean {
+  if (expected === null || typeof expected !== 'object') return show(actual) === show(expected)
+  if (actual === null || typeof actual !== 'object') return false
+  return Object.entries(expected as Record<string, unknown>).every(([key, value]) =>
+    matchesSubset((actual as Record<string, unknown>)[key], value),
+  )
+}
 
 /** The matcher registry. Checked in a fixed order so a failure message is stable. */
 export const ASSERTION_MATCHERS: Record<AssertionKind, AssertionMatcher> = {
@@ -205,9 +226,62 @@ export const ASSERTION_MATCHERS: Record<AssertionKind, AssertionMatcher> = {
         : `expected length ${String(assertion.length)}, found ${String(actualLength)}`
     },
   },
+  count: {
+    check: (actual, assertion) => {
+      const spec = assertion.count
+      if (!spec) return 'count needs a match and an expected total'
+      const found = Array.isArray(actual)
+        ? actual.filter((item) => matchesSubset(item, spec.match)).length
+        : 0
+      return found === spec.equals
+        ? null
+        : `expected ${spec.equals} matching ${show(spec.match)}, found ${found}`
+    },
+  },
+  order: {
+    check: (actual, assertion) => {
+      const list = Array.isArray(actual) ? actual : []
+      let at = 0
+      for (const expected of assertion.order ?? []) {
+        while (at < list.length && !matchesSubset(list[at], expected)) at += 1
+        if (at === list.length) {
+          return `expected ${show(expected)} in order, but it is missing after ${at} entries`
+        }
+        at += 1
+      }
+      return null
+    },
+  },
+  noRepeatPerDay: {
+    check: (actual, assertion) => {
+      const spec = assertion.noRepeatPerDay
+      if (!spec) return 'noRepeatPerDay needs an event type and a key'
+      const steps = Array.isArray(actual) ? (actual as ScenarioStep[]) : []
+      const seen = new Set<string>()
+      for (const step of steps) {
+        for (const event of step.events) {
+          if (event.type !== spec.event) continue
+          const key = resolvePath(event, spec.key)
+          const id = `${step.day}:${String(key)}`
+          if (seen.has(id)) {
+            return `${spec.event} ${String(key)} fired twice on day ${step.day}`
+          }
+          seen.add(id)
+        }
+      }
+      return null
+    },
+  },
 }
 
-const ASSERTION_ORDER: AssertionKind[] = ['equals', 'contains', 'length']
+const ASSERTION_ORDER: AssertionKind[] = [
+  'equals',
+  'contains',
+  'length',
+  'count',
+  'order',
+  'noRepeatPerDay',
+]
 
 function scopeOf(
   state: GameState,
@@ -242,6 +316,8 @@ function scopeOf(
     return { value: { types: events.map((event) => event.type), events } }
   }
 
+  if (assertion.target === 'steps') return { value: steps }
+
   return { value: state }
 }
 
@@ -260,7 +336,11 @@ function checkAssertion(
     if (!(kind in assertion)) continue
     const message = ASSERTION_MATCHERS[kind].check(actual, assertion)
     if (message) {
-      return { path: assertion.path, message, ...(assertion.step === undefined ? {} : { step: assertion.step }) }
+      return {
+        path: assertion.path,
+        message,
+        ...(assertion.step === undefined ? {} : { step: assertion.step }),
+      }
     }
   }
 
@@ -302,7 +382,9 @@ function openingOf(
       : createInitialState({ ...start, seed: scenario.seed })
     return { state }
   } catch (error) {
-    return { failure: { path: 'start', message: `The opening state was refused: ${reasonOf(error)}` } }
+    return {
+      failure: { path: 'start', message: `The opening state was refused: ${reasonOf(error)}` },
+    }
   }
 }
 
@@ -319,6 +401,7 @@ export function runScenario(scenario: Scenario, index: ContentIndex): ScenarioRe
       ok: false,
       steps: [],
       failures: [opening.failure],
+      expectedRejected: scenario.expectRejected ?? 0,
       finalState: createInitialState({ seed: scenario.seed, location: 'dest.ugarit' }),
     }
   }
@@ -329,7 +412,16 @@ export function runScenario(scenario: Scenario, index: ContentIndex): ScenarioRe
 
   scenario.commands.forEach((entry, stepIndex) => {
     const failed = (reason: string, kind: string, command?: Command): void => {
-      steps.push({ index: stepIndex, kind, command, accepted: false, reason, eventTypes: [], events: [] })
+      steps.push({
+        index: stepIndex,
+        day: state.calendar.day,
+        kind,
+        command,
+        accepted: false,
+        reason,
+        eventTypes: [],
+        events: [],
+      })
     }
 
     try {
@@ -343,6 +435,7 @@ export function runScenario(scenario: Scenario, index: ContentIndex): ScenarioRe
         const outcome = runtime({ state, index }, entry)
         steps.push({
           index: stepIndex,
+          day: state.calendar.day,
           kind: entry.kind,
           accepted: !outcome.rejected,
           reason: outcome.rejected,
@@ -358,6 +451,7 @@ export function runScenario(scenario: Scenario, index: ContentIndex): ScenarioRe
       const emitted = result.events.map((sequenced) => sequenced.event)
       steps.push({
         index: stepIndex,
+        day: result.rejected ? state.calendar.day : result.state.calendar.day,
         kind: 'command',
         command: entry,
         accepted: !result.rejected,
@@ -382,7 +476,24 @@ export function runScenario(scenario: Scenario, index: ContentIndex): ScenarioRe
     .map((assertion) => checkAssertion(state, steps, events, assertion))
     .filter((failure): failure is ScenarioFailure => failure !== null)
 
-  return { id: scenario.id, seed: scenario.seed, ok: failures.length === 0, steps, failures, finalState: state }
+  const rejected = steps.filter((step) => !step.accepted).length
+  const expectedRejected = scenario.expectRejected ?? 0
+  if (rejected !== expectedRejected) {
+    failures.push({
+      path: 'expectRejected',
+      message: `expected ${String(expectedRejected)} rejected step(s), found ${String(rejected)}`,
+    })
+  }
+
+  return {
+    id: scenario.id,
+    seed: scenario.seed,
+    ok: failures.length === 0,
+    steps,
+    failures,
+    expectedRejected,
+    finalState: state,
+  }
 }
 
 export function formatTrace(result: ScenarioResult): string {
@@ -401,7 +512,9 @@ export function formatTrace(result: ScenarioResult): string {
   }
 
   for (const failure of result.failures) {
-    lines.push(`${failure.step === undefined ? '!' : `! step ${failure.step} ·`} ${failure.path}: ${failure.message}`)
+    lines.push(
+      `${failure.step === undefined ? '!' : `! step ${failure.step} ·`} ${failure.path}: ${failure.message}`,
+    )
   }
 
   return lines.join('\n')
