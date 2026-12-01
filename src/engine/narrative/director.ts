@@ -13,6 +13,7 @@ import type { ArcDef, BeatDef, ContentIndex } from '../content'
 import { isBorn } from './families'
 import { placementOn } from './itinerary'
 import { remember, runReactions } from './reactions'
+import { openingNode } from './dialogue'
 import type { ArcState, GameState } from '../state'
 import type { KernelContext } from '../kernel'
 import { tryParseDate } from '../time'
@@ -134,7 +135,7 @@ export function advanceBeat(ctx: KernelContext, due: DueBeat, today = ctx.state.
   if (due.present && ctx.state.narrative.pending) return false // never interrupt a scene
   if (due.present) {
     const dialogue = ctx.index.dialogues.get(due.beat.scene)
-    const node = dialogue ? Object.keys(dialogue.nodes)[0] : undefined
+    const node = dialogue ? openingNode(ctx, dialogue) : undefined
     ctx.state.narrative.pending = { kind: 'dialogue', dialogue: due.beat.scene, node: node ?? 'start' }
     runtime.visibility = 'player-present'
   } else {
@@ -168,9 +169,24 @@ export function advanceBeat(ctx: KernelContext, due: DueBeat, today = ctx.state.
 /** Run the director for one pass, one beat per owner per day. */
 export function runDirector(ctx: KernelContext): number {
   // A beat presented as a scene stops claiming the player's attention once that scene is
-  // finished. Without this, an arc that showed one scene could never show the next.
+  // finished. Resolve its next step here, after the scene's effects, so a branch can depend
+  // on what the player just did. Without this, an arc that showed one scene could never show
+  // the next, and a resolved situation would keep re-offering itself.
+  const transitioned = new Set<string>()
   for (const runtime of Object.values(ctx.state.narrative.arcStates)) {
-    if (runtime.visibility === 'player-present' && !ctx.state.narrative.pending) {
+    const arc = ctx.index.arcs.get(runtime.arc)
+    const beat = arc?.beats.find((entry) => entry.id === runtime.current)
+    const pending = ctx.state.narrative.pending
+    const leavingPresentedScene =
+      !pending || (pending.kind === 'dialogue' && beat !== undefined && pending.dialogue !== beat.scene)
+    if (runtime.visibility === 'player-present' && leavingPresentedScene) {
+      if (arc && beat) {
+        const following = nextBeat(arc, beat, ctx)
+        if (following) {
+          runtime.current = following.id
+          transitioned.add(runtime.arc)
+        }
+      }
       runtime.visibility = 'offscreen'
     }
   }
@@ -178,6 +194,7 @@ export function runDirector(ctx: KernelContext): number {
   let advanced = 0
   const seen = new Set<string>()
   for (const due of dueBeats(ctx.state, ctx.index, ctx)) {
+    if (transitioned.has(due.arc.id)) continue
     if (seen.has(due.owner)) continue
     if (advanceBeat(ctx, due)) {
       seen.add(due.owner)

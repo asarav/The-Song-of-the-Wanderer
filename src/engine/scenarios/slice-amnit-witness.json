@@ -215,6 +215,32 @@
       "choiceId": "let-it-close",
       "dialogue": "dlg.cyprus.amnit.collection",
       "node": "done"
+    },
+    {
+      "type": "advanceTime",
+      "days": 1
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "watch-the-smoke",
+      "dialogue": "dlg.cyprus.temple-votive",
+      "node": "shrine"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "step-back-into-the-street",
+      "dialogue": "dlg.cyprus.temple-votive",
+      "node": "smoke"
+    },
+    {
+      "type": "advanceTime",
+      "days": 1
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "keep-the-scrap",
+      "dialogue": "dlg.cyprus.amnit.ledger-settled",
+      "node": "yard"
     }
   ],
   "assert": [
@@ -225,6 +251,18 @@
     {
       "path": "player.flags.amnit.collection-deferred",
       "equals": false
+    },
+    {
+      "path": "narrative.pending",
+      "equals": null
+    },
+    {
+      "path": "narrative.promises.0.id",
+      "equals": "promise.amnit.witness"
+    },
+    {
+      "path": "narrative.promises.0.status",
+      "equals": "settled"
     },
     {
       "path": "narrative.pending",

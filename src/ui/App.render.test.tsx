@@ -69,7 +69,7 @@ function seeded(): GameState {
   state.narrative.arcStates['arc.amnit.ledger'] = {
     arc: 'arc.amnit.ledger',
     owner: 'char.ugarit.amnit',
-    current: 'island-check',
+    current: 'collection',
     flags: {},
     lastAdvanced: state.calendar.day,
     visibility: 'offscreen',
@@ -173,7 +173,7 @@ describe('the rendered interface over a seeded save', () => {
     expect(text).toContain('Stand as Amnit’s witness when she collects the debt')
     expect(text).toContain('Stories in motion')
     expect(text).toContain('The winter ledger')
-    expect(text).toContain('The debt falls due in spring')
+    expect(text).toContain('The copper yard before the tide')
     expect(text).toContain('Amnit')
     expect(text).toContain('You promised')
     expect(text).toContain('No day was named.')

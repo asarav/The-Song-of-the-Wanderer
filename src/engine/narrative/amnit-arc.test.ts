@@ -71,24 +71,21 @@ function walk(keptPromise: boolean): string {
   expect(ctx.state.narrative.pending?.dialogue).toBe('dlg.ugarit.amnit.meeting')
   clearScene(ctx)
 
-  // The middle beat has an authored window; it cannot fire on the opening day.
+  // Finishing the opening queues the collection as the next step, without also playing it.
   runDirector(ctx)
   expect(ctx.state.narrative.pending).toBeNull()
 
   ctx.state = advanceDays(ctx.state, 100) // 1230-01 → 1230-04, inside the window
   runDirector(ctx)
-  expect(ctx.state.narrative.pending?.dialogue).toBe('dlg.cyprus.amnit')
-  clearScene(ctx)
-
-  // The collection confrontation is its own beat; it stays current until the yard resolves.
-  ctx.state = advanceDays(ctx.state, 1)
-  runDirector(ctx)
   expect(ctx.state.narrative.pending?.dialogue).toBe('dlg.cyprus.amnit.collection')
   clearScene(ctx)
-  ctx.state.player.flags['amnit.ledger-collected'] = true
 
-  // The collection beat carries a one-day cooldown, so the ending is offered the day after.
+  // The collection's own effects decide the ending; no second replay of the collection.
+  ctx.state.player.flags['amnit.ledger-collected'] = true
   ctx.state = advanceDays(ctx.state, 2)
+  runDirector(ctx)
+  expect(ctx.state.narrative.pending).toBeNull()
+  ctx.state = advanceDays(ctx.state, 1)
   runDirector(ctx)
   const runtime = ctx.state.narrative.arcStates[ARC]
   expect(runtime).toBeDefined()

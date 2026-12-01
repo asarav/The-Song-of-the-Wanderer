@@ -216,22 +216,6 @@
     },
     {
       "type": "chooseChoice",
-      "choiceId": "counsel-done",
-      "dialogue": "dlg.cyprus.amnit",
-      "node": "advice"
-    },
-    {
-      "type": "talkTo",
-      "character": "char.ugarit.amnit"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "go-back-to-the-yard",
-      "dialogue": "dlg.cyprus.amnit",
-      "node": "back-to-the-yard"
-    },
-    {
-      "type": "chooseChoice",
       "choiceId": "pay-now",
       "dialogue": "dlg.cyprus.amnit.collection",
       "node": "return"
@@ -260,16 +244,6 @@
     {
       "path": "player.money",
       "equals": 98
-    },
-    {
-      "step": 34,
-      "path": "accepted",
-      "equals": true
-    },
-    {
-      "step": 35,
-      "path": "command.choiceId",
-      "equals": "pay-now"
     }
   ]
 }

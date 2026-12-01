@@ -50,7 +50,12 @@
     { "type": "chooseChoice", "choiceId": "follow-her-to-the-yard", "dialogue": "dlg.cyprus.amnit", "node": "to-the-yard" },
     { "type": "chooseChoice", "choiceId": "threaten-the-yard", "dialogue": "dlg.cyprus.amnit.collection", "node": "yard" },
     { "type": "chooseChoice", "choiceId": "hold-the-yard", "dialogue": "dlg.cyprus.amnit.collection", "node": "bluff" },
-    { "type": "chooseChoice", "choiceId": "let-it-close", "dialogue": "dlg.cyprus.amnit.collection", "node": "done" }
+    { "type": "chooseChoice", "choiceId": "let-it-close", "dialogue": "dlg.cyprus.amnit.collection", "node": "done" },
+    { "type": "advanceTime", "days": 1 },
+    { "type": "chooseChoice", "choiceId": "watch-the-smoke", "dialogue": "dlg.cyprus.temple-votive", "node": "shrine" },
+    { "type": "chooseChoice", "choiceId": "step-back-into-the-street", "dialogue": "dlg.cyprus.temple-votive", "node": "smoke" },
+    { "type": "advanceTime", "days": 1 },
+    { "type": "chooseChoice", "choiceId": "take-the-thanks", "dialogue": "dlg.cyprus.amnit.ledger-settled", "node": "force-after" }
   ],
   "assert": [
     { "path": "player.flags.amnit.collection-force", "equals": true },
@@ -58,6 +63,8 @@
     { "path": "player.flags.amnit.collection-deferred", "equals": false },
     { "path": "knowledge.journalEntries", "contains": "journal.slice.amnit-collection-force" },
     { "path": "narrative.pending", "equals": null },
-    { "path": "player.location", "equals": "dest.cyprus" }
+    { "path": "player.location", "equals": "dest.cyprus" },
+    { "path": "narrative.promises.0.id", "equals": "promise.amnit.witness" },
+    { "path": "narrative.promises.0.status", "equals": "settled" }
   ]
 }

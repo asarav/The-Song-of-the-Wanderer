@@ -13,19 +13,8 @@
       "conditions": {
         "flag": "amnit.met"
       },
-      "next": "island-check",
+      "next": "collection",
       "title": "A favour asked in the copper market"
-    },
-    {
-      "id": "island-check",
-      "scene": "dlg.cyprus.amnit",
-      "window": {
-        "from": "1230-04-01"
-      },
-      "next": [
-        "collection"
-      ],
-      "title": "The debt falls due in spring"
     },
     {
       "id": "collection",

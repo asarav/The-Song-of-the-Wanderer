@@ -222,7 +222,7 @@ export function openingNodes(dialogue: DialogueDef): Set<string> {
 }
 
 /** The node a conversation opens on: the first matching entry, else the authored start. */
-function openingNode(ctx: KernelContext, dialogue: DialogueDef): string {
+export function openingNode(ctx: KernelContext, dialogue: DialogueDef): string {
   for (const entry of dialogue.entries ?? []) {
     if (
       evaluateCondition(entry.when, {
@@ -245,6 +245,14 @@ export function startDialogue(ctx: KernelContext, dialogueId: string): string | 
   if (!dialogue.nodes[node]) return `"${node}" is missing from the conversation.`
 
   ctx.state.narrative.pending = { kind: 'dialogue', dialogue: dialogue.id, node }
+  // A dialogue can reach the screen through a direct entry or handoff rather than through
+  // advanceBeat. Mark the matching current arc beat as presented so its next step resolves
+  // after this scene instead of the arc replaying the same beat.
+  for (const runtime of Object.values(ctx.state.narrative.arcStates)) {
+    const arc = ctx.index.arcs.get(runtime.arc)
+    const beat = arc?.beats.find((entry) => entry.id === runtime.current)
+    if (beat?.scene === dialogue.id) runtime.visibility = 'player-present'
+  }
   rememberSpeaker(ctx, dialogue, node)
   ctx.events.push({ type: 'DialoguePresented', dialogue: dialogue.id, node })
   return null

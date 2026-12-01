@@ -3387,3 +3387,32 @@ gate.ugarit-crossing-toll but is part of the conversation, not an answer to it` 
   the prose, but spending human time twice would be worse.
 - Corrected `STATUS.md`: the locale catalog is 1,432 keys, not 1,414, and the catalog path
   no longer carries stray spaces and backticks.
+
+### M9 Act I opened — planning gate (2026-12-01)
+
+- Created `docs/milestones/M9-act-i.md` from the production-wave plan: a nine-destination
+  slate within the 8–10 ceiling, the sixteen region deliverables, and tasks gated on
+  dossiers and the phase table before any content.
+- T01 is the research gate. The road opening follows as T02, reusing routes, services,
+  gates and scenes; the consolidated human playtest is T08, after the roads are playable.
+- No M9 content was authored in this step.
+
+### M8b agent speedrun — the settlement loop (2026-12-01)
+
+- Replayed the collection, its defer/pay/return/threaten/wait branches, and the silver,
+  witness, step-back and bluff variants. All ten scenarios pass, but the first pass exposed
+  a structural gap: the collection moved the promissory flags while the arc never reached
+  `ledger-settled`, and the next day re-opened the collection instead.
+- Root cause: `evt.cyprus.amnit-arrives` and the arc's `island-check` beat both presented
+  `dlg.cyprus.amnit`; then the director chose the next beat before the presented scene's
+  effects existed. The arc stayed on a beat whose next branch depended on its own outcome.
+- Fixes: the arrival event now hands the conversation to the collection arc; the arc goes
+  from terms directly to collection; the director resolves a presented beat's next step
+  after the scene, but does not play two beats in one day; a direct dialogue handoff marks
+  the matching arc beat as presented. The deferral entry is respected when the arc opens
+  the collection.
+- Added settlement coverage to the force, silver and witness scenarios; all three now reach
+  `ledger-settled`, settle `promise.amnit.witness`, and end with no pending scene. Updated
+  the arc/director tests and the Status render fixture.
+- This is an agent speedrun, not human evidence: M8b-T06 remains open for the deferred
+  post-M9 session. `pnpm check` 28/28, 2,186 tests in 128 files, 35.7s.

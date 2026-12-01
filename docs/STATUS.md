@@ -1,12 +1,12 @@
 # Status
 
-**Updated:** 2026-12-01 · **Phase:** M8 Gate B passed with documented exclusions; M7 core/M7b, Emar, the M8c foundation pass and the M8b situation pattern are done; the M8b human playtest sign-off and the rest of Act I remain
-**Health:** `pnpm check` green (28 gates, 35.3s warm) · 2,185 tests in 128 files · `coverage:choices` 200 scenarios, 74 unvisited nodes, 165 untried answers · `coverage:reach` 165/165 chain-reachable, 1 structural exclusion documented · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `copy:check` 0 errors / 0 unaccepted warnings · `continuity` 0/0 · `coverage` 0 errors / 0 unaccepted warnings (4 baseline entries) · `schema:check` in sync (235 KiB, one shared `$defs` table) · `locale:check` 1,432 keys 0 problems · `perf:budget` 5/5 · `golden:saves` 19 scenarios 0 problems · `check:nightly` green · `pnpm build` succeeds
+**Updated:** 2026-12-01 · **Phase:** M8 Gate B passed with documented exclusions; M7 core/M7b, Emar, the M8c foundation pass and the M8b situation pattern are done; M9 Act I planning is open and the M8b human sign-off is deferred until its roads are playable
+**Health:** `pnpm check` green (28 gates, 35.7s warm) · 2,185 tests in 128 files · `coverage:choices` 200 scenarios, 74 unvisited nodes, 165 untried answers · `coverage:reach` 165/165 chain-reachable, 1 structural exclusion documented · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `copy:check` 0 errors / 0 unaccepted warnings · `continuity` 0/0 · `coverage` 0 errors / 0 unaccepted warnings (4 baseline entries) · `schema:check` in sync (235 KiB, one shared `$defs` table) · `locale:check` 1,432 keys 0 problems · `perf:budget` 5/5 · `golden:saves` 19 scenarios 0 problems · `check:nightly` green · `pnpm build` succeeds
 **Closed milestones:** M0, M1, M2, M3, M4, M4b, M4c, M5, M6, M8c
 **Accepted evidence gaps:** M4 — four unticked evaluation items (three persona sessions, the fresh-reader session, price/duration tuning and the cut decision). Gate A passed under ADR-0017; the fresh-reader condition was met in M4b. Recorded and accepted, not open work.
-**Active milestone:** M8b — Situations and confrontations
-**Active milestone file:** docs/milestones/M8b-situations.md
-**Active task:** M8b-T06 automated pass complete; human sign-off deferred until after M9
+**Active milestone:** M9 — Act I: The Connected World
+**Active milestone file:** docs/milestones/M9-act-i.md
+**Active task:** M9-T01; research gate and destination slate. M8b-T06 human sign-off is deferred until the M9 roads are playable
 
 This file is the shared memory between sessions. Rewrite it at the end of a work
 session; do not append. History belongs in `WORKLOG.md`.
@@ -254,9 +254,10 @@ the milestone matches this table.
   both deferral outcomes now play in scenarios, and `coverage:choices` reports no untried
   answer there. Only the human playtest sign-off in `M8b-T06` remains open; see
   `milestones/M8b-situations.md`.
-- **M9 — Act I** — its first real inland destination (Emar) and caravan road are done;
-  the rest of Act I remains future wave work. A separate loans/temple-depository proposal
-  is carried as an M9 follow-up; it is not open M9 work.
+- **M9 — Act I** — the active milestone is now `docs/milestones/M9-act-i.md`. Its first
+  real inland destination (Emar) and caravan road are done; the 8–10 destination slate,
+  dossiers, phase table and road opening come first. A separate loans/temple-depository
+  proposal is carried as an M9 follow-up; it is not open M9 work.
 - **Counsel coverage is a gate now** — a later region adding a gate or a promise without
   someone to ask about it fails `model:check`; write the advice with the thread.
 - **Art debt** — 78 legacy borrowings in 10 city dialogue files; unchanged.

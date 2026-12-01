@@ -130,6 +130,29 @@ describe('arc director', () => {
     expect(ctx.state.narrative.arcStates['arc.test']?.current).toBe('turn')
   })
 
+  it('chooses the next beat after a presented scene, not before it', () => {
+    const index = indexWith(
+      arc({
+        beats: [
+          { id: 'opening', scene, next: 'turn' },
+          { id: 'turn', scene, conditions: { flag: 'amnit.collection-resolved' } },
+        ],
+      }),
+    )
+    const ctx = context(index)
+    const [due] = dueBeats(ctx.state, index)
+    if (!due) throw new Error('the opening beat should be due')
+    advanceBeat(ctx, due, 90)
+    expect(ctx.state.narrative.arcStates['arc.test']?.current).toBe('opening')
+
+    // The scene's own effects are what satisfy the next beat's condition.
+    ctx.state.player.flags['amnit.collection-resolved'] = true
+    ctx.state.narrative.pending = null
+    runDirector(ctx)
+    expect(ctx.state.narrative.arcStates['arc.test']?.current).toBe('turn')
+    expect(ctx.state.narrative.arcStates['arc.test']?.visibility).toBe('offscreen')
+  })
+
   it('honours a cooldown before the same beat can fire again', () => {
     const index = indexWith(
       arc({
