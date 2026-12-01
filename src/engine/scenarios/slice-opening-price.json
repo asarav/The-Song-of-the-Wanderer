@@ -1,0 +1,78 @@
+{
+  "id": "scenario.slice.opening-price",
+  "seed": "slice-opening-price",
+  "newGame": true,
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.ugarit",
+    "money": 120,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit"
+    ],
+    "knownRoutes": [],
+    "inventory": [
+      {
+        "item": "good.olive-oil",
+        "quantity": 2
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-the-man-with",
+      "dialogue": "dlg.slice.opening",
+      "node": "shore"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "name-what-i-came-for-after-price",
+      "dialogue": "dlg.slice.opening",
+      "node": "price"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "aim-letters",
+      "dialogue": "dlg.slice.opening",
+      "node": "aim"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "aim-second-house",
+      "dialogue": "dlg.slice.opening",
+      "node": "aim-second"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "give-your-name-and-2",
+      "dialogue": "dlg.ugarit.arrival",
+      "node": "gate"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-where-a-person",
+      "dialogue": "dlg.ugarit.arrival",
+      "node": "silence"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "remember-it",
+      "dialogue": "dlg.ugarit.arrival",
+      "node": "work"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

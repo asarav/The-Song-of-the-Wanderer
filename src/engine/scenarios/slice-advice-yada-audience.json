@@ -1,0 +1,55 @@
+{
+  "id": "scenario.slice.advice-yada-audience",
+  "seed": "slice-advice-yada-audience",
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.ugarit",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit",
+      "dest.cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.yada"
+    },
+    {
+      "type": "chooseDialogue",
+      "choice": 4
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "counsel-audience",
+      "dialogue": "dlg.ugarit.yada.lesson",
+      "node": "advice"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "counsel-leave-audience",
+      "dialogue": "dlg.ugarit.yada.lesson",
+      "node": "advice-audience"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

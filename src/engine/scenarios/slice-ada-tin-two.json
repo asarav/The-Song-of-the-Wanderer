@@ -1,0 +1,71 @@
+{
+  "id": "scenario.slice.ada-tin-two",
+  "seed": "slice-ada-tin-two",
+  "start": {
+    "date": "1230-04-10",
+    "location": "dest.cyprus",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit",
+      "dest.cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.tin",
+        "quantity": 2
+      },
+      {
+        "item": "good.grain",
+        "quantity": 2
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.cyprus.ada"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "do-you-need-tin",
+      "dialogue": "dlg.cyprus.ada.smithy",
+      "node": "light"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "two-ingots-in-ten",
+      "dialogue": "dlg.cyprus.ada.smithy",
+      "node": "contract-tin"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.cyprus.ada"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "i-have-the-two",
+      "dialogue": "dlg.cyprus.ada.smithy",
+      "node": "again-tin"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "take-the-contract-silver",
+      "dialogue": "dlg.cyprus.ada.smithy",
+      "node": "contract-tin-paid"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

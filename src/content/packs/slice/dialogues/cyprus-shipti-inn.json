@@ -55,7 +55,8 @@
             "promiseOpen": "promise.shipti.brother"
           },
           "hiddenWhenUnavailable": true,
-          "next": "advice-brother"
+          "next": "advice-brother",
+          "unavailableNote": "You have not promised to carry word to her brother."
         },
         {
           "id": "counsel-island",

@@ -1,0 +1,162 @@
+{
+  "id": "scenario.slice.sibtu-roof-again",
+  "seed": "slice-sibtu-roof-again",
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.ugarit",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.sibtu"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "do-you-need-anything",
+      "dialogue": "dlg.ugarit.sibtu.ask",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "tomorrow-then",
+      "dialogue": "dlg.ugarit.sibtu.ask",
+      "node": "need"
+    },
+    {
+      "type": "advanceTime",
+      "days": 1
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "i-have-my-own",
+      "dialogue": "dlg.ugarit.refugee-ask",
+      "node": "ask"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave",
+      "dialogue": "dlg.ugarit.refugee-ask",
+      "node": "refused"
+    },
+    {
+      "type": "advanceTime",
+      "days": 1
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-he-is",
+      "dialogue": "dlg.ugarit.night-watch",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "thank-him-and-go",
+      "dialogue": "dlg.ugarit.night-watch",
+      "node": "watch"
+    },
+    {
+      "type": "advanceTime",
+      "days": 1
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "give-place",
+      "dialogue": "dlg.ugarit.water-line",
+      "node": "queue"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go",
+      "dialogue": "dlg.ugarit.water-line",
+      "node": "settled"
+    },
+    {
+      "type": "advanceTime",
+      "days": 1
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "vouch",
+      "dialogue": "dlg.ugarit.gate-queue",
+      "node": "gate"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-accepted",
+      "dialogue": "dlg.ugarit.gate-queue",
+      "node": "accepted"
+    },
+    {
+      "type": "advanceTime",
+      "days": 1
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "accept-as-guest",
+      "dialogue": "dlg.ugarit.hospitality",
+      "node": "roof"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-guest",
+      "dialogue": "dlg.ugarit.hospitality",
+      "node": "guest"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.sibtu"
+    },
+    {
+      "type": "chooseDialogue",
+      "choice": 2
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "counsel-roof",
+      "dialogue": "dlg.ugarit.sibtu.ask",
+      "node": "advice"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "counsel-again-roof",
+      "dialogue": "dlg.ugarit.sibtu.ask",
+      "node": "advice-roof"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "counsel-roof",
+      "dialogue": "dlg.ugarit.sibtu.ask",
+      "node": "advice"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "counsel-leave-roof",
+      "dialogue": "dlg.ugarit.sibtu.ask",
+      "node": "advice-roof"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

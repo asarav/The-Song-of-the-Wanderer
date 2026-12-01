@@ -1,0 +1,13 @@
+{
+  "id": "journal.slice.amnit-collection-force",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "What the yard saw",
+  "text": "I held the yard until the man who owed Amnit paid. The harbor watch saw me do it, and the servants will tell the story better than I can. **The debt is closed. The feud is not.**",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "A consequence trace for the force route."
+  },
+  "beatArt": ["art.cyprus.night"]
+}

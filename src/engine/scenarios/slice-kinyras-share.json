@@ -1,0 +1,77 @@
+{
+  "id": "scenario.slice.kinyras-share",
+  "seed": "slice-kinyras-share",
+  "start": {
+    "date": "1230-04-10",
+    "location": "dest.cyprus",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      },
+      "lang.ugaritic": {
+        "xp": 10,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit",
+      "dest.cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.cyprus.kinyras"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ugarit",
+      "dialogue": "dlg.cyprus.kinyras.meeting",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-him-to-the",
+      "dialogue": "dlg.cyprus.kinyras.meeting",
+      "node": "offer"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.cyprus.kinyras"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "what-would-a-share",
+      "dialogue": "dlg.cyprus.kinyras.meeting",
+      "node": "again"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ten-shekels-count-me",
+      "dialogue": "dlg.cyprus.kinyras.meeting",
+      "node": "share"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-him-after-share",
+      "dialogue": "dlg.cyprus.kinyras.meeting",
+      "node": "share-done"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

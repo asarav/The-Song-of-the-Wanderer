@@ -1,0 +1,82 @@
+{
+  "id": "scenario.slice.belet-again-hymn",
+  "seed": "slice-belet-again-hymn",
+  "start": {
+    "date": "1230-05-01",
+    "location": "dest.ugarit",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.belet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "what-are-you-singing",
+      "dialogue": "dlg.ugarit.belet.temple",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "where-did-you-hear",
+      "dialogue": "dlg.ugarit.belet.temple",
+      "node": "hymn"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-her-the-silence",
+      "dialogue": "dlg.ugarit.belet.temple",
+      "node": "heard"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.belet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "it-is-still-only",
+      "dialogue": "dlg.ugarit.belet.temple",
+      "node": "again-hymn"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "concede-the-point",
+      "dialogue": "dlg.ugarit.belet.temple",
+      "node": "only"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.belet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-her-the-silence",
+      "dialogue": "dlg.ugarit.belet.temple",
+      "node": "again-hymn"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

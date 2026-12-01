@@ -1,0 +1,63 @@
+{
+  "id": "scenario.slice.yada-lesson",
+  "seed": "slice-yada-lesson",
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.ugarit",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      },
+      "lang.ugaritic": {
+        "xp": 10,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit",
+      "dest.cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      },
+      {
+        "item": "good.copper",
+        "quantity": 2
+      },
+      {
+        "item": "good.olive-oil",
+        "quantity": 1
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.yada"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "teach-me-the-alphabet",
+      "dialogue": "dlg.ugarit.yada.lesson",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "thank-him",
+      "dialogue": "dlg.ugarit.yada.lesson",
+      "node": "lesson"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

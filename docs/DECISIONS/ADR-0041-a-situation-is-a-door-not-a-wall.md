@@ -61,4 +61,7 @@ not a repeatable action that raises a number.
 - M8-T05 and M8b gain dead-end and deadline checks; M9–M14 situations must support
   deferral or state a deadline.
 - The arc pauses only where content says it does; the director's ordinary scheduling is
-  unchanged.
+  unchanged. M8b-T01 records the mechanism: the situation beat stays current, the scene
+  writes a flag or journal trace, and the ending's condition keeps the beat open until the
+  player returns (ADR-0044). No save field or director change is needed, and a time-critical
+  closure remains one authored, reported event.

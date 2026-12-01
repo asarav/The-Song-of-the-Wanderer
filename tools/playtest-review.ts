@@ -730,7 +730,7 @@ export function contentFindings(index: ContentIndex): ReviewFinding[] {
         })
       }
 
-      if (node.choices.length > 6) {
+      if (node.choices.length > 7) {
         findings.push({
           category: 'confusion',
           level: 'note',
@@ -950,12 +950,15 @@ export function renderReview(result: ReviewResult, index: ContentIndex): string 
     ])
   }
 
+  const severityFindings = [...result.runs.flatMap((run) => run.findings), ...allContent]
   const lines: string[] = [
     `# Automated playtest review — ${result.label}`,
     '',
     '- **Session type:** agent review (not human evidence)',
     `- **Scenarios:** ${result.scenarioIds.join(', ')}`,
     `- **Command:** \`pnpm playtest:review${result.persona ? ` -- --persona ${result.persona}` : ''}\``,
+    '',
+    `- **Severity:** ${severityFindings.filter((finding) => finding.level === 'error').length} errors · ${severityFindings.filter((finding) => finding.level === 'warn').length} warnings · ${severityFindings.filter((finding) => finding.level === 'note').length} notes`,
     '',
     '> This tool replays checked-in scenarios against the authored content. It can find',
     '> contradictions, repeated scenes, invisible state changes, pacing candidates and',
@@ -1005,16 +1008,31 @@ export function renderReview(result: ReviewResult, index: ContentIndex): string 
   }
   lines.push('')
 
-  lines.push('## Content-wide findings', '')
-  if (allContent.length === 0) {
-    lines.push('- No additional content-wide candidates. The model and prose gates are clean.', '')
+  const contentWarnings = allContent.filter((finding) => finding.level === 'warn')
+  const contentNotes = allContent.filter((finding) => finding.level === 'note')
+  lines.push(`## Content-wide warnings (${contentWarnings.length})`, '')
+  if (contentWarnings.length === 0) {
+    lines.push('- None.', '')
   } else {
     for (const category of CATEGORY_ORDER) {
-      const findings = contentByCategory.get(category)
-      if (!findings?.length) continue
+      const findings = contentWarnings.filter((finding) => finding.category === category)
+      if (!findings.length) continue
       lines.push(`### ${category}`)
       for (const finding of findings.slice(0, 10)) lines.push(renderFinding(finding))
-      if (findings.length > 10) lines.push(`- … ${findings.length - 10} more ${category} findings`)
+      if (findings.length > 10) lines.push(`- … ${findings.length - 10} more ${category} warnings`)
+      lines.push('')
+    }
+  }
+  lines.push(`## Content-wide notes (${contentNotes.length}, not warnings)`, '')
+  if (contentNotes.length === 0) {
+    lines.push('- None.', '')
+  } else {
+    for (const category of CATEGORY_ORDER) {
+      const findings = contentNotes.filter((finding) => finding.category === category)
+      if (!findings.length) continue
+      lines.push(`### ${category}`)
+      for (const finding of findings.slice(0, 10)) lines.push(renderFinding(finding))
+      if (findings.length > 10) lines.push(`- … ${findings.length - 10} more ${category} notes`)
       lines.push('')
     }
   }

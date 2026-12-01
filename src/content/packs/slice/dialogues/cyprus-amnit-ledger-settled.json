@@ -4,7 +4,65 @@
   "contentVersion": 1,
   "speaker": "char.ugarit.amnit",
   "start": "yard",
+  "entries": [
+    {
+      "when": { "flag": "amnit.collection-force" },
+      "node": "force-after"
+    },
+    {
+      "when": { "flag": "amnit.collection-silver" },
+      "node": "silver-after"
+    },
+    {
+      "when": { "flag": "amnit.ledger-collected" },
+      "node": "yard"
+    }
+  ],
   "nodes": {
+    "force-after": {
+      "text": "\"You held the yard,\" Amnit says. She does not sound grateful. She sounds like a woman counting a cost she did not agree to. \"He paid. The watch saw how. That is not the same as being right.\"\n\nShe folds the tally closed. \"I will not pretend I did not need it. I will remember that you did it, and so will the yard.\"",
+      "choices": [
+        {
+          "id": "take-the-thanks",
+          "text": "Take it as thanks.",
+          "intent": "reveal",
+          "effects": [
+            { "settlePromise": { "id": "promise.amnit.witness", "status": "settled" } },
+            {
+              "relationship": {
+                "character": "char.ugarit.amnit",
+                "dimension": "respect",
+                "delta": 1
+              }
+            }
+          ],
+          "next": null
+        }
+      ],
+      "beatArt": ["art.cyprus.yard", "art.cyprus.night"]
+    },
+    "silver-after": {
+      "text": "\"You paid a debt that was not yours,\" Amnit says, and the flatness in her voice is worse than anger. \"He will tell the harbor that I brought a stranger to buy him out. It is a story he can live in.\"\n\nShe puts the board away. \"The debt is closed. Do not expect him to thank you, and do not expect me to explain you.\"",
+      "choices": [
+        {
+          "id": "let-the-story-stand",
+          "text": "Let the story stand.",
+          "intent": "deflect",
+          "effects": [
+            { "settlePromise": { "id": "promise.amnit.witness", "status": "settled" } },
+            {
+              "relationship": {
+                "character": "char.ugarit.amnit",
+                "dimension": "trust",
+                "delta": -1
+              }
+            }
+          ],
+          "next": null
+        }
+      ],
+      "beatArt": ["art.cyprus.copper-board", "art.cyprus.inn-interior"]
+    },
     "yard": {
       "text": "\"You stood where he could see you,\" Amnit says. \"He paid. Not because of you. Because he saw that somebody would remember.\"\n\nShe puts a folded scrap of cloth in your hand and closes your fingers over it before you can look. \"Do not open it in the street. It is not silver. It is the name of the man who owed me, and the day he paid. If he ever says otherwise, show that to anyone with a tally board.\"",
       "choices": [

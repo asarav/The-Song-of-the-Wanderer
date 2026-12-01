@@ -52,18 +52,20 @@ acceptance tests, not side projects.
 | `pnpm scene:preview <id>`                                                       | Visible text and answers with flags, regard and language forced                        | M4b                        | **Done**               |
 | `pnpm manuscript [character]`                                                   | Read every scene as a script, no save or browser                                       | M4b                        | **Done**               |
 | `pnpm coverage:choices`                                                         | Nodes and answers no checked-in scenario touches                                       | M4b                        | **Done**               |
+| `pnpm coverage:reach`                                                           | Untried answers per scene, raw and chain-resolved across the whole condition conjunction; `--list` prints per-choice verdicts | M8c                        | **Done**               |
 | `pnpm depth:audit`                                                             | Condition and effect atoms no slice content uses; read-only report                     | M7                         | **Done**               |
+| `pnpm why:is <dialogue|route|event|beat>:<id>`                                 | Atom-level “why is this available?” with the failing requirement; `--state <save>`, `--json` | M8b                        | **Done**               |
 | `pnpm economy:audit`                                                           | Same-day trade margins per weight and route day, against the documented ceiling        | M7                         | **Done**               |
 | `pnpm affected [--run] [--json]`                                                | Changed files → exact checks; `--run` executes them and stops at the first failure     | M8c                        | **Done**               |
 | `pnpm docs:sync` / `docs:check`                                                 | Generated cast, facts, flags, scenes and prices; verified, not remembered              | M4b                        | **Done**               |
 | `pnpm new:dialogue <id> <speaker>`                                              | Contract skeleton that fails the model gate until filled                               | M4b                        | **Done**               |
 | `pnpm art:ledger`                                                               | Beat plates missing, stale ledger keys, debt total and debt by pool                   | M4b                        | **Done**               |
 | `pnpm task:finish`                                                              | Refuses a missing/closed active task; runs check, build and docs, then the close-out checklist | M8c | **Done** |
-| `pnpm coverage [--strict] [--json]`                                             | Baseline-aware coverage; an unaccepted finding fails, a stale baseline entry is reported | M8c                     | **Done**               |
+| `pnpm coverage [--strict] [--json] [--fail-on error|warning|none]`               | Baseline-aware coverage; an unaccepted finding fails, a stale entry and a passed review date are reported | M8c, situations M8b | **Done** |
 | `pnpm coverage -- --update --reason "…"`                                         | Rebaseline coverage from the current warnings; the reason is required                  | M8c                        | **Done**               |
 | `pnpm copy:check` / `copy:review`                                               | `copy:check` is baseline-aware and fails on unaccepted warnings; `copy:review` prints the full report | M8c | **Done** |
 | `pnpm schema:export` / `schema:check`                                           | Derive `docs/design/schema.json` from Zod; one shared `$defs` table, every schema a `$ref`, drift fails | M8c             | **Done**               |
-| `pnpm region:status [--json]`                                                   | Read-only readiness over the sixteen common region deliverables; invents no canon      | M8c                        | **Done**               |
+| `pnpm region:status [--json]`                                                   | Read-only readiness over the sixteen common region deliverables; knowledge reads facts, rumors, teaching dialogue and the dossier section | M8c                        | **Done**               |
 | `pnpm simulate -- slice-act-one`                                                | The canonical whole-slice regression: opening, Ugarit, Cyprus, Emar and the return leg | M8c                        | **Done**               |
 | `pnpm factory -- new|variants|audit|check`                                      | Scaffold, expand authored recipes, audit coverage, gate placeholders                   | M4b                        | **Done**               |
 | `pnpm ambient:check`                                                           | Day/night/travel coverage, deterministic selection, no consecutive repeat              | M4b                        | **Done**               |
@@ -79,7 +81,7 @@ acceptance tests, not side projects.
 | `pnpm audio:build`                                                              | Download/cache CC0 beds, generate original cues, normalize, write the audio manifest   | M4 exploratory / M18 final | **Done (exploratory)** |
 | `pnpm audio:check`                                                              | Audio IDs, files, loop flags, licenses, source records                                 | M4 exploratory             | **Done**               |
 | `pnpm perf:budget`                                                              | Content load, save round trip, save size, 200-year run, bundle gzip                    | M8                         | **Done**               |
-| `pnpm studio` / `studio:serve`                                                   | Read-only entity browser, graphs and a live save/derived/truth/knowledge inspector     | M8                         | **Done**               |
+| `pnpm studio` / `studio:serve`                                                   | Read-only entity browser, graphs, situation routes and a live save/derived/truth/knowledge inspector | M8, situations M8b | **Done** |
 
 ### 2.1 Measured budgets
 
@@ -378,7 +380,7 @@ playthrough needs neither.
 | Tier | When          | Command | Contents | Budget |
 | ---- | ------------- | ------- | -------- | ------ |
 | 1 | Every commit | `pnpm check:fast` | typecheck, lint, content lint, continuity, locale | ~10 s |
-| 2 | Merge to main | `pnpm check:merge` | all 27 gates plus three seeded 200-year runs, then build and playtest pre-passes in CI | < 3 min |
+| 2 | Merge to main | `pnpm check:merge` | all 28 gates plus three seeded 200-year runs, then build and playtest pre-passes in CI | < 3 min |
 | 3 | Nightly | `pnpm check:nightly` | full gates, golden corpus, 200y × 10, personas; artifact uploaded | < 60 min |
 | 4 | Wave gate | manual | human playtests, historical review, accessibility, full save matrix | — |
 
@@ -406,3 +408,72 @@ A tool is done when:
 
 Tools not listed for a milestone are not built early. If a check is needed sooner, add it
 to an existing tool.
+
+## Reach analysis — 2026-12-01
+
+`pnpm coverage:reach` resolves each untried answer's whole condition conjunction through the
+authored producer graph. `--list` prints one verdict per untried choice.
+
+Measured residue sweep: 191 scenarios / 79 unvisited nodes / 184 untried answers before;
+**200 scenarios / 74 unvisited nodes / 165 untried answers** after. Chain resolution reports
+**165 reachable / 165 raw**; the seven entries below are gated by authored state rather than
+missing producers, and one is a proven dead scene entry, so replay evidence overrides the
+graph-only verdict where noted.
+
+### Cluster movement
+
+| Cluster | Before | After |
+|---|---:|---:|
+| `dlg.ugarit.sibtu.ask` | 4 | 1 |
+| `dlg.ugarit.tiro.passage` | 6 | 3 |
+| `dlg.ugarit.amnit.meeting` | 5 | 3 |
+| `dlg.cyprus.shipti.inn` | 0 | 0 |
+| `dlg.travel.checkpoint` | 7 | 0 |
+
+New replay paths: Sibtu roof via hospitality (`evt.ugarit.night-roof` after night-watch
+cooldown), Tiro advice loops, Amnit again/again-harbour measure, all six guide answers plus
+`hail/let-ilu-habdu-speak` at the checkpoint, and the five remaining Amnit hidden-answer
+notes.
+
+Content fixes:
+- Removed dead `dlg.ugarit.amnit.meeting:laughs/i-have-the-measure`; the grain-share contract
+  is opened inside the same dialogue and accepting it sets `journal.slice.amnit-met`, so the
+  scene entry becomes `again`/`again-harbour` and `laughs` can never see an open contract.
+  Guard reason recorded.
+- Added player-facing `unavailableNote`s to the remaining hidden answers in Amnit, Sibtu,
+  Tiro, Ada, Cyprus-Amnit, Shipti and Yada so the review warning is actionable. Only the
+  pre-existing checkpoint `hail`/`guide-answers` candidates remain.
+
+### Exclusions in the five named clusters
+
+`coverage:reach -- --list` currently prints exactly these seven entries, all marked
+`reachable`. Each is excluded from replay for the concrete reason below.
+
+| Dialogue | Scene | Choice | Mechanism |
+|---|---|---|---|
+| `dlg.ugarit.sibtu.ask` | `bundle-missing` | `take-the-bundle` | Structural dead entry: every producer of `carries.sibtu-cloth` (`dlg.ugarit.refugee-ask:thanks/take-the-bundle`, `dlg.ugarit.sibtu.ask:amends/take-the-bundle`) also sets `sibtu.cloth-taken` in the same effect list. `bundle-missing` requires `carries.sibtu-cloth` **and not** `sibtu.cloth-taken`, so `settle` always wins. |
+| `dlg.ugarit.tiro.passage` | `advice` | `counsel-checkpoint` | Requires `faction.ugarit.palace.suspicion >= 2`; produced by `dlg.ugarit.letter:letter/burn-it` (+2) or two `dlg.travel.checkpoint:hail/stand-your-ground` passes (+1 each). No other producer exists in the slice. |
+| `dlg.ugarit.tiro.passage` | `advice-checkpoint` | `counsel-again-checkpoint` | Same palace-suspicion gate as `advice/counsel-checkpoint`; the node is only entered after that choice. |
+| `dlg.ugarit.tiro.passage` | `advice-checkpoint` | `counsel-leave-checkpoint` | Same palace-suspicion gate as `advice/counsel-checkpoint`; the node is only entered after that choice. |
+| `dlg.ugarit.amnit.meeting` | `advice` | `counsel-board` | Requires `promise.law.amnit`, opened only by `dlg.ugarit.law:board/call-amnit`; that choice requires Amnit trust ≥ 1 and the `evt.ugarit.day-law` scene (opening journal + Ugarit). |
+| `dlg.ugarit.amnit.meeting` | `advice-board` | `counsel-again-board` | Same `promise.law.amnit` gate; the node is only entered after `advice/counsel-board`. |
+| `dlg.ugarit.amnit.meeting` | `advice-board` | `counsel-leave-board` | Same `promise.law.amnit` gate; the node is only entered after `advice/counsel-board`. |
+
+Every other choice in these five clusters is exercised by a registered `slice-*` scenario.
+
+### Top remaining clusters (per choice)
+
+| Dialogue | Untried | Choices |
+|---|---:|---|
+| `dlg.cyprus.amnit` | 9 | advice: counsel-witness, counsel-debt; advice-witness: counsel-again-witness, counsel-leave-witness; advice-debt: counsel-again-debt, counsel-leave-debt; yard/again: what-is-worth-the; again: let-her-work |
+| `dlg.ugarit.archive.lamp` | 8 | step: hold-the-lamp, tell-him-it-will-not, take-it-to-the-steward; writes: let-the-clay-dry; counts/steward: let-him-finish; done: leave-him-the-lamp; close: go-home |
+| `dlg.ugarit.market.weighing` | 7 | scale: call-it-true, shade-the-beam, refuse-to-call; true: take-the-silver; shade: put-the-silver-away; refuse: let-her-finish; done: leave-her-to-the |
+| `dlg.cyprus.ada.smithy` | 6 | advice: counsel-bench; advice-bench: counsel-again-bench, counsel-leave-bench; again-tin: do-you-need-tin; again-word: ask-what-is-on, leave-her-to-it |
+| `dlg.cyprus.harbour.net` | 6 | shore: work-the-knot, ask-whose; whose: hold-the-edge, work-the-knot, cut-it-free; knot: shrug |
+| `dlg.ugarit.law` | 6 | board: pay-the-fine, call-amnit, refuse-the-board; receipt: leave-receipt; witness: leave-witness; refused: leave-refused |
+| `dlg.cyprus.amnit.ledger-settled` | 5 | force-after: take-the-thanks; silver-after: let-the-story-stand; yard: keep-the-scrap, ask-what-she-owes; answer: leave-her-to-it |
+| `dlg.cyprus.hospitality` | 5 | bench: pay-for-the-bench, owe-the-yard-a-morning, take-the-inn; paid: leave-paid; guest: leave-guest |
+| `dlg.cyprus.kinyras.meeting` | 5 | again: show-him-the-seal; after-deal: what-is-copper-worth, show-him-the-seal, leave-him-to-the; share: i-will-think-about-it |
+| `dlg.cyprus.temple-votive` | 5 | shrine: watch-the-smoke, let-the-smoke-hear-yes, i-am-not-an-offering, watch-before-i-answer, i-do-not-know-what-i-am |
+| `dlg.travel.rescue-caravan` | 5 | dust: ask-for-a-place, speak-for-the-caravan, walk-on-before; word: walk-with-them; gone: keep-walking |
+| `dlg.ugarit.hannu.gate` | 5 | again: i-have-two-measures; after-answered: ask-whether-the-errand, i-have-two-measures, only-passing; after-burned: leave-him-to-his |

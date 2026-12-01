@@ -1,0 +1,70 @@
+{
+  "id": "scenario.slice.kinyras-offer",
+  "seed": "slice-kinyras-offer",
+  "start": {
+    "date": "1230-04-10",
+    "location": "dest.cyprus",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit",
+      "dest.cyprus"
+    ],
+    "knownRoutes": [
+      "route.ugarit-cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.cyprus.kinyras"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ugarit",
+      "dialogue": "dlg.cyprus.kinyras.meeting",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-him-to-the",
+      "dialogue": "dlg.cyprus.kinyras.meeting",
+      "node": "offer"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.cyprus.kinyras"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "what-is-copper-worth",
+      "dialogue": "dlg.cyprus.kinyras.meeting",
+      "node": "again"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-him-to-the",
+      "dialogue": "dlg.cyprus.kinyras.meeting",
+      "node": "offer"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

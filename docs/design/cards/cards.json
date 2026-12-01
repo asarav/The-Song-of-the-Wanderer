@@ -1,4 +1,21 @@
 {
+  "dlg.cyprus.amnit.collection": {
+    "who": "Amnit, the traveler, a debtor with two servants",
+    "nodes": ["yard", "wavers", "bluff", "return", "done"],
+    "wants": "Amnit: the debt collected in front of a witness, without buying the man's story",
+    "knows": "who owes her; that he pays a messenger last; that the harbor watch is already looking",
+    "conceals": "how much of the debt she has already written off",
+    "wontSay": "that she needs the traveler there for more than the money",
+    "changes": [
+      { "effect": "flag", "text": "the yard is collected, deferred, or held by force" },
+      { "effect": "journal", "text": "the deferral and the force outcome leave a trace" },
+      { "effect": "relationship", "text": "Amnit's trust or affection moves with how it was done" }
+    ],
+    "understand": "the routes are different kinds of standing: a promise, a payment, or a threat the whole yard will remember",
+    "voice": "Amnit counts; the debtor performs; the servants listen",
+    "forbidden": "a debt that resolves into money alone; a threat with no witness; a debtor who is only a villain"
+  },
+
   "dlg.ugarit.refugee-ask": {
     "who": "Sibtu, the traveler",
     "nodes": ["ask", "thanks", "refused"],

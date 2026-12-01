@@ -9,9 +9,11 @@ import {
   conditionAtomNames,
   conditionSchema,
   evaluateCondition,
+  explainCondition,
+  firstFailure,
   parseCondition,
 } from './conditions'
-import { MAX_CONDITION_NODES } from './limits'
+import { MAX_CONDITION_DEPTH, MAX_CONDITION_NODES } from './limits'
 import type { Condition, ConditionContext } from './types'
 
 function context(
@@ -520,6 +522,46 @@ describe('condition rejections', () => {
     const condition = { [name]: invalidPayloads[name] } as unknown as Condition
     expect(conditionSchema.safeParse(condition).success).toBe(false)
     expect(evaluateCondition(condition, context())).toBe(false)
+  })
+})
+
+describe('condition explanation', () => {
+  it('names the failing atom in an all', () => {
+    const condition: Condition = { all: [{ flag: 'helped' }, { moneyAtLeast: 5 }] }
+    const explanation = explainCondition(condition, context())
+    expect(explanation.ok).toBe(false)
+    expect(explanation.atom).toBe('all')
+    expect(firstFailure(explanation)).toContain('flag is set: helped')
+  })
+
+  it('passes an any when one child holds', () => {
+    const condition: Condition = { any: [{ flag: 'helped' }, { moneyAtLeast: 0 }] }
+    const explanation = explainCondition(condition, context())
+    expect(explanation.ok).toBe(true)
+    expect(firstFailure(explanation)).toBeUndefined()
+  })
+
+  it('explains a not as the negated child', () => {
+    const condition: Condition = { not: { flag: 'helped' } }
+    const explanation = explainCondition(condition, context())
+    expect(explanation.ok).toBe(true)
+    expect(explanation.children?.[0]?.label).toContain('flag is set')
+  })
+
+  it('agrees with evaluateCondition for every atom', () => {
+    for (const name of conditionAtomNames()) {
+      const condition = { [name]: samplePayload(name) } as unknown as Condition
+      expect(explainCondition(condition, context()).ok).toBe(
+        evaluateCondition(condition, context()),
+      )
+    }
+  })
+
+  it('reports an unknown atom and an over-deep condition', () => {
+    expect(explainCondition({ nope: 1 } as unknown as Condition, context()).ok).toBe(false)
+    const tooDeep = explainCondition({ flag: 'helped' }, context(), MAX_CONDITION_DEPTH + 1)
+    expect(tooDeep.ok).toBe(false)
+    expect(tooDeep.label).toContain('too deeply')
   })
 })
 

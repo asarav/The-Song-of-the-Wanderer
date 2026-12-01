@@ -23,16 +23,35 @@
         "from": "1230-04-01"
       },
       "next": [
+        "collection"
+      ],
+      "title": "The debt falls due in spring"
+    },
+    {
+      "id": "collection",
+      "scene": "dlg.cyprus.amnit.collection",
+      "window": {
+        "from": "1230-04-01"
+      },
+      "cooldownDays": 1,
+      "next": [
         "settled",
         "bad-credit"
       ],
-      "title": "The debt falls due in spring"
+      "title": "The copper yard before the tide"
     },
     {
       "id": "settled",
       "scene": "dlg.cyprus.amnit.ledger-settled",
       "conditions": {
-        "promiseOpen": "promise.amnit.witness"
+        "all": [
+          {
+            "promiseOpen": "promise.amnit.witness"
+          },
+          {
+            "flag": "amnit.ledger-collected"
+          }
+        ]
       },
       "title": "Collected, with a witness"
     },
@@ -40,9 +59,16 @@
       "id": "bad-credit",
       "scene": "dlg.cyprus.amnit.ledger-bad",
       "conditions": {
-        "not": {
-          "promiseOpen": "promise.amnit.witness"
-        }
+        "all": [
+          {
+            "not": {
+              "promiseOpen": "promise.amnit.witness"
+            }
+          },
+          {
+            "flag": "amnit.ledger-collected"
+          }
+        ]
       },
       "title": "Collected alone"
     }

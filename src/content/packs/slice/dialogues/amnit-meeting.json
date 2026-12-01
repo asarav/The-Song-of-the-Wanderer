@@ -49,7 +49,8 @@
             "promiseOpen": "promise.law.amnit"
           },
           "hiddenWhenUnavailable": true,
-          "next": "advice-board"
+          "next": "advice-board",
+          "unavailableNote": "You have not stood for her at the board, and she will not hand you the morning's quarrel."
         },
         {
           "id": "counsel-done",
@@ -166,49 +167,36 @@
           "text": "The palace is buying grain?",
           "conditions": {
             "not": {
-              "contractStatus": { "contract": "contract.ugarit.grain-palace" }
+              "contractStatus": {
+                "contract": "contract.ugarit.grain-palace"
+              }
             }
           },
           "effects": [
             {
-              "acceptContract": { "contract": "contract.ugarit.grain-palace" }
+              "acceptContract": {
+                "contract": "contract.ugarit.grain-palace"
+              }
             }
           ],
           "next": "contract-grain",
           "id": "the-palace-is-buying",
-          "intent": "probe"
+          "intent": "probe",
+          "unavailableNote": "You have already taken the palace's grain contract."
         },
         {
           "text": "Ask about the winter lot.",
           "conditions": {
             "not": {
-              "contractStatus": { "contract": "contract.ugarit.grain-share" }
+              "contractStatus": {
+                "contract": "contract.ugarit.grain-share"
+              }
             }
           },
           "next": "grain-share",
           "id": "ask-about-the-winter",
-          "intent": "probe"
-        },
-        {
-          "text": "I have the measure for the share.",
-          "conditions": {
-            "all": [
-              {
-                "contractStatus": {
-                  "contract": "contract.ugarit.grain-share",
-                  "status": "open"
-                }
-              },
-              { "itemAtLeast": { "item": "good.grain", "quantity": 1 } }
-            ]
-          },
-          "unavailableNote": "You have no measure, or no share open.",
-          "effects": [
-            { "completeContract": { "contract": "contract.ugarit.grain-share" } }
-          ],
-          "next": "grain-share-paid",
-          "id": "i-have-the-measure",
-          "intent": "help"
+          "intent": "probe",
+          "unavailableNote": "You have already taken a share in the winter lot."
         },
         {
           "text": "(Say nothing.)",
@@ -229,21 +217,39 @@
           "text": "I will bring two measures.",
           "next": null,
           "id": "i-will-bring-two",
-          "intent": "help"
+          "intent": "help",
+          "effects": [
+            {
+              "journal": {
+                "entry": "journal.slice.amnit-met"
+              }
+            }
+          ]
         }
       ]
     },
     "grain-share": {
       "text": "The tally is on the board and the lot is already spoken for. Amnit does not move the weight. \"I will not write a stranger into the tally for nothing. Put three shekels in, put your name where I can read it, or read the measure before you sign it.\"\n\nShe taps the board. \"The tally closes on the fifth day. If the measure is not on my scale by then, the share is mine and your name comes off.\"",
-      "beatArt": ["art.ugarit.amnit", "art.ugarit.market"],
+      "beatArt": [
+        "art.ugarit.amnit",
+        "art.ugarit.market"
+      ],
       "choices": [
         {
           "text": "Put three shekels into the lot.",
-          "conditions": { "moneyAtLeast": 3 },
+          "conditions": {
+            "moneyAtLeast": 3
+          },
           "unavailableNote": "You do not have three shekels for the stake.",
           "effects": [
-            { "acceptContract": { "contract": "contract.ugarit.grain-share" } },
-            { "money": -3 }
+            {
+              "acceptContract": {
+                "contract": "contract.ugarit.grain-share"
+              }
+            },
+            {
+              "money": -3
+            }
           ],
           "next": "grain-share-taken",
           "id": "grain-share-silver",
@@ -252,7 +258,11 @@
         {
           "text": "Put your name on the tally and promise the measure.",
           "effects": [
-            { "acceptContract": { "contract": "contract.ugarit.grain-share" } },
+            {
+              "acceptContract": {
+                "contract": "contract.ugarit.grain-share"
+              }
+            },
             {
               "relationship": {
                 "character": "char.ugarit.amnit",
@@ -275,8 +285,17 @@
           },
           "unavailableNote": "You cannot read the hand, and she will not read it to you for free.",
           "effects": [
-            { "acceptContract": { "contract": "contract.ugarit.grain-share" } },
-            { "languageXp": { "language": "lang.ugaritic", "amount": 2 } }
+            {
+              "acceptContract": {
+                "contract": "contract.ugarit.grain-share"
+              }
+            },
+            {
+              "languageXp": {
+                "language": "lang.ugaritic",
+                "amount": 2
+              }
+            }
           ],
           "next": "grain-share-taken",
           "id": "grain-share-read",
@@ -297,20 +316,32 @@
       ]
     },
     "grain-share-taken": {
-      "text": "She draws a line under the measure and writes the terms in the same breath. \"One measure back before the fifth day. Not a promise, a measure. If it is late, the share is mine.\" The board goes back under the scale.",
-      "beatArt": ["art.ugarit.amnit"],
+      "text": "She draws a line under the measure and writes the terms in the same breath. \"One measure back before the fifth day. Not a promise, a measure. If it is late, the share is mine.\"\n\nThe board goes back under the scale. The board goes back under the scale, and the next load is already waiting.",
+      "beatArt": [
+        "art.ugarit.amnit",
+        "art.ugarit.market"
+      ],
       "choices": [
         {
           "text": "I will bring it.",
           "next": null,
           "id": "grain-share-accept",
-          "intent": "help"
+          "intent": "help",
+          "effects": [
+            {
+              "journal": {
+                "entry": "journal.slice.amnit-met"
+              }
+            }
+          ]
         }
       ]
     },
     "grain-share-deferred": {
       "text": "She turns the board so the marks face you. \"Three shekels, a name I can write, or the Ugaritic to read the hand. The offer stands until the fifth day. After that the measure goes to my cousin and the tally closes.\"",
-      "beatArt": ["art.ugarit.market"],
+      "beatArt": [
+        "art.ugarit.market"
+      ],
       "choices": [
         {
           "text": "I will come back.",
@@ -322,7 +353,9 @@
     },
     "grain-share-paid": {
       "text": "She sets the measure on the scale and does not look at you until the beam settles. \"The share is yours. You brought it in time.\" She marks the board and turns it so the room can see.",
-      "beatArt": ["art.ugarit.amnit"],
+      "beatArt": [
+        "art.ugarit.amnit"
+      ],
       "choices": [
         {
           "text": "Take what the tally allows.",
@@ -387,28 +420,36 @@
           "text": "The palace is buying grain?",
           "conditions": {
             "not": {
-              "contractStatus": { "contract": "contract.ugarit.grain-palace" }
+              "contractStatus": {
+                "contract": "contract.ugarit.grain-palace"
+              }
             }
           },
           "effects": [
             {
-              "acceptContract": { "contract": "contract.ugarit.grain-palace" }
+              "acceptContract": {
+                "contract": "contract.ugarit.grain-palace"
+              }
             }
           ],
           "next": "contract-grain",
           "id": "the-palace-is-buying",
-          "intent": "probe"
+          "intent": "probe",
+          "unavailableNote": "You have already taken the palace's grain contract."
         },
         {
           "text": "Ask about the winter lot.",
           "conditions": {
             "not": {
-              "contractStatus": { "contract": "contract.ugarit.grain-share" }
+              "contractStatus": {
+                "contract": "contract.ugarit.grain-share"
+              }
             }
           },
           "next": "grain-share",
           "id": "ask-about-the-winter",
-          "intent": "probe"
+          "intent": "probe",
+          "unavailableNote": "You have already taken a share in the winter lot."
         },
         {
           "text": "I have the measure for the share.",
@@ -420,12 +461,21 @@
                   "status": "open"
                 }
               },
-              { "itemAtLeast": { "item": "good.grain", "quantity": 1 } }
+              {
+                "itemAtLeast": {
+                  "item": "good.grain",
+                  "quantity": 1
+                }
+              }
             ]
           },
           "unavailableNote": "You have no measure, or no share open.",
           "effects": [
-            { "completeContract": { "contract": "contract.ugarit.grain-share" } }
+            {
+              "completeContract": {
+                "contract": "contract.ugarit.grain-share"
+              }
+            }
           ],
           "next": "grain-share-paid",
           "id": "i-have-the-measure",
@@ -478,12 +528,15 @@
           "text": "Ask about the winter lot.",
           "conditions": {
             "not": {
-              "contractStatus": { "contract": "contract.ugarit.grain-share" }
+              "contractStatus": {
+                "contract": "contract.ugarit.grain-share"
+              }
             }
           },
           "next": "grain-share",
           "id": "ask-about-the-winter",
-          "intent": "probe"
+          "intent": "probe",
+          "unavailableNote": "You have already taken a share in the winter lot."
         },
         {
           "text": "I have the measure for the share.",
@@ -495,12 +548,21 @@
                   "status": "open"
                 }
               },
-              { "itemAtLeast": { "item": "good.grain", "quantity": 1 } }
+              {
+                "itemAtLeast": {
+                  "item": "good.grain",
+                  "quantity": 1
+                }
+              }
             ]
           },
           "unavailableNote": "You have no measure, or no share open.",
           "effects": [
-            { "completeContract": { "contract": "contract.ugarit.grain-share" } }
+            {
+              "completeContract": {
+                "contract": "contract.ugarit.grain-share"
+              }
+            }
           ],
           "next": "grain-share-paid",
           "id": "i-have-the-measure",
@@ -587,33 +649,15 @@
           "text": "Ask about the winter lot.",
           "conditions": {
             "not": {
-              "contractStatus": { "contract": "contract.ugarit.grain-share" }
+              "contractStatus": {
+                "contract": "contract.ugarit.grain-share"
+              }
             }
           },
           "next": "grain-share",
           "id": "ask-about-the-winter",
-          "intent": "probe"
-        },
-        {
-          "text": "I have the measure for the share.",
-          "conditions": {
-            "all": [
-              {
-                "contractStatus": {
-                  "contract": "contract.ugarit.grain-share",
-                  "status": "open"
-                }
-              },
-              { "itemAtLeast": { "item": "good.grain", "quantity": 1 } }
-            ]
-          },
-          "unavailableNote": "You have no measure, or no share open.",
-          "effects": [
-            { "completeContract": { "contract": "contract.ugarit.grain-share" } }
-          ],
-          "next": "grain-share-paid",
-          "id": "i-have-the-measure",
-          "intent": "help"
+          "intent": "probe",
+          "unavailableNote": "You have already taken a share in the winter lot."
         },
         {
           "text": "Another time.",

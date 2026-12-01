@@ -1,0 +1,143 @@
+{
+  "id": "scenario.slice.cyprus-kiln-why",
+  "seed": "slice-cyprus-days",
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.cyprus",
+    "money": 120,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit",
+      "dest.cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      },
+      {
+        "item": "good.olive-oil",
+        "quantity": 2
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "advanceTime",
+      "days": 1
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-a-pinch",
+      "dialogue": "dlg.cyprus.temple-votive",
+      "node": "shrine"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "step-back-into-the-street",
+      "dialogue": "dlg.cyprus.temple-votive",
+      "node": "smoke"
+    },
+    {
+      "type": "advanceTime",
+      "days": 1
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "steady",
+      "dialogue": "dlg.cyprus.charcoal",
+      "node": "yard"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-steady",
+      "dialogue": "dlg.cyprus.charcoal",
+      "node": "steady-result"
+    },
+    {
+      "type": "advanceTime",
+      "days": 1
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "trade-news",
+      "dialogue": "dlg.cyprus.enkomi-news",
+      "node": "news"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-trade",
+      "dialogue": "dlg.cyprus.enkomi-news",
+      "node": "trade-result"
+    },
+    {
+      "type": "advanceTime",
+      "days": 1
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "hold-the-edge",
+      "dialogue": "dlg.cyprus.harbour.net",
+      "node": "shore"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "let-the-net-go",
+      "dialogue": "dlg.cyprus.harbour.net",
+      "node": "hold"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-her-to-it",
+      "dialogue": "dlg.cyprus.harbour.net",
+      "node": "saved"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-back-to-the",
+      "dialogue": "dlg.cyprus.harbour.net",
+      "node": "done"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-in",
+      "dialogue": "dlg.cyprus.harbour.net",
+      "node": "close"
+    },
+    {
+      "type": "advanceTime",
+      "days": 1
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-why-she-is",
+      "dialogue": "dlg.cyprus.night-kiln",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-she-thinks",
+      "dialogue": "dlg.cyprus.night-kiln",
+      "node": "why"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-her-the-dark",
+      "dialogue": "dlg.cyprus.night-kiln",
+      "node": "worth"
+    }
+  ],
+  "assert": [
+    {
+      "path": "player.location",
+      "equals": "dest.cyprus"
+    }
+  ]
+}

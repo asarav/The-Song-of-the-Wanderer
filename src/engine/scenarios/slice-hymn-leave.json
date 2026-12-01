@@ -1,0 +1,126 @@
+{
+  "id": "scenario.slice.hymn-leave",
+  "seed": "slice-hymn-leave",
+  "start": {
+    "date": "1230-05-01",
+    "location": "dest.ugarit",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.belet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "what-are-you-singing",
+      "dialogue": "dlg.ugarit.belet.temple",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "where-did-you-hear",
+      "dialogue": "dlg.ugarit.belet.temple",
+      "node": "hymn"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-her-the-silence",
+      "dialogue": "dlg.ugarit.belet.temple",
+      "node": "heard"
+    },
+    {
+      "type": "advanceTime",
+      "days": 1
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "it-is-a-name",
+      "dialogue": "dlg.ugarit.mystery",
+      "node": "recognize"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-she-expects",
+      "dialogue": "dlg.ugarit.mystery",
+      "node": "east"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "i-cannot-answer-that",
+      "dialogue": "dlg.ugarit.mystery",
+      "node": "want"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave",
+      "dialogue": "dlg.ugarit.mystery",
+      "node": "cannot"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.belet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-changed",
+      "dialogue": "dlg.ugarit.belet.temple",
+      "node": "after-mystery"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "nod",
+      "dialogue": "dlg.ugarit.belet.temple",
+      "node": "changed"
+    },
+    {
+      "type": "advanceTime",
+      "days": 1
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-he-is",
+      "dialogue": "dlg.ugarit.night-watch",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "thank-him-and-go",
+      "dialogue": "dlg.ugarit.night-watch",
+      "node": "watch"
+    },
+    {
+      "type": "advanceTime",
+      "days": 1
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-her-to-the",
+      "dialogue": "dlg.ugarit.temple.hymn-short",
+      "node": "lamps"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

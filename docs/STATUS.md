@@ -1,12 +1,12 @@
 # Status
 
-**Updated:** 2026-11-30 · **Phase:** M8 Gate B passed with documented exclusions; M7 core/M7b, Emar and the M8c foundation pass are done; M8b and the rest of Act I remain
-**Health:** `pnpm check` green (28 gates, 15.9–18.5s warm) · 1,972 tests in 124 files · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `copy:check` 0 errors / 0 unaccepted warnings · `continuity` 0/0 · `coverage` 0 errors / 0 unaccepted warnings (4 baseline entries) · `schema:check` in sync (231 KiB, one shared `$defs` table) · `locale:check` 1,378 keys 0 problems · `perf:budget` 5/5 · `pnpm build` succeeds
+**Updated:** 2026-12-01 · **Phase:** M8 Gate B passed with documented exclusions; M7 core/M7b, Emar, the M8c foundation pass and the M8b situation pattern are done; the M8b human playtest sign-off and the rest of Act I remain
+**Health:** `pnpm check` green (28 gates, 35.3s warm) · 2,185 tests in 128 files · `coverage:choices` 200 scenarios, 74 unvisited nodes, 165 untried answers · `coverage:reach` 165/165 chain-reachable, 1 structural exclusion documented · `content:lint` 0 errors / 0 warnings · `narrative:check` 0 problems · `model:check` 0/0 · `prose:lint` 0/0 · `copy:check` 0 errors / 0 unaccepted warnings · `continuity` 0/0 · `coverage` 0 errors / 0 unaccepted warnings (4 baseline entries) · `schema:check` in sync (235 KiB, one shared `$defs` table) · `locale:check` 1,432 keys 0 problems · `perf:budget` 5/5 · `golden:saves` 19 scenarios 0 problems · `check:nightly` green · `pnpm build` succeeds
 **Closed milestones:** M0, M1, M2, M3, M4, M4b, M4c, M5, M6, M8c
 **Accepted evidence gaps:** M4 — four unticked evaluation items (three persona sessions, the fresh-reader session, price/duration tuning and the cut decision). Gate A passed under ADR-0017; the fresh-reader condition was met in M4b. Recorded and accepted, not open work.
 **Active milestone:** M8b — Situations and confrontations
 **Active milestone file:** docs/milestones/M8b-situations.md
-**Active task:** M8b-T01
+**Active task:** M8b-T06 automated pass complete; human sign-off deferred until after M9
 
 This file is the shared memory between sessions. Rewrite it at the end of a work
 session; do not append. History belongs in `WORKLOG.md`.
@@ -211,11 +211,11 @@ session; do not append. History belongs in `WORKLOG.md`.
   each touching one existing system; no levels, no stacking, no meter.
 - **Storylets** have a pool and tags; the director skips cooldowns and avoids repeats.
 - **Auditor** (`narrative/audit.ts`): no teleport, no dead speaker, no impossible age.
-- **Gates** — 27: typecheck, lint, test, content:lint, timeline:validate, narrative:check,
+- **Gates** — 28: typecheck, lint, test, content:lint, timeline:validate, narrative:check,
   model:check, ambient:check, canon:check, story:check, card:check, clarity:audit,
   copy:check, bench:check, factory:check, prose:lint, price:check, content:guard,
   invariant:check, docs:check, continuity, coverage, locale:check, perf:budget,
-  simulate:long, audio:check, skills:check.
+  simulate:long, audio:check, skills:check, schema:check.
 
 ## Deferred and parked
 
@@ -246,11 +246,14 @@ the milestone matches this table.
 - **QA v2 commands** — `pnpm continuity`, `pnpm simulate:long`, `pnpm simulate:personas`,
   `pnpm locale:extract` / `locale:check`, `pnpm perf:budget`, `pnpm studio:serve`,
   `pnpm new:*`, `pnpm golden:saves`. `pnpm check:fast` is the 5-gate tier;
-  `pnpm check:full` is all 27; `pnpm check:nightly` adds the golden corpus, 10-seed run and
+  `pnpm check:full` is all 28; `pnpm check:nightly` adds the golden corpus, 10-seed run and
   personas. Budgets are `content/perf-budgets.json`; the locale catalog is
-  `content/locale/en.json` (1,374 keys).
-- **M8b — situations and confrontations** — after M8: authoring pattern, beat
-  confrontations, coverage and one slice prototype. Stub in `milestones/M8b-situations.md`.
+  `content/locale/en.json` (1,432 keys).
+- **M8b — situations and confrontations** — the situation block (ADR-0044), coverage,
+  `pnpm why:is`, the Cyprus collection confrontation and its tests are in; every route and
+  both deferral outcomes now play in scenarios, and `coverage:choices` reports no untried
+  answer there. Only the human playtest sign-off in `M8b-T06` remains open; see
+  `milestones/M8b-situations.md`.
 - **M9 — Act I** — its first real inland destination (Emar) and caravan road are done;
   the rest of Act I remains future wave work. A separate loans/temple-depository proposal
   is carried as an M9 follow-up; it is not open M9 work.

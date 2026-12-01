@@ -122,6 +122,7 @@ export function checkDocs(snapshot: DocsSnapshot): string[] {
     'schema:check',
     'region:status',
     'affected',
+    'why:is',
   ]) {
     if (!tooling.includes(command)) {
       problems.push(`docs/TOOLING.md does not document ${command}`)

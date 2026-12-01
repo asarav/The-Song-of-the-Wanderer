@@ -1,0 +1,148 @@
+{
+  "id": "scenario.slice.checkpoint-guide-wage-paid",
+  "seed": "slice-checkpoint-guide-wage-paid",
+  "start": {
+    "date": "1230-05-01",
+    "location": "dest.ugarit",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit",
+      "dest.cyprus"
+    ],
+    "knownRoutes": [
+      "route.ugarit-cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.tiro"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-about-a-guide",
+      "dialogue": "dlg.ugarit.tiro.passage",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "guide-promise",
+      "dialogue": "dlg.ugarit.tiro.passage",
+      "node": "guide-offer"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "guide-understood",
+      "dialogue": "dlg.ugarit.tiro.passage",
+      "node": "guide-hired"
+    },
+    {
+      "type": "book",
+      "route": "route.ugarit-cyprus",
+      "service": "service.ugarit.master-packet"
+    },
+    {
+      "type": "travel",
+      "route": "route.ugarit-cyprus",
+      "mode": "mode.open"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "let-it-pass",
+      "dialogue": "dlg.travel.harbour-talk",
+      "node": "bow"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ration-what-is-left",
+      "dialogue": "dlg.travel.peril-thirst",
+      "node": "skin"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "wake-the-crew-properly",
+      "dialogue": "dlg.travel.cargo-shift",
+      "node": "shift"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-back-to-sleep",
+      "dialogue": "dlg.travel.cargo-shift",
+      "node": "crew"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "let-it-pass",
+      "dialogue": "dlg.travel.harbour-talk",
+      "node": "bow"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "stay-until-the-light",
+      "dialogue": "dlg.travel.quiet-night",
+      "node": "night"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-below-as-the",
+      "dialogue": "dlg.travel.quiet-night",
+      "node": "watched"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "mark-it-and-say",
+      "dialogue": "dlg.travel.wreckage",
+      "node": "sight"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "nod",
+      "dialogue": "dlg.travel.wreckage",
+      "node": "marked"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "let-ilu-habdu-speak",
+      "dialogue": "dlg.travel.checkpoint",
+      "node": "hail"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "guide-wage-paid",
+      "dialogue": "dlg.travel.checkpoint",
+      "node": "guide-answers"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "in-a-small-boat",
+      "dialogue": "dlg.cyprus.arrival",
+      "node": "door"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "not-at-that-price",
+      "dialogue": "dlg.cyprus.arrival",
+      "node": "room"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

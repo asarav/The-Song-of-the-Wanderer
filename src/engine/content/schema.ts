@@ -1790,6 +1790,91 @@ export const SceneContractSchema = z
   })
   .strict()
 
+/** The six practical families a situation route can read (ways-through.md §2). */
+export const SITUATION_FAMILIES = [
+  'silver',
+  'speech',
+  'knowledge',
+  'craft',
+  'force',
+  'providence',
+] as const
+
+export type SituationFamily = (typeof SITUATION_FAMILIES)[number]
+
+/** A route names a real node and choice in the dialogue that stages the situation. */
+export const SituationRouteSchema = z
+  .object({
+    node: z.string().min(1),
+    choice: z.string().min(1),
+    family: z.enum(SITUATION_FAMILIES),
+    /** The means this route reads: a reserve, a language tier, a relation, silver… */
+    reads: z.string().min(1),
+    /** What taking it costs, in the same plain words the scene shows. */
+    cost: z.string().min(1),
+    consequence: z.string().min(1).optional(),
+  })
+  .strict()
+
+/** A time-critical situation states the day and what changes when it passes. */
+export const SituationDeadlineSchema = z
+  .object({
+    when: z.string().min(1),
+    consequence: z.string().min(1),
+  })
+  .strict()
+
+/**
+ * A situation authored on the scene that stages it (ADR-0044). The block names the anchor,
+ * its routes and its exit by stable ids; coverage reads it instead of a parallel list.
+ * Deferral is not a field: the scene writes a flag or journal trace and the beat stays
+ * current until its authored ending condition holds.
+ */
+export const SituationSchema = z
+  .object({
+    anchor: z.union([
+      z.object({ arc: z.string().min(1), beat: z.string().min(1) }).strict(),
+      z.object({ contract: z.string().min(1) }).strict(),
+    ]),
+    kind: z.enum(['deferrable', 'time-critical']),
+    deadline: SituationDeadlineSchema.optional(),
+    exit: z
+      .object({
+        node: z.string().min(1),
+        choice: z.string().min(1),
+        /** Where the player returns, in plain words a scene or journal line can show. */
+        returnTo: z.string().min(1).optional(),
+        /** The journal entry or counsel line that leaves a visible trace. */
+        trace: z.string().min(1).optional(),
+      })
+      .strict(),
+    routes: z.array(SituationRouteSchema).min(1),
+    preparation: z
+      .array(z.object({ family: z.enum(SITUATION_FAMILIES), path: z.string().min(1) }).strict())
+      .optional(),
+  })
+  .strict()
+  .superRefine((situation, ctx) => {
+    if (situation.kind === 'time-critical' && !situation.deadline) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['deadline'],
+        message: 'a time-critical situation must state its deadline and consequence',
+      })
+    }
+    const routeKeys = situation.routes.map((route) => `${route.node}/${route.choice}`)
+    if (new Set(routeKeys).size !== routeKeys.length) {
+      ctx.addIssue({ code: 'custom', path: ['routes'], message: 'routes must be unique' })
+    }
+    if (routeKeys.includes(`${situation.exit.node}/${situation.exit.choice}`)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['exit'],
+        message: 'the exit cannot also be a route',
+      })
+    }
+  })
+
 export const DialogueChoiceSchema = z
   .object({
     /** Stable, human-readable id within the node. Scenarios address choices by it. */
@@ -1891,6 +1976,8 @@ export const DialogueSchema = z
     start: z.string().min(1),
     /** The scene's dramatic contract; required for recurring and major dialogue. */
     scene: SceneContractSchema.optional(),
+    /** The situation this scene stages, if it is a decision point (ADR-0044). */
+    situation: SituationSchema.optional(),
     /**
      * Alternate openings, first match wins. This is how a character remembers an earlier
      * scene: after the player has done something, the conversation opens elsewhere.
@@ -1901,6 +1988,36 @@ export const DialogueSchema = z
     nodes: z.record(z.string(), DialogueNodeSchema),
   })
   .strict()
+  .superRefine((dialogue, ctx) => {
+    const situation = dialogue.situation
+    if (!situation) return
+    const refs = [
+      { node: situation.exit.node, choice: situation.exit.choice, path: ['exit'] },
+      ...situation.routes.map((route) => ({
+        node: route.node,
+        choice: route.choice,
+        path: ['routes'],
+      })),
+    ]
+    for (const ref of refs) {
+      const node = dialogue.nodes[ref.node]
+      if (!node) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ref.path,
+          message: `situation names missing node "${ref.node}"`,
+        })
+        continue
+      }
+      if (!node.choices.some((choice) => choice.id === ref.choice)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ref.path,
+          message: `situation names missing choice "${ref.node}/${ref.choice}"`,
+        })
+      }
+    }
+  })
 
 export const JournalSchema = z
   .object({
@@ -2054,6 +2171,8 @@ export type AmbientObservationDef = z.infer<typeof AmbientObservationSchema>
 export type DialogueChoiceDef = z.infer<typeof DialogueChoiceSchema>
 export type DialogueNodeDef = z.infer<typeof DialogueNodeSchema>
 export type DialogueDef = z.infer<typeof DialogueSchema>
+export type SituationDef = z.infer<typeof SituationSchema>
+export type SituationRouteDef = z.infer<typeof SituationRouteSchema>
 export type JournalDef = z.infer<typeof JournalSchema>
 export type CodexDef = z.infer<typeof CodexSchema>
 export type CodexCategory = z.infer<typeof CodexCategorySchema>

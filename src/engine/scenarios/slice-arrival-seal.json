@@ -1,0 +1,54 @@
+{
+  "id": "scenario.slice.arrival-seal",
+  "seed": "slice-arrival-seal",
+  "newGame": true,
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.ugarit",
+    "money": 120,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit"
+    ],
+    "knownRoutes": [],
+    "inventory": [
+      {
+        "item": "good.palace-seal",
+        "quantity": 1
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-up-the-hill",
+      "dialogue": "dlg.slice.opening",
+      "node": "shore"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "show-him-the-palace",
+      "dialogue": "dlg.ugarit.arrival",
+      "node": "gate"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-through",
+      "dialogue": "dlg.ugarit.arrival",
+      "node": "seal"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

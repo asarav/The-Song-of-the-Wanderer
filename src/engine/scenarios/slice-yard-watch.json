@@ -1,0 +1,104 @@
+{
+  "id": "scenario.slice.yard-watch",
+  "seed": "slice-yard-watch",
+  "start": {
+    "date": "1230-04-10",
+    "location": "dest.cyprus",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      },
+      {
+        "item": "good.olive-oil",
+        "quantity": 1
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.cyprus.ada"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "what-are-you-making",
+      "dialogue": "dlg.cyprus.ada.smithy",
+      "node": "light"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "watch-her-finish-it",
+      "dialogue": "dlg.cyprus.ada.smithy",
+      "node": "work"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.cyprus.ada"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-the-blade",
+      "dialogue": "dlg.cyprus.ada.smithy",
+      "node": "again-work"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-her-to-it",
+      "dialogue": "dlg.cyprus.ada.smithy",
+      "node": "blade"
+    },
+    {
+      "type": "advanceTime",
+      "days": 1
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-who-promised",
+      "dialogue": "dlg.cyprus.yard.pouring",
+      "node": "bench"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "step-back",
+      "dialogue": "dlg.cyprus.yard.pouring",
+      "node": "promised"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-the-yard",
+      "dialogue": "dlg.cyprus.yard.pouring",
+      "node": "watch"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-her-to-the",
+      "dialogue": "dlg.cyprus.yard.pouring",
+      "node": "done"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go",
+      "dialogue": "dlg.cyprus.yard.pouring",
+      "node": "close"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

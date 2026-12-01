@@ -170,6 +170,7 @@ Current slice content, read from the authored JSON on 2026-11-30:
 | Ilu-habdu at the rail | `dlg.ugarit.tiro.passage` / `dlg.travel.checkpoint` | silver now, a two-shekel promise, or a favor with the customs knack | force, craft, Providence | **T12b:** named guide follows one crossing; refusal exits; the wage is due while the patrol boat is in sight, with a settled or broken promise |
 | Salt caravan | `dlg.travel.rescue-caravan` | water, shade, speech, silver, labour, walk on | force, knowledge, Providence | **done:** deadline stated; speech, silver and labour are non-violent routes; walking on sets `road.caravan-gone` and closes the scene |
 | Temple mystery | temple and shrine scenes | knowledge, speech, Providence omen | force, silver, craft | **done:** one-shot `evt.ugarit.temple-omen` scheduled by the hymn; journal once; a lamp, a stranger and a name that may be misheard |
+| Cyprus collection | `dlg.cyprus.amnit.collection` / `arc.amnit.ledger` `collection` | speech (witness promise), silver (cover the balance), force (hold the yard) | knowledge, craft, Providence | **M8b:** three beats, an exit naming the return before the tide, a journal trace, and a force route that costs reserve and starts a feud |
 
 The checkpoint is mid-crossing, so it is naturally time-critical. T13 used the palace gate
 queue as the deferrable teacher, where leaving and returning is legible, and used the
@@ -200,6 +201,15 @@ At the checkpoint he speaks for the traveller and the patrol turns away; the wag
 due before the boat is out of sight. Paying, keeping the favor, or admitting the failure
 settles or breaks the ordinary promise and records it. No route meter, no follower field
 and no new ledger.
+
+**M8b evidence.** The Cyprus collection is the first situation authored with an explicit
+`situation` block. Its three routes name real choices: the witness promise, two shekels,
+and a threat that spends reserve and records what the watch saw. Leaving the yard writes
+`journal.slice.amnit-collection-deferred` and sets `amnit.collection-deferred`, which opens
+the return visit; the arc stays on the collection beat until `amnit.ledger-collected`, so the
+director cannot skip to an ending. The salt caravan carries the time-critical half: its
+deadline is stated before the player can walk on. No new save field, no route meter and no
+linear script.
 
 ## 10. Coverage checklist
 
@@ -255,14 +265,21 @@ knowledge.
 - **No collectible layer.** An egg is an authored moment, not a hidden checklist of
   references.
 
-## 13. Open decisions
+## 13. Decisions
 
 1. **Resolved by T13:** the checkpoint gained the force route and the salt caravan gained
    speech, silver and labour routes, all non-violent.
 2. **Resolved by T13:** the palace gate queue is the deferrable teacher; the checkpoint
    states that the patrol will not wait.
 3. **Resolved by T13:** the first Providence event belongs to the temple mystery.
-4. Does M8b need a new content type, or can situations be authored as dialogue nodes plus
-   gates and scheduled events? Prefer the latter until a prototype proves otherwise.
-5. How does a deferred arc beat interact with the director's one-beat-per-owner-per-day
-   schedule? This needs a design decision before M9 content depends on it.
+4. **Resolved by M8b-T01 (ADR-0044):** no new content type. A scene declares its situation
+   in an optional `situation` block on the dialogue, naming its routes and exit by stable
+   node and choice ids. Coverage reads that block directly; there is no parallel list.
+5. **Resolved by M8b-T01:** deferral works through the beat and its authored ending. The
+   situation beat stays current, the scene writes a flag or journal trace on leaving, and
+   the dialogue's `entries` open the return visit. An unmet ending condition keeps the
+   director from advancing, and the one-beat-per-owner-per-day schedule is unchanged. A
+   time-critical closure is one authored event, reported once.
+
+This section ratifies the grammar the slice already uses. It does not introduce a route
+meter, a quest log or a new save field.

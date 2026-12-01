@@ -1,0 +1,71 @@
+{
+  "id": "scenario.slice.tiro-aim-keep",
+  "seed": "slice-tiro-aim-keep",
+  "newGame": true,
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.ugarit",
+    "money": 120,
+    "capacity": 20,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    }
+  },
+  "commands": [
+    {
+      "type": "chooseChoice",
+      "choiceId": "name-what-i-came-for",
+      "dialogue": "dlg.slice.opening",
+      "node": "shore"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "aim-crossing",
+      "dialogue": "dlg.slice.opening",
+      "node": "aim"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "aim-second-letters",
+      "dialogue": "dlg.slice.opening",
+      "node": "aim-second"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "give-your-name-and",
+      "dialogue": "dlg.ugarit.arrival",
+      "node": "gate"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-up-the-hill",
+      "dialogue": "dlg.ugarit.arrival",
+      "node": "ledger"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.tiro"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "change-what-im-after",
+      "dialogue": "dlg.ugarit.tiro.passage",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "aim-revise-keep",
+      "dialogue": "dlg.ugarit.tiro.passage",
+      "node": "aim-revise"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

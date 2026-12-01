@@ -1,0 +1,67 @@
+{
+  "id": "scenario.slice.kinyras-grain",
+  "seed": "slice-kinyras-grain",
+  "start": {
+    "date": "1230-04-10",
+    "location": "dest.cyprus",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit",
+      "dest.cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.cyprus.kinyras"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ugarit",
+      "dialogue": "dlg.cyprus.kinyras.meeting",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-him-to-the",
+      "dialogue": "dlg.cyprus.kinyras.meeting",
+      "node": "offer"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.cyprus.kinyras"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "does-the-yard-buy",
+      "dialogue": "dlg.cyprus.kinyras.meeting",
+      "node": "again"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "remember-it",
+      "dialogue": "dlg.cyprus.kinyras.meeting",
+      "node": "grain"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

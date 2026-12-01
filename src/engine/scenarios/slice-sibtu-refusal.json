@@ -1,0 +1,61 @@
+{
+  "id": "scenario.slice.sibtu-refusal",
+  "seed": "slice-sibtu-refusal",
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.ugarit",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      },
+      "lang.ugaritic": {
+        "xp": 10,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit",
+      "dest.cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.sibtu"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "you-are-not-from",
+      "dialogue": "dlg.ugarit.sibtu.ask",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-nothing-more",
+      "dialogue": "dlg.ugarit.sibtu.ask",
+      "node": "story"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "tomorrow-then",
+      "dialogue": "dlg.ugarit.sibtu.ask",
+      "node": "need"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "scenario.slice.ada-blade",
+  "seed": "slice-ada-blade",
+  "start": {
+    "date": "1230-04-10",
+    "location": "dest.cyprus",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit",
+      "dest.cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.tin",
+        "quantity": 2
+      },
+      {
+        "item": "good.grain",
+        "quantity": 2
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.cyprus.ada"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "what-are-you-making",
+      "dialogue": "dlg.cyprus.ada.smithy",
+      "node": "light"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "watch-her-finish-it",
+      "dialogue": "dlg.cyprus.ada.smithy",
+      "node": "work"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.cyprus.ada"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-the-blade",
+      "dialogue": "dlg.cyprus.ada.smithy",
+      "node": "again-work"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-her-to-it",
+      "dialogue": "dlg.cyprus.ada.smithy",
+      "node": "blade"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

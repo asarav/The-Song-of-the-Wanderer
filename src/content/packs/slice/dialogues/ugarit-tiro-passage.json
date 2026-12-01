@@ -24,12 +24,20 @@
     {
       "when": {
         "all": [
-          { "flag": "met.tiro" },
+          {
+            "flag": "met.tiro"
+          },
           {
             "any": [
-              { "flag": "aim.crossing" },
-              { "flag": "aim.letters" },
-              { "flag": "aim.house" }
+              {
+                "flag": "aim.crossing"
+              },
+              {
+                "flag": "aim.letters"
+              },
+              {
+                "flag": "aim.house"
+              }
             ]
           }
         ]
@@ -62,7 +70,8 @@
             }
           },
           "hiddenWhenUnavailable": true,
-          "next": "advice-checkpoint"
+          "next": "advice-checkpoint",
+          "unavailableNote": "You have not drawn enough of the palace's suspicion to ask that safely."
         },
         {
           "id": "counsel-work",
@@ -187,7 +196,8 @@
           "hiddenWhenUnavailable": true,
           "next": "guide-offer",
           "id": "ask-about-a-guide",
-          "intent": "probe"
+          "intent": "probe",
+          "unavailableNote": "You already have a guide."
         },
         {
           "text": "Another time.",
@@ -199,15 +209,22 @@
           "text": "I need to change what I am after.",
           "conditions": {
             "any": [
-              { "flag": "aim.crossing" },
-              { "flag": "aim.letters" },
-              { "flag": "aim.house" }
+              {
+                "flag": "aim.crossing"
+              },
+              {
+                "flag": "aim.letters"
+              },
+              {
+                "flag": "aim.house"
+              }
             ]
           },
           "hiddenWhenUnavailable": true,
           "next": "aim-revise",
           "id": "change-what-im-after",
-          "intent": "reveal"
+          "intent": "reveal",
+          "unavailableNote": "You have not named what you are after."
         }
       ]
     },
@@ -281,15 +298,22 @@
           "text": "I need to change what I am after.",
           "conditions": {
             "any": [
-              { "flag": "aim.crossing" },
-              { "flag": "aim.letters" },
-              { "flag": "aim.house" }
+              {
+                "flag": "aim.crossing"
+              },
+              {
+                "flag": "aim.letters"
+              },
+              {
+                "flag": "aim.house"
+              }
             ]
           },
           "hiddenWhenUnavailable": true,
           "next": "aim-revise",
           "id": "change-what-im-after",
-          "intent": "reveal"
+          "intent": "reveal",
+          "unavailableNote": "You have not named what you are after."
         }
       ]
     },
@@ -331,7 +355,8 @@
           "hiddenWhenUnavailable": true,
           "next": "guide-offer",
           "id": "ask-about-a-guide",
-          "intent": "probe"
+          "intent": "probe",
+          "unavailableNote": "You already have a guide."
         },
         {
           "text": "Another time.",
@@ -343,17 +368,35 @@
     },
     "guide-offer": {
       "text": "Tiro does not look up from the rope. \"Ilu-habdu is in the bow. He knows the patrol's officer, and the officer knows him. The patrol will not take your word. It will take his.\"\n\nHe pulls the splice tight. \"Two shekels when the patrol is past, or a favor if you know the harbor's forms. If you cannot settle it at the rail, tell him then. He will remember which one you chose.\"",
-      "beatArt": ["art.ugarit.tiro", "art.ugarit.mole"],
+      "beatArt": [
+        "art.ugarit.tiro",
+        "art.ugarit.mole"
+      ],
       "choices": [
         {
           "text": "Pay him two shekels now.",
-          "conditions": { "moneyAtLeast": 2 },
+          "conditions": {
+            "moneyAtLeast": 2
+          },
           "unavailableNote": "You do not have two shekels to put in his hand.",
           "effects": [
-            { "money": -2 },
-            { "flag": "guide.hired" },
-            { "moveCharacter": { "character": "char.ugarit.ilu-habdu", "to": "travelling" } },
-            { "journal": { "entry": "journal.slice.guide-hired" } }
+            {
+              "money": -2
+            },
+            {
+              "flag": "guide.hired"
+            },
+            {
+              "moveCharacter": {
+                "character": "char.ugarit.ilu-habdu",
+                "to": "travelling"
+              }
+            },
+            {
+              "journal": {
+                "entry": "journal.slice.guide-hired"
+              }
+            }
           ],
           "next": "guide-hired",
           "id": "guide-silver",
@@ -371,10 +414,23 @@
                 "text": "Two shekels to Ilu-habdu when the patrol is past"
               }
             },
-            { "flag": "guide.hired" },
-            { "flag": "guide.wage-owed" },
-            { "moveCharacter": { "character": "char.ugarit.ilu-habdu", "to": "travelling" } },
-            { "journal": { "entry": "journal.slice.guide-hired" } }
+            {
+              "flag": "guide.hired"
+            },
+            {
+              "flag": "guide.wage-owed"
+            },
+            {
+              "moveCharacter": {
+                "character": "char.ugarit.ilu-habdu",
+                "to": "travelling"
+              }
+            },
+            {
+              "journal": {
+                "entry": "journal.slice.guide-hired"
+              }
+            }
           ],
           "next": "guide-hired",
           "id": "guide-promise",
@@ -382,7 +438,9 @@
         },
         {
           "text": "Offer him a favor instead. You know the harbor's forms.",
-          "conditions": { "hasKnack": "knack.customs" },
+          "conditions": {
+            "hasKnack": "knack.customs"
+          },
           "unavailableNote": "You do not know the forms well enough for him to take a favor.",
           "effects": [
             {
@@ -394,11 +452,26 @@
                 "text": "A favor to Ilu-habdu, called when he needs it"
               }
             },
-            { "flag": "guide.hired" },
-            { "flag": "guide.wage-owed" },
-            { "flag": "guide.wage-favor" },
-            { "moveCharacter": { "character": "char.ugarit.ilu-habdu", "to": "travelling" } },
-            { "journal": { "entry": "journal.slice.guide-hired" } }
+            {
+              "flag": "guide.hired"
+            },
+            {
+              "flag": "guide.wage-owed"
+            },
+            {
+              "flag": "guide.wage-favor"
+            },
+            {
+              "moveCharacter": {
+                "character": "char.ugarit.ilu-habdu",
+                "to": "travelling"
+              }
+            },
+            {
+              "journal": {
+                "entry": "journal.slice.guide-hired"
+              }
+            }
           ],
           "next": "guide-hired",
           "id": "guide-favor",
@@ -414,7 +487,10 @@
     },
     "guide-hired": {
       "text": "Ilu-habdu listens with his hands still. \"At the rail, then,\" he says. \"When the patrol is past, the wage is due. If it is not settled before the boat is out of sight, say so to my face and not to the harbor.\"\n\nHe goes forward without waiting to be dismissed.",
-      "beatArt": ["art.ugarit.tiro", "art.ugarit.mole"],
+      "beatArt": [
+        "art.ugarit.tiro",
+        "art.ugarit.mole"
+      ],
       "choices": [
         {
           "text": "Let him go forward.",
@@ -426,11 +502,18 @@
     },
     "aim-revise": {
       "text": "Tiro sets the splice down. \"Changing an errand is not free,\" he says. \"Not to me. I will remember that you asked me to hold the boat while you decided again. The harbor will too.\"\n\nHe waits. The cost is not silver; it is the way he will hold you afterward.",
-      "beatArt": ["art.ugarit.tiro", "art.ugarit.mole"],
+      "beatArt": [
+        "art.ugarit.tiro",
+        "art.ugarit.mole"
+      ],
       "choices": [
         {
           "text": "Make the crossing pay.",
-          "conditions": { "not": { "flag": "aim.crossing" } },
+          "conditions": {
+            "not": {
+              "flag": "aim.crossing"
+            }
+          },
           "unavailableNote": "That is already the direction you chose.",
           "effects": [
             {
@@ -440,11 +523,32 @@
                 "delta": -1
               }
             },
-            { "flag": { "name": "aim.crossing", "value": false } },
-            { "flag": { "name": "aim.letters", "value": false } },
-            { "flag": { "name": "aim.house", "value": false } },
-            { "flag": "aim.crossing" },
-            { "journal": { "entry": "journal.slice.aim-crossing" } }
+            {
+              "flag": {
+                "name": "aim.crossing",
+                "value": false
+              }
+            },
+            {
+              "flag": {
+                "name": "aim.letters",
+                "value": false
+              }
+            },
+            {
+              "flag": {
+                "name": "aim.house",
+                "value": false
+              }
+            },
+            {
+              "flag": "aim.crossing"
+            },
+            {
+              "journal": {
+                "entry": "journal.slice.aim-crossing"
+              }
+            }
           ],
           "next": null,
           "id": "aim-revise-crossing",
@@ -452,7 +556,11 @@
         },
         {
           "text": "Learn what the scribes write.",
-          "conditions": { "not": { "flag": "aim.letters" } },
+          "conditions": {
+            "not": {
+              "flag": "aim.letters"
+            }
+          },
           "unavailableNote": "That is already the direction you chose.",
           "effects": [
             {
@@ -462,11 +570,32 @@
                 "delta": -1
               }
             },
-            { "flag": { "name": "aim.crossing", "value": false } },
-            { "flag": { "name": "aim.letters", "value": false } },
-            { "flag": { "name": "aim.house", "value": false } },
-            { "flag": "aim.letters" },
-            { "journal": { "entry": "journal.slice.aim-letters" } }
+            {
+              "flag": {
+                "name": "aim.crossing",
+                "value": false
+              }
+            },
+            {
+              "flag": {
+                "name": "aim.letters",
+                "value": false
+              }
+            },
+            {
+              "flag": {
+                "name": "aim.house",
+                "value": false
+              }
+            },
+            {
+              "flag": "aim.letters"
+            },
+            {
+              "journal": {
+                "entry": "journal.slice.aim-letters"
+              }
+            }
           ],
           "next": null,
           "id": "aim-revise-letters",
@@ -474,7 +603,11 @@
         },
         {
           "text": "Find a house that will stand for me.",
-          "conditions": { "not": { "flag": "aim.house" } },
+          "conditions": {
+            "not": {
+              "flag": "aim.house"
+            }
+          },
           "unavailableNote": "That is already the direction you chose.",
           "effects": [
             {
@@ -484,11 +617,32 @@
                 "delta": -1
               }
             },
-            { "flag": { "name": "aim.crossing", "value": false } },
-            { "flag": { "name": "aim.letters", "value": false } },
-            { "flag": { "name": "aim.house", "value": false } },
-            { "flag": "aim.house" },
-            { "journal": { "entry": "journal.slice.aim-house" } }
+            {
+              "flag": {
+                "name": "aim.crossing",
+                "value": false
+              }
+            },
+            {
+              "flag": {
+                "name": "aim.letters",
+                "value": false
+              }
+            },
+            {
+              "flag": {
+                "name": "aim.house",
+                "value": false
+              }
+            },
+            {
+              "flag": "aim.house"
+            },
+            {
+              "journal": {
+                "entry": "journal.slice.aim-house"
+              }
+            }
           ],
           "next": null,
           "id": "aim-revise-house",

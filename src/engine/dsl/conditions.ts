@@ -522,3 +522,139 @@ export function evaluateCondition(
 export function conditionAtomNames(): string[] {
   return Object.keys(CONDITION_ATOMS).sort()
 }
+
+/** One node of a condition explanation: the combinator or atom, its result and a label. */
+export interface ConditionExplanation {
+  ok: boolean
+  atom: string
+  label: string
+  children?: ConditionExplanation[]
+}
+
+function payloadLabel(payload: unknown): string {
+  if (typeof payload === 'string') return payload
+  if (typeof payload === 'number' || typeof payload === 'boolean') return String(payload)
+  if (payload && typeof payload === 'object') {
+    return Object.entries(payload as Record<string, unknown>)
+      .map(([key, value]) => `${key}=${String(value)}`)
+      .join(' ')
+  }
+  return ''
+}
+
+const ATOM_LABELS: Record<string, string> = {
+  flag: 'flag is set:',
+  selfUnderstanding: 'self-understanding is',
+  holdsObject: 'carries object',
+  languageAtLeast: 'language at least',
+  relationship: 'relationship at least',
+  factionStanding: 'faction standing at least',
+  dateAfter: 'after date',
+  dateBefore: 'before date',
+  routeOpen: 'route is open:',
+  itemAtLeast: 'cargo at least',
+  moneyAtLeast: 'silver at least',
+  characterAlive: 'character is alive:',
+  characterAt: 'character is at',
+  hasJournalEntry: 'journal has',
+  hasAffliction: 'afflicted by',
+  deed: 'deed',
+  topicAsked: 'topic was asked',
+  knowsFact: 'knows fact',
+  regardBand: 'regard band is',
+  promiseOpen: 'promise is open:',
+  season: 'season is',
+  regionPhase: 'region phase is',
+  factionPhase: 'faction phase is',
+  chance: 'chance',
+  characterKnows: 'character knows',
+  characterBelieves: 'character believes',
+  fameAtLeast: 'fame at least',
+  allegiance: 'has allegiance',
+  knownAs: 'is known as',
+  hasPass: 'carries pass',
+  obligationOpen: 'obligation is open',
+  contractStatus: 'contract status is',
+  reputationBand: 'reputation band is',
+  cultureKnown: 'customs known:',
+  powerKnown: 'power known:',
+  workKnown: 'work known:',
+  hasKnack: 'has knack',
+}
+
+/**
+ * Evaluate a condition and keep the atom-level reasons.
+ *
+ * Same registry and schemas as `evaluateCondition`, so the answer always matches play. A
+ * `chance` atom still draws from the cursor; an explainer must be given a cursor it is
+ * allowed to advance (the CLI builds a fresh one per run).
+ */
+export function explainCondition(
+  condition: Condition,
+  ctx: ConditionContext,
+  depth = 0,
+): ConditionExplanation {
+  if (depth > MAX_CONDITION_DEPTH) {
+    return { ok: false, atom: 'depth', label: 'condition is nested too deeply' }
+  }
+
+  const record = condition as unknown as Record<string, unknown>
+  if ('all' in record) {
+    const list = Array.isArray(record['all']) ? (record['all'] as Condition[]) : []
+    const children = list.map((child) => explainCondition(child, ctx, depth + 1))
+    return {
+      ok: children.length > 0 && children.every((child) => child.ok),
+      atom: 'all',
+      label: `all ${children.length} conditions`,
+      children,
+    }
+  }
+  if ('any' in record) {
+    const list = Array.isArray(record['any']) ? (record['any'] as Condition[]) : []
+    const children = list.map((child) => explainCondition(child, ctx, depth + 1))
+    return {
+      ok: children.some((child) => child.ok),
+      atom: 'any',
+      label: `any of ${children.length} conditions`,
+      children,
+    }
+  }
+  if ('not' in record) {
+    const child = explainCondition(record['not'] as Condition, ctx, depth + 1)
+    return { ok: !child.ok, atom: 'not', label: 'not', children: [child] }
+  }
+
+  const atomName = Object.keys(record).find((key) => !COMBINATORS.has(key))
+  const atom = atomName ? CONDITION_ATOMS[atomName] : undefined
+  if (!atomName || !atom) {
+    return { ok: false, atom: atomName ?? 'unknown', label: 'unknown condition atom' }
+  }
+  const payload = record[atomName]
+  const validated = atom.schema.safeParse(payload)
+  if (!validated.success) {
+    return {
+      ok: false,
+      atom: atomName,
+      label: `${ATOM_LABELS[atomName] ?? atomName}: invalid payload`,
+    }
+  }
+  return {
+    ok: atom.evaluate(validated.data, ctx),
+    atom: atomName,
+    label: `${ATOM_LABELS[atomName] ?? atomName} ${payloadLabel(validated.data)}`.trim(),
+  }
+}
+
+/** The shortest readable reason an explanation failed, for coverage and the CLI. */
+export function firstFailure(explanation: ConditionExplanation): string | undefined {
+  if (explanation.ok) return undefined
+  if (!explanation.children?.length) return explanation.label
+  if (explanation.atom === 'not') {
+    const child = explanation.children[0]
+    return child ? `not (${firstFailure(child) ?? child.label})` : 'not'
+  }
+  for (const child of explanation.children) {
+    if (!child.ok) return firstFailure(child) ?? child.label
+  }
+  return explanation.label
+}

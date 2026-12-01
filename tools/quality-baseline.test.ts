@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import {
   applyBaseline,
   emptyBaseline,
+  expiredEntries,
   findingKey,
   isoDay,
   nextEntries,
@@ -90,6 +91,13 @@ describe('quality baseline', () => {
       'reason',
     )
     expect(entries).toEqual([])
+  })
+
+  it('reports an accepted entry whose review date has passed, without removing it', () => {
+    const reviewed = entry({ reviewBy: '2026-01-01' })
+    const future = entry({ entity: 'char.future', reviewBy: '2099-01-01' })
+    expect(expiredEntries([reviewed, future], '2026-11-30')).toEqual([reviewed])
+    expect(expiredEntries([reviewed], '2026-01-01')).toEqual([])
   })
 
   it('writes a stable, sorted file', () => {

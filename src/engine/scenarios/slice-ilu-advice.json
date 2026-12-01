@@ -1,0 +1,54 @@
+{
+  "id": "scenario.slice.ilu-advice",
+  "seed": "slice-ilu-advice",
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.ugarit",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.ilu-habdu"
+    },
+    {
+      "type": "chooseDialogue",
+      "choice": 2
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "counsel-ask-the-wage",
+      "dialogue": "dlg.ugarit.ilu-habdu",
+      "node": "advice"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "understand-the-wage",
+      "dialogue": "dlg.ugarit.ilu-habdu",
+      "node": "advice-wage"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

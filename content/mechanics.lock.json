@@ -2,19 +2,19 @@
   "version": 1,
   "dialogues": {
     "dlg.ugarit.amnit.meeting": {
-      "hash": "7cb0d89a3ac3213a",
-      "reason": "T07c/T08 add availability, hospitality scenes and a harbour-board outcome",
-      "updatedAt": "2026-11-30T01:40:15.189Z"
+      "hash": "6226d54e13c610a1",
+      "reason": "Record the consequences the playtest review flagged: Amnit's 'I will bring two' writes journal.slice.amnit-met, the grain-share-taken and Ada tin contract nodes gain a closing beat, and the caravan word/labour help answers spend or restore 1 stamina with a closing beat; no condition or route changes",
+      "updatedAt": "2026-12-01T02:12:45.874Z"
     },
     "dlg.cyprus.ada.smithy": {
-      "hash": "bf33db8c3b31ae54",
-      "reason": "T07c/T08 add availability, hospitality scenes and a harbour-board outcome",
-      "updatedAt": "2026-11-30T01:40:15.189Z"
+      "hash": "693357ef0c77ced3",
+      "reason": "Remove the dead light/i-have-the-two duplicate: once the tin contract is open the again-tin entry shadows light, so the same answer can only be offered from again-tin",
+      "updatedAt": "2026-12-01T01:12:13.252Z"
     },
     "dlg.cyprus.amnit": {
-      "hash": "9c65cd209cec67ec",
-      "reason": "M7-T04 prep: standing counsel — every gate and promise now has a person who will answer for it, offered as one option at the top of that conversation and repeatable on every visit",
-      "updatedAt": "2026-11-29T04:07:41.189Z"
+      "hash": "57aebc4ab84134f8",
+      "reason": "M8b hardening: the collection's return entry and cleared deferral flag add the played return path; choices and a flag write only, no engine mechanic changed",
+      "updatedAt": "2026-12-01T00:15:56.426Z"
     },
     "dlg.cyprus.arrival": {
       "hash": "65a298f550d1aab7",
@@ -102,9 +102,9 @@
       "updatedAt": "2026-11-28T00:46:40.339Z"
     },
     "dlg.travel.rescue-caravan": {
-      "hash": "60b5e7639a3aaf3f",
-      "reason": "M7-T13: checkpoint force route, gate deferral and salt-caravan routes change dialogue mechanics",
-      "updatedAt": "2026-11-29T23:31:06.034Z"
+      "hash": "2f42aa78a110e98d",
+      "reason": "Record the consequences the playtest review flagged: Amnit's 'I will bring two' writes journal.slice.amnit-met, the grain-share-taken and Ada tin contract nodes gain a closing beat, and the caravan word/labour help answers spend or restore 1 stamina with a closing beat; no condition or route changes",
+      "updatedAt": "2026-12-01T02:12:45.874Z"
     },
     "dlg.travel.rescue-healer": {
       "hash": "2128f3f30d23c72e",
@@ -173,7 +173,7 @@
     },
     "dlg.ugarit.sibtu.ask": {
       "hash": "bf92691393e9a4fa",
-      "reason": "T07c/T08 add availability, hospitality scenes and a harbour-board outcome",
+      "reason": "T07c/T08 add availability, hospitality scenes and a harbour-board outcome. bundle-missing/take-the-bundle is structurally unreachable: every producer of carries.sibtu-cloth (refugee-ask:thanks/take-the-bundle and sibtu.ask:amends/take-the-bundle) also sets sibtu.cloth-taken in the same effect list, which the bundle-missing entry excludes with not sibtu.cloth-taken; settle always wins, so no legitimate path exists.",
       "updatedAt": "2026-11-30T01:40:15.189Z"
     },
     "dlg.ugarit.tiro.passage": {
@@ -217,14 +217,14 @@
       "updatedAt": "2026-11-28T04:45:45.085Z"
     },
     "dlg.cyprus.amnit.ledger-bad": {
-      "hash": "4130e35c2c2e0b1f",
-      "reason": "M6 lineages, recognition, storylets, memory, auditor and the Amnit arc",
-      "updatedAt": "2026-11-28T23:04:18.576Z"
+      "hash": "5d7dd7bca23d4a79",
+      "reason": "M8b: the situation block and Amnit's collection confrontation add authored choices and a deferral trace; no engine mechanic changed",
+      "updatedAt": "2026-11-30T23:17:20.227Z"
     },
     "dlg.cyprus.amnit.ledger-settled": {
-      "hash": "f72830a241a418dd",
-      "reason": "M6 lineages, recognition, storylets, memory, auditor and the Amnit arc",
-      "updatedAt": "2026-11-28T23:04:18.576Z"
+      "hash": "75879f4541b80b60",
+      "reason": "M8b: the situation block and Amnit's collection confrontation add authored choices and a deferral trace; no engine mechanic changed",
+      "updatedAt": "2026-11-30T23:17:20.227Z"
     },
     "dlg.cyprus.temple-votive": {
       "hash": "c1afcb27cbdb8acb",
@@ -285,6 +285,11 @@
       "hash": "484902b5acee767a",
       "reason": "T07c/T08 add availability, hospitality scenes and a harbour-board outcome",
       "updatedAt": "2026-11-30T01:40:15.189Z"
+    },
+    "dlg.cyprus.amnit.collection": {
+      "hash": "25bf71a9788614ae",
+      "reason": "M8b hardening: the collection's return entry and cleared deferral flag add the played return path; choices and a flag write only, no engine mechanic changed",
+      "updatedAt": "2026-12-01T00:15:56.426Z"
     }
   }
 }

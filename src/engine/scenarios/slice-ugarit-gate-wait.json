@@ -1,0 +1,95 @@
+{
+  "id": "scenario.slice.ugarit-gate-wait",
+  "seed": "crawl-dest.ugarit",
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.ugarit",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      },
+      "lang.ugaritic": {
+        "xp": 10,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit",
+      "dest.cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      },
+      {
+        "item": "good.copper",
+        "quantity": 2
+      },
+      {
+        "item": "good.olive-oil",
+        "quantity": 1
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "advanceTime",
+      "days": 1
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-he-is",
+      "dialogue": "dlg.ugarit.night-watch",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "thank-him-and-go",
+      "dialogue": "dlg.ugarit.night-watch",
+      "node": "watch"
+    },
+    {
+      "type": "advanceTime",
+      "days": 1
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "give-place",
+      "dialogue": "dlg.ugarit.water-line",
+      "node": "queue"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go",
+      "dialogue": "dlg.ugarit.water-line",
+      "node": "settled"
+    },
+    {
+      "type": "advanceTime",
+      "days": 1
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-waiting",
+      "dialogue": "dlg.ugarit.gate-queue",
+      "node": "gate"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-and-prepare",
+      "dialogue": "dlg.ugarit.gate-queue",
+      "node": "preparing"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

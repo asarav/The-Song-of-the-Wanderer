@@ -1,0 +1,54 @@
+{
+  "id": "scenario.slice.shipti-quiet",
+  "seed": "slice-shipti-quiet",
+  "start": {
+    "date": "1230-04-10",
+    "location": "dest.cyprus",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit",
+      "dest.cyprus"
+    ],
+    "knownRoutes": [
+      "route.ugarit-cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.cyprus.shipti"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "say-nothing-and-drink",
+      "dialogue": "dlg.cyprus.shipti.inn",
+      "node": "courtyard"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-to-bed",
+      "dialogue": "dlg.cyprus.shipti.inn",
+      "node": "quiet"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "id": "scenario.slice.belet-again",
+  "seed": "slice-belet-again",
+  "start": {
+    "date": "1230-05-01",
+    "location": "dest.ugarit",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      },
+      {
+        "item": "good.olive-oil",
+        "quantity": 2
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.belet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "do-you-need-oil",
+      "dialogue": "dlg.ugarit.belet.temple",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "take-the-silver",
+      "dialogue": "dlg.ugarit.belet.temple",
+      "node": "oil"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.belet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-her-to-it",
+      "dialogue": "dlg.ugarit.belet.temple",
+      "node": "again-oil"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.belet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "what-are-you-singing",
+      "dialogue": "dlg.ugarit.belet.temple",
+      "node": "again-oil"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "it-is-only-a",
+      "dialogue": "dlg.ugarit.belet.temple",
+      "node": "hymn"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "concede-the-point",
+      "dialogue": "dlg.ugarit.belet.temple",
+      "node": "only"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.belet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "do-you-need-more",
+      "dialogue": "dlg.ugarit.belet.temple",
+      "node": "again-oil"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "take-the-silver",
+      "dialogue": "dlg.ugarit.belet.temple",
+      "node": "oil"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

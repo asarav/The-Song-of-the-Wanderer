@@ -1,0 +1,74 @@
+{
+  "id": "scenario.slice.ada-tin-ask",
+  "seed": "slice-ada-tin-ask",
+  "start": {
+    "date": "1230-04-10",
+    "location": "dest.cyprus",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit",
+      "dest.cyprus"
+    ],
+    "knownRoutes": [
+      "route.ugarit-cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.tin",
+        "quantity": 1
+      },
+      {
+        "item": "good.grain",
+        "quantity": 2
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.cyprus.ada"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "do-you-need-tin",
+      "dialogue": "dlg.cyprus.ada.smithy",
+      "node": "light"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "two-ingots-in-ten",
+      "dialogue": "dlg.cyprus.ada.smithy",
+      "node": "contract-tin"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.cyprus.ada"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-is-on",
+      "dialogue": "dlg.cyprus.ada.smithy",
+      "node": "again-tin"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-her-to-it",
+      "dialogue": "dlg.cyprus.ada.smithy",
+      "node": "again-work"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

@@ -11,7 +11,8 @@
  */
 
 import { access, readFile, readdir } from 'node:fs/promises'
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 import type { ContentIndex, RegionDef } from '../src/engine/content'
 import { loadContent } from './simulate'
@@ -22,10 +23,46 @@ interface Deliverable {
   note: string
 }
 
+/** The data signals a destination's knowledge plan can be read from. */
+export interface KnowledgeSignals {
+  /** Facts whose subject is one of the region's destinations. */
+  facts: number
+  /** Rumors whose hops name one of the destinations. */
+  rumors: number
+  /** Facts a dialogue at the destination can teach. */
+  dialogueFacts: number
+  /** The dossier has a knowledge-bearing section (the prose fallback). */
+  dossier: boolean
+}
+
+/**
+ * Knowledge is authored in two places: facts/rumors with a dialogue that teaches them, or a
+ * dossier section that says what can be learned. A destination passes when either exists;
+ * the note names which signals were found so a missing one is actionable.
+ */
+export function knowledgeDeliverable(signals: KnowledgeSignals): Deliverable {
+  const taught = signals.facts + signals.rumors > 0 && signals.dialogueFacts > 0
+  return {
+    name: 'Knowledge plan',
+    ok: taught || signals.dossier,
+    note: `${signals.facts} fact(s), ${signals.rumors} rumor(s), ${signals.dialogueFacts} taught in dialogue${signals.dossier ? '; dossier section' : ''}`,
+  }
+}
+
 async function exists(path: string): Promise<boolean> {
   try {
     await access(join(process.cwd(), path))
     return true
+  } catch {
+    return false
+  }
+}
+
+/** Does the dossier carry a section about what can be learned there? */
+async function dossierHasKnowledge(id: string): Promise<boolean> {
+  try {
+    const text = await readFile(join(process.cwd(), 'docs', 'design', 'dossiers', `${slug(id)}.md`), 'utf8')
+    return /^## (?:Language and writing|Knowledge)/m.test(text)
   } catch {
     return false
   }
@@ -75,6 +112,34 @@ async function readiness(index: ContentIndex, region: RegionDef, inScenario: Set
       !phase.destinations ||
       destinations.every((id) => phase.destinations?.includes(id)),
   )
+  const facts = [...index.facts.values()].filter((fact) => destinationSet.has(fact.subject)).length
+  const rumors = [...index.rumors.values()].filter((rumor) =>
+    (rumor.hops ?? []).some((hop) => destinationSet.has(hop.destination)),
+  ).length
+  const dialogueFacts = [...index.dialogues.values()].filter((dialogue) =>
+    Object.values(dialogue.nodes).some((node) =>
+      node.choices.some((choice) =>
+        (choice.effects ?? []).some((effect) => {
+          const record = effect as unknown as { knowledge?: { fact?: string } }
+          const fact = record.knowledge?.fact
+          return fact !== undefined && destinationSet.has(index.facts.get(fact)?.subject ?? '')
+        }),
+      ),
+    ),
+  ).length
+  const dossierKnowledge = await Promise.all(destinations.map((id) => dossierHasKnowledge(id)))
+  const localArcs = new Set(
+    arcs.filter((arc) => local.some((character) => character.id === arc.owner)).map((arc) => arc.id),
+  )
+  const situations = [...index.dialogues.values()].filter((dialogue) => {
+    const situation = dialogue.situation
+    if (!situation) return false
+    if ('arc' in situation.anchor) return localArcs.has(situation.anchor.arc)
+    const contract = index.contracts.get(situation.anchor.contract)
+    return contract?.issuer.kind === 'character'
+      ? destinationSet.has(local.find((entry) => entry.id === (contract.issuer as { id: string }).id)?.home ?? '')
+      : false
+  })
 
   return [
     {
@@ -137,11 +202,12 @@ async function readiness(index: ContentIndex, region: RegionDef, inScenario: Set
       ok: events.some((event) => event.kind === 'storylet' && destinations.some((id) => JSON.stringify(event.scope ?? {}).includes(id))),
       note: 'arrival, market, road/harbor, temple and evening pools',
     },
-    {
-      name: 'Knowledge plan',
-      ok: await exists(`docs/design/knowledge/${slug(region.id)}.md`),
-      note: 'what can be learned, from whom, and how it distorts',
-    },
+    knowledgeDeliverable({
+      facts,
+      rumors,
+      dialogueFacts,
+      dossier: dossierKnowledge.some(Boolean),
+    }),
     {
       name: 'Scenarios and coverage',
       ok: destinations.some((id) => inScenario.has(id)),
@@ -154,8 +220,11 @@ async function readiness(index: ContentIndex, region: RegionDef, inScenario: Set
     },
     {
       name: 'Situations',
-      ok: false,
-      note: 'no situation model yet; lands with M8b',
+      ok: situations.length > 0,
+      note:
+        situations.length > 0
+          ? `${situations.length} authored situation(s) anchored to a local arc`
+          : 'no situation anchored to a local arc yet',
     },
   ]
 }
@@ -195,4 +264,5 @@ async function main(): Promise<void> {
   )
 }
 
-void main()
+const invokedPath = process.argv[1] ? resolve(process.argv[1]) : ''
+if (invokedPath === fileURLToPath(import.meta.url)) void main()

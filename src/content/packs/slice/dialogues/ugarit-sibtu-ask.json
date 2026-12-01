@@ -111,7 +111,8 @@
             "promiseOpen": "promise.sibtu.cloth"
           },
           "hiddenWhenUnavailable": true,
-          "next": "advice-cloth"
+          "next": "advice-cloth",
+          "unavailableNote": "You have not promised to carry her cloth."
         },
         {
           "id": "counsel-quarter",
@@ -127,7 +128,8 @@
             "promiseOpen": "promise.sibtu.roof"
           },
           "hiddenWhenUnavailable": true,
-          "next": "advice-roof"
+          "next": "advice-roof",
+          "unavailableNote": "You have not accepted her roof."
         },
         {
           "id": "counsel-done",

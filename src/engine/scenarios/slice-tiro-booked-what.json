@@ -1,0 +1,70 @@
+{
+  "id": "scenario.slice.tiro-booked-what",
+  "seed": "slice-tiro-booked-what",
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.ugarit",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit",
+      "dest.cyprus"
+    ],
+    "knownRoutes": [
+      "route.ugarit-cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.tiro"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "i-can-work-aboard",
+      "dialogue": "dlg.ugarit.tiro.passage",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "be-there-before-the",
+      "dialogue": "dlg.ugarit.tiro.passage",
+      "node": "work"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.tiro"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "what-will-it-cost",
+      "dialogue": "dlg.ugarit.tiro.passage",
+      "node": "again-booked"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "i-will-think-on",
+      "dialogue": "dlg.ugarit.tiro.passage",
+      "node": "price"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

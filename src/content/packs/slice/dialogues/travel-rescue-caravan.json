@@ -3,6 +3,55 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "start": "dust",
+  "situation": {
+    "anchor": {
+      "contract": "contract.ugarit.grain-share"
+    },
+    "kind": "time-critical",
+    "deadline": {
+      "when": "before the sun moves off the water",
+      "consequence": "the caravan is gone and the water goes with it"
+    },
+    "exit": {
+      "node": "dust",
+      "choice": "walk-on-before",
+      "returnTo": "no return: the line leaves before the sun moves",
+      "trace": "The water you did not ask for is still in their jars."
+    },
+    "routes": [
+      {
+        "node": "dust",
+        "choice": "ask-for-a-place",
+        "family": "speech",
+        "reads": "the master's patience and a plain ask",
+        "cost": "the morning, and the heat"
+      },
+      {
+        "node": "dust",
+        "choice": "buy-a-full-skin",
+        "family": "silver",
+        "reads": "the price of a full skin",
+        "cost": "silver at the shingle price"
+      },
+      {
+        "node": "dust",
+        "choice": "take-the-lead-rope",
+        "family": "craft",
+        "reads": "a hand for the rope and a back for the heat",
+        "cost": "the work until the bend"
+      }
+    ],
+    "preparation": [
+      {
+        "family": "silver",
+        "path": "Keep enough silver for water at the shingle price."
+      },
+      {
+        "family": "craft",
+        "path": "Arrive rested enough to work the lead rope."
+      }
+    ]
+  },
   "nodes": {
     "dust": {
       "beatArt": [
@@ -153,20 +202,30 @@
       ]
     },
     "word": {
-      "text": "The master listens with his hand on the lead rope. He says the harbor buyer has been waiting three days and has begun to look inland. **He gives you water and a place at the tail of the line until the next bend.** He does not say the word is a promise, but he watches you drink.",
-      "beatArt": ["art.travel.words"],
+      "text": "The master listens with his hand on the lead rope. He says the harbor buyer has been waiting three days and has begun to look inland. **He gives you water and a place at the tail of the line until the next bend.** He does not say the word is a promise, but he watches you drink.\n\nThe line moves on toward the bend, and the master does not look back to see whether you follow.",
+      "beatArt": [
+        "art.travel.words",
+        "art.land.levant"
+      ],
       "choices": [
         {
           "text": "Walk with them to the bend.",
           "next": null,
           "id": "walk-with-them",
-          "intent": "help"
+          "intent": "help",
+          "effects": [
+            {
+              "stamina": -1
+            }
+          ]
         }
       ]
     },
     "paid": {
       "text": "He takes the silver, fills the skin from a jar wrapped in wet cloth, and hands it over without counting. The boy looks at the silver until the master clicks his tongue. **The water is cold and tastes of the jar, not the road.**",
-      "beatArt": ["art.travel.toll-silver"],
+      "beatArt": [
+        "art.travel.toll-silver"
+      ],
       "choices": [
         {
           "text": "Drink.",
@@ -177,20 +236,30 @@
       ]
     },
     "labour": {
-      "text": "You take the lead rope and the boy falls back to the tail, watching you with the open suspicion of someone whose job has just been given away. The rope burns your palm. When the line stops at the bend, the master gives you water and says, **\"You work like a man who has not eaten.\"** It is not thanks. It is close enough.",
-      "beatArt": ["art.travel.work-passage"],
+      "text": "You take the lead rope and the boy falls back to the tail, watching you with the open suspicion of someone whose job has just been given away. The rope burns your palm. When the line stops at the bend, the master gives you water and says, **\"You work like a man who has not eaten.\"** It is not thanks. It is close enough.\n\nThe line starts again, and the rope settles into a rhythm your hands can keep.",
+      "beatArt": [
+        "art.travel.work-passage",
+        "art.travel.toll-silver"
+      ],
       "choices": [
         {
           "text": "Drink and let the line go on.",
           "next": null,
           "id": "drink-and-let-the-line",
-          "intent": "help"
+          "intent": "help",
+          "effects": [
+            {
+              "stamina": 1
+            }
+          ]
         }
       ]
     },
     "gone": {
       "text": "You walk on. When you look back, the caravan is a line of dust and bells already too far to call to. **The water you did not ask for is still in their jars.**",
-      "beatArt": ["art.land.levant"],
+      "beatArt": [
+        "art.land.levant"
+      ],
       "choices": [
         {
           "text": "Keep walking.",

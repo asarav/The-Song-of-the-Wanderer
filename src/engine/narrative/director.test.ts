@@ -99,6 +99,37 @@ describe('arc director', () => {
     expect(runDirector(ctx)).toBe(0)
   })
 
+  it('does not advance past a deferred situation whose ending condition is unmet', () => {
+    const index = indexWith(
+      arc({
+        beats: [
+          { id: 'opening', scene, next: 'turn' },
+          { id: 'turn', scene, conditions: { flag: 'amnit.collection-resolved' } },
+        ],
+      }),
+    )
+    const ctx = context(index)
+    const [due] = dueBeats(ctx.state, index)
+    if (!due) throw new Error('the opening beat should be due')
+    advanceBeat(ctx, due, 90)
+    // The situation beat stays current; the director does not skip to an ending the
+    // world has not earned yet.
+    expect(ctx.state.narrative.arcStates['arc.test']?.current).toBe('opening')
+    expect(dueBeats(ctx.state, index)).toEqual([])
+
+    // The player returns and resolves it: the next advance reaches the authored ending.
+    ctx.state.player.flags['amnit.collection-resolved'] = true
+    ctx.state.narrative.pending = null
+    const runtime = ctx.state.narrative.arcStates['arc.test']!
+    runtime.visibility = 'offscreen'
+    runtime.lastAdvanced = 0
+    ctx.state.calendar.day = 91
+    const [again] = dueBeats(ctx.state, index)
+    if (!again) throw new Error('the situation beat should be offered again')
+    advanceBeat(ctx, again, 91)
+    expect(ctx.state.narrative.arcStates['arc.test']?.current).toBe('turn')
+  })
+
   it('honours a cooldown before the same beat can fire again', () => {
     const index = indexWith(
       arc({

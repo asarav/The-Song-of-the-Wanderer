@@ -75,6 +75,7 @@
     "schema:export": "tsx tools/schema-export.ts",
     "schema:check": "tsx tools/schema-export.ts --check",
     "region:status": "tsx tools/region-status.ts",
+    "why:is": "tsx tools/why.ts",
     "docs:sync": "tsx tools/docs-sync.ts",
     "docs:check": "tsx tools/docs-check.ts",
     "new:dialogue": "tsx tools/new-dialogue.ts",
@@ -107,7 +108,8 @@
     "new:route": "tsx tools/new.ts route",
     "new:scenario": "tsx tools/new.ts scenario",
     "golden:saves": "tsx tools/golden-saves.ts",
-    "check:merge": "node tools/check.mjs --tier full && pnpm simulate:long -- --seeds 3 --years 200"
+    "check:merge": "node tools/check.mjs --tier full && pnpm simulate:long -- --seeds 3 --years 200",
+    "coverage:reach": "tsx tools/coverage-reachable.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

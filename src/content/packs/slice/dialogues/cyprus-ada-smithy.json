@@ -48,7 +48,9 @@
   ],
   "nodes": {
     "advice": {
-      "beatArt": ["art.cyprus.smithy"],
+      "beatArt": [
+        "art.cyprus.smithy"
+      ],
       "text": "Ada sets the hammer down on the anvil and looks at you the way she looks at a piece of metal that has not decided what it is. \"Ask,\" she says. \"The yard has already heard everything else.\"",
       "choices": [
         {
@@ -59,7 +61,8 @@
             "promiseOpen": "promise.ada.bench"
           },
           "hiddenWhenUnavailable": true,
-          "next": "advice-bench"
+          "next": "advice-bench",
+          "unavailableNote": "You have not promised Ada a morning at the bench."
         },
         {
           "id": "counsel-leave",
@@ -70,7 +73,10 @@
       ]
     },
     "advice-bench": {
-      "beatArt": ["art.cyprus.smithy", "art.cyprus.yard"],
+      "beatArt": [
+        "art.cyprus.smithy",
+        "art.cyprus.yard"
+      ],
       "text": "\"Bellows,\" she says. \"Not the hammer; you would break it. The bellows until the charcoal is white, then the charcoal until the boy comes back with the water. When the sun is over the wall, you are done.\"\n\nShe picks the hammer up again. \"If you are late, the morning is still owed. The work does not shrink because you did.\"",
       "choices": [
         {
@@ -95,42 +101,22 @@
           "text": "Do you need tin brought in?",
           "conditions": {
             "not": {
-              "contractStatus": { "contract": "contract.cyprus.tin-ada" }
+              "contractStatus": {
+                "contract": "contract.cyprus.tin-ada"
+              }
             }
           },
           "effects": [
             {
-              "acceptContract": { "contract": "contract.cyprus.tin-ada" }
+              "acceptContract": {
+                "contract": "contract.cyprus.tin-ada"
+              }
             }
           ],
           "next": "contract-tin",
           "id": "do-you-need-tin",
-          "intent": "probe"
-        },
-        {
-          "text": "I have the two ingots.",
-          "conditions": {
-            "all": [
-              {
-                "contractStatus": {
-                  "contract": "contract.cyprus.tin-ada",
-                  "status": "open"
-                }
-              },
-              {
-                "itemAtLeast": { "item": "good.tin", "quantity": 2 }
-              }
-            ]
-          },
-          "unavailableNote": "You do not have two ingots to put on her scale.",
-          "effects": [
-            {
-              "completeContract": { "contract": "contract.cyprus.tin-ada" }
-            }
-          ],
-          "next": "contract-tin-paid",
-          "id": "i-have-the-two",
-          "intent": "help"
+          "intent": "probe",
+          "unavailableNote": "She has already taken your tin contract."
         },
         {
           "text": "I have tin.",
@@ -192,17 +178,22 @@
           "text": "Do you need tin brought in?",
           "conditions": {
             "not": {
-              "contractStatus": { "contract": "contract.cyprus.tin-ada" }
+              "contractStatus": {
+                "contract": "contract.cyprus.tin-ada"
+              }
             }
           },
           "effects": [
             {
-              "acceptContract": { "contract": "contract.cyprus.tin-ada" }
+              "acceptContract": {
+                "contract": "contract.cyprus.tin-ada"
+              }
             }
           ],
           "next": "contract-tin",
           "id": "do-you-need-tin",
-          "intent": "probe"
+          "intent": "probe",
+          "unavailableNote": "She has already taken your tin contract."
         },
         {
           "text": "I have the two ingots.",
@@ -215,14 +206,19 @@
                 }
               },
               {
-                "itemAtLeast": { "item": "good.tin", "quantity": 2 }
+                "itemAtLeast": {
+                  "item": "good.tin",
+                  "quantity": 2
+                }
               }
             ]
           },
           "unavailableNote": "You do not have two ingots to put on her scale.",
           "effects": [
             {
-              "completeContract": { "contract": "contract.cyprus.tin-ada" }
+              "completeContract": {
+                "contract": "contract.cyprus.tin-ada"
+              }
             }
           ],
           "next": "contract-tin-paid",
@@ -440,15 +436,21 @@
     },
     "contract-tin": {
       "beatArt": [
-        "art.cyprus.smithy"
+        "art.cyprus.smithy",
+        "art.cyprus.yard"
       ],
-      "text": "She does not stop the hammer. \"Two ingots. Not the gray stuff.\" The girl writes a mark on the charcoal board and Ada lets her. \"You bring them here, I weigh them, and the yard hears that I paid before it hears what I paid. **Ten days**. After that I buy from someone who is standing in front of me.\"",
+      "text": "She does not stop the hammer. \"Two ingots. Not the gray stuff.\" The girl writes a mark on the charcoal board and Ada lets her. \"You bring them here, I weigh them, and the yard hears that I paid before it hears what I paid. **Ten days**. After that I buy from someone who is standing in front of me.\"\n\nThe hammer falls once, and the yard goes back to its own noise.",
       "choices": [
         {
           "text": "Two ingots in ten days.",
           "next": null,
           "id": "two-ingots-in-ten",
-          "intent": "help"
+          "intent": "help",
+          "effects": [
+            {
+              "flag": "ada.tin"
+            }
+          ]
         }
       ]
     },

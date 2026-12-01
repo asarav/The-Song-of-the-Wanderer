@@ -1,0 +1,66 @@
+{
+  "id": "scenario.slice.tiro-again-cost",
+  "seed": "slice-tiro-again-cost",
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.ugarit",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.tiro"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "what-will-it-cost",
+      "dialogue": "dlg.ugarit.tiro.passage",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "i-will-think-on",
+      "dialogue": "dlg.ugarit.tiro.passage",
+      "node": "price"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.tiro"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "what-will-it-cost",
+      "dialogue": "dlg.ugarit.tiro.passage",
+      "node": "again"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "i-will-think-on",
+      "dialogue": "dlg.ugarit.tiro.passage",
+      "node": "price"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

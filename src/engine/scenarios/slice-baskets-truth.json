@@ -1,0 +1,122 @@
+{
+  "id": "scenario.slice.baskets-truth",
+  "seed": "slice-baskets-truth",
+  "start": {
+    "date": "1230-05-01",
+    "location": "dest.ugarit",
+    "money": 1,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.yada"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "i-have-no-silver",
+      "dialogue": "dlg.ugarit.yada.lesson",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "say-it-back",
+      "dialogue": "dlg.ugarit.yada.lesson",
+      "node": "free"
+    },
+    {
+      "type": "advanceTime",
+      "days": 1
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "take-the-other-handle",
+      "dialogue": "dlg.ugarit.yada.archive",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "let-him-finish-the",
+      "dialogue": "dlg.ugarit.yada.archive",
+      "node": "thanks"
+    },
+    {
+      "type": "advanceTime",
+      "days": 1
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-he-is",
+      "dialogue": "dlg.ugarit.night-watch",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "thank-him-and-go",
+      "dialogue": "dlg.ugarit.night-watch",
+      "node": "watch"
+    },
+    {
+      "type": "advanceTime",
+      "days": 1
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "read-it-truly",
+      "dialogue": "dlg.ugarit.archive.baskets",
+      "node": "shelves"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-about-the-north",
+      "dialogue": "dlg.ugarit.archive.baskets",
+      "node": "truth"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-whose-hand",
+      "dialogue": "dlg.ugarit.archive.baskets",
+      "node": "north"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-him-the-tag",
+      "dialogue": "dlg.ugarit.archive.baskets",
+      "node": "dead-man"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "come-back-after-dark",
+      "dialogue": "dlg.ugarit.archive.baskets",
+      "node": "done"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-home",
+      "dialogue": "dlg.ugarit.archive.baskets",
+      "node": "close"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

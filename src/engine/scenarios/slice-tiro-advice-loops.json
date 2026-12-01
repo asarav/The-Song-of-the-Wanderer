@@ -1,0 +1,73 @@
+{
+  "id": "scenario.slice.tiro-advice-loops",
+  "seed": "slice-tiro-advice-loops",
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.ugarit",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit",
+      "dest.cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.tiro"
+    },
+    {
+      "type": "chooseDialogue",
+      "choice": 5
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "counsel-toll",
+      "dialogue": "dlg.ugarit.tiro.passage",
+      "node": "advice"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "counsel-again-toll",
+      "dialogue": "dlg.ugarit.tiro.passage",
+      "node": "advice-toll"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "counsel-work",
+      "dialogue": "dlg.ugarit.tiro.passage",
+      "node": "advice"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "counsel-again-work",
+      "dialogue": "dlg.ugarit.tiro.passage",
+      "node": "advice-work"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "counsel-done",
+      "dialogue": "dlg.ugarit.tiro.passage",
+      "node": "advice"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

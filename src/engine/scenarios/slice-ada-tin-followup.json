@@ -1,0 +1,67 @@
+{
+  "id": "scenario.slice.ada-tin-followup",
+  "seed": "slice-ada-tin-followup",
+  "start": {
+    "date": "1230-04-10",
+    "location": "dest.cyprus",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit",
+      "dest.cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.tin",
+        "quantity": 3
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.cyprus.ada"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "i-have-tin",
+      "dialogue": "dlg.cyprus.ada.smithy",
+      "node": "light"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "take-the-silver",
+      "dialogue": "dlg.cyprus.ada.smithy",
+      "node": "tin"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.cyprus.ada"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "i-have-tin",
+      "dialogue": "dlg.cyprus.ada.smithy",
+      "node": "again-tin"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "take-the-silver",
+      "dialogue": "dlg.cyprus.ada.smithy",
+      "node": "tin"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

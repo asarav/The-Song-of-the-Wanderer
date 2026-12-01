@@ -77,7 +77,11 @@
       "dialogue": "dlg.ugarit.amnit.meeting",
       "node": "sibtu"
     },
-    {"type": "book", "route": "route.ugarit-cyprus", "service": "service.ugarit.master-packet"},
+    {
+      "type": "book",
+      "route": "route.ugarit-cyprus",
+      "service": "service.ugarit.master-packet"
+    },
     {
       "type": "travel",
       "route": "route.ugarit-cyprus",
@@ -188,6 +192,18 @@
       "node": "debt"
     },
     {
+      "type": "chooseChoice",
+      "choiceId": "follow-her-to-the-yard",
+      "dialogue": "dlg.cyprus.amnit",
+      "node": "to-the-yard"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-the-yard",
+      "dialogue": "dlg.cyprus.amnit.collection",
+      "node": "yard"
+    },
+    {
       "type": "talkTo",
       "character": "char.ugarit.amnit"
     }
@@ -195,7 +211,7 @@
   "assert": [
     {
       "path": "narrative.pending.node",
-      "equals": "again"
+      "equals": "back-to-the-yard"
     },
     {
       "path": "knowledge.journalEntries",

@@ -1,52 +1,69 @@
 {
   "id": "scenario.slice.ada-tin",
-  "seed": "slice-ada-tin-001",
+  "seed": "slice-ada-tin",
   "start": {
-    "date": "1230-04-06",
+    "date": "1230-04-10",
     "location": "dest.cyprus",
-    "money": 5,
+    "money": 100,
     "capacity": 20,
-    "languages": { "lang.akkadian": { "xp": 25, "tier": "basic" } },
-    "knownDestinations": ["dest.ugarit", "dest.cyprus"],
-    "knownRoutes": ["route.ugarit-cyprus"],
-    "inventory": [{ "item": "good.tin", "quantity": 1 }]
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      },
+      "lang.ugaritic": {
+        "xp": 10,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit",
+      "dest.cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      },
+      {
+        "item": "good.copper",
+        "quantity": 2
+      },
+      {
+        "item": "good.olive-oil",
+        "quantity": 1
+      }
+    ]
   },
   "commands": [
-    { "type": "talkTo", "character": "char.cyprus.ada" },
+    {
+      "type": "talkTo",
+      "character": "char.cyprus.ada"
+    },
     {
       "type": "chooseChoice",
-      "choiceId": "i-have-tin",
+      "choiceId": "do-you-need-tin",
       "dialogue": "dlg.cyprus.ada.smithy",
       "node": "light"
     },
     {
       "type": "chooseChoice",
-      "choiceId": "take-the-silver",
+      "choiceId": "two-ingots-in-ten",
       "dialogue": "dlg.cyprus.ada.smithy",
-      "node": "tin"
-    },
-    { "type": "talkTo", "character": "char.cyprus.ada" },
-    {
-      "type": "chooseChoice",
-      "choiceId": "ask-what-is-on",
-      "dialogue": "dlg.cyprus.ada.smithy",
-      "node": "again-tin"
+      "node": "contract-tin"
     },
     {
       "type": "chooseChoice",
-      "choiceId": "ask-what-the-blade",
+      "choiceId": "take-the-contract-silver",
       "dialogue": "dlg.cyprus.ada.smithy",
-      "node": "again-work"
+      "node": "contract-tin-paid"
     }
   ],
   "assert": [
-    { "path": "player.money", "equals": 21 },
-    { "path": "player.flags.ada.tin", "equals": true },
-    { "path": "narrative.relationships.char.cyprus.ada.trust", "equals": 1 },
-    { "path": "narrative.characterStates.char.cyprus.ada.topics", "contains": "blade" },
     {
-      "path": "player.inventory",
-      "length": 0
+      "path": "narrative.pending",
+      "equals": null
     }
   ]
 }

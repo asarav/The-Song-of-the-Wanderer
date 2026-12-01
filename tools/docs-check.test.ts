@@ -11,7 +11,7 @@ const STATUS = `# Status
 `
 
 const TOOLING =
-  'model:check prose:lint price:check content:guard task:brief schema:check region:status affected'
+  'model:check prose:lint price:check content:guard task:brief schema:check region:status affected why:is'
 
 const M6_CLOSED = `## Tasks
 

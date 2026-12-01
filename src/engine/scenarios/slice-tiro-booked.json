@@ -1,0 +1,71 @@
+{
+  "id": "scenario.slice.tiro-booked",
+  "seed": "slice-tiro-booked",
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.ugarit",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit",
+      "dest.cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      },
+      {
+        "item": "good.copper",
+        "quantity": 1
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.tiro"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "i-can-work-aboard",
+      "dialogue": "dlg.ugarit.tiro.passage",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "be-there-before-the",
+      "dialogue": "dlg.ugarit.tiro.passage",
+      "node": "work"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.tiro"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "when-do-we-sail",
+      "dialogue": "dlg.ugarit.tiro.passage",
+      "node": "again-booked"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-him-to-it",
+      "dialogue": "dlg.ugarit.tiro.passage",
+      "node": "sailing"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

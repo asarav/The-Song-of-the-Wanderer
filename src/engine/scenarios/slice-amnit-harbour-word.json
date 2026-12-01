@@ -1,0 +1,82 @@
+{
+  "id": "scenario.slice.amnit-harbour-word",
+  "seed": "slice-amnit-harbour-word",
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.ugarit",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit",
+      "dest.cyprus"
+    ],
+    "knownRoutes": [
+      "route.ugarit-cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.amnit"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "only-the-last-three",
+      "dialogue": "dlg.ugarit.amnit.meeting",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "what-is-moving-through",
+      "dialogue": "dlg.ugarit.amnit.meeting",
+      "node": "laughs"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-which-household",
+      "dialogue": "dlg.ugarit.amnit.meeting",
+      "node": "harbour"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "remember-the-name",
+      "dialogue": "dlg.ugarit.amnit.meeting",
+      "node": "sibtu"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.amnit"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "any-word-of-sibtu",
+      "dialogue": "dlg.ugarit.amnit.meeting",
+      "node": "again-harbour"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "remember-the-name",
+      "dialogue": "dlg.ugarit.amnit.meeting",
+      "node": "sibtu"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

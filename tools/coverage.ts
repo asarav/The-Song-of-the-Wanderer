@@ -6,10 +6,14 @@
  * Usage: `pnpm coverage` (warnings) or `pnpm coverage --strict` (exit 1 on any finding).
  */
 
+import { resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
 import type { ContentIndex } from '../src/engine/content'
 import { validateStorylets } from '../src/engine/narrative/storylets'
 import {
   applyBaseline,
+  expiredEntries,
   loadBaseline,
   nextEntries,
   reasonArgument,
@@ -164,6 +168,68 @@ export function coverage(index: ContentIndex): Finding[] {
     push(findings, 'error', 'storylet', 'storylets', problem)
   }
 
+  // Situations (M8b). The block is authored on the scene (ADR-0044), so every check reads
+  // the dialogue and its real choices rather than a parallel list.
+  const anchored = new Map<string, number>()
+  for (const dialogue of index.dialogues.values()) {
+    const situation = dialogue.situation
+    if (!situation) continue
+    if ('arc' in situation.anchor) {
+      anchored.set(situation.anchor.arc, (anchored.get(situation.anchor.arc) ?? 0) + 1)
+    }
+    if (situation.routes.length < 2) {
+      push(findings, 'warning', 'situation', dialogue.id, 'has a single route')
+    }
+    if (situation.routes.length > 3) {
+      push(findings, 'warning', 'situation', dialogue.id, `has ${situation.routes.length} routes; three is the ceiling`)
+    }
+    const families = new Set(situation.routes.map((route) => route.family))
+    if (families.size === 6) {
+      push(findings, 'warning', 'situation', dialogue.id, 'uses all six families')
+    }
+    if (!situation.routes.some((route) => route.family !== 'force')) {
+      push(findings, 'warning', 'situation', dialogue.id, 'has no non-violent route')
+    }
+    for (const route of situation.routes) {
+      if (route.family === 'force' && !route.consequence) {
+        push(findings, 'warning', 'situation', dialogue.id, `force route "${route.choice}" names no consequence`)
+      }
+      if (route.family === 'providence') {
+        push(findings, 'warning', 'situation', dialogue.id, `providence is offered as the standard route "${route.choice}"`)
+      }
+      const choice = dialogue.nodes[route.node]?.choices.find((entry) => entry.id === route.choice)
+      if (choice?.conditions && !choice.unavailableNote && !choice.hiddenWhenUnavailable) {
+        push(
+          findings,
+          'warning',
+          'situation',
+          dialogue.id,
+          `route "${route.choice}" has a hidden requirement (conditions with no unavailableNote)`,
+        )
+      }
+    }
+    if (!situation.exit.returnTo && !situation.exit.trace) {
+      push(findings, 'warning', 'situation', dialogue.id, 'exit has no return address or trace')
+    }
+    const blocked = situation.routes.some((route) =>
+      dialogue.nodes[route.node]?.choices.find((entry) => entry.id === route.choice)?.conditions,
+    )
+    if (blocked && !situation.preparation?.length) {
+      push(findings, 'warning', 'situation', dialogue.id, 'has a blocked route and no preparation path')
+    }
+    if (situation.kind === 'time-critical' && !situation.deadline) {
+      push(findings, 'warning', 'situation', dialogue.id, 'is time-critical and states no deadline')
+    }
+    if (situation.kind === 'deferrable' && situation.deadline) {
+      push(findings, 'warning', 'situation', dialogue.id, 'is deferrable but declares a deadline')
+    }
+  }
+  for (const [id] of index.arcs) {
+    if ((anchored.get(id) ?? 0) === 0) {
+      push(findings, 'warning', 'situation', id, 'has no authored situation')
+    }
+  }
+
   const routeIds = new Set(index.routes.keys())
   const seen = new Set<string>()
   const walk = (id: string): void => {
@@ -201,6 +267,13 @@ async function main(): Promise<void> {
   const json = args.includes('--json')
   const strict = args.includes('--strict')
   const update = args.includes('--update')
+  const failOnIndex = args.indexOf('--fail-on')
+  const failOn = failOnIndex >= 0 ? (args[failOnIndex + 1] ?? 'warning') : 'warning'
+  if (!['error', 'warning', 'none'].includes(failOn)) {
+    process.stderr.write('coverage - --fail-on expects error, warning or none\n')
+    process.exitCode = 2
+    return
+  }
 
   const errors = findings.filter((entry) => entry.level === 'error')
   const warnings = findings.filter((entry) => entry.level === 'warning').map((entry) => ({
@@ -229,7 +302,14 @@ async function main(): Promise<void> {
   }
 
   const report = applyBaseline('coverage', warnings, baseline)
-  const ok = errors.length === 0 && (strict ? findings.length === 0 : report.unexpected.length === 0)
+  const reviewDue = expiredEntries(baseline.entries.filter((entry) => entry.tool === 'coverage'))
+  const ok = strict
+    ? findings.length === 0
+    : failOn === 'none'
+      ? true
+      : failOn === 'error'
+        ? errors.length === 0
+        : errors.length === 0 && report.unexpected.length === 0
 
   if (json) {
     process.stdout.write(
@@ -240,6 +320,8 @@ async function main(): Promise<void> {
           unexpected: report.unexpected,
           accepted: report.accepted.length,
           stale: report.stale,
+          reviewDue,
+          failOn,
         },
         null,
         2,
@@ -261,6 +343,11 @@ async function main(): Promise<void> {
         `coverage stale [${entry.rule}] ${entry.entity}: ${entry.message} (accepted finding is gone; remove it with --update)\n`,
       )
     }
+    for (const entry of reviewDue) {
+      process.stdout.write(
+        `coverage review due [${entry.rule}] ${entry.entity}: accepted until ${entry.reviewBy}; review the reason and re-baseline or fix\n`,
+      )
+    }
     process.stdout.write(
       `coverage - ${index.destinations.size} destinations, ${index.routes.size} routes, ${index.characters.size} characters; ${errors.length} errors, ${findings.length - errors.length} warnings (${report.accepted.length} accepted, ${report.unexpected.length} new, ${report.stale.length} stale)\n`,
     )
@@ -268,4 +355,5 @@ async function main(): Promise<void> {
   if (!ok) process.exitCode = 1
 }
 
-void main()
+const invokedPath = process.argv[1] ? resolve(process.argv[1]) : ''
+if (invokedPath === fileURLToPath(import.meta.url)) void main()

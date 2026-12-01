@@ -1,0 +1,85 @@
+{
+  "id": "scenario.slice.hannu-grain",
+  "seed": "slice-hannu-grain",
+  "newGame": true,
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.ugarit",
+    "money": 120,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-up-the-hill",
+      "dialogue": "dlg.slice.opening",
+      "node": "shore"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "give-your-name-and",
+      "dialogue": "dlg.ugarit.arrival",
+      "node": "gate"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-up-the-hill",
+      "dialogue": "dlg.ugarit.arrival",
+      "node": "ledger"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.amnit"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "the-palace-is-buying",
+      "dialogue": "dlg.ugarit.amnit.meeting",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "i-will-bring-two",
+      "dialogue": "dlg.ugarit.amnit.meeting",
+      "node": "contract-grain"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.hannu"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "i-have-two-measures",
+      "dialogue": "dlg.ugarit.hannu.gate",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "take-the-grain-silver",
+      "dialogue": "dlg.ugarit.hannu.gate",
+      "node": "grain-delivered"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

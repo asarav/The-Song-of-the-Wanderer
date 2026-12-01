@@ -1,0 +1,69 @@
+{
+  "id": "scenario.slice.belet-hymn",
+  "seed": "slice-belet-hymn",
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.ugarit",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      },
+      "lang.ugaritic": {
+        "xp": 10,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit",
+      "dest.cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      },
+      {
+        "item": "good.copper",
+        "quantity": 2
+      },
+      {
+        "item": "good.olive-oil",
+        "quantity": 1
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.belet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "what-are-you-singing",
+      "dialogue": "dlg.ugarit.belet.temple",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "where-did-you-hear",
+      "dialogue": "dlg.ugarit.belet.temple",
+      "node": "hymn"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-her-the-silence",
+      "dialogue": "dlg.ugarit.belet.temple",
+      "node": "heard"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "scenario.slice.ada-word",
+  "seed": "slice-ada-word",
+  "start": {
+    "date": "1230-04-10",
+    "location": "dest.cyprus",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit",
+      "dest.cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.tin",
+        "quantity": 1
+      },
+      {
+        "item": "good.grain",
+        "quantity": 2
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.cyprus.ada"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "what-are-you-making",
+      "dialogue": "dlg.cyprus.ada.smithy",
+      "node": "light"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-the-islanders",
+      "dialogue": "dlg.cyprus.ada.smithy",
+      "node": "work"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "try-to-remember-it",
+      "dialogue": "dlg.cyprus.ada.smithy",
+      "node": "word"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

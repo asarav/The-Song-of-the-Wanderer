@@ -1,0 +1,51 @@
+{
+  "id": "scenario.slice.shipti-who",
+  "seed": "slice-shipti-who",
+  "start": {
+    "date": "1230-04-10",
+    "location": "dest.cyprus",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit",
+      "dest.cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.cyprus.shipti"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "who-buys-copper-here",
+      "dialogue": "dlg.cyprus.shipti.inn",
+      "node": "courtyard"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "remember-the-warning",
+      "dialogue": "dlg.cyprus.shipti.inn",
+      "node": "who"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

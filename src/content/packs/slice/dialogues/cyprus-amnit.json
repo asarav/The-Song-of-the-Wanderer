@@ -11,6 +11,12 @@
   "entries": [
     {
       "when": {
+        "flag": "amnit.collection-deferred"
+      },
+      "node": "back-to-the-yard"
+    },
+    {
+      "when": {
         "flag": "amnit.cyprus"
       },
       "node": "again"
@@ -31,7 +37,8 @@
             "promiseOpen": "promise.amnit.witness"
           },
           "hiddenWhenUnavailable": true,
-          "next": "advice-witness"
+          "next": "advice-witness",
+          "unavailableNote": "You have not promised to stand as her witness."
         },
         {
           "id": "counsel-debt",
@@ -190,7 +197,7 @@
       "choices": [
         {
           "text": "Stand as her witness when the time comes.",
-          "next": null,
+          "next": "to-the-yard",
           "id": "remember-it",
           "intent": "reveal",
           "effects": [
@@ -204,6 +211,38 @@
               }
             }
           ]
+        }
+      ]
+    },
+    "back-to-the-yard": {
+      "text": "She is still at the board when you come back, and the debtor is still pretending the morning is not over. \"You came back,\" she says, and does not make it a question.\n\nShe turns the board so you can see the figures, which she has not done before, and waits for you to take your place beside her.",
+      "beatArt": [
+        "art.cyprus.yard",
+        "art.cyprus.copper-board"
+      ],
+      "nextDialogue": "dlg.cyprus.amnit.collection",
+      "choices": [
+        {
+          "id": "go-back-to-the-yard",
+          "intent": "help",
+          "text": "Go back to the yard before the tide.",
+          "next": null
+        }
+      ]
+    },
+    "to-the-yard": {
+      "text": "She looks toward the gate, where a man with two servants has just come in and is pretending to admire the copper. \"He is here now,\" she says. \"I did not think he would come to me.\"\n\nShe picks up the tally board and does not ask you again.",
+      "beatArt": [
+        "art.cyprus.yard",
+        "art.cyprus.copper-board"
+      ],
+      "nextDialogue": "dlg.cyprus.amnit.collection",
+      "choices": [
+        {
+          "id": "follow-her-to-the-yard",
+          "intent": "help",
+          "text": "Follow her to the yard.",
+          "next": null
         }
       ]
     }

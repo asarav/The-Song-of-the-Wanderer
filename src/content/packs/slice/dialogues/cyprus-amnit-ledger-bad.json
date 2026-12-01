@@ -4,7 +4,49 @@
   "contentVersion": 1,
   "speaker": "char.ugarit.amnit",
   "start": "yard",
+  "entries": [
+    {
+      "when": {
+        "any": [
+          { "flag": "amnit.collection-force" },
+          { "flag": "amnit.collection-silver" }
+        ]
+      },
+      "node": "present-after"
+    },
+    {
+      "when": { "flag": "amnit.ledger-collected" },
+      "node": "yard"
+    }
+  ],
   "nodes": {
+    "present-after": {
+      "text": "Amnit is weighing copper when you find her, though the yard has been quiet since the morning. She does not stop.\n\n\"It is closed,\" she says. \"You were there. That matters to the man who paid and to the watch that counted his purse. It does not make you my witness.\" She turns a jar so the mark faces the wall. \"I am not asking for more than that.\"",
+      "choices": [
+        {
+          "id": "leave-it-closed",
+          "text": "Leave it closed.",
+          "intent": "deflect",
+          "next": null
+        },
+        {
+          "id": "offer-the-yard-again",
+          "text": "Offer to stand for her another time.",
+          "intent": "help",
+          "effects": [
+            {
+              "relationship": {
+                "character": "char.ugarit.amnit",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "next": null
+        }
+      ],
+      "beatArt": ["art.cyprus.yard", "art.ugarit.amnit"]
+    },
     "yard": {
       "text": "Amnit is weighing copper when you find her. She does not stop.\n\n\"I collected it myself,\" she says. \"In person, as I said. It went badly, as I said it would.\" She turns a jar so the mark faces the wall. \"You were not there. I am not asking why. I have stopped asking people why.\"\n\nShe weighs the next lot before she speaks again. \"The name is still good. That is what I have. Do not mistake it for a door.\"",
       "choices": [

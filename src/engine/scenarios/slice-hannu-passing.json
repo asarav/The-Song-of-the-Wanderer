@@ -1,0 +1,59 @@
+{
+  "id": "scenario.slice.hannu-passing",
+  "seed": "slice-hannu-passing",
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.ugarit",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit",
+      "dest.cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      },
+      {
+        "item": "good.palace-seal",
+        "quantity": 1
+      },
+      {
+        "item": "good.copper",
+        "quantity": 1
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.hannu"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "only-passing",
+      "dialogue": "dlg.ugarit.hannu.gate",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-him-to-it",
+      "dialogue": "dlg.ugarit.hannu.gate",
+      "node": "passing"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

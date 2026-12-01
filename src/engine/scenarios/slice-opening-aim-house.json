@@ -1,0 +1,66 @@
+{
+  "id": "scenario.slice.opening-aim-house",
+  "seed": "slice-opening-aim-house",
+  "newGame": true,
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.ugarit",
+    "money": 120,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit"
+    ],
+    "knownRoutes": [],
+    "inventory": [
+      {
+        "item": "good.olive-oil",
+        "quantity": 2
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "chooseChoice",
+      "choiceId": "name-what-i-came-for",
+      "dialogue": "dlg.slice.opening",
+      "node": "shore"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "aim-house",
+      "dialogue": "dlg.slice.opening",
+      "node": "aim"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "aim-second-crossing",
+      "dialogue": "dlg.slice.opening",
+      "node": "aim-second"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "give-your-name-and",
+      "dialogue": "dlg.ugarit.arrival",
+      "node": "gate"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-up-the-hill",
+      "dialogue": "dlg.ugarit.arrival",
+      "node": "ledger"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "id": "scenario.slice.sibtu-again-cloth",
+  "seed": "slice-sibtu-again-cloth",
+  "start": {
+    "date": "1230-05-01",
+    "location": "dest.ugarit",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.sibtu"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "do-you-need-anything",
+      "dialogue": "dlg.ugarit.sibtu.ask",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "tomorrow-then",
+      "dialogue": "dlg.ugarit.sibtu.ask",
+      "node": "need"
+    },
+    {
+      "type": "advanceTime",
+      "days": 1
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "i-will-take-it",
+      "dialogue": "dlg.ugarit.refugee-ask",
+      "node": "ask"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "take-the-bundle",
+      "dialogue": "dlg.ugarit.refugee-ask",
+      "node": "thanks"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.sibtu"
+    },
+    {
+      "type": "chooseDialogue",
+      "choice": 2
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "counsel-cloth",
+      "dialogue": "dlg.ugarit.sibtu.ask",
+      "node": "advice"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "counsel-again-cloth",
+      "dialogue": "dlg.ugarit.sibtu.ask",
+      "node": "advice-cloth"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "counsel-done",
+      "dialogue": "dlg.ugarit.sibtu.ask",
+      "node": "advice"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

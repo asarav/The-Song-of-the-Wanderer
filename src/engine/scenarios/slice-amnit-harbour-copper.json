@@ -1,0 +1,102 @@
+{
+  "id": "scenario.slice.amnit-harbour-copper",
+  "seed": "slice-amnit-harbour-copper",
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.ugarit",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit",
+      "dest.cyprus"
+    ],
+    "knownRoutes": [
+      "route.ugarit-cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      },
+      {
+        "item": "good.copper",
+        "quantity": 1
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.amnit"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "only-the-last-three",
+      "dialogue": "dlg.ugarit.amnit.meeting",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "i-have-copper-to",
+      "dialogue": "dlg.ugarit.amnit.meeting",
+      "node": "laughs"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "that-is-a-fair",
+      "dialogue": "dlg.ugarit.amnit.meeting",
+      "node": "copper"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.amnit"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "what-is-moving-through",
+      "dialogue": "dlg.ugarit.amnit.meeting",
+      "node": "again"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-which-household",
+      "dialogue": "dlg.ugarit.amnit.meeting",
+      "node": "harbour"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "remember-the-name",
+      "dialogue": "dlg.ugarit.amnit.meeting",
+      "node": "sibtu"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.amnit"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "i-have-copper-to",
+      "dialogue": "dlg.ugarit.amnit.meeting",
+      "node": "again-harbour"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "it-is-not",
+      "dialogue": "dlg.ugarit.amnit.meeting",
+      "node": "copper"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

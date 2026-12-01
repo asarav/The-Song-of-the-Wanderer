@@ -80,7 +80,15 @@ function walk(keptPromise: boolean): string {
   expect(ctx.state.narrative.pending?.dialogue).toBe('dlg.cyprus.amnit')
   clearScene(ctx)
 
+  // The collection confrontation is its own beat; it stays current until the yard resolves.
   ctx.state = advanceDays(ctx.state, 1)
+  runDirector(ctx)
+  expect(ctx.state.narrative.pending?.dialogue).toBe('dlg.cyprus.amnit.collection')
+  clearScene(ctx)
+  ctx.state.player.flags['amnit.ledger-collected'] = true
+
+  // The collection beat carries a one-day cooldown, so the ending is offered the day after.
+  ctx.state = advanceDays(ctx.state, 2)
   runDirector(ctx)
   const runtime = ctx.state.narrative.arcStates[ARC]
   expect(runtime).toBeDefined()

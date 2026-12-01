@@ -1,0 +1,67 @@
+{
+  "id": "scenario.slice.yada-pay-after-who",
+  "seed": "slice-yada-pay-after-who",
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.ugarit",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit",
+      "dest.cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.yada"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "who-taught-you",
+      "dialogue": "dlg.ugarit.yada.lesson",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-him-the-silence",
+      "dialogue": "dlg.ugarit.yada.lesson",
+      "node": "who"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.yada"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "pay-after-who",
+      "dialogue": "dlg.ugarit.yada.lesson",
+      "node": "asked"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "thank-him",
+      "dialogue": "dlg.ugarit.yada.lesson",
+      "node": "lesson"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

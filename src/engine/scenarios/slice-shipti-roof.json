@@ -1,0 +1,64 @@
+{
+  "id": "scenario.slice.shipti-roof",
+  "seed": "slice-shipti-roof",
+  "start": {
+    "date": "1230-04-10",
+    "location": "dest.cyprus",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit",
+      "dest.cyprus"
+    ],
+    "knownRoutes": [
+      "route.ugarit-cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.cyprus.shipti"
+    },
+    {
+      "type": "chooseDialogue",
+      "choice": 3
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "counsel-roof",
+      "dialogue": "dlg.cyprus.shipti.inn",
+      "node": "advice"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "counsel-again-roof",
+      "dialogue": "dlg.cyprus.shipti.inn",
+      "node": "advice-roof"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "counsel-done",
+      "dialogue": "dlg.cyprus.shipti.inn",
+      "node": "advice"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

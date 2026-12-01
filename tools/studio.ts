@@ -26,6 +26,7 @@ function graph(index: ContentIndex): Record<string, unknown> {
     dialogues: [...index.dialogues.values()].map((dialogue) => ({
       id: dialogue.id,
       speaker: dialogue.speaker ?? null,
+      situation: dialogue.situation ?? null,
       nodes: Object.entries(dialogue.nodes).map(([id, node]) => ({
         id,
         text: node.text,
@@ -187,14 +188,25 @@ function tab(name) {
 function graphHtml(id) {
   const g = DATA.graphs;
   const d = g.dialogues.find(x=>x.id===id);
-  if (d) return dialogueSvg(d);
+  if (d) return situationHtml(d.situation) + dialogueSvg(d);
   const r = g.routes.find(x=>x.id===id);
   if (r) return routeSvg(r);
   const arc = g.arcs.find(x=>x.id===id);
-  if (arc) return '<ul>'+arc.beats.map((b,i)=>'<li><strong>'+esc(b.id||('beat '+(i+1)))+'</strong> '+(b.next?('→ '+esc(String(b.next))):'')+'</li>').join('')+'</ul>';
+  if (arc) return '<ul>'+arc.beats.map((b,i)=>'<li><strong>'+esc(b.id||('beat '+(i+1)))+'</strong> '+(b.next?('→ '+esc(String(b.next))):'')+'</li>').join('')+'</ul>' +
+    g.dialogues.filter(x=>x.situation && x.situation.anchor && x.situation.anchor.arc===id).map(x=>situationHtml(x.situation, x.id)).join('');
   const phase = g.phases.find(x=>x.id===id);
   if (phase) return timelineSvg(g.phases);
   return '<p class="hint">No graph sketch for this folder yet. The definition and references are still authoritative.</p>';
+}
+function situationHtml(s, owner) {
+  if (!s) return '';
+  const anchor = s.anchor ? (s.anchor.arc ? s.anchor.arc+' / '+esc(s.anchor.beat) : esc(s.anchor.contract)) : '';
+  return '<h3>Situation'+(owner?(' · '+esc(owner)):'')+'</h3>'+
+    '<p class="hint">'+esc(s.kind)+' · anchor '+anchor+(s.deadline?(' · due '+esc(s.deadline.when)+': '+esc(s.deadline.consequence)):'')+'</p>'+
+    '<table><thead><tr><th>Route</th><th>Family</th><th>Reads</th><th>Cost</th><th>Consequence</th></tr></thead><tbody>'+
+    s.routes.map(r=>'<tr><td>'+esc(r.node+'/'+r.choice)+'</td><td>'+esc(r.family)+'</td><td>'+esc(r.reads)+'</td><td>'+esc(r.cost)+'</td><td>'+esc(r.consequence||'')+'</td></tr>').join('')+
+    '</tbody></table><p class="hint">Exit '+esc(s.exit.node+'/'+s.exit.choice)+(s.exit.returnTo?(' · return: '+esc(s.exit.returnTo)):'')+(s.exit.trace?(' · trace: '+esc(s.exit.trace)):'')+'</p>'+
+    (s.preparation&&s.preparation.length ? '<p class="hint">Preparation: '+s.preparation.map(p=>esc(p.family)+' — '+esc(p.path)).join('; ')+'</p>' : '');
 }
 function dialogueSvg(d) {
   const nodes = d.nodes, W=Math.max(520, 240*Math.ceil(nodes.length/3)), H=120*Math.ceil(nodes.length/2)+60;

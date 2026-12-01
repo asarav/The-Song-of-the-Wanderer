@@ -20,6 +20,7 @@ import type { ContentIndex } from '../src/engine/content'
 import { splitBeats } from '../src/engine/text/beats'
 import {
   applyBaseline,
+  expiredEntries,
   loadBaseline,
   nextEntries,
   reasonArgument,
@@ -747,6 +748,7 @@ function main(): void {
 
     const accepted = applyBaseline('copy', allWarnings, baseline)
     const warnings = check ? accepted.unexpected : issues.filter((issue) => issue.level === 'warning')
+    const reviewDue = expiredEntries(baseline.entries.filter((entry) => entry.tool === 'copy'))
 
     if (json) {
       process.stdout.write(
@@ -757,6 +759,7 @@ function main(): void {
             issues: check ? [...errors, ...warnings] : issues,
             accepted: accepted.accepted.length,
             stale: accepted.stale,
+            reviewDue,
             structure: structureEntries,
           },
           null,
@@ -780,6 +783,11 @@ function main(): void {
         for (const entry of accepted.stale) {
           process.stdout.write(
             `copy:review stale ${entry.entity}${entry.node ? `:${entry.node}` : ''} [${entry.rule}] ${entry.message} (accepted warning is gone; remove it with --update)\n`,
+          )
+        }
+        for (const entry of reviewDue) {
+          process.stdout.write(
+            `copy:review review due ${entry.entity}${entry.node ? `:${entry.node}` : ''} [${entry.rule}] accepted until ${entry.reviewBy}; review the reason and re-baseline or fix\n`,
           )
         }
       }

@@ -1,0 +1,55 @@
+{
+  "id": "scenario.slice.advice-amnit-clerk",
+  "seed": "slice-advice-amnit-clerk",
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.ugarit",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit",
+      "dest.cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.amnit"
+    },
+    {
+      "type": "chooseDialogue",
+      "choice": 5
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "counsel-clerk",
+      "dialogue": "dlg.ugarit.amnit.meeting",
+      "node": "advice"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "counsel-leave-clerk",
+      "dialogue": "dlg.ugarit.amnit.meeting",
+      "node": "advice-clerk"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

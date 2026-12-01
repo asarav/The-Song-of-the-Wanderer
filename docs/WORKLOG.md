@@ -3162,3 +3162,228 @@ gate.ugarit-crossing-toll but is part of the conversation, not an answer to it` 
   `slice-act-one` passes in the default suite (replay/save test) and the full suite is
   green. `pnpm check` 28/28 twice (17.2s, 18.0s) with no timeout; `pnpm test` 1,972 in 124
   files; `pnpm build`; `pnpm docs:check` 0 problems; `git diff --check` clean.
+
+## 2026-11-30 — M8b: situations, coverage and the Cyprus collection
+
+- Closed the M8c loose ends: `STATUS.md`/`TOOLING.md` now state 28 gates and the real key
+  count; `region:status` reads the knowledge plan from scoped facts, rumors, teaching
+  dialogue and the dossier section instead of a path that never existed; baseline review
+  dates are reported by `coverage` and `copy:check` without failing the gate.
+- Decided the situation shape in ADR-0044: an optional `situation` block on the dialogue,
+  routes and exit keyed by node and stable choice id. No new entity, no route meter and no
+  save field. DATA_MODEL §9.2 records the shape; ways-through §13 closes both open
+  decisions; ADR-0041 records the deferral mechanism the engine actually has (the beat
+  stays current until its ending condition holds).
+- Added the schema, reference validation and coverage rules: single route, no non-violent
+  route, more than three or all six families, force without a consequence, Providence as a
+  standard route, missing exit trace or preparation, hidden requirements, unannounced
+  deadlines and an arc with no situation. `--fail-on error|warning|none` sits beside
+  `--strict`; stale and review-due baseline entries stay non-failing.
+- Closed the M8-T04 debt: `explainCondition` returns an atom-level tree and `pnpm why:is`
+  reads `dialogue:`, `route:`, `event:` and `beat:` ids with an optional save. The studio
+  now shows situation routes, families, means, cost, exit and preparation.
+- Authored `dlg.cyprus.amnit.collection` inside `arc.amnit.ledger`: three beats, three
+  routes (witness promise, two shekels, threat), an exit with a journal trace and a
+  return visit, and force consequences through reserve, relationship and a recorded deed.
+  The arc's endings now require `amnit.ledger-collected`, so an unmet ending leaves the
+  situation beat current instead of skipping it. The salt caravan carries the
+  time-critical half.
+- Evidence: five route/return/save tests in `tools/amnit-collection.test.ts`, six
+  schema-refusal tests, seven coverage-rule tests, the director deferral test and the
+  scenario `slice-amnit-collection`; `amnit-arc` now walks the new beat. `pnpm check`
+  28/28 in 17.5s; `pnpm test` 2,002 in 128 files; `check:nightly`, `golden:saves`
+  (19 scenarios), `simulate:personas`, `perf:budget` 5/5 and `pnpm studio` green.
+  Negative checks: malformed anchors and choices, duplicate routes, six families,
+  missing exit, deadline without consequence, hidden requirements and a deferred beat
+  across a day boundary all fail or wait as intended.
+- Open: the human playtest sign-off in `M8b-T06` (all routes judged for prose and return
+  address). Automated coverage cannot judge that.
+
+## 2026-12-01 — M8b Phase 5: every collection route played
+
+- Extended the scenario corpus from one force-route replay to ten: force, witness, silver,
+  wavers/step-back, bluff/take-the-part, bluff/let-the-watch-settle, and four deferral runs
+  that cover return/stand-now, return/pay-now, return/threaten-now and return/leave-again.
+  `coverage:choices` reports 0 untried answers for `dlg.cyprus.amnit.collection` (28
+  scenarios overall, 235 unvisited nodes and 484 untried answers elsewhere, unchanged by
+  this task).
+- The played runs surfaced two real content defects, both fixed: resolving a collection did
+  not clear `amnit.collection-deferred`, so every later visit re-entered the return text;
+  and a return had to replay `debt` and `to-the-yard`, producing duplicate-scene warnings.
+  Resolution choices now clear the flag, and `dlg.cyprus.amnit` has a deferred-only
+  `back-to-the-yard` entry that hands straight to the collection. `slice-recurring` now
+  expects that entry after its walk-away.
+- Pre-existing warning verdict: the `dlg.travel.checkpoint` repeats are genuine double
+  crossings, not a heuristic false positive. `slice-act-one` books and travels
+  `route.ugarit-cyprus` twice (out and back), and both legs present the same patrol scene;
+  `slice-contract-grain` does the same for `hail`/`settled`. The 8-beat
+  `dlg.slice.opening:shore` diagnostic is likewise pre-existing, emitted at note severity. Both
+  were left untouched.
+- Verification: `pnpm check` 28/28 twice (19.0s), 2,012 tests in 128 files,
+  `content:lint` 0/0, `card:check` 0, `model:check` 0/0, `story:check` 0, `docs:sync` and
+  `locale:extract` (1,418 keys). All ten scenarios pass individually and through
+  `tools/simulate.test.ts`; `playtest:review` now reports only the pre-existing
+  checkpoint/opening warnings. Engine code and the save schema are unchanged; the edits are
+  scenario data, dialogue data and one generated locale/gate record.
+- Still open: the human prose/visual sign-off in `M8b-T06`. Persona long-runs still do not
+  reach the arc (0 arcs, 0–5 scenes over 200 years), so they validate the loop, not M8b.
+
+## 2026-12-01 — Choice coverage: travel alternates and Cyprus locals
+
+- Added `slice-travel-alternates`, which plays the silent harbour answer, wakes the crew
+  instead of going over the side, marks the wreckage, pays the checkpoint toll and asks the
+  inn's room price instead of taking the boat line. Added `slice-cyprus-locals`, which asks
+  Ada what she is making and follows the word scene, then sits with Shipti without asking
+  for news.
+- `coverage:choices` moved from 235 unvisited nodes / 484 untried answers (29 scenarios) to
+  229 / 473 (30 scenarios). Both new scenarios are in the default `simulate.test.ts` list.
+  The collection itself remains at zero untried answers.
+- The remaining 229/473 is a long tail across 56 dialogues: most gaps are branches behind
+  scene-specific triggers, so reducing it further needs one or more authored scenarios per
+  scene, not a single sweep. No coverage target or ratchet exists for this report.
+- Verification: `pnpm check` 28/28 (20.5s), 2,014 tests in 128 files; both scenarios pass
+  individually and in the suite; `playtest:review` gained no new warnings from them.
+
+## 2026-12-01 — Choice coverage sweep: 473 → 379 untried answers
+
+- Built a full gap report over the 30-scenario baseline (229 unvisited nodes, 473 untried
+  answers) and ranked by remaining choices per dialogue: Amnit meeting 38, Tiro passage 34,
+  Shipti inn 26, Sibtu ask 25, Yada lesson 22, Belet temple 21, Ada smithy 20, travel
+  checkpoint 17, harbour net 14, then the event scenes.
+- Added 48 bounded `slice-*` scenarios, all listed in `tools/simulate.test.ts`: advice
+  branches opened through the engine's counsel option (selected with `chooseDialogue`),
+  Amnit's grain-share and harbour returns, Tiro's guide, Kinyras' share and seal, Sibtu's
+  need/refusal paths, Belet's hymn and terminal answers, Yada's lesson/free/who paths,
+  Ada's tin contract and return visit, Hannu's passing/grain paths, gate-queue branches,
+  Cyprus arrival sleeping outside, and two trimmed day replays for Ugarit/Cyprus events.
+  No branch needed forced state: every scenario uses commands the engine accepts.
+- Coverage moved from 30 scenarios / 229 nodes / 473 choices to 78 / 171 / 379. The
+  collection remains at zero untried answers. Every scenario passes individually and in
+  the suite; `pnpm check` 28/28 (22.2s), 2,063 tests in 128 files.
+- No new `playtest:review` warnings from the added scenarios. The only repeated-scene
+  warnings remain the pre-existing `dlg.travel.checkpoint` double crossings in
+  `slice-act-one` / `slice-contract-grain` and the 8-beat `dlg.slice.opening:shore` note.
+- Remaining top clusters after the sweep: Sibtu 21, Ada 19, Tiro 23 (mostly advice and
+  guide/aim branches behind promises or aim flags), Amnit 22 (board advice and copper
+  branches), Shipti 17 (palace-letter chain), travel checkpoint 17, archive baskets 12,
+  temple hymn 12, Yada 14, yard pouring 11, Belet 11, Hannu 11.
+- Exclusions: none proven unreachable. Every remaining branch has an authored trigger or
+  prerequisite in slice content (promises, palace letter, aim flags, event schedules), so
+  they are deferred work, not excluded. No new trigger mechanism is required for any branch
+  inspected; nothing was forced or marked covered artificially.
+
+## 2026-12-01 — Reachability-ordered coverage sweep: 379 → 347
+
+- Added `coverage:reach`, a pruning pass over every remaining choice condition. It collects
+  the authored effect sets for flags, promises, passes, obligations, deeds and journal
+  entries, refuses a choice whose condition names an atom no content sets, and treats
+  `not`/`any`/`all` conservatively. It also checks that every node is reachable from the
+  scene start, entries or counsel hub. No remaining condition atom failed and no node was
+  graph-unreachable, so reachable and raw counts match at every scene; the ranking is now
+  auditable per scene.
+- Worked the largest clusters down instead of the cheapest scenes: Tiro aim revision through
+  the prologue, checkpoint pay/argue/seal/worked/stood variants, Ada tin contract and blade
+  follow-ups, Yada who/asked/practice paths, Amnit copper/measure/refusal/again-palace,
+  Shipti who/letters, Sibtu greeting, and the Tiro booked/again paths.
+- Two return-entry defects surfaced and were fixed in content rather than routed around:
+  accepting Amnit's grain-share wrote no `journal.slice.amnit-met`, so the next visit could
+  not use the `again` entry; and accepting Ada's tin contract wrote no `ada.tin`, so the
+  return visit always opened `light` instead of `again-tin`. The content guard records both
+  mechanical changes with the reason.
+- Coverage moved from 78 scenarios / 171 nodes / 379 choices to 99 / 151 / 347.
+  Every scenario passes individually and in the suite; `pnpm check` 28/28 (25.4s), 2,084
+  tests in 128 files. No new `playtest:review` warnings; only the pre-existing checkpoint
+  double crossings and the 8-beat opening remain. `docs:check` clean.
+- Remaining clusters and reasons (all reachable, merely unwritten): Sibtu 20 needs the
+  refugee-ask help/refusal journals or the cloth bundle; Amnit 18 needs the law-event
+  `promise.law.amnit` for board advice and the copper/harbour re-entry branches; Tiro 17
+  needs palace suspicion for checkpoint advice, `knack.customs` for the guide favour, and
+  prologue aim flags; Shipti 16 needs the palace-letter chain and the brother promise;
+  Ada 12 needs the hospitality bench promise; archive baskets 12, temple hymn 12, yard
+  pouring 11, Belet 11 and Hannu 11 are event/conditional branches whose scenes need the
+  matching scheduled event; checkpoint 9 needs the temple-hymn custom knack or the guide
+  wage flags; Yada 9 needs counsel re-entry loops.
+- Structural exclusions: zero. The pruning found no condition naming an atom no slice
+  content sets and no node unreachable from its scene, entries or counsel hub; no missing
+  engine or trigger mechanism is implicated by the remainder. This is a measured result,
+  not a blanket claim: the only defects found were the two dead return entries above, and
+  both are fixed.
+
+## 2026-12-01 — M8c — Coverage sweep and chain-level reach
+
+- Added 55 bounded `slice-*` scenarios across the opening/arrival, Sibtu, Amnit, Tiro, Shipti,
+  Ada, Hannu, Kinyras and Yada clusters; all are registered and pass individually and in
+  `simulate.test.ts`.
+- `coverage:choices`: 99 scenarios / 151 unvisited nodes / 347 untried answers →
+  **154 / 124 / 267**. `coverage:reach`: **267 reachable / 267 raw, 0 structural exclusions**
+  using whole-conjunction producer chains; `--list` prints per-choice verdicts and the top
+  cluster table is in `TOOLING.md`.
+- Fixed one content defect: removed `dlg.cyprus.ada.smithy:light/i-have-the-two`, dead because
+  the tin contract entry moves the scene to `again-tin`; `content:guard --update` records why.
+- Verification: `pnpm check` 28/28, 2,139 tests in 128 files; `playtest:review` 0 replay
+  warnings (content-wide candidates unchanged, recommendation still the pre-existing Amnit
+  hidden-answer note); `docs:check` clean. No engine or save-schema change; nothing committed.
+
+## 2026-12-01 — M8c — Scheduled events and refugee chains
+
+- Added 18 bounded scenarios: baskets (truth/lie/expects), Belet first meeting and re-entry,
+  the scheduled short hymn (keep/short/cannot/leave), Sibtu refugee help/refuse/lend and cloth
+  advice, Hannu palace errand and grain delivery, Tiro aim revisions.
+- Event chains now replay instead of being inferred: baskets after the Yada lesson, hymn after
+  Belet's scheduled mystery, refugee after `need/tomorrow-then`. The previous queue-starvation
+  claim was wrong; resolving night-watch/water-line releases the authored event.
+- `coverage:choices`: 154/124/267 → **172/90/213**. `coverage:reach`: **213/213 reachable,
+  0 structural exclusions**; refreshed per-choice table in `TOOLING.md`.
+- Removed unreachable `amnit.meeting:greet/i-have-the-measure` (contract only opens in the same
+  scene, so the greet entry can never see it); `content:guard` records the reason.
+- Verification: `pnpm check` 28/28, 2,157 tests in 128 files; `playtest:review` 0 replay
+  warnings; `docs:check` clean. No engine or save-schema change.
+
+## 2026-12-01 — M8c — Residue clusters and structural finding
+
+- Added 19 bounded scenarios closing the named residue: Sibtu after-cloth/refusal/counsel,
+  Tiro re-entry aims/cost, Amnit harbour and laughs, Shipti late-letter and counsel, checkpoint
+  customs, plus omen branches.
+- `coverage:choices`: 172/90/213 → **191/79/184**. Named clusters: Sibtu 10→4, Tiro 8→6,
+  Amnit 8→5, Shipti 9→0, checkpoint 9→7.
+- Found one real scene-entry block: `sibtu.ask:bundle-missing` requires `carries.sibtu-cloth`
+  without `sibtu.cloth-taken`, but every producer sets both; named in the exclusion list.
+- Verification: `pnpm check` 28/28, 2,176 tests in 128 files; `playtest:review` 0 replay
+  warnings; `docs:check` clean. No engine or save-schema change.
+
+## 2026-12-01 — M8c — Residue closed per-choice
+
+- Added 9 bounded replays: Sibtu roof/again/leave, Tiro advice loops, Amnit again/harbour measure,
+  and five checkpoint guide paths (paid, broken, favor kept/broken, thanked) plus
+  `let-ilu-habdu-speak`.
+- `coverage:choices`: 191/79/184 → **200/74/165**. Named clusters: Sibtu 4→1, Tiro 6→3,
+  Amnit 5→3, Shipti 0→0, checkpoint 7→0.
+- Removed dead `amnit.meeting:laughs/i-have-the-measure`; contract opening always moves entry
+  to `again`/`again-harbour`. Content guard records the reason.
+- Added player-facing `unavailableNote`s to all remaining hidden answers except the accepted
+  checkpoint pair; the Amnit hidden-answer review warning is gone.
+- Exclusions recorded for `sibtu.ask:bundle-missing/take-the-bundle` (structural),
+  Tiro checkpoint advice trio (palace suspicion >= 2), and Amnit board trio
+  (`promise.law.amnit`).
+- Verification: `pnpm check` 28/28, 2,185 tests in 128 files; docs clean. No engine or
+  save-schema change.
+
+### Verification repair (same pass)
+
+- Added `slice-amnit-harbour-measure`, so both Amnit measure routes are exercised; only the
+  three board choices remain excluded.
+- Resolved the remaining playtest content warnings: Amnit's promise answer now writes a
+  journal trace; the grain-share-taken, Ada tin and caravan nodes gained closing beats; the
+  caravan help answers now spend or restore stamina. Playtest now reports only the accepted
+  checkpoint hidden-answer pair and the opening:shore handoff.
+- Exclusion table corrected to the measured seven entries and checked against
+  `coverage:reach -- --list`: Sibtu 1, Tiro 3, Amnit 3, Shipti 0, checkpoint 0.
+
+### M8b closeout — defer the human pass and correct status (2026-12-01)
+
+- Kept the M8b-T06 human-playtest box open but deferred it until after M9 opens the roads.
+  The later session will cover all three Cyprus collection routes, one walk-away and return,
+  the force beat, and the new Act I travel chain in one pass. Automated checks cannot judge
+  the prose, but spending human time twice would be worse.
+- Corrected `STATUS.md`: the locale catalog is 1,432 keys, not 1,414, and the catalog path
+  no longer carries stray spaces and backticks.

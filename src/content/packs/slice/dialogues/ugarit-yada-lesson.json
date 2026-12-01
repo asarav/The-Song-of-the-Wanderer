@@ -71,7 +71,8 @@
             ]
           },
           "hiddenWhenUnavailable": true,
-          "next": "advice-audience"
+          "next": "advice-audience",
+          "unavailableNote": "You already have standing the palace will hear, or a letter that speaks for you."
         },
         {
           "id": "counsel-begin",

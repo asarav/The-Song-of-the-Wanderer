@@ -1,0 +1,13 @@
+{
+  "id": "journal.slice.amnit-collection-deferred",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The debt in the copper yard",
+  "text": "Amnit is still in the yard with the tally board and the man who owes her. **She will be there until the evening tide.** I left without standing where he could see me. If I go back, she will not ask where I went.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "A deferral trace for the Cyprus collection situation."
+  },
+  "beatArt": ["art.cyprus.yard"]
+}

@@ -345,9 +345,24 @@ function checkDialogue(
     }
   }
 
+  if (dialogue.situation) {
+    const anchor = dialogue.situation.anchor
+    if ('arc' in anchor) {
+      const arc = index.arcs.get(anchor.arc)
+      if (!arc) {
+        issue(issues, path, `situation anchor names missing arc "${anchor.arc}"`)
+      } else if (!arc.beats.some((beat) => beat.id === anchor.beat)) {
+        issue(issues, path, `situation anchor names missing beat "${anchor.arc}/${anchor.beat}"`)
+      }
+    } else {
+      requireRef(index, issues, 'contracts', anchor.contract, path, 'situation anchor')
+    }
+  }
+
   // The counsel node is opened by an option the engine adds to the top of the
   // conversation, so it is an opening for reachability even though no choice points at it.
   if (dialogue.counsel) {
+
     if (!dialogue.nodes[dialogue.counsel.node]) {
       issue(issues, path, `counsel node "${dialogue.counsel.node}" does not exist`)
     } else {

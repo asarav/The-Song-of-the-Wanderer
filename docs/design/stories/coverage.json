@@ -26,6 +26,10 @@
     "legacy": true,
     "reason": "The second half of Amnit's slice thread; her debt is the M6 worked example in NARRATIVE_SYSTEMS §13 and is planned there."
   },
+  "dlg.cyprus.amnit.collection": {
+    "legacy": true,
+    "reason": "The confrontation inside Amnit's authored arc. It is a beat of `arc.amnit.ledger`, not a standalone story, and its routes are planned by the arc and the situation card."
+  },
   "dlg.cyprus.arrival": {
     "legacy": true,
     "reason": "Arrival framing, not a story: one innkeeper, one room and one night, with no arc to plan."

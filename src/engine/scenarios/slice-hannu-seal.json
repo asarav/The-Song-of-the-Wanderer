@@ -1,0 +1,51 @@
+{
+  "id": "scenario.slice.hannu-seal",
+  "seed": "slice-hannu-seal",
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.ugarit",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit",
+      "dest.cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.palace-seal",
+        "quantity": 1
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.hannu"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "i-have-a-seal",
+      "dialogue": "dlg.ugarit.hannu.gate",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "i-will-come",
+      "dialogue": "dlg.ugarit.hannu.gate",
+      "node": "errand"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

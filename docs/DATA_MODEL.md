@@ -757,6 +757,38 @@ type InheritanceRule = {
 }
 ```
 
+### 9.2 Situations on a scene
+
+A situation is a decision point inside an arc, contract or mission. It is authored as an
+optional block on the dialogue that stages it, so its routes name real choices rather than
+a parallel list (ADR-0044).
+
+```ts
+type SituationDef = {
+  anchor: { arc: ArcId; beat: BeatId } | { contract: ContractId }
+  kind: 'deferrable' | 'time-critical'
+  deadline?: { when: GameDate; consequence: string }   // required when time-critical
+  exit: { node: string; choice: string; returnTo?: string; trace?: string }
+  routes: SituationRoute[]
+  preparation: { family: SituationFamily; path: string }[]
+}
+
+type SituationRoute = {
+  node: string
+  choice: string
+  family: 'silver' | 'speech' | 'knowledge' | 'craft' | 'force' | 'providence'
+  reads: string
+  cost: string
+  consequence?: string
+}
+```
+
+Every route and the exit must name a choice that exists in the dialogue. A time-critical
+situation must state its deadline and consequence before the player can leave. Deferral is
+recorded by the scene's ordinary flags or journal entries, and the situation beat stays
+current until its authored ending condition holds; there is no situation state in the save
+and no route meter.
+
 Generation `from` dates must move forward and generations are numbered `1..n`; inheritance
 moves only from an earlier generation to a later one and applies once per person. Every
 member must name a declared character, and a character's `family` must agree with the

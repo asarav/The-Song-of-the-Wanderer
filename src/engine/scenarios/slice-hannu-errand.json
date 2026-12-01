@@ -1,0 +1,92 @@
+{
+  "id": "scenario.slice.hannu-errand",
+  "seed": "slice-recurring-001",
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.ugarit",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit",
+      "dest.cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-up-the-hill",
+      "dialogue": "dlg.slice.opening",
+      "node": "shore"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "give-your-name-and",
+      "dialogue": "dlg.ugarit.arrival",
+      "node": "gate"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-up-the-hill",
+      "dialogue": "dlg.ugarit.arrival",
+      "node": "ledger"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.hannu"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "i-need-the-palace",
+      "dialogue": "dlg.ugarit.hannu.gate",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "i-will-come",
+      "dialogue": "dlg.ugarit.hannu.gate",
+      "node": "errand"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.hannu"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "only-passing",
+      "dialogue": "dlg.ugarit.hannu.gate",
+      "node": "again"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-him-to-it",
+      "dialogue": "dlg.ugarit.hannu.gate",
+      "node": "finished"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-him-to-it",
+      "dialogue": "dlg.ugarit.hannu.gate",
+      "node": "passing"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ],
+  "newGame": true
+}

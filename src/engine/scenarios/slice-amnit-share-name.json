@@ -1,0 +1,57 @@
+{
+  "id": "scenario.slice.amnit-share-name",
+  "seed": "slice-amnit-share-name",
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.ugarit",
+    "money": 100,
+    "capacity": 20,
+    "stamina": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit",
+      "dest.cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.amnit"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-about-the-winter",
+      "dialogue": "dlg.ugarit.amnit.meeting",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "grain-share-name",
+      "dialogue": "dlg.ugarit.amnit.meeting",
+      "node": "grain-share"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "grain-share-accept",
+      "dialogue": "dlg.ugarit.amnit.meeting",
+      "node": "grain-share-taken"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}
