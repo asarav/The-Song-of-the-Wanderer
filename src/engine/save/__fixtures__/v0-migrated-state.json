@@ -1,6 +1,6 @@
 {
   "meta": {
-    "saveVersion": 17,
+    "saveVersion": 18,
     "engineVersion": "0.1.0",
     "contentVersions": {},
     "seed": "v0-golden",
@@ -38,16 +38,18 @@
     "money": 63,
     "inventory": [],
     "capacity": 20,
-    "stamina": 8,
+    "health": 8,
+    "food": 5,
+    "water": 5,
     "afflictions": [],
     "transport": "transport.on-foot",
     "languages": {},
+    "languageExposure": {},
     "deeds": [],
     "reputation": {},
     "obligations": [],
     "knacks": [],
-    "flags": {},
-    "languageExposure": {}
+    "flags": {}
   },
   "knowledge": {
     "entries": [],
@@ -58,6 +60,7 @@
     "cultures": [],
     "powers": [],
     "objects": {},
+    "prices": {},
     "works": {}
   },
   "narrative": {

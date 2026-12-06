@@ -19,6 +19,7 @@
   "tags": ["market", "grain", "work"],
   "cast": ["char.ugarit.amnit"],
   "scene": "dlg.ugarit.market.weighing",
+  "place": "act.ugarit.market",
   "effects": [],
   "provenance": {
     "confidence": "fictional",

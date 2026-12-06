@@ -1,0 +1,37 @@
+{
+  "id": "evt.act1.rhodes.harbor",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "Two harbors",
+  "description": "A stevedore points east and then west, naming the same ship in two different berths. He is not lying; the ship has moved.",
+  "scope": {
+    "destinations": [
+      "dest.rhodes"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 7,
+  "pool": "harbor",
+  "tags": [
+    "act1",
+    "rhodes",
+    "harbor"
+  ],
+  "effects": [
+    {
+      "flag": "act1.activity.rhodes.harbor"
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 destination dossier, general"
+    ],
+    "notes": "Destination-specific harbor activity for Rhodes; invented for play."
+  }
+}

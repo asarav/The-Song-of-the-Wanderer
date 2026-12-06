@@ -1,0 +1,35 @@
+{
+  "id": "faction.knossos.crafts",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "The palace workshops",
+  "type": "guild",
+  "territory": [
+    "dest.knossos"
+  ],
+  "interests": [
+    "the wool count staying where the weavers can see it",
+    "a share of the oil and the dye that the palace books",
+    "apprentices taught before the old hands are too old to teach"
+  ],
+  "description": "Potters, weavers, bronze workers and perfumers who work the palace's stores and are fed from them. The workshop is a household as much as a trade: the same people sort the wool, spin it and argue over what the tally says it weighs.",
+  "goals": [
+    {
+      "id": "knossos.crafts.wool-count",
+      "text": "Have the wool count read aloud in the workshop, not only in the record room."
+    }
+  ],
+  "resources": [
+    {
+      "id": "knossos.crafts.palace-stores",
+      "text": "The palace allotments of wool, oil, dye and bronze."
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Linear B craft and ration tablets, general"
+    ],
+    "notes": "Palace-attached craft personnel are documented; a single body with stated interests is a narrative abstraction."
+  }
+}

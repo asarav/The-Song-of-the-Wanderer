@@ -27,7 +27,8 @@ import {
   BELIEFS,
   RELATIONSHIP_DIMENSIONS,
   REPUTATION_BANDS,
-  STAMINA_MAX,
+  HEALTH_MAX,
+  SUPPLY_MAX,
   regardBand,
   type CharacterRuntimeState,
   type FactionState,
@@ -218,16 +219,16 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
   },
 
   /** The one light-survival track. Clamped, reported, and never below zero. */
-  stamina: {
+  health: {
     schema: z.int(),
     apply: (payload, ctx) => {
       const delta = payload as number
-      const before = ctx.state.player.stamina
-      const after = Math.min(STAMINA_MAX, Math.max(0, before + delta))
-      ctx.state.player.stamina = after
-      ctx.events.push({ type: 'StaminaChanged', delta: after - before, stamina: after })
+      const before = ctx.state.player.health
+      const after = Math.min(HEALTH_MAX, Math.max(0, before + delta))
+      ctx.state.player.health = after
+      ctx.events.push({ type: 'HealthChanged', delta: after - before, health: after })
       if (after - before !== delta) {
-        ctx.events.push(clampEvent('stamina', delta, after - before, 'stamina cannot leave its range'))
+        ctx.events.push(clampEvent('health', delta, after - before, 'health cannot leave its range'))
       }
       // A choice can spend the last of the traveller's strength on the road. The journey
       // reads this flag after the scene ends and returns them to the last port.
@@ -235,6 +236,18 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
         ctx.state.player.flags['road.exhausted'] = true
       }
     },
+  },
+
+  /** Days of food. Spent only at a leg boundary or in an authored scene. */
+  food: {
+    schema: z.int(),
+    apply: (payload, ctx) => supplyChanged('food', payload as number, ctx),
+  },
+
+  /** Days of water, the same day-count currency as food. */
+  water: {
+    schema: z.int(),
+    apply: (payload, ctx) => supplyChanged('water', payload as number, ctx),
   },
 
   /** A lasting condition. Adding is idempotent; removing a missing one is a no-op. */
@@ -477,6 +490,7 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
         id,
         character,
         kind,
+        text,
         owedBy,
         ...(dueDay === undefined ? {} : { dueDay }),
       })
@@ -1107,6 +1121,42 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
     },
   },
 
+  /**
+   * A price the traveller was told for a market they may not have stood in. It is
+   * knowledge, never market truth: the teller may be wrong, so the reliability and the
+   * day are recorded with the figure.
+   */
+  hearPrice: {
+    schema: z
+      .object({
+        destination: z.string().min(1),
+        item: z.string().min(1),
+        price: z.int().min(1),
+        source: z.enum(KNOWLEDGE_SOURCES).optional(),
+        reliability: z.number().min(0).max(1).optional(),
+      })
+      .strict(),
+    apply: (payload, ctx) => {
+      const {
+        destination,
+        item,
+        price,
+        source = 'told',
+        reliability = 0.6,
+      } = payload as {
+        destination: string
+        item: string
+        price: number
+        source?: (typeof KNOWLEDGE_SOURCES)[number]
+        reliability?: number
+      }
+      const byGood = ctx.state.knowledge.prices[destination] ?? {}
+      byGood[item] = { price, day: ctx.state.calendar.day, source, reliability }
+      ctx.state.knowledge.prices[destination] = byGood
+      ctx.events.push({ type: 'PriceHeard', destination, item, price, source })
+    },
+  },
+
   knowledge: {
     schema: z
       .object({
@@ -1203,6 +1253,38 @@ export function applyEffects(effects: readonly Effect[], ctx: EffectContext): vo
     }
     atom.apply(validated.data, ctx)
   }
+}
+
+function supplyChanged(which: 'food' | 'water', delta: number, ctx: EffectContext): void {
+  const before = ctx.state.player[which]
+  const after = Math.min(SUPPLY_MAX, Math.max(0, before + delta))
+  ctx.state.player[which] = after
+  if (after - before !== delta) {
+    ctx.events.push(
+      clampEvent(which, delta, after - before, `${which} cannot leave its range`),
+    )
+  }
+
+  if (after === 0 && before > 0) {
+    const id = which === 'food' ? 'aff.hunger' : 'aff.thirst'
+    const already = ctx.state.player.afflictions.some((entry) => entry.id === id)
+    const add = EFFECT_ATOMS.affliction
+    if (!already && add) add.apply({ id, source: 'the road' }, ctx)
+  }
+  // Health is lost by an authored outcome, never by this supply arithmetic. The
+  // condition is the stake; it is up to a scene to say what it costs.
+  if (after > 0 && before === 0) {
+    const treat = EFFECT_ATOMS.treatment
+    if (treat) treat.apply(which, ctx)
+  }
+
+  ctx.events.push({
+    type: 'SuppliesChanged',
+    food: ctx.state.player.food,
+    water: ctx.state.player.water,
+    deltaFood: which === 'food' ? after - before : 0,
+    deltaWater: which === 'water' ? after - before : 0,
+  })
 }
 
 export interface RunEffectsResult {

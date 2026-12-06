@@ -3,10 +3,10 @@
  *
  * One backdrop for the whole app, chosen from what the traveler is doing: a scene takes
  * the place behind the speaker, a place takes its hero, a journey takes the harbor it is
- * making for. The title is the exception: with no place of its own, it cycles the great
- * places of 1230 BCE. Two layers cross-fade so the picture changes without a flash of
- * empty parchment, and the image drifts slowly under a scrim that keeps the prose
- * readable.
+ * making for. The title is the exception: with no place of its own, it cycles the journey
+ * in four stills, then the two shores the journey reaches. Two layers cross-fade so the
+ * picture changes without a flash of empty parchment, and the image drifts slowly under a
+ * scrim that keeps the prose readable.
  *
  * One picture appears once. Anything the stage is already showing is passed in `avoid`
  * and skipped here, and with no distinct picture left the backdrop stays plain rather
@@ -69,9 +69,9 @@ interface Layer {
 export const TITLE_BACKDROP_INTERVAL_MS = 9_000
 
 /**
- * The title's scenery. The menu has no single place, so it cycles the great places of
- * 1230 BCE above the name. `Backdrop` keeps the old layer under the new one, so the
- * change is a slow dissolve rather than a blank frame.
+ * The title's scenery. The menu has no single place, so it cycles drought, war, a river
+ * wonder, a gate and the two opening shores above the name. `Backdrop` keeps the old
+ * layer under the new one, so the change is a slow dissolve rather than a blank frame.
  */
 export function TitleBackdrop() {
   const [step, setStep] = useState(0)

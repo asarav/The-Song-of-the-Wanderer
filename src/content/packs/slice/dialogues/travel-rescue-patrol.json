@@ -15,7 +15,7 @@
           "text": "Answer their questions and take the water.",
           "effects": [
             {
-              "stamina": 2
+              "health": 2
             },
             {
               "treatment": "water"
@@ -23,7 +23,8 @@
           ],
           "next": null,
           "id": "answer-their-questions-and",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You answer their questions and take the water. You get your breath back. The treatment does its work."
         },
         {
           "text": "Show the palace seal and ask for the king's courtesy.",
@@ -35,7 +36,7 @@
           },
           "effects": [
             {
-              "stamina": 2
+              "health": 2
             },
             {
               "treatment": "water"
@@ -51,7 +52,8 @@
           "unavailableNote": "You have no seal to show them.",
           "next": null,
           "id": "show-the-palace-seal",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You show the palace seal and ask for the king's courtesy. You get your breath back. The treatment does its work."
         }
       ]
     }

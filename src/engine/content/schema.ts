@@ -377,6 +377,16 @@ export const RegionSchema = z
     economy: z.string().min(1).optional(),
     destinations: z.array(z.string()).optional(),
     routes: z.array(z.string()).optional(),
+    /** Geographic window for the regional sketch; the same projection as the world map. */
+    geoBounds: z
+      .object({
+        west: z.number().min(-180).max(180),
+        south: z.number().min(-90).max(90),
+        east: z.number().min(-180).max(180),
+        north: z.number().min(-90).max(90),
+      })
+      .strict()
+      .optional(),
     /** Schematic map centre and radius, 0–100. Presentation data, not geography. */
     mapPosition: z
       .object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100) })
@@ -793,6 +803,11 @@ export const DestinationSchema = z
      * prices and the traveller's money stay in weighed silver (ADR-0009, ADR-0035).
      */
     currency: z.string().optional(),
+    /** The destination's real position, used to project its map mark. */
+    geo: z
+      .object({ lon: z.number().min(-180).max(180), lat: z.number().min(-90).max(90) })
+      .strict()
+      .optional(),
     /** Schematic map position, 0–100 on each axis. Presentation data, not geography. */
     mapPosition: z
       .object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100) })
@@ -807,6 +822,8 @@ export const DestinationSchema = z
      */
     day: z
       .object({
+        /** The place in daylight, when the hero plate is the road in. */
+        art: z.string().min(1).optional(),
         events: z.array(EncounterEntrySchema),
       })
       .strict()
@@ -858,6 +875,13 @@ export const DestinationSchema = z
   })
   .strict()
 
+export const SupplyCostSchema = z
+  .object({
+    food: z.int().min(0),
+    water: z.int().min(0),
+  })
+  .strict()
+
 export const TravelModeSchema = z
   .object({
     id: z.string().min(1),
@@ -865,10 +889,17 @@ export const TravelModeSchema = z
     days: z.int().min(1),
     baseCost: z.int().min(0),
     capacity: z.int().min(1),
-    /** The stamina one departure costs. Omitted means a gentle mode. */
+    /** The health one departure costs. Omitted means a gentle mode. */
     exertion: z.int().min(0).optional(),
     /** Grain the passage eats before it begins. Omitted means none. */
     provisions: z.int().min(0).optional(),
+    /** Days of Food and Water one leg of this mode costs, from content. */
+    supplies: SupplyCostSchema.optional(),
+    /**
+     * Who keeps the food and water. A carrier's boat feeds its passengers; an own
+     * pace or own caravan spends the traveller's day-counts. Omitted means self.
+     */
+    suppliedBy: z.enum(['self', 'carrier']).optional(),
     /** Added to the route's hazard chance for this way of travelling. */
     hazardModifier: z.int().min(-50).max(50).optional(),
     description: z.string().min(1),
@@ -882,6 +913,8 @@ export const RouteSegmentSchema = z
     name: z.string().min(1),
     kind: z.enum(['coast', 'open-water', 'approach', 'road', 'river', 'pass']),
     days: z.int().min(1).optional(),
+    /** What this leg asks from the day-counts; omitted falls back to the mode. */
+    supplies: SupplyCostSchema.optional(),
     notes: z.string().min(1).optional(),
   })
   .strict()
@@ -892,6 +925,11 @@ export const RouteWaypointSchema = z
     id: z.string().min(1),
     name: z.string().min(1),
     kind: z.enum(['anchorage', 'shrine', 'ford', 'pass', 'camp', 'ruin', 'calm', 'checkpoint']),
+    /** Optional real position, used to place the stop on the route map. */
+    geo: z
+      .object({ lon: z.number().min(-180).max(180), lat: z.number().min(-90).max(90) })
+      .strict()
+      .optional(),
     afterDays: z.int().min(1),
     description: z.string().min(1),
     event: z.string().min(1).optional(),
@@ -1681,6 +1719,10 @@ export const EventSchema = z
     /** Which storylet pool this event belongs to; required for `kind: "storylet"`. */
     pool: z.enum(STORYLET_POOLS).optional(),
     scene: z.string().optional(),
+    /** A scene event stages where it happens. It fires only from that place. */
+    place: z.string().min(1).optional(),
+    /** Why a scene must stage `anywhere`; the reader is shown no empty theatre. */
+    placeReason: z.string().min(1).optional(),
     cast: z.array(z.string()).optional(),
     effects: z.array(effectSchema),
     /** The closed propagation vocabulary. Ordered, applied breadth-first. */
@@ -1884,6 +1926,8 @@ export const DialogueChoiceSchema = z
     text: z.string().min(1),
     conditions: conditionSchema.optional(),
     effects: z.array(effectSchema).optional(),
+    /** What the world visibly does with the answer, once the scene closes. */
+    outcome: z.string().min(1).optional(),
     /** `null` or omitted ends the conversation. */
     next: z.string().nullable().optional(),
     /** Optional journal entry added when the choice is taken. */
@@ -1906,6 +1950,11 @@ export const DialogueNodeSchema = z
     choices: z.array(DialogueChoiceSchema),
     /** Another graph to enter when the choices resolve. */
     nextDialogue: z.string().optional(),
+    /**
+     * A probe-only node may close the scene instead of returning to its hub, but it has
+     * to say so. `model:check` refuses a dead end that is neither.
+     */
+    ending: z.boolean().optional(),
     /**
      * Under a counsel hub: the authored gate or promise thread this node answers. The
      * declaration lives with the prose, so coverage is read from the graph rather than

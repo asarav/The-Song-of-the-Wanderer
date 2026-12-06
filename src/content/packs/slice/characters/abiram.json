@@ -1,0 +1,88 @@
+{
+  "id": "char.byblos.abiram",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Abiram",
+  "culture": "culture.levant.canaanite",
+  "pronunciation": "ah-bee-RAHM",
+  "languages": [
+    "lang.ugaritic",
+    "lang.akkadian",
+    "lang.canaanite"
+  ],
+  "home": "dest.byblos",
+  "tier": "major",
+  "roles": [
+    "cedar broker",
+    "harbor factor"
+  ],
+  "dialogue": "dlg.byblos.abiram.meet",
+  "wants": [
+    {
+      "id": "clear-name",
+      "text": "A cedar contract with no second ledger",
+      "stake": "His name in the harbor",
+      "scene": "dlg.byblos.abiram.meet"
+    },
+    {
+      "id": "road-settlement",
+      "text": "The debt settled before the Kadesh caravan leaves",
+      "stake": "His brother’s household",
+      "scene": "dlg.byblos.abiram.resolve"
+    }
+  ],
+  "fears": [
+    "a temple audit",
+    "being named as the man who sold the same timber twice"
+  ],
+  "contradiction": "He cheats by keeping two lists, and cannot bear to be called a cheat.",
+  "voice": {
+    "register": "Harbor broker. Warm until money is named, then exact.",
+    "address": [
+      "you"
+    ],
+    "tics": [
+      "touching the seal at his belt",
+      "repeating a figure under his breath"
+    ],
+    "avoid": [
+      "threats he cannot carry out",
+      "apology"
+    ],
+    "sampleLines": [
+      "The log is sound. The price is a different matter.",
+      "I keep two lists because the temple keeps one.",
+      "You can call it a debt. I call it a road that has not been paid for."
+    ],
+    "maxSentenceWords": 24
+  },
+  "ties": [
+    {
+      "character": "char.byblos.nebet",
+      "kind": "neighbor"
+    }
+  ],
+  "knowledge": [
+    {
+      "fact": "byblos.temple-keeps-a-second-tally"
+    }
+  ],
+  "presence": [
+    "dest.byblos",
+    "dest.kadesh"
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented major character for dest.byblos; role and speech are plausible for the period."
+  },
+  "appearances": [
+    "dlg.byblos.abiram.meet",
+    "dlg.byblos.abiram.resolve"
+  ],
+  "arcs": [
+    "arc.byblos.cedar-debt"
+  ],
+  "art": "art.byblos.abiram",
+  "appearance": "A cedar broker of fifty, hair grown to the nape under a twisted linen head-band, a short gray beard, a fringed linen tunic of two rectangles pinned at both shoulders with raw edges and a woven sash, both hands counting the knots of a tally cord."
+}

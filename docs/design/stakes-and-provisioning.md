@@ -35,10 +35,13 @@ cargo item is gone. They wake at 2 of 8 with the shrine scene, not a game-over s
 
 ## Why this is not a survival meter
 
-There is one number, and it is not continuously drained. It changes at authored moments:
-boarding, rest, and a handful of physical choices. It does not tick down while walking
-around a port, and there is no hunger, thirst, temperature or disease simulation. The
-design's §21 exclusion still holds.
+There is one **Health** bar, and it is not continuously drained. It changes at authored
+moments: boarding, rest, a hard choice, a failed road route. The journey also shows
+**Food** and **Water** as days remaining, spent when a leg begins. They are supplies, not
+body bars: there is no per-step hunger, thirst, temperature or disease simulation. At zero
+supply, starvation or thirst is a named condition with a stated health cost and a visible
+penalty on the next leg. The design's §21 exclusion on per-step meters still holds; the
+M9b middle ground is one health bar and two day-counts, not a survival sim.
 
 ## Why failure is a return
 
@@ -58,11 +61,13 @@ the slice does not yet contain.
 
 ## What is deliberately absent
 
-- No HP, combat skill, or combat encounter. Wounds exist only as named afflictions with
-  authored remedies, not as hit points or body-part damage.
-- No separate hunger, thirst, fatigue or disease bars. Thirst and fever are discrete
-  conditions with treatment tags; they do not tick down.
+- No combat HP, attack roll, initiative or combat skill. Health is a consequence track;
+  wounds exist as named afflictions with authored remedies, not hit points or body-part
+  damage.
+- No separate hunger, thirst, fatigue or disease bars. Food and Water are day-counts on the
+  journey; starvation, thirst and fever are discrete conditions with treatment tags and do
+  not tick down on their own.
 - No random death, no forced game over, no “you starved” screen.
-- No physical development system yet. Raising the reserve maximum or lowering exertion
-  through training is a possible later progression, but needs its own design and save
-  field rather than being smuggled into this one.
+- No physical development system yet. M9b's road skills (Foraging, Wayfinding, Watch,
+  Parley) are authored edges that change risk and cost, not a stat sheet or a grind. Raising
+  Health or lowering exertion through training still needs its own design and save field.

@@ -1,0 +1,63 @@
+{
+  "id": "char.mycena.klymenos",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Klymenos",
+  "pronunciation": "KLIH-meh-nos",
+  "culture": "culture.aegean.palace",
+  "languages": [
+    "lang.mycenean-greek"
+  ],
+  "home": "dest.mycena",
+  "tier": "recurring",
+  "roles": [
+    "palace steward"
+  ],
+  "dialogue": "dlg.mycena.klymenos",
+  "wants": [
+    {
+      "id": "gate-vouch",
+      "text": "A stranger vouched for at the Lion Gate",
+      "stake": "The gate’s order",
+      "scene": "dlg.mycena.klymenos"
+    }
+  ],
+  "fears": [
+    "being replaced by someone with a better patron"
+  ],
+  "contradiction": "They keep the count for others and keep their own count private.",
+  "voice": {
+    "register": "Working voice: concrete nouns, measured claims, no speeches.",
+    "address": [
+      "you"
+    ],
+    "tics": [
+      "checking a tally that has already been checked"
+    ],
+    "avoid": [
+      "grand statements",
+      "confession"
+    ],
+    "sampleLines": [
+      "The count is the count. What you do with it is yours.",
+      "I have work before the light goes.",
+      "Ask the person who wrote it down, not the person who told you."
+    ],
+    "maxSentenceWords": 20
+  },
+  "ties": [],
+  "presence": [
+    "dest.mycena"
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented recurring palace steward at dest.mycena; supports the M9 road texture."
+  },
+  "appearances": [
+    "dlg.mycena.klymenos",
+    "dlg.mycena.klymenos.again"
+  ],
+  "art": "art.mycena.klymenos",
+  "appearance": "A Mycenaean palace steward of fifty with thick gray hair and a short gray beard, wearing a heavy wool tunic with a cord-tied neck and a rope belt. A cord at his belt carries two flat tally tags, one hand holds a pair of them, the other rests on a stack of flat wooden tally boards."
+}

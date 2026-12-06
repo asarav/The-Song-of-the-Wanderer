@@ -93,6 +93,8 @@ These are planned briefs, not authored runtime characters in this pass.
 
 ## 10. Sensory identity
 
+- One thing only this place has: the Lion Gate and the beehive tombs cut into the hill above the plain.
+
 - Landscape: a citadel between dry hills, olive and cypress, the Argolid plain.
 - Sounds: wind on the wall, hammers, sheep, feast drums.
 - Smells: dust, bronze, oil, wine, smoke.

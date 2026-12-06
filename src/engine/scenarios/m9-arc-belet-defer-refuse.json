@@ -1,0 +1,110 @@
+{
+  "id": "scenario.m9.arc.belet.defer-refuse",
+  "seed": "m9-arc-belet-defer-refuse",
+  "start": {
+    "date": "1230-05-01",
+    "location": "dest.ugarit",
+    "money": 40,
+    "capacity": 40,
+    "health": 8
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.belet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "what-are-you-singing",
+      "dialogue": "dlg.ugarit.belet.temple",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "it-is-only-a",
+      "dialogue": "dlg.ugarit.belet.temple",
+      "node": "hymn"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "concede-the-point",
+      "dialogue": "dlg.ugarit.belet.temple",
+      "node": "only"
+    },
+    {
+      "kind": "presentArcScene",
+      "arc": "arc.ugarit.belet-votive"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "offer-to-act",
+      "dialogue": "dlg.ugarit.belet.arc",
+      "node": "open"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "walk-away",
+      "dialogue": "dlg.ugarit.belet.arc",
+      "node": "choice"
+    },
+    {
+      "kind": "presentArcScene",
+      "arc": "arc.ugarit.belet-votive"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "offer-to-act",
+      "dialogue": "dlg.ugarit.belet.arc",
+      "node": "open"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "give-way",
+      "dialogue": "dlg.ugarit.belet.arc",
+      "node": "choice"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-anyway",
+      "dialogue": "dlg.ugarit.belet.arc",
+      "node": "refused"
+    },
+    {
+      "kind": "runDirector"
+    },
+    {
+      "kind": "presentArcScene",
+      "arc": "arc.ugarit.belet-votive"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "carry-it",
+      "dialogue": "dlg.ugarit.belet.refused",
+      "node": "close"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "let-the-day-close",
+      "dialogue": "dlg.ugarit.belet.refused",
+      "node": "after"
+    }
+  ],
+  "assert": [
+    {
+      "path": "player.flags.belet.deferred",
+      "equals": true
+    },
+    {
+      "path": "player.flags.belet.refused",
+      "equals": true
+    },
+    {
+      "path": "narrative.pending",
+      "equals": null
+    },
+    {
+      "path": "narrative.arcStates.arc.ugarit.belet-votive.current",
+      "equals": "refused"
+    }
+  ]
+}

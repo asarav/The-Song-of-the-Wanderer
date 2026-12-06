@@ -4,13 +4,13 @@ import type { PlaceAction } from '@engine/content'
 import type { GateView } from '@engine/society'
 
 export interface PlaceActionView {
-  screen: 'market' | 'routes'
+  screen: 'market' | 'map'
   label: string
 }
 
 export function placeActionFor(action: PlaceAction): PlaceActionView {
   if (action === 'trade') return { screen: 'market', label: 'Trade at the market' }
-  return { screen: 'routes', label: 'Arrange passage' }
+  return { screen: 'map', label: 'Choose a road on the map' }
 }
 
 export interface ShutGateNote {

@@ -6,7 +6,7 @@
     "location": "dest.ugarit",
     "money": 120,
     "capacity": 20,
-    "stamina": 8,
+    "health": 8,
     "languages": {
       "lang.akkadian": {
         "xp": 25,

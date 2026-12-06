@@ -22,6 +22,7 @@
   "tags": ["votive", "craft"],
   "cast": ["char.cyprus.ada"],
   "scene": "dlg.cyprus.yard.pouring",
+  "place": "act.cyprus.smithy",
   "effects": [],
   "provenance": {
     "confidence": "fictional",

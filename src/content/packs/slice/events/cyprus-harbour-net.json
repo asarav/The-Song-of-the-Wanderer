@@ -19,6 +19,7 @@
   "tags": ["harbor", "net", "tide"],
   "cast": ["char.cyprus.shipti"],
   "scene": "dlg.cyprus.harbour.net",
+  "place": "act.cyprus.harbour",
   "effects": [],
   "provenance": {
     "confidence": "plausible",

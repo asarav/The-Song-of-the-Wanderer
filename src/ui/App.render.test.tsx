@@ -19,6 +19,7 @@ import {
   isOnCooldown,
   selectEncounter,
   startDialogue,
+  startJourney,
   storyletCandidates,
 } from '@engine/narrative'
 import { RngCursor } from '@engine/rng'
@@ -145,7 +146,7 @@ function seeded(): GameState {
   state.calendar.day = day
 
   // The hundred-year jump is part of the save these screens render.
-  expect(state.narrative.characterStates['char.cyprus.kinyras.ii']?.flags['family.generation']).toBe(
+  expect(state.narrative.characterStates['char.cyprus.pygmalion']?.flags['family.generation']).toBe(
     2,
   )
 
@@ -336,7 +337,7 @@ describe('the rendered interface over a seeded save', () => {
       standing: 0,
       suspicion: 2,
     }
-    useGameStore.setState({ screen: 'routes' })
+    useGameStore.setState({ screen: 'routes', travelRoute: 'route.ugarit-cyprus' })
 
     const held = visibleText(render('routes'))
     expect(held).toContain('The Cyprus crossing')
@@ -360,15 +361,16 @@ describe('the rendered interface over a seeded save', () => {
     state.player.location = 'dest.ugarit'
     state.knowledge.knownRoutes = ['route.ugarit-cyprus']
     state.player.flags['met.tiro'] = true
-    useGameStore.setState({ screen: 'routes' })
+    useGameStore.setState({ screen: 'routes', travelRoute: 'route.ugarit-cyprus' })
 
     const offered = visibleText(render('routes'))
     expect(offered).toContain("The merchant house's sailing")
     expect(offered).toContain("The house's priority berth")
     expect(offered).toContain('keeps this berth for traders it has counted with')
     expect(offered).toContain('Book a place')
-    expect(offered).toContain('Eight shekels buys a place')
-    expect(offered).toContain('Book one of the passages above')
+    expect(offered).toContain('A place for a traveller and twenty minas of cargo')
+    expect(offered).toContain('8 shekels')
+    expect(offered).toContain('Scheduled passages')
 
     state.narrative.booking = {
       service: 'service.ugarit.merchant-sailing',
@@ -386,6 +388,117 @@ describe('the rendered interface over a seeded save', () => {
     expect(booked).toContain('You already hold a place aboard.')
   })
 
+  it('draws the crossing on the journey screen, with its stops and day marker', () => {
+    const state = seeded()
+    const { index } = useGameStore.getState()
+    const route = index.routes.get('route.ugarit-cyprus')
+    if (!route) throw new Error('the Cyprus crossing is missing')
+    const ctx = {
+      state,
+      index,
+      content: createDslContent(index),
+      rng: new RngCursor(state.rng),
+      events: [],
+    }
+    startJourney(ctx, route, 'mode.coastal', 5)
+    ctx.state.calendar.day = 7
+    useGameStore.setState({ state: ctx.state, screen: 'journey' })
+
+    const markup = render('journey')
+    const text = visibleText(markup)
+    expect(text).toContain('The crossing')
+    expect(text).toContain('Day 3 of 5')
+    expect(text).toContain('3 days remaining')
+    expect(markup).toContain('class="map-travel-route"')
+    expect(markup).toContain('class="map-travel-marker"')
+    expect(markup).toContain('class="map-travel-stop passed"')
+    expect(markup).toContain('class="map-travel-stop next"')
+    expect(markup).toContain('class="map-travel-next-ring"')
+    expect(markup).toContain('class="map-travel-destination-ring"')
+    expect(markup).toContain('aria-label="Progress: 40% of the crossing"')
+  })
+
+  it("lets the map choose one road and opens only that road's options", () => {
+    const state = seeded()
+    state.player.location = 'dest.ugarit'
+    state.knowledge.knownRoutes = ['route.ugarit-cyprus']
+    state.knowledge.knownDestinations = ['dest.ugarit', 'dest.cyprus']
+    useGameStore.setState({ screen: 'map', travelRoute: null })
+
+    const map = visibleText(render('map'))
+    expect(map).toContain('From Ugarit')
+    expect(map).toContain('Cyprus')
+    expect(map).toContain('The Cyprus crossing')
+
+    useGameStore.setState({ screen: 'routes', travelRoute: 'route.ugarit-cyprus' })
+    const focused = visibleText(render('routes'))
+    expect(focused).toContain('The Cypriot harbor')
+    expect(focused).toContain('From Ugarit')
+    expect(focused).not.toContain('Roads you know')
+    expect(focused).toContain('Book a place')
+    expect(focused).toContain('Other roads')
+  })
+
+  it('shows a compact row per road before one is chosen', () => {
+    const state = seeded()
+    state.player.location = 'dest.ugarit'
+    state.knowledge.knownRoutes = ['route.ugarit-cyprus']
+    useGameStore.setState({ screen: 'routes', travelRoute: null })
+
+    const board = visibleText(render('routes'))
+    expect(board).toContain('The Cypriot harbor')
+    expect(board).toContain('The Cyprus crossing')
+    expect(board).toContain('3 days · from 1 shekel')
+    expect(board).not.toContain('By sea ·')
+    expect(board).not.toContain('Scheduled passages')
+    expect(board).not.toContain("The merchant house's sailing")
+  })
+
+  it('hovers only a price the traveller was told, with its day', () => {
+    const state = seeded()
+    state.player.location = 'dest.ugarit'
+    state.knowledge.knownRoutes = ['route.ugarit-cyprus']
+    state.knowledge.knownDestinations = ['dest.ugarit', 'dest.cyprus']
+    state.player.inventory.push({ item: 'good.copper', quantity: 2 })
+    useGameStore.setState({ screen: 'map' })
+
+    // Nothing was told: the mark keeps its name and names no price.
+    expect(render('map')).not.toContain('told on day')
+
+    state.knowledge.prices['dest.cyprus'] = {
+      'good.copper': { price: 22, day: 3, source: 'told', reliability: 0.6 },
+    }
+    const markup = render('map')
+    expect(markup).toContain('22 shekels told on day 3')
+
+    // The card is the plan of a run: a told figure that pays nothing still shows,
+    // and it comes from the store seam rather than from a pointer on a mark.
+    state.knowledge.prices['dest.cyprus']['good.grain'] = {
+      price: 1,
+      day: 4,
+      source: 'told',
+      reliability: 0.6,
+    }
+    useGameStore.setState({ mapPlace: 'dest.cyprus' })
+    const card = render('map')
+    expect(card).toContain('Told to you there')
+    expect(card).toContain('1 shekel there, told on day 4')
+    useGameStore.setState({ mapPlace: null })
+
+    // Standing in the market is the other channel and the stronger one: once Cyprus
+    // is a port the traveller has been in, the claim is no longer what the mark says.
+    state.player.deeds.push({
+      id: 'deed.cyprus.arrival',
+      kind: 'travelled',
+      day: 1,
+      place: 'dest.cyprus',
+      subject: 'dest.cyprus',
+      witnesses: [],
+      knowledge: [],
+    })
+    expect(render('map')).not.toContain('told on day')
+  })
+
   it('names every place in the one dialect the player reads', () => {
     const state = seeded()
     const index = useGameStore.getState().index
@@ -399,6 +512,9 @@ describe('the rendered interface over a seeded save', () => {
         if (!text.includes(place.name)) problems.push(`${place.id}: missing its own name`)
         for (const word of findBritishSpellings(text)) problems.push(`${place.id}: ${word}`)
         for (const phrase of findMetaNotes(text)) problems.push(`${place.id}: ${phrase}`)
+        // "1 shekels" reached an interpreter's line because the count was pasted in
+        // instead of formatted; no screen may say it.
+        if (/\b1 shekels\b/.test(text)) problems.push(`${place.id}: says "1 shekels"`)
         expect(text).not.toMatch(/\bundefined\b|\bNaN\b/)
       }
     }
@@ -413,6 +529,28 @@ describe('the rendered interface over a seeded save', () => {
     expect(tag).toContain('The harbor')
     expect(tag).toContain('harbor')
     expect(tag).not.toContain('harbour')
+  })
+
+  it('shows the closing card in the reading column, not as a lid over the screens', () => {
+    const state = seeded()
+    state.player.location = 'dest.ugarit'
+    useGameStore.setState({
+      state,
+      sceneExit: {
+        id: 99,
+        speaker: 'Shipti',
+        line: 'A night, and keep your cargo where you can see it.',
+        destination: 'The Cypriot harbor',
+        night: false,
+      },
+    })
+
+    const html = render('destination')
+    expect(visibleText(html)).toContain('The moment closes')
+    expect(visibleText(html)).toContain('A night, and keep your cargo where you can see it.')
+    // No modal attributes and no full-screen backdrop: the nav and the screen stay live.
+    expect(html).not.toContain('aria-modal')
+    expect(html).not.toContain('scene-exit-backdrop')
   })
 
   it('renders the Cypriot temple storylet from its pool, with its scene prose', () => {
@@ -446,12 +584,28 @@ describe('the rendered interface over a seeded save', () => {
   })
 
   it.each([
-    ['dlg.ugarit.archive.baskets', 'The new archive smells of straw and dust', 'Read the two names aloud.'],
+    [
+      'dlg.ugarit.archive.baskets',
+      'The new archive smells of straw and dust',
+      'Read the two names aloud.',
+    ],
     ['dlg.ugarit.archive.lamp', 'The archive door is sealed', 'Hold the lamp steady.'],
-    ['dlg.ugarit.temple.hymn-short', 'The temple is empty except for the lamps', 'Ask her to sing both.'],
+    [
+      'dlg.ugarit.temple.hymn-short',
+      'The temple is empty except for the lamps',
+      'Ask her to sing both.',
+    ],
     ['dlg.cyprus.yard.pouring', 'The blade lies on the bench', 'Ask who promised it.'],
-    ['dlg.ugarit.market.weighing', 'Amnit stands at the beam scale', 'Hold the beam and call it level when it is.'],
-    ['dlg.cyprus.harbour.net', 'A net lies spread on the shingle', 'Hold the edge of the net while she works the knot.'],
+    [
+      'dlg.ugarit.market.weighing',
+      'Amnit stands at the beam scale',
+      'Hold the beam and call it level when it is.',
+    ],
+    [
+      'dlg.cyprus.harbour.net',
+      'A net lies spread on the shingle',
+      'Hold the edge of the net while she works the knot.',
+    ],
   ])('renders %s from its first beat with its first choice', (dialogue, anchor, choice) => {
     const state = seeded()
     const index = useGameStore.getState().index
@@ -486,10 +640,7 @@ describe('the rendered interface over a seeded save', () => {
       rng: new RngCursor(state.rng),
       events: [],
     }
-    const storylet = selectEncounter(
-      ctx,
-      storyletCandidates(index, 'dest.ugarit', ['temple']),
-    )
+    const storylet = selectEncounter(ctx, storyletCandidates(index, 'dest.ugarit', ['temple']))
     if (storylet) applyEvent(ctx, storylet)
     useGameStore.setState({ state: ctx.state, screen: 'scene' })
 

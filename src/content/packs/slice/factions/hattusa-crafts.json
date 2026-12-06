@@ -1,0 +1,35 @@
+{
+  "id": "faction.hattusa.crafts",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "The craft households",
+  "type": "guild",
+  "territory": [
+    "dest.hattusa"
+  ],
+  "interests": [
+    "keeping the palace's allotment of copper and tin coming",
+    "a workshop that is not called away to the fields at harvest",
+    "weights the whole street agrees on"
+  ],
+  "description": "Potters, smiths, weavers and cooks who hold their work from the palace or the temple rather than owning it. They have no hall: the yard, the kiln and the forge are the meeting, and a quarrel about an allotment is settled where the work is done.",
+  "goals": [
+    {
+      "id": "hattusa.crafts.copper-allotment",
+      "text": "Keep the copper and tin allotment in the workshop hands through the month."
+    }
+  ],
+  "resources": [
+    {
+      "id": "hattusa.crafts.yard",
+      "text": "Kilns, forges, looms and the yard itself."
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Hittite institutional texts on craft personnel, general"
+    ],
+    "notes": "Craft households attached to palace or temple are attested; treating them as one body with interests is a narrative abstraction."
+  }
+}

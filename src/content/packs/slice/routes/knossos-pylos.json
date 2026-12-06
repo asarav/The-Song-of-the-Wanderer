@@ -33,7 +33,11 @@
       "exertion": 2,
       "provisions": 1,
       "hazardModifier": 0,
-      "description": "Keep the island in sight as long as possible, then run for the bay."
+      "description": "Keep the island in sight as long as possible, then run for the bay.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
     },
     {
       "id": "mode.open",
@@ -44,7 +48,11 @@
       "exertion": 3,
       "provisions": 1,
       "hazardModifier": 5,
-      "description": "A direct crossing with no landfall. Faster when the weather holds."
+      "description": "A direct crossing with no landfall. Faster when the weather holds.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
     }
   ],
   "services": [
@@ -60,7 +68,7 @@
       "fare": 9,
       "every": 1,
       "offset": 0,
-      "description": "The palace packet leaves the harbor every morning. Nine shekels buys a place and twenty minas of cargo."
+      "description": "The palace packet leaves the harbor every morning. A place for a traveller and twenty minas of cargo."
     }
   ],
   "encounters": [
@@ -86,6 +94,7 @@
       "name": "The western bay",
       "kind": "anchorage",
       "afterDays": 3,
+      "geo": { "lon": 23.4, "lat": 36.2 },
       "description": "A stop on the Act I road, with room for a word and a change of watch.",
       "event": "evt.act1.road-watch"
     }

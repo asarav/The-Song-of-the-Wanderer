@@ -27,7 +27,8 @@
           ],
           "next": "water",
           "id": "pass-them-water",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You answer: Pass them water. Something between you eases."
         },
         {
           "text": "Ask where they are bound.",
@@ -77,7 +78,8 @@
           ],
           "next": null,
           "id": "say-nothing",
-          "intent": "deflect"
+          "intent": "deflect",
+          "outcome": "You say nothing. You keep what you learned."
         }
       ]
     },

@@ -22,11 +22,19 @@
         "flag": "hannu.errand"
       },
       "node": "again"
+    },
+    {
+      "when": {
+        "flag": "hannu.tablet-handed"
+      },
+      "node": "tablet-handed"
     }
   ],
   "nodes": {
     "greet": {
-      "beatArt": ["art.ugarit.hannu-gate"],
+      "beatArt": [
+        "art.ugarit.hannu-gate"
+      ],
       "text": "The gate remembers faces better than names. Yours is familiar and he cannot place it, which is the worst of both. He has a board in front of him and a lamp that smokes, and he turns the board a little as you stop. \"If you are selling, **the market is up the hill**. If you are complaining, I am the wrong desk.\"",
       "choices": [
         {
@@ -52,7 +60,8 @@
           ],
           "next": "errand",
           "id": "i-need-the-palace",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You answer: I need the palace's ear. What follows will find you in 1 days."
         },
         {
           "text": "I have a seal.",
@@ -76,7 +85,8 @@
           ],
           "next": "errand",
           "id": "i-have-a-seal",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You answer: I have a seal. What follows will find you in 1 days."
         },
         {
           "text": "I have two measures of grain for the palace.",
@@ -89,19 +99,25 @@
                 }
               },
               {
-                "itemAtLeast": { "item": "good.grain", "quantity": 2 }
+                "itemAtLeast": {
+                  "item": "good.grain",
+                  "quantity": 2
+                }
               }
             ]
           },
           "unavailableNote": "You have no grain to show him, and he does not count promises.",
           "effects": [
             {
-              "completeContract": { "contract": "contract.ugarit.grain-palace" }
+              "completeContract": {
+                "contract": "contract.ugarit.grain-palace"
+              }
             }
           ],
           "next": "grain-delivered",
           "id": "i-have-two-measures",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You answer: I have two measures of grain for the palace. The choice is made, and it will be remembered."
         },
         {
           "text": "Only passing.",
@@ -127,7 +143,9 @@
       ]
     },
     "again": {
-      "beatArt": ["art.ugarit.hannu-lamp"],
+      "beatArt": [
+        "art.ugarit.hannu-lamp"
+      ],
       "text": "\"**Second hour**. You know where the shadow is.\" He turns the board so you cannot read it. \"Or have you come to tell me you have forgotten?\" The lamp smokes between you. He does not move it. \"Men forget. The board does not.\"",
       "choices": [
         {
@@ -150,7 +168,8 @@
           ],
           "next": "errand",
           "id": "i-need-the-palace",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You answer: I need the palace's ear. What follows will find you in 1 days."
         },
         {
           "text": "What does the palace want?",
@@ -169,19 +188,25 @@
                 }
               },
               {
-                "itemAtLeast": { "item": "good.grain", "quantity": 2 }
+                "itemAtLeast": {
+                  "item": "good.grain",
+                  "quantity": 2
+                }
               }
             ]
           },
           "unavailableNote": "You have no grain to show him, and he does not count promises.",
           "effects": [
             {
-              "completeContract": { "contract": "contract.ugarit.grain-palace" }
+              "completeContract": {
+                "contract": "contract.ugarit.grain-palace"
+              }
             }
           ],
           "next": "grain-delivered",
           "id": "i-have-two-measures",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You answer: I have two measures of grain for the palace. The choice is made, and it will be remembered."
         },
         {
           "text": "Only passing.",
@@ -192,7 +217,10 @@
       ]
     },
     "after-answered": {
-      "beatArt": ["art.ugarit.hannu-tablet", "art.ugarit.hannu-shadow"],
+      "beatArt": [
+        "art.ugarit.hannu-tablet",
+        "art.ugarit.hannu-shadow"
+      ],
       "text": "He does not mention the tablet.\n\n\"You went to the shadow and I was not there. You did as you were told, which is not the same as being trusted.\" He looks at the gate behind you. \"Do not come back with a story. Come back with **the thing itself**, or do not come back.\"",
       "choices": [
         {
@@ -212,19 +240,60 @@
                 }
               },
               {
-                "itemAtLeast": { "item": "good.grain", "quantity": 2 }
+                "itemAtLeast": {
+                  "item": "good.grain",
+                  "quantity": 2
+                }
               }
             ]
           },
           "unavailableNote": "You have no grain to show him, and he does not count promises.",
           "effects": [
             {
-              "completeContract": { "contract": "contract.ugarit.grain-palace" }
+              "completeContract": {
+                "contract": "contract.ugarit.grain-palace"
+              }
             }
           ],
           "next": "grain-delivered",
           "id": "i-have-two-measures",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You answer: I have two measures of grain for the palace. The choice is made, and it will be remembered."
+        },
+        {
+          "text": "Give him the sealed tablet.",
+          "conditions": {
+            "all": [
+              {
+                "hasPass": "pass.ugarit.palace-letter"
+              },
+              {
+                "not": {
+                  "flag": "hannu.tablet-handed"
+                }
+              }
+            ]
+          },
+          "unavailableNote": "You are not carrying the palace's letter, or he has already taken it.",
+          "effects": [
+            {
+              "flag": "hannu.tablet-handed"
+            }
+          ],
+          "next": "tablet-handed",
+          "id": "give-him-the-tablet",
+          "intent": "help",
+          "outcome": "You give him the sealed tablet. The choice is made, and it will be remembered."
+        },
+        {
+          "text": "Refuse to say what is written on it.",
+          "conditions": {
+            "hasPass": "pass.ugarit.palace-letter"
+          },
+          "unavailableNote": "You carry no tablet to refuse him.",
+          "next": "tablet-refused",
+          "id": "refuse-to-say",
+          "intent": "deflect"
         },
         {
           "text": "Only passing.",
@@ -234,8 +303,39 @@
         }
       ]
     },
+    "tablet-handed": {
+      "beatArt": [
+        "art.ugarit.hannu-tablet"
+      ],
+      "text": "\"You carried it and did not open it. That is the whole of the thing, and it is more than most men manage.\" He turns the tablet once in his hand without looking at its face, then sets it under the board. \"The palace will say I took it. Let them.\"",
+      "choices": [
+        {
+          "text": "Ask what happens now.",
+          "next": "finished",
+          "id": "ask-what-happens",
+          "intent": "probe"
+        }
+      ]
+    },
+    "tablet-refused": {
+      "beatArt": [
+        "art.ugarit.hannu-sealed"
+      ],
+      "text": "He does not ask again. \"A man who will not say what he carries is either honest or careful,\" he says, \"and both are expensive.\" He wets the reed and draws a line under something already written. \"Come back when the carrier has decided, or do not.\"",
+      "choices": [
+        {
+          "text": "Leave him to his board.",
+          "next": null,
+          "id": "leave-him-to-the-refusal",
+          "intent": "deflect"
+        }
+      ]
+    },
     "after-burned": {
-      "beatArt": ["art.ugarit.hannu-board-down", "art.ugarit.hannu-signs"],
+      "beatArt": [
+        "art.ugarit.hannu-board-down",
+        "art.ugarit.hannu-signs"
+      ],
       "text": "He does not mention the tablet either. He looks at your hands, then at the gate, and writes nothing.\n\n\"You smell of smoke. The gate keeps its own accounts.\" He wets the reed, then puts it down. \"My son asked me once why the gate keeps **two ledgers**. I told him one is for the palace. He is at the harbor school now, learning to keep the other.\"",
       "choices": [
         {
@@ -247,7 +347,10 @@
       ]
     },
     "wants": {
-      "beatArt": ["art.ugarit.hannu-seal", "art.ugarit.hannu-reed"],
+      "beatArt": [
+        "art.ugarit.hannu-seal",
+        "art.ugarit.hannu-reed"
+      ],
       "text": "\"A man who can carry a thing from one gate to another **without opening it**.\"\n\nHe wets the reed at last. \"That is all I will say at this gate. If you repeat it I will say I said nothing. The wall has ears and the wall does not pay for them.\"",
       "choices": [
         {
@@ -259,9 +362,22 @@
       ]
     },
     "finished": {
-      "beatArt": ["art.ugarit.hannu-board", "art.ugarit.hannu-sealed"],
+      "beatArt": [
+        "art.ugarit.hannu-board",
+        "art.ugarit.hannu-sealed"
+      ],
       "text": "\"It was finished before you went.\"\n\nHe says it without apology, and goes back to the board. Then, because he is not a cruel man: \"**You did not open it**. That is the part that mattered.\"",
       "choices": [
+        {
+          "text": "Ask what the palace will do with the tablet.",
+          "conditions": {
+            "flag": "hannu.tablet-handed"
+          },
+          "unavailableNote": "You did not give him the tablet.",
+          "next": "tablet-handed",
+          "id": "ask-what-the-palace",
+          "intent": "probe"
+        },
         {
           "text": "Leave him to it.",
           "next": null,
@@ -271,8 +387,10 @@
       ]
     },
     "errand": {
-      "beatArt": ["art.ugarit.hannu-bread"],
-      "text": "\"Not here.\" He does not look up. \"Come back **at the second hour** and stand where the wall is in shadow. If I am not there, I was never asked.\" He pushes the bread along the wall toward you, an inch. \"Eat something. You look like a man who has been sleeping on the harbor wall. The palace does not bargain with the tired.\"",
+      "beatArt": [
+        "art.ugarit.hannu-bread"
+      ],
+      "text": "\"Not here.\" He does not look up. \"Come back **at the second hour** and stand where the wall is in shadow. If I am not there, I was never asked.\" He pushes the bread along the wall toward you, an inch. \"Eat something. You look tired. You have been sleeping on the harbor wall. The palace does not bargain with the tired.\"",
       "choices": [
         {
           "text": "I will come.",
@@ -283,7 +401,9 @@
       ]
     },
     "passing": {
-      "beatArt": ["art.ugarit.hannu-baskets"],
+      "beatArt": [
+        "art.ugarit.hannu-baskets"
+      ],
       "text": "\"Everyone is passing. Some of them are passing through my ledger.\" He turns the board a little, and the lamp smokes.",
       "choices": [
         {

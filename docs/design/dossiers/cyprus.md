@@ -77,6 +77,16 @@ the picture follows the prose: she is at the forge, her daughter sorts charcoal.
 - No translation of Cypro-Minoan, and no invented decipherment.
 - No exotic-island atmosphere: the yard is a workplace.
 
+## 10. Sensory identity
+
+- Landscape and weather: the copper-bearing Troodos foothills above a working harbor; olive and carob terraces; beach and shallow water.
+- One thing only this place has: the black copper-slag heaps and the White Slip bowls with wishbone handles.
+- Sounds: pounding copper, charcoal fires, surf, donkeys.
+- Smells: hot stone, charcoal, olive oil, salt.
+- Colors and materials: copper green, white limestone, dark pine, blue sea.
+- Animals: goats, donkeys, gulls.
+- Crowd and quiet: busy landing; quiet hill terraces.
+
 ## Sources (self-review, not a bibliography)
 
 - Late Cypriot copper production and oxhide ingot studies.

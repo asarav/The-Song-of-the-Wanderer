@@ -1,0 +1,203 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "dlg.kadesh.teshub-milku.meet",
+  "speaker": "char.kadesh.teshub-milku",
+  "start": "ford",
+  "nodes": {
+    "ford": {
+      "text": "Teshub-milku stands at the ford with a tablet under one arm and a chariot behind him that nobody is allowed to lean on. The water is low enough to cross, which means the argument is about who may cross and what they must leave behind.\n\n\"A merchant says a caravan hand stole from him,\" he says. \"The caravan hand says the merchant is counting the same jar twice. I have one morning to hear it and no witness who is not already paid.\"",
+      "beatArt": [
+        "art.cyprus.night",
+        "art.cyprus.inn-interior"
+      ],
+      "choices": [
+        {
+          "id": "ask-to-hear-it",
+          "intent": "probe",
+          "text": "Ask to hear the case.",
+          "next": "case"
+        },
+        {
+          "id": "ask-who-is-lying",
+          "intent": "probe",
+          "text": "Ask which man he believes.",
+          "next": "belief"
+        },
+        {
+          "id": "offer-a-witness",
+          "intent": "help",
+          "text": "Offer to stand as a witness.",
+          "next": "offer"
+        }
+      ]
+    },
+    "case": {
+      "text": "He reads the merchant's list without inflection. Two jars of oil, one jar of wine, four measures of grain. The caravan hand listens with his hands open, which is either honesty or a man who has learned what the officer looks at.\n\n\"The merchant wants the hand's pay,\" Teshub-milku says. \"The hand wants the merchant's road licence. Neither of them wants the jar opened.\"",
+      "choices": [
+        {
+          "id": "open-the-jar",
+          "intent": "reveal",
+          "text": "Say the jar should be opened before anyone is paid.",
+          "effects": [
+            {
+              "flag": "teshub.met"
+            }
+          ],
+          "next": "hearing",
+          "outcome": "You say the jar should be opened before anyone is paid. The choice is made, and it will be remembered."
+        },
+        {
+          "id": "ask-for-the-fee",
+          "intent": "bargain",
+          "text": "Ask what the hearing costs.",
+          "effects": [
+            {
+              "flag": "teshub.met"
+            }
+          ],
+          "next": "hearing",
+          "outcome": "You ask what the hearing costs. The choice is made, and it will be remembered."
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.night",
+        "art.cyprus.inn-interior"
+      ]
+    },
+    "belief": {
+      "text": "\"I believe the man with the shorter list,\" he says. \"That is not evidence. That is a habit.\"\n\nHe looks toward the ford, where the merchant is already explaining something to a porter who has heard it before. \"If you have a habit that is better than mine, I will hear it.\"",
+      "choices": [
+        {
+          "id": "name-the-habit",
+          "intent": "reveal",
+          "text": "Say a count should be read where both men can hear it.",
+          "effects": [
+            {
+              "flag": "teshub.met"
+            }
+          ],
+          "next": "offer",
+          "outcome": "You say a count should be read where both men can hear it. The choice is made, and it will be remembered."
+        },
+        {
+          "id": "step-back-from-it",
+          "intent": "deflect",
+          "text": "Say the case is his to hear.",
+          "effects": [
+            {
+              "flag": "teshub.met"
+            }
+          ],
+          "next": "offer",
+          "outcome": "You say the case is his to hear. The choice is made, and it will be remembered."
+        }
+      ],
+      "beatArt": [
+        "art.ugarit.amnit",
+        "art.cyprus.copper-board"
+      ]
+    },
+    "offer": {
+      "text": "He turns the tablet so you can see the charge. \"Stand where they can see you. Say what you saw at the loading, if you saw anything. If you did not, say that too. A witness who invents is worse than no witness.\"",
+      "choices": [
+        {
+          "id": "accept-the-witness",
+          "intent": "help",
+          "text": "Accept the witness's place.",
+          "effects": [
+            {
+              "flag": "teshub.witness"
+            },
+            {
+              "relationship": {
+                "character": "char.kadesh.teshub-milku",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "You accept the witness's place. Something between you eases."
+        },
+        {
+          "id": "refuse-the-witness",
+          "intent": "refuse",
+          "text": "Refuse to swear to something you did not see.",
+          "next": "close"
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.inn-interior"
+      ]
+    },
+    "hearing": {
+      "text": "The merchant begins before he is asked. Teshub-milku lets him finish, then reads the list back in a flatter voice. The caravan hand watches the tablet, not the officer.\n\n\"Tomorrow at the ford,\" Teshub-milku says. \"Bring the jar. Bring the porter who loaded it. Bring whatever you think a name is worth.\"",
+      "choices": [
+        {
+          "id": "come-to-the-hearing",
+          "intent": "help",
+          "text": "Say you will come.",
+          "effects": [
+            {
+              "flag": "teshub.witness"
+            },
+            {
+              "relationship": {
+                "character": "char.kadesh.teshub-milku",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "You say you will come. Something between you eases."
+        },
+        {
+          "id": "leave-the-ford",
+          "intent": "deflect",
+          "text": "Leave the ford before the morning is named.",
+          "next": "close"
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.copper-board",
+        "art.cyprus.good-copper"
+      ]
+    },
+    "close": {
+      "text": "The chariot is led away. The ford keeps its sound, which is the sound of water and people pretending not to listen.",
+      "choices": [
+        {
+          "id": "go",
+          "intent": "reveal",
+          "text": "Go.",
+          "next": null
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.inn-interior"
+      ]
+    }
+  },
+  "scene": {
+    "goal": "Get a hearing at the ford without becoming a paid witness",
+    "obstacle": "Both parties have already bought the people who might speak",
+    "turn": "The officer offers the traveller a place where both sides can see them",
+    "stakes": "A caravan hand’s pay, a merchant’s licence, and the officer’s record",
+    "want": "quiet-ford"
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "First Teshub-milku scene; the ford hearing is invented for M9."
+  },
+  "entries": [
+    {
+      "when": {
+        "flag": "teshub.met"
+      },
+      "node": "offer"
+    }
+  ]
+}

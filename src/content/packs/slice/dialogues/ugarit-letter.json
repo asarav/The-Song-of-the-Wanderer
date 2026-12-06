@@ -46,7 +46,8 @@
           ],
           "next": "gate",
           "id": "go-to-the-gate",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You go to the gate. Those who count such things will remember."
         },
         {
           "text": "Burn it.",
@@ -64,7 +65,8 @@
           ],
           "next": "burn",
           "id": "burn-it",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You answer: Burn it. Those who count such things will remember."
         }
       ]
     },

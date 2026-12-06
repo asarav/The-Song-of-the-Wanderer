@@ -1,0 +1,44 @@
+{
+  "id": "char.emar.dagan-belu",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Dagan-bēlu",
+  "art": "art.emar.dagan-belu",
+  "culture": "culture.syria.emar",
+  "languages": ["lang.akkadian"],
+  "home": "dest.emar",
+  "tier": "local",
+  "roles": ["gate clerk", "keeper of the name list"],
+  "dialogue": "dlg.emar.dagan-belu.gate",
+  "wants": [
+    {
+      "id": "a-list-that-holds",
+      "text": "A gate list that still matches the people who come through it",
+      "stake": "His place beside the guard",
+      "scene": "dlg.emar.dagan-belu.gate"
+    }
+  ],
+  "fears": ["a name he wrote that turns out to be false"],
+  "contradiction": "He trusts the tablet more than the man, and still looks up at every face.",
+  "presence": ["dest.emar"],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Emar tablet corpus, Akkadian legal and administrative texts, general"],
+    "notes": "A gate clerk is plausible at an excavated city gate; Dagan-bēlu is an attested name type at Emar, but this individual and his list are invented."
+  },
+  "voice": {
+    "register": "Dry, procedural, with a scribe's habit of finishing a sentence before he looks up.",
+    "address": ["you"],
+    "tics": ["wetting the reed between two fingers", "turning the tablet edge toward the light"],
+    "avoid": ["welcome", "threats"],
+    "sampleLines": [
+      "The list is not a wall. It is a list.",
+      "Your name is not a favour to me. It is a line I have to keep.",
+      "The guard can wait. The tablet cannot."
+    ],
+    "maxSentenceWords": 26
+  },
+  "knowledge": [{ "fact": "emar.gate-keeps-a-name-list" }],
+  "appearances": ["dlg.emar.dagan-belu.gate"],
+  "appearance": "A gate clerk in his fifties with short-cropped gray hair and a short gray-brown beard, a plain undyed linen tunic closed with a bronze toggle pin, a clay tablet flat on one palm and a cut reed stylus in the other, a guard's shadow behind him in the gate."
+}

@@ -121,7 +121,8 @@
           ],
           "next": "answer",
           "id": "you-did-not-say",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You answer: You did not say you were crossing. Something between you eases. What follows will find you in 3 days."
         },
         {
           "text": "What is worth the crossing?",
@@ -145,7 +146,8 @@
           ],
           "next": "answer",
           "id": "what-is-worth-the",
-          "intent": "probe"
+          "intent": "probe",
+          "outcome": "You answer: What is worth the crossing. You keep what you learned. What follows will find you in 3 days."
         }
       ]
     },
@@ -171,7 +173,8 @@
           ],
           "next": "answer",
           "id": "what-is-worth-the",
-          "intent": "probe"
+          "intent": "probe",
+          "outcome": "You answer: What is worth the crossing. You keep what you learned."
         },
         {
           "text": "Let her work.",
@@ -210,7 +213,8 @@
                 "text": "Stand as Amnit’s witness when she collects the debt"
               }
             }
-          ]
+          ],
+          "outcome": "You stand as her witness when the time comes. The promise is made."
         }
       ]
     },

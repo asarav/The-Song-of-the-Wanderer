@@ -19,6 +19,10 @@ const TASKS = [
   'lint',
   'test',
   'content:lint',
+  'art:ledger --check',
+  'ui:check',
+  'map:check',
+  'feedback:check',
   'timeline:validate',
   'narrative:check',
   'model:check',
@@ -38,6 +42,7 @@ const TASKS = [
   'schema:check',
   'continuity',
   'coverage',
+  'coverage:choices',
   'locale:check',
   'perf:budget',
   'simulate:long',
@@ -92,6 +97,7 @@ function stripAnsi(value) {
 
 function commandFor(task) {
   if (task === 'test') return `${pnpm} run test -- --maxWorkers=${testWorkers}`
+  if (task === 'art:ledger --check') return `${pnpm} run art:ledger -- --check`
   return `${pnpm} run ${task}`
 }
 

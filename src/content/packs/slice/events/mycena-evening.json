@@ -1,0 +1,37 @@
+{
+  "id": "evt.act1.mycena.evening",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The lion gate",
+  "description": "The gate closes. A lamp is set in the wall above it, and the guard stops pretending not to watch the road.",
+  "scope": {
+    "destinations": [
+      "dest.mycena"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 7,
+  "pool": "evening",
+  "tags": [
+    "act1",
+    "mycena",
+    "evening"
+  ],
+  "effects": [
+    {
+      "flag": "act1.activity.mycena.evening"
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 destination dossier, general"
+    ],
+    "notes": "Destination-specific evening activity for Mycenae; invented for play."
+  }
+}

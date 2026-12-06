@@ -3,7 +3,7 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "name": "Ada",
-  "art": "art.cyprus.ada",
+  "art": "art.cyprus.ada.portrait",
   "culture": "culture.cyprus.harbour",
   "languages": [
     "lang.cypriot",
@@ -72,5 +72,6 @@
     "dlg.cyprus.ada.smithy",
     "dlg.cyprus.night-kiln"
   ],
-  "family": "family.cyprus.smithy"
+  "family": "family.cyprus.smithy",
+  "appearance": "A strong-armed smith of forty-five with soot on her brow, dark hair bound in a patterned head-cloth, a high-necked undyed wool dress with short sleeves under a plain leather apron tied with cord, both shoulders covered, a pair of long bronze tongs in her hands at the anvil."
 }

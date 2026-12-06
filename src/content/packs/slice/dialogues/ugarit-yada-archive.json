@@ -31,7 +31,8 @@
           ],
           "next": "thanks",
           "id": "take-the-other-handle",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You take the other handle. Something between you eases."
         }
       ]
     },

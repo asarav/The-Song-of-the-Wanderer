@@ -10,6 +10,7 @@
   "major": true,
   "once": true,
   "scene": "dlg.ugarit.mystery",
+  "place": "act.ugarit.temple",
   "effects": [{ "journal": { "entry": "journal.slice.mystery" } }],
   "provenance": {
     "confidence": "plausible",

@@ -3,6 +3,13 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "name": "Aegean palace society",
+  "names": {
+    "order": "given-first",
+    "elements": ["aga", "elek", "iph", "nest", "thras", "aria", "mino", "phaed", "kore", "klym", "dori", "ias", "melan", "karpa", "echephr"],
+    "theophoric": [],
+    "pattern": "A given name, often two words joined; the palace sets the father's name beside it instead of a family name.",
+    "exceptions": []
+  },
   "notes": "Palace-centered towns tied by wool, oil, wine and chariot service, with scribes counting what households owe.",
   "provenance": {
     "confidence": "documented",

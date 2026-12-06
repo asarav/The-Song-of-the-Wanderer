@@ -1,0 +1,35 @@
+{
+  "id": "ambient.act1.anatolia-hittite.kadesh.day.ration-bread",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "day",
+  "cultures": [
+    "culture.anatolia.hittite"
+  ],
+  "scope": {
+    "destinations": [
+      "dest.kadesh"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": [
+    "act1",
+    "day",
+    "kadesh",
+    "ration-bread"
+  ],
+  "text": "A cook weighs barley out for the garrison and marks each share on a clay tally.",
+  "beatArt": [
+    "art.kadesh.market"
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 Kadesh dossier, general"
+    ],
+    "notes": "The Hittite garrison at Kadesh seen from the yard. Specific people are invented."
+  }
+}

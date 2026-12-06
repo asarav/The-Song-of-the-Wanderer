@@ -7,75 +7,134 @@
   "nodes": {
     "scale": {
       "text": "Amnit stands at the beam scale with a tally board under one arm. A caravan clerk waits at the other end with a fixed stone in his hand. Sacks of grain are stacked behind them. \"Hold the beam,\" Amnit says. \"Call it when it is level. I have to write.\" She taps the tally. \"A measure is a week's grain for a household, and I am one short.\"",
-      "beatArt": ["art.ugarit.market"],
+      "beatArt": [
+        "art.ugarit.market"
+      ],
       "choices": [
         {
           "text": "Hold the beam and call it level when it is.",
           "effects": [
-            { "relationship": { "character": "char.ugarit.amnit", "dimension": "trust", "delta": 1 } },
-            { "journal": { "entry": "journal.slice.weighing-true" } }
+            {
+              "relationship": {
+                "character": "char.ugarit.amnit",
+                "dimension": "trust",
+                "delta": 1
+              }
+            },
+            {
+              "journal": {
+                "entry": "journal.slice.weighing-true"
+              }
+            }
           ],
           "next": "true",
           "id": "call-it-true",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You hold the beam and call it level when it is. Something between you eases. It goes into the journal."
         },
         {
           "text": "Rest your thumb on the pan and call it level early.",
           "effects": [
-            { "relationship": { "character": "char.ugarit.amnit", "dimension": "trust", "delta": 1 } },
-            { "faction": { "faction": "faction.ugarit.merchants", "dimension": "trust", "delta": -1 } },
-            { "journal": { "entry": "journal.slice.weighing-shaded" } },
-            { "deed": { "id": "deed.ugarit.market-weighing", "kind": "bargained", "subject": "char.ugarit.amnit" } }
+            {
+              "relationship": {
+                "character": "char.ugarit.amnit",
+                "dimension": "trust",
+                "delta": 1
+              }
+            },
+            {
+              "faction": {
+                "faction": "faction.ugarit.merchants",
+                "dimension": "trust",
+                "delta": -1
+              }
+            },
+            {
+              "journal": {
+                "entry": "journal.slice.weighing-shaded"
+              }
+            },
+            {
+              "deed": {
+                "id": "deed.ugarit.market-weighing",
+                "kind": "bargained",
+                "subject": "char.ugarit.amnit"
+              }
+            }
           ],
           "next": "shade",
           "id": "shade-the-beam",
-          "intent": "bargain"
+          "intent": "bargain",
+          "outcome": "You rest your thumb on the pan and call it level early. Something between you eases. Those who count such things will remember."
         },
         {
           "text": "Say you will not call another person's weight.",
           "effects": [
-            { "relationship": { "character": "char.ugarit.amnit", "dimension": "trust", "delta": -1 } },
-            { "journal": { "entry": "journal.slice.weighing-refused" } }
+            {
+              "relationship": {
+                "character": "char.ugarit.amnit",
+                "dimension": "trust",
+                "delta": -1
+              }
+            },
+            {
+              "journal": {
+                "entry": "journal.slice.weighing-refused"
+              }
+            }
           ],
           "next": "refuse",
           "id": "refuse-to-call",
-          "intent": "refuse"
+          "intent": "refuse",
+          "outcome": "You say you will not call another person's weight. Something between you cools. It goes into the journal."
         }
       ]
     },
     "true": {
       "text": "The beam settles and the clerk marks the tally. Amnit writes the last line, then looks at the short count. \"One measure short,\" she says. \"I will make it up from my own.\" She counts three shekels into your hand. \"For the hour. Not for the silence.\"",
-      "beatArt": ["art.ugarit.amnit"],
+      "beatArt": [
+        "art.ugarit.amnit"
+      ],
       "choices": [
         {
           "text": "Take the silver.",
           "effects": [
-            { "money": 3 }
+            {
+              "money": 3
+            }
           ],
           "next": "done",
           "id": "take-the-silver",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You take the silver. 3 shekels change hands."
         }
       ]
     },
     "shade": {
       "text": "Your thumb steadies the pan and the beam comes level a finger early. The clerk marks it and moves on. Amnit watches your hand, then writes. At the end she counts five shekels into your palm. \"For the hour,\" she says. \"The rest is between me and the measure.\"",
-      "beatArt": ["art.ugarit.amnit"],
+      "beatArt": [
+        "art.ugarit.amnit"
+      ],
       "choices": [
         {
           "text": "Put the silver away.",
           "effects": [
-            { "money": 5 }
+            {
+              "money": 5
+            }
           ],
           "next": "done",
           "id": "put-the-silver-away",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You put the silver away. 5 shekels change hands."
         }
       ]
     },
     "refuse": {
       "text": "She takes the beam herself without a word. The count goes slowly and she does not look at you until it is done. \"One measure short,\" she says. \"I will make it up.\" She does not offer silver.",
-      "beatArt": ["art.ugarit.market"],
+      "beatArt": [
+        "art.ugarit.market"
+      ],
       "choices": [
         {
           "text": "Let her finish.",
@@ -87,7 +146,9 @@
     },
     "done": {
       "text": "The clerk ties the sacks and the caravan moves on. Amnit stays at the scale, writing the last line. A blue thread is tied around the short measure's wrap; she does not look at it.",
-      "beatArt": ["art.ugarit.market"],
+      "beatArt": [
+        "art.ugarit.market"
+      ],
       "choices": [
         {
           "text": "Leave her to the tally.",
@@ -100,7 +161,9 @@
   },
   "provenance": {
     "confidence": "fictional",
-    "sources": ["Ugaritic grain accounting and beam scales, general"],
+    "sources": [
+      "Ugaritic grain accounting and beam scales, general"
+    ],
     "notes": "The caravan, the clerk and the short measure are invented. Weighed grain and tally boards are period-plausible."
   },
   "scene": {

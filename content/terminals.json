@@ -138,5 +138,301 @@
   {
     "flag": "law.fine-refused",
     "reason": "Terminal slice flag: records that the traveller refused the board's fine; Hannu's trust and the refused node carry the consequence."
+  },
+  {
+    "flag": "abiram.hired",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "abiram.errand",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "abiram.arc-closed",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "abiram.settled",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "abiram.paid",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "abiram.settled-force",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "abiram.refused",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "abiram.deferred",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "byblos.temple-tally.returned",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "kinyras.settled",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "kinyras.paid",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "kinyras.force",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "kinyras.refused",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "kinyras.deferred",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "kinyras.arc-closed",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "hattusa.clean-tablet.returned",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "kadesh.crossing-rights.returned",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "teshub.witness",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "teshub.arc-closed",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "teshub.settled",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "teshub.paid",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "teshub.settled-force",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "teshub.refused",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "teshub.deferred",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "knossos.fleece-count.returned",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "mycena.gate-vouch.returned",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "pylos.bay-record.returned",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "rhodes.freight.returned",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "belet.settled",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "belet.paid",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "belet.force",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "belet.refused",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "belet.deferred",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "belet.arc-closed",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "hannu.settled",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "hannu.paid",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "hannu.force",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "hannu.refused",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "hannu.deferred",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "hannu.arc-closed",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "sibtu.settled",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "sibtu.paid",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "sibtu.force",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "sibtu.refused",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "sibtu.deferred",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "sibtu.arc-closed",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "act1.activity.byblos.evening",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "act1.activity.byblos.harbor",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "act1.activity.byblos.market",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "act1.activity.byblos.temple",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "act1.activity.hattusa.evening",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "act1.activity.hattusa.harbor",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "act1.activity.hattusa.market",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "act1.activity.hattusa.temple",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "act1.activity.kadesh.evening",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "act1.activity.kadesh.harbor",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "act1.activity.kadesh.market",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "act1.activity.kadesh.temple",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "act1.activity.knossos.evening",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "act1.activity.knossos.harbor",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "act1.activity.knossos.market",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "act1.activity.knossos.temple",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "act1.activity.mycena.evening",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "act1.activity.mycena.harbor",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "act1.activity.mycena.market",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "act1.activity.mycena.temple",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "act1.activity.pylos.evening",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "act1.activity.pylos.harbor",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "act1.activity.pylos.market",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "act1.activity.pylos.temple",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "act1.activity.rhodes.evening",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "act1.activity.rhodes.harbor",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "act1.activity.rhodes.market",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "act1.activity.rhodes.temple",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
   }
 ]

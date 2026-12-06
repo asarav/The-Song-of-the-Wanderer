@@ -1,0 +1,68 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "arc.cyprus.kinyras-share",
+  "owner": "char.cyprus.kinyras",
+  "title": "The seal on the share",
+  "premise": "Kinyras has sealed a copper share for a partner who has not appeared, and the palace wants the seal opened before the shipment is recorded.",
+  "stakes": "A partnership, a palace record, and whether a seal can be broken without breaking a name.",
+  "beats": [
+    {
+      "id": "resolve",
+      "title": "The choice before the room",
+      "scene": "dlg.cyprus.kinyras.arc",
+      "conditions": {
+        "any": [
+          {
+            "flag": "palace.seal-shown"
+          },
+          {
+            "flag": "kinyras.met"
+          }
+        ]
+      },
+      "once": true,
+      "next": [
+        "settled",
+        "refused"
+      ]
+    },
+    {
+      "id": "settled",
+      "title": "Settled in the open",
+      "scene": "dlg.cyprus.kinyras.settled",
+      "conditions": {
+        "flag": "kinyras.settled"
+      },
+      "once": true
+    },
+    {
+      "id": "refused",
+      "title": "Given way",
+      "scene": "dlg.cyprus.kinyras.refused",
+      "conditions": {
+        "flag": "kinyras.refused"
+      },
+      "once": true
+    }
+  ],
+  "resolutionStates": [
+    {
+      "id": "kinyras.resolved",
+      "beat": "settled",
+      "text": "The partner answered and the seal was opened without a name being broken."
+    }
+  ],
+  "failureStates": [
+    {
+      "id": "kinyras.failed",
+      "beat": "refused",
+      "text": "The seal was broken in public and the partner was written down as a thief."
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "M9 arc for char.cyprus.kinyras; it turns the existing first scene into a reachable resolution and failure."
+  }
+}

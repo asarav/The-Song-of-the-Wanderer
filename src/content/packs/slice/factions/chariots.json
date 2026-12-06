@@ -1,0 +1,21 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "faction.kadesh.chariots",
+  "name": "The chariot households of Kadesh",
+  "type": "army",
+  "territory": [
+    "dest.kadesh"
+  ],
+  "interests": [
+    "horses fed before the ford closes",
+    "a crossing that does not become a market",
+    "reports that do not reach Hattusa"
+  ],
+  "description": "The officer households who hold the ford and the chariot yard. Their authority is a watch list, a horse count and the speed of a report.",
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "Chariot forces at Kadesh are documented in general histories; the households are invented."
+  }
+}

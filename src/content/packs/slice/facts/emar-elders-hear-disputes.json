@@ -1,0 +1,14 @@
+{
+  "id": "emar.elders-hear-disputes",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.emar",
+  "predicate": "elders-hear-disputes",
+  "value": true,
+  "certainty": "attested",
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Emar tablet corpus, Akkadian legal and administrative texts, general"],
+    "notes": "Emar's legal tablets show local cases heard before the city's elders alongside the local king."
+  }
+}

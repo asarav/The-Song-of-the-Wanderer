@@ -40,7 +40,11 @@
       "exertion": 3,
       "provisions": 2,
       "hazardModifier": 3,
-      "description": "A caravan to the coast and a berth on a coaster. The fare covers both, and the master keeps to his own sailing day."
+      "description": "A caravan to the coast and a berth on a coaster. The fare covers both, and the master keeps to his own sailing day.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
     },
     {
       "id": "mode.own-pace",
@@ -51,7 +55,11 @@
       "exertion": 4,
       "provisions": 3,
       "hazardModifier": 7,
-      "description": "Walk to the coast and bargain for a crossing. Cheaper, slower, and no one owes you a berth."
+      "description": "Walk to the coast and bargain for a crossing. Cheaper, slower, and no one owes you a berth.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
     }
   ],
   "services": [
@@ -67,7 +75,7 @@
       "fare": 15,
       "every": 1,
       "offset": 0,
-      "description": "The court's carrier goes down to the coast every third day and holds a berth on the island boat. Fifteen shekels covers the road and the crossing."
+      "description": "The court's carrier goes down to the coast every third day and holds a berth on the island boat. The road and the crossing in one fare."
     }
   ],
   "encounters": [
@@ -93,6 +101,7 @@
       "name": "The coast road",
       "kind": "camp",
       "afterDays": 6,
+      "geo": { "lon": 31.8, "lat": 38.6 },
       "description": "A stop on the Act I road, with room for a word and a change of watch.",
       "event": "evt.act1.road-watch"
     }

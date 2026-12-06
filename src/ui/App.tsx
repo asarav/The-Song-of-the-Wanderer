@@ -14,7 +14,7 @@ import {
   DEFAULT_SELF_NAME,
   DIFFICULTIES,
   DIFFICULTY_CONFIG,
-  STAMINA_MAX,
+  HEALTH_MAX,
   type Difficulty,
   type GameState,
 } from '@engine/state'
@@ -23,23 +23,42 @@ import {
   actionClosedNote,
   deriveAmbient,
   deriveDestination,
+  deriveJourney,
   deriveLocalMap,
   derivePlace,
   deriveRegionalMap,
   deriveSelf,
+  deriveThreads,
+  deriveTownBoard,
+  deriveTravelMap,
   deriveWorldMap,
   presentCharacters,
+  TOWN_BOARD_LIMIT,
   type AmbientView,
 } from '@engine/views'
-import type { LocalMapView, LocalMarkView, MapFeatureView, MapPlaceView } from '@engine/views'
-import { deriveJourney } from '@engine/views'
-import { deriveMarket, deriveMarketComparison } from '@engine/economy'
+import type {
+  LocalMapView,
+  LocalMarkView,
+  MapFeatureView,
+  MapPlaceView,
+  PlaceView,
+  ThreadView,
+  TravelMapView,
+} from '@engine/views'
+import {
+  deriveKnownPrices,
+  deriveMarket,
+  deriveMarketComparison,
+  deriveTradeHint,
+} from '@engine/economy'
+import type { TradeHintView } from '@engine/economy'
 import { addressFor, knackHeld } from '@engine/culture'
 import {
   deriveKnownRoutes,
   exertionOf,
   journeyFare,
-  PASSAGE_PROVISION,
+  legCost,
+  roadActionOptions,
 } from '@engine/world'
 import { deriveScene } from '@engine/narrative'
 import type { SceneChoiceCost } from '@engine/narrative'
@@ -53,13 +72,30 @@ import {
 } from '@engine/journal'
 import { hasSavedJourney, useGameStore, type GameScreen, type TimePassed } from '@store/gameStore'
 import { artFor, type ArtAsset } from './art'
+import { ArtPlate } from './ArtPlate'
+import { placeLabelLayout, regionLabelSize } from './mapLabels'
 import { AudioPlayer, playGateSfx } from './audioPlayer'
 import { Backdrop, TitleBackdrop, backdropFor } from './backdrop'
 import { InfoTip } from './InfoTip'
 import { groupCodex } from './codex'
 import { filterJournalEntries } from './journal'
 import { filterLogLines, groupLogByDay, logDays } from './log'
-import { cityPath, coastPath, localStreetPath, peakPath, polylinePath } from './sketch'
+import {
+  cityPath,
+  coastPath,
+  localStreetPath,
+  peakPath,
+  polylinePath,
+  polylinePoints,
+} from './sketch'
+import {
+  BORDER_PATH,
+  LAND_PATH,
+  RIVER_PATH,
+  geoBoundsRect,
+  geoViewBox,
+  type GeoBounds,
+} from '../engine/views/geo'
 import { gateNotes, placeActionFor } from './place'
 import { deedKindLabel, placeKindLabel } from './labels'
 import { beatAt, parseRuns, passageKey, splitBeats } from './story'
@@ -160,12 +196,9 @@ export function App() {
   const index = useGameStore((s) => s.index)
   const placeId = useGameStore((s) => s.placeId)
   const timePassed = useGameStore((s) => s.timePassed)
-
   // Comfort: the name tone applies from the first screen, not only once Settings is opened.
   useEffect(() => {
-    document.documentElement.dataset.nameTone = readNameTone(window.localStorage)
-      ? 'on'
-      : 'off'
+    document.documentElement.dataset.nameTone = readNameTone(window.localStorage) ? 'on' : 'off'
   }, [])
 
   // A new screen starts at its heading, not wherever the last one was left.
@@ -217,7 +250,12 @@ export function App() {
   const currentPlace = placeId
     ? destination?.places.find((place) => place.id === placeId)
     : undefined
-  const placeArtId = destination?.art
+  // A scene that names its place is staged there even though the day still belongs to
+  // the destination; it never moves the traveller's location.
+  const scenePlace = pending?.place
+    ? destination?.places.find((place) => place.id === pending.place)
+    : undefined
+  const placeArtId = scenePlace?.art ?? destination?.art
   const nightArtId = destination?.night?.art
   // A scene opened by one of the place's night encounters is still that place after dark.
   const atNight =
@@ -264,6 +302,7 @@ export function App() {
         />
       </Sidebar>
       <main id="main" className="stage" tabIndex={-1}>
+        <SceneExitCard />
         <ScreenTabs />
         <FirstSteps />
         {screen === 'scene' ? <Scene /> : null}
@@ -284,7 +323,6 @@ export function App() {
         {screen === 'settings' ? <Settings /> : null}
         {screen === 'save' ? <SavePanel /> : null}
       </main>
-      <SceneExitCard />
       <Feedback />
       <DayNote change={timePassed} />
     </div>
@@ -369,7 +407,7 @@ function World() {
             const art = artFor(land.art)
             return (
               <li key={land.region} className="land-card">
-                {art ? <img className="land-art" src={art.src} alt={art.alt} /> : null}
+                {art ? <ArtPlate art={art} /> : null}
                 <div className="land-body">
                   <p className="land-where">{land.where}</p>
                   <h3>{index.regions.get(land.region)?.name}</h3>
@@ -388,7 +426,7 @@ function World() {
             const art = artFor(wonder.art)
             return (
               <li key={wonder.name} className="land-card wonder-card">
-                {art ? <img className="land-art" src={art.src} alt={art.alt} /> : null}
+                {art ? <ArtPlate art={art} /> : null}
                 <div className="land-body">
                   <p className="land-where">{wonder.where}</p>
                   <h3>{wonder.name}</h3>
@@ -480,7 +518,7 @@ function Prologue() {
       <article className="panel prologue-panel">
         {art ? (
           <figure className="prologue-art">
-            <img src={art.src} alt={art.alt} />
+            <ArtPlate art={art} />
           </figure>
         ) : null}
         <p className="prologue-beat" aria-live="polite">
@@ -602,6 +640,53 @@ function TabletName({ name }: { name: string }) {
   )
 }
 
+/** One Health track and two day-counts, drawn with pips, not an inline picture size. */
+function SurvivalStrip({
+  health,
+  healthMax,
+  food,
+  water,
+}: {
+  health: number
+  healthMax: number
+  food: number
+  water: number
+}) {
+  return (
+    <div className="survival-strip">
+      <div className="health-block">
+        <span className="survival-label">Health</span>
+        <div
+          className="health-bar"
+          role="meter"
+          aria-label="Health"
+          aria-valuemin={0}
+          aria-valuemax={healthMax}
+          aria-valuenow={health}
+        >
+          {Array.from({ length: healthMax }, (_, index) => (
+            <span key={index} className={index < health ? 'health-pip on' : 'health-pip'} />
+          ))}
+        </div>
+        <span className="survival-number">
+          {health}/{healthMax}
+        </span>
+      </div>
+      <p className="supply-pair">
+        <span className="survival-label">Food</span> <span className="supply-day">{food}</span> days
+        · <span className="survival-label">Water</span> <span className="supply-day">{water}</span>{' '}
+        days
+      </p>
+      {(food === 0 || water === 0) && (
+        <p className="survival-condition" role="status" aria-live="polite">
+          {food === 0 && <span>Hungry</span>}
+          {water === 0 && <span>Thirsty</span>}
+        </p>
+      )}
+    </div>
+  )
+}
+
 function NewGame() {
   const start = useGameStore((s) => s.start)
   const setScreen = useGameStore((s) => s.setScreen)
@@ -631,8 +716,9 @@ function NewGame() {
       >
         <p className="note">
           The name is already written. You come ashore at Ugarit with two jars of oil and a past
-          that people will read for themselves. <strong>Reserve</strong> is your stamina: sleep,
-          food, water and nerve in one number. A passage spends it, and rest restores it.
+          that people will read for themselves. <strong>Health</strong> is your one bar: sleep and
+          nerve in one number. A passage spends it, and rest restores it. Food and Water are
+          day-counts spent at each leg boundary, not meters.
         </p>
 
         <label>
@@ -644,8 +730,8 @@ function NewGame() {
         <fieldset className="difficulty">
           <legend>Choose the road</legend>
           <p className="note">
-            The story is the same. The purse you land with, the reserve in your body and the odds
-            the road asks of you are not.
+            The story is the same. The purse you land with, your health and the odds the road asks
+            of you are not.
           </p>
           <div className="difficulty-grid">
             {DIFFICULTIES.map((id) => {
@@ -664,7 +750,7 @@ function NewGame() {
                   />
                   <span className="difficulty-name">{mode.name}</span>
                   <span className="difficulty-start">
-                    {mode.startingMoney} shekels · {mode.startingStamina} of 8 reserve
+                    {mode.startingMoney} shekels · {mode.startingHealth} of 8 health
                   </span>
                   <small>{mode.note}</small>
                 </label>
@@ -732,8 +818,6 @@ function Sidebar({
   if (!state) return null
 
   const place = placeName(index, state.player.location)
-  const grain =
-    state.player.inventory.find((entry) => entry.item === PASSAGE_PROVISION)?.quantity ?? 0
 
   const pending = state.narrative.pending
   const pendingSpeakerId = pending ? index.dialogues.get(pending.dialogue)?.speaker : undefined
@@ -749,10 +833,16 @@ function Sidebar({
         </p>
         <p className="place">{place}</p>
         <p className="purse">{shekels(state.player.money)}</p>
-        <p className="vitals" aria-label="Reserve and grain">
-          Reserve {state.player.stamina}/{STAMINA_MAX} (sleep, food, water, nerve; Rest restores
-          it) · Grain {grain}
+        <p className="vitals" aria-label="Health, Food and Water">
+          Health {state.player.health}/{HEALTH_MAX} · Food {state.player.food} days · Water{' '}
+          {state.player.water} days
         </p>
+        {(state.player.food === 0 || state.player.water === 0) && (
+          <p className="survival-condition" role="status" aria-live="polite">
+            {state.player.food === 0 && <span>Hungry</span>}
+            {state.player.water === 0 && <span>Thirsty</span>}
+          </p>
+        )}
         {pending ? (
           <p className="flag scene-waiting">
             {pendingSpeaker ? `${pendingSpeaker} is waiting for an answer.` : 'A scene is waiting.'}{' '}
@@ -801,7 +891,9 @@ function Feedback() {
 
 /**
  * The breath after a scene: a named speaker, their last line, and a deliberate choice to
- * go on. It sits over whatever the reducer opened next, so no authored transition is a cut.
+ * go on. It sits in the reading column above whatever the reducer opened next, so no
+ * authored transition is a cut — and, because it covers nothing, it cannot eat the click
+ * the player meant for the screen underneath it.
  */
 function SceneExitCard() {
   const exit = useGameStore((s) => s.sceneExit)
@@ -810,31 +902,25 @@ function SceneExitCard() {
   if (!exit) return null
 
   return (
-    <div className="scene-exit-backdrop">
-      <section
-        className="scene-exit"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={`scene-exit-title-${exit.id}`}
-      >
-        <p className="eyebrow">The moment closes</p>
-        <h2 id={`scene-exit-title-${exit.id}`}>{exit.speaker ?? 'The road'}</h2>
-        <p className="scene-exit-line">“{exit.line}”</p>
-        {exit.destination ? (
-          <p className="note scene-exit-next">
-            {onRoad ? 'Next' : 'Now'}: {exit.destination}
-          </p>
-        ) : null}
-        {exit.night ? (
-          <p className="note scene-exit-night">
-            Night has fallen. The day is not lost; it waits beyond this card.
-          </p>
-        ) : null}
-        <button type="button" className="btn primary" autoFocus onClick={dismiss}>
-          Continue
-        </button>
-      </section>
-    </div>
+    <aside className="scene-exit" aria-label="The moment closes">
+      <p className="eyebrow">The moment closes</p>
+      <h2>{exit.speaker ?? 'The road'}</h2>
+      <p className="scene-exit-line">“{exit.line}”</p>
+      {exit.outcome ? <p className="scene-exit-outcome">{exit.outcome}</p> : null}
+      {exit.destination ? (
+        <p className="note scene-exit-next">
+          {onRoad ? 'Next' : 'Now'}: {exit.destination}
+        </p>
+      ) : null}
+      {exit.night ? (
+        <p className="note scene-exit-night">
+          Night has fallen. The day is not lost; it waits beyond this card.
+        </p>
+      ) : null}
+      <button type="button" className="btn small" onClick={dismiss}>
+        Continue
+      </button>
+    </aside>
   )
 }
 
@@ -1012,7 +1098,7 @@ function Story({
           <div className="story-complete">
             {doneArt ? (
               <figure className="passage-art">
-                <img src={doneArt.src} alt={doneArt.alt} />
+                <ArtPlate art={doneArt} />
               </figure>
             ) : null}
             {story.beats.map((beat, index) => (
@@ -1025,7 +1111,7 @@ function Story({
           <div className={shownArt ? 'story-beat' : 'story-beat story-beat-text'}>
             {shownArt ? (
               <figure className={`beat-art beat-art-${shownArt.kind}`}>
-                <img src={shownArt.src} alt={shownArt.alt} />
+                <ArtPlate art={shownArt} />
               </figure>
             ) : null}
             <p className="beat">
@@ -1061,7 +1147,7 @@ function choiceCostLabel(cost: SceneChoiceCost): string {
     parts.push(`${cost.cargo} cargo ${cost.cargo === 1 ? 'item' : 'items'}`)
   }
   if (cost.days) parts.push(`${cost.days} ${cost.days === 1 ? 'day' : 'days'}`)
-  if (cost.stamina) parts.push(`${cost.stamina} reserve`)
+  if (cost.health) parts.push(`${cost.health} health`)
   return `Costs ${parts.join(' · ')}`
 }
 
@@ -1076,12 +1162,15 @@ function Scene() {
   const scene = state ? deriveScene(state, index, createDslContent(index)) : null
   const story = useBeats(scene?.text ?? '')
   const sceneId = scene ? `${scene.dialogue}:${scene.node}` : null
+  const hasSceneExit = useGameStore((s) => Boolean(s.sceneExit))
 
   // A new scene node replaces the control the reader just used, so put focus on the
-  // scene itself rather than letting it fall to the body.
+  // scene itself rather than letting it fall to the body. If a scene-exit card is up,
+  // leave focus on the card: focusing the scene would scroll the transition out of view
+  // and make the next scene feel like a cut.
   useEffect(() => {
-    if (sceneId) sceneSection.current?.focus()
-  }, [sceneId])
+    if (sceneId && !hasSceneExit) sceneSection.current?.focus()
+  }, [sceneId, hasSceneExit])
 
   if (!state) return null
   if (!scene) return <p className="empty">Nothing is waiting.</p>
@@ -1217,10 +1306,7 @@ function FirstSteps() {
   if (screen === 'scene' || screen === 'night' || screen === 'journey') return null
 
   // Let the arrival prose finish before putting a lesson above it.
-  if (
-    screen === 'destination' &&
-    !readPassages.includes(passageKey.place(state.player.location))
-  ) {
+  if (screen === 'destination' && !readPassages.includes(passageKey.place(state.player.location))) {
     return null
   }
 
@@ -1237,14 +1323,13 @@ function FirstSteps() {
       'Buy here, sell there. Gain compares the sale with what you paid; language changes the bargain, not whether you can trade.'
   } else if (screen === 'routes' || (screen === 'place' && place?.kind === 'harbour')) {
     hint = routeKnown
-      ? 'Book passage. The fare, grain and reserve are spent when you sail. Grain is food for the crossing — buy it at the market — and rest restores reserve. Keep a little silver back for the sea’s tolls.'
+      ? 'Book passage. The fare and the first leg’s health are spent when you sail; food and water are spent at each leg boundary. Rest restores health. Keep a little silver back for the sea’s tolls.'
       : 'Ask the harbor master about a crossing. You need to know a route before Roads will offer it.'
   } else if (screen === 'place') {
-    hint =
-      'This place has its own people and work. Go back to the port to choose another place.'
+    hint = 'This place has its own people and work. Go back to the port to choose another place.'
   } else if (screen === 'cargo') {
     hint =
-      'Cargo is what you carry. The crossing eats grain, and the hold has a weight limit. Reserve is your strength for the road; it is shown under the purse.'
+      'Cargo is what you carry. The hold has a weight limit. Health is your strength for the road; Food and Water are the day-counts each leg spends.'
   }
 
   if (!hint) return null
@@ -1261,6 +1346,7 @@ function Destination() {
   const dispatch = useGameStore((s) => s.dispatch)
   const setScreen = useGameStore((s) => s.setScreen)
   const visitPlace = useGameStore((s) => s.visitPlace)
+  const focusTravelRoute = useGameStore((s) => s.focusTravelRoute)
   const readPassages = useGameStore((s) => s.readPassages)
   const markPassageRead = useGameStore((s) => s.markPassageRead)
 
@@ -1274,20 +1360,34 @@ function Destination() {
 
   if (!state) return null
   if (!view) return <p className="empty">You are between places.</p>
-  const hero = artFor(index.destinations.get(view.id)?.art)
+  const destinationDef = index.destinations.get(view.id)
+  const hero = artFor(destinationDef?.art)
+  const dayPlate = artFor(destinationDef?.day?.art)
   const written = writtenFor(view.id)
 
   return (
     <section className="panel">
-      <h2>{view.name}</h2>
-      {written ? (
-        <p className="written written-place">
-          <span className="written-script" aria-hidden="true">
-            {written.script}
-          </span>{' '}
-          <span className="written-reading">({written.reading})</span>
-        </p>
-      ) : null}
+      <header className="destination-head">
+        <div className="destination-title">
+          <p className="eyebrow">The port</p>
+          <h2>{view.name}</h2>
+          {written ? (
+            <p className="written written-place">
+              <span className="written-script" aria-hidden="true">
+                {written.script}
+              </span>{' '}
+              <span className="written-reading">({written.reading})</span>
+            </p>
+          ) : null}
+        </div>
+        <nav className="place-tabs" aria-label="Places in this port">
+          {view.places.map((place) => (
+            <button key={place.id} type="button" onClick={() => visitPlace(place.id)}>
+              {place.name}
+            </button>
+          ))}
+        </nav>
+      </header>
       {view.states.length > 0 ? (
         <>
           <p className="tags">
@@ -1309,7 +1409,13 @@ function Destination() {
 
       {hero && story.done ? (
         <figure className="hero-art">
-          <img src={hero.src} alt={hero.alt} />
+          <ArtPlate art={hero} />
+        </figure>
+      ) : null}
+
+      {dayPlate && story.done && dayPlate.id !== hero?.id ? (
+        <figure className="hero-art day-art">
+          <ArtPlate art={dayPlate} />
         </figure>
       ) : null}
 
@@ -1385,26 +1491,32 @@ function Destination() {
             </p>
           ) : null}
 
-          <h3>Roads from here</h3>
-          <ul className="list">
-            {view.routes.map((route) => (
-              <li key={route.id}>
-                <strong>{route.name}</strong>
-                <span>
-                  {route.known
-                    ? route.usable
-                      ? `${route.kind} · ${route.modes.length} ways to go`
-                      : (route.reason ?? 'Not available')
-                    : 'You have not heard of this crossing.'}
-                </span>
-                {route.usable ? (
-                  <button type="button" className="btn small" onClick={() => setScreen('routes')}>
-                    Arrange passage
-                  </button>
-                ) : null}
-              </li>
-            ))}
-          </ul>
+          <details className="roads-out">
+            <summary>Roads from here</summary>
+            <ul className="list">
+              {view.routes.map((route) => (
+                <li key={route.id}>
+                  <strong>{route.name}</strong>
+                  <span>
+                    {route.known
+                      ? route.usable
+                        ? `${route.kind} · ${route.modes.length} ways to go`
+                        : (route.reason ?? 'Not available')
+                      : 'You have not heard of this crossing.'}
+                  </span>
+                  {route.usable ? (
+                    <button
+                      type="button"
+                      className="btn small"
+                      onClick={() => focusTravelRoute(route.id)}
+                    >
+                      Arrange passage
+                    </button>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </details>
 
           <div className="actions">
             <button
@@ -1419,13 +1531,13 @@ function Destination() {
               className="btn"
               onClick={() => dispatch({ type: 'rest', days: 3 })}
             >
-              Rest three days (restores reserve)
+              Rest three days (restores health)
             </button>
           </div>
           <p className="note">
             Both choices advance the calendar and can bring an event. Passing a day is for errands
-            and waiting; it does not restore reserve. Resting three days does. Reserve is sleep,
-            food, water and nerve in one number.
+            and waiting; it does not restore health. Resting three days does. Health is sleep and
+            nerve in one number; Food and Water are day-counts spent on the road.
           </p>
         </>
       ) : null}
@@ -1502,7 +1614,7 @@ function Place() {
 
       {hero ? (
         <figure className="hero-art">
-          <img src={hero.src} alt={hero.alt} />
+          <ArtPlate art={hero} />
         </figure>
       ) : null}
 
@@ -1516,7 +1628,14 @@ function Place() {
         </p>
       ))}
 
-      <AmbientPassage entry={deriveAmbient(state, index, 'day')} label="Today" />
+      <SurvivalStrip
+        health={state.player.health}
+        healthMax={HEALTH_MAX}
+        food={state.player.food}
+        water={state.player.water}
+      />
+
+      <AmbientPassage entry={deriveAmbient(state, index, 'day')} label="Today" showArt={false} />
 
       {view.actions.length > 0 ? (
         <>
@@ -1541,10 +1660,14 @@ function Place() {
 
       {view.kind === 'harbour' ? (
         <div className="actions">
-          <button type="button" className="btn" onClick={() => dispatch({ type: 'work', days: 1 })}>
+          <button
+            type="button"
+            className="btn"
+            title="Three shekels for a day's labor, and one health spent."
+            onClick={() => dispatch({ type: 'work', days: 1 })}
+          >
             Work a day on the quay
           </button>
-          <p className="note">Three shekels for a day's labor, and one reserve spent.</p>
         </div>
       ) : null}
 
@@ -1607,7 +1730,7 @@ function AmbientPassage({
       <p className="eyebrow">{label}</p>
       {art ? (
         <figure className="ambient-art">
-          <img src={art.src} alt={art.alt} loading="lazy" />
+          <ArtPlate art={art} />
         </figure>
       ) : null}
       <div className="ambient-copy">
@@ -1640,7 +1763,7 @@ function Night() {
       <h2>{destination?.name ?? 'Where you are'}</h2>
       {hero ? (
         <figure className="hero-art">
-          <img src={hero.src} alt={hero.alt} />
+          <ArtPlate art={hero} />
         </figure>
       ) : null}
       <AmbientPassage entry={dayAmbient} label="The day" showArt={false} />
@@ -1673,6 +1796,13 @@ function Status() {
     <section className="panel">
       <h2>Status</h2>
       <p className="note">Your own accounting: what you carry, what you speak, and what is owed.</p>
+
+      <SurvivalStrip
+        health={view.health}
+        healthMax={view.healthMax}
+        food={view.food}
+        water={view.water}
+      />
 
       <dl className="facts">
         <div>
@@ -1716,10 +1846,6 @@ function Status() {
           </dd>
         </div>
         <div>
-          <dt>Transport</dt>
-          <dd>{view.transport}</dd>
-        </div>
-        <div>
           <dt>
             Road{' '}
             <InfoTip label="difficulty and road risk">
@@ -1731,18 +1857,6 @@ function Status() {
             {view.difficulty.hazardShift === 0
               ? ''
               : ` · ${view.difficulty.hazardShift > 0 ? '+' : ''}${view.difficulty.hazardShift}% road risk`}
-          </dd>
-        </div>
-        <div>
-          <dt>
-            Reserve{' '}
-            <InfoTip label="stamina and rest">
-              One number for sleep, food, water and nerve. A passage spends it; rest restores it. If
-              it runs out on the road, the road returns you to the last port with a lighter load.
-            </InfoTip>
-          </dt>
-          <dd>
-            {view.stamina} of {view.staminaMax}
           </dd>
         </div>
       </dl>
@@ -1805,8 +1919,8 @@ function Status() {
 
       <h3>Standing</h3>
       <p className="note">
-        Factions remember what you do for them and against them; a band changes only when
-        someone has reason to notice.
+        Factions remember what you do for them and against them; a band changes only when someone
+        has reason to notice.
       </p>
       {view.factions.length === 0 && view.reputation.length === 0 ? (
         <p className="empty">No faction has noticed you yet.</p>
@@ -1866,17 +1980,26 @@ function Status() {
         </ul>
       )}
 
-      <h3>Promises</h3>
+      <h3>Promises and debts</h3>
+      <p className="note">
+        A promise is something you said you would do. A debt is a fixed amount or thing you owe.
+        Open records stay here until they are settled or broken.
+      </p>
       {view.promises.length === 0 ? (
-        <p className="empty">No promises stand open.</p>
+        <p className="empty">No promises or debts stand open.</p>
       ) : (
         <ul className="list">
           {view.promises.map((promise) => (
             <li key={promise.id}>
               <strong>{promise.text}</strong>
               <span>
-                {promise.owedBy === 'player' ? 'You promised' : 'Promised to you'} ·{' '}
-                {promise.name} · {promise.band}
+                {promise.kind === 'debt' ? 'Debt' : 'Promise'} ·{' '}
+                {promise.owedBy === 'player'
+                  ? promise.kind === 'debt'
+                    ? 'You owe'
+                    : 'You promised'
+                  : 'Promised to you'}{' '}
+                · {promise.name} · {promise.band}
               </span>
               <span className="note">
                 {promise.status === 'open'
@@ -1892,7 +2015,6 @@ function Status() {
         </ul>
       )}
 
-      <h3>Stories in motion</h3>
       <h3>Contracts</h3>
       {view.contracts.length === 0 ? (
         <p className="empty">No contract binds you.</p>
@@ -1927,27 +2049,31 @@ function Status() {
         </ul>
       )}
 
-      <h3>Stories in motion</h3>
-      {view.arcs.length === 0 ? (
-        <p className="empty">Nothing is moving out of your sight.</p>
-      ) : (
-        <ul className="list">
-          {view.arcs.map((entry) => (
-            <li key={entry.id}>
-              <strong>{entry.title}</strong>
-              <span>
-                {entry.beatTitle} · {entry.ownerName} · {entry.band}
-                {entry.stranded ? ' · stalled' : ''}
-              </span>
-              <span className="note">
-                {entry.visibility === 'player-present'
-                  ? 'Waiting for you to be there.'
-                  : 'Moving where you are not.'}
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
+      <details className="status-fold">
+        <summary>
+          <h3>Stories in motion ({view.arcs.length})</h3>
+        </summary>
+        {view.arcs.length === 0 ? (
+          <p className="empty">Nothing is moving out of your sight.</p>
+        ) : (
+          <ul className="list">
+            {view.arcs.map((entry) => (
+              <li key={entry.id}>
+                <strong>{entry.title}</strong>
+                <span>
+                  {entry.beatTitle} · {entry.ownerName} · {entry.band}
+                  {entry.stranded ? ' · stalled' : ''}
+                </span>
+                <span className="note">
+                  {entry.visibility === 'player-present'
+                    ? 'Waiting for you to be there.'
+                    : 'Moving where you are not.'}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </details>
 
       <h3>Deeds</h3>
       {view.deeds.length === 0 ? (
@@ -1971,10 +2097,6 @@ function Status() {
   )
 }
 
-function placeLabel(places: { id: string; name: string }[], id: string): string {
-  return places.find((place) => place.id === id)?.name ?? id
-}
-
 type MapScale = 'local' | 'regional' | 'world'
 
 interface SketchPlace {
@@ -1991,6 +2113,7 @@ interface SketchRoute {
   name: string
   from: string
   to: string
+  path: { x: number; y: number }[]
   open: boolean
   reason?: string
   days: number
@@ -2006,10 +2129,14 @@ interface SketchRegion {
   radius: number
 }
 
+/**
+ * The map's three depths, read as one map you can zoom: the world, the region around
+ * you, and the quarter you are standing in. The first is the widest.
+ */
 const MAP_TABS: { id: MapScale; label: string }[] = [
-  { id: 'local', label: 'This place' },
-  { id: 'regional', label: 'Region' },
   { id: 'world', label: 'World' },
+  { id: 'regional', label: 'Region' },
+  { id: 'local', label: 'This place' },
 ]
 
 /**
@@ -2023,26 +2150,55 @@ function Sketch({
   routes,
   features,
   label,
+  viewBox = '0 0 100 100',
+  bounds,
+  travel,
+  placeTips,
+  onSelect,
+  onZoomRegion,
+  zoomRegionId,
+  selectable,
+  selectedId,
 }: {
   regions: SketchRegion[]
   places: SketchPlace[]
   routes: SketchRoute[]
   features: MapFeatureView[]
   label: string
+  viewBox?: string
+  bounds?: GeoBounds
+  /** One journey on the same atlas: its route, stops and day marker. */
+  travel?: TravelMapView
+  /** Prices already seen or told for a place; hovered, never a route into it. */
+  placeTips?: Map<string, string>
+  /** A place mark that can be chosen; the mark itself is the control. */
+  onSelect?: (place: SketchPlace) => void
+  /** The region the player stands in, when its shape can be opened. */
+  onZoomRegion?: (region: SketchRegion) => void
+  /** Only this region's shape is a zoom control; the rest stay labels. */
+  zoomRegionId?: string
+  selectable?: Set<string>
+  selectedId?: string
 }) {
+  const labels = placeLabelLayout(places)
+  const travelStart = travel?.points[0]
+  const travelEnd = travel?.points.at(-1)
   return (
     <div className="map-frame">
       <div className="map-frame-label">
-        <span>Known ground</span>
-        <span>Not to scale</span>
+        <span>{travel ? 'Coast and route' : 'Known ground'}</span>
+        <span>{travel ? 'Natural Earth · road schematic' : 'Not to scale'}</span>
       </div>
-      <svg viewBox="0 0 100 100" role="img" aria-label={label}>
+      <svg viewBox={viewBox} role="img" aria-label={label}>
         <defs>
           <pattern id="map-grid" width="10" height="10" patternUnits="userSpaceOnUse">
             <path d="M 10 0 L 0 0 0 10" className="map-grid-line" />
           </pattern>
           <pattern id="map-fog" width="12" height="12" patternUnits="userSpaceOnUse">
-            <path d="M -3 3 L 3 -3 M 0 6 L 6 0 M 3 9 L 9 3 M 6 12 L 12 6" className="map-fog-line" />
+            <path
+              d="M -3 3 L 3 -3 M 0 6 L 6 0 M 3 9 L 9 3 M 6 12 L 12 6"
+              className="map-fog-line"
+            />
             <path d="M -3 9 L 3 15 M 3 3 L 9 9 M 9 0 L 15 6" className="map-fog-line" />
             <path d="M 0 0 L 12 12 M -6 6 L 6 18 M 6 -6 L 18 6" className="map-fog-line" />
           </pattern>
@@ -2062,6 +2218,12 @@ function Sketch({
         <rect width="100" height="100" fill="url(#map-water)" />
         <rect width="100" height="100" fill="url(#map-grid)" />
 
+        {bounds ? <rect {...geoBoundsRect(bounds)} className="map-region-bound" /> : null}
+
+        <path d={LAND_PATH} className="map-land" fillRule="evenodd" />
+        <path d={BORDER_PATH} className="map-border-natural" />
+        <path d={RIVER_PATH} className="map-river-natural" />
+
         {regions.map((region, regionIndex) => {
           const coast = coastPath(
             region.x,
@@ -2070,26 +2232,46 @@ function Sketch({
             region.radius * 0.72,
             regionIndex,
           )
+          const name = region.name ?? 'unexplored · no account'
+          const zoomable = Boolean(onZoomRegion) && region.known && region.id === zoomRegionId
+          const label = (
+            <text
+              x={region.x}
+              y={region.y - region.radius * 0.72 - 2.5}
+              className={region.known ? 'map-region-label' : 'map-fog-label'}
+              fontSize={regionLabelSize(name, region.radius)}
+            >
+              {name}
+            </text>
+          )
           return (
             <g key={region.id}>
-              {region.known ? <path d={coast} className="map-coast-glow" /> : null}
-              <path
-                d={coast}
-                className={
-                  region.known ? `map-region region-tone-${regionIndex % 4}` : 'map-region fog'
-                }
-              />
               {region.known ? null : (
-                <path d={coast} fill="url(#map-fog)" className="map-fog-hatch" />
+                <>
+                  <path d={coast} className="map-region fog" />
+                  <path d={coast} fill="url(#map-fog)" className="map-fog-hatch" />
+                </>
               )}
-              {region.known ? <path d={coast} className="map-region-hatch" /> : null}
-              <text
-                x={region.x}
-                y={region.y - region.radius * 0.72 - 2.5}
-                className={region.known ? 'map-region-label' : 'map-fog-label'}
-              >
-                {region.name ?? 'unexplored · no account'}
-              </text>
+              {zoomable ? (
+                <g
+                  className="map-region-zoom"
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Zoom into ${name}`}
+                  onClick={() => onZoomRegion?.(region)}
+                  onKeyDown={(event) => {
+                    if (event.key !== 'Enter' && event.key !== ' ') return
+                    event.preventDefault()
+                    onZoomRegion?.(region)
+                  }}
+                >
+                  <title>{`Zoom into ${name}`}</title>
+                  <path d={coast} className="map-region-hit" />
+                  {label}
+                </g>
+              ) : (
+                label
+              )}
             </g>
           )
         })}
@@ -2118,73 +2300,175 @@ function Sketch({
         })}
 
         {routes.map((route) => {
-          const from = places.find((place) => place.id === route.from)
-          const to = places.find((place) => place.id === route.to)
-          if (!route.drawn || !from || !to) return null
+          if (!route.drawn || route.path.length < 2) return null
+          const middle = route.path[Math.floor(route.path.length / 2)]
+          if (!middle) return null
+          const points = polylinePoints(route.path)
           return (
             <g key={route.id}>
-              <line x1={from.x} y1={from.y} x2={to.x} y2={to.y} className="map-route-casing" />
-              <line
-                x1={from.x}
-                y1={from.y}
-                x2={to.x}
-                y2={to.y}
-                className={route.open ? 'map-route' : 'map-route closed'}
-              />
-              <text x={(from.x + to.x) / 2} y={(from.y + to.y) / 2 - 2} className="map-route-label">
+              <polyline points={points} className="map-route-casing" />
+              <polyline points={points} className={route.open ? 'map-route' : 'map-route closed'} />
+              <text x={middle.x} y={middle.y - 2} className="map-route-label" textAnchor="middle">
                 {route.open ? `${route.days} days` : 'closed'}
               </text>
             </g>
           )
         })}
 
-        {places.map((place) => (
-          <g key={place.id}>
-            {place.current ? (
-              <circle cx={place.x} cy={place.y} r="7" className="map-place-halo" />
+        {travel ? (
+          <g className="map-travel">
+            <polyline points={polylinePoints(travel.points)} className="map-travel-route-casing" />
+            <polyline points={polylinePoints(travel.points)} className="map-travel-route" />
+            {travel.stops.map((stop) => (
+              <g
+                key={stop.id}
+                className={
+                  stop.reached
+                    ? 'map-travel-stop passed'
+                    : stop.current
+                      ? 'map-travel-stop next'
+                      : 'map-travel-stop'
+                }
+              >
+                {stop.current ? (
+                  <circle cx={stop.x} cy={stop.y} r="0.22" className="map-travel-next-ring" />
+                ) : null}
+                <circle cx={stop.x} cy={stop.y} r="0.1" />
+                <title>{`${stop.name}, day ${stop.day}`}</title>
+              </g>
+            ))}
+            {travelStart ? (
+              <circle
+                cx={travelStart.x}
+                cy={travelStart.y}
+                r="0.22"
+                className="map-travel-origin"
+              />
             ) : null}
-            {place.kind === 'city' || place.kind === 'port' ? (
-              <>
-                <path
-                  d={cityPath(place.x, place.y, place.current ? 1.25 : 1)}
-                  className="map-city-shadow"
-                  transform="translate(0 0.6)"
-                />
-                <path
-                  d={cityPath(place.x, place.y, place.current ? 1.25 : 1)}
-                  className={place.current ? 'map-city current' : 'map-city'}
-                />
-              </>
-            ) : (
+            {travelEnd ? (
               <>
                 <circle
-                  cx={place.x}
-                  cy={place.y + 0.6}
-                  r={place.current ? 3.4 : 2.4}
-                  className="map-place-shadow"
+                  cx={travelEnd.x}
+                  cy={travelEnd.y}
+                  r="0.34"
+                  className="map-travel-destination-ring"
                 />
+                <circle
+                  cx={travelEnd.x}
+                  cy={travelEnd.y}
+                  r="0.12"
+                  className="map-travel-destination"
+                />
+              </>
+            ) : null}
+            <circle
+              cx={travel.marker.x}
+              cy={travel.marker.y}
+              r="0.35"
+              className="map-travel-halo"
+            />
+            <circle
+              cx={travel.marker.x}
+              cy={travel.marker.y}
+              r="0.14"
+              className="map-travel-marker"
+            />
+          </g>
+        ) : null}
+
+        {places.map((place) => {
+          const canChoose = Boolean(onSelect && selectable?.has(place.id))
+          return (
+            <g
+              key={place.id}
+              className={canChoose ? 'map-place-mark is-choice' : 'map-place-mark'}
+              role={canChoose ? 'button' : undefined}
+              tabIndex={canChoose ? 0 : undefined}
+              aria-label={canChoose ? `Show ${place.name} on the map` : undefined}
+              aria-pressed={canChoose ? selectedId === place.id : undefined}
+              onClick={canChoose ? () => onSelect?.(place) : undefined}
+              onKeyDown={
+                canChoose
+                  ? (event) => {
+                      if (event.key !== 'Enter' && event.key !== ' ') return
+                      event.preventDefault()
+                      onSelect?.(place)
+                    }
+                  : undefined
+              }
+            >
+              {placeTips?.get(place.id) ? <title>{placeTips.get(place.id)}</title> : null}
+              {canChoose ? (
                 <circle
                   cx={place.x}
                   cy={place.y}
-                  r={place.current ? 3.4 : 2.4}
-                  className={place.current ? 'map-place current' : 'map-place'}
+                  r="6.4"
+                  className={
+                    selectedId === place.id ? 'map-place-target selected' : 'map-place-target'
+                  }
                 />
-              </>
-            )}
-            {place.current ? (
-              <text x={place.x} y={place.y - 5} className="map-you">
-                you are here
+              ) : null}
+              {place.current ? (
+                <circle cx={place.x} cy={place.y} r="7" className="map-place-halo" />
+              ) : null}
+              {place.kind === 'city' || place.kind === 'port' ? (
+                <>
+                  <path
+                    d={cityPath(place.x, place.y, place.current ? 1.25 : 1)}
+                    className="map-city-shadow"
+                    transform="translate(0 0.6)"
+                  />
+                  <path
+                    d={cityPath(place.x, place.y, place.current ? 1.25 : 1)}
+                    className={place.current ? 'map-city current' : 'map-city'}
+                  />
+                </>
+              ) : (
+                <>
+                  <circle
+                    cx={place.x}
+                    cy={place.y + 0.6}
+                    r={place.current ? 3.4 : 2.4}
+                    className="map-place-shadow"
+                  />
+                  <circle
+                    cx={place.x}
+                    cy={place.y}
+                    r={place.current ? 3.4 : 2.4}
+                    className={place.current ? 'map-place current' : 'map-place'}
+                  />
+                </>
+              )}
+              {place.current ? (
+                <text
+                  x={place.x}
+                  y={place.y - 5}
+                  className="map-you"
+                  textAnchor={labels.get(place.id)?.anchor ?? 'middle'}
+                >
+                  you are here
+                </text>
+              ) : null}
+              <text
+                x={place.x}
+                y={labels.get(place.id)?.nameY ?? place.y + 7}
+                className="map-label"
+                textAnchor={labels.get(place.id)?.anchor ?? 'middle'}
+              >
+                {place.name}
               </text>
-            ) : null}
-            <text x={place.x} y={place.y + 7} className="map-label">
-              {place.name}
-            </text>
-            <text x={place.x} y={place.y + 11} className="map-kind">
-              {placeKindLabel(place.kind)}
-            </text>
-          </g>
-        ))}
-        <MapCompass />
+              <text
+                x={place.x}
+                y={labels.get(place.id)?.kindY ?? place.y + 11}
+                className="map-kind"
+                textAnchor={labels.get(place.id)?.anchor ?? 'middle'}
+              >
+                {placeKindLabel(place.kind)}
+              </text>
+            </g>
+          )
+        })}
+        {travel ? null : <MapCompass />}
       </svg>
     </div>
   )
@@ -2231,66 +2515,127 @@ function LocalBuildingGlyph({
     case 'market':
       return (
         <g className={className}>
-          <path d={`M ${left} ${top + 3.4} L ${left + 1.2} ${top} L ${right - 1.2} ${top} L ${right} ${top + 3.4} Z`} />
-          <line x1={left + 1} y1={top + 3.4} x2={left + 1} y2={bottom} className="map-building-line" />
-          <line x1={right - 1} y1={top + 3.4} x2={right - 1} y2={bottom} className="map-building-line" />
-          <path d={`M ${left + 2.6} ${bottom - 2.4} L ${right - 2.6} ${bottom - 2.4} L ${right - 2.6} ${bottom} L ${left + 2.6} ${bottom} Z`} />
+          <path
+            d={`M ${left} ${top + 3.4} L ${left + 1.2} ${top} L ${right - 1.2} ${top} L ${right} ${top + 3.4} Z`}
+          />
+          <line
+            x1={left + 1}
+            y1={top + 3.4}
+            x2={left + 1}
+            y2={bottom}
+            className="map-building-line"
+          />
+          <line
+            x1={right - 1}
+            y1={top + 3.4}
+            x2={right - 1}
+            y2={bottom}
+            className="map-building-line"
+          />
+          <path
+            d={`M ${left + 2.6} ${bottom - 2.4} L ${right - 2.6} ${bottom - 2.4} L ${right - 2.6} ${bottom} L ${left + 2.6} ${bottom} Z`}
+          />
         </g>
       )
     case 'harbour':
       return (
         <g className={className}>
-          <path d={`M ${left} ${top + 1.4} L ${right} ${top + 1.4} L ${right - 2.4} ${bottom} L ${left + 2.4} ${bottom} Z`} />
+          <path
+            d={`M ${left} ${top + 1.4} L ${right} ${top + 1.4} L ${right - 2.4} ${bottom} L ${left + 2.4} ${bottom} Z`}
+          />
           <line x1={left + 3} y1={top} x2={left + 3} y2={top + 4.5} className="map-building-line" />
-          <line x1={right - 3} y1={top} x2={right - 3} y2={top + 4.5} className="map-building-line" />
-          <path d={`M ${left + 5} ${bottom - 2.2} Q ${x} ${bottom - 4.2} ${right - 5} ${bottom - 2.2}`} className="map-building-line" />
+          <line
+            x1={right - 3}
+            y1={top}
+            x2={right - 3}
+            y2={top + 4.5}
+            className="map-building-line"
+          />
+          <path
+            d={`M ${left + 5} ${bottom - 2.2} Q ${x} ${bottom - 4.2} ${right - 5} ${bottom - 2.2}`}
+            className="map-building-line"
+          />
         </g>
       )
     case 'palace':
       return (
         <g className={className}>
-          <path d={`M ${left} ${top + 4} L ${right} ${top + 4} L ${right} ${bottom} L ${left} ${bottom} Z`} />
-          <path d={`M ${left + width * 0.28} ${top} L ${right - width * 0.28} ${top} L ${right - width * 0.28} ${top + 4} L ${left + width * 0.28} ${top + 4} Z`} />
-          <path d={`M ${left + width * 0.22} ${top + 4} L ${left + width * 0.32} ${top + 4} L ${left + width * 0.32} ${top + 6.2} L ${left + width * 0.22} ${top + 6.2} Z M ${right - width * 0.32} ${top + 4} L ${right - width * 0.22} ${top + 4} L ${right - width * 0.22} ${top + 6.2} L ${right - width * 0.32} ${top + 6.2} Z`} />
-          <path d={`M ${x - 1.4} ${bottom} L ${x - 1.4} ${bottom - 3} L ${x + 1.4} ${bottom - 3} L ${x + 1.4} ${bottom} Z`} className="map-building-door-shape" />
+          <path
+            d={`M ${left} ${top + 4} L ${right} ${top + 4} L ${right} ${bottom} L ${left} ${bottom} Z`}
+          />
+          <path
+            d={`M ${left + width * 0.28} ${top} L ${right - width * 0.28} ${top} L ${right - width * 0.28} ${top + 4} L ${left + width * 0.28} ${top + 4} Z`}
+          />
+          <path
+            d={`M ${left + width * 0.22} ${top + 4} L ${left + width * 0.32} ${top + 4} L ${left + width * 0.32} ${top + 6.2} L ${left + width * 0.22} ${top + 6.2} Z M ${right - width * 0.32} ${top + 4} L ${right - width * 0.22} ${top + 4} L ${right - width * 0.22} ${top + 6.2} L ${right - width * 0.32} ${top + 6.2} Z`}
+          />
+          <path
+            d={`M ${x - 1.4} ${bottom} L ${x - 1.4} ${bottom - 3} L ${x + 1.4} ${bottom - 3} L ${x + 1.4} ${bottom} Z`}
+            className="map-building-door-shape"
+          />
         </g>
       )
     case 'temple':
       return (
         <g className={className}>
-          <path d={`M ${left} ${top + 2.4} L ${left + 3} ${top + 2.4} L ${left + 3} ${bottom} L ${left} ${bottom} Z M ${right - 3} ${top + 2.4} L ${right} ${top + 2.4} L ${right} ${bottom} L ${right - 3} ${bottom} Z`} />
-          <path d={`M ${left + 4} ${bottom - 3} L ${right - 4} ${bottom - 3} L ${right - 4} ${bottom} L ${left + 4} ${bottom} Z`} />
+          <path
+            d={`M ${left} ${top + 2.4} L ${left + 3} ${top + 2.4} L ${left + 3} ${bottom} L ${left} ${bottom} Z M ${right - 3} ${top + 2.4} L ${right} ${top + 2.4} L ${right} ${bottom} L ${right - 3} ${bottom} Z`}
+          />
+          <path
+            d={`M ${left + 4} ${bottom - 3} L ${right - 4} ${bottom - 3} L ${right - 4} ${bottom} L ${left + 4} ${bottom} Z`}
+          />
           <line x1={x} y1={top + 3.6} x2={x} y2={bottom - 4.5} className="map-building-line" />
         </g>
       )
     case 'archive':
       return (
         <g className={className}>
-          <path d={`M ${left} ${top + 1.6} L ${right} ${top + 1.6} L ${right} ${bottom} L ${left} ${bottom} Z`} />
-          <path d={`M ${left + 2} ${top + 4} L ${right - 2} ${top + 4} M ${left + 2} ${top + 6.6} L ${right - 2} ${top + 6.6}`} className="map-building-line" />
-          <path d={`M ${x - 1} ${bottom} L ${x - 1} ${bottom - 2.2} L ${x + 1} ${bottom - 2.2} L ${x + 1} ${bottom} Z`} />
+          <path
+            d={`M ${left} ${top + 1.6} L ${right} ${top + 1.6} L ${right} ${bottom} L ${left} ${bottom} Z`}
+          />
+          <path
+            d={`M ${left + 2} ${top + 4} L ${right - 2} ${top + 4} M ${left + 2} ${top + 6.6} L ${right - 2} ${top + 6.6}`}
+            className="map-building-line"
+          />
+          <path
+            d={`M ${x - 1} ${bottom} L ${x - 1} ${bottom - 2.2} L ${x + 1} ${bottom - 2.2} L ${x + 1} ${bottom} Z`}
+          />
         </g>
       )
     case 'workshop':
       return (
         <g className={className}>
-          <path d={`M ${left} ${top + 3} L ${x - 2} ${top} L ${right - 1} ${top + 3} L ${right - 1} ${bottom} L ${left} ${bottom} Z`} />
-          <path d={`M ${right - 4} ${top - 2} L ${right - 4} ${top + 1.2} L ${right - 2.2} ${top + 1.2} L ${right - 2.2} ${top - 2} Z`} />
-          <path d={`M ${x - 1.2} ${bottom} L ${x - 1.2} ${bottom - 2.5} L ${x + 1.2} ${bottom - 2.5} L ${x + 1.2} ${bottom} Z`} />
+          <path
+            d={`M ${left} ${top + 3} L ${x - 2} ${top} L ${right - 1} ${top + 3} L ${right - 1} ${bottom} L ${left} ${bottom} Z`}
+          />
+          <path
+            d={`M ${right - 4} ${top - 2} L ${right - 4} ${top + 1.2} L ${right - 2.2} ${top + 1.2} L ${right - 2.2} ${top - 2} Z`}
+          />
+          <path
+            d={`M ${x - 1.2} ${bottom} L ${x - 1.2} ${bottom - 2.5} L ${x + 1.2} ${bottom - 2.5} L ${x + 1.2} ${bottom} Z`}
+          />
         </g>
       )
     case 'quarter':
       return (
         <g className={className}>
-          <path d={`M ${left} ${top + 3.5} L ${left + 5.2} ${top + 3.5} L ${left + 5.2} ${bottom} L ${left} ${bottom} Z`} />
-          <path d={`M ${left + 6} ${top + 1.5} L ${x + 2} ${top + 1.5} L ${x + 2} ${bottom - 1.5} L ${left + 6} ${bottom - 1.5} Z`} />
-          <path d={`M ${x + 3} ${top + 4.5} L ${right} ${top + 4.5} L ${right} ${bottom} L ${x + 3} ${bottom} Z`} />
+          <path
+            d={`M ${left} ${top + 3.5} L ${left + 5.2} ${top + 3.5} L ${left + 5.2} ${bottom} L ${left} ${bottom} Z`}
+          />
+          <path
+            d={`M ${left + 6} ${top + 1.5} L ${x + 2} ${top + 1.5} L ${x + 2} ${bottom - 1.5} L ${left + 6} ${bottom - 1.5} Z`}
+          />
+          <path
+            d={`M ${x + 3} ${top + 4.5} L ${right} ${top + 4.5} L ${right} ${bottom} L ${x + 3} ${bottom} Z`}
+          />
         </g>
       )
     default:
       return (
         <g className={className}>
-          <path d={`M ${left} ${top} L ${right} ${top} L ${right} ${bottom} L ${left} ${bottom} Z`} />
+          <path
+            d={`M ${left} ${top} L ${right} ${top} L ${right} ${bottom} L ${left} ${bottom} Z`}
+          />
         </g>
       )
   }
@@ -2301,11 +2646,13 @@ function LocalBuilding({
   mark,
   building,
   index,
+  selected,
   onVisit,
 }: {
   mark: LocalMarkView
   building: LocalMapView['buildings'][number]
   index: number
+  selected: boolean
   onVisit: (mark: LocalMarkView) => void
 }) {
   const { width, height } = building
@@ -2315,10 +2662,11 @@ function LocalBuilding({
 
   return (
     <g
-      className="map-building-group"
+      className={selected ? 'map-building-group selected' : 'map-building-group'}
       role="button"
       tabIndex={0}
-      aria-label={`${mark.name}. Visit.`}
+      aria-label={mark.name}
+      aria-pressed={selected}
       onClick={() => onVisit(mark)}
       onKeyDown={(event) => {
         if (event.key !== 'Enter' && event.key !== ' ') return
@@ -2326,7 +2674,7 @@ function LocalBuilding({
         onVisit(mark)
       }}
     >
-      <title>{`${mark.name} — visit`}</title>
+      <title>{mark.name}</title>
       <rect
         x={mark.x - width / 2 + 0.35}
         y={top + 0.75}
@@ -2350,9 +2698,12 @@ function LocalBuilding({
 /** The quarter around the player: authored marks, no invented geography. */
 function LocalSketch({
   view,
+  selectedId,
   onVisit,
 }: {
   view: LocalMapView
+  /** The one mark chosen on the sketch; the card under it reads the choice. */
+  selectedId?: string
   onVisit: (mark: LocalMarkView) => void
 }) {
   return (
@@ -2412,6 +2763,7 @@ function LocalSketch({
               mark={mark}
               building={building}
               index={position}
+              selected={selectedId === mark.id}
               onVisit={onVisit}
             />
           ) : null
@@ -2449,52 +2801,89 @@ function PlaceThumb({ art, name, index }: { art?: string; name: string; index: n
   )
 }
 
-function SketchPlaces({ places }: { places: MapPlaceView[] }) {
-  if (places.length === 0) return null
-
-  return (
-    <div className="map-place-summary">
-      <h4>Places on this sketch</h4>
-      <ul>
-        {places.map((place) => (
-          <li key={place.id} className={place.current ? 'is-current' : undefined}>
-            <span className="map-place-chip" aria-hidden="true" />
-            <strong>{place.name}</strong>
-            <small>
-              {placeKindLabel(place.kind)}
-              {place.current ? ' · you are here' : ''}
-            </small>
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
-}
-
 function Map() {
   const state = useGameStore((s) => s.state)
   const index = useGameStore((s) => s.index)
-  const setScreen = useGameStore((s) => s.setScreen)
+  const dispatch = useGameStore((s) => s.dispatch)
   const visitPlace = useGameStore((s) => s.visitPlace)
-  const [scale, setScale] = useState<MapScale>('local')
+  const focusTravelRoute = useGameStore((s) => s.focusTravelRoute)
+  const travelRoute = useGameStore((s) => s.travelRoute)
+  const [scale, setScale] = useState<MapScale>(() =>
+    state?.knowledge.knownRoutes.length ? 'world' : 'local',
+  )
+  // The one place chosen on the map and the one building chosen in the quarter. Both are
+  // presentation only and neither is saved; the first is a store seam so a card check
+  // can choose a place without a pointer landing on a mark.
+  const chosenPlace = useGameStore((s) => s.mapPlace)
+  const setChosenPlace = useGameStore((s) => s.setMapPlace)
+  const [chosenMark, setChosenMark] = useState<string | null>(null)
 
   if (!state) return null
   const local = deriveLocalMap(state, index)
   const regional = deriveRegionalMap(state, index)
   const world = deriveWorldMap(state, index)
+  const here = index.destinations.get(state.player.location)?.name ?? 'here'
+  // Travel choices are measured from the ground you are standing on, not from the
+  // sketch's current crop: a sea road must stay choosable on the world view.
+  const directRoutes = world.routes.filter(
+    (route) => route.from === state.player.location && route.drawn,
+  )
+  const routeTo = new globalThis.Map(directRoutes.map((route) => [route.to, route]))
+  const destinationName = (id: string) => index.destinations.get(id)?.name ?? id
 
-  const places = scale === 'regional' ? (regional?.places ?? []) : world.places
-  const routes = scale === 'regional' ? (regional?.routes ?? []) : world.routes
   const features = scale === 'regional' ? (regional?.features ?? []) : world.features
-
-  const goToLocal = (mark: LocalMarkView) => visitPlace(mark.id)
+  // The marks on the sketch at this depth: the region's places, or the whole world.
+  const places = scale === 'regional' ? (regional?.places ?? []) : world.places
+  const chosen = chosenPlace ? places.find((place) => place.id === chosenPlace) : undefined
+  const chosenRoute = chosen ? routeTo.get(chosen.id) : undefined
+  // A price at a port the traveller has never traded in is knowledge they do not have;
+  // the hint says so instead of reading the market's truth.
+  const hint =
+    chosen && chosen.id !== state.player.location ? deriveTradeHint(state, index, chosen.id) : null
+  const returning = chosen
+    ? deriveThreads(state, index).filter(
+        (thread) =>
+          thread.returnPlace === chosen.id &&
+          (thread.state === 'open' || thread.state === 'waiting'),
+      )
+    : []
+  const mark = chosenMark ? local?.marks.find((entry) => entry.id === chosenMark) : undefined
+  const markView = mark ? derivePlace(state, state.player.location, mark.id, index) : null
+  // A road chosen on the Roads screen still highlights its far end on the sketch.
+  const roadTarget = directRoutes.find((route) => route.id === travelRoute)?.to
+  const selectedId = chosen?.id ?? roadTarget
+  // A convenience once earned: hovering a mark names the prices the traveller knows
+  // there for goods already in the hold — stood in, or told, and nothing else.
+  const carried = new Set(
+    state.player.inventory.filter((entry) => entry.quantity > 0).map((entry) => entry.item),
+  )
+  const placeTips = new globalThis.Map<string, string>()
+  for (const place of places) {
+    const known = deriveKnownPrices(state, index, place.id).filter((entry) =>
+      carried.has(entry.item),
+    )
+    if (known.length === 0) continue
+    placeTips.set(
+      place.id,
+      [
+        place.name,
+        ...known.map(
+          (entry) =>
+            `${entry.name}: ${shekels(entry.sell)}${
+              entry.told ? ` told on day ${entry.day ?? '?'}` : ''
+            }`,
+        ),
+      ].join('\n'),
+    )
+  }
 
   return (
     <section className="panel map-panel">
       <h2>Maps</h2>
       <p className="note">
-        Only ground you have stood on or been told about is drawn here. The filled mark is where you
-        are; the rest you have to ask about.
+        The map is the middle of the journey. Choose a place to read its roads, the prices you know
+        and the threads that answer there; choose the ground you stand on to walk its quarter and
+        meet the people in it.
       </p>
 
       <div className="map-tabs" role="group" aria-label="Map scale">
@@ -2504,6 +2893,7 @@ function Map() {
             type="button"
             className={scale === tab.id ? 'btn small active' : 'btn small'}
             aria-pressed={scale === tab.id}
+            disabled={tab.id === 'regional' && !regional}
             onClick={() => setScale(tab.id)}
           >
             {tab.label}
@@ -2560,11 +2950,15 @@ function Map() {
               <p className="note">Choose a named place to go there.</p>
             </div>
             <div className="map-layout">
-              <LocalSketch view={local} onVisit={goToLocal} />
+              <LocalSketch
+                view={local}
+                selectedId={chosenMark ?? undefined}
+                onVisit={(entry) => setChosenMark(entry.id)}
+              />
               <ol className="map-place-list" aria-label="Places in this quarter">
                 {local.marks.map((mark, position) => (
                   <li key={mark.id}>
-                    <button type="button" onClick={() => goToLocal(mark)}>
+                    <button type="button" onClick={() => visitPlace(mark.id)}>
                       <PlaceThumb art={mark.art} name={mark.name} index={position} />
                       <span className="map-place-copy">
                         <strong>{mark.name}</strong>
@@ -2577,6 +2971,21 @@ function Map() {
                 ))}
               </ol>
             </div>
+            {mark && markView ? (
+              <QuarterCard
+                view={markView}
+                onEnter={() => visitPlace(mark.id)}
+                onSpeak={(character) => {
+                  setChosenMark(null)
+                  dispatch({ type: 'talkTo', character })
+                }}
+                onClear={() => setChosenMark(null)}
+              />
+            ) : (
+              <p className="note">
+                Choose a building on the sketch to read it and the people in it.
+              </p>
+            )}
           </>
         ) : (
           <p className="empty">There is no quarter to walk until you land.</p>
@@ -2588,24 +2997,21 @@ function Map() {
           <>
             <h3>{regional.region.name}</h3>
             <Sketch
-              regions={[
-                {
-                  id: regional.region.id,
-                  name: regional.region.name,
-                  known: true,
-                  ...regional.shape,
-                },
-              ]}
+              regions={[]}
               places={regional.places}
               routes={regional.routes}
               features={features}
               label={`Sketch of ${regional.region.name} and the places you know there`}
+              viewBox={regional.bounds ? geoViewBox(regional.bounds) : '0 0 100 100'}
+              bounds={regional.bounds}
+              onSelect={(place) => setChosenPlace(place.id)}
+              selectable={new Set(regional.places.map((place) => place.id))}
+              selectedId={selectedId}
+              placeTips={placeTips}
             />
-            <SketchPlaces places={regional.places} />
             <p className="note">
-              This is the region you are standing in: its places, its crossings, and the ground you
-              know. A border here is the edge of what you know, not a treaty line. Blank ground is
-              knowledge you do not have yet.
+              This is the region around you. A border here is the edge of what you know, not a
+              treaty line; blank ground is knowledge you do not have yet.
             </p>
             {regional.places.length === 1 ? (
               <p className="note">
@@ -2628,59 +3034,294 @@ function Map() {
             routes={world.routes}
             features={features}
             label="Sketch of the regions and places you know"
+            onSelect={(place) => setChosenPlace(place.id)}
+            selectable={new Set(world.places.map((place) => place.id))}
+            selectedId={selectedId}
+            placeTips={placeTips}
+            onZoomRegion={regional ? () => setScale('regional') : undefined}
+            zoomRegionId={regional?.region.id}
           />
-          <SketchPlaces places={world.places} />
           <p className="note map-fog-note">
-            Blank ground is ground you have not learned. A region keeps the name “unexplored” until
-            you learn of a place in it; its ridges, rivers and border lines appear then too, and not
-            before.
+            Blank ground is ground you have not learned. Choose a known place to see its roads.
           </p>
           {world.regions.filter((region) => region.known).length < 2 ? (
             <p className="note">
-              You know one region, so the world sketch shows the same ground as the regional one.
-              It will differ once you learn of another coast.
+              You know one region, so the world sketch shows the same ground as the regional one. It
+              will differ once you learn of another coast.
             </p>
           ) : null}
         </>
       ) : null}
 
       {scale !== 'local' ? (
-        <>
-          <h3>Crossings on this sketch</h3>
-          {routes.length === 0 ? (
-            <p className="note">
-              {scale === 'regional'
-                ? 'No crossing you know stays inside this region. Longer roads belong on the world sketch.'
-                : 'You have not heard of a crossing yet. Masters at the harbor talk about the sea roads; so do travelers.'}
-            </p>
-          ) : null}
-          <ul className="list">
-            {routes.map((route) => (
-              <li key={route.id}>
-                <strong>{route.name}</strong>
-                <span>
-                  {route.open
-                    ? route.drawn
-                      ? `${route.days} days at the shortest, between ${placeLabel(places, route.from)} and ${placeLabel(places, route.to)}`
-                      : `${route.days} days at the shortest, to a place not yet on your sketch`
-                    : (route.reason ?? 'Not available')}
-                </span>
-                {!route.drawn ? (
-                  <span className="note">
-                    You have not placed the far end of this crossing on your sketch yet.
-                  </span>
-                ) : null}
-                {route.open ? (
-                  <button type="button" className="btn small" onClick={() => setScreen('routes')}>
-                    Arrange passage
+        chosen ? (
+          <MapPlaceCard
+            place={chosen}
+            here={here}
+            current={chosen.id === state.player.location}
+            route={chosenRoute}
+            hint={hint}
+            threads={returning.slice(0, TOWN_BOARD_LIMIT)}
+            hiddenThreads={Math.max(0, returning.length - TOWN_BOARD_LIMIT)}
+            onPassage={() => {
+              if (chosenRoute) focusTravelRoute(chosenRoute.id)
+            }}
+            onQuarter={() => {
+              setChosenPlace(null)
+              setScale('local')
+            }}
+            onRegion={
+              regional && chosen.regionId === regional.region.id
+                ? () => setScale('regional')
+                : undefined
+            }
+            onClear={() => setChosenPlace(null)}
+          />
+        ) : directRoutes.length > 0 ? (
+          <section className="travel-direct" aria-label={`Direct crossings from ${here}`}>
+            <p className="eyebrow">From {here}</p>
+            <ul>
+              {directRoutes.map((route) => (
+                <li key={route.id}>
+                  <button
+                    type="button"
+                    className="travel-direct-choice"
+                    aria-label={`Choose ${destinationName(route.to)} on the map`}
+                    onClick={() => setChosenPlace(route.to)}
+                  >
+                    <strong>{destinationName(route.to)}</strong>
+                    <span>
+                      {route.open
+                        ? `${route.days} ${route.days === 1 ? 'day' : 'days'} · ${route.name}`
+                        : (route.reason ?? 'This road is closed')}
+                    </span>
                   </button>
-                ) : null}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : (
+          <p className="note">
+            No road leaves {here} that you know. Ask at the harbor and among travelers.
+          </p>
+        )
+      ) : null}
+    </section>
+  )
+}
+
+/**
+ * One place on the map, read under the sketch: the road to it, the prices the traveller
+ * has actually seen, and the threads that answer there. The sketch stays the centre of the
+ * screen; the card is its reading, not a second menu.
+ */
+function MapPlaceCard({
+  place,
+  here,
+  current,
+  route,
+  hint,
+  threads,
+  hiddenThreads,
+  onPassage,
+  onQuarter,
+  onRegion,
+  onClear,
+}: {
+  place: MapPlaceView
+  here: string
+  current: boolean
+  route?: SketchRoute
+  hint: TradeHintView | null
+  threads: ThreadView[]
+  hiddenThreads: number
+  onPassage: () => void
+  onQuarter: () => void
+  onRegion?: () => void
+  onClear: () => void
+}) {
+  return (
+    <aside className="map-card" aria-label={`${place.name} on the map`}>
+      <header className="map-card-head">
+        <div>
+          <p className="eyebrow">{placeKindLabel(place.kind)}</p>
+          <h3>{place.name}</h3>
+        </div>
+        <button type="button" className="btn small" onClick={onClear}>
+          Clear
+        </button>
+      </header>
+
+      {current ? (
+        <p className="note">
+          You are standing here. Its roads, its market and its people are the ground under you.
+        </p>
+      ) : route ? (
+        <p className="map-card-road">
+          <strong>{route.name}</strong> ·{' '}
+          {route.open
+            ? `${route.days} ${route.days === 1 ? 'day' : 'days'} from ${here}`
+            : (route.reason ?? 'This road is closed')}
+        </p>
+      ) : (
+        <p className="note">
+          No road you know runs from {here} to {place.name}. Ask at the harbor and among travelers.
+        </p>
+      )}
+
+      {hint ? (
+        <section className="map-card-section" aria-label={`Prices from ${here} to ${place.name}`}>
+          <h4>
+            Buy in {here} · sell in {place.name}
+          </h4>
+          {hint.lines.length > 0 ? (
+            <ul className="map-card-prices">
+              {hint.lines.map((line) => (
+                <li key={line.item}>
+                  <strong>{line.name}</strong>
+                  <span>
+                    {line.buyHere === null ? 'no price here' : `${shekels(line.buyHere)} here`} ·{' '}
+                    {line.sellThere === null
+                      ? 'nobody there buys it'
+                      : line.heard
+                        ? `${shekels(line.sellThere)} there, told on day ${line.heard.day}`
+                        : `${shekels(line.sellThere)} there`}
+                  </span>
+                  <span className="map-card-margin">
+                    {line.margin === null ? 'no margin' : `+${line.margin} on a unit`} ·{' '}
+                    {line.quantity} fit your hold
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="note">{hint.note}</p>
+          )}
+        </section>
+      ) : null}
+
+      {hint && hint.tips.length > 0 ? (
+        <section className="map-card-section" aria-label={`What you were told of ${place.name}`}>
+          <h4>Told to you there</h4>
+          <ul className="map-card-prices map-card-tips">
+            {hint.tips.map((tip) => (
+              <li key={tip.item}>
+                <strong>{tip.name}</strong>
+                <span>
+                  {shekels(tip.price)} there, told on day {tip.day}
+                </span>
               </li>
             ))}
           </ul>
-        </>
+          <p className="note">A told price is not a promise.</p>
+        </section>
       ) : null}
-    </section>
+
+      <section className="map-card-section" aria-label={`Threads that answer in ${place.name}`}>
+        <h4>Threads that answer here</h4>
+        {threads.length > 0 ? (
+          <ul className="map-card-threads">
+            {threads.map((thread) => (
+              <li key={thread.id}>
+                <strong>{thread.title}</strong>
+                <span>{thread.next}</span>
+                <small>
+                  {thread.giverName} · {thread.lastChange}
+                </small>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="note">No thread you hold answers in {place.name}.</p>
+        )}
+        {hiddenThreads > 0 ? (
+          <p className="note">
+            And {hiddenThreads} more {hiddenThreads === 1 ? 'thread' : 'threads'} for this port,
+            folded into the Journal.
+          </p>
+        ) : null}
+      </section>
+
+      <div className="actions">
+        {current ? (
+          <button type="button" className="btn small" onClick={onQuarter}>
+            Walk the quarter
+          </button>
+        ) : null}
+        {route?.open ? (
+          <button type="button" className="btn small" onClick={onPassage}>
+            Choose a passage
+          </button>
+        ) : null}
+        {onRegion ? (
+          <button type="button" className="btn small" onClick={onRegion}>
+            See this region
+          </button>
+        ) : null}
+      </div>
+    </aside>
+  )
+}
+
+/**
+ * One building on the quarter sketch: what it affords, who is in it now, and the two
+ * things a map can do for it — speak with a person, or walk in.
+ */
+function QuarterCard({
+  view,
+  onEnter,
+  onSpeak,
+  onClear,
+}: {
+  view: PlaceView
+  onEnter: () => void
+  onSpeak: (character: string) => void
+  onClear: () => void
+}) {
+  return (
+    <aside className="map-card" aria-label={`${view.name} in this quarter`}>
+      <header className="map-card-head">
+        <div>
+          <p className="eyebrow">{placeKindLabel(view.kind)}</p>
+          <h3>{view.name}</h3>
+        </div>
+        <button type="button" className="btn small" onClick={onClear}>
+          Clear
+        </button>
+      </header>
+
+      <p className="place-description">{view.description}</p>
+
+      {view.unavailableNote ? <p className="note">{view.unavailableNote}</p> : null}
+      {gateNotes(view.gates).map((gate) => (
+        <p key={gate.id} className="note" data-gate={gate.id}>
+          {gate.note}
+        </p>
+      ))}
+
+      <h4>People here</h4>
+      {view.cast.length > 0 ? (
+        <ul className="map-card-people">
+          {view.cast.map((person) => (
+            <li key={person.id}>
+              <strong>{person.name}</strong>
+              <span>{person.roles.join(' · ')}</span>
+              <button type="button" className="btn small" onClick={() => onSpeak(person.id)}>
+                Speak
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="note">Nobody you know is here just now.</p>
+      )}
+
+      <div className="actions">
+        <button type="button" className="btn small" onClick={onEnter}>
+          Enter {view.name}
+        </button>
+      </div>
+    </aside>
   )
 }
 
@@ -2774,9 +3415,7 @@ function Market() {
                       </small>
                     </div>
                   </td>
-                  <td data-label="Buy">
-                    {offer.substituteFor ? '—' : shekels(offer.unitPrice)}
-                  </td>
+                  <td data-label="Buy">{offer.substituteFor ? '—' : shekels(offer.unitPrice)}</td>
                   <td data-label="Sell">{shekels(offer.sellUnitPrice)}</td>
                   <td className="market-gain" data-label="Gain / loss">
                     {offer.owned <= 0 ? (
@@ -2833,9 +3472,7 @@ function Market() {
                         className="btn small"
                         disabled={offer.maxSell < 1 || quantity > offer.maxSell}
                         title={
-                          quantity > offer.maxSell
-                            ? `You carry only ${offer.maxSell}.`
-                            : undefined
+                          quantity > offer.maxSell ? `You carry only ${offer.maxSell}.` : undefined
                         }
                         onClick={() => dispatch({ type: 'sell', item: offer.item, quantity })}
                       >
@@ -2867,14 +3504,34 @@ function Roads() {
   const dispatch = useGameStore((s) => s.dispatch)
   const setScreen = useGameStore((s) => s.setScreen)
   const visitPlace = useGameStore((s) => s.visitPlace)
+  const focusTravelRoute = useGameStore((s) => s.focusTravelRoute)
+  const travelRoute = useGameStore((s) => s.travelRoute)
 
   if (!state) return null
   const routes = deriveKnownRoutes(state, index)
+  const here = index.destinations.get(state.player.location)?.name ?? 'here'
+  // A road is only a choice from the ground you stand on. A crossing known between two
+  // other ports belongs to the map, not to a list of things you can do today.
+  const hereRoutes = routes.filter((route) => route.from === state.player.location)
+  const focused = travelRoute ? routes.find((route) => route.id === travelRoute) : undefined
   const booking = state.narrative.booking
   const bookedRoute = booking ? routes.find((route) => route.id === booking.route) : undefined
   const bookedService = booking
     ? bookedRoute?.services.find((service) => service.id === booking.service)
     : undefined
+
+  const cheapestFare = (route: (typeof routes)[number]) => {
+    const fares = [
+      ...route.modes.map((mode) => journeyFare(state, mode)),
+      ...route.services.map((service) => service.fare),
+    ]
+    return fares.length > 0 ? Math.min(...fares) : null
+  }
+  const quickestDays = (route: (typeof routes)[number]) => {
+    const days = route.modes.map((mode) => mode.days)
+    return days.length > 0 ? Math.min(...days) : null
+  }
+
   if (routes.length === 0) {
     return (
       <section className="panel">
@@ -2903,26 +3560,167 @@ function Roads() {
     )
   }
 
+  if (!focused) {
+    return (
+      <section className="panel">
+        <h2>Roads you know</h2>
+        <p className="note">Choose a road from {here}. It opens that crossing’s ways to go.</p>
+        <div className="actions">
+          <button type="button" className="btn small" onClick={() => setScreen('map')}>
+            Back to the map
+          </button>
+        </div>
+        {hereRoutes.length > 0 ? (
+          <ul className="road-board" aria-label={`Roads from ${here}`}>
+            {hereRoutes.map((route) => {
+              const fare = cheapestFare(route)
+              const days = quickestDays(route)
+              return (
+                <li key={route.id}>
+                  <button
+                    type="button"
+                    className={route.usable ? 'road-board-choice' : 'road-board-choice is-shut'}
+                    onClick={() => focusTravelRoute(route.id)}
+                  >
+                    <strong>{route.toName}</strong>
+                    <span className="road-board-route">{route.name}</span>
+                    <span className="road-board-terms">
+                      {route.usable ? (
+                        <>
+                          {days !== null ? `${days} ${days === 1 ? 'day' : 'days'}` : 'Scheduled'}
+                          {fare !== null ? ` · from ${shekels(fare)}` : ''}
+                        </>
+                      ) : (
+                        'Closed'
+                      )}
+                    </span>
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        ) : (
+          <p className="empty">
+            No road you know begins in {here}. Open the map to see where they run.
+          </p>
+        )}
+      </section>
+    )
+  }
+
+  const options = focused.services.length > 0 ? 'scheduled' : 'modes'
+  const serviceEntries = focused.services.map((service) => {
+    const bookedHere = booking?.service === service.id
+    const tooHeavy = cargoWeight(state, index) > service.capacity
+    const shortFare = state.player.money < service.fare
+    const inDays = service.nextDeparture - state.calendar.day
+    const sails = inDays <= 0 ? 'today' : inDays === 1 ? 'tomorrow' : `in ${inDays} days`
+    const blocked = !focused.usable
+      ? (focused.reason ?? 'This crossing is not open.')
+      : booking && !bookedHere
+        ? 'You already hold a place aboard. Give it up before booking another.'
+        : service.cancelled
+          ? (service.cancelNote ?? 'The carrier has cancelled this sailing.')
+          : !service.available
+            ? (service.unavailableNote ?? 'This passage is not open to you yet.')
+            : shortFare
+              ? 'You cannot pay this fare yet.'
+              : tooHeavy
+                ? `Your cargo is too heavy; it takes ${service.capacity} minas.`
+                : null
+    return {
+      service,
+      bookedHere,
+      sails,
+      blocked,
+      disabled: Boolean(
+        booking ||
+        !focused.usable ||
+        service.cancelled ||
+        !service.available ||
+        shortFare ||
+        tooHeavy,
+      ),
+    }
+  })
+  const firstServices = serviceEntries.filter((entry) => entry.blocked === null)
+  const otherServices = firstServices.length > 0 ? serviceEntries.filter((e) => e.blocked) : []
+  const shownServices = firstServices.length > 0 ? firstServices : serviceEntries
+  const serviceCard = (entry: (typeof serviceEntries)[number]) => {
+    const { service, bookedHere, sails, blocked, disabled } = entry
+    return (
+      <article key={service.id} className="service-card">
+        <header className="service-head">
+          <strong>{service.name}</strong>
+          <span className="service-owner">{service.ownerName}</span>
+        </header>
+        <dl className="option-facts">
+          <div>
+            <dt>Departs</dt>
+            <dd>{sails}</dd>
+          </div>
+          <div>
+            <dt>Fare</dt>
+            <dd>{shekels(service.fare)}</dd>
+          </div>
+          <div>
+            <dt>Cargo</dt>
+            <dd>{service.capacity} minas</dd>
+          </div>
+        </dl>
+        {service.delayDays > 0 ? (
+          <p className="note">
+            {service.delayNote ?? `This sailing is ${service.delayDays} day late.`}
+          </p>
+        ) : null}
+        {blocked ? <p className="note">{blocked}</p> : null}
+        {service.description ? (
+          <details className="option-more">
+            <summary>About this passage</summary>
+            <p>{service.description}</p>
+          </details>
+        ) : null}
+        <button
+          type="button"
+          className="btn small"
+          disabled={disabled}
+          onClick={() => dispatch({ type: 'book', route: focused.id, service: service.id })}
+        >
+          {bookedHere ? 'Your place is booked' : 'Book a place'}
+        </button>
+      </article>
+    )
+  }
+
   return (
-    <section className="panel">
-      <h2>Roads you know</h2>
-      <PlaceBack />
-      <p className="note">
-        A passage spends its fare, the grain it eats and the reserve it asks of you. Grain is food
-        for the crossing, not cargo for sale: buy it at any market. <strong>Reserve</strong> is sleep,
-        food, water and nerve in one number; your reserve is {state.player.stamina} of {STAMINA_MAX}{' '}
-        now, and Rest restores it.
+    <section className="panel route-panel">
+      <h2>{focused.toName}</h2>
+      <p className="eyebrow">
+        From {focused.fromName} · {focused.name}
       </p>
-      {booking ? (
+      <div className="actions">
+        <button type="button" className="btn small" onClick={() => setScreen('map')}>
+          Back to the map
+        </button>
+        <button type="button" className="btn small" onClick={() => focusTravelRoute(null)}>
+          Other roads
+        </button>
+      </div>
+      <p className={focused.usable ? 'route-summary' : 'route-summary is-shut'}>
+        {routeKindLabel(focused.kind)}
+        {focused.risk ? ` · ${focused.risk} risk` : ''}
+        {focused.usable ? '' : ` · ${focused.reason ?? 'Not open'}`}
+      </p>
+
+      {booking && booking.route === focused.id ? (
         <aside className="passage-booking" aria-label="Booked passage">
           <h3>Your place aboard</h3>
-          <p>
-            {bookedService?.name ?? 'A scheduled passage'} ·{' '}
-            {bookedRoute?.fromName ?? 'this port'} → {bookedRoute?.toName ?? 'the far end'}.
+          <p className="booking-line">
+            {bookedService?.name ?? 'A scheduled passage'} · {focused.fromName} → {focused.toName}.
           </p>
-          <p className="note">
-            Departs {formatDisplayDate(booking.departureDay)}. Fare paid:{' '}
-            {shekels(booking.farePaid)}. The boat will not wait past its sailing day.
+          <p className="option-line">
+            Departs {formatDisplayDate(booking.departureDay)} · fare paid{' '}
+            {shekels(booking.farePaid)}
           </p>
           <div className="actions">
             {state.calendar.day < booking.departureDay ? (
@@ -2955,200 +3753,203 @@ function Roads() {
           <p className="note">Giving up a place forfeits the fare.</p>
         </aside>
       ) : null}
-      {routes.map((route) => (
-        <article key={route.id} className="route">
-          <h3>{route.name}</h3>
-          <p className="note">
-            {route.fromName} → {route.toName} · {route.kind}
-            {route.risk ? ` · ${route.risk} risk` : ''}
-            {route.usable ? '' : ` · ${route.reason ?? 'Not available'}`}
+      {booking && booking.route !== focused.id ? (
+        <aside className="passage-booking" aria-label="Booked passage elsewhere">
+          <h3>Your place is on another road</h3>
+          <p className="booking-line">
+            {bookedService?.name ?? 'A scheduled passage'} · {bookedRoute?.fromName ?? 'this port'}{' '}
+            → {bookedRoute?.toName ?? 'the far end'}.
           </p>
-          {route.segments.length > 0 ? (
-            <p className="note">
-              Legs: {route.segments.map((segment) => segment.name).join(' → ')}
-            </p>
-          ) : null}
-          {route.waypoints.length > 0 ? (
-            <p className="note">
-              Stops: {route.waypoints.map((waypoint) => waypoint.name).join(' · ')}
-            </p>
-          ) : null}
-          {route.services.length > 0 ? (
-            <div className="passages">
-              <h4>Scheduled passages</h4>
-              {route.services.map((service) => {
-                const bookedHere = booking?.service === service.id
-                const tooHeavy = cargoWeight(state, index) > service.capacity
-                const shortFare = state.player.money < service.fare
-                const disabled =
-                  Boolean(booking) ||
-                  !route.usable ||
-                  service.cancelled ||
-                  !service.available ||
-                  shortFare ||
-                  tooHeavy
-                return (
-                  <div key={service.id} className="service-card">
-                    <strong>{service.name}</strong>
-                    <p className="note">
-                      {service.ownerName} · leaves {formatDisplayDate(service.nextDeparture)} · fare{' '}
-                      {shekels(service.fare)} · cargo up to {service.capacity} minas
-                    </p>
-                    <p>{service.description}</p>
-                    {!route.usable ? (
-                      <span className="note">
-                        This passage is shut to you: {route.reason ?? 'the crossing is not open'}.
-                        Prepare what the road asks for, or choose another road.
-                      </span>
-                    ) : null}
-                    {booking && !bookedHere ? (
-                      <span className="note">
-                        You already hold a place aboard. Give it up before booking another.
-                      </span>
-                    ) : null}
-                    {!service.available ? (
-                      <span className="note">
-                        {service.unavailableNote ?? 'This passage is not open to you yet.'}
-                      </span>
-                    ) : null}
-                    {service.cancelled ? (
-                      <span className="note">
-                        {service.cancelNote ?? 'The carrier has cancelled this sailing.'}
-                      </span>
-                    ) : null}
-                    {service.delayDays > 0 ? (
-                      <span className="note">
-                        {service.delayNote ?? `This sailing is ${service.delayDays} day late.`}
-                      </span>
-                    ) : null}
-                    {tooHeavy ? (
-                      <span className="note">
-                        Your cargo is too heavy for this passage; it takes {service.capacity}{' '}
-                        minas. Sell some cargo or choose a larger passage.
-                      </span>
-                    ) : null}
-                    {shortFare ? (
-                      <span className="note">
-                        You cannot pay this fare yet. Sell cargo, take work, or choose a cheaper{' '}
-                        passage.
-                      </span>
-                    ) : null}
+          <div className="actions">
+            <button
+              type="button"
+              className="btn small"
+              onClick={() => focusTravelRoute(booking.route)}
+            >
+              See your booked road
+            </button>
+          </div>
+        </aside>
+      ) : null}
+
+      <section className="route-options">
+        <h3>{options === 'scheduled' ? 'Scheduled passages' : 'Ways to go'}</h3>
+        {options === 'scheduled' ? (
+          <>
+            <div className="route-option-list">{shownServices.map(serviceCard)}</div>
+            {otherServices.length > 0 ? (
+              <details className="route-alternatives">
+                <summary>Other passages ({otherServices.length})</summary>
+                <div className="route-option-list">{otherServices.map(serviceCard)}</div>
+              </details>
+            ) : null}
+          </>
+        ) : (
+          <ul className="route-mode-list">
+            {focused.modes.map((mode) => {
+              const exertion = exertionOf(mode)
+              const supplies = legCost(state, mode)
+              const tooWeary = state.player.health < exertion
+              const tooHeavy = cargoWeight(state, index) > mode.capacity
+              const fare = journeyFare(state, mode)
+              const shortFare = state.player.money < fare
+              const hazard = focused.hazards[mode.id]
+              const blocked = !focused.usable
+                ? null
+                : tooWeary
+                  ? `This way asks ${exertion} health; you have ${state.player.health}.`
+                  : tooHeavy
+                    ? `This way takes ${mode.capacity} minas of cargo.`
+                    : shortFare
+                      ? 'You cannot pay this fare yet.'
+                      : null
+              return (
+                <li key={mode.id} className="route-mode">
+                  <div className="route-mode-head">
+                    <strong>{mode.name}</strong>
                     <button
                       type="button"
                       className="btn small"
-                      disabled={disabled}
-                      onClick={() =>
-                        dispatch({ type: 'book', route: route.id, service: service.id })
-                      }
+                      disabled={!focused.usable || shortFare || tooWeary || tooHeavy}
+                      onClick={() => dispatch({ type: 'travel', route: focused.id, mode: mode.id })}
                     >
-                      {bookedHere ? 'Your place is booked' : 'Book a place'}
+                      Take passage to {focused.toName}
                     </button>
                   </div>
-                )
-              })}
-            </div>
-          ) : null}
-          <ul className="list">
-            {route.modes.map((mode) => {
-              const exertion = exertionOf(mode)
-              const provisions = mode.provisions ?? 0
-              const grain =
-                state.player.inventory.find((entry) => entry.item === PASSAGE_PROVISION)
-                  ?.quantity ?? 0
-              const tooWeary = state.player.stamina < exertion
-              const unfed = grain < provisions
-              const fare = journeyFare(state, mode)
-              const hazard = route.hazards[mode.id]
-              return (
-                <li key={mode.id} className="passage-card">
-                  <strong>{mode.name}</strong>
-                  <dl className="passage-facts">
-                    <div>
-                      <dt>Fare</dt>
-                      <dd>{shekels(fare)}</dd>
-                    </div>
+                  <dl className="option-facts">
                     <div>
                       <dt>Days</dt>
                       <dd>{mode.days}</dd>
+                    </div>
+                    <div>
+                      <dt>Fare</dt>
+                      <dd>{shekels(fare)}</dd>
                     </div>
                     <div>
                       <dt>Cargo</dt>
                       <dd>{mode.capacity} minas</dd>
                     </div>
                     <div>
-                      <dt>Reserve</dt>
+                      <dt>Health</dt>
                       <dd>{exertion}</dd>
                     </div>
                     <div>
-                      <dt>Grain</dt>
-                      <dd>{provisions > 0 ? provisions : 'none'}</dd>
+                      <dt>Food / Water each leg</dt>
+                      <dd>
+                        {supplies.food} / {supplies.water} days
+                      </dd>
                     </div>
                     <div>
                       <dt>Risk</dt>
                       <dd>{hazard ? `${hazard.chance}% ${hazard.band}` : 'none known'}</dd>
                     </div>
                   </dl>
-                  <span className="note">{mode.description}</span>
-                  {hazard ? (
-                    <span className="note">
-                      Road risk
-                      {hazard.factors.length > 0
-                        ? ` · ${hazard.factors
-                            .map(
-                              (factor) =>
-                                `${factor.label} ${factor.delta > 0 ? '+' : ''}${factor.delta}`,
-                            )
-                            .join(' · ')}`
-                        : ''}
-                    </span>
-                  ) : null}
-                  {state.player.money < fare ? (
-                    <span className="note">You cannot pay this fare yet.</span>
-                  ) : null}
-                  {tooWeary ? (
-                    <span className="note">
-                      You do not have the strength for this passage. Rest first.
-                    </span>
-                  ) : null}
-                  {unfed ? (
-                    <span className="note">
-                      You need {provisions} grain for this passage and carry {grain}. Buy grain at the
-                      market.
-                    </span>
-                  ) : null}
-                  {route.services.length === 0 ? (
-                    <button
-                      type="button"
-                      className="btn small"
-                      disabled={
-                        !route.usable || state.player.money < fare || tooWeary || unfed
-                      }
-                      onClick={() => dispatch({ type: 'travel', route: route.id, mode: mode.id })}
-                    >
-                      Take passage to {route.toName}
-                    </button>
+                  {blocked ? <p className="note">{blocked}</p> : null}
+                  {mode.description ? (
+                    <details className="option-more">
+                      <summary>About this way</summary>
+                      <p>{mode.description}</p>
+                    </details>
                   ) : null}
                 </li>
               )
             })}
           </ul>
-          {route.services.length > 0 ? (
-            <p className="note">
-              This crossing runs to a schedule. Book one of the passages above; an unbooked boat
-              will not take you.
-            </p>
-          ) : null}
-        </article>
-      ))}
-      <aside className="closed-road" aria-label="Closed road">
-        <h3>Inland road</h3>
+        )}
+      </section>
+
+      <details className="route-way">
+        <summary>The way there</summary>
+        {focused.segments.length > 0 ? (
+          <p className="note">
+            Legs: {focused.segments.map((segment) => segment.name).join(' → ')}
+          </p>
+        ) : null}
+        {focused.waypoints.length > 0 ? (
+          <p className="note">
+            Stops: {focused.waypoints.map((waypoint) => waypoint.name).join(' · ')}
+          </p>
+        ) : null}
+      </details>
+      <details className="route-legend">
+        <summary>What a passage asks</summary>
         <p>
-          The inland road is closed to you. The gate scribes will not write a pass for a stranger,
-          and no master here will take silver for a road he cannot guarantee. This is a closed door,
-          not a crossing you have failed to find.
+          A passage spends its fare and the health the departure asks. Food and Water are spent at
+          each leg boundary; they are day-counts, not cargo for sale. <strong>Health</strong> is
+          sleep and nerve in one number; your health is {state.player.health} of {HEALTH_MAX} now,
+          and Rest restores it.
         </p>
-      </aside>
+      </details>
     </section>
+  )
+}
+
+function routeKindLabel(kind: string): string {
+  switch (kind) {
+    case 'sea':
+      return 'By sea'
+    case 'river':
+      return 'By river'
+    case 'road':
+      return 'By road'
+    case 'pass':
+      return 'Through the pass'
+    case 'canyon':
+      return 'Through the canyon'
+    case 'desert':
+      return 'Across the desert'
+    case 'steppe':
+      return 'Across the steppe'
+    case 'coastal':
+      return 'Along the coast'
+    default:
+      return kind
+  }
+}
+function TravelMap({ view }: { view: TravelMapView }) {
+  const percent = Math.round(view.progress * 100)
+  const stopsLeft = view.stops.filter((stop) => !stop.reached).length
+  const next = view.nextStop ? `Next: ${view.nextStop}` : 'The destination is in sight.'
+
+  return (
+    <figure
+      className="travel-map"
+      aria-label={`The crossing from ${view.origin.name} to ${view.destination.name}`}
+    >
+      <div className="travel-map-head">
+        <p className="eyebrow">The crossing</p>
+        <p className="travel-map-ends">
+          {view.origin.name} to {view.destination.name}
+        </p>
+      </div>
+      <Sketch
+        regions={[]}
+        places={[]}
+        routes={[]}
+        features={[]}
+        label={`The crossing from ${view.origin.name} to ${view.destination.name}, day ${view.day.current} of ${view.day.total}`}
+        viewBox={view.viewBox}
+        travel={view}
+      />
+      <figcaption className="travel-map-note">
+        <span>
+          Day {view.day.current} of {view.day.total} · {view.daysRemaining}{' '}
+          {view.daysRemaining === 1 ? 'day' : 'days'} remaining
+        </span>
+        <span>
+          {next}
+          {stopsLeft > 0 ? ` · ${stopsLeft} ${stopsLeft === 1 ? 'stop' : 'stops'} left` : ''}
+        </span>
+      </figcaption>
+      <progress
+        className="travel-progress"
+        max={100}
+        value={percent}
+        aria-label={`Progress: ${percent}% of the crossing`}
+      >
+        {percent}%
+      </progress>
+    </figure>
   )
 }
 
@@ -3159,32 +3960,45 @@ function Journey() {
   if (!state) return null
   const view = deriveJourney(state, index)
   if (!view) return <p className="empty">You are not traveling.</p>
+  const map = deriveTravelMap(state, index)
 
   return (
-    <section className="panel">
-      <h2>{view.routeName}</h2>
-      <p>
-        {view.modeName}, from {view.origin} to {view.destination}. Departed {view.departedAt}; due{' '}
-        {view.arrivesAt}.
-      </p>
-      <dl className="facts">
+    <section className="panel journey-panel">
+      <header className="journey-head">
         <div>
-          <dt>Days remaining</dt>
-          <dd>{view.daysRemaining}</dd>
+          <p className="eyebrow">On the road</p>
+          <h2>{view.routeName}</h2>
+          <p className="journey-route">
+            {view.modeName}, from {view.origin} to {view.destination}. Due {view.arrivesAt}.
+          </p>
         </div>
-        <div>
-          <dt>Stops remaining</dt>
-          <dd>{view.stopsRemaining}</dd>
-        </div>
-      </dl>
-      <AmbientPassage entry={deriveAmbient(state, index, 'travel')} label="On the water" />
+      </header>
 
-      <p className="note">
-        The crossing pauses when something happens. Answer the scene and the boat goes on.
-      </p>
-      {view.stops.length > 0 ? (
-        <>
-          <h3>Stops on this crossing</h3>
+      <div className="journey-overview">
+        {map ? <TravelMap view={map} /> : null}
+        <div className="journey-brief">
+          <SurvivalStrip
+            health={view.health}
+            healthMax={view.healthMax}
+            food={view.food}
+            water={view.water}
+          />
+          <p className="note">
+            The crossing pauses when something happens. Answer the scene and the boat goes on.
+          </p>
+        </div>
+      </div>
+
+      <details className="status-fold">
+        <summary>
+          <h3>Stops, water and road work ({view.stops.length})</h3>
+        </summary>
+        <AmbientPassage
+          entry={deriveAmbient(state, index, 'travel')}
+          label="On the water"
+          showArt={false}
+        />
+        {view.stops.length > 0 ? (
           <ul className="list">
             {view.stops.map((stop) => (
               <li key={stop.id}>
@@ -3196,9 +4010,65 @@ function Journey() {
               </li>
             ))}
           </ul>
-        </>
-      ) : null}
+        ) : null}
+        <RoadActions />
+      </details>
     </section>
+  )
+}
+
+/**
+ * The road's authored work, kept behind the one fold so the default crossing stays
+ * within its layout budget. Each button states its day cost and its visible risk.
+ */
+function RoadActions() {
+  const state = useGameStore((s) => s.state)
+  const dispatch = useGameStore((s) => s.dispatch)
+  if (!state) return null
+  const options = roadActionOptions(state)
+
+  return (
+    <div className="road-actions">
+      <p className="note">
+        A day of road work is a choice, not a turn. A failed hunt or a dry well makes the next leg
+        dearer; it does not end the run.
+      </p>
+      <div className="road-action-grid">
+        {options.map((option) => (
+          <button
+            key={option.id}
+            type="button"
+            className="btn"
+            disabled={!option.available}
+            title={option.reason ?? `${option.cost} · ${option.risk}`}
+            onClick={() => dispatch({ type: 'survivalAction', action: option.id })}
+          >
+            {option.label}
+            <small>
+              {option.cost} · {option.reason ?? option.risk}
+            </small>
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function ThreadRows({ rows, empty }: { rows: ThreadView[]; empty: string }) {
+  if (rows.length === 0) return <p className="empty">{empty}</p>
+  return (
+    <ul className="list thread-list">
+      {rows.map((thread) => (
+        <li key={thread.id}>
+          <strong>{thread.title}</strong>
+          <span className="note"> · {thread.state}</span>
+          <div>{thread.next}</div>
+          <p className="note">
+            {thread.giverName} · return to {thread.returnName} · {thread.lastChange}
+          </p>
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -3206,7 +4076,7 @@ function Journal() {
   const state = useGameStore((s) => s.state)
   const index = useGameStore((s) => s.index)
   const log = useGameStore((s) => s.dialogueLog)
-  const [tab, setTab] = useState<'entries' | 'log'>('entries')
+  const [tab, setTab] = useState<'threads' | 'entries' | 'log'>('entries')
   const [selected, setSelected] = useState<string | null>(null)
   const [query, setQuery] = useState('')
   const [logQuery, setLogQuery] = useState('')
@@ -3215,6 +4085,8 @@ function Journal() {
   if (!state) return null
 
   const entries = deriveJournal(state, index)
+  const threads = deriveThreads(state, index)
+  const board = deriveTownBoard(state, index)
   const shown = filterJournalEntries(entries, query)
   // Keep the open entry if the filter still holds it; otherwise fall back to the newest.
   const active = shown.find((entry) => entry.id === selected) ?? shown[0]
@@ -3227,10 +4099,13 @@ function Journal() {
     <section className="panel">
       <h2>Journal</h2>
       <p className="note">
-        What the traveler wrote, newest first, and everything said since coming ashore.
+        What is open, what the traveler wrote, and everything said since coming ashore.
       </p>
 
       <div className="tabs" role="group" aria-label="Journal views">
+        <button type="button" aria-pressed={tab === 'threads'} onClick={() => setTab('threads')}>
+          Threads <span className="tab-count">{threads.length}</span>
+        </button>
         <button type="button" aria-pressed={tab === 'entries'} onClick={() => setTab('entries')}>
           Entries <span className="tab-count">{entries.length}</span>
         </button>
@@ -3239,7 +4114,48 @@ function Journal() {
         </button>
       </div>
 
-      {tab === 'entries' ? (
+      {tab === 'threads' ? (
+        <div className="thread-ledger">
+          <p className="note">
+            What is open, for whom, and where to return. Read from contracts, promises and stories;
+            nothing here is kept as a separate quest record.
+          </p>
+          {threads.length === 0 ? (
+            <p className="empty">Nothing is open. Ask at the gate or in the market.</p>
+          ) : (
+            <>
+              <section
+                className="town-board"
+                aria-label={`Threads answerable at ${board.placeName}`}
+              >
+                <h3>At this port</h3>
+                <p className="note">
+                  Only what can be answered here, and never more than five. The rest wait in the
+                  full ledger.
+                </p>
+                <ThreadRows rows={board.threads} empty="No thread waits at this port." />
+                {board.hidden > 0 ? (
+                  <p className="note">
+                    {board.hidden} more
+                    {board.hidden === 1 ? ' thread waits' : ' threads wait'} at this port; the board
+                    keeps five.
+                  </p>
+                ) : null}
+              </section>
+              <details className="thread-ledger-all">
+                <summary>All threads ({threads.length})</summary>
+                <p className="note">
+                  Every open thread, wherever it returns. This is the full ledger, not the board.
+                </p>
+                <ThreadRows
+                  rows={threads}
+                  empty="Nothing is open. Ask at the gate or in the market."
+                />
+              </details>
+            </>
+          )}
+        </div>
+      ) : tab === 'entries' ? (
         entries.length === 0 ? (
           <p className="empty">Nothing written yet.</p>
         ) : (
@@ -3510,7 +4426,7 @@ function interpreterLine(index: ContentIndex, id: string): string | null {
       ]),
     ),
   ]
-  return `Interpreter: ${names.join(' ↔ ')} · ${interpreter.fee} shekels`
+  return `Interpreter: ${names.join(' ↔ ')} · ${shekels(interpreter.fee)}`
 }
 
 function LanguageRow({
@@ -3528,7 +4444,8 @@ function LanguageRow({
         {showProgress && language.family ? `${language.family} · ` : ''}
         {showProgress && language.script ? `${language.script} · ` : ''}
         {language.tier}
-        {showProgress && language.through ? ` (through ${language.through})` : ''}{' · '}
+        {showProgress && language.through ? ` (through ${language.through})` : ''}
+        {' · '}
         {language.xp} xp
         {showProgress && language.studied
           ? language.nextTier
@@ -3613,9 +4530,9 @@ function Cargo() {
 
       <h3>What this cargo could fetch</h3>
       <p className="note">
-        Only markets you have actually visited. “Here asks” is what this harbor charges for a
-        unit; “here pays” is what it gives. The difference compares the best known sale with the
-        better of those two local prices, so it is a likely unit gain, not a promise.
+        Only markets you have actually visited. “Here asks” is what this harbor charges for a unit;
+        “here pays” is what it gives. The difference compares the best known sale with the better of
+        those two local prices, so it is a likely unit gain, not a promise.
       </p>
       {comparisons.length === 0 ? (
         <p className="empty">There is no market here to compare.</p>
@@ -3627,7 +4544,9 @@ function Cargo() {
                 {entry.name} × {entry.quantity}
               </strong>
               <span>
-                {entry.currentBuy === null ? 'This market does not sell it' : `Here asks ${entry.currentBuy}`}
+                {entry.currentBuy === null
+                  ? 'This market does not sell it'
+                  : `Here asks ${entry.currentBuy}`}
                 {entry.currentSell === null ? '' : ` · here pays ${entry.currentSell}`}
               </span>
               {entry.bestSale === null || entry.bestMarket === null ? (
@@ -3660,8 +4579,8 @@ function Settings() {
       <TextSizeControl />
       <NameToneControl />
       <p className="note">
-        Color names sets places in bronze and people in ink-blue wherever they are named in
-        the prose. Turn it off for plain text.
+        Color names sets places in bronze and people in ink-blue wherever they are named in the
+        prose. Turn it off for plain text.
       </p>
 
       <h3>Play</h3>

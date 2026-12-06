@@ -14,7 +14,7 @@
   },
   "nodes": {
     "gate": {
-      "text": "The gate is closing. The man behind the board has a stylus he has not yet wet and a piece of bread on the wall beside him that he has forgotten. He looks at your hands before he looks at your face.\n\n\"Name. Cargo. And **whether you have been in this harbor before**.\" He says it the way a man says a list he has said all day. Behind him a porter is arguing with a scribe about a jar, and neither of them is winning.",
+      "text": "The gate is closing. The man behind the board has a stylus he has not yet wet and a piece of bread on the wall beside him that he has forgotten. He looks at your hands before he looks at your face.\n\n\"Name. Cargo. And **whether you have been in this harbor before**.\" He says it flatly. He has said it all day. Behind him a porter is arguing with a scribe about a jar, and neither of them is winning.",
       "choices": [
         {
           "text": "Give your name, and declare your two jars of oil.",
@@ -42,7 +42,8 @@
           ],
           "next": "ledger",
           "id": "give-your-name-and",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You give your name, and declare your two jars of oil. It costs you 3 shekels. Something between you eases."
         },
         {
           "text": "Give your name, and say nothing about the cargo.",
@@ -53,7 +54,8 @@
           ],
           "next": "silence",
           "id": "give-your-name-and-2",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You give your name, and say nothing about the cargo. The choice is made, and it will be remembered."
         },
         {
           "text": "Show him the palace seal and say nothing.",
@@ -79,7 +81,8 @@
           "next": "seal",
           "id": "show-him-the-palace",
           "intent": "help",
-          "hiddenWhenUnavailable": true
+          "hiddenWhenUnavailable": true,
+          "outcome": "You show him the palace seal and say nothing. Those who count such things will remember."
         }
       ]
     },

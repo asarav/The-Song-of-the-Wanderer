@@ -2,9 +2,9 @@
   "version": 1,
   "dialogues": {
     "dlg.ugarit.amnit.meeting": {
-      "hash": "6226d54e13c610a1",
-      "reason": "Record the consequences the playtest review flagged: Amnit's 'I will bring two' writes journal.slice.amnit-met, the grain-share-taken and Ada tin contract nodes gain a closing beat, and the caravan word/labour help answers spend or restore 1 stamina with a closing beat; no condition or route changes",
-      "updatedAt": "2026-12-01T02:12:45.874Z"
+      "hash": "4fe2f51dae8ccccf",
+      "reason": "M9-T08b: Amnit harbour and archive north answers now return to their gated hubs, and mystery/story/hymn probes declare ending",
+      "updatedAt": "2026-12-05T06:22:42.107Z"
     },
     "dlg.cyprus.ada.smithy": {
       "hash": "693357ef0c77ced3",
@@ -17,9 +17,9 @@
       "updatedAt": "2026-12-01T00:15:56.426Z"
     },
     "dlg.cyprus.arrival": {
-      "hash": "65a298f550d1aab7",
-      "reason": "M7-T03c playtest: the crossing always calls a word in the bow, the inn's lodging is shut to travellers Shipti cannot name until they carry the reference, and the harbour talk fires once",
-      "updatedAt": "2026-11-29T03:28:56.214Z"
+      "hash": "234880632a73644c",
+      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
+      "updatedAt": "2026-12-04T03:31:09.124Z"
     },
     "dlg.cyprus.copper-offer": {
       "hash": "79022388bde61938",
@@ -27,9 +27,9 @@
       "updatedAt": "2026-11-29T16:47:46.776Z"
     },
     "dlg.cyprus.kinyras.meeting": {
-      "hash": "86af68d83f1faabe",
-      "reason": "M7b stance moves, T12d Cyprus ship share, and M9 Tiro inland-road question",
-      "updatedAt": "2026-11-30T02:45:42.482Z"
+      "hash": "46ceb44ed3d2e63f",
+      "reason": "M9-T08b: scenes declare where they happen (place, or anywhere) and Amnit's gate offers an inland-road probe with an unlockRoute effect; no new effect kind, region or currency",
+      "updatedAt": "2026-12-04T00:15:08.645Z"
     },
     "dlg.cyprus.night-kiln": {
       "hash": "c5d0469f7dfd9a17",
@@ -52,14 +52,14 @@
       "updatedAt": "2026-11-30T03:58:20.724Z"
     },
     "dlg.travel.cargo-shift": {
-      "hash": "e83df8bc650f9151",
-      "reason": "M4b model migration: stable choice ids, intents and scene contracts",
-      "updatedAt": "2026-11-28T00:46:40.339Z"
+      "hash": "37aebd68c4f3bb8d",
+      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
+      "updatedAt": "2026-12-04T03:31:09.124Z"
     },
     "dlg.travel.checkpoint": {
-      "hash": "aace62f8deea1159",
-      "reason": "M7-T12b: Ilu-habdu's named retainer, wage promise and patrol edge",
-      "updatedAt": "2026-11-30T00:03:29.121Z"
+      "hash": "60d01cc342e548a8",
+      "reason": "M9-T08b second playtest: Ilu-habdu's crossing is named and a wage-settled return beat opens after the Cyprus crossing",
+      "updatedAt": "2026-12-04T22:40:29.024Z"
     },
     "dlg.travel.exhaustion": {
       "hash": "8eaccc4632616522",
@@ -72,24 +72,24 @@
       "updatedAt": "2026-11-28T00:46:40.339Z"
     },
     "dlg.travel.harbour-talk": {
-      "hash": "bba34ec557cfcd42",
-      "reason": "M7-T03c: the checkpoint offers the customs line and the master's word now grants the reference; the harbour talk closes on a beat",
-      "updatedAt": "2026-11-29T03:03:01.433Z"
+      "hash": "6c18f63a652a33ee",
+      "reason": "ADR-0052: prose is plain; the checkpoint reason drops a comparison",
+      "updatedAt": "2026-12-05T23:24:16.420Z"
     },
     "dlg.travel.peril-fever": {
-      "hash": "e572d10be9215aaf",
-      "reason": "M4b model migration: stable choice ids, intents and scene contracts",
-      "updatedAt": "2026-11-28T00:46:40.339Z"
+      "hash": "a7bcb3ea7ba39669",
+      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
+      "updatedAt": "2026-12-04T03:31:09.124Z"
     },
     "dlg.travel.peril-thirst": {
-      "hash": "536d03c9d69541ac",
-      "reason": "M4b model migration: stable choice ids, intents and scene contracts",
-      "updatedAt": "2026-11-28T00:46:40.339Z"
+      "hash": "dd35855da6bd27d6",
+      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
+      "updatedAt": "2026-12-04T03:31:09.124Z"
     },
     "dlg.travel.peril-wreck": {
-      "hash": "6c03f6ad6e28feaa",
-      "reason": "M4b model migration: stable choice ids, intents and scene contracts",
-      "updatedAt": "2026-11-28T00:46:40.339Z"
+      "hash": "159cedd9f3a6c979",
+      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
+      "updatedAt": "2026-12-04T03:31:09.124Z"
     },
     "dlg.travel.quiet-night": {
       "hash": "82591cd1b3cc0262",
@@ -102,29 +102,29 @@
       "updatedAt": "2026-11-28T00:46:40.339Z"
     },
     "dlg.travel.rescue-caravan": {
-      "hash": "2f42aa78a110e98d",
-      "reason": "Record the consequences the playtest review flagged: Amnit's 'I will bring two' writes journal.slice.amnit-met, the grain-share-taken and Ada tin contract nodes gain a closing beat, and the caravan word/labour help answers spend or restore 1 stamina with a closing beat; no condition or route changes",
-      "updatedAt": "2026-12-01T02:12:45.874Z"
+      "hash": "ccfc3947464c2b49",
+      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
+      "updatedAt": "2026-12-04T03:31:09.124Z"
     },
     "dlg.travel.rescue-healer": {
-      "hash": "2128f3f30d23c72e",
-      "reason": "M4b model migration: stable choice ids, intents and scene contracts",
-      "updatedAt": "2026-11-28T00:46:40.339Z"
+      "hash": "6dfdc11fba191871",
+      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
+      "updatedAt": "2026-12-04T03:31:09.124Z"
     },
     "dlg.travel.rescue-patrol": {
-      "hash": "f9d1c5c769523cd5",
-      "reason": "M4b model migration: stable choice ids, intents and scene contracts",
-      "updatedAt": "2026-11-28T00:46:40.339Z"
+      "hash": "3226b1f3e1927ac2",
+      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
+      "updatedAt": "2026-12-04T03:31:09.124Z"
     },
     "dlg.travel.spring": {
-      "hash": "ea8196f9b65bd967",
-      "reason": "Playtest revision: directional promises, result nodes, scene exits and corrected continuity",
-      "updatedAt": "2026-11-28T03:37:37.048Z"
+      "hash": "f4529ecb83e53c41",
+      "reason": "M9b-T03: authored spring scenes restore Food and Water and clear hunger and thirst",
+      "updatedAt": "2026-12-04T03:47:57.411Z"
     },
     "dlg.travel.squall": {
-      "hash": "2628c1452f215ebc",
-      "reason": "M4b model migration: stable choice ids, intents and scene contracts",
-      "updatedAt": "2026-11-28T00:46:40.339Z"
+      "hash": "3a5d927d54e308be",
+      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
+      "updatedAt": "2026-12-04T03:31:09.124Z"
     },
     "dlg.travel.wreckage": {
       "hash": "18012ad6225bd1b6",
@@ -137,9 +137,9 @@
       "updatedAt": "2026-11-28T00:46:40.339Z"
     },
     "dlg.ugarit.belet.temple": {
-      "hash": "455ad984a62aca20",
-      "reason": "M7b stance moves, T12d Cyprus ship share, and M9 Tiro inland-road question",
-      "updatedAt": "2026-11-30T02:45:42.482Z"
+      "hash": "c76459ad6aa560dc",
+      "reason": "T08 rewrote dlg.ugarit.belet.arc so the sung, copied and forced routes end in their own settled node instead of one shared ending, and made the belet.temple stance reasons match the rewritten choice wording; no flag, money, health or relationship mechanic changed.",
+      "updatedAt": "2026-12-03T22:35:50.704Z"
     },
     "dlg.ugarit.faction-request": {
       "hash": "6c450c28d987d694",
@@ -147,9 +147,9 @@
       "updatedAt": "2026-11-29T01:49:28.205Z"
     },
     "dlg.ugarit.hannu.gate": {
-      "hash": "86bab75ba9e9d664",
-      "reason": "M7-T06c contract offers and turn-ins are authored choices in Amnit's, Ada's and Hannu's conversations",
-      "updatedAt": "2026-11-29T21:19:00.045Z"
+      "hash": "6d15f25bf6cca263",
+      "reason": "M9-T08b: scenes declare where they happen (place, or anywhere) and Amnit's gate offers an inland-road probe with an unlockRoute effect; no new effect kind, region or currency",
+      "updatedAt": "2026-12-04T00:15:08.645Z"
     },
     "dlg.ugarit.letter": {
       "hash": "353b5fbeceb20512",
@@ -207,9 +207,9 @@
       "updatedAt": "2026-11-29T15:51:42.755Z"
     },
     "dlg.ugarit.gate-queue": {
-      "hash": "77421f70372bfa2b",
-      "reason": "M7-T13: checkpoint force route, gate deferral and salt-caravan routes change dialogue mechanics",
-      "updatedAt": "2026-11-29T23:31:06.034Z"
+      "hash": "89bd0f2ba3218f74",
+      "reason": "M9-T05 added interpreter fee, language and knowledge answers using only existing effects; no new mechanic, effect kind, region or currency.",
+      "updatedAt": "2026-12-03T01:48:40.740Z"
     },
     "dlg.ugarit.water-line": {
       "hash": "498bee9ff5c00c1d",
@@ -242,9 +242,9 @@
       "updatedAt": "2026-11-29T00:27:43.576Z"
     },
     "dlg.ugarit.archive.baskets": {
-      "hash": "2075d22ee29e51b9",
-      "reason": "bounded slice breadth pass: two places, six scenes, journals and stories",
-      "updatedAt": "2026-11-29T00:27:43.576Z"
+      "hash": "2bf1ec38499592e3",
+      "reason": "M9-T08b: Amnit harbour and archive north answers now return to their gated hubs, and mystery/story/hymn probes declare ending",
+      "updatedAt": "2026-12-05T06:22:42.107Z"
     },
     "dlg.ugarit.archive.lamp": {
       "hash": "01c1992642edd10e",
@@ -267,19 +267,19 @@
       "updatedAt": "2026-11-29T23:31:06.034Z"
     },
     "dlg.ugarit.ilu-habdu": {
-      "hash": "ffa45336e27f8e1d",
-      "reason": "M7-T12b: Ilu-habdu's named retainer, wage promise and patrol edge",
-      "updatedAt": "2026-11-30T00:03:29.121Z"
+      "hash": "5b8ac70716a70fae",
+      "reason": "ADR-0051: a price told by a broker or a returning driver is learned as knowledge, so the map can hover it once seen",
+      "updatedAt": "2026-12-05T22:38:25.642Z"
     },
     "dlg.cyprus.hospitality": {
-      "hash": "fcab3fa30c90054c",
-      "reason": "T07c/T08 add availability, hospitality scenes and a harbour-board outcome",
-      "updatedAt": "2026-11-30T01:40:15.189Z"
+      "hash": "55c2c44e44ccc0c3",
+      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
+      "updatedAt": "2026-12-04T03:31:09.124Z"
     },
     "dlg.ugarit.hospitality": {
-      "hash": "0e5d5bf7ddfc8496",
-      "reason": "T07c/T08 add availability, hospitality scenes and a harbour-board outcome",
-      "updatedAt": "2026-11-30T01:40:15.189Z"
+      "hash": "7dc27748fbbe62d9",
+      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
+      "updatedAt": "2026-12-04T03:31:09.124Z"
     },
     "dlg.ugarit.law": {
       "hash": "484902b5acee767a",
@@ -287,9 +287,194 @@
       "updatedAt": "2026-11-30T01:40:15.189Z"
     },
     "dlg.cyprus.amnit.collection": {
-      "hash": "25bf71a9788614ae",
-      "reason": "M8b hardening: the collection's return entry and cleared deferral flag add the played return path; choices and a flag write only, no engine mechanic changed",
-      "updatedAt": "2026-12-01T00:15:56.426Z"
+      "hash": "d41b2b139d6ee6bd",
+      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
+      "updatedAt": "2026-12-04T03:31:09.124Z"
+    },
+    "dlg.byblos.abiram.meet": {
+      "hash": "1d65e84d7a191b76",
+      "reason": "M9-T05 added interpreter fee, language and knowledge answers using only existing effects; no new mechanic, effect kind, region or currency.",
+      "updatedAt": "2026-12-03T01:48:40.740Z"
+    },
+    "dlg.byblos.abiram.refused": {
+      "hash": "028994f72937490a",
+      "reason": "M9 arcs now start at the resolution beat; the director keeps a presented beat current until its scene ends.",
+      "updatedAt": "2026-12-02T00:25:21.081Z"
+    },
+    "dlg.byblos.abiram.resolve": {
+      "hash": "bff71d7ec94e1898",
+      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
+      "updatedAt": "2026-12-04T03:31:09.124Z"
+    },
+    "dlg.byblos.abiram.settled": {
+      "hash": "028994f72937490a",
+      "reason": "M9 arcs now start at the resolution beat; the director keeps a presented beat current until its scene ends.",
+      "updatedAt": "2026-12-02T00:25:21.081Z"
+    },
+    "dlg.byblos.nebet": {
+      "hash": "84bc574b5dfa1a12",
+      "reason": "M9-T05 added interpreter fee, language and knowledge answers using only existing effects; no new mechanic, effect kind, region or currency.",
+      "updatedAt": "2026-12-03T01:48:40.740Z"
+    },
+    "dlg.cyprus.kinyras.arc": {
+      "hash": "12bb116ac4e8a23d",
+      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
+      "updatedAt": "2026-12-04T03:31:09.124Z"
+    },
+    "dlg.cyprus.kinyras.refused": {
+      "hash": "619fbdc6f1f74bdd",
+      "reason": "M9 arcs now start at the resolution beat; the director keeps a presented beat current until its scene ends.",
+      "updatedAt": "2026-12-02T00:25:21.081Z"
+    },
+    "dlg.cyprus.kinyras.settled": {
+      "hash": "619fbdc6f1f74bdd",
+      "reason": "M9 arcs now start at the resolution beat; the director keeps a presented beat current until its scene ends.",
+      "updatedAt": "2026-12-02T00:25:21.081Z"
+    },
+    "dlg.hattusa.kupanta": {
+      "hash": "f3f331f3d290aa1f",
+      "reason": "M9-T05 added interpreter fee, language and knowledge answers using only existing effects; no new mechanic, effect kind, region or currency.",
+      "updatedAt": "2026-12-03T01:48:40.740Z"
+    },
+    "dlg.kadesh.ahat-milku": {
+      "hash": "2735159fec684142",
+      "reason": "M9-T05 added interpreter fee, language and knowledge answers using only existing effects; no new mechanic, effect kind, region or currency.",
+      "updatedAt": "2026-12-03T01:48:40.740Z"
+    },
+    "dlg.kadesh.teshub-milku.meet": {
+      "hash": "85d9b823ea95dbac",
+      "reason": "M9 ending scenes gained a terminal closing beat and the two major first-meeting graphs gained a memory entry; no new mechanic, effect kind, region or currency was introduced.",
+      "updatedAt": "2026-12-01T23:58:19.238Z"
+    },
+    "dlg.kadesh.teshub.refused": {
+      "hash": "66986ec103e3dd0f",
+      "reason": "M9 arcs now start at the resolution beat; the director keeps a presented beat current until its scene ends.",
+      "updatedAt": "2026-12-02T00:25:21.081Z"
+    },
+    "dlg.kadesh.teshub-milku.resolve": {
+      "hash": "6d778651b619d72c",
+      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
+      "updatedAt": "2026-12-04T03:31:09.124Z"
+    },
+    "dlg.kadesh.teshub.settled": {
+      "hash": "66986ec103e3dd0f",
+      "reason": "M9 arcs now start at the resolution beat; the director keeps a presented beat current until its scene ends.",
+      "updatedAt": "2026-12-02T00:25:21.081Z"
+    },
+    "dlg.knossos.kore": {
+      "hash": "5bed2b730a7b82b8",
+      "reason": "M9-T05 added interpreter fee, language and knowledge answers using only existing effects; no new mechanic, effect kind, region or currency.",
+      "updatedAt": "2026-12-03T01:48:40.740Z"
+    },
+    "dlg.mycena.klymenos": {
+      "hash": "16c087196ca3bd9e",
+      "reason": "M9-T05 added interpreter fee, language and knowledge answers using only existing effects; no new mechanic, effect kind, region or currency.",
+      "updatedAt": "2026-12-03T01:48:40.740Z"
+    },
+    "dlg.pylos.echephron": {
+      "hash": "5225c7a30c48627c",
+      "reason": "M9-T05 added interpreter fee, language and knowledge answers using only existing effects; no new mechanic, effect kind, region or currency.",
+      "updatedAt": "2026-12-03T01:48:40.740Z"
+    },
+    "dlg.rhodes.iason": {
+      "hash": "5eb14ef6e7e62001",
+      "reason": "M9-T05 added interpreter fee, language and knowledge answers using only existing effects; no new mechanic, effect kind, region or currency.",
+      "updatedAt": "2026-12-03T01:48:40.740Z"
+    },
+    "dlg.ugarit.belet.arc": {
+      "hash": "1d13d3325a06d867",
+      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
+      "updatedAt": "2026-12-04T03:31:09.124Z"
+    },
+    "dlg.ugarit.belet.refused": {
+      "hash": "da3c090b727cd4b9",
+      "reason": "M9 arcs now start at the resolution beat; the director keeps a presented beat current until its scene ends.",
+      "updatedAt": "2026-12-02T00:25:21.081Z"
+    },
+    "dlg.ugarit.belet.settled": {
+      "hash": "da3c090b727cd4b9",
+      "reason": "M9 arcs now start at the resolution beat; the director keeps a presented beat current until its scene ends.",
+      "updatedAt": "2026-12-02T00:25:21.081Z"
+    },
+    "dlg.ugarit.hannu.arc": {
+      "hash": "db433f1c469e9783",
+      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
+      "updatedAt": "2026-12-04T03:31:09.124Z"
+    },
+    "dlg.ugarit.hannu.refused": {
+      "hash": "65a40ebc986e88ec",
+      "reason": "M9 arcs now start at the resolution beat; the director keeps a presented beat current until its scene ends.",
+      "updatedAt": "2026-12-02T00:25:21.081Z"
+    },
+    "dlg.ugarit.hannu.settled": {
+      "hash": "65a40ebc986e88ec",
+      "reason": "M9 arcs now start at the resolution beat; the director keeps a presented beat current until its scene ends.",
+      "updatedAt": "2026-12-02T00:25:21.081Z"
+    },
+    "dlg.ugarit.sibtu.arc": {
+      "hash": "0572ead003c9a55d",
+      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
+      "updatedAt": "2026-12-04T03:31:09.124Z"
+    },
+    "dlg.ugarit.sibtu.refused": {
+      "hash": "755504bfd19c626e",
+      "reason": "M9 arcs now start at the resolution beat; the director keeps a presented beat current until its scene ends.",
+      "updatedAt": "2026-12-02T00:25:21.081Z"
+    },
+    "dlg.ugarit.sibtu.settled": {
+      "hash": "755504bfd19c626e",
+      "reason": "M9 arcs now start at the resolution beat; the director keeps a presented beat current until its scene ends.",
+      "updatedAt": "2026-12-02T00:25:21.081Z"
+    },
+    "dlg.emar.belessunu.temple": {
+      "hash": "4f053d75bf9d5833",
+      "reason": "M9-T08b gives the Emar terminal nodes closing beats and two plates per beat; no effect or condition changed",
+      "updatedAt": "2026-12-04T01:00:19.423Z"
+    },
+    "dlg.emar.dagan-belu.gate": {
+      "hash": "b7f375f10ae7fa0d",
+      "reason": "M9-T08b gives the Emar terminal nodes closing beats and two plates per beat; no effect or condition changed",
+      "updatedAt": "2026-12-04T01:00:19.423Z"
+    },
+    "dlg.emar.shaggar-abu.market": {
+      "hash": "b8db1fd861cf4800",
+      "reason": "M9-T08b gives the Emar terminal nodes closing beats and two plates per beat; no effect or condition changed",
+      "updatedAt": "2026-12-04T01:00:19.423Z"
+    },
+    "dlg.byblos.nebet.again": {
+      "hash": "2d94c1b558d0827b",
+      "reason": "M9b pruning: collapsed the seven return scenes into one-beat portrait epilogues; their answer nodes and scene cards are gone.",
+      "updatedAt": "2026-12-04T23:28:29.770Z"
+    },
+    "dlg.hattusa.kupanta.again": {
+      "hash": "7549e1144909019d",
+      "reason": "M9b pruning: collapsed the seven return scenes into one-beat portrait epilogues; their answer nodes and scene cards are gone.",
+      "updatedAt": "2026-12-04T23:28:29.770Z"
+    },
+    "dlg.kadesh.ahat-milku.again": {
+      "hash": "4f95e2dacd445c23",
+      "reason": "M9b pruning: collapsed the seven return scenes into one-beat portrait epilogues; their answer nodes and scene cards are gone.",
+      "updatedAt": "2026-12-04T23:28:29.770Z"
+    },
+    "dlg.knossos.kore.again": {
+      "hash": "55de09610c49e64f",
+      "reason": "M9b pruning: collapsed the seven return scenes into one-beat portrait epilogues; their answer nodes and scene cards are gone.",
+      "updatedAt": "2026-12-04T23:28:29.770Z"
+    },
+    "dlg.mycena.klymenos.again": {
+      "hash": "33240fcc0dd0343e",
+      "reason": "M9b pruning: collapsed the seven return scenes into one-beat portrait epilogues; their answer nodes and scene cards are gone.",
+      "updatedAt": "2026-12-04T23:28:29.770Z"
+    },
+    "dlg.pylos.echephron.again": {
+      "hash": "ac03ed21dc43f25b",
+      "reason": "M9b pruning: collapsed the seven return scenes into one-beat portrait epilogues; their answer nodes and scene cards are gone.",
+      "updatedAt": "2026-12-04T23:28:29.770Z"
+    },
+    "dlg.rhodes.iason.again": {
+      "hash": "0b2462d4d6e2bb29",
+      "reason": "M9b pruning: collapsed the seven return scenes into one-beat portrait epilogues; their answer nodes and scene cards are gone.",
+      "updatedAt": "2026-12-04T23:28:29.770Z"
     }
   }
 }

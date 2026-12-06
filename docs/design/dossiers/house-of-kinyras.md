@@ -26,7 +26,7 @@ player and knows them only as a story.
 
 ## The second generation
 
-- `char.cyprus.kinyras.ii`, born 1135 BCE — a great-grandson who keeps the name, the anvil
+- `char.cyprus.pygmalion`, born 1135 BCE — a great-grandson who keeps the anvil, the name being his own (Pygmalion)
   and the family's account of a traveller. He is never on screen in 1230; `born` keeps him
   out of every presence query until his day.
 - What he inherits is authored in `family.cyprus.smithy`: the **name** (a trade mark in the

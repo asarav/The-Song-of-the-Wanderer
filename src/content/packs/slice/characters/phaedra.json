@@ -1,0 +1,26 @@
+{
+  "id": "char.knossos.phaedra",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Phaedra",
+  "culture": "culture.aegean.palace",
+  "pronunciation": "FY-drah",
+  "languages": [
+    "lang.mycenean-greek"
+  ],
+  "home": "dest.knossos",
+  "tier": "local",
+  "roles": [
+    "loom worker"
+  ],
+  "presence": [
+    "dest.knossos"
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented local loom worker at dest.knossos; walk-on texture, no dialogue graph."
+  },
+  "appearance": "A loom worker of twenty-five with hair wrapped in a plain head-wrap, wearing a coarse wool dress pinned at the shoulders and belted with a cord. She kneels at an upright warp-weighted loom: the warp hangs down and a row of clay loom weights is tied to the bottom of the warp threads close to the floor; she holds a wooden shuttle in one hand and passes it through the shed.",
+  "art": "art.knossos.phaedra"
+}

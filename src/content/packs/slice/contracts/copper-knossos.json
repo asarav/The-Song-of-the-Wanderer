@@ -1,0 +1,43 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "contract.rhodes.copper-knossos",
+  "name": "Copper for the wool rooms",
+  "issuer": {
+    "kind": "character",
+    "id": "char.rhodes.iason"
+  },
+  "kind": "delivery",
+  "summary": "Carry two ingots of copper to Kore at Knossos and bring back her count.",
+  "goal": {
+    "goods": [
+      {
+        "item": "good.copper",
+        "quantity": 2
+      }
+    ],
+    "destination": "dest.knossos",
+    "recipient": "char.knossos.kore"
+  },
+  "terms": [
+    {
+      "reward": 20,
+      "deadlineDays": 10,
+      "penalty": 5
+    }
+  ],
+  "onComplete": [
+    {
+      "relationship": {
+        "character": "char.rhodes.iason",
+        "dimension": "trust",
+        "delta": 1
+      }
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "Invented Aegean contract; copper movement is plausible."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "char.byblos.sido",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Sido",
+  "culture": "culture.levant.canaanite",
+  "pronunciation": "SEE-doh",
+  "languages": [
+    "lang.canaanite"
+  ],
+  "home": "dest.byblos",
+  "tier": "local",
+  "roles": [
+    "sawyer"
+  ],
+  "presence": [
+    "dest.byblos"
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented local sawyer at dest.byblos; walk-on texture, no dialogue graph."
+  },
+  "appearance": "A sawyer with dark hair tied back with a leather thong, a rough beard, a sleeveless tunic of coarse fringed linen belted with rope, sawdust on his forearms, one hand resting on the haft of a bronze adze.",
+  "art": "art.byblos.sido"
+}

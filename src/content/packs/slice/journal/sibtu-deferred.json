@@ -1,0 +1,15 @@
+{
+  "id": "journal.act1.sibtu-deferred",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The workshop door",
+  "text": "The household man waited at the door with his rope. You left the cloth and the woman where they were.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Deferral trace for an M9 situation; plain return address for the player."
+  },
+  "beatArt": [
+    "art.land.levant"
+  ]
+}

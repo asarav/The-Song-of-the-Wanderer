@@ -20,6 +20,7 @@
   "major": true,
   "once": true,
   "scene": "dlg.ugarit.letter",
+  "place": "anywhere",
   "effects": [
     {
       "journal": {
@@ -32,5 +33,6 @@
     "sources": [],
     "notes": "The delayed consequence of the palace errand."
   },
-  "description": "The letter asked you back to Ugarit. The palace gate keeps its **second hour**, and Hannu is not a man who waits twice."
+  "description": "The letter asked you back to Ugarit. The palace gate keeps its **second hour**, and Hannu is not a man who waits twice.",
+  "placeReason": "The palace summons the traveller back wherever they are in Ugarit; the gate is the subject, not the stage."
 }

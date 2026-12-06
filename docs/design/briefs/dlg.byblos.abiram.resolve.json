@@ -1,0 +1,13 @@
+{
+  "id": "dlg.byblos.abiram.resolve",
+  "scene": "dlg.byblos.abiram.resolve",
+  "allowed": [
+    "dlg.byblos.abiram.resolve",
+    "dlg.byblos.abiram.meet",
+    "dlg.kadesh.teshub-milku.meet",
+    "dlg.kadesh.teshub-milku.resolve",
+    "charcoal-yard",
+    "smithy-word",
+    "sibtu-settle"
+  ]
+}

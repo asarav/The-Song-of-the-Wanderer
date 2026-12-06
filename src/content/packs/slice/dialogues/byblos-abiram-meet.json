@@ -1,0 +1,231 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "dlg.byblos.abiram.meet",
+  "speaker": "char.byblos.abiram",
+  "start": "yard",
+  "nodes": {
+    "yard": {
+      "text": "Abiram keeps his office in the corner of a cedar shed, where the noise of the saws does the work of a closed door. He is weighing a bronze seal in his palm when you come in.\n\n\"You are the one who came in on the grain boat,\" he says. \"Good. I have a contract that needs a stranger's name on it, and a brother in Kadesh who has stopped answering letters.\"",
+      "beatArt": [
+        "art.cyprus.night",
+        "art.cyprus.inn-interior"
+      ],
+      "choices": [
+        {
+          "id": "ask-about-the-contract",
+          "intent": "probe",
+          "text": "Ask what the contract carries.",
+          "next": "contract"
+        },
+        {
+          "id": "ask-about-the-brother",
+          "intent": "probe",
+          "text": "Ask why the brother has stopped writing.",
+          "next": "brother"
+        },
+        {
+          "id": "name-your-own-business",
+          "intent": "bargain",
+          "text": "Say you are not a name for hire.",
+          "next": "price"
+        }
+      ]
+    },
+    "contract": {
+      "text": "He lays out two tallies. Both say cedar. One says forty logs for the temple. The other says forty logs for the harbor, and the harbor has already paid.\n\n\"The temple will count the logs,\" he says. \"The harbor will count the silver. Nobody counts the road between them. That is where a man like me makes his living.\"",
+      "choices": [
+        {
+          "id": "say-the-count-is-wrong",
+          "intent": "reveal",
+          "text": "Say the two tallies cannot both be honest.",
+          "effects": [
+            {
+              "flag": "abiram.met"
+            }
+          ],
+          "next": "offer",
+          "outcome": "You say the two tallies cannot both be honest. The choice is made, and it will be remembered."
+        },
+        {
+          "id": "ask-what-he-wants",
+          "intent": "bargain",
+          "text": "Ask what he wants from you.",
+          "effects": [
+            {
+              "flag": "abiram.met"
+            }
+          ],
+          "next": "offer",
+          "outcome": "You ask what he wants from you. The choice is made, and it will be remembered."
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.good-copper",
+        "art.cyprus.ada"
+      ]
+    },
+    "brother": {
+      "text": "The seal stops moving. \"My brother keeps the ford accounts at Kadesh. He has written nothing since the last caravan, and the caravan came back without his tally.\"\n\nHe puts the seal down. \"I am not asking you to find him. I am asking you to carry a letter and say you saw him alive.\"",
+      "choices": [
+        {
+          "id": "ask-why-you",
+          "intent": "probe",
+          "text": "Ask why a stranger must carry it.",
+          "effects": [
+            {
+              "flag": "abiram.met"
+            }
+          ],
+          "next": "offer",
+          "outcome": "You ask why a stranger must carry it. The choice is made, and it will be remembered."
+        },
+        {
+          "id": "refuse-the-errand",
+          "intent": "refuse",
+          "text": "Refuse to carry a letter you cannot read.",
+          "effects": [
+            {
+              "flag": "abiram.met"
+            }
+          ],
+          "next": "offer",
+          "outcome": "You refuse to carry a letter you cannot read. The choice is made, and it will be remembered."
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.copper-board",
+        "art.cyprus.good-copper"
+      ]
+    },
+    "price": {
+      "text": "He smiles without warmth. \"Everyone is a name for hire. The only question is whether the price is written down.\"\n\nHe writes a figure on the edge of the tally and turns it toward you. It is not a generous figure, but it is a real one.",
+      "choices": [
+        {
+          "id": "take-the-figure",
+          "intent": "bargain",
+          "text": "Take the figure and the road with it.",
+          "effects": [
+            {
+              "flag": "abiram.met"
+            },
+            {
+              "flag": "abiram.hired"
+            }
+          ],
+          "next": "offer",
+          "outcome": "You take the figure and the road with it. The choice is made, and it will be remembered."
+        },
+        {
+          "id": "leave-the-figure",
+          "intent": "deflect",
+          "text": "Leave the figure where it is.",
+          "effects": [
+            {
+              "flag": "abiram.met"
+            }
+          ],
+          "next": "offer",
+          "outcome": "You leave the figure where it is. The choice is made, and it will be remembered."
+        },
+        {
+          "id": "ask-the-canaanite-word",
+          "intent": "probe",
+          "text": "Ask him the Byblos word for the cedar count.",
+          "effects": [
+            {
+              "languageXp": {
+                "language": "lang.canaanite",
+                "amount": 4
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "You ask him the Byblos word for the cedar count. The words come a little easier."
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.inn-interior",
+        "art.ugarit.amnit"
+      ]
+    },
+    "offer": {
+      "text": "He folds the second tally and puts it in your hand. \"The Kadesh caravan leaves at first light. My brother will be at the ford, or his tally will. Either way, you will know which of my lists is the lie.\"\n\nHe does not ask you to promise. He watches your hand close around the tablet.",
+      "choices": [
+        {
+          "id": "take-the-tally",
+          "intent": "help",
+          "text": "Take the tally and go.",
+          "effects": [
+            {
+              "flag": "abiram.errand"
+            },
+            {
+              "relationship": {
+                "character": "char.byblos.abiram",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "You take the tally and go. Something between you eases."
+        },
+        {
+          "id": "leave-the-tally",
+          "intent": "refuse",
+          "text": "Leave the tally on the shed floor.",
+          "next": "close"
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.inn-interior",
+        "art.ugarit.amnit"
+      ]
+    },
+    "close": {
+      "text": "The saws start again outside. Abiram turns back to his seal, and the shed becomes a place of work rather than a place of decisions.\n\nThe foreman calls a count from the far end of the yard, and Abiram lifts one hand without turning around.",
+      "choices": [
+        {
+          "id": "go",
+          "intent": "reveal",
+          "text": "Go.",
+          "effects": [
+            {
+              "moveCharacter": {
+                "character": "char.byblos.abiram",
+                "to": "dest.kadesh"
+              }
+            }
+          ],
+          "next": null,
+          "outcome": "You go. They take the road."
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.inn-interior",
+        "art.cyprus.yard"
+      ]
+    }
+  },
+  "scene": {
+    "goal": "Find out what the cedar broker is really selling",
+    "obstacle": "Both of his tallies are internally honest",
+    "turn": "He offers the traveller a road errand instead of a contract",
+    "stakes": "A brother at the ford and a name that can survive an audit",
+    "want": "clear-name"
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "First Abiram scene; the two-tally fraud is invented for the M9 road."
+  },
+  "entries": [
+    {
+      "when": {
+        "flag": "abiram.met"
+      },
+      "node": "offer"
+    }
+  ]
+}

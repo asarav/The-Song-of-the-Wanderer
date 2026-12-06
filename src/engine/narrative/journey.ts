@@ -17,7 +17,7 @@ import type { KernelContext } from '../kernel'
 import { advanceGenerations } from './families'
 import { recognise } from './recognition'
 import { applyEvent, isEligible, selectEncounter } from './scheduler'
-import { assessHazard } from '../world'
+import { assessHazard, planLegs } from '../world'
 
 /** How many slots a crossing gets, and on which days, both authored per route. */
 export function generateSlots(
@@ -71,6 +71,18 @@ export function startJourney(
   if (!mode) throw new RangeError(`Unknown travel mode "${modeId}".`)
 
   const departDay = ctx.state.calendar.day
+  // Road work belongs to one crossing. A new departure clears the camp, the game in
+  // hand, and the debts a failed search left on this crossing's legs.
+  for (const flag of ['road.camped', 'road.game', 'road.hunt-failed', 'road.dry-well']) {
+    delete ctx.state.player.flags[flag]
+  }
+  const legs = planLegs(ctx.state, route, mode, departDay)
+  // Departure is the first leg boundary. This is the only place the road spends
+  // supplies before arrival; walking around the port and sailing a day never do.
+  const first = legs[0]
+  if (first) {
+    applyEffects([{ food: -first.supplies.food }, { water: -first.supplies.water }], ctx)
+  }
   const journey: Journey = {
     route: route.id,
     mode: mode.id,
@@ -80,6 +92,8 @@ export function startJourney(
     arrivesAt: departDay + days,
     slots: generateSlots(ctx, route, days, departDay),
     nextSlot: 0,
+    legs,
+    leg: 0,
   }
 
   // One derived question per journey. The answer is a scene from the route's authored
@@ -143,6 +157,29 @@ export function continueJourney(ctx: KernelContext): void {
   }
 
   for (let guard = 0; guard < 32; guard += 1) {
+    // Pay a boundary before the scene on the same day. The leg is a road expense,
+    // not a scene cost, and the player should see the supplies already spent. A
+    // leg's supplies are paid when that leg begins: the current leg's last day.
+    // Paying at the next leg's end would spend the last leg's cost on arrival.
+    const nextLeg = journey.legs[journey.leg + 1]
+    const currentLeg = journey.legs[journey.leg]
+    if (nextLeg && currentLeg && ctx.state.calendar.day >= currentLeg.endsAt) {
+      journey.leg += 1
+      applyEffects(
+        [{ food: -nextLeg.supplies.food }, { water: -nextLeg.supplies.water }],
+        ctx,
+      )
+      ctx.events.push({
+        type: 'LegCompleted',
+        route: journey.route,
+        leg: nextLeg.id,
+        endsAt: nextLeg.endsAt,
+        food: ctx.state.player.food,
+        water: ctx.state.player.water,
+      })
+      continue
+    }
+
     const slot = journey.slots[journey.nextSlot]
 
     if (slot && slot.atDay <= journey.arrivesAt && slot.atDay <= ctx.state.calendar.day) {
@@ -158,7 +195,12 @@ export function continueJourney(ctx: KernelContext): void {
       continue
     }
 
-    const target = slot ? Math.min(slot.atDay, journey.arrivesAt) : journey.arrivesAt
+    // Wait only until the next boundary or scene: the current leg's last day is
+    // where the next leg begins and its supplies are paid. Arrival is the last
+    // boundary and does not spend a leg of its own.
+    const slotTarget = slot ? Math.min(slot.atDay, journey.arrivesAt) : journey.arrivesAt
+    const boundary = nextLeg && currentLeg ? currentLeg.endsAt : journey.arrivesAt
+    const target = Math.min(slotTarget, boundary)
     if (ctx.state.calendar.day < target) {
       const days = target - ctx.state.calendar.day
       advanceDaysLearning(ctx, days)
@@ -181,7 +223,7 @@ function collapseJourney(ctx: KernelContext, journey: Journey): void {
   ctx.state.narrative.journey = null
   ctx.state.player.flags['road.exhausted'] = false
   ctx.state.player.location = journey.origin
-  ctx.state.player.stamina = 2
+  ctx.state.player.health = 2
   advanceDaysLearning(ctx, 2)
   ctx.events.push({ type: 'TimeAdvanced', days: 2, day: ctx.state.calendar.day })
   applyEffects([{ loseCargo: { quantity: 1 } }], ctx)

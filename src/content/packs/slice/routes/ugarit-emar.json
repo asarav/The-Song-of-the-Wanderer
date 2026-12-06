@@ -36,6 +36,7 @@
       "name": "The Orontes ford",
       "kind": "ford",
       "afterDays": 2,
+      "geo": { "lon": 36.3, "lat": 35.2 },
       "description": "A shallow crossing where a carter argues about the load and a boy sells water to people who have already drunk.",
       "event": "evt.travel.quiet-night"
     },
@@ -44,6 +45,7 @@
       "name": "The well east of Aleppo",
       "kind": "camp",
       "afterDays": 6,
+      "geo": { "lon": 37.15, "lat": 36.05 },
       "description": "A well, a rope, and a caravan that will not share the rope until it has shared the news.",
       "event": "evt.travel.harbour-talk"
     }
@@ -58,7 +60,11 @@
       "exertion": 2,
       "provisions": 2,
       "hazardModifier": 0,
-      "description": "Join a donkey caravan on the inland road. Slow, dusty and scheduled by water and daylight rather than by a shipmaster."
+      "description": "Join a donkey caravan on the inland road. Slow, dusty and scheduled by water and daylight rather than by a shipmaster.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
     },
     {
       "id": "mode.own-pace",
@@ -69,7 +75,11 @@
       "exertion": 3,
       "provisions": 2,
       "hazardModifier": 5,
-      "description": "Walk with your own load and buy water as you go. Cheaper than a caravan place, and with nobody to stand watch while you sleep."
+      "description": "Walk with your own load and buy water as you go. Cheaper than a caravan place, and with nobody to stand watch while you sleep.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
     }
   ],
   "services": [
@@ -77,20 +87,35 @@
       "id": "service.emar.caravan",
       "name": "The elders' caravan",
       "mode": "mode.caravan",
-      "owner": { "kind": "faction", "id": "faction.emar.elders" },
+      "owner": {
+        "kind": "faction",
+        "id": "faction.emar.elders"
+      },
       "capacity": 20,
       "fare": 9,
       "every": 7,
       "offset": 2,
-      "description": "The city's caravan leaves the river landing every seventh day. Nine shekels buys a place and twenty minas on the inland road."
+      "description": "The city's caravan leaves the river landing every seventh day. A place for a traveller and twenty minas on the inland road."
     }
   ],
   "encounters": [
-    { "event": "evt.travel.checkpoint", "weight": 1 },
-    { "event": "evt.travel.quiet-night", "weight": 2 },
-    { "event": "evt.travel.rescue-caravan", "weight": 1 }
+    {
+      "event": "evt.travel.checkpoint",
+      "weight": 1
+    },
+    {
+      "event": "evt.travel.quiet-night",
+      "weight": 2
+    },
+    {
+      "event": "evt.travel.rescue-caravan",
+      "weight": 1
+    }
   ],
-  "encountersPerJourney": { "min": 1, "max": 2 },
+  "encountersPerJourney": {
+    "min": 1,
+    "max": 2
+  },
   "provenance": {
     "confidence": "plausible",
     "sources": [

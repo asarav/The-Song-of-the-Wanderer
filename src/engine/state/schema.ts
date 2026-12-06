@@ -131,8 +131,13 @@ export function regardBand(relationship: Relationship): RegardBand {
   return 'close'
 }
 
-/** The one light-survival track. It is not hunger, thirst and fatigue separately. */
-export const STAMINA_MAX = 8
+/** The one player-facing survival track. Reserve is folded into it, not shown beside it. */
+export const HEALTH_MAX = 8
+
+/** Food and Water are day-counts, not meters. They cap at a journey's length. */
+export const SUPPLY_MAX = 12
+/** The visible days a new traveller starts with, before any leg is begun. */
+export const SUPPLY_START = 5
 
 /** A cap on simultaneous afflictions, so a save cannot grow without bound. */
 export const AFFLICTION_MAX = 12
@@ -305,6 +310,8 @@ export const KNACKS = [
   'knack.bargain',
   'knack.customs',
   'knack.reference',
+  'knack.foraging',
+  'knack.wayfinding',
 ] as const
 export type KnackId = (typeof KNACKS)[number]
 
@@ -373,7 +380,11 @@ export const PlayerSchema = z
     money: z.int().min(0),
     inventory: z.array(CargoEntrySchema),
     capacity: z.int().min(1),
-    stamina: z.int().min(0).max(STAMINA_MAX),
+    health: z.int().min(0).max(HEALTH_MAX),
+    /** Days of food left. Spent at a leg boundary, never per step. */
+    food: z.int().min(0).max(SUPPLY_MAX),
+    /** Days of water left, the same currency as food. */
+    water: z.int().min(0).max(SUPPLY_MAX),
     afflictions: z.array(AfflictionStateSchema).max(AFFLICTION_MAX),
     transport: IdSchema,
     languages: z.record(z.string(), LanguageStateSchema),
@@ -403,6 +414,21 @@ export const KnowledgeEntrySchema = z
     detail: z.string().optional(),
     /** The rumor that carried it, when the source is `rumor`. */
     rumor: IdSchema.optional(),
+  })
+  .strict()
+
+/**
+ * A price the traveller was told for a market they may not have stood in: a broker's
+ * figure or a driver just back from the road. It is knowledge, never market truth, and
+ * the day it was told is part of the record.
+ */
+export const HeardPriceSchema = z
+  .object({
+    price: z.int().min(1),
+    day: DaySchema,
+    source: z.enum(KNOWLEDGE_SOURCES),
+    /** 0–1: what the teller was worth believing. A low figure is a doubt in the line. */
+    reliability: z.number().min(0).max(1),
   })
   .strict()
 
@@ -438,6 +464,11 @@ export const KnowledgeSchema = z
           .strict(),
       )
       .default({}),
+    /**
+     * What a market pays or asks, as the traveller was last told it, by destination
+     * and good. A told price is a claim, never market truth.
+     */
+    prices: z.record(z.string(), z.record(z.string(), HeardPriceSchema)).default({}),
     /** Works heard, and which variant: a misquote stays the misquote. */
     works: z.record(
       z.string(),
@@ -657,6 +688,8 @@ export const PendingSceneSchema = z
     dialogue: IdSchema,
     node: IdSchema,
     event: IdSchema.optional(),
+    /** The place the scene is staged in, when the event declares one. */
+    place: IdSchema.optional(),
   })
   .strict()
 
@@ -665,6 +698,17 @@ export const JourneySlotSchema = z
     /** Absolute day the slot falls on. */
     atDay: DaySchema,
     event: IdSchema,
+  })
+  .strict()
+
+export const JourneyLegSchema = z
+  .object({
+    id: IdSchema,
+    name: z.string().min(1),
+    /** Absolute day this leg ends on. */
+    endsAt: DaySchema,
+    /** Food and Water days this leg spends when it begins. */
+    supplies: z.object({ food: z.int().min(0), water: z.int().min(0) }).strict(),
   })
   .strict()
 
@@ -678,6 +722,10 @@ export const JourneySchema = z
     arrivesAt: DaySchema,
     slots: z.array(JourneySlotSchema),
     nextSlot: z.int().min(0),
+    /** The authored leg plan, so a reload does not rebuild it from patched content. */
+    legs: z.array(JourneyLegSchema),
+    /** The leg whose supplies have been paid; the next boundary pays the next. */
+    leg: z.int().min(0),
   })
   .strict()
 
@@ -781,6 +829,7 @@ export type CharacterMemory = z.infer<typeof CharacterMemorySchema>
 export type PromiseRecord = z.infer<typeof PromiseSchema>
 export type PendingScene = z.infer<typeof PendingSceneSchema>
 export type JourneySlot = z.infer<typeof JourneySlotSchema>
+export type JourneyLeg = z.infer<typeof JourneyLegSchema>
 export type Journey = z.infer<typeof JourneySchema>
 export type NarrativeState = z.infer<typeof NarrativeSchema>
 export type RngStateValues = z.infer<typeof RngSchema>

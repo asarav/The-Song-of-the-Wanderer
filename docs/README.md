@@ -45,6 +45,12 @@ If two conflict, the higher entry wins and the lower one is corrected in the sam
 | Timeline, phases, events, rumors | `WORLD_MODEL.md`, `DATA_MODEL.md` §7, §13, ADR-0004, `design/00-timeline.md` |
 | Character, arc, lineage, storylet | `NARRATIVE_SYSTEMS.md`, `DATA_MODEL.md` §8–9, `templates/character.md`, `templates/arc.md`, `design/slice-arc-audit.md` |
 | Aims, situations, quest/set-piece grammar | [Aims and means](design/aims-and-means.md), [Ways through](design/ways-through.md), [ADR-0039](DECISIONS/ADR-0039-aims-are-chosen-means-stay-implicit.md), [ADR-0040](DECISIONS/ADR-0040-situations-are-decision-points-within-arcs.md), [ADR-0041](DECISIONS/ADR-0041-a-situation-is-a-door-not-a-wall.md) |
+| Depth, scope and the pivot | [The pivot](design/the-pivot.md), [ADR-0047](DECISIONS/ADR-0047-depth-lives-in-the-world.md), [Aims and means](design/aims-and-means.md) §12 |
+| Questline shape | [ADR-0049](DECISIONS/ADR-0049-questlines-are-capped-threads.md), [Road and quests](design/road-and-quests.md) §6 |
+| Plate review and its backlog | [ADR-0050](DECISIONS/ADR-0050-an-agent-may-review-a-plate.md), [Assets](ASSETS.md) §2.12.1 |
+| A price learned before it is hovered | [ADR-0051](DECISIONS/ADR-0051-a-price-is-learned-before-it-is-hovered.md), [Road and quests](design/road-and-quests.md) §10 |
+| Prose is plain | [ADR-0052](DECISIONS/ADR-0052-prose-is-plain.md), [Content](CONTENT.md) §4 |
+| Returns after a first meeting | [ADR-0048](DECISIONS/ADR-0048-returns-are-portrait-epilogues.md), [M9 new harbors](design/stories/m9-new-harbors.md) |
 | Reader rules and house voice | [The player](design/07-player.md), [Ways through](design/ways-through.md), [Copy review](design/copy-review.md) |
 | Ages, crowds, settlement population | `design/04-demography.md` |
 | The wider world and its landscapes | `design/05-the-world-in-1230.md` |

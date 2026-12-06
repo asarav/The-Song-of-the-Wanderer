@@ -253,6 +253,8 @@ describe('validateState rejections', () => {
           arrivesAt: 3,
           slots: [{ atDay: -1, event: 'evt.x' }],
           nextSlot: 0,
+          legs: [],
+          leg: 0,
         }
       },
       path: 'narrative.journey.slots[0].atDay',
@@ -385,7 +387,7 @@ describe('the persisted shape', () => {
         location: state.player.location,
         money: state.player.money,
         capacity: state.player.capacity,
-        stamina: state.player.stamina,
+        health: state.player.health,
         afflictions: state.player.afflictions,
         transport: state.player.transport,
         inventory: state.player.inventory,
@@ -432,7 +434,7 @@ describe('the persisted shape', () => {
         location: 'dest.ugarit',
         money: 0,
         capacity: 20,
-        stamina: 8,
+        health: 8,
         afflictions: [],
         transport: 'transport.on-foot',
         inventory: [],
@@ -452,6 +454,7 @@ describe('the persisted shape', () => {
         cultures: [],
         powers: [],
         objects: {},
+        prices: {},
         works: {},
       },
       narrative: {
@@ -538,6 +541,8 @@ describe('the persisted shape', () => {
       arrivesAt: 3,
       slots: [{ atDay: 1, event: 'evt.x' }],
       nextSlot: 0,
+      legs: [],
+      leg: 0,
     }
 
     expect(nonJsonValues(state)).toEqual([])

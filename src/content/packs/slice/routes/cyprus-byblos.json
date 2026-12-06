@@ -33,7 +33,11 @@
       "exertion": 2,
       "provisions": 1,
       "hazardModifier": 0,
-      "description": "Keep the coast in sight and anchor at night. Slower, cheaper, and the master knows the shallows."
+      "description": "Keep the coast in sight and anchor at night. Slower, cheaper, and the master knows the shallows.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
     },
     {
       "id": "mode.open",
@@ -44,7 +48,11 @@
       "exertion": 3,
       "provisions": 1,
       "hazardModifier": 5,
-      "description": "Cut across the bend. Fewer nights, more weather, and no land to run for."
+      "description": "Cut across the bend. Fewer nights, more weather, and no land to run for.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
     }
   ],
   "services": [
@@ -60,7 +68,7 @@
       "fare": 7,
       "every": 1,
       "offset": 0,
-      "description": "The merchant house's coastal packet leaves the landing every morning. Seven shekels buys a place and twenty minas of cargo."
+      "description": "The merchant house's coastal packet leaves the landing every morning. A place for a traveller and twenty minas of cargo."
     }
   ],
   "encounters": [
@@ -86,6 +94,7 @@
       "name": "A quiet anchorage",
       "kind": "calm",
       "afterDays": 2,
+      "geo": { "lon": 34.8, "lat": 35.0 },
       "description": "A stop on the Act I road, with room for a word and a change of watch.",
       "event": "evt.act1.road-watch"
     }

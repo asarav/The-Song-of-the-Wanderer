@@ -64,7 +64,7 @@
           "text": "Drink, and give thanks to whatever brought them.",
           "effects": [
             {
-              "stamina": 2
+              "health": 2
             },
             {
               "treatment": "water"
@@ -72,13 +72,14 @@
           ],
           "next": null,
           "id": "drink-and-give-thanks",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You answer: Drink, and give thanks to whatever brought them. You get your breath back. The treatment does its work."
         },
         {
           "text": "Ask for a place in the shade until the heat passes.",
           "effects": [
             {
-              "stamina": 1
+              "health": 1
             },
             {
               "treatment": "water"
@@ -92,13 +93,14 @@
           ],
           "next": null,
           "id": "ask-for-a-place",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You ask for a place in the shade until the heat passes. You get your breath back. The treatment does its work."
         },
         {
           "text": "Offer to carry word of his salt to the harbor, where a buyer is waiting and does not know it.",
           "effects": [
             {
-              "stamina": 1
+              "health": 1
             },
             {
               "treatment": "water"
@@ -119,7 +121,8 @@
           ],
           "next": "word",
           "id": "speak-for-the-caravan",
-          "intent": "bargain"
+          "intent": "bargain",
+          "outcome": "You offer to carry word of his salt to the harbor, where a buyer is waiting and does not know it. You get your breath back. The treatment does its work."
         },
         {
           "text": "Buy a full skin from him.",
@@ -132,7 +135,7 @@
               "money": -2
             },
             {
-              "stamina": 2
+              "health": 2
             },
             {
               "treatment": "water"
@@ -153,16 +156,17 @@
           ],
           "next": "paid",
           "id": "buy-a-full-skin",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You buy a full skin from him. It costs you 2 shekels. You get your breath back."
         },
         {
           "text": "Take the boy's place at the lead rope until the heat passes.",
           "effects": [
             {
-              "stamina": -1
+              "health": -1
             },
             {
-              "stamina": 2
+              "health": 2
             },
             {
               "treatment": "water"
@@ -183,7 +187,8 @@
           ],
           "next": "labour",
           "id": "take-the-lead-rope",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You take the boy's place at the lead rope until the heat passes. The effort costs you. You get your breath back."
         },
         {
           "text": "Walk on before the caravan moves.",
@@ -197,7 +202,8 @@
           ],
           "next": "gone",
           "id": "walk-on-before",
-          "intent": "refuse"
+          "intent": "refuse",
+          "outcome": "You walk on before the caravan moves. The choice is made, and it will be remembered."
         }
       ]
     },
@@ -215,9 +221,10 @@
           "intent": "help",
           "effects": [
             {
-              "stamina": -1
+              "health": -1
             }
-          ]
+          ],
+          "outcome": "You walk with them to the bend. The effort costs you."
         }
       ]
     },
@@ -236,7 +243,7 @@
       ]
     },
     "labour": {
-      "text": "You take the lead rope and the boy falls back to the tail, watching you with the open suspicion of someone whose job has just been given away. The rope burns your palm. When the line stops at the bend, the master gives you water and says, **\"You work like a man who has not eaten.\"** It is not thanks. It is close enough.\n\nThe line starts again, and the rope settles into a rhythm your hands can keep.",
+      "text": "You take the lead rope and the boy falls back to the tail, watching you with the open suspicion of someone whose job has just been given away. The rope burns your palm. When the line stops at the bend, the master gives you water and says, **\"You have not eaten.\"** It is not thanks. It is close enough.\n\nThe line starts again, and the rope settles into a rhythm your hands can keep.",
       "beatArt": [
         "art.travel.work-passage",
         "art.travel.toll-silver"
@@ -249,9 +256,10 @@
           "intent": "help",
           "effects": [
             {
-              "stamina": 1
+              "health": 1
             }
-          ]
+          ],
+          "outcome": "You drink and let the line go on. You get your breath back."
         }
       ]
     },

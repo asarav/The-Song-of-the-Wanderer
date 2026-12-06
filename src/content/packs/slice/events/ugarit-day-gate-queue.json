@@ -21,6 +21,7 @@
     "travel"
   ],
   "scene": "dlg.ugarit.gate-queue",
+  "place": "act.ugarit.palace-gate",
   "effects": [],
   "provenance": {
     "confidence": "plausible",

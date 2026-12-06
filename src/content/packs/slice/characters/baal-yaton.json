@@ -1,0 +1,26 @@
+{
+  "id": "char.byblos.baal-yaton",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Baal-yaton",
+  "culture": "culture.levant.canaanite",
+  "pronunciation": "BAH-al YAH-ton",
+  "languages": [
+    "lang.ugaritic"
+  ],
+  "home": "dest.byblos",
+  "tier": "local",
+  "roles": [
+    "temple doorkeeper"
+  ],
+  "presence": [
+    "dest.byblos"
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented local temple doorkeeper at dest.byblos; walk-on texture, no dialogue graph."
+  },
+  "appearance": "An old temple doorkeeper, bald with a long white beard, a sleeveless tunic of undyed linen pinned at one shoulder with a bone toggle, a broad striped shawl over the other shoulder, one hand on a wooden staff, a plain plaster wall behind him.",
+  "art": "art.byblos.baal-yaton"
+}

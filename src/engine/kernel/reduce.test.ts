@@ -420,8 +420,8 @@ describe('time', () => {
   it('rests for a bounded number of days', () => {
     expect(apply(start(), { type: 'rest', days: 3 }).calendar.day).toBe(3)
     const tired = start()
-    tired.player.stamina = 1
-    expect(apply(tired, { type: 'rest', days: 3 }).player.stamina).toBe(7)
+    tired.player.health = 1
+    expect(apply(tired, { type: 'rest', days: 3 }).player.health).toBe(7)
     expect(run(start(), { type: 'rest', days: 0 }).rejected?.reason).toBe(
       'You can rest for between one and thirty days.',
     )
@@ -622,6 +622,21 @@ const commandTable: {
     reason: 'There is no such crossing.',
   },
   {
+    type: 'survivalAction',
+    state: () => {
+      const state = apply(start(), {
+        type: 'travel',
+        route: 'route.ugarit-cyprus',
+        mode: 'mode.coastal',
+      })
+      state.narrative.pending = null
+      return state
+    },
+    accepted: { type: 'survivalAction', action: 'camp' },
+    rejected: { type: 'survivalAction', action: 'camp' },
+    reason: 'You are not on the road.',
+  },
+  {
     type: 'work',
     state: () => start(),
     accepted: { type: 'work', days: 1 },
@@ -718,7 +733,7 @@ describe('a day of harbor work', () => {
 
     expect(result.rejected).toBeUndefined()
     expect(result.state.player.money).toBe(before.player.money + 3)
-    expect(result.state.player.stamina).toBe(before.player.stamina - 1)
+    expect(result.state.player.health).toBe(before.player.health - 1)
     expect(result.state.calendar.day).toBe(before.calendar.day + 1)
   })
 
@@ -770,6 +785,7 @@ describe('the command registry', () => {
       'resolveEncounter',
       'rest',
       'sell',
+      'survivalAction',
       'talkTo',
       'travel',
       'work',

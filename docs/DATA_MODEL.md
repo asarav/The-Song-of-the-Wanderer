@@ -1057,6 +1057,12 @@ was heard, because the temple's wording and the palace's cut are different autho
 (ADR-0028). A correct re-hearing of the same variant may clear `misquoted`; a different
 variant never rewrites the record silently.
 
+`knowledge.prices[destination][item] = { price, day, source, reliability }` is a price the
+traveller was told — by a broker, or by a driver just back from the road — for a market
+they have not stood in (ADR-0051). It is knowledge, never market truth: the record keeps
+the day of the telling and what the teller was worth, and a market the traveller has
+stood in always answers over a claim about it.
+
 ## 12. Economy, objects, and transport
 
 - **Goods** have categories, substitutes, weight, fragility, perishability, and tags. A

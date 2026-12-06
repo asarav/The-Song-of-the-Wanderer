@@ -19,6 +19,7 @@
   "tags": ["temple", "hymn", "feast"],
   "cast": ["char.ugarit.belet"],
   "scene": "dlg.ugarit.temple.hymn-short",
+  "place": "act.ugarit.temple",
   "effects": [],
   "provenance": {
     "confidence": "fictional",

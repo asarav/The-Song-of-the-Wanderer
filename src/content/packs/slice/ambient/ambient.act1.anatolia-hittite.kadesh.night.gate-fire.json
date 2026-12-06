@@ -1,0 +1,35 @@
+{
+  "id": "ambient.act1.anatolia-hittite.kadesh.night.gate-fire",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "night",
+  "cultures": [
+    "culture.anatolia.hittite"
+  ],
+  "scope": {
+    "destinations": [
+      "dest.kadesh"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": [
+    "act1",
+    "night",
+    "kadesh",
+    "gate-fire"
+  ],
+  "text": "The gate reliefs keep their lions to themselves; the sentries keep the fire.",
+  "beatArt": [
+    "art.kadesh.gate"
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 Kadesh dossier, general"
+    ],
+    "notes": "The Hittite garrison at Kadesh seen from the yard. Specific people are invented."
+  }
+}

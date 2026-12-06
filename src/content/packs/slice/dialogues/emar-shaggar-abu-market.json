@@ -1,0 +1,156 @@
+{
+  "id": "dlg.emar.shaggar-abu.market",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.emar.shaggar-abu",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [
+      "Emar tablet corpus, wool and textile sales, general"
+    ],
+    "notes": "Wool and cloth sales and the elders' role are documented; the broker, prices and conversation are invented."
+  },
+  "start": "greet",
+  "nodes": {
+    "greet": {
+      "text": "Šaggar-abu has the balance set before you are close enough to see the pans. \"Wool,\" he says, \"or cloth? The wool is good. The question is whether you are.\" Behind him the bales are stacked higher than the awning post, and a boy is already reaching for a measure.",
+      "beatArt": [
+        "art.emar.shaggar-abu"
+      ],
+      "choices": [
+        {
+          "id": "ask-the-price",
+          "intent": "probe",
+          "text": "Ask the price of a measure of cloth.",
+          "next": "wool"
+        },
+        {
+          "id": "ask-who-the-elders-are",
+          "intent": "probe",
+          "text": "Ask who the elders are.",
+          "next": "elders"
+        },
+        {
+          "id": "step-away",
+          "intent": "deflect",
+          "text": "Step away from the scale.",
+          "next": null
+        }
+      ]
+    },
+    "wool": {
+      "text": "\"Four shekels for a measure of the good weave. I will take your silver and give you a witness line.\" He sets one thumb on the pan. \"If you want it on credit, the price is the same and the name is not. Credit is a name the elders can read.\"\n\nHe leaves the pan where it is; the next word will be either silver or a name.",
+      "beatArt": [
+        "art.emar.shaggar-abu",
+        "art.emar.market"
+      ],
+      "choices": [
+        {
+          "id": "buy-the-cloth",
+          "intent": "cost",
+          "text": "Buy a measure of cloth.",
+          "conditions": {
+            "moneyAtLeast": 4
+          },
+          "unavailableNote": "Four shekels buys the measure; you do not have four.",
+          "effects": [
+            {
+              "money": -4
+            },
+            {
+              "items": {
+                "item": "good.textile",
+                "quantity": 1,
+                "cost": 4
+              }
+            }
+          ],
+          "outcome": "The cloth is folded, tied and put in your arms before the silver is cool. Šaggar-abu names the weight aloud so the next stall can hear it.",
+          "next": null
+        },
+        {
+          "id": "ask-for-credit",
+          "intent": "bargain",
+          "text": "Ask for the measure on credit.",
+          "effects": [
+            {
+              "flag": "emar.wool-credit"
+            },
+            {
+              "flag": "emar.market-name-given"
+            },
+            {
+              "relationship": {
+                "character": "char.emar.shaggar-abu",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "outcome": "He writes your name beside the measure and tells the boy to remember your face. The cloth is yours; the line is his.",
+          "next": null
+        },
+        {
+          "id": "leave-the-wool",
+          "intent": "refuse",
+          "text": "Leave the wool where it is.",
+          "next": null
+        }
+      ]
+    },
+    "elders": {
+      "text": "\"The elders are not a court, whatever the Hittite clerks call them. They are the men who have to live beside both parties after the shouting.\" He lifts the balance an inch and sets it down. \"If you have a dispute, bring a witness. If you have a witness, bring a better one.\"\n\nHe lets the balance hang level.",
+      "beatArt": [
+        "art.emar.shaggar-abu",
+        "art.emar.market"
+      ],
+      "choices": [
+        {
+          "id": "remember-the-elders",
+          "intent": "probe",
+          "text": "Remember how the elders hear a dispute.",
+          "effects": [
+            {
+              "knowledge": {
+                "fact": "emar.elders-hear-disputes",
+                "source": "told",
+                "reliability": 0.9
+              }
+            }
+          ],
+          "outcome": "You leave knowing the court is not a room but a set of neighbors, and that a witness is worth more than a plea.",
+          "next": null
+        }
+      ],
+      "ending": true
+    },
+    "again-credit": {
+      "text": "Šaggar-abu has your name on the market side of the tablet now. \"The cloth is yours,\" he says. \"The line is mine. Do not make me read it aloud.\"",
+      "choices": [
+        {
+          "id": "leave",
+          "text": "Leave the yard.",
+          "next": null,
+          "intent": "deflect"
+        }
+      ],
+      "beatArt": [
+        "art.emar.shaggar-abu"
+      ]
+    }
+  },
+  "entries": [
+    {
+      "when": {
+        "flag": "emar.wool-credit"
+      },
+      "node": "again-credit"
+    },
+    {
+      "when": {
+        "flag": "emar.market-name-given"
+      },
+      "node": "again-credit"
+    }
+  ]
+}

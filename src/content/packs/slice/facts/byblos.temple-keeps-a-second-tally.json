@@ -1,0 +1,14 @@
+{
+  "id": "byblos.temple-keeps-a-second-tally",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.byblos",
+  "predicate": "temple-keeps-a-second-tally",
+  "value": true,
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The temple household keeps a second tally of cedar that the harbor does not see."
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "economy.anatolia-plateau",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "The Anatolian plateau",
+  "region": "region.anatolia",
+  "currency": "currency.silver-levant",
+  "produces": [
+    "good.grain",
+    "good.textile",
+    "good.copper",
+    "good.tin"
+  ],
+  "consumes": [],
+  "bands": [
+    {
+      "good": "good.copper",
+      "min": 13,
+      "max": 13
+    },
+    {
+      "good": "good.grain",
+      "min": 4,
+      "max": 4
+    },
+    {
+      "good": "good.textile",
+      "min": 7,
+      "max": 7
+    },
+    {
+      "good": "good.tin",
+      "min": 19,
+      "max": 19
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "Play bands generated from the authored market prices in this region; they are not recovered price lists."
+  }
+}

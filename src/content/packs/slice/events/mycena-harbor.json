@@ -1,0 +1,37 @@
+{
+  "id": "evt.act1.mycena.harbor",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The Argolid road",
+  "description": "A carter loads amphorae for the bay and complains that the road is shorter than the load.",
+  "scope": {
+    "destinations": [
+      "dest.mycena"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 7,
+  "pool": "harbor",
+  "tags": [
+    "act1",
+    "mycena",
+    "harbor"
+  ],
+  "effects": [
+    {
+      "flag": "act1.activity.mycena.harbor"
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 destination dossier, general"
+    ],
+    "notes": "Destination-specific harbor activity for Mycenae; invented for play."
+  }
+}

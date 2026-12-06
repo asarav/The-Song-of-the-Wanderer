@@ -17,7 +17,7 @@ function travelState(index: ContentIndex): GameState {
     day: 0,
     location: 'dest.ugarit',
     money: 100,
-    stamina: 8,
+    health: 8,
     capacity: 20,
     knownDestinations: ['dest.ugarit', 'dest.emar'],
     knownRoutes: ['route.ugarit-emar'],
@@ -113,6 +113,8 @@ describe('continuity v2 on the general model', () => {
       arrivesAt: 13,
       slots: [],
       nextSlot: 0,
+      legs: [],
+      leg: 0,
     }
     state.world.objects.push({ id: 'obj.ugarit.hannu-letter', holder: { kind: 'player' } })
     state.world.objects.push({ id: 'obj.ugarit.hannu-letter', location: 'dest.ugarit' })

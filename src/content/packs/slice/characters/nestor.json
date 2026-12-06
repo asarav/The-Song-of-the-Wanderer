@@ -1,0 +1,26 @@
+{
+  "id": "char.pylos.nestor",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Nestor",
+  "culture": "culture.aegean.palace",
+  "pronunciation": "NES-tor",
+  "languages": [
+    "lang.mycenean-greek"
+  ],
+  "home": "dest.pylos",
+  "tier": "local",
+  "roles": [
+    "gate elder"
+  ],
+  "presence": [
+    "dest.pylos"
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented local gate elder at dest.pylos; walk-on texture, no dialogue graph."
+  },
+  "appearance": "An elder of seventy with white hair and a long white beard, a long robe tied with a cord and a fringed shawl, a bone bead on a cord at his throat, a seal ring on one hand, one hand on a walking staff and the other at his beard.",
+  "art": "art.pylos.nestor"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "char.rhodes.dorieus",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Dorieus",
+  "culture": "culture.aegean.palace",
+  "pronunciation": "doh-REE-us",
+  "languages": [
+    "lang.mycenean-greek"
+  ],
+  "home": "dest.rhodes",
+  "tier": "local",
+  "roles": [
+    "shrine keeper"
+  ],
+  "presence": [
+    "dest.rhodes"
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented local shrine keeper at dest.rhodes; walk-on texture, no dialogue graph."
+  },
+  "appearance": "An old shrine keeper, bald with a white beard, a sleeveless tunic of plain linen with a slit neckline, a fringed shawl over one shoulder, a clay lamp in one hand and a clay jug in the other, a rope tied at his waist.",
+  "art": "art.rhodes.dorieus"
+}

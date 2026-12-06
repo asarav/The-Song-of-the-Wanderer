@@ -21,6 +21,7 @@
     "night"
   ],
   "scene": "dlg.ugarit.night-watch",
+  "place": "act.ugarit.palace-gate",
   "effects": [],
   "provenance": {
     "confidence": "plausible",

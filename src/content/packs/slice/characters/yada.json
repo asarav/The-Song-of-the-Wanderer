@@ -56,7 +56,7 @@
       "explaining the joke"
     ],
     "sampleLines": [
-      "You write like a man copying a sign he does not love.",
+      "You write well enough. You do not love it.",
       "Four of them are the same sign being lazy.",
       "Do not tell anyone I said that."
     ],
@@ -85,5 +85,6 @@
     "dlg.ugarit.yada.lesson",
     "dlg.ugarit.yada.archive",
     "dlg.ugarit.gate-queue"
-  ]
+  ],
+  "appearance": "A scribe of fifty with a shaved head and a neat gray beard, a clean fringed linen tunic tied at one shoulder with a knotted cord and a plain slit at the throat, a stack of three smooth unmarked clay tablets flat on one open palm, his other hand resting on the top tablet, a low shelf of tablets behind him."
 }

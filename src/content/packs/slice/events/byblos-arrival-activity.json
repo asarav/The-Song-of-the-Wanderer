@@ -1,0 +1,43 @@
+{
+  "id": "evt.act1.byblos.arrival",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The first hour",
+  "description": "Resin is the first thing, then the sound of a saw working against the grain. A porter reads the marks on a cedar baulk with his thumb, decides it is not his, and points you up the hill without breaking the sentence he was already in.",
+  "scope": {
+    "destinations": [
+      "dest.byblos"
+    ]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "act1.arrival.byblos"
+        }
+      }
+    ]
+  },
+  "priority": 10,
+  "major": false,
+  "once": true,
+  "pool": "arrival",
+  "tags": [
+    "act1",
+    "byblos",
+    "arrival"
+  ],
+  "effects": [
+    {
+      "flag": "act1.arrival.byblos"
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 destination dossier, general"
+    ],
+    "notes": "Destination-specific arrival activity for Byblos; invented for play."
+  }
+}

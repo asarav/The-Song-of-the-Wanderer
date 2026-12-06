@@ -64,7 +64,7 @@
     { "path": "player.location", "equals": "dest.ugarit" },
     { "path": "calendar.day", "equals": 126 },
     { "path": "player.money", "equals": 15 },
-    { "path": "player.stamina", "equals": 3 },
+    { "path": "player.health", "equals": 3 },
     { "path": "knowledge.knownDestinations", "contains": "dest.cyprus" },
     { "path": "knowledge.knownDestinations", "contains": "dest.emar" },
     { "path": "knowledge.knownRoutes", "contains": "route.ugarit-cyprus" },

@@ -29,6 +29,44 @@
       "text": "He has a board under one arm and a piece of charcoal in the other hand, and he is counting the rough copper blocks the yard calls ingots, in a stack that has already been counted. A boy stands at his elbow with a tally stick and the expression of someone who has been hit for correcting him.\n\n\"You have the smell of the mainland on you. Ugarit?\" He does not look up. \"Do not tell me the crossing was good. Nobody's crossing is good, and I am not in the mood to be lied to before lunch.\"",
       "choices": [
         {
+          "id": "ask-who-holds-the-island",
+          "intent": "probe",
+          "text": "Ask who holds the island now.",
+          "effects": [
+            {
+              "knowledge": {
+                "fact": "dest.cyprus.control",
+                "source": "told",
+                "reliability": 0.7
+              }
+            }
+          ],
+          "next": "offer",
+          "outcome": "You ask who holds the island now. You keep what you learned."
+        },
+        {
+          "id": "pay-for-the-cypriot",
+          "intent": "cost",
+          "text": "Pay him to put the yard’s Cypriot into Akkadian.",
+          "conditions": {
+            "moneyAtLeast": 3
+          },
+          "unavailableNote": "Kinyras asks three shekels for the rendering.",
+          "effects": [
+            {
+              "money": -3
+            },
+            {
+              "languageXp": {
+                "language": "lang.cypriot",
+                "amount": 5
+              }
+            }
+          ],
+          "next": "offer",
+          "outcome": "You pay him to put the yard’s Cypriot into Akkadian. It costs you 3 shekels. The words come a little easier."
+        },
+        {
           "text": "Ugarit.",
           "effects": [
             {
@@ -44,7 +82,8 @@
           ],
           "next": "offer",
           "id": "ugarit",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You answer: Ugarit. Something between you eases."
         },
         {
           "text": "Does it matter?",
@@ -62,7 +101,8 @@
           ],
           "next": "offer",
           "id": "does-it-matter",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You answer: Does it matter. Something between you eases."
         },
         {
           "text": "Show him the seal and say nothing.",
@@ -101,7 +141,8 @@
           ],
           "next": "seal",
           "id": "show-him-the-seal",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You show him the seal and say nothing. Those who count such things will remember. It goes into the journal."
         }
       ]
     },
@@ -124,8 +165,14 @@
           "text": "What would a share in the crossing cost?",
           "conditions": {
             "all": [
-              { "moneyAtLeast": 10 },
-              { "not": { "hasPass": "pass.cyprus.copper-share" } }
+              {
+                "moneyAtLeast": 10
+              },
+              {
+                "not": {
+                  "hasPass": "pass.cyprus.copper-share"
+                }
+              }
             ]
           },
           "unavailableNote": "You have no ten shekels to put into his cargo, or you already hold a share.",
@@ -170,7 +217,8 @@
           ],
           "next": "seal",
           "id": "show-him-the-seal",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You show him the seal and say nothing. Those who count such things will remember. It goes into the journal."
         },
         {
           "text": "Leave him to the count.",
@@ -226,7 +274,8 @@
           ],
           "next": "seal",
           "id": "show-him-the-seal",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You show him the seal and say nothing. Those who count such things will remember. It goes into the journal."
         },
         {
           "text": "Leave him to the count.",
@@ -264,30 +313,48 @@
       ]
     },
     "share": {
-      "beatArt": ["art.cyprus.kinyras", "art.cyprus.yard"],
+      "beatArt": [
+        "art.cyprus.kinyras",
+        "art.cyprus.yard"
+      ],
       "text": "\"A share.\" He puts the charcoal down. \"Ten shekels buys you one fifth of the copper I put aboard the merchant sailing. Not a promise of profit. A **right to be counted** when the cargo is weighed at Ugarit, and to argue with me if the count is short.\"\n\nThe boy writes something on the tally stick. Kinyras does not stop him. \"If the boat goes down, your ten shekels go with it. If I sell cheap, you may wish they had.\"",
       "choices": [
         {
           "text": "Ten shekels. Count me.",
           "conditions": {
             "all": [
-              { "moneyAtLeast": 10 },
-              { "not": { "hasPass": "pass.cyprus.copper-share" } }
+              {
+                "moneyAtLeast": 10
+              },
+              {
+                "not": {
+                  "hasPass": "pass.cyprus.copper-share"
+                }
+              }
             ]
           },
           "unavailableNote": "You have no ten shekels to put into his cargo, or you already hold a share.",
           "effects": [
-            { "money": -10 },
+            {
+              "money": -10
+            },
             {
               "grantPass": {
                 "id": "pass.cyprus.copper-share",
                 "kind": "token",
                 "text": "One fifth of the copper stowed on Kinyras's merchant sailing, to be counted at Ugarit.",
-                "issuer": { "kind": "character", "id": "char.cyprus.kinyras" },
+                "issuer": {
+                  "kind": "character",
+                  "id": "char.cyprus.kinyras"
+                },
                 "authority": "faction.ugarit.merchants"
               }
             },
-            { "journal": { "entry": "journal.slice.ship-share" } },
+            {
+              "journal": {
+                "entry": "journal.slice.ship-share"
+              }
+            },
             {
               "relationship": {
                 "character": "char.cyprus.kinyras",
@@ -298,7 +365,8 @@
           ],
           "next": "share-done",
           "id": "ten-shekels-count-me",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You answer: Ten shekels. Count me. It costs you 10 shekels. It goes into the journal."
         },
         {
           "text": "I will think about it.",
@@ -309,7 +377,9 @@
       ]
     },
     "share-done": {
-      "beatArt": ["art.cyprus.yard"],
+      "beatArt": [
+        "art.cyprus.yard"
+      ],
       "text": "He takes the silver, weighs it once, and does not weigh it again. \"Then you are on the manifest.\" He turns the board around so you can see the row where your name has been added in charcoal. \"Do not lose the token. I will not remember your face at the count.\"",
       "choices": [
         {
@@ -335,7 +405,8 @@
           ],
           "next": null,
           "id": "leave-him-to-the",
-          "intent": "deflect"
+          "intent": "deflect",
+          "outcome": "You leave him to the count. What follows will find you in 1 days."
         }
       ],
       "beatArt": [

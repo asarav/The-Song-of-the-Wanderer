@@ -1,11 +1,11 @@
 {
-  "saveVersion": 17,
+  "saveVersion": 18,
   "engineVersion": "0.1.0",
   "contentVersions": {},
   "savedAt": "2026-11-26T00:00:00.000Z",
   "state": {
     "meta": {
-      "saveVersion": 17,
+      "saveVersion": 18,
       "engineVersion": "0.1.0",
       "contentVersions": {},
       "seed": "scenario-001",
@@ -49,7 +49,9 @@
         }
       ],
       "capacity": 20,
-      "stamina": 8,
+      "health": 8,
+      "food": 5,
+      "water": 5,
       "afflictions": [],
       "transport": "transport.on-foot",
       "languages": {
@@ -99,6 +101,7 @@
       "cultures": [],
       "powers": [],
       "objects": {},
+      "prices": {},
       "works": {}
     },
     "narrative": {

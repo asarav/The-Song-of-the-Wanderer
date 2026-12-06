@@ -194,12 +194,29 @@ export type Condition =
 
 export type Effect =
   | { money: number }
-  /** Spends or restores the traveller's reserve; clamped to the stamina range. */
-  | { stamina: number }
+  /** Spends or restores the traveller's one visible Health track. */
+  | { health: number }
+  /** Spends or restores days of food; clamped to the supply range. */
+  | { food: number }
+  /** Spends or restores days of water; the same currency as food. */
+  | { water: number }
   /** Adds or removes a lasting affliction by id. */
   | { affliction: { id: string; add?: boolean; source?: string } }
   /** Removes every affliction whose authored treatments include this tag. */
   | { treatment: string }
+  /**
+   * A price the traveller was told for a market they may not have stood in. It is
+   * knowledge, never market truth, and the day and the reliability travel with it.
+   */
+  | {
+      hearPrice: {
+        destination: string
+        item: string
+        price: number
+        source?: KnowledgeSource
+        reliability?: number
+      }
+    }
   | { items: { item: string; quantity: number; cost?: number } }
   /** Removes the stated quantity from whichever cargo is actually in the hold. */
   | { loseCargo: { quantity: number } }

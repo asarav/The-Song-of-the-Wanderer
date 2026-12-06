@@ -1,0 +1,68 @@
+{
+  "id": "char.cyprus.pygmalion",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Pygmalion",
+  "culture": "culture.cyprus.harbour",
+  "languages": [
+    "lang.akkadian",
+    "lang.cypriot"
+  ],
+  "home": "dest.cyprus",
+  "tier": "local",
+  "roles": [
+    "smith"
+  ],
+  "family": "family.cyprus.smithy",
+  "born": "1135-03-01",
+  "presence": [
+    "dest.cyprus"
+  ],
+  "fears": [
+    "being the one who let the fire go out"
+  ],
+  "contradiction": "He repeats a family story he cannot check and resents anyone who asks for proof.",
+  "recognitionRules": [
+    {
+      "id": "pygmalion.family-story",
+      "basis": "family-story",
+      "via": {
+        "fact": "cyprus.ada.blade-for-a-votive"
+      },
+      "requires": {
+        "all": [
+          {
+            "characterKnows": {
+              "character": "char.cyprus.pygmalion",
+              "fact": "cyprus.ada.blade-for-a-votive"
+            }
+          },
+          {
+            "knowsFact": "cyprus.ada.blade-for-a-votive"
+          }
+        ]
+      },
+      "outcome": "recognises-name",
+      "memory": {
+        "fact": "cyprus.ada.blade-for-a-votive",
+        "belief": "believed"
+      },
+      "effects": [
+        {
+          "relationship": {
+            "character": "char.cyprus.pygmalion",
+            "dimension": "trust",
+            "delta": 1
+          }
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "An authored great-grandson of the smithing family, born a century after the slice's opening. He exists to make the family story legible across a time jump; the person, the dates and the name are invented. The name is taken from Cypriot legend rather than inherited, so the People index never shows two people under one name."
+  },
+  "art": "art.cyprus.pygmalion",
+  "appearance": "A metalworker of forty with hair scraped back into a short tail bound by a leather thong, soot on his brow, a coarse woollen tunic under a stiff hide apron tied at the collarbones and waist with braided rope, one hand steadying a flat copper ingot on a stone anvil."
+}

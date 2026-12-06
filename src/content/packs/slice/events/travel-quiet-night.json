@@ -27,6 +27,8 @@
     "quiet"
   ],
   "scene": "dlg.travel.quiet-night",
+  "place": "anywhere",
+  "placeReason": "This road encounter can find the traveller on any leg of the crossing.",
   "effects": [
     {
       "journal": {

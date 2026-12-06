@@ -19,6 +19,7 @@
   "tags": ["law", "harbour", "market"],
   "cast": ["char.ugarit.hannu", "char.ugarit.amnit"],
   "scene": "dlg.ugarit.law",
+  "place": "act.ugarit.market",
   "effects": [],
   "provenance": {
     "confidence": "fictional",

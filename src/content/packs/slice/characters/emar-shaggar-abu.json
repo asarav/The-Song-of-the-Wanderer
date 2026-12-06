@@ -1,0 +1,44 @@
+{
+  "id": "char.emar.shaggar-abu",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Šaggar-abu",
+  "art": "art.emar.shaggar-abu",
+  "culture": "culture.syria.emar",
+  "languages": ["lang.akkadian"],
+  "home": "dest.emar",
+  "tier": "local",
+  "roles": ["wool broker", "market witness"],
+  "dialogue": "dlg.emar.shaggar-abu.market",
+  "wants": [
+    {
+      "id": "a-clean-sale",
+      "text": "A sale the elders will not have to hear twice",
+      "stake": "His name on the market's side of the tablet",
+      "scene": "dlg.emar.shaggar-abu.market"
+    }
+  ],
+  "fears": ["a bale that weighs short after it has left his yard"],
+  "contradiction": "He argues every price and refuses to sell to a man he would not stand witness for.",
+  "presence": ["dest.emar"],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Emar tablet corpus, wool and textile sales, general"],
+    "notes": "Wool and cloth sales are documented at Emar; Šaggar-abu is an attested name type and this broker is invented."
+  },
+  "voice": {
+    "register": "Quick, concrete, fond of weights and witnesses.",
+    "address": ["you"],
+    "tics": ["checking a pan with one thumb", "naming the witness before the price"],
+    "avoid": ["credit without a name", "praise"],
+    "sampleLines": [
+      "The wool is good. The question is whether you are.",
+      "I will take your silver. I will not take your word for the weight.",
+      "Credit is a name the elders can read."
+    ],
+    "maxSentenceWords": 24
+  },
+  "knowledge": [{ "fact": "emar.elders-hear-disputes" }],
+  "appearances": ["dlg.emar.shaggar-abu.market"],
+  "appearance": "A wool broker in his forties with close-cropped dark hair and a close-trimmed beard, a striped wool cloak closed with a woven sash and a bronze toggle pin, holding a beam balance with a stone weight in one hand, stacked wool bales and a mudbrick market wall behind him."
+}

@@ -18,7 +18,7 @@
               "flag": "helped.bail"
             },
             {
-              "stamina": -1
+              "health": -1
             },
             {
               "languageXp": {
@@ -29,7 +29,8 @@
           ],
           "next": "after",
           "id": "take-a-bucket-and",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You take a bucket and bail. The effort costs you. The words come a little easier."
         },
         {
           "text": "Keep out of the crew's way.",
@@ -40,12 +41,13 @@
           ],
           "next": "after",
           "id": "keep-out-of-the",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You keep out of the crew's way. The choice is made, and it will be remembered."
         }
       ]
     },
     "after": {
-      "text": "By dark the wind has gone around and the sea is merely tired. The boy who caught the water jar sits down beside you and holds out a corner of bread without meeting your eye. The master says nothing, but he stops shouting your name as though it were a job. The boat goes on.",
+      "text": "By dark the wind has gone around and the sea is merely tired. The boy who caught the water jar sits down beside you and holds out a corner of bread without meeting your eye. The master says nothing, but he stops shouting your name. The boat goes on.",
       "beatArt": [
         "art.travel.bread-boy"
       ],

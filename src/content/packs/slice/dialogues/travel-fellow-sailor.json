@@ -24,7 +24,8 @@
           ],
           "next": "news",
           "id": "they-weigh-it-and",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You answer: They weigh it and they argue about the weight. You keep what you learned."
         },
         {
           "text": "Ask him where he is bound.",
@@ -44,7 +45,8 @@
           ],
           "next": "end",
           "id": "say-you-do-not",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You say you do not know and let him talk. The words come a little easier."
         }
       ]
     },
@@ -67,7 +69,8 @@
           ],
           "next": "end",
           "id": "remember-the-name",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You remember the name. You keep what you learned."
         }
       ]
     },

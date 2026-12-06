@@ -21,18 +21,19 @@
               "treatment": "healer"
             },
             {
-              "stamina": 1
+              "health": 1
             }
           ],
           "next": null,
           "id": "pay-her-two-shekels",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You pay her two shekels. It costs you 2 shekels. The treatment does its work."
         },
         {
           "text": "Work for the treatment instead.",
           "effects": [
             {
-              "stamina": -1
+              "health": -1
             },
             {
               "treatment": "healer"
@@ -40,7 +41,8 @@
           ],
           "next": null,
           "id": "work-for-the-treatment",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You work for the treatment instead. The effort costs you. The treatment does its work."
         }
       ]
     }

@@ -40,7 +40,11 @@
       "exertion": 3,
       "provisions": 3,
       "hazardModifier": 2,
-      "description": "A royal road with tolls, patrols and a caravan master who knows which villages will sell water."
+      "description": "A royal road with tolls, patrols and a caravan master who knows which villages will sell water.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
     },
     {
       "id": "mode.own-pace",
@@ -51,7 +55,11 @@
       "exertion": 4,
       "provisions": 3,
       "hazardModifier": 8,
-      "description": "Walk the road alone. The pass is not kind to travellers without a caravan."
+      "description": "Walk the road alone. The pass is not kind to travellers without a caravan.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
     }
   ],
   "services": [
@@ -67,7 +75,7 @@
       "fare": 12,
       "every": 1,
       "offset": 0,
-      "description": "The court's carrier leaves the north gate every other day. Twelve shekels buys a place, a toll receipt and twenty minas of cargo."
+      "description": "The court's carrier leaves the north gate every other day. A place, a toll receipt and twenty minas of cargo."
     }
   ],
   "requirements": {
@@ -112,6 +120,7 @@
       "name": "The pass shrine",
       "kind": "pass",
       "afterDays": 6,
+      "geo": { "lon": 35.2, "lat": 37.2 },
       "description": "A stop on the Act I road, with room for a word and a change of watch.",
       "event": "evt.act1.road-watch"
     }

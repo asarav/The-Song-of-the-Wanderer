@@ -18,16 +18,15 @@ describe('paced reader layout', () => {
     )
   })
 
-  it('keeps whole art at a bounded size in the stacked card', () => {
-    expect(css).toContain('.beat-art img { width: auto; max-width: 100%; max-height: 11rem;')
-  })
-
-  it('shows reader art whole, at its own ratio', () => {
-    // No forced aspect-ratio and no cover-cropping: width/height follow the picture.
-    expect(css).toContain('.beat-art img { display: block; width: 100%; height: auto;')
-    expect(css).toContain('.passage-art img { display: block; width: auto; max-width: 100%; max-height: 20rem;')
-    expect(css).toContain('.hero-art img { display: block; width: 100%; height: auto;')
-    expect(css).not.toContain('.beat-art-portrait img { aspect-ratio')
+  it('keeps whole art at one component-owned measure, whatever the screen', () => {
+    // `<ArtPlate>` owns frame and size. No screen may give a reading picture its own
+    // height, ratio or crop again.
+    expect(css).toContain('.art-plate { display: block; width: auto; max-width: 100%; max-height: 14rem;')
+    expect(css).toContain('.art-plate-place { max-height: 9.5rem; }')
+    expect(css).not.toContain('.beat-art img {')
+    expect(css).not.toContain('.passage-art img {')
+    expect(css).not.toMatch(/\.hero-art img \{[^}]*max-height/)
+    expect(css).not.toContain('aspect-ratio: 16 / 9')
   })
 
   it('gives a text-only passage the whole width', () => {

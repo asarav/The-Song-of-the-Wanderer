@@ -7,7 +7,9 @@
   "nodes": {
     "shore": {
       "text": "A net lies spread on the shingle with one edge caught on the mooring stake. The tide comes in around the stones. Shipti stands at the top of the beach with her arms folded, pretending to watch the water. \"It is not mine,\" she says. \"The knot is not mine either.\" She looks at the water. \"That is a week's catch on the shingle.\"",
-      "beatArt": ["art.cyprus.landing"],
+      "beatArt": [
+        "art.cyprus.landing"
+      ],
       "choices": [
         {
           "text": "Hold the edge of the net while she works the knot.",
@@ -37,7 +39,9 @@
     },
     "whose": {
       "text": "\"A neighbor's,\" she says. \"He is inland. The tide does not care.\" She does not move toward it.",
-      "beatArt": ["art.cyprus.shipti"],
+      "beatArt": [
+        "art.cyprus.shipti"
+      ],
       "choices": [
         {
           "text": "Hold the edge while she works.",
@@ -61,55 +65,87 @@
     },
     "hold": {
       "text": "You take the edge and pull it taut. Shipti works the knot with her thumbnail, talking to the net in a low voice, and after a while the loop comes free. \"There,\" she says. \"Now it is only wet.\"",
-      "beatArt": ["art.cyprus.shipti-mend-net"],
+      "beatArt": [
+        "art.cyprus.shipti-mend-net"
+      ],
       "choices": [
         {
           "text": "Let the net go.",
           "next": "saved",
           "id": "let-the-net-go",
           "effects": [
-            { "relationship": { "character": "char.cyprus.shipti", "dimension": "trust", "delta": 1 } },
             {
-              "learnWork": { "work": "work.cyprus.harbour-work-song", "variant": "yard" }
+              "relationship": {
+                "character": "char.cyprus.shipti",
+                "dimension": "trust",
+                "delta": 1
+              }
+            },
+            {
+              "learnWork": {
+                "work": "work.cyprus.harbour-work-song",
+                "variant": "yard"
+              }
             }
           ],
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You answer: Let the net go. Something between you eases."
         }
       ]
     },
     "knot": {
       "text": "You work the knot while she holds the edge. It is tighter than it looks, and your fingers learn it before your eyes do. When it comes free she says, \"You have done that before,\" which is not a question.",
-      "beatArt": ["art.cyprus.shipti-net-knot"],
+      "beatArt": [
+        "art.cyprus.shipti-net-knot"
+      ],
       "choices": [
         {
           "text": "Shrug.",
           "effects": [
-            { "relationship": { "character": "char.cyprus.shipti", "dimension": "trust", "delta": 1 } }
+            {
+              "relationship": {
+                "character": "char.cyprus.shipti",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
           ],
           "next": "saved",
           "id": "shrug",
-          "intent": "deflect"
+          "intent": "deflect",
+          "outcome": "You answer: Shrug. Something between you eases."
         }
       ]
     },
     "cut": {
       "text": "You cut the line. The net comes free in a rush and tears along the edge. Shipti looks at the tear for a moment. \"It will mend,\" she says. \"Not tonight.\"",
-      "beatArt": ["art.cyprus.shipti-net-lap"],
+      "beatArt": [
+        "art.cyprus.shipti-net-lap"
+      ],
       "choices": [
         {
           "text": "Step back.",
           "effects": [
-            { "relationship": { "character": "char.cyprus.shipti", "dimension": "trust", "delta": -1 } }
+            {
+              "relationship": {
+                "character": "char.cyprus.shipti",
+                "dimension": "trust",
+                "delta": -1
+              }
+            }
           ],
           "next": "ruined",
           "id": "step-back",
-          "intent": "deflect"
+          "intent": "deflect",
+          "outcome": "You step back. Something between you cools."
         }
       ]
     },
     "saved": {
       "text": "The net comes up the beach in a bundle. Shipti does not thank you. She wrings out one corner and says, \"He will ask who did it. I will say the tide.\"",
-      "beatArt": ["art.cyprus.shipti-net-idle"],
+      "beatArt": [
+        "art.cyprus.shipti-net-idle"
+      ],
       "choices": [
         {
           "text": "Leave her to it.",
@@ -121,7 +157,9 @@
     },
     "ruined": {
       "text": "She takes the cut net from you and folds it over her arm. \"I will tell him the tide did it,\" she says. \"It is not a lie. It is only not the whole of one.\"",
-      "beatArt": ["art.cyprus.shipti"],
+      "beatArt": [
+        "art.cyprus.shipti"
+      ],
       "choices": [
         {
           "text": "Leave her to it.",
@@ -133,38 +171,55 @@
     },
     "done": {
       "text": "The water reaches the stake and goes back. Shipti walks up the beach with the net, and does not look behind her.",
-      "beatArt": ["art.cyprus.night"],
+      "beatArt": [
+        "art.cyprus.night"
+      ],
       "choices": [
         {
           "text": "Go back to the inn.",
           "effects": [
-            { "journal": { "entry": "journal.slice.net" } }
+            {
+              "journal": {
+                "entry": "journal.slice.net"
+              }
+            }
           ],
           "next": "close",
           "id": "go-back-to-the",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You go back to the inn. It goes into the journal."
         }
       ]
     },
     "close": {
       "text": "The tide covers the stake and then the stones.\n\nBy the time you reach the inn, Shipti is already inside, telling someone that the water came up faster than anyone expected.",
-      "beatArt": ["art.cyprus.night", "art.cyprus.inn-interior"],
+      "beatArt": [
+        "art.cyprus.night",
+        "art.cyprus.inn-interior"
+      ],
       "choices": [
         {
           "text": "Go in.",
           "effects": [
-            { "journal": { "entry": "journal.slice.net" } }
+            {
+              "journal": {
+                "entry": "journal.slice.net"
+              }
+            }
           ],
           "next": null,
           "id": "go-in",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You go in. It goes into the journal."
         }
       ]
     }
   },
   "provenance": {
     "confidence": "plausible",
-    "sources": ["Late Cypriot fishing and harbor work, general"],
+    "sources": [
+      "Late Cypriot fishing and harbor work, general"
+    ],
     "notes": "A net caught on a mooring stake is plausible; Shipti, the neighbor and the exchange are invented."
   },
   "scene": {

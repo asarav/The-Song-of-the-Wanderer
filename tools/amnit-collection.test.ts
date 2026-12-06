@@ -19,7 +19,7 @@ async function context(mutate: (state: GameState) => void = () => {}): Promise<K
     location: 'dest.cyprus',
     day: 100,
     money: 10,
-    stamina: 8,
+    health: 8,
     capacity: 20,
   })
   mutate(state)
@@ -81,13 +81,13 @@ describe('Amnit collection confrontation', () => {
   })
 
   it('holds the yard by force and pays for it', async () => {
-    let stamina = 0
+    let health = 0
     const ctx = await context((state) => {
-      stamina = state.player.stamina
+      health = state.player.health
     })
     choose(ctx, 'yard', 'threaten-the-yard')
     choose(ctx, 'bluff', 'hold-the-yard')
-    expect(ctx.state.player.stamina).toBe(stamina - 2)
+    expect(ctx.state.player.health).toBe(health - 2)
     expect(ctx.state.player.flags['amnit.collection-force']).toBe(true)
     expect(ctx.state.knowledge.journalEntries).toContain('journal.slice.amnit-collection-force')
   })

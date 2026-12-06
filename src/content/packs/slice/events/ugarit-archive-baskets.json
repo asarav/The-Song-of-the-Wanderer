@@ -22,6 +22,7 @@
   "tags": ["archive", "scribes"],
   "cast": ["char.ugarit.yada"],
   "scene": "dlg.ugarit.archive.baskets",
+  "place": "act.ugarit.archive",
   "effects": [],
   "provenance": {
     "confidence": "fictional",

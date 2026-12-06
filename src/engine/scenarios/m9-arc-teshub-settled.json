@@ -1,0 +1,90 @@
+{
+  "id": "scenario.m9.arc.teshub.settled",
+  "seed": "m9-arc-teshub-settled",
+  "start": {
+    "date": "1230-05-01",
+    "location": "dest.kadesh",
+    "money": 40,
+    "capacity": 40,
+    "health": 8
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.kadesh.teshub-milku"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-to-hear-it",
+      "dialogue": "dlg.kadesh.teshub-milku.meet",
+      "node": "ford"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "open-the-jar",
+      "dialogue": "dlg.kadesh.teshub-milku.meet",
+      "node": "case"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "come-to-the-hearing",
+      "dialogue": "dlg.kadesh.teshub-milku.meet",
+      "node": "hearing"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go",
+      "dialogue": "dlg.kadesh.teshub-milku.meet",
+      "node": "close"
+    },
+    {
+      "kind": "presentArcScene",
+      "arc": "arc.kadesh.oath"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "read-the-list-aloud",
+      "dialogue": "dlg.kadesh.teshub-milku.resolve",
+      "node": "hearing"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-the-ford",
+      "dialogue": "dlg.kadesh.teshub-milku.resolve",
+      "node": "settled"
+    },
+    {
+      "kind": "runDirector"
+    },
+    {
+      "kind": "presentArcScene",
+      "arc": "arc.kadesh.oath"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "carry-it",
+      "dialogue": "dlg.kadesh.teshub.settled",
+      "node": "close"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "let-the-day-close",
+      "dialogue": "dlg.kadesh.teshub.settled",
+      "node": "after"
+    }
+  ],
+  "assert": [
+    {
+      "path": "player.flags.teshub.settled",
+      "equals": true
+    },
+    {
+      "path": "narrative.pending",
+      "equals": null
+    },
+    {
+      "path": "narrative.arcStates.arc.kadesh.oath.current",
+      "equals": "settled"
+    }
+  ]
+}

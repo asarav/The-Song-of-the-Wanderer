@@ -35,5 +35,11 @@
       "Aegean palace archaeology and Linear B archives, general"
     ],
     "notes": "The palaces and sea roads are documented; the map is schematic."
+  },
+  "geoBounds": {
+    "west": 20,
+    "south": 34,
+    "east": 29,
+    "north": 40
   }
 }

@@ -1,0 +1,141 @@
+/**
+ * Map sketch label layout.
+ *
+ * The sketch is a 100×100 drawing with labels written in SVG units, so a long
+ * name set at the middle of a place near the frame edge runs off the drawing and
+ * two places close together write over each other. This module owns the rule for
+ * where a label sits and how far a region label may stretch, so the renderer and
+ * the preflight check agree on it.
+ */
+
+export interface MapLabelPlace {
+  id: string
+  name: string
+  x: number
+  y: number
+}
+
+export interface MapLabelBox {
+  id: string
+  /** Which edge of the label the place stands on. */
+  anchor: 'start' | 'middle' | 'end'
+  nameY: number
+  kindY: number
+  left: number
+  right: number
+  top: number
+  bottom: number
+}
+
+/** One character at the name type size, plus a little air. */
+const NAME_CHAR = 1.5
+const NAME_SIZE = 2.6
+const KIND_SIZE = 2.2
+const LEADING = 3.6
+/** Label rows tried in order: at the mark, then stepped down, then one row up. */
+const LABEL_OFFSETS = [0, 5.4, 10.8, 16.2, 21.6, -6.4, -12, 27, 32.4, -17.4]
+/** Sideways nudges keep two coastal labels off each other without moving the place. */
+const LABEL_SHIFTS = [0, -10, 10, -20, 20, -30, 30]
+
+function anchorFor(x: number): MapLabelBox['anchor'] {
+  if (x >= 78) return 'end'
+  if (x <= 22) return 'start'
+  return 'middle'
+}
+
+function boxFor(
+  place: MapLabelPlace,
+  anchor: MapLabelBox['anchor'],
+  nameY: number,
+  dx = 0,
+): Omit<MapLabelBox, 'kindY'> & { kindY: number } {
+  const width = Math.max(place.name.length * NAME_CHAR, 4)
+  const x = place.x + dx
+  const left =
+    anchor === 'middle' ? x - width / 2 : anchor === 'end' ? x - width : x
+  return {
+    id: place.id,
+    anchor,
+    nameY,
+    kindY: nameY + LEADING,
+    left,
+    right: left + width,
+    top: nameY - NAME_SIZE,
+    bottom: nameY + LEADING + KIND_SIZE,
+  }
+}
+
+export function placeLabelLayout(places: MapLabelPlace[]): Map<string, MapLabelBox> {
+  const layout = new Map<string, MapLabelBox>()
+  for (const place of places) {
+    let chosen: MapLabelBox | null = null
+    let inFrame: MapLabelBox | null = null
+    scan: for (const offset of LABEL_OFFSETS) {
+      for (const dx of LABEL_SHIFTS) {
+        const x = place.x + dx
+        const candidate = boxFor(place, anchorFor(x), place.y + 7 + offset, dx)
+        if (
+          candidate.left < 0 ||
+          candidate.right > 100 ||
+          candidate.top < 0 ||
+          candidate.bottom > 100
+        ) {
+          continue
+        }
+        inFrame ??= candidate
+        const clear = [...layout.values()].every(
+          (box) =>
+            !(
+              candidate.left < box.right &&
+              box.left < candidate.right &&
+              candidate.top < box.bottom &&
+              box.top < candidate.bottom
+            ),
+        )
+        if (clear) {
+          chosen = candidate
+          break scan
+        }
+      }
+    }
+    layout.set(
+      place.id,
+      chosen ??
+        inFrame ??
+        boxFor(place, anchorFor(place.x), place.y + 7 + LABEL_OFFSETS.at(-1)!),
+    )
+  }
+  return layout
+}
+
+/**
+ * Region names are written across the shape they name; a long name over a small
+ * region would spill past its coast. Shorten the type until it fits.
+ */
+export function regionLabelSize(text: string, radius: number): number {
+  const base = 3.4
+  const fit = Math.max(1.5, radius * 1.9)
+  const width = text.length * base * 0.56
+  if (width <= fit) return base
+  return Math.max(1.6, base * (fit / width))
+}
+
+/** Every label box stays on the drawing and no two boxes overlap. */
+export function labelProblems(places: MapLabelPlace[]): string[] {
+  const layout = placeLabelLayout(places)
+  const problems: string[] = []
+  for (const box of layout.values()) {
+    if (box.left < 0 || box.right > 100 || box.top < 0 || box.bottom > 100) {
+      problems.push(`${box.id}: label runs off the sketch`)
+    }
+  }
+  const boxes = [...layout.values()]
+  for (const [first, a] of boxes.entries()) {
+    for (const b of boxes.slice(first + 1)) {
+      if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) {
+        problems.push(`${a.id}: label under ${b.id}`)
+      }
+    }
+  }
+  return problems
+}

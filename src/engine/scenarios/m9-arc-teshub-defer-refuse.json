@@ -1,0 +1,104 @@
+{
+  "id": "scenario.m9.arc.teshub.defer-refuse",
+  "seed": "m9-arc-teshub-defer-refuse",
+  "start": {
+    "date": "1230-05-01",
+    "location": "dest.kadesh",
+    "money": 40,
+    "capacity": 40,
+    "health": 8
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.kadesh.teshub-milku"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-to-hear-it",
+      "dialogue": "dlg.kadesh.teshub-milku.meet",
+      "node": "ford"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "open-the-jar",
+      "dialogue": "dlg.kadesh.teshub-milku.meet",
+      "node": "case"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "come-to-the-hearing",
+      "dialogue": "dlg.kadesh.teshub-milku.meet",
+      "node": "hearing"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go",
+      "dialogue": "dlg.kadesh.teshub-milku.meet",
+      "node": "close"
+    },
+    {
+      "kind": "presentArcScene",
+      "arc": "arc.kadesh.oath"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "walk-away",
+      "dialogue": "dlg.kadesh.teshub-milku.resolve",
+      "node": "hearing"
+    },
+    {
+      "kind": "presentArcScene",
+      "arc": "arc.kadesh.oath"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "take-the-fee",
+      "dialogue": "dlg.kadesh.teshub-milku.resolve",
+      "node": "hearing"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "take-the-road",
+      "dialogue": "dlg.kadesh.teshub-milku.resolve",
+      "node": "refused"
+    },
+    {
+      "kind": "runDirector"
+    },
+    {
+      "kind": "presentArcScene",
+      "arc": "arc.kadesh.oath"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "carry-it",
+      "dialogue": "dlg.kadesh.teshub.refused",
+      "node": "close"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "let-the-day-close",
+      "dialogue": "dlg.kadesh.teshub.refused",
+      "node": "after"
+    }
+  ],
+  "assert": [
+    {
+      "path": "player.flags.teshub.deferred",
+      "equals": true
+    },
+    {
+      "path": "player.flags.teshub.refused",
+      "equals": true
+    },
+    {
+      "path": "narrative.pending",
+      "equals": null
+    },
+    {
+      "path": "narrative.arcStates.arc.kadesh.oath.current",
+      "equals": "refused"
+    }
+  ]
+}

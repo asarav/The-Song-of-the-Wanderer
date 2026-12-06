@@ -57,11 +57,11 @@ describe('the crossing checkpoint', () => {
   it('offers a force/threat route with a reserve cost and a palace consequence', () => {
     const ctx = context()
     expect(startDialogue(ctx, 'dlg.travel.checkpoint')).toBeNull()
-    const stamina = ctx.state.player.stamina
+    const health = ctx.state.player.health
 
     choose(ctx, 'stand-your-ground')
 
-    expect(ctx.state.player.stamina).toBe(stamina - 2)
+    expect(ctx.state.player.health).toBe(health - 2)
     expect(ctx.state.narrative.factions['faction.ugarit.palace']?.suspicion).toBe(1)
     expect(ctx.state.player.flags['passed.checkpoint.by-force']).toBe(true)
     expect(ctx.state.player.deeds.map((deed) => deed.id)).toContain(
@@ -139,11 +139,11 @@ describe('the salt caravan', () => {
     expect(paid.state.player.flags['road.caravan-paid']).toBe(true)
 
     const worked = context()
-    worked.state.player.stamina = 5
-    const reserve = worked.state.player.stamina
+    worked.state.player.health = 5
+    const reserve = worked.state.player.health
     expect(startDialogue(worked, 'dlg.travel.rescue-caravan')).toBeNull()
     choose(worked, 'take-the-lead-rope')
-    expect(worked.state.player.stamina).toBe(reserve + 1)
+    expect(worked.state.player.health).toBe(reserve + 1)
     expect(worked.state.player.flags['road.caravan-labour']).toBe(true)
   })
 })

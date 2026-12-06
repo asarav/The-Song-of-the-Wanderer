@@ -86,6 +86,16 @@ biographies are fiction. Briefs in `design/characters/slice-cast.md`.
 - No claim that any character speaks for the city.
 - No prices presented as data: they are game bands.
 
+## 10. Sensory identity
+
+- Landscape and weather: a tell above a harbor, vineyards and olive terraces, cedars on the hills behind.
+- One thing only this place has: the two plain temple towers above the harbor mole, seen from the sea before the city.
+- Sounds: surf, saws, harbor calls, temple chant.
+- Smells: cedar, salt, oil, wet rope.
+- Colors and materials: pale limestone, dark cedar, blue-green sea, undyed linen.
+- Animals: gulls, donkeys, harbor dogs.
+- Crowd and quiet: busy mole; quiet temple terrace.
+
 ## Sources (self-review, not a bibliography)
 
 - Ras Shamra / Ugarit excavation reports and syntheses (city, palaces, harbor).

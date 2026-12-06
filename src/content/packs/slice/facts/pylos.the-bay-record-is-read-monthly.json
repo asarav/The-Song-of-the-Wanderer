@@ -1,0 +1,14 @@
+{
+  "id": "pylos.the-bay-record-is-read-monthly",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.pylos",
+  "predicate": "the-bay-record-is-read-monthly",
+  "value": true,
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The bay record is read at the palace each month, and a ship entered twice is a question."
+  }
+}

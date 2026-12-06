@@ -1,0 +1,26 @@
+{
+  "id": "char.rhodes.melantho",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Melantho",
+  "culture": "culture.aegean.palace",
+  "pronunciation": "meh-LAN-thoh",
+  "languages": [
+    "lang.mycenean-greek"
+  ],
+  "home": "dest.rhodes",
+  "tier": "local",
+  "roles": [
+    "rope maker"
+  ],
+  "presence": [
+    "dest.rhodes"
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented local rope maker at dest.rhodes; walk-on texture, no dialogue graph."
+  },
+  "appearance": "A rope maker of thirty-five with braided hair under a knotted linen head-wrap, wearing a white linen tunic under a one-piece hide apron held by two twisted rope loops over the shoulders and tied at the waist with rope; no metal eyelets, no studs. She holds a wooden twisting hook and hanks of hemp fiber over one arm.",
+  "art": "art.rhodes.melantho"
+}

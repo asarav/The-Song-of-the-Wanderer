@@ -1,0 +1,27 @@
+{
+  "id": "char.rhodes.karpathos",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Karpathos",
+  "culture": "culture.aegean.palace",
+  "pronunciation": "kar-PAH-thos",
+  "languages": [
+    "lang.mycenean-greek",
+    "lang.cypriot"
+  ],
+  "home": "dest.rhodes",
+  "tier": "local",
+  "roles": [
+    "stevedore"
+  ],
+  "presence": [
+    "dest.rhodes"
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented local stevedore at dest.rhodes; walk-on texture, no dialogue graph."
+  },
+  "appearance": "A stevedore of thirty with cropped hair and a stubble beard, a leather shoulder pad over a bare torso, a coarse kilt tied with rope, a rope sling over one shoulder and a cargo hook hanging from one hand.",
+  "art": "art.rhodes.karpathos"
+}

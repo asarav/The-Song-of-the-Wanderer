@@ -1,0 +1,68 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "arc.ugarit.belet-votive",
+  "owner": "char.ugarit.belet",
+  "title": "The name in the hymn",
+  "premise": "Belet has heard a name in the temple hymn that belongs to a woman who is not dead and not present, and the temple wants the hymn sung as written.",
+  "stakes": "Her place in the temple, her sister’s memory, and whether a name can be unsung.",
+  "beats": [
+    {
+      "id": "resolve",
+      "title": "The choice before the room",
+      "scene": "dlg.ugarit.belet.arc",
+      "conditions": {
+        "any": [
+          {
+            "flag": "belet.oil"
+          },
+          {
+            "flag": "belet.hymn"
+          }
+        ]
+      },
+      "once": true,
+      "next": [
+        "settled",
+        "refused"
+      ]
+    },
+    {
+      "id": "settled",
+      "title": "Settled in the open",
+      "scene": "dlg.ugarit.belet.settled",
+      "conditions": {
+        "flag": "belet.settled"
+      },
+      "once": true
+    },
+    {
+      "id": "refused",
+      "title": "Given way",
+      "scene": "dlg.ugarit.belet.refused",
+      "conditions": {
+        "flag": "belet.refused"
+      },
+      "once": true
+    }
+  ],
+  "resolutionStates": [
+    {
+      "id": "belet.resolved",
+      "beat": "settled",
+      "text": "The name was copied out and the hymn changed without a public quarrel."
+    }
+  ],
+  "failureStates": [
+    {
+      "id": "belet.failed",
+      "beat": "refused",
+      "text": "The hymn was sung as written, and Belet kept her place by giving up the argument."
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "M9 arc for char.ugarit.belet; it turns the existing first scene into a reachable resolution and failure."
+  }
+}

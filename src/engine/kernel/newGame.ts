@@ -30,7 +30,7 @@ export function newGame(input: NewGameInput, index: ContentIndex): NewGameResult
   const state = createInitialState({
     ...input,
     money: input.money ?? mode.startingMoney,
-    stamina: input.stamina ?? mode.startingStamina,
+    health: input.health ?? mode.startingHealth,
   })
   const ctx: KernelContext = {
     state,

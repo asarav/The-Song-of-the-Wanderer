@@ -70,6 +70,13 @@
   "appearances": [
     "dlg.ugarit.arrival",
     "dlg.ugarit.hannu.gate",
-    "dlg.ugarit.night-watch"
-  ]
+    "dlg.ugarit.night-watch",
+    "dlg.ugarit.hannu.arc",
+    "dlg.ugarit.hannu.settled",
+    "dlg.ugarit.hannu.refused"
+  ],
+  "arcs": [
+    "arc.ugarit.hannu-gate"
+  ],
+  "appearance": "A harbor official of fifty with gray hair combed back under a narrow linen head-band tied at the back and a short trimmed gray beard, a long linen tunic with a red-dyed border, its neckline a plain slit tied with two cords, one hand holding a lump of damp clay, a shallow basket of blank clay tablets under his other arm."
 }

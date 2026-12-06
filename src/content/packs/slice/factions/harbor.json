@@ -1,0 +1,21 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "faction.rhodes.harbor",
+  "name": "The harbor authority of Rhodes",
+  "type": "community",
+  "territory": [
+    "dest.rhodes"
+  ],
+  "interests": [
+    "two harbors with one set of dues",
+    "cargo that matches its manifest",
+    "ships that leave before the wind turns"
+  ],
+  "description": "The stevedores, shrine keepers and ropewalk owners who decide where a ship berths and who may stand on the mole.",
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "Harbor administration is plausible for Rhodes; the body and its dues are invented."
+  }
+}

@@ -36,8 +36,8 @@ export interface SceneChoiceCost {
   cargo?: number
   /** Days it spends. */
   days?: number
-  /** Stamina it spends. */
-  stamina?: number
+  /** Health it spends. */
+  health?: number
 }
 
 export interface SceneChoiceView {
@@ -77,12 +77,12 @@ export function choiceCost(
       if (effect.advanceTime.days > 0) {
         cost.days = (cost.days ?? 0) + effect.advanceTime.days
       }
-    } else if ('stamina' in effect) {
-      if (effect.stamina < 0) cost.stamina = (cost.stamina ?? 0) - effect.stamina
+    } else if ('health' in effect) {
+      if (effect.health < 0) cost.health = (cost.health ?? 0) - effect.health
     }
   }
 
-  if (!cost.money && !cost.items?.length && !cost.cargo && !cost.days && !cost.stamina) {
+  if (!cost.money && !cost.items?.length && !cost.cargo && !cost.days && !cost.health) {
     return undefined
   }
   return cost

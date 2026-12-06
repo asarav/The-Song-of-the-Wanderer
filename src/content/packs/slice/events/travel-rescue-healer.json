@@ -21,6 +21,8 @@
     "healer"
   ],
   "scene": "dlg.travel.rescue-healer",
+  "place": "anywhere",
+  "placeReason": "This road encounter can find the traveller on any leg of the crossing.",
   "effects": [],
   "provenance": {
     "confidence": "plausible",

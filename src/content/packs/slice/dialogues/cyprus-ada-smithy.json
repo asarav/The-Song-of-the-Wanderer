@@ -116,7 +116,8 @@
           "next": "contract-tin",
           "id": "do-you-need-tin",
           "intent": "probe",
-          "unavailableNote": "She has already taken your tin contract."
+          "unavailableNote": "She has already taken your tin contract.",
+          "outcome": "You answer: Do you need tin brought in. The choice is made, and it will be remembered."
         },
         {
           "text": "I have tin.",
@@ -150,7 +151,8 @@
           ],
           "next": "tin",
           "id": "i-have-tin",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You answer: I have tin. You hand over the tin. 16 shekels change hands."
         },
         {
           "text": "What are you making?",
@@ -161,7 +163,8 @@
           ],
           "next": "work",
           "id": "what-are-you-making",
-          "intent": "probe"
+          "intent": "probe",
+          "outcome": "You answer: What are you making. The choice is made, and it will be remembered."
         },
         {
           "text": "I will come back.",
@@ -193,7 +196,8 @@
           "next": "contract-tin",
           "id": "do-you-need-tin",
           "intent": "probe",
-          "unavailableNote": "She has already taken your tin contract."
+          "unavailableNote": "She has already taken your tin contract.",
+          "outcome": "You answer: Do you need tin brought in. The choice is made, and it will be remembered."
         },
         {
           "text": "I have the two ingots.",
@@ -223,7 +227,8 @@
           ],
           "next": "contract-tin-paid",
           "id": "i-have-the-two",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You answer: I have the two ingots. The choice is made, and it will be remembered."
         },
         {
           "text": "I have tin.",
@@ -254,7 +259,8 @@
           ],
           "next": "tin",
           "id": "i-have-tin",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You answer: I have tin. You hand over the tin. 16 shekels change hands."
         },
         {
           "text": "Ask what is on the bench now.",
@@ -322,7 +328,8 @@
           ],
           "next": "blade",
           "id": "ask-what-the-blade",
-          "intent": "probe"
+          "intent": "probe",
+          "outcome": "You ask what the blade is for. You keep what you learned."
         },
         {
           "text": "Watch the blade until it cools.",
@@ -345,7 +352,8 @@
               "flag": "ada.watched-blade"
             }
           },
-          "unavailableNote": "You have already watched one blade cool. She will not make a second performance of it."
+          "unavailableNote": "You have already watched one blade cool. She will not make a second performance of it.",
+          "outcome": "You watch the blade until it cools. The words come a little easier."
         },
         {
           "text": "Leave her to it.",
@@ -402,7 +410,8 @@
           ],
           "next": "word",
           "id": "ask-what-the-islanders",
-          "intent": "probe"
+          "intent": "probe",
+          "outcome": "You ask what the islanders call it. The words come a little easier."
         },
         {
           "text": "Watch her finish it.",
@@ -419,7 +428,8 @@
           ],
           "next": null,
           "id": "watch-her-finish-it",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You watch her finish it. The words come a little easier."
         }
       ]
     },
@@ -450,7 +460,8 @@
             {
               "flag": "ada.tin"
             }
-          ]
+          ],
+          "outcome": "You answer: Two ingots in ten days. The choice is made, and it will be remembered."
         }
       ]
     },

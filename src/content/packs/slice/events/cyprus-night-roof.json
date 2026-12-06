@@ -19,6 +19,7 @@
   "tags": ["household", "lodging", "night"],
   "cast": ["char.cyprus.ada"],
   "scene": "dlg.cyprus.hospitality",
+  "place": "act.cyprus.inn",
   "effects": [],
   "provenance": {
     "confidence": "fictional",

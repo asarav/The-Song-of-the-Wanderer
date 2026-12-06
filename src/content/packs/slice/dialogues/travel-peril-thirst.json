@@ -15,7 +15,7 @@
           "text": "Drink from the standing pool.",
           "effects": [
             {
-              "stamina": 1
+              "health": 1
             },
             {
               "affliction": {
@@ -26,13 +26,14 @@
           ],
           "next": null,
           "id": "drink-from-the-standing",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You drink from the standing pool. You get your breath back. The sickness takes hold."
         },
         {
           "text": "Ration what is left and keep rowing.",
           "effects": [
             {
-              "stamina": -1
+              "health": -1
             },
             {
               "affliction": {
@@ -43,13 +44,14 @@
           ],
           "next": null,
           "id": "ration-what-is-left",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You answer: Ration what is left and keep rowing. The effort costs you. The sickness takes hold."
         },
         {
           "text": "Ask the crew to share their own water.",
           "effects": [
             {
-              "stamina": -1
+              "health": -1
             },
             {
               "affliction": {
@@ -60,7 +62,8 @@
           ],
           "next": null,
           "id": "ask-the-crew-to",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You ask the crew to share their own water. The effort costs you. The sickness takes hold."
         }
       ]
     }

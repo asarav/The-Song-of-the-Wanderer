@@ -37,7 +37,7 @@ thank you, or that she needs the two shekels more than the company
 ## What changes
 
 - `money` — paying takes two shekels; guesting takes none
-- `stamina` — the floor is a real rest, warmer as a guest
+- `health` — the floor is a real rest, warmer as a guest
 - `promise` — guesting opens a promise to Sibtu and an obligation between her and Amnit
 
 ## What the player must understand

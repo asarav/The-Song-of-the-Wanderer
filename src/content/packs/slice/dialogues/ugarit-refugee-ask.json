@@ -7,7 +7,7 @@
   "nodes": {
     "ask": {
       "art": "art.ugarit.cloth-table",
-      "text": "The children are out. She has a bundle of cloth on the table, folded twice and tied with cord.\n\n\"Three more pairs of hands and no flax to spin. I need **a buyer who will not cheat me on the weight**. I cannot go to the market here myself. Someone would decide I am for sale.\"\n\nShe says the last part plainly, as a fact about the market and not about herself.",
+      "text": "The workshop quarter smells of wet wool and smoke. You find the door by the sound of the loom; the children are out. She has a bundle of cloth on the table, folded twice and tied with cord.\n\n\"Three more pairs of hands and no flax to spin. I need **a buyer who will not cheat me on the weight**. I cannot go to the market here myself. Someone would decide I am for sale.\"\n\nShe says the last part plainly, as a fact about the market and not about herself.",
       "beatArt": [
         "art.ugarit.cloth-table",
         "art.ugarit.sibtu-help-cord",
@@ -51,7 +51,8 @@
           ],
           "next": "thanks",
           "id": "i-will-take-it",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You answer: I will take it to the market and sell it at what it is worth. It goes into the journal. Something between you eases."
         },
         {
           "text": "I can lend you the silver instead.",
@@ -81,7 +82,8 @@
           ],
           "next": "thanks",
           "id": "i-can-lend-you",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You answer: I can lend you the silver instead. It costs you 15 shekels. It goes into the journal."
         },
         {
           "text": "I have my own affairs to think of.",
@@ -97,13 +99,14 @@
           ],
           "next": "refused",
           "id": "i-have-my-own",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You answer: I have my own affairs to think of. It goes into the journal."
         }
       ]
     },
     "thanks": {
       "art": "art.ugarit.cloth-tied",
-      "text": "\"Then you are owed.\" She ties the cord tighter and does not look up. \"I will not forget it, and I will not mention it again.\"\n\nThe loom takes her back, and the street keeps its noise.",
+      "text": "\"Then I am owed,\" she says. \"What it fetches, when it is sold.\" She ties the cord tighter and does not look up. \"I will not forget it, and I will not mention it again.\"\n\nThe loom takes her back, and the street keeps its noise.",
       "beatArt": [
         "art.ugarit.cloth-tied",
         "art.ugarit.sibtu-again-loom"
@@ -142,7 +145,8 @@
           ],
           "next": null,
           "id": "take-the-bundle",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You take the bundle. The sibtu cloth is yours. What follows will find you in 8 days."
         }
       ]
     },
@@ -154,7 +158,7 @@
       ],
       "choices": [
         {
-          "text": "Leave.",
+          "text": "(Leave.)",
           "next": null,
           "id": "leave",
           "intent": "deflect"

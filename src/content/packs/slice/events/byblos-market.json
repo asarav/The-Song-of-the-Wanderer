@@ -1,0 +1,37 @@
+{
+  "id": "evt.act1.byblos.market",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The cedar tally",
+  "description": "A broker runs a thumb down a cedar log and names a price before the measuring cord is taut. Two dockers wait to disagree.",
+  "scope": {
+    "destinations": [
+      "dest.byblos"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 7,
+  "pool": "market",
+  "tags": [
+    "act1",
+    "byblos",
+    "market"
+  ],
+  "effects": [
+    {
+      "flag": "act1.activity.byblos.market"
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 destination dossier, general"
+    ],
+    "notes": "Destination-specific market activity for Byblos; invented for play."
+  }
+}

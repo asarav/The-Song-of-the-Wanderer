@@ -93,6 +93,8 @@ These are planned briefs, not authored runtime characters in this pass.
 
 ## 10. Sensory identity
 
+- One thing only this place has: the megaron's four wooden posts around the hearth, open to the bay.
+
 - Landscape: a ridge above a plain, a sheltered bay, olive groves.
 - Sounds: sheep, surf, scribes, feast drums.
 - Smells: olive oil, perfume, bread, sea.

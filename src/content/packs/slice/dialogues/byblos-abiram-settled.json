@@ -1,0 +1,48 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "dlg.byblos.abiram.settled",
+  "speaker": "char.byblos.abiram",
+  "start": "close",
+  "nodes": {
+    "close": {
+      "text": "The cedar road is quiet behind you. The tally is torn, the brother has his letter, and Abiram has a story he will tell in the harbor that does not make him look generous.",
+      "choices": [
+        {
+          "id": "carry-it",
+          "intent": "reveal",
+          "text": "Carry the day with you.",
+          "effects": [
+            {
+              "flag": "abiram.arc-closed"
+            }
+          ],
+          "next": "after",
+          "outcome": "You carry the day with you. The choice is made, and it will be remembered."
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.inn-interior"
+      ]
+    },
+    "after": {
+      "text": "The day closes over the choice. The road is still there in the morning.",
+      "choices": [
+        {
+          "id": "let-the-day-close",
+          "intent": "reveal",
+          "text": "Let the day close.",
+          "next": null
+        }
+      ],
+      "beatArt": [
+        "art.land.levant"
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Ending scene for an M9 major arc; records the outcome in a flag the arc reads."
+  }
+}

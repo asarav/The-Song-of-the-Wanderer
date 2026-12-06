@@ -21,6 +21,7 @@
     "night"
   ],
   "scene": "dlg.cyprus.night-kiln",
+  "place": "act.cyprus.smithy",
   "effects": [],
   "provenance": {
     "confidence": "plausible",

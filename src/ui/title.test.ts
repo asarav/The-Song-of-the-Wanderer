@@ -11,6 +11,7 @@ import {
   MENU_LANDS,
   PROLOGUE_BEATS,
   TITLE_BACKDROPS,
+  TITLE_SCENES,
   WORLD_WONDERS,
   prologueBeatAt,
   titleBackdropAt,
@@ -88,8 +89,9 @@ describe('the menu and its prologue', () => {
     expect(illustration?.lines.join(' ')).toMatch(/No third-party image/)
   })
 
-  it('cycles every wonder and both shores behind the title', () => {
-    expect(TITLE_BACKDROPS).toHaveLength(WORLD_WONDERS.length + MENU_LANDS.length)
+  it('cycles the journey and both shores behind the title', () => {
+    expect(TITLE_SCENES).toHaveLength(4)
+    expect(TITLE_BACKDROPS).toHaveLength(TITLE_SCENES.length + MENU_LANDS.length)
     expect(new Set(TITLE_BACKDROPS).size).toBe(TITLE_BACKDROPS.length)
     for (const id of TITLE_BACKDROPS) expect(artFor(id), `${id} has no picture`).not.toBeNull()
 

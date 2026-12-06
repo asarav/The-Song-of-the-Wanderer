@@ -1,7 +1,7 @@
 /**
  * M7-T08: hospitality and local law.
  *
- * Two host-household scenes and one harbour-board scene use the existing stamina, money,
+ * Two host-household scenes and one harbour-board scene use the existing health, money,
  * relationship, obligation and promise ledgers. There is no lodging system, no law meter and
  * no punishment loop: each answer is an authored consequence that can be read and left.
  */
@@ -23,7 +23,7 @@ function state(): GameState {
     seed: 'slice-hospitality',
     location: 'dest.ugarit',
     money: 20,
-    stamina: 5,
+    health: 5,
   })
 }
 
@@ -78,7 +78,7 @@ describe('T08 hospitality', () => {
         status: 'open',
       }),
     )
-    expect(hosted.state.player.stamina).toBe(8)
+    expect(hosted.state.player.health).toBe(8)
     expect(hosted.state.player.money).toBe(20)
   })
 
@@ -90,7 +90,7 @@ describe('T08 hospitality', () => {
     const paid = reduce(game, { type: 'chooseChoice', choiceId: 'pay-for-the-corner' }, index)
     expect(paid.rejected).toBeUndefined()
     expect(paid.state.player.money).toBe(18)
-    expect(paid.state.player.stamina).toBe(7)
+    expect(paid.state.player.health).toBe(7)
     expect(paid.state.narrative.obligations).toHaveLength(0)
     expect(paid.state.narrative.promises).toHaveLength(0)
     expect(paid.state.narrative.pending).toMatchObject({ node: 'paid' })
@@ -107,7 +107,7 @@ describe('T08 hospitality', () => {
     const refused = reduce(game, { type: 'chooseChoice', choiceId: 'find-another-roof' }, index)
     expect(refused.rejected).toBeUndefined()
     expect(refused.state.player.money).toBe(20)
-    expect(refused.state.player.stamina).toBe(5)
+    expect(refused.state.player.health).toBe(5)
     expect(refused.state.narrative.obligations).toHaveLength(0)
     expect(refused.state.narrative.pending).toBeNull()
   })
@@ -133,7 +133,7 @@ describe('T08 hospitality', () => {
         status: 'open',
       }),
     )
-    expect(hosted.state.player.stamina).toBe(8)
+    expect(hosted.state.player.health).toBe(8)
     expect(hosted.state.player.money).toBe(20)
   })
 
@@ -146,7 +146,7 @@ describe('T08 hospitality', () => {
     const again = present(hosted.state, 'evt.ugarit.night-roof')
     expect(again.narrative.pending).toBeNull()
     expect(again.narrative.obligations).toHaveLength(1)
-    expect(again.player.stamina).toBe(8)
+    expect(again.player.health).toBe(8)
   })
 })
 

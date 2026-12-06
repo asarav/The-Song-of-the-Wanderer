@@ -127,6 +127,10 @@ describe('arc director', () => {
     const [again] = dueBeats(ctx.state, index)
     if (!again) throw new Error('the situation beat should be offered again')
     advanceBeat(ctx, again, 91)
+    // The re-offered scene is still on screen; the director moves on only once it closes.
+    expect(ctx.state.narrative.arcStates['arc.test']?.current).toBe('opening')
+    ctx.state.narrative.pending = null
+    runDirector(ctx)
     expect(ctx.state.narrative.arcStates['arc.test']?.current).toBe('turn')
   })
 
@@ -261,5 +265,29 @@ describe('arc director', () => {
     // beat to repeat every morning.
     ctx.state.narrative.storyletCooldowns['arc.test:turn'] = ctx.state.calendar.day
     expect(markStranded(ctx.state, index, ctx)).toEqual(['arc.test'])
+  })
+
+  it('does not strand a beat whose scene is still waiting on the player', () => {
+    const index = indexWith(
+      arc({
+        beats: [
+          { id: 'opening', scene, next: 'turn' },
+          { id: 'turn', scene, next: 'settled' },
+          { id: 'settled', scene, conditions: { flag: 'ledger.collected' } },
+        ],
+        resolutionStates: [{ id: 'resolved', beat: 'settled', text: 'It holds.' }],
+        failureStates: [],
+      }),
+    )
+    const ctx = context(index)
+    const runtime = ctx.state.narrative.arcStates['arc.test']!
+    runtime.current = 'turn'
+    runtime.visibility = 'player-present'
+    ctx.state.narrative.storyletCooldowns['arc.test:turn'] = ctx.state.calendar.day
+
+    // The branches set the flag that unlocks `settled`; until the player answers, the
+    // beat is on screen, not a dead end.
+    expect(markStranded(ctx.state, index, ctx)).toEqual([])
+    expect(runtime.stranded).toBe(false)
   })
 })

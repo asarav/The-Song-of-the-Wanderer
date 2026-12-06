@@ -16,8 +16,11 @@
  */
 
 import type { ContentIndex } from '../content'
-import type { Command, DomainEvent } from '../kernel'
+import { createDslContent } from '../content'
+import type { Command, DomainEvent, KernelContext } from '../kernel'
 import { newGame, reduce } from '../kernel'
+import { advanceBeat, dueBeats, openArcs, runDirector, type DueBeat } from '../narrative'
+import { RngCursor } from '../rng'
 import { deserialize, serialize } from '../save'
 import { createInitialState, type GameState, type NewGameInput } from '../state'
 import { isGameDate, parseDate } from '../time'
@@ -28,11 +31,13 @@ import { isGameDate, parseDate } from '../time'
  */
 export const SCENARIO_SAVED_AT = '1970-01-01T00:00:00.000Z'
 
-export type ScenarioActionKind = 'save'
+export type ScenarioActionKind = 'save' | 'presentArcScene' | 'runDirector'
 
 /** An entry that is not an engine command. */
 export interface ScenarioAction {
   kind: ScenarioActionKind
+  /** The arc whose current authored beat should be presented. */
+  arc?: string
 }
 
 export type ScenarioEntry = Command | ScenarioAction
@@ -54,6 +59,7 @@ export interface ScenarioAssertion {
   path: string
   equals?: unknown
   contains?: unknown
+  notContains?: unknown
   length?: number
   /** Count array entries matching a partial object. */
   count?: { match: Record<string, unknown>; equals: number }
@@ -132,6 +138,49 @@ export const SCENARIO_ACTIONS: Record<ScenarioActionKind, StepRuntime> = {
     if (!loaded.ok) return { state, events: [], rejected: loaded.error.message }
     return { state: loaded.state, events: [] }
   },
+  // A scenario may ask the director for a character's authored beat without waiting a
+  // day. This is the same pipeline a due beat uses; it only removes the harness's clock.
+  presentArcScene: ({ state, index }, action) => {
+    if (!action.arc) return { state, events: [], rejected: 'Name the arc to present.' }
+    if (!state.narrative.arcStates[action.arc]) openArcs(state, index)
+    const runtime = state.narrative.arcStates[action.arc]
+    if (!runtime) return { state, events: [], rejected: `Arc ${action.arc} has not started.` }
+    if (state.narrative.pending) {
+      return { state, events: [], rejected: 'Finish the scene in front of you first.' }
+    }
+    const arc = index.arcs.get(action.arc)
+    const beat = arc?.beats.find((entry) => entry.id === runtime.current)
+    if (!arc || !beat) return { state, events: [], rejected: `Arc ${action.arc} has no current beat.` }
+
+    const ctx: KernelContext = {
+      state,
+      index,
+      content: createDslContent(index),
+      rng: new RngCursor(state.rng),
+      events: [],
+    }
+    const due: DueBeat = {
+      arc,
+      beat,
+      owner: arc.owner,
+      present: dueBeats(state, index, ctx).find((entry) => entry.arc.id === arc.id)?.present ?? true,
+    }
+    if (!advanceBeat(ctx, due)) {
+      return { state, events: [], rejected: `Arc ${action.arc} could not present ${beat.id}.` }
+    }
+    return { state: ctx.state, events: ctx.events }
+  },
+  runDirector: ({ state, index }) => {
+    const ctx: KernelContext = {
+      state,
+      index,
+      content: createDslContent(index),
+      rng: new RngCursor(state.rng),
+      events: [],
+    }
+    runDirector(ctx)
+    return { state: ctx.state, events: ctx.events }
+  },
 }
 
 export function isScenarioAction(entry: ScenarioEntry): entry is ScenarioAction {
@@ -180,7 +229,14 @@ export function resolvePath(value: unknown, path: string): unknown {
   return current
 }
 
-export type AssertionKind = 'equals' | 'contains' | 'length' | 'count' | 'order' | 'noRepeatPerDay'
+export type AssertionKind =
+  | 'equals'
+  | 'contains'
+  | 'notContains'
+  | 'length'
+  | 'count'
+  | 'order'
+  | 'noRepeatPerDay'
 
 interface AssertionMatcher {
   /** `null` when the assertion holds, otherwise the readable reason it does not. */
@@ -215,6 +271,17 @@ export const ASSERTION_MATCHERS: Record<AssertionKind, AssertionMatcher> = {
           ? actual.includes(expected)
           : false
       return holds ? null : `expected to contain ${show(expected)}, found ${show(actual)}`
+    },
+  },
+  notContains: {
+    check: (actual, assertion) => {
+      const expected = assertion.notContains
+      const holds = Array.isArray(actual)
+        ? actual.every((item) => show(item) !== show(expected))
+        : typeof actual === 'string' && typeof expected === 'string'
+          ? !actual.includes(expected)
+          : true
+      return holds ? null : `expected not to contain ${show(expected)}, found ${show(actual)}`
     },
   },
   length: {
@@ -277,6 +344,7 @@ export const ASSERTION_MATCHERS: Record<AssertionKind, AssertionMatcher> = {
 const ASSERTION_ORDER: AssertionKind[] = [
   'equals',
   'contains',
+  'notContains',
   'length',
   'count',
   'order',

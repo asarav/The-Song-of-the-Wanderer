@@ -1,0 +1,14 @@
+{
+  "id": "hattusa.akkadian-is-the-road-tongue",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.hattusa",
+  "predicate": "akkadian-is-the-road-tongue",
+  "value": true,
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Akkadian is the tongue a stranger is most likely to be understood in at the tablet house."
+  }
+}

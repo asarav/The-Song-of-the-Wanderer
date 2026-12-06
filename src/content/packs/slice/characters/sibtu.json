@@ -76,6 +76,13 @@
   ],
   "appearances": [
     "dlg.ugarit.sibtu.ask",
-    "dlg.ugarit.refugee-ask"
-  ]
+    "dlg.ugarit.refugee-ask",
+    "dlg.ugarit.sibtu.arc",
+    "dlg.ugarit.sibtu.settled",
+    "dlg.ugarit.sibtu.refused"
+  ],
+  "arcs": [
+    "arc.ugarit.sibtu-house"
+  ],
+  "appearance": "A weathered weaver of forty with strong blue-stained hands, dark hair wrapped in a striped head-cloth, a long opaque undyed wool dress with a high round neckline, a woven shawl crossed over her chest and pinned at both shoulders with bone pins, a wide woven belt, a spindle in one hand and a ball of dyed yarn in the other; a wooden loom and a trader's ship at the harbor wall beyond."
 }

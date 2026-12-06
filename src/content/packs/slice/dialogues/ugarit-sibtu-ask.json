@@ -155,7 +155,7 @@
         {
           "id": "counsel-leave-cloth",
           "intent": "deflect",
-          "text": "Leave her to the loom.",
+          "text": "(Leave her to the loom.)",
           "next": null
         }
       ],
@@ -176,7 +176,7 @@
         {
           "id": "counsel-leave-quarter",
           "intent": "deflect",
-          "text": "Leave her to the loom.",
+          "text": "(Leave her to the loom.)",
           "next": null
         }
       ]
@@ -204,7 +204,7 @@
       "resolves": "promise.sibtu.roof"
     },
     "greet": {
-      "text": "You are the one from the harbor. Sit, if you can sit without being asked twice.\n\nThe loom takes up most of the room. Two children are sorting wool by color, badly, and one of them is winning. The smaller one coughs into the fleece and does not stop working. \"Three more pairs of hands and **no flax to spin**,\" Sibtu says, to the shuttle. \"That is the whole of my news.\"",
+      "text": "Sibtu is at the loom and does not stop it. \"You are the one from the harbor. Sit, if you can sit without being asked twice.\"\n\nThe loom takes up most of the room. Two children are sorting wool by color, badly, and one of them is winning. The smaller one coughs into the fleece and does not stop working. \"Three more pairs of hands and **no flax to spin**,\" Sibtu says, to the shuttle. \"That is the whole of my news.\"",
       "beatArt": [
         "art.ugarit.sibtu-greet-loom",
         "art.ugarit.cloth-refused"
@@ -226,7 +226,8 @@
           ],
           "next": "story",
           "id": "you-are-not-from",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You answer: You are not from the city. Something between you eases."
         },
         {
           "text": "Do you need anything?",
@@ -237,7 +238,8 @@
           ],
           "next": "need",
           "id": "do-you-need-anything",
-          "intent": "probe"
+          "intent": "probe",
+          "outcome": "You answer: Do you need anything. The choice is made, and it will be remembered."
         },
         {
           "text": "(Leave her to the loom.)",
@@ -336,10 +338,11 @@
           ],
           "next": "amends",
           "id": "i-was-wrong-i",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You answer: I was wrong. I will take it to the market. It goes into the journal. Something between you eases."
         },
         {
-          "text": "Leave her to the loom.",
+          "text": "(Leave her to the loom.)",
           "next": null,
           "id": "leave-her-to-the",
           "intent": "deflect"
@@ -347,7 +350,7 @@
       ]
     },
     "amends": {
-      "text": "\"Then you are owed.\" She ties the cord tighter and does not look up.\n\n\"I will not forget it, and I will not mention it again.\" She pushes the bundle across the table with two fingers, as if it might be refused a second time.",
+      "text": "\"Then I am owed,\" she says. \"What it fetches, when it is sold.\" She ties the cord tighter and does not look up.\n\n\"I will not forget it, and I will not mention it again.\" She pushes the bundle across the table with two fingers a second time.",
       "beatArt": [
         "art.ugarit.cloth-amends",
         "art.ugarit.sibtu-amends-hand"
@@ -386,7 +389,8 @@
           ],
           "next": null,
           "id": "take-the-bundle",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You take the bundle. The sibtu cloth is yours. What follows will find you in 8 days."
         }
       ],
       "art": "art.ugarit.cloth-amends"
@@ -422,13 +426,14 @@
           ],
           "next": null,
           "id": "take-the-bundle",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You take the bundle. The sibtu cloth is yours. The promise is made."
         }
       ],
       "art": "art.ugarit.cloth-missing"
     },
     "settle": {
-      "text": "\"You sold it, then.\" She sets the shuttle down and holds out her hand, palm up, as if the price were a weight she could check. \"Five. **The market gives five**, and I am not asking for more than the market.\"",
+      "text": "\"You sold it, then.\" She sets the shuttle down and holds out her hand, palm up. \"Five. **The market gives five**, and I am not asking for more than the market.\"",
       "beatArt": [
         "art.ugarit.cloth-settle"
       ],
@@ -466,7 +471,8 @@
           ],
           "next": "settled",
           "id": "give-her-the-five",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You give her the five shekels. It costs you 5 shekels. Something between you eases."
         },
         {
           "text": "I cannot give it to you.",
@@ -495,13 +501,14 @@
           ],
           "next": "kept",
           "id": "i-cannot-give-it",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You answer: I cannot give it to you. Something between you cools. It goes into the journal."
         }
       ],
       "art": "art.ugarit.cloth-settle"
     },
     "settled": {
-      "text": "She counts the **five shekels** twice, then puts them in the chest without a word. The loom starts again.\n\n\"Three more pairs of hands,\" she says, to the cloth. \"That is all it ever was.\" Then, quieter: \"If you are in the quarter at dark, come back. I will not have you sleeping on the harbor wall.\"",
+      "text": "She counts the **five shekels** twice, then puts them in the chest without a word. The loom starts again.\n\n\"Three more pairs of hands,\" she says, to the cloth. \"That is all it ever was.\" Then, quieter: \"If you are in the quarter at dark, come back. I will not have you sleeping on the harbor wall. **That is not a debt. That is a dry corner.**\"",
       "beatArt": [
         "art.ugarit.cloth-settled",
         "art.ugarit.sibtu-settled-silver"
@@ -562,7 +569,7 @@
       ],
       "choices": [
         {
-          "text": "Leave her to the loom.",
+          "text": "(Leave her to the loom.)",
           "next": null,
           "id": "leave-her-to-the",
           "intent": "deflect"
@@ -603,9 +610,11 @@
           ],
           "next": "need",
           "id": "ask-nothing-more",
-          "intent": "probe"
+          "intent": "probe",
+          "outcome": "You ask nothing more. You keep what you learned."
         }
-      ]
+      ],
+      "ending": true
     },
     "need": {
       "text": "\"Tomorrow. **Ask me tomorrow**, when the children are out and I can say it without them hearing.\" She looks at the loom, not at you. \"And come in the morning, when I have not yet decided to be proud.\"\n\nShe lifts the shuttle, and the conversation is over.",
@@ -626,7 +635,8 @@
           ],
           "next": null,
           "id": "tomorrow-then",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You answer: Tomorrow, then. What follows will find you in 1 days."
         }
       ]
     }

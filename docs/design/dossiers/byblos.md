@@ -94,6 +94,8 @@ These are planned briefs, not authored runtime characters in this pass.
 
 ## 10. Sensory identity
 
+- One thing only this place has: the cedar quay: stacks of cedar taller than the houses, smelled before the harbor is seen.
+
 - Landscape: a harbor below a temple terrace; cedar stacks and pale stone.
 - Sounds: saws, water against hulls, temple chant, gulls.
 - Smells: cut cedar, fish, oil smoke, wet rope.

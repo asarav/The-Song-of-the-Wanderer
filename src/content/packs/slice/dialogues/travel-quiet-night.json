@@ -30,7 +30,8 @@
           ],
           "next": "answer",
           "id": "ask-the-man-at",
-          "intent": "probe"
+          "intent": "probe",
+          "outcome": "You ask the man at the bow whose light it is. You keep what you learned."
         }
       ]
     },
@@ -50,7 +51,7 @@
     },
     "watched": {
       "art": "art.cyprus.night",
-      "text": "The light does not go out. It dims once, as if someone has passed a hand before it, and then holds steady until the sky behind the headland is gray.\n\nThe man at the bow has stopped pretending to be awake. “A farmstead, then,” he says, and goes below. You keep the last of the watch alone, with the shore beginning to show its shape.",
+      "text": "The light does not go out. It dims once, then holds steady until the sky behind the headland is gray.\n\nThe man at the bow has stopped pretending to be awake. “A farmstead, then,” he says, and goes below. You keep the last of the watch alone, with the shore beginning to show its shape.",
       "choices": [
         {
           "text": "Go below as the sky lightens.",

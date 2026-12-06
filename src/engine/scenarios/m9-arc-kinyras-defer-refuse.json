@@ -1,0 +1,104 @@
+{
+  "id": "scenario.m9.arc.kinyras.defer-refuse",
+  "seed": "m9-arc-kinyras-defer-refuse",
+  "start": {
+    "date": "1230-05-01",
+    "location": "dest.cyprus",
+    "money": 40,
+    "capacity": 40,
+    "health": 8
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.cyprus.kinyras"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ugarit",
+      "dialogue": "dlg.cyprus.kinyras.meeting",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-him-to-the",
+      "dialogue": "dlg.cyprus.kinyras.meeting",
+      "node": "offer"
+    },
+    {
+      "kind": "presentArcScene",
+      "arc": "arc.cyprus.kinyras-share"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "offer-to-act",
+      "dialogue": "dlg.cyprus.kinyras.arc",
+      "node": "open"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "walk-away",
+      "dialogue": "dlg.cyprus.kinyras.arc",
+      "node": "choice"
+    },
+    {
+      "kind": "presentArcScene",
+      "arc": "arc.cyprus.kinyras-share"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "offer-to-act",
+      "dialogue": "dlg.cyprus.kinyras.arc",
+      "node": "open"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "give-way",
+      "dialogue": "dlg.cyprus.kinyras.arc",
+      "node": "choice"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-anyway",
+      "dialogue": "dlg.cyprus.kinyras.arc",
+      "node": "refused"
+    },
+    {
+      "kind": "runDirector"
+    },
+    {
+      "kind": "presentArcScene",
+      "arc": "arc.cyprus.kinyras-share"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "carry-it",
+      "dialogue": "dlg.cyprus.kinyras.refused",
+      "node": "close"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "let-the-day-close",
+      "dialogue": "dlg.cyprus.kinyras.refused",
+      "node": "after"
+    }
+  ],
+  "assert": [
+    {
+      "path": "player.flags.kinyras.deferred",
+      "equals": true
+    },
+    {
+      "path": "player.flags.kinyras.refused",
+      "equals": true
+    },
+    {
+      "path": "narrative.pending",
+      "equals": null
+    },
+    {
+      "path": "narrative.arcStates.arc.cyprus.kinyras-share.current",
+      "equals": "refused"
+    }
+  ]
+}

@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest'
 
 import { loadContentIndex } from '@store/content'
 import { ART, artFor } from './art'
-import { MENU_LANDS, PROLOGUE_BEATS, WORLD_WONDERS } from './title'
+import { MENU_LANDS, PROLOGUE_BEATS, TITLE_SCENES, WORLD_WONDERS } from './title'
 
 const index = loadContentIndex()
 const base = import.meta.env.BASE_URL
@@ -98,7 +98,7 @@ const authoredBeatArt = [
 
 describe('art catalog', () => {
   it('covers every place, person and beat the slice shows', () => {
-    expect(referenced.length).toBe(89)
+    expect(referenced.length).toBe(138)
   })
 
   it('illustrates the menu and every prologue beat', () => {
@@ -137,6 +137,7 @@ describe('art catalog', () => {
       ...referenced.map((entry) => entry.art),
       ...marketArt.map((entry) => entry.art),
       ...menuArt,
+      ...TITLE_SCENES,
       ...authoredBeatArt,
     ])
     const orphans = Object.keys(ART).filter((id) => !used.has(id))
@@ -172,6 +173,18 @@ describe('art catalog', () => {
     for (const [dialogue, node, art] of beats) {
       expect(index.dialogues.get(dialogue)?.nodes[node]?.art, `${dialogue}:${node}`).toBe(art)
     }
+  })
+
+  it('gives every character a portrait and a written appearance brief', () => {
+    const appearances = [...index.characters.values()].map((character) => character.appearance)
+    for (const character of index.characters.values()) {
+      expect(character.art, `${character.id} has no art`).toBeTruthy()
+      expect(ART[character.art!]?.kind, `${character.id} does not use a portrait`).toBe('portrait')
+      expect(character.appearance, `${character.id} has no appearance brief`).toBeTruthy()
+      expect(character.appearance!.length, `${character.id} appearance is too thin`).toBeGreaterThan(60)
+      expect(character.appearance, `${character.id} still has the placeholder brief`).not.toMatch(/road dust/)
+    }
+    expect(new Set(appearances).size, 'two characters share an appearance brief').toBe(appearances.length)
   })
 
   it('never puts one picture in two places on the same screen', () => {

@@ -1,0 +1,90 @@
+{
+  "id": "scenario.m9.arc.abiram.settled",
+  "seed": "m9-arc-abiram-settled",
+  "start": {
+    "date": "1230-05-01",
+    "location": "dest.byblos",
+    "money": 40,
+    "capacity": 40,
+    "health": 8
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.byblos.abiram"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-about-the-contract",
+      "dialogue": "dlg.byblos.abiram.meet",
+      "node": "yard"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "say-the-count-is-wrong",
+      "dialogue": "dlg.byblos.abiram.meet",
+      "node": "contract"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "take-the-tally",
+      "dialogue": "dlg.byblos.abiram.meet",
+      "node": "offer"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go",
+      "dialogue": "dlg.byblos.abiram.meet",
+      "node": "close"
+    },
+    {
+      "kind": "presentArcScene",
+      "arc": "arc.byblos.cedar-debt"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "speak-the-tally",
+      "dialogue": "dlg.byblos.abiram.resolve",
+      "node": "road"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-him",
+      "dialogue": "dlg.byblos.abiram.resolve",
+      "node": "settled"
+    },
+    {
+      "kind": "runDirector"
+    },
+    {
+      "kind": "presentArcScene",
+      "arc": "arc.byblos.cedar-debt"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "carry-it",
+      "dialogue": "dlg.byblos.abiram.settled",
+      "node": "close"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "let-the-day-close",
+      "dialogue": "dlg.byblos.abiram.settled",
+      "node": "after"
+    }
+  ],
+  "assert": [
+    {
+      "path": "player.flags.abiram.settled",
+      "equals": true
+    },
+    {
+      "path": "narrative.pending",
+      "equals": null
+    },
+    {
+      "path": "narrative.arcStates.arc.byblos.cedar-debt.current",
+      "equals": "settled"
+    }
+  ]
+}

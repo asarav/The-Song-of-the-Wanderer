@@ -16,6 +16,8 @@
   "pool": "temple",
   "tags": ["shrine", "offering"],
   "scene": "dlg.cyprus.temple-votive",
+  "place": "anywhere",
+  "placeReason": "The votive shelf stands at a household shrine, wherever the traveller is staying.",
   "effects": [],
   "provenance": {
     "confidence": "plausible",

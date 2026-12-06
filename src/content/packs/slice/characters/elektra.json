@@ -1,0 +1,26 @@
+{
+  "id": "char.mycena.elektra",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Elektra",
+  "culture": "culture.aegean.palace",
+  "pronunciation": "eh-LEK-trah",
+  "languages": [
+    "lang.mycenean-greek"
+  ],
+  "home": "dest.mycena",
+  "tier": "local",
+  "roles": [
+    "gate scribe"
+  ],
+  "presence": [
+    "dest.mycena"
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented local gate scribe at dest.mycena; walk-on texture, no dialogue graph."
+  },
+  "appearance": "A gate scribe of thirty, dark hair in one braid coiled at the nape, a blue wool dress of two rectangles with a high neckline and short sleeves, bone pins at both shoulders and a rope belt with a small clay cup hanging from it, a clay cup held in both hands, a ship in the harbor behind her.",
+  "art": "art.mycena.elektra"
+}

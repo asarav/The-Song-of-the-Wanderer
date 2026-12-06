@@ -1,0 +1,26 @@
+{
+  "id": "char.byblos.qart",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Qart",
+  "culture": "culture.levant.canaanite",
+  "pronunciation": "kart",
+  "languages": [
+    "lang.canaanite"
+  ],
+  "home": "dest.byblos",
+  "tier": "local",
+  "roles": [
+    "porter"
+  ],
+  "presence": [
+    "dest.byblos"
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented local porter at dest.byblos; walk-on texture, no dialogue graph."
+  },
+  "appearance": "A young porter, shaved head and a short curly beard, a sleeveless tunic of coarse fringed cloth belted with rope, a rope over one shoulder, both hands gripping it.",
+  "art": "art.byblos.qart"
+}

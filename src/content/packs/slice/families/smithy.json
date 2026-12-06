@@ -17,7 +17,7 @@
     {
       "index": 2,
       "members": [
-        "char.cyprus.kinyras.ii"
+        "char.cyprus.pygmalion"
       ],
       "from": "1140-01-01",
       "notes": "A great-grandson who keeps the name and the anvil, and has only the family story."
@@ -28,7 +28,7 @@
       "id": "smithy.name",
       "kind": "name",
       "from": "char.cyprus.kinyras",
-      "to": "char.cyprus.kinyras.ii",
+      "to": "char.cyprus.pygmalion",
       "value": "Kinyras",
       "text": "The name is a trade mark in the lower town, and the family does not waste it."
     },
@@ -36,7 +36,7 @@
       "id": "smithy.trade",
       "kind": "trade",
       "from": "char.cyprus.ada",
-      "to": "char.cyprus.kinyras.ii",
+      "to": "char.cyprus.pygmalion",
       "value": "smith",
       "text": "The yard and the anvil pass to whoever will keep the fire banked."
     },
@@ -44,7 +44,7 @@
       "id": "smithy.seal",
       "kind": "object",
       "from": "char.cyprus.kinyras",
-      "to": "char.cyprus.kinyras.ii",
+      "to": "char.cyprus.pygmalion",
       "value": "good.palace-seal",
       "text": "A palace seal, worn smooth, kept in a cloth because it still opens a door."
     },
@@ -52,7 +52,7 @@
       "id": "smithy.story",
       "kind": "story",
       "from": "char.cyprus.ada",
-      "to": "char.cyprus.kinyras.ii",
+      "to": "char.cyprus.pygmalion",
       "text": "The family tells of a traveller who traded a blade for a votive, and left before the story was finished.",
       "memory": {
         "fact": "cyprus.ada.blade-for-a-votive",

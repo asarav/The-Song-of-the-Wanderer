@@ -2,25 +2,26 @@
  * Markets.
  *
  * Prices are authored bands with a destination modifier, plus authored local-state
- * multipliers. There is no supply and demand simulation (spec §9.5). Language changes
+ * multipliers. There is no supply and demand simulation (spec §9.5), and a trade never
+ * moves a price: only an authored macro change (a war, a drought, a famine, a season,
+ * an observance, an event consequence) moves the number (ADR-0036). Language changes
  * what the player understands about the price and how well they bargain, never whether
  * they can trade at all.
  */
 
 import { bargainSteps, bestComprehension, nextTier, tierRank } from '../culture'
 import { createDslContent } from '../content'
-import type { ContentIndex, DestinationDef, MarketEntry } from '../content'
+import { goodName, type ContentIndex, type DestinationDef, type MarketEntry } from '../content'
 import { evaluateCondition } from '../dsl'
 import { RngCursor } from '../rng'
-import { LANGUAGE_TIERS, type GameState, type LanguageTier } from '../state'
-import { activeObservancesAt, phaseAt, seasonAt } from '../time'
 import {
-  cargoEntry,
-  cargoWeight,
-  freeCapacity,
-  itemWeight,
-  sellableQuantity,
-} from './inventory'
+  LANGUAGE_TIERS,
+  type GameState,
+  type KnowledgeSource,
+  type LanguageTier,
+} from '../state'
+import { activeObservancesAt, phaseAt, seasonAt } from '../time'
+import { cargoEntry, cargoWeight, freeCapacity, itemWeight, sellableQuantity } from './inventory'
 
 /**
  * A stall pays this share of its base price when it buys, before haggling. The gap must
@@ -110,8 +111,10 @@ export function hagglingTier(
 ): LanguageTier {
   let best: LanguageTier = 'unfamiliar'
   if (index) {
-    best = bestComprehension(state, destination.languages ?? [], (id) =>
-      index.languages.get(id)?.related ?? [],
+    best = bestComprehension(
+      state,
+      destination.languages ?? [],
+      (id) => index.languages.get(id)?.related ?? [],
     ).tier
   } else {
     let bestRank = -1
@@ -157,11 +160,7 @@ export interface PriceFactor {
  * Whether a stall has a good today. A false condition removes the row from the view and
  * from every quote; deriving a price never advances the save's random streams.
  */
-function entryAvailable(
-  state: GameState,
-  entry: MarketEntry,
-  index: ContentIndex,
-): boolean {
+function entryAvailable(state: GameState, entry: MarketEntry, index: ContentIndex): boolean {
   if (!entry.when) return true
   return evaluateCondition(entry.when, {
     state,
@@ -267,7 +266,8 @@ export function baseUnitPrice(
   category: string,
   index: ContentIndex,
 ): number {
-  const raw = entry.basePrice * product(basePriceFactors(state, destination, category, index, entry.item))
+  const raw =
+    entry.basePrice * product(basePriceFactors(state, destination, category, index, entry.item))
   return Math.max(1, Math.round(raw))
 }
 
@@ -280,7 +280,8 @@ export function buyPrice(
 ): number {
   // A price the prose quotes is the price, whatever the festival or the bargaining says.
   if (entry.fixedPrice) return entry.fixedPrice
-  const raw = entry.basePrice * product(priceFactors(state, destination, entry, category, index, 'buy'))
+  const raw =
+    entry.basePrice * product(priceFactors(state, destination, entry, category, index, 'buy'))
   return Math.max(1, Math.round(raw))
 }
 
@@ -292,7 +293,8 @@ export function sellPrice(
   index: ContentIndex,
 ): number {
   if (entry.fixedPrice) return entry.fixedPrice
-  const raw = entry.basePrice * product(priceFactors(state, destination, entry, category, index, 'sell'))
+  const raw =
+    entry.basePrice * product(priceFactors(state, destination, entry, category, index, 'sell'))
   return Math.max(1, Math.round(raw))
 }
 
@@ -315,9 +317,7 @@ function substituteOffer(
   if (available.some((entry) => entry.item === item)) return null
   const carried = index.goods.get(item)
   for (const entry of available) {
-    const substitute = carried?.substitutes?.find(
-      (candidate) => candidate.good === entry.item,
-    )
+    const substitute = carried?.substitutes?.find((candidate) => candidate.good === entry.item)
     if (substitute) return { entry, ratio: substitute.ratio }
   }
   return null
@@ -349,43 +349,43 @@ export function deriveMarket(
   const offers: MarketOffer[] = destination.market.goods
     .filter((entry) => entryAvailable(state, entry, index))
     .map((entry) => {
-    const good = index.goods.get(entry.item)
-    const category = good?.category ?? 'food'
-    const price = buyPrice(state, destination, entry, category, index)
-    const sale = sellPrice(state, destination, entry, category, index)
-    const stock = stockAt(state, destination.id, entry.item, entry.stock)
-    const weight = itemWeight(index, entry.item)
-    const owned = sellableQuantity(state, entry.item)
-    const cargo = cargoEntry(state, entry.item)
-    const costBasis =
-      owned > 0 && cargo
-        ? cargo.costBasis === null
-          ? null
-          : (cargo.costBasis ?? 0)
-        : null
-    const profit = costBasis === null ? null : sale * owned - costBasis
-    const fitsByWeight = weight <= 0 ? stock : Math.floor(free / weight)
-    const maxBuy = Math.min(stock, Math.max(0, fitsByWeight), Math.floor(state.player.money / price))
+      const good = index.goods.get(entry.item)
+      const category = good?.category ?? 'food'
+      const price = buyPrice(state, destination, entry, category, index)
+      const sale = sellPrice(state, destination, entry, category, index)
+      const stock = stockAt(state, destination.id, entry.item, entry.stock)
+      const weight = itemWeight(index, entry.item)
+      const owned = sellableQuantity(state, entry.item)
+      const cargo = cargoEntry(state, entry.item)
+      const costBasis =
+        owned > 0 && cargo ? (cargo.costBasis === null ? null : (cargo.costBasis ?? 0)) : null
+      const profit = costBasis === null ? null : sale * owned - costBasis
+      const fitsByWeight = weight <= 0 ? stock : Math.floor(free / weight)
+      const maxBuy = Math.min(
+        stock,
+        Math.max(0, fitsByWeight),
+        Math.floor(state.player.money / price),
+      )
 
-    return {
-      item: entry.item,
-      name: good?.name ?? entry.item,
-      category,
-      weight,
-      unitPrice: price,
-      sellUnitPrice: sale,
-      stock,
-      owned,
-      art: destination.market.art?.[entry.item] ?? good?.art,
-      maxBuy,
-      maxSell: owned,
-      costBasis,
-      profit,
-      profitPerUnit: profit === null ? null : profit / owned,
-      affordable: price <= state.player.money,
-      fitsCapacity: weight <= free,
-    }
-  })
+      return {
+        item: entry.item,
+        name: good?.name ?? entry.item,
+        category,
+        weight,
+        unitPrice: price,
+        sellUnitPrice: sale,
+        stock,
+        owned,
+        art: destination.market.art?.[entry.item] ?? good?.art,
+        maxBuy,
+        maxSell: owned,
+        costBasis,
+        profit,
+        profitPerUnit: profit === null ? null : profit / owned,
+        affordable: price <= state.player.money,
+        fitsCapacity: weight <= free,
+      }
+    })
 
   // Carried goods the stall does not list, but takes as an authored substitute. The row
   // exists so the traveller can see the offer without guessing; it cannot be bought.
@@ -416,8 +416,7 @@ export function deriveMarket(
       art: destination.market.art?.[cargo.item] ?? good?.art,
       maxBuy: 0,
       maxSell: cargo.quantity,
-      substituteFor:
-        index.goods.get(substitute.entry.item)?.name ?? substitute.entry.item,
+      substituteFor: index.goods.get(substitute.entry.item)?.name ?? substitute.entry.item,
     })
   }
 
@@ -567,4 +566,223 @@ export function priceConfidence(
   return next
     ? 'You can ask a price, but more of the language would help you judge it.'
     : 'You can read the price, but not judge it.'
+}
+
+/** How many profitable goods a map card names before the rest wait in the market. */
+export const TRADE_HINT_LIMIT = 4
+
+export interface TradeHintLine {
+  item: string
+  name: string
+  /** What one unit costs in the port the traveller stands in, when it is sold there. */
+  buyHere: number | null
+  /** What one unit pays in the market on the map, when that market buys it. */
+  sellThere: number | null
+  /** `sellThere` minus `buyHere` for one unit; `null` when either is unknown. */
+  margin: number | null
+  /** How many units the purse, the stock and the hold allow in one purchase here. */
+  quantity: number
+  /**
+   * Set when the figure came from a telling rather than from standing in the market,
+   * with the day it was said. A told price is not a promise.
+   */
+  heard?: { day: number; source: KnowledgeSource }
+}
+
+export interface TradeHintTip {
+  item: string
+  name: string
+  /** What one unit was said to pay there. */
+  price: number
+  /** The day it was said, so a stale telling reads as stale. */
+  day: number
+  source: KnowledgeSource
+}
+
+export interface TradeHintView {
+  destination: string
+  destinationName: string
+  /** False until the traveller has stood in that market; no price is then shown. */
+  visited: boolean
+  /** The goods that pay more there than they cost here, best first. */
+  lines: TradeHintLine[]
+  /**
+   * Figures someone told you of that port, shown even when they promise no gain:
+   * planning a run may rest on a number that pays nothing here today.
+   */
+  tips: TradeHintTip[]
+  /** One sentence when nothing can be shown, or `null` when the lines speak. */
+  note: string | null
+}
+
+/**
+ * The prices the traveller knows at one port. A market they have stood in answers today;
+ * a port they have not answers only with what a broker or a driver told them, and with
+ * nothing when no one did.
+ *
+ * This is the source of the map's hover, never a route into a market: a told figure is
+ * knowledge, not truth, and it says who and when in the line.
+ */
+export interface KnownPrice {
+  item: string
+  name: string
+  /** What one unit fetches there, by today's market or by the last thing said. */
+  sell: number
+  /** True when the figure was told rather than stood in. */
+  told: boolean
+  /** The day a told figure was told; absent for a stood-in price. */
+  day?: number
+  source?: KnowledgeSource
+}
+
+export function deriveKnownPrices(
+  state: GameState,
+  index: ContentIndex,
+  destinationId: string,
+): KnownPrice[] {
+  if (visitedDestinations(state).includes(destinationId)) {
+    const market = deriveMarket(state, destinationId, index)
+    return (market?.offers ?? [])
+      .filter((offer) => offer.sellUnitPrice > 0)
+      .map((offer) => ({
+        item: offer.item,
+        name: offer.name,
+        sell: offer.sellUnitPrice,
+        told: false,
+      }))
+  }
+
+  return Object.entries(state.knowledge.prices[destinationId] ?? {}).map(([item, heard]) => ({
+    item,
+    name: index.goods.get(item)?.name ?? item,
+    sell: heard.price,
+    told: true,
+    day: heard.day,
+    source: heard.source,
+  }))
+}
+
+/**
+ * What is worth carrying from here to a market on the map, from prices the traveller has
+ * already seen.
+ *
+ * A market's prices are learned by standing in it, or by asking someone who has just
+ * come from there: the card names no price the protagonist has neither seen nor heard,
+ * and it promises nothing about tomorrow. A told figure carries the day it was said. The
+ * margin is the sale price there minus today's price here for one unit, never a fare.
+ */
+export function deriveTradeHint(
+  state: GameState,
+  index: ContentIndex,
+  destinationId: string,
+): TradeHintView | null {
+  const destination = index.destinations.get(destinationId)
+  if (!destination) return null
+
+  const base = { destination: destination.id, destinationName: destination.name }
+
+  if (!visitedDestinations(state).includes(destinationId)) {
+    const here = deriveMarket(state, state.player.location, index)
+    const told = state.knowledge.prices[destinationId] ?? {}
+    if (!here || Object.keys(told).length === 0) {
+      return {
+        ...base,
+        visited: false,
+        lines: [],
+        tips: [],
+        note: `You have not traded in ${destination.name}. A market's prices are learned by standing in it, or by asking someone who has just come from there.`,
+      }
+    }
+
+    // A told figure is used where it is, with the day it was said: only goods sold
+    // here that someone actually named there can show a margin.
+    const toldLines: TradeHintLine[] = []
+    for (const offer of here.offers) {
+      const heard = told[offer.item]
+      if (!heard || offer.unitPrice <= 0) continue
+      toldLines.push({
+        item: offer.item,
+        name: offer.name,
+        buyHere: offer.unitPrice,
+        sellThere: heard.price,
+        margin: heard.price - offer.unitPrice,
+        quantity: offer.maxBuy,
+        heard: { day: heard.day, source: heard.source },
+      })
+    }
+
+    const payingTold = toldLines
+      .filter((line) => (line.margin ?? 0) > 0 && line.quantity > 0)
+      .sort((a, b) => (b.margin ?? 0) - (a.margin ?? 0))
+      .slice(0, TRADE_HINT_LIMIT)
+
+    // Every told figure the paying lines do not already show stays readable: a plan
+    // needs the number even when the telling promises no gain. A market the traveller
+    // has not stood in cannot be asked, so this is the only price there is.
+    const shown = new Set(payingTold.map((line) => line.item))
+    const tips = Object.entries(told)
+      .filter(([item]) => !shown.has(item))
+      .map(([item, heard]) => ({
+        item,
+        name: goodName(index, item),
+        price: heard.price,
+        day: heard.day,
+        source: heard.source,
+      }))
+      .sort((a, b) => b.price - a.price)
+      .slice(0, TRADE_HINT_LIMIT)
+
+    return {
+      ...base,
+      visited: false,
+      lines: payingTold,
+      tips,
+      note: payingTold.length
+        ? null
+        : `What you were told of ${destination.name} pays nothing ${here.destinationName} sells today. A told price is not a promise.`,
+    }
+  }
+
+  const here = deriveMarket(state, state.player.location, index)
+  const there = deriveMarket(state, destinationId, index)
+  if (!here || !there) {
+    return {
+      ...base,
+      visited: true,
+      lines: [],
+      tips: [],
+      note: `No market you know stands in ${destination.name}.`,
+    }
+  }
+
+  const lines: TradeHintLine[] = []
+  for (const offer of here.offers) {
+    // A substitute row is a good the stall takes as another good; it is not for sale.
+    if (offer.unitPrice <= 0) continue
+    const sale = there.offers.find((candidate) => candidate.item === offer.item)
+    const sellThere = sale && sale.sellUnitPrice > 0 ? sale.sellUnitPrice : null
+    lines.push({
+      item: offer.item,
+      name: offer.name,
+      buyHere: offer.unitPrice,
+      sellThere,
+      margin: sellThere === null ? null : sellThere - offer.unitPrice,
+      quantity: offer.maxBuy,
+    })
+  }
+
+  const paying = lines
+    .filter((line) => (line.margin ?? 0) > 0 && line.quantity > 0)
+    .sort((a, b) => (b.margin ?? 0) - (a.margin ?? 0))
+    .slice(0, TRADE_HINT_LIMIT)
+
+  return {
+    ...base,
+    visited: true,
+    lines: paying,
+    tips: [],
+    note: paying.length
+      ? null
+      : `Nothing ${here.destinationName} sells pays more in ${destination.name} today.`,
+  }
 }

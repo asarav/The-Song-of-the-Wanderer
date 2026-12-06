@@ -80,18 +80,18 @@ describe('interface copy', () => {
     expect(shipped).toContain('says “unknown”')
   })
 
-  it('defines the reserve and names what each day control costs', () => {
-    expect(shipped).toContain('One number for sleep, food, water and nerve.')
-    expect(shipped).toContain('Reserve</strong> is your stamina')
+  it('defines the one health track and the two supply day-counts', () => {
+    expect(shipped).toContain('Health</strong> is your one bar')
+    expect(shipped).toContain('Food and Water are day-counts')
     expect(shipped).toContain('Pass a day (errands, no recovery)')
-    expect(shipped).toContain('Rest three days (restores reserve)')
+    expect(shipped).toContain('Rest three days (restores health)')
   })
 
   it('labels the passage terms instead of hiding them in a sentence', () => {
-    for (const term of ['Fare', 'Days', 'Cargo', 'Reserve', 'Grain', 'Risk']) {
+    for (const term of ['Fare', 'Days', 'Cargo', 'Health', 'Food / Water each leg', 'Risk']) {
       expect(shipped).toContain(`<dt>${term}</dt>`)
     }
-    expect(shipped).toContain('Take passage to {route.toName}')
+    expect(shipped).toContain('Take passage to {focused.toName}')
   })
 
   it('draws fog as unknown ground and names the local shapes', () => {

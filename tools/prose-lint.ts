@@ -3,15 +3,17 @@
  *
  * Checks the mechanical classes of prose error that have reached the slice before:
  * first person in second-person narration, modern vocabulary, overlong beats, repeated
- * openings, a character breaking their own sentence ceiling, and two consecutive
- * information-only answers with no cost or feeling in the scene.
+ * openings, a character breaking their own sentence ceiling, two consecutive
+ * information-only answers with no cost or feeling in the scene, and any comparison —
+ * a simile or a metaphor — in any authored string, not only dialogue (ADR-0052).
  *
  * It cannot judge whether a line is good. It can stop the mistakes we keep making.
  *
  * Usage: `pnpm prose:lint [--json] [--only <entity>]`
  */
 
-import { resolve } from 'node:path'
+import { readdir, readFile } from 'node:fs/promises'
+import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { splitBeats } from '../src/engine/text/beats'
@@ -175,6 +177,58 @@ function sentences(text: string): string[] {
 
 function words(text: string): number {
   return text.split(/\s+/).filter(Boolean).length
+}
+
+/**
+ * A comparison asks the reader to build the picture: a rope mended "as if" its owner
+ * were deciding something, a man naming sums "the way" he names his children. The voice
+ * rule is plain prose — Hemingway and Steinbeck — so a comparison is an error, not a taste.
+ *
+ * "I like a man whose face does not change" is the buyer saying he likes him, so the
+ * liking verb is read first and left alone; the rule is only for a comparison.
+ */
+const COMPARISON = /\b(?:as if|as though|the way (?:a|an))\b/i
+const LIKE_COMPARISON = /\blike (?:a|an)\b/i
+const LIKING = /\b(?:I|you|he|she|we|they|it|would|do|does|did|not|never|still)\s+like\s+(?:a|an)\b/i
+
+/** The comparison in a line, when there is one; null when the line says what happened. */
+export function figurativePhrase(line: string): string | null {
+  const comparison = COMPARISON.exec(line)
+  if (comparison) return comparison[0].toLowerCase()
+  const like = LIKE_COMPARISON.exec(line)
+  return like && !LIKING.test(line) ? like[0].toLowerCase() : null
+}
+
+/**
+ * Scan every authored string for a comparison, whatever kind of entity holds it. This
+ * reads the packs rather than the index, because a destination intro or an object
+ * description is prose the player reads and no view of the index reaches it.
+ */
+export function figurativeProblems(files: Record<string, string>): string[] {
+  const problems: string[] = []
+  for (const [path, source] of Object.entries(files)) {
+    for (const line of source.split('\n')) {
+      const found = figurativePhrase(line)
+      if (!found) continue
+      const place = path.replace(/^src\/content\/packs\//, '')
+      problems.push(
+        `${place}: a comparison (${found}) asks the reader to build the picture; say what happened`,
+      )
+    }
+  }
+  return problems
+}
+
+async function packFiles(root: string): Promise<Record<string, string>> {
+  const files: Record<string, string> = {}
+  for (const entry of await readdir(root, { withFileTypes: true })) {
+    const path = join(root, entry.name)
+    if (entry.isDirectory()) Object.assign(files, await packFiles(path))
+    else if (entry.name.endsWith('.json')) {
+      files[path.replace(/\\/g, '/')] = await readFile(path, 'utf8')
+    }
+  }
+  return files
 }
 
 export function lintProse(index: ContentIndex): ProseIssue[] {
@@ -379,24 +433,30 @@ function main(): void {
 
   void (async () => {
     const index = await loadContent()
+    const comparisons = figurativeProblems(await packFiles('src/content/packs'))
     const issues = lintProse(index).filter(
       (issue) => !only || issue.entity === only || issue.entity.startsWith(`${only}:`),
     )
     const errors = issues.filter((issue) => issue.level === 'error')
 
     if (json) {
-      process.stdout.write(`${JSON.stringify({ ok: errors.length === 0, issues }, null, 2)}\n`)
+      process.stdout.write(
+        `${JSON.stringify({ ok: errors.length === 0 && comparisons.length === 0, issues, comparisons }, null, 2)}\n`,
+      )
     } else {
       for (const issue of issues) {
         process.stdout.write(
           `prose:lint ${issue.level} ${issue.source ? `${issue.source}: ` : ''}${issue.entity}${issue.node ? `:${issue.node}` : ''}: ${issue.message}\n`,
         )
       }
+      for (const comparison of comparisons) {
+        process.stdout.write(`prose:lint error ${comparison}\n`)
+      }
       process.stdout.write(
-        `prose:lint - ${issues.length} findings, ${errors.length} errors, ${issues.length - errors.length} warnings\n`,
+        `prose:lint - ${issues.length} findings, ${errors.length + comparisons.length} errors, ${issues.length - errors.length} warnings\n`,
       )
     }
-    if (errors.length > 0) process.exitCode = 1
+    if (errors.length > 0 || comparisons.length > 0) process.exitCode = 1
   })()
 }
 

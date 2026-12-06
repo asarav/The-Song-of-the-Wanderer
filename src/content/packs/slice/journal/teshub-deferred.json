@@ -1,0 +1,15 @@
+{
+  "id": "journal.act1.teshub-deferred",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The ford stone",
+  "text": "The hearing had not begun when you left. The jar stayed on the stone, and Teshub-milku did not call after you.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Deferral trace for an M9 situation; plain return address for the player."
+  },
+  "beatArt": [
+    "art.land.levant"
+  ]
+}

@@ -137,10 +137,14 @@ export function advanceBeat(ctx: KernelContext, due: DueBeat, today = ctx.state.
     const dialogue = ctx.index.dialogues.get(due.beat.scene)
     const node = dialogue ? openingNode(ctx, dialogue) : undefined
     ctx.state.narrative.pending = { kind: 'dialogue', dialogue: due.beat.scene, node: node ?? 'start' }
+    // The beat is not finished until its scene is. If the player walks away, the
+    // director can offer the same beat again instead of advancing past a decision
+    // the scene never made.
     runtime.visibility = 'player-present'
   } else {
     if (due.beat.effects) applyEffects(due.beat.effects, ctx)
     runtime.visibility = 'offscreen'
+    runtime.current = following ? following.id : due.beat.id
   }
 
   // What the owner takes away, whether or not the player watched. A beat with no memory
@@ -155,12 +159,9 @@ export function advanceBeat(ctx: KernelContext, due: DueBeat, today = ctx.state.
 
   runtime.lastAdvanced = today
   ctx.state.narrative.storyletCooldowns[`${due.arc.id}:${due.beat.id}`] = today
-  if (following) {
-    runtime.current = following.id
-  } else {
+  if (!due.present) {
     // No authored next step: the beat we just played is where this arc ends.
-    runtime.current = due.beat.id
-    runtime.visibility = due.present ? runtime.visibility : 'offscreen'
+    runtime.current = following ? following.id : due.beat.id
   }
   ctx.events.push({ type: 'ArcAdvanced', arc: due.arc.id, beat: due.beat.id })
   return true
@@ -217,6 +218,12 @@ export function markStranded(
     if (!arc) continue
     const beat = arc.beats.find((entry) => entry.id === runtime.current)
     if (!beat) continue
+    // A beat whose scene is on screen is waiting for the player's answer, not stranded:
+    // its branches only set the flags that unlock the next beat once a choice is made.
+    if (runtime.visibility === 'player-present') {
+      runtime.stranded = false
+      continue
+    }
     const endings = [...arc.resolutionStates, ...arc.failureStates]
     const isEnding = endings.some((ending) => ending.beat === beat.id)
     // A beat that has not been played yet is still presentable, even if every successor is

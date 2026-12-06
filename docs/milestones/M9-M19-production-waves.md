@@ -32,6 +32,14 @@ Every region milestone delivers its **full chronology**, not just an opening sta
 16. **Situations** — each major arc includes at least one situation with two or three
     routes and one non-violent route; additional situations as the story needs; no
     per-region quota. Situations support deferral or state a deadline.
+17. **Road loop** — each region's routes declare legs, authored encounter decks and
+    repeatable archetypes with location variants. Health, food and water are visible;
+    supplies are spent at leg boundaries, not every step. No tactical combat.
+18. **Thread ledger** — a derived view over contracts, arcs, promises, obligations and
+    situations, with one line of what next, a giver, a return place and the last change.
+    No saved quest object, objective list or marker.
+19. **City encounters** — day/night events selected by story beat and place, using the
+    same route grammar and the place's own art.
 
 ### Content budget per region
 
@@ -77,7 +85,28 @@ protagonist's local names begin to diverge.
 **Exit (Gate C):** 8–10 destinations, two language families, one regional arc with three
 outcomes, a full travel chain from Ugarit to the Aegean, and a persona run that completes
 Act I without the main mystery. At least one confrontation and one deferrable situation
-are playable; each major situation has a non-violent route.
+are playable; each major situation has a non-violent route. The road has authored legs,
+repeatable location variants, visible health/food/water and at least one resupply choice;
+the Thread ledger answers what is open and where to return.
+
+### M9b — The road and the threads (Gate C revision)
+
+**Status:** Active · **Decision:** ADR-0046
+
+**Goal:** make the journey the second half of the game. A route is a sequence of authored
+legs, not a fare and a cutscene. Encounters (marauders, patrols, abandoned cargo, people
+who need help, damaged caravans) are authored archetypes with two or three location
+variants; they resolve through talk, pay, stand, run, craft or knowledge, never turn-based
+combat. The player has one Health bar and Food/Water counted in days; supplies are spent
+at leg boundaries, and starvation/thirst are named conditions. A small road-skill set and
+existing knacks visibly change the stakes. Contracts, arcs, promises and obligations feed a
+derived Thread ledger, not a saved quest log. City day/night encounters use the same
+grammar.
+
+**Exit:** the Ugarit–Emar vertical slice runs end to end in the browser; three authored
+leg events, one hunt/gather, one skill-scaled stake, one thread deferral and return, and
+one world-state variant are visible; the five player questions are answerable from the road
+screen; flag-off screens are unchanged; no combat screen or survival meter exists.
 
 ### M9 follow-up — Loans and temple depositories (carried from M7-T11)
 
@@ -119,9 +148,10 @@ merchant households.
 
 **Economy:** grain, gold, linen, incense, ivory, horses, chariots, craft goods.
 
-**Unique systems:** river travel with schedules and winds; court audience earned through
-relationships, service, language, and political judgment; temple festival cycles;
-tribute and taxation as narrative pressure.
+**Unique systems:** river travel with schedules and winds, using the M9b leg/event grammar;
+Nile provisioning and water stops; court audience earned through relationships, service,
+language, and political judgment; temple festival cycles; tribute and taxation as narrative
+pressure.
 
 **Arcs:** a scribe family split between court and province; a soldier returning from the
 frontier; a priestess who recognizes a name; a Nubian intermediary navigating two worlds.
@@ -151,8 +181,9 @@ Red Sea expedition organizers.
 **Hard rules:** distinguish Kerma-period history from later Kushite states; do not
 backdate Napata or Meroe; do not fix Punt's location; do not assign modern identities.
 
-**Unique systems:** expedition logistics and provisioning; river cataracts; desert
-crossings; tribute and gift exchange; uncertainty in maps and rumor.
+**Unique systems:** expedition logistics and provisioning through M9b supplies and authored
+resupply scenes; river cataracts; desert crossings; tribute and gift exchange; uncertainty
+in maps and rumor.
 
 **Exit:** four to five destinations, Punt playable but unresolved, a migration chain from
 the Mediterranean to the Nile, and no false certainty in codex or dialogue.
@@ -174,8 +205,9 @@ court, caravan confederations.
 
 **Economy:** textiles, metals, tin, lapis, grain, dates, horses, craft goods.
 
-**Unique systems:** temple and palace archives as knowledge sources; caravan contracts;
-diplomatic letters; the changing balance between regional powers.
+**Unique systems:** temple and palace archives as knowledge sources; caravan contracts and
+Threads; diplomatic letters; the changing balance between regional powers; road decks that
+change with drought, war and tribute.
 
 **Exit:** trade chain from the Levant to Central Asia with intermediaries, no direct
 Levant–China route, and two competing political centers the player must navigate.
@@ -248,7 +280,8 @@ through people, not exposition.
 - World-event waves per region: Mediterranean destructions, Hattusa's abandonment,
   Ugarit's fall, Mycenaean palace failure, Egypt's survival and exhaustion, Cyprus
   reorientation, Mesopotamian contraction, Nubia/Red Sea comparatively insulated.
-- Route closures and risky states with authored reasons.
+- Route closures and risky states with authored reasons, and M9b road decks that change
+  with the wave rather than only closing.
 - Destination states: destroyed, abandoned, occupied, refugee-filled, weakened.
 - Migration groups with origins, routes, temporary refuges, and later destinations.
 - Character fates for every major and recurring character: death, disappearance,
@@ -336,10 +369,15 @@ arcs have a resolvable or deliberately unresolved outcome recorded.
 - Art bible per region: architecture, clothing, materials, landscape, pigments, and the
   shared style anchors from `docs/ASSETS.md`.
 - Location illustrations with phase variants where the place changes.
-- Character portraits with age, status, and travel variants.
+- Character portraits with age, status, travel and reaction/event variants: expression and
+  action poses chosen from knowledge-facing relationship and arc state, never world truth.
 - Map and route art; event illustrations; UI motifs from period materials.
 - Commissioning briefs, asset IDs, placeholder system, review for caricature and style
   drift.
+- Wardrobe safety (ADR-0045): women's clothing is opaque and covers the breasts; no
+  see-through or clinging fabric, visible nipples or areolae through cloth, or exposed
+  female breasts. Men may be bare-chested. Moderate necklines, sleeves and midriffs are
+  allowed.
 
 **Music and audio:**
 

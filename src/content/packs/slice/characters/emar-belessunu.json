@@ -1,0 +1,47 @@
+{
+  "id": "char.emar.belessunu",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Bēlessunu",
+  "art": "art.emar.belessunu",
+  "culture": "culture.syria.emar",
+  "languages": ["lang.akkadian"],
+  "home": "dest.emar",
+  "tier": "local",
+  "roles": ["temple singer", "keeper of the offering count"],
+  "dialogue": "dlg.emar.belessunu.temple",
+  "wants": [
+    {
+      "id": "the-count-kept",
+      "text": "The temple's own count kept honestly, against the palace's copy",
+      "stake": "What the city believes the gods receive",
+      "scene": "dlg.emar.belessunu.temple"
+    }
+  ],
+  "fears": ["a short count discovered after the feast"],
+  "contradiction": "She sings for the city and keeps a private tally of what it actually gives.",
+  "presence": ["dest.emar"],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Emar tablet corpus, temple and offering records, general"],
+    "notes": "Bēlessunu is an attested name type; the singer, her count and the scene are invented around documented temple administration."
+  },
+  "voice": {
+    "register": "Low and measured, with the singer's habit of letting a phrase finish before answering.",
+    "address": ["you"],
+    "tics": ["turning a lamp wick down without putting it out", "tapping two fingers on the drum frame"],
+    "avoid": ["prophecy", "comfort"],
+    "sampleLines": [
+      "The smoke goes up whether or not anyone is counting.",
+      "Two kings are named in this city. Only one of them has ever heard a case here.",
+      "A short count is not a theft anyone can name."
+    ],
+    "maxSentenceWords": 28
+  },
+  "knowledge": [
+    { "fact": "emar.temple-keeps-its-own-count" },
+    { "fact": "emar.two-kings" }
+  ],
+  "appearances": ["dlg.emar.belessunu.temple"],
+  "appearance": "A temple singer in her thirties, long dark hair loose under a fringed veil, a wide fringed mantle over a patterned sheath dress held by two bone pins, a faience bead collar, hoop earrings and a small frame drum held against one palm, oil lamps and offering smoke behind her."
+}

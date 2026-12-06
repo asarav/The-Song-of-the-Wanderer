@@ -1,0 +1,27 @@
+{
+  "id": "char.hattusa.huzziya",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Huzziya",
+  "culture": "culture.anatolia.hittite",
+  "pronunciation": "hoo-ZEE-ya",
+  "languages": [
+    "lang.hittite",
+    "lang.akkadian"
+  ],
+  "home": "dest.hattusa",
+  "tier": "local",
+  "roles": [
+    "caravan hand"
+  ],
+  "presence": [
+    "dest.hattusa"
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented local caravan hand at dest.hattusa; walk-on texture, no dialogue graph."
+  },
+  "appearance": "A caravan hand of thirty, shaven head with a short braid at the nape, a ragged beard, a heavy felt cape over a dusty kilt tied with rope, a coiled rope at his belt, two wooden poles over one shoulder, one hand resting at his side.",
+  "art": "art.hattusa.huzziya"
+}

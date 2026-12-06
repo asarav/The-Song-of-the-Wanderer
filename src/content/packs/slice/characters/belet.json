@@ -69,6 +69,13 @@
   ],
   "appearances": [
     "dlg.ugarit.belet.temple",
-    "dlg.ugarit.mystery"
-  ]
+    "dlg.ugarit.mystery",
+    "dlg.ugarit.belet.arc",
+    "dlg.ugarit.belet.settled",
+    "dlg.ugarit.belet.refused"
+  ],
+  "arcs": [
+    "arc.ugarit.belet-votive"
+  ],
+  "appearance": "A temple singer in her thirties, long dark hair loose under a fringed veil, a wide fringed mantle over a patterned sheath dress held by two bone pins, a faience bead collar, hoop earrings and a small frame drum held against one palm."
 }

@@ -1,0 +1,26 @@
+{
+  "id": "char.knossos.ariadne",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Ariadne",
+  "culture": "culture.aegean.palace",
+  "pronunciation": "ah-ree-AHD-nay",
+  "languages": [
+    "lang.mycenean-greek"
+  ],
+  "home": "dest.knossos",
+  "tier": "local",
+  "roles": [
+    "palace runner"
+  ],
+  "presence": [
+    "dest.knossos"
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented local palace runner at dest.knossos; walk-on texture, no dialogue graph."
+  },
+  "appearance": "A palace runner of twenty, hair in a long braid down her back tied with a red cord, a short belted tunic that leaves the knees free, one hand on the strap of a leather message satchel across the chest.",
+  "art": "art.knossos.ariadne"
+}

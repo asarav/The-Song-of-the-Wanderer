@@ -45,7 +45,8 @@
           ],
           "next": "bellows",
           "id": "take-the-bellows-without",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You take the bellows without being asked. The words come a little easier. Something between you eases."
         },
         {
           "text": "Ask why she is firing so late.",
@@ -56,7 +57,8 @@
           ],
           "next": "why",
           "id": "ask-why-she-is",
-          "intent": "probe"
+          "intent": "probe",
+          "outcome": "You ask why she is firing so late. The choice is made, and it will be remembered."
         },
         {
           "text": "Leave her to it.",
@@ -93,7 +95,8 @@
           ],
           "next": "worth",
           "id": "ask-what-she-thinks",
-          "intent": "probe"
+          "intent": "probe",
+          "outcome": "You ask what she thinks it will be worth tomorrow. You keep what you learned."
         },
         {
           "text": "Let her get back to it.",
@@ -115,7 +118,7 @@
       ]
     },
     "again": {
-      "text": "The kiln is cold. Ada sits on the bench with a cracked mold in her lap, turning it over and over as if the break might move.\n\n\"Not every night is a firing,\" she says. \"Sit if you are staying.\" The girl is asleep against the wall with the charcoal basket still in her arms. \"She will not leave it. I have stopped asking.\"",
+      "text": "The kiln is cold. Ada sits on the bench with a cracked mold in her lap, turning it over and over.\n\n\"Not every night is a firing,\" she says. \"Sit if you are staying.\" The girl is asleep against the wall with the charcoal basket still in her arms. \"She will not leave it. I have stopped asking.\"",
       "beatArt": [
         "art.cyprus.night",
         "art.cyprus.ada"
@@ -133,7 +136,8 @@
           ],
           "next": "mend",
           "id": "ask-whether-the-mold",
-          "intent": "probe"
+          "intent": "probe",
+          "outcome": "You ask whether the mold can be mended. The words come a little easier."
         },
         {
           "text": "Sit with her until the lamp goes down.",

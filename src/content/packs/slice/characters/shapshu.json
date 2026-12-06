@@ -1,0 +1,26 @@
+{
+  "id": "char.kadesh.shapshu",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Shapshu",
+  "culture": "culture.levant.canaanite",
+  "pronunciation": "SHAHP-shoo",
+  "languages": [
+    "lang.akkadian"
+  ],
+  "home": "dest.kadesh",
+  "tier": "local",
+  "roles": [
+    "road scribe"
+  ],
+  "presence": [
+    "dest.kadesh"
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented local road scribe at dest.kadesh; walk-on texture, no dialogue graph."
+  },
+  "appearance": "A young woman scribe of twenty, dark hair tied back in a tail with a leather thong, a coarse fringed linen tunic with a high round neckline and short sleeves belted with a cord, a heavy cloak over both shoulders fastened with a wooden toggle, bare feet, one hand on a basket of clay tablets at her side; the road and its cliffs behind her.",
+  "art": "art.kadesh.shapshu"
+}

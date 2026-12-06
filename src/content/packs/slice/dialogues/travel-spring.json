@@ -15,7 +15,13 @@
           "text": "Fill every skin at the seep.",
           "effects": [
             {
-              "stamina": 1
+              "health": 1
+            },
+            {
+              "food": 4
+            },
+            {
+              "water": 4
             },
             {
               "treatment": "water"
@@ -23,13 +29,20 @@
           ],
           "next": "watered",
           "id": "fill-every-skin-at",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You fill every skin at the seep. You get your breath back. The treatment does its work."
         },
         {
           "text": "Hunt the reeds with one of the men.",
           "effects": [
             {
-              "stamina": 1
+              "health": 1
+            },
+            {
+              "food": 4
+            },
+            {
+              "water": 4
             },
             {
               "treatment": "food"
@@ -37,7 +50,8 @@
           ],
           "next": "hunted",
           "id": "hunt-the-reeds-with",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You answer: Hunt the reeds with one of the men. You get your breath back. The treatment does its work."
         },
         {
           "text": "Keep watch on the boat.",
@@ -76,7 +90,7 @@
         }
       ],
       "beatArt": [
-        "art.land.levant",
+        "art.land.reeds",
         "art.cyprus.landing"
       ]
     },

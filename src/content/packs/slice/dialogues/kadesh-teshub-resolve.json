@@ -1,0 +1,215 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "dlg.kadesh.teshub-milku.resolve",
+  "speaker": "char.kadesh.teshub-milku",
+  "start": "hearing",
+  "nodes": {
+    "hearing": {
+      "text": "The jar is set on the ford stone between the two men. The merchant has brought a porter. The caravan hand has brought his brother, which is not the same as a witness. Teshub-milku stands behind the tablet and waits for the water to be quiet.\n\n\"One of you will leave this ford lighter,\" he says. \"The other will leave it named. I have not decided which.\"",
+      "beatArt": [
+        "art.cyprus.copper-board",
+        "art.cyprus.good-copper"
+      ],
+      "choices": [
+        {
+          "id": "read-the-list-aloud",
+          "intent": "reveal",
+          "text": "Read the merchant’s list where the porters can hear it.",
+          "effects": [
+            {
+              "flag": "teshub.settled"
+            },
+            {
+              "relationship": {
+                "character": "char.kadesh.teshub-milku",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "next": "settled",
+          "outcome": "You read the merchant’s list where the porters can hear it. Something between you eases."
+        },
+        {
+          "id": "pay-the-difference",
+          "intent": "bargain",
+          "text": "Put silver on the stone for the disputed jar.",
+          "conditions": {
+            "moneyAtLeast": 8
+          },
+          "unavailableNote": "You do not have eight shekels for the stone.",
+          "effects": [
+            {
+              "money": -8
+            },
+            {
+              "flag": "teshub.settled"
+            },
+            {
+              "flag": "teshub.paid"
+            }
+          ],
+          "next": "settled",
+          "outcome": "You put silver on the stone for the disputed jar. It costs you 8 shekels."
+        },
+        {
+          "id": "hold-the-ford",
+          "intent": "cost",
+          "text": "Stand between the merchant and the hand until the porter speaks.",
+          "effects": [
+            {
+              "health": -2
+            },
+            {
+              "flag": "teshub.settled-force"
+            },
+            {
+              "flag": "teshub.settled"
+            },
+            {
+              "relationship": {
+                "character": "char.kadesh.teshub-milku",
+                "dimension": "trust",
+                "delta": -1
+              }
+            }
+          ],
+          "next": "settled",
+          "outcome": "You stand between the merchant and the hand until the porter speaks. The effort costs you. Something between you cools."
+        },
+        {
+          "id": "take-the-fee",
+          "intent": "refuse",
+          "text": "Take the merchant’s fee and swear the jar was full.",
+          "effects": [
+            {
+              "money": 5
+            },
+            {
+              "flag": "teshub.refused"
+            },
+            {
+              "relationship": {
+                "character": "char.kadesh.teshub-milku",
+                "dimension": "trust",
+                "delta": -2
+              }
+            }
+          ],
+          "next": "refused",
+          "outcome": "You take the merchant’s fee and swear the jar was full. 5 shekels change hands. Something between you cools."
+        },
+        {
+          "id": "walk-away",
+          "intent": "deflect",
+          "text": "Leave the ford before the oath is asked.",
+          "effects": [
+            {
+              "flag": "teshub.deferred"
+            },
+            {
+              "journal": {
+                "entry": "journal.act1.teshub-deferred"
+              }
+            }
+          ],
+          "next": null,
+          "outcome": "You leave the ford before the oath is asked. It goes into the journal."
+        }
+      ]
+    },
+    "settled": {
+      "text": "The porter speaks first, because the list was read where he could hear his own name in it. The merchant starts to object and Teshub-milku raises one hand.\n\n\"The jar was opened,\" he says. \"The hand is paid. The licence stands.\" He writes the finding on the tablet and does not look up until the ford is empty.",
+      "choices": [
+        {
+          "id": "leave-the-ford",
+          "intent": "reveal",
+          "text": "Leave the ford.",
+          "next": null
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.copper-board",
+        "art.cyprus.good-copper"
+      ]
+    },
+    "refused": {
+      "text": "The silver is warm from the merchant’s hand. Teshub-milku watches you take it and does not stop you.\n\n\"A fee is not a bribe when it is written down,\" he says. \"I will write this one down.\" The porter looks at the ground. The caravan hand looks at you, which is worse.",
+      "choices": [
+        {
+          "id": "take-the-road",
+          "intent": "reveal",
+          "text": "Take the road north.",
+          "next": null
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.copper-board",
+        "art.cyprus.good-copper"
+      ]
+    }
+  },
+  "scene": {
+    "goal": "Settle the ford hearing without selling the oath",
+    "obstacle": "The merchant has paid for the story he wants",
+    "turn": "The porter will speak only if the count is read in public",
+    "stakes": "A hand’s pay, a licence, and whether the ford remembers a name",
+    "want": "named-witness",
+    "callback": "flag:teshub.witness"
+  },
+  "situation": {
+    "anchor": {
+      "arc": "arc.kadesh.oath",
+      "beat": "resolve"
+    },
+    "kind": "deferrable",
+    "exit": {
+      "node": "hearing",
+      "choice": "walk-away",
+      "returnTo": "the ford stone, before the oath is asked again",
+      "trace": "journal.act1.teshub-deferred"
+    },
+    "routes": [
+      {
+        "node": "hearing",
+        "choice": "read-the-list-aloud",
+        "family": "speech",
+        "reads": "the merchant’s list and the porter’s name",
+        "cost": "the merchant’s anger and a public scene",
+        "consequence": "the porter speaks and the finding is written"
+      },
+      {
+        "node": "hearing",
+        "choice": "pay-the-difference",
+        "family": "silver",
+        "reads": "eight shekels",
+        "cost": "the fare north and the price of a jar",
+        "consequence": "the case closes without a name being broken"
+      },
+      {
+        "node": "hearing",
+        "choice": "hold-the-ford",
+        "family": "force",
+        "reads": "your nerve and the officer’s patience",
+        "cost": "two of your reserve and a mark on the officer’s record",
+        "consequence": "the porter speaks, but the ford remembers the pressure"
+      }
+    ],
+    "preparation": [
+      {
+        "family": "speech",
+        "path": "Ask to hear the case and learn which name the porter will recognize."
+      },
+      {
+        "family": "silver",
+        "path": "Keep eight shekels free before the hearing."
+      }
+    ]
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The deferrable Kadesh court/merchant situation; invented for M9, with three routes."
+  }
+}

@@ -48,6 +48,8 @@ export const BEAT_ART_BACKLOG = new Set<string>([
   "dialogue:dlg.ugarit.amnit.meeting:greet:1",
   "dialogue:dlg.ugarit.amnit.meeting:harbour:1",
   "dialogue:dlg.ugarit.amnit.meeting:harbour:2",
+  "dialogue:dlg.ugarit.amnit.meeting:inland-road:1",
+  "dialogue:dlg.ugarit.amnit.meeting:inland-road:2",
   "dialogue:dlg.ugarit.amnit.meeting:laughs:1",
   "dialogue:dlg.ugarit.amnit.meeting:laughs:language:lang.akkadian:basic:1",
   "dialogue:dlg.ugarit.amnit.meeting:laughs:language:lang.akkadian:conversational:1",

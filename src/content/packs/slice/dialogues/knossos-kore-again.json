@@ -1,0 +1,35 @@
+{
+  "id": "dlg.knossos.kore.again",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.knossos.kore",
+  "start": "return",
+  "nodes": {
+    "return": {
+      "text": "Kore is in the wool rooms with the first count chalked on the wall and a fresh basket at her feet. \"You came back,\" she says. \"The first count was true in the morning. The morning is not the whole day.\"",
+      "beatArt": [
+        "art.knossos.kore"
+      ],
+      "choices": [
+        {
+          "id": "count-again",
+          "intent": "help",
+          "text": "Count the new fleece beside the old tally.",
+          "next": null
+        },
+        {
+          "id": "leave-chalk",
+          "intent": "probe",
+          "text": "Leave the chalk as it is.",
+          "next": null
+        }
+      ],
+      "ending": true
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "A single second-visit beat for the fleece count; invented for play."
+  }
+}

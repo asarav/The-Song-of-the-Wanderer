@@ -1,0 +1,84 @@
+{
+  "id": "scenario.m9.arc.kinyras.settled",
+  "seed": "m9-arc-kinyras-settled",
+  "start": {
+    "date": "1230-05-01",
+    "location": "dest.cyprus",
+    "money": 40,
+    "capacity": 40,
+    "health": 8
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.cyprus.kinyras"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ugarit",
+      "dialogue": "dlg.cyprus.kinyras.meeting",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-him-to-the",
+      "dialogue": "dlg.cyprus.kinyras.meeting",
+      "node": "offer"
+    },
+    {
+      "kind": "presentArcScene",
+      "arc": "arc.cyprus.kinyras-share"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "offer-to-act",
+      "dialogue": "dlg.cyprus.kinyras.arc",
+      "node": "open"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "call-the-partner",
+      "dialogue": "dlg.cyprus.kinyras.arc",
+      "node": "choice"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave",
+      "dialogue": "dlg.cyprus.kinyras.arc",
+      "node": "settled"
+    },
+    {
+      "kind": "runDirector"
+    },
+    {
+      "kind": "presentArcScene",
+      "arc": "arc.cyprus.kinyras-share"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "carry-it",
+      "dialogue": "dlg.cyprus.kinyras.settled",
+      "node": "close"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "let-the-day-close",
+      "dialogue": "dlg.cyprus.kinyras.settled",
+      "node": "after"
+    }
+  ],
+  "assert": [
+    {
+      "path": "player.flags.kinyras.settled",
+      "equals": true
+    },
+    {
+      "path": "narrative.pending",
+      "equals": null
+    },
+    {
+      "path": "narrative.arcStates.arc.cyprus.kinyras-share.current",
+      "equals": "settled"
+    }
+  ]
+}

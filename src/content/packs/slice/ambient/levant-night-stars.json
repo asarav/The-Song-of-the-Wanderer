@@ -8,7 +8,7 @@
   "conditions": { "all": [] },
   "weight": 1,
   "tags": ["stars", "omens"],
-  "text": "A sailor on the mole names the stars for you: a bull, a scorpion, a woman carrying water. He says the bright one at the mast’s shoulder means the grain ships will be late. He says it the way a man says the price of rope.",
+  "text": "A sailor on the mole names the stars for you: a bull, a scorpion, a woman carrying water. He says the bright one at the mast’s shoulder means the grain ships will be late. He says it flatly and does not look up.",
   "beatArt": ["art.ugarit.night"],
   "provenance": {
     "confidence": "plausible",

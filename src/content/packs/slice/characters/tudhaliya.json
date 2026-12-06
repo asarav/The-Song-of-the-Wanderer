@@ -1,0 +1,26 @@
+{
+  "id": "char.hattusa.tudhaliya",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Tudhaliya",
+  "culture": "culture.anatolia.hittite",
+  "pronunciation": "too-HAH-lee-ya",
+  "languages": [
+    "lang.hittite"
+  ],
+  "home": "dest.hattusa",
+  "tier": "local",
+  "roles": [
+    "gate guard"
+  ],
+  "presence": [
+    "dest.hattusa"
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented local gate guard at dest.hattusa; walk-on texture, no dialogue graph."
+  },
+  "appearance": "A young Hittite gate guard, clean-shaven with one braid over his shoulder, a conical bronze helmet of one piece with hide cheek flaps, a thick felt tunic laced shut at the neck with a braided cord and a rope tied at the waist below the frame; he grips the shaft of an ash spear whose broad leaf-shaped head is cast bronze, orange-brown and mottled green with patina, lashed on with rawhide, and his other hand holds the rim of a hide-faced wicker shield.",
+  "art": "art.hattusa.tudhaliya"
+}

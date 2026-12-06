@@ -463,7 +463,7 @@ function intentOf(choice: Json): string {
   const has = (key: string): boolean =>
     effects.some((effect) => Object.prototype.hasOwnProperty.call(effect, key))
 
-  if (has('money') || has('items') || has('loseCargo') || has('stamina')) return 'cost'
+  if (has('money') || has('items') || has('loseCargo') || has('health')) return 'cost'
   if (has('relationship') || has('faction') || has('promise') || has('settlePromise')) {
     return /bargain|price|cost|deal|thirty|fair/i.test(text) ? 'bargain' : 'help'
   }

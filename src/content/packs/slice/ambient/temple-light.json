@@ -8,7 +8,7 @@
   "conditions": { "all": [] },
   "weight": 1,
   "tags": ["temple", "gods"],
-  "text": "One lamp stays lit above the temple roof. The gate is shut, the market is empty, and the light looks less like a welcome than like someone keeping watch over a thing that must not go out.",
+  "text": "One lamp stays lit above the temple roof. The gate is shut, the market is empty, and the light is low and steady over a thing that must not go out.",
   "beatArt": ["art.ugarit.temple"],
   "provenance": {
     "confidence": "plausible",

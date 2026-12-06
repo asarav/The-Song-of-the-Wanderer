@@ -4,17 +4,22 @@
   "contentVersion": 1,
   "name": "Pylos",
   "kind": "port",
-  "art": "art.land.levant",
+  "art": "art.pylos.hero",
   "region": "region.aegean",
-  "intro": "The palace sits inland from a bay that is almost a lake, on a ridge above olive trees and a road that turns before it reaches the sea. From the gate you can see the whole Messenian plain; from the archive you can see only the next tablet.\\n\\nThe kingdom is small and carefully counted. Oil, perfume, wool, bronze and barley move through storerooms that smell of clay and cedar. A scribe writes down a flock of sheep while the shepherd waits, and neither of them thinks this is strange.\\n\\nAt the harbor below, a ship from Knossos is unloading. The master says the crossing was easy. The man beside him does not look up.",
+  "intro": "The palace sits inland from a bay that is almost a lake, on a ridge above olive trees and a road that turns before it reaches the sea. From the gate you can see the whole Messenian plain; from the archive you can see only the next tablet. The kingdom is small and carefully counted. Oil, perfume, wool, bronze and barley move through storerooms that smell of clay and cedar. A scribe writes down a flock of sheep while the shepherd waits, and neither of them thinks this is strange. \n\nAt the harbor below, a ship from Knossos is unloading. The master says the crossing was easy. The man beside him does not look up.",
   "languages": [
     "lang.mycenean-greek"
   ],
   "mapPosition": {
-    "x": 19,
-    "y": 56
+    "x": 52.66,
+    "y": 40.53
   },
-  "cast": [],
+  "cast": [
+    "char.pylos.echephron",
+    "char.pylos.klymene",
+    "char.pylos.thrasymedes",
+    "char.pylos.nestor"
+  ],
   "places": [
     {
       "id": "act.pylos.palace",
@@ -22,7 +27,10 @@
       "kind": "palace",
       "description": "A megaron above the plain, an archive of tablets, and a road that turns down toward the bay.",
       "actions": [],
-      "art": "art.prologue.gate"
+      "art": "art.pylos.palace",
+      "cast": [
+        "char.pylos.nestor"
+      ]
     },
     {
       "id": "act.pylos.harbour",
@@ -33,7 +41,28 @@
         "passage",
         "trade"
       ],
-      "art": "art.travel.passenger"
+      "art": "art.pylos.harbour",
+      "cast": [
+        "char.pylos.klymene",
+        "char.pylos.thrasymedes"
+      ]
+    },
+    {
+      "id": "act.pylos.archive",
+      "name": "The record room",
+      "kind": "archive",
+      "description": "Rows of clay tablets set in baskets, each basket tagged with a place and a month. A scribe reads with a stylus in one hand.",
+      "art": "art.pylos.archive",
+      "cast": [
+        "char.pylos.echephron"
+      ]
+    },
+    {
+      "id": "act.pylos.temple",
+      "name": "The bay shrine",
+      "kind": "temple",
+      "description": "A shrine above the bay with a view of every sail. Offerings are weighed before they are left.",
+      "art": "art.pylos.temple"
     }
   ],
   "market": {
@@ -80,16 +109,21 @@
   ],
   "currency": "currency.silver-levant",
   "beatArt": [
-    "art.land.levant"
+    "art.pylos.hero",
+    "art.pylos.landing"
   ],
   "day": {
     "events": [
       {
-        "event": "evt.act1.road-market",
-        "weight": 1
+        "event": "evt.act1.pylos.market",
+        "weight": 2
       },
       {
-        "event": "evt.act1.road-harbour",
+        "event": "evt.act1.pylos.harbor",
+        "weight": 2
+      },
+      {
+        "event": "evt.act1.pylos.temple",
         "weight": 1
       }
     ]
@@ -99,12 +133,16 @@
     "text": "The gate is shut, the market is empty, and the last lamp is carried in from the road.",
     "events": [
       {
-        "event": "evt.act1.road-evening",
+        "event": "evt.act1.pylos.evening",
         "weight": 1
       }
     ],
     "beatArt": [
       "art.land.levant"
     ]
+  },
+  "geo": {
+    "lon": 21.7,
+    "lat": 37.03
   }
 }

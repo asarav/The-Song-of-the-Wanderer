@@ -156,11 +156,14 @@ export function applyEvent(
   if (options.presentScene !== false && event.scene) {
     const dialogue = ctx.index.dialogues.get(event.scene)
     if (dialogue) {
+      // A scene with a place is staged there, without moving the traveller: the place
+      // selects the stage, while `player.location` stays the destination the day belongs to.
       ctx.state.narrative.pending = {
         kind: 'dialogue',
         dialogue: dialogue.id,
         node: dialogue.start,
         event: event.id,
+        ...(event.place && event.place !== 'anywhere' ? { place: event.place } : {}),
       }
       ctx.events.push({ type: 'DialoguePresented', dialogue: dialogue.id, node: dialogue.start })
       return { presented: true }

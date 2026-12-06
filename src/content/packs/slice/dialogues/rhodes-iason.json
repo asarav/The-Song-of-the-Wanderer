@@ -1,0 +1,139 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "dlg.rhodes.iason",
+  "speaker": "char.rhodes.iason",
+  "start": "greet",
+  "scene": {
+    "goal": "He needs a full hold before the wind turns.",
+    "obstacle": "A merchant has offered cargo that is heavier than its manifest.",
+    "turn": "He asks the traveller to look at the load, not the papers.",
+    "stakes": "Iason’s place at the ropewalk, and whether the traveller is useful or merely passing.",
+    "want": "freight"
+  },
+  "nodes": {
+    "greet": {
+      "text": "Iason is at the ropewalk with the day’s work already half done. He asks the traveller to look at the load, not the papers. He looks at the traveller’s hands before your face, the way people do when they are deciding what you can carry.\n\n\"I have a count that does not agree with itself,\" he says. \"You may listen, or you may go on.\"",
+      "beatArt": [
+        "art.cyprus.inn-interior",
+        "art.ugarit.amnit"
+      ],
+      "choices": [
+        {
+          "id": "ask-what-is-wrong",
+          "intent": "probe",
+          "text": "Ask what does not agree.",
+          "next": "account"
+        },
+        {
+          "id": "offer-a-hand",
+          "intent": "help",
+          "text": "Offer to look at the count with him.",
+          "next": "account"
+        },
+        {
+          "id": "say-you-are-passing",
+          "intent": "deflect",
+          "text": "Say you are only passing through.",
+          "next": "close"
+        }
+      ]
+    },
+    "account": {
+      "text": "He turns the tablet or the tally so it faces the light. \"This line says one thing. The harbor says another. The temple will believe the harbor unless someone who is not from here says what they saw.\"\n\nHe does not offer money. He offers the count.",
+      "choices": [
+        {
+          "id": "name-a-price",
+          "intent": "bargain",
+          "text": "Name a fair price for the morning.",
+          "effects": [
+            {
+              "flag": "rhodes.freight.met"
+            },
+            {
+              "relationship": {
+                "character": "char.rhodes.iason",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "You name a fair price for the morning. Something between you eases."
+        },
+        {
+          "id": "take-the-count",
+          "intent": "help",
+          "text": "Take the count and say you will carry it.",
+          "effects": [
+            {
+              "flag": "rhodes.freight.met"
+            },
+            {
+              "relationship": {
+                "character": "char.rhodes.iason",
+                "dimension": "affection",
+                "delta": 1
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "You take the count and say you will carry it. Something between you eases."
+        },
+        {
+          "id": "leave-it",
+          "intent": "refuse",
+          "text": "Leave the count with him.",
+          "next": "close"
+        },
+        {
+          "id": "ask-about-the-dues-list",
+          "intent": "probe",
+          "text": "Ask why two harbors share one dues list.",
+          "effects": [
+            {
+              "knowledge": {
+                "fact": "rhodes.two-harbors-one-dues-list",
+                "source": "told",
+                "reliability": 0.8
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "You ask why two harbors share one dues list. You keep what you learned."
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.copper-board",
+        "art.cyprus.good-copper"
+      ]
+    },
+    "close": {
+      "text": "He puts the count away. \"The road will tell you whether I was right,\" he says, and goes back to work.",
+      "choices": [
+        {
+          "id": "go-on",
+          "intent": "reveal",
+          "text": "Go on.",
+          "next": null
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.inn-interior"
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented recurring Iason at rhodes; supports a destination-specific first meeting."
+  },
+  "entries": [
+    {
+      "when": {
+        "flag": "rhodes.freight.met"
+      },
+      "node": "close"
+    }
+  ]
+}

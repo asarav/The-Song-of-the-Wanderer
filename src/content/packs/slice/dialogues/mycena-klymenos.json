@@ -1,0 +1,154 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "dlg.mycena.klymenos",
+  "speaker": "char.mycena.klymenos",
+  "start": "greet",
+  "scene": {
+    "goal": "He decides which strangers the gate will vouch for.",
+    "obstacle": "A caravan has arrived without a house name.",
+    "turn": "He offers to write a name if someone will stand behind it.",
+    "stakes": "Klymenos’s place at the Lion Gate, and whether the traveller is useful or merely passing.",
+    "want": "gate-vouch"
+  },
+  "nodes": {
+    "greet": {
+      "text": "Klymenos is at the Lion Gate with the day’s work already half done. He offers to write a name if someone will stand behind it. He looks at the traveller’s hands before your face, the way people do when they are deciding what you can carry.\n\n\"I have a count that does not agree with itself,\" he says. \"You may listen, or you may go on.\"",
+      "beatArt": [
+        "art.cyprus.inn-interior",
+        "art.ugarit.amnit"
+      ],
+      "choices": [
+        {
+          "id": "ask-what-is-wrong",
+          "intent": "probe",
+          "text": "Ask what does not agree.",
+          "next": "account"
+        },
+        {
+          "id": "offer-a-hand",
+          "intent": "help",
+          "text": "Offer to look at the count with him.",
+          "next": "account"
+        },
+        {
+          "id": "say-you-are-passing",
+          "intent": "deflect",
+          "text": "Say you are only passing through.",
+          "next": "close"
+        }
+      ]
+    },
+    "account": {
+      "text": "He turns the tablet or the tally so it faces the light. \"This line says one thing. The gate says another. The gate will believe the house name unless someone who is not from here says what they saw.\"\n\nHe does not offer money. He offers the count.",
+      "choices": [
+        {
+          "id": "name-a-price",
+          "intent": "bargain",
+          "text": "Name a fair price for the morning.",
+          "effects": [
+            {
+              "flag": "mycena.gate-vouch.met"
+            },
+            {
+              "relationship": {
+                "character": "char.mycena.klymenos",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "You name a fair price for the morning. Something between you eases."
+        },
+        {
+          "id": "take-the-count",
+          "intent": "help",
+          "text": "Take the count and say you will carry it.",
+          "effects": [
+            {
+              "flag": "mycena.gate-vouch.met"
+            },
+            {
+              "relationship": {
+                "character": "char.mycena.klymenos",
+                "dimension": "affection",
+                "delta": 1
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "You take the count and say you will carry it. Something between you eases."
+        },
+        {
+          "id": "leave-it",
+          "intent": "refuse",
+          "text": "Leave the count with him.",
+          "next": "close"
+        },
+        {
+          "id": "ask-the-mycenaean-word",
+          "intent": "probe",
+          "text": "Ask him the Mycenaean word for the gate count.",
+          "effects": [
+            {
+              "languageXp": {
+                "language": "lang.mycenean-greek",
+                "amount": 4
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "You ask him the Mycenaean word for the gate count. The words come a little easier."
+        },
+        {
+          "id": "ask-about-the-gate-name",
+          "intent": "probe",
+          "text": "Ask why the Lion Gate needs a house name.",
+          "effects": [
+            {
+              "knowledge": {
+                "fact": "mycena.the-gate-needs-a-house-name",
+                "source": "told",
+                "reliability": 0.8
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "You ask why the Lion Gate needs a house name. You keep what you learned."
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.copper-board",
+        "art.cyprus.good-copper"
+      ]
+    },
+    "close": {
+      "text": "He puts the count away. \"The road will tell you whether I was right,\" he says, and goes back to work.",
+      "choices": [
+        {
+          "id": "go-on",
+          "intent": "reveal",
+          "text": "Go on.",
+          "next": null
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.inn-interior"
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented recurring Klymenos at mycena; supports a destination-specific first meeting."
+  },
+  "entries": [
+    {
+      "when": {
+        "flag": "mycena.gate-vouch.met"
+      },
+      "node": "close"
+    }
+  ]
+}

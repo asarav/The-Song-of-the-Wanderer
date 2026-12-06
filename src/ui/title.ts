@@ -178,12 +178,20 @@ export const WORLD_WONDERS: readonly WorldWonder[] = [
 ]
 
 /**
- * Scenery behind the title, in cycle order: the great places of the wider world first,
- * then the two shores the journey itself reaches. The title stays a title rather than a
- * list; the pictures carry the scale of the year.
+ * Scenery behind the title, in cycle order: the journey in four stills — drought, war,
+ * a river wonder, a city gate — then the two shores the journey itself reaches. The
+ * title stays a title rather than a list; the pictures carry the scale and the cost of
+ * the year.
  */
+export const TITLE_SCENES: readonly string[] = [
+  'art.title.drought-road',
+  'art.title.war-coast',
+  'art.title.river-wonder',
+  'art.title.gate-arrival',
+]
+
 export const TITLE_BACKDROPS: readonly string[] = [
-  ...WORLD_WONDERS.map((wonder) => wonder.art),
+  ...TITLE_SCENES,
   ...MENU_LANDS.map((land) => land.art),
 ]
 
@@ -205,7 +213,7 @@ export const PROLOGUE_BEATS = [
   },
   {
     art: 'art.ugarit.temple',
-    text: 'Every city keeps its gods at the center of the account. A household sets bread and oil before its own small figures; a temple feeds a god who owns the fields around it; a king asks a diviner to read the liver of a sheep or the cracks in a heated bone before he moves an army. The names change at every headland. A goddess who is a mother in one city is a warrior in the next, and a traveler is wise to learn which one is listening before he swears by her.',
+    text: 'Every city keeps its gods at the center of its life. A household sets bread and oil before its own small figures; a temple feeds a god who owns the fields around it; a king asks a diviner to read the liver of a sheep or the cracks in a heated bone before he moves an army. The names change from city to city. A goddess who is a mother in one city is a warrior in the next, and a traveler is wise to learn which one is listening before he swears by her.',
   },
   {
     art: 'art.world.karnak',

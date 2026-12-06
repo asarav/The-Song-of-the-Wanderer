@@ -76,24 +76,20 @@ describe('the Cyprus crossing services', () => {
       every: 7,
       offset: 3,
     })
-    expect(services.find((service) => service.id === MERCHANT)?.description).toContain(
-      'Eight shekels',
-    )
+    // The fare row states the price; a description never quotes one, because the
+    // road-fare knack lowers the fare under the prose.
+    expect(services.find((service) => service.id === MERCHANT)?.description).not.toMatch(/shekels?/)
     expect(services.find((service) => service.id === MERCHANT)?.description).toContain(
       'If the sailing day passes without you',
     )
-    expect(services.find((service) => service.id === MASTER)?.description).toContain(
-      'Fourteen shekels',
-    )
+    expect(services.find((service) => service.id === MASTER)?.description).not.toMatch(/shekels?/)
     expect(services.find((service) => service.id === MASTER)?.description).toContain(
       'sailing day passes without you',
     )
     expect(services.find((service) => service.id === PRIORITY)?.description).toContain(
       'counted with',
     )
-    expect(services.find((service) => service.id === PALACE)?.description).toContain(
-      'token shekel',
-    )
+    expect(services.find((service) => service.id === PALACE)?.description).not.toMatch(/shekels?/)
     expect(services.find((service) => service.id === PALACE)?.description).toContain(
       'If the day passes without you',
     )
@@ -144,9 +140,7 @@ describe('the Cyprus crossing services', () => {
   })
 
   it('refuses cargo above the service hold and money below the fare', () => {
-    const heavy = book(
-      state({ inventory: [{ item: 'good.copper', quantity: 21 }] }),
-    )
+    const heavy = book(state({ inventory: [{ item: 'good.copper', quantity: 21 }] }))
     expect(heavy.rejected?.reason).toBe('Your cargo is too heavy for this passage.')
 
     const poor = book(state({ money: 7 }))
@@ -171,11 +165,7 @@ describe('the Cyprus crossing services', () => {
         entry.advance > 0
           ? reduce(booked.state, { type: 'advanceTime', days: entry.advance }, index)
           : booked
-      const boarded = reduce(
-        ready.state,
-        { type: 'travel', route: ROUTE, mode: entry.mode },
-        index,
-      )
+      const boarded = reduce(ready.state, { type: 'travel', route: ROUTE, mode: entry.mode }, index)
       expect(boarded.rejected).toBeUndefined()
       expect(boarded.state.narrative.journey?.route).toBe(ROUTE)
     }

@@ -200,7 +200,7 @@ export interface TravelQuote {
   mode?: TravelModeDef
 }
 
-/** How much of the one stamina track a departure asks for. */
+/** How much of the one health track a departure asks for. */
 export function exertionOf(mode: TravelModeDef): number {
   return mode.exertion ?? Math.max(1, Math.ceil(mode.days / 2))
 }
@@ -236,20 +236,8 @@ export function quoteTravel(
     return { ok: false, reason: 'You cannot pay the passage.' }
   }
 
-  if (state.player.stamina < exertionOf(mode)) {
+  if (state.player.health < exertionOf(mode)) {
     return { ok: false, reason: 'You do not have the strength for this passage. Rest first.' }
-  }
-
-  const provisions = mode.provisions ?? 0
-  if (provisions > 0) {
-    const carried =
-      state.player.inventory.find((entry) => entry.item === PASSAGE_PROVISION)?.quantity ?? 0
-    if (carried < provisions) {
-      return {
-        ok: false,
-        reason: `You need ${provisions === 1 ? 'one measure' : `${provisions} measures`} of grain for the passage.`,
-      }
-    }
   }
 
   if (cargoWeight(state, index) > mode.capacity) {

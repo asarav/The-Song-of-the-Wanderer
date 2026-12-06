@@ -1,0 +1,37 @@
+{
+  "id": "evt.act1.rhodes.temple",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "A pinch of barley",
+  "description": "A sailor puts a pinch of barley in the shrine bowl and takes a pinch of salt from the next bowl. The exchange is not for you.",
+  "scope": {
+    "destinations": [
+      "dest.rhodes"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 7,
+  "pool": "temple",
+  "tags": [
+    "act1",
+    "rhodes",
+    "temple"
+  ],
+  "effects": [
+    {
+      "flag": "act1.activity.rhodes.temple"
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 destination dossier, general"
+    ],
+    "notes": "Destination-specific temple activity for Rhodes; invented for play."
+  }
+}

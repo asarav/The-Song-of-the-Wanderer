@@ -40,7 +40,11 @@
       "exertion": 2,
       "provisions": 2,
       "hazardModifier": 0,
-      "description": "Join the palace caravan on the Argolid road. Slow and scheduled by the carts."
+      "description": "Join the palace caravan on the Argolid road. Slow and scheduled by the carts.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
     },
     {
       "id": "mode.own-pace",
@@ -51,7 +55,11 @@
       "exertion": 3,
       "provisions": 2,
       "hazardModifier": 4,
-      "description": "Walk with your own load. Cheaper, with nobody to stand watch."
+      "description": "Walk with your own load. Cheaper, with nobody to stand watch.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
     }
   ],
   "services": [
@@ -67,7 +75,7 @@
       "fare": 7,
       "every": 1,
       "offset": 0,
-      "description": "The palace caravan leaves the bay every morning. Seven shekels buys a place and twenty minas on the Argolid road."
+      "description": "The palace caravan leaves the bay every morning. A place and twenty minas on the Argolid road."
     }
   ],
   "encounters": [
@@ -93,6 +101,7 @@
       "name": "The Argolid pass",
       "kind": "pass",
       "afterDays": 4,
+      "geo": { "lon": 22.3, "lat": 37.4 },
       "description": "A stop on the Act I road, with room for a word and a change of watch.",
       "event": "evt.act1.road-watch"
     }

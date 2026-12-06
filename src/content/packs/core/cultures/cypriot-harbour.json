@@ -8,7 +8,12 @@
     "elements": ["ada", "kiny", "shipt", "kinyr"],
     "theophoric": ["ada", "shipt"],
     "pattern": "A short name of the household or the workshop, with the divine element carried in a few families only; the island writes fewer names than the coast does.",
-    "exceptions": []
+    "exceptions": [
+      {
+        "character": "char.cyprus.pygmalion",
+        "reason": "A fictional smith whose name comes from Cypriot legend rather than the harbor's household stock; the character's provenance records it as invented, so it is excused here instead of being added to the stock."
+      }
+    ]
   },
   "address": [
     {

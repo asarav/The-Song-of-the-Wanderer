@@ -20,7 +20,7 @@
               }
             },
             {
-              "stamina": -1
+              "health": -1
             },
             {
               "affliction": {
@@ -31,13 +31,14 @@
           ],
           "next": null,
           "id": "lie-down-and-let",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You lie down and let the day pass over you. A day passes. The effort costs you."
         },
         {
           "text": "Keep moving. The crossing will not wait.",
           "effects": [
             {
-              "stamina": -2
+              "health": -2
             },
             {
               "affliction": {
@@ -48,7 +49,8 @@
           ],
           "next": null,
           "id": "keep-moving-the-crossing",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You keep moving. The crossing will not wait. The effort costs you. The sickness takes hold."
         }
       ]
     }

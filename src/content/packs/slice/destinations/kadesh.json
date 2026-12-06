@@ -4,18 +4,24 @@
   "contentVersion": 1,
   "name": "Kadesh",
   "kind": "city",
-  "art": "art.land.levant",
+  "art": "art.kadesh.hero",
   "region": "region.levant",
-  "intro": "The tell rises above the Orontes ford in a long brown ridge, its walls following the ground rather than correcting it. Chariots are kept in the open by the north gate, wheels off, and a man is counting them aloud while a boy moves a peg for each count.\\n\\nKadesh is a name that has been fought over. The treaty that ended the last war is older than most of the soldiers here, but the ford, the grain and the road north are not. Egyptian and Hittite words are both understood at the gate, and neither is spoken first.\\n\\nThe river is low. Everyone at the market has an opinion about what that means for the road.",
+  "intro": "The tell rises above the Orontes ford in a long brown ridge, its walls following the ground rather than correcting it. Chariots are kept in the open by the north gate, wheels off, and a man is counting them aloud while a boy moves a peg for each count. Kadesh is a name that has been fought over. The treaty that ended the last war is older than most of the soldiers here, but the ford, the grain and the road north are not. Egyptian and Hittite words are both understood at the gate, and neither is spoken first. \n\nThe river is low. Everyone at the market has an opinion about what that means for the road.",
   "languages": [
     "lang.canaanite",
     "lang.akkadian"
   ],
   "mapPosition": {
-    "x": 80,
-    "y": 48
+    "x": 75.78,
+    "y": 48.22
   },
-  "cast": [],
+  "cast": [
+    "char.kadesh.teshub-milku",
+    "char.kadesh.ahat-milku",
+    "char.kadesh.ili",
+    "char.kadesh.shapshu",
+    "char.kadesh.amat"
+  ],
   "places": [
     {
       "id": "act.kadesh.gate",
@@ -23,7 +29,10 @@
       "kind": "quarter",
       "description": "Chariot sheds, a muster list, and a road that points north toward the Hittite country.",
       "actions": [],
-      "art": "art.prologue.gate"
+      "art": "art.kadesh.gate",
+      "cast": [
+        "char.kadesh.shapshu"
+      ]
     },
     {
       "id": "act.kadesh.market",
@@ -33,7 +42,31 @@
       "actions": [
         "trade"
       ],
-      "art": "art.ugarit.market"
+      "art": "art.kadesh.market",
+      "cast": [
+        "char.kadesh.amat"
+      ]
+    },
+    {
+      "id": "act.kadesh.ford",
+      "name": "The upper ford",
+      "kind": "quarter",
+      "description": "A gravel shelf where the Orontes can be crossed in summer and cannot be trusted in spring. Chariot tracks cut the bank.",
+      "art": "art.kadesh.ford",
+      "cast": [
+        "char.kadesh.teshub-milku",
+        "char.kadesh.ahat-milku"
+      ]
+    },
+    {
+      "id": "act.kadesh.barracks",
+      "name": "The chariot yard",
+      "kind": "quarter",
+      "description": "Mudbrick stalls, wheel ruts and a rack of bronze fittings kept under matting. A boy counts horses twice each morning.",
+      "art": "art.kadesh.barracks",
+      "cast": [
+        "char.kadesh.ili"
+      ]
     }
   ],
   "market": {
@@ -76,20 +109,26 @@
     "notes": "Kadesh on the Orontes and its strategic importance are documented. The gate, market and prices are authored for play."
   },
   "cultures": [
-    "culture.levant.canaanite"
+    "culture.levant.canaanite",
+    "culture.anatolia.hittite"
   ],
   "currency": "currency.silver-levant",
   "beatArt": [
-    "art.land.levant"
+    "art.kadesh.hero",
+    "art.kadesh.ford-low"
   ],
   "day": {
     "events": [
       {
-        "event": "evt.act1.road-market",
-        "weight": 1
+        "event": "evt.act1.kadesh.market",
+        "weight": 2
       },
       {
-        "event": "evt.act1.road-harbour",
+        "event": "evt.act1.kadesh.harbor",
+        "weight": 2
+      },
+      {
+        "event": "evt.act1.kadesh.temple",
         "weight": 1
       }
     ]
@@ -99,12 +138,16 @@
     "text": "The gate is shut, the market is empty, and the last lamp is carried in from the road.",
     "events": [
       {
-        "event": "evt.act1.road-evening",
+        "event": "evt.act1.kadesh.evening",
         "weight": 1
       }
     ],
     "beatArt": [
       "art.land.levant"
     ]
+  },
+  "geo": {
+    "lon": 36.5,
+    "lat": 34.57
   }
 }

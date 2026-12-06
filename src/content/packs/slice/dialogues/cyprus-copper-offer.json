@@ -55,7 +55,8 @@
           ],
           "next": "done",
           "id": "agreed",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You answer: Agreed. You hand over the grain. 24 shekels change hands."
         },
         {
           "text": "Thirty-six, or I carry it to the yard myself.",
@@ -97,74 +98,76 @@
           ],
           "next": "hard",
           "id": "thirty-six-or-i",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You answer: Thirty-six, or I carry it to the yard myself. You hand over the grain. 36 shekels change hands."
         },
+        {
+          "text": "Ask him to put the yard's Cypriot into Akkadian.",
+          "conditions": {
+            "all": [
+              {
+                "not": {
+                  "languageAtLeast": {
+                    "language": "lang.cypriot",
+                    "tier": "basic"
+                  }
+                }
+              },
+              {
+                "moneyAtLeast": 3
+              },
+              {
+                "characterAlive": "char.cyprus.kinyras"
+              },
+              {
+                "characterAt": {
+                  "character": "char.cyprus.kinyras",
+                  "destination": "dest.cyprus"
+                }
+              }
+            ]
+          },
+          "unavailableNote": "You either follow the yard's Cypriot already, lack the three shekels, or Kinyras is not in the yard.",
+          "effects": [
             {
-     "text": "Ask him to put the yard's Cypriot into Akkadian.",
-     "conditions": {
-      "all": [
-       {
-        "not": {
-         "languageAtLeast": {
-          "language": "lang.cypriot",
-          "tier": "basic"
-         }
+              "money": -3
+            },
+            {
+              "languageXp": {
+                "language": "lang.cypriot",
+                "amount": 4
+              }
+            }
+          ],
+          "next": "mediated",
+          "id": "ask-him-to-translate",
+          "intent": "probe",
+          "outcome": "You ask him to put the yard's Cypriot into Akkadian. It costs you 3 shekels. The words come a little easier."
+        },
+        {
+          "text": "Not today.",
+          "next": null,
+          "id": "not-today",
+          "intent": "deflect"
         }
-       },
-       {
-        "moneyAtLeast": 3
-       },
-       {
-        "characterAlive": "char.cyprus.kinyras"
-       },
-       {
-        "characterAt": {
-         "character": "char.cyprus.kinyras",
-         "destination": "dest.cyprus"
-        }
-       }
-      ]
-     },
-     "unavailableNote": "You either follow the yard's Cypriot already, lack the three shekels, or Kinyras is not in the yard.",
-     "effects": [
-      {
-       "money": -3
-      },
-      {
-       "languageXp": {
-        "language": "lang.cypriot",
-        "amount": 4
-       }
-      }
-     ],
-     "next": "mediated",
-     "id": "ask-him-to-translate",
-     "intent": "probe"
-    },
-    {
-     "text": "Not today.",
-     "next": null,
-     "id": "not-today",
-     "intent": "deflect"
-    }
       ]
     },
     "mediated": {
-   "text": "Kinyras takes his fee and turns to the porters without changing his face. Their Cypriot comes fast and low; his Akkadian comes back slower, and shorter. \"They say the last load was wet and the weights ran heavy. They say the yard will hear about it.\" One of the porters says something else, sharply. Kinyras does not repeat it. \"That one,\" he says pleasantly, \"is a man with a large family and a poor memory.\"\n\nThe porters go back to the ingots. Whatever the yard decides, it will decide it in a language you have just begun to hear.",
-   "beatArt": [
-    "art.cyprus.yard",
-    "art.cyprus.kinyras"
-   ],
-   "choices": [
-    {
-     "text": "Weigh the grain again.",
-     "next": "offer",
-     "id": "back-to-offer",
-     "intent": "bargain"
-    }
-   ]
-  },
-  "done": {
+      "text": "Kinyras takes his fee and turns to the porters without changing his face. Their Cypriot comes fast and low; his Akkadian comes back slower, and shorter. \"They say the last load was wet and the weights ran heavy. They say the yard will hear about it.\" One of the porters says something else, sharply. Kinyras does not repeat it. \"That one,\" he says pleasantly, \"is a man with a large family and a poor memory.\"\n\nThe porters go back to the ingots. Whatever the yard decides, it will decide it in a language you have just begun to hear.",
+      "beatArt": [
+        "art.cyprus.yard",
+        "art.cyprus.kinyras"
+      ],
+      "choices": [
+        {
+          "text": "Weigh the grain again.",
+          "next": "offer",
+          "id": "back-to-offer",
+          "intent": "bargain"
+        }
+      ]
+    },
+    "done": {
       "text": "\"Then we are both richer and neither of us is happy. That is a good deal.\" He makes a mark on the board and does not offer to write anything else down. \"If the yard asks, **you sold to me at the price I said**. If your friend asks, you did better.\"\n\nHe turns the board face down and goes to the next seller.",
       "beatArt": [
         "art.cyprus.copper-board",
@@ -190,12 +193,13 @@
           ],
           "next": null,
           "id": "count-the-silver",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You count the silver. What follows will find you in 2 days. You keep what you learned."
         }
       ]
     },
     "hard": {
-      "text": "\"**Thirty-six**.\" He says it without heat, the way a man says a number he has already decided on. \"You argue like a man who has been cheated before. Good. Come back when you have more to sell, and bring the same face. I like a man whose face does not change.\"\n\nThe board goes down. The next man is already waiting.",
+      "text": "\"**Thirty-six**.\" He says it without heat. \"You argue well. Good. Come back when you have more to sell, and bring the same face. I like a man whose face does not change.\"\n\nThe board goes down. The next man is already waiting.",
       "beatArt": [
         "art.cyprus.copper-ingots",
         "art.good.silver"
@@ -242,7 +246,8 @@
           ],
           "next": null,
           "id": "take-the-silver",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You take the silver. Those who count such things will remember. It goes into the journal."
         }
       ]
     }

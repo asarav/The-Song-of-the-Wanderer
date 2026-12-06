@@ -4,7 +4,7 @@
 
 import { placeName, type ContentIndex } from '../content'
 import { formatDisplayDate } from '../time'
-import type { GameState } from '../state'
+import { HEALTH_MAX, SUPPLY_MAX, type GameState } from '../state'
 
 export interface JourneyStopView {
   id: string
@@ -26,6 +26,12 @@ export interface JourneyView {
   arrivesAt: string
   daysRemaining: number
   stopsRemaining: number
+  health: number
+  healthMax: number
+  food: number
+  water: number
+  supplyMax: number
+  legs: { id: string; name: string; endsAt: string; reached: boolean }[]
   stops: JourneyStopView[]
 }
 
@@ -56,6 +62,17 @@ export function deriveJourney(state: GameState, index: ContentIndex): JourneyVie
     arrivesAt: formatDisplayDate(journey.arrivesAt),
     daysRemaining: Math.max(0, journey.arrivesAt - state.calendar.day),
     stopsRemaining: Math.max(0, remainingStops),
+    health: state.player.health,
+    healthMax: HEALTH_MAX,
+    food: state.player.food,
+    water: state.player.water,
+    supplyMax: SUPPLY_MAX,
+    legs: journey.legs.map((leg, index) => ({
+      id: leg.id,
+      name: leg.name,
+      endsAt: formatDisplayDate(leg.endsAt),
+      reached: index <= journey.leg,
+    })),
     stops,
   }
 }

@@ -93,6 +93,8 @@ These are planned briefs, not authored runtime characters in this pass.
 
 ## 10. Sensory identity
 
+- One thing only this place has: the cyclopean wall and Lion Gate on the ridge, visible from the road below.
+
 - Landscape: a walled ridge above the plateau, dry grass, pine.
 - Sounds: wind, sheep, scribes' styluses, temple drums.
 - Smells: dust, bread, sheep, cedar smoke.

@@ -180,6 +180,123 @@ h2 {
   line-height: 1.7;
 }
 
+.survival-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  margin: 0.85rem 0;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--rule, #cabfa8);
+  background: var(--panel-sunk, rgba(70, 57, 38, 0.06));
+}
+
+.health-block {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.survival-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.health-bar {
+  display: flex;
+  gap: 2px;
+}
+
+.health-pip {
+  width: 0.5rem;
+  height: 0.8rem;
+  border: 1px solid var(--rule, #cabfa8);
+  background: transparent;
+}
+
+.health-pip.on {
+  background: var(--ink, #2f2a20);
+}
+
+.survival-number,
+.supply-pair {
+  font-size: 0.82rem;
+  margin: 0;
+}
+
+.supply-day {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.survival-condition {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0;
+  color: var(--ink, #2f2a20);
+}
+
+.survival-condition span {
+  border: 1px solid currentColor;
+  padding: 0.05rem 0.35rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.status-fold {
+  margin: 0.6rem 0 0;
+}
+
+.status-fold > summary {
+  cursor: pointer;
+}
+
+.status-fold > summary h3 {
+  display: inline-block;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.road-actions {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
+.road-action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.7rem;
+}
+
+.road-action-grid .btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  text-align: left;
+}
+
+.road-action-grid small {
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+  font-weight: 400;
+}
+
+@media (max-width: 620px) {
+  .road-action-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.status-fold[open] > summary {
+  margin-bottom: 0.45rem;
+}
+
 .facts {
   display: grid;
   gap: 1rem;
@@ -301,7 +418,7 @@ code {
 .game {
   display: grid;
   /* Capped so a large root font size cannot let the rail starve the text column. */
-  grid-template-columns: clamp(10rem, 20vw, 15rem) minmax(0, 1fr);
+  grid-template-columns: clamp(11.5rem, 20vw, 15rem) minmax(0, 1fr);
   min-height: 100vh;
 }
 
@@ -710,13 +827,104 @@ code {
   margin: 0;
 }
 
-/* Whole pictures at their own ratio: the card frames them, it does not crop them. */
-.beat-art img {
+/*
+ * One measure for every reading picture, whatever its ratio. The frame is fixed, the
+ * whole picture sits inside it and is never cropped, so a portrait and a wide plate no
+ * longer make the reading column jump. Thumbnails keep their own compact rules.
+ */
+.art-plate {
   display: block;
-  width: 100%;
-  height: auto;
+  width: auto;
+  max-width: 100%;
+  max-height: 14rem;
+  margin-inline: auto;
   border-radius: 2px;
   border: 1px solid var(--line);
+  background: var(--parchment-deep);
+}
+
+.art-plate-place {
+  max-height: 9.5rem;
+}
+
+.art-plate-portrait {
+  max-height: 14rem;
+}
+
+.art-plate-good {
+  max-height: 12rem;
+}
+
+/*
+ * The port's heading holds its place while the arrival and the places scroll under it,
+ * and its tabs go straight to a place instead of back through the whole arrival.
+ */
+.destination-head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.6rem 1.2rem;
+  margin: -0.4rem 0 1rem;
+  padding: 0.6rem 0;
+  background: var(--parchment-deep);
+  border-bottom: 1px solid var(--line);
+}
+
+.destination-title h2 {
+  margin: 0;
+}
+
+.place-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.place-tabs button {
+  padding: 0.28rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.place-tabs button:hover,
+.place-tabs button:focus-visible {
+  border-color: var(--bronze);
+  color: var(--bronze);
+}
+
+/* Two places to a row on a wide page, one on a narrow one: less scrolling, same order. */
+.destination-place-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 0.5rem;
+}
+
+/* Roads are one deliberate fold: the port is the page, the ways out are a list behind it. */
+.roads-out {
+  margin-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.7rem;
+}
+
+.roads-out summary {
+  cursor: pointer;
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+
+.roads-out summary:focus-visible {
+  outline: 2px solid var(--bronze);
+  outline-offset: 3px;
 }
 
 @keyframes beat-in {
@@ -739,15 +947,6 @@ code {
 
 .passage-art {
   margin: 0 0 1rem;
-}
-
-.passage-art img {
-  display: block;
-  width: auto;
-  max-width: 100%;
-  max-height: 20rem;
-  margin-inline: auto;
-  border-radius: 2px;
 }
 
 /* Progress is a row of dots: no numbers over the prose. */
@@ -774,14 +973,6 @@ code {
     gap: 0.7rem;
   }
 
-  /* A portrait would otherwise fill a phone screen: keep the whole picture, smaller. */
-  .beat-art img {
-    width: auto;
-    max-width: 100%;
-    max-height: 11rem;
-    margin-inline: auto;
-  }
-
   .beat-art {
     text-align: center;
   }
@@ -805,6 +996,30 @@ code {
    filter over the entries, so a reader can find the cloth without scrolling past it. */
 .journal-layout {
   margin-top: 0.5rem;
+}
+
+.town-board {
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.town-board h3 {
+  margin: 0 0 0.2rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.thread-ledger-all {
+  margin-top: 0.4rem;
+}
+
+.thread-ledger-all > summary {
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
 }
 
 .tab-count {
@@ -1424,6 +1639,231 @@ code {
   padding-top: 1rem;
 }
 
+/* The road index is a menu, not a dossier: destination, route, days, fare on one line. */
+.road-board {
+  display: grid;
+  gap: 0;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.road-board-choice {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.1rem 0.85rem;
+  width: 100%;
+  padding: 0.42rem 0.2rem;
+  text-align: left;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+
+.road-board-choice:hover,
+.road-board-choice:focus-visible {
+  background: rgba(255, 248, 229, 0.55);
+}
+
+.road-board-choice:focus-visible {
+  outline: 2px solid var(--bronze-bright);
+  outline-offset: 1px;
+}
+
+.road-board-choice strong {
+  overflow: hidden;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.road-board-route {
+  overflow: hidden;
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.66rem;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.road-board-terms {
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.64rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.road-board-choice.is-shut .road-board-terms {
+  color: #8a5a2b;
+}
+
+.route-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.6rem;
+  margin: 0 0 1rem;
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.route-summary.is-shut {
+  color: #8a5a2b;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 0.82rem;
+}
+
+.route-options {
+  margin-top: 0.4rem;
+}
+
+.route-options > h3 {
+  margin: 0 0 0.55rem;
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.route-option-list {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.option-line {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+/* Terms stay labelled, but read across one line rather than a six-cell grid. */
+.option-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.9rem;
+  margin: 0.15rem 0 0.1rem;
+}
+
+.option-facts div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+}
+
+.option-facts dt {
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.option-facts dd {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink);
+}
+
+.option-more summary {
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bronze);
+  cursor: pointer;
+}
+
+.option-more p {
+  margin: 0.35rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.route-mode-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route-mode {
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.route-mode:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.route-mode-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.route-way,
+.route-legend,
+.route-alternatives {
+  margin-top: 0.8rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--line);
+}
+
+.route-alternatives .route-option-list {
+  margin-top: 0.55rem;
+}
+
+.route-way summary,
+.route-legend summary,
+.route-alternatives summary {
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bronze);
+  cursor: pointer;
+}
+
+.route-way p,
+.route-legend p {
+  margin: 0.5rem 0 0;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 46rem) {
+  .road-board-choice {
+    grid-template-columns: 9rem minmax(0, 1fr) auto;
+    gap: 0.1rem 0.5rem;
+  }
+
+  .road-board-choice strong {
+    font-size: 0.88rem;
+  }
+}
+
 .empty {
   font-style: italic;
   color: var(--ink-muted);
@@ -1525,6 +1965,9 @@ code {
   display: block;
   width: 100%;
   height: auto;
+  /* A travel map must leave its destinations visible without a scroll first. */
+  max-height: min(38vh, 26rem);
+  margin-inline: auto;
 }
 
 .map-grid-line {
@@ -1619,6 +2062,83 @@ code {
 
 .map-panel > h2 {
   margin-bottom: 0.35rem;
+}
+
+/* The shortest way from standing here to choosing a passage: one row of destinations. */
+.travel-direct {
+  margin: 0.9rem 0 0.2rem;
+}
+
+.travel-direct .eyebrow {
+  margin: 0 0 0.4rem;
+  color: var(--bronze);
+}
+
+.travel-direct ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.travel-direct-choice {
+  display: flex;
+  min-width: 10.5rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.12rem;
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  color: var(--ink);
+  background: rgba(255, 251, 241, 0.62);
+  border: 1px solid rgba(90, 74, 52, 0.34);
+  border-radius: 3px;
+  cursor: pointer;
+  transition:
+    background 140ms ease,
+    border-color 140ms ease,
+    transform 140ms ease;
+}
+
+.travel-direct-choice strong {
+  font-size: 0.96rem;
+}
+
+.travel-direct-choice span {
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+  line-height: 1.3;
+}
+
+.travel-direct-choice:hover {
+  background: rgba(255, 248, 229, 0.95);
+  border-color: rgba(138, 90, 43, 0.6);
+  transform: translateY(-1px);
+}
+
+.map-place-mark.is-choice {
+  cursor: pointer;
+}
+
+.map-place-target {
+  fill: none;
+  stroke: var(--bronze);
+  stroke-width: 0.55;
+  stroke-dasharray: 1.4 1.1;
+}
+
+.map-place-target.selected {
+  fill: rgba(181, 112, 52, 0.16);
+  stroke-width: 1.1;
+  stroke-dasharray: none;
+}
+
+.map-place-mark.is-choice:hover .map-place-target,
+.map-place-mark.is-choice:focus-visible .map-place-target {
+  stroke-width: 1.2;
+  stroke-dasharray: none;
 }
 
 .map-heading {
@@ -1760,8 +2280,7 @@ code {
 .map-key-fog {
   border-radius: 2px;
   background:
-    repeating-linear-gradient(45deg, transparent 0 2px, rgba(92, 74, 48, 0.32) 2px 3px),
-    #e7dec9;
+    repeating-linear-gradient(45deg, transparent 0 2px, rgba(92, 74, 48, 0.32) 2px 3px), #e7dec9;
   border: 1px dashed rgba(92, 74, 48, 0.5);
 }
 
@@ -2105,6 +2624,153 @@ code {
   transform: none;
 }
 
+/* The map card: what one place, or one building, affords, read under the sketch. */
+.map-card {
+  margin-top: 1.1rem;
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: rgba(255, 251, 241, 0.55);
+}
+
+.map-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.map-card-head h3 {
+  margin: 0.15rem 0 0;
+}
+
+.map-card-head .eyebrow {
+  margin: 0;
+  color: var(--bronze);
+}
+
+.map-card-road {
+  margin: 0.55rem 0 0;
+  color: var(--ink-muted);
+  font-size: 0.86rem;
+}
+
+.map-card-road strong {
+  color: var(--ink);
+}
+
+.map-card-section {
+  margin-top: 0.9rem;
+}
+
+.map-card-section h4,
+.map-card h4 {
+  margin: 0.9rem 0 0.35rem;
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+.map-card-section h4 {
+  margin-top: 0;
+}
+
+.map-card-prices,
+.map-card-threads,
+.map-card-people {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.map-card-prices li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.55rem;
+}
+
+.map-card-prices li strong {
+  font-size: 0.9rem;
+}
+
+.map-card-prices span {
+  color: var(--ink-muted);
+  font-size: 0.76rem;
+}
+
+.map-card-prices .map-card-margin {
+  color: var(--bronze);
+  font-weight: 600;
+}
+
+.map-card-threads li {
+  display: grid;
+  gap: 0.12rem;
+}
+
+.map-card-threads li strong {
+  font-size: 0.9rem;
+}
+
+.map-card-threads li span {
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+}
+
+.map-card-threads small {
+  color: var(--ink-muted);
+  font-size: 0.7rem;
+}
+
+.map-card-people li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.map-card-people li span {
+  color: var(--ink-muted);
+  font-size: 0.76rem;
+}
+
+.map-card-people .btn {
+  margin-left: auto;
+}
+
+/* The region you stand in is the shape that zooms; every other region is a label. */
+.map-region-zoom {
+  cursor: pointer;
+  outline: none;
+}
+
+.map-region-hit {
+  fill: transparent;
+  stroke: none;
+}
+
+.map-region-zoom:focus-visible .map-region-hit {
+  stroke: var(--bronze);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 2;
+}
+
+.map-building-group.selected .map-building {
+  fill: #f3dfb3;
+  stroke: var(--bronze);
+  stroke-width: 1.1;
+}
+
+.map-building-group.selected .map-building-label {
+  fill: var(--bronze);
+}
+
 .map-you-dot {
   fill: var(--bronze);
 }
@@ -2144,6 +2810,35 @@ code {
   stroke: rgba(80, 122, 122, 0.34);
   stroke-width: 0.3;
   stroke-linecap: round;
+}
+
+/* Natural Earth land: the actual coast, not a drawn region blob. */
+.map-land {
+  fill: rgba(207, 193, 161, 0.9);
+  stroke: rgba(70, 58, 39, 0.78);
+  stroke-width: 0.32;
+  stroke-linejoin: round;
+}
+
+.map-border-natural {
+  fill: none;
+  stroke: rgba(90, 74, 52, 0.3);
+  stroke-width: 0.26;
+  stroke-dasharray: 1.4 1.1;
+}
+
+.map-river-natural {
+  fill: none;
+  stroke: rgba(98, 137, 145, 0.7);
+  stroke-width: 0.32;
+  stroke-linecap: round;
+}
+
+.map-region-bound {
+  fill: none;
+  stroke: rgba(91, 70, 43, 0.5);
+  stroke-width: 0.5;
+  stroke-dasharray: 2.4 1.4;
 }
 
 .map-land-hatch-line {
@@ -2529,9 +3224,6 @@ code {
 }
 
 .hero-art img {
-  display: block;
-  width: 100%;
-  height: auto;
   border: 1px solid var(--line);
   border-radius: 2px;
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset;
@@ -3183,14 +3875,6 @@ body {
   backdrop-filter: blur(7px) saturate(1.05);
 }
 
-.land-art {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-bottom: 1px solid rgba(196, 154, 74, 0.24);
-}
-
 .land-body {
   display: flex;
   flex-direction: column;
@@ -3255,11 +3939,6 @@ body {
 }
 
 .prologue-art img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
   border: 1px solid rgba(196, 154, 74, 0.3);
   border-radius: 2px;
 }
@@ -3308,13 +3987,19 @@ body {
 .sidebar .where .place {
   font-size: 1.5rem;
   color: #fbf2df;
+  /* A long harbour name wraps inside the rail instead of being cut at its edge. */
+  overflow-wrap: anywhere;
+}
+
+.sidebar .where p {
+  overflow-wrap: break-word;
 }
 
 .sidebar .where .purse {
   color: rgba(246, 236, 215, 0.66);
 }
 
-/* Reserve and grain sit under the purse, because both are spent by the same passage. */
+/* One Health bar and two day-counts sit under the purse, spent by the same passage. */
 .sidebar .where .vitals {
   margin: 0.15rem 0 0;
   font-family: 'Trebuchet MS', system-ui, sans-serif;
@@ -3967,28 +4652,19 @@ html {
   opacity: 1;
 }
 
-/* The exit card covers the next screen until the reader asks for it. */
-.scene-exit-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 30;
-  display: grid;
-  place-items: center;
-  padding: 1.25rem;
-  background: rgba(15, 11, 8, 0.72);
-  backdrop-filter: blur(4px);
-}
-
+/*
+ * The exit card is a breath in the reading column, never a lid over the interface: it
+ * covers no control, so the player's next click belongs to whatever they meant to do.
+ * It used to be a full-screen modal, which swallowed that click.
+ */
 .scene-exit {
-  width: min(34rem, 100%);
-  max-height: calc(100dvh - 2.5rem);
-  padding: 2rem;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  max-width: 34rem;
+  margin: 0 auto 1.2rem;
+  padding: 1.25rem 1.5rem;
   border: 1px solid rgba(196, 154, 74, 0.48);
   border-radius: 6px;
   background: #f4e9d3;
-  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.85);
+  box-shadow: 0 18px 40px -30px rgba(0, 0, 0, 0.8);
 }
 
 .scene-exit h2 {
@@ -4002,6 +4678,14 @@ html {
   font-style: italic;
   line-height: 1.65;
   color: #352619;
+}
+
+.scene-exit-outcome {
+  margin: 0 0 1.2rem;
+  padding: 0.55rem 0 0.55rem 0.9rem;
+  border-left: 2px solid rgba(196, 154, 74, 0.55);
+  color: #4a3521;
+  line-height: 1.6;
 }
 
 .scene-exit-next {
@@ -4050,6 +4734,107 @@ html {
   margin: 0;
   font-size: 0.92rem;
   color: var(--ink);
+}
+
+/* Scheduled passages: one sailing per card, its terms in a row, and every blocked
+   reason on its own line rather than run together as inline notes. */
+.passages {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+
+.passages h4 {
+  margin: 0;
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.service-card {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: rgba(252, 247, 236, 0.6);
+}
+
+.service-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 0.9rem;
+}
+
+.service-head strong {
+  font-size: 1rem;
+}
+
+.service-owner {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.service-card .passage-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.3rem 0.9rem;
+  margin: 0.3rem 0 0.1rem;
+}
+
+.service-description {
+  margin: 0;
+}
+
+.service-card > .note {
+  display: block;
+  margin: 0.1rem 0 0;
+  font-size: 0.84rem !important;
+  line-height: 1.45;
+}
+
+.service-card > .btn {
+  justify-self: start;
+  margin-top: 0.45rem;
+}
+
+.passage-booking {
+  display: grid;
+  gap: 0.4rem;
+  margin: 1rem 0 1.25rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(150, 108, 58, 0.45);
+  border-left: 3px solid var(--bronze);
+  border-radius: 4px;
+  background: rgba(238, 224, 198, 0.55);
+}
+
+.passage-booking h3 {
+  margin: 0;
+}
+
+.passage-booking .passage-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.3rem 0.9rem;
+  margin: 0;
+}
+
+.passage-booking > .note {
+  margin: 0;
+  font-size: 0.84rem !important;
+}
+
+@media (max-width: 480px) {
+  .service-card .passage-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .closed-road {
@@ -4244,10 +5029,6 @@ html {
 }
 
 .ambient-art img {
-  display: block;
-  width: 100%;
-  height: 8rem;
-  object-fit: cover;
   border: 1px solid var(--line);
   filter: saturate(0.9);
 }
@@ -4270,5 +5051,210 @@ html {
 
   .ambient-passage:has(.ambient-art) .ambient-copy {
     grid-column: 2;
+  }
+}
+
+/* --- the crossing map ---------------------------------------------------- */
+
+.journey-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.journey-head h2 {
+  margin: 0.1rem 0 0.2rem;
+}
+
+.journey-route {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+.journey-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(12rem, 0.85fr);
+  gap: 0.9rem 1rem;
+  align-items: start;
+  margin-top: 0.9rem;
+}
+
+.journey-brief > .survival-strip {
+  margin-top: 0;
+}
+
+.travel-map {
+  min-width: 0;
+  margin: 0;
+  padding: 0.45rem 0.55rem 0.55rem;
+  border: 1px solid var(--line);
+  background: var(--panel-sunk, rgba(70, 57, 38, 0.06));
+}
+
+.travel-map-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.25rem;
+}
+
+.travel-map-head .eyebrow {
+  margin: 0;
+}
+
+.travel-map-ends {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.travel-map .map-frame {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.travel-map .map-frame-label {
+  display: none;
+}
+
+.travel-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.25;
+}
+
+.travel-map .map-compass {
+  display: none;
+}
+
+.travel-map-note {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  margin: 0.3rem 0 0.2rem;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.travel-progress {
+  display: block;
+  width: 100%;
+  height: 0.35rem;
+  margin: 0;
+  appearance: none;
+  border: 0;
+  background: rgba(93, 66, 38, 0.18);
+}
+
+.travel-progress::-webkit-progress-bar {
+  background: rgba(93, 66, 38, 0.18);
+}
+
+.travel-progress::-webkit-progress-value {
+  background: var(--gold);
+}
+
+.travel-progress::-moz-progress-bar {
+  background: var(--gold);
+}
+
+.map-travel-route-casing {
+  fill: none;
+  stroke: rgba(81, 65, 42, 0.4);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-travel-route {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 3;
+  stroke-dasharray: 7 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-travel-stop circle {
+  fill: var(--parchment);
+  stroke: var(--bronze);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-travel-stop.passed circle {
+  fill: var(--bronze);
+}
+
+.map-travel-stop.next circle {
+  fill: var(--gold);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.map-travel-stop.next .map-travel-next-ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 1.6;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-travel-origin {
+  fill: var(--parchment);
+  stroke: var(--ink);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-travel-destination-ring {
+  fill: var(--parchment);
+  stroke: var(--ink);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-travel-destination {
+  fill: var(--gold);
+  stroke: var(--ink);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-travel-halo {
+  fill: rgba(196, 154, 74, 0.35);
+}
+
+.map-travel-marker {
+  fill: var(--ink);
+  stroke: var(--parchment);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+@media (max-width: 860px) {
+  .journey-overview {
+    grid-template-columns: minmax(0, 1.4fr) minmax(10rem, 0.8fr);
+  }
+
+  .travel-map-head {
+    display: block;
+  }
+
+  .travel-map-head .eyebrow {
+    display: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .journey-overview {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

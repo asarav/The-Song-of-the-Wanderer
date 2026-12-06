@@ -93,6 +93,8 @@ These are planned briefs, not authored runtime characters in this pass.
 
 ## 10. Sensory identity
 
+- One thing only this place has: the twin harbors under the ridge, one wind-bent and one sheltered.
+
 - Landscape: three ridges, twin harbor, dry stone terraces.
 - Sounds: wind in rigging, hammers, sheep bells, surf.
 - Smells: salt, tar, olive oil, fish.

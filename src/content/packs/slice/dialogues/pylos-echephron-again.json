@@ -1,0 +1,35 @@
+{
+  "id": "dlg.pylos.echephron.again",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.pylos.echephron",
+  "start": "return",
+  "nodes": {
+    "return": {
+      "text": "Echephron has the record tablet open and the ship's two names written on separate slips. \"You came back,\" he says. \"The first entry is not false. It is only one of the names the harbor uses.\"",
+      "beatArt": [
+        "art.pylos.echephron"
+      ],
+      "choices": [
+        {
+          "id": "enter-both-names",
+          "intent": "help",
+          "text": "Enter both names on the same line.",
+          "next": null
+        },
+        {
+          "id": "choose-one-name",
+          "intent": "probe",
+          "text": "Choose one name and close the record.",
+          "next": null
+        }
+      ],
+      "ending": true
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "A single second-visit beat for the ship under two names; invented for play."
+  }
+}

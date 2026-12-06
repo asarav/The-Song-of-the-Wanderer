@@ -1,0 +1,14 @@
+{
+  "id": "kadesh.ford-keeps-a-watch-list",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.kadesh",
+  "predicate": "ford-keeps-a-watch-list",
+  "value": true,
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The ford watch writes every crossing into a list, and the list is read in Hattusa."
+  }
+}

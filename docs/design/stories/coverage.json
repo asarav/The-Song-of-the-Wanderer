@@ -1,23 +1,58 @@
 {
-  "dlg.ugarit.archive.baskets": { "story": "the-empty-shelf" },
-  "dlg.ugarit.archive.lamp": { "story": "the-empty-shelf" },
-  "dlg.ugarit.temple.hymn-short": { "story": "the-short-hymn" },
-  "dlg.cyprus.yard.pouring": { "story": "the-shelf" },
-  "dlg.ugarit.market.weighing": { "story": "the-weighing" },
-  "dlg.cyprus.harbour.net": { "story": "the-net" },
-  "dlg.ugarit.refugee-ask": { "story": "sibtu-cloth" },
-  "dlg.ugarit.sibtu.ask": { "story": "sibtu-cloth" },
-  "dlg.ugarit.water-line": { "story": "sibtu-cloth" },
-  "dlg.ugarit.gate-queue": { "story": "palace-seal" },
-  "dlg.ugarit.hannu.gate": { "story": "palace-seal" },
-  "dlg.ugarit.night-watch": { "story": "palace-seal" },
-  "dlg.cyprus.ada.smithy": { "story": "ada-tin" },
-  "dlg.cyprus.charcoal": { "story": "ada-tin" },
-  "dlg.cyprus.night-kiln": { "story": "ada-tin" },
-  "dlg.cyprus.kinyras.meeting": { "story": "copper-trade" },
-  "dlg.cyprus.copper-offer": { "story": "copper-trade" },
-  "dlg.cyprus.enkomi-news": { "story": "copper-trade" },
-
+  "dlg.ugarit.archive.baskets": {
+    "story": "the-empty-shelf"
+  },
+  "dlg.ugarit.archive.lamp": {
+    "story": "the-empty-shelf"
+  },
+  "dlg.ugarit.temple.hymn-short": {
+    "story": "the-short-hymn"
+  },
+  "dlg.cyprus.yard.pouring": {
+    "story": "the-shelf"
+  },
+  "dlg.ugarit.market.weighing": {
+    "story": "the-weighing"
+  },
+  "dlg.cyprus.harbour.net": {
+    "story": "the-net"
+  },
+  "dlg.ugarit.refugee-ask": {
+    "story": "sibtu-cloth"
+  },
+  "dlg.ugarit.sibtu.ask": {
+    "story": "sibtu-cloth"
+  },
+  "dlg.ugarit.water-line": {
+    "story": "sibtu-cloth"
+  },
+  "dlg.ugarit.gate-queue": {
+    "story": "palace-seal"
+  },
+  "dlg.ugarit.hannu.gate": {
+    "story": "palace-seal"
+  },
+  "dlg.ugarit.night-watch": {
+    "story": "palace-seal"
+  },
+  "dlg.cyprus.ada.smithy": {
+    "story": "ada-tin"
+  },
+  "dlg.cyprus.charcoal": {
+    "story": "ada-tin"
+  },
+  "dlg.cyprus.night-kiln": {
+    "story": "ada-tin"
+  },
+  "dlg.cyprus.kinyras.meeting": {
+    "story": "copper-trade"
+  },
+  "dlg.cyprus.copper-offer": {
+    "story": "copper-trade"
+  },
+  "dlg.cyprus.enkomi-news": {
+    "story": "copper-trade"
+  },
   "dlg.ugarit.amnit.meeting": {
     "legacy": true,
     "reason": "Written before the room. Its contract, card and audit intent are enough for a market conversation; it becomes a story when Amnit's arc reaches M6."
@@ -77,5 +112,50 @@
   "dlg.ugarit.law": {
     "legacy": true,
     "reason": "A single harbour-board outcome with a fine, a witness and a refusal; no arc to resolve."
+  },
+  "dlg.byblos.abiram.meet": {
+    "story": "m9-inland-road"
+  },
+  "dlg.byblos.abiram.resolve": {
+    "story": "m9-inland-road"
+  },
+  "dlg.kadesh.teshub-milku.meet": {
+    "story": "m9-inland-road"
+  },
+  "dlg.kadesh.teshub-milku.resolve": {
+    "story": "m9-inland-road"
+  },
+  "dlg.ugarit.belet.arc": {
+    "story": "m9-household-counts"
+  },
+  "dlg.ugarit.hannu.arc": {
+    "story": "m9-household-counts"
+  },
+  "dlg.ugarit.sibtu.arc": {
+    "story": "m9-household-counts"
+  },
+  "dlg.cyprus.kinyras.arc": {
+    "story": "m9-household-counts"
+  },
+  "dlg.byblos.nebet": {
+    "story": "m9-new-harbors"
+  },
+  "dlg.kadesh.ahat-milku": {
+    "story": "m9-new-harbors"
+  },
+  "dlg.hattusa.kupanta": {
+    "story": "m9-new-harbors"
+  },
+  "dlg.rhodes.iason": {
+    "story": "m9-new-harbors"
+  },
+  "dlg.knossos.kore": {
+    "story": "m9-new-harbors"
+  },
+  "dlg.pylos.echephron": {
+    "story": "m9-new-harbors"
+  },
+  "dlg.mycena.klymenos": {
+    "story": "m9-new-harbors"
   }
 }

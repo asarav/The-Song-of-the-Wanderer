@@ -5,7 +5,10 @@ status: draft
 # Aims and means — proposal
 
 **Status:** T12a–T12c implemented; reference grammar folded in; scale still draft · 2026-11-30
-**Related:** [ADR-0039](../DECISIONS/ADR-0039-aims-are-chosen-means-stay-implicit.md) · [Ways through](ways-through.md) · [Reader rules](07-player.md) · [Acts](03-acts.md)
+**Related:** [ADR-0039](../DECISIONS/ADR-0039-aims-are-chosen-means-stay-implicit.md) ·
+[Ways through](ways-through.md) · [Reader rules](07-player.md) · [Acts](03-acts.md) ·
+[ADR-0047](../DECISIONS/ADR-0047-depth-lives-in-the-world.md) ·
+[ADR-0049](../DECISIONS/ADR-0049-questlines-are-capped-threads.md) · [The pivot](the-pivot.md)
 
 This is a design note, not canon. It records how the traveller gets a direction and how
 late-game capability grows without a second economy.
@@ -147,6 +150,10 @@ bankers.
 - A stake or retainer that exists only to raise a number.
 - Frontier-level price optimization or a transport-upgrade tree smuggled into the current
   trade loop without a pillar decision.
+- A maze of dialogue and actions that hides the next move; a conversation hub always
+  returns to its topics, so the way forward is never behind a chain of probes.
+- Depth bought with mechanics. The depth is the world, the story, the characters, the
+  culture and the changing world; the mechanics stay simple and legible.
 
 ## 9. Trade depth and its limits
 
@@ -195,3 +202,37 @@ should copy wholesale.
 - `docs/HISTORY.md` for the confidence vocabulary.
 - `docs/DATA_MODEL.md` §4 for the player's actual state; no stat block exists.
 - ADR-0014 (one reserve), ADR-0029 (knacks), ADR-0037 (contracts), ADR-0039 (this note).
+
+## 12. Where the depth lives — reference games
+
+The pleasure of **The Big Al Game** (BBC, early 2000s), **Merchant of the Skies**
+(Coldwild Games), **Caravaneer**, **Frontier** and **Space Trader** is not the depth of
+their rules. It is the depth of the world they put a simple loop inside. The Big Al Game is
+the least open-world sandbox of the set; Merchant of the Skies is the coziest and asks for
+very little micromanaging. Both keep the loop readable and let the setting carry the weight.
+
+**Cyberpunk 2077** and **Caravaneer** are the questline reference pair: the first names
+the fixer, the place and the next step; the second keeps the board small. The lesson is a
+capped board and a clear next line, not more branches. [Road and quests](road-and-quests.md)
+§6 carries the rule.
+
+This game takes that division seriously:
+
+- **Depth of world, story, characters, culture and a changing world.** The Levant in 1230
+  BCE is the source of the depth: a real trade coast, real scripts, real obligations and a
+  world that moves whether or not the player does.
+- **Simple and straightforward mechanics.** One purse, one health bar, Food and Water as
+  day-counts, a small road-skill set, ordinary promises and a derived Thread ledger. A
+  player should be able to say what a choice costs before making it.
+- **No maze of dialogue and actions.** A conversation is a hub with three to five topics
+  that each return to the hub; a situation offers two or three routes, and every route has
+  an outcome line. The next move is never hidden behind a chain of nodes, and no scene is
+  a dead end with nothing to do next.
+
+If a later milestone wants a mechanic whose whole pleasure is optimization — a price
+spreadsheet, a route solver, a caravan-upgrade tree — that is a new pillar decision and
+needs its own ADR. It does not enter as “more depth” in the mechanics. The world can carry
+as much depth as the fiction supports; the rules should stay thin enough to read at a glance.
+
+ADR-0047 records that guardrail, and [the pivot brief](the-pivot.md) carries the gap
+register and the long-term concerns; §8 already rejects depth bought with mechanics.

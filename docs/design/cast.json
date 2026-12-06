@@ -1,6 +1,138 @@
 {
   "characters": [
     {
+      "id": "char.byblos.abiram",
+      "name": "Abiram",
+      "tier": "major",
+      "dialogue": "dlg.byblos.abiram.meet",
+      "wants": [
+        {
+          "id": "clear-name",
+          "text": "A cedar contract with no second ledger",
+          "stake": "His name in the harbor",
+          "scene": "dlg.byblos.abiram.meet"
+        },
+        {
+          "id": "road-settlement",
+          "text": "The debt settled before the Kadesh caravan leaves",
+          "stake": "His brother’s household",
+          "scene": "dlg.byblos.abiram.resolve"
+        }
+      ],
+      "voice": {
+        "register": "Harbor broker. Warm until money is named, then exact.",
+        "address": [
+          "you"
+        ],
+        "tics": [
+          "touching the seal at his belt",
+          "repeating a figure under his breath"
+        ],
+        "avoid": [
+          "threats he cannot carry out",
+          "apology"
+        ],
+        "maxSentenceWords": 24,
+        "sampleLines": [
+          "The log is sound. The price is a different matter.",
+          "I keep two lists because the temple keeps one.",
+          "You can call it a debt. I call it a road that has not been paid for."
+        ]
+      },
+      "ties": [
+        {
+          "character": "char.byblos.nebet",
+          "kind": "neighbor"
+        }
+      ],
+      "knowledge": [
+        {
+          "fact": "byblos.temple-keeps-a-second-tally"
+        }
+      ],
+      "appearances": [
+        "dlg.byblos.abiram.meet",
+        "dlg.byblos.abiram.resolve"
+      ]
+    },
+    {
+      "id": "char.byblos.baal-yaton",
+      "name": "Baal-yaton",
+      "tier": "local",
+      "dialogue": null,
+      "wants": [],
+      "voice": null,
+      "ties": [],
+      "knowledge": [],
+      "appearances": []
+    },
+    {
+      "id": "char.byblos.nebet",
+      "name": "Nebet",
+      "tier": "recurring",
+      "dialogue": "dlg.byblos.nebet",
+      "wants": [
+        {
+          "id": "temple-tally",
+          "text": "The temple’s second tally kept honest",
+          "stake": "Her place in the household",
+          "scene": "dlg.byblos.nebet"
+        }
+      ],
+      "voice": {
+        "register": "Working voice: concrete nouns, measured claims, no speeches.",
+        "address": [
+          "you"
+        ],
+        "tics": [
+          "checking a tally that has already been checked"
+        ],
+        "avoid": [
+          "grand statements",
+          "confession"
+        ],
+        "maxSentenceWords": 20,
+        "sampleLines": [
+          "The count is the count. What you do with it is yours.",
+          "I have work before the light goes.",
+          "Ask the person who wrote it down, not the person who told you."
+        ]
+      },
+      "ties": [
+        {
+          "character": "char.byblos.abiram",
+          "kind": "neighbor"
+        }
+      ],
+      "knowledge": [],
+      "appearances": [
+        "dlg.byblos.nebet",
+        "dlg.byblos.nebet.again"
+      ]
+    },
+    {
+      "id": "char.byblos.qart",
+      "name": "Qart",
+      "tier": "local",
+      "dialogue": null,
+      "wants": [],
+      "voice": null,
+      "ties": [],
+      "knowledge": [],
+      "appearances": []
+    },
+    {
+      "id": "char.byblos.sido",
+      "name": "Sido",
+      "tier": "local",
+      "dialogue": null,
+      "wants": [],
+      "voice": null,
+      "ties": [],
+      "knowledge": [],
+      "appearances": []
+    },
+    {
       "id": "char.cyprus.ada",
       "name": "Ada",
       "tier": "recurring",
@@ -103,12 +235,15 @@
       ],
       "appearances": [
         "dlg.cyprus.kinyras.meeting",
-        "dlg.cyprus.copper-offer"
+        "dlg.cyprus.copper-offer",
+        "dlg.cyprus.kinyras.arc",
+        "dlg.cyprus.kinyras.settled",
+        "dlg.cyprus.kinyras.refused"
       ]
     },
     {
-      "id": "char.cyprus.kinyras.ii",
-      "name": "Kinyras",
+      "id": "char.cyprus.pygmalion",
+      "name": "Pygmalion",
       "tier": "local",
       "dialogue": null,
       "wants": [],
@@ -171,6 +306,630 @@
         "dlg.cyprus.arrival",
         "dlg.cyprus.shipti.inn"
       ]
+    },
+    {
+      "id": "char.emar.belessunu",
+      "name": "Bēlessunu",
+      "tier": "local",
+      "dialogue": "dlg.emar.belessunu.temple",
+      "wants": [
+        {
+          "id": "the-count-kept",
+          "text": "The temple's own count kept honestly, against the palace's copy",
+          "stake": "What the city believes the gods receive",
+          "scene": "dlg.emar.belessunu.temple"
+        }
+      ],
+      "voice": {
+        "register": "Low and measured, with the singer's habit of letting a phrase finish before answering.",
+        "address": [
+          "you"
+        ],
+        "tics": [
+          "turning a lamp wick down without putting it out",
+          "tapping two fingers on the drum frame"
+        ],
+        "avoid": [
+          "prophecy",
+          "comfort"
+        ],
+        "maxSentenceWords": 28,
+        "sampleLines": [
+          "The smoke goes up whether or not anyone is counting.",
+          "Two kings are named in this city. Only one of them has ever heard a case here.",
+          "A short count is not a theft anyone can name."
+        ]
+      },
+      "ties": [],
+      "knowledge": [
+        {
+          "fact": "emar.temple-keeps-its-own-count"
+        },
+        {
+          "fact": "emar.two-kings"
+        }
+      ],
+      "appearances": [
+        "dlg.emar.belessunu.temple"
+      ]
+    },
+    {
+      "id": "char.emar.dagan-belu",
+      "name": "Dagan-bēlu",
+      "tier": "local",
+      "dialogue": "dlg.emar.dagan-belu.gate",
+      "wants": [
+        {
+          "id": "a-list-that-holds",
+          "text": "A gate list that still matches the people who come through it",
+          "stake": "His place beside the guard",
+          "scene": "dlg.emar.dagan-belu.gate"
+        }
+      ],
+      "voice": {
+        "register": "Dry, procedural, with a scribe's habit of finishing a sentence before he looks up.",
+        "address": [
+          "you"
+        ],
+        "tics": [
+          "wetting the reed between two fingers",
+          "turning the tablet edge toward the light"
+        ],
+        "avoid": [
+          "welcome",
+          "threats"
+        ],
+        "maxSentenceWords": 26,
+        "sampleLines": [
+          "The list is not a wall. It is a list.",
+          "Your name is not a favour to me. It is a line I have to keep.",
+          "The guard can wait. The tablet cannot."
+        ]
+      },
+      "ties": [],
+      "knowledge": [
+        {
+          "fact": "emar.gate-keeps-a-name-list"
+        }
+      ],
+      "appearances": [
+        "dlg.emar.dagan-belu.gate"
+      ]
+    },
+    {
+      "id": "char.emar.shaggar-abu",
+      "name": "Šaggar-abu",
+      "tier": "local",
+      "dialogue": "dlg.emar.shaggar-abu.market",
+      "wants": [
+        {
+          "id": "a-clean-sale",
+          "text": "A sale the elders will not have to hear twice",
+          "stake": "His name on the market's side of the tablet",
+          "scene": "dlg.emar.shaggar-abu.market"
+        }
+      ],
+      "voice": {
+        "register": "Quick, concrete, fond of weights and witnesses.",
+        "address": [
+          "you"
+        ],
+        "tics": [
+          "checking a pan with one thumb",
+          "naming the witness before the price"
+        ],
+        "avoid": [
+          "credit without a name",
+          "praise"
+        ],
+        "maxSentenceWords": 24,
+        "sampleLines": [
+          "The wool is good. The question is whether you are.",
+          "I will take your silver. I will not take your word for the weight.",
+          "Credit is a name the elders can read."
+        ]
+      },
+      "ties": [],
+      "knowledge": [
+        {
+          "fact": "emar.elders-hear-disputes"
+        }
+      ],
+      "appearances": [
+        "dlg.emar.shaggar-abu.market"
+      ]
+    },
+    {
+      "id": "char.hattusa.anna",
+      "name": "Anna",
+      "tier": "local",
+      "dialogue": null,
+      "wants": [],
+      "voice": null,
+      "ties": [],
+      "knowledge": [],
+      "appearances": []
+    },
+    {
+      "id": "char.hattusa.huzziya",
+      "name": "Huzziya",
+      "tier": "local",
+      "dialogue": null,
+      "wants": [],
+      "voice": null,
+      "ties": [],
+      "knowledge": [],
+      "appearances": []
+    },
+    {
+      "id": "char.hattusa.kupanta",
+      "name": "Kupanta",
+      "tier": "recurring",
+      "dialogue": "dlg.hattusa.kupanta",
+      "wants": [
+        {
+          "id": "clean-tablet",
+          "text": "A tablet copied without a mistake",
+          "stake": "His standing in the tablet house",
+          "scene": "dlg.hattusa.kupanta"
+        }
+      ],
+      "voice": {
+        "register": "Working voice: concrete nouns, measured claims, no speeches.",
+        "address": [
+          "you"
+        ],
+        "tics": [
+          "checking a tally that has already been checked"
+        ],
+        "avoid": [
+          "grand statements",
+          "confession"
+        ],
+        "maxSentenceWords": 20,
+        "sampleLines": [
+          "The count is the count. What you do with it is yours.",
+          "I have work before the light goes.",
+          "Ask the person who wrote it down, not the person who told you."
+        ]
+      },
+      "ties": [],
+      "knowledge": [],
+      "appearances": [
+        "dlg.hattusa.kupanta",
+        "dlg.hattusa.kupanta.again"
+      ]
+    },
+    {
+      "id": "char.hattusa.tudhaliya",
+      "name": "Tudhaliya",
+      "tier": "local",
+      "dialogue": null,
+      "wants": [],
+      "voice": null,
+      "ties": [],
+      "knowledge": [],
+      "appearances": []
+    },
+    {
+      "id": "char.kadesh.ahat-milku",
+      "name": "Ahat-milku",
+      "tier": "recurring",
+      "dialogue": "dlg.kadesh.ahat-milku",
+      "wants": [
+        {
+          "id": "crossing-rights",
+          "text": "Her family’s right to sell water at the ford",
+          "stake": "A place by the crossing",
+          "scene": "dlg.kadesh.ahat-milku"
+        }
+      ],
+      "voice": {
+        "register": "Working voice: concrete nouns, measured claims, no speeches.",
+        "address": [
+          "you"
+        ],
+        "tics": [
+          "checking a tally that has already been checked"
+        ],
+        "avoid": [
+          "grand statements",
+          "confession"
+        ],
+        "maxSentenceWords": 20,
+        "sampleLines": [
+          "The count is the count. What you do with it is yours.",
+          "I have work before the light goes.",
+          "Ask the person who wrote it down, not the person who told you."
+        ]
+      },
+      "ties": [
+        {
+          "character": "char.kadesh.teshub-milku",
+          "kind": "neighbor"
+        }
+      ],
+      "knowledge": [],
+      "appearances": [
+        "dlg.kadesh.ahat-milku",
+        "dlg.kadesh.ahat-milku.again"
+      ]
+    },
+    {
+      "id": "char.kadesh.amat",
+      "name": "Amat",
+      "tier": "local",
+      "dialogue": null,
+      "wants": [],
+      "voice": null,
+      "ties": [],
+      "knowledge": [],
+      "appearances": []
+    },
+    {
+      "id": "char.kadesh.ili",
+      "name": "Ili",
+      "tier": "local",
+      "dialogue": null,
+      "wants": [],
+      "voice": null,
+      "ties": [],
+      "knowledge": [],
+      "appearances": []
+    },
+    {
+      "id": "char.kadesh.shapshu",
+      "name": "Shapshu",
+      "tier": "local",
+      "dialogue": null,
+      "wants": [],
+      "voice": null,
+      "ties": [],
+      "knowledge": [],
+      "appearances": []
+    },
+    {
+      "id": "char.kadesh.teshub-milku",
+      "name": "Teshub-milku",
+      "tier": "major",
+      "dialogue": "dlg.kadesh.teshub-milku.meet",
+      "wants": [
+        {
+          "id": "quiet-ford",
+          "text": "A ford with no incident on his watch",
+          "stake": "His command",
+          "scene": "dlg.kadesh.teshub-milku.meet"
+        },
+        {
+          "id": "named-witness",
+          "text": "A hearing that produces a name, not a rumor",
+          "stake": "The king’s peace at the crossing",
+          "scene": "dlg.kadesh.teshub-milku.resolve"
+        }
+      ],
+      "voice": {
+        "register": "Military administrator. Formal, then suddenly plain.",
+        "address": [
+          "you"
+        ],
+        "tics": [
+          "resting a hand on the chariot rail",
+          "asking a question twice in different words"
+        ],
+        "avoid": [
+          "jokes",
+          "raised voice"
+        ],
+        "maxSentenceWords": 22,
+        "sampleLines": [
+          "The ford is open. The road beyond it is not my business until it is.",
+          "I will hear the case. I will not hear it twice.",
+          "A fee is not a bribe when it is written down."
+        ]
+      },
+      "ties": [
+        {
+          "character": "char.kadesh.ahat-milku",
+          "kind": "neighbor"
+        }
+      ],
+      "knowledge": [
+        {
+          "fact": "kadesh.ford-keeps-a-watch-list"
+        }
+      ],
+      "appearances": [
+        "dlg.kadesh.teshub-milku.meet",
+        "dlg.kadesh.teshub-milku.resolve"
+      ]
+    },
+    {
+      "id": "char.knossos.ariadne",
+      "name": "Ariadne",
+      "tier": "local",
+      "dialogue": null,
+      "wants": [],
+      "voice": null,
+      "ties": [],
+      "knowledge": [],
+      "appearances": []
+    },
+    {
+      "id": "char.knossos.kore",
+      "name": "Kore",
+      "tier": "recurring",
+      "dialogue": "dlg.knossos.kore",
+      "wants": [
+        {
+          "id": "fleece-count",
+          "text": "A count the palace cannot dispute",
+          "stake": "Her loom rooms",
+          "scene": "dlg.knossos.kore"
+        }
+      ],
+      "voice": {
+        "register": "Working voice: concrete nouns, measured claims, no speeches.",
+        "address": [
+          "you"
+        ],
+        "tics": [
+          "checking a tally that has already been checked"
+        ],
+        "avoid": [
+          "grand statements",
+          "confession"
+        ],
+        "maxSentenceWords": 20,
+        "sampleLines": [
+          "The count is the count. What you do with it is yours.",
+          "I have work before the light goes.",
+          "Ask the person who wrote it down, not the person who told you."
+        ]
+      },
+      "ties": [],
+      "knowledge": [],
+      "appearances": [
+        "dlg.knossos.kore",
+        "dlg.knossos.kore.again"
+      ]
+    },
+    {
+      "id": "char.knossos.minos",
+      "name": "Minos",
+      "tier": "local",
+      "dialogue": null,
+      "wants": [],
+      "voice": null,
+      "ties": [],
+      "knowledge": [],
+      "appearances": []
+    },
+    {
+      "id": "char.knossos.phaedra",
+      "name": "Phaedra",
+      "tier": "local",
+      "dialogue": null,
+      "wants": [],
+      "voice": null,
+      "ties": [],
+      "knowledge": [],
+      "appearances": []
+    },
+    {
+      "id": "char.mycena.agamemnon",
+      "name": "Agamemnon",
+      "tier": "local",
+      "dialogue": null,
+      "wants": [],
+      "voice": null,
+      "ties": [],
+      "knowledge": [],
+      "appearances": []
+    },
+    {
+      "id": "char.mycena.elektra",
+      "name": "Elektra",
+      "tier": "local",
+      "dialogue": null,
+      "wants": [],
+      "voice": null,
+      "ties": [],
+      "knowledge": [],
+      "appearances": []
+    },
+    {
+      "id": "char.mycena.iphigenia",
+      "name": "Iphigenia",
+      "tier": "local",
+      "dialogue": null,
+      "wants": [],
+      "voice": null,
+      "ties": [],
+      "knowledge": [],
+      "appearances": []
+    },
+    {
+      "id": "char.mycena.klymenos",
+      "name": "Klymenos",
+      "tier": "recurring",
+      "dialogue": "dlg.mycena.klymenos",
+      "wants": [
+        {
+          "id": "gate-vouch",
+          "text": "A stranger vouched for at the Lion Gate",
+          "stake": "The gate’s order",
+          "scene": "dlg.mycena.klymenos"
+        }
+      ],
+      "voice": {
+        "register": "Working voice: concrete nouns, measured claims, no speeches.",
+        "address": [
+          "you"
+        ],
+        "tics": [
+          "checking a tally that has already been checked"
+        ],
+        "avoid": [
+          "grand statements",
+          "confession"
+        ],
+        "maxSentenceWords": 20,
+        "sampleLines": [
+          "The count is the count. What you do with it is yours.",
+          "I have work before the light goes.",
+          "Ask the person who wrote it down, not the person who told you."
+        ]
+      },
+      "ties": [],
+      "knowledge": [],
+      "appearances": [
+        "dlg.mycena.klymenos",
+        "dlg.mycena.klymenos.again"
+      ]
+    },
+    {
+      "id": "char.pylos.echephron",
+      "name": "Echephron",
+      "tier": "recurring",
+      "dialogue": "dlg.pylos.echephron",
+      "wants": [
+        {
+          "id": "bay-record",
+          "text": "A harbor record that matches the bay",
+          "stake": "His office",
+          "scene": "dlg.pylos.echephron"
+        }
+      ],
+      "voice": {
+        "register": "Working voice: concrete nouns, measured claims, no speeches.",
+        "address": [
+          "you"
+        ],
+        "tics": [
+          "checking a tally that has already been checked"
+        ],
+        "avoid": [
+          "grand statements",
+          "confession"
+        ],
+        "maxSentenceWords": 20,
+        "sampleLines": [
+          "The count is the count. What you do with it is yours.",
+          "I have work before the light goes.",
+          "Ask the person who wrote it down, not the person who told you."
+        ]
+      },
+      "ties": [],
+      "knowledge": [],
+      "appearances": [
+        "dlg.pylos.echephron",
+        "dlg.pylos.echephron.again"
+      ]
+    },
+    {
+      "id": "char.pylos.klymene",
+      "name": "Klymene",
+      "tier": "local",
+      "dialogue": null,
+      "wants": [],
+      "voice": null,
+      "ties": [],
+      "knowledge": [],
+      "appearances": []
+    },
+    {
+      "id": "char.pylos.nestor",
+      "name": "Nestor",
+      "tier": "local",
+      "dialogue": null,
+      "wants": [],
+      "voice": null,
+      "ties": [],
+      "knowledge": [],
+      "appearances": []
+    },
+    {
+      "id": "char.pylos.thrasymedes",
+      "name": "Thrasymedes",
+      "tier": "local",
+      "dialogue": null,
+      "wants": [],
+      "voice": null,
+      "ties": [],
+      "knowledge": [],
+      "appearances": []
+    },
+    {
+      "id": "char.rhodes.dorieus",
+      "name": "Dorieus",
+      "tier": "local",
+      "dialogue": null,
+      "wants": [],
+      "voice": null,
+      "ties": [],
+      "knowledge": [],
+      "appearances": []
+    },
+    {
+      "id": "char.rhodes.iason",
+      "name": "Iason",
+      "tier": "recurring",
+      "dialogue": "dlg.rhodes.iason",
+      "wants": [
+        {
+          "id": "freight",
+          "text": "A full hold before the wind turns",
+          "stake": "His ship and his crew’s pay",
+          "scene": "dlg.rhodes.iason"
+        }
+      ],
+      "voice": {
+        "register": "Working voice: concrete nouns, measured claims, no speeches.",
+        "address": [
+          "you"
+        ],
+        "tics": [
+          "checking a tally that has already been checked"
+        ],
+        "avoid": [
+          "grand statements",
+          "confession"
+        ],
+        "maxSentenceWords": 20,
+        "sampleLines": [
+          "The count is the count. What you do with it is yours.",
+          "I have work before the light goes.",
+          "Ask the person who wrote it down, not the person who told you."
+        ]
+      },
+      "ties": [],
+      "knowledge": [],
+      "appearances": [
+        "dlg.rhodes.iason",
+        "dlg.rhodes.iason.again"
+      ]
+    },
+    {
+      "id": "char.rhodes.karpathos",
+      "name": "Karpathos",
+      "tier": "local",
+      "dialogue": null,
+      "wants": [],
+      "voice": null,
+      "ties": [],
+      "knowledge": [],
+      "appearances": []
+    },
+    {
+      "id": "char.rhodes.melantho",
+      "name": "Melantho",
+      "tier": "local",
+      "dialogue": null,
+      "wants": [],
+      "voice": null,
+      "ties": [],
+      "knowledge": [],
+      "appearances": []
     },
     {
       "id": "char.ugarit.amnit",
@@ -278,7 +1037,10 @@
       ],
       "appearances": [
         "dlg.ugarit.belet.temple",
-        "dlg.ugarit.mystery"
+        "dlg.ugarit.mystery",
+        "dlg.ugarit.belet.arc",
+        "dlg.ugarit.belet.settled",
+        "dlg.ugarit.belet.refused"
       ]
     },
     {
@@ -329,7 +1091,10 @@
       "appearances": [
         "dlg.ugarit.arrival",
         "dlg.ugarit.hannu.gate",
-        "dlg.ugarit.night-watch"
+        "dlg.ugarit.night-watch",
+        "dlg.ugarit.hannu.arc",
+        "dlg.ugarit.hannu.settled",
+        "dlg.ugarit.hannu.refused"
       ]
     },
     {
@@ -412,7 +1177,10 @@
       ],
       "appearances": [
         "dlg.ugarit.sibtu.ask",
-        "dlg.ugarit.refugee-ask"
+        "dlg.ugarit.refugee-ask",
+        "dlg.ugarit.sibtu.arc",
+        "dlg.ugarit.sibtu.settled",
+        "dlg.ugarit.sibtu.refused"
       ]
     },
     {
@@ -495,7 +1263,7 @@
         ],
         "maxSentenceWords": 26,
         "sampleLines": [
-          "You write like a man copying a sign he does not love.",
+          "You write well enough. You do not love it.",
           "Four of them are the same sign being lazy.",
           "Do not tell anyone I said that."
         ]

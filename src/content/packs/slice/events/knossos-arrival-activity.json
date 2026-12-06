@@ -1,0 +1,43 @@
+{
+  "id": "evt.act1.knossos.arrival",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "A town that keeps its rooms",
+  "description": "The palace does not present a face. It goes on, room into storeroom into court, and the oil jars in the dark are counted by a woman who does not look up when your shadow crosses the doorway.",
+  "scope": {
+    "destinations": [
+      "dest.knossos"
+    ]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "act1.arrival.knossos"
+        }
+      }
+    ]
+  },
+  "priority": 10,
+  "major": false,
+  "once": true,
+  "pool": "arrival",
+  "tags": [
+    "act1",
+    "knossos",
+    "arrival"
+  ],
+  "effects": [
+    {
+      "flag": "act1.arrival.knossos"
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 destination dossier, general"
+    ],
+    "notes": "Destination-specific arrival activity for Knossos; invented for play."
+  }
+}

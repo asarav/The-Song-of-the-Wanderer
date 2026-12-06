@@ -30,5 +30,11 @@
       "Hittite archives and Anatolian archaeology, general"
     ],
     "notes": "The Hittite core and its roads are documented; the map is schematic."
+  },
+  "geoBounds": {
+    "west": 26,
+    "south": 36,
+    "east": 42,
+    "north": 43
   }
 }

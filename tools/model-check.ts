@@ -234,6 +234,52 @@ export function checkModel(index: ContentIndex, terminals: TerminalFlag[] = []):
 
   const seenTies = new Set<string>()
 
+  // Names a choice may not use before the traveller can know the person or the fact.
+  const characterNames = new Map<string, string[]>()
+  for (const character of index.characters.values()) {
+    const words = character.name
+      .split(/[^\p{L}'-]+/u)
+      .map((word) => word.trim())
+      .filter((word) => word.length >= 3)
+    if (words.length > 0) characterNames.set(character.id, [...new Set(words)])
+  }
+  const factPhrases = [...(index.facts?.values() ?? [])]
+    .map((fact) => ({
+      id: fact.id,
+      phrase: typeof fact.value === 'string' ? fact.value.trim() : '',
+    }))
+    .filter((fact) => fact.phrase.length >= 12)
+
+  /**
+   * Does a condition actually require the traveller to know this person or fact?
+   *
+   * `all` is true when any branch is about them, because a conjunction still
+   * requires it. `any` only counts when every branch is about them, because an
+   * unrelated branch would let the choice through without knowing them. A negated
+   * condition is a real gate too: "Any word of Sibtu?" may be offered only while
+   * she has not been met.
+   */
+  function relevantTo(condition: unknown, needles: string[]): boolean {
+    if (!isObject(condition)) return false
+    if (Array.isArray(condition.all)) {
+      return condition.all.some((entry) => relevantTo(entry, needles))
+    }
+    if (Array.isArray(condition.any)) {
+      return (
+        condition.any.length > 0 &&
+        condition.any.every((entry) => relevantTo(entry, needles))
+      )
+    }
+    if ('not' in condition) return relevantTo(condition.not, needles)
+    const text = JSON.stringify(condition).toLowerCase()
+    return needles.some((needle) => text.includes(needle.toLowerCase()))
+  }
+
+  const characterNeedles = new Map<string, string[]>()
+  for (const [id, words] of characterNames) {
+    characterNeedles.set(id, [id, ...words])
+  }
+
   for (const character of index.characters.values()) {
     if (character.tier !== 'major' && character.tier !== 'recurring') continue
 
@@ -365,6 +411,30 @@ export function checkModel(index: ContentIndex, terminals: TerminalFlag[] = []):
     let nonProbe = 0
     let ids = 0
     let choices = 0
+
+    // The only ways out of a probe are back toward this dialogue's hub — its start
+    // or a remembered entry — or an explicit `ending`. A branch that happens to
+    // close further down is not a substitute for either.
+    const hubs = new Set([
+      dialogue.start,
+      ...(dialogue.entries ?? []).map((entry) => entry.node),
+    ])
+    const returnsToHub = (from: string): boolean => {
+      const queue = (dialogue.nodes[from]?.choices ?? [])
+        .map((choice) => choice.next)
+        .filter((next): next is string => typeof next === 'string')
+      const seen = new Set<string>()
+      while (queue.length > 0) {
+        const next = queue.pop()
+        if (!next || seen.has(next)) continue
+        if (hubs.has(next)) return true
+        seen.add(next)
+        for (const choice of dialogue.nodes[next]?.choices ?? []) {
+          if (choice.next) queue.push(choice.next)
+        }
+      }
+      return false
+    }
     for (const [nodeId, node] of Object.entries(dialogue.nodes)) {
       const choiceIds: string[] = []
       for (const choice of node.choices) {
@@ -394,6 +464,14 @@ export function checkModel(index: ContentIndex, terminals: TerminalFlag[] = []):
       if (new Set(choiceIds).size !== choiceIds.length) {
         add('error', dialogue.id, `choice ids must be unique within node "${nodeId}"`)
       }
+      if (node.choices.length === 0 && !node.nextDialogue) {
+        add(
+          'error',
+          dialogue.id,
+          `node "${nodeId}" has no choices and no next dialogue; the scene cannot close`,
+          sourceOf(index, dialogue.id),
+        )
+      }
       const allTerminal =
         node.choices.length > 0 &&
         node.choices.every((choice) => !choice.next) &&
@@ -409,6 +487,21 @@ export function checkModel(index: ContentIndex, terminals: TerminalFlag[] = []):
           `node "${nodeId}" ends on its last choice without a closing beat`,
           sourceOf(index, dialogue.id),
         )
+      }
+
+      // A node that only asks questions is a probe. It has to give the player a way
+      // back to the hub, or declare that it closes the scene; a single terminal
+      // "Go on" leaves the conversation with nowhere to go.
+      const probes = node.choices.filter((choice) => choice.intent === 'probe')
+      if (probes.length > 0 && probes.length === node.choices.length) {
+        if (!returnsToHub(nodeId) && !node.ending) {
+          add(
+            'error',
+            dialogue.id,
+            `probe node "${nodeId}" neither returns to its hub nor declares ending`,
+            sourceOf(index, dialogue.id),
+          )
+        }
       }
     }
     if (ids !== choices) {
@@ -615,6 +708,164 @@ export function checkModel(index: ContentIndex, terminals: TerminalFlag[] = []):
   for (const promiseId of promiseIds) {
     if (!resolvedThreads.has(promiseId)) {
       add('error', 'counsel', `no one can be asked about ${promiseId}`)
+    }
+  }
+
+  // A first meeting must not greet the traveller as a repeat. A node that says
+  // "You again" is a second meeting, so it may only be reached after a condition; if
+  // it sits on the unguarded path from the start, the first visit says it too.
+  for (const dialogue of index.dialogues.values()) {
+    const firstVisit = new Set<string>()
+    const queue = [dialogue.start]
+    while (queue.length > 0) {
+      const nodeId = queue.pop()
+      if (!nodeId || firstVisit.has(nodeId)) continue
+      firstVisit.add(nodeId)
+      const node = dialogue.nodes[nodeId]
+      if (!node) continue
+      for (const choice of node.choices) {
+        if (choice.conditions) continue
+        if (choice.next) queue.push(choice.next)
+      }
+    }
+    for (const nodeId of firstVisit) {
+      const text = dialogue.nodes[nodeId]?.text.trimStart() ?? ''
+      const repeatedId = /(?:^|[-_.])again(?:$|[-_.])/i.test(nodeId)
+      if (/^["“]?\s*(?:you )?again\b/i.test(text) || repeatedId) {
+        add(
+          'error',
+          dialogue.id,
+          `node "${nodeId}" is a repeat ("again") reachable without a condition; gate it or give the first meeting its own answer`,
+          sourceOf(index, dialogue.id),
+        )
+      }
+    }
+  }
+
+  // A question about a named person or a fact must be gated. "Any word of X?" is only
+  // fair once the traveller can have met X, and the same is true of any other choice
+  // that names someone the speaker is not.
+  for (const dialogue of index.dialogues.values()) {
+    const speaker = dialogue.speaker
+    for (const [nodeId, node] of Object.entries(dialogue.nodes)) {
+      for (const choice of node.choices) {
+        if (!choice.conditions && /^any word of [A-Z][\p{L}'-]+\?$/u.test(choice.text.trim())) {
+          add(
+            'error',
+            dialogue.id,
+            `node "${nodeId}" asks "${choice.text}" with no condition; the traveller may not know them yet`,
+            sourceOf(index, dialogue.id),
+          )
+          continue
+        }
+        const named = [...characterNeedles.entries()]
+          .filter(([id]) => id !== speaker)
+          .filter(([, needles]) =>
+            needles.slice(1).some((word) =>
+              new RegExp(`\\b${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(choice.text),
+            ),
+          )
+        const ungated = named
+          .filter(([, needles]) => !relevantTo(choice.conditions, needles))
+          .map(([id]) => id)
+        if (ungated.length > 0) {
+          add(
+            'error',
+            dialogue.id,
+            `node "${nodeId}" choice "${choice.id ?? choice.text}" names ${ungated.join(', ')} with no meeting or knowledge condition`,
+            sourceOf(index, dialogue.id),
+          )
+          continue
+        }
+        const facts = factPhrases.filter((fact) => choice.text.includes(fact.phrase))
+        const unknownFacts = facts.filter(
+          (fact) => !relevantTo(choice.conditions, [fact.id]),
+        )
+        if (unknownFacts.length > 0) {
+          add(
+            'error',
+            dialogue.id,
+            `node "${nodeId}" choice "${choice.id ?? choice.text}" states ${unknownFacts
+              .map((fact) => fact.id)
+              .join(', ')} with no knowledge condition`,
+            sourceOf(index, dialogue.id),
+          )
+        }
+      }
+    }
+  }
+
+  // A scene happens somewhere. A major scene that fires once must name its place, or
+  // An answer that changes the world must say what it changed. The line is what the
+  // reader carries out of the scene; without it an effect happens off the page.
+  for (const dialogue of index.dialogues.values()) {
+    for (const [nodeId, node] of Object.entries(dialogue.nodes)) {
+      for (const choice of node.choices) {
+        if ((choice.effects ?? []).length > 0 && !choice.outcome) {
+          add(
+            'error',
+            dialogue.id,
+            `node "${nodeId}" choice "${choice.id ?? choice.text}" has effects but no outcome line`,
+            sourceOf(index, dialogue.id),
+          )
+        }
+      }
+    }
+  }
+
+  // A scene happens somewhere. A staged scene names a place, or says "anywhere" and
+  // gives the reason the scene can find the traveller wherever they are. A scope says
+  // which deck or destination may fire the event; it does not say where the scene
+  // stages, so it cannot stand in for a place.
+  for (const event of index.events.values()) {
+    if (event.scene && !event.place) {
+      add(
+        'error',
+        event.id,
+        `scene "${event.id}" must say where it happens: a place, or "anywhere" with a reason`,
+        sourceOf(index, event.id),
+      )
+    }
+    if (event.place === 'anywhere' && !event.placeReason?.trim()) {
+      add(
+        'error',
+        event.id,
+        '"anywhere" needs a placeReason: say why this scene can find the traveller anywhere',
+        sourceOf(index, event.id),
+      )
+    }
+    if (event.place === 'anywhere' && !event.scene) {
+      add(
+        'error',
+        event.id,
+        '"anywhere" is only for a scene; this event has no stage',
+        sourceOf(index, event.id),
+      )
+    }
+    if (event.placeReason && event.place !== 'anywhere') {
+      add(
+        'warning',
+        event.id,
+        'placeReason is only read when the place is "anywhere"',
+        sourceOf(index, event.id),
+      )
+    }
+  }
+
+  // An object that no entity names is a prop with no scene. It cannot be shown, given,
+  // asked about or lost, so it is not content yet.
+  const serializedEntities = [...(index.byId?.entries() ?? [])]
+    .filter(([, entry]) => entry.folder !== 'objects')
+    .map(([, entry]) => JSON.stringify(entry.entity))
+    .join('\n')
+  for (const id of index.objects?.keys() ?? []) {
+    if (!serializedEntities.includes(id)) {
+      add(
+        'error',
+        id,
+        `object "${id}" is never referenced by a scene, condition or effect`,
+        sourceOf(index, id),
+      )
     }
   }
 

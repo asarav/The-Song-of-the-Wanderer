@@ -21,6 +21,7 @@
     "fuel"
   ],
   "scene": "dlg.cyprus.charcoal",
+  "place": "act.cyprus.market",
   "effects": [],
   "provenance": {
     "confidence": "plausible",

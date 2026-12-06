@@ -1,0 +1,65 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "arc.byblos.cedar-debt",
+  "owner": "char.byblos.abiram",
+  "title": "The cedar debt",
+  "premise": "Abiram keeps two tallies for one cargo, and his brother at the ford has stopped answering letters.",
+  "stakes": "A brother, a temple audit and the name on a road contract.",
+  "beats": [
+    {
+      "id": "resolve",
+      "title": "The Kadesh road",
+      "scene": "dlg.byblos.abiram.resolve",
+      "conditions": {
+        "all": [
+          {
+            "flag": "abiram.met"
+          },
+          {
+            "flag": "act1.seen.kadesh"
+          }
+        ]
+      },
+      "once": true,
+      "next": ["settled", "refused"]
+    },
+    {
+      "id": "settled",
+      "title": "The count is public",
+      "scene": "dlg.byblos.abiram.settled",
+      "conditions": {
+        "flag": "abiram.settled"
+      },
+      "once": true
+    },
+    {
+      "id": "refused",
+      "title": "The price of silence",
+      "scene": "dlg.byblos.abiram.refused",
+      "conditions": {
+        "flag": "abiram.refused"
+      },
+      "once": true
+    }
+  ],
+  "resolutionStates": [
+    {
+      "id": "byblos-cedar-debt.resolved",
+      "beat": "settled",
+      "text": "The count was made public and the road settled without a lie."
+    }
+  ],
+  "failureStates": [
+    {
+      "id": "byblos-cedar-debt.failed",
+      "beat": "refused",
+      "text": "The traveller took the payment and let the false count travel."
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "M9 major arc. The road confrontation is the deferrable situation on dlg.byblos.abiram.resolve."
+  }
+}

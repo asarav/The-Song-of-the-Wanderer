@@ -1,0 +1,37 @@
+{
+  "id": "evt.act1.hattusa.temple",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The quiet offering",
+  "description": "A woman leaves a small bowl at the temple door and does not look at the god. The doorkeeper pretends not to see her.",
+  "scope": {
+    "destinations": [
+      "dest.hattusa"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 7,
+  "pool": "temple",
+  "tags": [
+    "act1",
+    "hattusa",
+    "temple"
+  ],
+  "effects": [
+    {
+      "flag": "act1.activity.hattusa.temple"
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 destination dossier, general"
+    ],
+    "notes": "Destination-specific temple activity for Hattusa; invented for play."
+  }
+}

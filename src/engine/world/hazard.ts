@@ -78,7 +78,7 @@ function healthFactor(state: GameState, index: ContentIndex): HazardFactor | nul
   for (const affliction of state.player.afflictions) {
     delta += index.afflictions.get(affliction.id)?.severity === 'grave' ? 5 : 2
   }
-  if (state.player.stamina < 3) delta += 5
+  if (state.player.health < 3) delta += 5
   if (delta === 0) return null
   return { label: 'Health and reserve', delta: Math.min(12, delta) }
 }

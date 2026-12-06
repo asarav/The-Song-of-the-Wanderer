@@ -93,6 +93,8 @@ These are planned briefs, not authored runtime characters in this pass.
 
 ## 10. Sensory identity
 
+- One thing only this place has: the palace's painted courts and the sacred stone at their center, ringed by storerooms.
+
 - Landscape: a low hill above a fertile plain, olive and vine.
 - Sounds: looms, sheep, scribes, processional drums.
 - Smells: wet wool, olive oil, wine, stone.

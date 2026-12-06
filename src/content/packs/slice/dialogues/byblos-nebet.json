@@ -1,0 +1,161 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "dlg.byblos.nebet",
+  "speaker": "char.byblos.nebet",
+  "start": "greet",
+  "scene": {
+    "goal": "She keeps the temple’s second tally and has found a line that does not match the harbor’s.",
+    "obstacle": "A cedar broker wants the mismatch buried before the audit.",
+    "turn": "She shows the traveller the line instead of hiding it.",
+    "stakes": "Nebet’s place at the temple terrace, and whether the traveller is useful or merely passing.",
+    "want": "temple-tally"
+  },
+  "nodes": {
+    "greet": {
+      "text": "Nebet is at the temple terrace with the day’s work already half done. She shows the traveller the line instead of hiding it. She looks at the traveller’s hands before your face, the way people do when they are deciding what you can carry.\n\n\"I have a count that does not agree with itself,\" she says. \"You may listen, or you may go on.\"",
+      "beatArt": [
+        "art.cyprus.inn-interior",
+        "art.ugarit.amnit"
+      ],
+      "choices": [
+        {
+          "id": "ask-what-is-wrong",
+          "intent": "probe",
+          "text": "Ask what does not agree.",
+          "next": "account"
+        },
+        {
+          "id": "offer-a-hand",
+          "intent": "help",
+          "text": "Offer to look at the count with her.",
+          "next": "account"
+        },
+        {
+          "id": "say-you-are-passing",
+          "intent": "deflect",
+          "text": "Say you are only passing through.",
+          "next": "close"
+        }
+      ]
+    },
+    "account": {
+      "text": "She turns the tablet or the tally so it faces the light. \"This line says one thing. The harbor says another. The temple will believe the harbor unless someone who is not from here says what they saw.\"\n\nShe does not offer money. She offers the count.",
+      "choices": [
+        {
+          "id": "name-a-price",
+          "intent": "bargain",
+          "text": "Name a fair price for the morning.",
+          "effects": [
+            {
+              "flag": "byblos.temple-tally.met"
+            },
+            {
+              "relationship": {
+                "character": "char.byblos.nebet",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "You name a fair price for the morning. Something between you eases."
+        },
+        {
+          "id": "take-the-count",
+          "intent": "help",
+          "text": "Take the count and say you will carry it.",
+          "effects": [
+            {
+              "flag": "byblos.temple-tally.met"
+            },
+            {
+              "relationship": {
+                "character": "char.byblos.nebet",
+                "dimension": "affection",
+                "delta": 1
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "You take the count and say you will carry it. Something between you eases."
+        },
+        {
+          "id": "leave-it",
+          "intent": "refuse",
+          "text": "Leave the count with her.",
+          "next": "close"
+        },
+        {
+          "id": "pay-for-the-rendering",
+          "intent": "cost",
+          "text": "Pay the temple fee to hear the harbor clerk’s Akkadian in plain Ugaritic.",
+          "conditions": {
+            "moneyAtLeast": 1
+          },
+          "unavailableNote": "Nebet asks one shekel for the rendering.",
+          "effects": [
+            {
+              "money": -1
+            },
+            {
+              "languageXp": {
+                "language": "lang.ugaritic",
+                "amount": 5
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "You pay the temple fee to hear the harbor clerk’s Akkadian in plain Ugaritic. It costs you 1 shekel. The words come a little easier."
+        },
+        {
+          "id": "ask-about-the-second-tally",
+          "intent": "probe",
+          "text": "Ask what the second tally is kept for.",
+          "effects": [
+            {
+              "knowledge": {
+                "fact": "byblos.temple-keeps-a-second-tally",
+                "source": "told",
+                "reliability": 0.8
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "You ask what the second tally is kept for. You keep what you learned."
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.copper-board",
+        "art.cyprus.good-copper"
+      ]
+    },
+    "close": {
+      "text": "She puts the count away. \"The road will tell you whether I was right,\" she says, and goes back to work.",
+      "choices": [
+        {
+          "id": "go-on",
+          "intent": "reveal",
+          "text": "Go on.",
+          "next": null
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.inn-interior"
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented recurring Nebet at byblos; supports a destination-specific first meeting."
+  },
+  "entries": [
+    {
+      "when": {
+        "flag": "byblos.temple-tally.met"
+      },
+      "node": "close"
+    }
+  ]
+}

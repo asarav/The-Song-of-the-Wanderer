@@ -1,0 +1,23 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "faction.aegean.palaces",
+  "name": "The Aegean palace administrations",
+  "type": "court",
+  "territory": [
+    "dest.knossos",
+    "dest.pylos",
+    "dest.mycena"
+  ],
+  "interests": [
+    "wool, oil and bronze counted in the palace script",
+    "a harbor record that matches the bay",
+    "strangers who can be vouched for at the gate"
+  ],
+  "description": "Not one court but three, each with its own scribes, store rooms and gate. They recognize one another’s seals more readily than one another’s people.",
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "Mycenaean palace administration is documented; coordination across the three palaces is a narrative abstraction."
+  }
+}

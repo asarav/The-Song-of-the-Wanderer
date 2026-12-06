@@ -13,7 +13,9 @@
   "nodes": {
     "news": {
       "text": "Kinyras is weighing nothing in particular when you come into the yard. \"**Enkomi says copper is down**,\" he says. \"Enkomi always says copper is down when Enkomi wants to buy. What does Ugarit say?\"",
-      "beatArt": ["art.cyprus.kinyras"],
+      "beatArt": [
+        "art.cyprus.kinyras"
+      ],
       "choices": [
         {
           "id": "trade-news",
@@ -21,7 +23,12 @@
           "text": "Tell him what the Ugarit market was paying.",
           "next": "trade-result",
           "effects": [
-            { "relationship": { "character": "char.cyprus.kinyras", "delta": 1 } },
+            {
+              "relationship": {
+                "character": "char.cyprus.kinyras",
+                "delta": 1
+              }
+            },
             {
               "deed": {
                 "id": "deed.cyprus.enkomi-news",
@@ -29,16 +36,24 @@
                 "subject": "char.cyprus.kinyras"
               }
             }
-          ]
+          ],
+          "outcome": "You tell him what the Ugarit market was paying. Something between you eases. Those who count such things will remember."
         },
         {
           "id": "buy-answer",
           "intent": "cost",
           "text": "Pay him for the Enkomi price.",
           "next": "buy-result",
-          "conditions": { "moneyAtLeast": 1 },
+          "conditions": {
+            "moneyAtLeast": 1
+          },
           "unavailableNote": "He wants a shekel for the number. You have less than that.",
-          "effects": [{ "money": -1 }]
+          "effects": [
+            {
+              "money": -1
+            }
+          ],
+          "outcome": "You pay him for the Enkomi price. It costs you 1 shekel."
         },
         {
           "id": "refuse-news",
@@ -50,23 +65,54 @@
     },
     "trade-result": {
       "text": "Kinyras listens, then names a price **half a shekel above** Enkomi’s. \"That is not the market,\" he says. \"That is what I will pay before the market knows.\" He does not ask whether you are telling the truth. He has already decided.",
-      "beatArt": ["art.cyprus.yard"],
-      "choices": [{ "id": "leave-trade", "intent": "probe", "text": "Go on.", "next": null }]
+      "beatArt": [
+        "art.cyprus.yard"
+      ],
+      "choices": [
+        {
+          "id": "leave-trade",
+          "intent": "probe",
+          "text": "Go on.",
+          "next": null
+        }
+      ],
+      "ending": true
     },
     "buy-result": {
       "text": "The shekel disappears into his belt. \"**Down two**,\" he says, \"and they are not buying.\" He lets that sit. \"Of course, if they are not buying, the price will not stay down.\" He smiles at the scale, not at you.",
-      "beatArt": ["art.cyprus.kinyras"],
-      "choices": [{ "id": "leave-buy", "intent": "probe", "text": "Go on.", "next": null }]
+      "beatArt": [
+        "art.cyprus.kinyras"
+      ],
+      "choices": [
+        {
+          "id": "leave-buy",
+          "intent": "probe",
+          "text": "Go on.",
+          "next": null
+        }
+      ],
+      "ending": true
     },
     "refuse-result": {
       "text": "Kinyras puts the empty scale down. \"Then you will hear it from someone who does,\" he says, \"and pay more for the hearing.\" He turns to the next man in the yard. The copper sits where it was.",
-      "beatArt": ["art.cyprus.yard"],
-      "choices": [{ "id": "leave-refuse", "intent": "deflect", "text": "Go on.", "next": null }]
+      "beatArt": [
+        "art.cyprus.yard"
+      ],
+      "choices": [
+        {
+          "id": "leave-refuse",
+          "intent": "deflect",
+          "text": "Go on.",
+          "next": null
+        }
+      ]
     }
   },
   "provenance": {
     "confidence": "plausible",
-    "sources": ["Late Cypriot copper exchange, general"],
+    "sources": [
+      "Late Cypriot copper exchange, general"
+    ],
     "notes": "A broker trading on harbor news is plausible; the prices and exchange are invented."
   }
 }

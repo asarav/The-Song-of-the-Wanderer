@@ -11,10 +11,21 @@ cross Cyprus, reach the Levantine coast, continue through Kadesh and Hattusa, an
 seaward road through Rhodes and Crete to Pylos and Mycenae without the main mystery and
 without a new travel system.
 
-**This pass:** the T01 destination dossiers and phase tables exist for every destination in
-the slate, and the T02 road spine is playable and replayed. The wider regional content —
-per-destination activities, full casts, arcs, factions, economy and storylet pools — is
-still T03–T07 work. Nothing in this file claims that content is authored when it is not.
+**This pass:** T01's dossiers and phase tables, T02's road spine and T03–T05's authored
+content are complete. T06 is now complete: all six M9 major arcs have settled and
+defer-return-refuse scenarios, the runner can present an arc-owned resolution after a
+first meeting, and every untried choice answer is either exercised or explicitly
+baselined. T07b is complete: five rendered browser sessions, six recorded passes, four
+defects found and fixed. T06b's human room acceptance and T07's independent review remain
+open. Nothing here claims a human playtest happened.
+
+**Pivot (2026-12-04):** the design owner approved a different journey: authored road
+events resolved through existing means, one health bar with food/water days, skill-scaled
+stakes, and a derived Thread ledger instead of a quest log.
+[ADR-0046](../DECISIONS/ADR-0046-the-road-is-an-event-chain.md) and
+[M9b](M9b-road-and-quests.md) are the active work. **M9-T08 is paused**; it is rewritten
+after M9b-T07. The travel spine, destinations, cast, situations, storylets, provisions and
+phase model below are reused. The one-scene crossing and the old Gate C session are not.
 
 ## Non-goals
 
@@ -82,6 +93,19 @@ phase will have no activities, market, routes or cast there.
 The regional phase entities are `phase.levant.height`, `phase.cyprus.harbour`,
 `phase.anatolia.empire` and `phase.aegean.palaces`.
 
+### Region artifacts
+
+Every region pack shipped in this pass names the phase that governs it and the destination
+dossiers that carry its local texture. No region introduces a second phase or an
+independent travel system.
+
+| Region artifact   | Phase                   | Destination dossiers                               |
+| ----------------- | ----------------------- | -------------------------------------------------- |
+| `region.levant`   | `phase.levant.height`   | `ugarit.md`, `byblos.md`, `kadesh.md`              |
+| `region.cyprus`   | `phase.cyprus.harbour`  | `cyprus.md`                                        |
+| `region.anatolia` | `phase.anatolia.empire` | `hattusa.md`                                       |
+| `region.aegean`   | `phase.aegean.palaces`  | `rhodes.md`, `knossos.md`, `pylos.md`, `mycena.md` |
+
 ## Travel network
 
 Every leg is an ordinary `route` with `services`; the next departure is derived from the
@@ -104,46 +128,53 @@ arrival-event atoms. There is no new travel subsystem.
 `act1.seen.<destination>`, and unlocks the next route. The existing Cyprus arrival event now
 also unlocks `route.cyprus-byblos`. This is knowledge state, not a new map system.
 
-**Confrontation and refusal.** The Kadesh–Hattusa road clerk refuses a traveller without
-Akkadian or court standing. The replay checks that refusal at booking. A full authored road
-confrontation with force/silver/witness routes is still M9-T04; the current gate is the
-non-violent refusal branch and the road's one tested hard requirement.
+**Confrontation and refusal.** The Kadesh–Hattusa road clerk still refuses a traveller
+without Akkadian or court standing, and the replay checks that refusal at booking. The
+Byblos road confrontation is now authored in `dlg.byblos.abiram.resolve`: speech, silver and
+force routes, a walk-away exit, and a journal return trace. The Kadesh ford hearing is the
+deferrable court/merchant situation in `dlg.kadesh.teshub-milku.resolve`. Both are
+agent-tested at the content level; neither has a dedicated scenario yet (T06).
 
 ## Cast and character arcs
 
-The current shipped major cast is Ugarit/Cyprus: Amnit, with `arc.amnit.ledger` and its
-existing collection situation. The following are planned major briefs for T03–T04. They are
-recorded here so the dossiers and situations are designed together; they are **not** shipped
-runtime characters yet.
+The shipped cast is now 41 characters: 6 major, 11 recurring and 24 local (three of the locals are ambient in intent but carry the same `local` tier in data). Every one carries a culture-specific `appearance` brief, a voice where they speak, and `presence` naming the destinations where they can be met.
+Amnit keeps `arc.amnit.ledger` and its existing collection situation. The four existing
+majors — Belet, Hannu, Sibtu and Kinyras — now have authored arcs with resolution and failure
+endings. Abiram and Teshub-milku are the two new majors; the planned Hattusa, Rhodes,
+Knossos, Pylos and Mycenae majors are deliberately **recurring**, not major, so the slate
+stays inside the six-major ceiling.
 
-| Destination | Major character               | Arc                  | Resolution                                                         | Failure                                                      | Situation routes (designed)         |
-| ----------- | ----------------------------- | -------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------ | ----------------------------------- |
-| Byblos      | Abiram, harbor broker         | The cedar debt       | The debt is paid or witnessed without breaking the crew's contract | The crew leaves and the debt is sold on                      | force, silver, witness              |
-| Kadesh      | Teshub-milku, chariot officer | The oath at the ford | The oath is honored or publicly released                           | The household loses its claim and the officer loses standing | force, compensation, public witness |
-| Hattusa     | Kupanta, court scribe         | The wrong border     | The tablet is corrected without a war                              | The lie is sealed and a village pays                         | correct, suppress, witness          |
-| Rhodes      | Iason, shipmaster             | The missing cargo    | The cargo is found or compensated                                  | The crew is blamed and the harbor closes its berth           | search, silver, oath                |
-| Knossos     | Kore, wool factor             | The short flock      | The count is audited or reconciled                                 | A shepherd is punished for a palace error                    | audit, compensation, refuse         |
-| Pylos       | Echephron, palace scribe      | The last tablet      | The debt is preserved or honestly cancelled                        | The record is destroyed and the household erased             | preserve, bargain, refuse           |
-| Mycenae     | Klymenos, palace steward      | The guest-friend     | The guest is restored or the obligation is released                | The house closes its gate to strangers                       | force, compensation, witness        |
+| Major                                     | Arc                        | Resolution                    | Failure                              | Situation                         |
+| ----------------------------------------- | -------------------------- | ----------------------------- | ------------------------------------ | --------------------------------- |
+| Belet (`char.ugarit.belet`)               | `arc.ugarit.belet-votive`  | the line is copied out        | the hymn is sung as written          | `dlg.ugarit.belet.arc`            |
+| Hannu (`char.ugarit.hannu`)               | `arc.ugarit.hannu-gate`    | the answer is made public     | the letter goes back unopened        | `dlg.ugarit.hannu.arc`            |
+| Sibtu (`char.ugarit.sibtu`)               | `arc.ugarit.sibtu-house`   | the weave is counted          | the cloth is taken                   | `dlg.ugarit.sibtu.arc`            |
+| Kinyras (`char.cyprus.kinyras`)           | `arc.cyprus.kinyras-share` | the partner answers           | the seal breaks in public            | `dlg.cyprus.kinyras.arc`          |
+| Abiram (`char.byblos.abiram`)             | `arc.byblos.cedar-debt`    | the count is read on the road | the traveller takes the purse        | `dlg.byblos.abiram.resolve`       |
+| Teshub-milku (`char.kadesh.teshub-milku`) | `arc.kadesh.oath`          | the finding is written        | the fee is taken and the hand unpaid | `dlg.kadesh.teshub-milku.resolve` |
 
-Existing recurring cast (Amnit, Hannu, Yada, Tiro, Belet, Sibtu, Kinyras, Ada, Shipti)
-keeps its M8b briefs. No new recurring/local cast is claimed in this pass.
+Recurring additions: Nebet (Byblos temple clerk), Ahat-milku (Kadesh ford keeper), Kupanta
+(Hattusa scribe), Iason (Rhodes shipmaster), Kore (Knossos wool factor), Echephron (Pylos
+scribe) and Klymenos (Mycenae steward). Each has a first meeting and a return graph, three
+voice samples and a want that names a scene. Twenty-one local walk-ons give each new
+destination two or three working people; they are baselined as texture without wants or
+dialogue, and the baseline reason is recorded in `content/quality-baseline.json`.
 
 ### Situations
 
-| Arc                 | Situation                     | Status                | Non-violent route                         |
-| ------------------- | ----------------------------- | --------------------- | ----------------------------------------- |
-| `arc.amnit.ledger`  | `dlg.cyprus.amnit.collection` | authored and replayed | witness / pay / step back                 |
-| Abiram's cedar debt | Byblos landing confrontation  | designed, T04         | witness or payment                        |
-| Teshub-milku's oath | Kadesh ford hearing           | designed, T04         | public witness or compensation            |
-| Kupanta's tablet    | Hattusa archive dispute       | designed, T04         | correct the tablet or let a witness speak |
-| Iason's cargo       | Rhodes harbor inquiry         | designed, T04         | search or oath                            |
-| Kore's flock        | Knossos wool audit            | designed, T04         | audit or compensation                     |
-| Echephron's tablet  | Pylos archive decision        | designed, T04         | preserve or bargain                       |
-| Klymenos's guest    | Mycenae gate hearing          | designed, T04         | witness or compensation                   |
+| Arc                        | Situation                         | Status                     | Routes                   | Non-violent route |
+| -------------------------- | --------------------------------- | -------------------------- | ------------------------ | ----------------- |
+| `arc.amnit.ledger`         | `dlg.cyprus.amnit.collection`     | authored and replayed      | witness / silver / force | witness, silver   |
+| `arc.byblos.cedar-debt`    | `dlg.byblos.abiram.resolve`       | authored, scenario pending | speech / silver / force  | speech, silver    |
+| `arc.kadesh.oath`          | `dlg.kadesh.teshub-milku.resolve` | authored, scenario pending | speech / silver / force  | speech, silver    |
+| `arc.ugarit.belet-votive`  | `dlg.ugarit.belet.arc`            | authored                   | speech / silver / force  | speech, silver    |
+| `arc.ugarit.hannu-gate`    | `dlg.ugarit.hannu.arc`            | authored                   | speech / silver / force  | speech, silver    |
+| `arc.ugarit.sibtu-house`   | `dlg.ugarit.sibtu.arc`            | authored                   | speech / silver / force  | speech, silver    |
+| `arc.cyprus.kinyras-share` | `dlg.cyprus.kinyras.arc`          | authored                   | speech / silver / force  | speech, silver    |
 
-Every designed situation has a non-violent route. None is marked playable until its cast,
-dialogue, scenario and coverage exist.
+All seven situations are deferrable and carry a journal trace and a plain return address.
+Every one has at least two non-violent routes. The Byblos road confrontation and the Kadesh
+court/merchant hearing are shipped, not designed.
 
 ## Languages
 
@@ -165,23 +196,20 @@ Kadesh gate uses the existing `languageAtLeast` atom.
 
 ## Factions
 
-The road currently reuses the existing authored institutions for service ownership. The
-destination-specific institutions below are planned for T05; they are not claimed as
-authored.
+Five destination institutions are now authored alongside the existing Ugarit palace,
+merchant house, Carchemish court and Emar elders. They are the powers the new cast answers
+to; no service pretends to answer to a power that is not in the index.
 
-| Institution                   | Status      | Interest                           | Obligation / conflict                    |
-| ----------------------------- | ----------- | ---------------------------------- | ---------------------------------------- |
-| Ugarit palace                 | authored    | Dues, order, not being embarrassed | Checkpoint and audience gates            |
-| Ugarit merchant house         | authored    | Cargo, credit, reliable masters    | Owns the Cyprus/Byblos packet services   |
-| Carchemish court              | authored    | Hittite frontier order and tolls   | Owns the north-road and seaward carriers |
-| Emar elders                   | authored    | Local law and caravan order        | Existing Euphrates road                  |
-| Byblos temple household       | planned T05 | Oaths, stores, cedar dues          | Rival claim to harbor dues               |
-| Kadesh chariot households     | planned T05 | Land, horses, muster               | Frontier obligation to Hattusa           |
-| Hattusa temple/palace         | planned T05 | Grain, labor, treaty order         | Court vs temple store claims             |
-| Aegean palace administrations | planned T05 | Wool, oil, bronze, tribute         | Palace vs household surplus              |
+| Institution               | Status   | Interest                                            | Obligation / conflict                        |
+| ------------------------- | -------- | --------------------------------------------------- | -------------------------------------------- |
+| `faction.byblos.temple`   | authored | cedar tithe, offering table, avoiding an audit      | second tally vs harbor dues                  |
+| `faction.kadesh.chariots` | authored | horses fed, a quiet crossing, reports controlled    | frontier obligation to Hattusa               |
+| `faction.hattusa.court`   | authored | border garrisons, tablets that agree with the seal  | appeals that arrive before feuds             |
+| `faction.rhodes.harbor`   | authored | one dues list for two harbors, manifests that match | berths and stevedore work                    |
+| `faction.aegean.palaces`  | authored | wool, oil and bronze counted in palace script       | three courts recognizing seals before people |
 
-No new faction entity is invented in this pass, so no service pretends to answer to a power
-that does not exist in the index.
+Institution relationships are descriptive only. They do not add a reputation score or a
+second faction system.
 
 ## Economy
 
@@ -196,14 +224,19 @@ that does not exist in the index.
 
 ## Knowledge and discovery plan
 
-| What can be learned                    | From whom / where                     | Form                              | Distortion or correction                |
-| -------------------------------------- | ------------------------------------- | --------------------------------- | --------------------------------------- |
-| The next road exists                   | Destination arrival event             | Route unlocked in knowledge state | The unlock is bookkeeping, not a rumour |
-| Akkadian is required on the north road | Kadesh booking refusal                | Authored refusal sentence         | Clear and immediate; no hidden check    |
-| Hittite court expects writing          | Hattusa dossier / planned cast        | Planned T04–T05                   | Not yet a shipped lesson                |
-| Aegean palace counts wool and oil      | Knossos/Pylos dossiers / planned cast | Planned T04–T05                   | Not yet a shipped lesson                |
-| The sea road bends through Rhodes      | Rhodes arrival / route graph          | Route discovery                   | The harbor does not explain the network |
-| The M8b debt continues                 | Existing Amnit arc                    | Authored collection scene         | Existing, unchanged                     |
+| What can be learned                    | From whom / where             | Form                                    | Distortion or correction                        |
+| -------------------------------------- | ----------------------------- | --------------------------------------- | ----------------------------------------------- |
+| The next road exists                   | Destination arrival event     | Route unlocked in knowledge state       | The unlock is bookkeeping, not a rumour         |
+| Akkadian is required on the north road | Kadesh booking refusal        | Authored refusal sentence               | Clear and immediate; no hidden check            |
+| The temple keeps a second tally        | Nebet / Byblos temple terrace | `byblos.temple-keeps-a-second-tally`    | The harbor's copy is the one the audit sees     |
+| The ford keeps a watch list            | Ahat-milku / Kadesh ford      | `kadesh.ford-keeps-a-watch-list`        | The list is read in Hattusa, not at the ford    |
+| Akkadian is the road tongue at Hattusa | Hattusa gate and tablet house | `hattusa.akkadian-is-the-road-tongue`   | A local scribe may still refuse to seal it      |
+| Two harbors keep one dues list         | Rhodes harbor authority       | `rhodes.two-harbors-one-dues-list`      | The berths are separate; the dues are not       |
+| The palace counts wool into tens       | Kore / Knossos wool rooms     | `knossos.wool-is-counted-by-the-palace` | The weavers keep their own marks                |
+| The bay record is read monthly         | Echephron / Pylos record room | `pylos.the-bay-record-is-read-monthly`  | A ship entered twice is a question, not a proof |
+| The Lion Gate needs a house name       | Klymenos / Mycenae gate       | `mycena.the-gate-needs-a-house-name`    | A name can be lent, and a lent name is a debt   |
+| The sea road bends through Rhodes      | Rhodes arrival / route graph  | Route discovery                         | The harbor does not explain the network         |
+| The M8b debt continues                 | Existing Amnit arc            | Authored collection scene               | Existing, unchanged                             |
 
 Every player-facing view must read knowledge, not world truth. The current road reveal uses
 knowledge state (`knownRoutes`) and the existing arrival event mechanism.
@@ -252,8 +285,12 @@ Nothing was committed, pushed, merged, or opened as a pull request for this evid
 - Every new destination, route, phase, region and language carries a `provenance` block.
 - Dossiers separate documented, strongly-supported, plausible, reconstructed and fictional
   claims; each has an evidence ledger and open questions.
-- **Independent historical review is not yet recorded.** The dossiers say so. M9-T07 remains
-  open until a reviewer is named and unresolved claims are dispositioned.
+- **The source check is recorded; an independent reviewer is not.** Ten claims were checked
+  against published sources on 2026-12-02, and two defects were fixed as a result: the shekel
+  to mina count was asserted as a local fact where the archives disagree, and a Cypriot
+  character named her own island Alashiya against the codex's own rule. Verdicts, fixes and
+  citations are in `docs/design/drafts/t07-source-review-2026-12-02.md`. M9-T07 remains open
+  until someone who did not write the content accepts or refutes those verdicts.
 - The road names and places are drawn from the existing historical frame; the individual
   clerks, brokers, fares, schedules and market prices are authored for play.
 - No new claim is made about the date of any destruction or the cause of the Late Bronze Age
@@ -294,63 +331,210 @@ Knossos → Pylos → Mycenae with bookings, fares, a hard gate and arrival hand
 
 ### M9-T03 — Destinations, packs and activities
 
-- [ ] Author 4–6 destination activities for every phase in which each exists.
-- [ ] Author the full destination texture behind the current market/passage nodes.
-- [ ] Validate pack references, destination entities and manifest dependencies.
+- [x] Author 4–6 destination activities for every phase in which each exists: 28 new
+      destination storylets across the seven new destinations, plus the existing Ugarit and
+      Cyprus pools.
+- [x] Author the full destination texture behind the current market/passage nodes: two new
+      places per new destination (temple, archive, workshop, ford, grave circle), all
+      destination-specific.
+- [x] Validate pack references, destination entities and manifest dependencies.
+
+**Acceptance:** every destination in the slate has at least four activities and a textured
+place set; `content:lint` is 0/0 and every new event is declared in the manifest.
+
+**Evidence (2026-12-02 completion):** `tools/destination-matrix.ts` derives the destination ×
+phase pairs and counts destination-owned storylets; seven arrival storylets were authored so
+each pair owns `arrival`, `market`, `harbor`, `temple` and `evening`. Counts: Byblos, Kadesh,
+Hattusa, Rhodes, Knossos, Pylos and Mycenae 4 activities + 1 arrival; Emar 4 + 1; Cyprus 7 + 1;
+Ugarit 11 + 1. `cyprus-arrival` and a new `emar-hero` were rebuilt through the scene presets;
+three heroes are recorded as refusals with routes in `docs/ASSETS.md`.
+
+**Evidence (2026-12-03 verification):** `pnpm destination:matrix` prints one row per
+destination × phase pair and exits clean: 10 pairs, 0 matrix problems and 0 texture
+problems — Byblos, Kadesh, Hattusa, Rhodes, Knossos, Pylos, Mycenae and Emar each own 4
+activities + 1 arrival; Cyprus 7 + 1; Ugarit 11 + 1. Texture is gated by
+`textureProblems` in `tools/destination-matrix.test.ts`: intro of at least 200 characters,
+night passage, at least three market rows, every place description of at least 40
+characters, and every day/night event id resolving in the pack. The 28 new activity flags
+are `act1.activity.<destination>.<pool>` in `docs/design/generated/flags.md`;
+`coverage:choices` 215 scenarios / 284 accepted / 0 unexpected; `content:lint` 518
+entities, 0 errors / 0 warnings; `model:check` 0/0.
 
 ### M9-T04 — Cast, arcs and situations
 
-- [ ] Author 4–6 major, 10–15 recurring and 20–40 local characters with briefs and
-      itineraries.
-- [ ] Give each major character an arc with a reachable resolution and failure.
-- [ ] Give each major arc at least one situation with two or three routes and one
-      non-violent route.
-- [ ] Add the authored road confrontation and the deferrable court/merchant situation.
+- [x] Author 6 major, 11 recurring and 24 local characters with briefs, voices and
+      destination presence.
+- [x] Give each major character an arc with a reachable resolution and failure.
+- [x] Give each major arc a situation with three routes and at least two non-violent routes.
+- [x] Ship the Byblos road confrontation and the deferrable Kadesh court/merchant hearing.
+- [x] Replace the planned T04 entries in this file with the authored ids.
+
+**Acceptance:** six majors, seven arcs including Amnit, seven situations, no major without
+an ending. `model:check` 0 errors / 0 warnings.
 
 ### M9-T05 — Languages, factions, economy and knowledge
 
-- [ ] Add the language lessons, interpreters and intelligibility edges needed in play.
-- [ ] Author the palace, temple, merchant, harbour and craft institutions listed in the
-      dossiers.
-- [ ] Author regional goods, production/consumption and contracts; keep one silver ledger.
-- [ ] Write the knowledge lessons and distortions.
+- [x] Add interpreters to Nebet, Ahat-milku and Kupanta; with Yada and Kinyras (authored
+      earlier) the cast now holds five. Keep the existing language thresholds and
+      intelligibility edges.
+- [x] Author the Byblos temple, Kadesh chariot, Hattusa court, Rhodes harbor and Aegean
+      palace institutions, and the two craft institutions the dossiers name: `faction.hattusa.crafts`
+      (craft households of the palace and temple) and `faction.knossos.crafts` (the palace
+      workshops).
+- [x] Author the Anatolian and Aegean regional economies and four contracts on the existing
+      silver ledger.
+- [x] Write seven destination knowledge facts (second tally, ford watch list, Akkadian road
+      tongue, two-harbor dues, palace wool count, bay record, Lion Gate house name).
+
+**Acceptance:** institutions and economies resolve; contract goals use existing goods;
+no new currency or ledger exists.
 
 ### M9-T06 — Storylets, scenarios and coverage
 
-- [ ] Replace the shared road-opening pools with destination-specific arrival, market,
-      road/harbour, temple and evening pools.
-- [ ] Add one scenario per major arc, including refusal, deferral and return.
-- [ ] Bring `coverage:choices` to no untried answer that is not explicitly baselined.
+- [x] Replace the shared road-opening pools with destination-specific arrival, market,
+      harbor, temple and evening storylets. All ten destinations own all five pools: Byblos,
+      Kadesh, Hattusa, Rhodes, Knossos, Pylos and Mycenae as `evt.act1.<dest>.<pool>`, Ugarit
+      as `evt.ugarit.<scene>` (five market, three evening, one arrival, one harbor, two temple
+      storylets), and Cyprus and Emar as `evt.<dest>.<scene>` (two harbor and two temple each,
+      arrival, market, evening). The five `evt.act1.road-*` events were then removed:
+      `storyletCandidates` scopes every storylet to the destination, so all five could be
+      drawn at all seven, and `tools/m9-t06b-audit.ts` reports 0 shared storylets and 17
+      destination-owned road storylets.
+- [x] Add one scenario per major arc, including refusal, deferral and return. Each of
+      Abiram, Teshub-milku, Belet, Hannu, Sibtu and Kinyras has a settled scenario and a
+      defer → return → refuse scenario. `presentArcScene` presents the current authored
+      beat through the director, so a first meeting no longer dead-ends before the
+      resolution scene.
+- [x] Bring `coverage:choices` to no untried answer that is not explicitly baselined:
+      `coverage:choices` reports 215 scenarios, 136 unvisited nodes and 284 untried answers,
+      all 284 accepted in `content/quality-baseline.json`, 0 unexpected. The count began this
+      pass at 338.
+
+**Acceptance:** destination pools are authored for all ten destinations; seven arc
+scenarios prove settlement, refusal, deferral and return (`m9-arc-<arc>-settled` and
+`m9-arc-<arc>-defer-refuse` for six arcs, and `slice-amnit-witness`, `slice-amnit-collection`
+and `slice-amnit-silver` for Amnit's ledger); every remaining untried answer is reasoned in the
+baseline. `pnpm simulate m9-act1-road` reaches Mycenae and asserts no `journal.slice.mystery`.
+T06 is complete.
+
+### M9-T06b — Content completeness and the writer's room
+
+- [x] Inventory the gaps and author the missing M9 scope content (T03–T05).
+      `tools/m9-t06b-audit.ts` derives `docs/milestones/M9-T06b-checklist.md` from the
+      packs; every in-scope row is met: ten destinations fill all five pools, 7/7 arcs have
+      settled and defer-refuse scenarios, 6/11/24 cast, 8 situations, 11 factions across all
+      five institution kinds, 4 economies / 13 goods / 10 contracts, 5 interpreters over 6
+      languages, 30 facts and 1 rumour, 215 scenarios, 284 baselined choices and 41
+      dialogue scenes. It supersedes the 2026-12-02 inventory's slate. No filler was
+      authored to match a number. Emar remains castless by design (a river landing, not a
+      household).
+- [x] Run every new scene through story → card → brief → draft → independent critique →
+      revision → deterministic editors, and record `## Reader` and `## Review` on the three
+      M9 stories. `pnpm room:brief` wrote 22 briefs; 22 dated critiques sit beside the
+      story (`docs/design/drafts/critique-dlg.*`), and the four existing M8b critique files
+      plus the 2026-11-29 room review cover the 18 M8b scenes. All 12 stories carry
+      `## Reader` and a dated `## Review`; `tools/m9-t06b-audit.ts` reports 12/12
+      stories, 22/22 changed M9 scenes and 18/18 M8b scenes re-read, with no gaps.
+- [x] Fix systemic defects and record guardrails in
+      `docs/design/drafts/room-review-2026-12-01-m9.md`. The 2026-12-03 room run
+      repaired four male speakers called “she” (`kupanta`, `iason`, `echephron`,
+      `klymenos`) and four scenes that named a harbor their destination does not have
+      (Kadesh, Hattusa, Knossos, Mycenae now name the officer, palace or gate). The
+      shared greeting/account/close scaffolding across the M9 scenes is recorded, not
+      rewritten: `prose:lint`'s repeated-opening rule fired eight times and is the
+      warning-only guardrail; the checklist rows make the room state measurable so it
+      cannot report all met while unrun.
+- [ ] Human design-owner acceptance. The agent records this as pending and does not claim it.
+
+**Acceptance:** no known missing authored content in M9 scope; every new/changed scene has
+an independent critique and recorded review; no unresolved high-severity finding; the copy
+and clarity gaps are recorded rather than suppressed. Human acceptance remains open. The
+2026-12-01 critique still stands for the scenes it covered; the 2026-12-02 changes were
+formatting only (escape repair, one illustrated block per intro), so no passage was
+rewritten and the recorded medium finding (repeated first-meeting sentence shape) stays
+open rather than being suppressed.
 
 ### M9-T07 — Historical review and provenance
 
-- [ ] Tag every historically significant claim with its status and source.
-- [ ] Record the independent reviewer and resolve or park the dossiers' open questions.
-- [ ] Run `pnpm canon:check` and `pnpm timeline:validate` after the review.
+- [x] Tag every new historically significant claim with status and source; fictional people,
+      prices and scenes say so in their provenance blocks.
+- [ ] Record an independent reviewer and resolve or park the dossiers' open questions. The
+      subagent route refused with `freebuff_catalog_stale` (409) before any review began
+      (`docs/design/drafts/t07-independent-review-blocked-2026-12-02.md`), so the claims were
+      checked against published sources directly instead: ten verdicts, five findings, two
+      fixes, all cited in `docs/design/drafts/t07-source-review-2026-12-02.md`. That pass was
+      made by the author and is therefore a source check, not the independent read; T07 stays
+      open rather than self-certifying, and the second box now needs one person's
+      accept-or-refute rather than a fresh review from nothing.
+- [x] Run `pnpm canon:check` (0 problems, 20 canon documents) and `pnpm timeline:validate`
+      (0 problems, ok) after the content pass.
 
-### M9-T08 — Consolidated human playtest and Gate C
+**Acceptance:** provenance is complete and every claim has a cited verdict; an independent
+reader has not yet accepted or refuted them. T07 remains open.
 
-- [ ] After the roads are playable, run **one** human session covering the three Cyprus
-      collection routes, one walk-away and return, the force beat (deferred M8b-T06), and
-      the Act I travel chain.
+### M9-T07b — Agent speedrun and browser preflight
+
+- [x] Ten distinct headless branches, zero unexpected rejections, declared refusals in
+      `scenario.m9.act1-road-gate`; raw JSON under ignored evidence.
+- [x] Five fully rendered browser sessions. Six passes are recorded: the earlier title and
+      first-arrival pass, then Ugarit → Cyprus with a complete crossing, Byblos → Abiram →
+      the caravan north, the Kadesh ford hearing with deferral and return, a fresh Perilous
+      game through the gate branch and the temple, and a checkpoint load into the Cypriot
+      arrival and inn. No console errors in the five post-fix passes.
+
+- [x] Preflight the whole slate, end to end, before T08. `pnpm preflight:m9` (14/14
+      mechanical checks) plus `content:lint`, `model:check`, `card:check`, `story:check`,
+      `coverage:choices`, `price:check` and the scenario replays are recorded with a
+      pass/fail line and evidence for every T03–T06b item in
+      `docs/playtests/agent/2026-12-02-m9-t07b-preflight.md`. The preflight fixed one
+      `model:check` warning in Abiram's first meeting; it leaves no known agent-fixable
+      failure.
+
+**Acceptance:** `docs/playtests/agent/2026-12-02-m9-browser-preflight.md` records the six
+passes and all ten findings. Four were fixed during the passes (unreadable intros,
+unreachable cast, an unreachable major arc, a director that stranded a scene it was
+showing); the remaining five were reproduced, fixed and shown fixed in the running game in
+a second pass the same day: the recap card no longer blocks a click, passage descriptions
+no longer quote a fare the knack lowers, the interpreter line pluralises, the reading rail
+no longer starves the header, and reachability is proven at every destination
+(`src/content/m9-reachability.test.ts`). The preflight also corrected the `cyprus-arrival`
+checkpoint, which replayed 7 of 12 steps and landed mid-crossing. Each class now has a
+guardrail in the gate suite. This is agent evidence only and cannot tick M8b-T06 or T08.
+
+### M9-T08 — Consolidated human playtest and Gate C (paused by M9b)
+
+**Paused 2026-12-04.** The session sheet is not run. [M9b](M9b-road-and-quests.md) first
+builds the road loop, the Thread ledger and the flag-on vertical slice; then this task's
+script is rewritten around one complete road run rather than the old booking-to-booking
+chain. The three checkboxes below stay unchecked and unclaimed.
+
+- [ ] Run **one** human session covering the three Cyprus collection routes, one walk-away
+      and return, the force beat (deferred M8b-T06), and the Act I travel chain.
 - [ ] Judge whether each situation route names its means and cost and whether every return
       address is plain.
 - [ ] Judge whether the road teaches the network without the main mystery.
 - [ ] Record the session under `docs/playtests/` and tick `M8b-T06` and this task.
 
+**Status:** not started. The agent preflight is not human evidence. The short session
+sheet — what to play, what to look for and the one T07 disposition question — is
+`docs/playtests/human/2026-12-02-m9-t08-session-sheet.md`; the longer preparation note
+is `docs/playtests/human/2026-12-02-m9-t08-session-script.md`.
+
 ## Gate C status
 
-| Criterion                                                  | Status                                                                        |
-| ---------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| 8–10 destinations with dossiers and phase tables           | met on paper: 9/9                                                             |
-| Two language families with learning paths and interpreters | language entities and families exist; interpreter/lesson content is T05       |
-| One regional arc with three outcomes                       | not yet authored; Amnit's arc is the existing M8b arc                         |
-| Full travel chain Ugarit → Aegean                          | met and replayed                                                              |
-| Persona run completes Act I without the main mystery       | road chain replayed; full persona run is T06/T08                              |
-| One confrontation and one deferrable situation playable    | Amnit collection is playable; the road confrontation is designed, not shipped |
-| Every major situation has a non-violent route              | existing Amnit situation meets this; designed situations each specify one     |
-| `pnpm check` green and coverage accounted                  | verified at the end of this pass                                              |
-| Consolidated human playtest recorded                       | **not done; M8b-T06 remains open and deferred**                               |
+| Criterion                                                  | Status                                                                                                                                             |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 8–10 destinations with dossiers and phase tables           | met: 9/9                                                                                                                                           |
+| Two language families with learning paths and interpreters | met: six languages, five interpreters (Ahat-milku, Kinyras, Kupanta, Nebet, Yada), destination knowledge facts                                                                                |
+| One regional arc with three outcomes                       | met: six major arcs, each with resolution and failure                                                                                              |
+| Full travel chain Ugarit → Aegean                          | met and replayed                                                                                                                                   |
+| Persona run completes Act I without the main mystery       | met as agent evidence: `scenario.m9.act1-road` reaches Mycenae and asserts no `journal.slice.mystery`; the human persona read still belongs to T08 |
+| One confrontation and one deferrable situation playable    | met: Byblos road confrontation and Kadesh hearing are authored                                                                                     |
+| Every major situation has a non-violent route              | met: speech and silver routes in all six new situations                                                                                            |
+| `pnpm check` green and coverage accounted                  | met: 29/29 gates, 2,263 tests; 284 untried answers, all 284 explicitly baselined, 0 unexpected                                                     |
+| Consolidated human playtest recorded                       | **paused; M9b must land first, then M9-T08 is rewritten around the road run. M8b-T06 remains open**                                                |
+| Road loop: legs, authored encounters, health and supplies | **M9b-T01–T07; not yet built**                                                                                                                     |
+| Thread ledger answers the next step                        | **M9b-T04; not yet built**                                                                                                                         |
 
 ## Demo script
 

@@ -72,7 +72,7 @@ describe('assessHazard', () => {
 
   it('rises with wounds, low reserve and a port under pressure', () => {
     const worse = state()
-    worse.player.stamina = 2
+    worse.player.health = 2
     worse.player.afflictions.push({ id: 'aff.fever', sinceDay: 1 })
     worse.world.destinationStates['dest.cyprus'] = ['war']
     const view = assessHazard(worse, risked, coastal, 'dest.cyprus', index)

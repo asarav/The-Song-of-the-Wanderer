@@ -1,0 +1,48 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "dlg.ugarit.sibtu.refused",
+  "speaker": "char.ugarit.sibtu",
+  "start": "close",
+  "nodes": {
+    "close": {
+      "text": "The cloth was taken and the workshop kept the woman but lost the work.",
+      "choices": [
+        {
+          "id": "carry-it",
+          "intent": "reveal",
+          "text": "Carry the day with you.",
+          "effects": [
+            {
+              "flag": "sibtu.arc-closed"
+            }
+          ],
+          "next": "after",
+          "outcome": "You carry the day with you. The choice is made, and it will be remembered."
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.inn-interior"
+      ]
+    },
+    "after": {
+      "text": "The day closes over the choice. The road is still there in the morning.",
+      "choices": [
+        {
+          "id": "let-the-day-close",
+          "intent": "reveal",
+          "text": "Let the day close.",
+          "next": null
+        }
+      ],
+      "beatArt": [
+        "art.land.levant"
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Ending scene for an existing major; records the outcome in a flag the arc reads."
+  }
+}

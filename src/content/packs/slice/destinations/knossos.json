@@ -4,17 +4,22 @@
   "contentVersion": 1,
   "name": "Knossos",
   "kind": "city",
-  "art": "art.land.levant",
+  "art": "art.knossos.hero",
   "region": "region.aegean",
-  "intro": "The palace is not one building. It is a worked hill: courts inside courts, stairs that turn back on themselves, storerooms with jars taller than a man, and a throne room that keeps the cold of the earth.\\n\\nThe administration is Mycenaean now, or the people who write the tablets are. They count sheep, wool, oil and chariot wheels in a script that is legible to a mainland scribe and opaque to everyone else. The old rooms do not care who is counting.\\n\\nIn the town below, a wool factor is arguing with a shepherd in two languages and losing in both.",
+  "intro": "The palace is not one building. It is a worked hill: courts inside courts, stairs that turn back on themselves, storerooms with jars taller than a man, and a throne room that keeps the cold of the earth. \n\nThe administration is Mycenaean now, or the people who write the tablets are. They count sheep, wool, oil and chariot wheels in a script that is legible to a mainland scribe and opaque to everyone else. The old rooms do not care who is counting. In the town below, a wool factor is arguing with a shepherd in two languages and losing in both.",
   "languages": [
     "lang.mycenean-greek"
   ],
   "mapPosition": {
-    "x": 31,
-    "y": 49
+    "x": 58.06,
+    "y": 45.94
   },
-  "cast": [],
+  "cast": [
+    "char.knossos.kore",
+    "char.knossos.phaedra",
+    "char.knossos.minos",
+    "char.knossos.ariadne"
+  ],
   "places": [
     {
       "id": "act.knossos.palace",
@@ -22,7 +27,10 @@
       "kind": "palace",
       "description": "A court with a sacred stone, storerooms behind it, and scribes counting wool by the flock.",
       "actions": [],
-      "art": "art.prologue.gate"
+      "art": "art.knossos.palace",
+      "cast": [
+        "char.knossos.ariadne"
+      ]
     },
     {
       "id": "act.knossos.market",
@@ -32,7 +40,28 @@
       "actions": [
         "trade"
       ],
-      "art": "art.ugarit.market"
+      "art": "art.knossos.market",
+      "cast": [
+        "char.knossos.minos"
+      ]
+    },
+    {
+      "id": "act.knossos.workshop",
+      "name": "The wool rooms",
+      "kind": "workshop",
+      "description": "Long rooms of loom weights, dyed skeins and counted fleeces. The palace keeps the count and the women keep the work.",
+      "art": "art.knossos.workshop",
+      "cast": [
+        "char.knossos.kore",
+        "char.knossos.phaedra"
+      ]
+    },
+    {
+      "id": "act.knossos.shrine",
+      "name": "The pillar shrine",
+      "kind": "temple",
+      "description": "A low room with a painted pillar and a stone bench. The air is cool and smells of oil.",
+      "art": "art.knossos.shrine"
     }
   ],
   "market": {
@@ -79,16 +108,21 @@
   ],
   "currency": "currency.silver-levant",
   "beatArt": [
-    "art.land.levant"
+    "art.knossos.hero",
+    "art.knossos.record"
   ],
   "day": {
     "events": [
       {
-        "event": "evt.act1.road-market",
-        "weight": 1
+        "event": "evt.act1.knossos.market",
+        "weight": 2
       },
       {
-        "event": "evt.act1.road-harbour",
+        "event": "evt.act1.knossos.harbor",
+        "weight": 2
+      },
+      {
+        "event": "evt.act1.knossos.temple",
         "weight": 1
       }
     ]
@@ -98,12 +132,16 @@
     "text": "The gate is shut, the market is empty, and the last lamp is carried in from the road.",
     "events": [
       {
-        "event": "evt.act1.road-evening",
+        "event": "evt.act1.knossos.evening",
         "weight": 1
       }
     ],
     "beatArt": [
-      "art.land.levant"
+      "art.knossos.market"
     ]
+  },
+  "geo": {
+    "lon": 25.16,
+    "lat": 35.3
   }
 }

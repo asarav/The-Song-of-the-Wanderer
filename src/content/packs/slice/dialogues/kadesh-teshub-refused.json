@@ -1,0 +1,48 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "dlg.kadesh.teshub.refused",
+  "speaker": "char.kadesh.teshub-milku",
+  "start": "close",
+  "nodes": {
+    "close": {
+      "text": "The fee is written in the margin. The caravan hand is paid nothing, and the merchant crosses first. The officer does not look at you when the water closes over the ford stone.",
+      "choices": [
+        {
+          "id": "carry-it",
+          "intent": "reveal",
+          "text": "Carry the day with you.",
+          "effects": [
+            {
+              "flag": "teshub.arc-closed"
+            }
+          ],
+          "next": "after",
+          "outcome": "You carry the day with you. The choice is made, and it will be remembered."
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.inn-interior"
+      ]
+    },
+    "after": {
+      "text": "The day closes over the choice. The road is still there in the morning.",
+      "choices": [
+        {
+          "id": "let-the-day-close",
+          "intent": "reveal",
+          "text": "Let the day close.",
+          "next": null
+        }
+      ],
+      "beatArt": [
+        "art.land.levant"
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Ending scene for an M9 major arc; records the outcome in a flag the arc reads."
+  }
+}

@@ -3555,3 +3555,1243 @@ tools/schema-export.test.ts` (5 tests).
   crossing, the harbor check, the inn room, and Shipti's held-letter branch. The repeated
   scene warnings are travel/re-entry repeats; the stamina clamp is the guard working at full
   reserve. No new content or route was added.
+
+### M8b/M9 documentation precondition audit (2026-12-01)
+
+- Verified the M8b deferral at `0fd3be2`: the human-playtest box in
+  `M8b-situations.md` stays unchecked; the note defers it until the M9 road/travel pass and
+  names all three Cyprus collection routes, one walk-away/return, the force beat and the Act
+  I travel chain. The same commit recorded `content/locale/en.json` at 1,432 keys and the
+  active task as M8b-T06 automated pass complete, human sign-off deferred.
+- HEAD `90ed553` has since advanced the handoff to M9-T03 and the measured catalog to 1,641
+  keys. STATUS now carries the M8b checkpoint alongside the current count so neither number
+  is mistaken for the other.
+- Added the M9 region-artifact table: `region.levant`, `region.cyprus`, `region.anatolia` and
+  `region.aegean` each name their governing phase and destination dossiers. Checked every
+  destination, route and region pack in `90ed553` against the M9 slate, phase table, route
+  table and dossiers; no shipped artifact was missing coverage. The travel spine still uses
+  the existing route, booking, gate, arrival and situation atoms; no new travel module was
+  added.
+
+### M9 content pass, room review and headless preflight (2026-12-01)
+
+- Authored M9-T03 destination texture for Byblos, Kadesh, Hattusa, Rhodes, Knossos, Pylos
+  and Mycenae: 28 destination-specific market/harbor/temple/evening storylets and two new
+  places per destination. `content:lint` is 506 entities, 0 errors / 0 warnings.
+- Authored M9-T04: Abiram and Teshub-milku as the two new majors, arcs and resolution
+  scenes for all four existing majors, seven recurring characters with first/return graphs,
+  and 21 local walk-ons. Six major arcs now have resolution and failure states; the Byblos
+  road confrontation and the deferrable Kadesh hearing are shipped with speech, silver,
+  force, walk-away and journal traces.
+- Authored M9-T05: five institutions, the Anatolian and Aegean regional economies, four
+  contracts, seven destination knowledge facts, and five interpreters: `char.kadesh.ahat-milku`,
+  `char.cyprus.kinyras` and `char.hattusa.kupanta` are T05's, while Yada and Kinyras were
+  authored earlier in M7-T04. No new currency, region, loan or temple depository. No new currency,
+  region, loan or temple depository.
+- Added story/card coverage for the 22 new scene contracts and a room-review record at
+  `docs/design/drafts/room-review-2026-12-01-m9.md`. `model:check` is 0 errors / 0 warnings;
+  `story:check` and `card:check` are clean. Human design-owner acceptance is pending.
+- Ran ten distinct headless branches with `playtest:review --scenario ... --json --strict`:
+  the full road, Kadesh refusal, three Cyprus collection routes, deferral/return, Kinyras,
+  Belet, Hannu and Sibtu. All ten report `ok: true`; the only refusals are the gate's two
+  declared refusals. Raw JSON is under ignored `public/playtests/review-evidence/` and the
+  report is `docs/playtests/agent/2026-12-01-m9-content-preflight.md`. This is agent
+  evidence, not human evidence; it does not tick M8b-T06 or T08.
+- `pnpm check` is 28/28 with 2,263 tests. `canon:check` and `timeline:validate` are clean.
+  Open: one scenario per major arc (the bare runner cannot open an arc-owned resolution
+  scene after a first meeting), 338 untried choice answers, human room acceptance, an
+  independent historical reviewer, the five browser preflight sessions, and T08. No commit,
+  push, merge, pull request or human playtest was made.
+
+### M9-T06 close-out, arc scenarios and evidence (2026-12-02)
+
+- Closed the scenario gap: all six M9 majors now have a settled scenario and a
+  defer → return → refuse scenario (Abiram, Teshub-milku, Belet, Hannu, Sibtu, Kinyras).
+  The director keeps a presented beat current until its scene ends, so a walk-away can be
+  offered again, and `presentArcScene` dispatches the current authored beat through the
+  same `advanceBeat` path. All twelve runs pass with zero rejections.
+- Fixed the new arc ending scenes: their final nodes had no choices and no next dialogue,
+  so the scene could never close. Added a closing answer, and `model:check` now fails any
+  dialogue node in that shape.
+- Made `coverage:choices` a gate. It counts only accepted scenario choices, reports
+  untried answers against `content/quality-baseline.json`, and supports
+  `--update --reason`. This pass began at 338 untried answers and ends at 284, all 284
+  explicitly baselined with a reason; 0 unexpected.
+- `scenario.m9.act1-road` passes and now asserts `journal.slice.mystery` is absent while
+  reaching Mycenae, so the full travel chain and the mystery-free persona path are one
+  recorded run. Added a `notContains` scenario assertion for that proof.
+- T07 is blocked, not claimed: the independent-review subagent was refused before work
+  began with `freebuff_catalog_stale` (409). Record:
+  `docs/design/drafts/t07-independent-review-blocked-2026-12-02.md`.
+- T07b is partial: one rendered browser session completed (title → intro → Ugarit arrival
+  → first choice, no console errors; the post-choice scene was not visually confirmed).
+  Four more were blocked when the browser
+  stopped drawing because the Freebuff window was covered. Record:
+  `docs/playtests/agent/2026-12-02-m9-browser-preflight.md`.
+- `pnpm check` is 29/29 with 2,263 tests in 128 files; `canon:check` and
+  `timeline:validate` are clean. T06b human acceptance, T07, four T07b sessions and T08
+  remain open. No commit, push, merge, pull request or human playtest was made.
+
+## 2026-12-02 — M9-T07b — Browser preflight finished; four defects fixed
+
+- Completed the five rendered browser sessions (six recorded passes): Ugarit → Cyprus with a
+  full crossing, Byblos → Abiram → the caravan north, the Kadesh ford hearing with deferral
+  and return, a fresh Perilous game through the gate branch and the temple, and a checkpoint
+  load into the Cypriot arrival and inn.
+- Fixed what the passes found: seven destination intros carried literal `\n` escapes;
+  no place in the seven new destinations listed anyone, so every M9 dialogue was
+  unreachable; the Byblos confrontation stranded off-screen on the first travel day; and
+  `markStranded` killed a beat whose scene was still on screen.
+- Guardrails: `content-lint` errors on a literal escape and on a cast speaker no place
+  lists (both with tests); `scenario.m9.abiram.road-present` drives the real talk → book →
+  travel → arrival → director path; a director unit test pins the on-screen beat.
+- Corrected the `cyprus-arrival` checkpoint, which replayed 7 of 12 steps and landed
+  mid-crossing. Wrote `docs/playtests/human/2026-12-02-m9-t08-session-script.md` for T06b and
+  T08 — a preparation note, not evidence.
+- `pnpm check` is 29/29 with 2,269 tests; `coverage:choices` 215 scenarios, 284 untried, all
+  baselined. T06b human acceptance, T07 (still `freebuff_catalog_stale`) and T08 remain open.
+  No commit, push, merge, pull request or human playtest was made.
+
+## 2026-12-02 — M9-T07b/T06b — Preflight findings closed; room inventory recorded
+
+- Closed the five findings the browser preflight left open, each reproduced first in the
+  running game and shown fixed after: the recap card is now a panel in the reading column
+  (no backdrop, no `aria-modal`, cleared when the player navigates) instead of a modal that
+  ate the first click; passage descriptions no longer quote a fare the road-fare knack
+  lowers; the interpreter line pluralises ("1 shekel"); the reading rail's minimum is 11.5rem
+  and header words wrap, so 816px leaves 143px of text instead of 122px; and reachability is
+  proven at all nine destinations.
+- Guardrails: `findQuotedFareIssues`; `findUnplacedCastIssues` extended to phase-state cast
+  and place casts outside the destination cast; `src/content/m9-reachability.test.ts` (every
+  resident face opens a scene, three idle days strand no arc); `src/ui/layout.test.ts`; the
+  card's markup and the store's navigation clear; place-screen scan for "1 shekels"; the
+  services test refuses a fare in prose.
+- T06b: mechanical inventory in `docs/design/drafts/t06b-inventory-2026-12-02.md` found
+  nothing missing in scope (nine destinations, seven arcs with endings, eight situations,
+  41 characters, 9 factions, 4 economies, 5 interpreters, 30 facts). No filler authored.
+  Emar's castlessness is by design.
+- Verification: `pnpm check` green, 2,289 tests in 130 files; `content:lint` 506 entities
+  0/0; locale re-extracted (2,118 keys). Human acceptance, T07 and T08 remain open; no
+  commit, push, PR or human playtest was made.
+
+## 2026-12-02 — M9-T07 — Source check of the historical claims
+
+- The subagent review route still refuses with `freebuff_catalog_stale` (409), so the ten
+  load-bearing claims were checked against published sources directly instead. Verdicts,
+  findings, fixes and citations in `docs/design/drafts/t07-source-review-2026-12-02.md`.
+- Fixed: `codex.shekel` and `codex.mina` asserted fifty shekels to the mina as local fact;
+  Ugarit's own tablets are argued to count sixty, so the prose now leaves the count open and
+  rests on the talent's 3,000 shekels. Fixed: Shipti, a Cypriot, said "Alashiya" three times
+  after `codex.cyprus` told the player islanders never use the name.
+- Accepted without change: the Hattusa guard named Tudhaliya (narrow Hittite name stock; the
+  provenance says `fictional`), and the dossiers' "general" bibliographies (M10 documentation).
+- Verification: `pnpm check` 29/29 (55.6 s), `docs:check` 0 problems, `canon:check` 0, `timeline:validate` 0, `locale:check` 2,118 keys 0 problems after re-extract.
+- Notes: this is the author's reading, not the independent read T07 asks for. The milestone
+  row now needs one person to accept or refute the verdicts; T07 stays open.
+
+## 2026-12-02 — M9-T07b — Preflight of the whole slate
+
+- Added `tools/m9-preflight.ts` and `pnpm preflight:m9`: 14 mechanical checks over the
+  packs (slate, places, place cast, storylet pools, cast tiers, arcs, situations,
+  dialogue graph, institutions, languages, economy, knowledge, placeholders, mina inert).
+  14/14 pass.
+- Record: `docs/playtests/agent/2026-12-02-m9-t07b-preflight.md`, pass/fail and evidence
+  for every T03–T06b item; T08 sheet `docs/playtests/human/2026-12-02-m9-t08-session-sheet.md`
+  with what to play, what to watch and the one T07 disposition question.
+- Fixed: `model:check` warning in `dlg.byblos.abiram.meet` (`close` had one beat and one
+  plate); now 0 errors, 0 warnings.
+- Verification: `pnpm check` 29/29; `preflight:m9` 14/14; `content:lint` 0/0 (506 entities);
+  `model:check` 0/0; `card:check` 0; `story:check` 0; `coverage:choices` 284/284, 0
+  unexpected; `price:check` 0; 12 arc replays and the road, gate and persona scenarios
+  replay; `vitest` m9 10/10.
+- Notes: agent evidence only. T08, Gate C, T06b's human acceptance and T07's independent
+  read remain open and are not claimed. Nothing committed.
+
+## 2026-12-02 — M9 art — Byblos set, guardrails generalised
+
+- Generated and wired the Byblos set: `art.byblos.hero`, `art.byblos.landing-clerk`,
+  `art.byblos.harbour`, `art.byblos.market`, `art.byblos.temple`, `art.byblos.quarter`,
+  `art.byblos.abiram`, `art.byblos.nebet`. Byblos intro split into two beats with two
+  plates; its four places no longer borrow Ugarit/Cyprus pictures.
+- Rejected the first take: classical Doric pediment, tiled roofs, photo-real rendering,
+  parchment scroll. Locked the Bronze Age prompt in `t06b-inventory-2026-12-02.md`.
+  Generation stopped at the image-service quota; six destinations and their places and
+  portraits remain in debt.
+- Guardrails generalised: `m9-reachability.test.ts` now derives destinations from the pack
+  instead of listing nine ids (Emar is skipped structurally because it casts nobody), and
+  `pnpm preflight:m9` adds a map-position check (every destination in bounds and unique).
+- Verification: `preflight:m9` 15/15; `art.test`, `m9-reachability`, `map.test` 360 tests
+  pass; `content:lint` 0/0; `model:check` 0/0; `pnpm check` 29/29.
+- Notes: agent evidence; production art remains M18. Nothing committed.
+
+## 2026-12-02 — M9-T06b art — destinations, portraits and map labels
+
+- Generated and wired the remaining destination sets: Kadesh, Hattusa, Rhodes,
+  Knossos, Pylos and Mycenae (hero, second beat, four places each); regenerated
+  the Byblos hero and temple.
+- Wrote a culture-specific `appearance` brief for all 41 characters and generated a
+  portrait for each, replacing goods and place pictures.
+- Added `src/ui/mapLabels.ts`: edge anchor, label stacking and region-label fit, with
+  `mapLabels.test.ts` and preflight check 16 `map-label-fit`.
+- Verification: `pnpm check` 29/29; `pnpm preflight:m9` 16/16; art/beatArt/copy tests
+  green; world map inspected in the running dev server.
+- Residual: Byblos hero sail still fore-and-aft; Byblos temple reads as a temple
+  kitchen; Pylos porch reads slightly classical; Knossos roofs still red slabs.
+
+## 2026-12-02 — M9-T06b art — portrait and dress review
+
+- Opened all 41 portraits; regenerated 30 against rewritten culture-specific briefs.
+- Added `src/ui/portraitBriefs.ts` + test: hair/garment/culture tokens, no shared
+  head+garment within a destination, duplicate briefs fail.
+- Verdicts and residuals: `docs/design/drafts/portrait-review-2026-12-02.md`.
+- Verification: portrait/art tests and preflight 16/16; People screen loaded in play.
+
+## 2026-12-02 — M9-T06b art — portrait pass, second round
+
+- Rewrote the thirteen outstanding briefs so the leaking object is replaced by the
+  period substitute (clay tablet and cut reed, clay tally tokens, bronze-headed mallet,
+  hide-faced wicker shield, rope-looped hide apron, clay weights at the bottom of the
+  warp, barley bowl) and changed pose where the hand-held prop was the cause: Tudhaliya
+  and Thrasymedes now carry no blade in frame and work their shields; Iason's cloak is
+  knotted rather than pinned.
+- Regenerated Teshub-milku, Tudhaliya, Echephron, Elektra, Klymenos, Kinyras, Kinyras II,
+  Thrasymedes, Iphigenia, Iason, Melantho, Phaedra and Yada, opening every result before
+  moving on; four took repeated attempts.
+- Extended `src/ui/portraitBriefs.ts`: modern-object tokens, a required closure, a
+  required hand action. The test fails on a button/buckle/pencil brief, on a brief with
+  no closure, on idle hands, and on the duplicate/lookalike fixtures; it passes on the
+  real 41. 24 content briefs were amended to satisfy the new rule (no art changed).
+- Verification: `portraitBriefs.test.ts` 8/8; `art.test.ts` 398; all 41 read as contact
+  sheets at review size and the People cast list loaded in the dev server.
+- Residual: Tudhaliya's spearhead still washes gray; Yada's tablet marks read as angular
+  signs; Cyprus lists two people named Kinyras.
+
+## 2026-12-02 — M9-T06b art — Tudhaliya and the in-app cast read
+
+- Re-generated Tudhaliya twice at the cause: once naming the bronze leaf head with its
+  patina and rawhide lashing (the blade finally painted bronze, but the model added a metal
+  belt buckle), then framing the portrait from mid-chest up so no belt can appear. The filed
+  plate shows a bronze helmet, a patinated bronze leaf head, a cord-laced neckline and a
+  rope waist, with no steel, buckle or button; the brief and the catalogue alt now say
+  exactly that.
+- Read the whole cast in the running app without the frozen deep scroll: the People list
+  was seeded in three batches (14/13/13) and every row rendered its own portrait — 41
+  portraits, 41 distinct sources, nothing matching good, place, hero or beat art.
+- Verification: `portraitBriefs.test.ts` 8/8 (the deliberately bad brief still fails on
+  button/buckle/pencil and on the Hittite culture token); `art.test.ts` 398;
+  `pnpm check` 29/29; `pnpm preflight:m9` 16/16.
+- Residual: Yada's tablet marks read as angular signs; Cyprus lists two people named
+  Kinyras.
+
+## 2026-12-02 — M9-T06b art — anachronism and anatomy review
+
+- Read all 41 portraits for modern garments, hardware, hair, bodies and anatomy.
+  Found: boards and feather quills where a clay tablet was asked for (nine scribes),
+  T-shirt sleeves and a laced Renaissance bodice on tunics, oiled bodybuilder torsos on
+  nine working men (the Spartacus/Ben Hur look), belt buckles, bandoliers, daggers,
+  metal shield bosses, drawstrings and artist signatures, and neat side-parted 1950s hair
+  on Hannu and Tiro. Amnit briefly grew horn-like spikes from her head-band.
+- Regenerated 16 plates (Abiram, Qart, Sido, Kinyras II, Ili, Amnit, Yada, Echephron,
+  Nebet, Shapshu, Kore, Elektra, Teshub-milku, Kupanta, Hannu, Thrasymedes, Tiro), filing
+  only plates that actually improved; rewrote their briefs and alts to describe what is
+  painted, not what was hoped for.
+- Checked all seventeen women against their roles (smith/workshop owner, water seller,
+  merchant, bread seller, palace runner, temple singer, gate and temple scribe, olive
+  presser, wool factor, rope maker, clerk, loom worker, road scribe, innkeeper, weaver):
+  none is shown as a soldier, porter, stevedore or shipmaster and none is sexualised.
+- Guardrail still fails the bad fixture (modern button/buckle/pencil, no Hittite dress,
+  idle hands) and passes the real 41.
+- Verification: `portraitBriefs.test.ts` 8/8; `art.test.ts` 398→406 with new alts;
+  `pnpm check` 29/29; `pnpm preflight:m9` 16/16; `copy.test.ts` and `portraitBriefs.test.ts` 10/10 (gray, not grey, in visible copy).
+- Residual: brimmed cone headwear (Teshub, Kupanta, Thrasymedes), Hannu's clay lumps
+  reading as stones, Yada's marks reading as letters, and two people named Kinyras.
+## 2026-12-02 — M9-T06b art — review closed: rename, scene plates, one record
+
+- Renamed Cyprus's second Kinyras to **Pygmalion** (`char.cyprus.pygmalion`,
+  `art.cyprus.pygmalion`, `pygmalion.family-story`, portrait moved to
+  `pygmalion-portrait.jpg`) and swept role data, family, manifest, lineage and recognition
+  tests, the app render test, the art catalogue, cast, dossier, milestone and quality
+  baseline. The Cypriot name stock has no such name, so `culture.cyprus.harbour` now lists
+  him as a reasoned exception instead of adding a legend to the stock.
+- Regenerated Hannu and Yada once more, and rewrote both briefs to what the filed paint
+  actually shows: Hannu's plain slit neckline and two cords, Yada's blank unmarked tablets.
+- Repainted seven scene plates that were wrong at full size — `opening-oil`,
+  `cyprus-copper-board`, `knossos-record`, `mycena-grave`, `ugarit-cloth-settle`,
+  `belet-offering-mat` and the legacy `cyprus-kinyras` broker — and rewrote their alts.
+- Read the other 214 plates on eight contact sheets and opened nineteen full size; every
+  plate now has a verdict in `docs/design/drafts/portrait-review-2026-12-02.md`, and the
+  seven habits the model will not drop are named there with the route to fixing each.
+  Collapsed the two review documents into that one record.
+- Verification: art/brief/copy suites 418 passed; `pnpm check` 29/29; `pnpm preflight:m9`
+  16/16. `public/review2` and `public/tmp-check` deleted. Nothing committed.
+## 2026-12-02 — M9-T06b art — unique names, regional cast, one style
+
+- Names: the cast already had one name per person after the Pygmalion rename, so the rule
+  was written down instead. `validateUniqueNames` fails a duplicate unless the later person
+  is numbered II, III or IV, in the same family and born after the ancestor (BCE dates
+  compared through the calendar, not as strings). `validateCastCultures` requires every
+  character to declare a culture its home town lists, and keeps the town's own culture at
+  three residents in four. Both run in `narrative:check`; eight unit tests cover them.
+- Ethnicity: 21 characters had no culture and two Byblos residents carried the coastal
+  culture in a Canaanite town; all 23 were assigned their home town's culture. Kadesh now
+  lists its Hittite garrison, and eight Hittite day/night ambient observations were authored
+  for the yard there so the ambient gate is satisfied by content, not by an exemption.
+  Aegean, Hittite and Canaanite cultures gained name stocks built from the elements their
+  names use, so their people are checked at all.
+- Art: re-read the twelve plates whose briefs failed the widened regional-dress check and
+  corrected ten briefs to the paint (Qart's rope, Iphigenia's grain bowl and two braids,
+  Shapshu's cloak on her shoulders, Baal-yaton's belt ring, Melantho's tunic under the
+  apron, Ili's and Sido's sleeveless tunics, Agamemnon's chest wrap, Klymene's head-cloth,
+  Dorieus's two keys). Recorded the button plackets the earlier review missed on
+  Baal-yaton, Dorieus and Nestor's attendant.
+- Method: `tools/art-style.ts` holds style v2 and the 37-item exclusion list;
+  `pnpm art:prompt` builds every prompt from it; `tools/art-style.test.ts` pins the tool to
+  `docs/ASSETS.md`. `docs/ASSETS.md` §3 now explains why the model repeats itself (classical
+  prior, no negative channel or seed, token bleed, no crop step) and the two-re-roll rule;
+  `docs/NARRATIVE_SYSTEMS.md` §7 records the name and culture rules.
+- Verification: culture/art-style/brief suites 29 passed; `pnpm check` 29/29;
+  `pnpm preflight:m9` 16/16; `ambient:check` 74 observations, 0 problems; coverage 70
+  warnings, all accepted. Nothing committed.
+## 2026-12-02 — M9-T06b art — the prompt method run end to end
+
+- Rebuilt the three placket plates through `pnpm art:prompt` with the locked block and the
+  exclusion list. Baal-yaton (sleeveless tunic, bone toggle, striped shawl, staff) and
+  Nestor (alone in frame, plain wall, staff, seal ring) pass at full size. Dorieus lost the
+  belt buckle and the two-masted ship but kept three chest fastenings after the second take,
+  so the method stops and `docs/ASSETS.md` records the route rather than a third roll. All
+  three first takes returned a two-masted background; Baal-yaton and Nestor also carried the
+  placket and a chimney.
+- Re-read all 41 portraits on two contact sheets and opened nine full size. Seven briefs
+  described paint that is not there and were corrected: Klymenos (tally tags and wooden
+  boards, not clay tokens), Huzziya (coiled rope and two poles, not a whip and a stick),
+  Iason (two-masted background boats), Kore (wooden board, not a clay tally), Qart (one rope
+  over the shoulder), Shapshu (wooden cloak toggle) and Teshub-milku's US spelling.
+- Paint-only defects are now named with routes in `docs/ASSETS.md`: Dorieus's fastenings,
+  Huzziya's eyelets and signature, Karpathos's riveted pad and signature, Klymenos's boards,
+  two-masted backgrounds on Iason and Tiro, board-like tablets, knit sleeve seams, makeup
+  and the brimmed caps. No exemption, baseline entry or relaxed rule was added.
+- Verification: art/brief/copy/art-style/culture suites 439 passed; `pnpm check` 29/29;
+  `pnpm preflight:m9` 16/16; `docs:check` 0 problems. Nothing committed.
+
+## 2026-12-02 — scene composition and the lived-in frame
+
+- Added four scene directions to `tools/art-style.ts` — `lived-in`, `sacred`, `open-landscape`,
+  `water` — each requiring a camera position, a named light source, three depth layers, signs of
+  use or weather, a palette and a one-line statement of what the picture is for. `pnpm art:prompt`
+  takes `--preset`; `--compact` emits the generation-ready form under the generator's 2000-character
+  limit with the same direction and the core exclusions. Tests fail a preset that loses a field, a
+  compact prompt over the limit, or a document that has drifted from the presets.
+- Rebuilt three scene plates and filed them: `byblos-temple` (forecourt, doorkeeper, servant pouring
+  oil, woman with barley cakes, dog, firelight), `rhodes-shrine` (two keepers at a fire in a low room
+  open to the hills) and `travel-empty-sea` (empty dawn swell, broken spar, no boat, no land). Alts
+  rewritten to the paint.
+- `pylos-hero` was attempted three times and refused: every take returned a thatched village house
+  or a farm of tiled roofs, never an ashlar palace. The old plate stays and the route is recorded.
+  Byblos and Rhodes each carry one named artifact (a dressed plinth with an incised mark; a wicker
+  fire basket and a second elder). No exemption was added.
+- Verification: art-style suite 9 passed; `pnpm check` 29/29; `pnpm preflight:m9` 16/16;
+  `docs:check` 0 problems. Nothing committed.
+
+## 2026-12-02 — M9-T03 finished: matrix, arrivals, destination texture
+
+- Derived the destination × phase matrix mechanically instead of trusting the inventory:
+  `tools/destination-matrix.ts` reads `phase.destinations` and counts destination-owned
+  storylets per pool. It found that all seven new destinations shared one
+  `evt.act1.road-arrival` and owned no arrival of their own, and that the four activity
+  pools were present but borrowed the shared road-opening pool alongside their own.
+- Authored seven destination arrival storylets (Byblos, Kadesh, Hattusa, Rhodes, Knossos,
+  Pylos, Mycenae), each with its own flag, manifest entry and locale keys, so every pair
+  now owns four activities and an arrival. Counts after the pass: Byblos, Kadesh, Hattusa,
+  Rhodes, Knossos, Pylos and Mycenae 4 + 1 each; Emar 4 + 1; Cyprus 7 + 1; Ugarit 11 + 1
+  (the home port keeps its prologue pools). The matrix is a gate now: it fails a pair under
+  four activities or missing a pool.
+- Rebuilt two play-visible plates through the presets: `cyprus-arrival` and a new
+  `emar-hero` (Emar no longer borrows `art.land.levant`). Alts rewritten to the paint.
+- Refused three heroes after two takes each and kept the existing plates: `ugarit-hero`
+  (modern hats, tiled roofs, crenellations), `kadesh-hero` (crenellations, then modern
+  shorts and a signature), `hattusa-hero` (a crenellated castle both times). Routes
+  recorded in `docs/ASSETS.md`. No exemption was added.
+- Verification: destination matrix + art + copy suites 413 passed; `pnpm check` 29/29;
+  `pnpm preflight:m9` 16/16; `docs:check` 0 problems. Nothing staged or committed.
+
+## 2026-12-02 — T03 destination heroes through the presets
+
+- Derived the play-referenced destination plates from the destination definitions (hero and
+  place ids), not from the directory: 237 art ids are referenced by content overall; the
+  destination-owned subset is the heroes and ~35 places, plus borrowed plates for Emar.
+- Rebuilt and filed four heroes: `ugarit-harbour` (seen from the water, cedar, one ship,
+  bare-headed porters, crenellated citadel far off), `kadesh-hero` (ford, ox-cart, plain-topped
+  wall, laundry), `knossos-hero` (court, jars, tally stick, cats, stair) and `mycena-hero`
+  (rubble wall, timber lintel, goat track). Alts rewritten to the paint. Residuals named in
+  `docs/ASSETS.md` for each.
+- Refused four heroes and kept the existing plates, with the exclusion to add next time:
+  `hattusa-hero` (timber-framed farm building, helmeted guard), `rhodes-hero` (straw hat,
+  trousers, tiled roofs, multi-masted boats), `pylos-hero` (chimneys, three masts, signature),
+  `byblos-hero` (classical temple with pediment and columns, tiled roofs). No exemption added.
+- The place plates (markets, temples, harbours, archives, workshops, palaces) were not rebuilt
+  in this pass and are named as such in `docs/ASSETS.md`.
+
+## 2026-12-02 — T03 place plates: Ugarit attempted
+
+- Crowd prompts failed twice over: `ugarit-market` returned modern dress, a kitchen scale and
+  glass bottles; `ugarit-palace-gate` returned paper and pens, Roman helmets and a wall lamp;
+  `ugarit-mole` returned straw hats and modern trousers. Rebuilt `ugarit-market` as an empty
+  street at the dead hour and `ugarit-temple` as a priest seen from behind; both filed with
+  alts. Refused `ugarit-mole` and `ugarit-palace-gate` with exclusions to add next time in
+  `docs/ASSETS.md`. Finding: occupied places must be one or two figures from behind, never a
+  crowd — the crowd is what the model dresses in modern clothes.
+- Second place pass: dead-hour plates for Hattusa, Kadesh and Knossos were filed (`hattusa-market`,
+  `kadesh-market`, `knossos-palace`) with named residuals (a metal scoop, a gate lock, a broom and
+  a distant house). `ugarit-archive`, `ugarit-high`, `cyprus-yard`, `cyprus-landing` and
+  `byblos-market` were refused: modern shirt and bound book, a steamship funnel, glass bottles,
+  two-masted boats, and wall light-switches. The rest of each destination's place set is refused
+  against the same route rather than ground through one prompt at a time.
+- Per-plate attempts then continued where the set-level claim was unsupported:
+  `kadesh-ford-low`, `knossos-record` and `mycena-grave` were filed with alts and residuals
+  (tablets reading as boards). `rhodes-ropewalk` was refused on a straw hat, trousers and
+  boots. The remaining place plates are recorded as not attempted, not refused, so no claim
+  rests on an image that was never generated.
+- A second per-plate pass ran twelve prompts: the four harbors (`ugarit-mole`,
+  `byblos-harbour`, `pylos-harbour`, `rhodes-harbour`), the two archives, `ugarit-workshops`
+  and `knossos-workshop`. `pylos-archive` was filed; the rest were refused on shown defects
+  (schooner rigs, tiled roofs, glass, a door knob, spoked cart wheels). Harbors are the one
+  destination-set collapse, and only for that kind of plate.
+- A third pass ran eight more prompts in the requested order: `hattusa-temple`, `knossos-shrine`,
+  `kadesh-gate`, `mycena-gate`, `cyprus-smithy`, `byblos-quarter`, `rhodes-yard`,
+  `mycena-workshop`. `mycena-gate` and `byblos-quarter` were filed with new alts; the rest were
+  refused on modern joinery and modern metal (knobs, hinges, galvanised pails, enamel pots,
+  horned anvils, rubber mallets).
+- A fourth pass ran the remaining fifteen place plates, all of them, with the proven rule (no
+  door leaf, vessel, sawn end, steel, glazing, framed panel or wheel in frame; bare ground,
+  walls, straw, cloth, water and animals). Eleven were filed with rewritten alts:
+  `ugarit-palace-gate`, `cyprus-inn`, `byblos-market`, `byblos-landing-clerk`,
+  `hattusa-palace`, `hattusa-court`, `kadesh-barracks`, `knossos-market`, `pylos-palace`,
+  `rhodes-market`, `mycena-court`. Four were refused on shown defects: a camel mural and sawn
+  trestle (`pylos-temple`), an artist's signature and T-shirt sleeves (`pylos-landing`), and
+  glazed windows (`rhodes-shrine`, `mycena-market`). All four were re-shot in the next
+  pass and filed.
+- A fifth pass re-ran exactly those four plates with their recorded exclusions as hard prompt
+  constraints. All four held and were filed with new alts: `pylos-temple` (plain banded
+  plaster, one-piece altar), `pylos-landing` (two figures from behind in pinned sleeveless
+  wrap, rope and water only), `rhodes-shrine` (no window, light from the opening) and
+  `mycena-market` (bare ground, awnings, stone benches, no glazing). Both rows were then
+  settled without hedge: the landing has no mark of any kind in the corner, and the Mycenae
+  wall has a plain unglazed recess, not a glazed window. Both are filed.
+- M9-T04 verified as one pass rather than re-authored. The slice cast is 6 major, 11 recurring
+  and 24 local characters (41 total); each carries an `appearance` brief, a `voice` where they
+  speak, and `presence` naming destinations, which is the shape the cast already uses in place
+  of a separate itinerary list. Six major characters own seven arcs, and every arc has both a
+  `resolutionStates` and a `failureStates` entry reachable through its beat flags. Eight
+  situations are authored in the dialogue files (seven arc-anchored, one contract-anchored),
+  each with three routes: seven carry speech and silver alongside a force route, and the
+  caravan contract carries speech, silver and craft with no force route at all, so every
+  situation has a non-violent way through. The Byblos road confrontation and the deferrable
+  Kadesh hearing both ship with a walk-away exit that writes a deferred flag and journal
+  entry. The record's stale 21-local count was corrected to 24 in the milestone and STATUS.
+  `content:coverage` reports 41 characters, 0 errors, 70 accepted warnings and no
+  authored-placeholder turn of phrase, checked by the audit script rather than quoted here.
+- M9-T05 verified against the data rather than re-authored. Nine institutions already existed
+  (palaces, temple, merchant house, harbour board, court, army and communities); the dossiers
+  also name craft households at Hattusa and the palace workshops at Knossos, and no craft
+  institution existed. Added `faction.hattusa.crafts` and `faction.knossos.crafts` as `guild`
+  bodies in the existing faction shape, with territory, interests, a goal and a resource
+  statement, listed in the slice manifest and mirrored into the locale keys. The other T05
+  content checks out: five interpreters (`char.kadesh.ahat-milku`, `char.cyprus.kinyras` in both
+  directions, `char.hattusa.kupanta`, `char.byblos.nebet`, `char.ugarit.yada`), all six
+  languages referenced by characters (`lang.ugaritic`, `lang.akkadian`, `lang.canaanite`,
+  `lang.cypriot`, `lang.mycenean-greek`, `lang.hittite`), four regional economies
+  (`economy.aegean-palace`, `economy.anatolia-plateau`, `economy.cyprus-harbour`,
+  `economy.levant-coast`) whose produces/consumes goods all resolve to the thirteen authored
+  goods, and ten contracts whose goals reference existing goods only. The one authored rumor
+  (`rumor.levant.grain-anxiety`) carries two variants with distortion 0.1 and 0.5, so the
+  traveler can be told a faithful version and a wild one. The codex receives its entries from
+  the engine and does not re-filter by knowledge, so no player-facing view reads truth.
+  `content:lint` 523 entities 0 errors, `locale:check` 2,144 keys 0 problems, `pnpm check`
+  29/29, `pnpm preflight:m9` 16/16.
+- M9-T06 verified: the destination pools and arc scenarios were already authored, and the
+  record was behind the data. Every destination owns all five storylet pools — `evt.act1.<dest>.*`
+  for byblos, kadesh, hattusa, rhodes, knossos, pylos and mycena, `evt.ugarit.*` for Ugarit,
+  `evt.cyprus.*` and `evt.emar.*` for the two — and no destination relies on the shared
+  `evt.act1.road-*` events, which remain authored for arrival as the milestone said. Seven
+  arcs have scenarios for settlement and for defer → return → refuse: `m9-arc-abiram-settled` /
+  `-defer-refuse`, and the same pair for belet, hannu, kinyras, sibtu and teshub, plus
+  `slice-amnit-witness`, `slice-amnit-collection` and `slice-amnit-silver` for Amnit's ledger.
+  `coverage:choices` reports 215 scenarios, 136 unvisited nodes, 284 untried answers, all 284
+  accepted in the baseline, 0 unexpected. The travel chain is proven by
+  `pnpm simulate m9-act1-road`, which reaches Mycenae and asserts `notContains
+  journal.slice.mystery`; `pnpm simulate m9-arc-belet-settled`, `-defer-refuse` and
+  `slice-amnit-witness` run their beats through `presentArcScene`, with the witness run ending
+  in `PromiseSettled`. No placeholder or TODO/TBD from the T06 row survives.
+
+## 2026-12-03 — M9-T06b — content completeness and the shared road pools
+
+- Removed the five shared `evt.act1.road-*` storylets; `storyletCandidates` scoped them to
+  seven destinations, so any of the ten could draw them.
+- Added `tools/m9-t06b-audit.ts`; it derives `docs/milestones/M9-T06b-checklist.md`, where
+  every in-scope row is met and the placeholder sweep is empty.
+- Verification: `pnpm check`, `pnpm preflight:m9`, `docs:check`, `coverage:choices`.
+- The writer's room also ran: `pnpm room:brief` wrote 22 briefs and 22 dated critiques
+  sit in `docs/design/drafts/critique-dlg.*`; all 12 stories carry `## Reader` and a dated
+  `## Review`. Fixed four male speakers called “she” and four scenes naming a harbor their
+  destination lacks. The shared M9 scene scaffolding is recorded, with `prose:lint`'s
+  repeated-opening warning (8 findings) as the guardrail.
+- Notes: T06b human acceptance, T07’s independent read and T08 remain open.
+
+## 2026-12-03 — M9-T03 — destination activities and texture verified
+
+- `pnpm destination:matrix` is now a real command (`tools/destination-matrix.ts`): it
+  prints the 10 destination × phase pairs and exits non-zero on problems.
+- Added the `textureProblems` guardrail to the matrix test: intro, night text, market rows,
+  place descriptions and day/night event refs; all 10 destinations pass.
+- Verification: `pnpm check` 29/29, `content:lint` 518/0, `model:check` 0/0,
+  `coverage:choices` 284 accepted / 0 unexpected, `docs:check` 0 problems.
+- No content was re-authored; the counts were already 4–11 activities + 1 arrival per pair.
+
+## 2026-12-03 — M9-T04 — cast, arcs and situations verified
+
+- `pnpm cast:matrix` is now a real command (`tools/cast-matrix.ts`): it prints the
+  cast tiers, the ending beats each scenario reaches and every situation route, and exits
+  non-zero on problems.
+- Reachability is derived from the authored scenarios, not from the arcs: a scenario has
+  to present the arc scene and assert the ending beat.
+- Verification: cast 6/11/24, 7 arcs (6 major with 2/2 endings reached), 8 situations
+  with speech/silver/force, `cast:matrix` 0 problems, `check` 29/29, `content:lint`
+  518/0, `model:check` 0/0, `coverage:choices` 284 accepted / 0 unexpected,
+  `destination:matrix` 0 problems, `docs:check` 0 problems.
+- No character was re-authored: the cast, arcs and situations already met the counts.
+
+## 2026-12-03 — M9-T05 — languages, factions, economy and knowledge verified
+
+- `pnpm lore:matrix` is now a real command (`tools/lore-matrix.ts`): languages,
+  interpreters, intelligibility edges, institutions, economies, contracts and
+  knowledge lessons, exiting non-zero on a missed wiring.
+- Authored the gaps: a fee-and-lesson choice for the four interpreters whose fee was
+  only declared (Nebet, Ahat-milku, Kupanta, Kinyras); Hittite (Ahat-milku, Kupanta),
+  Canaanite (Abiram) and Mycenaean Greek (Klymenos) lessons; knowledge lessons for the
+  seven T05 destination facts, including the Cyprus and Ugarit control facts.
+- Verification: 6 languages with live lessons, 5 interpreters, 11 factions across the
+  five dossier kinds, 4 economies / 13 goods / 10 contracts, 30 facts (27 learned,
+  3 beliefs), `lore:matrix` 0 problems, 9 dead lesson nodes recorded as debt,
+  `content:lint` 518/0, `model:check` 0/0, `coverage:choices` 299 baselined /
+  0 unexpected, `check` 29/29, `docs:check` 0 problems.
+
+## 2026-12-03 — M9-T06 — storylets, scenarios and coverage verified
+
+- `pnpm storylet:matrix` is now a real command (`tools/storylet-matrix.ts`): it derives
+  the destination pools, the road storylets, the arc scenarios and both proof paths, and
+  exits non-zero on a problem.
+- `LongRunReport` gained `journalEntryIds` so a persona path can assert it never
+  engages the main mystery.
+- Verification: 10 destinations all serve arrival/market/harbor/temple/evening from their
+  own storylets (77 total, 17 route-scoped road, 0 shared road), 215 scenarios, six major
+  arcs with settled and defer→return→refuse scenarios, `coverage:choices` 299 accepted /
+  0 unexpected, `storylet:matrix` 0 problems, `check` 29/29, `docs:check` 0 problems.
+- No storylet or scenario was re-authored: the content already met the bar; the gap was a
+  reproducible gate and the persona mystery assertion.
+
+## 2026-12-03 — M9-T06b — portrait wardrobe safety
+
+- Style v3 (ADR-0045) now requires opaque women's clothing that covers the breasts,
+  no see-through or clinging fabric, no visible nipples or areolae, and no exposed
+  female breasts. Moderate necklines and midriffs are allowed; men may be bare-chested.
+- Repainted Kore after the original shift showed nipples through the cloth. During the
+  sweep six more portraits were repainted with higher necklines (Sibtu, Ada, Shapshu,
+  Elektra, Klymene, Anna); their briefs and alt text now match the painted plates.
+- Audited all 16 female character portraits. All pass the final rule.
+- Verification: `art:ledger` 852 beats / 0 missing / 0 stale (debt 78, cap 257),
+  `pnpm check` 29/29, `docs:check` 0 problems.
+
+## 2026-12-03 — M9-T06b — distinct people, places and a title journey
+
+- Added a separating-feature guard to portrait briefs: a tool, ornament, scar, work mark
+  or posture, not just hair and clothing. All 41 existing character briefs pass.
+- Added the missing sensory-identity sections to the Cyprus, Emar and Ugarit dossiers
+  and a “One thing only this place has” line to all ten destination dossiers and the
+  dossier template.
+- Added four 16:9 title plates — drought road, war coast, Nile wonder and city gate —
+  and changed the title cycle to those four, then the two opening shores. The title
+  direction asks for scale through distance, light and weather, not film-set effects.
+- Verification: `pnpm check` 29/29, `docs:check` 0 problems.
+
+## 2026-12-03 — M9-T08 — the first playtest feedback pass
+
+- Rewrote the title and opening wording the reader flagged: "center of the account"
+  became "center of its life" and "the names change at every headland" became "from city
+  to city"; the opening beat now asks for the next port, not the next headland.
+- Gave a promise its direction: `SelfPromiseView` carries `kind`, the toast names a debt
+  you owe, a promise you made or what someone owes you, and Status lists "Promises and
+  debts" with a note and a `Debt`/`Promise` row that prints who owes whom.
+- Stopped the scene exit card from being scrolled past: the focus effect now waits while
+  an exit card is up, so the Belet-to-Sibtu hand-off has a beat.
+- Replaced Belet's cryptic temple lines with plain ones ("I will answer to the name this
+  city gives", "I am a traveler. The lamp does not name me") and gave her a stated reason
+  to fear a copy: a copy can be corrected a word at a time, a sung line cannot.
+- Split `dlg.ugarit.belet.arc`'s one `settled` ending into `settled` (sung),
+  `settled-copied` and `settled-forced`, so the narration no longer says she did not sing
+  the line the player just sang, and moved the arc off Cyprus plates onto the Ugarit
+  temple and Belet's own plates.
+- Fixed the Sibtu debt's direction: she says "Then I am owed", names what the cloth
+  fetches once sold, and the settled journal and node now say what the player gains —
+  a dry corner of the workshop quarter, not a payment.
+- Added the missing hand-off into Sibtu's ask scene (the workshop quarter, wet wool and
+  smoke, the loom heard through the door).
+- Regenerated six plates: `hattusa-hero`, `world-hattusa`, `mycena-gate`, `mycena-hero`,
+  `world-dur-kurigalzu` and `kadesh-hero`, and rewrote their alts to describe what is
+  painted. Residuals: `world-hattusa` keeps one small columned shrine, `world-dur-kurigalzu`
+  keeps village-like base courts, and `kadesh-hero` still shows a four-wheeled cart after
+  two takes — recorded as a prompt limitation, no third take bought.
+- Not addressed: the Rhodes, Knossos, Pylos, Byblos, Emar and Cyprus city plates still
+  borrow their art, so the "not grand or sprawling enough" note stands for them.
+- Verification: `pnpm check` 29/29 (2,412 tests in 137 files), `docs:check` 0 problems,
+  `locale:check` clean after `locale:extract`, and `content:guard` and `coverage:choices`
+  re-baselined with reasons for the new arc endings.
+- Removed the copper-share scaffold from the two Ugarit arc openings: `dlg.ugarit.sibtu.arc`
+  and `dlg.ugarit.belet.arc` had copied Kinyras's opening buttons ("Ask what happens if
+  the seal is opened", "Offer to act before the tide or the clerk"), so a workshop door in
+  Ugarit offered a chisel it does not have. Sibtu's opening now asks about counting the
+  weave and Belet's about a copied line, and the "steward, envoy, household or clerk"
+  refusal is gone from both.
+- Gave both arc openings their own plates (Ugarit workshops, cloth table, Sibtu,
+  cloth-settled, cloth-refused, cloth-missing) instead of Cyprus night, inn and copper.
+
+## 2026-12-03 — M9-T08 — scheduled passages read as cards
+
+- Gave the scheduled passages styling: `.passages`, `.service-card`, `.service-head`,
+  `.service-owner`, `.passage-booking` and the service `.passage-facts` had no rules at
+  all, so owner, departure, fare, cargo and description ran together as one block and
+  every blocked-sailing note flowed inline into the next.
+- Each sailing is now a card: name and owner on one line, then Leaves / Fare / Cargo as
+  a three-column term list (two on a narrow screen), then the description, with each
+  reason it is shut on its own line and the book control at the card's left edge.
+- The booked place is a bordered aside with its own Departs / Fare paid terms instead of
+  one sentence and a note.
+- No copy changed: every string the render test asserts is still there.
+- Verification: `pnpm check` 29/29; `src/ui/App.render.test.tsx` 19/19.
+
+## 2026-12-03 — M9-T08 — the reed bank has its own plate
+
+- `dlg.travel.spring`'s `hunted` node showed `art.land.levant` and
+  `art.cyprus.landing`, so the hour spent hunting in the reeds was illustrated with a
+  harbor landing.
+- Built the prompt with `pnpm art:prompt` (subject, Levantine coast, water preset,
+  compact) and filed `art.land.reeds` as `public/art/land-reeds.jpg`: two fishermen with
+  a hand net at the reed edge, tall reeds, a woven nest of eggs on the wet sand, one boat
+  beyond.
+- The first take was refused for an exposed female figure against ADR-0045; the second is
+  filed with residuals — a pitched reed roof on the house at the frame edge and a fitted
+  bow pole on the boat — which are named in the ledger.
+- The `hunted` node now opens on the new plate; `art.land.levant` still illustrates the
+  watch from the bow.
+- Verification: `pnpm check` 29/29 (the orphan, alt and file checks in `art.test.ts`),
+  `docs:check` 0 problems.
+
+## 2026-12-03 — M9-T08b — second playtest pass and general guardrails
+
+- Added `art:review`, `ui:check`, `map:check` and `feedback:check`, wired into `pnpm check`; the picture contract, the one picture component, the map identity and the feedback ratchet now fail a regression.
+- Kinyras no longer says "You again" on the first visit; Sibtu's question is gated on having met her; the temple mystery declares its place; Hannu answers the sealed tablet; Amnit offers the inland road; scene events declare a place or `anywhere`.
+- Regenerated seven plates (Dur-Kurigalzu, Mohenjo-daro, Emar hero/road/gate, Ugarit palace gate, the girl with Ada's blade). Every one was looked at, carries a `residual` verdict in `content/art-reviews.json` and a named residual in `docs/ASSETS.md`; none is promoted.
+- Verification: `pnpm check` 32/33; every new gate green; `art:ledger` 0 missing; typecheck and 434 UI tests pass.
+- Open: nine `tools/simulate.test.ts` checkpoint scenarios still fail on daily Ugarit storylets (`day-water-line`, `day-gate-queue`) becoming pending; they involve no file changed in this pass and predate it in the uncommitted scenario work. Real map geography, Emar's locals and depth, viewport-height budgets and choice outcome lines remain.
+
+## 2026-12-04 — M9-T08b — second pass finished: maps, Emar, budgets, outcomes
+
+- Fixed the checkpoint failure at its cause: an event `place` had become a teleport, so destination-level day/night and character lookups moved off Ugarit. The scheduler now keeps the player in the destination and stages from `pending.place`; `tools/simulate.test.ts` is 209/209.
+- Replaced the placeholder map with Natural Earth 1:50m land, borders and rivers generated by `tools/build-geo.mjs`; both scales use one projection and every destination and region has authored lon/lat bounds. `map:check` now refuses missing, out-of-world or mismatched geography.
+- Gave Emar its depth: five places, three named locals with portraits and scenes, day/night/temple/market/elders-court plates, a dossier with population, king-and-elders government, economy and dated bibliography, `geo`, provenance and a road waypoint. The destination DoD gate passes.
+- Wrote measured 1280/768 viewport ceilings for all 15 gameplay screens into `content/ui-budgets.json`; `ui:check` enforces them and refuses content-sized pictures.
+- Authored `outcome` lines for every effect-bearing choice (343), added the `model:check` rule, and render the chosen line on the exit card.
+- Verification: `pnpm check` 33/33; 2,429 tests in 137 files; `art:review --check` 265/13/252, 0 problems; `art:review --sheet emar` runs; `model:check` 44/95, 0/0; `content:lint` 528, 0; destination matrix 0 problems. Nothing staged, committed, pushed or merged.
+
+## 2026-12-04 — M9-T08b — travel chosen on the map, not in a list
+
+- The Travel group now opens on the map (world scale when a road is known); a compact “From Ugarit” row and clickable map marks show only direct roads, including closed ones with their reason.
+- Choosing a road focuses the Roads page on that route, with Back to the map and All roads; unrelated routes and the long sketch lists no longer sit in the way. Place passage actions open the map.
+- Height-capped the map so destinations stay above the fold; measured map heights are 1.08/1.13 (world, default) and 1.6/2.07 (local quarter).
+- Verification: `pnpm check` 33/33, including the new map-choice render test; browser-checked the direct row and map mark both open the focused route.
+
+## 2026-12-04 — Roads is a picker, not a dossier
+
+- The Roads tab is a menu, not a dossier: one 34 px line per direct road (destination, route name, shortest days, lowest fare) with a rule between rows, no cards, and no route expansion until a row is chosen.
+- A road page lists just the passages open to you; blocked passages fold under “Other passages”, while legs, stops and the explanation of fare/grain/reserve fold under their own summaries. `Arrange passage` and map choices open the road directly, and `Other roads` returns to the picker.
+- Measured at 1280/768 widths and 900 px height: the picker is 1.0/1.0 and the focused road is 1.0/1.05; at 1280×768 the picker is 1.0 and the focused road 1.18, and at 768×768 the picker is 1.0 and the focused road 1.23. Before this pass the focused road was 2.62 at 768.
+- Screenshots inspected: `docs/playtests/roads-picker-1280.png`, `docs/playtests/roads-picker-768.png`, `docs/playtests/roads-focused-1280.png`, `docs/playtests/roads-focused-768.png`.
+- Verification: focused UI and copy tests pass; the full `pnpm check` run is recorded below.
+
+## 2026-12-04 — M9b pivot: the road and the threads
+
+The design owner changed the journey model after the second playtest review. Travel is no
+longer a fare and a single crossing; a route is a sequence of authored legs with repeatable
+encounter archetypes, location variants and city day/night events. Encounters resolve
+through talk, pay, stand, run, craft or knowledge, not turn-based combat. Survival is a
+single Health bar plus Food and Water counted in days, spent at leg boundaries; starvation
+and thirst are named conditions, not per-step meters. A small road-skill set and existing
+knacks visibly change costs and risks. Contracts, arcs, promises and obligations feed a
+derived Thread ledger rather than a saved quest log.
+
+ADR-0046 records the decision. `docs/design/road-and-quests.md` is the working grammar and
+`docs/milestones/M9b-road-and-quests.md` is the new active milestone. The old M9-T08 human
+Gate C session is paused and will be rewritten around one complete road run after M9b-T07.
+The M9-T08b guardrail edits remain in the working tree; strict `art:ledger --check` still
+reports the 252 legacy plates without human verdicts. Nothing was committed, pushed or
+merged.
+
+**Verification:** `pnpm check` 33/33 gates, 2,448 tests in 139 files; `docs:check` and
+`canon:check` 0 problems; `schema:check` in sync after regenerating `docs/design/schema.json`.
+Nothing was committed, pushed, merged or opened as a pull request.
+
+## 2026-12-04 — M9b-T03 — Health, food and water for the road
+
+- Replaced the invisible reserve with one `player.health` track plus `food` and `water`
+  day-counts (`src/engine/state`, `src/engine/save`, `src/engine/dsl`,
+  `src/engine/narrative/journey.ts`).
+- Legs are `route.segments`; supplies are spent only at leg boundaries, with named hunger
+  and thirst afflictions at zero and a treatment when supplied. Save 17 → 18 migrates the
+  old key.
+- Route modes author `supplies`; `knack.foraging` and `knack.wayfinding` reduce leg cost.
+  `SurvivalStrip` shows the Health bar and both day-counts on Journey, Place and Status.
+- Verification: `pnpm check` 33/33, 2,461 tests / 141 files, `preflight:m9` 16/16, and
+  the survival round-trip plus boundary tests. Nothing committed or pushed.
+- Open: authored ration/hunt scenes, dominant-leg tuning, and remaining encounter variants.
+
+## 2026-12-04 — M9b-T03 — Survival strip observed and springs restore
+
+- Proven in the running app: day 2 `HEALTH 6/8 · FOOD 4 · WATER 4`, day 6 `FOOD 2 · WATER 2`, day 10 `FOOD 0 · WATER 0` with **HUNGRY** and **THIRSTY** in the strip/sidebar.
+- Authoring fix: `dlg.travel.spring` now restores 4 Food and 4 Water; choosing “Fill every skin at the seep” restored `HEALTH 5/8 · FOOD 4 · WATER 4` and cleared both conditions.
+- `SurvivalStrip` and the always-visible sidebar show the named conditions; duplicate strips removed from Status and Journey.
+- Browser test at day 16 repeated the zero state: **HUNGRY** and **THIRSTY** beside `FOOD 0 · WATER 0`, with the authored afflictions “Empty belly” and “Dry throat”.
+- Fresh measurements at 1280×900 and 768×900: Status 2.36/2.64, Journey 0.69/1.05, Cargo 0.47/0.54. The 2.85/2.70 and 1.05 ceilings stay unchanged; the fix is layout, not the number.
+- Removed the duplicated “Stories in motion” heading, the redundant Health and Transport rows (Health remains in the strip), and folded Stories and Journey stops into closed summaries. No direct art `<img>`, inline picture size or hard-coded height.
+- Verification: survival test 11/11, `pnpm check` 33/33 gates, 2,465 tests in 141 files; content guard updated for authored supply effects.
+
+## 2026-12-04 — M9b-T03 — Road work and who provisions the boat
+
+- Added four authored road actions to the Journey screen: Hunt, Gather, Make camp and Cook
+  the game. Each spends one day; Foraging finds game and Wayfinding finds a seep, while a
+  failed hunt or a dry well adds one Food or Water to the **next** leg instead of ending
+  the run. Camp is once per crossing and may draw travellers to share the fire; cooking
+  turns game into Food without a second meter.
+- `TravelModeDef` gained `suppliedBy: "self" | "carrier"`. A carrier passage costs `0/0`
+  and does not spend the traveller’s own Food or Water; the existing Ugarit–Cyprus open
+  and errand modes are carrier-supplied. Self-supplied passages spend at departure and at
+  every leg boundary as before.
+- Engine surface: `ROAD_ACTIONS`, `performSurvivalAction` and `roadActionOptions` in
+  `src/engine/world/survival.ts`; the `survivalAction` command and `SurvivalAction` event
+  are registered in the kernel and covered by the command-vocabulary tests.
+- Verification: `survival.test.ts` 7/7; `pnpm check` 33/33 gates, 2,476 tests in
+  142 files, 0 failures; `content:lint` 528 entities, 0 errors/warnings; `docs:check`,
+  `ui:check`, `schema:check` and `preflight:m9` 16/16 all pass. Nothing was committed,
+  pushed, merged or opened as a pull request.
+- Open: authored ration/buy/ask scenes, a survival-scene gate, leg tuning, and the
+  supernatural/marauder road-sequence variants described in the design note.
+
+## 2026-12-04 — M9-T08b Phase 0 — guardrails proven, not just declared
+
+- **Plate review.** `art:ledger --check` now holds the declared boundary: every plate in
+  `src/ui/art.ts` is either reviewed in `content/art-reviews.json` or named individually in
+  the bounded legacy list; the list has a declared `backlogReason`, may only shrink, and a
+  new plate cannot enter unreviewed. Each review covers `depicts`, `excludes`,
+  `reviewedAgainst` (passage + prose hash), `verdict` and `residuals`. `--strict` remains the
+  human audit and still reports the 252 named pre-contract plates; no review was invented.
+  Added `art:sheet` coverage through the existing `art-review --sheet` entry.
+- **One picture.** `tools/ui-check.ts` is now an importable gate that scans every `.tsx` file
+  in `src/ui` for direct reading pictures, inline sizes, `ArtPlate` size classes/styles and
+  an exact closed table of picture-height rules. A new `.art-plate-*` height, a changed
+  thumbnail size or a direct `<img>` fails. Budget checks and the sticky/2-up layout
+  contracts moved into tested pure functions.
+- **Dialogue shape.** Added broken fixtures for the unconditioned repeat node, ungated named
+  character, place-less scene event, probe without hub/ending, effect choice without
+  `outcome`, and unreferenced object. `model:check` remains 0 errors / 0 warnings on the
+  shipped content.
+- **Definition of done.** Added planted tests for a destination lacking hero/night/plates/
+  cast/mapPosition/provenance, a road with no waypoint event, a recurring character lacking
+  portrait/scene/place, and a dialogue no scenario reaches and no baseline reasons.
+- **Budgets.** `preflight:m9` now reports the measured 15-screen 1280/768 budget row; it and
+  `ui:check` fail a missing measurement, a measured height over its ceiling, or an unknown
+  screen.
+- **Gate proofs.** A planted unreviewed `art.planted.unreviewed` failed `art:ledger --check`
+  (exit 1) and passed after removal; a planted direct `<img>` failed `ui:check` (exit 1) and
+  passed after removal; a planted Journey height of 9 failed (exit 1) and passed after
+  restoring the measurement. Dialogue and definition-of-done violations are asserted by the
+  broken-fixture tests.
+- **Docs.** Updated `docs/ASSETS.md` with the plate contract and its honest limit,
+  `docs/TOOLING.md` with the gate catalog and planted-fixture rule, `docs/STATUS.md`, this
+  entry, and regenerated `docs/design/schema.json`.
+- **Verification:** `art:ledger --check` 265 plates / 13 reviewed / 252 declared / 0
+  problems; `art:sheet place:dest.emar` prints all four arrival beats and plates;
+  `ui:check` 0; `model:check` 44/95, 0/0; `content:lint` 528, 0/0; `docs:check` 0;
+  `preflight:m9` 17/17; `pnpm check` 33/33; `pnpm test` 2,502 in 143 files. Nothing was
+  staged, committed, pushed, merged or opened as a pull request.
+- **Open:** the 252 legacy plates still need a human visual pass; `--strict` is the audit
+  that names them.
+
+## 2026-12-04 — M9-T08b — live layout measurement and a sealed per-plate legacy list
+
+- **Live budgets, same run.** `tools/ui-measure.ts` now starts the real Vite app, opens
+  `/measure.html` (the ordinary `<App>` with a deterministic store state) in headless
+  Chrome/Edge, renders all fifteen screens at 1280 and 768, and returns
+  `scrollHeight / innerHeight` for each. `tools/ui-check.ts` imports that runner and
+  `preflight:m9` calls it once for its `ui-budgets` row; `content/ui-budgets.json` now has
+  ceilings only, with no hand-recorded heights. A missing browser, missing screen
+  measurement, unparsed screen or live height over its ceiling fails.
+- **Live proof (real screen, not a fixture).** Appending
+  `.place-description { padding-bottom: 8rem; }` to `src/ui/theme.css` made the real Place
+  screen grow. `pnpm ui:check` then exited 1 with
+  `screen place measured 1.54333 viewport heights at 1280; the budget is 1.45` and
+  `screen place measured 1.66 viewport heights at 768; the budget is 1.55`. Restoring the
+  CSS returned `ui:check live place 1280 1.40111 768 1.51778` and `0 problems` (exit 0).
+- **Layout repair, not a raised ceiling.** Journey and Place were over their old live
+  numbers once measured from the real entry. The ambient travel/day card no longer draws a
+  second large picture on those screens, the Place hero is 9.5rem instead of 18rem, and the
+  harbour work note moved into the button's title. The pinned height in
+  `src/ui/reader.test.ts` was updated to the one permitted 9.5rem value. Latest live values:
+  destination 1/1.17444, market 1.38111/2.04778, cargo 1/1, map 1.07778/1.13222, routes
+  1/1, journey 1/1.02222, characters 1/1, status 2.02444/2.16444, factions 1/1, languages
+  1/1, journal 1/1, codex 1.03111/1.24111, settings 1/1, place 1.40111/1.51778, scene
+  1.00444/1.00444.
+- **Per-plate legacy declaration.** All 252 pre-contract plates are now separate
+  `{ "plate": "art.…", "backlogReason": "…" }` entries instead of one shared string.
+  `backlogSeal` (`0f061544f84e9e92`) hashes the exact sorted set; a new plate cannot be
+  added by count, prefix, wildcard, date or substitution without changing the seal and
+  failing. `--check` verifies the seal and every per-plate reason; `--strict` still names all
+  252. No reviews were invented.
+- **Art proof.** A planted `art.planted.unreviewed` entry in `src/ui/art.ts` made
+  `pnpm art:ledger --check` exit 1:
+  `art.planted.unreviewed: plate has no review and is not in the declared legacy list`.
+  Removing the plant returned `13 reviewed, 252 legacy without a verdict, 0 problems`
+  (exit 0).
+- **Production dialogue proof.** A planted unconditional
+  `greet` → `again` choice in `src/content/packs/slice/dialogues/cyprus-kinyras-meeting.json`
+  made `pnpm model:check` exit 1 with
+  `node "again" is a repeat ("again") reachable without a condition; gate it or give the
+  first meeting its own answer`. Restoring the file returned 44 characters / 95 dialogues,
+  0 errors / 0 warnings (exit 0).
+- **Production definition-of-done proof.** A planted `dest.emar-dod-plant` destination
+  (valid file, manifest entry, dossier and presence, but no `mapPosition`) made
+  `pnpm destination:matrix` exit 1 with
+  `dest.emar-dod-plant: no schematic mapPosition; the sketch cannot place its mark`.
+  Removing the plant returned 10 destination-phase pairs, 0 matrix problems, 0 texture
+  problems (exit 0). `content:lint` stayed at 0 errors for that plant; the DoD gate that owns
+  the missing field is `destination-matrix`.
+- **Docs.** `docs/ASSETS.md` now states the per-plate ledger, the seal, the human-look limit
+  and exactly what discharges an entry; `docs/TOOLING.md` states that every run measures
+  live and that no stored height is trusted. `docs/STATUS.md` carries the live table.
+- **Verification (final):** `art:ledger --check` 265 plates / 13 reviewed / 252 declared / 0
+  problems; `art:sheet place:dest.emar` prints all four arrival beats and plates; `ui:check`
+  0 problems with the live table above; `model:check` 44/95, 0/0; `preflight:m9` 17/17;
+  `content:lint` 528, 0/0; `docs:check` 0; `pnpm check` 33/33; `pnpm test` 2,506 in 143
+  files. Nothing was staged, committed, pushed, merged or opened as a pull request.
+- **Open:** the 252 legacy plates still need a human visual pass; only a real review with
+  prose hashes discharges an entry.
+
+## 2026-12-04 — M9-T08b second playtest — the four decisions
+
+- **Legs stay on `route.segments`.** `planLegs` already splits a crossing from the authored
+  segments and stores the plan on `journey.legs`; a second leg entity would be a parallel
+  route. No schema change was needed.
+- **Water is the thinner day-count.** Every self-provisioned mode now costs one Food day
+  and two Water days per leg (`mode.supplies`), while a carrier passage stays `0/0`.
+  `src/content/slice-supplies.test.ts` checks every self-provisioned leg in the pack and
+  proves the water empties before the food on the Ugarit–Emar caravan.
+- **A leg is paid when it begins.** `continueJourney` paid the next leg at that leg's
+  *end* and waited to the next leg's end, so the last leg's cost landed on arrival. It now
+  pays at the current leg's last day and waits only to that boundary
+  (`src/engine/narrative/journey.ts`); the new engine test holds a crossing at the boundary
+  with the second leg already paid.
+- **Health stays one bar.** Save v18 already folds the old reserve into `player.health`;
+  `SelfView` and `JourneyView` carry only health, so there is no second visible number.
+- **The Thread ledger is a Journal tab.** `deriveThreads` (`src/engine/views/threads.ts`)
+  reads contracts, promises and running arcs into a title, one next line, giver, return
+  place, last change and state; a row with no return address is left out. The Journal
+  renders it in a Threads tab with its count, and no quest record is saved.
+  `src/content/thread-ledger.test.ts` covers open, overdue, broken, stranded and
+  missing-address cases.
+- **Not done, and not claimed.** The town board, the road strip, the Thread gate, the
+  studio/scenario proof, the authored ration/buy/ask scenes, the survival-scene gate and
+  the leg tuning remain open in M9b-T03/T04.
+- **Verification:** `pnpm check` 33/33 gates; `pnpm test` 2,516 tests in 145 files;
+  `ui:check` 0 problems with the journal measured live at 1/1 on 1280/768; `preflight:m9`
+  17/17. Nothing was staged, committed, pushed, merged or opened as a pull request.
+- **Docs.** `docs/STATUS.md`, this entry, `docs/milestones/M9b-road-and-quests.md` and
+  `docs/design/road-and-quests.md` record the decisions and the remaining open work.
+
+## 2026-12-04 — M9-T08b second playtest — the hinge, the crossing and the return beat
+
+- **The hinge explains itself.** `dlg.slice.opening:shore` now calls Ugarit “the joint a
+  door turns on”, names the Hittite north and Egyptian south meeting there, and says
+  every cargo changes hands in the harbor. The previous line asserted the metaphor and
+  left it there.
+- **The Cyprus crossing is named.** Ilu-habdu's two wage lines and Tiro's `guide-offer`
+  now say which crossing the patrol is on, without moving the wage settlement off
+  `dlg.travel.checkpoint`, which is scoped to `route.ugarit-cyprus` only.
+- **A return beat opens after the wage.** The two settled outcomes in
+  `dlg.travel.checkpoint` now set `guide.wage-settled`. The first entry in
+  `dlg.ugarit.ilu-habdu` sends a settled player to `after-crossing`, where Ilu-habdu
+  names the crossing behind them, refuses to remind them, and offers the next boat. Its
+  return choice goes to the rail, not into the counsel hub, so `advice-wage` stays the
+  answer to the promise instead of becoming part of the conversation (the first attempt
+  failed `model:check` on exactly that).
+- **Reference games are recorded.** `docs/design/aims-and-means.md` §12 names The Big Al
+  Game, Merchant of the Skies, Caravaneer, Frontier and Space Trader and fixes the rule:
+  depth of world, story, characters, culture and a changing world; simple and
+  straightforward mechanics; no maze of dialogue and actions. The anti-patterns list and
+  `road-and-quests.md` §7 carry the same limit.
+- **Mechanics lock and coverage baseline.** `content/mechanics.lock.json` was updated for
+  the two changed dialogues; the return beat's two answers are baselined (with a reason
+  naming the crossing-only condition) because the checked-in scenarios end at Cyprus and
+  do not sail back to Ugarit. `content/locale/en.json` and the generated flag doc were
+  regenerated.
+- **Verification:** `pnpm check` 32/33. The only failure is `art:review`: eight reviewed
+  plates whose prose changed need a human look — `art.ugarit.palace-gate`
+  (`dialogue:dlg.slice.opening:shore`) and the Emar plates `art.emar.road`,
+  `art.emar.gate`, `art.emar.hero`, `art.emar.day`, `art.emar.temple`, `art.emar.market`
+  and `art.emar.elders-court` (`place:dest.emar`). The gate was not rewritten to pass,
+  because the plan forbids fake reviews. `pnpm test` 2,530 tests in 146 files (including
+  the new per-finding suite); `ui:check` 0 problems with the journal measured live at 1/1
+  on 1280/768; `preflight:m9` 17/17; `git diff --check` clean. Nothing was staged,
+  committed, pushed, merged or opened as a pull request.
+- **Open:** the eight plate re-looks; the 252 legacy plates; the M9b town board, road
+  strip, Thread gate, studio/scenario proof and survival scenes remain open.
+
+## 2026-12-04 — M9-T08b per-finding proof, with the pictures left human
+
+Every finding in the approved plan is now either pinned by a test that fails when the fix
+is undone, or recorded as human picture review. `src/content/m9-t08b-playtest.test.ts`
+adds fourteen checks (the suite runs in `pnpm test`):
+
+| Finding | Fix in the tree | Proof |
+| --- | --- | --- |
+| Dur-Kurigalzu reads as a pristine Mesoamerican pyramid | Plate regenerated; alt now says squat, battered, eroded mudbrick ziggurat with a temple cella | Alt test; appearance is human-only in the art ledger backlog |
+| Mohenjo-daro is one courtyard with goats | Plate regenerated; alt now says city-scale citadel, Great Bath, grid and granary | Alt test; appearance is human-only in the backlog |
+| Emar borrows the intro’s road/gate plates | Emar’s intro now uses its own `art.emar.road`, `art.emar.hero`, `art.emar.gate`, `art.emar.market`; hero has road and wall | Own-plate/one-per-beat test plus `beatArt.test` |
+| Ugarit’s palace gate is a niche with cats | Alt now has open leaves, guard, scribe’s board, lamp and palace wall | Alt test; the picture itself is human review (hash awaits) |
+| Hinge never explains itself | Opening says “joint a door turns on”, with Hittite north/Egyptian south and cargo changing hands | Hinge test |
+| Carchemish viceroy called “the Hittite king” | Emar intro says the king of Carchemish and Emar’s own king; dossier says the viceroy is not Emar’s king | Two-kings test (intro and dossier) |
+| Ilu-habdu’s crossing, wage and no reminder | Wage lines name the Cyprus crossing; checkpoint is scoped to that route; settled outcomes set `guide.wage-settled`; `after-crossing` returns to the rail | Ilu crossing and return-beat tests |
+| Kinyras opens on “You again” | First visit starts `greet`; every path to `again` is conditioned | New gating test plus `dialogue-memory.test` |
+| “Any word of Sibtu?” is unconditional | The answer is gated on not having met her | Sibtu test |
+| The name in the hymn stages where you stand | `evt.ugarit.mystery.place` is the temple | Mystery test |
+| The gate talks about the tablet but offers none | `after-answered` has the sealed-tablet answer leading to `tablet-handed` | Tablet test |
+| Probe nodes have no way back | The model gate rejects a probe that neither returns nor ends | `gates.test` probe test |
+| Picture height follows each ratio | One `ArtPlate` frame with a fixed measure; no `.beat-art img` | `reader.test` layout contract |
+| Region map redraws the world | Regional view uses its own bounds, region places and region terrain | `map.test` regional tests |
+| Emar has no cast and one waypoint event | Emar has three named cast; the inland road has two waypoint events | Cast/waypoint test plus `destination-matrix.test` |
+
+The eight human plate re-looks are the only red in `pnpm check`; the source and content
+suite is green at 2,530 tests in 146 files, and the preflight is 17/17.
+
+## 2026-12-04 — M9b pivot — depth, gaps and the long term
+
+- The design owner made the pivot explicit: depth is the world, story, characters,
+  culture and a changing world, not mechanical complexity. The reference games are
+  recorded in `docs/design/aims-and-means.md` §12.
+- Added `docs/DECISIONS/ADR-0047-depth-lives-in-the-world.md`: a mechanic needs a
+  pillar decision, the four scope questions and a cut; the existing loop is the limit.
+  The dialogue/situation/hub rules and the human-only art limit are part of the
+  decision.
+- Added `docs/design/the-pivot.md`: what changes, what stays, the evaluation test,
+  the reference-game borrow list, a 14-row gap register, a 12-row long-term concern
+  table, milestone implications and eight open questions for the design owner.
+- Updated `docs/PLAN.md` §8, the risk table and the document map; linked the decision
+  from `docs/design/aims-and-means.md` and the documentation index; corrected
+  `docs/STATUS.md` health to 32/33, 2,530 tests / 146 files and the eight stale art
+  reviews. No review was invented and no gate was weakened.
+- Verification: `pnpm docs:check` 0; `git diff --check` clean. The full `pnpm check`
+  remains 32/33, with `art:review` the only human re-look gate; `pnpm test` is 2,530
+  tests in 146 files. Nothing was staged, committed, pushed, merged or opened as a
+  pull request.
+- Open: the 252 legacy plates and eight re-looks; the M9-T08 Gate C session remains
+  paused; the M9b road, town board, Thread gate and survival scenes remain active.
+
+## 2026-12-04 — M9b pruning: seven return scenes became portrait epilogues
+
+The pivot made the authored-sequence debt visible: seven `.again` scenes repeated their
+first meeting beat for beat, each with a full scene contract and its own card/brief, while
+adding no new choice. They are now one-beat portrait epilogues outside the story plan.
+
+- Deleted the seven duplicate return graphs and their 28 generated files (fourteen
+  briefs, seven cards, seven critiques). The seven epilogues each have one `return`
+  node, two terminal choices, `ending: true`, no `scene` contract, and read the
+  speaker's portrait.
+- Kept the seven recurring cast members and their `.again` appearances; `cast:matrix`
+  and `model:check` stay green because the returns are still real dialogue. The seven
+  portrait plates moved from the legacy backlog to reviewed plates.
+- `content:guard` was updated for the changed answer mechanics, `docs:sync` regenerated
+  the scene pages and the choice baseline was renewed; `story:check`, `card:check`,
+  `docs:check`, `prose:lint` and `content:lint` are green.
+- Verification: `pnpm art:review` 0 problems after looking at the eight plates whose
+  prose had changed; `pnpm check` 33/33; `pnpm test` 2,530 tests in 146 files;
+  `git diff --check` clean. Nothing was staged, committed, pushed, merged or opened as a
+  pull request.
+- Open: the 245 pre-contract plates still need human verdicts; the M9-T08 Gate C session
+  remains paused; M9b's town board, road strip, Thread gate and survival scenes remain
+  active.
+
+## 2026-12-04 — the travel minimap, looked at while a journey runs
+
+- Added the Journey-screen crossing map on the shared sketch: the Natural Earth coast,
+  borders and rivers, the authored route path, a day-driven marker, endpoint rings, passed
+  stops, the next stop and a progress bar with the same day/remaining caption.
+- Route waypoints gained optional lon/lat; every packaged crossing authors its stops, and
+  `MapRouteView` now carries the projected path instead of a straight from/to line.
+  `deriveTravelMap` clamps elapsed days and reverses both path and stop order on a return
+  crossing.
+- Looked at the running app at departure, day 3 and arrival at 1280 and 768. Fixed the
+  three visual defects the screenshots exposed: the marker/stop radii and stroke widths
+  were route-unit sizes that became hundreds of pixels under the tight viewBox; the map
+  window was nearly square and squeezed the coast into a column; and an undefined `--paper`
+  token made the destination and origin rings black. The narrow card also drops its
+  duplicate end names so the heading does not wrap into four lines. Final screenshots:
+  `screenshots/journey/journey-day0-1280-v2.png`, `journey-day2-1280.png`,
+  `journey-day5-1280.png`, `journey-day0-768-v2.png`, `journey-day2-768.png` and
+  `journey-day5-768.png`.
+- The map keeps the shared picture frame: `TravelMap` passes the route to `<Sketch>` and
+  content cannot size the picture. Journey remains inside its budget at 1280 and 768.
+- Verification: `pnpm check` 33/33 gates; `ui:check` 0 problems; `ui:measure` journey
+  1 / 1 at 1280/768; focused map and rendered-app tests 45/45; `git diff --check` clean.
+  Nothing was staged, committed, pushed, merged or opened as a pull request.
+- Open: the human-only art backlog is unchanged.
+
+## 2026-12-05 — questlines: a capped board and one next line
+
+- Added `deriveTownBoard` to the derived Thread ledger: it keeps open or waiting threads
+  whose return place is the current port, shows at most five and reports the rest as hidden.
+  The Journal's Threads tab now leads with **At this port** and folds the full ledger under
+  **All threads**, so more authored questlines live in more ports rather than in one longer
+  list. No quest object, state or save field was added.
+- Wrote the questline rule in `docs/design/road-and-quests.md` §6 and linked it from
+  `docs/design/aims-and-means.md` §12: branching happens inside a scene, each route names
+  its cost before the choice and its consequence after it, every branch converges, and no
+  branch creates a second thread. Cyberpunk 2077 is the clear-next-job reference;
+  Caravaneer is the small-board reference. The existing situation gate already enforces two
+  to three routes with a non-violent route.
+- Added `docs/DECISIONS/ADR-0049-questlines-are-capped-threads.md` and its README row:
+  a questline is a Thread, the port board is capped at five, branches are scene-local and
+  converge, and clarity is a cost rather than more text.
+- Added a planted test in `src/content/thread-ledger.test.ts`: six local threads produce a
+  five-row board with one hidden, and a closed contract stays in the ledger but leaves the
+  board.
+- Verification: `pnpm test -- src/content/thread-ledger.test.ts`; `pnpm typecheck`;
+  `pnpm model:check`; `pnpm check`; `git diff --check`. Nothing was staged, committed,
+  pushed, merged or opened as a pull request.
+- Open: the road strip, the Thread gate and the studio/scenario proof; M9b-T03 remains open.
+
+## 2026-12-05 — the dialogue gate, tightened and pinned
+
+- `pnpm model:check` now owns all five dialogue-shape rules content-agnostically: a repeat
+  node needs a condition; a named character or fact needs a meeting/knowledge condition,
+  not merely any condition; a scene event needs a place (or `anywhere` with a reason), and a
+  destination/route scope cannot stand in for one; a probe node returns or declares
+  `ending`; an unreferenced object is an error.
+- The stricter place rule exposed 33 scoped scene events without a place. Each now names
+  its authored stage; the travel encounters use `anywhere` with the reason that they can
+  find the traveller on any leg. The one named guide whose only gate was the hiring flag
+  now says "the guide" in the choice text instead of naming Ilu-habdu; no rule was
+  weakened and no exposition was added.
+- `tools/gates.test.ts` has a deliberately bad fixture for each rule and a passing fixture
+  for the guarded repeat, the named place, and a probe that returns or ends. In
+  particular, a scope-only scene is now rejected, and a named person gated only on money
+  is rejected.
+- `src/content/ugarit-scroll.test.ts` plays the corrected Ugarit scroll through the real
+  engine: Kinyras opens `greet` and reaches `offer`, never `again`; Amnit offers
+  “Any word of Sibtu?” before `sibtu.met` and disables it afterward with the reason; the
+  mystery stages at `act.ugarit.temple`; every Ugarit probe node returns or ends.
+- Kinyras, Sibtu, the mystery staging, Hannu's tablet and the probe exits were already
+  corrected in the authored content; this pass tightened the gate and pinned those fixes
+  rather than re-authoring them.
+- Verification: `pnpm exec vitest run src/content/ugarit-scroll.test.ts
+  src/content/m9-t08b-playtest.test.ts tools/gates.test.ts` 79/79; `pnpm model:check`
+  44 characters, 95 dialogues, 0 errors; `pnpm typecheck`; full `pnpm check` 33/33; live
+  `ui:check` at 1280/768; `git diff --check`. Nothing was staged, committed, pushed,
+  merged or opened as a pull request.
+- Open: the road strip, the Thread gate, the studio/scenario proof and the T05
+  conversation-hub conversion; M9b-T03 and T04's remaining pieces stay open.
+
+## 2026-12-05 — the dialogue gate, proven by removal
+
+- Disabled each of the five dialogue-shape rules in turn behind a temporary
+  `MODEL_MUTATION` flag and ran the full suite. Every removal failed: repeat ->
+  `rejects a repeat node reachable without a condition` naming node `"again"`;
+  named -> the three named-person/fact tests naming `char.sibtu` and
+  `fact.test.road`; scene -> naming `evt.test.scene`; probe -> naming node
+  `"open"`; object -> naming `object.test`.
+- The scene and object failures did not name their key inside the message, so both
+  gate messages now quote the event/object id and the tests assert that exact
+  text. All five rules are restored; no `MODEL_MUTATION` branch remains.
+- `src/content/ugarit-scroll.test.ts` now drives the corrected scroll through the
+  resolution code: Kinyras and Sibtu through `startDialogue`/`deriveScene`/
+  `resolveChoice`; the mystery through `applyEvent`, asserting `pending.place` and
+  the traveller's unchanged location; every all-probe Ugarit node is driven until
+  it returns to its opening node or the scene closes, rejecting blocked or looping
+  probes.
+- Verification: `pnpm check` 33/33 gates, live `ui:check` at 1280/768;
+  focused `tools/gates.test.ts` + `src/content/ugarit-scroll.test.ts` 65/65;
+  `git diff --check` clean. Nothing was staged, committed, pushed, merged or
+  opened as a pull request.
+- Open: the road strip, the Thread gate, the studio/scenario proof and the T05
+  conversation-hub conversion; M9b-T03 and T04's remaining pieces stay open.
+
+## 2026-12-05 — the probe rule, strict again
+
+- `model:check` now proves a probe node reaches its hub through authored choices
+  (opening node or remembered entry), or declares `ending`. Any `next` is no longer
+  enough, a `nextDialogue` is not a hub, and a clean scene close further down is not a
+  substitute for `ending`.
+- The strict rule exposed seven Ugarit probes. Amnit's `inland-road` and `sibtu` answers
+  now return to the gated `again-harbour` entry; Yada's `north` basket returns to
+  `shelves`. The mystery's `east`, Sibtu's `story` and the hymn's `wants` genuinely
+  resolve, so they declare `ending: true`.
+- Returning to `again-harbour` made that repeat entry reachable, which exposed a second
+  real defect: the return choices needed the same `amnit.harbour` condition as the
+  entry. They now carry it, and the repeat gate passes.
+- The return path also cleared one lesson-debt node. `tools/lore-matrix.test.ts` now
+  expects 8, not 9, and asserts `again-harbour` is no longer debt.
+- `tools/gates.test.ts` pins the strict failure (answer only, answer tree ending,
+  `nextDialogue`), the two-edge hub return, and the existing return/ending fixtures.
+- Mutation proof: restoring “any next” failed the two clean-close tests; disabling the
+  probe rule failed four tests. Every failure named `probe node "open"`. Both mutations
+  were removed, with no `MODEL_MUTATION` branch left.
+- `src/content/ugarit-scroll.test.ts` drives every all-probe Ugarit node through
+  `deriveScene`/`resolveChoice`, choosing the authored hub path and asserting `hub`, or
+  choosing a closing branch and asserting `closed` only where the probe declares
+  `ending`. Blocked, looping and clean-close-without-`ending` probes fail.
+- Bookkeeping: `content:guard --update` records the changed mechanics and reason;
+  `docs:sync` regenerates `flags.md`; the three new answers are baselined in
+  `coverage:choices` with a reason; `locale:extract` regenerates the new text keys.
+- Verification: focused `tools/gates.test.ts` + `src/content/ugarit-scroll.test.ts`
+  69/69; `pnpm model:check` 0 errors; `pnpm check` 33/33 including live `ui:check` at
+  1280/768; `git diff --check` clean. Nothing was staged, committed, pushed, merged or
+  opened as a pull request.
+- Open: the road strip, the Thread gate, the studio/scenario proof and the T05
+  conversation-hub conversion; M9b-T03 and T04's remaining pieces stay open.
+
+## 2026-12-05 — the post-pivot caravan prototype is gone
+
+- Removed `src/ui/caravan/` — `CaravanSlice.tsx`, its local `model.ts` and `model.test.ts`.
+  The `?caravan=1` surface was an opt-in layout experiment, explicitly not the M9b
+  implementation, and the campaign never read it.
+- Removed the App-only branch and import, and the 9,485-character `.caravan-*` style
+  section. No campaign screen, content file, test or E2E check referenced the prototype.
+- Audited the source import graph for other orphaned modules; the only hit was the
+  `src/engine/qa/index.ts` barrel, which tools import through `../src/engine/qa`. No other
+  source file lacked an importer.
+- Audited tools not named by `package.json`, `check.mjs` or another tool. The only one is
+  `tools/m9-t06b-audit.ts`, which still derives the open M9-T06b checklist, so it was kept.
+- Kept the old `m9-act1-road` simulation scenarios: they are tracked live regression
+  coverage for the current engine, not artifacts of the retired one-scene crossing.
+- Updated `docs/STATUS.md` to say the prototype was removed rather than paused.
+- Verification: `pnpm check` 33/33 including live `ui:check` at 1280/768 and the full test
+  gate; `git diff --check` clean; no caravan references remain. Nothing staged, committed,
+  pushed, merged or opened as a pull request.
+
+## 2026-12-05 — the map is the hub
+
+- The Map screen became one map at three depths. The row now reads World · Region · This
+  place, Region is disabled without a region, and the region the traveller stands in is the
+  one shape that zooms (`onZoomRegion` / `zoomRegionId` on `Sketch`).
+- Choosing a mark on the world or regional sketch opens one `MapPlaceCard` under the
+  sketch: the road and its days, the trade hint, the threads that answer there, and the
+  actions the map can take (Choose a passage; Walk the quarter or See this region). A
+  building on the quarter sketch opens a `QuarterCard` with its description, its shut
+  gates and the people present, each with Speak; the place list still enters directly.
+- `deriveTradeHint` (`src/engine/economy/market.ts`) is the one new rule. It compares
+  today's price here with what a market pays there and names no price at a port the
+  traveller has never traded in. `market.test.ts` covers a port never stood in, a
+  profitable market ordered best first and capped at four, and the same stall showing no
+  margin.
+- The direct-crossings strip stayed, but as the card's default (nothing chosen) below the
+  sketch rather than above it, so the map comes first. The Roads screen still owns
+  booking, because a fare, a departure and a cargo limit need the room.
+- `feedback:check` was already failing before this pass: it still named `art:review`,
+  which the art-ledger wiring had replaced. The finding now points at
+  `art:ledger --check`, the gate that enforces the plate review contract.
+- Recorded the comparison and the exchanges in `docs/design/road-and-quests.md` §10, and
+  the screen in `docs/STATUS.md`.
+- Verification: `pnpm check` 33/33 in 67.5s including live `ui:check` (default map
+  1.06556 at 1280 / 1.14667 at 768, 0 problems); `pnpm test` inside that gate 29 market
+  tests and 22 render tests green; `prettier --check` clean on the four changed source
+  files. Nothing staged, committed, pushed, merged or opened as a pull request.
+
+## 2026-12-05 — every plate stands behind a named doubt
+
+The plate review contract in `docs/ASSETS.md` §2.12.1 said only a human look could
+discharge a legacy plate, so 245 of the 265 entries were sealed debt with no owner of the
+work. The design owner authorised a full agent visual review; ADR-0050 records what changed
+and what did not: a look still records its prose or alt hash, a residual is still not a
+pass, and a human look is still the only promotion.
+
+- 245 plates were opened at full size and reviewed one at a time against their beat prose.
+  The 79 standalone plates were compared with their authored alt under `plate:<id>`, which
+  needed `plateAlts()` (it now reads both quote styles) to hash that alt.
+- `content/art-reviews.json` v3 holds 265 reviews — 68 pass, 197 residual with named
+  doubts; `backlog` is empty, `backlogCap` 0 and `backlogSeal` the empty-set hash.
+  `pnpm art:ledger --check` and `--strict` are 0 problems.
+- Mutation proofs, each reverted: a blank verdict fails "review has no verdict"; a stale
+  beat-prose hash fails "prose changed since review (place:dest.byblos)"; an emptied
+  `reviewedAgainst` fails "used by place:dest.byblos, which is not in reviewedAgainst"; a
+  direct `<img>` fails "a reading picture bypasses ArtPlate"; an inline picture size fails
+  "a picture sets its own size inline".
+- The height proof found a real hole: a comment above `.art-plate` was glued to its
+  selector, so the height table never saw the rule and a grown height passed. The scanner
+  now strips comments first; two regression tests pin it, and a 20rem `.art-plate` fails
+  where the restored file is 0 problems.
+
+## 2026-12-05 — a price is learned before it is hovered
+
+The map card drew the line at knowledge correctly but left only one channel into a price:
+standing in the market. A broker could not tell you what Emar pays, and a driver just back
+from the road could not say what Cyprus will take. The honest fix was an authored telling,
+not exposing the market (ADR-0051).
+
+- `hearPrice` is a new DSL atom: `{ destination, item, price, source?, reliability? }`
+  writes `knowledge.prices[destination][item] = { price, day, source, reliability }` and
+  emits `PriceHeard`; the told figure is knowledge with a day and a teller's worth.
+- `deriveTradeHint` uses a told price only at a port the traveller has not traded in, and
+  the card says "told on day N"; a stood-in market always answers over a claim, pinned by
+  `deriveKnownPrices` and a test that proves the market's own figure wins.
+- The hover is a convenience, not a channel: `deriveKnownPrices` feeds a mark's `<title>`
+  with prices already seen or told, for goods in the hold only. A mark with nothing known
+  keeps its name and nothing else.
+- One authored channel ships: Ilu-habdu at the rail repeats what a driver from Emar said,
+  grain at fourteen, reliability 0.6 — a second-hand telling, invented for play.
+- Tests: 172 in the market and effect suites, including the told-price hint, the
+  precedence of a stood-in market, and the told record with its day and source.
+  `content:guard` re-locked the mechanics fingerprint with the ADR-0051 reason;
+  `content:lint` 528 entities 0 errors, `model:check` 0 errors.
+- 2026-12-05 · The map card is checked, and a told price that pays nothing is a tip.
+  The one place chosen on the map moved to a store seam (`mapPlace`), and the measure
+  page reads it from the address, so `ui:check` reads the card under the sketch for a
+  chosen place and for the port the traveller stands in without a pointer on a mark.
+  `TradeHintView` gained `tips`: a told figure the paying lines do not show stays in the
+  card as "Told to you there", with its day, so a run can be planned on a number that
+  pays nothing yet. Tests: 75 in the market, render and ui-check suites; `ui:check` 0
+  problems with the card read live.
+- 2026-12-05 · Prices are macro-stable by owner decision. No supply, demand or
+  industry simulation: a purchase or a sale leaves a stall's price and stock where they
+  were (a new test buys grain and re-derives the same number), and only an authored
+  macro change — a war, a drought, a famine, a season, an observance, a local state, an
+  event consequence — moves a price. Recorded in ADR-0036 consequences and the
+  `market.ts` header, so a later agent does not add per-trade drift.
+- 2026-12-05 · Playtested the pivot as a trader, end to end, in the running build
+  (agent session, not human evidence). Report: `docs/playtests/agent/2026-12-05-trader.md`.
+  The trade loop closes honestly (2 grain at 4, crossing 8 + 1 clerk, room 3, 1 grain
+  at Cyprus 6, silver 17), but the first crossing hangs on one answer in Tiro's
+  "What will it cost?" branch while the same fare is told in a sibling branch that
+  opens nothing; Food rises 5 → 6 across the crossing; the fare says 3 days and the
+  harbour is reached on day 7; ~22 clicks precede the first usable screen; the
+  "First step" banner and the "moment closes" quote repeat. Deterministic pre-pass:
+  0 errors, 105 warnings; persona long-runs never leave Ugarit (1 destination,
+  200 years), so they are not loop evidence.
+- 2026-12-05 · The prose is plain now. The owner read the build and asked for no more
+  simile or metaphor: a comparison makes the reader build the picture for no reason.
+  All 70 comparisons across 57 pack files were rewritten as statements — Tiro's opening
+  is "He is mending a rope that does not need mending. He does not look up." — and the
+  rule is a gate: `prose:lint` scans every authored JSON string, not only dialogue,
+  and fails "as if", "as though", "the way a" and comparison "like a", while a liking
+  verb passes. Recorded in ADR-0052 and `docs/CONTENT.md` §4. Tests: 5 in the new
+  `tools/prose-lint.test.ts`.
+- 2026-12-05 · The plain rewrite reached the art ledger: 59 plates whose prose changed
+  were looked at again at full size, 83 passage hashes re-pinned, and two claims
+  corrected to what the pictures show — Amnit holds a clay tablet beside two jars (no
+  stone weight or balance), Tiro has bare hair and a rope coil (no head-band or steering
+  oar). Generated docs, the mechanics fingerprint and the benchmark pages were
+  regenerated for the new prose.

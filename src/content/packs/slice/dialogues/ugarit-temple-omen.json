@@ -20,7 +20,8 @@
           ],
           "next": "answer",
           "id": "owe-no-one",
-          "intent": "refuse"
+          "intent": "refuse",
+          "outcome": "You tell her you owe no one here. The choice is made, and it will be remembered."
         },
         {
           "text": "Pour a little water into her bowl.",
@@ -38,7 +39,8 @@
           ],
           "next": "poured",
           "id": "pour-water",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You answer: Pour a little water into her bowl. Those who count such things will remember."
         },
         {
           "text": "Ask her name.",
@@ -56,7 +58,9 @@
     },
     "answer": {
       "text": "She says the man she waits for is not late; he is early, and that is the difficulty. She sets the bowl down on the threshold and does not ask again. The lamp does not move.",
-      "beatArt": ["art.ugarit.temple"],
+      "beatArt": [
+        "art.ugarit.temple"
+      ],
       "choices": [
         {
           "text": "Leave her to her waiting.",
@@ -68,7 +72,9 @@
     },
     "poured": {
       "text": "The water goes into the bowl. She looks at it for a moment, then at you, and says the cup is paid. She does not say by whom. When you look up, the threshold is empty and the bowl is dry.",
-      "beatArt": ["art.ugarit.belet-lamp"],
+      "beatArt": [
+        "art.ugarit.belet-lamp"
+      ],
       "choices": [
         {
           "text": "Go in.",
@@ -80,7 +86,9 @@
     },
     "name": {
       "text": "She says a name that is also the word for a lamp, or a word that sounds like one. The lamp gutters. By the time you have decided what you heard, the threshold is empty and the street is only a street.",
-      "beatArt": ["art.ugarit.temple"],
+      "beatArt": [
+        "art.ugarit.temple"
+      ],
       "choices": [
         {
           "text": "Go in.",
@@ -88,7 +96,8 @@
           "id": "leave-name",
           "intent": "probe"
         }
-      ]
+      ],
+      "ending": true
     }
   },
   "provenance": {

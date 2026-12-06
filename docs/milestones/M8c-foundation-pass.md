@@ -32,7 +32,7 @@ economy system, save-format change, UI redesign or localization work.
       report stale entries separately.
 - [x] Add `--update --reason <text>` so baselining is an explicit review action.
 - [x] Triage current findings: author Ilu-habdu's wants and fears, give each faction its
-      territory, and baseline only reasoned exceptions (the off-screen Kinyras II, silver
+      territory, and baseline only reasoned exceptions (the off-screen Pygmalion, silver
       and the palace seal having no market row).
 - [x] Keep `--strict` and the art-debt cap; add no broad ignore switch.
 

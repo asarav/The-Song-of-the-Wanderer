@@ -1,0 +1,21 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "faction.hattusa.court",
+  "name": "The court at Hattusa",
+  "type": "court",
+  "territory": [
+    "dest.hattusa"
+  ],
+  "interests": [
+    "keeping the border garrisons supplied",
+    "tablets that agree with the seal",
+    "hearing appeals before they become feuds"
+  ],
+  "description": "The king’s household and the scribes who turn his will into tablets. Its power is a written record and the road that carries it.",
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "Hittite court and tablet administration are documented; this body is a narrative abstraction."
+  }
+}

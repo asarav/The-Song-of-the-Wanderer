@@ -78,13 +78,14 @@ const arrival: Scenario = {
 
 describe('scenario runner public surface', () => {
   it('publishes both registries and the trace helpers', () => {
-    expect(Object.keys(SCENARIO_ACTIONS)).toEqual(['save'])
+    expect(Object.keys(SCENARIO_ACTIONS)).toEqual(['save', 'presentArcScene', 'runDirector'])
     expect(Object.keys(ASSERTION_MATCHERS).sort()).toEqual([
       'contains',
       'count',
       'equals',
       'length',
       'noRepeatPerDay',
+      'notContains',
       'order',
     ])
     expect(typeof formatTrace).toBe('function')

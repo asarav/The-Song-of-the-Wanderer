@@ -340,6 +340,21 @@ Rules:
   right name changes dialogue, never gates the main path.
 - Descendant recognition uses family stories and objects, not face memory.
 
+**One name, one person.** Two characters may not answer to the same display name. A
+numbered name (`II`, `III`, `IV`) is allowed only for a documented line of descent: the
+same family, born after the ancestor, numbered in birth order. `narrative:check` fails a
+duplicate without a numeral, a numeral with no ancestor, a numeral out of order or one
+whose family link is missing, so the People list never shows one name twice. A different
+person in another town is a different name, not a second take on the same one.
+
+**A person belongs to a place.** Every character declares a `culture`, and that culture
+must be one its home destination lists under `cultures`. The town's first listed culture
+must hold at least three residents in four: a harbor or a garrison may keep a minority
+from elsewhere — Kadesh keeps its Hittite officer — but a close-knit town is not a crowd
+of strangers. Names are checked against the culture's name stock, and appearance briefs
+name that region's garment construction, hair and beard convention; whether the painted
+face belongs to the place is judged in the art review against `docs/ASSETS.md` §2.11.
+
 **Implemented** (`narrative/recognition.ts`, ADR-0025): `recognise` runs at new game and
 on arrival. `met-before` needs a `metDay` and honours `minYearsSinceMeeting`;
 `family-story` and `token` need the fact or item named in `via`; `claims-divine` without an
@@ -507,6 +522,8 @@ consequence, a generational echo, and a connection to the world model.
 - [ ] Recognition rules, if any, with a mundane basis.
 - [ ] Knowledge: what they know, what they get wrong.
 - [ ] Voice notes and three concrete details.
+- [ ] Name is unique in the cast; a numeral only for a documented descendant.
+- [ ] Home destination lists this culture, and the town stays three-quarters its own.
 - [ ] Provenance tag.
 
 ## 15. The room

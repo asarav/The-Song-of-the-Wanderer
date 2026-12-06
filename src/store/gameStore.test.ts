@@ -37,7 +37,7 @@ describe('game store', () => {
 
     expect(state?.meta.difficulty).toBe('perilous')
     expect(state?.player.money).toBe(24)
-    expect(state?.player.stamina).toBe(6)
+    expect(state?.player.health).toBe(6)
   })
 
   it('paces a passage once per session, not once per save', () => {
@@ -142,6 +142,30 @@ describe('game store', () => {
     expect(useGameStore.getState().sceneExit).toBeNull()
   })
 
+  it('does not keep the closing card over the screen the player moves to', () => {
+    start()
+    for (let step = 0; step < 5 && useGameStore.getState().state?.narrative.pending; step += 1) {
+      useGameStore.getState().dispatch({ type: 'chooseDialogue', choice: 0 })
+    }
+    useGameStore.setState({
+      screen: 'place',
+      sceneExit: {
+        id: 77,
+        speaker: 'Shipti',
+        line: 'A night, and keep your cargo where you can see it.',
+        destination: 'The Cypriot harbor',
+        night: false,
+      },
+    })
+
+    // Going somewhere is an answer: the card used to sit over the next screen as a modal
+    // and swallow the first click. It must never hold the screen the player asks for.
+    useGameStore.getState().setScreen('destination')
+
+    expect(useGameStore.getState().screen).toBe('destination')
+    expect(useGameStore.getState().sceneExit).toBeNull()
+  })
+
   it('shows the night after a day and returns to day on waking', () => {
     start()
 
@@ -212,9 +236,7 @@ describe('game store', () => {
       node: 'ask',
     })
 
-    expect(useGameStore.getState().feedback).toBe(
-      'The palace at Ugarit will remember the favour.',
-    )
+    expect(useGameStore.getState().feedback).toBe('The palace at Ugarit will remember the favour.')
   })
 
   it('reports a rejection without changing the state', () => {

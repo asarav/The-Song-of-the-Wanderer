@@ -1,0 +1,37 @@
+{
+  "id": "evt.act1.mycena.temple",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The grave offering",
+  "description": "A woman sets a small cup at the edge of the grave circle and steps back without speaking.",
+  "scope": {
+    "destinations": [
+      "dest.mycena"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 7,
+  "pool": "temple",
+  "tags": [
+    "act1",
+    "mycena",
+    "temple"
+  ],
+  "effects": [
+    {
+      "flag": "act1.activity.mycena.temple"
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 destination dossier, general"
+    ],
+    "notes": "Destination-specific temple activity for Mycenae; invented for play."
+  }
+}

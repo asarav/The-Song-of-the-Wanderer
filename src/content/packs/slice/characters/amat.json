@@ -1,0 +1,26 @@
+{
+  "id": "char.kadesh.amat",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Amat",
+  "culture": "culture.levant.canaanite",
+  "pronunciation": "AH-mat",
+  "languages": [
+    "lang.canaanite"
+  ],
+  "home": "dest.kadesh",
+  "tier": "local",
+  "roles": [
+    "water seller"
+  ],
+  "presence": [
+    "dest.kadesh"
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented local water seller at dest.kadesh; walk-on texture, no dialogue graph."
+  },
+  "appearance": "An old water seller, bald with a white stubble beard, a cloth head-wrap, a bare torso above a coarse linen kilt tied with a rope, one hand braced on the worn leather yoke that carries two clay jars, rope sandals.",
+  "art": "art.kadesh.amat"
+}

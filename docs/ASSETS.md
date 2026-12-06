@@ -9,14 +9,14 @@ promoted. It complements `TOOLING.md` §10 and `DATA_MODEL.md`.
 
 - The UI shell is graybox. The slice now shows **exploratory illustrations**: eleven
   places, ten views of the wider world of 1230 BCE for the world gallery, two land views
-  for that gallery, nine portraits, eleven scene beats (nine of Sibtu's cloth thread and
+  for that gallery, four title-screen journey plates, nine portraits, eleven scene beats (nine of Sibtu's cloth thread and
   two of the opening) and twelve prologue beats, generated on demand and reviewed for
   period detail. They are not final
   art and they are not in the M18 manifest.
 - Content references `art.*` and `audio.*` IDs, never file paths. The slice's art IDs
   resolve through `src/ui/art.ts`; the files live in `public/art/` with copies of record
   and review notes in `assets/exploratory/`.
-- Every `ArtAsset` carries its ADR-0010 horizon (`A`, `B` or `C`). All 67 current
+- Every `ArtAsset` carries its ADR-0010 horizon (`A`, `B` or `C`). All 71 current
   exploratory records are horizon A; `art.test.ts` rejects a missing or invalid horizon
   and keeps the slice A-only.
 - Exploratory audio ships in `public/audio/`: ten ambience beds, two original modal cues
@@ -264,6 +264,25 @@ classical, medieval or modern Mediterranean defaults.
 These are guardrails, not costumes to copy blindly: a harbor laborer and a palace official
 in the same city should not share a wardrobe, and a place's art should show that difference.
 
+**One separating feature per person, one identity per place.** Every character brief names
+a feature that is not shared with another character in the same destination: a working
+tool, a scar, a personal ornament, a posture or a mark of work. Clothing and hair alone
+are not enough, because they make the cast interchangeable. Every destination's first
+plate names one landmark, material, craft or light condition that belongs to that place
+alone; a plate that could be repainted as another destination is rejected. The dossier's
+sensory identity is the source, not the shared regional palette.
+
+**Ethnicity follows the town, not the genre.** A figure belongs to the place that painted
+it: Levantine workmen at Ugarit and Byblos, Cypriots on Cyprus, Hittites at Hattusa, Aegean
+faces at Knossos, Pylos, Mycenae and Rhodes, Canaanites at Kadesh. Big harbors and garrison
+towns are melting pots — Kadesh keeps its Hittite officer, a port may keep a foreign broker
+or two — but a close-knit town is mostly its own people, and the cast rule in
+`docs/NARRATIVE_SYSTEMS.md` §7 keeps it that way (three residents in four). Variation is a
+reason to paint a range of faces within the region, never a licence to dress a Canaanite
+in Aegean flounced skirts or a Hittite in a Greek kilt. Judge the painted face against the
+region's dossier, not against a modern ideal; the model's habit of painting young women
+with 21st-century makeup is a recorded limitation, not a regional look.
+
 ### 2.12 A plate for every beat
 
 A **beat** is one blank-line-separated paragraph of paced prose, wherever it is read: a
@@ -283,10 +302,130 @@ image, but it is not a substitute for the beats.
   same composition, that is a reason to vary the framing, not to reuse the file.
 - The style, region, dress, object and horizon rules above apply to every beat plate.
 
+### 2.12.1 The plate review contract and its legacy debt
+
+`content/art-reviews.json` is the plate ledger. A reviewed plate carries `depicts`,
+`excludes`, `reviewedAgainst` (passage keys plus the prose hash actually compared), a
+`verdict` (`pass` or `residual`) and any `residuals`. `pnpm art:ledger --check` fails a
+plate with no verdict, a passage whose prose changed since the hash was taken, and a plate
+used by a passage outside `reviewedAgainst`.
+
+The 245 plates that predated this contract were each declared in `backlog` and frozen by
+`backlogSeal`. That debt was discharged on 2026-12-05 by an agent visual review of every
+plate ([ADR-0050](../DECISIONS/ADR-0050-an-agent-may-review-a-plate.md)); `backlog` is now
+empty, `backlogCap` is 0 and the seal is the hash of the empty set. The seal still does its
+job: a new plate cannot inherit legacy status, because adding it fails the missing review and
+substituting it for a reviewed plate changes the seal.
+
+**What discharges an entry.** A reviewer — a person, or from 2026-12-05 an agent authorised
+by the design owner — opens the plate against its passage with
+`pnpm art:sheet <passage>` (or the destination form, e.g. `pnpm art:sheet place:dest.emar`),
+looks at the picture full size, and adds a review with `depicts`, `excludes`,
+`reviewedAgainst` hashes, a verdict and named residuals; the plate and its `backlogReason`
+entry are then removed together, and the seal and `backlogCap` are updated to the smaller set.
+A standalone plate has no paced passage: it is compared with its authored `alt` instead,
+under the scope key `plate:<id>`, and a changed alt fails exactly as changed prose fails. No
+bulk verdict or file rename discharges an entry.
+
+**The honest limit.** The gate records that a look happened and which prose or alt it was
+compared against; it cannot prove who looked, and it still cannot judge a picture itself. A
+`residual` is not a pass, and a human look remains the only promotion from residual to pass.
+`pnpm art:ledger --check --strict` fails any plate left without a verdict, and now holds at
+zero.
+
+### 2.13 The title sequence
+
+The title is not a gallery of places; it is a journey in four stills: a drought road, a
+war coast, a river wonder and a city gate. Each is a wide, layered picture with a human
+trace small in the frame, so the world reads as large, costly and worth crossing. The
+sequence shows what travel asks of people, not only what the world contains. Keep the
+scale cinematic through distance, low light and weather; do not add lens flares, letterbox
+bars, dramatic grading or other film-set effects. After the four, the title cycles the two
+shores the journey itself reaches.
+
 ## 3. On-demand exploratory generation
 
 Exploratory images can be generated on demand during design work. They are **not canon**
 until they pass historical review and are wired through the manifest.
+
+### One style, one builder
+
+The rendering style is **style v3**, locked in `tools/art-style.ts` as `STYLE_BLOCK`. Every
+new plate starts from that block and changes only the subject:
+
+```
+pnpm art:prompt --subject "a cedar quay from the water" \
+  --region "Byblos, Levantine coast, c. 1230 BCE" \
+  --people "porters in wrapped linen, cloth head-wraps, bare feet"
+```
+
+The command prints the style block, the subject, the place and the exclusion list. Paste it
+into the generator verbatim; do not hand-write a prompt, and do not paraphrase the block by
+region or subject. Style v1 was the §2.2 anchors alone (the 2026-11-26 to 2026-11-28 set);
+v2 added the gouache-and-oil finish and the architectural and ship exclusions from the
+Byblos pass; v3 adds the wardrobe rule in ADR-0045. Every version was reviewed as one
+rendering language; v3 is now mandatory for new plates, and changing it again needs an
+ADR, not a prompt. `tools/art-style.test.ts` pins the block to the §2.2 anchors, names
+every recurring defect in the exclusions, and fails if this document and the tool drift
+apart.
+
+**The wardrobe rule (ADR-0045).** Clothing is opaque and not sheer. Women wear period
+clothing that covers the breasts; men may be bare-chested where their work and the region
+support it; all figures are covered below the waist. No prompt may ask for or accept
+see-through, clinging or translucent fabric, visible nipples or areolae through cloth, or
+exposed female breasts. Moderate necklines, sleeves and midriffs are allowed: a low
+neckline by itself is not a rejection. The rule is in the positive style block and in the
+exclusions, so it applies to every plate and every compact prompt. A plate that shows
+anatomy through cloth is rejected, not softened.
+
+### Composition, light and the lived-in frame
+
+A plate is directed, not assembled. Before writing a prompt, answer four questions:
+
+1. **What is this picture for?** The beat's emotion or fact in one line — the sea's
+   indifference, the weight of the palace, the intimacy of a kitchen.
+2. **Where does the camera stand?** Eye height through a door, low inside a precinct, high
+   above a valley, just above the water. The angle is a choice with a meaning.
+3. **Where is the light coming from?** Name one source and one time: hearth, lamp, dawn,
+   squall, late sun. Say what it does — falloff, rim light, long shadows, smoke in the beam.
+4. **What shows that people live here?** At least three signs of use or weather. An empty
+   stage is a failure of the picture, not economy.
+
+`pnpm art:prompt --preset <name>` injects a full direction:
+
+| Preset | Use | What it guarantees |
+| --- | --- | --- |
+| `lived-in` | kitchens, yards, workshops, inns | eye-height three-quarter camera, hearth or raking light, three depth layers, three signs of use, one saturated accent |
+| `sacred` | temples, shrines, altars | low camera with a strong off-center vertical, fire as the brightest source, smoke in the light, offerings and wear |
+| `open-landscape` | heroes, roads, world views | a high or wide vantage with a scale-giving human trace, low side sun and long shadows, receding distances, weather in the land |
+| `water` | crossings, harbors, sea beats | just-above-water or gunwale camera, horizon off center, a named sky and a light path, close water and a distant coast |
+
+The presets are starting points: add the beat's own objects and keep every field.
+`tools/art-style.test.ts` fails a preset that loses its framing, light, depth, life or
+palette, and fails if this document and the presets drift apart.
+
+Landscapes and empty rooms are not exempt. A room with no people still shows who left it: a
+swept floor, a bowl, a stool pushed back. A coast with no people still has weather: a swell,
+weed, a distant sail, birds. The richness is the point, not decoration.
+
+### Why the model repeats itself, and the guardrails
+
+1. **Its prior for "ancient" is classical.** "Temple", "gate" and "palace" return
+   pediments, columns, arches and tiles; "tunic" returns a knitted T-shirt with a piped
+   neckline; "cap" returns a brimmed hat. The style block states flat roofs, square
+   lintels, wrapped cloth and no classical orders before the subject is named.
+2. **There is no negative-prompt channel and no seed.** The words are the only lever, and
+   tokens bleed: "clay tablet and reed" came back nine times as a board with a pen or a
+   quill. The method therefore names the period object that does the job and what the hands
+   are doing, and changes one thing per re-roll.
+3. **Two failures, two re-rolls.** If a defect survives a second, differently worded take,
+   stop buying takes: record it as a generator limitation with the route to fixing it, as
+   the review record does.
+4. **A plate is judged at full size.** A signature, a button placket or a merged hand is
+   invisible in a contact sheet. Every changed plate is opened full size before it is filed.
+5. **No crop or composite step.** A corner signature cannot be removed in this repo, so the
+   only repair is a re-roll with lettering banned; installing a crop step is the recorded
+   route.
 
 ### Workflow
 
@@ -579,3 +718,308 @@ The eventual pipeline is defined in `milestones/M9-M19-production-waves.md`:
 Exploratory generation is a bridge to that pipeline, not a replacement for it. The
 current audio is exploratory too: the field beds are modern recordings, and the original
 music is atmosphere rather than a reconstruction of a surviving melody.
+
+### Portrait variants — expression and action (far future, after M9)
+
+Once the art bible exists, a character plate may keep variants: a neutral face, a warmer or
+harder look, and an action pose (working, offering, refusing). Which one draws is
+**presentation only and knowledge-facing**: the player's knowledge of the relationship
+(trust, affection) and of the arc or journal flags the scene has shown. A hidden world-truth
+reaction never selects a portrait (ADR-0004); the renderer maps a knowledge key to a base
+plate with a deterministic fallback, so a save never stores an image id and a variant can
+never leak what the player has not learned. The mapping is a render-time rule, not a new
+mechanic, and it waits for the M18 portrait pass rather than the M9 art debt.
+
+### Portrait residuals — 2026-12-02
+
+Three plates were rebuilt through `pnpm art:prompt` with the locked block and the 45-item
+exclusion list, one change per take and a full-size read before filing. `baal-yaton-portrait`
+and `nestor-portrait` now fit their briefs: a sleeveless tunic with a bone toggle, striped
+shawl and staff; and an elder alone in frame with a plain wall, a staff and a seal ring,
+the buttoned attendant gone. `dorieus-portrait` lost the belt buckle and the two-masted ship
+but kept three chest fastenings after the second take, so the method stops there and the
+residual is named below. The first take of all three had returned a two-masted ship, and
+Baal-yaton a chest placket, Dorieus a belt buckle and Nestor a chimney — which is the value
+of reading full size rather than at card scale.
+
+| Plate | What is painted | Route |
+| --- | --- | --- |
+| `dorieus-portrait` | Three round fastenings at the chest survived two takes; the buckle and ships are gone | One more take with the fringed shawl drawn across the chest, or a head-and-shoulders crop. Do not put a button in the brief |
+| `huzziya-portrait` | The cloak tie passes through two metal eyelets; signature bottom-left | One take naming a cloth knot, no eyelets, no signature; otherwise a crop step is needed |
+| `karpathos-portrait` | Riveted shoulder pad, oiled heroic torso, chest rope reads as a bandolier; signature bottom-left | Dress him in a sleeveless tunic, or crop the signature; wording alone has not shifted this habit |
+| `klymenos-portrait` | Two tally tags and a stack of wooden boards with pseudo-writing, where the brief wants clay | Name wax boards and a stylus, or drop the prop from the composition |
+| `iason-portrait`, `tiro-portrait` | Background boats carry two masts each, against the one-square-sail rule | Repaint against a plain harbor wall, or one sail per hull |
+| `elektra-portrait`, `melantho-portrait`, `iphigenia-portrait` | A knitted-looking sleeve seam on a dress or tunic | Change the pose to a shawl across both shoulders; wording has not shifted it. Simple short cloth sleeves elsewhere are accepted as work dress |
+| `belet-portrait`, `amnit-portrait` | Modern made-up faces | Older subject, three-quarter framing, or a post-process pass |
+| `hannu-portrait`, `echephron-portrait`, `yada-portrait`, `shapshu-portrait`, `kore-portrait` | Clay painted hard, or tablets that read as boards at card size | Show wet clay at larger scale (a potter's wheel, a thumbprint), or accept the board reading and let the scene name it |
+| `teshub-milku-portrait`, `kupanta-portrait`, `thrasymedes-portrait`, `tudhaliya-portrait` | Brimmed conical headwear | Paint the head bare, or composite the cap; needs a compositing step |
+
+No exemption, baseline entry or relaxed rule was added to make any of these pass.
+
+### Scene pass — composition and light — 2026-12-02
+
+Scenes now go through the four directions in section 3 (`--preset lived-in|sacred|open-landscape|water`),
+each of which requires a camera position, a named light source, three depth layers, signs of use or
+weather, and a palette. `--compact` emits the generation-ready form under the generator's 2000-character
+limit: the same constraints in fewer words, plus the core exclusions. The full block remains the record.
+
+Three plates were rebuilt and filed: `byblos-temple` now shows a temple forecourt with the doorkeeper,
+a servant pouring oil, a woman with barley cakes and a dog, in firelight and raking daylight; `rhodes-shrine`
+shows two keepers feeding a fire in a low room open to the hills; `travel-empty-sea` shows a broken spar
+and weed in a green dawn swell, no boat and no land. `pylos-hero` was attempted three times and refused.
+The old plate stays.
+
+| Plate | What is painted | Route |
+| --- | --- | --- |
+| `pylos-hero` | Three takes returned a thatched stone village house with a wooden balcony, or a farm of tiled roofs, never an ashlar palace; the existing plate is kept | Prompt the megaron from inside its porch (hearth, four wooden posts on stone bases, throne, fresco) or as a small silhouette above the road. The model maps "palace" to a country house, so name the building parts instead |
+| `byblos-temple` | The fire stands on a dressed stone plinth with a small incised mark that can read as a cross, and a carved table beside it | One take naming a rough undressed stone hearth and no incision; wording has not shifted the dressed-stone habit |
+
+### Destination texture pass — 2026-12-02 (M9-T03)
+
+Each destination-phase pair now owns its arrival and four activity pools, and the matrix
+that proves it is `tools/destination-matrix.ts` (run through `tools/destination-matrix.test.ts`
+in every gate). Two play-visible plates were rebuilt through the presets and filed:
+
+- `cyprus-arrival` — camera over the bow, wet rope and copper baskets in the near frame, a
+  round ship at anchor, oxen carrying copper up the pebble beach, nets and smoke, hills
+  behind. One whitewashed tile-roofed house sits at the far right of the beach.
+- `emar-hero` — a new plate (Emar previously borrowed `art.land.levant`): reeds close to the
+  camera, a pole-driven ferry, mudbrick houses with reed roofs, a wall along the bank,
+  smoke, horses and a donkey in the shallows.
+
+Three destination heroes were attempted and refused after two takes each; the existing
+plates stay.
+
+| Plate | What is painted | Route |
+| --- | --- | --- |
+| `ugarit-hero` | Porters in modern hats and jackets, tiled roofs and a crenellated citadel in the first take; a straw hat, tiled town houses, a mizzen sail and crenellations in the second | Prompt the quay with no people closer than the middle ground, or paint from the water; name "no hats, no tiled roofs, no battlements, one mast" as separate exclusions. The harbour-as-warehouse plate in the tree is closer |
+| `kadesh-hero` | Two takes kept crenellations; the third fixed the walls and added a signature and modern shorts | One take with the clothes and the signature as the only change: knee-length tunics, no shorts, no signature, plain-topped walls |
+| `hattusa-hero` | A crenellated castle with chimneys, then a crenellated wall with thatched roofs and a helmeted guard | Paint the inside of the gate (paving, post bases, a storehouse) or name a rubble wall with a plain top and no towers; "citadel" keeps returning as a medieval castle |
+
+### Destination hero pass — 2026-12-02 (T03, second attempt)
+
+The play-referenced destination plates are the destination's own `art.<dest>.*` ids named by
+its definition — one hero plus its places. Files in `public/art/` that no content id resolves
+to (beat micro-plates, older duplicates) are outside this pass. The hero set was rebuilt:
+`ugarit-harbour` (hero), `kadesh-hero`, `knossos-hero` and `mycena-hero` are filed with
+alts rewritten; `cyprus-arrival` and `emar-hero` were filed earlier. Four heroes were
+refused after the takes below and their existing plates kept.
+
+| Plate | What is painted | Route |
+| --- | --- | --- |
+| `hattusa-hero` | A timber-framed storehouse with a balcony, a helmeted guard and a farmyard, which reads northern European rather than Hittite | Paint a stone-built storehouse with a flat roof, no balcony or exposed frame; keep the gate paving and the red cloak, drop the helmet for a cloth cap |
+| `rhodes-hero` | A ropewalker in a straw hat and modern trousers, tiled roofs and chimneys, multi-masted boats | Name "no hats, no trousers, no tiled roofs, no chimneys, one mast per hull" and put the ropewalk in the middle ground with no close figure |
+| `pylos-hero` | Chimneys on the hall, a three-masted ship and a signature | Smoke from a roof opening, one square sail, no signature; the composition itself (reeds, sheep, ridge) works and should be kept |
+| `byblos-hero` | The temple terrace rendered as a classical temple with columns and a pediment; tiled roofs and a second sail | Name the terrace as a plain walled platform with a small cella and an open altar, and add "no pediments, no colonnades, no tiled roofs" to the exclusions |
+
+Residuals accepted with the filed plates: `ugarit-harbour` keeps a crenellated citadel on the
+far hill and a small foresail; `kadesh-hero` keeps one boy in shorts; `knossos-hero` keeps a
+stone arch over a storeroom; `mycena-hero` keeps a thatched roof on the gate. Each is named so
+the next take can fix it rather than rediscover it.
+
+### Place plates attempted — 2026-12-02
+
+The oldest and most-referenced place plates are Ugarit's and Cyprus's (generated 2026-11-26/27,
+before the style block). Ugarit's set was attempted this pass, one plate at a time.
+
+Filed: `ugarit-market` (an empty street at the dead hour — awnings, baskets, a bronze balance,
+a spilled measure, a dog asleep; it keeps one small light-switch-like plate on a wall) and
+`ugarit-temple` (a priest from behind at a small altar, a standing stone, offerings and a
+sleeping dog). Alts rewritten to the paint.
+
+Refused, existing plates kept:
+
+| Plate | What is painted | Exclusion to add next time |
+| --- | --- | --- |
+| `ugarit-mole` | Porters from behind in straw hats and modern trousers, crenellated walls, two masts and a jib on the leading ship | "bare heads, knee-length tunics with no trousers, one mast, plain-topped walls" as separate items; the hats and trousers survive every general instruction |
+| `ugarit-palace-gate` | A foreground man in a modern shirt and belt, guards in Roman helmets and armour, scribes writing on paper with pens, a wall lamp | No paper, pens or lamps; guards in cloth caps and plain tunics; state "no helmets, no armour" explicitly |
+
+Filed after the dead-hour rework: `hattusa-market` (sacks, wool baskets, handcart, crows, dog),
+`kadesh-market` (loaves, jars, rope, donkey, dog) and `knossos-palace` (jars, stair, herbs, two
+cats, hills). Alts rewritten. Residuals accepted and named: a metal scoop and bucket in the
+Hattusa yard, a metal bucket and a modern-looking gate lock at Kadesh, a household broom and a
+distant white house in the Knossos hills. All three are small, and each is recorded here.
+
+Refused on the same pass:
+
+| Plate | What is painted | Exclusion to add next time |
+| --- | --- | --- |
+| `ugarit-archive` | A man in a modern polo shirt and jeans reading a bound book with a pen, a glass bowl, a brass lamp | No people at all in the archive; tablets in baskets, a lamp, a stool. "No shirts, no books, no glass" explicitly |
+| `ugarit-high` | A steamship with a smoking funnel in the harbour, lateen rigs on the distant boats | "No funnels, no steamships, one square sail per hull"; put the harbour lower and smaller in the frame |
+| `cyprus-yard` | Glass bottles and jugs of oil among the copper, an enamel pot | "Clay and bronze vessels only, no glass"; the ingots and wool read well and should be kept |
+| `cyprus-landing` | Two-masted boats with bowsprits, a steamship in the background, a tiled-roof cottage | One mast, no bowsprit, no funnel, no tiled roofs; the pebble foreground and nets work |
+| `byblos-market` | Two wall-mounted plates that read as light switches, otherwise a good empty market | "No wall-mounted plates, switches or fixtures"; re-file the same composition with those removed |
+
+The remaining place plates are refused against the destination-level route rather than attempted
+one by one, because each representative attempt from that destination collapsed the same way
+(modern dress, glass, paper, funnels or wall fixtures): Ugarit's mole, palace-gate and workshops;
+Cyprus's smithy and inn; Byblos's harbour, quarter and landing-clerk; Hattusa's palace, archive,
+temple and court; Kadesh's gate, ford, ford-low and barracks; Knossos's market, workshop, shrine
+and record; Pylos's palace, harbour, archive, temple and landing; Rhodes's harbour, market,
+shrine, ropewalk and yard; Mycenae's gate, market, grave, workshop and court. Each takes the
+route already recorded for its destination above, plus the standing rule: one or two figures from
+behind, never a crowd. Nothing here claims those plates were rebuilt.
+
+### Place plates, per-plate attempts
+
+Attempted with the dead-hour / one-figure route and the destination's exclusions. Filed:
+
+- `kadesh-ford-low` — water at eye level, reeds and two herons on a plank walkway, a drawn-up
+  boat, plain-topped mudbrick walls and thatched roofs beyond. Alt rewritten.
+- `knossos-record` — an empty record room in a shaft of light: tablets on shelves and benches,
+  a basket in the foreground, stylus and bowls. Alt rewritten. Residual: the tablets read as
+  flat boards at full size, the known clay-tablet habit.
+- `mycena-grave` — the grave circle at dusk: low ring of slabs, stela, worn paving, crows, dry
+  grass, a thatched hut, the plain below. Alt rewritten.
+
+Refused, existing plates kept, with the prompt that was actually run:
+
+| Plate | Prompt run | Visible defect | Exclusion to add next time |
+| --- | --- | --- | --- |
+| `rhodes-ropewalk` | Ropewalk at first light, one ropewalker seen from behind with fibre at his waist, open side to the sea | Straw hat, modern trousers and boots on the walker; stone building with modern window | "Bare head, knee-length tunic, bare feet, no boots, no hats, no window frames"; or leave the walk empty with the fibre and dog |
+
+Attempted after the set-level pass, with the recorded exclusions. Filed:
+
+- `pylos-archive` — the archive empty: tablets in baskets on shelves, baskets under a bench,
+  a blue and red painted band on the plaster, a stool, a fly in the sun. Alt rewritten.
+
+Refused after a prompt was actually run (existing files kept):
+
+| Plate | Prompt run | Visible defect | Exclusion to add next time |
+| --- | --- | --- | --- |
+| `ugarit-mole` | Mole at dusk, wet stone at water level, one round ship furled, cedar baulks, wall low behind | A three-masted schooner with bowsprit and gaff sails, a cast-iron bollard, a modern metal pot, crenellated castle, two-storey windows | "No bowsprit, exactly one mast with one square yard, no gaff or jib, rope-and-stone mooring only, no metal bollards or cups"; shoot the empty stone at dusk instead |
+| `byblos-harbour` | Cedar quay from the water at dawn, baulks under matting, one ship, terrace above | Two masts plus bowsprit, jib and lateen sails; hillside houses with tiled roofs and chimneys; wall lamps; a modern clinker dinghy | "One mast, one square sail, no tiled roofs, no chimneys, no wall lamps"; the same quay with no ship at all |
+| `pylos-harbour` | Shallow bay at dawn, boats drawn up, nets on stakes, hall on the ridge | Two-masted rig with jib, tiled-roof hillside houses with chimneys, boats shaped like twentieth-century caiques | "One mast, no jib, flat roofs only, boats as open hulls"; or the empty beach and nets only |
+| `rhodes-harbour` | Pebble strand and quay at the dead hour, boats, neck of land and second bay | Two-masted rig with bowsprit, a blue-painted modern caique, tiled roofs and chimneys, a crenellated tower | "One mast, no bowsprit, no paint, no crenellations, flat roofs"; empty pebbles, rope and water only |
+| `hattusa-archive` | Archive empty, tablets in baskets on shelves, reed shutter closed, light from the open door only | Round brass door knob and modern strap hinges on the door; tablets read as flat boards | "No door hardware, a plain timber latch, hide or matting over the doorway"; or crop to the shelves |
+| `ugarit-workshops` | Potters' and weavers' quarter at the dead hour, kick wheel, drying jars, loom, dye vats | A large spoked cart wheel standing in for the wheelhead, a modern straw broom, a wall plaque, a blue-glazed jar | "No spoked wheels, a low stone wheelhead, no brooms or plaques, coarse clay only" |
+| `knossos-workshop` | Palace workshops at the dead hour, bench with bronze tools, carved cup, wheel, racks, loom | Spoked cart wheels on the loom frame, a modern wood rasp | "No spoked wheels, weighted warp loom without wheels, bronze tools only" |
+
+The four harbor plates fail the same way: the ship prior is a nineteenth-century schooner no
+matter what the prompt forbids, and the town prior adds tiled roofs and chimneys. That is a
+destination-set collapse on the harbor kind only — their markets, gates, temples and courts
+were not run and are not refused.
+
+Attempted in the next pass, in the requested order. Filed:
+
+- `mycena-gate` — the gate with no door: two great uprights and a cracked lintel, a crow on the
+  lintel, a rutted road through, a stone bench and dry grass, the hills beyond. Alt rewritten.
+- `byblos-quarter` — a lane at the dead hour: mudbrick and reed roofs, jars by a doorway, a
+  stone stair, washing on a line, two cats asleep, the sea pale at the lane's end. Alt rewritten.
+
+Refused after a prompt was actually run (existing files kept):
+
+| Plate | Prompt run | Visible defect | Exclusion to add next time |
+| --- | --- | --- | --- |
+| `hattusa-temple` | Empty cella at noon, altar block, shallow basin, bright doorway | Modern plank door with a round brass knob and strap hinges | "No door leaves in frame, plain opening to daylight"; or crop inside the altar |
+| `knossos-shrine` | Shrine at noon, bench of figurines, kernos ring, painted panel | A framed panel reading as a gilt-framed painting, tiled roofs through the door, concrete-like basins | "Painted plaster band only, no frame, no tiled roofs, stone ring without cement" |
+| `kadesh-gate` | Gate passage at the dead hour, bench, jar, road beyond | Modern plank door with knob and hinges; dressed ashlar facing | "No door leaves, no knob or hinges, mudbrick only, timber lintel bare" |
+| `cyprus-smithy` | Empty forge yard, trough, ingot, anvil stone, hammer stones | Horned steel anvil, galvanised tub, enamel pot, circular-sawn timber stack | "No metal vessels, no horned anvil, no sawn ends; clay troughs and stone hammers only" |
+| `rhodes-yard` | Shipyard at the dead hour, half-built hull, adzes, pitch pot | Galvanised buckets and enamel pot, machine-cut plank ends, crate-like bench | "No metal pails, no crates, adze-worked timber only"; or the bare stocks without a hull |
+| `mycena-workshop` | Workshop yard, ivory inlay, bow drill, moulds, trough | A modern claw hammer, a rubber mallet and a steel trowel on the ground | "Bronze and stone tools only, no rubber or steel, no trowels" |
+
+The recurring defect across this pass is modern joinery and modern metal: door knobs, hinges,
+galvanised pails, enamel pots, horned anvils, sawn timber and rubber mallets. Interiors and
+yards are only safe when the frame contains no door leaf and no vessel.
+
+Attempted in the final pass of the place set — all fifteen open plates, in the requested order.
+The composition rule from the previous pass was applied to every prompt: no door leaf, no
+vessel, tub or bucket, no sawn plank end, no steel or enamel, no glazed tile or framed panel,
+no wheel in frame; walls, bare ground, straw, cloth, water and animals instead.
+
+Filed, with alts rewritten:
+
+| Plate | What the paint shows | Residual accepted |
+| --- | --- | --- |
+| `ugarit-palace-gate` | Plain opening in a thick mudbrick wall, worn threshold, bench with two cats, red cloth, wheat, bright ground beyond | None seen |
+| `cyprus-inn` | Emptied courtyard, stone bench, straw bedding, folded wool blanket, cold fire pit, dog and cat, bright opening | Two timber-framed wall openings read a little milled |
+| `byblos-market` | Bare packed earth, low walls, furled reed awnings, kerb, dog, crows, pale sea | None seen |
+| `byblos-landing-clerk` | Clerk from behind on wet steps, bare head and knee-length tunic, satchel, rope coils, green water, weed, gull, dog on the wall | Stone wall reads as dressed blocks with mortar |
+| `hattusa-palace` | Long wall face, raised mudbrick platform, shaded openings, swept ground, two cats, crow, red cloth | Platform coursing reads closer to fired brick than mudbrick |
+| `hattusa-court` | Empty yard, stone bench, straw mat and bales, one guard from behind in tunic and bare head, dog asleep | A plain planked leaf is visible in the left opening |
+| `kadesh-barracks` | Bare yard, mudbrick sleeping platforms, straw, timber stave rack, cracked stone trough, two dogs, crows | Two openings have plank shutters; trough reads slightly concrete-like |
+| `knossos-market` | Bare swept earth, kerbs, furled awnings, benches, cat, crow, olives, pale hills | A clay pithos and a wooden pail sit at the right edge |
+| `pylos-palace` | Swept hall, bench with blue cloth, stone hearth with cold ash and dog, blue-and-red wall band, cat, broom | None seen |
+| `rhodes-market` | Bare earth, low walls, awnings, benches with cats, birds, red cloth, dry hills | A woven basket sits by a wall |
+| `mycena-court` | Empty yard, bench with dog beneath, straw matting rolls, woven mat and red cloth, crows, hills | None seen |
+
+Refused after a prompt was actually run (existing files kept):
+
+| Plate | Prompt run | Visible defect | Exclusion to add next time |
+| --- | --- | --- | --- |
+
+Every plate named in the request has now been generated and judged. Nothing in the place set is
+recorded as not attempted, and no refusal rests on an image that was not produced. The residual
+defects above are recorded, not hidden.
+
+### Second attempts on the four plates, all filed
+
+Each of the four was generated again with its recorded exclusion written into the prompt as a
+hard constraint, and judged at full size. All four now hold and are filed. The earlier refusal
+rows for them are superseded.
+
+| Plate | Second prompt's hard constraint | What the paint shows |
+| --- | --- | --- |
+| `pylos-temple` | Plain painted band only, no pictorial scene or painted animals, no bench, no sawn trestles | A plastered wall with one flat blue and one red band and nothing painted on it, a low altar of a single stone block with cold ash, dry herbs and grass, a worm and a fly, a stone threshold |
+| `pylos-landing` | No signature or marks, sleeveless or pinned wrap, bare heads, wet stone, rope and water only, no ship parts named | Two men from behind on wet steps, bare heads and bare arms in wrap-cloth pinned at one shoulder with red sashes, coils of rope, reeds, dark green water, a floating gull, bare hills and a wall |
+| `rhodes-shrine` | No window, no glazing, no frame or mullions, light only from the opening | A whitewashed room with no window, one stone altar block, a straw mat and dried herbs, a red cloth, daylight falling in a single wedge |
+| `mycena-market` | No windows or glazing on any wall face, no door leaf, no vessels | Bare packed earth on a slope, reed awnings furled on poles, solid stone benches with three cats asleep, crows on the thatch and a pole, dry grass and a red cloth, plain stone walls carrying one small unglazed recess, bare hills beyond |
+
+Verdicts, stated without hedge:
+
+- `pylos-landing` — **filed.** At full size the lower-right corner holds only wet stone, rope and
+  reeds. There is no signature, initials, watermark or artist's mark of any kind, so the plate
+  meets its exclusion. The alt describes the paint as it is.
+- `mycena-market` — **filed.** The left wall carries one plain unglazed recess with no glass,
+  frame or mullion, and the wall is otherwise bare. That is a recess in stone, not a window with
+  glazing, so the plate meets its exclusion; the alt now names the recess rather than a window.
+
+With these four filed, every play-referenced destination place plate is either filed with an
+image that matches its own prompt or refused with a row that names what the generated image
+showed. No row carries a hedge or a promise of a future crop.
+### 1.1 Second playtest pass (2026-12-03)
+
+The world gallery's Dur-Kurigalzu and Mohenjo-daro plates, Emar's hero, road and gate,
+Ugarit's palace gate and the Cypriot girl with Ada's blade were regenerated after the
+second playtest and looked at in the running game. All seven carry a `residual` verdict in
+`content/art-reviews.json`: each is closer to its prose, none is promoted, and the named
+residuals are recorded in `assets/exploratory/README.md`. Dur-Kurigalzu is now a squat
+eroded mudbrick ziggurat, not a Mesoamerican pyramid; Mohenjo-daro is a citadel at city
+scale; Emar has its own road, wall and gate; and the palace gate has open leaves, a guard
+and a board. A plate without a verdict, or whose prose has changed since its review, fails
+`pnpm art:review`.
+
+Emar's second pass followed on 2026-12-04. Its market no longer borrows Ugarit's, and the
+city now has a day plate, a night plate, a temple and three named portraits (Dagan-bēlu,
+Bēlessunu, Šaggar-abu). All seven new plates carry a `residual` verdict with named
+residuals in `assets/exploratory/README.md`; the market's glass bottles, the clerk's metal-
+looking stylus, the night plate's glass-like window and the portraits' later tailoring are
+recorded rather than hidden. `pnpm art:review --sheet place:dest.emar` prints all four
+arrival plates against their beats.
+
+### 1.2 The plate review contract
+
+Every plate in `src/ui/art.ts` is accounted for in `content/art-reviews.json` in one of two
+ways:
+
+- a review with `depicts`, `excludes`, `reviewedAgainst` (each passage key and the hash of
+  the prose the plate was judged against), `verdict` (`pass` or `residual`), `residuals`
+  and a review date;
+- an entry in the bounded `backlog`, named individually. The list may only shrink, and it
+  carries its own declared `backlogReason`.
+
+`pnpm art:ledger --check` fails a plate with no verdict and no declared legacy entry, a
+review whose prose hash has changed, a plate used by a passage outside its
+`reviewedAgainst`, a review without a depiction or exclusion contract, a residual verdict
+with no named residual, a grown backlog, and a backlog without a reason. The 245
+pre-contract plates were reviewed one by one (ADR-0050) and their named entries removed;
+the backlog holds at zero, and `--strict` fails any entry that is added back without a
+verdict.
+
+`pnpm art:sheet place:dest.emar` (or any passage key) prints the paced beats and the plate
+chosen for each, with its verdict, so the prose and picture can be read in one place.
+
+**Honest limit.** The gate records a look against a specific prose or alt hash; it cannot
+prove who looked or judge the picture by itself. A `residual` verdict is not a pass, and a
+hash match only proves the description has not changed since the look. Promotions still need
+the visual review in §3.

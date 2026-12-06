@@ -3,6 +3,13 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "name": "Canaanite coast and upland",
+  "names": {
+    "order": "given-first",
+    "elements": ["ahat", "amat", "ili", "qart", "sido", "abi", "nebet", "baal"],
+    "theophoric": ["shapsh", "milku", "yaton", "baal"],
+    "pattern": "A short household or trade name, often joined to the name of a power; the town names a person by household and patron.",
+    "exceptions": []
+  },
   "notes": "Harbor towns and inland tells tied by tribute, cedar, grain and obligation. The same household may answer to a local king and to a distant court.",
   "provenance": {
     "confidence": "plausible",

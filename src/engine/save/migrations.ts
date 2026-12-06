@@ -10,7 +10,7 @@
  * passes a traveller carries.
  */
 
-import { createInitialState, DEFAULT_DIFFICULTY, STAMINA_MAX } from '../state'
+import { createInitialState, DEFAULT_DIFFICULTY, HEALTH_MAX, SUPPLY_START } from '../state'
 import { seedStream } from '../rng'
 import type { GameState } from '../state'
 
@@ -92,7 +92,7 @@ function migrateV1ToV2(input: RawSave): RawSave {
  * v2 → v3.
  *
  * The traveller gained one light-survival track. A v2 run has no history of exertion,
- * so it opens at full stamina rather than at zero.
+ * so it opens at full health rather than at zero.
  */
 function migrateV2ToV3(input: RawSave): RawSave {
   const state = asRecord(input.state)
@@ -100,6 +100,11 @@ function migrateV2ToV3(input: RawSave): RawSave {
 
   const meta = asRecord(state.meta)
   const player = asRecord(state.player)
+  // v2 wrote the old reserve field. It is folded into Health here and removed, so a
+  // migrated save does not carry a second invisible number beside the visible track.
+  const rest = Object.fromEntries(
+    Object.entries(player ?? {}).filter(([field]) => field !== 'stamina'),
+  )
 
   return {
     ...input,
@@ -107,7 +112,7 @@ function migrateV2ToV3(input: RawSave): RawSave {
     state: {
       ...state,
       ...(meta ? { meta: { ...meta, saveVersion: 3 } } : {}),
-      ...(player ? { player: { ...player, stamina: STAMINA_MAX } } : {}),
+      ...(player ? { player: { ...rest, health: HEALTH_MAX } } : {}),
     },
   }
 }
@@ -550,6 +555,62 @@ function migrateV16ToV17(input: RawSave): RawSave {
 }
 
 /** Keyed by the version it reads, so a lookup is one line and a new version one entry. */
+/**
+ * v17 → v18: Health, Food and Water.
+ *
+ * v17's reserve field is already the Health track under its old name. It carries over
+ * as Health. A v17 run never had supplies, so it opens with the authored starting days.
+ * The old key is removed rather than left beside the new one.
+ */
+function migrateV17ToV18(input: RawSave): RawSave {
+  const state = asRecord(input.state)
+  if (!state) return { ...input, saveVersion: 18 }
+
+  const meta = asRecord(state.meta)
+  const narrative = asRecord(state.narrative)
+  const journey = asRecord(narrative?.journey)
+  const player = asRecord(state.player) ?? {}
+  const {
+    stamina: legacyReserve,
+    health: storedHealth,
+    food: storedFood,
+    water: storedWater,
+    ...rest
+  } = player
+
+  return {
+    ...input,
+    saveVersion: 18,
+    state: {
+      ...state,
+      ...(meta ? { meta: { ...meta, saveVersion: 18 } } : {}),
+      player: {
+        ...rest,
+        health:
+          typeof storedHealth === 'number'
+            ? storedHealth
+            : typeof legacyReserve === 'number'
+              ? legacyReserve
+              : HEALTH_MAX,
+        food: typeof storedFood === 'number' ? storedFood : SUPPLY_START,
+        water: typeof storedWater === 'number' ? storedWater : SUPPLY_START,
+      },
+      ...(narrative && journey
+        ? {
+            narrative: {
+              ...narrative,
+              journey: {
+                ...journey,
+                legs: Array.isArray(journey.legs) ? journey.legs : [],
+                leg: typeof journey.leg === 'number' ? journey.leg : 0,
+              },
+            },
+          }
+        : {}),
+    },
+  }
+}
+
 export const MIGRATIONS: Record<number, Migration> = {
   0: { from: 0, to: 1, migrate: migrateV0ToV1 },
   1: { from: 1, to: 2, migrate: migrateV1ToV2 },
@@ -568,6 +629,7 @@ export const MIGRATIONS: Record<number, Migration> = {
   14: { from: 14, to: 15, migrate: migrateV14ToV15 },
   15: { from: 15, to: 16, migrate: migrateV15ToV16 },
   16: { from: 16, to: 17, migrate: migrateV16ToV17 },
+  17: { from: 17, to: 18, migrate: migrateV17ToV18 },
 }
 
 /**

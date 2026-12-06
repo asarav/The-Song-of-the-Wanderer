@@ -22,7 +22,9 @@ Four movements, each with a hard gate:
    character arcs, lineages, knowledge, and the authoring/QA tooling that keeps a large
    world coherent.
 3. **Fill the world** region by region, each with its full chronology authored from the
-   start (M9–M14).
+   start (M9–M14). After the first region, M9b turns the journey itself into an authored
+event chain: legs, repeatable encounter archetypes, health and supplies, road skills and
+a derived Thread ledger. No tactical combat and no per-step survival meters.
 4. **Break it, rebuild it, end it** (M15–M17), then production (M18–M19).
 
 The slice is not a miniature of the final architecture. It is a vertical cut through it.
@@ -59,7 +61,8 @@ feature must first be proven by re-expressing existing slice content through it.
 
 | ID | Milestone | Outcome | Status |
 |---|---|---|---|
-| M9 | Act I — Eastern Mediterranean | Aegean, Anatolia, inland Levant, deeper Cyprus; the connected world | In progress — Emar and the inland road done; loans proposal parked as follow-up |
+| M9 | Act I — Eastern Mediterranean | Aegean, Anatolia, inland Levant, deeper Cyprus; the connected world | In progress — travel spine and content done; human Gate C paused for M9b |
+| M9b | The road and the threads | Authored leg events, repeatable archetypes, health/food/water, road skills, Thread ledger, city day/night encounters | Active — ADR-0046 |
 | M10 | Egypt and the Nile | Multiple Egyptian destinations; court, temple, army, frontier | Planned |
 | M11 | Nubia, Red Sea, Punt | Southern expansion; river and maritime networks; Punt's uncertainty | Planned |
 | M12 | Mesopotamia and Iran | Urban commerce, temple economies, caravan corridors | Planned |
@@ -98,6 +101,9 @@ problems Wave 1 solves, and they are the reason M5–M8 exist.
 | The world must change over 300+ years without one giant script | `WORLD_MODEL.md` §2–4, M5 |
 | Distant events must reach the player as rumors, not cutscenes | `WORLD_MODEL.md` §5, M5 |
 | The player must be able to believe false things | `WORLD_MODEL.md` §5, ADR-0004 |
+| The journey must carry story, not only a fare | `design/road-and-quests.md`, M9b |
+| Survival must matter without becoming bookkeeping | `design/road-and-quests.md`, M9b |
+| The player must see what is still open | `design/road-and-quests.md`, M9b |
 | Characters must age, move, die, and have descendants | `NARRATIVE_SYSTEMS.md` §2–4, M6 |
 | A character arc must advance across decades and regions | `NARRATIVE_SYSTEMS.md` §3, M6 |
 | Local events must feel caused by larger ones | `WORLD_MODEL.md` §6, M5 |
@@ -189,6 +195,10 @@ was not met; the missing fresh-reader session is an M4b acceptance condition.
 - Every destination has content for every phase it exists in.
 - Every major character has an arc with at least one resolution.
 - Each major arc has at least one multi-route situation with a non-violent route.
+- The region's roads use authored legs and repeatable encounter archetypes; one road
+  changes with phase, rumour or world state.
+- The journey shows health, food and water, and at least one resupply choice.
+- A Thread ledger answers what is open, for whom and where to return.
 - Continuity and coverage reports clean.
 - A persona playthrough reaches the region and returns.
 
@@ -225,9 +235,21 @@ Every feature must pass spec §21 and answer:
 4. What is cut to pay for it?
 
 Explicitly out of scope at every stage: grand strategy, city or population management,
-full economic simulation, physics travel, walkable cities, action combat, survival
-meters, crafting trees, procedural civilizations, a universal pantheon, mandatory combat,
-class systems, grinding, live generated story.
+full economic simulation, physics travel, walkable cities, action combat, turn-based or
+tactical combat, combat HP and attack rolls, per-step hunger/thirst meters, crafting
+trees, procedural civilizations, a universal pantheon, mandatory combat, class systems,
+grinding, live generated story.
+
+Survival is in scope as **authored stakes**, not a simulation: one Health bar, Food and
+Water counted in days, spent at leg boundaries, with starvation and thirst as named
+conditions and resupply through choices. Quests are in scope as a **derived Thread
+ledger** over contracts, arcs, promises and obligations, not a saved objective list.
+
+Depth is in scope only as authored **world, story, characters, culture and a changing
+world** ([ADR-0047](DECISIONS/ADR-0047-depth-lives-in-the-world.md); [the pivot
+brief](design/the-pivot.md)). The mechanics stay legible and thin: a mechanic whose
+pleasure is optimization is a new pillar decision, not “more depth”, and a
+conversation is a hub, not a chain of probes.
 
 The scale layer is not an exception. World events are authored, propagation is authored,
 and characters are authored. We simulate *consequences*, not history.
@@ -252,6 +274,11 @@ relationships and travel remain the core loop.
 | Region content feels interchangeable | Medium | Culture profiles per destination, not per civilization; sensory bibles |
 | Collapse becomes one cutscene | Medium | Regional phases, local consequences, rumor latency, no single cause |
 | Endings feel like a menu | Medium | State-composed endings, regional variation, thematic families |
+| The road becomes a random-encounter treadmill | High | Authored archetypes with location variants, cooldowns, state and a witness; no radiant quests |
+| Survival becomes bookkeeping | High | One health bar, food/water in days at leg boundaries, no per-step drain |
+| Mechanical depth is mistaken for world depth | High | ADR-0047; four scope questions per addition; playtest recall, not system count |
+| The pivot becomes a content-volume race | High | Per-region word/cast budgets, one region per milestone, written cut before overflow |
+| “Simple” becomes shallow or interchangeable | Medium | Culture profiles per destination, named choices per region, playtest for recall and consequence |
 | Tooling consumes the project | Medium | Tools are milestone deliverables with acceptance tests, not side quests |
 | Art/audio blocks progress | Medium | Asset IDs and placeholders; no build depends on assets |
 | Localisation retrofit | Medium | String extraction from M2; no hard-coded text; placeholder checks |
@@ -279,5 +306,7 @@ relationships and travel remain the core loop.
 | `CONTENT.md` | How do I author content? |
 | `HISTORY.md` | How do I research and tag history? |
 | `design/` | What is true about this world and this protagonist? |
+| `design/the-pivot.md` | How do we keep depth in the world and the mechanics thin? |
+| `design/road-and-quests.md` | How does a journey carry story, survival and open threads? |
 | `milestones/` | What do I do next, and how do I know it is done? |
 | `DECISIONS/` | Why did we choose this? |

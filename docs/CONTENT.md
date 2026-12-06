@@ -160,7 +160,11 @@ confidence values from M1 onward and warns when a `destinations`, `routes`, `goo
   sketch of", "not a plan of it", "not a survey". `src/ui/copy.test.ts` holds every
   `<p className="note">` to this.
 - No modern idiom, no anachronistic metaphor, no "okay", "fine", "unit", "economy".
-- Avoid faux-archaic thees and thous. Plain, concrete, sensory prose.
+- Avoid faux-archaic thees and thous. Plain, concrete, sensory prose: say what a
+  thing is and what a person did. No simile and no metaphor — not "as if", not "the
+  way a", not "like a" — because a comparison makes the reader build the picture
+  instead of reading the line (ADR-0052). `prose:lint` fails one in any authored
+  string, dialogue, destination intro, ambient text and object description alike.
 - Name things specifically: a type of bread, a harbor smell, a tax, a kinship term.
 - Distinguish what a character believes from what is true. Characters can be wrong.
 - Ages and crowds follow `docs/design/04-demography.md`: a young population, few elders

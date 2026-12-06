@@ -28,7 +28,8 @@
           ],
           "next": "east",
           "id": "it-is-a-name",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You answer: It is a name from the east. A messenger's name. You keep what you learned."
         },
         {
           "text": "I have never heard it.",
@@ -53,7 +54,8 @@
           "id": "ask-what-she-expects",
           "intent": "probe"
         }
-      ]
+      ],
+      "ending": true
     },
     "never": {
       "text": "\"No. But the hymn knows you, and I would like to know how.\"\n\nShe does not say it as an accusation. That is somehow worse. \"You are not the first stranger I have sung it at. You are the first who did not ask me to sing it again.\"",
@@ -84,7 +86,7 @@
       ]
     },
     "joke": {
-      "text": "\"Then I will sing something else, and the name will go back to being a name.\" She says it as if the decision were already made. \"But not until I know which it is. I owe her that much, and she is not here to argue.\"",
+      "text": "\"Then I will sing something else, and the name will go back to being a name.\" She says it flatly. \"But not until I know which it is. I owe her that much, and she is not here to argue.\"",
       "beatArt": [
         "art.ugarit.temple"
       ],

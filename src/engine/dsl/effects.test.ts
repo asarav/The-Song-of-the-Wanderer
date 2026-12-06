@@ -39,6 +39,61 @@ function run(effects: Effect[], mutate?: (state: GameState) => void) {
   return runEffects(state, effects, content, new RngCursor(state.rng))
 }
 
+describe('hearPrice', () => {
+  it('keeps a told price with its day, source and reliability', () => {
+    const result = run([
+      {
+        hearPrice: {
+          destination: 'dest.cyprus',
+          item: 'good.copper',
+          price: 21,
+          source: 'told',
+        },
+      },
+    ])
+
+    expect(result.state.knowledge.prices['dest.cyprus']?.['good.copper']).toEqual({
+      price: 21,
+      day: result.state.calendar.day,
+      source: 'told',
+      reliability: 0.6,
+    })
+    expect(result.events).toContainEqual({
+      type: 'PriceHeard',
+      destination: 'dest.cyprus',
+      item: 'good.copper',
+      price: 21,
+      source: 'told',
+    })
+  })
+
+  it('replaces an older telling with a newer one for the same market and good', () => {
+    const first = run([
+      { hearPrice: { destination: 'dest.cyprus', item: 'good.copper', price: 21 } },
+    ])
+    const second = runEffects(
+      first.state,
+      [
+        {
+          hearPrice: {
+            destination: 'dest.cyprus',
+            item: 'good.copper',
+            price: 18,
+            reliability: 0.3,
+          },
+        },
+      ],
+      content,
+      new RngCursor(first.state.rng),
+    )
+
+    expect(second.state.knowledge.prices['dest.cyprus']?.['good.copper']).toMatchObject({
+      price: 18,
+      reliability: 0.3,
+    })
+  })
+})
+
 describe('money', () => {
   it('applies a delta', () => {
     const result = run([{ money: -40 }])
@@ -475,6 +530,7 @@ describe('effect application rules', () => {
         'faction',
         'fame',
         'flag',
+        'food',
         'grantKnack',
         'grantPass',
         'items',
@@ -499,8 +555,10 @@ describe('effect application rules', () => {
         'schedule',
         'settleObligation',
         'settlePromise',
-        'stamina',
+        'health',
+        'hearPrice',
         'takeStance',
+        'water',
         'tell',
         'treatment',
         'unlockRoute',
@@ -530,7 +588,10 @@ function sampleEffect(name: string): unknown {
     faction: { faction: 'faction.ugarit.palace', delta: 1 },
     flag: 'x',
     schedule: { event: 'evt.x', inDays: 1 },
-    stamina: -1,
+    health: -1,
+    hearPrice: { destination: 'dest.cyprus', item: 'good.copper', price: 21 },
+    food: -1,
+    water: -1,
     affliction: { id: 'aff.wound', source: 'the road' },
     treatment: 'rest',
     journal: { entry: 'journal.x' },
@@ -643,7 +704,10 @@ const invalidPayloads: Record<string, unknown> = {
   faction: { faction: 'faction.ugarit.palace', delta: 1.5 },
   flag: 7,
   schedule: { event: 'evt.x', inDays: -2 },
-  stamina: 'strong',
+  health: 'strong',
+  hearPrice: { destination: 'dest.cyprus', item: 'good.copper', price: 0 },
+  food: 'days',
+  water: 'days',
   affliction: { id: '' },
   treatment: 5,
   journal: '',

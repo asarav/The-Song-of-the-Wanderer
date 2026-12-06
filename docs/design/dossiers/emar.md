@@ -26,11 +26,43 @@ voice and a direct Hittite overlord all at once.
 ## Political position
 
 - Emar's local ruler is a king, but real authority is shared with the city's elders and
-  with the Hittite king at Carchemish, who hears appeals and controls the wider peace.
+  with the king of Carchemish, the Hittite viceroy, who hears appeals and controls the
+  wider peace.
 - The Hittite presence is a court, a garrison and a scribal practice, not a replacement
   of local law. Emar's documents remain Akkadian and its gods remain local.
 - The city lives by the Euphrates crossing and by the road west. Its wealth is grain,
   wool, oil and transit, not a harbor.
+
+## Population and settlement
+
+- Emar (modern Tell Meskene) is a walled city on the west bank of the Euphrates, with a
+  Late Bronze Age occupation, a palace, temples, a gate and a lower town.
+- Its population is not recorded in a surviving census. A few thousand people within the
+  walls and its dependent fields is a plausible order of magnitude, not a documented
+  figure; the tablets count households, goods and obligations, not heads.
+- The city is small enough that a name at the gate can be checked at the market, and large
+  enough that a stranger can be forgotten for a day.
+
+## Government
+
+- Emar has its own king. He rules with the city's elders, who hear local disputes and
+  whose names and decisions appear in the legal tablets.
+- The king of Carchemish is the Hittite viceroy over the land of Aštata, and Emar's
+  appeals and imperial obligations go to him. He is not Emar's king, and the two are not
+  interchangeable in speech; a clerk who says "the king" may mean either.
+- The Hittite presence is a court, a garrison and a scribal practice, not a replacement of
+  local law. Emar's documents remain Akkadian and its gods remain local.
+
+## Economy
+
+- Grain, wool, oil, river fish and transit move through Emar. The river carries bulk down
+  and upstream; caravans take the west road toward the Orontes and the coast.
+- Copper and tin come up from the coast and are sold by weight. Emar's own exports are
+  agricultural and pastoral: grain, wool, cloth and oil.
+- Silver by weight is the money of account. There are no coins, and no separate Emar
+  currency; coast prices are known and argued over, not converted at a gate desk.
+- The temple keeps offerings, the palace keeps a copy, and the elders' court can be asked
+  to read a disputed count. The market is where a price becomes a public fact.
 
 ## The city as the slice uses it
 
@@ -69,16 +101,39 @@ voice and a direct Hittite overlord all at once.
 
 ## People
 
-No named cast yet. The city is currently a place with institutions, a market, a gate and
-a landing; its recurring characters belong to a later authoring pass. This is deliberate:
-the destination exists because the overland road is real, not to satisfy a cast quota.
+- **Dagan-bēlu** — gate clerk; keeps the name list and believes a line once written has to
+  be answered for. Fictional individual; an attested Emar name type.
+- **Bēlessunu** — temple singer; keeps the temple's own offering count against the palace
+  copy. Fictional individual; an attested Emar name type.
+- **Šaggar-abu** — wool broker; sells cloth and credit, and names his witness before his
+  price. Fictional individual; an attested Emar name type.
+
+All three stand in named places in the city (the river gate, the temple, the market), and
+the gate, market, temple and elders' court are the playable quarters. Their dialogue,
+prices and disputes are invented; the institutions they work inside are documented.
+
+## 10. Sensory identity
+
+- Landscape and weather: a bend of the Euphrates below dry hills; mudbrick walls, river reeds and irrigated fields.
+- One thing only this place has: the bend of the Euphrates: the river, not a road, decides who comes.
+- Sounds: river water, loaded boats, donkeys, temple drums.
+- Smells: river mud, grain, wine, woodsmoke.
+- Colors and materials: mudbrick ochre, river brown, reed green, undyed wool.
+- Animals: donkeys, river birds, sheep.
+- Crowd and quiet: busy river landing; quiet temple court.
 
 ## Sources
 
-- Yamada, "The King of Carchemish and the Hittite Rule of Emar", *Orient* 55 (2020).
-- Bryce, *The Kingdom of the Hittites* (2005), on Emar, Aštata and Carchemish.
-- The Emar tablet corpus (Akkadian legal and administrative texts), general.
-- French archaeological mission at Emar, site overview.
+- Arnaud, D. *Recherches au pays d'Aštata: Emar VI. Les textes sumériens et accadiens*.
+  Paris, 1985–1986. The primary edition of the Emar tablets.
+- Beyer, D. *Emar IV: Les sceaux*. Fribourg, 2001. Seals and the people named on them.
+- Bryce, T. *The Kingdom of the Hittites*. 2nd ed., Oxford, 2005, on Emar, Aštata and
+  Carchemish.
+- Cohen, Y., and L. d'Alfonso, eds. *The City of Emar among the Late Bronze Age Empires*.
+  Münster, 2008. Administration, law and the regional setting.
+- Yamada, M. "The King of Carchemish and the Hittite Rule of Emar." *Orient* 55 (2020).
+- Margueron, J.-C. *Recherches sur les palais mésopotamiens de l'âge du bronze*. Paris,
+  1982, for the excavated palace and urban fabric.
 
 Political and scribal facts above are documented. The market stock, prices, prose,
-customs and unnamed gate life are authored for play.
+customs, population figure and named cast are authored for play.

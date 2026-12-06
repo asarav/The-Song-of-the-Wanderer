@@ -1,0 +1,35 @@
+{
+  "id": "dlg.mycena.klymenos.again",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.mycena.klymenos",
+  "start": "return",
+  "nodes": {
+    "return": {
+      "text": "Klymenos is at the Lion Gate with the gate record open and a blank line where the house should be. \"You came back,\" he says. \"The first errand did not find the house. The house has not moved.\"",
+      "beatArt": [
+        "art.mycena.klymenos"
+      ],
+      "choices": [
+        {
+          "id": "name-the-house",
+          "intent": "help",
+          "text": "Write the house name into the gate record.",
+          "next": null
+        },
+        {
+          "id": "leave-blank",
+          "intent": "probe",
+          "text": "Leave the line blank.",
+          "next": null
+        }
+      ],
+      "ending": true
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "A single second-visit beat for the missing house name; invented for play."
+  }
+}

@@ -23,7 +23,8 @@
           ],
           "next": "word",
           "id": "say-the-word-back",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You say the word back. The words come a little easier."
         },
         {
           "text": "Ask in Akkadian what it means.",
@@ -44,7 +45,8 @@
           ],
           "next": "ask",
           "id": "ask-in-akkadian-what",
-          "intent": "probe"
+          "intent": "probe",
+          "outcome": "You ask in Akkadian what it means. The words come a little easier."
         },
         {
           "text": "Let it pass.",
@@ -63,25 +65,31 @@
         {
           "text": "Keep the four words.",
           "effects": [
-            { "learnPower": "power.cyprus.sea" },
             {
-              "learnWork": { "work": "work.cyprus.harbour-work-song", "variant": "harbour" }
+              "learnPower": "power.cyprus.sea"
+            },
+            {
+              "learnWork": {
+                "work": "work.cyprus.harbour-work-song",
+                "variant": "harbour"
+              }
             },
             {
               "grantKnack": {
                 "id": "knack.road-fare",
-                "reason": "A crew taught you what a fare sounds like before it is said aloud"
+                "reason": "A crew taught you what a fare is before it is said aloud"
               }
             }
           ],
           "next": "kept",
           "id": "keep-the-four-words",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You keep the four words. The choice is made, and it will be remembered."
         }
       ]
     },
     "kept": {
-      "text": "You keep the four words, and one of the crew repeats them back to you the way a man checks a knot. The watch changes. The coast goes on being the coast.",
+      "text": "You keep the four words, and one of the crew repeats them back to you. The watch changes. The coast goes on being the coast.",
       "beatArt": [
         "art.travel.crew-bow"
       ],
@@ -101,7 +109,7 @@
       ],
       "choices": [
         {
-          "text": "Nod as if that settles it.",
+          "text": "Nod.",
           "next": null,
           "id": "nod-as-if-that",
           "intent": "reveal"

@@ -1,0 +1,37 @@
+{
+  "id": "evt.act1.knossos.harbor",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The wine jar",
+  "description": "A porters foreman rolls a jar on its side to show the seal, then rolls it back before anyone can read it.",
+  "scope": {
+    "destinations": [
+      "dest.knossos"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 7,
+  "pool": "harbor",
+  "tags": [
+    "act1",
+    "knossos",
+    "harbor"
+  ],
+  "effects": [
+    {
+      "flag": "act1.activity.knossos.harbor"
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 destination dossier, general"
+    ],
+    "notes": "Destination-specific harbor activity for Knossos; invented for play."
+  }
+}

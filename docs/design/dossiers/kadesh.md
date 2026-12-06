@@ -94,6 +94,8 @@ These are planned briefs, not authored runtime characters in this pass.
 
 ## 10. Sensory identity
 
+- One thing only this place has: the ford: a shallow river crossing that every road in the valley must use.
+
 - Landscape: a tell above a shallow river, brown hills, chariot tracks.
 - Sounds: wheels, horses, river, gate arguments.
 - Smells: dust, dung, bread, river mud.

@@ -58,7 +58,7 @@ describe('newGame', () => {
       index,
     )
 
-    expect([gentle.state.player.money, gentle.state.player.stamina]).toEqual([60, 8])
-    expect([perilous.state.player.money, perilous.state.player.stamina]).toEqual([24, 6])
+    expect([gentle.state.player.money, gentle.state.player.health]).toEqual([60, 8])
+    expect([perilous.state.player.money, perilous.state.player.health]).toEqual([24, 6])
   })
 })

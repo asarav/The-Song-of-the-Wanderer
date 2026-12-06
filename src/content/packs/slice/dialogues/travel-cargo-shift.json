@@ -5,7 +5,7 @@
   "start": "shift",
   "nodes": {
     "shift": {
-      "text": "Something works loose in the night and goes over the side with a noise like a door closing.\n\nBy the time you are awake, {cargo} is hanging over the gunwale, held by one wet lashing, and the crew is deciding whether it is worth stopping for.",
+      "text": "Something works loose in the night and goes over the side with a knock.\n\nBy the time you are awake, {cargo} is hanging over the gunwale, held by one wet lashing, and the crew is deciding whether it is worth stopping for.",
       "beatArt": [
         "art.travel.cargo-lashing",
         "art.travel.cargo-over-side"
@@ -15,7 +15,7 @@
           "text": "Go over the side after it.",
           "effects": [
             {
-              "stamina": -3
+              "health": -3
             },
             {
               "loseCargo": {
@@ -28,7 +28,8 @@
           ],
           "next": "wet",
           "id": "go-over-the-side",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You go over the side after it. The effort costs you. Part of the load is lost."
         },
         {
           "text": "Wake the crew properly.",
@@ -39,7 +40,8 @@
           ],
           "next": "crew",
           "id": "wake-the-crew-properly",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You wake the crew properly. The choice is made, and it will be remembered."
         },
         {
           "text": "Let it go.",
@@ -52,7 +54,8 @@
           ],
           "next": "lost",
           "id": "let-it-go",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You answer: Let it go. Part of the load is lost."
         }
       ]
     },

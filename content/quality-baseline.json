@@ -44,9 +44,3024 @@
       "reviewBy": "2027-05-29"
     },
     {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.meet",
+      "node": "brother/ask-why-you",
+      "message": "answer \"ask-why-you\" at node \"brother\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.meet",
+      "node": "brother/refuse-the-errand",
+      "message": "answer \"refuse-the-errand\" at node \"brother\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.meet",
+      "node": "contract/ask-what-he-wants",
+      "message": "answer \"ask-what-he-wants\" at node \"contract\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.meet",
+      "node": "offer/leave-the-tally",
+      "message": "answer \"leave-the-tally\" at node \"offer\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.meet",
+      "node": "price/ask-the-canaanite-word",
+      "message": "answer \"ask-the-canaanite-word\" at node \"price\" is never chosen by a scenario",
+      "reason": "M9-T05 authored the interpreter fee, language and knowledge answers; T06 scenarios own path coverage and none of these is required for a T05 gate",
+      "reviewBy": "2027-06-01"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.meet",
+      "node": "price/leave-the-figure",
+      "message": "answer \"leave-the-figure\" at node \"price\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.meet",
+      "node": "price/take-the-figure",
+      "message": "answer \"take-the-figure\" at node \"price\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.meet",
+      "node": "yard/ask-about-the-brother",
+      "message": "answer \"ask-about-the-brother\" at node \"yard\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.meet",
+      "node": "yard/name-your-own-business",
+      "message": "answer \"name-your-own-business\" at node \"yard\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.resolve",
+      "node": "road/cover-the-debt",
+      "message": "answer \"cover-the-debt\" at node \"road\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.resolve",
+      "node": "road/hold-the-road",
+      "message": "answer \"hold-the-road\" at node \"road\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.nebet.again",
+      "node": "return/leave-tablets",
+      "message": "answer \"leave-tablets\" at node \"return\" is never chosen by a scenario",
+      "reason": "M9b pruning: replaced seven duplicated return scenes with one-beat portrait returns.",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.nebet.again",
+      "node": "return/write-against",
+      "message": "answer \"write-against\" at node \"return\" is never chosen by a scenario",
+      "reason": "M9b pruning: replaced seven duplicated return scenes with one-beat portrait returns.",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.nebet",
+      "node": "account/ask-about-the-second-tally",
+      "message": "answer \"ask-about-the-second-tally\" at node \"account\" is never chosen by a scenario",
+      "reason": "M9-T05 authored the interpreter fee, language and knowledge answers; T06 scenarios own path coverage and none of these is required for a T05 gate",
+      "reviewBy": "2027-06-01"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.nebet",
+      "node": "account/leave-it",
+      "message": "answer \"leave-it\" at node \"account\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.nebet",
+      "node": "account/name-a-price",
+      "message": "answer \"name-a-price\" at node \"account\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.nebet",
+      "node": "account/pay-for-the-rendering",
+      "message": "answer \"pay-for-the-rendering\" at node \"account\" is never chosen by a scenario",
+      "reason": "M9-T05 authored the interpreter fee, language and knowledge answers; T06 scenarios own path coverage and none of these is required for a T05 gate",
+      "reviewBy": "2027-06-01"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.nebet",
+      "node": "account/take-the-count",
+      "message": "answer \"take-the-count\" at node \"account\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.nebet",
+      "node": "close/go-on",
+      "message": "answer \"go-on\" at node \"close\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.nebet",
+      "node": "greet/ask-what-is-wrong",
+      "message": "answer \"ask-what-is-wrong\" at node \"greet\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.nebet",
+      "node": "greet/offer-a-hand",
+      "message": "answer \"offer-a-hand\" at node \"greet\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.nebet",
+      "node": "greet/say-you-are-passing",
+      "message": "answer \"say-you-are-passing\" at node \"greet\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.ada.smithy",
+      "node": "advice-bench/counsel-again-bench",
+      "message": "answer \"counsel-again-bench\" at node \"advice-bench\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.ada.smithy",
+      "node": "advice-bench/counsel-leave-bench",
+      "message": "answer \"counsel-leave-bench\" at node \"advice-bench\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.ada.smithy",
+      "node": "advice/counsel-bench",
+      "message": "answer \"counsel-bench\" at node \"advice\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.ada.smithy",
+      "node": "again-tin/do-you-need-tin",
+      "message": "answer \"do-you-need-tin\" at node \"again-tin\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.ada.smithy",
+      "node": "again-word/ask-what-is-on",
+      "message": "answer \"ask-what-is-on\" at node \"again-word\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.ada.smithy",
+      "node": "again-word/leave-her-to-it",
+      "message": "answer \"leave-her-to-it\" at node \"again-word\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.amnit.ledger-bad",
+      "node": "present-after/leave-it-closed",
+      "message": "answer \"leave-it-closed\" at node \"present-after\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.amnit.ledger-bad",
+      "node": "present-after/offer-the-yard-again",
+      "message": "answer \"offer-the-yard-again\" at node \"present-after\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.amnit.ledger-bad",
+      "node": "yard/let-the-ledger-close",
+      "message": "answer \"let-the-ledger-close\" at node \"yard\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.amnit.ledger-bad",
+      "node": "yard/offer-to-make-it-right",
+      "message": "answer \"offer-to-make-it-right\" at node \"yard\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.amnit.ledger-settled",
+      "node": "answer/leave-her-to-it",
+      "message": "answer \"leave-her-to-it\" at node \"answer\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.amnit.ledger-settled",
+      "node": "yard/ask-what-she-owes",
+      "message": "answer \"ask-what-she-owes\" at node \"yard\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.amnit",
+      "node": "advice-debt/counsel-again-debt",
+      "message": "answer \"counsel-again-debt\" at node \"advice-debt\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.amnit",
+      "node": "advice-debt/counsel-leave-debt",
+      "message": "answer \"counsel-leave-debt\" at node \"advice-debt\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.amnit",
+      "node": "advice-witness/counsel-again-witness",
+      "message": "answer \"counsel-again-witness\" at node \"advice-witness\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.amnit",
+      "node": "advice-witness/counsel-leave-witness",
+      "message": "answer \"counsel-leave-witness\" at node \"advice-witness\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.amnit",
+      "node": "advice/counsel-debt",
+      "message": "answer \"counsel-debt\" at node \"advice\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.amnit",
+      "node": "advice/counsel-done",
+      "message": "answer \"counsel-done\" at node \"advice\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.amnit",
+      "node": "advice/counsel-witness",
+      "message": "answer \"counsel-witness\" at node \"advice\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.amnit",
+      "node": "again/let-her-work",
+      "message": "answer \"let-her-work\" at node \"again\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.amnit",
+      "node": "again/what-is-worth-the",
+      "message": "answer \"what-is-worth-the\" at node \"again\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.amnit",
+      "node": "back-to-the-yard/go-back-to-the-yard",
+      "message": "answer \"go-back-to-the-yard\" at node \"back-to-the-yard\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.charcoal",
+      "node": "take-result/leave-take",
+      "message": "answer \"leave-take\" at node \"take-result\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.charcoal",
+      "node": "watch-result/leave-watch",
+      "message": "answer \"leave-watch\" at node \"watch-result\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.charcoal",
+      "node": "yard/take",
+      "message": "answer \"take\" at node \"yard\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.charcoal",
+      "node": "yard/watch",
+      "message": "answer \"watch\" at node \"yard\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.copper-offer",
+      "node": "mediated/back-to-offer",
+      "message": "answer \"back-to-offer\" at node \"mediated\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.copper-offer",
+      "node": "offer/ask-him-to-translate",
+      "message": "answer \"ask-him-to-translate\" at node \"offer\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.copper-offer",
+      "node": "offer/not-today",
+      "message": "answer \"not-today\" at node \"offer\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.enkomi-news",
+      "node": "buy-result/leave-buy",
+      "message": "answer \"leave-buy\" at node \"buy-result\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.enkomi-news",
+      "node": "news/buy-answer",
+      "message": "answer \"buy-answer\" at node \"news\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.enkomi-news",
+      "node": "news/refuse-news",
+      "message": "answer \"refuse-news\" at node \"news\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.enkomi-news",
+      "node": "refuse-result/leave-refuse",
+      "message": "answer \"leave-refuse\" at node \"refuse-result\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.harbour.net",
+      "node": "knot/shrug",
+      "message": "answer \"shrug\" at node \"knot\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.harbour.net",
+      "node": "shore/ask-whose",
+      "message": "answer \"ask-whose\" at node \"shore\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.harbour.net",
+      "node": "shore/work-the-knot",
+      "message": "answer \"work-the-knot\" at node \"shore\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.harbour.net",
+      "node": "whose/cut-it-free",
+      "message": "answer \"cut-it-free\" at node \"whose\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.harbour.net",
+      "node": "whose/hold-the-edge",
+      "message": "answer \"hold-the-edge\" at node \"whose\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.harbour.net",
+      "node": "whose/work-the-knot",
+      "message": "answer \"work-the-knot\" at node \"whose\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.hospitality",
+      "node": "bench/owe-the-yard-a-morning",
+      "message": "answer \"owe-the-yard-a-morning\" at node \"bench\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.hospitality",
+      "node": "bench/pay-for-the-bench",
+      "message": "answer \"pay-for-the-bench\" at node \"bench\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.hospitality",
+      "node": "bench/take-the-inn",
+      "message": "answer \"take-the-inn\" at node \"bench\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.hospitality",
+      "node": "guest/leave-guest",
+      "message": "answer \"leave-guest\" at node \"guest\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.hospitality",
+      "node": "paid/leave-paid",
+      "message": "answer \"leave-paid\" at node \"paid\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.kinyras.arc",
+      "node": "choice/break-the-seal",
+      "message": "answer \"break-the-seal\" at node \"choice\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.kinyras.arc",
+      "node": "choice/cover-the-share",
+      "message": "answer \"cover-the-share\" at node \"choice\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.kinyras.arc",
+      "node": "close/go",
+      "message": "answer \"go\" at node \"close\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.kinyras.arc",
+      "node": "open/ask-what-is-at-stake",
+      "message": "answer \"ask-what-is-at-stake\" at node \"open\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.kinyras.arc",
+      "node": "open/step-back",
+      "message": "answer \"step-back\" at node \"open\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.kinyras.meeting",
+      "node": "after-deal/leave-him-to-the",
+      "message": "answer \"leave-him-to-the\" at node \"after-deal\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.kinyras.meeting",
+      "node": "after-deal/show-him-the-seal",
+      "message": "answer \"show-him-the-seal\" at node \"after-deal\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.kinyras.meeting",
+      "node": "after-deal/what-is-copper-worth",
+      "message": "answer \"what-is-copper-worth\" at node \"after-deal\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.kinyras.meeting",
+      "node": "again/show-him-the-seal",
+      "message": "answer \"show-him-the-seal\" at node \"again\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.kinyras.meeting",
+      "node": "greet/ask-who-holds-the-island",
+      "message": "answer \"ask-who-holds-the-island\" at node \"greet\" is never chosen by a scenario",
+      "reason": "M9-T05 authored the interpreter fee, language and knowledge answers; T06 scenarios own path coverage and none of these is required for a T05 gate",
+      "reviewBy": "2027-06-01"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.kinyras.meeting",
+      "node": "greet/pay-for-the-cypriot",
+      "message": "answer \"pay-for-the-cypriot\" at node \"greet\" is never chosen by a scenario",
+      "reason": "M9-T05 authored the interpreter fee, language and knowledge answers; T06 scenarios own path coverage and none of these is required for a T05 gate",
+      "reviewBy": "2027-06-01"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.kinyras.meeting",
+      "node": "share/i-will-think-about-it",
+      "message": "answer \"i-will-think-about-it\" at node \"share\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.night-kiln",
+      "node": "again/ask-whether-the-mold",
+      "message": "answer \"ask-whether-the-mold\" at node \"again\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.night-kiln",
+      "node": "again/sit-with-her-until",
+      "message": "answer \"sit-with-her-until\" at node \"again\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.night-kiln",
+      "node": "greet/ask-why-she-is",
+      "message": "answer \"ask-why-she-is\" at node \"greet\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.night-kiln",
+      "node": "greet/leave-her-to-it",
+      "message": "answer \"leave-her-to-it\" at node \"greet\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.night-kiln",
+      "node": "mend/let-her-get-back",
+      "message": "answer \"let-her-get-back\" at node \"mend\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.night-kiln",
+      "node": "why/ask-what-she-thinks",
+      "message": "answer \"ask-what-she-thinks\" at node \"why\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.night-kiln",
+      "node": "why/let-her-get-back",
+      "message": "answer \"let-her-get-back\" at node \"why\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.night-kiln",
+      "node": "worth/leave-her-the-dark",
+      "message": "answer \"leave-her-the-dark\" at node \"worth\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.temple-votive",
+      "node": "shrine/i-am-not-an-offering",
+      "message": "answer \"i-am-not-an-offering\" at node \"shrine\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.temple-votive",
+      "node": "shrine/i-do-not-know-what-i-am",
+      "message": "answer \"i-do-not-know-what-i-am\" at node \"shrine\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.temple-votive",
+      "node": "shrine/let-the-smoke-hear-yes",
+      "message": "answer \"let-the-smoke-hear-yes\" at node \"shrine\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.temple-votive",
+      "node": "shrine/watch-before-i-answer",
+      "message": "answer \"watch-before-i-answer\" at node \"shrine\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.tiro",
+      "node": "greet/ask-what-he-needs",
+      "message": "answer \"ask-what-he-needs\" at node \"greet\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.tiro",
+      "node": "thanks/leave-him-to-the-tide",
+      "message": "answer \"leave-him-to-the-tide\" at node \"thanks\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.yard.pouring",
+      "node": "bench/hold-the-blade",
+      "message": "answer \"hold-the-blade\" at node \"bench\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.yard.pouring",
+      "node": "pour/step-back",
+      "message": "answer \"step-back\" at node \"pour\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.yard.pouring",
+      "node": "promised/hold-the-blade",
+      "message": "answer \"hold-the-blade\" at node \"promised\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.belessunu.temple",
+      "node": "again-count/leave",
+      "message": "answer \"leave\" at node \"again-count\" is never chosen by a scenario",
+      "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.belessunu.temple",
+      "node": "count/offer-to-carry-the-count",
+      "message": "answer \"offer-to-carry-the-count\" at node \"count\" is never chosen by a scenario",
+      "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.belessunu.temple",
+      "node": "count/say-the-count-is-not-yours",
+      "message": "answer \"say-the-count-is-not-yours\" at node \"count\" is never chosen by a scenario",
+      "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.belessunu.temple",
+      "node": "greet/ask-about-the-two-kings",
+      "message": "answer \"ask-about-the-two-kings\" at node \"greet\" is never chosen by a scenario",
+      "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.belessunu.temple",
+      "node": "greet/ask-what-the-count-is",
+      "message": "answer \"ask-what-the-count-is\" at node \"greet\" is never chosen by a scenario",
+      "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.belessunu.temple",
+      "node": "greet/leave-the-doorway",
+      "message": "answer \"leave-the-doorway\" at node \"greet\" is never chosen by a scenario",
+      "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.belessunu.temple",
+      "node": "kings/remember-the-two-kings",
+      "message": "answer \"remember-the-two-kings\" at node \"kings\" is never chosen by a scenario",
+      "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.dagan-belu.gate",
+      "node": "again-false/give-the-true-one",
+      "message": "answer \"give-the-true-one\" at node \"again-false\" is never chosen by a scenario",
+      "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.dagan-belu.gate",
+      "node": "again-false/leave-it",
+      "message": "answer \"leave-it\" at node \"again-false\" is never chosen by a scenario",
+      "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.dagan-belu.gate",
+      "node": "again-known/go-on",
+      "message": "answer \"go-on\" at node \"again-known\" is never chosen by a scenario",
+      "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.dagan-belu.gate",
+      "node": "again-paid/go-on",
+      "message": "answer \"go-on\" at node \"again-paid\" is never chosen by a scenario",
+      "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.dagan-belu.gate",
+      "node": "greet/ask-what-the-peace-costs",
+      "message": "answer \"ask-what-the-peace-costs\" at node \"greet\" is never chosen by a scenario",
+      "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.dagan-belu.gate",
+      "node": "greet/ask-whose-names",
+      "message": "answer \"ask-whose-names\" at node \"greet\" is never chosen by a scenario",
+      "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.dagan-belu.gate",
+      "node": "greet/go-through",
+      "message": "answer \"go-through\" at node \"greet\" is never chosen by a scenario",
+      "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.dagan-belu.gate",
+      "node": "list/give-a-false-name",
+      "message": "answer \"give-a-false-name\" at node \"list\" is never chosen by a scenario",
+      "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.dagan-belu.gate",
+      "node": "list/give-name-and-house",
+      "message": "answer \"give-name-and-house\" at node \"list\" is never chosen by a scenario",
+      "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.dagan-belu.gate",
+      "node": "toll/ask-what-fee-buys",
+      "message": "answer \"ask-what-fee-buys\" at node \"toll\" is never chosen by a scenario",
+      "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.dagan-belu.gate",
+      "node": "toll/pay-the-gate",
+      "message": "answer \"pay-the-gate\" at node \"toll\" is never chosen by a scenario",
+      "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.shaggar-abu.market",
+      "node": "again-credit/leave",
+      "message": "answer \"leave\" at node \"again-credit\" is never chosen by a scenario",
+      "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.shaggar-abu.market",
+      "node": "elders/remember-the-elders",
+      "message": "answer \"remember-the-elders\" at node \"elders\" is never chosen by a scenario",
+      "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.shaggar-abu.market",
+      "node": "greet/ask-the-price",
+      "message": "answer \"ask-the-price\" at node \"greet\" is never chosen by a scenario",
+      "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.shaggar-abu.market",
+      "node": "greet/ask-who-the-elders-are",
+      "message": "answer \"ask-who-the-elders-are\" at node \"greet\" is never chosen by a scenario",
+      "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.shaggar-abu.market",
+      "node": "greet/step-away",
+      "message": "answer \"step-away\" at node \"greet\" is never chosen by a scenario",
+      "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.shaggar-abu.market",
+      "node": "wool/ask-for-credit",
+      "message": "answer \"ask-for-credit\" at node \"wool\" is never chosen by a scenario",
+      "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.shaggar-abu.market",
+      "node": "wool/buy-the-cloth",
+      "message": "answer \"buy-the-cloth\" at node \"wool\" is never chosen by a scenario",
+      "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.shaggar-abu.market",
+      "node": "wool/leave-the-wool",
+      "message": "answer \"leave-the-wool\" at node \"wool\" is never chosen by a scenario",
+      "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.hattusa.kupanta.again",
+      "node": "return/ask-which-seal",
+      "message": "answer \"ask-which-seal\" at node \"return\" is never chosen by a scenario",
+      "reason": "M9b pruning: replaced seven duplicated return scenes with one-beat portrait returns.",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.hattusa.kupanta.again",
+      "node": "return/read-correction",
+      "message": "answer \"read-correction\" at node \"return\" is never chosen by a scenario",
+      "reason": "M9b pruning: replaced seven duplicated return scenes with one-beat portrait returns.",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.hattusa.kupanta",
+      "node": "account/ask-about-the-road-tongue",
+      "message": "answer \"ask-about-the-road-tongue\" at node \"account\" is never chosen by a scenario",
+      "reason": "M9-T05 authored the interpreter fee, language and knowledge answers; T06 scenarios own path coverage and none of these is required for a T05 gate",
+      "reviewBy": "2027-06-01"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.hattusa.kupanta",
+      "node": "account/leave-it",
+      "message": "answer \"leave-it\" at node \"account\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.hattusa.kupanta",
+      "node": "account/name-a-price",
+      "message": "answer \"name-a-price\" at node \"account\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.hattusa.kupanta",
+      "node": "account/pay-for-the-reading",
+      "message": "answer \"pay-for-the-reading\" at node \"account\" is never chosen by a scenario",
+      "reason": "M9-T05 authored the interpreter fee, language and knowledge answers; T06 scenarios own path coverage and none of these is required for a T05 gate",
+      "reviewBy": "2027-06-01"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.hattusa.kupanta",
+      "node": "account/take-the-count",
+      "message": "answer \"take-the-count\" at node \"account\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.hattusa.kupanta",
+      "node": "close/go-on",
+      "message": "answer \"go-on\" at node \"close\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.hattusa.kupanta",
+      "node": "greet/ask-what-is-wrong",
+      "message": "answer \"ask-what-is-wrong\" at node \"greet\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.hattusa.kupanta",
+      "node": "greet/offer-a-hand",
+      "message": "answer \"offer-a-hand\" at node \"greet\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.hattusa.kupanta",
+      "node": "greet/say-you-are-passing",
+      "message": "answer \"say-you-are-passing\" at node \"greet\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.ahat-milku.again",
+      "node": "return/carry-forward",
+      "message": "answer \"carry-forward\" at node \"return\" is never chosen by a scenario",
+      "reason": "M9b pruning: replaced seven duplicated return scenes with one-beat portrait returns.",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.ahat-milku.again",
+      "node": "return/wait-for-water",
+      "message": "answer \"wait-for-water\" at node \"return\" is never chosen by a scenario",
+      "reason": "M9b pruning: replaced seven duplicated return scenes with one-beat portrait returns.",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.ahat-milku",
+      "node": "account/ask-about-the-watch-list",
+      "message": "answer \"ask-about-the-watch-list\" at node \"account\" is never chosen by a scenario",
+      "reason": "M9-T05 authored the interpreter fee, language and knowledge answers; T06 scenarios own path coverage and none of these is required for a T05 gate",
+      "reviewBy": "2027-06-01"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.ahat-milku",
+      "node": "account/leave-it",
+      "message": "answer \"leave-it\" at node \"account\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.ahat-milku",
+      "node": "account/name-a-price",
+      "message": "answer \"name-a-price\" at node \"account\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.ahat-milku",
+      "node": "account/pay-for-the-akkadian",
+      "message": "answer \"pay-for-the-akkadian\" at node \"account\" is never chosen by a scenario",
+      "reason": "M9-T05 authored the interpreter fee, language and knowledge answers; T06 scenarios own path coverage and none of these is required for a T05 gate",
+      "reviewBy": "2027-06-01"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.ahat-milku",
+      "node": "account/take-the-count",
+      "message": "answer \"take-the-count\" at node \"account\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.ahat-milku",
+      "node": "close/go-on",
+      "message": "answer \"go-on\" at node \"close\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.ahat-milku",
+      "node": "greet/ask-what-is-wrong",
+      "message": "answer \"ask-what-is-wrong\" at node \"greet\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.ahat-milku",
+      "node": "greet/offer-a-hand",
+      "message": "answer \"offer-a-hand\" at node \"greet\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.ahat-milku",
+      "node": "greet/say-you-are-passing",
+      "message": "answer \"say-you-are-passing\" at node \"greet\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.teshub-milku.meet",
+      "node": "belief/name-the-habit",
+      "message": "answer \"name-the-habit\" at node \"belief\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.teshub-milku.meet",
+      "node": "belief/step-back-from-it",
+      "message": "answer \"step-back-from-it\" at node \"belief\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.teshub-milku.meet",
+      "node": "case/ask-for-the-fee",
+      "message": "answer \"ask-for-the-fee\" at node \"case\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.teshub-milku.meet",
+      "node": "ford/ask-who-is-lying",
+      "message": "answer \"ask-who-is-lying\" at node \"ford\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.teshub-milku.meet",
+      "node": "ford/offer-a-witness",
+      "message": "answer \"offer-a-witness\" at node \"ford\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.teshub-milku.meet",
+      "node": "hearing/leave-the-ford",
+      "message": "answer \"leave-the-ford\" at node \"hearing\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.teshub-milku.meet",
+      "node": "offer/accept-the-witness",
+      "message": "answer \"accept-the-witness\" at node \"offer\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.teshub-milku.meet",
+      "node": "offer/refuse-the-witness",
+      "message": "answer \"refuse-the-witness\" at node \"offer\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.teshub-milku.resolve",
+      "node": "hearing/hold-the-ford",
+      "message": "answer \"hold-the-ford\" at node \"hearing\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.teshub-milku.resolve",
+      "node": "hearing/pay-the-difference",
+      "message": "answer \"pay-the-difference\" at node \"hearing\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.knossos.kore.again",
+      "node": "return/count-again",
+      "message": "answer \"count-again\" at node \"return\" is never chosen by a scenario",
+      "reason": "M9b pruning: replaced seven duplicated return scenes with one-beat portrait returns.",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.knossos.kore.again",
+      "node": "return/leave-chalk",
+      "message": "answer \"leave-chalk\" at node \"return\" is never chosen by a scenario",
+      "reason": "M9b pruning: replaced seven duplicated return scenes with one-beat portrait returns.",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.knossos.kore",
+      "node": "account/ask-about-the-wool-count",
+      "message": "answer \"ask-about-the-wool-count\" at node \"account\" is never chosen by a scenario",
+      "reason": "M9-T05 authored the interpreter fee, language and knowledge answers; T06 scenarios own path coverage and none of these is required for a T05 gate",
+      "reviewBy": "2027-06-01"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.knossos.kore",
+      "node": "account/leave-it",
+      "message": "answer \"leave-it\" at node \"account\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.knossos.kore",
+      "node": "account/name-a-price",
+      "message": "answer \"name-a-price\" at node \"account\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.knossos.kore",
+      "node": "account/take-the-count",
+      "message": "answer \"take-the-count\" at node \"account\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.knossos.kore",
+      "node": "close/go-on",
+      "message": "answer \"go-on\" at node \"close\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.knossos.kore",
+      "node": "greet/ask-what-is-wrong",
+      "message": "answer \"ask-what-is-wrong\" at node \"greet\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.knossos.kore",
+      "node": "greet/offer-a-hand",
+      "message": "answer \"offer-a-hand\" at node \"greet\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.knossos.kore",
+      "node": "greet/say-you-are-passing",
+      "message": "answer \"say-you-are-passing\" at node \"greet\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.mycena.klymenos.again",
+      "node": "return/leave-blank",
+      "message": "answer \"leave-blank\" at node \"return\" is never chosen by a scenario",
+      "reason": "M9b pruning: replaced seven duplicated return scenes with one-beat portrait returns.",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.mycena.klymenos.again",
+      "node": "return/name-the-house",
+      "message": "answer \"name-the-house\" at node \"return\" is never chosen by a scenario",
+      "reason": "M9b pruning: replaced seven duplicated return scenes with one-beat portrait returns.",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.mycena.klymenos",
+      "node": "account/ask-about-the-gate-name",
+      "message": "answer \"ask-about-the-gate-name\" at node \"account\" is never chosen by a scenario",
+      "reason": "M9-T05 authored the interpreter fee, language and knowledge answers; T06 scenarios own path coverage and none of these is required for a T05 gate",
+      "reviewBy": "2027-06-01"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.mycena.klymenos",
+      "node": "account/ask-the-mycenaean-word",
+      "message": "answer \"ask-the-mycenaean-word\" at node \"account\" is never chosen by a scenario",
+      "reason": "M9-T05 authored the interpreter fee, language and knowledge answers; T06 scenarios own path coverage and none of these is required for a T05 gate",
+      "reviewBy": "2027-06-01"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.mycena.klymenos",
+      "node": "account/leave-it",
+      "message": "answer \"leave-it\" at node \"account\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.mycena.klymenos",
+      "node": "account/name-a-price",
+      "message": "answer \"name-a-price\" at node \"account\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.mycena.klymenos",
+      "node": "account/take-the-count",
+      "message": "answer \"take-the-count\" at node \"account\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.mycena.klymenos",
+      "node": "close/go-on",
+      "message": "answer \"go-on\" at node \"close\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.mycena.klymenos",
+      "node": "greet/ask-what-is-wrong",
+      "message": "answer \"ask-what-is-wrong\" at node \"greet\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.mycena.klymenos",
+      "node": "greet/offer-a-hand",
+      "message": "answer \"offer-a-hand\" at node \"greet\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.mycena.klymenos",
+      "node": "greet/say-you-are-passing",
+      "message": "answer \"say-you-are-passing\" at node \"greet\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.pylos.echephron.again",
+      "node": "return/choose-one-name",
+      "message": "answer \"choose-one-name\" at node \"return\" is never chosen by a scenario",
+      "reason": "M9b pruning: replaced seven duplicated return scenes with one-beat portrait returns.",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.pylos.echephron.again",
+      "node": "return/enter-both-names",
+      "message": "answer \"enter-both-names\" at node \"return\" is never chosen by a scenario",
+      "reason": "M9b pruning: replaced seven duplicated return scenes with one-beat portrait returns.",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.pylos.echephron",
+      "node": "account/ask-about-the-bay-record",
+      "message": "answer \"ask-about-the-bay-record\" at node \"account\" is never chosen by a scenario",
+      "reason": "M9-T05 authored the interpreter fee, language and knowledge answers; T06 scenarios own path coverage and none of these is required for a T05 gate",
+      "reviewBy": "2027-06-01"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.pylos.echephron",
+      "node": "account/leave-it",
+      "message": "answer \"leave-it\" at node \"account\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.pylos.echephron",
+      "node": "account/name-a-price",
+      "message": "answer \"name-a-price\" at node \"account\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.pylos.echephron",
+      "node": "account/take-the-count",
+      "message": "answer \"take-the-count\" at node \"account\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.pylos.echephron",
+      "node": "close/go-on",
+      "message": "answer \"go-on\" at node \"close\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.pylos.echephron",
+      "node": "greet/ask-what-is-wrong",
+      "message": "answer \"ask-what-is-wrong\" at node \"greet\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.pylos.echephron",
+      "node": "greet/offer-a-hand",
+      "message": "answer \"offer-a-hand\" at node \"greet\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.pylos.echephron",
+      "node": "greet/say-you-are-passing",
+      "message": "answer \"say-you-are-passing\" at node \"greet\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.rhodes.iason.again",
+      "node": "return/recount-load",
+      "message": "answer \"recount-load\" at node \"return\" is never chosen by a scenario",
+      "reason": "M9b pruning: replaced seven duplicated return scenes with one-beat portrait returns.",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.rhodes.iason.again",
+      "node": "return/sign-as-stands",
+      "message": "answer \"sign-as-stands\" at node \"return\" is never chosen by a scenario",
+      "reason": "M9b pruning: replaced seven duplicated return scenes with one-beat portrait returns.",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.rhodes.iason",
+      "node": "account/ask-about-the-dues-list",
+      "message": "answer \"ask-about-the-dues-list\" at node \"account\" is never chosen by a scenario",
+      "reason": "M9-T05 authored the interpreter fee, language and knowledge answers; T06 scenarios own path coverage and none of these is required for a T05 gate",
+      "reviewBy": "2027-06-01"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.rhodes.iason",
+      "node": "account/leave-it",
+      "message": "answer \"leave-it\" at node \"account\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.rhodes.iason",
+      "node": "account/name-a-price",
+      "message": "answer \"name-a-price\" at node \"account\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.rhodes.iason",
+      "node": "account/take-the-count",
+      "message": "answer \"take-the-count\" at node \"account\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.rhodes.iason",
+      "node": "close/go-on",
+      "message": "answer \"go-on\" at node \"close\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.rhodes.iason",
+      "node": "greet/ask-what-is-wrong",
+      "message": "answer \"ask-what-is-wrong\" at node \"greet\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.rhodes.iason",
+      "node": "greet/offer-a-hand",
+      "message": "answer \"offer-a-hand\" at node \"greet\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.rhodes.iason",
+      "node": "greet/say-you-are-passing",
+      "message": "answer \"say-you-are-passing\" at node \"greet\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.slice.opening",
+      "node": "aim-second/aim-second-enough",
+      "message": "answer \"aim-second-enough\" at node \"aim-second\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.slice.opening",
+      "node": "price/go-up-the-hill",
+      "message": "answer \"go-up-the-hill\" at node \"price\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.travel.cargo-shift",
+      "node": "lost/go-back-to-sleep",
+      "message": "answer \"go-back-to-sleep\" at node \"lost\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.travel.cargo-shift",
+      "node": "shift/let-it-go",
+      "message": "answer \"let-it-go\" at node \"shift\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.travel.exhaustion",
+      "node": "returned/take-stock",
+      "message": "answer \"take-stock\" at node \"returned\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.travel.exhaustion",
+      "node": "stock/get-up",
+      "message": "answer \"get-up\" at node \"stock\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.travel.fellow-sailor",
+      "node": "news/remember-the-name",
+      "message": "answer \"remember-the-name\" at node \"news\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.travel.fellow-sailor",
+      "node": "talk/ask-him-where-he",
+      "message": "answer \"ask-him-where-he\" at node \"talk\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.travel.fellow-sailor",
+      "node": "talk/they-weigh-it-and",
+      "message": "answer \"they-weigh-it-and\" at node \"talk\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.travel.peril-fever",
+      "node": "heat/keep-moving-the-crossing",
+      "message": "answer \"keep-moving-the-crossing\" at node \"heat\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.travel.peril-fever",
+      "node": "heat/lie-down-and-let",
+      "message": "answer \"lie-down-and-let\" at node \"heat\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.travel.peril-thirst",
+      "node": "skin/ask-the-crew-to",
+      "message": "answer \"ask-the-crew-to\" at node \"skin\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.travel.peril-wreck",
+      "node": "reef/hold-to-the-cargo",
+      "message": "answer \"hold-to-the-cargo\" at node \"reef\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.travel.peril-wreck",
+      "node": "reef/swim-for-the-light",
+      "message": "answer \"swim-for-the-light\" at node \"reef\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.travel.refugees",
+      "node": "away/keep-looking-at-the",
+      "message": "answer \"keep-looking-at-the\" at node \"away\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.travel.refugees",
+      "node": "boat/ask-where-they-are",
+      "message": "answer \"ask-where-they-are\" at node \"boat\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.travel.refugees",
+      "node": "boat/look-away",
+      "message": "answer \"look-away\" at node \"boat\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.travel.refugees",
+      "node": "bound/say-nothing",
+      "message": "answer \"say-nothing\" at node \"bound\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.travel.rescue-caravan",
+      "node": "dust/ask-for-a-place",
+      "message": "answer \"ask-for-a-place\" at node \"dust\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.travel.rescue-caravan",
+      "node": "dust/speak-for-the-caravan",
+      "message": "answer \"speak-for-the-caravan\" at node \"dust\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.travel.rescue-caravan",
+      "node": "dust/walk-on-before",
+      "message": "answer \"walk-on-before\" at node \"dust\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.travel.rescue-caravan",
+      "node": "gone/keep-walking",
+      "message": "answer \"keep-walking\" at node \"gone\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.travel.rescue-caravan",
+      "node": "word/walk-with-them",
+      "message": "answer \"walk-with-them\" at node \"word\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.travel.rescue-healer",
+      "node": "mule/pay-her-two-shekels",
+      "message": "answer \"pay-her-two-shekels\" at node \"mule\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.travel.rescue-healer",
+      "node": "mule/work-for-the-treatment",
+      "message": "answer \"work-for-the-treatment\" at node \"mule\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.travel.rescue-patrol",
+      "node": "standard/answer-their-questions-and",
+      "message": "answer \"answer-their-questions-and\" at node \"standard\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.travel.rescue-patrol",
+      "node": "standard/show-the-palace-seal",
+      "message": "answer \"show-the-palace-seal\" at node \"standard\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.travel.spring",
+      "node": "seep/keep-watch-on-the",
+      "message": "answer \"keep-watch-on-the\" at node \"seep\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.travel.spring",
+      "node": "watched/let-the-cove-go",
+      "message": "answer \"let-the-cove-go\" at node \"watched\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.travel.squall",
+      "node": "weather/keep-out-of-the",
+      "message": "answer \"keep-out-of-the\" at node \"weather\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.travel.wreckage",
+      "node": "sight/say-nothing",
+      "message": "answer \"say-nothing\" at node \"sight\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.amnit.meeting",
+      "node": "advice-board/counsel-again-board",
+      "message": "answer \"counsel-again-board\" at node \"advice-board\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.amnit.meeting",
+      "node": "advice-board/counsel-leave-board",
+      "message": "answer \"counsel-leave-board\" at node \"advice-board\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.amnit.meeting",
+      "node": "advice/counsel-board",
+      "message": "answer \"counsel-board\" at node \"advice\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.amnit.meeting",
+      "node": "harbour/which-road-goes",
+      "message": "answer \"which-road-goes\" at node \"harbour\" is never chosen by a scenario",
+      "reason": "M9-T08b: Kinyras' first meeting now continues to the offer, and the inland-road and tablet answers are new",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.amnit.meeting",
+      "node": "inland-road/ask-about-the-market",
+      "message": "answer \"ask-about-the-market\" at node \"inland-road\" is never chosen by a scenario",
+      "reason": "M9-T08b: the three new answers are hub-return branches for Amnit's inland-road and Sibtu answers and Yada's north basket; their scenario coverage is deferred with the rest of the untried-answer baseline",
+      "reviewBy": "2027-06-03"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.amnit.meeting",
+      "node": "inland-road/remember-the-road",
+      "message": "answer \"remember-the-road\" at node \"inland-road\" is never chosen by a scenario",
+      "reason": "M9-T08b: Kinyras' first meeting now continues to the offer, and the inland-road and tablet answers are new",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.amnit.meeting",
+      "node": "sibtu/ask-about-the-weaver",
+      "message": "answer \"ask-about-the-weaver\" at node \"sibtu\" is never chosen by a scenario",
+      "reason": "M9-T08b: the three new answers are hub-return branches for Amnit's inland-road and Sibtu answers and Yada's north basket; their scenario coverage is deferred with the rest of the untried-answer baseline",
+      "reviewBy": "2027-06-03"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.archive.baskets",
+      "node": "north/ask-about-another-basket",
+      "message": "answer \"ask-about-another-basket\" at node \"north\" is never chosen by a scenario",
+      "reason": "M9-T08b: the three new answers are hub-return branches for Amnit's inland-road and Sibtu answers and Yada's north basket; their scenario coverage is deferred with the rest of the untried-answer baseline",
+      "reviewBy": "2027-06-03"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.archive.lamp",
+      "node": "close/go-home",
+      "message": "answer \"go-home\" at node \"close\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.archive.lamp",
+      "node": "counts/let-him-finish",
+      "message": "answer \"let-him-finish\" at node \"counts\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.archive.lamp",
+      "node": "done/leave-him-the-lamp",
+      "message": "answer \"leave-him-the-lamp\" at node \"done\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.archive.lamp",
+      "node": "step/hold-the-lamp",
+      "message": "answer \"hold-the-lamp\" at node \"step\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.archive.lamp",
+      "node": "step/take-it-to-the-steward",
+      "message": "answer \"take-it-to-the-steward\" at node \"step\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.archive.lamp",
+      "node": "step/tell-him-it-will-not",
+      "message": "answer \"tell-him-it-will-not\" at node \"step\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.archive.lamp",
+      "node": "steward/let-him-finish",
+      "message": "answer \"let-him-finish\" at node \"steward\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.archive.lamp",
+      "node": "writes/let-the-clay-dry",
+      "message": "answer \"let-the-clay-dry\" at node \"writes\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.arrival",
+      "node": "ledger/ask-where-a-person",
+      "message": "answer \"ask-where-a-person\" at node \"ledger\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.arrival",
+      "node": "silence/go-up-the-hill",
+      "message": "answer \"go-up-the-hill\" at node \"silence\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.belet.arc",
+      "node": "choice/hold-the-court",
+      "message": "answer \"hold-the-court\" at node \"choice\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.belet.arc",
+      "node": "choice/pay-for-the-copy",
+      "message": "answer \"pay-for-the-copy\" at node \"choice\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.belet.arc",
+      "node": "close/go",
+      "message": "answer \"go\" at node \"close\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.belet.arc",
+      "node": "open/ask-what-is-at-stake",
+      "message": "answer \"ask-what-is-at-stake\" at node \"open\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.belet.arc",
+      "node": "open/step-back",
+      "message": "answer \"step-back\" at node \"open\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.belet.arc",
+      "node": "settled-copied/leave-copied",
+      "message": "answer \"leave-copied\" at node \"settled-copied\" is never chosen by a scenario",
+      "reason": "The paid and forced endings of dlg.ugarit.belet.arc are terminal reveal nodes reached only by a scene that has no scripted scenario yet; the T08 session reached the sung ending only.",
+      "reviewBy": "2027-06-01"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.belet.arc",
+      "node": "settled-forced/leave-forced",
+      "message": "answer \"leave-forced\" at node \"settled-forced\" is never chosen by a scenario",
+      "reason": "The paid and forced endings of dlg.ugarit.belet.arc are terminal reveal nodes reached only by a scene that has no scripted scenario yet; the T08 session reached the sung ending only.",
+      "reviewBy": "2027-06-01"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.belet.temple",
+      "node": "after-mystery/leave-her-the-silence",
+      "message": "answer \"leave-her-the-silence\" at node \"after-mystery\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.belet.temple",
+      "node": "again-hymn/do-you-need-oil",
+      "message": "answer \"do-you-need-oil\" at node \"again-hymn\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.faction-request",
+      "node": "ask/i-am-not-a",
+      "message": "answer \"i-am-not-a\" at node \"ask\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.faction-request",
+      "node": "refuse/let-him-go",
+      "message": "answer \"let-him-go\" at node \"refuse\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.gate-queue",
+      "node": "closed/leave-closed",
+      "message": "answer \"leave-closed\" at node \"closed\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.gate-queue",
+      "node": "gate/ask-who-holds-the-city",
+      "message": "answer \"ask-who-holds-the-city\" at node \"gate\" is never chosen by a scenario",
+      "reason": "M9-T05 authored the interpreter fee, language and knowledge answers; T06 scenarios own path coverage and none of these is required for a T05 gate",
+      "reviewBy": "2027-06-01"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.gate-queue",
+      "node": "preparing/leave-him-closed",
+      "message": "answer \"leave-him-closed\" at node \"preparing\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.hannu.arc",
+      "node": "choice/bar-the-gate",
+      "message": "answer \"bar-the-gate\" at node \"choice\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.hannu.arc",
+      "node": "choice/pay-the-envoy",
+      "message": "answer \"pay-the-envoy\" at node \"choice\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.hannu.arc",
+      "node": "close/go",
+      "message": "answer \"go\" at node \"close\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.hannu.arc",
+      "node": "open/ask-what-is-at-stake",
+      "message": "answer \"ask-what-is-at-stake\" at node \"open\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.hannu.arc",
+      "node": "open/step-back",
+      "message": "answer \"step-back\" at node \"open\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.hannu.gate",
+      "node": "after-answered/ask-whether-the-errand",
+      "message": "answer \"ask-whether-the-errand\" at node \"after-answered\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.hannu.gate",
+      "node": "after-answered/give-him-the-tablet",
+      "message": "answer \"give-him-the-tablet\" at node \"after-answered\" is never chosen by a scenario",
+      "reason": "M9-T08b: Kinyras' first meeting now continues to the offer, and the inland-road and tablet answers are new",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.hannu.gate",
+      "node": "after-answered/i-have-two-measures",
+      "message": "answer \"i-have-two-measures\" at node \"after-answered\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.hannu.gate",
+      "node": "after-answered/only-passing",
+      "message": "answer \"only-passing\" at node \"after-answered\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.hannu.gate",
+      "node": "after-answered/refuse-to-say",
+      "message": "answer \"refuse-to-say\" at node \"after-answered\" is never chosen by a scenario",
+      "reason": "M9-T08b: Kinyras' first meeting now continues to the offer, and the inland-road and tablet answers are new",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.hannu.gate",
+      "node": "after-burned/leave-him-to-his",
+      "message": "answer \"leave-him-to-his\" at node \"after-burned\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.hannu.gate",
+      "node": "again/i-have-two-measures",
+      "message": "answer \"i-have-two-measures\" at node \"again\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.hannu.gate",
+      "node": "finished/ask-what-the-palace",
+      "message": "answer \"ask-what-the-palace\" at node \"finished\" is never chosen by a scenario",
+      "reason": "M9-T08b: Kinyras' first meeting now continues to the offer, and the inland-road and tablet answers are new",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.hannu.gate",
+      "node": "finished/leave-him-to-it",
+      "message": "answer \"leave-him-to-it\" at node \"finished\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.hannu.gate",
+      "node": "tablet-handed/ask-what-happens",
+      "message": "answer \"ask-what-happens\" at node \"tablet-handed\" is never chosen by a scenario",
+      "reason": "M9-T08b: Kinyras' first meeting now continues to the offer, and the inland-road and tablet answers are new",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.hannu.gate",
+      "node": "tablet-refused/leave-him-to-the-refusal",
+      "message": "answer \"leave-him-to-the-refusal\" at node \"tablet-refused\" is never chosen by a scenario",
+      "reason": "M9-T08b: Kinyras' first meeting now continues to the offer, and the inland-road and tablet answers are new",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.hospitality",
+      "node": "paid/leave-paid",
+      "message": "answer \"leave-paid\" at node \"paid\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.hospitality",
+      "node": "roof/find-another-roof",
+      "message": "answer \"find-another-roof\" at node \"roof\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.hospitality",
+      "node": "roof/pay-for-the-corner",
+      "message": "answer \"pay-for-the-corner\" at node \"roof\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.ilu-habdu",
+      "node": "advice/counsel-leave-the-rail",
+      "message": "answer \"counsel-leave-the-rail\" at node \"advice\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.ilu-habdu",
+      "node": "after-crossing/ask-inland-price",
+      "message": "answer \"ask-inland-price\" at node \"after-crossing\" is never chosen by a scenario",
+      "reason": "the told-price branch is new and no scenario walks it yet",
+      "reviewBy": "2027-06-03"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.ilu-habdu",
+      "node": "after-crossing/ask-the-next-crossing",
+      "message": "answer \"ask-the-next-crossing\" at node \"after-crossing\" is never chosen by a scenario",
+      "reason": "The return beat at the Ugarit mole is reached only after the wage is settled on the Cyprus crossing; the checked-in scenarios end at the crossing and do not sail back to Ugarit.",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.ilu-habdu",
+      "node": "after-crossing/leave-him-to-the-next",
+      "message": "answer \"leave-him-to-the-next\" at node \"after-crossing\" is never chosen by a scenario",
+      "reason": "The return beat at the Ugarit mole is reached only after the wage is settled on the Cyprus crossing; the checked-in scenarios end at the crossing and do not sail back to Ugarit.",
+      "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.ilu-habdu",
+      "node": "inland-price/after-inland-price",
+      "message": "answer \"after-inland-price\" at node \"inland-price\" is never chosen by a scenario",
+      "reason": "the told-price branch is new and no scenario walks it yet",
+      "reviewBy": "2027-06-03"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.ilu-habdu",
+      "node": "rail/leave-the-rail",
+      "message": "answer \"leave-the-rail\" at node \"rail\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.law",
+      "node": "board/call-amnit",
+      "message": "answer \"call-amnit\" at node \"board\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.law",
+      "node": "board/pay-the-fine",
+      "message": "answer \"pay-the-fine\" at node \"board\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.law",
+      "node": "board/refuse-the-board",
+      "message": "answer \"refuse-the-board\" at node \"board\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.law",
+      "node": "receipt/leave-receipt",
+      "message": "answer \"leave-receipt\" at node \"receipt\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.law",
+      "node": "refused/leave-refused",
+      "message": "answer \"leave-refused\" at node \"refused\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.law",
+      "node": "witness/leave-witness",
+      "message": "answer \"leave-witness\" at node \"witness\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.letter",
+      "node": "burn/walk-away",
+      "message": "answer \"walk-away\" at node \"burn\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.letter",
+      "node": "gate/walk-back-down-to",
+      "message": "answer \"walk-back-down-to\" at node \"gate\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.letter",
+      "node": "letter/burn-it",
+      "message": "answer \"burn-it\" at node \"letter\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.letter",
+      "node": "letter/go-to-the-gate",
+      "message": "answer \"go-to-the-gate\" at node \"letter\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.market.weighing",
+      "node": "done/leave-her-to-the",
+      "message": "answer \"leave-her-to-the\" at node \"done\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.market.weighing",
+      "node": "refuse/let-her-finish",
+      "message": "answer \"let-her-finish\" at node \"refuse\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.market.weighing",
+      "node": "scale/call-it-true",
+      "message": "answer \"call-it-true\" at node \"scale\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.market.weighing",
+      "node": "scale/refuse-to-call",
+      "message": "answer \"refuse-to-call\" at node \"scale\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.market.weighing",
+      "node": "scale/shade-the-beam",
+      "message": "answer \"shade-the-beam\" at node \"scale\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.market.weighing",
+      "node": "shade/put-the-silver-away",
+      "message": "answer \"put-the-silver-away\" at node \"shade\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.market.weighing",
+      "node": "true/take-the-silver",
+      "message": "answer \"take-the-silver\" at node \"true\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.mystery",
+      "node": "joke/leave-her-to-her",
+      "message": "answer \"leave-her-to-her\" at node \"joke\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.mystery",
+      "node": "never/say-nothing",
+      "message": "answer \"say-nothing\" at node \"never\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.mystery",
+      "node": "recognize/i-have-never-heard",
+      "message": "answer \"i-have-never-heard\" at node \"recognize\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.mystery",
+      "node": "recognize/what-do-you-want",
+      "message": "answer \"what-do-you-want\" at node \"recognize\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.mystery",
+      "node": "want/and-if-it-is",
+      "message": "answer \"and-if-it-is\" at node \"want\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.night-watch",
+      "node": "again-walked/walk-back-to-the",
+      "message": "answer \"walk-back-to-the\" at node \"again-walked\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.night-watch",
+      "node": "again/walk-with-him-as",
+      "message": "answer \"walk-with-him-as\" at node \"again\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.night-watch",
+      "node": "greet/leave-him-to-the",
+      "message": "answer \"leave-him-to-the\" at node \"greet\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.night-watch",
+      "node": "greet/say-you-could-not",
+      "message": "answer \"say-you-could-not\" at node \"greet\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.night-watch",
+      "node": "sleepless/walk-a-while",
+      "message": "answer \"walk-a-while\" at node \"sleepless\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.sibtu.arc",
+      "node": "choice/block-the-door",
+      "message": "answer \"block-the-door\" at node \"choice\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.sibtu.arc",
+      "node": "choice/buy-the-cloth",
+      "message": "answer \"buy-the-cloth\" at node \"choice\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.sibtu.arc",
+      "node": "close/go",
+      "message": "answer \"go\" at node \"close\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.sibtu.arc",
+      "node": "open/ask-what-is-at-stake",
+      "message": "answer \"ask-what-is-at-stake\" at node \"open\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.sibtu.arc",
+      "node": "open/step-back",
+      "message": "answer \"step-back\" at node \"open\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.sibtu.ask",
+      "node": "bundle-missing/take-the-bundle",
+      "message": "answer \"take-the-bundle\" at node \"bundle-missing\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.temple.omen",
+      "node": "name/leave-name",
+      "message": "answer \"leave-name\" at node \"name\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.temple.omen",
+      "node": "threshold/ask-her-name",
+      "message": "answer \"ask-her-name\" at node \"threshold\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.temple.omen",
+      "node": "threshold/step-back",
+      "message": "answer \"step-back\" at node \"threshold\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.tiro.passage",
+      "node": "advice-checkpoint/counsel-again-checkpoint",
+      "message": "answer \"counsel-again-checkpoint\" at node \"advice-checkpoint\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.tiro.passage",
+      "node": "advice-checkpoint/counsel-leave-checkpoint",
+      "message": "answer \"counsel-leave-checkpoint\" at node \"advice-checkpoint\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.tiro.passage",
+      "node": "advice/counsel-checkpoint",
+      "message": "answer \"counsel-checkpoint\" at node \"advice\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.water-line",
+      "node": "answer/leave-answer",
+      "message": "answer \"leave-answer\" at node \"answer\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.water-line",
+      "node": "queue/ask-keeper",
+      "message": "answer \"ask-keeper\" at node \"queue\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.water-line",
+      "node": "queue/keep-place",
+      "message": "answer \"keep-place\" at node \"queue\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.yada.lesson",
+      "node": "advice-audience/counsel-again-audience",
+      "message": "answer \"counsel-again-audience\" at node \"advice-audience\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.yada.lesson",
+      "node": "advice-begin/counsel-again-begin",
+      "message": "answer \"counsel-again-begin\" at node \"advice-begin\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.yada.lesson",
+      "node": "return/ask-him-to-teach",
+      "message": "answer \"ask-him-to-teach\" at node \"return\" is never chosen by a scenario",
+      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
+      "reviewBy": "2027-05-31"
+    },
+    {
       "tool": "coverage",
       "rule": "character",
-      "entity": "char.cyprus.kinyras.ii",
+      "entity": "char.byblos.baal-yaton",
+      "message": "has no dialogue",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.byblos.baal-yaton",
+      "message": "has no fears",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.byblos.baal-yaton",
+      "message": "has no wants",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.byblos.qart",
+      "message": "has no dialogue",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.byblos.qart",
+      "message": "has no fears",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.byblos.qart",
+      "message": "has no wants",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.byblos.sido",
+      "message": "has no dialogue",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.byblos.sido",
+      "message": "has no fears",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.byblos.sido",
+      "message": "has no wants",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.cyprus.pygmalion",
       "message": "has no dialogue",
       "reason": "Off-screen hundred-year descendant. He is met through the seal he inherits and the family's story about the traveller, so the slice gives him no scene and no dialogue by design.",
       "reviewBy": "2027-05-29"
@@ -54,10 +3069,442 @@
     {
       "tool": "coverage",
       "rule": "character",
-      "entity": "char.cyprus.kinyras.ii",
+      "entity": "char.cyprus.pygmalion",
       "message": "has no wants",
       "reason": "Off-screen hundred-year descendant. Wants would be invented for a character the player never meets; the inherited seal and the believed family story are his whole authored role.",
       "reviewBy": "2027-05-29"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.hattusa.anna",
+      "message": "has no dialogue",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.hattusa.anna",
+      "message": "has no fears",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.hattusa.anna",
+      "message": "has no wants",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.hattusa.huzziya",
+      "message": "has no dialogue",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.hattusa.huzziya",
+      "message": "has no fears",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.hattusa.huzziya",
+      "message": "has no wants",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.hattusa.tudhaliya",
+      "message": "has no dialogue",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.hattusa.tudhaliya",
+      "message": "has no fears",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.hattusa.tudhaliya",
+      "message": "has no wants",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.kadesh.amat",
+      "message": "has no dialogue",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.kadesh.amat",
+      "message": "has no fears",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.kadesh.amat",
+      "message": "has no wants",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.kadesh.ili",
+      "message": "has no dialogue",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.kadesh.ili",
+      "message": "has no fears",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.kadesh.ili",
+      "message": "has no wants",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.kadesh.shapshu",
+      "message": "has no dialogue",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.kadesh.shapshu",
+      "message": "has no fears",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.kadesh.shapshu",
+      "message": "has no wants",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.knossos.ariadne",
+      "message": "has no dialogue",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.knossos.ariadne",
+      "message": "has no fears",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.knossos.ariadne",
+      "message": "has no wants",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.knossos.minos",
+      "message": "has no dialogue",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.knossos.minos",
+      "message": "has no fears",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.knossos.minos",
+      "message": "has no wants",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.knossos.phaedra",
+      "message": "has no dialogue",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.knossos.phaedra",
+      "message": "has no fears",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.knossos.phaedra",
+      "message": "has no wants",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.mycena.agamemnon",
+      "message": "has no dialogue",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.mycena.agamemnon",
+      "message": "has no fears",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.mycena.agamemnon",
+      "message": "has no wants",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.mycena.elektra",
+      "message": "has no dialogue",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.mycena.elektra",
+      "message": "has no fears",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.mycena.elektra",
+      "message": "has no wants",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.mycena.iphigenia",
+      "message": "has no dialogue",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.mycena.iphigenia",
+      "message": "has no fears",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.mycena.iphigenia",
+      "message": "has no wants",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.pylos.klymene",
+      "message": "has no dialogue",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.pylos.klymene",
+      "message": "has no fears",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.pylos.klymene",
+      "message": "has no wants",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.pylos.nestor",
+      "message": "has no dialogue",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.pylos.nestor",
+      "message": "has no fears",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.pylos.nestor",
+      "message": "has no wants",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.pylos.thrasymedes",
+      "message": "has no dialogue",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.pylos.thrasymedes",
+      "message": "has no fears",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.pylos.thrasymedes",
+      "message": "has no wants",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.rhodes.dorieus",
+      "message": "has no dialogue",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.rhodes.dorieus",
+      "message": "has no fears",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.rhodes.dorieus",
+      "message": "has no wants",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.rhodes.karpathos",
+      "message": "has no dialogue",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.rhodes.karpathos",
+      "message": "has no fears",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.rhodes.karpathos",
+      "message": "has no wants",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.rhodes.melantho",
+      "message": "has no dialogue",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.rhodes.melantho",
+      "message": "has no fears",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.rhodes.melantho",
+      "message": "has no wants",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
     },
     {
       "tool": "coverage",

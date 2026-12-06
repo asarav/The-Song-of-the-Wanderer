@@ -1,0 +1,15 @@
+{
+  "id": "journal.act1.kinyras-deferred",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The copper share",
+  "text": "The clerk held the chisel against the seal. You left the store room before either of them moved.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Deferral trace for an M9 situation; plain return address for the player."
+  },
+  "beatArt": [
+    "art.land.levant"
+  ]
+}

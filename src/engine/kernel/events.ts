@@ -17,7 +17,8 @@ import type {
 export type DomainEvent =
   | { type: 'TimeAdvanced'; days: number; day: number }
   | { type: 'MoneyChanged'; delta: number; money: number }
-  | { type: 'StaminaChanged'; delta: number; stamina: number }
+  | { type: 'HealthChanged'; delta: number; health: number }
+  | { type: 'SuppliesChanged'; food: number; water: number; deltaFood: number; deltaWater: number }
   | { type: 'AfflictionChanged'; id: string; active: boolean }
   | { type: 'Treated'; treatment: string; removed: string[] }
   | { type: 'ItemChanged'; item: string; delta: number; quantity: number }
@@ -35,6 +36,7 @@ export type DomainEvent =
       id: string
       character: string
       kind: string
+      text: string
       owedBy: 'player' | 'character'
       dueDay?: number
     }
@@ -86,6 +88,13 @@ export type DomainEvent =
   | { type: 'InheritanceApplied'; family: string; rule: string; character: string }
   | { type: 'DeedRecorded'; deed: string; kind: string; subject: string }
   | { type: 'KnowledgeLearned'; fact: string; source: KnowledgeSource; belief: Belief }
+  | {
+      type: 'PriceHeard'
+      destination: string
+      item: string
+      price: number
+      source: KnowledgeSource
+    }
   | { type: 'CultureLearned'; culture: string }
   | { type: 'PowerLearned'; power: string }
   | {
@@ -116,9 +125,30 @@ export type DomainEvent =
   | { type: 'PassageMissed'; route: string; service: string; day: number }
   | { type: 'PassageCancelled'; route: string; service: string; refund: number }
   | { type: 'PassageDelayed'; route: string; service: string; days: number }
-  | { type: 'JourneyStarted'; route: string; mode: string; arrivesAt: number }
+  | {
+      type: 'JourneyStarted'
+      route: string
+      mode: string
+      arrivesAt: number
+    }
+  | {
+      type: 'LegCompleted'
+      route: string
+      leg: string
+      endsAt: number
+      food: number
+      water: number
+    }
   | { type: 'HazardRolled'; route: string; mode: string; chance: number; roll: number }
   | { type: 'HazardTriggered'; route: string; event: string }
+  | {
+      type: 'SurvivalAction'
+      action: string
+      food: number
+      water: number
+      health: number
+      outcome: string
+    }
   | { type: 'JourneyArrived'; destination: string; day: number }
   | { type: 'JourneyCollapsed'; route: string; origin: string; day: number }
   | { type: 'TravelRejected'; reason: string }

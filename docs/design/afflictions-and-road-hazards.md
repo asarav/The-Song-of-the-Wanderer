@@ -56,9 +56,11 @@ by time alone. It is removed by a place, a person, an item or a rite.
 ```
 
 Persisted state is only `{id, sinceDay, source?}`. The definition, prose and remedies are
-content. This is deliberately not a hunger/thirst/fatigue bar: there is no number that
-drains continuously, no death spiral from an empty meter, and no hidden arithmetic in the
-UI. A condition is either present or absent.
+content. A condition is either present or absent; it is not a bar that drains
+continuously, and there is no hidden arithmetic in the UI. M9b's Food and Water are
+day-counts spent at leg boundaries, not affliction meters: when either reaches zero, the
+authored condition `aff.hunger` or `aff.thirst` is inflicted and the next leg shows its
+cost.
 
 The six authored conditions in the core pack:
 
@@ -232,11 +234,13 @@ outcome table. None needs a second hidden difficulty number.
 
 ## What is deliberately absent
 
-- No hunger, thirst, fatigue, temperature or disease meters.
+- No per-step hunger, thirst, fatigue, temperature or disease meters. Food and Water are
+  journey day-counts, spent at leg boundaries; they are not body bars.
 - No per-day condition tick. A condition persists until treated; it does not silently
   worsen on a timer.
 - No random death and no forced game over.
-- No combat, no HP, no wound locations.
+- No combat, combat HP, attack roll or wound locations. M9b's Health is a consequence
+  track, not a fight pool.
 - No generic "medicine" item yet. `healer` and `antidote` are tags; the item that carries
   an antidote is future content.
 - No disease transmission between characters. A future plague is an authored world event,

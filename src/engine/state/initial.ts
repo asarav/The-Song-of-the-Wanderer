@@ -12,7 +12,8 @@ import { PROTAGONIST_NAME } from './protagonist'
 import { DEFAULT_DIFFICULTY } from './difficulty'
 import {
   GameStateSchema,
-  STAMINA_MAX,
+  HEALTH_MAX,
+  SUPPLY_START,
   type CargoEntry,
   type Difficulty,
   type GameState,
@@ -45,7 +46,9 @@ export interface NewGameInput {
   background?: string[]
   money?: number
   capacity?: number
-  stamina?: number
+  health?: number
+  food?: number
+  water?: number
   afflictions?: { id: string; sinceDay: number; source?: string }[]
   transport?: string
   inventory?: CargoEntry[]
@@ -101,7 +104,9 @@ export function createInitialState(input: NewGameInput): GameState {
       money: input.money ?? 0,
       inventory: input.inventory ?? [],
       capacity: input.capacity ?? DEFAULT_CAPACITY,
-      stamina: input.stamina ?? STAMINA_MAX,
+      health: input.health ?? HEALTH_MAX,
+      food: input.food ?? SUPPLY_START,
+      water: input.water ?? SUPPLY_START,
       afflictions: input.afflictions ?? [],
       transport: input.transport ?? DEFAULT_TRANSPORT,
       languages: input.languages ?? {},
@@ -121,6 +126,7 @@ export function createInitialState(input: NewGameInput): GameState {
       cultures: [],
       powers: [],
       objects: {},
+      prices: {},
       works: {},
     },
     narrative: {

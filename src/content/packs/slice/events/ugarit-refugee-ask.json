@@ -4,16 +4,32 @@
   "contentVersion": 1,
   "kind": "local",
   "title": "Sibtu asks",
-  "scope": { "destinations": ["dest.ugarit"] },
-  "conditions": { "not": { "hasJournalEntry": "journal.slice.refugee-asked" } },
+  "scope": {
+    "destinations": [
+      "dest.ugarit"
+    ]
+  },
+  "conditions": {
+    "not": {
+      "hasJournalEntry": "journal.slice.refugee-asked"
+    }
+  },
   "priority": 70,
   "major": true,
   "once": true,
   "scene": "dlg.ugarit.refugee-ask",
-  "effects": [{ "journal": { "entry": "journal.slice.refugee-asked" } }],
+  "place": "anywhere",
+  "effects": [
+    {
+      "journal": {
+        "entry": "journal.slice.refugee-asked"
+      }
+    }
+  ],
   "provenance": {
     "confidence": "plausible",
     "sources": [],
     "notes": "The refugee thread's request beat. Invented."
-  }
+  },
+  "placeReason": "Sibtu asks wherever she can find the traveller in the port; the request is not staged in one room."
 }

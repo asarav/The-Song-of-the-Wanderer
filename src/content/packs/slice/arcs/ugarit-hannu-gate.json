@@ -1,0 +1,71 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "arc.ugarit.hannu-gate",
+  "owner": "char.ugarit.hannu",
+  "title": "The gate errand",
+  "premise": "Hannu has a letter he will not read and a gate he cannot leave, and the palace wants the letter answered before the envoy sails.",
+  "stakes": "His post at the gate and whether a letter can be answered without being read.",
+  "beats": [
+    {
+      "id": "resolve",
+      "title": "The choice before the room",
+      "scene": "dlg.ugarit.hannu.arc",
+      "conditions": {
+        "any": [
+          {
+            "flag": "hannu.errand"
+          },
+          {
+            "flag": "palace.letter.answered"
+          },
+          {
+            "flag": "palace.letter.burned"
+          }
+        ]
+      },
+      "once": true,
+      "next": [
+        "settled",
+        "refused"
+      ]
+    },
+    {
+      "id": "settled",
+      "title": "Settled in the open",
+      "scene": "dlg.ugarit.hannu.settled",
+      "conditions": {
+        "flag": "hannu.settled"
+      },
+      "once": true
+    },
+    {
+      "id": "refused",
+      "title": "Given way",
+      "scene": "dlg.ugarit.hannu.refused",
+      "conditions": {
+        "flag": "hannu.refused"
+      },
+      "once": true
+    }
+  ],
+  "resolutionStates": [
+    {
+      "id": "hannu.resolved",
+      "beat": "settled",
+      "text": "The letter was answered in public and the gate kept its name."
+    }
+  ],
+  "failureStates": [
+    {
+      "id": "hannu.failed",
+      "beat": "refused",
+      "text": "The letter went back unopened, and the palace sent a clerk to ask why."
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "M9 arc for char.ugarit.hannu; it turns the existing first scene into a reachable resolution and failure."
+  }
+}

@@ -30,7 +30,9 @@
             {
               "money": -6
             },
-            { "learnPower": "power.levant.el" },
+            {
+              "learnPower": "power.levant.el"
+            },
             {
               "grantKnack": {
                 "id": "knack.reference",
@@ -40,11 +42,14 @@
           ],
           "next": "settled",
           "id": "say-nothing-and-let",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You say nothing and let the master handle it. It costs you 6 shekels."
         },
         {
-          "text": "Let Ilu-habdu speak to the patrol.",
-          "conditions": { "flag": "guide.hired" },
+          "text": "Let the guide speak to the patrol.",
+          "conditions": {
+            "flag": "guide.hired"
+          },
           "hiddenWhenUnavailable": true,
           "next": "guide-answers",
           "id": "let-ilu-habdu-speak",
@@ -73,7 +78,8 @@
           ],
           "next": "seal",
           "id": "show-the-palace-seal",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You show the palace seal. Those who count such things will remember."
         },
         {
           "text": "Pay the toll.",
@@ -88,7 +94,8 @@
           ],
           "next": "paid",
           "id": "pay-the-toll",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You pay the toll. It costs you 10 shekels."
         },
         {
           "text": "Argue the toll in Akkadian.",
@@ -113,7 +120,8 @@
           ],
           "next": "argued",
           "id": "argue-the-toll-in",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You answer: Argue the toll in Akkadian. It costs you 4 shekels. Those who count such things will remember."
         },
         {
           "text": "Keep your silver and work the rest of the crossing.",
@@ -129,13 +137,14 @@
           ],
           "next": "worked",
           "id": "keep-your-silver-and",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You keep your silver and work the rest of the crossing. A day passes."
         },
         {
           "text": "Stand at the rail and tell them the first man aboard loses the hand that takes the gunwale.",
           "effects": [
             {
-              "stamina": -2
+              "health": -2
             },
             {
               "faction": {
@@ -157,28 +166,57 @@
           ],
           "next": "stood-your-ground",
           "id": "stand-your-ground",
-          "intent": "refuse"
+          "intent": "refuse",
+          "outcome": "You stand at the rail and tell them the first man aboard loses the hand that takes the gunwale. The effort costs you. Those who count such things will remember."
         }
       ]
     },
     "guide-answers": {
       "text": "Ilu-habdu steps to the rail before you can answer. He speaks to the patrol in the harbor's own form, names the officer once, and waits. The patrol boat turns away without asking for the toll.\n\n\"At the rail,\" he says. The low hull is still in sight. \"Two shekels, or the favor.\"",
-      "beatArt": ["art.travel.patrol-speaker", "art.travel.patrol-leaving"],
+      "beatArt": [
+        "art.travel.patrol-speaker",
+        "art.travel.patrol-leaving"
+      ],
       "choices": [
         {
           "text": "Put two shekels in his hand.",
           "conditions": {
             "all": [
-              { "flag": "guide.wage-owed" },
-              { "not": { "flag": "guide.wage-favor" } },
-              { "moneyAtLeast": 2 }
+              {
+                "flag": "guide.wage-owed"
+              },
+              {
+                "not": {
+                  "flag": "guide.wage-favor"
+                }
+              },
+              {
+                "moneyAtLeast": 2
+              }
             ]
           },
           "unavailableNote": "You do not have two shekels to settle the wage.",
           "effects": [
-            { "money": -2 },
-            { "settlePromise": { "id": "promise.ugarit.ilu-habdu-wage" } },
-            { "flag": { "name": "guide.wage-owed", "value": false } },
+            {
+              "money": -2
+            },
+            {
+              "settlePromise": {
+                "id": "promise.ugarit.ilu-habdu-wage"
+              }
+            },
+            {
+              "flag": {
+                "name": "guide.wage-settled",
+                "value": true
+              }
+            },
+            {
+              "flag": {
+                "name": "guide.wage-owed",
+                "value": false
+              }
+            },
             {
               "relationship": {
                 "character": "char.ugarit.ilu-habdu",
@@ -186,18 +224,29 @@
                 "delta": 1
               }
             },
-            { "journal": { "entry": "journal.slice.guide-wage-paid" } }
+            {
+              "journal": {
+                "entry": "journal.slice.guide-wage-paid"
+              }
+            }
           ],
           "next": null,
           "id": "guide-wage-paid",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You put two shekels in his hand. It costs you 2 shekels. The promise is settled."
         },
         {
           "text": "Tell him you cannot pay.",
           "conditions": {
             "all": [
-              { "flag": "guide.wage-owed" },
-              { "not": { "flag": "guide.wage-favor" } }
+              {
+                "flag": "guide.wage-owed"
+              },
+              {
+                "not": {
+                  "flag": "guide.wage-favor"
+                }
+              }
             ]
           },
           "effects": [
@@ -207,7 +256,12 @@
                 "status": "broken"
               }
             },
-            { "flag": { "name": "guide.wage-owed", "value": false } },
+            {
+              "flag": {
+                "name": "guide.wage-owed",
+                "value": false
+              }
+            },
             {
               "relationship": {
                 "character": "char.ugarit.ilu-habdu",
@@ -215,19 +269,46 @@
                 "delta": -1
               }
             },
-            { "journal": { "entry": "journal.slice.guide-wage-broken" } }
+            {
+              "journal": {
+                "entry": "journal.slice.guide-wage-broken"
+              }
+            }
           ],
           "next": "guide-unpaid",
           "id": "guide-wage-broken",
-          "intent": "refuse"
+          "intent": "refuse",
+          "outcome": "You tell him you cannot pay. The promise is settled. Something between you cools."
         },
         {
           "text": "Do the favor now, before the boat is out of sight.",
-          "conditions": { "flag": "guide.wage-favor" },
+          "conditions": {
+            "flag": "guide.wage-favor"
+          },
           "effects": [
-            { "settlePromise": { "id": "promise.ugarit.ilu-habdu-wage" } },
-            { "flag": { "name": "guide.wage-owed", "value": false } },
-            { "flag": { "name": "guide.wage-favor", "value": false } },
+            {
+              "settlePromise": {
+                "id": "promise.ugarit.ilu-habdu-wage"
+              }
+            },
+            {
+              "flag": {
+                "name": "guide.wage-settled",
+                "value": true
+              }
+            },
+            {
+              "flag": {
+                "name": "guide.wage-owed",
+                "value": false
+              }
+            },
+            {
+              "flag": {
+                "name": "guide.wage-favor",
+                "value": false
+              }
+            },
             {
               "relationship": {
                 "character": "char.ugarit.ilu-habdu",
@@ -235,15 +316,22 @@
                 "delta": 1
               }
             },
-            { "journal": { "entry": "journal.slice.guide-wage-paid" } }
+            {
+              "journal": {
+                "entry": "journal.slice.guide-wage-paid"
+              }
+            }
           ],
           "next": null,
           "id": "guide-favor-kept",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You answer: Do the favor now, before the boat is out of sight. The promise is settled. Something between you eases."
         },
         {
           "text": "Tell him you cannot do it.",
-          "conditions": { "flag": "guide.wage-favor" },
+          "conditions": {
+            "flag": "guide.wage-favor"
+          },
           "effects": [
             {
               "settlePromise": {
@@ -251,8 +339,18 @@
                 "status": "broken"
               }
             },
-            { "flag": { "name": "guide.wage-owed", "value": false } },
-            { "flag": { "name": "guide.wage-favor", "value": false } },
+            {
+              "flag": {
+                "name": "guide.wage-owed",
+                "value": false
+              }
+            },
+            {
+              "flag": {
+                "name": "guide.wage-favor",
+                "value": false
+              }
+            },
             {
               "relationship": {
                 "character": "char.ugarit.ilu-habdu",
@@ -260,15 +358,24 @@
                 "delta": -1
               }
             },
-            { "journal": { "entry": "journal.slice.guide-wage-broken" } }
+            {
+              "journal": {
+                "entry": "journal.slice.guide-wage-broken"
+              }
+            }
           ],
           "next": "guide-unpaid",
           "id": "guide-favor-broken",
-          "intent": "refuse"
+          "intent": "refuse",
+          "outcome": "You tell him you cannot do it. The promise is settled. Something between you cools."
         },
         {
           "text": "Thank him. The wage is already paid.",
-          "conditions": { "not": { "flag": "guide.wage-owed" } },
+          "conditions": {
+            "not": {
+              "flag": "guide.wage-owed"
+            }
+          },
           "next": null,
           "id": "guide-thanked",
           "intent": "reveal"
@@ -277,7 +384,10 @@
     },
     "guide-unpaid": {
       "text": "He watches the patrol boat until it is small. \"Then we are not even,\" he says. \"I will remember which one you chose.\"\n\nHe does not ask again, and he does not step back from the rail while the boat is still in sight.",
-      "beatArt": ["art.travel.patrol-speaker", "art.travel.patrol-leaving"],
+      "beatArt": [
+        "art.travel.patrol-speaker",
+        "art.travel.patrol-leaving"
+      ],
       "choices": [
         {
           "text": "Let the boat go on.",
@@ -289,7 +399,10 @@
     },
     "customs": {
       "text": "You use the words the temple uses at the door: the water first, the business after, the man's own name left alone until he offers it.\n\nThe speaker's stylus stops. He answers in the same form, badly but in earnest, and the men behind him sit back down. \"Bound where, carrying what?\" he asks again, and this time it is a question and not a threat.",
-      "beatArt": ["art.travel.patrol-speaker", "art.travel.words"],
+      "beatArt": [
+        "art.travel.patrol-speaker",
+        "art.travel.words"
+      ],
       "choices": [
         {
           "text": "Let the master answer the question.",

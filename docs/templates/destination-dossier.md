@@ -88,6 +88,7 @@ Who might flee, return, or be remembered by descendants?
 ## 10. Sensory identity
 
 - Landscape and weather:
+- One thing only this place has (landmark, material, craft or light):
 - Sounds:
 - Smells:
 - Colors and materials:

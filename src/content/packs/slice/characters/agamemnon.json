@@ -1,0 +1,26 @@
+{
+  "id": "char.mycena.agamemnon",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Agamemnon",
+  "culture": "culture.aegean.palace",
+  "pronunciation": "ah-gah-MEM-non",
+  "languages": [
+    "lang.mycenean-greek"
+  ],
+  "home": "dest.mycena",
+  "tier": "local",
+  "roles": [
+    "gate guard"
+  ],
+  "presence": [
+    "dest.mycena"
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented local gate guard at dest.mycena; walk-on texture, no dialogue graph."
+  },
+  "appearance": "A heavy-set citadel lord of sixty with white hair and a full beard, a dark heavy wool tunic with a broad cloth wrap across the chest, pinned with a bronze pin, a seal ring turned on one hand, an ashlar wall behind him.",
+  "art": "art.mycena.agamemnon"
+}

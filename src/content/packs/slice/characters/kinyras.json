@@ -3,7 +3,7 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "name": "Kinyras",
-  "art": "art.cyprus.kinyras",
+  "art": "art.cyprus.kinyras.portrait",
   "culture": "culture.cyprus.harbour",
   "languages": [
     "lang.akkadian",
@@ -89,7 +89,14 @@
   },
   "appearances": [
     "dlg.cyprus.kinyras.meeting",
-    "dlg.cyprus.copper-offer"
+    "dlg.cyprus.copper-offer",
+    "dlg.cyprus.kinyras.arc",
+    "dlg.cyprus.kinyras.settled",
+    "dlg.cyprus.kinyras.refused"
   ],
-  "family": "family.cyprus.smithy"
+  "family": "family.cyprus.smithy",
+  "arcs": [
+    "arc.cyprus.kinyras-share"
+  ],
+  "appearance": "A copper broker in his fifties with short gray hair and a close-trimmed gray beard, wearing a plain linen tunic closed with a round bronze disc pin. A small wooden beam balance with two bronze pans sits on the bench beside him; he holds a flat oxhide-shaped copper ingot in both hands, its edges green with patina."
 }

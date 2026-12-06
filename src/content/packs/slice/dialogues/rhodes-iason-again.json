@@ -1,0 +1,35 @@
+{
+  "id": "dlg.rhodes.iason.again",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.rhodes.iason",
+  "start": "return",
+  "nodes": {
+    "return": {
+      "text": "Iason has the manifest on a board and the load still in the hull. \"You came back,\" he says. \"The first count was taken before the sea moved things. The sea has moved things.\"",
+      "beatArt": [
+        "art.rhodes.iason"
+      ],
+      "choices": [
+        {
+          "id": "recount-load",
+          "intent": "help",
+          "text": "Recount the load against the manifest.",
+          "next": null
+        },
+        {
+          "id": "sign-as-stands",
+          "intent": "probe",
+          "text": "Sign the manifest as it stands.",
+          "next": null
+        }
+      ],
+      "ending": true
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "A single second-visit beat for the freight count; invented for play."
+  }
+}

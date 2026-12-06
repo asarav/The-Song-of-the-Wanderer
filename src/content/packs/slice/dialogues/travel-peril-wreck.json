@@ -20,7 +20,7 @@
               }
             },
             {
-              "stamina": -8
+              "health": -8
             },
             {
               "affliction": {
@@ -31,7 +31,8 @@
           ],
           "next": null,
           "id": "hold-to-the-cargo",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You hold to the cargo and shout for help. Part of the load is lost. The effort costs you."
         },
         {
           "text": "Swim for the light and let the load go.",
@@ -42,7 +43,7 @@
               }
             },
             {
-              "stamina": -8
+              "health": -8
             },
             {
               "affliction": {
@@ -53,7 +54,8 @@
           ],
           "next": null,
           "id": "swim-for-the-light",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You swim for the light and let the load go. Part of the load is lost. The effort costs you."
         }
       ]
     }

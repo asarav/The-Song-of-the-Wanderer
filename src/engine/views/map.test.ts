@@ -1,8 +1,17 @@
 import { describe, expect, it } from 'vitest'
 
+import { createDslContent } from '../content'
+import type { KernelContext } from '../kernel'
+import { startJourney } from '../narrative'
+import { RngCursor } from '../rng'
 import { createInitialState } from '../state'
 import { testContent } from '../testing'
-import { deriveLocalMap, deriveRegionalMap, deriveWorldMap } from './map'
+import {
+  deriveLocalMap,
+  deriveRegionalMap,
+  deriveTravelMap,
+  deriveWorldMap,
+} from './map'
 
 const index = testContent()
 
@@ -104,6 +113,62 @@ describe('deriveRegionalMap', () => {
   })
 })
 
+function travelling() {
+  const game = state(['dest.ugarit', 'dest.cyprus'], ['route.ugarit-cyprus'])
+  const route = index.routes.get('route.ugarit-cyprus')
+  if (!route) throw new Error('test route missing')
+  const ctx: KernelContext = {
+    state: game,
+    index,
+    content: createDslContent(index),
+    rng: new RngCursor(game.rng),
+    events: [],
+  }
+  startJourney(ctx, route, 'mode.coastal', 5)
+  return game
+}
+
+describe('deriveTravelMap', () => {
+  it('moves the marker with the days spent and names the next stop', () => {
+    const game = travelling()
+    game.calendar.day = 2
+
+    const view = deriveTravelMap(game, index)
+
+    expect(view?.routeId).toBe('route.ugarit-cyprus')
+    expect(view?.progress).toBeCloseTo(0.4)
+    expect(view?.day).toEqual({ current: 3, total: 5 })
+    expect(view?.daysRemaining).toBe(3)
+    expect(view?.stops[0]?.reached).toBe(true)
+    expect(view?.nextStop).toBeUndefined()
+    expect(view?.marker.x).not.toBe(view?.points[0]?.x)
+    const [, , width = 0, height = 1] = (view?.viewBox ?? '').split(' ').map(Number)
+    expect(width / height).toBeCloseTo(2.25, 2)
+    expect(view?.viewBox).toMatch(/^-?\d+\.\d{2} /)
+  })
+
+  it('starts at the origin and clamps at the destination', () => {
+    const start = travelling()
+    const startView = deriveTravelMap(start, index)
+    expect(startView?.progress).toBe(0)
+    expect(startView?.day).toEqual({ current: 1, total: 5 })
+    expect(startView?.nextStop).toBe('A calm bay')
+
+    const end = travelling()
+    end.calendar.day = 9
+    const endView = deriveTravelMap(end, index)
+    expect(endView?.progress).toBe(1)
+    expect(endView?.day).toEqual({ current: 5, total: 5 })
+    expect(endView?.daysRemaining).toBe(0)
+  })
+
+  it('is deterministic for the same journey', () => {
+    const game = travelling()
+    game.calendar.day = 1
+    expect(deriveTravelMap(game, index)).toEqual(deriveTravelMap(game, index))
+  })
+})
+
 describe('deriveWorldMap', () => {
   it('shows only places the protagonist has heard of', () => {
     const view = deriveWorldMap(state(['dest.ugarit'], []), index)
@@ -124,6 +189,7 @@ describe('deriveWorldMap', () => {
     expect(view.routes.map((route) => route.id)).toContain('route.ugarit-cyprus')
     expect(view.routes[0]?.open).toBe(true)
     expect(view.routes[0]?.drawn).toBe(true)
+    expect(view.routes[0]?.path.length).toBeGreaterThanOrEqual(2)
   })
 
   it('lists a crossing whose far end is not on the sketch, without drawing it', () => {

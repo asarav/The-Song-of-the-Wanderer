@@ -1,0 +1,14 @@
+{
+  "id": "knossos.wool-is-counted-by-the-palace",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.knossos",
+  "predicate": "wool-is-counted-by-the-palace",
+  "value": true,
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The palace counts fleeces into tens; the women who weave them keep their own marks."
+  }
+}

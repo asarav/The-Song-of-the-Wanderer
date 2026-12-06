@@ -1,0 +1,21 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "faction.byblos.temple",
+  "name": "The temple household of Byblos",
+  "type": "temple",
+  "territory": [
+    "dest.byblos"
+  ],
+  "interests": [
+    "the cedar tithe",
+    "the purity of the offering table",
+    "not being audited by the harbor"
+  ],
+  "description": "A household of singers, doorkeepers and clerks who keep the Lady’s terrace and a second tally of everything that enters it.",
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "Temple households are attested at Byblos; the second tally is invented for M9."
+  }
+}

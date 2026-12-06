@@ -1,0 +1,241 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "dlg.ugarit.hannu.arc",
+  "speaker": "char.ugarit.hannu",
+  "start": "open",
+  "nodes": {
+    "open": {
+      "text": "Hannu has the letter on the gate table, still sealed, with a lamp beside it and a bowl of water for the seal. The envoy’s ship is at the mole, waiting for the tide.\n\n\"I can send it back unopened,\" he says. \"The palace will call that an answer. The envoy will call it an insult. I would like to know which one I am choosing before the tide turns.\"",
+      "beatArt": [
+        "art.cyprus.night",
+        "art.cyprus.inn-interior"
+      ],
+      "choices": [
+        {
+          "id": "ask-what-is-at-stake",
+          "intent": "probe",
+          "text": "Ask what happens if the seal is opened.",
+          "next": "choice"
+        },
+        {
+          "id": "offer-to-act",
+          "intent": "help",
+          "text": "Offer to act before the tide or the clerk.",
+          "next": "choice"
+        },
+        {
+          "id": "step-back",
+          "intent": "deflect",
+          "text": "Say this is not your affair.",
+          "next": "close"
+        }
+      ]
+    },
+    "choice": {
+      "text": "The choice is narrow and plain. Hannu offers the traveller the choice of which insult to send. The clerk or the steward waits with the instrument in sight, and the room has stopped pretending to be busy.",
+      "choices": [
+        {
+          "id": "carry-it-open",
+          "intent": "reveal",
+          "text": "Carry the answer to the envoy in public.",
+          "effects": [
+            {
+              "flag": "hannu.settled"
+            },
+            {
+              "relationship": {
+                "character": "char.ugarit.hannu",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "next": "settled",
+          "outcome": "You carry the answer to the envoy in public. Something between you eases."
+        },
+        {
+          "id": "pay-the-envoy",
+          "intent": "bargain",
+          "text": "Pay the envoy to wait for the tide.",
+          "conditions": {
+            "moneyAtLeast": 4
+          },
+          "unavailableNote": "You do not have enough silver for this.",
+          "effects": [
+            {
+              "money": -4
+            },
+            {
+              "flag": "hannu.settled"
+            },
+            {
+              "flag": "hannu.paid"
+            }
+          ],
+          "next": "settled",
+          "outcome": "You pay the envoy to wait for the tide. It costs you 4 shekels."
+        },
+        {
+          "id": "bar-the-gate",
+          "intent": "cost",
+          "text": "Bar the gate until the envoy listens.",
+          "effects": [
+            {
+              "health": -2
+            },
+            {
+              "flag": "hannu.settled"
+            },
+            {
+              "flag": "hannu.force"
+            },
+            {
+              "relationship": {
+                "character": "char.ugarit.hannu",
+                "dimension": "trust",
+                "delta": -1
+              }
+            }
+          ],
+          "next": "settled",
+          "outcome": "You answer: Bar the gate until the envoy listens. The effort costs you. Something between you cools."
+        },
+        {
+          "id": "give-way",
+          "intent": "refuse",
+          "text": "Let the steward, envoy, household or clerk have it their way.",
+          "effects": [
+            {
+              "flag": "hannu.refused"
+            }
+          ],
+          "next": "refused",
+          "outcome": "You answer: Let the steward, envoy, household or clerk have it their way. The choice is made, and it will be remembered."
+        },
+        {
+          "id": "walk-away",
+          "intent": "deflect",
+          "text": "Leave before the choice is made.",
+          "effects": [
+            {
+              "flag": "hannu.deferred"
+            },
+            {
+              "journal": {
+                "entry": "journal.act1.hannu-deferred"
+              }
+            }
+          ],
+          "next": null,
+          "outcome": "You leave before the choice is made. It goes into the journal."
+        }
+      ],
+      "beatArt": [
+        "art.ugarit.amnit"
+      ]
+    },
+    "settled": {
+      "text": "The envoy reads the answer aloud at the gate, because Hannu asks him to. It is shorter than the letter and colder than the palace wanted. The seal is broken in front of the watch, and nobody can say afterward that the gate read it first.\n\nHannu puts the broken seal in his pouch. \"That is the last one of those I will spend,\" he says.",
+      "choices": [
+        {
+          "id": "leave",
+          "intent": "reveal",
+          "text": "Leave it settled.",
+          "next": null
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.copper-board",
+        "art.cyprus.good-copper"
+      ]
+    },
+    "refused": {
+      "text": "The letter goes back to the palace unopened. The envoy sails on the tide, and the palace sends a clerk to the gate before the next watch.\n\nHannu keeps his post. He does not keep the seal.",
+      "choices": [
+        {
+          "id": "leave-anyway",
+          "intent": "reveal",
+          "text": "Leave anyway.",
+          "next": null
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.copper-board",
+        "art.cyprus.good-copper"
+      ]
+    },
+    "close": {
+      "text": "The room goes back to its work. The choice is still there when you look back, but it is no longer yours to make.",
+      "choices": [
+        {
+          "id": "go",
+          "intent": "reveal",
+          "text": "Go.",
+          "next": null
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.inn-interior"
+      ]
+    }
+  },
+  "scene": {
+    "goal": "Answer the palace letter without becoming the palace’s man",
+    "obstacle": "The seal is the only proof that the letter was not read",
+    "turn": "Hannu offers the traveller the choice of which insult to send",
+    "stakes": "His post at the gate and whether a letter can be answered without being read.",
+    "want": "gate",
+    "callback": "flag:hannu.errand"
+  },
+  "situation": {
+    "anchor": {
+      "arc": "arc.ugarit.hannu-gate",
+      "beat": "resolve"
+    },
+    "kind": "deferrable",
+    "exit": {
+      "node": "choice",
+      "choice": "walk-away",
+      "returnTo": "the gatehouse after the envoy has passed",
+      "trace": "journal.act1.hannu-deferred"
+    },
+    "routes": [
+      {
+        "node": "choice",
+        "choice": "carry-it-open",
+        "family": "speech",
+        "reads": "the envoy’s own words and the gate watch listening",
+        "cost": "Hannu’s post if the envoy complains",
+        "consequence": "the letter is answered in public and the gate keeps its name"
+      },
+      {
+        "node": "choice",
+        "choice": "pay-the-envoy",
+        "family": "silver",
+        "reads": "four shekels for the envoy’s patience",
+        "cost": "the price of a passage",
+        "consequence": "the envoy waits and the seal stays whole"
+      },
+      {
+        "node": "choice",
+        "choice": "bar-the-gate",
+        "family": "force",
+        "reads": "the gate watch and your nerve",
+        "cost": "the envoy’s goodwill",
+        "consequence": "the ship sails without an answer and the gate remembers"
+      }
+    ],
+    "preparation": [
+      {
+        "family": "speech",
+        "path": "Hear Hannu out at the gate, or handle the palace letter before the envoy reaches the mole."
+      }
+    ]
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Resolution scene for The gate errand; written for M9 to give an existing major a reachable ending and failure."
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "evt.act1.pylos.temple",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "A measured offering",
+  "description": "A woman weighs her offering on a small balance before the shrine. The priest watches the beam, not the gift.",
+  "scope": {
+    "destinations": [
+      "dest.pylos"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 7,
+  "pool": "temple",
+  "tags": [
+    "act1",
+    "pylos",
+    "temple"
+  ],
+  "effects": [
+    {
+      "flag": "act1.activity.pylos.temple"
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 destination dossier, general"
+    ],
+    "notes": "Destination-specific temple activity for Pylos; invented for play."
+  }
+}

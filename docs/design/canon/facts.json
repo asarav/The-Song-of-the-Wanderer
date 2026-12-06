@@ -18,6 +18,12 @@
       "taughtBy": []
     },
     {
+      "id": "byblos.temple-keeps-a-second-tally",
+      "taughtBy": [
+        "dlg.byblos.nebet:account"
+      ]
+    },
+    {
       "id": "coast.lights-are-farmsteads",
       "taughtBy": [
         "dlg.travel.quiet-night:night"
@@ -46,9 +52,57 @@
       ]
     },
     {
+      "id": "dest.cyprus.control",
+      "taughtBy": [
+        "dlg.cyprus.kinyras.meeting:greet"
+      ]
+    },
+    {
+      "id": "dest.ugarit.control",
+      "taughtBy": [
+        "dlg.ugarit.gate-queue:gate"
+      ]
+    },
+    {
       "id": "displacement.inland-to-coast",
       "taughtBy": [
         "dlg.travel.refugees:bound"
+      ]
+    },
+    {
+      "id": "emar.elders-hear-disputes",
+      "taughtBy": [
+        "dlg.emar.shaggar-abu.market:elders"
+      ]
+    },
+    {
+      "id": "emar.gate-keeps-a-name-list",
+      "taughtBy": [
+        "dlg.emar.dagan-belu.gate:toll"
+      ]
+    },
+    {
+      "id": "emar.temple-keeps-its-own-count",
+      "taughtBy": [
+        "dlg.emar.belessunu.temple:count"
+      ]
+    },
+    {
+      "id": "emar.two-kings",
+      "taughtBy": [
+        "dlg.emar.belessunu.temple:kings"
+      ]
+    },
+    {
+      "id": "hattusa.akkadian-is-the-road-tongue",
+      "taughtBy": [
+        "dlg.hattusa.kupanta:account"
+      ]
+    },
+    {
+      "id": "kadesh.ford-keeps-a-watch-list",
+      "taughtBy": [
+        "dlg.kadesh.ahat-milku:account"
       ]
     },
     {
@@ -57,6 +111,12 @@
         "dlg.cyprus.copper-offer:done",
         "dlg.cyprus.copper-offer:hard",
         "dlg.travel.fellow-sailor:news"
+      ]
+    },
+    {
+      "id": "knossos.wool-is-counted-by-the-palace",
+      "taughtBy": [
+        "dlg.knossos.kore:account"
       ]
     },
     {
@@ -73,6 +133,12 @@
       ]
     },
     {
+      "id": "mycena.the-gate-needs-a-house-name",
+      "taughtBy": [
+        "dlg.mycena.klymenos:account"
+      ]
+    },
+    {
       "id": "ninshubur.a-messengers-name",
       "taughtBy": [
         "dlg.ugarit.mystery:recognize"
@@ -83,9 +149,21 @@
       "taughtBy": []
     },
     {
+      "id": "pylos.the-bay-record-is-read-monthly",
+      "taughtBy": [
+        "dlg.pylos.echephron:account"
+      ]
+    },
+    {
       "id": "refugees.moving-to-ugarit",
       "taughtBy": [
         "evt.travel.refugees"
+      ]
+    },
+    {
+      "id": "rhodes.two-harbors-one-dues-list",
+      "taughtBy": [
+        "dlg.rhodes.iason:account"
       ]
     },
     {

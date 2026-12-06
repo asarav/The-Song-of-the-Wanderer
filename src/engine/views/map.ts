@@ -8,10 +8,11 @@
  * of knowledge, not a hidden truth the interface glimpses.
  */
 
-import type { DestinationDef, PlaceDef, RegionDef } from '../content'
+import type { DestinationDef, PlaceDef, RegionDef, RouteDef } from '../content'
 import type { ContentIndex } from '../content'
 import type { GameState } from '../state'
 import { routeProblem } from '../world'
+import { project, type GeoBounds } from './geo'
 
 export interface MapPlaceView {
   id: string
@@ -29,6 +30,8 @@ export interface MapRouteView {
   name: string
   from: string
   to: string
+  /** The authored crossing, in 0–100 map units, from `from` to `to`. */
+  path: { x: number; y: number }[]
   open: boolean
   reason?: string
   /** Days by the fastest authored mode. */
@@ -45,6 +48,8 @@ export interface MapRegionView {
   x: number
   y: number
   radius: number
+  /** The geographic window this region occupies on the world projection. */
+  bounds?: GeoBounds
 }
 
 export type MapFeatureKind = 'river' | 'mountains' | 'border'
@@ -87,6 +92,8 @@ export interface LocalMapView {
 export interface RegionalMapView {
   region: { id: string; name: string }
   shape: { x: number; y: number; radius: number }
+  /** The crop of the world projection shown at regional scale. */
+  bounds?: GeoBounds
   places: MapPlaceView[]
   routes: MapRouteView[]
   features: MapFeatureView[]
@@ -125,6 +132,7 @@ function featureViews(regions: RegionDef[]): MapFeatureView[] {
 }
 
 function placePosition(destination: DestinationDef, index: number): { x: number; y: number } {
+  if (destination.geo) return project(destination.geo)
   if (destination.mapPosition) return destination.mapPosition
   return { x: 18 + (index % 4) * 22, y: 24 + Math.floor(index / 4) * 22 }
 }
@@ -200,6 +208,24 @@ function placeViews(
     })
 }
 
+function routePoints(
+  route: RouteDef,
+  index: ContentIndex,
+  reverse = false,
+): { x: number; y: number }[] {
+  const from = index.destinations.get(reverse ? route.to : route.from)
+  const to = index.destinations.get(reverse ? route.from : route.to)
+  if (!from || !to) return []
+
+  const waypoints = reverse ? [...(route.waypoints ?? [])].reverse() : (route.waypoints ?? [])
+  const points = [placePosition(from, 0)]
+  for (const waypoint of waypoints) {
+    if (waypoint.geo) points.push(project(waypoint.geo))
+  }
+  points.push(placePosition(to, 0))
+  return points
+}
+
 function routeViews(
   state: GameState,
   index: ContentIndex,
@@ -214,6 +240,7 @@ function routeViews(
         name: candidate.id,
         from: '',
         to: '',
+        path: [],
         open: false,
         reason: 'This crossing is missing from the content.',
         days: 0,
@@ -227,6 +254,7 @@ function routeViews(
       name: route.name,
       from: route.from,
       to: route.to,
+      path: routePoints(route, index),
       open: problem === null,
       reason: problem ?? undefined,
       days: Math.min(...route.modes.map((mode) => mode.days)),
@@ -268,6 +296,7 @@ export function deriveRegionalMap(state: GameState, index: ContentIndex): Region
   return {
     region: { id: region.id, name: region.name },
     shape: { x: shape.x, y: shape.y, radius: shape.radius },
+    ...(region.geoBounds ? { bounds: region.geoBounds } : {}),
     places,
     routes,
     features: featureViews([region]),
@@ -303,6 +332,163 @@ function regionView(
     x: centre.x,
     y: centre.y,
     radius: region.mapRadius ?? 18,
+    ...(region.geoBounds ? { bounds: region.geoBounds } : {}),
+  }
+}
+
+function mapWindow(points: { x: number; y: number }[]): string {
+  const xs = points.map((point) => point.x)
+  const ys = points.map((point) => point.y)
+  const minX = Math.min(...xs)
+  const maxX = Math.max(...xs)
+  const minY = Math.min(...ys)
+  const maxY = Math.max(...ys)
+  const width = Math.max(2.5, maxX - minX)
+  const height = Math.max(2.5, maxY - minY)
+  const pad = Math.max(0.55, Math.max(width, height) * 0.18)
+  let viewWidth = width + pad * 2
+  let viewHeight = height + pad * 2
+  // A crossing is a wide strip of coast. Widening a narrow window to this ratio
+  // keeps the route from being squeezed into a tall column on a wide screen.
+  const ratio = 2.25
+  if (viewWidth / viewHeight < ratio) viewWidth = viewHeight * ratio
+  else viewHeight = viewWidth / ratio
+  return `${(minX - (viewWidth - width) / 2).toFixed(2)} ${(minY - (viewHeight - height) / 2).toFixed(2)} ${viewWidth.toFixed(2)} ${viewHeight.toFixed(2)}`
+}
+
+/**
+ * The point a fraction of the way along a projected route, measured by line length.
+ * The route is a chain of authored stops; this never invents a second road.
+ */
+function pointAlong(
+  points: { x: number; y: number }[],
+  fraction: number,
+): { x: number; y: number } {
+  const first = points[0]
+  if (!first) return { x: 50, y: 50 }
+  const clamped = Math.min(1, Math.max(0, fraction))
+  if (clamped <= 0 || points.length === 1) return first
+
+  const lengths: number[] = []
+  let total = 0
+  for (let index = 1; index < points.length; index += 1) {
+    const from = points[index - 1]
+    const to = points[index]
+    if (!from || !to) continue
+    const length = Math.hypot(to.x - from.x, to.y - from.y)
+    lengths.push(length)
+    total += length
+  }
+  if (total === 0) return first
+
+  let remaining = clamped * total
+  for (let index = 1; index < points.length; index += 1) {
+    const length = lengths[index - 1] ?? 0
+    const from = points[index - 1]
+    const to = points[index]
+    if (!from || !to) continue
+    if (remaining <= length) {
+      const t = length === 0 ? 0 : remaining / length
+      return { x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t }
+    }
+    remaining -= length
+  }
+  return points.at(-1) ?? first
+}
+
+export interface TravelStopView {
+  id: string
+  name: string
+  kind: string
+  x: number
+  y: number
+  /** Days after departure, clamped to the crossing. */
+  day: number
+  reached: boolean
+  /** The next stop on the road; only one stop is current. */
+  current: boolean
+}
+
+/** The journey as a route on the atlas: where the traveller is between two ports. */
+export interface TravelMapView {
+  routeId: string
+  routeName: string
+  origin: MapPlaceView
+  destination: MapPlaceView
+  places: MapPlaceView[]
+  points: { x: number; y: number }[]
+  marker: { x: number; y: number }
+  /** 0–1 of the authored crossing days that have passed. */
+  progress: number
+  day: { current: number; total: number }
+  daysRemaining: number
+  viewBox: string
+  stops: TravelStopView[]
+  nextStop?: string
+}
+
+/**
+ * The day-by-day position on the crossing, drawn over the same projected coast as
+ * every other map. Progress is by authored days, not by a guessed speed.
+ */
+export function deriveTravelMap(
+  state: GameState,
+  index: ContentIndex,
+): TravelMapView | null {
+  const journey = state.narrative.journey
+  if (!journey) return null
+  const route = index.routes.get(journey.route)
+  if (!route) return null
+
+  const reversed = journey.origin === route.to && journey.destination === route.from
+  const points = routePoints(route, index, reversed)
+  if (points.length < 2) return null
+
+  const places = placeViews(state, index, [journey.origin, journey.destination])
+  const origin = places[0]
+  const destination = places[1]
+  if (!origin || !destination) return null
+
+  const total = Math.max(1, journey.arrivesAt - journey.departedAt)
+  const elapsed = Math.min(total, Math.max(0, state.calendar.day - journey.departedAt))
+  const progress = elapsed / total
+  const waypoints = reversed
+    ? [...(route.waypoints ?? [])].reverse()
+    : (route.waypoints ?? [])
+  const stops = waypoints.map((waypoint) => {
+    const after = reversed ? total - waypoint.afterDays : waypoint.afterDays
+    const day = Math.min(total, Math.max(0, after))
+    const point = waypoint.geo
+      ? project(waypoint.geo)
+      : pointAlong(points, day / total)
+    return {
+      id: waypoint.id,
+      name: waypoint.name,
+      kind: waypoint.kind,
+      x: point.x,
+      y: point.y,
+      day,
+      reached: day <= elapsed,
+      current: false,
+    }
+  })
+  const next = stops.find((stop) => !stop.reached)
+  if (next) next.current = true
+
+  return {
+    routeId: route.id,
+    routeName: route.name,
+    origin,
+    destination,
+    places,
+    points,
+    marker: pointAlong(points, progress),
+    progress,
+    day: { current: Math.min(total, elapsed + 1), total },
+    daysRemaining: total - elapsed,
+    viewBox: mapWindow(points),
+    stops,
+    ...(next ? { nextStop: next.name } : {}),
   }
 }
 

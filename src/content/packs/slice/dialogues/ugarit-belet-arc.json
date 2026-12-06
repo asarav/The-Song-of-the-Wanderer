@@ -1,0 +1,272 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "dlg.ugarit.belet.arc",
+  "speaker": "char.ugarit.belet",
+  "start": "open",
+  "nodes": {
+    "open": {
+      "text": "The hymn is still in the air when the temple steward comes to the court. He has the written text in one hand and a wax board in the other. \"The name is in the hymn,\" he says. \"The name stays in the hymn.\"\n\nBelet stands very still. The singer’s lamp has been turned down, not out, and the court smells of oil and cold stone.",
+      "beatArt": [
+        "art.ugarit.temple",
+        "art.ugarit.belet-threshold"
+      ],
+      "choices": [
+        {
+          "id": "ask-what-is-at-stake",
+          "intent": "probe",
+          "text": "Ask what the temple does with a line that is copied.",
+          "next": "choice"
+        },
+        {
+          "id": "offer-to-act",
+          "intent": "help",
+          "text": "Offer to sing the line before the steward decides.",
+          "next": "choice"
+        },
+        {
+          "id": "step-back",
+          "intent": "deflect",
+          "text": "(Step back from the court.)",
+          "next": "close"
+        }
+      ]
+    },
+    "choice": {
+      "text": "The choice is narrow and plain. The steward will have the line copied onto the temple text and sung from the board, not from her mouth. The scribe waits with the wax board in sight, and the room has stopped pretending to be busy.\n\n\"A copy can be corrected a word at a time,\" Belet says. \"A singing cannot. That is why he wants it.\"",
+      "choices": [
+        {
+          "id": "sing-the-line",
+          "intent": "reveal",
+          "text": "Sing the line where the court can hear it.",
+          "effects": [
+            {
+              "flag": "belet.settled"
+            },
+            {
+              "relationship": {
+                "character": "char.ugarit.belet",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "next": "settled",
+          "outcome": "You answer: Sing the line where the court can hear it. Something between you eases."
+        },
+        {
+          "id": "pay-for-the-copy",
+          "intent": "bargain",
+          "text": "Pay the scribe to copy the line.",
+          "conditions": {
+            "moneyAtLeast": 3
+          },
+          "unavailableNote": "You do not have enough silver for this.",
+          "effects": [
+            {
+              "money": -3
+            },
+            {
+              "flag": "belet.settled"
+            },
+            {
+              "flag": "belet.paid"
+            }
+          ],
+          "next": "settled-copied",
+          "outcome": "You pay the scribe to copy the line. It costs you 3 shekels."
+        },
+        {
+          "id": "hold-the-court",
+          "intent": "cost",
+          "text": "Stand in the court until the steward agrees to a copy.",
+          "effects": [
+            {
+              "health": -2
+            },
+            {
+              "flag": "belet.settled"
+            },
+            {
+              "flag": "belet.force"
+            },
+            {
+              "relationship": {
+                "character": "char.ugarit.belet",
+                "dimension": "trust",
+                "delta": -1
+              }
+            }
+          ],
+          "next": "settled-forced",
+          "outcome": "You stand in the court until the steward agrees to a copy. The effort costs you. Something between you cools."
+        },
+        {
+          "id": "give-way",
+          "intent": "refuse",
+          "text": "Let the steward have it his way.",
+          "effects": [
+            {
+              "flag": "belet.refused"
+            }
+          ],
+          "next": "refused",
+          "outcome": "You answer: Let the steward have it his way. The choice is made, and it will be remembered."
+        },
+        {
+          "id": "walk-away",
+          "intent": "deflect",
+          "text": "Leave before the choice is made.",
+          "effects": [
+            {
+              "flag": "belet.deferred"
+            },
+            {
+              "journal": {
+                "entry": "journal.act1.belet-deferred"
+              }
+            }
+          ],
+          "next": null,
+          "outcome": "You leave before the choice is made. It goes into the journal."
+        }
+      ],
+      "beatArt": [
+        "art.ugarit.belet-wall",
+        "art.ugarit.belet-offering-mat"
+      ]
+    },
+    "settled": {
+      "text": "The court hears the line in Belet's voice, and the steward has to keep it in the hymn because there is nothing written for him to correct. Belet sings it that night and the choir follows her.\n\n\"The next feast will be different,\" she says. \"Different is not the same as better.\"",
+      "choices": [
+        {
+          "id": "leave",
+          "intent": "reveal",
+          "text": "Leave it settled.",
+          "next": null
+        }
+      ],
+      "beatArt": [
+        "art.ugarit.temple",
+        "art.ugarit.belet-lamp"
+      ]
+    },
+    "settled-copied": {
+      "text": "The steward writes the line on the wax board and has it copied into the temple text. Belet does not sing it that night. She stands with the choir and lets the others carry the name, which is how the temple keeps it.\n\n\"The next feast will be different,\" she says. \"Different is not the same as better.\"",
+      "choices": [
+        {
+          "id": "leave-copied",
+          "intent": "reveal",
+          "text": "Leave it settled.",
+          "next": null
+        }
+      ],
+      "beatArt": [
+        "art.ugarit.belet-wall",
+        "art.ugarit.belet-offering-mat"
+      ]
+    },
+    "settled-forced": {
+      "text": "The steward writes the line because the court is watching and he will not have a scene at the evening offering. The temple gets its copy, and the copy is the version the choir will learn.\n\n\"You stood where he could see you,\" Belet says. \"He will not forget that. Neither will I.\"",
+      "choices": [
+        {
+          "id": "leave-forced",
+          "intent": "reveal",
+          "text": "Leave it settled.",
+          "next": null
+        }
+      ],
+      "beatArt": [
+        "art.ugarit.belet-wall",
+        "art.ugarit.belet-doorway"
+      ]
+    },
+    "refused": {
+      "text": "The steward takes the wax board away. The hymn is sung as written. Belet’s voice is steady through the line, and afterward she does not come to the court door.\n\nThe lamp is still burning when you leave.",
+      "choices": [
+        {
+          "id": "leave-anyway",
+          "intent": "reveal",
+          "text": "Leave anyway.",
+          "next": null
+        }
+      ],
+      "beatArt": [
+        "art.ugarit.belet-threshold",
+        "art.ugarit.belet-doorway"
+      ]
+    },
+    "close": {
+      "text": "The room goes back to its work. The choice is still there when you look back, but it is no longer yours to make.",
+      "choices": [
+        {
+          "id": "go",
+          "intent": "reveal",
+          "text": "Go.",
+          "next": null
+        }
+      ],
+      "beatArt": [
+        "art.ugarit.belet-threshold"
+      ]
+    }
+  },
+  "scene": {
+    "goal": "Keep the name in the hymn from becoming a lie",
+    "obstacle": "The temple steward can lose her place with one word to the palace",
+    "turn": "The steward offers to have the line copied out instead of sung",
+    "stakes": "Her place in the temple, her sister’s memory, and whether a name can be unsung.",
+    "want": "the-name",
+    "callback": "flag:belet.oil"
+  },
+  "situation": {
+    "anchor": {
+      "arc": "arc.ugarit.belet-votive",
+      "beat": "resolve"
+    },
+    "kind": "deferrable",
+    "exit": {
+      "node": "choice",
+      "choice": "walk-away",
+      "returnTo": "the temple court after the evening offering",
+      "trace": "journal.act1.belet-deferred"
+    },
+    "routes": [
+      {
+        "node": "choice",
+        "choice": "sing-the-line",
+        "family": "speech",
+        "reads": "the hymn and the people who know it",
+        "cost": "her place in the choir",
+        "consequence": "the line is sung and the court hears the name"
+      },
+      {
+        "node": "choice",
+        "choice": "pay-for-the-copy",
+        "family": "silver",
+        "reads": "three shekels for the scribe",
+        "cost": "the price of a new lamp",
+        "consequence": "the line is copied and the hymn is changed quietly"
+      },
+      {
+        "node": "choice",
+        "choice": "hold-the-court",
+        "family": "force",
+        "reads": "your presence and the steward’s fear of a scene",
+        "cost": "the steward’s goodwill",
+        "consequence": "the copy is made, but the temple remembers the pressure"
+      }
+    ],
+    "preparation": [
+      {
+        "family": "speech",
+        "path": "Listen to the hymn through to the end, or give oil for the lamp so the court will let you stay."
+      }
+    ]
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Resolution scene for The name in the hymn; written for M9 to give an existing major a reachable ending and failure."
+  }
+}

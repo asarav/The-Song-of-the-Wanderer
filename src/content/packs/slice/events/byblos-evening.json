@@ -1,0 +1,37 @@
+{
+  "id": "evt.act1.byblos.evening",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "Cedar smoke",
+  "description": "The sawpits go quiet one by one. Cedar smoke settles over the lower town and the last carts turn toward the gate.",
+  "scope": {
+    "destinations": [
+      "dest.byblos"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 7,
+  "pool": "evening",
+  "tags": [
+    "act1",
+    "byblos",
+    "evening"
+  ],
+  "effects": [
+    {
+      "flag": "act1.activity.byblos.evening"
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 destination dossier, general"
+    ],
+    "notes": "Destination-specific evening activity for Byblos; invented for play."
+  }
+}

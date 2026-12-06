@@ -37,7 +37,7 @@ that she would rather have the morning than the coppers
 ## What changes
 
 - `money` — paying takes three coppers; guesting takes none
-- `stamina` — the bench is a real rest, warmer when the yard owes it
+- `health` — the bench is a real rest, warmer when the yard owes it
 - `promise` — guesting opens a promise to Ada and an obligation between her and Kinyras
 
 ## What the player must understand

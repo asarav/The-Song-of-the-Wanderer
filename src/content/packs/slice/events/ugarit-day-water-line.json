@@ -21,6 +21,7 @@
     "labor"
   ],
   "scene": "dlg.ugarit.water-line",
+  "place": "act.ugarit.harbour",
   "effects": [],
   "provenance": {
     "confidence": "plausible",

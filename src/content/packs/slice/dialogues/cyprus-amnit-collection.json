@@ -6,20 +6,27 @@
   "start": "yard",
   "entries": [
     {
-      "when": { "flag": "amnit.collection-deferred" },
+      "when": {
+        "flag": "amnit.collection-deferred"
+      },
       "node": "return"
     }
   ],
   "nodes": {
     "yard": {
-      "text": "The man who owes her comes into the yard with two servants and a smile he has used before. He does not look at the tally board. Amnit does not stand up.\n\n\"You know why I am here,\" she says. He spreads his hands as if the morning were a misunderstanding. The servants stay by the gate, where the harbor watch can see them and can also see you.",
-      "beatArt": ["art.cyprus.yard", "art.cyprus.copper-board"],
+      "text": "The man who owes her comes into the yard with two servants and a smile he has used before. He does not look at the tally board. Amnit does not stand up.\n\n\"You know why I am here,\" she says. He spreads his hands and smiles. The servants stay by the gate, where the harbor watch can see them and can also see you.",
+      "beatArt": [
+        "art.cyprus.yard",
+        "art.cyprus.copper-board"
+      ],
       "choices": [
         {
           "id": "stand-witness",
           "intent": "help",
           "text": "Stand where he can see you, as you promised her.",
-          "conditions": { "promiseOpen": "promise.amnit.witness" },
+          "conditions": {
+            "promiseOpen": "promise.amnit.witness"
+          },
           "unavailableNote": "You never promised her a witness.",
           "next": "wavers"
         },
@@ -27,11 +34,17 @@
           "id": "cover-the-balance",
           "intent": "help",
           "text": "Put two shekels on the board and let the tally close.",
-          "conditions": { "moneyAtLeast": 2 },
+          "conditions": {
+            "moneyAtLeast": 2
+          },
           "unavailableNote": "You do not have two shekels to put down.",
           "effects": [
-            { "money": -2 },
-            { "flag": "amnit.collection-silver" },
+            {
+              "money": -2
+            },
+            {
+              "flag": "amnit.collection-silver"
+            },
             {
               "relationship": {
                 "character": "char.ugarit.amnit",
@@ -40,7 +53,8 @@
               }
             }
           ],
-          "next": "wavers"
+          "next": "wavers",
+          "outcome": "You put two shekels on the board and let the tally close. It costs you 2 shekels. Something between you eases."
         },
         {
           "id": "threaten-the-yard",
@@ -53,24 +67,41 @@
           "intent": "deflect",
           "text": "This is between the two of them. Step back into the street.",
           "effects": [
-            { "flag": "amnit.collection-deferred" },
-            { "journal": { "entry": "journal.slice.amnit-collection-deferred" } }
+            {
+              "flag": "amnit.collection-deferred"
+            },
+            {
+              "journal": {
+                "entry": "journal.slice.amnit-collection-deferred"
+              }
+            }
           ],
-          "next": null
+          "next": null,
+          "outcome": "You answer: This is between the two of them. Step back into the street. It goes into the journal."
         }
       ]
     },
     "wavers": {
-      "text": "The smile stays, but it has stopped doing any work. He looks at you, then at the board, then at the servants by the gate, who have begun to find the harbor very interesting.\n\n\"A witness,\" he says, as though the word were a price. Amnit turns the tally so the figures face him and waits with the patience of a woman who has already been paid in worse currencies.",
-      "beatArt": ["art.cyprus.copper-board", "art.cyprus.yard"],
+      "text": "The smile stays, but it has stopped doing any work. He looks at you, then at the board, then at the servants by the gate, who have begun to find the harbor very interesting.\n\n\"A witness,\" he says flatly. Amnit turns the tally so the figures face him and waits with the patience of a woman who has already been paid in worse currencies.",
+      "beatArt": [
+        "art.cyprus.copper-board",
+        "art.cyprus.yard"
+      ],
       "choices": [
         {
           "id": "hold-his-eyes",
           "intent": "reveal",
           "text": "Keep standing until the count is finished.",
           "effects": [
-            { "flag": "amnit.ledger-collected" },
-            { "flag": { "name": "amnit.collection-deferred", "value": false } },
+            {
+              "flag": "amnit.ledger-collected"
+            },
+            {
+              "flag": {
+                "name": "amnit.collection-deferred",
+                "value": false
+              }
+            },
             {
               "relationship": {
                 "character": "char.ugarit.amnit",
@@ -79,15 +110,23 @@
               }
             }
           ],
-          "next": "done"
+          "next": "done",
+          "outcome": "You keep standing until the count is finished. Something between you eases."
         },
         {
           "id": "take-the-lesser",
           "intent": "bargain",
           "text": "Take the smaller purse and let him keep his face.",
           "effects": [
-            { "flag": "amnit.ledger-collected" },
-            { "flag": { "name": "amnit.collection-deferred", "value": false } },
+            {
+              "flag": "amnit.ledger-collected"
+            },
+            {
+              "flag": {
+                "name": "amnit.collection-deferred",
+                "value": false
+              }
+            },
             {
               "relationship": {
                 "character": "char.ugarit.amnit",
@@ -96,34 +135,60 @@
               }
             }
           ],
-          "next": "done"
+          "next": "done",
+          "outcome": "You take the smaller purse and let him keep his face. Something between you eases."
         },
         {
           "id": "step-back",
           "intent": "deflect",
           "text": "Let Amnit finish it alone. You have done what she asked.",
           "effects": [
-            { "flag": "amnit.collection-deferred" },
-            { "journal": { "entry": "journal.slice.amnit-collection-deferred" } }
+            {
+              "flag": "amnit.collection-deferred"
+            },
+            {
+              "journal": {
+                "entry": "journal.slice.amnit-collection-deferred"
+              }
+            }
           ],
-          "next": null
+          "next": null,
+          "outcome": "You answer: Let Amnit finish it alone. You have done what she asked. It goes into the journal."
         }
       ]
     },
     "bluff": {
       "text": "You say it quietly, which is the only way it works. The servants stop looking at the harbor. One of them takes a step back toward the gate, and the man who owes her hears the step.\n\n\"You are a stranger here,\" he says, and it is not quite a question. The harbor watch has turned its head. Amnit has not moved, and the tally board is still waiting.",
-      "beatArt": ["art.cyprus.yard", "art.cyprus.night"],
+      "beatArt": [
+        "art.cyprus.yard",
+        "art.cyprus.night"
+      ],
       "choices": [
         {
           "id": "hold-the-yard",
           "intent": "cost",
           "text": "Hold the yard and let him decide what his name is worth.",
           "effects": [
-            { "stamina": -2 },
-            { "flag": "amnit.collection-force" },
-            { "flag": "amnit.ledger-collected" },
-            { "flag": { "name": "amnit.collection-deferred", "value": false } },
-            { "journal": { "entry": "journal.slice.amnit-collection-force" } },
+            {
+              "health": -2
+            },
+            {
+              "flag": "amnit.collection-force"
+            },
+            {
+              "flag": "amnit.ledger-collected"
+            },
+            {
+              "flag": {
+                "name": "amnit.collection-deferred",
+                "value": false
+              }
+            },
+            {
+              "journal": {
+                "entry": "journal.slice.amnit-collection-force"
+              }
+            },
             {
               "relationship": {
                 "character": "char.ugarit.amnit",
@@ -132,49 +197,78 @@
               }
             }
           ],
-          "next": "done"
+          "next": "done",
+          "outcome": "You hold the yard and let him decide what his name is worth. The effort costs you. It goes into the journal."
         },
         {
           "id": "take-the-part",
           "intent": "bargain",
           "text": "Take the part he offers and call it collected.",
           "effects": [
-            { "flag": "amnit.ledger-collected" },
-            { "flag": { "name": "amnit.collection-deferred", "value": false } }
+            {
+              "flag": "amnit.ledger-collected"
+            },
+            {
+              "flag": {
+                "name": "amnit.collection-deferred",
+                "value": false
+              }
+            }
           ],
-          "next": "done"
+          "next": "done",
+          "outcome": "You take the part he offers and call it collected. The choice is made, and it will be remembered."
         },
         {
           "id": "let-the-watch-settle",
           "intent": "reveal",
           "text": "Step aside and let the harbor watch settle it.",
           "effects": [
-            { "flag": "amnit.ledger-collected" },
-            { "flag": { "name": "amnit.collection-deferred", "value": false } }
+            {
+              "flag": "amnit.ledger-collected"
+            },
+            {
+              "flag": {
+                "name": "amnit.collection-deferred",
+                "value": false
+              }
+            }
           ],
-          "next": "done"
+          "next": "done",
+          "outcome": "You step aside and let the harbor watch settle it. The choice is made, and it will be remembered."
         },
         {
           "id": "back-into-the-street",
           "intent": "deflect",
           "text": "Back into the street before this becomes a fight.",
           "effects": [
-            { "flag": "amnit.collection-deferred" },
-            { "journal": { "entry": "journal.slice.amnit-collection-deferred" } }
+            {
+              "flag": "amnit.collection-deferred"
+            },
+            {
+              "journal": {
+                "entry": "journal.slice.amnit-collection-deferred"
+              }
+            }
           ],
-          "next": null
+          "next": null,
+          "outcome": "You answer: Back into the street before this becomes a fight. It goes into the journal."
         }
       ]
     },
     "return": {
       "text": "You come back before the evening tide. The debtor is still in the yard, which means Amnit is still patient, which means the morning has not gone well for him.\n\nShe does not ask where you went. She moves the tally board half an inch toward you and says, \"You are here now.\"",
-      "beatArt": ["art.cyprus.copper-board", "art.ugarit.amnit"],
+      "beatArt": [
+        "art.cyprus.copper-board",
+        "art.ugarit.amnit"
+      ],
       "choices": [
         {
           "id": "stand-now",
           "intent": "help",
           "text": "Stand where he can see you now.",
-          "conditions": { "promiseOpen": "promise.amnit.witness" },
+          "conditions": {
+            "promiseOpen": "promise.amnit.witness"
+          },
           "unavailableNote": "You never promised her a witness.",
           "next": "wavers"
         },
@@ -182,11 +276,17 @@
           "id": "pay-now",
           "intent": "help",
           "text": "Put two shekels down and end it.",
-          "conditions": { "moneyAtLeast": 2 },
+          "conditions": {
+            "moneyAtLeast": 2
+          },
           "unavailableNote": "You do not have two shekels to put down.",
           "effects": [
-            { "money": -2 },
-            { "flag": "amnit.collection-silver" },
+            {
+              "money": -2
+            },
+            {
+              "flag": "amnit.collection-silver"
+            },
             {
               "relationship": {
                 "character": "char.ugarit.amnit",
@@ -195,7 +295,8 @@
               }
             }
           ],
-          "next": "wavers"
+          "next": "wavers",
+          "outcome": "You put two shekels down and end it. It costs you 2 shekels. Something between you eases."
         },
         {
           "id": "threaten-now",
@@ -213,7 +314,10 @@
     },
     "done": {
       "text": "The tally is closed. The man leaves with his servants and his smile, which has come back now that the yard is behind him.\n\nAmnit writes the day on her board and does not offer you the board to read. \"It is done,\" she says. \"The rest is the harbor's business.\"",
-      "beatArt": ["art.cyprus.good-copper", "art.cyprus.inn-interior"],
+      "beatArt": [
+        "art.cyprus.good-copper",
+        "art.cyprus.inn-interior"
+      ],
       "choices": [
         {
           "id": "let-it-close",
@@ -233,7 +337,10 @@
     "callback": "journal:journal.slice.amnit-met"
   },
   "situation": {
-    "anchor": { "arc": "arc.amnit.ledger", "beat": "collection" },
+    "anchor": {
+      "arc": "arc.amnit.ledger",
+      "beat": "collection"
+    },
     "kind": "deferrable",
     "exit": {
       "node": "yard",

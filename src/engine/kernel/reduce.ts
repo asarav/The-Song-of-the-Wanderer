@@ -24,7 +24,14 @@ import { RngCursor } from '../rng'
 import { blockingGate, expireObligations } from '../society'
 import { cloneState, type GameState } from '../state'
 import { advanceDaysLearning } from '../culture'
-import { exertionOf, journeyFare, quoteTravel, routeProblem, routeTolls } from '../world'
+import {
+  exertionOf,
+  journeyFare,
+  performSurvivalAction,
+  quoteTravel,
+  routeProblem,
+  routeTolls,
+} from '../world'
 import {
   COMMAND_SCHEMAS,
   commandTypeOf,
@@ -200,9 +207,9 @@ const rest: Handler = (ctx, command) => {
   }
   advanceGenerations(ctx)
   runDirector(ctx)
-  // Rest is the only command that restores the one stamina track. Spending a day at a
+  // Rest is the only command that restores the one health track. Spending a day at a
   // port is errands, not recovery.
-  applyEffects([{ stamina: command.days * 2 }], ctx)
+  applyEffects([{ health: command.days * 2 }], ctx)
   applyEffects([{ treatment: 'rest' }, { treatment: 'town' }], ctx)
   return null
 }
@@ -223,7 +230,7 @@ const work: Handler = (ctx, command) => {
   if (!destination?.places.some((place) => place.kind === 'harbour')) {
     return 'There is no harbor work here.'
   }
-  if (ctx.state.player.stamina < command.days) {
+  if (ctx.state.player.health < command.days) {
     return 'You do not have the strength for that many days of work.'
   }
 
@@ -237,9 +244,14 @@ const work: Handler = (ctx, command) => {
   }
   advanceGenerations(ctx)
   runDirector(ctx)
-  applyEffects([{ money: command.days * 3 }, { stamina: -command.days }], ctx)
+  applyEffects([{ money: command.days * 3 }, { health: -command.days }], ctx)
   applyEffects([{ treatment: 'town' }], ctx)
   return null
+}
+
+const survivalAction: Handler = (ctx, command) => {
+  if (command.type !== 'survivalAction') return 'Wrong command.'
+  return performSurvivalAction(ctx, command.action)
 }
 
 const travel: Handler = (ctx, command) => {
@@ -315,15 +327,19 @@ const travel: Handler = (ctx, command) => {
   }
 
   const exertion = exertionOf(quote.mode)
-  const provisions = quote.mode.provisions ?? 0
   const remainingFare = booking ? 0 : journeyFare(ctx.state, quote.mode)
+  // Grain remains a trade good, but it is not required to board. If the hold has it,
+  // the crossing eats one measure; if not, Food and Water at the leg boundaries are
+  // the only passage supply cost. This keeps old authored routes loading without
+  // making the player manage a second, hidden food counter.
+  const carriedGrain =
+    ctx.state.player.inventory.find((entry) => entry.item === 'good.grain')?.quantity ?? 0
+  const grain = carriedGrain > 0 ? Math.min(carriedGrain, quote.mode.provisions ?? 0) : 0
   applyEffects(
     [
       { money: -(remainingFare + tollTotal) },
-      { stamina: -exertion },
-      ...(provisions > 0
-        ? [{ items: { item: 'good.grain', quantity: -provisions } }]
-        : []),
+      { health: -exertion },
+      ...(grain > 0 ? [{ items: { item: 'good.grain', quantity: -grain } }] : []),
     ],
     ctx,
   )
@@ -490,6 +506,7 @@ export const COMMAND_REGISTRY: Record<CommandType, CommandDefinition> = {
   advanceTime: { schema: COMMAND_SCHEMAS.advanceTime, run: advanceTime },
   rest: { schema: COMMAND_SCHEMAS.rest, run: rest },
   work: { schema: COMMAND_SCHEMAS.work, run: work },
+  survivalAction: { schema: COMMAND_SCHEMAS.survivalAction, run: survivalAction },
   travel: { schema: COMMAND_SCHEMAS.travel, run: travel },
   book: { schema: COMMAND_SCHEMAS.book, run: book },
   giveUpBooking: { schema: COMMAND_SCHEMAS.giveUpBooking, run: giveUpBooking },

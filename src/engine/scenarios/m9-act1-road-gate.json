@@ -6,7 +6,7 @@
     "location": "dest.kadesh",
     "money": 80,
     "capacity": 20,
-    "stamina": 8,
+    "health": 8,
     "knownRoutes": ["route.kadesh-hattusa"],
     "knownDestinations": ["dest.kadesh"],
     "inventory": [

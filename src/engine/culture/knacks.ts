@@ -28,6 +28,14 @@ export const KNACK_NAMES: Record<KnackId, { name: string; text: string }> = {
     name: 'A story that travels',
     text: 'A story about you is worth a reference at a gate or an inn.',
   },
+  'knack.foraging': {
+    name: 'The road feeds you',
+    text: 'Every leg of the road asks one day less of food.',
+  },
+  'knack.wayfinding': {
+    name: 'A head for the water',
+    text: 'Every leg of the road asks one day less of water.',
+  },
 }
 
 export function knackHeld(state: GameState, id: KnackId): boolean {

@@ -4,15 +4,15 @@
   "contentVersion": 1,
   "name": "Emar",
   "kind": "city",
-  "art": "art.land.levant",
+  "art": "art.emar.hero",
   "beatArt": [
-    "art.land.levant",
-    "art.prologue.gate",
-    "art.ugarit.market",
-    "art.travel.passenger"
+    "art.emar.road",
+    "art.emar.hero",
+    "art.emar.gate",
+    "art.emar.market"
   ],
   "region": "region.levant",
-  "intro": "The road comes down to the Euphrates through fields that have been counted for generations. Emar is a walled city on the river's bend, its mudbrick the color of the water in late afternoon. Boats work the current; carts come in from the west with wool and oil and go back with grain.\n\nAt the gate a man writes names on a tablet and another man watches him write. Neither is in a hurry. The Hittite king is far away at Carchemish, but his peace is here in the clerk's hand and in the careful way people say **the king** when they mean two different kings.\n\nIn the market the talk is of the river, the road and who has been called before the elders. A woman weighs silver against a stone and does not look up. The temple is close enough that the smoke of its offerings crosses the street when the wind changes.\n\nThis is not a Hattusan city. The names are local, the tablets are Akkadian, and the law is read aloud by people who have to live here afterward.",
+  "intro": "The road comes down to the Euphrates through fields that have been counted for generations. Emar is a walled city on the river's bend, its mudbrick the color of the water in late afternoon. Boats work the current; carts come in from the west with wool and oil and go back with grain.\n\nAt the gate a man writes names on a tablet and another man watches him write. Neither is in a hurry. The king of Carchemish holds the Hittite peace over this province, far up the river, and Emar has a king of its own with the elders; you can hear which king a man means only by how he says it.\n\nIn the market the talk is of the river, the road and who has been called before the elders. A woman weighs silver against a stone and does not look up. The temple is close enough that the smoke of its offerings crosses the street when the wind changes.\n\nThis is not a Hattusan city. The names are local, the tablets are Akkadian, and the law is read aloud by people who have to live here afterward.",
   "cultures": [
     "culture.syria.emar"
   ],
@@ -21,18 +21,22 @@
   ],
   "currency": "currency.silver-levant",
   "mapPosition": {
-    "x": 84,
-    "y": 54
+    "x": 78.13,
+    "y": 43.91
   },
   "institutions": [
     "faction.emar.elders",
     "faction.carchemish.court"
   ],
-  "cast": [],
+  "cast": [
+    "char.emar.dagan-belu",
+    "char.emar.belessunu",
+    "char.emar.shaggar-abu"
+  ],
   "places": [
     {
       "id": "act.emar.gate",
-      "art": "art.prologue.gate",
+      "art": "art.emar.gate",
       "mapPosition": {
         "x": 50,
         "y": 22
@@ -40,11 +44,14 @@
       "name": "The river gate",
       "kind": "quarter",
       "description": "A clerk, a tablet, and a guard who has heard every story about the road and believes none of them.",
-      "actions": []
+      "actions": [],
+      "cast": [
+        "char.emar.dagan-belu"
+      ]
     },
     {
       "id": "act.emar.market",
-      "art": "art.ugarit.market",
+      "art": "art.emar.market",
       "mapPosition": {
         "x": 44,
         "y": 54
@@ -54,11 +61,14 @@
       "description": "Grain, oil, wool and river fish, weighed in silver. The coast's copper is welcome and its prices are argued over.",
       "actions": [
         "trade"
+      ],
+      "cast": [
+        "char.emar.shaggar-abu"
       ]
     },
     {
       "id": "act.emar.landing",
-      "art": "art.travel.passenger",
+      "art": "art.emar.day",
       "mapPosition": {
         "x": 66,
         "y": 72
@@ -69,6 +79,34 @@
       "actions": [
         "passage"
       ]
+    },
+    {
+      "id": "act.emar.temple",
+      "art": "art.emar.temple",
+      "mapPosition": {
+        "x": 58,
+        "y": 38
+      },
+      "name": "The temple",
+      "kind": "temple",
+      "description": "A small mudbrick temple with a stepped altar and a singer who keeps the offering count against the palace copy.",
+      "cast": [
+        "char.emar.belessunu"
+      ],
+      "actions": []
+    },
+    {
+      "id": "act.emar.elders-court",
+      "art": "art.emar.elders-court",
+      "mapPosition": {
+        "x": 38,
+        "y": 34
+      },
+      "name": "The elders' court",
+      "kind": "palace",
+      "description": "A shaded court where debts and disputes are read aloud before the people who will have to live beside the result.",
+      "cast": [],
+      "actions": []
     }
   ],
   "market": {
@@ -112,6 +150,7 @@
     ]
   },
   "day": {
+    "art": "art.emar.day",
     "events": [
       {
         "event": "evt.emar.day-gate-queue",
@@ -136,8 +175,8 @@
     "notes": "Emar's political position, Akkadian tablets and local kingship with elders are documented. The market stock, prices, gate scene and prose are authored for play."
   },
   "night": {
-    "art": "art.land.levant",
-    "text": "The river is a broad darkness with lanterns on it. The gate is shut, the market is empty, and the temple smoke has settled into the street.",
+    "art": "art.emar.night",
+    "text": "The river is a broad darkness with clay lamps on it. The gate is shut, the market is empty, and the temple smoke has settled into the street.",
     "events": [
       {
         "event": "evt.emar.night-guard-lamp",
@@ -145,7 +184,11 @@
       }
     ],
     "beatArt": [
-      "art.land.levant"
+      "art.emar.night"
     ]
+  },
+  "geo": {
+    "lon": 38,
+    "lat": 35.95
   }
 }

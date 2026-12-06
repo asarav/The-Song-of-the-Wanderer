@@ -28,8 +28,8 @@ describe('deriveSelf', () => {
     expect(view.money).toBe(40)
     expect(view.carried).toBe(4)
     expect(view.capacity).toBe(20)
-    expect(view.stamina).toBe(8)
-    expect(view.staminaMax).toBe(8)
+    expect(view.health).toBe(8)
+    expect(view.healthMax).toBe(8)
     expect(view.transport).toBe('on foot')
     expect(view.difficulty).toEqual({
       id: 'wanderer',
@@ -232,6 +232,7 @@ describe('bands on the Status screen', () => {
         text: 'Tell her brother she has not forgiven him.',
         name: 'Amnit',
         band: 'warm',
+        kind: 'promise',
         owedBy: 'player',
         status: 'open',
         opened: expect.any(String),

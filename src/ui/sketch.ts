@@ -21,6 +21,11 @@ export function polylinePath(points: SketchPoint[]): string {
     .join(' ')
 }
 
+/** The same line as the point list an SVG `<polyline>` expects. */
+export function polylinePoints(points: SketchPoint[]): string {
+  return points.map((point) => `${round(point.x)},${round(point.y)}`).join(' ')
+}
+
 /**
  * A ridge of triangular peaks along the authored line. Peaks alternate either side of
  * the line's normal, spaced evenly along each segment, so a sketch of mountains reads as

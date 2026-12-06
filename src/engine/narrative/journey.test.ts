@@ -69,12 +69,70 @@ describe('generateSlots', () => {
   })
 })
 
+describe('leg boundaries', () => {
+  it('spends the next leg at the boundary where that leg begins', () => {
+    const ctx = context('journey-boundary')
+    const segment = route.segments?.[0]
+    if (!segment) throw new Error('test route has no segments')
+    const crossing = {
+      ...route,
+      id: 'route.test-two-legs',
+      segments: [
+        {
+          ...segment,
+          id: 'leg.test-one',
+          name: 'First leg',
+          days: 2,
+          supplies: { food: 1, water: 2 },
+        },
+        {
+          ...segment,
+          id: 'leg.test-two',
+          name: 'Second leg',
+          days: 2,
+          supplies: { food: 1, water: 2 },
+        },
+      ],
+      modes: [
+        { ...route.modes[0]!, id: 'mode.test', days: 4, supplies: { food: 1, water: 2 } },
+      ],
+      encounters: [{ event: 'evt.squall', weight: 1 }],
+      encountersPerJourney: { min: 1, max: 1 },
+      hazard: undefined,
+      waypoints: [
+        {
+          id: 'way.test',
+          name: 'The test stop',
+          kind: 'camp' as const,
+          afterDays: 2,
+          description: 'A stop on the second day.',
+          event: 'evt.fellow-traveller',
+        },
+      ],
+    }
+
+    startJourney(ctx, crossing, 'mode.test', 4)
+    const foodAtDeparture = ctx.state.player.food
+    const waterAtDeparture = ctx.state.player.water
+    continueJourney(ctx)
+
+    // The stop holds the crossing on day 2, where the second leg begins. Its cost
+    // has already been paid; the first leg's cost was paid at departure.
+    expect(ctx.state.calendar.day).toBe(2)
+    expect(ctx.state.narrative.pending).not.toBeNull()
+    expect(foodAtDeparture).toBe(4)
+    expect(waterAtDeparture).toBe(3)
+    expect(ctx.state.player.food).toBe(3)
+    expect(ctx.state.player.water).toBe(1)
+  })
+})
+
 describe('collapse', () => {
   it('returns an exhausted traveller to the last port, two days and one cargo lighter', () => {
     const ctx = context('journey-collapse')
     ctx.state.player.inventory = [{ item: 'good.copper', quantity: 2 }]
     startJourney(ctx, route, 'mode.coastal', 5)
-    ctx.state.player.stamina = 0
+    ctx.state.player.health = 0
     ctx.state.player.flags['road.exhausted'] = true
     ctx.events = []
 
@@ -82,7 +140,7 @@ describe('collapse', () => {
 
     expect(ctx.state.narrative.journey).toBeNull()
     expect(ctx.state.player.location).toBe('dest.ugarit')
-    expect(ctx.state.player.stamina).toBe(2)
+    expect(ctx.state.player.health).toBe(2)
     expect(ctx.state.calendar.day).toBe(2)
     expect(ctx.state.player.inventory).toEqual([{ item: 'good.copper', quantity: 1 }])
     expect(ctx.state.player.flags['road.exhausted']).toBe(false)

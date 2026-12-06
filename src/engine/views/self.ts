@@ -16,7 +16,8 @@ import { formatDisplayDate } from '../time'
 import {
   difficultyConfig,
   regardBand,
-  STAMINA_MAX,
+  HEALTH_MAX,
+  SUPPLY_MAX,
   type Difficulty,
   type GameState,
   type RegardBand,
@@ -45,6 +46,7 @@ export interface SelfPromiseView {
   text: string
   name: string
   band: RegardBand
+  kind: 'promise' | 'debt'
   owedBy: 'player' | 'character'
   status: string
   opened: string
@@ -124,8 +126,11 @@ export interface SelfView {
   money: number
   carried: number
   capacity: number
-  stamina: number
-  staminaMax: number
+  health: number
+  healthMax: number
+  food: number
+  water: number
+  supplyMax: number
   difficulty: SelfDifficultyView
   afflictions: SelfAfflictionView[]
   transport: string
@@ -214,6 +219,7 @@ export function deriveSelf(state: GameState, index: ContentIndex): SelfView {
     text: promise.text,
     name: subjectName(index, promise.character),
     band: bandOf(promise.character),
+    kind: promise.kind,
     owedBy: promise.owedBy,
     status: promise.status,
     opened: formatDisplayDate(promise.openedDay),
@@ -269,8 +275,11 @@ export function deriveSelf(state: GameState, index: ContentIndex): SelfView {
     money: state.player.money,
     carried: goods.reduce((total, good) => total + good.weight, 0),
     capacity: state.player.capacity,
-    stamina: state.player.stamina,
-    staminaMax: STAMINA_MAX,
+    health: state.player.health,
+    healthMax: HEALTH_MAX,
+    food: state.player.food,
+    water: state.player.water,
+    supplyMax: SUPPLY_MAX,
     difficulty: {
       id: mode.id,
       name: mode.name,

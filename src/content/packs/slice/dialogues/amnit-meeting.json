@@ -125,7 +125,7 @@
       "resolves": "promise.law.amnit"
     },
     "greet": {
-      "text": "The woman at the scale does not look up. She has a scoop of grain in one hand, a weight in the other, and she watches the beam the way a mother watches a child on a roof. A boy waits beside her with a tally board and the patience of someone paid by the day. \"You have the look of someone who slept on a boat,\" she says, to the grain. \"**Stand at the end of the mat**. Not that end. The end where I can see your hands.\"",
+      "text": "The woman at the scale does not look up. She has a scoop of grain in one hand, a weight in the other, and she watches the beam and does not look away. A boy waits beside her with a tally board and the patience of someone paid by the day. \"You have the look of someone who slept on a boat,\" she says, to the grain. \"**Stand at the end of the mat**. Not that end. The end where I can see your hands.\"",
       "choices": [
         {
           "text": "Only the last three nights.",
@@ -143,7 +143,8 @@
           ],
           "next": "laughs",
           "id": "only-the-last-three",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You answer: Only the last three nights. Something between you eases."
         },
         {
           "text": "I slept on the harbor wall. The tide was generous.",
@@ -161,7 +162,8 @@
           ],
           "next": "laughs",
           "id": "i-slept-on-the",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You answer: I slept on the harbor wall. The tide was generous. Something between you eases."
         },
         {
           "text": "The palace is buying grain?",
@@ -182,7 +184,8 @@
           "next": "contract-grain",
           "id": "the-palace-is-buying",
           "intent": "probe",
-          "unavailableNote": "You have already taken the palace's grain contract."
+          "unavailableNote": "You have already taken the palace's grain contract.",
+          "outcome": "You answer: The palace is buying grain. The choice is made, and it will be remembered."
         },
         {
           "text": "Ask about the winter lot.",
@@ -224,7 +227,8 @@
                 "entry": "journal.slice.amnit-met"
               }
             }
-          ]
+          ],
+          "outcome": "You answer: I will bring two measures. It goes into the journal."
         }
       ]
     },
@@ -253,7 +257,8 @@
           ],
           "next": "grain-share-taken",
           "id": "grain-share-silver",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You put three shekels into the lot. It costs you 3 shekels."
         },
         {
           "text": "Put your name on the tally and promise the measure.",
@@ -273,7 +278,8 @@
           ],
           "next": "grain-share-taken",
           "id": "grain-share-name",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You put your name on the tally and promise the measure. Something between you eases."
         },
         {
           "text": "Read the tally and mark the short measure before you sign.",
@@ -299,7 +305,8 @@
           ],
           "next": "grain-share-taken",
           "id": "grain-share-read",
-          "intent": "probe"
+          "intent": "probe",
+          "outcome": "You read the tally and mark the short measure before you sign. The words come a little easier."
         },
         {
           "text": "I need time to raise the stake.",
@@ -333,7 +340,8 @@
                 "entry": "journal.slice.amnit-met"
               }
             }
-          ]
+          ],
+          "outcome": "You answer: I will bring it. It goes into the journal."
         }
       ]
     },
@@ -392,7 +400,8 @@
           ],
           "next": "copper",
           "id": "i-have-copper-to",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You answer: I have copper to sell. The words come a little easier. It goes into the journal."
         },
         {
           "text": "What is moving through the harbor?",
@@ -414,7 +423,8 @@
           ],
           "next": "harbour",
           "id": "what-is-moving-through",
-          "intent": "probe"
+          "intent": "probe",
+          "outcome": "You answer: What is moving through the harbor. It goes into the journal. What follows will find you in 1 days."
         },
         {
           "text": "The palace is buying grain?",
@@ -435,7 +445,8 @@
           "next": "contract-grain",
           "id": "the-palace-is-buying",
           "intent": "probe",
-          "unavailableNote": "You have already taken the palace's grain contract."
+          "unavailableNote": "You have already taken the palace's grain contract.",
+          "outcome": "You answer: The palace is buying grain. The choice is made, and it will be remembered."
         },
         {
           "text": "Ask about the winter lot.",
@@ -479,7 +490,8 @@
           ],
           "next": "grain-share-paid",
           "id": "i-have-the-measure",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You answer: I have the measure for the share. The choice is made, and it will be remembered."
         },
         {
           "text": "Another time.",
@@ -494,6 +506,12 @@
       "choices": [
         {
           "text": "Any word of Sibtu?",
+          "conditions": {
+            "not": {
+              "flag": "sibtu.met"
+            }
+          },
+          "unavailableNote": "You have already met Sibtu; ask her yourself.",
           "next": "sibtu",
           "id": "any-word-of-sibtu",
           "intent": "reveal"
@@ -522,7 +540,8 @@
           ],
           "next": "copper",
           "id": "i-have-copper-to",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You answer: I have copper to sell. The words come a little easier. It goes into the journal."
         },
         {
           "text": "Ask about the winter lot.",
@@ -566,7 +585,8 @@
           ],
           "next": "grain-share-paid",
           "id": "i-have-the-measure",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You answer: I have the measure for the share. The choice is made, and it will be remembered."
         },
         {
           "text": "Then I will not waste the light.",
@@ -616,7 +636,8 @@
           ],
           "next": "copper",
           "id": "i-have-copper-to",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You answer: I have copper to sell. The words come a little easier. It goes into the journal."
         },
         {
           "text": "What is moving through the harbor?",
@@ -643,7 +664,8 @@
           ],
           "next": "harbour",
           "id": "what-is-moving-through",
-          "intent": "probe"
+          "intent": "probe",
+          "outcome": "You answer: What is moving through the harbor. It goes into the journal. What follows will find you in 1 days."
         },
         {
           "text": "Ask about the winter lot.",
@@ -689,7 +711,8 @@
           ],
           "next": null,
           "id": "it-is-not",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You answer: It is not. Something between you eases."
         }
       ],
       "beatArt": [
@@ -701,10 +724,42 @@
       "text": "\"Grain is dear. **The inland road is worse**. Two households came down to the coast this month and my cousin has taken in one of them.\"\n\nShe says it the way people say a thing they have already decided not to be frightened of. Then she moves the weight on the scale a finger's width, because the sentence has cost her something and she would rather you looked at that.",
       "choices": [
         {
+          "text": "Which road goes inland?",
+          "effects": [
+            {
+              "unlockRoute": "route.ugarit-emar"
+            }
+          ],
+          "next": "inland-road",
+          "id": "which-road-goes",
+          "intent": "probe",
+          "outcome": "You answer: Which road goes inland. The road opens to you."
+        },
+        {
           "text": "Ask which household.",
           "next": "sibtu",
           "id": "ask-which-household",
           "intent": "probe"
+        }
+      ]
+    },
+    "inland-road": {
+      "text": "\"East, up the Orontes and past Aleppo, then down to the river at Emar.\" She does not stop weighing. \"A caravan goes when it is full, not when you are ready. The Hittite king's peace keeps the road, and the elders at Emar keep the yard. It is a slower way to be somewhere. But it is a way.\"\n\nShe sets the weight down and looks at you for the first time. \"Now you know a road you did not know. Do not make me say it twice.\"",
+      "choices": [
+        {
+          "text": "Remember the road.",
+          "next": null,
+          "id": "remember-the-road",
+          "intent": "reveal"
+        },
+        {
+          "text": "Ask about the market instead.",
+          "next": "again-harbour",
+          "id": "ask-about-the-market",
+          "intent": "probe",
+          "conditions": {
+            "flag": "amnit.harbour"
+          }
         }
       ]
     },
@@ -724,7 +779,17 @@
           ],
           "next": null,
           "id": "remember-the-name",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You remember the name. You keep what you learned."
+        },
+        {
+          "text": "Ask about the weaver instead.",
+          "next": "again-harbour",
+          "id": "ask-about-the-weaver",
+          "intent": "probe",
+          "conditions": {
+            "flag": "amnit.harbour"
+          }
         }
       ],
       "beatArt": [

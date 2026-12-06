@@ -13,20 +13,37 @@
   "nodes": {
     "board": {
       "text": "Hannu has the board turned so the marks face him. A porter stands beside the scale with his cap in his hands and his eyes on the ground. Amnit is at the next stall, close enough to hear and pretending to weigh something.\n\n\"A mark was moved after the tally,\" Hannu says. \"The porter says it was you. I do not know that it was you. The board does not care what I know.\"\n\nHe wets the stylus he does not need. \"Three shekels closes it. Or your witness speaks, and I write that down instead. Or you refuse, and the board writes that down.\"",
-      "beatArt": ["art.ugarit.hannu", "art.ugarit.market", "art.ugarit.workshops"],
+      "beatArt": [
+        "art.ugarit.hannu",
+        "art.ugarit.market",
+        "art.ugarit.workshops"
+      ],
       "choices": [
         {
           "id": "pay-the-fine",
           "intent": "cost",
           "text": "Pay the three shekels.",
-          "conditions": { "moneyAtLeast": 3 },
+          "conditions": {
+            "moneyAtLeast": 3
+          },
           "unavailableNote": "You do not have three shekels for the board.",
           "effects": [
-            { "money": -3 },
-            { "flag": "law.fine-paid" },
-            { "relationship": { "character": "char.ugarit.hannu", "dimension": "trust", "delta": 1 } }
+            {
+              "money": -3
+            },
+            {
+              "flag": "law.fine-paid"
+            },
+            {
+              "relationship": {
+                "character": "char.ugarit.hannu",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
           ],
-          "next": "receipt"
+          "next": "receipt",
+          "outcome": "You pay the three shekels. It costs you 3 shekels. Something between you eases."
         },
         {
           "id": "call-amnit",
@@ -41,7 +58,9 @@
           },
           "unavailableNote": "Amnit is close enough to hear, and not close enough to vouch for you.",
           "effects": [
-            { "flag": "law.witness-spoke" },
+            {
+              "flag": "law.witness-spoke"
+            },
             {
               "promise": {
                 "id": "promise.law.amnit",
@@ -52,23 +71,36 @@
               }
             }
           ],
-          "next": "witness"
+          "next": "witness",
+          "outcome": "You ask Amnit to speak for you. The promise is made."
         },
         {
           "id": "refuse-the-board",
           "intent": "refuse",
           "text": "Refuse the fine and let the board write it down.",
           "effects": [
-            { "flag": "law.fine-refused" },
-            { "relationship": { "character": "char.ugarit.hannu", "dimension": "trust", "delta": -1 } }
+            {
+              "flag": "law.fine-refused"
+            },
+            {
+              "relationship": {
+                "character": "char.ugarit.hannu",
+                "dimension": "trust",
+                "delta": -1
+              }
+            }
           ],
-          "next": "refused"
+          "next": "refused",
+          "outcome": "You refuse the fine and let the board write it down. Something between you cools."
         }
       ]
     },
     "receipt": {
       "text": "Hannu writes the amount, turns the board, and makes a mark beside your name that is not a word. The porter is still holding his cap.\n\n\"Paid,\" Hannu says, to the board and not to you. \"Next.\" The stylus goes back into the water. Amnit has already turned away.",
-      "beatArt": ["art.ugarit.hannu", "art.ugarit.market"],
+      "beatArt": [
+        "art.ugarit.hannu",
+        "art.ugarit.market"
+      ],
       "choices": [
         {
           "id": "leave-receipt",
@@ -79,8 +111,12 @@
       ]
     },
     "witness": {
-      "text": "Amnit does not hurry. She sets down the weight she was pretending to use and says, \"The mark was mine. I moved it when the porter was at the water jar. The traveller was at the gate.\"\n\nHannu looks at her for a long moment. Then he closes the board. \"A witness,\" he says, as if the word has a price he is entering. \"The board will remember the witness too.\"\n\nAmnit picks up her weight again. \"You owe me a morning,\" she says, to you, in the same tone.",
-      "beatArt": ["art.ugarit.amnit", "art.ugarit.market", "art.ugarit.hannu"],
+      "text": "Amnit does not hurry. She sets down the weight she was pretending to use and says, \"The mark was mine. I moved it when the porter was at the water jar. The traveller was at the gate.\"\n\nHannu looks at her for a long moment. Then he closes the board. \"A witness,\" he says, and writes it down. \"The board will remember the witness too.\"\n\nAmnit picks up her weight again. \"You owe me a morning,\" she says, to you, in the same tone.",
+      "beatArt": [
+        "art.ugarit.amnit",
+        "art.ugarit.market",
+        "art.ugarit.hannu"
+      ],
       "choices": [
         {
           "id": "leave-witness",
@@ -92,7 +128,11 @@
     },
     "refused": {
       "text": "Hannu does not raise his voice. He writes one line, turns the board toward you so you can see it, and turns it back.\n\n\"Then it is written,\" he says. \"You can go. The harbour will ask again, and it will not be me asking.\"\n\nThe porter puts his cap on. Amnit has stopped pretending to weigh anything.",
-      "beatArt": ["art.ugarit.hannu", "art.ugarit.market", "art.ugarit.workshops"],
+      "beatArt": [
+        "art.ugarit.hannu",
+        "art.ugarit.market",
+        "art.ugarit.workshops"
+      ],
       "choices": [
         {
           "id": "leave-refused",
@@ -105,7 +145,9 @@
   },
   "provenance": {
     "confidence": "fictional",
-    "sources": ["Ugaritic harbour administration and beam scales, general"],
+    "sources": [
+      "Ugaritic harbour administration and beam scales, general"
+    ],
     "notes": "A moved tally and a harbour fine are plausible; the porter, the amount and the scene are invented."
   }
 }

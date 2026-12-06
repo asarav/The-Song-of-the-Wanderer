@@ -82,6 +82,8 @@ export interface SceneExit {
   id: number
   speaker: string | null
   line: string
+  /** What the answer changed, when the choice authored one. */
+  outcome?: string
   destination: string | null
   /** True when the scene spent a day and the night is waiting behind the card. */
   night: boolean
@@ -118,11 +120,24 @@ interface GameStore {
    * they leave the port, so a scene or the market can return to the place it opened from.
    */
   placeId: string | null
+  /**
+   * The one road chosen on the map. Presentation only: the Roads screen narrows to it;
+   * navigation and a new run clear it so the full list is never hidden by stale state.
+   */
+  travelRoute: string | null
+  /**
+   * The one place chosen on the map. Presentation only: not saved, and the seam the
+   * card under the sketch is read through, so a card check can choose a place
+   * without a pointer landing on a mark.
+   */
+  mapPlace: string | null
   start: (options: StartOptions) => void
   noteDialogue: (entry: DialogueLogEntry) => void
   markPassageRead: (passage: string) => void
   dismissSceneExit: () => void
   setScreen: (screen: GameScreen) => void
+  focusTravelRoute: (routeId: string | null) => void
+  setMapPlace: (placeId: string | null) => void
   visitPlace: (placeId: string) => void
   dispatch: (command: Command) => void
   save: () => void
@@ -235,10 +250,7 @@ function tradeConfirmation(
  * Say what a conversation taught the traveller. Language growth used to happen in the
  * Languages screen and nowhere else, so a lesson read as no change at all.
  */
-function languageConfirmation(
-  events: SequencedEvent[],
-  index: ContentIndex,
-): string | null {
+function languageConfirmation(events: SequencedEvent[], index: ContentIndex): string | null {
   const parts: string[] = []
   for (const event of eventsOfType(events, 'LanguageXpGained')) {
     if (event.amount <= 0) continue
@@ -260,10 +272,7 @@ function languageConfirmation(
  * regard into a score popup, and the scene itself carries the smaller reaction. The
  * playtest review records that policy as an accepted observation rather than a gap.
  */
-function regardConfirmation(
-  events: SequencedEvent[],
-  index: ContentIndex,
-): string | null {
+function regardConfirmation(events: SequencedEvent[], index: ContentIndex): string | null {
   const phrases: Record<string, string> = {
     hostile: 'has turned against you',
     cold: 'is cold with you now',
@@ -282,10 +291,7 @@ function regardConfirmation(
  * Say when an institution has noticed the traveller. Faction standing had no confirmation
  * at all: it moved in the save while the player saw it only if they opened Factions.
  */
-function factionConfirmation(
-  events: SequencedEvent[],
-  index: ContentIndex,
-): string | null {
+function factionConfirmation(events: SequencedEvent[], index: ContentIndex): string | null {
   const phrases: Record<string, [string, string]> = {
     trust: ['trusts you a little more', 'trusts you a little less'],
     favour: ['will remember the favour', 'will remember the refusal'],
@@ -303,17 +309,20 @@ function factionConfirmation(
   return lines.length > 0 ? lines.join(' ') : null
 }
 
+/** The road work's authored outcome is the whole point of the choice; say it. */
+function survivalConfirmation(events: SequencedEvent[]): string | null {
+  const action = eventsOfType(events, 'SurvivalAction').at(-1)
+  return action?.outcome ?? null
+}
+
 /** A promise or debt is a standing record, so it is announced when it is opened. */
-function promiseConfirmation(
-  events: SequencedEvent[],
-  index: ContentIndex,
-): string | null {
+function promiseConfirmation(events: SequencedEvent[], index: ContentIndex): string | null {
   const opened = eventsOfType(events, 'PromiseOpened')[0]
   if (!opened) return null
   const name = characterName(index, opened.character)
   return opened.owedBy === 'player'
-    ? `You owe ${name}: ${opened.kind === 'debt' ? 'a debt' : 'a promise'}. It is written in the journal.`
-    : `${name} owes you. It is written in the journal.`
+    ? `${opened.kind === 'debt' ? 'Debt opened — you owe' : 'Promise opened — you promised'} ${name}: ${opened.text}. It is in your journal.`
+    : `${name} owes you: ${opened.text}. It is in your journal.`
 }
 
 let passages = 0
@@ -346,6 +355,7 @@ function sceneExitAfter(
   index: ContentIndex,
   previousScreen: GameScreen,
   overnight: boolean,
+  chosen: number | null,
 ): SceneExit | null {
   if (previousScreen !== 'scene') return null
   const pending = before.narrative.pending
@@ -359,10 +369,12 @@ function sceneExitAfter(
   const speaker = dialogue.speaker ? characterName(index, dialogue.speaker) : null
   const destinationId = after.narrative.journey?.destination ?? after.player.location
   const destination = index.destinations.get(destinationId)?.name ?? null
+  const outcome = chosen === null ? undefined : node.choices[chosen]?.outcome
   return {
     id: (exits += 1),
     speaker,
     line: closingLine(node.text),
+    ...(outcome ? { outcome } : {}),
     destination,
     night: overnight,
   }
@@ -380,6 +392,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
   dialogueLog: [],
   readPassages: [],
   placeId: null,
+  travelRoute: null,
+  mapPlace: null,
 
   start: ({ seed, difficulty = DEFAULT_DIFFICULTY }) => {
     const index = get().index
@@ -409,6 +423,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
       dialogueLog: [],
       readPassages: [],
       placeId: null,
+      travelRoute: null,
+      mapPlace: null,
     })
   },
 
@@ -433,12 +449,27 @@ export const useGameStore = create<GameStore>((set, get) => ({
     }
     // The port index is the top level; leaving a place for it forgets the last place.
     // Trade confirmation belongs to the screen it happened on, not every screen after it.
+    // Going somewhere is answering the breath after the last scene: the recap is read or
+    // set aside, never a thing that follows the player between screens.
     set({
       screen,
       feedback: null,
+      sceneExit: null,
+      travelRoute: null,
       ...(screen === 'destination' || screen === 'title' ? { placeId: null } : {}),
     })
   },
+
+  focusTravelRoute: (routeId) => {
+    // A scene stays in front of you until it is answered, map or no map.
+    if (get().state?.narrative.pending) {
+      set({ screen: 'scene' })
+      return
+    }
+    set({ travelRoute: routeId, screen: 'routes', feedback: null, sceneExit: null })
+  },
+
+  setMapPlace: (mapPlace) => set({ mapPlace }),
 
   visitPlace: (placeId) => {
     const state = get().state
@@ -447,7 +478,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       set({ screen: 'scene' })
       return
     }
-    set({ screen: 'place', placeId, feedback: null })
+    set({ screen: 'place', placeId, feedback: null, sceneExit: null })
   },
 
   dispatch: (command) => {
@@ -493,8 +524,12 @@ export const useGameStore = create<GameStore>((set, get) => ({
       index,
       previousScreen,
       get().nightPending || to > from,
+      command.type === 'chooseDialogue' || command.type === 'resolveEncounter'
+        ? command.choice
+        : null,
     )
     const confirmation = [
+      survivalConfirmation(result.events),
       tradeConfirmation(command, result.events, index),
       languageConfirmation(result.events, index),
       regardConfirmation(result.events, index),
@@ -548,6 +583,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
       dialogueLog: [],
       readPassages: [],
       placeId: null,
+      travelRoute: null,
+      mapPlace: null,
     })
   },
 
@@ -563,5 +600,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       dialogueLog: [],
       readPassages: [],
       placeId: null,
+      travelRoute: null,
+      mapPlace: null,
     }),
 }))

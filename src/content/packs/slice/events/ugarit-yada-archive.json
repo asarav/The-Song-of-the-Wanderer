@@ -29,6 +29,7 @@
     "craft"
   ],
   "scene": "dlg.ugarit.yada.archive",
+  "place": "act.ugarit.archive",
   "effects": [],
   "provenance": {
     "confidence": "fictional",

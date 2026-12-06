@@ -31,7 +31,8 @@
           ],
           "next": "what",
           "id": "what-is-it-for",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You answer: What is it for. Those who count such things will remember. What follows will find you in 4 days."
         },
         {
           "text": "I am not a courier.",
@@ -52,7 +53,8 @@
           ],
           "next": "refuse",
           "id": "i-am-not-a",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You answer: I am not a courier. Those who count such things will remember."
         }
       ],
       "art": "art.ugarit.palace-hall"
@@ -93,7 +95,8 @@
           ],
           "next": null,
           "id": "take-the-pouch",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You take the pouch. The palace seal is yours. It goes into the journal."
         }
       ]
     },

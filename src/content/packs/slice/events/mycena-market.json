@@ -1,0 +1,37 @@
+{
+  "id": "evt.act1.mycena.market",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The weighed gift",
+  "description": "A trader offers a bronze scrap and waits while it is weighed. The scale is older than the stall.",
+  "scope": {
+    "destinations": [
+      "dest.mycena"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 7,
+  "pool": "market",
+  "tags": [
+    "act1",
+    "mycena",
+    "market"
+  ],
+  "effects": [
+    {
+      "flag": "act1.activity.mycena.market"
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 destination dossier, general"
+    ],
+    "notes": "Destination-specific market activity for Mycenae; invented for play."
+  }
+}

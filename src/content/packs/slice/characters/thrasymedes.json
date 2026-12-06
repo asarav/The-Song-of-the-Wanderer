@@ -1,0 +1,26 @@
+{
+  "id": "char.pylos.thrasymedes",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Thrasymedes",
+  "culture": "culture.aegean.palace",
+  "pronunciation": "thrah-sih-MEE-dees",
+  "languages": [
+    "lang.mycenean-greek"
+  ],
+  "home": "dest.pylos",
+  "tier": "local",
+  "roles": [
+    "harbor watch"
+  ],
+  "presence": [
+    "dest.pylos"
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented local harbor watch at dest.pylos; walk-on texture, no dialogue graph."
+  },
+  "appearance": "A harbor watch officer of forty, short dark hair and a short beard under a conical bronze helmet with a narrow brim, a heavy fringed wool tunic with a braided rope sash, one hand gripping the rim of a hide-covered shield with a bronze boss.",
+  "art": "art.pylos.thrasymedes"
+}

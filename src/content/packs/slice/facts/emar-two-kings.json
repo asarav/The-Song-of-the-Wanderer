@@ -1,0 +1,17 @@
+{
+  "id": "emar.two-kings",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.emar",
+  "predicate": "two-kings",
+  "value": true,
+  "certainty": "attested",
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Yamada, 'The King of Carchemish and the Hittite Rule of Emar', Orient 55 (2020)",
+      "Emar tablet corpus, Akkadian legal and administrative texts, general"
+    ],
+    "notes": "Emar had its own king and elders while the king of Carchemish exercised Hittite imperial authority and heard appeals."
+  }
+}

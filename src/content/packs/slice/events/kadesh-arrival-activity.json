@@ -1,0 +1,43 @@
+{
+  "id": "evt.act1.kadesh.arrival",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The ford at first light",
+  "description": "The river is lower than the ruts beside it remember. A carter walks his oxen through the shallows, counting the stones with a stick, and a boy sells the depth of each crossing.",
+  "scope": {
+    "destinations": [
+      "dest.kadesh"
+    ]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "act1.arrival.kadesh"
+        }
+      }
+    ]
+  },
+  "priority": 10,
+  "major": false,
+  "once": true,
+  "pool": "arrival",
+  "tags": [
+    "act1",
+    "kadesh",
+    "arrival"
+  ],
+  "effects": [
+    {
+      "flag": "act1.arrival.kadesh"
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 destination dossier, general"
+    ],
+    "notes": "Destination-specific arrival activity for Kadesh; invented for play."
+  }
+}

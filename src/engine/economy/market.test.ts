@@ -1,14 +1,18 @@
 import { describe, expect, it } from 'vitest'
 
+import { reduce } from '../kernel'
 import { createInitialState, type GameState } from '../state'
 import { testContent } from '../testing'
 import {
   buyPrice,
+  deriveKnownPrices,
   deriveMarket,
+  deriveTradeHint,
   priceFactors,
   quoteBuy,
   quoteSell,
   sellPrice,
+  TRADE_HINT_LIMIT,
 } from './market'
 
 const index = testContent()
@@ -113,7 +117,9 @@ describe('deriveMarket', () => {
     festival.world.destinationStates['dest.ugarit'] = ['festival']
 
     // Untouched, the festival and fluent bargaining pay seven at the yard for this cloth.
-    expect(sellPrice(festival, market, { item: cloth.item, basePrice: 8, stock: 0 }, 'textile', index)).toBe(7)
+    expect(
+      sellPrice(festival, market, { item: cloth.item, basePrice: 8, stock: 0 }, 'textile', index),
+    ).toBe(7)
     expect(sellPrice(festival, market, cloth, 'textile', index)).toBe(5)
     expect(buyPrice(festival, market, cloth, 'textile', index)).toBe(5)
   })
@@ -261,12 +267,53 @@ describe('trade quotes', () => {
     quantity: number
     reason?: string
   }[] = [
-    { name: 'accepts an affordable, light purchase', money: 100, capacity: 20, item: 'good.grain', quantity: 2 },
-    { name: 'rejects a purchase with too little silver', money: 1, capacity: 20, item: 'good.grain', quantity: 1, reason: 'You cannot afford that.' },
-    { name: 'rejects more stock than the market holds', money: 100, capacity: 20, item: 'good.grain', quantity: 999, reason: 'There is not that much on offer.' },
-    { name: 'rejects a good nobody sells', money: 100, capacity: 20, item: 'good.nothing', quantity: 1, reason: 'This market does not sell that.' },
-    { name: 'rejects a purchase that will not fit', money: 100, capacity: 2, item: 'good.copper', quantity: 1, reason: 'Your cargo cannot hold that much (0 of 2 used).' },
-    { name: 'rejects a fractional quantity', money: 100, capacity: 20, item: 'good.grain', quantity: 0, reason: 'Choose a whole number of goods to buy.' },
+    {
+      name: 'accepts an affordable, light purchase',
+      money: 100,
+      capacity: 20,
+      item: 'good.grain',
+      quantity: 2,
+    },
+    {
+      name: 'rejects a purchase with too little silver',
+      money: 1,
+      capacity: 20,
+      item: 'good.grain',
+      quantity: 1,
+      reason: 'You cannot afford that.',
+    },
+    {
+      name: 'rejects more stock than the market holds',
+      money: 100,
+      capacity: 20,
+      item: 'good.grain',
+      quantity: 999,
+      reason: 'There is not that much on offer.',
+    },
+    {
+      name: 'rejects a good nobody sells',
+      money: 100,
+      capacity: 20,
+      item: 'good.nothing',
+      quantity: 1,
+      reason: 'This market does not sell that.',
+    },
+    {
+      name: 'rejects a purchase that will not fit',
+      money: 100,
+      capacity: 2,
+      item: 'good.copper',
+      quantity: 1,
+      reason: 'Your cargo cannot hold that much (0 of 2 used).',
+    },
+    {
+      name: 'rejects a fractional quantity',
+      money: 100,
+      capacity: 20,
+      item: 'good.grain',
+      quantity: 0,
+      reason: 'Choose a whole number of goods to buy.',
+    },
   ]
 
   it.each(cases)('$name', ({ money, capacity, item, quantity, reason }) => {
@@ -359,12 +406,151 @@ describe('trade quotes', () => {
   })
 
   it('rejects selling protected cargo and accepts sellable cargo', () => {
-    const protectedState = state({ inventory: [{ item: 'good.grain', quantity: 1, protected: true }] })
+    const protectedState = state({
+      inventory: [{ item: 'good.grain', quantity: 1, protected: true }],
+    })
     const sellableState = state({ inventory: [{ item: 'good.grain', quantity: 1 }] })
 
     expect(quoteSell(protectedState, ugarit, index, 'good.grain', 1).reason).toBe(
       'You are not carrying that much.',
     )
     expect(quoteSell(sellableState, ugarit, index, 'good.grain', 1).ok).toBe(true)
+  })
+})
+
+describe('deriveTradeHint', () => {
+  function travelled(place: string): GameState {
+    const deed = state()
+    deed.player.deeds.push({
+      id: `deed.${place}`,
+      kind: 'travelled',
+      day: 1,
+      place,
+      subject: place,
+      witnesses: [],
+      knowledge: [],
+    })
+    return deed
+  }
+
+  it('names no price at a port the traveller has never traded in', () => {
+    const hint = deriveTradeHint(state(), index, 'dest.cyprus')
+
+    expect(hint?.visited).toBe(false)
+    expect(hint?.lines).toEqual([])
+    expect(hint?.note).toContain('learned by standing')
+  })
+
+  it('lists only what pays more there than it costs here, best first', () => {
+    const rich = {
+      ...ugarit,
+      id: 'dest.rich',
+      name: 'Rich port',
+      market: { ...ugarit.market, priceModifier: 2 },
+    }
+    const richIndex = {
+      ...index,
+      destinations: new Map(index.destinations).set('dest.rich', rich),
+    }
+    const hint = deriveTradeHint(travelled('dest.rich'), richIndex, 'dest.rich')
+    const margins = hint?.lines.map((line) => line.margin ?? 0) ?? []
+
+    expect(hint?.visited).toBe(true)
+    expect(margins.length).toBeGreaterThan(0)
+    expect(margins.length).toBeLessThanOrEqual(TRADE_HINT_LIMIT)
+    expect(margins.every((margin) => margin > 0)).toBe(true)
+    expect([...margins].sort((a, b) => b - a)).toEqual(margins)
+    for (const line of hint?.lines ?? []) {
+      expect(line.sellThere).not.toBeNull()
+      expect(line.buyHere).not.toBeNull()
+      expect(line.margin).toBe((line.sellThere ?? 0) - (line.buyHere ?? 0))
+    }
+  })
+
+  it('shows no gain for a market buying at the price it would sell there', () => {
+    // Standing in the market: buying and selling at the same stall never pays a margin.
+    const hint = deriveTradeHint(travelled('dest.ugarit'), index, 'dest.ugarit')
+
+    expect(hint?.visited).toBe(true)
+    expect(hint?.lines).toEqual([])
+    expect(hint?.note).toContain('pays more')
+  })
+
+  it('keeps a stall stable when the traveller buys from it', () => {
+    const before = state()
+    const market = deriveMarket(before, 'dest.ugarit', index)
+    const offer = market?.offers.find((entry) => entry.item === 'good.grain')
+    if (!offer) throw new Error('the test market has no grain')
+
+    const bought = reduce(before, { type: 'buy', item: 'good.grain', quantity: 1 }, index)
+    const again = deriveMarket(bought.state, 'dest.ugarit', index)?.offers.find(
+      (entry) => entry.item === 'good.grain',
+    )
+
+    // A trade never moves a price and never depletes a stock: the number is the
+    // authored band, and only an authored macro change moves it (ADR-0036).
+    expect(again?.unitPrice).toBe(offer.unitPrice)
+    expect(again?.stock).toBe(offer.stock)
+  })
+
+  it('uses a told price at a port the traveller has not traded in', () => {
+    const told = state()
+    told.knowledge.prices['dest.cyprus'] = {
+      'good.copper': { price: 99, day: 3, source: 'told', reliability: 0.6 },
+    }
+    const hint = deriveTradeHint(told, index, 'dest.cyprus')
+    const line = hint?.lines.find((entry) => entry.item === 'good.copper')
+
+    expect(hint?.visited).toBe(false)
+    expect(line?.sellThere).toBe(99)
+    expect(line?.heard).toEqual({ day: 3, source: 'told' })
+    expect(line?.margin).toBe(99 - (line?.buyHere ?? 0))
+  })
+
+  it('keeps what a market it stood in pays over a claim about it', () => {
+    const visited = travelled('dest.ugarit')
+    visited.knowledge.prices['dest.ugarit'] = {
+      'good.copper': { price: 500, day: 3, source: 'told', reliability: 0.6 },
+    }
+    const copper = deriveKnownPrices(visited, index, 'dest.ugarit').find(
+      (entry) => entry.item === 'good.copper',
+    )
+
+    expect(copper?.told).toBe(false)
+    expect(copper?.sell).not.toBe(500)
+  })
+
+  it('keeps a told figure as a tip even when it pays nothing', () => {
+    const told = state()
+    told.knowledge.prices['dest.cyprus'] = {
+      'good.grain': { price: 1, day: 7, source: 'told', reliability: 0.6 },
+    }
+    const hint = deriveTradeHint(told, index, 'dest.cyprus')
+
+    expect(hint?.lines).toEqual([])
+    expect(hint?.tips).toEqual([
+      { item: 'good.grain', name: 'Grain', price: 1, day: 7, source: 'told' },
+    ])
+  })
+
+  it('does not repeat a told figure the paying lines already show', () => {
+    const told = state()
+    told.knowledge.prices['dest.cyprus'] = {
+      'good.copper': { price: 99, day: 3, source: 'told', reliability: 0.6 },
+    }
+    const hint = deriveTradeHint(told, index, 'dest.cyprus')
+
+    expect(hint?.lines.map((line) => line.item)).toEqual(['good.copper'])
+    expect(hint?.tips).toEqual([])
+  })
+
+  it('names only what was told at a port it has not seen', () => {
+    const told = state()
+    told.knowledge.prices['dest.emar'] = {
+      'good.grain': { price: 14, day: 7, source: 'told', reliability: 0.6 },
+    }
+    expect(deriveKnownPrices(told, index, 'dest.emar')).toEqual([
+      { item: 'good.grain', name: 'Grain', sell: 14, told: true, day: 7, source: 'told' },
+    ])
   })
 })

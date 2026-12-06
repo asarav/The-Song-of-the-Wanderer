@@ -72,7 +72,7 @@ describe('recognition', () => {
 
   it('recognises a descendant through the family story, not a face', () => {
     const descendant: CharacterDef = {
-      id: 'char.cyprus.kinyras.ii',
+      id: 'char.cyprus.pygmalion',
       name: 'Kinyras',
       languages: ['lang.akkadian'],
       home: 'dest.cyprus',
@@ -86,7 +86,7 @@ describe('recognition', () => {
           via: { fact: FACT },
           requires: {
             all: [
-              { characterKnows: { character: 'char.cyprus.kinyras.ii', fact: FACT } },
+              { characterKnows: { character: 'char.cyprus.pygmalion', fact: FACT } },
               { knowsFact: FACT },
             ],
           },

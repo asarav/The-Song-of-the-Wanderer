@@ -12,10 +12,14 @@
         "tier": "basic"
       }
     },
-    "knownRoutes": ["route.ugarit-cyprus"],
-    "knownDestinations": ["dest.ugarit"],
+    "knownRoutes": [
+      "route.ugarit-cyprus"
+    ],
+    "knownDestinations": [
+      "dest.ugarit"
+    ],
     "inventory": [],
-    "stamina": 8
+    "health": 8
   },
   "commands": [
     {
@@ -551,6 +555,10 @@
           "beat": "settled"
         }
       ]
+    },
+    {
+      "path": "knowledge.journalEntries",
+      "notContains": "journal.slice.mystery"
     }
   ],
   "newGame": true

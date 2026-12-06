@@ -54,6 +54,25 @@ describe('deriveJourney', () => {
       arrivesAt: 'Year 1230 BCE · month 1 · day 6',
       daysRemaining: 3,
       stopsRemaining: 1,
+      health: 8,
+      healthMax: 8,
+      food: 4,
+      water: 4,
+      supplyMax: 12,
+      legs: [
+        {
+          id: 'leg.coast',
+          name: 'The coast',
+          endsAt: 'Year 1230 BCE · month 1 · day 4',
+          reached: true,
+        },
+        {
+          id: 'leg.open',
+          name: 'Open water',
+          endsAt: 'Year 1230 BCE · month 1 · day 6',
+          reached: false,
+        },
+      ],
       stops: [
         {
           id: 'way.calm-bay',

@@ -1,0 +1,215 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "dlg.byblos.abiram.resolve",
+  "speaker": "char.byblos.abiram",
+  "start": "road",
+  "nodes": {
+    "road": {
+      "text": "The Kadesh road narrows where the cedar carts have cut the bank. Abiram is waiting under a terebinth with two porters and a mule, and the mule is carrying the temple tally.\n\n\"You have my brother's tablet,\" he says. \"I will take it now, and you will forget which list you carried.\" The porters do not move. One of them is holding a goad.",
+      "beatArt": [
+        "art.cyprus.night",
+        "art.cyprus.inn-interior"
+      ],
+      "choices": [
+        {
+          "id": "speak-the-tally",
+          "intent": "reveal",
+          "text": "Read the two tallies aloud so the porters can hear them.",
+          "effects": [
+            {
+              "flag": "abiram.settled"
+            },
+            {
+              "relationship": {
+                "character": "char.byblos.abiram",
+                "dimension": "trust",
+                "delta": -1
+              }
+            }
+          ],
+          "next": "settled",
+          "outcome": "You read the two tallies aloud so the porters can hear them. Something between you cools."
+        },
+        {
+          "id": "cover-the-debt",
+          "intent": "bargain",
+          "text": "Offer six shekels for the difference and the brother's letter.",
+          "conditions": {
+            "moneyAtLeast": 6
+          },
+          "unavailableNote": "You do not have six shekels to put on the mule.",
+          "effects": [
+            {
+              "money": -6
+            },
+            {
+              "flag": "abiram.settled"
+            },
+            {
+              "flag": "abiram.paid"
+            }
+          ],
+          "next": "settled",
+          "outcome": "You offer six shekels for the difference and the brother's letter. It costs you 6 shekels."
+        },
+        {
+          "id": "hold-the-road",
+          "intent": "cost",
+          "text": "Stand in the road and make the porters decide what the mule is worth.",
+          "effects": [
+            {
+              "health": -2
+            },
+            {
+              "flag": "abiram.settled-force"
+            },
+            {
+              "flag": "abiram.settled"
+            },
+            {
+              "relationship": {
+                "character": "char.byblos.abiram",
+                "dimension": "trust",
+                "delta": -2
+              }
+            }
+          ],
+          "next": "settled",
+          "outcome": "You stand in the road and make the porters decide what the mule is worth. The effort costs you. Something between you cools."
+        },
+        {
+          "id": "take-his-silver",
+          "intent": "refuse",
+          "text": "Take the purse he offers and let the lie go north.",
+          "effects": [
+            {
+              "money": 4
+            },
+            {
+              "flag": "abiram.refused"
+            },
+            {
+              "relationship": {
+                "character": "char.byblos.abiram",
+                "dimension": "affection",
+                "delta": -1
+              }
+            }
+          ],
+          "next": "refused",
+          "outcome": "You take the purse he offers and let the lie go north. 4 shekels change hands. Something between you cools."
+        },
+        {
+          "id": "walk-away",
+          "intent": "deflect",
+          "text": "Step around the mule and leave the road to him.",
+          "effects": [
+            {
+              "flag": "abiram.deferred"
+            },
+            {
+              "journal": {
+                "entry": "journal.act1.abiram-deferred"
+              }
+            }
+          ],
+          "next": null,
+          "outcome": "You step around the mule and leave the road to him. It goes into the journal."
+        }
+      ]
+    },
+    "settled": {
+      "text": "The porters look at the tallies, then at Abiram, then at the road. One of them sets the goad down. Abiram does not shout. He takes the temple tally, tears it once, and lets the pieces go into the ditch.\n\n\"My brother will hear that I paid,\" he says. \"That is not the same as hearing that I was wrong.\"",
+      "choices": [
+        {
+          "id": "leave-him",
+          "intent": "reveal",
+          "text": "Leave him with the mule.",
+          "next": null
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.copper-board",
+        "art.cyprus.good-copper"
+      ]
+    },
+    "refused": {
+      "text": "The purse is lighter than the mule, and Abiram knows it. He counts the silver into your hand with the care of a man who has decided to call this a transaction.\n\n\"The road is yours,\" he says. \"The name on the tally is mine.\" The porters turn the mule north, and the dust closes over the place where the tallies were read.",
+      "choices": [
+        {
+          "id": "take-the-road",
+          "intent": "reveal",
+          "text": "Take the road.",
+          "next": null
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.copper-board",
+        "art.cyprus.good-copper"
+      ]
+    }
+  },
+  "scene": {
+    "goal": "Make the cedar broker answer for the second tally",
+    "obstacle": "He has porters, a mule and a legal-looking paper",
+    "turn": "The porters will not act unless someone makes the count public",
+    "stakes": "A brother at the ford, six shekels, and a fraud that travels with the caravan",
+    "want": "road-settlement",
+    "callback": "flag:abiram.errand"
+  },
+  "situation": {
+    "anchor": {
+      "arc": "arc.byblos.cedar-debt",
+      "beat": "resolve"
+    },
+    "kind": "deferrable",
+    "exit": {
+      "node": "road",
+      "choice": "walk-away",
+      "returnTo": "the Kadesh road, where the cedar carts cut the bank",
+      "trace": "journal.act1.abiram-deferred"
+    },
+    "routes": [
+      {
+        "node": "road",
+        "choice": "speak-the-tally",
+        "family": "speech",
+        "reads": "the two tallies and the porters listening",
+        "cost": "Abiram’s goodwill and a public enemy",
+        "consequence": "the porters hear the count and the lie loses its witnesses"
+      },
+      {
+        "node": "road",
+        "choice": "cover-the-debt",
+        "family": "silver",
+        "reads": "six shekels",
+        "cost": "the price of a passage north",
+        "consequence": "the tally closes and the brother’s letter goes free"
+      },
+      {
+        "node": "road",
+        "choice": "hold-the-road",
+        "family": "force",
+        "reads": "your nerve and the porters’ unwillingness",
+        "cost": "two of your reserve and a feud in Byblos",
+        "consequence": "the mule stops, but the harbor will remember your face"
+      }
+    ],
+    "preparation": [
+      {
+        "family": "speech",
+        "path": "Carry his brother’s tablet and read both tallies before the porters."
+      },
+      {
+        "family": "silver",
+        "path": "Keep six shekels free of cargo and fares before the Kadesh road."
+      }
+    ]
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The Byblos road confrontation; invented for M9, with three routes and a deferral."
+  }
+}

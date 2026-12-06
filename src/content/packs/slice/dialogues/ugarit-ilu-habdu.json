@@ -9,11 +9,61 @@
   },
   "start": "rail",
   "entries": [
+    { "when": { "flag": "guide.wage-settled" }, "node": "after-crossing" },
     { "when": { "flag": "guide.wage-favor" }, "node": "rail-wage" },
     { "when": { "flag": "guide.wage-owed" }, "node": "rail-wage" },
     { "when": { "flag": "guide.hired" }, "node": "rail" }
   ],
   "nodes": {
+    "after-crossing": {
+      "text": "\"The Cyprus crossing is behind you,\" Ilu-habdu says, \"and the wage with it. I do not remind a man of a thing he has already done. But the next boat out of this harbor will want a guide, and I will be at the mole.\"\n\nHe takes up the rope again, and it lies as neat as before.",
+      "beatArt": ["art.ugarit.mole", "art.travel.patrol-leaving"],
+      "choices": [
+        {
+          "id": "ask-the-next-crossing",
+          "intent": "probe",
+          "text": "Ask what he wants for the next crossing.",
+          "next": "rail"
+        },
+        {
+          "id": "ask-inland-price",
+          "intent": "probe",
+          "text": "Ask what the inland road is paying.",
+          "next": "inland-price",
+          "effects": [
+            {
+              "hearPrice": {
+                "destination": "dest.emar",
+                "item": "good.grain",
+                "price": 14,
+                "source": "told",
+                "reliability": 0.6
+              }
+            }
+          ],
+          "outcome": "He repeats what a driver from Emar told him: grain at fourteen. What was told, not what will be."
+        },
+        {
+          "id": "leave-him-to-the-next",
+          "intent": "deflect",
+          "text": "Leave him to the next boat.",
+          "next": null
+        }
+      ]
+    },
+    "inland-price": {
+      "text": "\"A driver came down with the last caravan,\" he says, \"and he had grain at **fourteen** at Emar. Wool scarce, he said, and nothing moving fast. I would not swear to the fourteen. He had been three days on the road and his tally was wet.\"\n\nHe takes the rope up again. \"Fourteen is what was told. Carry your grain inland for the asking, not for the price.\"",
+      "beatArt": ["art.ugarit.mole", "art.emar.road"],
+      "choices": [
+        {
+          "id": "after-inland-price",
+          "intent": "deflect",
+          "text": "Thank him for the number.",
+          "next": null
+        }
+      ],
+      "ending": true
+    },
     "rail": {
       "text": "Ilu-habdu is coiling a rope that already lies neat. He does not stop. \"If you want the patrol behind you, Tiro knows where I sit. If you want to talk about the wage first, talk.\"",
       "beatArt": ["art.ugarit.mole"],
@@ -33,7 +83,7 @@
       ]
     },
     "rail-wage": {
-      "text": "\"Two shekels when the patrol is past,\" he says. \"Or the favor, if you know the forms. The boat does not wait for either. Pay before it is out of sight, or tell me you cannot. I will remember which one you chose.\"\n\nHe runs the rope through his hand once and lets it fall straight.",
+      "text": "\"Two shekels when the patrol is past on the Cyprus crossing,\" he says. \"Or the favor, if you know the forms. The boat does not wait for either. Pay before it is out of sight, or tell me you cannot. I will remember which one you chose.\"\n\nHe runs the rope through his hand once and lets it fall straight.",
       "beatArt": ["art.ugarit.mole", "art.travel.patrol-leaving"],
       "choices": [
         {
@@ -63,7 +113,7 @@
       ]
     },
     "advice-wage": {
-      "text": "\"Two shekels when the patrol is past,\" he says. \"Or the favor, if you know the forms. The boat does not wait for either. Pay before it is out of sight, or tell me you cannot. I will remember which one you chose.\"\n\nHe runs the rope through his hand once and lets it fall straight.",
+      "text": "\"Two shekels when the patrol is past on the Cyprus crossing,\" he says. \"Or the favor, if you know the forms. The boat does not wait for either. Pay before it is out of sight, or tell me you cannot. I will remember which one you chose.\"\n\nHe runs the rope through his hand once and lets it fall straight.",
       "beatArt": ["art.ugarit.mole", "art.travel.patrol-leaving"],
       "choices": [
         {
@@ -79,6 +129,6 @@
   "provenance": {
     "confidence": "fictional",
     "sources": [],
-    "notes": "Ilu-habdu's own words before the crossing. The wage is an ordinary promise; his counsel resolves it without a new ledger."
+    "notes": "Ilu-habdu's own words before the crossing. The wage is an ordinary promise; his counsel resolves it without a new ledger. The inland price he repeats is a second-hand telling, and the figure is invented for play."
   }
 }

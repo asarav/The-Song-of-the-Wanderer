@@ -1,0 +1,110 @@
+{
+  "id": "scenario.m9.arc.sibtu.defer-refuse",
+  "seed": "m9-arc-sibtu-defer-refuse",
+  "start": {
+    "date": "1230-05-01",
+    "location": "dest.ugarit",
+    "money": 40,
+    "capacity": 40,
+    "health": 8
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.sibtu"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "you-are-not-from",
+      "dialogue": "dlg.ugarit.sibtu.ask",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-nothing-more",
+      "dialogue": "dlg.ugarit.sibtu.ask",
+      "node": "story"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "tomorrow-then",
+      "dialogue": "dlg.ugarit.sibtu.ask",
+      "node": "need"
+    },
+    {
+      "kind": "presentArcScene",
+      "arc": "arc.ugarit.sibtu-house"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "offer-to-act",
+      "dialogue": "dlg.ugarit.sibtu.arc",
+      "node": "open"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "walk-away",
+      "dialogue": "dlg.ugarit.sibtu.arc",
+      "node": "choice"
+    },
+    {
+      "kind": "presentArcScene",
+      "arc": "arc.ugarit.sibtu-house"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "offer-to-act",
+      "dialogue": "dlg.ugarit.sibtu.arc",
+      "node": "open"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "give-way",
+      "dialogue": "dlg.ugarit.sibtu.arc",
+      "node": "choice"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-anyway",
+      "dialogue": "dlg.ugarit.sibtu.arc",
+      "node": "refused"
+    },
+    {
+      "kind": "runDirector"
+    },
+    {
+      "kind": "presentArcScene",
+      "arc": "arc.ugarit.sibtu-house"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "carry-it",
+      "dialogue": "dlg.ugarit.sibtu.refused",
+      "node": "close"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "let-the-day-close",
+      "dialogue": "dlg.ugarit.sibtu.refused",
+      "node": "after"
+    }
+  ],
+  "assert": [
+    {
+      "path": "player.flags.sibtu.deferred",
+      "equals": true
+    },
+    {
+      "path": "player.flags.sibtu.refused",
+      "equals": true
+    },
+    {
+      "path": "narrative.pending",
+      "equals": null
+    },
+    {
+      "path": "narrative.arcStates.arc.ugarit.sibtu-house.current",
+      "equals": "refused"
+    }
+  ]
+}

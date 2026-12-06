@@ -466,13 +466,13 @@ export function analyseRun(result: ScenarioResult, index: ContentIndex): RunRevi
   for (const step of result.steps) {
     for (const event of step.events) {
       if (event.type === 'EffectClamped') {
-        if (event.effect === 'stamina' && event.requested > 0 && event.applied === 0) {
+        if (event.effect === 'health' && event.requested > 0 && event.applied === 0) {
           accepted.push({
             category: 'mechanics',
-            title: 'Rest at full stamina is clamped',
+            title: 'Rest at full health is clamped',
             where: `${result.id} step ${step.index}`,
             rationale:
-              'The traveller was already at maximum stamina; the clamp is the guard working, not a content defect.',
+              'The traveller was already at maximum health; the clamp is the guard working, not a content defect.',
             source: 'src/engine/dsl/effects.ts',
           })
         } else {

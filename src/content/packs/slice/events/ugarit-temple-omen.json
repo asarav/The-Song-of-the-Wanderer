@@ -4,16 +4,30 @@
   "contentVersion": 1,
   "kind": "local",
   "title": "The woman at the threshold",
-  "scope": { "destinations": ["dest.ugarit"] },
-  "conditions": { "all": [] },
+  "scope": {
+    "destinations": [
+      "dest.ugarit"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
   "priority": 85,
   "major": true,
   "once": true,
   "scene": "dlg.ugarit.temple.omen",
-  "effects": [{ "journal": { "entry": "journal.slice.temple-omen" } }],
+  "place": "anywhere",
+  "effects": [
+    {
+      "journal": {
+        "entry": "journal.slice.temple-omen"
+      }
+    }
+  ],
   "provenance": {
     "confidence": "fictional",
     "sources": [],
     "notes": "The first Providence event in the slice. It is scheduled once by the temple hymn, never offered as a standard option, and keeps a mundane reading."
-  }
+  },
+  "placeReason": "The woman waits at the temple threshold but the scene can find the traveller in the temple court from any approach."
 }

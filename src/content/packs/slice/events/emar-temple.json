@@ -4,7 +4,7 @@
   "contentVersion": 1,
   "kind": "storylet",
   "title": "Temple",
-  "description": "At the temple door a woman is pouring out the last of a jar. She does it carefully, as if the amount mattered, and does not look up.",
+  "description": "At the temple door a woman is pouring out the last of a jar. She does it carefully and does not look up.",
   "scope": {
     "destinations": [
       "dest.emar"

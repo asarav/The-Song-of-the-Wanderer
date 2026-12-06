@@ -53,7 +53,7 @@
     "title": "Cyprus \u2014 arrival",
     "description": "Coastal passage finished with cargo intact; Shipti's inn is waiting.",
     "scenario": "slice-cargo-hold",
-    "steps": 7
+    "steps": 12
   },
   {
     "id": "cyprus-market",

@@ -1,0 +1,43 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "contract.pylos.oil-mycenae",
+  "name": "Oil for the Lion Gate",
+  "issuer": {
+    "kind": "character",
+    "id": "char.pylos.echephron"
+  },
+  "kind": "delivery",
+  "summary": "Carry three jars of oil to Klymenos at Mycenae and have the gate record the count.",
+  "goal": {
+    "goods": [
+      {
+        "item": "good.olive-oil",
+        "quantity": 3
+      }
+    ],
+    "destination": "dest.mycena",
+    "recipient": "char.mycena.klymenos"
+  },
+  "terms": [
+    {
+      "reward": 18,
+      "deadlineDays": 8,
+      "penalty": 4
+    }
+  ],
+  "onComplete": [
+    {
+      "relationship": {
+        "character": "char.pylos.echephron",
+        "dimension": "trust",
+        "delta": 1
+      }
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "Invented mainland contract; palace oil storage is documented in general."
+  }
+}

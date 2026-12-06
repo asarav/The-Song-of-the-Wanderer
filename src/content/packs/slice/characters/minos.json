@@ -1,0 +1,26 @@
+{
+  "id": "char.knossos.minos",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Minos",
+  "culture": "culture.aegean.palace",
+  "pronunciation": "MEE-nos",
+  "languages": [
+    "lang.mycenean-greek"
+  ],
+  "home": "dest.knossos",
+  "tier": "local",
+  "roles": [
+    "shepherd"
+  ],
+  "presence": [
+    "dest.knossos"
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented local shepherd at dest.knossos; walk-on texture, no dialogue graph."
+  },
+  "appearance": "A weathered shepherd of fifty with short curly gray hair and beard, a heavy wool cloak pinned at the shoulder over a patched kilt tied with rope, a crook in one hand and a clay water flask in the other, a dog at his heel.",
+  "art": "art.knossos.minos"
+}

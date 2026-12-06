@@ -4,18 +4,23 @@
   "contentVersion": 1,
   "name": "Hattusa",
   "kind": "city",
-  "art": "art.land.levant",
+  "art": "art.hattusa.hero",
   "region": "region.anatolia",
-  "intro": "The road climbs for a long time before the city admits that it is there. Hattusa is a wall on a ridge, then another wall above it, then a gate with lions and a guard who has been watching the road since morning.\\n\\nInside, the streets are steep and the palace is a separate weather. Scribes move between courtyards with tablets held flat; a cook argues with a soldier about barley; the temple below the citadel keeps its own bread and its own silence.\\n\\nEverything here is written down. That does not mean it is true, only that someone with authority wanted it remembered.",
+  "intro": "The road climbs for a long time before the city admits that it is there. Hattusa is a wall on a ridge, then another wall above it, then a gate with lions and a guard who has been watching the road since morning. Inside, the streets are steep and the palace is a separate weather. Scribes move between courtyards with tablets held flat; a cook argues with a soldier about barley; the temple below the citadel keeps its own bread and its own silence. \n\nEverything here is written down. That does not mean it is true, only that someone with authority wanted it remembered.",
   "languages": [
     "lang.hittite",
     "lang.akkadian"
   ],
   "mapPosition": {
-    "x": 58,
-    "y": 20
+    "x": 72.84,
+    "y": 31.19
   },
-  "cast": [],
+  "cast": [
+    "char.hattusa.kupanta",
+    "char.hattusa.tudhaliya",
+    "char.hattusa.anna",
+    "char.hattusa.huzziya"
+  ],
   "places": [
     {
       "id": "act.hattusa.palace",
@@ -23,7 +28,10 @@
       "kind": "palace",
       "description": "A sealed audience court, scribes on the steps, and a guard who counts who enters.",
       "actions": [],
-      "art": "art.prologue.gate"
+      "art": "art.hattusa.palace",
+      "cast": [
+        "char.hattusa.tudhaliya"
+      ]
     },
     {
       "id": "act.hattusa.market",
@@ -33,7 +41,28 @@
       "actions": [
         "trade"
       ],
-      "art": "art.ugarit.market"
+      "art": "art.hattusa.market",
+      "cast": [
+        "char.hattusa.anna",
+        "char.hattusa.huzziya"
+      ]
+    },
+    {
+      "id": "act.hattusa.archive",
+      "name": "The tablet house",
+      "kind": "archive",
+      "description": "Shelves of baked and unbaked tablets, each with a cord and a tag. A scribe moves between them, counting.",
+      "art": "art.hattusa.archive",
+      "cast": [
+        "char.hattusa.kupanta"
+      ]
+    },
+    {
+      "id": "act.hattusa.temple",
+      "name": "The temple court",
+      "kind": "temple",
+      "description": "A paved court with a stone basin and a door that opens only for those who have been announced.",
+      "art": "art.hattusa.temple"
     }
   ],
   "market": {
@@ -80,16 +109,21 @@
   ],
   "currency": "currency.silver-levant",
   "beatArt": [
-    "art.land.levant"
+    "art.hattusa.hero",
+    "art.hattusa.court"
   ],
   "day": {
     "events": [
       {
-        "event": "evt.act1.road-market",
-        "weight": 1
+        "event": "evt.act1.hattusa.market",
+        "weight": 2
       },
       {
-        "event": "evt.act1.road-harbour",
+        "event": "evt.act1.hattusa.harbor",
+        "weight": 2
+      },
+      {
+        "event": "evt.act1.hattusa.temple",
         "weight": 1
       }
     ]
@@ -99,12 +133,16 @@
     "text": "The gate is shut, the market is empty, and the last lamp is carried in from the road.",
     "events": [
       {
-        "event": "evt.act1.road-evening",
+        "event": "evt.act1.hattusa.evening",
         "weight": 1
       }
     ],
     "beatArt": [
       "art.land.levant"
     ]
+  },
+  "geo": {
+    "lon": 34.62,
+    "lat": 40.02
   }
 }

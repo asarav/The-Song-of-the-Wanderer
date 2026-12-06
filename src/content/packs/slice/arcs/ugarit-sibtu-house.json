@@ -1,0 +1,71 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "arc.ugarit.sibtu-house",
+  "owner": "char.ugarit.sibtu",
+  "title": "The cloth in the workshop",
+  "premise": "Sibtu has taken in a woman whose cloth is claimed by a household that says she stole it, and the workshop cannot afford a quarrel with the quarter.",
+  "stakes": "A refuge, a bolt of cloth, and whether the workshop quarter closes its doors.",
+  "beats": [
+    {
+      "id": "resolve",
+      "title": "The choice before the room",
+      "scene": "dlg.ugarit.sibtu.arc",
+      "conditions": {
+        "any": [
+          {
+            "flag": "sibtu.cloth-settled"
+          },
+          {
+            "flag": "sibtu.cloth-taken"
+          },
+          {
+            "flag": "sibtu.met"
+          }
+        ]
+      },
+      "once": true,
+      "next": [
+        "settled",
+        "refused"
+      ]
+    },
+    {
+      "id": "settled",
+      "title": "Settled in the open",
+      "scene": "dlg.ugarit.sibtu.settled",
+      "conditions": {
+        "flag": "sibtu.settled"
+      },
+      "once": true
+    },
+    {
+      "id": "refused",
+      "title": "Given way",
+      "scene": "dlg.ugarit.sibtu.refused",
+      "conditions": {
+        "flag": "sibtu.refused"
+      },
+      "once": true
+    }
+  ],
+  "resolutionStates": [
+    {
+      "id": "sibtu.resolved",
+      "beat": "settled",
+      "text": "The weave was counted in public and the woman stayed."
+    }
+  ],
+  "failureStates": [
+    {
+      "id": "sibtu.failed",
+      "beat": "refused",
+      "text": "The cloth was taken and the workshop kept the woman but lost the work."
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "M9 arc for char.ugarit.sibtu; it turns the existing first scene into a reachable resolution and failure."
+  }
+}

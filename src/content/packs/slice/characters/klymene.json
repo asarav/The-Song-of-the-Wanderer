@@ -1,0 +1,26 @@
+{
+  "id": "char.pylos.klymene",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Klymene",
+  "culture": "culture.aegean.palace",
+  "pronunciation": "KLIH-meh-nay",
+  "languages": [
+    "lang.mycenean-greek"
+  ],
+  "home": "dest.pylos",
+  "tier": "local",
+  "roles": [
+    "olive presser"
+  ],
+  "presence": [
+    "dest.pylos"
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented local olive presser at dest.pylos; walk-on texture, no dialogue graph."
+  },
+  "appearance": "A weathered olive presser of forty with a white head-cloth tied over her hair, a long opaque undyed wool dress with a high neckline and rolled sleeves, oil stains on her hands and hem, a clay flask at her belt, both hands on the stone bed of a press.",
+  "art": "art.pylos.klymene"
+}

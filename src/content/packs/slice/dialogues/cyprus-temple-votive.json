@@ -12,8 +12,12 @@
           "text": "Leave a pinch of barley where the smoke can reach it.",
           "intent": "cost",
           "effects": [
-            { "learnPower": "power.cyprus.great-goddess" },
-            { "learnCulture": "culture.cyprus.harbour" },
+            {
+              "learnPower": "power.cyprus.great-goddess"
+            },
+            {
+              "learnCulture": "culture.cyprus.harbour"
+            },
             {
               "grantKnack": {
                 "id": "knack.bargain",
@@ -21,7 +25,8 @@
               }
             }
           ],
-          "next": "smoke"
+          "next": "smoke",
+          "outcome": "You leave a pinch of barley where the smoke can reach it. The choice is made, and it will be remembered."
         },
         {
           "id": "watch-the-smoke",
@@ -41,7 +46,8 @@
               }
             }
           ],
-          "next": "smoke"
+          "next": "smoke",
+          "outcome": "You answer: If the smoke is listening, let it hear me say yes. You have taken a side, and it will be remembered."
         },
         {
           "id": "i-am-not-an-offering",
@@ -55,7 +61,8 @@
               }
             }
           ],
-          "next": "smoke"
+          "next": "smoke",
+          "outcome": "You answer: I am not an offering, and neither is the barley. You have taken a side, and it will be remembered."
         },
         {
           "id": "watch-before-i-answer",
@@ -69,7 +76,8 @@
               }
             }
           ],
-          "next": "smoke"
+          "next": "smoke",
+          "outcome": "You answer: I will watch what the smoke does before I answer. You have taken a side, and it will be remembered."
         },
         {
           "id": "i-do-not-know-what-i-am",
@@ -83,7 +91,8 @@
               }
             }
           ],
-          "next": "smoke"
+          "next": "smoke",
+          "outcome": "You answer: I do not know what I am. You have taken a side, and it will be remembered."
         }
       ],
       "beatArt": [

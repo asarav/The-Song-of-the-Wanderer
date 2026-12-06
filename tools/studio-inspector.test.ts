@@ -25,7 +25,7 @@ function initial(index: Awaited<ReturnType<typeof loadContent>>) {
     seed: 'studio-inspector',
     location: 'dest.ugarit',
     money: 40,
-    stamina: 8,
+    health: 8,
     capacity: 20,
     knownDestinations: [...index.destinations.keys()],
     knownRoutes: [...index.routes.keys()],

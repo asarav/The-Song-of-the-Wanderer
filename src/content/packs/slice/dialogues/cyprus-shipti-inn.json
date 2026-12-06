@@ -121,7 +121,7 @@
         "art.cyprus.yard",
         "art.cyprus.landing"
       ],
-      "text": "\"Kinyras in the yard buys copper and remembers every face that sells to him. Ask at the smithy what bronze is worth before you sell any of yours. And the landing is where the boats come in, which makes it the only road off this island.\"\n\nShe bites the thread. \"Do not give the nameless man from Alashiya your name or your cargo.\"",
+      "text": "\"Kinyras in the yard buys copper and remembers every face that sells to him. Ask at the smithy what bronze is worth before you sell any of yours. And the landing is where the boats come in, which makes it the only road off this island.\"\n\nShe bites the thread. \"Do not give the nameless copper man your name or your cargo.\"",
       "choices": [
         {
           "id": "counsel-again-island",
@@ -153,7 +153,8 @@
           ],
           "next": "who",
           "id": "who-buys-copper-here",
-          "intent": "probe"
+          "intent": "probe",
+          "outcome": "You answer: Who buys copper here. The choice is made, and it will be remembered."
         },
         {
           "text": "Any letters from the mainland?",
@@ -164,7 +165,8 @@
           ],
           "next": "letters",
           "id": "any-letters-from-the",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You answer: Any letters from the mainland. The choice is made, and it will be remembered."
         },
         {
           "text": "Say nothing and drink what you are given.",
@@ -175,7 +177,8 @@
           ],
           "next": "quiet",
           "id": "say-nothing-and-drink",
-          "intent": "deflect"
+          "intent": "deflect",
+          "outcome": "You say nothing and drink what you are given. The choice is made, and it will be remembered."
         }
       ]
     },
@@ -183,7 +186,7 @@
       "beatArt": [
         "art.cyprus.shipti-thread"
       ],
-      "text": "\"Kinyras, and the nameless man from Alashiya.\" She bites the thread. \"I have not changed my mind about either of them, and neither has the yard. If the nameless man offers you a price, **take it and do not ask him to repeat it**.\"",
+      "text": "\"Kinyras, and the nameless copper man.\" She bites the thread. \"I have not changed my mind about either of them, and neither has the yard. If the nameless man offers you a price, **take it and do not ask him to repeat it**.\"",
       "choices": [
         {
           "text": "Any letters from the mainland?",
@@ -201,7 +204,8 @@
           ],
           "next": "quiet",
           "id": "say-nothing-and-drink",
-          "intent": "deflect"
+          "intent": "deflect",
+          "outcome": "You say nothing and drink what you are given. The choice is made, and it will be remembered."
         }
       ]
     },
@@ -228,7 +232,8 @@
           ],
           "next": "quiet",
           "id": "say-nothing-and-drink",
-          "intent": "deflect"
+          "intent": "deflect",
+          "outcome": "You say nothing and drink what you are given. The choice is made, and it will be remembered."
         }
       ]
     },
@@ -255,7 +260,8 @@
           ],
           "next": "quiet",
           "id": "say-nothing-and-drink",
-          "intent": "deflect"
+          "intent": "deflect",
+          "outcome": "You say nothing and drink what you are given. The choice is made, and it will be remembered."
         }
       ]
     },
@@ -318,7 +324,8 @@
           ],
           "next": "read",
           "id": "take-it",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You take it. It goes into the journal. You keep what you learned."
         },
         {
           "text": "Leave it after all.",
@@ -334,7 +341,7 @@
         "art.cyprus.shipti-sealed",
         "art.cyprus.shipti-net-idle"
       ],
-      "text": "The seal is Ugarit's. The hand is Hannu's, and the signs are cramped as if written quickly. It says: come back. It does not say why.\n\nShipti has already turned back to the net, but her hands have stopped moving. \"If it is about my brother,\" she says, \"do not tell me yet. Tell me after I have had something to drink.\"",
+      "text": "The seal is Ugarit's. The hand is Hannu's, and the signs are cramped. He wrote quickly. It says: come back. It does not say why.\n\nShipti has already turned back to the net, but her hands have stopped moving. \"If it is about my brother,\" she says, \"do not tell me yet. Tell me after I have had something to drink.\"",
       "choices": [
         {
           "text": "Put it inside your tunic.",
@@ -346,7 +353,7 @@
       ]
     },
     "who": {
-      "text": "\"Kinyras. And a man from Alashiya who does not give a name, which is not the same as not having one.\" She bites the thread. \"**Kinyras will cheat you by the letter of the count**. The nameless man will cheat you by the spirit. Choose which you can live with.\"\n\nShe turns the shirt inside out and begins again.",
+      "text": "\"Kinyras. And the copper man who will not give a name, which is not the same as not having one.\" She bites the thread. \"**Kinyras will cheat you by the letter of the count**. The nameless man will cheat you by the spirit. Choose which you can live with.\"\n\nShe turns the shirt inside out and begins again.",
       "choices": [
         {
           "text": "Remember the warning.",
@@ -361,7 +368,8 @@
           ],
           "next": null,
           "id": "remember-the-warning",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You remember the warning. You keep what you learned."
         }
       ],
       "beatArt": [
@@ -390,7 +398,8 @@
           ],
           "next": "shelf",
           "id": "look-at-the-shelf",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You answer: Look at the shelf. What follows will find you in 1 days."
         }
       ]
     },

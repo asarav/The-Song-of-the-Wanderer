@@ -1,0 +1,241 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "dlg.cyprus.kinyras.arc",
+  "speaker": "char.cyprus.kinyras",
+  "start": "open",
+  "nodes": {
+    "open": {
+      "text": "The copper is stacked in the store room with the seal on the top ingot. The palace clerk has brought a chisel and a witness, and Kinyras has brought neither.\n\n\"If I break it,\" Kinyras says, \"my partner is a thief. If I do not, the palace writes me down as a man who will not open his own share.\" The clerk waits with the chisel against the seal.",
+      "beatArt": [
+        "art.cyprus.night",
+        "art.cyprus.inn-interior"
+      ],
+      "choices": [
+        {
+          "id": "ask-what-is-at-stake",
+          "intent": "probe",
+          "text": "Ask what happens if the seal is opened.",
+          "next": "choice"
+        },
+        {
+          "id": "offer-to-act",
+          "intent": "help",
+          "text": "Offer to act before the tide or the clerk.",
+          "next": "choice"
+        },
+        {
+          "id": "step-back",
+          "intent": "deflect",
+          "text": "Say this is not your affair.",
+          "next": "close"
+        }
+      ]
+    },
+    "choice": {
+      "text": "The choice is narrow and plain. Kinyras offers the traveller the chisel. The clerk or the steward waits with the instrument in sight, and the room has stopped pretending to be busy.",
+      "choices": [
+        {
+          "id": "call-the-partner",
+          "intent": "reveal",
+          "text": "Send for the partner by name.",
+          "effects": [
+            {
+              "flag": "kinyras.settled"
+            },
+            {
+              "relationship": {
+                "character": "char.cyprus.kinyras",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "next": "settled",
+          "outcome": "You send for the partner by name. Something between you eases."
+        },
+        {
+          "id": "cover-the-share",
+          "intent": "bargain",
+          "text": "Cover the missing copper with silver.",
+          "conditions": {
+            "moneyAtLeast": 7
+          },
+          "unavailableNote": "You do not have enough silver for this.",
+          "effects": [
+            {
+              "money": -7
+            },
+            {
+              "flag": "kinyras.settled"
+            },
+            {
+              "flag": "kinyras.paid"
+            }
+          ],
+          "next": "settled",
+          "outcome": "You answer: Cover the missing copper with silver. It costs you 7 shekels."
+        },
+        {
+          "id": "break-the-seal",
+          "intent": "cost",
+          "text": "Take the chisel and break the seal.",
+          "effects": [
+            {
+              "health": -2
+            },
+            {
+              "flag": "kinyras.settled"
+            },
+            {
+              "flag": "kinyras.force"
+            },
+            {
+              "relationship": {
+                "character": "char.cyprus.kinyras",
+                "dimension": "trust",
+                "delta": -1
+              }
+            }
+          ],
+          "next": "settled",
+          "outcome": "You take the chisel and break the seal. The effort costs you. Something between you cools."
+        },
+        {
+          "id": "give-way",
+          "intent": "refuse",
+          "text": "Let the steward, envoy, household or clerk have it their way.",
+          "effects": [
+            {
+              "flag": "kinyras.refused"
+            }
+          ],
+          "next": "refused",
+          "outcome": "You answer: Let the steward, envoy, household or clerk have it their way. The choice is made, and it will be remembered."
+        },
+        {
+          "id": "walk-away",
+          "intent": "deflect",
+          "text": "Leave before the choice is made.",
+          "effects": [
+            {
+              "flag": "kinyras.deferred"
+            },
+            {
+              "journal": {
+                "entry": "journal.act1.kinyras-deferred"
+              }
+            }
+          ],
+          "next": null,
+          "outcome": "You leave before the choice is made. It goes into the journal."
+        }
+      ],
+      "beatArt": [
+        "art.ugarit.amnit"
+      ]
+    },
+    "settled": {
+      "text": "The partner comes before the clerk finishes the first line. He is dusty from the road and angry at being sent for, which is better than being called a thief. The seal is opened in front of both of them and the copper is weighed twice.\n\nKinyras puts the broken seal in the clerk’s hand. \"Write that down,\" he says.",
+      "choices": [
+        {
+          "id": "leave",
+          "intent": "reveal",
+          "text": "Leave it settled.",
+          "next": null
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.copper-board",
+        "art.cyprus.good-copper"
+      ]
+    },
+    "refused": {
+      "text": "The chisel goes through the seal in one blow. The witness writes the partner’s name in the record, and the clerk does not look up when Kinyras leaves the store room.\n\nThe copper is weighed before the sun moves.",
+      "choices": [
+        {
+          "id": "leave-anyway",
+          "intent": "reveal",
+          "text": "Leave anyway.",
+          "next": null
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.copper-board",
+        "art.cyprus.good-copper"
+      ]
+    },
+    "close": {
+      "text": "The room goes back to its work. The choice is still there when you look back, but it is no longer yours to make.",
+      "choices": [
+        {
+          "id": "go",
+          "intent": "reveal",
+          "text": "Go.",
+          "next": null
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.inn-interior"
+      ]
+    }
+  },
+  "scene": {
+    "goal": "Open the copper share without naming a partner a thief",
+    "obstacle": "The palace will read any delay as a confession",
+    "turn": "Kinyras offers the traveller the chisel",
+    "stakes": "A partnership, a palace record, and whether a seal can be broken without breaking a name.",
+    "want": "the-share",
+    "callback": "flag:palace.seal-shown"
+  },
+  "situation": {
+    "anchor": {
+      "arc": "arc.cyprus.kinyras-share",
+      "beat": "resolve"
+    },
+    "kind": "deferrable",
+    "exit": {
+      "node": "choice",
+      "choice": "walk-away",
+      "returnTo": "the palace store room before the copper is weighed",
+      "trace": "journal.act1.kinyras-deferred"
+    },
+    "routes": [
+      {
+        "node": "choice",
+        "choice": "call-the-partner",
+        "family": "speech",
+        "reads": "the partner’s name and the clerk’s record",
+        "cost": "a day of the shipment",
+        "consequence": "the partner is sent for and the seal stays whole until he comes"
+      },
+      {
+        "node": "choice",
+        "choice": "cover-the-share",
+        "family": "silver",
+        "reads": "seven shekels against the missing copper",
+        "cost": "the price of a passage",
+        "consequence": "the palace records the share as paid and the seal is opened privately"
+      },
+      {
+        "node": "choice",
+        "choice": "break-the-seal",
+        "family": "force",
+        "reads": "the chisel and the witness watching",
+        "cost": "Kinyras’s partnership",
+        "consequence": "the seal breaks in public and the partner is named"
+      }
+    ],
+    "preparation": [
+      {
+        "family": "speech",
+        "path": "Meet Kinyras at the palace and see the seal, or learn the partner’s name before the copper is weighed."
+      }
+    ]
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Resolution scene for The seal on the share; written for M9 to give an existing major a reachable ending and failure."
+  }
+}

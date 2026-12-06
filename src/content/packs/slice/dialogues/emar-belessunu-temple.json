@@ -1,0 +1,142 @@
+{
+  "id": "dlg.emar.belessunu.temple",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.emar.belessunu",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [
+      "Emar tablet corpus, temple and offering records, general",
+      "Yamada, 'The King of Carchemish and the Hittite Rule of Emar', Orient 55 (2020)"
+    ],
+    "notes": "Temple offerings, the local king and appeals to Carchemish are documented; the singer, her private count and this conversation are invented."
+  },
+  "start": "greet",
+  "nodes": {
+    "greet": {
+      "text": "Bēlessunu is singing to the smoke, or to the space above it, and stops when your shadow crosses the threshold. The temple is small and cool and the lamps are doing their work badly. \"If you have come to look, look from the door. If you have come to give, the jar is behind me. The gods do not need either of us to pretend.\"",
+      "beatArt": [
+        "art.emar.belessunu"
+      ],
+      "choices": [
+        {
+          "id": "ask-what-the-count-is",
+          "intent": "probe",
+          "text": "Ask what the temple is counting.",
+          "next": "count"
+        },
+        {
+          "id": "ask-about-the-two-kings",
+          "intent": "probe",
+          "text": "Ask about the two kings.",
+          "next": "kings"
+        },
+        {
+          "id": "leave-the-doorway",
+          "intent": "deflect",
+          "text": "Leave her to the smoke.",
+          "next": null
+        }
+      ]
+    },
+    "count": {
+      "text": "\"Oil, grain, a lamb when there is one. The palace keeps a copy and sends it to Carchemish. I keep the temple's own count, because the palace's copy has been short before.\" She touches the drum frame once. \"A short count is not a theft anyone can name. That is what makes it useful.\"\n\nShe lets the drum speak last, one soft beat, and waits for the answer to settle.",
+      "beatArt": [
+        "art.emar.belessunu",
+        "art.emar.temple"
+      ],
+      "choices": [
+        {
+          "id": "offer-to-carry-the-count",
+          "intent": "help",
+          "text": "Offer to carry the temple's number to the elders.",
+          "effects": [
+            {
+              "flag": "emar.temple-count-carried"
+            },
+            {
+              "knowledge": {
+                "fact": "emar.temple-keeps-its-own-count",
+                "source": "told",
+                "reliability": 0.9
+              }
+            },
+            {
+              "relationship": {
+                "character": "char.emar.belessunu",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "outcome": "She gives you a number small enough to remember and large enough to matter, and watches you say it back before she turns to the lamp.",
+          "next": null
+        },
+        {
+          "id": "say-the-count-is-not-yours",
+          "intent": "deflect",
+          "text": "Say the count is not yours to carry.",
+          "effects": [
+            {
+              "relationship": {
+                "character": "char.emar.belessunu",
+                "dimension": "trust",
+                "delta": -1
+              }
+            }
+          ],
+          "outcome": "She nods and goes back to the lamp.",
+          "next": null
+        }
+      ]
+    },
+    "kings": {
+      "text": "\"The king in Carchemish hears appeals. The king in Emar hears neighbors.\" She lets the distinction sit. \"When a clerk says the king, ask which one he is afraid of. That will tell you what kind of trouble you are in.\"\n\nShe turns back to the lamp, the matter closed for her until it is not.",
+      "beatArt": [
+        "art.emar.belessunu",
+        "art.emar.temple"
+      ],
+      "choices": [
+        {
+          "id": "remember-the-two-kings",
+          "intent": "probe",
+          "text": "Remember the difference.",
+          "effects": [
+            {
+              "knowledge": {
+                "fact": "emar.two-kings",
+                "source": "told",
+                "reliability": 0.9
+              }
+            }
+          ],
+          "outcome": "You leave with the distinction clear: one king can be appealed to, and one king can be met at the market.",
+          "next": null
+        }
+      ],
+      "ending": true
+    },
+    "again-count": {
+      "text": "Bēlessunu is at the same lamp. \"You still have the number,\" she says. \"That is not the same as having delivered it.\"",
+      "choices": [
+        {
+          "id": "leave",
+          "text": "Leave her to the lamp.",
+          "next": null,
+          "intent": "deflect"
+        }
+      ],
+      "beatArt": [
+        "art.emar.belessunu"
+      ]
+    }
+  },
+  "entries": [
+    {
+      "when": {
+        "flag": "emar.temple-count-carried"
+      },
+      "node": "again-count"
+    }
+  ]
+}

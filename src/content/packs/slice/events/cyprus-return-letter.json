@@ -4,16 +4,30 @@
   "contentVersion": 1,
   "kind": "local",
   "title": "A letter for the mainland",
-  "scope": { "destinations": ["dest.cyprus"] },
-  "conditions": { "all": [] },
+  "scope": {
+    "destinations": [
+      "dest.cyprus"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
   "priority": 60,
   "major": true,
   "once": true,
   "scene": "dlg.cyprus.return-letter",
-  "effects": [{ "journal": { "entry": "journal.slice.letter" } }],
+  "place": "anywhere",
+  "effects": [
+    {
+      "journal": {
+        "entry": "journal.slice.letter"
+      }
+    }
+  ],
   "provenance": {
     "confidence": "plausible",
     "sources": [],
     "notes": "The slice's closing hook toward the next milestone. Invented."
-  }
+  },
+  "placeReason": "The letter is delivered by whoever finds the traveller on the island, so the scene can open wherever they stand."
 }

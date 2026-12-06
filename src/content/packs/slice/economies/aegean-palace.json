@@ -1,0 +1,54 @@
+{
+  "id": "economy.aegean-palace",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "The Aegean palaces",
+  "region": "region.aegean",
+  "currency": "currency.silver-levant",
+  "produces": [
+    "good.olive-oil",
+    "good.wine",
+    "good.textile",
+    "good.pottery",
+    "good.bronze",
+    "good.copper"
+  ],
+  "consumes": [],
+  "bands": [
+    {
+      "good": "good.bronze",
+      "min": 8,
+      "max": 8
+    },
+    {
+      "good": "good.copper",
+      "min": 14,
+      "max": 14
+    },
+    {
+      "good": "good.olive-oil",
+      "min": 5,
+      "max": 6
+    },
+    {
+      "good": "good.pottery",
+      "min": 4,
+      "max": 4
+    },
+    {
+      "good": "good.textile",
+      "min": 7,
+      "max": 7
+    },
+    {
+      "good": "good.wine",
+      "min": 7,
+      "max": 8
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "Play bands generated from the authored market prices in this region; they are not recovered price lists."
+  }
+}

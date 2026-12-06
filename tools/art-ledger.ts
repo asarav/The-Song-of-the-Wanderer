@@ -7,6 +7,13 @@
 import { readFile } from 'node:fs/promises'
 
 import { splitBeats } from '../src/engine/text/beats'
+import {
+  check as checkPlateReviews,
+  passages as platePassages,
+  plateAlts,
+  plateIds,
+  type Catalog,
+} from './art-review'
 import { loadContent } from './simulate'
 
 interface Beat {
@@ -15,6 +22,7 @@ interface Beat {
 }
 
 async function main(): Promise<void> {
+  const checkMode = process.argv.includes('--check')
   const source = await readFile('src/ui/beatArtBacklog.ts', 'utf8')
   const backlog = new Set([...source.matchAll(/^\s*"([^"]+)",$/gm)].map((match) => match[1] ?? ''))
 
@@ -63,13 +71,33 @@ async function main(): Promise<void> {
     process.stdout.write(`art:ledger debt ${pool} ${count}\n`)
   }
 
+  let reviewProblems = 0
+  if (checkMode) {
+    const catalog = JSON.parse(
+      await readFile('content/art-reviews.json', 'utf8'),
+    ) as Catalog
+    // `--check` holds the declared boundary: every plate is either reviewed or named
+    // in the bounded legacy list, and a new plate cannot enter unreviewed. `--strict`
+    // fails every legacy entry still without a verdict; the backlog is empty and the
+    // gate holds it at zero (ADR-0050).
+    const problems = checkPlateReviews(catalog, await plateIds(), platePassages(index), {
+      strict: process.argv.includes('--strict'),
+      alts: await plateAlts(),
+    })
+    reviewProblems = problems.length
+    for (const problem of problems) process.stdout.write(`art:ledger ${problem}\n`)
+    process.stdout.write(
+      `art:ledger review - ${Object.keys(catalog.reviews).length} reviewed, ${catalog.backlog.length} legacy without a verdict, ${reviewProblems} problems\n`,
+    )
+  }
+
   // The ledger's documented ceiling; `beatArt.test.ts` enforces the same number.
   const cap = 257
 
   process.stdout.write(
     `art:ledger - ${beats.length} beats, ${missing.length} missing, ${stale.length} stale, debt ${backlog.size} (cap ${cap})\n`,
   )
-  if (missing.length > 0 || stale.length > 0) process.exitCode = 1
+  if (missing.length > 0 || stale.length > 0 || reviewProblems > 0) process.exitCode = 1
 }
 
 void main()

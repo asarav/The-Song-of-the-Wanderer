@@ -1,6 +1,7 @@
 /** Public surface of the world module. */
 
 export * from './routes'
+export * from './survival'
 export * from './hazard'
 export * from './dayContext'
 export * from './facts'

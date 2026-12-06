@@ -1,0 +1,37 @@
+{
+  "id": "evt.act1.rhodes.market",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The harbor weight",
+  "description": "A trader weighs a sack of wool against a bronze weight, then offers to buy the weight too.",
+  "scope": {
+    "destinations": [
+      "dest.rhodes"
+    ]
+  },
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 7,
+  "pool": "market",
+  "tags": [
+    "act1",
+    "rhodes",
+    "market"
+  ],
+  "effects": [
+    {
+      "flag": "act1.activity.rhodes.market"
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 destination dossier, general"
+    ],
+    "notes": "Destination-specific market activity for Rhodes; invented for play."
+  }
+}

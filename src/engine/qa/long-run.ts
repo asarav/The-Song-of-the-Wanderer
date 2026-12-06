@@ -113,6 +113,8 @@ export interface LongRunReport {
   languagesStudied: string[]
   languageExposure: number
   journalEntries: number
+  /** The journal entry ids the run ended with, for path assertions. */
+  journalEntryIds: string[]
   findings: ContinuityFinding[]
   ok: boolean
 }
@@ -373,6 +375,7 @@ export function runLongRun(options: LongRunOptions, index: ContentIndex): LongRu
       0,
     ),
     journalEntries: state.knowledge.journalEntries.length,
+    journalEntryIds: [...state.knowledge.journalEntries],
     findings,
     ok: findings.every((entry) => entry.severity !== 'error'),
   }
@@ -386,7 +389,7 @@ function createStart(seed: string, index: ContentIndex, day: number): GameState 
     day,
     location: 'dest.ugarit',
     money: 40,
-    stamina: 8,
+    health: 8,
     capacity: 20,
     knownDestinations: [...index.destinations.keys()],
     knownRoutes: [...index.routes.keys()],

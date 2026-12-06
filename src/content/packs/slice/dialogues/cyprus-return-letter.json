@@ -39,7 +39,8 @@
           ],
           "next": "read",
           "id": "take-it",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You take it. It goes into the journal. You keep what you learned."
         },
         {
           "text": "Leave it.",
@@ -50,12 +51,13 @@
           ],
           "next": "left",
           "id": "leave-it",
-          "intent": "deflect"
+          "intent": "deflect",
+          "outcome": "You leave it. The choice is made, and it will be remembered."
         }
       ]
     },
     "read": {
-      "text": "The seal is Ugarit's. The hand is Hannu's, and the signs are cramped as if written quickly. It says: **come back**. It does not say why.\n\nShipti has already turned back to the net.",
+      "text": "The seal is Ugarit's. The hand is Hannu's, and the signs are cramped. He wrote quickly. It says: **come back**. It does not say why.\n\nShipti has already turned back to the net.",
       "choices": [
         {
           "text": "Put it inside your tunic.",

@@ -28,6 +28,7 @@ export type Command =
   | { type: 'chooseChoice'; choiceId: string; dialogue?: string; node?: string }
   | { type: 'rest'; days: number }
   | { type: 'work'; days: number }
+  | { type: 'survivalAction'; action: 'hunt' | 'gather' | 'camp' | 'cook' }
 
 export type CommandType = Command['type']
 
@@ -39,6 +40,12 @@ export const COMMAND_SCHEMAS: Record<CommandType, ZodType<Command>> = {
   advanceTime: z.object({ type: z.literal('advanceTime'), days: z.int() }).strict(),
   rest: z.object({ type: z.literal('rest'), days: z.int() }).strict(),
   work: z.object({ type: z.literal('work'), days: z.int() }).strict(),
+  survivalAction: z
+    .object({
+      type: z.literal('survivalAction'),
+      action: z.enum(['hunt', 'gather', 'camp', 'cook']),
+    })
+    .strict(),
   travel: z
     .object({ type: z.literal('travel'), route: z.string().min(1), mode: z.string().min(1) })
     .strict(),

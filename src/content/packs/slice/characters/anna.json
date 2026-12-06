@@ -1,0 +1,26 @@
+{
+  "id": "char.hattusa.anna",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Anna",
+  "culture": "culture.anatolia.hittite",
+  "pronunciation": "AH-nah",
+  "languages": [
+    "lang.hittite"
+  ],
+  "home": "dest.hattusa",
+  "tier": "local",
+  "roles": [
+    "bread seller"
+  ],
+  "presence": [
+    "dest.hattusa"
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented local bread seller at dest.hattusa; walk-on texture, no dialogue graph."
+  },
+  "appearance": "A bread seller of about thirty-five, hair in a tight braid under a coarse head-cloth, a flour-dusted undyed woollen dress with a high round neckline and rolled sleeves tied with a cord at the waist, both shoulders covered, one hand steadying a flat basket of barley loaves on her hip.",
+  "art": "art.hattusa.anna"
+}

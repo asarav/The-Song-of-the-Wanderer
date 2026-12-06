@@ -33,7 +33,11 @@
       "exertion": 2,
       "provisions": 2,
       "hazardModifier": 0,
-      "description": "Join a donkey caravan on the inland road. Slow, dusty and scheduled by water."
+      "description": "Join a donkey caravan on the inland road. Slow, dusty and scheduled by water.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
     },
     {
       "id": "mode.own-pace",
@@ -44,7 +48,11 @@
       "exertion": 3,
       "provisions": 2,
       "hazardModifier": 5,
-      "description": "Walk with your own load and buy water as you go. Cheaper, with nobody to stand watch."
+      "description": "Walk with your own load and buy water as you go. Cheaper, with nobody to stand watch.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
     }
   ],
   "services": [
@@ -60,7 +68,7 @@
       "fare": 8,
       "every": 1,
       "offset": 0,
-      "description": "The harbor's caravan leaves the lower market every morning. Eight shekels buys a place and twenty minas on the Orontes road."
+      "description": "The harbor's caravan leaves the lower market every morning. A place and twenty minas on the Orontes road."
     }
   ],
   "encounters": [
@@ -86,6 +94,7 @@
       "name": "The Orontes ford",
       "kind": "ford",
       "afterDays": 5,
+      "geo": { "lon": 36.0, "lat": 34.3 },
       "description": "A stop on the Act I road, with room for a word and a change of watch.",
       "event": "evt.act1.road-watch"
     }

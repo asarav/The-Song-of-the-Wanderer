@@ -1,0 +1,26 @@
+{
+  "id": "char.mycena.iphigenia",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Iphigenia",
+  "culture": "culture.aegean.palace",
+  "pronunciation": "ih-fih-jeh-NEE-ah",
+  "languages": [
+    "lang.mycenean-greek"
+  ],
+  "home": "dest.mycena",
+  "tier": "local",
+  "roles": [
+    "shrine attendant"
+  ],
+  "presence": [
+    "dest.mycena"
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented local shrine attendant at dest.mycena; walk-on texture, no dialogue graph."
+  },
+  "appearance": "A shrine attendant of sixteen with two dark braids under a plain linen head-band, wearing a linen dress of rectangular cloth folded and pinned at the shoulders with two bone pins. She carries a burnished clay bowl of barley in both hands, the grain heaped and a few grains spilled over the rim.",
+  "art": "art.mycena.iphigenia"
+}

@@ -4,7 +4,7 @@
   "contentVersion": 1,
   "title": "The water between",
   "category": "religion",
-  "text": "Not the whole sea and not the weather: the water a crossing has to be argued with. The crews call it by a name of their own and use it the way a man uses a road he does not own.\n\nThe shrine calls the same water part of the goddess's gift and does not use the sailors' word for it. Both are true in their own mouths, which is how a coast keeps two accounts of one thing.",
+  "text": "Not the whole sea and not the weather: the water a crossing has to be argued with. The crews call it by a name of their own and use it without owning it.\n\nThe shrine calls the same water part of the goddess's gift and does not use the sailors' word for it. Both are true in their own mouths, which is how a coast keeps two accounts of one thing.",
   "unlockedBy": { "powerKnown": "power.cyprus.sea" },
   "beatArt": ["art.travel.crew-bow", "art.travel.empty-sea"],
   "provenance": {
