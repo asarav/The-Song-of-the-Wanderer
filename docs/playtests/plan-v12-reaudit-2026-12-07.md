@@ -3,7 +3,7 @@
 **Session type:** automated and agent verification, not human evidence.
 **Scope:** the approved Plan v12 build order, M9d–M9h, the closed M9b/M9c path, the
 Act I playtest closeout, and M10's status as the next milestone.
-**Implementation/evidence HEAD:** `810691062beac68cc642c84b357e2ffdd9950a48`. **Reaudit record commit:** `__RECORD_COMMIT__`.
+**Implementation/evidence HEAD:** `810691062beac68cc642c84b357e2ffdd9950a48`. **Reaudit record commit:** `b12f0ecd35261d0f634ed64f31e2062e7bb590f7`.
 **Previous checks:** `846ad96` removed the retired page-tab styles; `c6dc48d` fixed
 the thread ledger's arc endings and renamed the stale road-gate scenario; `a002403`
 refreshed the Act I evidence; `9ae81a7` added the compliant E4 Emar run. E5 ran on the
