@@ -5356,3 +5356,36 @@ not exposing the market (ADR-0051).
   requests, 0 overflow. Record: `docs/playtests/plan-v12-reaudit-2026-12-07.md`.
 - Open: the Act I curtain and the grant acknowledgement; M10 is next. No human playtest
   is claimed.
+
+## 2026-12-07 — Act I playtest closeout
+
+- First arrival at Mycenae now presents `dlg.act1.curtain` at `act.mycena.gate`, the far
+  end of the Act I road. It has two authored endings — name the people or leave the
+  names for the road — each setting `act1.curtain` and its ending flag and writing its
+  own journal entry. `m9-act1-curtain`, `m9-act1-curtain-road` and
+  `act1-closeout.test.ts` hold it; the generated known-crossing playthrough now ends in
+  the scene.
+- A newly learned road emits `RouteLearned`; the store confirms it as “Road learned — …
+  is open. It is on the Roads sheet.” `effects.test.ts` asserts the event fires once on
+  a first grant and not on a repeat; `gameStore.test.ts` asserts the visible line from
+  Tiro's answer.
+- A missed or cancelled booking no longer clears silently. The store reads
+  `PassageMissed`/`PassageCancelled` and names the passage, the date and the lost fare
+  or refund; `gameStore.test.ts` covers the missed case.
+- The Emar refusal is the court's third opening answer (`stay-silent`), not a branch
+  behind “Set the temple's count…”. The no-op “Step back and let the yard decide.” node
+  and answer are removed. `m9-arc-emar-count-refused` takes the refusal directly and
+  plays the closing scene, and `act1-closeout.test.ts` holds the shape.
+- Added the terminal declarations for `act1.curtain`, `act1.ending.people` and
+  `act1.ending.road`, the curtain's conversation card and legacy story-coverage entry,
+  the new locale keys, the regenerated flags/scenes docs and the art reviews for the
+  curtain's five plates. The Emar `close` node's art review was retired with it.
+- Verification at `810691062beac68cc642c84b357e2ffdd9950a48`: `pnpm check` 44/44 in 24.1s; 2,786 tests in 165 files;
+  219 scenario fixtures; `pnpm build` 240.47 kB gzip; `perf:budget` 238,711 B;
+  `map:accuracy` 0, `road:audit` 0, `story:audit` 0 (103 dialogues, 55 journal),
+  `explore:audit` 0, `guardrail-audit` 13/13, `art:review --check` 265/265, `ui:check` 0.
+- Playthrough evidence regenerated at this tree: 30/30 headless runs; three UI runs at
+  each width, six screenshots, 0 console errors/warnings, 0 page errors, 0 failed
+  requests, 0 overflow. Record: `docs/playtests/plan-v12-reaudit-2026-12-07.md`.
+- Open: B21's two-day-pass closing-scene deferral; M10 is next. No human playtest is
+  claimed.

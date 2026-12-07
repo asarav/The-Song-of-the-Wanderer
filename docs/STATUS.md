@@ -2,27 +2,32 @@
 
 **Updated:** 2026-12-07 · **Phase:** M10, Egypt and the Nile
 
-**Health:** `pnpm check` is 44/44 gates green: 2,778 tests, `ui:check` 0 problems on seven
-current surfaces at 1280 and 768, and `map:accuracy`, `explore:audit`, `road:audit`,
-`story:audit`, `prose:lint` and `guardrail-audit` all at 0 findings. All 217 checked-in
-scenario fixtures pass, including unknown land, unknown sea, a cancellation, a
-re-marked journey and Shipti's harbor promise settlement; the suite proves every fixture
-in `src/engine/scenarios` is run. The six real-app sessions at 1280 and 768 have their
-console, page-error and failed-request output triaged clean, with no page overflow. A
-fresh `pnpm build` emits the authored packs as one `content-index.json` asset; the
-initial JS bundle measures 240.33 kB gzip against the unchanged 400,000 B `perf:budget`
-ceiling. The map measures 1.0 viewport heights at both widths against its tightened 1.02
-ceiling; the build does not inline the 594 pack JSON files into the entry, and the app
-waits for the index at startup before it renders.
+**Health:** `pnpm check` is 44/44 gates green: 2,786 tests in 165 files, `ui:check` 0
+problems on seven current surfaces at 1280 and 768, and `map:accuracy`,
+`explore:audit`, `road:audit`, `story:audit`, `prose:lint` and `guardrail-audit` all at
+0 findings. All 219 checked-in scenario fixtures pass, including the Act I curtain's
+two endings and the direct Emar refusal, as well as unknown land, unknown sea, a
+cancellation, a re-marked journey and Shipti's harbor promise settlement; the suite
+proves every fixture in `src/engine/scenarios` is run. The six real-app sessions at
+1280 and 768 have their console, page-error and failed-request output triaged clean,
+with no page overflow. A fresh `pnpm build` emits the authored packs as one
+`content-index.json` asset; the initial JS bundle measures 240.47 kB gzip against the
+unchanged 400,000 B `perf:budget` ceiling, and `perf:budget` measures 238,711 B. The map
+measures 1.0 viewport heights at both widths against its tightened 1.02 ceiling; the
+build does not inline the pack JSON files into the entry, and the app waits for the
+index at startup before it renders.
 
-**Reaudit (2026-12-07):** Plan v12's named gates are green at `a002403`:
-44/44 gates, 2,778 tests, 30/30 headless playthroughs, three UI runs at each width,
-all five direction audits at 0 problems, and a 240.33 kB gzip build. The full record is
+**Reaudit (2026-12-07):** Plan v12's named gates are green at `810691062beac68cc642c84b357e2ffdd9950a48`:
+44/44 gates, 2,786 tests in 165 files, 219 scenarios, 30/30 headless playthroughs,
+three UI runs at each width, all five direction audits at 0 problems, and a 240.47 kB
+gzip build (`perf:budget` 238,711 B). The five recorded playtest findings — the Act I
+curtain, route acknowledgement, a silent booking lapse, the Emar refusal behind “tell”
+and the no-op “Step back” — are closed with fixtures. The full record is
 `docs/playtests/plan-v12-reaudit-2026-12-07.md`.
 
 **Active milestone:** M10 — Egypt and the Nile
 **Active milestone file:** docs/milestones/M10-egypt.md
-**Active task:** M10-T01 (next; the Act I audit closeout is complete).
+**Active task:** M10-T01 (next; the Act I audit and playtest closeout are complete).
 M9d–M9h are complete: twelve archetypes, thirty-six variants, nine route decks and the
 `road:audit` guardrail; unknown travel and its fog; and Act I around stakes with
 `story:audit`. Their milestone files record the evidence. M10 is the next task, opened
@@ -35,6 +40,16 @@ Emar arrival has its own storylet again; Shipti's brother has a harbor scene tha
 settles the Cyprus promise, and a checked-in scenario now creates the promise, crosses
 back to Ugarit and settles it in the gate suite; Ada, Amnit and Sibtu can be paid in the
 morning; and the stock “It costs you N shekels” outcomes are gone.
+
+The playtest closeout then closed the five findings the experience audit left open.
+First arrival at Mycenae presents `dlg.act1.curtain` at the gate, with a people-first
+and a road-first ending, each setting its flag and writing its journal entry. A newly
+learned road emits `RouteLearned` and the store shows it as a status line. A missed or
+cancelled booking now says which passage went, on what date, and what happened to the
+fare instead of clearing the card silently. The Emar refusal is offered at the court's
+opening node, and the no-op “Step back and let the yard decide.” branch is removed.
+`m9-act1-curtain`, `m9-act1-curtain-road`, `m9-arc-emar-count-refused`,
+`act1-closeout.test.ts`, `effects.test.ts` and `gameStore.test.ts` hold them.
 
 ## The direction
 
@@ -169,7 +184,7 @@ sight or conversation. Every arrival is an authored landfall.
   budget overruns; `prose:lint` fails a duplicated opening.
 - **Audits.** `map:accuracy` (10 places, 8 terrain patches, 388 fog cells),
   `explore:audit` (21 commands), `road:audit` (12 archetypes, 36 variants, 9 route
-  decks) and `story:audit` (3 places, 8 arcs, 11 contracts, 102 dialogues) run in
+  decks) and `story:audit` (3 places, 8 arcs, 11 contracts, 103 dialogues) run in
   `pnpm check`, `preflight:m9` and CI. All four read 0 problems. `effects.test.ts`
   round-trips conversation-learned fog through a save, and `road:audit` round-trips a
   generated crossing. The [Plan v12 verification](playtests/plan-v12-verification.md)
@@ -194,4 +209,4 @@ sight or conversation. Every arrival is an authored landfall.
 
 No hard blocker. M10 is the next milestone, not a failing gate, and the art plates remain
 a named human review. The reaudit evidence and its code fixes are committed on
-`act-one-redesign`; the latest implementation/evidence commit is `a002403`.
+`act-one-redesign`; the latest implementation/evidence commit is `810691062beac68cc642c84b357e2ffdd9950a48`.

@@ -486,10 +486,14 @@ claimed from its existence in content.
 
 | Branch | Class | Why it was not crossed | What would reach it |
 | --- | --- | --- | --- |
-| `arc.emar.temple-count/settled` scene, `promise.emar.count/settled` | blocked[code] on `a22f689`; cost at HEAD | `runDirector` consumed the beat without its scene (B21) on the tree this section was written on; at HEAD the twin `refused` scene plays one day late (E3), and the settled path needs a fresh arc showing `emar.count-told` | one fresh Emar run taking *Say the temple's count aloud* (or *Let Bēlessunu give the count*) |
+| ~~`arc.emar.temple-count/settled` scene, `promise.emar.count/settled`~~ | **crossed at HEAD — removed from this ledger** | **E5, `barley-and-rain-58` on `9ae81a7`**: *Let Bēlessunu give the count in her own voice.* day 16 → arc `settled` `offscreen` on the pass to 17 → `dlg.emar.temple-count.settled` on the pass to **day 18** → promise **`settled`, `closedDay: 18`**, journal *Eight measures* (`2026-12-07-hand-emar-E5.md`). Blocked on `a22f689` by B21, as this row recorded | — |
+| ~~`promise.emar.wool-credit` settled~~, ~~`contract.emar.feast-measure` complete~~ | **crossed at HEAD — removed from this ledger** | E5, same save, same day: wool credit opened and settled day 18 (`55 → 51`, no journal entry); feast-measure accepted and completed day 18 (`48 → 55`, journal *A measure for the feast* settled) | — |
+| `contract.emar.feast-measure` **fail** and **abandon** | cost | Fail needs a second Emar arrival accepting the errand and idling past `dueDay` (3 days); on the E5 save Šaggar-abu's `again-credit` node displaced the errand, so it could not be re-taken. No abandon action surfaced at market or temple | one more 45-minute inland run, or a checkpoint at Emar with the contract open |
+| **B19 — crime/honor earning and witness fate** (`crime.ugarit.market-steal`, `honor.steal.market`, `honor.gate.gate-watch`, `honor.help.stranger`, `honor.murder.road`, `honor.rob.caravan`) | **unverified** — not crossed, not cleared | The market sheet offers Buy/Sell only (no theft action), and the harbour-board accusation is gated on `hasJournalEntry: "journal.slice.opening"` at `src/content/packs/slice/events/ugarit-day-law.json:16` — any journal entry at all, which is why it fires on day 2–3 of a fresh save before a crime exists. No run has produced a witness state, so the witness branch has no evidence either way | a crime that the sheet can actually commit (market steal action or a road theft prompt with a witness), or a content change that opens the action at `src/content/packs/slice/events/ugarit-day-law.json` |
+| **B25 — blank render on `:5173`** | **unverified** — not a game defect on the evidence available | The observation was a dev server: empty `#root`, no console error, while a fresh server on `:5175` rendered. Both E4 and E5 ran on fresh servers (`:5177`) with no blank frame; the entry point has no line that can be pointed at without a reproduction | reproduce on a named port with the same save and a console capture, or retire the entry as a dev-server artefact |
 | `arc.ugarit.sibtu-house/settled` scene | blocked[code] | same — re-confirmed in the Phase 2 pass | same fix, then `sibtu-paid` + 2 days |
-~~`arc.emar.temple-count/refused`~~ | **crossed — removed from this ledger** | fresh seed `phase3-emar-21`: arc on screen day 16, *Say nothing and let the palace copy stand.* → `emar.count-silent` (§14) | —
-~~`dlg.emar.temple-count.refused` scene, and `promise.emar.count` after a refusal~~ | **crossed at HEAD — removed from this ledger** | E3, `phase3-emar-22` on `a6a40c2`: refusal day 24, scene on screen day 26, promise `broken` at `closedDay: 26` (`2026-12-07-hand-emar-E3.md`). On `a22f689` this row was a `blocked[code]` seventh B21 reproduction | — |
+~~`arc.emar.temple-count/refused`~~ | **crossed — removed from this ledger** | **E4, `shekel-and-dust-47` (compliant fresh seed, `9ae81a7`)**: arc on screen day 16, *Say nothing and let the palace copy stand.* → `emar.count-silent`; E2 crossed the same branch on `phase3-emar-21` on `a22f689` (§14) | —
+~~`dlg.emar.temple-count.refused` scene, and `promise.emar.count` after a refusal~~ | **crossed at HEAD — removed from this ledger** | **E4, `shekel-and-dust-47` on `9ae81a7`**: refusal day 16, scene on screen on the pass to day 18, promise `broken` at `closedDay: 18` (`2026-12-07-hand-emar-E4.md`). E3 saw the same at days 24 → 26 on an excluded `phase3-*` seed. On `a22f689` this row was a `blocked[code]` seventh B21 reproduction | — |
 ~~`arc.ugarit.sibtu-house/refused`~~ | **crossed — removed from this ledger** | played from `sibtu-kept` (see §13) | —
 | `arc.amnit.ledger/*` (4 beats) | cost | needs the tally carried back to Cyprus | R1's path to day 23 again, or a checkpoint that holds `amnit.ledger-collected` |
 ~~`arc.cyprus.kinyras-share/*`~~ | **resolve + settled crossed — removed from this ledger** | played from `palace-seal` (see §13); the *refused* half and the second-beat scene are the two rows below | —
@@ -521,7 +525,7 @@ detour for one beat.
 
 | Finding | Verdict | Basis |
 | --- | --- | --- |
-| **B21** | **Valid — downgraded to a one-day deferral at HEAD (was blocking on `a22f689`)** | E3 (`phase3-emar-22`, HEAD `a6a40c2`): the refusal's closing scene presented on the next day pass and the promise closed `broken` at `closedDay: 26`; `director.ts:171-198` transitions the beat and excludes the arc from the same pass. Still costs a day, and an act still ends unseen if the player leaves the same day |
+| **B21** | **Valid — downgraded to a deferred closing scene at HEAD (was blocking on `a22f689`)** | **E4 (`shekel-and-dust-47`, HEAD `9ae81a7`, compliant fresh seed)**: refusal day 16, `refused` `offscreen` with no scene on the pass to 17, the scene on screen on the pass to 18, promise `broken` at `closedDay: 18`. `director.ts:171-198` transitions the beat and excludes the arc from the same pass. Still costs two day-passes, and an act still ends unseen if the player leaves |
 | **B22** | **Valid, major** | `threads.ts:145` has no closed state for arcs; the Journal shows it |
 | **B17** | **Downgraded — dev artefact** | reload clears it; three input paths failed pre-reload, one worked after |
 | **B18** | **Withdrawn** | `emar.seen.arrival` is set in the save |
@@ -663,17 +667,19 @@ is withdrawn) and booked the crossing. What remains out of reach is distance, no
 
 ### Where this leaves Phase 3
 
-Aim paths: **done**. Difficulty comparison: **done**. **Emar: entered on a fresh seed and a
-branch crossed** (`phase3-emar-21`, `emar.count-silent`, arc `refused` at day 17) — the harbour
-crossing is granted from Tiro, the caravan is bookable, and the arc presents without any
-carry-over save. Byblos and Kadesh: **cost** — two and three legs out, with the first leg now
+Aim paths: **done**. Difficulty comparison: **done**. **Emar: entered on a fresh seed and both
+branches crossed** — `phase3-emar-21` (`emar.count-silent`, arc `refused` at day 17) and **E4,
+`shekel-and-dust-47` on `9ae81a7` (`emar.count-silent` day 16, closing scene day 18, promise
+`broken`)** — the harbour crossing is granted from Tiro, the caravan is bookable, and the arc
+presents without any carry-over save. The *settle* twin still needs its own run. Byblos and Kadesh: **cost** — two and three legs out, with the first leg now
 proven. Crime and honor refusal: **attempted, nothing earned** — B19 remains unverified. The
 remaining travel blocker is distance and purse, not content and not a broken control.
 
 **The one thing the arc could not finish** was B21: on `a22f689` the refusal's closing scene never played
 and the temple's promise was left `open` — the seventh reproduction, and the first on a seed that never
-touched a save file. **E3 re-ran the branch on `a6a40c2` and the scene did play, one day late**, closing
-the promise as `broken` (`2026-12-07-hand-emar-E3.md`). What remains is the deferral, not the loss.
+touched a save file. **E4 re-ran the branch at HEAD `9ae81a7` on the compliant fresh seed
+`shekel-and-dust-47` and the scene did play, two day-passes late**, closing the promise as `broken` at
+`closedDay: 18` (`2026-12-07-hand-emar-E4.md`). What remains is the deferral, not the loss.
 
 ### D1 — a content note, not a bug
 

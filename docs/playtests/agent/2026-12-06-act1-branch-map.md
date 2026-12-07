@@ -3,11 +3,20 @@
 **Session type: agent session (not human evidence).** A static inventory plus the branches
 actually crossed in the browser on 2026-12-06. It does not tick a human-playtest box.
 
-**Build:** branch `act-one-redesign` · HEAD `a22f689` · working tree dirty
-(`git diff` blob `cdee1ccd1ad1c4f809c1710f6579b03d5bed3386`, 656 changed paths; 429 under
-`src/`). **This tree is not the one the 2026-12-06 report was written against** — that one
-hashed `f851bdec…` with 648 paths — so every claim below is against this tree.
-**App:** Vite dev server `http://127.0.0.1:5173` (HTTP 200), Chrome 1280×800.
+**Build:** branch `act-one-redesign`. The map was written against HEAD `a22f689` with a dirty tree
+(`git diff` blob `cdee1ccd1ad1c4f809c1710f6579b03d5bed3386`, 656 changed paths; 429 under `src/`) — not the
+tree of the 2026-12-06 report (`f851bdec…`, 648 paths) — and **updated on HEAD `9ae81a7`** by the E4/E5
+sessions. Rows that rest on `a22f689` say so; rows observed on `9ae81a7` name that HEAD and their seed.
+The E5 run was served a tree carrying a concurrent workstream's uncommitted edits (notably
+`emar-temple-count.json`, which moves the refusal option onto the court's opening node) — see
+`2026-12-07-hand-emar-E5.md` §header.
+**App:** Vite dev servers `http://127.0.0.1:5173` (2026-12-06) and `:5177` (E4/E5, 2026-12-07), Chrome
+1280×800.
+
+**Coverage tally at this revision.** 124 table lines in §1–§9; **`unknown`: 0**; 46 lines classed `cost`
+(not attempted, each with its one-sentence reason and what would reach it); 3 carrying a `blocked` note,
+left as history of `a22f689`; every line marked crossed carries its seed, day(s) and the mark that proves it.
+The only lines still `unverified` are the two bug entries B19 and B25, in the main report's ledger.
 
 ## How to read this
 
@@ -44,9 +53,9 @@ exists only if that flag is present.
 | **`arc.cyprus.kinyras-share/resolve`** | **crossed** | `palace-seal` checkpoint, Cyprus day 99 → *Pass a day* (day 100). Gated on `palace.seal-shown`, which the save carries. Scene `dlg.cyprus.kinyras.arc` presented; *Offer to act before the tide or the clerk.* → five options (*Send for the partner*, *Cover with silver* 7s, *Take the chisel* −2 health, *Let the clerk open it*, *Leave*). |
 | **`arc.cyprus.kinyras-share/settled`** | **crossed, scene lost** | *Send for the partner at the hill press.* → `kinyras.settled: true`, closing beat inside the scene ("Write that down"). Next day the arc advanced to `settled` `offscreen` and `dlg.cyprus.kinyras.settled` never presented — sixth reproduction of `B21`. |
 | `arc.cyprus.kinyras-share/refused` | cost | Needs a second run from `palace-seal` taking *Let the clerk open the seal* or *Take the chisel*; not played. |
-| **`arc.emar.temple-count/resolve`** | **crossed twice** | Checkpoint run 19:52 (*Say the temple's count aloud* → `emar.count-told`) **and** fresh seed `phase3-emar-21` day 16, where the arc presented `player-present` with no carry-over save at all (E2). |
-| **`arc.emar.temple-count/settled`** | **crossed, scene lost on `a22f689`; at HEAD expected one day late — not observed** | On `a22f689` the beat advanced `offscreen` and `dlg.emar.temple-count.settled` never presented. At HEAD, E3 watched the *refused* twin play one day after the refusal; the settled scene is inferred from that, not seen. |
-| **`arc.emar.temple-count/refused`** | **crossed — and at HEAD the closing scene plays, one day late** | E2 (`phase3-emar-21`, `a22f689`): day 16 refuse → **`emar.count-silent`**; day 17 `refused` `offscreen`, no scene, promise left `open`. **E3 (`phase3-emar-22`, HEAD `a6a40c2`): refusal at day 24, `refused` `offscreen` that day, then on day 26 `dlg.emar.temple-count.refused` presented on screen ("The elders close the count on the palace copy…") and `Leave the yard.` closed it.** — `2026-12-07-hand-emar-E3.md` |
+| **`arc.emar.temple-count/resolve`** | **crossed four times, both outcomes** | Checkpoint run 19:52 (*Say the temple's count aloud* → `emar.count-told`) **and** `phase3-emar-21` day 16, where the arc presented `player-present` with no carry-over save at all (E2), **E4 (`shekel-and-dust-47`, `9ae81a7`) day 16, where the arc presented `player-present` and the court scene played** (`pending.node: open`), **and E5 (`barley-and-rain-58`, `9ae81a7`) day 16: the court's opening node → *Set the temple's count where the elders can read it.* → *Let Bēlessunu give the count in her own voice.* → `emar.count-told` + `emar.count-hers`, trust +1.** |
+| **`arc.emar.temple-count/settled`** | **crossed at HEAD — `dlg.emar.temple-count.settled`, two day-passes late** | **E5 (`barley-and-rain-58`, HEAD `9ae81a7`)**: choice day 16 → arc `settled` `offscreen` on the pass to day 17 with no scene → `dlg.emar.temple-count.settled` presented on the pass to day 18 ("The eldest man draws one line under the temple's count…" / "Eight measures… Now it is a question with a clerk's name on it") → `Leave the court.` settled the promise. On `a22f689` this scene was skipped by `B21` and the promise stayed `open`. — `2026-12-07-hand-emar-E5.md` |
+| **`arc.emar.temple-count/refused`** | **crossed — and at HEAD the closing scene plays, two day-passes late** | E2 (`phase3-emar-21`, `a22f689`): day 16 refuse → **`emar.count-silent`**; day 17 `refused` `offscreen`, no scene, promise left `open`. **E4 (`shekel-and-dust-47`, HEAD `9ae81a7`): refusal at day 16, `refused` `offscreen` on the pass to day 17, then `dlg.emar.temple-count.refused` presented on the pass to day 18 — "The elders close the count on the palace copy…" — and `Leave the yard.` closed it.** — `2026-12-07-hand-emar-E4.md`. (E3, `phase3-emar-22` on `a6a40c2`, saw the same deferral at days 24 → 26; that seed is inside the excluded `phase3-*` family, so E4 is the fresh-seed evidence and E3 the second observation.) |
 | `arc.kadesh.oath/resolve` | cost | Needs `teshub.met` at Kadesh (Cyprus → Byblos → Kadesh). |
 | `arc.kadesh.oath/settled` | cost | Behind `/resolve`. |
 | `arc.kadesh.oath/refused` | cost | Behind `/resolve`. |
@@ -64,8 +73,9 @@ exists only if that flag is present.
 `settled`/`refused` beat after it was consumed by `runDirector` without its scene — 8 arcs × 2
 second-beats. At `a6a40c2` the second beat is **deferred, not consumed**: `runDirector`
 (`src/engine/narrative/director.ts:171-196`) transitions to the next beat and excludes the arc from the
-same pass's due-beat loop (`:198`), so the closing scene presents on the next day the player spends
-(observed once, E3, `arc.emar.temple-count/refused`). The remaining second beats in this table are all
+same pass's due-beat loop (`:198`), so the closing scene presents on a later day pass — in E4 and E5 the second
+one, on **both** the `refused` and the `settled` beat
+(observed on `arc.emar.temple-count/refused`, seed `shekel-and-dust-47`). The remaining second beats in this table are all
 from `a22f689` and have **not** been re-observed at HEAD.
 
 ## 2. Promises (9, 3 outcomes each: settle / break / time out)
@@ -76,15 +86,15 @@ from `a22f689` and have **not** been re-observed at HEAD.
 | `promise.sibtu.cloth` settled | **crossed** | Sent back to `settled` by the arc choice; the promise was already settled in the checkpoint. |
 | `promise.sibtu.cloth` broken | **loaded, confirmed** | The `sibtu-kept` checkpoint's save carries `status: "broken"`; the arc's refusal then left it broken. |
 | `promise.emar.count` open | **crossed** 19:50 | Opened by *Offer to carry the temple's number to the elders* (day 15). |
-| `promise.emar.count` settled | **blocked[code] on `a22f689`; not reached at HEAD** | Only `dlg.emar.temple-count.settled` settles it, and on `a22f689` `B21` skipped that scene (the promise still read `open` after the arc reached `settled`). At HEAD E3's arc resolved `refused`, so the settled path was not available on that save. |
-| `promise.emar.count` broken | **crossed at HEAD** | E3, `phase3-emar-22`: refusal day 24, closing scene day 26 → **`status: "broken"`, `closedDay: 26`**, journal +1, "Bēlessunu is wary of you." |
+| `promise.emar.count` settled | **crossed at HEAD, compliant seed** | **E5, `barley-and-rain-58`**: tell branch day 16, `dlg.emar.temple-count.settled` on the pass to day 18 → **`status: "settled"`, `closedDay: 18`**, journal *Eight measures* ("The elders entered the temple's count beside the palace copy… Bēlessunu kept her place. The court kept the river."), "Bēlessunu is warmer with you." |
+| `promise.emar.count` broken | **crossed at HEAD, compliant seed** | **E4, `shekel-and-dust-47`**: refusal day 16, closing scene on the pass to day 18 → **`status: "broken"`, `closedDay: 18`**, journal +1, "Bēlessunu is wary of you." (E3 reproduced it at day 26 on the excluded seed.) |
 | `promise.amnit.witness` | cost | Opened in `cyprus-amnit.json`; settled in `cyprus-amnit-ledger-settled.json`. R1 opened it; not settled in any run. |
 | `promise.ugarit.ilu-habdu-wage` | cost | `ugarit-ilu-habdu.json` settles/breaks it; no checkpoint. |
 | `promise.law.amnit` | cost | Opened from `dlg.ugarit.law`; the `ugarit-day-law` event fired in the earlier report's R3 (day 3) but the promise was not taken. |
 | `promise.shipti.brother` | cost | Opened from the Cypriot inn / return letter; settled or broken in `ugarit-shipti-brother.json`. |
 | `promise.ada.bench` | cost | `cyprus-hospitality.json` → `cyprus-ada-smithy.json`. |
 | `promise.sibtu.roof` | cost | `ugarit-hospitality.json` both opens and closes it. |
-| `promise.emar.wool-credit` | cost | `emar-shaggar-abu-market.json` both opens and settles it; needs Emar market. |
+| **`promise.emar.wool-credit`** | **crossed at HEAD (E5)** | `barley-and-rain-58`, day 18: *Ask for the measure on credit.* opened it (`kind: debt`, flags `emar.wool-credit`, `emar.market-name-given`); *Put four shekels on the scale.* (costs 4) settled it the same day — 55 → **51** — **with no journal entry written**. `emar-shaggar-abu-market.json` both opens and settles it. |
 
 ## 3. Contracts (11, three fates each)
 
@@ -96,7 +106,8 @@ from `a22f689` and have **not** been re-observed at HEAD.
 | `contract.ugarit.escort-sibtu` | cost | `amnit-meeting` / `cyprus-amnit`. |
 | `contract.cyprus.copper-buyer` | loaded | `cyprus-counter` checkpoint holds the haggled deal; not played forward. |
 | `contract.cyprus.tin-ada` | cost | `cyprus-ada-smithy`. |
-| `contract.emar.feast-measure` | cost | `emar-belessunu-temple` / `emar-shaggar-abu-market`. I was at Emar with this contract available and did not take it. |
+| **`contract.emar.feast-measure` complete** | **crossed at HEAD (E5)** | `barley-and-rain-58`, day 18: market → *Ask whether the temple needs a measure carried.* → *Take the measure to the temple.* (accepted day 18, due 21, reward 7, penalty 2, grain +1) → temple → *Set the measure beside the offering jar.* → **`status: "completed"`, `closedDay: 18`**, **48 → 55**, journal *A measure for the feast* settled. |
+| `contract.emar.feast-measure` fail / abandon | cost | Fail needs a second Emar arrival accepting the errand and idling past `dueDay` (3 days); on the E5 save the `again-credit` node displaced the errand, so it could not be re-taken. No abandon action surfaced (E5 §3–4). |
 | `contract.byblos.cedar-road` | cost | Byblos, 3 crossings away. |
 | `contract.kadesh.grain-ford` | cost | Kadesh, 3 crossings away. |
 | `contract.rhodes.copper-knossos` | cost | Rhodes, 4 crossings away. |
@@ -118,7 +129,7 @@ family has zero checkpoint support and every one of its branches needs a hand ru
 | **`route.ugarit-cyprus/mode.open`** (3 d, carrier) | **crossed, measured** | `ugarit-arrival` reloaded → *The master's packet*, 14 shekels: 117 → 102; boarding **food 5→5, water 5→5, health 8→5**; departs 90, arrives 93. The carrier spends none of your provisions. |
 | `route.ugarit-cyprus/mode.errand` (7 d, 1 food, carrier) | cost | The palace errand passage, 1 shekel; `palace-errand` was played but the passage was not booked. |
 | `route.ugarit-cyprus/service.*` (8 / 14 / 6 / 1 shekels) | **crossed** (2 of 4) | merchant sailing 8 and master's packet 14 booked and boarded; priority and palace services not booked. |
-| **`route.ugarit-emar/mode.caravan`** (12 d) | **crossed twice** | R3 on a save; and **honestly on a fresh seed** — `phase3-emar-21`: Tiro's *road inland* unlocked `route.ugarit-emar`, the elders' caravan booked for 9 shekels (60 → 51), boarded day 2, **arrived Emar day 15**; boarding **food 5→4, water 5→3, health 8→6**; four road scenes crossed (`guarded.spilled-grain`, `told.road-family-water`, `testified.parcel-sealed`, `paid.toll.gate`, 1 shekel). |
+| **`route.ugarit-emar/mode.caravan`** (12 d) | **crossed three times** | R3 on a save; `phase3-emar-21` (E2, the `phase3-*` family, kept as an earlier fresh start); and **E4 on `shekel-and-dust-47` (compliant fresh seed, HEAD `9ae81a7`)**: Tiro's *road inland* unlocked `route.ugarit-emar`, the elders' caravan booked for **9 shekels (60 → 51)**, `departureDay 2`, boarded day 2, **arrived Emar day 15**; boarding **food 5→4, water 5→3, health 8→6**; five road scenes crossed (`guarded.spilled-grain`, `testified.parcel-sealed`, `filled.muddy-spring`, `crossed.high-ford` −1 health, `returned.lost-child`), plus the 3-shekel fine (`law.fine-paid`, 51 → 48). |
 | `route.ugarit-emar/mode.own-pace` (16 d) | cost | Walking the inland road alone; R1 began it but did not finish. |
 | `route.cyprus-byblos` | cost | 1 crossing past Cyprus; **the Cyprus leg is now proven bookable on a fresh seed** (Tiro grants `route.ugarit-cyprus`, E2), so this is a two-leg hand run, not a gate. |
 | `route.byblos-kadesh` | cost | 2 crossings out (Ugarit → Cyprus → Byblos → Kadesh). |
@@ -166,7 +177,7 @@ where it should have been visible, so none is verified: `amnit-meeting:57`,
 - **5 of 25 arc beats crossed** (three resolve beats, two settled/refused beats), and **all
   three second-beats lost their scene** to `B21` — Emar settled, Sibtu settled, Sibtu refused.
 - **3 promise states observed** (Sibtu settled, Sibtu broken, Emar open), and the one that
-  matters for the act — `promise.emar.count` — cannot settle while `B21` stands.
+  matters for the act — `promise.emar.count` — was blocked on `a22f689` by `B21`; at HEAD it settles (E5, day 18).
 - **2 of 9 routes** travelled; **0 of 11 contracts** completed; **0 of 8** world branches.
 - The gap is not interest or effort: it is distance. Every further arc sits 3–7 crossings out,
   and the only checkpoints are in Ugarit and Cyprus.
@@ -230,7 +241,7 @@ found the road gate (`unlockRoute` from Tiro) and carried Emar's arc to its refu
 | **aim path — second aim offered** | **crossed** | `aim.letters` + `aim.crossing`; journal `journal.slice.aim-letters`, `journal.slice.aim-crossing`; "That is already the direction you chose." (`slice-opening.json:73`, `:90`) |
 | difficulty `gentle` / `perilous` | **crossed** | gentle 60 shekels · 8/8; perilous 24 shekels · **6/8**; first decision identical in both |
 | **`route.ugarit-emar/mode.caravan`** | **crossed (E2)** | Tiro: *What will it cost?* → *I will think on it.* (`route.ugarit-cyprus`) then *What about the road inland?* → *Then I will ask about it when the caravan is full.* (**`route.ugarit-emar`**). Elders' caravan booked **9 shekels**, `service.emar.caravan`, `mode.caravan`, `departureDay 2`; boarded day 2, **arrived Emar day 15**; days 4/11/13/14 road scenes all resolved |
-| **`arc.emar.temple-count/resolve` / `/refused`** | **crossed (E2)** | Court day 16: arc `player-present`, *Set the temple's count where the elders can read it* → *Say nothing and let the palace copy stand.* → **`emar.count-silent`**; day 17 arc `refused`, scene lost to `B21`, promise still open |
+| **`arc.emar.temple-count/resolve` / `/refused` / `/settled`** | **crossed (E2, E4, E5)** | Court day 16: arc `player-present`. *Say nothing and let the palace copy stand.* → **`emar.count-silent`**; *Let Bēlessunu give the count in her own voice.* → **`emar.count-told` + `emar.count-hers`**. On `a22f689` (E2) day 17 went `refused` with the scene lost; **at HEAD both scenes play on the pass to day 18 — E4 closed `promise.emar.count` as `broken`, E5 closed it as `settled` (`closedDay: 18` for both)** |
 | `route.cyprus-byblos`, `abiram.met`, `contract.byblos.cedar-road` | **cost** | Not a gate any more — E2 proved the Cyprus leg bookable from a fresh seed; Byblos is a two-leg hand run, and its resolve additionally needs `act1.seen.kadesh` |
 | `route.byblos-kadesh`, `arc.kadesh.oath/*`, `contract.kadesh.grain-ford` | **cost** | three legs out (Ugarit → Cyprus → Byblos → Kadesh), each with a passage, a day count and a purse |
 | `crime.ugarit.market-steal`, `honor.steal.market` | **cost** | the market sheet offers Buy / Sell only — no theft action |

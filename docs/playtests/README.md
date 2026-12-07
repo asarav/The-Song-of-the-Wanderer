@@ -9,7 +9,7 @@ Evidence for M4. Two kinds of session live here, and they are not interchangeabl
 - `plan-v12-matrix/` — the 30-run headless playthrough matrix (`report.md` and
   `runs.json`).
 - `plan-v12-reaudit-2026-12-07.md` — the end-of-mission reaudit with the exact gate
-  counts, commit hashes and the two open design items.
+  counts, commit hashes and the closed playtest items.
 - `palette-one-owner-{1280,768}-{title,map,journal,crossing}-final.png` — the final
   one-owner surface captures.
 - `archive/pre-plan-v12/` — historical page-game screenshots retained after the Plan v12
@@ -36,12 +36,13 @@ copy and UI friction, and forming hypotheses for M4-T03. They are **not** human 
 no `M4-T01`/`M4-T02`/`M4-T05` checkbox may be ticked on the strength of one, and a report
 must say `Session type: agent session (not human evidence)` in its header.
 
-The 2026-12-07 Act I experience verdict, coverage audit and fresh Emar run E3 are kept
+The 2026-12-07 Act I experience verdict, coverage audit and Emar runs E3–E5 are kept
 in that folder as agent evidence. The verdict and audit sessions ran on the earlier
-`a22f689` tree; their recheck sections and E3 record what was rechecked after Plan v12.
-B22 was still present and is fixed in the reaudit; B21 is a one-day deferral observed by
-E3, not a lost scene. The act curtain and grant acknowledgement remain open design items,
-not Plan v12 gates.
+`a22f689` tree; their recheck sections record what was rechecked after Plan v12. B22 was
+still present and is fixed in the reaudit; B21 is a two-day-pass closing-scene deferral,
+not a lost scene, and both halves were observed by E4 and E5. The act curtain, route
+acknowledgement, silent booking lapse, Emar refusal path and the no-op “Step back” answer
+are closed at the closeout tree with fixtures; see the reaudit.
 
 ## Starting a session
 

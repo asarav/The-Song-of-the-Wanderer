@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T04:31:49.124Z",
+  "generatedAt": "2026-12-07T13:39:47.466Z",
   "passed": 30,
   "total": 30,
   "runs": [
@@ -226,7 +226,8 @@
         "dlg.road.quiet",
         "dlg.road.people",
         "dlg.road.cargo",
-        "dlg.road.water"
+        "dlg.road.water",
+        "dlg.act1.curtain"
       ],
       "slots": [],
       "placements": [],

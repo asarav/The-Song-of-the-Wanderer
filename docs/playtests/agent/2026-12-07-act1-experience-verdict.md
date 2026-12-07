@@ -52,7 +52,7 @@ crossed in the state and the world shrugged. Travel has costs; it did not yet ha
 Emar road, water 0 fired an **affliction** — *"Something new has taken hold. **Dry throat** — By midday
 your tongue is thick…"* (day 19), *"You are no better and no worse"* (day 22), *"The worst of it has
 eased"* (day 24) — authored in `src/content/packs/core/afflictions/thirst.json`. The tone still never
-really turns, but the world no longer shrugs. See §9, item 2.
+really turns, but the world no longer shrugs. See §10, item 2.
 
 **The peaks were small, social and specific**, which is where the writing lives:
 
@@ -198,11 +198,13 @@ want.**
 A ledger entry that survives the choice it was about does not merely fail to satisfy a hook; it teaches the
 player that the ledger is decoration. In E2, at day 17, the arc went `refused` with
 `visibility: "offscreen"`, `pending: null`, no scene — and `promise.emar.count` was still `open`.
-`[unverified at HEAD]`
+`[settled at HEAD by E4 and E5 (seeds `shekel-and-dust-47`, `barley-and-rain-58`): both halves now play
+their closing scene two day-passes later — broken on the refusal, settled on the tell — see §10.2]`
 
-That last tag is load-bearing and I am not going to soften it. `src/engine/narrative/director.ts` has been
-rewritten since the run: `runDirector` now keeps a `transitioned` set and resolves a presented beat's next
-step *after* the scene's effects, with a comment that names exactly this failure (`director.ts:171-186`):
+That last tag was load-bearing when it was written, and the tree it pointed at has since been rebuilt.
+`src/engine/narrative/director.ts` was rewritten after the run: `runDirector` keeps a `transitioned` set and
+resolves a presented beat's next step *after* the scene's effects, with a comment that names exactly this
+failure (`director.ts:171-186`):
 
 > A beat presented as a scene stops claiming the player's attention once that scene is finished. Resolve
 > its next step here … Without this, an arc that showed one scene could never show the next, and a resolved
@@ -251,7 +253,8 @@ So: hooks are recorded, and almost never *spoken*. The build has clerks where it
 Hooks are **fourth**:
 
 1. **Closure** — an act curtain that says what changed, what is undone, and what is next.
-2. **Consequence** — the payoff scene for a refusal (the B21 family; `[unverified at HEAD]`).
+2. **Consequence** — the payoff scene for a refusal (the B21 family). E4 and E5 settled this at HEAD: the
+   scene plays on both halves, two day-passes late (§10, item 2).
 3. **Pacing** — make *Pass a day* earn its click, or spend twelve days in one screen.
 4. **Hooks** — and then not *more* hooks: give the existing ones a scene to land in and a voice to arrive in.
    Note that the cheapest version of #1 and #4 is the same screen: a curtain that ends with one line naming
@@ -276,22 +279,29 @@ the next work is economy, not inventory.
 
 ---
 
-## 9. The §8.5 curation items, checked against the tree
+## 10. The §8.5 curation items, checked against the tree
+
+*(Numbered §10 because §9 below — the Plan v12 recheck — was written into this file by the concurrent
+recheck while this session was running.)*
 
 Each item is taken to the code that produces it and called **valid / overstated / not a bug / unverified**.
-The calls are made against HEAD `a6a40c2` plus the E3 session (`phase3-emar-22`, 2026-12-07); where a call
-rests on the older `a22f689` evidence it says so.
+The calls are made against HEAD `9ae81a7` plus the E4 (`shekel-and-dust-47`, refuse) and E5
+(`barley-and-rain-58`, tell/settled) sessions of 2026-12-07; where a call rests on the older `a22f689` or
+`a6a40c2` evidence it says so.
 
-### 9.1 Closure — **valid, and still unaddressed**
+### 9.1 Closure — **valid; addressed at the closeout tree**
 
-E3 reached the true end of the Emar arc: the refusal's closing scene played and `promise.emar.count` closed
-as `broken` at `closedDay: 26`. And then the game offered *Pass a day*. No curtain, no summary, no name for
-the next horizon — the act has no terminus that a player can recognise. The closing content exists in the
-tree — `collapse.levant.first-winter` (`src/content/packs/slice/collapses/first-winter.json`) and the
-two act-scoped powers with `"act": "epilogue"` (`src/content/packs/slice/epiloguePowers/hold-road.json`,
-`remember-language.json`) — but in 20 sessions none of it has ever announced itself.
-**What would close it:** one screen that says the act is over, what changed, and where the next road goes.
-No engine work; it is authored content plus one surface. **Not a bug**, and the largest single gap.
+E4 reached the true end of the Emar arc on seed `shekel-and-dust-47`: the refusal's closing scene played and
+`promise.emar.count` closed as `broken` at `closedDay: 18`. **E5 (`barley-and-rain-58`) reached the other
+end on the same tree: the tell branch, the settled scene, and `promise.emar.count` closed as `settled` at
+`closedDay: 18` — both halves two day-passes late.** At `9ae81a7` the game then offered *Pass a day*: no
+curtain, no summary, no name for the next horizon. The finding above is what that tree felt like.
+**What closed it:** first arrival at Mycenae now presents `dlg.act1.curtain` at `act.mycena.gate`, the far
+end of the Act I road. It names what the road made of the traveller and offers two endings — the people or
+the road — each setting `act1.curtain` and its ending flag and writing its own journal entry. The collapse
+and the epilogue powers remain later-milestone content; the Act I curtain is authored, presented and tested
+(`m9-act1-curtain`, `m9-act1-curtain-road`, `act1-closeout.test.ts`). **Not a bug**, and the largest single
+gap is closed.
 
 ### 9.2 Consequence — **overstated as of HEAD; valid in its narrow form**
 
@@ -300,8 +310,8 @@ The written claim was "water 0 and the world shrugged". At HEAD that is no longe
 E3 days 19, 22, 24), the refusal moves Bēlessunu's trust (`emar-temple-count.json`, `choice` node,
 `relationship … delta −1`, seen as "Bēlessunu is wary of you"), the promise closes `broken` rather than
 lingering, and a journal entry is written. **Still valid in a narrow form:** the consequence is text and
-state, never a scene, and the closing consequence arrives a day late (§2 of E3) — so a player can leave
-before the world answers. **Not a bug.**
+state and a closing scene, and the closing scene arrives two day-passes late (§2 of E4 and E5) — so a
+player can leave before the world answers. **Not a bug.**
 
 ### 9.3 Pacing — **valid**
 
@@ -318,10 +328,14 @@ that spends the empty days at once.
 The Threads ledger is real (`App.tsx:4111` tab, note `:4126-4127`, "At this port" board `:4134-4147`, full
 ledger `:4152-4165`) and reads promises with `Due …` from `promise.dueDay` (`src/engine/views/threads.ts:97-120`).
 A new promise is announced when it opens (`src/store/gameStore.ts:315`). E3 finished with **9 threads** on
-the ledger while the arc it had just closed still counted among them — arcs only ever report `open` or
-`lost` (`threads.ts:142`), so a resolved arc keeps asking to be revisited (**B22, still valid**). Route
-knowledge, by contrast, is still granted silently (map §10, D1). **Valid**: the inventory needs no new
-entries; the rows need a closed state and a voice.
+the ledger, and at the moment of that observation arcs could only report `open` or `lost` — a resolved arc
+kept asking to be revisited. **That half (B22) is fixed in `c6dc48d`:**
+`deriveThreads` now reads the arc's authored `resolutionStates` / `failureStates`
+(`src/engine/views/threads.ts:134-147`, `state: runtime.stranded ? 'lost' : resolution ? 'closed' : failure
+? 'failed' : 'open'`), so an arc closes its thread. **What remains valid** is the other half: rows still carry
+a debt and a date rather than a person's stake. Route knowledge now answers with a visible status line
+(`RouteLearned` → `routeConfirmation` in `src/store/gameStore.ts`), so the silent-grant half of the
+finding is closed too. **Valid, in its narrow form** — the inventory needs no new entries; it needs a voice.
 
 **Ranking unchanged:** closure → consequence → pacing → hooks. Only the second item moved, and it moved in
 the game's favour.
@@ -339,26 +353,33 @@ record: the play happened on the older tree, and the verdict in this file is wha
   resolved arc is `closed`, a failed arc is `failed`, and a stranded arc stays `lost`. The row's
   next line and last-change line use the authored ending text. `src/content/thread-ledger.test.ts`
   covers both endings.
-- **B21 — downgraded, observed at HEAD.** E3 (`phase3-emar-22`) refused the count on day 24;
-  the `refused` beat advanced `offscreen` that day with no scene, then presented on the next day
-  pass (day 26). Finishing `dlg.emar.temple-count.refused` closed `promise.emar.count` as
-  `broken` at `closedDay: 26`. The old “scene lost forever” defect is fixed, but the closing
-  scene still costs an extra day and can be missed if the player leaves. The scenario
-  `m9-arc-emar-count-refused` proves the engine path; E3 is the observed UI evidence.
+- **B21 — downgraded, observed at HEAD.** E4 (`shekel-and-dust-47`, the compliant fresh seed)
+  refused the count on day 16; the `refused` beat advanced `offscreen` with no scene on the pass
+  to day 17, then presented on the pass to day 18. Finishing `dlg.emar.temple-count.refused`
+  closed `promise.emar.count` as `broken` at `closedDay: 18`. E3 reproduced the same at days
+  24 → 26 on `phase3-emar-22`, a seed the brief excludes. The old “scene lost forever” defect is
+  fixed, but the closing   scene still costs two day-passes and can be missed if the player leaves. E5 (`barley-and-rain-58`)
+  crossed the other half on the same tree: `settled` `offscreen` on the pass to day 17, the settled scene
+  on the pass to day 18, promise `settled` at `closedDay: 18`, journal *Eight measures*.
+  The scenarios `m9-arc-emar-count-refused` (and its settled twin) prove the engine path; E4 and E5 are the
+  observed UI evidence.
 - **Water at zero — the old “no penalty” wording is obsolete.** The current survival rule applies
   `aff.thirst` (and `aff.hunger`) at zero and clears it when supplied; there is still no dedicated
   arrival scene for reaching Emar dry. The condition is real state, not a silent number.
-- **Act curtain — still absent.** No current content emits the authored collapse or the epilogue
-  flag, so the 2026-12-07 finding that no Act I door closes still describes this tree. It is not a
-  named Plan v12 gate (the plan's Act I deliverable is the opening, places, people, arcs,
-  contracts, promises, rumors, codex, journal and ambient content), so it is recorded as an open
-  design item rather than treated as passed.
-- **Route grants — still silent.** `unlockRoute` writes knowledge and the first-step hint changes,
-  but there is no toast or journal line when a crossing is learned. The discovery-wall complaint
-  therefore survives in narrower form: the road exists, but the grant is not acknowledged.
+- **Act curtain — closed at the closeout tree.** `evt.mycena.arrival` presents `dlg.act1.curtain`
+  at `act.mycena.gate` on first arrival; the two endings set `act1.curtain` plus
+  `act1.ending.people`/`act1.ending.road` and write `journal.act1.curtain-people`/
+  `journal.act1.curtain-road`. `m9-act1-curtain`, `m9-act1-curtain-road` and
+  `act1-closeout.test.ts` hold it, and the 30-run matrix's known-crossing run reaches the scene.
+  The collapse and epilogue content remain later milestones, not the Act I curtain.
+- **Route grants — closed at the closeout tree.** `unlockRoute` now emits `RouteLearned` when the
+  road is newly learned, and the store shows “Road learned — {route} is open. It is on the Roads
+  sheet.” `effects.test.ts` proves one event on a first grant and none on a repeat;
+  `gameStore.test.ts` proves the visible line.
 - **Contracts — the old coverage limit is not a content verdict.** The prior sessions completed
   none; `story:audit` now fails an Act I contract that no scene offers and checks the authored
   completion/settlement path. This says the path exists; it does not claim those old sessions ran it.
 
-The open items are the act curtain and the grant acknowledgement. Neither is being presented as a
-Plan v12 pass.
+No playtest finding on this record is open at the closeout tree. The one retained limitation is B21's
+two-day-pass closing-scene deferral: the scene plays and the promise closes, but a player who leaves
+before it still ends the act without it. M10 is the next milestone.
