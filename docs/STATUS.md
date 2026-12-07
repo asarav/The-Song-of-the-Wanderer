@@ -17,7 +17,7 @@ measures 1.0 viewport heights at both widths against its tightened 1.02 ceiling;
 build does not inline the pack JSON files into the entry, and the app waits for the
 index at startup before it renders.
 
-**Reaudit (2026-12-07):** Plan v12's named gates are green at `__IMPLEMENTATION_COMMIT__`:
+**Reaudit (2026-12-07):** Plan v12's named gates are green at `408efc3de8da0d3daf0fc4b02d7b0bc8d5564c3b`:
 44/44 gates, 2,789 tests in 165 files, 219 scenarios, 30/30 headless playthroughs,
 three UI runs at each width, all five direction audits at 0 problems, and a 240.66 kB
 gzip build (`perf:budget` 238,886 B). The five recorded playtest findings — the Act I
@@ -210,4 +210,4 @@ sight or conversation. Every arrival is an authored landfall.
 
 No hard blocker. M10 is the next milestone, not a failing gate, and the art plates remain
 a named human review. The reaudit evidence and its code fixes are committed on
-`act-one-redesign`; the latest implementation/evidence commit is `__IMPLEMENTATION_COMMIT__`.
+`act-one-redesign`; the latest implementation/evidence commit is `408efc3de8da0d3daf0fc4b02d7b0bc8d5564c3b`.
