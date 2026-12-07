@@ -140,6 +140,28 @@ describe('deriveThreads', () => {
     expect(thread?.state).toBe('open')
   })
 
+  it('closes a resolved arc and fails an arc that ended badly', () => {
+    const resolved = game()
+    withArc(resolved)
+    const arc = index.arcs.get(ARC)
+    if (!arc) throw new Error('the pack is missing the ledger arc')
+    resolved.narrative.arcStates[ARC]!.current = 'settled'
+    resolved.narrative.arcStates[ARC]!.visibility = 'offscreen'
+    const closed = deriveThreads(resolved, index).find((row) => row.id === ARC)
+    expect(closed?.state).toBe('closed')
+    expect(closed?.lastChange).toContain('Resolved')
+    expect(closed?.next).toBe(arc.resolutionStates[0]?.text)
+
+    const failed = game()
+    withArc(failed)
+    failed.narrative.arcStates[ARC]!.current = 'bad-credit'
+    failed.narrative.arcStates[ARC]!.visibility = 'offscreen'
+    const lost = deriveThreads(failed, index).find((row) => row.id === ARC)
+    expect(lost?.state).toBe('failed')
+    expect(lost?.lastChange).toContain('Failed')
+    expect(lost?.next).toBe(arc.failureStates[0]?.text)
+  })
+
   it('leaves out a thread whose source has no return address', () => {
     const state = game()
     state.narrative.promises.push({

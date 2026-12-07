@@ -131,15 +131,20 @@ export function deriveThreads(state: GameState, index: ContentIndex): ThreadView
     const home = homeOf(index, arc.owner)
     if (!home) continue
     const beat = arc.beats.find((entry) => entry.id === runtime.current)
+    const resolution = arc.resolutionStates.find((ending) => ending.beat === beat?.id)
+    const failure = arc.failureStates.find((ending) => ending.beat === beat?.id)
+    const ending = resolution ?? failure
     threads.push({
       id: arc.id,
       title: arc.title,
-      next: beat?.title ?? arc.title,
+      next: ending?.text ?? beat?.title ?? arc.title,
       giverName: subjectName(index, arc.owner),
       returnPlace: home,
       returnName: placeName(index, home),
-      lastChange: `Moved on ${formatDisplayDate(runtime.lastAdvanced)}.`,
-      state: runtime.stranded ? 'lost' : 'open',
+      lastChange: ending
+        ? `${resolution ? 'Resolved' : 'Failed'} ${formatDisplayDate(runtime.lastAdvanced)}.`
+        : `Moved on ${formatDisplayDate(runtime.lastAdvanced)}.`,
+      state: runtime.stranded ? 'lost' : resolution ? 'closed' : failure ? 'failed' : 'open',
       source: 'arc',
     })
   }

@@ -11,7 +11,7 @@ import { SCENARIO_SAVED_AT, formatTrace, runScenario } from '../src/engine/testi
 const scenarios = [
   'm9-abiram-road-present',
   'm9-act1-road',
-  'm9-act1-road-gate',
+  'm9-act1-kadesh-arrival',
   'm9-arc-abiram-defer-refuse',
   'm9-arc-abiram-settled',
   'm9-arc-belet-defer-refuse',

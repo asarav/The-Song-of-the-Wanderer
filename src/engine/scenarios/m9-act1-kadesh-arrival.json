@@ -1,6 +1,6 @@
 {
-  "id": "scenario.m9.act1-road-gate",
-  "seed": "m9-road-gate-001",
+  "id": "scenario.m9.act1-kadesh-arrival",
+  "seed": "m9-kadesh-arrival-001",
   "start": {
     "date": "1230-04-01",
     "location": "dest.kadesh",
