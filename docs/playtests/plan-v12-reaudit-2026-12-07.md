@@ -3,8 +3,7 @@
 **Session type:** automated and agent verification, not human evidence.
 **Scope:** the approved Plan v12 build order, M9d–M9h, the closed M9b/M9c path, and
 M10's status as the next milestone.
-**Implementation/evidence HEAD at the gate run:** `a002403` (the documentation
-commit that adds this file follows it; `WORKLOG.md` records the final hash).
+**Implementation/evidence HEAD:** `a002403`. **Reaudit record commit:** `792106d`.
 **Previous checks:** `846ad96` removed the retired page-tab styles; `c6dc48d` fixed
 the thread ledger's arc endings and renamed the stale road-gate scenario.
 
