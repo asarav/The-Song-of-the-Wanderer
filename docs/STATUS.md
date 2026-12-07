@@ -210,4 +210,4 @@ sight or conversation. Every arrival is an authored landfall.
 
 No hard blocker. M10 is the next milestone, not a failing gate, and the art plates remain
 a named human review. The reaudit evidence and its code fixes are committed on
-`act-one-redesign`; the latest implementation/evidence commit is `408efc3de8da0d3daf0fc4b02d7b0bc8d5564c3b`.
+`act-one-redesign`; the latest implementation commit is `408efc3de8da0d3daf0fc4b02d7b0bc8d5564c3b`, and the closeout record and evidence are at tag `plan-v12-closeout`.
