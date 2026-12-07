@@ -15,6 +15,11 @@ ceiling. The map measures 1.0 viewport heights at both widths against its tighte
 ceiling; the build does not inline the 594 pack JSON files into the entry, and the app
 waits for the index at startup before it renders.
 
+**Reaudit (2026-12-07):** Plan v12's named gates are green at `a002403`:
+44/44 gates, 2,778 tests, 30/30 headless playthroughs, three UI runs at each width,
+all five direction audits at 0 problems, and a 240.33 kB gzip build. The full record is
+`docs/playtests/plan-v12-reaudit-2026-12-07.md`.
+
 **Active milestone:** M10 — Egypt and the Nile
 **Active milestone file:** docs/milestones/M10-egypt.md
 **Active task:** M10-T01 (next; the Act I audit closeout is complete).
@@ -169,7 +174,7 @@ sight or conversation. Every arrival is an authored landfall.
   round-trips conversation-learned fog through a save, and `road:audit` round-trips a
   generated crossing. The [Plan v12 verification](playtests/plan-v12-verification.md)
   records the 30-run matrix, the Shipti harbor fixture, three real app runs at each of
-  1280 and 768 (six screenshots), their console and network triage, and the six-surface
+  1280 and 768 (six screenshots), their console and network triage, and the seven-surface
   UI measurement.
 
 ## Open work
@@ -188,4 +193,5 @@ sight or conversation. Every arrival is an authored landfall.
 ## Blockers
 
 No hard blocker. M10 is the next milestone, not a failing gate, and the art plates remain
-a named human review. No code is committed, pushed, opened as a pull request or merged.
+a named human review. The reaudit evidence and its code fixes are committed on
+`act-one-redesign`; the latest implementation/evidence commit is `a002403`.

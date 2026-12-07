@@ -8,6 +8,8 @@ Evidence for M4. Two kinds of session live here, and they are not interchangeabl
   and the console/network/page-overflow diagnostics from the same pass.
 - `plan-v12-matrix/` — the 30-run headless playthrough matrix (`report.md` and
   `runs.json`).
+- `plan-v12-reaudit-2026-12-07.md` — the end-of-mission reaudit with the exact gate
+  counts, commit hashes and the two open design items.
 - `palette-one-owner-{1280,768}-{title,map,journal,crossing}-final.png` — the final
   one-owner surface captures.
 - `archive/pre-plan-v12/` — historical page-game screenshots retained after the Plan v12

@@ -5329,3 +5329,28 @@ not exposing the market (ADR-0051).
   rendered-interface test: the link is enabled on the map and disabled once a dialogue is
   pending.
 - Verification: focused App render 27 tests passed; `pnpm check` 44/44 gates, 2,777 tests.
+
+## 2026-12-07 — Plan v12 reaudit and Act I evidence recheck
+
+- Kept the recent Act I experience verdict and coverage audit as agent evidence rather
+  than archiving them unverified. The HEAD recheck found B22 still present: a resolved or
+  failed arc read as `open` in `deriveThreads`. It now reads the authored ending beat,
+  with `closed`/`failed` state and the ending text; `thread-ledger.test.ts` covers both.
+- Verified B21 no longer reproduces: `m9-arc-emar-count-refused` presents the refused
+  beat and ends with `narrative.pending: null`. Recorded the act curtain and grant
+  acknowledgement as open design items, not Plan v12 gates.
+- Renamed the stale `m9-act1-road-gate` scenario to `m9-act1-kadesh-arrival`; the learned
+  Kadesh road books, travels and arrives without a checkpoint. Removed the last dead
+  page-tab CSS (`.screen-tabs`), leaving `theme.css` at 7,724 lines.
+- Closed M9b/M9c and the paused M9 Act I file in their docs; corrected the stale M9d
+  map heights, M9e/M9f scenario counts, the 7,783-line/974-line palette claim and the
+  old `road:audit not built` note.
+- Verification at `a002403`: `pnpm check` 44/44 in 26.2s; 2,778 tests in 164 files;
+  217 scenario fixtures; `pnpm build` 240.33 kB gzip; `perf:budget` 238,572 B;
+  `map:accuracy` 0, `road:audit` 0, `story:audit` 0, `explore:audit` 0,
+  `guardrail-audit` 13/13, `art:review --check` 265/265, `ui:check` 0.
+- Playthrough evidence regenerated at this tree: 30/30 headless runs; three UI runs at
+  each width, six screenshots, 0 console errors/warnings, 0 page errors, 0 failed
+  requests, 0 overflow. Record: `docs/playtests/plan-v12-reaudit-2026-12-07.md`.
+- Open: the Act I curtain and the grant acknowledgement; M10 is next. No human playtest
+  is claimed.
