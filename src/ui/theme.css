@@ -564,49 +564,6 @@ code {
   cursor: default;
 }
 
-/* The second level of the menu: a quiet row of tabs for screens that share a question. */
-.screen-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  width: fit-content;
-  max-width: 100%;
-  margin: -0.5rem 0 1.75rem;
-  padding: 0.25rem;
-  border: 1px solid rgba(196, 154, 74, 0.24);
-  border-radius: 7px;
-  background: rgba(16, 12, 9, 0.58);
-}
-
-.screen-tabs button {
-  appearance: none;
-  border: 1px solid transparent;
-  border-radius: 4px;
-  background: none;
-  font: inherit;
-  font-size: 0.82rem;
-  letter-spacing: 0.04em;
-  padding: 0.3rem 0.7rem;
-  color: rgba(246, 236, 215, 0.72);
-  cursor: pointer;
-}
-
-.screen-tabs button:hover:not(:disabled) {
-  background: rgba(246, 236, 215, 0.08);
-  color: #fff8e8;
-}
-
-.screen-tabs button[aria-pressed='true'] {
-  border-color: rgba(196, 154, 74, 0.5);
-  background: rgba(196, 154, 74, 0.18);
-  color: #fff8e8;
-}
-
-.screen-tabs button:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-
 .stage {
   padding: 3rem 2.5rem 5rem;
   max-width: 70rem;
@@ -4353,12 +4310,6 @@ select {
     background: transparent;
   }
 
-  .screen-tabs button {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-  }
-
   .stage {
     padding-top: 1.4rem;
   }
@@ -7520,11 +7471,6 @@ html {
   color: var(--ink);
 }
 
-.screen-tabs {
-  border-color: rgba(201, 167, 101, 0.24);
-  background: rgba(60, 49, 36, 0.2);
-}
-
 /* Reading surfaces: one limestone ground and one set of reading tokens. The
    title panel is the only exception, and it has its own owner above. */
 .stage .panel,
@@ -7608,21 +7554,6 @@ html {
   border-color: rgba(122, 64, 49, 0.3);
   background: rgba(122, 64, 49, 0.08);
   color: var(--reading-accent);
-}
-
-:is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) .screen-tabs {
-  border-color: var(--reading-line);
-  background: rgba(91, 76, 54, 0.08);
-}
-
-:is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) .screen-tabs button {
-  color: var(--reading-muted);
-}
-
-:is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) .screen-tabs button[aria-pressed='true'] {
-  border-color: rgba(122, 64, 49, 0.4);
-  background: rgba(122, 64, 49, 0.1);
-  color: #6f382b;
 }
 
 :is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) :is(.art-plate, .travel-map) {
