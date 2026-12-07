@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-07 · **Phase:** M10, Egypt and the Nile
 
-**Health:** `pnpm check` is 44/44 gates green: 2,776 tests, `ui:check` 0 problems on seven
+**Health:** `pnpm check` is 44/44 gates green: 2,777 tests, `ui:check` 0 problems on seven
 current surfaces at 1280 and 768, and `map:accuracy`, `explore:audit`, `road:audit`,
 `story:audit`, `prose:lint` and `guardrail-audit` all at 0 findings. All 217 checked-in
 scenario fixtures pass, including unknown land, unknown sea, a cancellation, a

@@ -5319,3 +5319,13 @@ not exposing the market (ADR-0051).
 - No code or content changed. Current evidence remains
   `docs/playtests/plan-v12/`, `docs/playtests/plan-v12-matrix/` and the eight
   `palette-one-owner-*-final.png` captures.
+
+## 2026-12-07 — Hold the place link during a scene
+
+- The rail's current-place heading is a navigation control, but it stayed live while a
+  scene or dialogue held the floor. It now uses the same `screenAvailable(state)` rule as
+  the five rail buttons and renders disabled with the waiting note visible.
+- Added its disabled rail treatment (muted, no hover underline, default cursor) and a
+  rendered-interface test: the link is enabled on the map and disabled once a dialogue is
+  pending.
+- Verification: focused App render 27 tests passed; `pnpm check` 44/44 gates, 2,777 tests.

@@ -6364,6 +6364,16 @@ html {
   outline-offset: 3px;
 }
 
+/* The place heading is a rail control too: while a scene waits it must read as
+   unavailable, not merely decline the click. */
+.sidebar .where .place-link:disabled,
+.sidebar .where .place-link:disabled:hover {
+  color: rgba(246, 236, 215, 0.55);
+  border-bottom-color: transparent;
+  cursor: default;
+  opacity: 0.6;
+}
+
 .game-atlas .map-world {
   background:
     radial-gradient(circle at 18% 8%, rgba(211, 170, 98, 0.16), transparent 30%),

@@ -810,11 +810,13 @@ function Sidebar({
         <p key={timePassed?.id ?? 'clock'} className={timePassed ? 'eyebrow day-tick' : 'eyebrow'}>
           {formatDisplayDate(state.calendar.day)}
         </p>
+        {/* A scene holds the floor, exactly as it does for the nav buttons below. */}
         <button
           type="button"
           className="place place-link"
           title={`Open ${place} on the local map`}
           aria-label={`Open ${place} on the local map`}
+          disabled={!screenAvailable(state)}
           onClick={() => {
             setMapDepth('local')
             setMapPlace(null)

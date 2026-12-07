@@ -348,6 +348,36 @@ describe('the rendered interface over a seeded save', () => {
     expect(markup).not.toContain('class="map-inspector-figure"')
   })
 
+  it('disables the place link while a scene holds the floor', () => {
+    const state = seeded()
+    const index = useGameStore.getState().index
+    state.player.location = 'dest.ugarit'
+    state.narrative.pending = null
+    useGameStore.setState({ state, screen: 'map', mapDepth: 'local', mapPlace: null, placeId: null })
+
+    const link = (html: string) =>
+      html.match(/<button[^>]*class="place place-link"[^>]*>/)?.[0]
+    const open = link(render('map'))
+    expect(open).toBeDefined()
+    expect(open).toContain('aria-label="Open Ugarit on the local map"')
+    expect(open).not.toMatch(/\bdisabled\b/)
+
+    const ctx = {
+      state,
+      index,
+      content: createDslContent(index),
+      rng: new RngCursor(state.rng),
+      events: [],
+    }
+    expect(startDialogue(ctx, 'dlg.ugarit.archive.baskets')).toBeNull()
+    useGameStore.setState({ state: ctx.state, screen: 'scene' })
+
+    const held = link(render('scene'))
+    expect(held).toBeDefined()
+    expect(held).toContain('aria-label="Open Ugarit on the local map"')
+    expect(held).toMatch(/\bdisabled\b/)
+  })
+
   it('shows the scheduled passages, a booked place, a wait and a give-up path', () => {
     const state = seeded()
     state.player.location = 'dest.ugarit'
