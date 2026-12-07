@@ -31,10 +31,10 @@ with a scenario or test that holds it:
 | The Emar refusal was reachable only behind “tell” | The refusal is an answer at the court's opening node (`stay-silent`), not a nested branch | `m9-arc-emar-count-refused`, `act1-closeout.test.ts` |
 | “Step back and let the yard decide” looped with no effect | The no-op node and answer are removed; a refusal sets `emar.count-silent` and closes the scene | `act1-closeout.test.ts` |
 
-No closeout finding on the Plan v12 record is now open. B21's closing scene is present
-and closes `promise.emar.count`; its two-day-pass deferral remains a documented
-limitation of `runDirector`, not an unresolved finding, and a player who leaves before
-it still ends the act without the scene. E5's six observations are now disposed of,
+The five closeout findings are closed. B21's closing scene is present and closes
+`promise.emar.count`; its two-day-pass deferral remains an open limitation of
+`runDirector`, not a lost scene, and a player who leaves before it still ends the act
+without the scene. E5's six observations are now disposed of,
 not merely listed: the false purse note and the road terms are corrected; the displaced
 greeting and the missing debt journal line are recorded as design; the 3-shekel gate
 branch is a named coverage gap; the hot-reload landing is a dev-server artifact. None
