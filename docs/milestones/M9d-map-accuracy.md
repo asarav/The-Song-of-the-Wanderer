@@ -92,7 +92,7 @@ water and never land.
 - [x] A fogged region withholds its name and any route; the fog wash also marks the
   ground as unlearned.
 - [x] The running map is read at 1280 and 768 and its scale and labels do not overlap:
-  `ui:check`, map 1.692 and 2.149 viewport heights, 0 problems.
+  `ui:check`, map 1.0 viewport heights at both widths, 0 problems.
 
 ## Decision recorded here
 

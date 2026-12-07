@@ -28,3 +28,4 @@ evidence lives in:
 - `docs/playtests/plan-v12-matrix/` — the 30-run report and machine-readable runs;
 - `docs/playtests/palette-one-owner-{1280,768}-{title,map,journal,crossing}-final.png` —
   the final one-owner surface captures.
+

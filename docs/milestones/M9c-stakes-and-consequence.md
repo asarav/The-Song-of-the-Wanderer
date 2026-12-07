@@ -1,6 +1,14 @@
 # M9c — Stakes and consequence
 
-**Wave 2c · Active · follows M9b · Depends on:** the M9b road and threads, the
+**Status: closed 2026-12-07 — folded into Plan v12.** Honor, conflict, wild places,
+the power budget and the collapse reset are present and gated inside `pnpm check`. The
+separate act-spine/curtain task did not survive as its own entity; the collapse and power
+data are authored but no Act I scene emits them, and that is recorded as an open design
+item in the 2026-12-07 verdict's §9. The old Status-screen wording in T01/T11 is
+historical: the map cockpit and its dedicated ledgers replaced that page. M9d–M9h are
+complete and M10 is next.
+
+**Wave 2c (historical) · follows M9b · Depends on:** the M9b road and threads, the
 contract/promise/arc ledger and the scene grammar
 **Decisions:** [ADR-0053](../DECISIONS/ADR-0053-an-act-ends-and-the-next-begins.md),
 [ADR-0054](../DECISIONS/ADR-0054-points-of-no-return.md),

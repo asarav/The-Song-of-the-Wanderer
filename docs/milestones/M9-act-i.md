@@ -1,6 +1,11 @@
 # M9 — Act I: The Connected World
 
-**Wave 2 · In progress · follows M8b · Depends on:** M8b (automated pass complete; human
+**Status: closed 2026-12-07 — superseded by Plan v12.** The Act I implementation and its
+current evidence are M9d–M9h; M10 is the next milestone. The task table and Gate C rows
+below are a historical record. The paused fixed-stop M9-T08 session was retired with
+M9b and is not open work; Plan v12 evidence is `docs/playtests/plan-v12-verification.md`.
+
+**Wave 2 (historical) · follows M8b · Depends on:** M8b (automated pass complete; human
 sign-off deferred) and the M8c foundation pass
 **Architecture:** `docs/design/ways-through.md`, ADR-0040, ADR-0041, ADR-0044,
 `docs/DATA_MODEL.md`, `docs/TOOLING.md`
@@ -19,13 +24,13 @@ baselined. T07b is complete: five rendered browser sessions, six recorded passes
 defects found and fixed. T06b's human room acceptance and T07's independent review remain
 open. Nothing here claims a human playtest happened.
 
-**Pivot (2026-12-04):** the design owner approved a different journey: authored road
-events resolved through existing means, one health bar with food/water days, skill-scaled
-stakes, and a derived Thread ledger instead of a quest log.
-[ADR-0046](../DECISIONS/ADR-0046-the-road-is-an-event-chain.md) and
-[M9b](M9b-road-and-quests.md) are the active work. **M9-T08 is paused**; it is rewritten
-after M9b-T07. The travel spine, destinations, cast, situations, storylets, provisions and
-phase model below are reused. The one-scene crossing and the old Gate C session are not.
+**Pivot (2026-12-04, closed by Plan v12):** the design owner approved a different journey:
+authored road events resolved through existing means, one health bar with food/water days,
+skill-scaled stakes, and a derived Thread ledger instead of a quest log. That pivot became
+[M9b](M9b-road-and-quests.md), which Plan v12 closed after folding the road into
+[M9f](M9f-generated-travel.md). **The old M9-T08 session is retired.** The travel spine,
+destinations, cast, situations, storylets, provisions and phase model below are reused by
+M9d–M9h; the fixed-stop crossing and the old Gate C session are not.
 
 ## Non-goals
 
@@ -252,7 +257,7 @@ Implemented routes:
 | Scenario                          | What it proves                                                                                                                                                                                                                                                                                                                                              | Status       |
 | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
 | `scenario.m9.act1-road`           | Ugarit → Cyprus → Byblos → Kadesh → Hattusa → Rhodes → Knossos → Pylos → Mycenae, plus a return to Cyprus and a second arrival; the Cyprus arrival event and scene present once across both arrivals; the collection beat's effects land before `ArcAdvanced`; no arc beat advances twice in one day; every next route unlocks; no pending scene at the end | replay green |
-| `scenario.m9.act1-road-gate`      | Kadesh booking is refused without Akkadian or court standing, and the traveller stays at Kadesh                                                                                                                                                                                                                                                             | replay green |
+| `scenario.m9.act1-kadesh-arrival` | A learned Kadesh–Hattusa road is booked and travelled without a checkpoint gate, and the traveller arrives at Hattusa; the retired fixed-stop requirement no longer blocks a known road                                                                                                                                                                      | replay green |
 | `scenario.slice.amnit-collection` | Force route reaches settlement after the travel changes                                                                                                                                                                                                                                                                                                     | replay green |
 | `scenario.slice.amnit-silver`     | Silver route reaches settlement                                                                                                                                                                                                                                                                                                                             | replay green |
 | `scenario.slice.amnit-witness`    | Witness route reaches settlement and settles `promise.amnit.witness`                                                                                                                                                                                                                                                                                        | replay green |
@@ -474,8 +479,9 @@ reader has not yet accepted or refuted them. T07 remains open.
 
 ### M9-T07b — Agent speedrun and browser preflight
 
-- [x] Ten distinct headless branches, zero unexpected rejections, declared refusals in
-      `scenario.m9.act1-road-gate`; raw JSON under ignored evidence.
+- [x] Ten distinct headless branches, zero unexpected rejections, and a learned
+      Kadesh–Hattusa arrival with no checkpoint gate in
+      `scenario.m9.act1-kadesh-arrival`; raw JSON under ignored evidence.
 - [x] Five fully rendered browser sessions. Six passes are recorded: the earlier title and
       first-arrival pass, then Ugarit → Cyprus with a complete crossing, Byblos → Abiram →
       the caravan north, the Kadesh ford hearing with deferral and return, a fresh Perilous
@@ -501,12 +507,13 @@ no longer starves the header, and reachability is proven at every destination
 checkpoint, which replayed 7 of 12 steps and landed mid-crossing. Each class now has a
 guardrail in the gate suite. This is agent evidence only and cannot tick M8b-T06 or T08.
 
-### M9-T08 — Consolidated human playtest and Gate C (paused by M9b)
+### M9-T08 — Consolidated human playtest and Gate C (retired)
 
-**Paused 2026-12-04.** The session sheet is not run. [M9b](M9b-road-and-quests.md) first
-builds the road loop, the Thread ledger and the flag-on vertical slice; then this task's
-script is rewritten around one complete road run rather than the old booking-to-booking
-chain. The three checkboxes below stay unchecked and unclaimed.
+**Retired 2026-12-07.** The fixed-stop session was paused by M9b and then closed with it;
+Plan v12's 30 headless runs and three UI runs replace it as the plan's playthrough
+evidence. The checkboxes below are historical and stay unticked; no human playtest is
+claimed. The current evidence is `docs/playtests/plan-v12-matrix/`,
+`docs/playtests/plan-v12/` and `docs/playtests/plan-v12-verification.md`.
 
 - [ ] Run **one** human session covering the three Cyprus collection routes, one walk-away
       and return, the force beat (deferred M8b-T06), and the Act I travel chain.
@@ -532,17 +539,18 @@ is `docs/playtests/human/2026-12-02-m9-t08-session-script.md`.
 | One confrontation and one deferrable situation playable    | met: Byblos road confrontation and Kadesh hearing are authored                                                                                     |
 | Every major situation has a non-violent route              | met: speech and silver routes in all six new situations                                                                                            |
 | `pnpm check` green and coverage accounted                  | met: 29/29 gates, 2,263 tests; 284 untried answers, all 284 explicitly baselined, 0 unexpected                                                     |
-| Consolidated human playtest recorded                       | **paused; M9b must land first, then M9-T08 is rewritten around the road run. M8b-T06 remains open**                                                |
-| Road loop: legs, authored encounters, health and supplies | **M9b-T01–T07; not yet built**                                                                                                                     |
-| Thread ledger answers the next step                        | **M9b-T04; not yet built**                                                                                                                         |
+| Consolidated human playtest recorded                       | **retired with M9b; not a Plan v12 requirement. Plan evidence: 30 headless + 3 UI runs; human sign-off remains unclaimed**                            |
+| Road loop: legs, authored encounters, health and supplies | **met by M9f: 12 archetypes, 36 variants, 9 route decks; `road:audit` 0 problems**                                                                     |
+| Thread ledger answers the next step                        | **met by the Journal's Threads ledger; `story:audit` covers open contracts, promises and arcs**                                                       |
 
 ## Demo script
 
 Open the travel chain in the studio, then run `scenario.m9.act1-road`: Ugarit → Cyprus →
 Byblos → Kadesh → Hattusa → Rhodes → Knossos → Pylos → Mycenae. Show the booked legs, the
-Kadesh gate refusal in `scenario.m9.act1-road-gate`, and the deferred Cyprus collection
-return in the same session. The human session is still the only place the prose, route
-clarity and M8b sign-off are judged.
+Kadesh–Hattusa arrival without a checkpoint gate in
+`scenario.m9.act1-kadesh-arrival`, and the deferred Cyprus collection return in the same
+session. The retired human session is not required; its prose, route clarity and M8b
+sign-off questions are historical.
 
 ## Parked
 

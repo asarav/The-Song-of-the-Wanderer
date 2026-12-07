@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-07 · **Phase:** M10, Egypt and the Nile
 
-**Health:** `pnpm check` is 44/44 gates green: 2,777 tests, `ui:check` 0 problems on seven
+**Health:** `pnpm check` is 44/44 gates green: 2,778 tests, `ui:check` 0 problems on seven
 current surfaces at 1280 and 768, and `map:accuracy`, `explore:audit`, `road:audit`,
 `story:audit`, `prose:lint` and `guardrail-audit` all at 0 findings. All 217 checked-in
 scenario fixtures pass, including unknown land, unknown sea, a cancellation, a
@@ -10,7 +10,7 @@ re-marked journey and Shipti's harbor promise settlement; the suite proves every
 in `src/engine/scenarios` is run. The six real-app sessions at 1280 and 768 have their
 console, page-error and failed-request output triaged clean, with no page overflow. A
 fresh `pnpm build` emits the authored packs as one `content-index.json` asset; the
-initial JS bundle measures 240.27 kB gzip against the unchanged 400,000 B `perf:budget`
+initial JS bundle measures 240.33 kB gzip against the unchanged 400,000 B `perf:budget`
 ceiling. The map measures 1.0 viewport heights at both widths against its tightened 1.02
 ceiling; the build does not inline the 594 pack JSON files into the entry, and the app
 waits for the index at startup before it renders.
@@ -50,7 +50,7 @@ The title no longer uses a scrim. Its band is opaque and confined to the text si
 portrait, thumbnail and backdrop carry no `filter`, `backdrop-filter`, blend mode or
 translucent colour layer, so the picture is seen as painted.
 
-The collapse cut `src/ui/theme.css` from 8,757 lines to 7,783 (974 fewer, 11.1%) and
+The collapse cut `src/ui/theme.css` from 8,757 lines to 7,724 (1,033 fewer, 11.8%) and
 removed the superseded parchment, pine/verdigris and middle-ground palette blocks rather
 than stacking another override. `ui:check` now fails a surface token with zero or two
 owners, a literal non-token background or pseudo-element overlay on a named surface, the

@@ -106,5 +106,5 @@ The fixed patrol, checkpoint and forced-stop scripts
   one on a coast or approach leg. No patrol was drawn without the contraband.
 - Scripted: five Emar crossings with the witness promise open drew eight scripted
   ambush variants; with no thread open, none were eligible.
-- All 219 headless scenarios pass, including the 45-step Act I chain and its three
+- All 217 headless scenarios pass, including the 45-step Act I chain and its three
   save checkpoints.

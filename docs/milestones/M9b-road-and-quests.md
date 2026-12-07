@@ -1,6 +1,12 @@
 # M9b — The road and the threads
 
-**Wave 2b · Active · follows M9-T08b · Depends on:** the M9 travel spine, situations and
+**Status: closed 2026-12-07 — folded into M9f.** Plan v12 replaced this milestone's
+fixed-stop road with generated travel. The implementation and its evidence now live in
+[M9f](M9f-generated-travel.md); the checkboxes below are the historical task list of the
+retired design, not open work. The shipped road is verified by `pnpm road:audit`
+(12 archetypes, 36 variants, 9 routes).
+
+**Wave 2b (historical) · follows M9-T08b · Depends on:** the M9 travel spine, situations and
 the storylet/condition machinery
 **Decision:** [ADR-0046](../DECISIONS/ADR-0046-the-road-is-an-event-chain.md)
 **Design:** [The road and the threads](../design/road-and-quests.md)

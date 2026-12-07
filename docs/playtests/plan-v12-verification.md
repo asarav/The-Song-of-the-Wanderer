@@ -11,15 +11,15 @@ the gates are green. The named limits are at the end.
 
 ## Gate
 
-`pnpm check` — 44/44 gates passed. The test tier runs 2,767 tests in 164 files; the
+`pnpm check` — 44/44 gates passed. The test tier runs 2,778 tests in 164 files; the
 scenario suite runs all 217 checked-in fixtures in `src/engine/scenarios`.
 
 ```
 check - 44/44 gates passed
 ```
 
-The full `ui:check` measured six current surfaces at 1280 and 768 with 0 problems, and
-the production build emitted 240,140 B gzip of initial JS against the 400,000 B
+The full `ui:check` measured seven current surfaces at 1280 and 768 with 0 problems, and
+the production build emitted 240.33 kB gzip of initial JS against the 400,000 B
 ceiling. `story:audit` reads 3 places, 8 arcs, 11 contracts, 102 dialogues, 19 codex,
 53 journal and 3 rumors with 0 problems. `pnpm art:review --check` reads 265 plates,
 265 reviewed, 0 problems.
@@ -223,6 +223,7 @@ six reopened records were reviewed again.
 - The two “aboard” unknown rows end mid-crossing by design, as described above; they
   are not treated as arrival playthroughs.
 
-The M9 implementation and Plan v12 evidence are committed on `act-one-redesign` at
-`f10c55f`. This file remains the 2026-12-06 session record; later palette and cleanup
-commits are recorded in `STATUS.md` and `WORKLOG.md`.
+The M9 implementation and Plan v12 evidence were committed on `act-one-redesign` at
+`f10c55f`. This file remains the 2026-12-06 session record; the later palette, cleanup
+and reaudit work is recorded in `STATUS.md`, `WORKLOG.md` and
+`plan-v12-reaudit-2026-12-07.md`.

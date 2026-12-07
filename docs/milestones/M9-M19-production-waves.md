@@ -91,7 +91,9 @@ the Thread ledger answers what is open and where to return.
 
 ### M9b — The road and the threads (Gate C revision)
 
-**Status:** Active · **Decision:** ADR-0046
+**Status:** Closed 2026-12-07 — folded into M9f by Plan v12. The fixed-stop road below
+is retained as the historical Gate C revision; generated travel replaced it.
+**Decision:** ADR-0046
 
 **Goal:** make the journey the second half of the game. A route is a sequence of authored
 legs, not a fare and a cutscene. Encounters (marauders, patrols, abandoned cargo, people

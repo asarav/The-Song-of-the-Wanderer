@@ -58,9 +58,9 @@ added without a migration.
 - [x] A doubled distance doubles the days; a doubled pace halves them
   (`explore:audit`).
 - [x] Content with distance and pace replays identically from the same seed (the
-  scenario suite replays all 219 authored scenarios).
+  scenario suite replays all 217 authored scenarios).
 - [x] The authored day count remains the fallback when either field is absent
   (`explore:audit`).
 - [x] A gate checks that distance, pace and ground derive every day shown: this is
-  `explore:audit`; the separate `road:audit` named by M9f is not built yet and stays
-  with M9f.
+  `explore:audit`; the separate `road:audit` named by M9f is built and green
+  (12 archetypes, 36 variants, 9 routes).

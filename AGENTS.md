@@ -58,7 +58,7 @@ Do not read the whole specification. It is 2,000 lines; grep the section you nee
   follow their authored placement rules.
 - **Health:** `pnpm check` currently passes 44/44 gates, including `map:accuracy`,
   `road:audit`, `explore:audit`, `guardrail-audit` and `perf:budget` (initial JS
-  238,330 B gzip against the unchanged 400,000 B ceiling; the authored packs are one
+  238,572 B gzip against the unchanged 400,000 B ceiling; the authored packs are one
   fetched `content-index.json` asset). UI layouts are measured at 1280 and 768.
 
 ---
