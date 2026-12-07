@@ -362,6 +362,7 @@
       "evt.ugarit.yada-archive"
     ],
     "dialogues": [
+      "dlg.act1.curtain",
       "dlg.byblos.abiram.meet",
       "dlg.byblos.abiram.refused",
       "dlg.byblos.abiram.resolve",
@@ -466,6 +467,8 @@
       "dlg.emar.temple-count.refused"
     ],
     "journal": [
+      "journal.act1.curtain-people",
+      "journal.act1.curtain-road",
       "journal.act1.abiram-deferred",
       "journal.act1.belet-deferred",
       "journal.act1.hannu-deferred",

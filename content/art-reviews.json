@@ -2040,10 +2040,6 @@
           "hash": "e8c7c1d42410eb97"
         },
         {
-          "passage": "dialogue:dlg.emar.temple-count:close",
-          "hash": "321b736b9dd8e586"
-        },
-        {
           "passage": "dialogue:dlg.emar.temple-count:court",
           "hash": "e07d3d7a6e0b98a8"
         },
@@ -3683,8 +3679,20 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "dialogue:dlg.act1.curtain:gate",
+          "hash": "05d4ffa73a746d4a"
+        },
+        {
+          "passage": "dialogue:dlg.act1.curtain:kept",
+          "hash": "121fdced1befa8b7"
+        },
+        {
           "passage": "dialogue:dlg.mycena.klymenos:account",
           "hash": "f4dc03ded15428fb"
+        },
+        {
+          "passage": "journal:journal.act1.curtain-people",
+          "hash": "b04fc3922ac683f1"
         },
         {
           "passage": "place:dest.mycena",
@@ -3698,7 +3706,8 @@
       "verdict": "residual",
       "residuals": [
         "the plate is the emptied outer court only, while the beat goes on to the palace inside and the view from the top of the citadel",
-        "the matting is stacked outdoors by the doorway, where the alt places it"
+        "the matting is stacked outdoors by the doorway, where the alt places it",
+        "the steward counting jars and the smith arguing about tin are not in the emptied court plate"
       ],
       "date": "2026-12-05"
     },
@@ -3733,6 +3742,10 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "dialogue:dlg.act1.curtain:gate",
+          "hash": "05d4ffa73a746d4a"
+        },
+        {
           "passage": "dialogue:dlg.mycena.klymenos:account",
           "hash": "f4dc03ded15428fb"
         },
@@ -3749,8 +3762,10 @@
           "hash": "8c5e790fdaf7975c"
         }
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "the view from the top of the citadel, with the plain running to the sea, is prose only; the plate stays at the gate"
+      ],
       "date": "2026-12-07"
     },
     "art.mycena.grave": {
@@ -3782,6 +3797,18 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "dialogue:dlg.act1.curtain:gate",
+          "hash": "05d4ffa73a746d4a"
+        },
+        {
+          "passage": "dialogue:dlg.act1.curtain:going",
+          "hash": "9c2afe010966f61c"
+        },
+        {
+          "passage": "journal:journal.act1.curtain-road",
+          "hash": "85e234ebf02a58a5"
+        },
+        {
           "passage": "place:dest.mycena",
           "hash": "6e31a322e50ad087"
         },
@@ -3795,7 +3822,8 @@
         "several roofs read as pitched tile rather than flat mud and thatch",
         "the wall crown is crenellated",
         "the ramp below the gate is not visible; the way up reads as a track",
-        "a dark signature is painted in the lower left corner"
+        "a dark signature is painted in the lower left corner",
+        "the waiting woman below the citadel is named in the curtain, not shown in the place plate"
       ],
       "date": "2026-12-07"
     },
@@ -3862,12 +3890,22 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "dialogue:dlg.act1.curtain:going",
+          "hash": "9c2afe010966f61c"
+        },
+        {
+          "passage": "journal:journal.act1.curtain-road",
+          "hash": "85e234ebf02a58a5"
+        },
+        {
           "passage": "plate:art.mycena.market",
           "hash": "fe6667ede9da3096"
         }
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "the journal's line about the sea beyond the plain is prose only; the plate is the market ground it is seen from"
+      ],
       "date": "2026-12-05"
     },
     "art.mycena.workshop": {
@@ -6851,6 +6889,10 @@
           "hash": "bb41bcd7f60d2de0"
         },
         {
+          "passage": "dialogue:dlg.act1.curtain:kept",
+          "hash": "121fdced1befa8b7"
+        },
+        {
           "passage": "dialogue:dlg.journey.exhaustion:stock",
           "hash": "47a88134919a8022"
         },
@@ -6871,6 +6913,10 @@
           "hash": "4b3daa590790c4f9"
         },
         {
+          "passage": "journal:journal.act1.curtain-people",
+          "hash": "b04fc3922ac683f1"
+        },
+        {
           "passage": "journal:journal.slice.rumour",
           "hash": "1cb32f4afbd7b246"
         },
@@ -6887,7 +6933,8 @@
       "residuals": [
         "the citadel on the hill reads as a stone castle with corner towers",
         "the ship's high curved stem and square sail read closer to a later coaster",
-        "the Shipti harbor beat's upturned trough and net are not shown in this place plate"
+        "the Shipti harbor beat's upturned trough and net are not shown in this place plate",
+        "the curtain remembers the harbor from Mycenae; the plate is the memory's setting, not the arrival"
       ],
       "date": "2026-12-06"
     },

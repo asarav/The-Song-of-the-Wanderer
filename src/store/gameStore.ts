@@ -20,6 +20,7 @@ import { newGame } from '@engine/kernel'
 import { reduce } from '@engine/kernel'
 import { deserialize, SaveError, serialize } from '@engine/save'
 import { DEFAULT_DIFFICULTY, type Difficulty, type GameState } from '@engine/state'
+import { formatDisplayDate } from '@engine/time'
 import { deriveDayReport, type DayReport } from '@engine/views'
 import { loadContentIndex } from './content'
 import { appendDialogueLog, type DialogueLogEntry } from './dialogueLog'
@@ -316,6 +317,32 @@ function promiseConfirmation(events: SequencedEvent[], index: ContentIndex): str
     : `${name} owes you: ${opened.text}. It is in your journal.`
 }
 
+/** A road someone has just told you about is a discovery; name it where it happens. */
+function routeConfirmation(events: SequencedEvent[], index: ContentIndex): string | null {
+  const learned = eventsOfType(events, 'RouteLearned')[0]
+  if (!learned) return null
+  const route = index.routes.get(learned.route)
+  return `Road learned — ${route?.name ?? learned.route} is open. It is on the Roads sheet.`
+}
+
+/**
+ * A missed sailing takes the fare. The engine already records the loss; say it before the
+ * booking card disappears, or the player only sees silver gone and no reason.
+ */
+function passageConfirmation(events: SequencedEvent[], index: ContentIndex): string | null {
+  const missed = eventsOfType(events, 'PassageMissed')[0]
+  if (missed) {
+    const route = index.routes.get(missed.route)
+    return `${route?.name ?? 'The passage'} left without you on ${formatDisplayDate(missed.day)}. The fare is lost.`
+  }
+  const cancelled = eventsOfType(events, 'PassageCancelled')[0]
+  if (cancelled) {
+    const route = index.routes.get(cancelled.route)
+    return `${route?.name ?? 'The passage'} was cancelled. ${cancelled.refund} shekels returned.`
+  }
+  return null
+}
+
 let passages = 0
 let soundCues = 0
 let exits = 0
@@ -532,6 +559,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
       regardConfirmation(result.events, index),
       factionConfirmation(result.events, index),
       promiseConfirmation(result.events, index),
+      routeConfirmation(result.events, index),
+      passageConfirmation(result.events, index),
     ].filter((line): line is string => Boolean(line))
 
     set({

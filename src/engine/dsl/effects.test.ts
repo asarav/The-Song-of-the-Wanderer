@@ -345,12 +345,14 @@ describe('world state', () => {
     const opened = run([{ closeRoute: 'route.ugarit-cyprus' }, { unlockRoute: 'route.ugarit-cyprus' }])
     expect(opened.state.world.routeStates['route.ugarit-cyprus']).toBe('open')
     expect(opened.state.knowledge.knownRoutes).toContain('route.ugarit-cyprus')
+    expect(opened.events).toContainEqual({ type: 'RouteLearned', route: 'route.ugarit-cyprus' })
 
     const twice = run([
       { unlockRoute: 'route.ugarit-cyprus' },
       { unlockRoute: 'route.ugarit-cyprus' },
     ])
     expect(twice.state.knowledge.knownRoutes.filter((id) => id === 'route.ugarit-cyprus')).toHaveLength(1)
+    expect(twice.events.filter((event) => event.type === 'RouteLearned')).toHaveLength(1)
   })
 
   it('learns both coasts when a crossing is told, and the fog survives a save', () => {

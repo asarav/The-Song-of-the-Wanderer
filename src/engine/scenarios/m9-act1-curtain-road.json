@@ -1,0 +1,44 @@
+{
+  "id": "scenario.m9.act1.curtain.road",
+  "seed": "m9-act1-curtain-road-001",
+  "newGame": true,
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.mycena",
+    "money": 40,
+    "capacity": 20,
+    "health": 8
+  },
+  "commands": [
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-the-names",
+      "dialogue": "dlg.act1.curtain",
+      "node": "gate"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-down-to-the-harbor",
+      "dialogue": "dlg.act1.curtain",
+      "node": "going"
+    }
+  ],
+  "assert": [
+    {
+      "path": "player.flags.act1.curtain",
+      "equals": true
+    },
+    {
+      "path": "player.flags.act1.ending.road",
+      "equals": true
+    },
+    {
+      "path": "knowledge.journalEntries",
+      "contains": "journal.act1.curtain-road"
+    },
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

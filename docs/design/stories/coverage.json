@@ -157,5 +157,9 @@
   },
   "dlg.mycena.klymenos": {
     "story": "m9-new-harbors"
+  },
+  "dlg.act1.curtain": {
+    "legacy": true,
+    "reason": "The Act I curtain is a closeout, not a room with a want: it names what the first road made and records the ending the player chooses. Its card and act1-closeout.test.ts cover it."
   }
 }

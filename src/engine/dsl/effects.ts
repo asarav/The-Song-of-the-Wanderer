@@ -1040,6 +1040,8 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
       // otherwise the map and travel screens still say you have never heard of it.
       if (!ctx.state.knowledge.knownRoutes.includes(route)) {
         ctx.state.knowledge.knownRoutes.push(route)
+        // The grant is a beat the player can see, not only a new row on the Roads sheet.
+        ctx.events.push({ type: 'RouteLearned', route })
       }
       // A crossing someone has told you about names both coasts. Learning the road
       // is learning where it lands, so the fog at those marks clears as knowledge.

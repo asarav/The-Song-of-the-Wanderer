@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { deserialize, serialize } from '@engine/save'
 import { createInitialState } from '@engine/state'
+import { formatDisplayDate } from '@engine/time'
 import { AUTOSAVE_KEY, SAVE_KEY, hasSavedJourney, screenAfter, useGameStore } from './gameStore'
 
 const start = () => useGameStore.getState().start({ seed: 'store-test-001' })
@@ -247,6 +248,48 @@ describe('game store', () => {
     })
 
     expect(useGameStore.getState().feedback).toBe('The palace at Ugarit will remember the favour.')
+  })
+
+  it('announces a road the moment it is learned', () => {
+    const state = createInitialState({ seed: 'store-route', location: 'dest.ugarit' })
+    state.narrative.pending = {
+      kind: 'dialogue',
+      dialogue: 'dlg.ugarit.tiro.passage',
+      node: 'price',
+    }
+    useGameStore.setState({ state, screen: 'scene', feedback: null })
+
+    useGameStore.getState().dispatch({
+      type: 'chooseChoice',
+      choiceId: 'i-will-think-on',
+      dialogue: 'dlg.ugarit.tiro.passage',
+      node: 'price',
+    })
+
+    expect(useGameStore.getState().state?.knowledge.knownRoutes).toContain('route.ugarit-cyprus')
+    expect(useGameStore.getState().feedback).toBe(
+      'Road learned — The Cyprus crossing is open. It is on the Roads sheet.',
+    )
+  })
+
+  it('says when a booked passage leaves without the traveller', () => {
+    const state = createInitialState({ seed: 'store-booking', location: 'dest.ugarit', money: 100 })
+    state.narrative.booking = {
+      route: 'route.ugarit-cyprus',
+      service: 'service.ugarit.merchant-sailing',
+      mode: 'mode.coastal',
+      owner: 'char.ugarit.tiro',
+      departureDay: 1,
+      farePaid: 8,
+    }
+    useGameStore.setState({ state, screen: 'map', feedback: null })
+
+    useGameStore.getState().dispatch({ type: 'advanceTime', days: 2 })
+
+    expect(useGameStore.getState().state?.narrative.booking).toBeNull()
+    expect(useGameStore.getState().feedback).toBe(
+      `The Cyprus crossing left without you on ${formatDisplayDate(1)}. The fare is lost.`,
+    )
   })
 
   it('reports a rejection without changing the state', () => {

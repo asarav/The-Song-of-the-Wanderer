@@ -33,10 +33,23 @@
           "next": "court"
         },
         {
-          "id": "leave-it",
+          "id": "stay-silent",
           "intent": "deflect",
-          "text": "(Step back and let the yard decide.)",
-          "next": "close"
+          "text": "Say nothing and let the palace copy stand.",
+          "effects": [
+            {
+              "flag": "emar.count-silent"
+            },
+            {
+              "relationship": {
+                "character": "char.emar.belessunu",
+                "dimension": "trust",
+                "delta": -1
+              }
+            }
+          ],
+          "outcome": "The clerk reads the palace copy into the record. Bēlessunu sets her tablet face down.",
+          "next": null
         }
       ]
     },
@@ -109,40 +122,7 @@
           ],
           "outcome": "She gives the count without raising her voice. The clerk writes, and the eldest man watches her write it.",
           "next": null
-        },
-        {
-          "id": "stay-silent",
-          "intent": "deflect",
-          "text": "Say nothing and let the palace copy stand.",
-          "effects": [
-            {
-              "flag": "emar.count-silent"
-            },
-            {
-              "relationship": {
-                "character": "char.emar.belessunu",
-                "dimension": "trust",
-                "delta": -1
-              }
-            }
-          ],
-          "outcome": "The clerk reads the palace copy into the record. Bēlessunu sets her tablet face down.",
-          "next": null
         }
-      ]
-    },
-    "close": {
-      "text": "You step back into the shade. The eldest man calls the next case, and the two tablets stay on the bench where anyone can read them.",
-      "choices": [
-        {
-          "id": "go",
-          "intent": "reveal",
-          "text": "Go.",
-          "next": null
-        }
-      ],
-      "beatArt": [
-        "art.emar.elders-court"
       ]
     }
   },
@@ -157,7 +137,7 @@
       "consequence": "The temple's number is never entered, and the palace copy goes upriver alone."
     },
     "exit": {
-      "node": "choice",
+      "node": "open",
       "choice": "stay-silent",
       "returnTo": "the elders' court before the count closes",
       "trace": "journal.emar.count-failed"

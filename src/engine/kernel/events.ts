@@ -111,6 +111,7 @@ export type DomainEvent =
   | { type: 'CharacterMoved'; character: string; from: string; to: string }
   | { type: 'CharacterStatusChanged'; character: string; status: CharacterStatus }
   | { type: 'RouteStateChanged'; route: string; state: RouteState }
+  | { type: 'RouteLearned'; route: string }
   | { type: 'DestinationStateChanged'; destination: string; state: string; active: boolean }
   | { type: 'MigrationRecorded'; group: string; from: string; to: string }
   | { type: 'ArcAdvanced'; arc: string; beat: string }

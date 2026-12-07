@@ -144,6 +144,18 @@
     "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
   },
   {
+    "flag": "act1.curtain",
+    "reason": "Terminal Act I flag: records that the traveller reached the curtain at Mycenae and chose how the act closes; the ending flag and journal entry carry the outcome, and no later condition branches on it yet."
+  },
+  {
+    "flag": "act1.ending.people",
+    "reason": "Terminal Act I flag: the people-first ending chosen at the curtain; the journal entry is the player-facing record, and M10 may read it when Act II opens."
+  },
+  {
+    "flag": "act1.ending.road",
+    "reason": "Terminal Act I flag: the road-first ending chosen at the curtain; the journal entry is the player-facing record, and M10 may read it when Act II opens."
+  },
+  {
     "flag": "ada.hosted-guest",
     "reason": "Terminal slice flag: records that Ada took the traveller in on the yard's account; the promise and obligation carry the outcome."
   },

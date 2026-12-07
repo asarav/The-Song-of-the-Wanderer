@@ -1,0 +1,16 @@
+{
+  "id": "journal.act1.curtain-people",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "What I am carrying",
+  "text": "At Mycenae I stopped at the top of the road and named the people it had left me owing. The harbor clerk with the letter. The smith with the copper share. Bēlessunu and her tablet. None of them wanted the whole world from me. Each wanted one thing, and I remember what it was.\n\nThe road south can wait a day.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The traveller's own note at the Act I curtain."
+  },
+  "beatArt": [
+    "art.mycena.court",
+    "art.ugarit.harbour"
+  ]
+}

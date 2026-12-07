@@ -968,6 +968,27 @@
     "voice": "bureaucratic, numbers before names, dry mercy",
     "forbidden": "a speech about justice; a hidden true culprit; a punishment loop"
   },
+  "dlg.act1.curtain": {
+    "who": "The traveller, the steward counting jars, the smith arguing about tin, and the names the road has left owing",
+    "nodes": [
+      "gate",
+      "kept",
+      "going"
+    ],
+    "wants": "The traveller: to know what the first road has made of them before the next one begins",
+    "knows": "The names carried from Ugarit, Cyprus and Emar; which promises are settled, broken or still open",
+    "conceals": "That the next road has no name yet",
+    "wontSay": "Which ending is the better one",
+    "changes": [
+      {
+        "effect": "flag",
+        "text": "the act closes on the people or on the road; the chosen ending also writes its journal entry"
+      }
+    ],
+    "understand": "The two answers are not a tally: naming the people keeps them close, leaving the names keeps the road open; both close the act",
+    "voice": "Plain, unhurried, the traveller's own reckoning; no oracle",
+    "forbidden": "a scoreboard of deeds; a promise resolved by the curtain itself; a future region announced as implemented content"
+  },
   "dlg.byblos.abiram.meet": {
     "who": "Abiram, the traveller",
     "nodes": [

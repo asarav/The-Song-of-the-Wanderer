@@ -1,0 +1,96 @@
+{
+  "id": "dlg.act1.curtain",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "start": "gate",
+  "scene": {
+    "goal": "Decide what the first road has made of you.",
+    "obstacle": "The road ends at Mycenae, and the next one has no name yet.",
+    "turn": "You choose what to carry forward: the people or the road.",
+    "stakes": "What the journey has meant, and who it leaves you owing."
+  },
+  "nodes": {
+    "gate": {
+      "text": "The road comes up through the Argolid between olive slopes and dry stone walls, and then the citadel is above you: a wall of enormous blocks, a gate with two lions over it, and a ramp that turns before it lets you in. From the top you can see the whole plain to the sea.\n\nThis is the far end of the road you were given. Behind you are Ugarit's harbor, the crossing to Cyprus, the river court at Emar, and every road you chose or refused between them. The world has not stopped for any of it. A steward is counting jars in the yard. A smith is arguing about tin. Somewhere below, a woman is waiting for someone who has not come.\n\nYou have carried names and promises over water, through gates and past men who wanted a price. Some of those promises are settled. Some are broken. Some are still open, and will keep until you come back. That is what an act is: not a clean account, but a road you can look back along.",
+      "beatArt": [
+        "art.mycena.hero",
+        "art.mycena.court",
+        "art.mycena.gate"
+      ],
+      "choices": [
+        {
+          "id": "name-what-you-carry",
+          "intent": "reveal",
+          "text": "Name what you are carrying.",
+          "effects": [
+            {
+              "flag": "act1.curtain"
+            },
+            {
+              "flag": "act1.ending.people"
+            }
+          ],
+          "journal": "journal.act1.curtain-people",
+          "outcome": "You name the people the road has left you owing.",
+          "next": "kept"
+        },
+        {
+          "id": "leave-the-names",
+          "intent": "deflect",
+          "text": "Leave the names for the road.",
+          "effects": [
+            {
+              "flag": "act1.curtain"
+            },
+            {
+              "flag": "act1.ending.road"
+            }
+          ],
+          "journal": "journal.act1.curtain-road",
+          "outcome": "You leave the names where they were made and take the next road.",
+          "next": "going"
+        }
+      ]
+    },
+    "kept": {
+      "text": "You name them to yourself without turning it into a tally: the harbor clerk who trusted you with a letter, the smith whose copper share is still not settled, the woman in Emar who set her tablet face down. None of them asked you to carry the whole world. Each asked for one thing, and the thing was small and exact.\n\nThe road south can wait a day. The people cannot be counted from a distance, and that is the difference between a journey and a ledger.",
+      "beatArt": [
+        "art.mycena.court",
+        "art.ugarit.harbour"
+      ],
+      "ending": true,
+      "choices": [
+        {
+          "id": "go-down-to-the-harbor",
+          "intent": "reveal",
+          "text": "Go down to the harbor.",
+          "next": null
+        }
+      ]
+    },
+    "going": {
+      "text": "You do not count them. The names are still there, in the places where they were spoken, and a road is a way of keeping them without carrying them all at once. The palace yard is loud with ordinary work. A boy runs past with a jar and does not look up.\n\nBeyond the plain the sea goes south. You have not seen the Nile mouth, and neither has anyone you can ask here. That is reason enough.",
+      "beatArt": [
+        "art.mycena.hero",
+        "art.mycena.market"
+      ],
+      "ending": true,
+      "choices": [
+        {
+          "id": "go-down-to-the-harbor",
+          "intent": "reveal",
+          "text": "Go down to the harbor.",
+          "next": null
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [
+      "Mycenae excavation reports, general",
+      "Late Bronze Age Argolid palace economy, general"
+    ],
+    "notes": "The curtain is invented drama at a documented citadel. It names no future region as implemented content; the next road remains M10 work."
+  }
+}

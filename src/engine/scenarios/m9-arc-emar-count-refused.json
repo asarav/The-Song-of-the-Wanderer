@@ -31,15 +31,9 @@
     },
     {
       "type": "chooseChoice",
-      "choiceId": "lay-the-count",
-      "dialogue": "dlg.emar.temple-count",
-      "node": "open"
-    },
-    {
-      "type": "chooseChoice",
       "choiceId": "stay-silent",
       "dialogue": "dlg.emar.temple-count",
-      "node": "choice"
+      "node": "open"
     },
     {
       "kind": "runDirector"

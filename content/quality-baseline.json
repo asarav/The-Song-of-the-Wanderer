@@ -1388,15 +1388,6 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.emar.temple-count",
-      "node": "close/go",
-      "message": "answer \"go\" at node \"close\" is never chosen by a scenario",
-      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
-      "reviewBy": "2027-06-04"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.emar.temple-count",
       "node": "court/back-to-the-count",
       "message": "answer \"back-to-the-count\" at node \"court\" is never chosen by a scenario",
       "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
@@ -1408,15 +1399,6 @@
       "entity": "dlg.emar.temple-count",
       "node": "open/ask-who-hears-this",
       "message": "answer \"ask-who-hears-this\" at node \"open\" is never chosen by a scenario",
-      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
-      "reviewBy": "2027-06-04"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.emar.temple-count",
-      "node": "open/leave-it",
-      "message": "answer \"leave-it\" at node \"open\" is never chosen by a scenario",
       "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
       "reviewBy": "2027-06-04"
     },
@@ -3928,15 +3910,6 @@
       "entity": "dlg.ugarit.shipti-brother",
       "node": "harbor/keep-the-words",
       "message": "answer \"keep-the-words\" at node \"harbor\" is never chosen by a scenario",
-      "reason": "Act I audit added authored follow-through choices: Ada and Amnit promise-due mornings, Shaggar's credit counsel and repayment, Shipti's brother meeting, Belessunu's feast-measure handover, and Sibtu's roof work. Their parent promise or contract paths are authored and the remaining answer branches are kept for player expression rather than a one-scene fixture.",
-      "reviewBy": "2027-06-04"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.ugarit.shipti-brother",
-      "node": "harbor/tell-him-she-has-not-forgiven",
-      "message": "answer \"tell-him-she-has-not-forgiven\" at node \"harbor\" is never chosen by a scenario",
       "reason": "Act I audit added authored follow-through choices: Ada and Amnit promise-due mornings, Shaggar's credit counsel and repayment, Shipti's brother meeting, Belessunu's feast-measure handover, and Sibtu's roof work. Their parent promise or contract paths are authored and the remaining answer branches are kept for player expression rather than a one-scene fixture.",
       "reviewBy": "2027-06-04"
     },

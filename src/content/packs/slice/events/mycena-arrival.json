@@ -21,6 +21,8 @@
   "priority": 100,
   "major": true,
   "once": true,
+  "scene": "dlg.act1.curtain",
+  "place": "act.mycena.gate",
   "effects": [
     {
       "flag": "act1.seen.mycena"

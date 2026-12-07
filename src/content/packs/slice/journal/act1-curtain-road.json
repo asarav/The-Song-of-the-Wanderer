@@ -1,0 +1,16 @@
+{
+  "id": "journal.act1.curtain-road",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The next road",
+  "text": "At Mycenae I did not count the names. They are still in the places where they were spoken. A road is a way of keeping them without carrying them all at once.\n\nBeyond the plain the sea goes south. I have not seen the Nile mouth. That is reason enough.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The traveller's own note at the Act I curtain."
+  },
+  "beatArt": [
+    "art.mycena.hero",
+    "art.mycena.market"
+  ]
+}
