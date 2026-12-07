@@ -72,6 +72,7 @@ import {
   exertionOf,
   journeyFare,
   legCost,
+  plannedDays,
   roadActionOptions,
 } from '@engine/world'
 import { deriveScene } from '@engine/narrative'
@@ -3466,14 +3467,28 @@ function Roads({ onClose }: { onClose: () => void }) {
     : undefined
 
   const cheapestFare = (route: (typeof routes)[number]) => {
-    const fares = [
-      ...route.modes.map((mode) => journeyFare(state, mode)),
-      ...route.services.map((service) => service.fare),
-    ]
+    // A route with scheduled services offers those places, not the authored modes: quote
+    // the fare the player can actually pay rather than a cheaper mode kept for fallback.
+    const offered = route.services.filter((service) => service.available && !service.cancelled)
+    const services = offered.length > 0 ? offered : route.services
+    const fares =
+      services.length > 0
+        ? services.map((service) => service.fare)
+        : route.modes.map((mode) => journeyFare(state, mode))
     return fares.length > 0 ? Math.min(...fares) : null
   }
-  const quickestDays = (route: (typeof routes)[number]) =>
-    Number.isFinite(route.days) ? route.days : null
+  const quickestDays = (route: (typeof routes)[number]) => {
+    const offered = route.services.filter((service) => service.available && !service.cancelled)
+    const services = offered.length > 0 ? offered : route.services
+    if (services.length === 0) return Number.isFinite(route.days) ? route.days : null
+    const authored = index.routes.get(route.id)
+    if (!authored) return Number.isFinite(route.days) ? route.days : null
+    const days = services.map((service) => {
+      const mode = authored.modes.find((entry) => entry.id === service.mode)
+      return mode ? plannedDays(state, authored, mode) : route.days
+    })
+    return Math.min(...days)
+  }
 
   if (routes.length === 0) {
     return (
@@ -3529,8 +3544,10 @@ function Roads({ onClose }: { onClose: () => void }) {
                     <span className="road-board-terms">
                       {route.usable ? (
                         <>
-                          {days !== null ? `${days} ${days === 1 ? 'day' : 'days'}` : 'Scheduled'}
-                          {fare !== null ? ` · from ${shekels(fare)}` : ''}
+                          {days !== null
+                            ? `${days} ${days === 1 ? 'day' : 'days'} fastest`
+                            : 'Scheduled'}
+                          {fare !== null ? ` · fares from ${shekels(fare)}` : ''}
                         </>
                       ) : (
                         'Closed'
@@ -3550,6 +3567,8 @@ function Roads({ onClose }: { onClose: () => void }) {
     )
   }
 
+  const focusedDays = quickestDays(focused)
+  const focusedFare = cheapestFare(focused)
   const options = focused.services.length > 0 ? 'scheduled' : 'modes'
   const serviceEntries = focused.services.map((service) => {
     const bookedHere = booking?.service === service.id
@@ -3653,6 +3672,12 @@ function Roads({ onClose }: { onClose: () => void }) {
         {focused.risk ? ` · ${focused.risk} risk` : ''}
         {focused.usable ? '' : ` · ${focused.reason ?? 'Not open'}`}
       </p>
+      <p className="route-terms">
+        {focusedDays !== null
+          ? `${focusedDays} ${focusedDays === 1 ? 'day' : 'days'} fastest`
+          : 'Scheduled'}
+        {focusedFare !== null ? ` · fares from ${shekels(focusedFare)}` : ''}
+      </p>
 
       {booking && booking.route === focused.id ? (
         <aside className="passage-booking" aria-label="Booked passage">
@@ -3729,6 +3754,8 @@ function Roads({ onClose }: { onClose: () => void }) {
         ) : (
           <ul className="route-mode-list">
             {focused.modes.map((mode) => {
+              const route = index.routes.get(focused.id)
+              const days = route ? plannedDays(state, route, mode) : mode.days
               const exertion = exertionOf(mode)
               const supplies = legCost(state, mode)
               const tooWeary = state.player.health < exertion
@@ -3761,7 +3788,7 @@ function Roads({ onClose }: { onClose: () => void }) {
                   <dl className="option-facts">
                     <div>
                       <dt>Days</dt>
-                      <dd>{mode.days}</dd>
+                      <dd>{days}</dd>
                     </div>
                     <div>
                       <dt>Fare</dt>

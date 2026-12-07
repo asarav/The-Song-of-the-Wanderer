@@ -3,18 +3,21 @@
 **Session type:** automated and agent verification, not human evidence.
 **Scope:** the approved Plan v12 build order, M9d–M9h, the closed M9b/M9c path, the
 Act I playtest closeout, and M10's status as the next milestone.
-**Implementation/evidence HEAD:** `810691062beac68cc642c84b357e2ffdd9950a48`. **Reaudit record commit:** `b12f0ecd35261d0f634ed64f31e2062e7bb590f7`.
+**Implementation/evidence HEAD:** `__IMPLEMENTATION_COMMIT__`. **Reaudit record commit:** `__RECORD_COMMIT__`.
+**Final HEAD after the pin:** tag `plan-v12-closeout`.
 **Previous checks:** `846ad96` removed the retired page-tab styles; `c6dc48d` fixed
 the thread ledger's arc endings and renamed the stale road-gate scenario; `a002403`
 refreshed the Act I evidence; `9ae81a7` added the compliant E4 Emar run. E5 ran on the
-closeout working tree and is committed with this record.
+closeout working tree and is committed with this record. `8106910` closed the five
+findings; `b12f0ec`/`437f460` are the earlier record and its pin. The closeout
+correction re-ran every gate and evidence file at the tree named above.
 
 ## Verdict
 
 Plan v12 is implemented and its named gates are green. At the measured tree the full
-gate is **44/44**; the suite has **2,786 tests in 165 files** and **219 checked-in
-scenario fixtures**; the production build is **240.47 kB gzip** of initial JS, with
-`perf:budget` measuring **238,711 B**; all five direction audits and `guardrail-audit`
+gate is **44/44**; the suite has **2,789 tests in 165 files** and **219 checked-in
+scenario fixtures**; the production build is **240.66 kB gzip** of initial JS, with
+`perf:budget` measuring **238,886 B**; all five direction audits and `guardrail-audit`
 are at 0 problems.
 
 The five playtest findings recorded against the tree are closed at this commit, each
@@ -23,20 +26,20 @@ with a scenario or test that holds it:
 | Finding | What the game now does | Fixture |
 | --- | --- | --- |
 | The Act I curtain was absent | First arrival at Mycenae presents `dlg.act1.curtain` at `act.mycena.gate`; the two authored endings set `act1.curtain` plus `act1.ending.people`/`act1.ending.road` and write their journal entry | `m9-act1-curtain`, `m9-act1-curtain-road`, `act1-closeout.test.ts`; the generated matrix's known-crossing run ends in `dlg.act1.curtain` |
-| A learned route was silent | `unlockRoute` emits `RouteLearned`; the store confirms it as a visible status line on the Roads sheet | `effects.test.ts`, `gameStore.test.ts` |
-| A booked passage could lapse silently | `PassageMissed` and `PassageCancelled` become a visible confirmation with the route, the date and the lost fare or refund | `gameStore.test.ts` |
+| A learned route was silent | `unlockRoute` emits `RouteLearned` once; the store confirms it as a rendered status line on the Roads sheet | `effects.test.ts`, `gameStore.test.ts`, `App.render.test.tsx` |
+| A booked passage could lapse silently | `PassageMissed` and `PassageCancelled` become a rendered confirmation with the route, the date and the fare amount lost or refunded | `gameStore.test.ts`, `App.render.test.tsx` |
 | The Emar refusal was reachable only behind “tell” | The refusal is an answer at the court's opening node (`stay-silent`), not a nested branch | `m9-arc-emar-count-refused`, `act1-closeout.test.ts` |
 | “Step back and let the yard decide” looped with no effect | The no-op node and answer are removed; a refusal sets `emar.count-silent` and closes the scene | `act1-closeout.test.ts` |
 
-No playtest finding on the Plan v12 record is now open. B21's closing scene is present
+No closeout finding on the Plan v12 record is now open. B21's closing scene is present
 and closes `promise.emar.count`; its two-day-pass deferral remains a documented
 limitation of `runDirector`, not an unresolved finding, and a player who leaves before
-it still ends the act without the scene. E5 adds six observations of its own — a
-closed-debt line whose note blames the purse, a displaced greeting, no journal line for
-a settled debt, an untested gate branch, road-card wording and a hot-reload landing.
-They are recorded in that file as design, copy and dev-server notes; none is an engine
-defect or a named Plan v12 gate, and none was among the recorded closeout findings. M10
-is the next milestone and was not started.
+it still ends the act without the scene. E5's six observations are now disposed of,
+not merely listed: the false purse note and the road terms are corrected; the displaced
+greeting and the missing debt journal line are recorded as design; the 3-shekel gate
+branch is a named coverage gap; the hot-reload landing is a dev-server artifact. None
+is an engine defect or a named Plan v12 gate. M10 is the next milestone and was not
+started.
 
 ## Build-order audit
 
@@ -65,10 +68,10 @@ is the next milestone and was not started.
 | Story | `pnpm story:audit` | 3 places, 8 arcs, 11 contracts, 103 dialogues, 19 codex, 55 journal, 3 rumors, 0 problems |
 | Explore | `pnpm explore:audit` | 21 commands, 0 problems |
 | Guardrail | `pnpm guardrail-audit` | 13/13 checks pass |
-| Full gate | `pnpm check` | 44/44 gates passed in 24.1s |
-| Tests | `pnpm test` | 165 files, 2,786 tests passed |
-| Build | `pnpm build` | 240.47 kB gzip initial JS |
-| Performance | `pnpm perf:budget` | 5/5 budgets; 238,711 B gzip bundle |
+| Full gate | `pnpm check` | 44/44 gates passed (25.3s on this check; timing varies) |
+| Tests | `pnpm test` | 165 files, 2,789 tests passed |
+| Build | `pnpm build` | 240.66 kB gzip initial JS |
+| Performance | `pnpm perf:budget` | 5/5 budgets; 238,886 B gzip bundle |
 | Art | `pnpm art:review --check` | 265 plates, 265 reviewed, 0 legacy, 0 problems |
 
 ## Playtest evidence disposition
@@ -110,12 +113,13 @@ the running app by the paths named in the content:
   learned; `routeConfirmation` turns it into
   “Road learned — {route} is open. It is on the Roads sheet.” `effects.test.ts` asserts
   exactly one event on the first grant and none on a repeat; `gameStore.test.ts`
-  asserts the visible status line from a real Tiro answer.
-- **Booking lapse.** The engine already recorded `PassageMissed` and
-  `PassageCancelled`; the store now reads them and says which passage left, on what
-  date, and that the fare is lost (or that a cancellation refunded the fare).
-  `gameStore.test.ts` waits past a real booking and asserts both the cleared booking
-  and the message.
+  asserts the status line from a real Tiro answer; `App.render.test.tsx` dispatches
+  that answer and finds the line in the rendered `role="status"` output.
+- **Booking lapse.** `PassageMissed` carries the fare paid, so the store can say which
+  passage left, on what date, and the amount lost (a cancellation says the amount
+  refunded). `gameStore.test.ts` waits past a real booking; `App.render.test.tsx`
+  dispatches the same wait and finds the date and “The 8-shekel fare is lost.” in the
+  rendered status output.
 - **Emar refusal.** `stay-silent` is the third answer at the court's opening node
   (“Say nothing and let the palace copy stand.”), sets `emar.count-silent`, moves
   Bēlessunu's trust and closes the scene. `m9-arc-emar-count-refused` takes it
@@ -133,9 +137,18 @@ Other rechecked items keep their earlier dispositions:
   as `broken` at `closedDay: 18`. E5 took the tell branch on the closeout content: the
   `settled` beat stayed `offscreen` on the pass to 17, the settled scene presented on
   the pass to 18, and the promise closed `settled` at `closedDay: 18` with journal
-  *Eight measures*. `director.ts` transitions the beat and excludes the arc from the
-  same pass, so the next pass presents it. The current refusal path is
-  `m9-arc-emar-count-refused`.
+  *Eight measures*. The mechanism is exact: `runDirector` transitions a
+  `player-present` beat to its next step on the first day pass, adds the arc to
+  `transitioned`, and skips that arc in the same pass (`director.ts`); the transition
+  leaves `lastAdvanced` at the choice day. On the second pass the arc is no longer in
+  `transitioned`, `lastAdvanced < day`, and `advanceBeat` presents the closing scene.
+  An instrumented refusal on the corrected tree confirmed it: after one pass, day 121,
+  `pending` is null and the arc is `refused`/`offscreen`; after the second, day 122,
+  `pending` is `dlg.emar.temple-count.refused`/`refused` and visibility is
+  `player-present`. A player who leaves or boards before the second pass still never
+  sees it. Fixing this means changing the director's day-gated pacing for every arc or
+  restructuring the Emar arc, so it remains a recorded limit rather than a closeout
+  change. The current refusal path is `m9-arc-emar-count-refused`.
 - **Water at zero** applies `aff.thirst`/`aff.hunger` and clears them when supplied;
   the old “no penalty” wording is obsolete, though there is still no dedicated dry
   arrival scene.
@@ -147,7 +160,8 @@ Other rechecked items keep their earlier dispositions:
 
 - The 30 runs and three UI sessions are automated; no human playthrough is claimed.
 - B21's two-day-pass deferral and the chance to leave before the closing scene remain
-  a documented `runDirector` limitation. The scene itself plays and the promise closes.
+  a documented `runDirector` limitation. The scene itself plays and the promise closes;
+  the exact pass-by-pass state is in the B21 note above.
 - M10 is the next milestone and was not started.
 - Only the six reopened art plates were re-inspected in the earlier Act I pass; the
   current `art:review --check` validates the review records, not every picture again.

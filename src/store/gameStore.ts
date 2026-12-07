@@ -333,7 +333,8 @@ function passageConfirmation(events: SequencedEvent[], index: ContentIndex): str
   const missed = eventsOfType(events, 'PassageMissed')[0]
   if (missed) {
     const route = index.routes.get(missed.route)
-    return `${route?.name ?? 'The passage'} left without you on ${formatDisplayDate(missed.day)}. The fare is lost.`
+    const fare = missed.farePaid > 0 ? `The ${missed.farePaid}-shekel fare is lost.` : 'The fare is lost.'
+    return `${route?.name ?? 'The passage'} left without you on ${formatDisplayDate(missed.day)}. ${fare}`
   }
   const cancelled = eventsOfType(events, 'PassageCancelled')[0]
   if (cancelled) {

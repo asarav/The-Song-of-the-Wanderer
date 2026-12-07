@@ -265,7 +265,7 @@
               }
             ]
           },
-          "unavailableNote": "The line is four shekels, and your purse is not heavy enough.",
+          "unavailableNote": "The line is four shekels, and it is not yours to pay now.",
           "effects": [
             {
               "money": -4

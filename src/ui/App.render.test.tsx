@@ -23,7 +23,7 @@ import {
   storyletCandidates,
 } from '@engine/narrative'
 import { RngCursor } from '@engine/rng'
-import type { GameState } from '@engine/state'
+import { createInitialState, type GameState } from '@engine/state'
 import { useGameStore } from '@store/gameStore'
 import { App } from './App'
 import { findBritishSpellings, findMetaNotes } from './copyRules'
@@ -717,6 +717,69 @@ describe('the rendered interface over a seeded save', () => {
     expect(text).toContain(anchor)
     expect(text).toContain(choice)
     expect(text).not.toMatch(/\bundefined\b|\bNaN\b/)
+  })
+
+  it('renders the road learned confirmation from the answer that grants it', () => {
+    seeded()
+    const state = createInitialState({ seed: 'render-route', location: 'dest.ugarit' })
+    state.narrative.pending = {
+      kind: 'dialogue',
+      dialogue: 'dlg.ugarit.tiro.passage',
+      node: 'price',
+    }
+    useGameStore.setState({ state, screen: 'scene', feedback: null })
+
+    useGameStore.getState().dispatch({
+      type: 'chooseChoice',
+      choiceId: 'i-will-think-on',
+      dialogue: 'dlg.ugarit.tiro.passage',
+      node: 'price',
+    })
+
+    const html = render('map')
+    expect(html).toContain('role="status"')
+    expect(visibleText(html)).toContain(
+      'Road learned — The Cyprus crossing is open. It is on the Roads sheet.',
+    )
+  })
+
+  it('renders the missed passage, its date and the fare it took', () => {
+    seeded()
+    const state = createInitialState({
+      seed: 'render-booking',
+      location: 'dest.ugarit',
+      money: 100,
+    })
+    state.narrative.booking = {
+      route: 'route.ugarit-cyprus',
+      service: 'service.ugarit.merchant-sailing',
+      mode: 'mode.coastal',
+      owner: 'char.ugarit.tiro',
+      departureDay: 1,
+      farePaid: 8,
+    }
+    useGameStore.setState({ state, screen: 'map', feedback: null })
+
+    useGameStore.getState().dispatch({ type: 'advanceTime', days: 2 })
+
+    const html = render('map')
+    expect(html).toContain('role="status"')
+    const text = visibleText(html)
+    expect(text).toContain('The Cyprus crossing left without you on')
+    expect(text).toContain('The 8-shekel fare is lost.')
+  })
+
+  it('renders the generated days and the bookable fare on the opened road', () => {
+    const state = seeded()
+    if (!state.knowledge.knownRoutes.includes('route.ugarit-emar')) {
+      state.knowledge.knownRoutes.push('route.ugarit-emar')
+    }
+    useGameStore.setState({ state, screen: 'map', travelRoute: 'route.ugarit-emar' })
+
+    const text = visibleText(render('map'))
+    expect(text).toContain('The inland road')
+    expect(text).toContain('13 days fastest')
+    expect(text).toContain('fares from 9 shekels')
   })
 
   it('renders every seeded screen without a British spelling or a note about the drawing', () => {

@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-07 · **Phase:** M10, Egypt and the Nile
 
-**Health:** `pnpm check` is 44/44 gates green: 2,786 tests in 165 files, `ui:check` 0
+**Health:** `pnpm check` is 44/44 gates green: 2,789 tests in 165 files, `ui:check` 0
 problems on seven current surfaces at 1280 and 768, and `map:accuracy`,
 `explore:audit`, `road:audit`, `story:audit`, `prose:lint` and `guardrail-audit` all at
 0 findings. All 219 checked-in scenario fixtures pass, including the Act I curtain's
@@ -11,19 +11,20 @@ cancellation, a re-marked journey and Shipti's harbor promise settlement; the su
 proves every fixture in `src/engine/scenarios` is run. The six real-app sessions at
 1280 and 768 have their console, page-error and failed-request output triaged clean,
 with no page overflow. A fresh `pnpm build` emits the authored packs as one
-`content-index.json` asset; the initial JS bundle measures 240.47 kB gzip against the
-unchanged 400,000 B `perf:budget` ceiling, and `perf:budget` measures 238,711 B. The map
+`content-index.json` asset; the initial JS bundle measures 240.66 kB gzip against the
+unchanged 400,000 B `perf:budget` ceiling, and `perf:budget` measures 238,886 B. The map
 measures 1.0 viewport heights at both widths against its tightened 1.02 ceiling; the
 build does not inline the pack JSON files into the entry, and the app waits for the
 index at startup before it renders.
 
-**Reaudit (2026-12-07):** Plan v12's named gates are green at `810691062beac68cc642c84b357e2ffdd9950a48`:
-44/44 gates, 2,786 tests in 165 files, 219 scenarios, 30/30 headless playthroughs,
-three UI runs at each width, all five direction audits at 0 problems, and a 240.47 kB
-gzip build (`perf:budget` 238,711 B). The five recorded playtest findings — the Act I
+**Reaudit (2026-12-07):** Plan v12's named gates are green at `__IMPLEMENTATION_COMMIT__`:
+44/44 gates, 2,789 tests in 165 files, 219 scenarios, 30/30 headless playthroughs,
+three UI runs at each width, all five direction audits at 0 problems, and a 240.66 kB
+gzip build (`perf:budget` 238,886 B). The five recorded playtest findings — the Act I
 curtain, route acknowledgement, a silent booking lapse, the Emar refusal behind “tell”
-and the no-op “Step back” — are closed with fixtures. The full record is
-`docs/playtests/plan-v12-reaudit-2026-12-07.md`.
+and the no-op “Step back” — are closed with fixtures. E5's false purse note and
+unbookable road fare are corrected; its remaining notes are recorded as design and
+dev-server limits. The full record is `docs/playtests/plan-v12-reaudit-2026-12-07.md`.
 
 **Active milestone:** M10 — Egypt and the Nile
 **Active milestone file:** docs/milestones/M10-egypt.md
@@ -209,4 +210,4 @@ sight or conversation. Every arrival is an authored landfall.
 
 No hard blocker. M10 is the next milestone, not a failing gate, and the art plates remain
 a named human review. The reaudit evidence and its code fixes are committed on
-`act-one-redesign`; the latest implementation/evidence commit is `810691062beac68cc642c84b357e2ffdd9950a48`.
+`act-one-redesign`; the latest implementation/evidence commit is `__IMPLEMENTATION_COMMIT__`.

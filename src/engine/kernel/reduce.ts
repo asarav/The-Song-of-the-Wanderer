@@ -100,6 +100,7 @@ function settleBooking(ctx: KernelContext): void {
       route: route.id,
       service: service.id,
       day: booking.departureDay,
+      farePaid: booking.farePaid,
     })
   }
 }
@@ -374,6 +375,7 @@ const travel: Handler = (ctx, command) => {
         route: route.id,
         service: service.id,
         day: booking.departureDay,
+        farePaid: booking.farePaid,
       })
       return 'The passage left without you.'
     }

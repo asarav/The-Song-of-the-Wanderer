@@ -2,8 +2,8 @@
 
 > **Historical record (2026-12-06).** The gate and playtest numbers below are that
 > session's. The closeout tree is recorded in `plan-v12-reaudit-2026-12-07.md` and
-> `STATUS.md`: 44/44, 2,786 tests in 165 files, 219 scenarios, 240.47 kB gzip
-> (`perf:budget` 238,711 B), and the same 30/30 matrix and six UI captures.
+> `STATUS.md`: 44/44, 2,789 tests in 165 files, 219 scenarios, 240.66 kB gzip
+> (`perf:budget` 238,886 B), and the same 30/30 matrix and six UI captures.
 
 **Session type:** automated verification, not human evidence.
 **Date:** 2026-12-06

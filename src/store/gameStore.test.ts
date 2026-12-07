@@ -288,7 +288,7 @@ describe('game store', () => {
 
     expect(useGameStore.getState().state?.narrative.booking).toBeNull()
     expect(useGameStore.getState().feedback).toBe(
-      `The Cyprus crossing left without you on ${formatDisplayDate(1)}. The fare is lost.`,
+      `The Cyprus crossing left without you on ${formatDisplayDate(1)}. The 8-shekel fare is lost.`,
     )
   })
 

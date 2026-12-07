@@ -5389,3 +5389,34 @@ not exposing the market (ADR-0051).
   requests, 0 overflow. Record: `docs/playtests/plan-v12-reaudit-2026-12-07.md`.
 - Open: B21's two-day-pass closing-scene deferral; M10 is next. No human playtest is
   claimed.
+
+## 2026-12-07 — Plan v12 closeout proof at the final tree
+
+- Re-ran the closeout rather than trusting the earlier record: `pnpm check` 44/44 (25.3s
+  on this check), 2,789 tests in 165 files, 219 scenario fixtures, `pnpm build` 240.66 kB
+  gzip, `perf:budget` 238,886 B; `map:accuracy` 0, `road:audit` 0, `story:audit` 0
+  (103 dialogues, 55 journal), `explore:audit` 0, `guardrail-audit` 13/13,
+  `art:review --check` 265/265, `ui:check` 0; 30/30 headless runs and three UI runs at
+  each width with 0 console errors/warnings, 0 page errors, 0 failed requests and 0
+  overflow. Every figure in the reaudit now matches this tree.
+- The five closed findings replay in the game's own flow: the two curtain endings on a
+  first Mycenae arrival; one `RouteLearned` on the Tiro answer, now asserted in the
+  rendered status line; a lapsed passage whose rendered line names the route, date and
+  the 8-shekel fare; the direct Emar refusal setting `emar.count-silent` and closing
+  the scene; and no `close` node or “Step back” answer anywhere in the content.
+- `PassageMissed` now carries `farePaid`; the store line says the amount lost, not just
+  that a fare was lost. `App.render.test.tsx` dispatches the real answer/lapse and
+  checks `role="status"` output for both that line and the road acknowledgement.
+- E5's false purse note is corrected to “The line is four shekels, and it is not yours
+  to pay now.” The Emar road terms now quote the scheduled service the player can book:
+  *13 days fastest · fares from 9 shekels*; the old *from 4* was an own-pace mode the
+  Roads sheet does not offer while a schedule exists. The opened road and the card share
+  the same generated days and fare.
+- B21 still defers the Emar closing scene by two day-passes. Instrumented on this tree:
+  after one pass `pending` is null and the arc is `refused`/`offscreen`; after the second
+  the closing dialogue is pending. The reaudit and E4/E5 now state that mechanism and
+  symptom exactly; fixing it means changing director pacing for every arc, so it stays
+  a recorded limit. M10 was not touched.
+- Record: `docs/playtests/plan-v12-reaudit-2026-12-07.md`; evidence under
+  `docs/playtests/plan-v12/` and `docs/playtests/plan-v12-matrix/` regenerated at this
+  tree.

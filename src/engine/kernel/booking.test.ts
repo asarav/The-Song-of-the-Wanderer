@@ -184,6 +184,10 @@ describe('trouble on a booked passage', () => {
 
     const missed = reduce(booked.state, { type: 'advanceTime', days: 3 }, index)
     expect(types(missed)).toContain('PassageMissed')
+    expect(missed.events).toContainEqual({
+      sequence: expect.any(Number),
+      event: { type: 'PassageMissed', route: ROUTE, service: SERVICE, day: 2, farePaid: 8 },
+    })
     expect(missed.state.narrative.booking).toBeNull()
     expect(missed.state.player.money).toBe(92)
 
