@@ -136,7 +136,7 @@
   },
   "night": {
     "art": "art.land.levant",
-    "text": "The gate is shut, the market is empty, and the last lamp is carried in from the road.",
+    "text": "The gate is shut and the cedar smoke has settled into the street. A dog works the midden. The sea is a sound below the wall and nobody is on it.",
     "events": [
       {
         "event": "evt.act1.byblos.evening",

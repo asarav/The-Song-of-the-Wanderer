@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { RngCursor } from '../rng'
 import { createInitialState } from '../state'
 import type { GameState } from '../state'
+import { deserialize, serialize } from '../save'
 import { stubContent } from '../testing'
 import {
   EFFECT_ATOMS,
@@ -17,7 +18,7 @@ import type { Effect, EffectContext } from './types'
 
 const content = stubContent({
   characters: { 'char.ugarit.amnit': { home: 'dest.ugarit' } },
-  routes: { 'route.ugarit-cyprus': {} },
+  routes: { 'route.ugarit-cyprus': { from: 'dest.ugarit', to: 'dest.cyprus' } },
   weights: { 'good.grain': 2, 'good.copper': 4, 'good.pottery': 1 },
   fragile: ['good.pottery'],
   afflictions: {
@@ -352,6 +353,25 @@ describe('world state', () => {
     expect(twice.state.knowledge.knownRoutes.filter((id) => id === 'route.ugarit-cyprus')).toHaveLength(1)
   })
 
+  it('learns both coasts when a crossing is told, and the fog survives a save', () => {
+    const result = run([
+      { unlockRoute: 'route.ugarit-cyprus' },
+      { unlockRoute: 'route.ugarit-cyprus' },
+    ])
+    expect(result.state.knowledge.knownDestinations).toEqual(
+      expect.arrayContaining(['dest.ugarit', 'dest.cyprus']),
+    )
+    expect(
+      result.state.knowledge.knownDestinations.filter((id) => id === 'dest.cyprus'),
+    ).toHaveLength(1)
+
+    const saved = deserialize(
+      JSON.parse(JSON.stringify(serialize(result.state, { savedAt: 'effects-test' }))),
+    )
+    expect(saved.ok).toBe(true)
+    if (saved.ok) expect(saved.state.knowledge.knownDestinations).toContain('dest.cyprus')
+  })
+
   it('adds and removes destination states idempotently', () => {
     const added = run([
       { destinationState: { destination: 'dest.ugarit', state: 'tense' } },
@@ -525,6 +545,10 @@ describe('effect application rules', () => {
         'characterStatus',
         'completeContract',
         'closeRoute',
+        'collapse',
+        'crime',
+        'conflict',
+        'wild',
         'deed',
         'destinationState',
         'faction',
@@ -548,6 +572,7 @@ describe('effect application rules', () => {
         'markTopic',
         'object',
         'openObligation',
+        'power',
         'promise',
         'relationship',
         'reputation',
@@ -557,11 +582,13 @@ describe('effect application rules', () => {
         'settlePromise',
         'health',
         'hearPrice',
+        'honor',
         'takeStance',
         'water',
         'tell',
         'treatment',
         'unlockRoute',
+        'var',
       ].sort(),
     )
   })
@@ -599,6 +626,7 @@ function sampleEffect(name: string): unknown {
     moveCharacter: { character: 'char.ugarit.amnit', to: 'dest.cyprus' },
     characterStatus: { character: 'char.ugarit.amnit', status: 'dead' },
     unlockRoute: 'route.ugarit-cyprus',
+    power: { id: 'power.epilogue.hold-road' },
     closeRoute: 'route.ugarit-cyprus',
     destinationState: { destination: 'dest.ugarit', state: 'tense' },
     migration: { group: 'g', from: 'dest.ugarit', to: 'dest.cyprus' },
@@ -637,6 +665,12 @@ function sampleEffect(name: string): unknown {
     reputation: { key: 'dest.ugarit', band: 'noted' },
     object: { id: 'obj.test.letter', holder: { kind: 'player' }, learn: true },
     takeStance: { stance: 'investigating', reason: 'A test declaration' },
+    honor: -1,
+    var: { name: 'morale', set: 0 },
+    collapse: { region: 'region.levant' },
+    conflict: { encounter: 'conflict.road.bandits' },
+    wild: { place: 'wild.forest' },
+    crime: { entry: 'crime.ugarit.market-steal' },
   }
   return samples[name]
 }
@@ -696,6 +730,7 @@ describe('clamped and idempotent effects', () => {
 
 /** One payload each atom must refuse: wrong type, unknown key, or out of range. */
 const invalidPayloads: Record<string, unknown> = {
+  power: {},
   money: 'lots',
   items: { item: 'good.grain' },
   loseCargo: { quantity: 0 },
@@ -716,10 +751,15 @@ const invalidPayloads: Record<string, unknown> = {
   characterStatus: { character: 'char.ugarit.amnit', status: 'undead' },
   unlockRoute: '',
   closeRoute: 42,
+  honor: 1.5,
+  var: { name: '' },
+  collapse: { region: '' },
+  conflict: { encounter: '' },
+  wild: { place: '' },
   destinationState: { destination: 'dest.ugarit', state: '' },
   migration: { group: 'g', from: 'dest.ugarit' },
   arc: { arc: 'arc.x', beat: 'beat.x' },
-  deed: { id: 'deed.x', kind: 'stole', subject: 'char.ugarit.amnit' },
+  deed: { id: 'deed.x', kind: 'invented', subject: 'char.ugarit.amnit' },
   knowledge: { fact: 'fact.x', reliability: 2 },
   promise: { id: 'promise.x', character: 'char.ugarit.amnit', kind: 'gift', text: '' },
   settlePromise: { id: '' },
@@ -747,6 +787,7 @@ const invalidPayloads: Record<string, unknown> = {
   grantKnack: { id: 'knack.none', reason: '' },
   object: { id: 'obj.test.letter', holder: { kind: 'character' } },
   takeStance: { stance: 'certain', reason: '' },
+  crime: {},
 }
 
 describe('effect rejections', () => {

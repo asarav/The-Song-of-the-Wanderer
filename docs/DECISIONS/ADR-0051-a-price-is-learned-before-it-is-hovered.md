@@ -4,7 +4,7 @@
 
 ## Context
 
-The map card drew a hard line at knowledge: `deriveTradeHint` names prices only at a
+The chart reading drew a hard line at knowledge: `deriveTradeHint` names prices only at a
 port the traveller has stood in, and a port never entered says "A market's prices are
 learned by standing in it" (ADR-0004). The line is right, but it leaves the only channel
 into a price as physically standing in the market — no broker could tell you what Emar is
@@ -27,7 +27,7 @@ already seen or told, never reveal anything new.
 2. A market the traveller has stood in always answers over a claim about it: a told
    price is used only where no stood-in market exists, and never replaces one.
 3. A told figure carries its day and its source wherever it is read. `deriveTradeHint`
-   shows it with `heard`, the map card marks it "told on day N", and a note says a told
+   shows it with `heard`, the chart reading marks it "told on day N", and a note says a told
    price is not a promise when nothing pays on it.
 4. The hover is a convenience, not a channel. `deriveKnownPrices` returns only prices
    already stood in or told; hovering a mark names those for the goods already in the
@@ -43,7 +43,7 @@ already seen or told, never reveal anything new.
   price is never a promise; that is the honest cost of the channel.
 - Standing in the market still wins. The channel never becomes a substitute for the
   market screen, and no price is shown that was neither seen nor told.
-- A told figure that pays nothing is still a tip: the map card names it as told, with its
+- A told figure that pays nothing is still a tip: the chart reading names it as told, with its
   day, so a plan can rest on a number before it pays. The one place chosen on the map is
   a store seam, so the card is read and checked without a pointer landing on a mark.
 - Save v18 gains a `knowledge.prices` record with an empty default; there is no

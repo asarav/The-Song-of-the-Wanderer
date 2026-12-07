@@ -135,7 +135,7 @@
   },
   "night": {
     "art": "art.land.levant",
-    "text": "The gate is shut, the market is empty, and the last lamp is carried in from the road.",
+    "text": "The gate is shut. The ford is loud tonight, and the ferryman has pulled his boat up where the current cannot take it.",
     "events": [
       {
         "event": "evt.act1.kadesh.evening",

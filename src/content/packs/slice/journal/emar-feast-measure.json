@@ -1,0 +1,15 @@
+{
+  "id": "journal.emar.feast-measure",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The feast measure",
+  "text": "Šaggar-abu needs a measure of grain at the temple before the feast. I took the errand: **one measure**, three days, seven shekels on the temple's mark.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The player's own note about a contract."
+  },
+  "beatArt": [
+    "art.emar.market"
+  ]
+}

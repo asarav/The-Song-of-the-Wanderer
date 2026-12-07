@@ -1,0 +1,33 @@
+{
+  "id": "rumor.emar.short-count",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "aboutKind": "fact",
+  "about": "emar.temple-count-short",
+  "variants": [
+    {
+      "text": "A wool broker at Emar says the temple's offering count is short this year, and the palace copy has already gone upriver.",
+      "distortion": 0.1
+    },
+    {
+      "text": "A wool broker at Emar says the temple has been selling its own offerings and the elders are hiding the tally.",
+      "distortion": 0.6
+    }
+  ],
+  "baseDelayDays": 2,
+  "hops": [
+    {
+      "destination": "dest.ugarit",
+      "delayDays": 3
+    },
+    {
+      "destination": "dest.cyprus",
+      "delayDays": 6
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "A rumor about the invented Emar count, told secondhand."
+  }
+}

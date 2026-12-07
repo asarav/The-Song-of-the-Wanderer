@@ -1,0 +1,37 @@
+{
+  "id": "evt.road.sea-help.boat-in-distress",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "A boat in distress",
+  "description": "A fishing hull lies broadside to the swell with its mast gone and two men bailing.",
+  "archetype": "archetype.sea-help",
+  "variant": "boat-in-distress",
+  "ground": [
+    "coast",
+    "open-water",
+    "approach"
+  ],
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 3,
+  "pool": "road",
+  "tags": [
+    "road",
+    "sea",
+    "help"
+  ],
+  "scene": "dlg.road.sea-help.boat-in-distress",
+  "sceneNode": "boat-in-distress",
+  "place": "anywhere",
+  "placeReason": "This encounter can find the traveler on any leg of the crossing.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "A small boat in trouble is plausible on any Bronze Age coast; this boat and its crew are invented."
+  }
+}

@@ -73,13 +73,69 @@
   ],
   "encounters": [
     {
-      "event": "evt.act1.road-watch",
+      "event": "evt.road.people.starving-family",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.people.lost-child",
       "weight": 1
+    },
+    {
+      "event": "evt.road.people.driver-parcel",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.cargo.shifted-load",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.cargo.broken-axle",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.cargo.spilled-grain",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.water.dry-well",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.water.muddy-spring",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.water.river-ford",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.toll.gate-clerk",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.toll.bridge-fee",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.toll.harbor-seal",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.ambush.rockslide",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.ambush.night-shapes",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.ambush.bridge-block",
+      "weight": 2
     }
   ],
   "encountersPerJourney": {
-    "min": 0,
-    "max": 0
+    "min": 1,
+    "max": 2
   },
   "provenance": {
     "confidence": "plausible",
@@ -94,9 +150,11 @@
       "name": "The Orontes ford",
       "kind": "ford",
       "afterDays": 5,
-      "geo": { "lon": 36.0, "lat": 34.3 },
-      "description": "A stop on the Act I road, with room for a word and a change of watch.",
-      "event": "evt.act1.road-watch"
+      "geo": {
+        "lon": 36,
+        "lat": 34.3
+      },
+      "description": "A stop on the Act I road, with room for a word and a change of watch."
     }
   ]
 }

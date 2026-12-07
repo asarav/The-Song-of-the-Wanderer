@@ -11,6 +11,15 @@
   "entries": [
     {
       "when": {
+        "contractStatus": {
+          "contract": "contract.ugarit.escort-sibtu",
+          "status": "open"
+        }
+      },
+      "node": "sibtu-ashore"
+    },
+    {
+      "when": {
         "flag": "amnit.collection-deferred"
       },
       "node": "back-to-the-yard"
@@ -121,8 +130,7 @@
           ],
           "next": "answer",
           "id": "you-did-not-say",
-          "intent": "help",
-          "outcome": "You answer: You did not say you were crossing. Something between you eases. What follows will find you in 3 days."
+          "intent": "help"
         },
         {
           "text": "What is worth the crossing?",
@@ -146,8 +154,7 @@
           ],
           "next": "answer",
           "id": "what-is-worth-the",
-          "intent": "probe",
-          "outcome": "You answer: What is worth the crossing. You keep what you learned. What follows will find you in 3 days."
+          "intent": "probe"
         }
       ]
     },
@@ -173,8 +180,7 @@
           ],
           "next": "answer",
           "id": "what-is-worth-the",
-          "intent": "probe",
-          "outcome": "You answer: What is worth the crossing. You keep what you learned."
+          "intent": "probe"
         },
         {
           "text": "Let her work.",
@@ -214,7 +220,7 @@
               }
             }
           ],
-          "outcome": "You stand as her witness when the time comes. The promise is made."
+          "outcome": "You stand as her witness when the time comes."
         }
       ]
     },
@@ -249,6 +255,55 @@
           "next": null
         }
       ]
+    },
+    "sibtu-ashore": {
+      "text": "Sibtu comes through the yard gate with her bag on her shoulder and stops when she sees Amnit. For a moment neither of them speaks. \"You brought her,\" Amnit says at last, and it is not clear whether that is surprise or a debt being counted.",
+      "beatArt": [
+        "art.cyprus.yard"
+      ],
+      "choices": [
+        {
+          "text": "She is ashore. Count it.",
+          "effects": [
+            {
+              "moveCharacter": {
+                "character": "char.ugarit.sibtu",
+                "to": "dest.cyprus"
+              }
+            },
+            {
+              "completeContract": {
+                "contract": "contract.ugarit.escort-sibtu"
+              }
+            }
+          ],
+          "next": "sibtu-ashore-paid",
+          "id": "count-the-escort",
+          "intent": "help",
+          "outcome": "Amnit takes the tally and pays without counting it twice."
+        },
+        {
+          "text": "Let her speak for herself.",
+          "next": null,
+          "id": "let-sibtu-speak",
+          "intent": "probe",
+          "outcome": "Sibtu says she is here, and that is enough for both of them."
+        }
+      ]
+    },
+    "sibtu-ashore-paid": {
+      "text": "Amnit counts twenty shekels into your hand. Sibtu has already turned toward the workshop street, and does not look back to see whether you are watching. \"She will write,\" Amnit says. \"That is what the tally is for.\"",
+      "beatArt": [
+        "art.cyprus.yard"
+      ],
+      "choices": [
+        {
+          "text": "Leave her to it.",
+          "next": null,
+          "id": "leave-sibtu-ashore",
+          "intent": "reveal"
+        }
+      ]
     }
   },
   "provenance": {
@@ -259,7 +314,7 @@
   "scene": {
     "goal": "Collect a debt in person",
     "obstacle": "Her name is no good on this island",
-    "turn": "She asks the traveller to stand as witness",
+    "turn": "She asks the traveler to stand as witness",
     "stakes": "The debt and her cousin's household",
     "want": "clean-name",
     "callback": "journal:journal.slice.amnit-met"

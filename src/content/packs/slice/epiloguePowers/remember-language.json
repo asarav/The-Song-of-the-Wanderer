@@ -1,0 +1,31 @@
+{
+  "id": "power.epilogue.remember-language",
+  "title": "Remember a language whole",
+  "text": "You hold a dead tongue whole for one reading. It costs three days and two measures of Amnit's trust, and they will want to know where it came from.",
+  "act": "epilogue",
+  "costs": {
+    "days": 3,
+    "relationship": {
+      "character": "char.ugarit.amnit",
+      "dimension": "trust",
+      "delta": -2
+    }
+  },
+  "effects": [
+    {
+      "learnCulture": "culture.levant.coastal"
+    },
+    {
+      "flag": "power.language-remembered"
+    }
+  ],
+  "review": {
+    "owner": "narrative owner",
+    "note": "The language returns for one reading; the cost is days and trust, never health."
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": []
+  },
+  "costText": "Costs 3 days and 2 trust."
+}

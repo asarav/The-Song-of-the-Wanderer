@@ -1,0 +1,551 @@
+/**
+ * The conflict engine (ADR-0057).
+ *
+ * A scene is opened from content, offers its authored moves, and resolves each move
+ * through the seeded streams so a replay of the same save is identical. The engine
+ * never reads the wall clock, never draws an unseeded die and never kills: a victory
+ * wounds or routs the enemy, and the loot is picked up after.
+ */
+
+import type { RngCursor } from '../rng'
+import { REPUTATION_BANDS, bodyOf, honorAfterDeed, presenceOf, witsOf } from '../state'
+import type { GameState } from '../state'
+import { WILD_KINDS, type WildKind } from '../wild/schema'
+import {
+  CONFLICT_ODDS,
+  CROSSING_MOVES,
+  ENEMY_STATUSES,
+  FIGHT_MOVES,
+  PARLEY_MOVES,
+  type ConflictDef,
+  type ConflictMove,
+  type ConflictState,
+  type ConflictVictory,
+  type EnemyBehaviour,
+  type EnemyStatus,
+  type FightMove,
+  type FightOdds,
+} from './schema'
+
+interface ConflictContext {
+  state: GameState
+  rng: RngCursor
+  /** The wild place the fight is in, if one is open; null on a road. */
+  wild?: string | null
+}
+
+export interface OpenResult {
+  state: ConflictState
+  variant: string
+}
+
+export const CONFLICT_END_LINES: Record<ConflictVictory, string> = {
+  wounded: 'The enemy is hurt and gives way',
+  routed: 'The enemy is driven off',
+}
+
+/** The words on the fight buttons, authored beside the odds. */
+export const FIGHT_MOVE_LABELS: Record<FightMove, string> = {
+  feint: 'Feint',
+  strike: 'Strike',
+  sand: 'Throw sand',
+  ranged: 'Throw from a distance',
+  guard: 'Guard',
+  trip: 'Trip it',
+  grapple: 'Grapple',
+  disarm: 'Disarm it',
+  distract: 'Distract it',
+  shove: 'Drive it back',
+  terrain: 'Use the ground',
+}
+
+/** What a landed move looks like. One line per verb, authored, never generated. */
+export const FIGHT_MOVE_LINES: Record<FightMove, string> = {
+  feint: 'You offer a false opening and watch it lean the wrong way.',
+  strike: 'You strike at the opening it has left.',
+  sand: 'You throw a handful of dust into its face.',
+  ranged: 'You throw from the road between you.',
+  guard: 'You keep your guard and wait for it.',
+  trip: 'You hook its ankle and pull.',
+  grapple: 'You seize its shield arm and hold on.',
+  disarm: 'You twist its grip until the weapon turns.',
+  distract: 'You draw its eye to the wrong hand.',
+  shove: 'You drive it back along the road.',
+  terrain: 'You use the ground under both of you.',
+}
+
+/** Where a fight is: a wild kind, a crossing or an ordinary road. */
+export const FIGHT_SETTINGS = [...WILD_KINDS, 'crossing', 'road'] as const
+export type FightSetting = (typeof FIGHT_SETTINGS)[number]
+
+const TERRAIN_LINES: Record<WildKind, string> = {
+  forest: 'You hook a low branch and pull it off balance.',
+  canyon: 'You turn a loose stone under its foot.',
+  mountain: 'You set a shelf of rock moving under it.',
+  cave: 'You tip a lamp stand across its path.',
+  tomb: 'You pull a shelf of grave goods down on it.',
+  ruin: 'You shove a cracked wall stone loose.',
+}
+
+const TERRAIN_STATUS: Record<WildKind, EnemyStatus> = {
+  forest: 'prone',
+  canyon: 'prone',
+  mountain: 'prone',
+  cave: 'off-balance',
+  tomb: 'burning',
+  ruin: 'burning',
+}
+
+function wildKindOf(place: string): WildKind | null {
+  return WILD_KINDS.find((kind) => place === kind || place.endsWith(`.${kind}`)) ?? null
+}
+
+/** The authored setting decides which ground is available and how it is used. */
+export function fightSetting(def: ConflictDef, wild?: string | null): FightSetting {
+  if (def.crossing) return 'crossing'
+  if (wild) {
+    const kind = wildKindOf(wild)
+    if (kind) return kind
+  }
+  return 'road'
+}
+
+export interface FightOption {
+  move: FightMove
+  label: string
+  line: string
+  chance: number
+  available: boolean
+  reason: string
+}
+
+function oddsOf(move: FightMove): FightOdds {
+  return CONFLICT_ODDS.fight[move]
+}
+
+/** Recovery rounds for one exertion: the cooldown, less the Body under it. */
+export function recoveryOf(entry: FightOdds, body: number): number {
+  if (entry.cooldown <= 0) return 0
+  return Math.max(1, entry.cooldown + entry.effort - Math.floor(body / 3))
+}
+
+/** The last round one exertion was used, read from the scene's own log. */
+function lastFightRound(state: ConflictState, move: FightMove): number | null {
+  let last: number | null = null
+  for (const line of state.log) {
+    const parsed = /^fight:([a-z-]+):(\d+)$/.exec(line)
+    if (parsed && parsed[1] === move) last = Number(parsed[2])
+  }
+  return last
+}
+
+function statusRounds(status: EnemyStatus): number {
+  const entries = Object.values(CONFLICT_ODDS.fight) as readonly FightOdds[]
+  for (const entry of entries) {
+    if (entry.status === status) return entry.statusRounds ?? 1
+  }
+  return 1
+}
+
+/** The statuses still on the enemy, derived from the scene's log and the round. */
+export function enemyStatuses(state: ConflictState): EnemyStatus[] {
+  const active: EnemyStatus[] = []
+  for (const status of ENEMY_STATUSES) {
+    let since: number | null = null
+    const marker = `status:${status}:`
+    for (const line of state.log) {
+      if (line.startsWith(marker)) since = Number(line.slice(marker.length))
+    }
+    if (since !== null && state.round - since < statusRounds(status)) active.push(status)
+  }
+  return active
+}
+
+/** An authored move's chance now: stats, the enemy's condition and its statuses. */
+export function fightChance(ctx: { state: GameState }, move: FightMove): number {
+  const state = ctx.state.narrative.conflict
+  if (!state) return 0
+  const entry = oddsOf(move)
+  const statuses = enemyStatuses(state)
+  const bonus = statuses.reduce((sum, status) => sum + CONFLICT_ODDS.statusBonus[status], 0)
+  return chanceBetween(
+    entry.base +
+      entry.perBody * bodyOf(ctx.state) +
+      entry.perWits * witsOf(ctx.state) +
+      entry.perPresence * presenceOf(ctx.state) +
+      (entry.perEnemyCondition * (10 - state.condition)) / 5 +
+      bonus,
+    0,
+  )
+}
+
+/**
+ * Why a fight move is refused before any die is cast. A refusal is not a roll,
+ * and no refusal advances the round.
+ */
+export function fightRefusal(
+  state: ConflictState,
+  def: ConflictDef,
+  move: string,
+  body = 5,
+  wild?: string | null,
+): string | null {
+  if (state.ended) return 'the scene is over'
+  if (!(FIGHT_MOVES as readonly string[]).includes(move)) return 'there is no such move'
+  if (state.phase !== 'fight') return 'the enemy has not been offered violence yet'
+  const entry = oddsOf(move as FightMove)
+  if (move === 'ranged' && state.distance === 0) return 'too close for a ranged move'
+  if ((move === 'trip' || move === 'grapple' || move === 'disarm') && state.distance > 0) {
+    return 'too far to reach it'
+  }
+  if (move === 'shove' && state.distance === 0) return 'no room to drive it back'
+  const setting = fightSetting(def, wild)
+  if (move === 'terrain' && !WILD_KINDS.includes(setting as WildKind)) {
+    return 'there is no ground to use here'
+  }
+  const statuses = enemyStatuses(state)
+  if (move === 'trip' && statuses.includes('prone')) return 'it is already down'
+  if (move === 'grapple' && statuses.includes('grappled')) return 'you already have hold of it'
+  const last = lastFightRound(state, move as FightMove)
+  if (last !== null && state.round - last < recoveryOf(entry, body)) return 'you are still winded'
+  return null
+}
+
+function terrainLine(def: ConflictDef, wild?: string | null): string {
+  const setting = fightSetting(def, wild)
+  return WILD_KINDS.includes(setting as WildKind)
+    ? TERRAIN_LINES[setting as WildKind]
+    : FIGHT_MOVE_LINES.terrain
+}
+
+function terrainStatus(def: ConflictDef, wild?: string | null): EnemyStatus | null {
+  const setting = fightSetting(def, wild)
+  return WILD_KINDS.includes(setting as WildKind) ? TERRAIN_STATUS[setting as WildKind] : null
+}
+
+/** Every fight move, available or not, with its line, odds and refusal. */
+export function fightOptions(
+  ctx: { state: GameState },
+  def: ConflictDef,
+  wild?: string | null,
+): FightOption[] {
+  const conflict = ctx.state.narrative.conflict
+  if (!conflict) return []
+  return FIGHT_MOVES.map((move) => {
+    const reason = fightRefusal(conflict, def, move, bodyOf(ctx.state), wild)
+    return {
+      move,
+      label: FIGHT_MOVE_LABELS[move],
+      line: move === 'terrain' ? terrainLine(def, wild) : FIGHT_MOVE_LINES[move],
+      chance: reason ? 0 : fightChance(ctx, move),
+      available: reason === null,
+      reason: reason ?? '',
+    }
+  })
+}
+
+/** Which moves the scene offers now. One list, so the UI and the engine agree. */
+export function conflictOffers(
+  state: ConflictState,
+  def: ConflictDef,
+  body = 5,
+  wild?: string | null,
+): ConflictMove[] {
+  if (state.ended) return []
+  if (def.crossing) return [...CROSSING_MOVES]
+  if (state.phase === 'fight') {
+    const moves = FIGHT_MOVES.filter((move) => fightRefusal(state, def, move, body, wild) === null)
+    // A failed flee forces the fight: there is no second run from it.
+    return (state.fledFailed ? moves : [...moves, 'flee']) as ConflictMove[]
+  }
+  return PARLEY_MOVES.filter((move) => {
+    if (move === 'bribe') return def.bribe !== undefined
+    if (move === 'persuade') return def.persuade !== undefined
+    if (move === 'intimidate') return def.intimidate !== undefined
+    return true
+  })
+}
+
+/** The current standing band at the port, read from the existing reputation record. */
+export function standingBand(state: GameState): number {
+  const band = state.player.reputation[state.player.location]
+  if (!band) return 0
+  const index = (REPUTATION_BANDS as readonly string[]).indexOf(band)
+  return index < 0 ? 0 : index
+}
+
+/** Why a move is refused before any die is cast. A refusal is not a roll. */
+export function refusalOf(
+  state: ConflictState,
+  def: ConflictDef,
+  move: ConflictMove,
+  standing: number,
+  body = 5,
+  wild?: string | null,
+): string | null {
+  if (state.ended) return 'the scene is over'
+  if (def.crossing) {
+    if (move === 'around' || move === 'across') return null
+    return 'a crossing offers only going around or across'
+  }
+  const fightMove = (FIGHT_MOVES as readonly string[]).includes(move)
+  const parleyMove = (PARLEY_MOVES as readonly string[]).includes(move)
+
+  if (state.phase === 'fight') {
+    if (move === 'flee') return state.fledFailed ? 'a failed flee leaves only the fight' : null
+    if (!fightMove) return 'there is no talking left in this'
+    return fightRefusal(state, def, move, body, wild)
+  }
+
+  if (!parleyMove) return 'the enemy has not been offered violence yet'
+  if (move === 'bribe') {
+    const bribe = def.bribe
+    if (!bribe) return 'this enemy takes no bribe'
+    if (standing < bribe.standing) return 'you are not known enough here to bribe'
+  }
+  if (move === 'persuade' && def.persuade === undefined) return 'this enemy will not talk'
+  if (move === 'intimidate' && def.intimidate === undefined) return 'this enemy will not be cowed'
+  return null
+}
+
+/** What a bribe costs before it is paid: silver here, never a hidden price. */
+export function bribeCost(def: ConflictDef): { silver: number; standing: number } | null {
+  if (!def.bribe) return null
+  return { silver: def.bribe.silver, standing: def.bribe.standing }
+}
+
+function chanceBetween(base: number, bonus: number): number {
+  return Math.min(0.95, Math.max(0.05, base + bonus))
+}
+
+/** The authored variant whose clamped conditions hold, chosen by seeded weight. */
+export function pickVariant(
+  ctx: ConflictContext,
+  def: ConflictDef,
+  holds: (condition: unknown) => boolean,
+): string {
+  const eligible = def.variants.filter((variant) => !variant.when || holds(variant.when))
+  const pool = eligible.length > 0 ? eligible : def.variants
+  const picked = ctx.rng.weightedPick(
+    'encounters',
+    pool.map((variant) => ({ weight: variant.weight, value: variant.id })),
+  )
+  const first = picked ?? pool[0]?.id ?? def.variants[0]?.id
+  if (!first) throw new Error('a conflict needs an authored variant')
+  return first
+}
+
+export function openConflict(
+  ctx: ConflictContext,
+  def: ConflictDef,
+  holds: (condition: unknown) => boolean,
+): OpenResult {
+  const variant = pickVariant(ctx, def, holds)
+  return {
+    variant,
+    state: {
+      encounter: def.id,
+      variant,
+      phase: 'parley',
+      round: 0,
+      distance: 2,
+      morale: def.enemy.morale,
+      condition: def.enemy.condition,
+      fledFailed: false,
+      ended: null,
+      log: [],
+    },
+  }
+}
+
+/** A brief line for the scene panel. It names no numbers the player must add up. */
+export function conflictLine(state: ConflictState, def: ConflictDef): string {
+  if (state.ended) {
+    return state.ended.peace ? 'The road opens again' : CONFLICT_END_LINES[state.ended.kind]
+  }
+  if (state.phase === 'fight') {
+    return state.distance > 0 ? 'There is still road between you' : 'There is no room left between you'
+  }
+  return def.enemy.kind === 'predator' ? 'It has not decided' : 'They have not drawn yet'
+}
+
+/**
+ * Resolve one move. Returns false when the move was refused, so no die was cast and
+ * the same state replays to the same answer.
+ */
+export function resolveConflictMove(
+  ctx: ConflictContext,
+  def: ConflictDef,
+  move: ConflictMove,
+): boolean {
+  const conflict = ctx.state.narrative.conflict
+  if (!conflict || conflict.ended) return false
+  if (refusalOf(conflict, def, move, standingBand(ctx.state))) return false
+  if (move === 'bribe' && def.bribe && ctx.state.player.money < def.bribe.silver) return false
+
+  conflict.round += 1
+  conflict.log.push(move)
+
+  if (def.crossing) {
+    if (move === 'around') {
+      ctx.state.calendar.day += def.crossing.aroundDays
+      conflict.ended = { kind: 'routed', peace: true, loot: false }
+      return true
+    }
+    const chance = chanceBetween(
+      CONFLICT_ODDS.crossing.acrossBase,
+      CONFLICT_ODDS.crossing.acrossPerWits * witsOf(ctx.state) -
+        CONFLICT_ODDS.crossing.acrossDanger * def.enemy.body,
+    )
+    if (ctx.state.player.money < def.crossing.acrossCost) return false
+    ctx.state.player.money -= def.crossing.acrossCost
+    if (ctx.rng.chance('encounters', chance)) {
+      conflict.ended = { kind: 'routed', peace: true, loot: false }
+      return true
+    }
+    conflict.fledFailed = true
+    conflict.phase = 'fight'
+    enemyAnswers(ctx, def, conflict)
+    return true
+  }
+
+  if (move === 'bribe' && def.bribe) {
+    ctx.state.player.money -= def.bribe.silver
+    ctx.state.player.honor = honorAfterDeed(ctx.state.player.honor, 'bargained')
+    conflict.ended = { kind: 'routed', peace: true, loot: false }
+    return true
+  }
+
+  if (move === 'persuade' || move === 'intimidate') {
+    const scale =
+      move === 'persuade'
+        ? CONFLICT_ODDS.parley.persuadePerPresence * presenceOf(ctx.state) -
+          CONFLICT_ODDS.parley.persuadePerWits * def.enemy.wits
+        : CONFLICT_ODDS.parley.intimidatePerBody * bodyOf(ctx.state) -
+          CONFLICT_ODDS.parley.intimidatePerEnemyWits * def.enemy.wits
+    const base =
+      move === 'persuade'
+        ? CONFLICT_ODDS.parley.persuadeBase
+        : CONFLICT_ODDS.parley.intimidateBase
+    if (ctx.rng.chance('encounters', chanceBetween(base, scale))) {
+      conflict.ended = { kind: 'routed', peace: true, loot: false }
+      ctx.state.player.honor = honorAfterDeed(ctx.state.player.honor, 'bargained')
+      return true
+    }
+    beginViolence(ctx)
+    enemyAnswers(ctx, def, conflict)
+    return true
+  }
+
+  if (move === 'flee') {
+    const scale =
+      CONFLICT_ODDS.flee.perWits * witsOf(ctx.state) -
+      CONFLICT_ODDS.flee.perEnemyBody * def.enemy.body
+    if (ctx.rng.chance('encounters', chanceBetween(CONFLICT_ODDS.flee.base, scale))) {
+      conflict.ended = { kind: 'routed', peace: true, loot: false }
+      ctx.state.player.honor = honorAfterDeed(ctx.state.player.honor, 'refused')
+      return true
+    }
+    // A failed flee forces the fight: the parley is over, and there is no second run.
+    conflict.fledFailed = true
+    beginViolence(ctx)
+    enemyAnswers(ctx, def, conflict)
+    return true
+  }
+
+  if (move === 'fight') {
+    beginViolence(ctx)
+    enemyAnswers(ctx, def, conflict)
+    return true
+  }
+
+  // A fight move. Its refusal was checked before the round advanced.
+  const entry = oddsOf(move as FightMove)
+  if (ctx.rng.chance('encounters', fightChance(ctx, move as FightMove))) {
+    conflict.morale = Math.max(0, conflict.morale - entry.morale)
+    conflict.condition = Math.max(0, conflict.condition - entry.condition)
+    if (entry.distance) {
+      conflict.distance = Math.max(0, Math.min(3, conflict.distance + entry.distance))
+    }
+    const status = move === 'terrain' ? terrainStatus(def, ctx.wild) : entry.status
+    if (status) conflict.log.push(`status:${status}:${conflict.round}`)
+  } else if (entry.failHealth > 0) {
+    ctx.state.player.health = Math.max(0, ctx.state.player.health - entry.failHealth)
+  }
+  if (entry.cooldown > 0) conflict.log.push(`fight:${move}:${conflict.round}`)
+  if (conflict.morale === 0 || conflict.condition === 0) {
+    conflict.ended = {
+      kind: conflict.morale === 0 ? 'routed' : 'wounded',
+      peace: false,
+      loot: true,
+    }
+    return true
+  }
+  enemyAnswers(ctx, def, conflict)
+  return true
+}
+
+function beginViolence(ctx: ConflictContext): void {
+  const conflict = ctx.state.narrative.conflict
+  if (!conflict) return
+  conflict.phase = 'fight'
+  conflict.distance = Math.min(conflict.distance, 1)
+}
+
+/**
+ * The enemy's answer. Every behaviour is handled: a predator never begs, and a person
+ * begs or runs only when its morale is low.
+ */
+export function enemyAnswers(ctx: ConflictContext, def: ConflictDef, state: ConflictState): void {
+  const predator = def.enemy.kind === 'predator'
+  const lowMorale = state.morale <= 3
+  const table: Record<EnemyBehaviour, number> = predator
+    ? {
+        closes: CONFLICT_ODDS.enemy.predatorCloses,
+        attacks: CONFLICT_ODDS.enemy.predatorAttacks,
+        begs: 0,
+        runs: CONFLICT_ODDS.enemy.predatorRuns,
+      }
+    : {
+        closes: CONFLICT_ODDS.enemy.closes,
+        attacks: CONFLICT_ODDS.enemy.attacks,
+        begs: CONFLICT_ODDS.enemy.begs,
+        runs: CONFLICT_ODDS.enemy.runs,
+      }
+  const entries = Object.entries(table).filter(([behaviour, weight]) => {
+    if (weight <= 0) return false
+    return lowMorale ? true : behaviour !== 'begs' && behaviour !== 'runs'
+  })
+  const behaviour = ctx.rng.weightedPick(
+    'encounters',
+    entries.map(([id, weight]) => ({ weight, value: id })),
+  ) as EnemyBehaviour
+  state.log.push(`enemy:${behaviour}`)
+
+  if (behaviour === 'closes') {
+    state.distance = Math.max(0, state.distance - CONFLICT_ODDS.enemy.closeStep)
+    return
+  }
+  if (behaviour === 'attacks') {
+    ctx.state.player.health = Math.max(0, ctx.state.player.health - CONFLICT_ODDS.enemy.attackDamage)
+    return
+  }
+  if (behaviour === 'begs') {
+    state.morale = Math.max(0, state.morale - 1)
+    return
+  }
+  // Runs: the enemy leaves the road. A run is a rout without a blow.
+  state.ended = { kind: 'routed', peace: true, loot: false }
+}
+
+/** Loot after a victory that wounded or routed the enemy. Never before. */
+export function lootConflict(ctx: ConflictContext, def: ConflictDef): void {
+  const conflict = ctx.state.narrative.conflict
+  if (!conflict?.ended?.loot) return
+  for (const entry of def.loot) {
+    const held = ctx.state.player.inventory.find((line) => line.item === entry.item)
+    if (held) held.quantity += entry.quantity
+    else ctx.state.player.inventory.push({ item: entry.item, quantity: entry.quantity })
+  }
+  ctx.state.player.honor = honorAfterDeed(ctx.state.player.honor, 'preserved')
+}

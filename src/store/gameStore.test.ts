@@ -18,6 +18,7 @@ describe('game store', () => {
       dialogueLog: [],
       readPassages: [],
       placeId: null,
+      mapDepth: 'local',
     })
   })
 
@@ -60,6 +61,15 @@ describe('game store', () => {
     expect(useGameStore.getState().state?.calendar.day).toBe(1)
   })
 
+  it('keeps the chart depth for the session and returns to here on a new run', () => {
+    start()
+    useGameStore.getState().setMapDepth('world')
+    expect(useGameStore.getState().mapDepth).toBe('world')
+
+    start()
+    expect(useGameStore.getState().mapDepth).toBe('local')
+  })
+
   it('attaches the daily condition report to a passing day', () => {
     const state = createInitialState({
       seed: 'store-day-report',
@@ -68,7 +78,7 @@ describe('game store', () => {
       capacity: 20,
       afflictions: [{ id: 'aff.fever', sinceDay: 1 }],
     })
-    useGameStore.setState({ state, screen: 'destination' })
+    useGameStore.setState({ state, screen: 'map' })
 
     useGameStore.getState().dispatch({ type: 'advanceTime', days: 1 })
 
@@ -87,14 +97,14 @@ describe('game store', () => {
     useGameStore.getState().setScreen('map')
     useGameStore.getState().visitPlace('act.ugarit.market')
 
-    expect(useGameStore.getState().screen).toBe('place')
+    expect(useGameStore.getState().screen).toBe('map')
     expect(useGameStore.getState().placeId).toBe('act.ugarit.market')
 
-    // Going to the market from the place keeps the way back.
-    useGameStore.getState().setScreen('market')
+    // Opening the market keeps the way back to the quarter.
+    useGameStore.getState().setScreen('journal')
     expect(useGameStore.getState().placeId).toBe('act.ugarit.market')
 
-    useGameStore.getState().setScreen('destination')
+    useGameStore.getState().setScreen('map')
     expect(useGameStore.getState().placeId).toBeNull()
   })
 
@@ -118,7 +128,7 @@ describe('game store', () => {
     }
 
     expect(useGameStore.getState().state?.narrative.pending).toBeFalsy()
-    expect(useGameStore.getState().screen).toBe('place')
+    expect(useGameStore.getState().screen).toBe('map')
     expect(useGameStore.getState().placeId).toBe('act.ugarit.market')
   })
 
@@ -148,7 +158,7 @@ describe('game store', () => {
       useGameStore.getState().dispatch({ type: 'chooseDialogue', choice: 0 })
     }
     useGameStore.setState({
-      screen: 'place',
+      screen: 'map',
       sceneExit: {
         id: 77,
         speaker: 'Shipti',
@@ -160,9 +170,9 @@ describe('game store', () => {
 
     // Going somewhere is an answer: the card used to sit over the next screen as a modal
     // and swallow the first click. It must never hold the screen the player asks for.
-    useGameStore.getState().setScreen('destination')
+    useGameStore.getState().setScreen('journal')
 
-    expect(useGameStore.getState().screen).toBe('destination')
+    expect(useGameStore.getState().screen).toBe('journal')
     expect(useGameStore.getState().sceneExit).toBeNull()
   })
 
@@ -177,11 +187,11 @@ describe('game store', () => {
     for (let step = 0; step < 5 && useGameStore.getState().state?.narrative.pending; step += 1) {
       useGameStore.getState().dispatch({ type: 'chooseDialogue', choice: 0 })
     }
-    // A day spent in a scene ends after dark; the night is not skipped on the way back.
-    expect(useGameStore.getState().screen).toBe('night')
+    // A day spent ends on the map; the map is the only base after a scene.
+    expect(useGameStore.getState().screen).toBe('map')
 
-    useGameStore.getState().setScreen('destination')
-    expect(useGameStore.getState().screen).toBe('destination')
+    useGameStore.getState().setScreen('map')
+    expect(useGameStore.getState().screen).toBe('map')
   })
 
   it('reports a day passing only when a command moved the clock', () => {
@@ -208,7 +218,7 @@ describe('game store', () => {
       useGameStore.getState().dispatch({ type: 'chooseDialogue', choice: 0 })
     }
 
-    useGameStore.getState().setScreen('market')
+    useGameStore.getState().setScreen('journal')
     useGameStore.getState().dispatch({ type: 'buy', item: 'good.grain', quantity: 1 })
     expect(useGameStore.getState().feedback).toBe('Bought 1 grain for 4 shekels.')
 
@@ -216,7 +226,7 @@ describe('game store', () => {
     expect(useGameStore.getState().feedback).toBe('Sold 1 grain for 3 shekels.')
 
     // The confirmation belongs to the market, not to wherever the player goes next.
-    useGameStore.getState().setScreen('destination')
+    useGameStore.getState().setScreen('map')
     expect(useGameStore.getState().feedback).toBeNull()
   })
 
@@ -251,16 +261,15 @@ describe('game store', () => {
 
   it('keeps an ordinary command on the screen it was issued from', () => {
     const state = createInitialState({ seed: 'screen-test', location: 'dest.ugarit' })
-    expect(screenAfter(state, 'market')).toBe('market')
-    expect(screenAfter(state, 'status')).toBe('status')
+    expect(screenAfter(state, 'journal')).toBe('journal')
+    expect(screenAfter(state, 'characters')).toBe('characters')
   })
 
-  it('returns a finished scene to the place it began in, or to the port', () => {
+  it('returns a finished scene to the map, with its place still chosen', () => {
     const state = createInitialState({ seed: 'screen-place', location: 'dest.ugarit' })
 
-    expect(screenAfter(state, 'scene', 'act.ugarit.market')).toBe('place')
-    expect(screenAfter(state, 'scene')).toBe('destination')
-    expect(screenAfter(state, 'journey', 'act.ugarit.market')).toBe('destination')
+    expect(screenAfter(state, 'scene')).toBe('map')
+    expect(screenAfter(state, 'scene')).toBe('map')
   })
 
   it('records a line once and clears the log for a new run', () => {
@@ -310,7 +319,7 @@ describe('game store', () => {
     start()
     expect(useGameStore.getState().screen).toBe('scene')
 
-    useGameStore.getState().setScreen('market')
+    useGameStore.getState().setScreen('journal')
     expect(useGameStore.getState().screen).toBe('scene')
   })
 

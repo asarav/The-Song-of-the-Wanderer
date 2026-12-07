@@ -130,7 +130,7 @@
   },
   "night": {
     "art": "art.land.levant",
-    "text": "The gate is shut, the market is empty, and the last lamp is carried in from the road.",
+    "text": "The gate is shut. The harbor is a line of black water, and the last lamp is carried in from the beach.",
     "events": [
       {
         "event": "evt.act1.pylos.evening",

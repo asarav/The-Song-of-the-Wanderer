@@ -10,112 +10,127 @@
 import { createRoot } from 'react-dom/client'
 
 import { createDslContent } from '@engine/content'
-import { newGame } from '@engine/kernel'
+import { newGame, type KernelContext } from '@engine/kernel'
 import { startJourney } from '@engine/narrative'
 import { RngCursor } from '@engine/rng'
 import type { GameState } from '@engine/state'
-import { useGameStore, type GameScreen } from '@store/gameStore'
+import { STARTING_PLACES, useGameStore } from '@store/gameStore'
 import '@ui/theme.css'
 import { App } from '@ui/App'
+import { MEASURE_SCREENS } from '@ui/measureScreens'
 
 declare global {
   interface Window {
     __measureReady?: boolean
+    __measureScreen?: (screen: string, place?: string) => Promise<void>
   }
 }
 
-const SCREENS: GameScreen[] = [
-  'destination',
-  'market',
-  'cargo',
-  'map',
-  'routes',
-  'journey',
-  'characters',
-  'status',
-  'factions',
-  'languages',
-  'journal',
-  'codex',
-  'settings',
-  'place',
-  'scene',
-]
+type MeasureScreen = (typeof MEASURE_SCREENS)[number]
 
-const requested = new URLSearchParams(window.location.search).get('screen') ?? 'destination'
-const screen: GameScreen = SCREENS.includes(requested as GameScreen)
-  ? (requested as GameScreen)
-  : 'destination'
-
-const query = new URLSearchParams(window.location.search)
-const day = Math.max(0, Number(query.get('day') ?? '0') || 0)
 const index = useGameStore.getState().index
-const started = newGame(
+const opening = {
+  ...STARTING_PLACES,
+  languages: { ...STARTING_PLACES.languages },
+  inventory: STARTING_PLACES.inventory.map((entry) => ({ ...entry })),
+  knownDestinations: [...STARTING_PLACES.knownDestinations],
+  knownRoutes: [...STARTING_PLACES.knownRoutes],
+}
+
+/** The real opening: the cockpit is measured as a new player first meets it. */
+const fresh = newGame(
+  { seed: 'ui-measure-2026-12-04', ...opening, contentVersions: { 'pack.core': 1, 'pack.slice': 1 } },
+  index,
+).state
+
+/**
+ * The chart reading check reads a port the opening has not learned yet. The extra knowledge
+ * belongs to that card read only; no screen height is measured from this state.
+ */
+const readingSeed = newGame(
   {
-    seed: 'ui-measure-2026-12-04',
-    location: 'dest.ugarit',
-    capacity: 20,
-    languages: { 'lang.akkadian': { xp: 25, tier: 'basic' } },
-    inventory: [{ item: 'good.olive-oil', quantity: 2 }],
-    knownDestinations: ['dest.ugarit', 'dest.cyprus'],
+    seed: 'ui-measure-card-2026-12-06',
+    ...opening,
+    knownDestinations: [...opening.knownDestinations, 'dest.cyprus'],
     knownRoutes: ['route.ugarit-cyprus'],
     contentVersions: { 'pack.core': 1, 'pack.slice': 1 },
   },
   index,
 ).state
 
-let state: GameState = started
-// The opening arrival scene is the one scene the page measures; every other screen starts
-// after it, so the nav and the screen itself are reachable.
-if (screen !== 'scene') state.narrative.pending = null
+function isMeasureScreen(value: string): value is MeasureScreen {
+  return (MEASURE_SCREENS as readonly string[]).includes(value)
+}
 
-if (screen === 'journey') {
-  const route = index.routes.get('route.ugarit-cyprus')
-  if (route) {
-    const ctx = {
+/**
+ * Build the deterministic state for one screen. The base state is cloned for every
+ * measurement, so a journey or a cleared scene cannot leak into the next screen.
+ */
+function stateFor(screen: MeasureScreen, card: boolean): GameState {
+  const state = structuredClone(card ? readingSeed : fresh)
+  // The opening arrival scene is the one scene the page measures; every other screen
+  // starts after it, so the nav and the screen itself are reachable.
+  if (screen !== 'scene') state.narrative.pending = null
+  if (screen === 'crossing') {
+    const route = index.routes.get('route.ugarit-cyprus')
+    const mode = route?.modes[0]
+    if (!route || !mode) throw new Error('the measured crossing is missing from the content index')
+    const ctx: KernelContext = {
       state,
       index,
       content: createDslContent(index),
       rng: new RngCursor(state.rng),
       events: [],
     }
-    startJourney(ctx, route, 'mode.coastal', 5)
-    ctx.state.calendar.day = day
-    state = ctx.state
+    startJourney(ctx, route, mode.id)
   }
+  return state
 }
 
-const placeId =
-  screen === 'place'
-    ? (index.destinations.get('dest.ugarit')?.places.find((place) => place.kind === 'harbour')
-        ?.id ??
-      index.destinations.get('dest.ugarit')?.places[0]?.id ??
-      null)
-    : null
+function applyMeasurement(screen: MeasureScreen, place: string | null): void {
+  useGameStore.setState({
+    state: stateFor(screen, Boolean(place)),
+    screen: screen === 'crossing' ? 'map' : screen,
+    placeId: null,
+    feedback: null,
+    timePassed: null,
+    sfx: null,
+    sceneExit: null,
+    nightPending: false,
+    dialogueLog: [],
+    readPassages: [],
+    travelRoute: null,
+    mapPlace: screen === 'map' ? place : null,
+    mapDepth: 'local',
+  })
+}
 
-useGameStore.setState({
-  state,
-  screen,
-  placeId,
-  feedback: null,
-  timePassed: null,
-  sfx: null,
-  sceneExit: null,
-  nightPending: false,
-  dialogueLog: [],
-  readPassages: [],
-  travelRoute: null,
-  // The chosen place comes from the address, so the measurement page renders the card
-  // under the sketch without a pointer landing on a mark.
-  mapPlace: query.get('place'),
-})
-
-createRoot(document.getElementById('root')!).render(<App />)
-
-void document.fonts.ready.then(() => {
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      window.__measureReady = true
+function afterPaint(): Promise<void> {
+  return new Promise((resolve) => {
+    void document.fonts.ready.then(() => {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          window.scrollTo(0, 0)
+          window.__measureReady = true
+          resolve()
+        })
+      })
     })
   })
-})
+}
+
+const query = new URLSearchParams(window.location.search)
+const requested = query.get('screen') ?? 'map'
+const screen: MeasureScreen = isMeasureScreen(requested) ? requested : 'map'
+
+applyMeasurement(screen, query.get('place'))
+createRoot(document.getElementById('root')!).render(<App />)
+
+window.__measureScreen = async (next, place = ''): Promise<void> => {
+  if (!isMeasureScreen(next)) throw new Error(`unknown measure screen ${next}`)
+  window.__measureReady = false
+  applyMeasurement(next, place || null)
+  await afterPaint()
+}
+
+void afterPaint()

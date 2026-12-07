@@ -9,7 +9,7 @@ import { readdir, readFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { buildContentIndex } from '../src/engine/content'
+import { buildContentIndex, type ContentIndex } from '../src/engine/content'
 import {
   formatTrace,
   runScenario,
@@ -20,7 +20,13 @@ import { loadPacks } from './content-lint'
 
 export const SCENARIO_ROOT = join(process.cwd(), 'src', 'engine', 'scenarios')
 
-export async function loadContent() {
+let contentCache: Promise<ContentIndex> | undefined
+const scenarioCache = new Map<string, Promise<Scenario>>()
+
+/** In watch mode a content edit must be seen on the next test run; one-shot runs cache. */
+const cacheable = (): boolean => process.env.VITEST_MODE !== 'WATCH'
+
+async function readContent(): Promise<ContentIndex> {
   const loaded = await loadPacks(join(process.cwd(), 'src', 'content'))
   const built = buildContentIndex(loaded.packs)
   const errors = built.issues.filter((entry) => entry.level === 'error')
@@ -34,7 +40,29 @@ export async function loadContent() {
   return built.index
 }
 
+export async function loadContent(): Promise<ContentIndex> {
+  if (!cacheable()) return readContent()
+  contentCache ??= readContent().catch((error: unknown) => {
+    contentCache = undefined
+    throw error
+  })
+  return contentCache
+}
+
 export async function loadScenario(id: string): Promise<Scenario> {
+  if (!cacheable()) return readScenario(id)
+  let pending = scenarioCache.get(id)
+  if (!pending) {
+    pending = readScenario(id).catch((error: unknown) => {
+      scenarioCache.delete(id)
+      throw error
+    })
+    scenarioCache.set(id, pending)
+  }
+  return pending
+}
+
+async function readScenario(id: string): Promise<Scenario> {
   const files = await readdir(SCENARIO_ROOT)
   const match = files.find((file) => file === `${id}.json`)
   if (!match) {

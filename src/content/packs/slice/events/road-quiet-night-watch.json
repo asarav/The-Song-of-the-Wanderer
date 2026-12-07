@@ -1,0 +1,36 @@
+{
+  "id": "evt.road.quiet.night-watch",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The night watch",
+  "description": "A light shows where no lamp should be at this hour.",
+  "archetype": "archetype.quiet",
+  "variant": "night-watch",
+  "ground": [
+    "coast",
+    "open-water",
+    "approach"
+  ],
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 3,
+  "pool": "road",
+  "tags": [
+    "night",
+    "sea"
+  ],
+  "scene": "dlg.road.quiet",
+  "sceneNode": "night-watch",
+  "place": "anywhere",
+  "placeReason": "A quiet watch can fall on any night of a sea crossing.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "A night watch and an unexplained light; invented."
+  }
+}

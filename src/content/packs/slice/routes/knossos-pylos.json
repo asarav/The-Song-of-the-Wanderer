@@ -68,18 +68,74 @@
       "fare": 9,
       "every": 1,
       "offset": 0,
-      "description": "The palace packet leaves the harbor every morning. A place for a traveller and twenty minas of cargo."
+      "description": "The palace packet leaves the harbor every morning. A place for a traveler and twenty minas of cargo."
     }
   ],
   "encounters": [
     {
-      "event": "evt.act1.road-watch",
+      "event": "evt.road.weather.squall",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.weather.fog-bank",
       "weight": 1
+    },
+    {
+      "event": "evt.road.weather.headwind",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.quiet.night-watch",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.quiet.anchorage",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.quiet.calm-day",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.wreckage.broken-hull",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.wreckage.floating-cargo",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.wreckage.lost-oar",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.sea-help.boat-in-distress",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.sea-help.man-overboard",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.sea-help.leaking-hull",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.faction-boat.war-boat",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.faction-boat.tribute-hull",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.faction-boat.enforcer-galley",
+      "weight": 2
     }
   ],
   "encountersPerJourney": {
-    "min": 0,
-    "max": 0
+    "min": 1,
+    "max": 2
   },
   "provenance": {
     "confidence": "strongly-supported",
@@ -94,9 +150,11 @@
       "name": "The western bay",
       "kind": "anchorage",
       "afterDays": 3,
-      "geo": { "lon": 23.4, "lat": 36.2 },
-      "description": "A stop on the Act I road, with room for a word and a change of watch.",
-      "event": "evt.act1.road-watch"
+      "geo": {
+        "lon": 23.4,
+        "lat": 36.2
+      },
+      "description": "A stop on the Act I road, with room for a word and a change of watch."
     }
   ]
 }

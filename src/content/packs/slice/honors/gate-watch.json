@@ -1,0 +1,43 @@
+{
+  "id": "honor.gate.gate-watch",
+  "kind": "gate",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The gate watch",
+  "text": "The watch will open the postern for a name it trusts.",
+  "requires": 70,
+  "escapes": [
+    {
+      "id": "honor.gate.gate-watch.restitution",
+      "kind": "restitution",
+      "title": "Pay for the postern",
+      "text": "You pay the watch what the wall costs to keep.",
+      "silver": 6
+    },
+    {
+      "id": "honor.gate.gate-watch.debt",
+      "kind": "debt",
+      "title": "Stand the watch yourself",
+      "text": "Three nights on the wall and the postern opens.",
+      "days": 3
+    },
+    {
+      "id": "honor.gate.gate-watch.blame",
+      "kind": "blame",
+      "title": "Let a companion answer",
+      "text": "Someone with you takes the watch's questions."
+    },
+    {
+      "id": "honor.gate.gate-watch.leave-town",
+      "kind": "leave-town",
+      "title": "Leave by the land gate",
+      "text": "You walk out with the herds and come back under another errand."
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Spec §20 (honor)"
+    ]
+  }
+}

@@ -9,7 +9,7 @@
 
 import { languageName, type ContentIndex, type RouteDef, type TravelModeDef } from '../content'
 import { difficultyConfig, LANGUAGE_TIERS, type GameState } from '../state'
-import { riskDeltaAt } from '../time'
+import { riskDeltaAt, seasonAt, weatherFor } from '../time'
 
 export interface HazardFactor {
   label: string
@@ -134,10 +134,22 @@ export function assessHazard(
     factors.push({ label: 'The road is marked risky', delta: 5 })
   }
 
-  // The timeline: a hard season and a pressured region are felt on the road.
+  // The timeline: a hard season, the weather and a pressured region are felt on the road.
   const region = index.destinations.get(destinationId)?.region
   const worldRisk = riskDeltaAt(index, state.calendar.day, region)
   if (worldRisk !== 0) factors.push({ label: 'The season and the region', delta: worldRisk })
+  const weather = weatherFor(
+    seasonAt(index, state.calendar.day),
+    state.meta.seed,
+    state.calendar.day,
+    region,
+  )
+  if (weather?.riskDelta) {
+    factors.push({
+      label: `Weather: ${weather.id.replace(/-/g, ' ')}`,
+      delta: weather.riskDelta,
+    })
+  }
 
   const pressures = state.world.destinationStates[destinationId] ?? []
   for (const pressure of pressures) {

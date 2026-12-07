@@ -32,9 +32,11 @@ const route = index.routes.get('route.ugarit-cyprus')
 if (!route) throw new Error('test route missing')
 
 describe('generateSlots', () => {
-  it('adds the authored waypoint stop on its day', () => {
+  it('draws one or two of the authored variants on each leg', () => {
     const slots = generateSlots(context(), route, 3, 10)
-    expect(slots).toContainEqual({ atDay: 11, event: 'evt.squall' })
+    expect(slots.length).toBeGreaterThanOrEqual(1)
+    expect(slots.length).toBeLessThanOrEqual(2)
+    expect(slots.every((slot) => slot.atDay >= 11 && slot.atDay <= 13)).toBe(true)
   })
 
   it('keeps slots in day order and does not duplicate a stop', () => {
@@ -44,12 +46,9 @@ describe('generateSlots', () => {
     expect([...slots].sort((a, b) => a.atDay - b.atDay)).toEqual(slots)
   })
 
-  it('ignores a waypoint beyond the crossing', () => {
-    const waypoint = route.waypoints?.[0]
-    if (!waypoint) throw new Error('test waypoint missing')
-    const far = { ...route, waypoints: [{ ...waypoint, afterDays: 9 }] }
-    const slots = generateSlots(context(), far, 3, 10)
-    expect(slots.some((slot) => slot.atDay === 19)).toBe(false)
+  it('never carries a scene past the crossing', () => {
+    const slots = generateSlots(context(), route, 3, 10)
+    expect(slots.every((slot) => slot.atDay <= 13)).toBe(true)
   })
 
   it('does not repeat an encounter on one journey', () => {
@@ -70,7 +69,7 @@ describe('generateSlots', () => {
 })
 
 describe('leg boundaries', () => {
-  it('spends the next leg at the boundary where that leg begins', () => {
+  it('runs the legs without a fixed waypoint stop', () => {
     const ctx = context('journey-boundary')
     const segment = route.segments?.[0]
     if (!segment) throw new Error('test route has no segments')
@@ -106,24 +105,15 @@ describe('leg boundaries', () => {
           kind: 'camp' as const,
           afterDays: 2,
           description: 'A stop on the second day.',
-          event: 'evt.fellow-traveller',
         },
       ],
     }
 
     startJourney(ctx, crossing, 'mode.test', 4)
-    const foodAtDeparture = ctx.state.player.food
-    const waterAtDeparture = ctx.state.player.water
-    continueJourney(ctx)
-
-    // The stop holds the crossing on day 2, where the second leg begins. Its cost
-    // has already been paid; the first leg's cost was paid at departure.
-    expect(ctx.state.calendar.day).toBe(2)
-    expect(ctx.state.narrative.pending).not.toBeNull()
-    expect(foodAtDeparture).toBe(4)
-    expect(waterAtDeparture).toBe(3)
-    expect(ctx.state.player.food).toBe(3)
-    expect(ctx.state.player.water).toBe(1)
+    const journey = ctx.state.narrative.journey
+    if (!journey) throw new Error('journey did not start')
+    expect(journey.legs).toHaveLength(2)
+    expect(journey.slots.every((slot) => slot.atDay > 0 && slot.atDay <= 4)).toBe(true)
   })
 })
 

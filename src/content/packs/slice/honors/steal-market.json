@@ -1,0 +1,16 @@
+{
+  "id": "honor.steal.market",
+  "kind": "deed",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "A loaf from the stall",
+  "text": "The baker is counting a buyer's copper.",
+  "deed": "stole",
+  "faction": "faction.hattusa.court",
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Spec §20 (honor)"
+    ]
+  }
+}

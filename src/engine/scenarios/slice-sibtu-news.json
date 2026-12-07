@@ -109,89 +109,18 @@
       "item": "good.grain",
       "quantity": 2
     },
-    {"type": "book", "route": "route.ugarit-cyprus", "service": "service.ugarit.merchant-sailing"},
+    {
+      "type": "book",
+      "route": "route.ugarit-cyprus",
+      "service": "service.ugarit.merchant-sailing"
+    },
     {
       "type": "travel",
       "route": "route.ugarit-cyprus",
       "mode": "mode.coastal"
     },
     {
-      "type": "chooseChoice",
-      "choiceId": "say-the-word-back",
-      "dialogue": "dlg.travel.harbour-talk",
-      "node": "bow"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "keep-the-four-words",
-      "dialogue": "dlg.travel.harbour-talk",
-      "node": "word"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "watch-the-water",
-      "dialogue": "dlg.travel.harbour-talk",
-      "node": "kept"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "stay-until-the-light",
-      "dialogue": "dlg.travel.quiet-night",
-      "node": "night"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "go-below-as-the",
-      "dialogue": "dlg.travel.quiet-night",
-      "node": "watched"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "pass-them-water",
-      "dialogue": "dlg.travel.refugees",
-      "node": "boat"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "watch-them-until-they",
-      "dialogue": "dlg.travel.refugees",
-      "node": "water"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "say-nothing-and-let",
-      "dialogue": "dlg.travel.checkpoint",
-      "node": "hail"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "count-what-is-left",
-      "dialogue": "dlg.travel.checkpoint",
-      "node": "settled"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "take-a-bucket-and",
-      "dialogue": "dlg.travel.squall",
-      "node": "weather"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "sleep-when-it-is",
-      "dialogue": "dlg.travel.squall",
-      "node": "after"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "in-a-small-boat",
-      "dialogue": "dlg.cyprus.arrival",
-      "node": "door"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "take-the-room",
-      "dialogue": "dlg.cyprus.arrival",
-      "node": "room"
+      "kind": "resolveTravel"
     },
     {
       "type": "advanceTime",
@@ -213,13 +142,13 @@
     },
     {
       "target": "events",
-      "step": 30,
+      "step": 18,
       "path": "eventTypes",
       "contains": "JournalEntryAdded"
     },
     {
       "target": "events",
-      "step": 30,
+      "step": 18,
       "path": "eventTypes",
       "contains": "KnowledgeLearned"
     }

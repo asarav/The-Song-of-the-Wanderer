@@ -67,12 +67,9 @@ describe('routeProblem', () => {
     expect(routeProblem(closed, route, index)).toBe('The harbour is closed to departures.')
   })
 
-  it('rejects unmet requirements with their authored note', () => {
-    expect(routeProblem(state(), inland, index)).toBe('A pass is needed on this road.')
-  })
-
-  it('allows a known, open crossing with no requirements', () => {
+  it('allows a known, open crossing', () => {
     expect(routeProblem(state(), route, index)).toBeNull()
+    expect(routeProblem(state(), inland, index)).toBeNull()
   })
 })
 
@@ -127,22 +124,22 @@ describe('gates and tolls', () => {
   it('keeps a crossing shut on its authored note, and opens it on the pass', () => {
     const { index: local, route: gated } = withGates([
       {
-        id: 'gate.test.checkpoint',
-        kind: 'checkpoint',
+        id: 'gate.test.passage',
+        kind: 'passage',
         when: { hasPass: 'pass.test.letter' },
-        note: 'The checkpoint wants a letter with a seal.',
+        note: 'The crossing wants a letter with a seal.',
       },
     ])
 
     expect(routeProblem(state(), gated, local)).toBe(
-      'The checkpoint wants a letter with a seal.',
+      'The crossing wants a letter with a seal.',
     )
     expect(deriveRoute(state(), gated.id, local)?.gates).toEqual([
       {
-        id: 'gate.test.checkpoint',
-        kind: 'checkpoint',
+        id: 'gate.test.passage',
+        kind: 'passage',
         open: false,
-        note: 'The checkpoint wants a letter with a seal.',
+        note: 'The crossing wants a letter with a seal.',
       },
     ])
 
@@ -161,7 +158,7 @@ describe('gates and tolls', () => {
     const { index: local, route: gated } = withGates([
       { id: 'gate.test.toll', kind: 'toll', when: { all: [] }, note: 'The toll is unpaid.', fee: 3 },
       { id: 'gate.test.shut', kind: 'toll', when: { flag: 'never' }, note: 'Closed.', fee: 5 },
-      { id: 'gate.test.watch', kind: 'checkpoint', when: { all: [] }, note: 'A watch.' },
+      { id: 'gate.test.watch', kind: 'passage', when: { all: [] }, note: 'A watch.' },
     ])
 
     // A shut toll is not charged because the crossing it guards is shut outright.

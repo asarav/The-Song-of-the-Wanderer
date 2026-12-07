@@ -25,13 +25,9 @@ import {
   riskDeltaAt,
   seasonAt,
   seasonClosureAt,
+  weatherFor,
+  type WeatherView,
 } from '../time'
-import { hash32 } from '../text/hash'
-
-export interface WeatherView {
-  id: string
-  text: string
-}
 
 export interface RumorArrival {
   rumor: string
@@ -93,21 +89,6 @@ function phasesInScope(index: ContentIndex, state: GameState): Record<string, st
   return phases
 }
 
-function weatherFor(
-  index: ContentIndex,
-  seasonId: string | null,
-  seed: string,
-  day: number,
-  region: string | undefined,
-): WeatherView | null {
-  if (!seasonId) return null
-  const season = index.seasons.get(seasonId)
-  const options = season?.weather ?? []
-  if (options.length === 0) return null
-  const pick = options[hash32(`${seed}|${day}|weather|${region ?? ''}`) % options.length]
-  return pick ?? null
-}
-
 /**
  * Active events the traveller knows about. An event in the region's daily pool that the
  * traveller has never heard of is not on their screen, however true it is.
@@ -158,6 +139,7 @@ export function deriveDayContext(
   const season = seasonAt(index, day)
   const observed = observationsFor(state, index, region)
   const destination = index.destinations.get(state.player.location)
+  const weather = weatherFor(season, state.meta.seed, day, region)
 
   const routes: DayContext['modifiers']['routes'] = []
   for (const route of index.routes.values()) {
@@ -184,13 +166,15 @@ export function deriveDayContext(
     regionPhases: phases,
     phase: phaseId,
     climate: phase?.climate ? [phase.climate] : [],
-    weather: weatherFor(index, season?.id ?? null, state.meta.seed, day, region),
+    weather,
     observances: observed.observances,
     astronomical: observed.astronomical.map((entry) => entry.id),
     activeEvents: activeEventsFor(state, index, region),
     modifiers: {
-      market: marketMultiplierAt(index, day, { region, destination: destination?.id }),
-      risk: riskDeltaAt(index, day, region),
+      market:
+        marketMultiplierAt(index, day, { region, destination: destination?.id }) *
+        (weather?.marketMultiplier ?? 1),
+      risk: riskDeltaAt(index, day, region) + (weather?.riskDelta ?? 0),
       routes,
       encounters: [],
     },

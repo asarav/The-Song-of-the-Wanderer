@@ -94,9 +94,9 @@ describe('Ilu-habdu, the first retainer', () => {
     )
     choose(ctx, 'guide-understood')
 
-    expect(startDialogue(ctx, 'dlg.travel.checkpoint')).toBeNull()
-    choose(ctx, 'let-ilu-habdu-speak')
-    expect(ctx.state.narrative.pending?.node).toBe('guide-answers')
+    expect(startDialogue(ctx, 'dlg.ugarit.ilu-habdu')).toBeNull()
+    choose(ctx, 'settle-the-wage')
+    expect(ctx.state.narrative.pending?.node).toBe('settle')
     expect(
       deriveScene(ctx.state, index, ctx.content)?.choices.find(
         (choice) => choice.id === 'guide-thanked',
@@ -115,10 +115,10 @@ describe('Ilu-habdu, the first retainer', () => {
     expect(promise(ctx)).toMatchObject({ status: 'open', kind: 'debt' })
     choose(ctx, 'guide-understood')
 
-    expect(startDialogue(ctx, 'dlg.travel.checkpoint')).toBeNull()
-    choose(ctx, 'let-ilu-habdu-speak')
+    expect(startDialogue(ctx, 'dlg.ugarit.ilu-habdu')).toBeNull()
+    choose(ctx, 'settle-the-wage')
 
-    const rail = index.dialogues.get('dlg.travel.checkpoint')?.nodes['guide-answers']?.text
+    const rail = index.dialogues.get('dlg.ugarit.ilu-habdu')?.nodes['settle']?.text
     expect(rail).toContain('still in sight')
     expect(rail).toContain('Two shekels')
 
@@ -135,8 +135,8 @@ describe('Ilu-habdu, the first retainer', () => {
     choose(ctx, 'guide-promise')
     choose(ctx, 'guide-understood')
 
-    expect(startDialogue(ctx, 'dlg.travel.checkpoint')).toBeNull()
-    choose(ctx, 'let-ilu-habdu-speak')
+    expect(startDialogue(ctx, 'dlg.ugarit.ilu-habdu')).toBeNull()
+    choose(ctx, 'settle-the-wage')
     choose(ctx, 'guide-wage-broken')
 
     expect(promise(ctx)?.status).toBe('broken')
@@ -145,7 +145,7 @@ describe('Ilu-habdu, the first retainer', () => {
       ctx.state.narrative.relationships['char.ugarit.ilu-habdu']?.trust,
     ).toBe(-1)
     expect(ctx.state.knowledge.journalEntries).toContain('journal.slice.guide-wage-broken')
-    expect(ctx.state.narrative.pending?.node).toBe('guide-unpaid')
+    expect(ctx.state.narrative.pending?.node).toBe('unpaid')
     choose(ctx, 'guide-let-it-go')
     expect(ctx.state.narrative.pending).toBeNull()
   })
@@ -158,8 +158,8 @@ describe('Ilu-habdu, the first retainer', () => {
     expect(ctx.state.player.money).toBe(10)
     choose(ctx, 'guide-understood')
 
-    expect(startDialogue(ctx, 'dlg.travel.checkpoint')).toBeNull()
-    choose(ctx, 'let-ilu-habdu-speak')
+    expect(startDialogue(ctx, 'dlg.ugarit.ilu-habdu')).toBeNull()
+    choose(ctx, 'settle-the-wage')
     choose(ctx, 'guide-favor-kept')
 
     expect(promise(ctx)?.status).toBe('settled')

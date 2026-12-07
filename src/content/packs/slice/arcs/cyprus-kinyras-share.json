@@ -12,14 +12,7 @@
       "title": "The choice before the room",
       "scene": "dlg.cyprus.kinyras.arc",
       "conditions": {
-        "any": [
-          {
-            "flag": "palace.seal-shown"
-          },
-          {
-            "flag": "kinyras.met"
-          }
-        ]
+        "flag": "palace.seal-shown"
       },
       "once": true,
       "next": [

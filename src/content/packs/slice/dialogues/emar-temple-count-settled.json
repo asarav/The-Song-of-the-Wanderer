@@ -1,0 +1,52 @@
+{
+  "id": "dlg.emar.temple-count.settled",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.emar.belessunu",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [
+      "Emar tablet corpus, temple and offering records, general"
+    ],
+    "notes": "The form of the count and the elders' hearing are documented practice; the outcome is invented."
+  },
+  "start": "settled",
+  "nodes": {
+    "settled": {
+      "text": "The eldest man draws one line under the temple's count and sets the palace copy beside it. The clerk is told to bring the palace's answer before the feast. Nobody in the yard cheers; the drain takes the water and the next case is called.\n\nBēlessunu rolls the temple's tablet in its cloth. \"Eight measures,\" she says. \"Now it is a question with a clerk's name on it. That is all I wanted.\"",
+      "choices": [
+        {
+          "id": "leave",
+          "intent": "reveal",
+          "text": "Leave the court.",
+          "effects": [
+            {
+              "settlePromise": {
+                "id": "promise.emar.count",
+                "status": "settled"
+              }
+            },
+            {
+              "journal": {
+                "entry": "journal.emar.count-settled"
+              }
+            },
+            {
+              "relationship": {
+                "character": "char.emar.belessunu",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "next": null,
+          "outcome": "You leave the court with the count entered and the temple's number still its own."
+        }
+      ],
+      "beatArt": [
+        "art.emar.elders-court",
+        "art.emar.belessunu"
+      ]
+    }
+  }
+}

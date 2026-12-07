@@ -1,15 +1,25 @@
 /**
  * Interface for the vertical slice.
  *
- * A changing illustrated world reached through six menu groups. Every number on screen
+ * A changing illustrated world reached through five rail groups. Every number on screen
  * comes from an engine read model; presentation never computes a rule.
  */
 
-import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react'
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type MouseEvent as ReactMouseEvent,
+  type ReactNode,
+  type RefObject,
+} from 'react'
 
 import { characterName, createDslContent, placeName, type ContentIndex } from '@engine/content'
 import { formatDisplayDate } from '@engine/time'
 import {
+  bodyOf,
   DEFAULT_DIFFICULTY,
   DEFAULT_SELF_NAME,
   DIFFICULTIES,
@@ -22,11 +32,12 @@ import { cargoWeight, itemWeight } from '@engine/economy'
 import {
   actionClosedNote,
   deriveAmbient,
-  deriveDestination,
+  deriveDayContextFor,
+  deriveFogGrid,
   deriveJourney,
   deriveLocalMap,
+  deriveMapScale,
   derivePlace,
-  deriveRegionalMap,
   deriveSelf,
   deriveThreads,
   deriveTownBoard,
@@ -34,14 +45,17 @@ import {
   deriveWorldMap,
   presentCharacters,
   TOWN_BOARD_LIMIT,
+  wildCrimeOffers,
   type AmbientView,
+  type CrimeOfferView,
 } from '@engine/views'
 import type {
   LocalMapView,
   LocalMarkView,
   MapFeatureView,
+  MapFogCellView,
+  MapScaleView,
   MapPlaceView,
-  PlaceView,
   ThreadView,
   TravelMapView,
 } from '@engine/views'
@@ -70,12 +84,18 @@ import {
   deriveLanguages,
   type LanguageView,
 } from '@engine/journal'
-import { hasSavedJourney, useGameStore, type GameScreen, type TimePassed } from '@store/gameStore'
+import {
+  hasSavedJourney,
+  useGameStore,
+  type GameScreen,
+  type TimePassed,
+} from '@store/gameStore'
 import { artFor, type ArtAsset } from './art'
 import { ArtPlate } from './ArtPlate'
 import { placeLabelLayout, regionLabelSize } from './mapLabels'
 import { AudioPlayer, playGateSfx } from './audioPlayer'
 import { Backdrop, TitleBackdrop, backdropFor } from './backdrop'
+import { Dialog } from './Dialog'
 import { InfoTip } from './InfoTip'
 import { groupCodex } from './codex'
 import { filterJournalEntries } from './journal'
@@ -90,12 +110,12 @@ import {
 } from './sketch'
 import {
   BORDER_PATH,
+  LAKE_PATH,
   LAND_PATH,
   RIVER_PATH,
-  geoBoundsRect,
-  geoViewBox,
-  type GeoBounds,
-} from '../engine/views/geo'
+  ROAD_PATH,
+  TERRAIN_PATHS,
+} from '../engine/geo'
 import { gateNotes, placeActionFor } from './place'
 import { deedKindLabel, placeKindLabel } from './labels'
 import { beatAt, parseRuns, passageKey, splitBeats } from './story'
@@ -113,6 +133,12 @@ import {
   type TextSize,
 } from './comfort'
 import { nameTerms } from './terms'
+import {
+  conflictLine,
+  conflictOffers,
+  enemyStatuses,
+  fightOptions,
+} from '@engine/conflict'
 
 interface NavGroup {
   id: string
@@ -121,73 +147,45 @@ interface NavGroup {
 }
 
 /**
- * Six ways into the journey, not fourteen. Screens that answer the same question share a
- * group and a tab row: the market and your cargo, the map and the road, the people and
- * the record. The first screen is the one the group opens on.
+ * The chart is the world; the other four rail buttons are the things a traveller carries
+ * with them on it. Places and roads are opened from the marks and their readings, not
+ * from a second navigation row.
  */
 const NAV_GROUPS: NavGroup[] = [
   {
-    id: 'place',
-    label: 'Port',
-    screens: [{ id: 'destination', label: 'Port' }],
+    id: 'map',
+    label: 'Map',
+    screens: [{ id: 'map', label: 'Map' }],
   },
   {
-    id: 'trade',
-    label: 'Trade',
-    screens: [
-      { id: 'market', label: 'Market' },
-      { id: 'cargo', label: 'Cargo' },
-    ],
-  },
-  {
-    id: 'travel',
-    label: 'Travel',
-    screens: [
-      { id: 'map', label: 'Map' },
-      { id: 'routes', label: 'Roads' },
-      { id: 'journey', label: 'Journey' },
-    ],
+    id: 'caravan',
+    label: 'Caravan',
+    screens: [{ id: 'cargo', label: 'Caravan' }],
   },
   {
     id: 'people',
     label: 'People',
-    screens: [
-      { id: 'characters', label: 'People' },
-      { id: 'status', label: 'Status' },
-      { id: 'factions', label: 'Factions' },
-      { id: 'languages', label: 'Languages' },
-    ],
+    screens: [{ id: 'characters', label: 'People' }],
   },
   {
     id: 'journal',
     label: 'Journal',
-    screens: [
-      { id: 'journal', label: 'Journal' },
-      { id: 'codex', label: 'Codex' },
-    ],
+    screens: [{ id: 'journal', label: 'Journal' }],
   },
   {
     id: 'settings',
     label: 'Settings',
-    screens: [
-      { id: 'settings', label: 'Settings' },
-      { id: 'save', label: 'Save' },
-    ],
+    screens: [{ id: 'settings', label: 'Settings' }],
   },
 ]
 
 function navGroupFor(screen: GameScreen): NavGroup | undefined {
-  // A place belongs to the Place group even though it is reached through its port.
-  const target = screen === 'place' ? 'destination' : screen
-  return NAV_GROUPS.find((group) => group.screens.some((item) => item.id === target))
+  return NAV_GROUPS.find((group) => group.screens.some((item) => item.id === screen))
 }
 
-/** Screens stay visible but unavailable while a scene or a journey forbids them. */
-function screenAvailable(state: GameState, index: ContentIndex, screen: GameScreen): boolean {
-  if (state.narrative.pending) return false
-  if (screen === 'journey') return Boolean(state.narrative.journey)
-  if (screen === 'market') return index.destinations.has(state.player.location)
-  return true
+/** Screens stay visible but unavailable while a scene forbids them. */
+function screenAvailable(state: GameState): boolean {
+  return !state.narrative.pending
 }
 
 export function App() {
@@ -207,9 +205,9 @@ export function App() {
   }, [screen])
 
   // A screen change replaces whatever control was focused. Keep keyboard users in the
-  // new screen; the scene and journey screens focus themselves when they change node.
+  // new screen; a scene focuses itself when it changes node.
   useEffect(() => {
-    if (screen === 'scene' || screen === 'journey') return
+    if (screen === 'scene') return
     // Keep the deliberate scroll position above; focusing must not tuck the heading
     // under the sticky phone masthead.
     document.getElementById('main')?.focus({ preventScroll: true })
@@ -247,22 +245,21 @@ export function App() {
   const pendingBeatArt = pending ? (pendingDialogue?.nodes[pending.node]?.beatArt ?? []) : []
   const speakerArt = pending ? index.characters.get(pendingDialogue?.speaker ?? '')?.art : undefined
   const destination = index.destinations.get(state.player.location)
-  const currentPlace = placeId
-    ? destination?.places.find((place) => place.id === placeId)
-    : undefined
   // A scene that names its place is staged there even though the day still belongs to
   // the destination; it never moves the traveller's location.
   const scenePlace = pending?.place
     ? destination?.places.find((place) => place.id === pending.place)
     : undefined
+  const ledger =
+    screen === 'journal' || screen === 'characters' || screen === 'cargo' || screen === 'settings'
+  const stageClass =
+    screen === 'scene' ? 'stage stage-scene' : ledger ? 'stage stage-ledger' : 'stage stage-map'
   const placeArtId = scenePlace?.art ?? destination?.art
   const nightArtId = destination?.night?.art
   // A scene opened by one of the place's night encounters is still that place after dark.
-  const atNight =
-    screen === 'night' ||
-    Boolean(
-      pending?.event && destination?.night?.events.some((entry) => entry.event === pending.event),
-    )
+  const atNight = Boolean(
+    pending?.event && destination?.night?.events.some((entry) => entry.event === pending.event),
+  )
   const backdrop = backdropFor({
     screen,
     placeArtId: atNight ? (nightArtId ?? placeArtId) : placeArtId,
@@ -272,23 +269,13 @@ export function App() {
     speakerArtId: speakerArt,
     /*
      * One picture, one place on the screen. A scene shows its own beat art and the
-     * speaker's portrait; the Place screen shows the place as its hero. The world
-     * behind yields rather than repeating either.
+     * speaker's portrait. The world behind yields rather than repeating either.
      */
-    avoid:
-      screen === 'scene'
-        ? [pendingArt, speakerArt, ...pendingBeatArt]
-        : screen === 'destination'
-          ? [placeArtId, ...(destination?.beatArt ?? [])]
-          : screen === 'place'
-            ? [currentPlace?.art]
-            : screen === 'night'
-              ? [nightArtId ?? placeArtId]
-              : [],
+    avoid: screen === 'scene' ? [pendingArt, speakerArt, ...pendingBeatArt] : [],
   })
 
   return (
-    <div className="game">
+    <div className={screen === 'scene' ? 'game game-scene' : 'game game-atlas'}>
       <Backdrop art={backdrop} />
       <a className="skip-link" href="#main">
         Skip to the story
@@ -299,29 +286,34 @@ export function App() {
           destinationId={state.player.location}
           placeId={placeId}
           atNight={atNight}
+          travelling={Boolean(state.narrative.journey)}
         />
       </Sidebar>
-      <main id="main" className="stage" tabIndex={-1}>
+      <main id="main" className={stageClass} tabIndex={-1}>
         <SceneExitCard />
-        <ScreenTabs />
         <FirstSteps />
         {screen === 'scene' ? <Scene /> : null}
-        {screen === 'destination' ? <Destination /> : null}
-        {screen === 'place' ? <Place /> : null}
-        {screen === 'night' ? <Night /> : null}
-        {screen === 'status' ? <Status /> : null}
-        {screen === 'map' ? <Map /> : null}
-        {screen === 'market' ? <Market /> : null}
-        {screen === 'routes' ? <Roads /> : null}
-        {screen === 'journey' ? <Journey /> : null}
-        {screen === 'journal' ? <Journal /> : null}
-        {screen === 'codex' ? <Codex /> : null}
-        {screen === 'characters' ? <People /> : null}
-        {screen === 'factions' ? <Factions /> : null}
-        {screen === 'languages' ? <Languages /> : null}
-        {screen === 'cargo' ? <Cargo /> : null}
-        {screen === 'settings' ? <Settings /> : null}
-        {screen === 'save' ? <SavePanel /> : null}
+        {screen === 'map' ? <Map active /> : null}
+        {screen === 'journal' ? (
+          <DedicatedScreen label="Journal">
+            <Journal />
+          </DedicatedScreen>
+        ) : null}
+        {screen === 'characters' ? (
+          <DedicatedScreen label="People">
+            <People />
+          </DedicatedScreen>
+        ) : null}
+        {screen === 'cargo' ? (
+          <DedicatedScreen label="Caravan">
+            <Cargo />
+          </DedicatedScreen>
+        ) : null}
+        {screen === 'settings' ? (
+          <DedicatedScreen label="Settings">
+            <Settings />
+          </DedicatedScreen>
+        ) : null}
       </main>
       <Feedback />
       <DayNote change={timePassed} />
@@ -339,7 +331,7 @@ function Menu() {
   const [canContinue] = useState(() => hasSavedJourney())
 
   return (
-    <main className="menu">
+    <main className="menu title-menu">
       <header className="menu-head">
         <p className="eyebrow">{MENU.eyebrow}</p>
         <h1>{MENU.name}</h1>
@@ -625,7 +617,7 @@ function Subscripted({ text }: { text: string }) {
  * (Ermahas) stays a codex gloss: no character says it and nothing here asserts it.
  */
 function TabletName({ name }: { name: string }) {
-  const written = writtenForDisplay(name)
+  const written = writtenForDisplay(name) ?? writtenFor(name)
   if (!written) return <span className="tablet-name">{name}</span>
 
   return (
@@ -774,32 +766,15 @@ function NewGame() {
 }
 
 /**
- * The tab row for a menu group. It shows only where a group has more than one screen, so
- * Place stays a plain page rather than a tab of one.
+ * A ledger is a place of its own. The chart is not dimmed underneath it and there is no
+ * close control: the rail's Map group is the way back. The screen scrolls inside the
+ * viewport, never the page.
  */
-function ScreenTabs() {
-  const screen = useGameStore((s) => s.screen)
-  const setScreen = useGameStore((s) => s.setScreen)
-  const state = useGameStore((s) => s.state)
-  const index = useGameStore((s) => s.index)
-
-  const group = navGroupFor(screen)
-  if (!state || !group || group.screens.length < 2) return null
-
+function DedicatedScreen({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <nav className="screen-tabs" aria-label={`${group.label} screens`}>
-      {group.screens.map((item) => (
-        <button
-          key={item.id}
-          type="button"
-          aria-pressed={screen === item.id}
-          disabled={!screenAvailable(state, index, item.id)}
-          onClick={() => setScreen(item.id)}
-        >
-          {item.label}
-        </button>
-      ))}
-    </nav>
+    <section className="ledger-screen" aria-label={label}>
+      {children}
+    </section>
   )
 }
 
@@ -812,12 +787,16 @@ function Sidebar({
 }) {
   const screen = useGameStore((s) => s.screen)
   const setScreen = useGameStore((s) => s.setScreen)
+  const setMapDepth = useGameStore((s) => s.setMapDepth)
+  const setMapPlace = useGameStore((s) => s.setMapPlace)
+  const visitPlace = useGameStore((s) => s.visitPlace)
   const state = useGameStore((s) => s.state)
   const index = useGameStore((s) => s.index)
 
   if (!state) return null
 
   const place = placeName(index, state.player.location)
+  const weather = deriveDayContextFor(state, index).weather
 
   const pending = state.narrative.pending
   const pendingSpeakerId = pending ? index.dialogues.get(pending.dialogue)?.speaker : undefined
@@ -831,8 +810,25 @@ function Sidebar({
         <p key={timePassed?.id ?? 'clock'} className={timePassed ? 'eyebrow day-tick' : 'eyebrow'}>
           {formatDisplayDate(state.calendar.day)}
         </p>
-        <p className="place">{place}</p>
+        <button
+          type="button"
+          className="place place-link"
+          title={`Open ${place} on the local map`}
+          aria-label={`Open ${place} on the local map`}
+          onClick={() => {
+            setMapDepth('local')
+            setMapPlace(null)
+            visitPlace(null)
+          }}
+        >
+          {place}
+        </button>
         <p className="purse">{shekels(state.player.money)}</p>
+        {weather ? (
+          <p className="weather" data-kind={weather.kind}>
+            <span className="weather-kind">Weather</span> {weather.text}
+          </p>
+        ) : null}
         <p className="vitals" aria-label="Health, Food and Water">
           Health {state.player.health}/{HEALTH_MAX} · Food {state.player.food} days · Water{' '}
           {state.player.water} days
@@ -855,7 +851,7 @@ function Sidebar({
         {NAV_GROUPS.map((group) => {
           // A scene holds the floor: the store already refuses to leave it, so say so
           // with the control rather than letting a click look like it worked.
-          const firstOpen = group.screens.find((item) => screenAvailable(state, index, item.id))
+          const firstOpen = group.screens.find(() => screenAvailable(state))
           return (
             <button
               key={group.id}
@@ -863,7 +859,14 @@ function Sidebar({
               aria-pressed={group === activeGroup}
               disabled={!firstOpen}
               onClick={() => {
-                if (firstOpen) setScreen(firstOpen.id)
+                if (!firstOpen) return
+                // A reading belongs to the chart. Leaving the chart closes it rather
+                // than opening it again when the player comes back.
+                if (firstOpen.id !== 'map') {
+                  setMapPlace(null)
+                  visitPlace(null)
+                }
+                setScreen(firstOpen.id)
               }}
             >
               {group.label}
@@ -996,7 +999,29 @@ function Rich({ text }: { text: string }) {
   )
 }
 
-/** A passage that paces itself: a journal entry, a codex entry, a log line. */
+/**
+ * A journal entry is a ledger passage, not a scene: read it whole, with no Continue
+ * control and no beat dots. The scene remains the only surface that paces prose.
+ */
+function JournalPassage({ text, beatArt }: { text: string; beatArt?: readonly string[] }) {
+  const art = artFor(beatArt?.[0])
+  return (
+    <div className="story journal-passage">
+      {art ? (
+        <figure className="passage-art journal-passage-art">
+          <ArtPlate art={art} />
+        </figure>
+      ) : null}
+      {text.split(/\n{2,}/).map((paragraph, index) => (
+        <p key={index}>
+          <Rich text={paragraph} />
+        </p>
+      ))}
+    </div>
+  )
+}
+
+/** A passage that paces itself: a codex entry, a log line. */
 function PacedPassage({
   text,
   passage,
@@ -1059,6 +1084,7 @@ function Story({
   beatArt,
   beatArts,
   doneArt,
+  paused = false,
 }: {
   story: ReturnType<typeof useBeats>
   onDone?: () => void
@@ -1070,6 +1096,8 @@ function Story({
   beatArts?: readonly string[]
   /** A different picture for the finished passage, when one exists. */
   doneArt?: ArtAsset | null
+  /** The scene-exit card owns the only Continue while it is up. */
+  paused?: boolean
 }) {
   const passage = useRef<HTMLDivElement>(null)
   const finishing = story.index + 1 >= story.total
@@ -1120,7 +1148,7 @@ function Story({
           </div>
         )}
       </div>
-      {story.done ? null : (
+      {story.done || paused ? null : (
         <div className="story-next">
           <button type="button" className="btn primary" onClick={advance}>
             Continue
@@ -1151,6 +1179,150 @@ function choiceCostLabel(cost: SceneChoiceCost): string {
   return `Costs ${parts.join(' · ')}`
 }
 
+const CONFLICT_LABELS: Record<string, string> = {
+  bribe: 'Offer silver', persuade: 'Persuade', intimidate: 'Intimidate', flee: 'Flee',
+  fight: 'Fight', feint: 'Feint', strike: 'Strike', sand: 'Throw sand',
+  ranged: 'Throw from a distance', guard: 'Guard', trip: 'Trip it', grapple: 'Grapple',
+  disarm: 'Disarm it', distract: 'Distract it', shove: 'Drive it back',
+  terrain: 'Use the ground', around: 'Go around (days)', across: 'Cross the ford',
+}
+
+/** One conflict, one screen, one decision (ADR-0057). */
+function ConflictPanel() {
+  const state = useGameStore((s) => s.state)
+  const index = useGameStore((s) => s.index)
+  const dispatch = useGameStore((s) => s.dispatch)
+  if (!state) return null
+  const conflict = state.narrative.conflict
+  if (!conflict) return null
+  const def = index.conflicts.get(conflict.encounter)
+  if (!def) return <p className="empty">The encounter has gone missing.</p>
+  const variant = def.variants.find((v) => v.id === conflict.variant) ?? def.variants[0]
+  const wild = state.narrative.wild?.place ?? null
+  const body = bodyOf(state)
+  const options = fightOptions({ state }, def, wild)
+  const statuses = enemyStatuses(conflict)
+  return (
+    <section className="scene conflict" tabIndex={-1} aria-label="A conflict">
+      <h2 className="scene-title">{variant?.title ?? def.title}</h2>
+      <p className="scene-text">{variant?.text ?? ''}</p>
+      <p className="conflict-line">{conflictLine(conflict, def)}</p>
+      <p className="conflict-state">
+        {conflict.phase === 'fight' ? 'A fight' : 'Before violence'} · distance {conflict.distance} ·
+        enemy morale {conflict.morale} · its condition {conflict.condition}
+        {statuses.length > 0 ? ` · it is ${statuses.join(', ')}` : ''}
+      </p>
+      {conflict.ended ? (
+        <button className="choice" onClick={() => dispatch({ type: 'leaveConflict' })}>
+          Step back
+        </button>
+      ) : (
+        <div className="scene-choices">
+          {conflictOffers(conflict, def, body, wild).map((move) => {
+            const option = options.find((entry) => entry.move === move)
+            return (
+              <button
+                key={move}
+                className="choice"
+                title={option ? `${option.line} ${Math.round(option.chance * 100)}%` : undefined}
+                onClick={() => dispatch({ type: 'conflictMove', move })}
+              >
+                {CONFLICT_LABELS[move] ?? move}
+              </button>
+            )
+          })}
+        </div>
+      )}
+      {conflict.phase === 'fight' && !conflict.ended ? (
+        <details className="conflict-ground">
+          <summary>What the ground offers</summary>
+          <ul>
+            {options.map((option) => (
+              <li key={option.move}>
+                <strong>{option.label}</strong> {option.line}{' '}
+                {option.available
+                  ? `${Math.round(option.chance * 100)}%`
+                  : option.reason}
+              </li>
+            ))}
+          </ul>
+        </details>
+      ) : null}
+    </section>
+  )
+}
+
+/**
+ * The wild scene the traveller is standing in. It is the Scene screen, not a second one:
+ * the authored crime offers are shown here, with their requirement, risk and payoff.
+ * Gathering is not wired here; this surface exists so crime in the wild can be taken.
+ */
+function WildPanel() {
+  const state = useGameStore((s) => s.state)
+  const index = useGameStore((s) => s.index)
+  const dispatch = useGameStore((s) => s.dispatch)
+
+  if (!state) return null
+  const wild = state.narrative.wild
+  if (!wild) return null
+  const place = index.wilds.get(wild.place)
+  const variant = place?.variants.find((entry) => entry.id === wild.variant)
+  const offers = wildCrimeOffers(state, index)
+
+  return (
+    <section className="scene wild-scene">
+      <p className="eyebrow">Out in the wild</p>
+      <h2>{place?.title ?? 'The wild'}</h2>
+      {variant?.text ? <p className="beat">{variant.text}</p> : null}
+      {offers.length > 0 ? (
+        <>
+          <h3>Crimes here</h3>
+          <CrimeOffers offers={offers} />
+        </>
+      ) : null}
+      <div className="actions">
+        <button
+          type="button"
+          className="btn"
+          onClick={() => dispatch({ type: 'leaveWild' })}
+        >
+          Back to the road
+        </button>
+      </div>
+    </section>
+  )
+}
+
+/**
+ * The authored crime offers at a place. Each names its requirement, its risk and its
+ * payoff in authored sentences, and the act runs through the ordinary reducer command.
+ */
+function CrimeOffers({ offers }: { offers: readonly CrimeOfferView[] }) {
+  const dispatch = useGameStore((s) => s.dispatch)
+
+  return (
+    <ul className="list crime-offers">
+      {offers.map((crime) => (
+        <li key={crime.id} className="crime-offer">
+          <strong>{crime.title}</strong>
+          <span className="note">
+            {crime.requirement ? `Requires: ${crime.requirement}. ` : ''}
+            Risk: {crime.risk} Payoff: {crime.payoff}
+          </span>
+          <button
+            type="button"
+            className="btn small"
+            title={crime.text}
+            onClick={() => dispatch({ type: 'crime', entry: crime.id })}
+          >
+            Attempt it
+          </button>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 function Scene() {
   const state = useGameStore((s) => s.state)
   const index = useGameStore((s) => s.index)
@@ -1173,6 +1345,8 @@ function Scene() {
   }, [sceneId, hasSceneExit])
 
   if (!state) return null
+  if (state.narrative.conflict) return <ConflictPanel />
+  if (state.narrative.wild && !state.narrative.pending) return <WildPanel />
   if (!scene) return <p className="empty">Nothing is waiting.</p>
 
   const command = (choice: number) =>
@@ -1221,6 +1395,7 @@ function Scene() {
         beatArt={beatArt}
         beatArts={scene.beatArt}
         doneArt={finalBeatArt ?? sceneArt}
+        paused={hasSceneExit}
         onDone={() => {
           if (scene) markPassageRead(passageKey.scene(scene.dialogue, scene.node))
         }}
@@ -1299,34 +1474,31 @@ function FirstSteps() {
   const index = useGameStore((s) => s.index)
   const screen = useGameStore((s) => s.screen)
   const placeId = useGameStore((s) => s.placeId)
-  const readPassages = useGameStore((s) => s.readPassages)
+  const mapDepth = useGameStore((s) => s.mapDepth)
 
   if (!state || state.narrative.pending) return null
   if (state.player.deeds.some((deed) => deed.kind === 'travelled')) return null
-  if (screen === 'scene' || screen === 'night' || screen === 'journey') return null
-
-  // Let the arrival prose finish before putting a lesson above it.
-  if (screen === 'destination' && !readPassages.includes(passageKey.place(state.player.location))) {
-    return null
-  }
+  if (screen === 'scene' || state.narrative.journey) return null
 
   const destination = index.destinations.get(state.player.location)
   const place = placeId ? destination?.places.find((entry) => entry.id === placeId) : undefined
-  const routeKnown = state.knowledge.knownRoutes.length > 0
 
   let hint: string | null = null
-  if (screen === 'destination') {
+  if (screen === 'map' && !placeId) {
     hint =
-      'Choose a place. Days pass only when you spend them, and the market and harbor each have their own people and work.'
-  } else if (screen === 'market' || place?.kind === 'market') {
+      mapDepth === 'world'
+        ? 'Hover a known mark to read it. An open road is a door; a known place with no road is a reading; the rest is fog.'
+        : 'The quarter is your base. Choose a building to read it; switch to the World tab to plan a crossing. Days pass only when you spend them.'
+  } else if (screen === 'map' && place?.kind === 'market') {
     hint =
       'Buy here, sell there. Gain compares the sale with what you paid; language changes the bargain, not whether you can trade.'
-  } else if (screen === 'routes' || (screen === 'place' && place?.kind === 'harbour')) {
-    hint = routeKnown
-      ? 'Book passage. The fare and the first leg’s health are spent when you sail; food and water are spent at each leg boundary. Rest restores health. Keep a little silver back for the sea’s tolls.'
-      : 'Ask the harbor master about a crossing. You need to know a route before Roads will offer it.'
-  } else if (screen === 'place') {
-    hint = 'This place has its own people and work. Go back to the port to choose another place.'
+  } else if (screen === 'map' && place?.kind === 'harbour') {
+    hint = state.knowledge.knownRoutes.length
+      ? 'Choose a crossing from the harbor card. The fare and the first leg’s health are spent when you sail; food and water are spent at each leg boundary.'
+      : 'Ask the harbor master about a crossing. You need to know a route before the map offers it.'
+  } else if (screen === 'map' && place) {
+    hint =
+      'This reading is the whole place: its work, its people and its prices. Close the reading to choose another building.'
   } else if (screen === 'cargo') {
     hint =
       'Cargo is what you carry. The hold has a weight limit. Health is your strength for the road; Food and Water are the day-counts each leg spends.'
@@ -1340,372 +1512,168 @@ function FirstSteps() {
   )
 }
 
-function Destination() {
-  const state = useGameStore((s) => s.state)
-  const index = useGameStore((s) => s.index)
-  const dispatch = useGameStore((s) => s.dispatch)
-  const setScreen = useGameStore((s) => s.setScreen)
-  const visitPlace = useGameStore((s) => s.visitPlace)
-  const focusTravelRoute = useGameStore((s) => s.focusTravelRoute)
-  const readPassages = useGameStore((s) => s.readPassages)
-  const markPassageRead = useGameStore((s) => s.markPassageRead)
-
-  const view = state ? deriveDestination(state, state.player.location, index) : null
-  const local = state ? deriveLocalMap(state, index) : null
-  const introRead = view ? readPassages.includes(passageKey.place(view.id)) : false
-  /* A first visit keeps the whole arrival open, even after its last beat is read.
-     A return visit begins with the account folded away so the places come first. */
-  const [introWasRead] = useState(introRead)
-  const story = useBeats(view?.intro ?? '', introRead)
-
-  if (!state) return null
-  if (!view) return <p className="empty">You are between places.</p>
-  const destinationDef = index.destinations.get(view.id)
-  const hero = artFor(destinationDef?.art)
-  const dayPlate = artFor(destinationDef?.day?.art)
-  const written = writtenFor(view.id)
-
-  return (
-    <section className="panel">
-      <header className="destination-head">
-        <div className="destination-title">
-          <p className="eyebrow">The port</p>
-          <h2>{view.name}</h2>
-          {written ? (
-            <p className="written written-place">
-              <span className="written-script" aria-hidden="true">
-                {written.script}
-              </span>{' '}
-              <span className="written-reading">({written.reading})</span>
-            </p>
-          ) : null}
-        </div>
-        <nav className="place-tabs" aria-label="Places in this port">
-          {view.places.map((place) => (
-            <button key={place.id} type="button" onClick={() => visitPlace(place.id)}>
-              {place.name}
-            </button>
-          ))}
-        </nav>
-      </header>
-      {view.states.length > 0 ? (
-        <>
-          <p className="tags">
-            {view.states.map((label) => (
-              <span key={label} className="tag">
-                {label}
-              </span>
-            ))}
-          </p>
-          {view.states.map((label) =>
-            view.stateNotes[label] ? (
-              <p key={`${label}-note`} className="note state-note">
-                <strong>{label}:</strong> {view.stateNotes[label]}
-              </p>
-            ) : null,
-          )}
-        </>
-      ) : null}
-
-      {hero && story.done ? (
-        <figure className="hero-art">
-          <ArtPlate art={hero} />
-        </figure>
-      ) : null}
-
-      {dayPlate && story.done && dayPlate.id !== hero?.id ? (
-        <figure className="hero-art day-art">
-          <ArtPlate art={dayPlate} />
-        </figure>
-      ) : null}
-
-      <AmbientPassage entry={deriveAmbient(state, index, 'day')} label="Today" />
-
-      {introWasRead ? (
-        <details className="destination-recap">
-          <summary>Read the arrival again</summary>
-          <Story
-            story={story}
-            beatArt={hero}
-            beatArts={view.introBeatArt}
-            onDone={() => markPassageRead(passageKey.place(view.id))}
-          />
-        </details>
-      ) : (
-        <Story
-          story={story}
-          beatArt={hero}
-          beatArts={view.introBeatArt}
-          onDone={() => markPassageRead(passageKey.place(view.id))}
-        />
-      )}
-      {story.done ? (
-        <>
-          <div className="destination-index">
-            <div className="destination-places">
-              <h3>Places in the port</h3>
-              <p className="note">Go to a place to find its people and the work it affords.</p>
-              <ol
-                className="map-place-list destination-place-list"
-                aria-label="Places in this port"
-              >
-                {view.places.map((place, position) => (
-                  <li key={place.id}>
-                    <button type="button" onClick={() => visitPlace(place.id)}>
-                      <PlaceThumb art={place.art} name={place.name} index={position} />
-                      <span className="map-place-copy">
-                        <strong>{place.name}</strong>
-                        <small>{placeKindLabel(place.kind)}</small>
-                        <span>{place.description}</span>
-                      </span>
-                      <span className="map-place-go">Enter</span>
-                    </button>
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            {local ? (
-              <div className="destination-sketch">
-                <LocalSketch view={local} onVisit={(mark) => visitPlace(mark.id)} />
-              </div>
-            ) : null}
-          </div>
-
-          <p className="note">
-            You are in {view.name}. Choose a place to go there; each has its own people and work.
-            The roads out are listed below, and days pass only when you spend them.
-          </p>
-
-          <div className="actions">
-            <button type="button" className="btn small" onClick={() => setScreen('map')}>
-              Open the map
-            </button>
-          </div>
-
-          {view.elsewhere.length > 0 ? (
-            <p className="note elsewhere-note">
-              <strong>Elsewhere in the port:</strong>{' '}
-              {view.elsewhere.map((person) => person.name).join(', ')}. You can find them through
-              the People index.
-            </p>
-          ) : null}
-
-          <details className="roads-out">
-            <summary>Roads from here</summary>
-            <ul className="list">
-              {view.routes.map((route) => (
-                <li key={route.id}>
-                  <strong>{route.name}</strong>
-                  <span>
-                    {route.known
-                      ? route.usable
-                        ? `${route.kind} · ${route.modes.length} ways to go`
-                        : (route.reason ?? 'Not available')
-                      : 'You have not heard of this crossing.'}
-                  </span>
-                  {route.usable ? (
-                    <button
-                      type="button"
-                      className="btn small"
-                      onClick={() => focusTravelRoute(route.id)}
-                    >
-                      Arrange passage
-                    </button>
-                  ) : null}
-                </li>
-              ))}
-            </ul>
-          </details>
-
-          <div className="actions">
-            <button
-              type="button"
-              className="btn"
-              onClick={() => dispatch({ type: 'advanceTime', days: 1 })}
-            >
-              Pass a day (errands, no recovery)
-            </button>
-            <button
-              type="button"
-              className="btn"
-              onClick={() => dispatch({ type: 'rest', days: 3 })}
-            >
-              Rest three days (restores health)
-            </button>
-          </div>
-          <p className="note">
-            Both choices advance the calendar and can bring an event. Passing a day is for errands
-            and waiting; it does not restore health. Resting three days does. Health is sleep and
-            nerve in one number; Food and Water are day-counts spent on the road.
-          </p>
-        </>
-      ) : null}
-    </section>
-  )
-}
-
-/** A way back to the place a market or the roads were opened from. */
-function PlaceBack() {
-  const state = useGameStore((s) => s.state)
-  const index = useGameStore((s) => s.index)
-  const placeId = useGameStore((s) => s.placeId)
-  const setScreen = useGameStore((s) => s.setScreen)
-
-  if (!state) return null
-  const destination = index.destinations.get(state.player.location)
-  if (!destination) return null
-  const place = placeId
-    ? destination.places.find((candidate) => candidate.id === placeId)
-    : undefined
-
-  return (
-    <div className="place-back">
-      <button
-        type="button"
-        className="btn small"
-        onClick={() => setScreen(place ? 'place' : 'destination')}
-      >
-        Back to {place?.name ?? destination.name}
-      </button>
-    </div>
-  )
-}
-
 /**
- * One place in the port: its own hero, description, people, and only the actions it
- * actually affords. The port index is for choosing; this is for being somewhere.
+ * One place, read over the chart rather than appended below it. The description is the
+ * lead; actions sit beside it; the day's passage is folded away until it is wanted. The
+ * rail already carries health, food and water, so the reading does not repeat them.
  */
-function Place() {
+function PlaceCard({
+  onTrade,
+  onRoad,
+  onClose,
+}: {
+  onTrade: () => void
+  onRoad: () => void
+  onClose: () => void
+}) {
   const state = useGameStore((s) => s.state)
   const index = useGameStore((s) => s.index)
   const placeId = useGameStore((s) => s.placeId)
   const dispatch = useGameStore((s) => s.dispatch)
-  const setScreen = useGameStore((s) => s.setScreen)
 
   if (!state) return null
   const destination = index.destinations.get(state.player.location)
   const view = placeId ? derivePlace(state, state.player.location, placeId, index) : null
-
-  if (!destination || !view) {
-    return (
-      <section className="panel">
-        <h2>No place chosen</h2>
-        <p className="empty">Choose a place in the port before looking for its people and work.</p>
-        <div className="actions">
-          <button type="button" className="btn" onClick={() => setScreen('destination')}>
-            Back to {destination?.name ?? 'the port'}
-          </button>
-        </div>
-      </section>
-    )
-  }
+  if (!destination || !view) return null
 
   const hero = artFor(view.art ?? destination.art)
   const shutGates = gateNotes(view.gates)
+  const ambient = deriveAmbient(state, index, 'day')
 
   return (
-    <section className="panel">
-      <p className="eyebrow">{destination.name}</p>
-      <h2>{view.name}</h2>
-      <p className="tags">
-        <span className="tag">{placeKindLabel(view.kind)}</span>
-      </p>
-
-      {hero ? (
-        <figure className="hero-art">
-          <ArtPlate art={hero} />
-        </figure>
-      ) : null}
-
-      <p className="place-description">{view.description}</p>
-
-      {/* One paragraph per shut gate, directly under the description, so a refusal is read
-          where the closed action or audience would be, not after the day's ambient card. */}
-      {shutGates.map((gate) => (
-        <p key={gate.id} className="note" data-gate={gate.id}>
-          {gate.note}
-        </p>
-      ))}
-
-      <SurvivalStrip
-        health={state.player.health}
-        healthMax={HEALTH_MAX}
-        food={state.player.food}
-        water={state.player.water}
-      />
-
-      <AmbientPassage entry={deriveAmbient(state, index, 'day')} label="Today" showArt={false} />
-
-      {view.actions.length > 0 ? (
-        <>
-          <h3>Actions here</h3>
-          <div className="actions place-actions">
-            {view.actions.map((action) => {
-              const target = placeActionFor(action)
-              return (
-                <button
-                  key={action}
-                  type="button"
-                  className="btn"
-                  onClick={() => setScreen(target.screen)}
-                >
-                  {target.label}
-                </button>
-              )
-            })}
-          </div>
-        </>
-      ) : null}
-
-      {view.kind === 'harbour' ? (
-        <div className="actions">
-          <button
-            type="button"
-            className="btn"
-            title="Three shekels for a day's labor, and one health spent."
-            onClick={() => dispatch({ type: 'work', days: 1 })}
-          >
-            Work a day on the quay
-          </button>
+    <aside className="map-card place-card">
+      <header className="place-card-head">
+        <div>
+          <p className="place-context">
+            {destination.name} · {placeKindLabel(view.kind)}
+          </p>
+          <h2 id="place-card-title">{view.name}</h2>
         </div>
-      ) : null}
-
-      <h3>People here</h3>
-      <ul className="list">
-        {view.cast.length === 0 ? (
-          <li>
-            <span>Nobody you know is here just now.</span>
-          </li>
-        ) : null}
-        {view.cast.map((person) => {
-          const art = artFor(index.characters.get(person.id)?.art)
-          return (
-            <li key={person.id} className="person">
-              {art ? <img className="portrait" src={art.src} alt={art.alt} loading="lazy" /> : null}
-              <strong>{person.name}</strong>
-              <span>{person.roles.join(' · ')}</span>
-              {interpreterLine(index, person.id) ? (
-                <span className="note">{interpreterLine(index, person.id)}</span>
-              ) : null}
-              <button
-                type="button"
-                className="btn small"
-                onClick={() => dispatch({ type: 'talkTo', character: person.id })}
-              >
-                Speak
-              </button>
-            </li>
-          )
-        })}
-      </ul>
-
-      <div className="actions">
-        <button type="button" className="btn" onClick={() => setScreen('destination')}>
-          Back to {destination.name}
+        <button
+          type="button"
+          className="dialog-close"
+          aria-label="Close"
+          title="Close"
+          data-autofocus
+          onClick={onClose}
+        >
+          ×
         </button>
+      </header>
+
+      <div className="place-card-body">
+        <div className="place-card-main">
+          <p className="place-lead">{view.description}</p>
+
+          {/* One paragraph per shut gate, directly under the description, so a refusal is
+              read where the closed action or audience would be. */}
+          {shutGates.map((gate) => (
+            <p key={gate.id} className="note" data-gate={gate.id}>
+              {gate.note}
+            </p>
+          ))}
+
+          {view.actions.length > 0 ? (
+            <section className="place-actions-block" aria-label="What you can do here">
+              <h3>What you can do</h3>
+              <div className="actions place-actions">
+                {view.actions.map((action) => {
+                  const target = placeActionFor(action)
+                  return (
+                    <button
+                      key={action}
+                      type="button"
+                      className="btn"
+                      onClick={target.kind === 'trade' ? onTrade : onRoad}
+                    >
+                      {target.label}
+                    </button>
+                  )
+                })}
+              </div>
+            </section>
+          ) : null}
+
+          {view.kind === 'harbour' ? (
+            <button
+              type="button"
+              className="btn small"
+              title="Three shekels for a day's labor, and one health spent."
+              onClick={() => dispatch({ type: 'work', days: 1 })}
+            >
+              Work a day on the quay
+            </button>
+          ) : null}
+
+          <section className="place-people" aria-label="People here">
+            <h3>Who is here</h3>
+            <ul className="list">
+              {view.cast.length === 0 ? (
+                <li>
+                  <span>Nobody you know is here just now.</span>
+                </li>
+              ) : null}
+              {view.cast.map((person) => {
+                const art = artFor(index.characters.get(person.id)?.art)
+                return (
+                  <li key={person.id} className="person">
+                    {art ? (
+                      <img className="portrait" src={art.src} alt={art.alt} loading="lazy" />
+                    ) : null}
+                    <strong>{person.name}</strong>
+                    <span>{person.roles.join(' · ')}</span>
+                    {interpreterLine(index, person.id) ? (
+                      <span className="note">{interpreterLine(index, person.id)}</span>
+                    ) : null}
+                    <button
+                      type="button"
+                      className="btn small"
+                      onClick={() => dispatch({ type: 'talkTo', character: person.id })}
+                    >
+                      Speak
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+          </section>
+        </div>
+
+        <aside className="place-card-side">
+          {hero ? (
+            <figure className="place-hero">
+              <ArtPlate art={hero} />
+            </figure>
+          ) : null}
+
+          {ambient ? (
+            <details className="place-day-fold">
+              <summary>Today at {view.name}</summary>
+              <AmbientPassage entry={ambient} label="Today" showArt={false} />
+            </details>
+          ) : null}
+
+          {view.crimes.length > 0 ? (
+            <section className="place-crimes" aria-label="Other work here">
+              <h3>Other work</h3>
+              <div className="actions place-actions">
+                {view.crimes.map((crime) => (
+                  <button
+                    key={crime.id}
+                    type="button"
+                    className="btn small"
+                    title={`${crime.text} ${crime.requirement ? `Requires: ${crime.requirement}. ` : ''}Risk: ${crime.risk} Payoff: ${crime.payoff}`}
+                    onClick={() => dispatch({ type: 'crime', entry: crime.id })}
+                  >
+                    {crime.title}
+                  </button>
+                ))}
+              </div>
+            </section>
+          ) : null}
+        </aside>
       </div>
-    </section>
+    </aside>
   )
 }
 
@@ -1744,361 +1712,6 @@ function AmbientPassage({
   )
 }
 
-function Night() {
-  const state = useGameStore((s) => s.state)
-  const index = useGameStore((s) => s.index)
-  const setScreen = useGameStore((s) => s.setScreen)
-
-  if (!state) return null
-
-  const destination = index.destinations.get(state.player.location)
-  const night = destination?.night
-  const hero = artFor(night?.art ?? destination?.art)
-  const dayAmbient = deriveAmbient(state, index, 'day')
-  const nightAmbient = deriveAmbient(state, index, 'night')
-
-  return (
-    <section className="panel night-panel">
-      <p className="eyebrow">Night</p>
-      <h2>{destination?.name ?? 'Where you are'}</h2>
-      {hero ? (
-        <figure className="hero-art">
-          <ArtPlate art={hero} />
-        </figure>
-      ) : null}
-      <AmbientPassage entry={dayAmbient} label="The day" showArt={false} />
-      <AmbientPassage entry={nightAmbient} label="After dark" showArt={false} />
-      {!nightAmbient && night ? (
-        <p className="night-passage">
-          <Rich text={night.text} />
-        </p>
-      ) : null}
-      {!nightAmbient && !night ? (
-        <p className="note">You sleep where you can. Morning comes anyway.</p>
-      ) : null}
-      <div className="actions">
-        <button type="button" className="btn primary" onClick={() => setScreen('destination')}>
-          Wake to the day
-        </button>
-      </div>
-    </section>
-  )
-}
-
-function Status() {
-  const state = useGameStore((s) => s.state)
-  const index = useGameStore((s) => s.index)
-
-  if (!state) return null
-  const view = deriveSelf(state, index)
-
-  return (
-    <section className="panel">
-      <h2>Status</h2>
-      <p className="note">Your own accounting: what you carry, what you speak, and what is owed.</p>
-
-      <SurvivalStrip
-        health={view.health}
-        healthMax={view.healthMax}
-        food={view.food}
-        water={view.water}
-      />
-
-      <dl className="facts">
-        <div>
-          <dt>Traveler</dt>
-          <dd>
-            <TabletName name={view.name} />
-          </dd>
-        </div>
-        <div>
-          <dt>Bearing</dt>
-          <dd>{view.presentation}</dd>
-        </div>
-        <div>
-          <dt>Date</dt>
-          <dd>{view.date}</dd>
-        </div>
-        <div>
-          <dt>Place</dt>
-          <dd>{view.locationName}</dd>
-        </div>
-        <div>
-          <dt>
-            Purse{' '}
-            <InfoTip label="silver and shekels">
-              Silver is weighed, not coined. A shekel is the unit of account the interface uses for
-              prices and your purse; the stored number is an abstraction, not a count of coins.
-            </InfoTip>
-          </dt>
-          <dd>{shekels(view.money)} of silver</dd>
-        </div>
-        <div>
-          <dt>
-            Carrying{' '}
-            <InfoTip label="minas and capacity">
-              Minas measure weight, not how many things you hold. Every good has its own weight, and
-              your capacity is a limit on the total load you can carry.
-            </InfoTip>
-          </dt>
-          <dd>
-            {view.carried} of {view.capacity} minas
-          </dd>
-        </div>
-        <div>
-          <dt>
-            Road{' '}
-            <InfoTip label="difficulty and road risk">
-              {view.difficulty.note} This choice is fixed for the journey.
-            </InfoTip>
-          </dt>
-          <dd>
-            {view.difficulty.name}
-            {view.difficulty.hazardShift === 0
-              ? ''
-              : ` · ${view.difficulty.hazardShift > 0 ? '+' : ''}${view.difficulty.hazardShift}% road risk`}
-          </dd>
-        </div>
-      </dl>
-
-      <h3>Your own account</h3>
-      <p>
-        <strong>{view.understanding.label}.</strong> {view.understanding.text}
-      </p>
-      <p className="note">
-        {view.understanding.reason} · since {view.understanding.since}
-      </p>
-
-      <h3>Conditions</h3>
-      {view.afflictions.length === 0 ? (
-        <p className="empty">Nothing is working on you just now.</p>
-      ) : (
-        <ul className="list">
-          {view.afflictions.map((affliction) => (
-            <li key={affliction.id}>
-              <strong>{affliction.name}</strong>
-              <span>
-                {affliction.severity} · since day {affliction.sinceDay + 1}
-              </span>
-              <span className="note">{affliction.description}</span>
-              {affliction.remedy ? <span className="note">{affliction.remedy}</span> : null}
-            </li>
-          ))}
-        </ul>
-      )}
-
-      <h3>Carried</h3>
-      {view.goods.length === 0 ? (
-        <p className="empty">You carry nothing.</p>
-      ) : (
-        <ul className="list">
-          {view.goods.map((good) => (
-            <li key={good.id}>
-              <strong>
-                {good.name} × {good.quantity}
-              </strong>
-              <span>
-                {minas(good.weight)}
-                {good.protected ? ' · not for sale' : ''}
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      <h3>Languages</h3>
-      {view.languages.length === 0 ? (
-        <p className="empty">You speak nothing yet.</p>
-      ) : (
-        <ul className="list">
-          {view.languages.map((language) => (
-            <LanguageRow key={language.id} language={language} />
-          ))}
-        </ul>
-      )}
-
-      <h3>Standing</h3>
-      <p className="note">
-        Factions remember what you do for them and against them; a band changes only when someone
-        has reason to notice.
-      </p>
-      {view.factions.length === 0 && view.reputation.length === 0 ? (
-        <p className="empty">No faction has noticed you yet.</p>
-      ) : (
-        <ul className="list">
-          {view.factions.map((faction) => (
-            <li key={faction.id}>
-              <strong>{faction.name}</strong>
-              <span>{faction.band}</span>
-            </li>
-          ))}
-          {view.reputation.map((entry) => (
-            <li key={`reputation-${entry.id}`}>
-              <strong>{entry.name}</strong>
-              <span>{entry.band} reputation</span>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      <h3>Obligations</h3>
-      {view.obligations.length === 0 ? (
-        <p className="empty">Nothing outstanding.</p>
-      ) : (
-        <ul className="list">
-          {view.obligations.map((obligation) => (
-            <li key={`${obligation.kind}-${obligation.id}`}>
-              <strong>{obligation.name}</strong>
-              <span>
-                {obligation.direction === 'owes-you'
-                  ? `Owes you ${obligation.amount}`
-                  : obligation.direction === 'you-owe'
-                    ? `You owe ${Math.abs(obligation.amount)}`
-                    : obligation.direction === 'faction-owes-you'
-                      ? `Faction obligation to you ${obligation.amount}`
-                      : `Faction obligation ${Math.abs(obligation.amount)}`}
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      <h3>What the road has taught you</h3>
-      {view.knacks.length === 0 ? (
-        <p className="empty">Nothing yet that a stranger would not also know.</p>
-      ) : (
-        <ul className="list">
-          {view.knacks.map((knack) => (
-            <li key={knack.id}>
-              <strong>{knack.name}</strong>
-              <span>{knack.text}</span>
-              <span className="note">
-                {knack.reason} · since {knack.since}
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      <h3>Promises and debts</h3>
-      <p className="note">
-        A promise is something you said you would do. A debt is a fixed amount or thing you owe.
-        Open records stay here until they are settled or broken.
-      </p>
-      {view.promises.length === 0 ? (
-        <p className="empty">No promises or debts stand open.</p>
-      ) : (
-        <ul className="list">
-          {view.promises.map((promise) => (
-            <li key={promise.id}>
-              <strong>{promise.text}</strong>
-              <span>
-                {promise.kind === 'debt' ? 'Debt' : 'Promise'} ·{' '}
-                {promise.owedBy === 'player'
-                  ? promise.kind === 'debt'
-                    ? 'You owe'
-                    : 'You promised'
-                  : 'Promised to you'}{' '}
-                · {promise.name} · {promise.band}
-              </span>
-              <span className="note">
-                {promise.status === 'open'
-                  ? promise.due
-                    ? `Due ${promise.due}.`
-                    : 'No day was named.'
-                  : promise.status === 'broken'
-                    ? `Broken; it was due ${promise.due ?? 'with no day named'}.`
-                    : `Settled, from ${promise.opened}.`}
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      <h3>Contracts</h3>
-      {view.contracts.length === 0 ? (
-        <p className="empty">No contract binds you.</p>
-      ) : (
-        <ul className="list">
-          {view.contracts.map((contract) => (
-            <li key={contract.id}>
-              <strong>{contract.name}</strong>
-              <span>
-                {contract.issuerName} · {contract.kind} ·{' '}
-                {contract.overdue ? 'overdue' : contract.status}
-              </span>
-              <span className="note">
-                {contract.summary}. {contract.reward} shekels
-                {contract.status === 'open'
-                  ? contract.overdue
-                    ? `, due ${contract.due}; the day has passed.`
-                    : `, due ${contract.due}.`
-                  : contract.status === 'completed'
-                    ? `, paid ${contract.closed ?? contract.due}.`
-                    : `; closed ${contract.closed ?? contract.due}.`}
-              </span>
-              {contract.penalty !== undefined ? (
-                <span className="note">Penalty {contract.penalty} shekels.</span>
-              ) : contract.penaltyUnreadable ? (
-                <span className="note">
-                  A penalty clause is written here in a hand you cannot read.
-                </span>
-              ) : null}
-            </li>
-          ))}
-        </ul>
-      )}
-
-      <details className="status-fold">
-        <summary>
-          <h3>Stories in motion ({view.arcs.length})</h3>
-        </summary>
-        {view.arcs.length === 0 ? (
-          <p className="empty">Nothing is moving out of your sight.</p>
-        ) : (
-          <ul className="list">
-            {view.arcs.map((entry) => (
-              <li key={entry.id}>
-                <strong>{entry.title}</strong>
-                <span>
-                  {entry.beatTitle} · {entry.ownerName} · {entry.band}
-                  {entry.stranded ? ' · stalled' : ''}
-                </span>
-                <span className="note">
-                  {entry.visibility === 'player-present'
-                    ? 'Waiting for you to be there.'
-                    : 'Moving where you are not.'}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </details>
-
-      <h3>Deeds</h3>
-      {view.deeds.length === 0 ? (
-        <p className="empty">Nothing yet that anyone would remember.</p>
-      ) : (
-        <ul className="list">
-          {view.deeds.map((deed) => (
-            <li key={deed.id}>
-              <strong>
-                {deedKindLabel(deed.kind)} · {deed.subjectName}
-              </strong>
-              <span>
-                {deed.placeName}, {deed.date}
-              </span>
-              {deed.consequence ? <span className="note">{deed.consequence}</span> : null}
-            </li>
-          ))}
-        </ul>
-      )}
-    </section>
-  )
-}
-
-type MapScale = 'local' | 'regional' | 'world'
-
 interface SketchPlace {
   id: string
   name: string
@@ -2130,16 +1743,6 @@ interface SketchRegion {
 }
 
 /**
- * The map's three depths, read as one map you can zoom: the world, the region around
- * you, and the quarter you are standing in. The first is the widest.
- */
-const MAP_TABS: { id: MapScale; label: string }[] = [
-  { id: 'world', label: 'World' },
-  { id: 'regional', label: 'Region' },
-  { id: 'local', label: 'This place' },
-]
-
-/**
  * Regional and world sketches: region shapes, terrain, borders, crossings, places. Only
  * what the view hands over; the sketch never draws a feature the protagonist has not
  * learned of.
@@ -2151,50 +1754,78 @@ function Sketch({
   features,
   label,
   viewBox = '0 0 100 100',
-  bounds,
+  preserveAspectRatio = 'xMidYMid meet',
   travel,
   placeTips,
   onSelect,
-  onZoomRegion,
-  zoomRegionId,
+  onHover,
   selectable,
   selectedId,
+  fog,
+  markedPoint,
+  onMark,
+  scale,
 }: {
   regions: SketchRegion[]
   places: SketchPlace[]
   routes: SketchRoute[]
   features: MapFeatureView[]
   label: string
+  fog?: MapFogCellView[]
+  markedPoint?: { x: number; y: number }
+  onMark?: (point: { x: number; y: number }) => void
+  scale?: MapScaleView
   viewBox?: string
-  bounds?: GeoBounds
+  preserveAspectRatio?: string
   /** One journey on the same atlas: its route, stops and day marker. */
   travel?: TravelMapView
   /** Prices already seen or told for a place; hovered, never a route into it. */
   placeTips?: Map<string, string>
   /** A place mark that can be chosen; the mark itself is the control. */
   onSelect?: (place: SketchPlace) => void
-  /** The region the player stands in, when its shape can be opened. */
-  onZoomRegion?: (region: SketchRegion) => void
-  /** Only this region's shape is a zoom control; the rest stay labels. */
-  zoomRegionId?: string
+  /** A place mark under the pointer or keyboard focus, for the chart's readout. */
+  onHover?: (place: SketchPlace | null) => void
   selectable?: Set<string>
   selectedId?: string
 }) {
   const labels = placeLabelLayout(places)
   const travelStart = travel?.points[0]
   const travelEnd = travel?.points.at(-1)
+  const markPoint = (event: ReactMouseEvent<SVGRectElement>) => {
+    const svg = event.currentTarget.ownerSVGElement
+    const matrix = svg?.getScreenCTM()
+    if (!svg || !matrix || !onMark) return
+    const point = svg.createSVGPoint()
+    point.x = event.clientX
+    point.y = event.clientY
+    const local = point.matrixTransform(matrix.inverse())
+    if (local.x < 0 || local.x > 100 || local.y < 0 || local.y > 100) return
+    onMark({ x: local.x, y: local.y })
+  }
   return (
     <div className="map-frame">
       <div className="map-frame-label">
         <span>{travel ? 'Coast and route' : 'Known ground'}</span>
-        <span>{travel ? 'Natural Earth · road schematic' : 'Not to scale'}</span>
+        <span>
+          {travel
+            ? 'Natural Earth · road schematic'
+            : scale
+              ? `${scale.barUnits} units ≈ ${scale.leagues} leagues · ${scale.days} days`
+              : 'Not to scale'}
+        </span>
       </div>
-      <svg viewBox={viewBox} role="img" aria-label={label}>
+      <svg
+        viewBox={viewBox}
+        preserveAspectRatio={preserveAspectRatio}
+        role="img"
+        aria-label={label}
+      >
         <defs>
           <pattern id="map-grid" width="10" height="10" patternUnits="userSpaceOnUse">
             <path d="M 10 0 L 0 0 0 10" className="map-grid-line" />
           </pattern>
           <pattern id="map-fog" width="12" height="12" patternUnits="userSpaceOnUse">
+            <rect width="12" height="12" className="map-fog-ground" />
             <path
               d="M -3 3 L 3 -3 M 0 6 L 6 0 M 3 9 L 9 3 M 6 12 L 12 6"
               className="map-fog-line"
@@ -2209,18 +1840,25 @@ function Sketch({
             <path d="M -2 8 L 8 -2 M 2 10 L 10 2" className="map-land-hatch-line" />
           </pattern>
           <linearGradient id="map-sea-depth" x1="0" y1="0" x2="0.85" y2="1">
-            <stop offset="0" stopColor="#abc7c2" />
-            <stop offset="0.52" stopColor="#c9dcd5" />
-            <stop offset="1" stopColor="#dce6d9" />
+            <stop offset="0" stopColor="#1b3f4a" />
+            <stop offset="0.52" stopColor="#2f6466" />
+            <stop offset="1" stopColor="#5d7f7c" />
           </linearGradient>
         </defs>
         <rect width="100" height="100" className="map-sea" />
         <rect width="100" height="100" fill="url(#map-water)" />
         <rect width="100" height="100" fill="url(#map-grid)" />
 
-        {bounds ? <rect {...geoBoundsRect(bounds)} className="map-region-bound" /> : null}
-
         <path d={LAND_PATH} className="map-land" fillRule="evenodd" />
+        {TERRAIN_PATHS.map((patch) => (
+          <path
+            key={`${patch.kind}:${patch.path.slice(0, 36)}`}
+            d={patch.path}
+            className={`map-terrain map-terrain-${patch.kind}`}
+          />
+        ))}
+        <path d={LAKE_PATH} className="map-lake-natural" />
+        <path d={ROAD_PATH} className="map-road-natural" />
         <path d={BORDER_PATH} className="map-border-natural" />
         <path d={RIVER_PATH} className="map-river-natural" />
 
@@ -2232,47 +1870,25 @@ function Sketch({
             region.radius * 0.72,
             regionIndex,
           )
-          const name = region.name ?? 'unexplored · no account'
-          const zoomable = Boolean(onZoomRegion) && region.known && region.id === zoomRegionId
-          const label = (
+          if (!region.known) {
+            return (
+              <g key={region.id}>
+                <path d={coast} className="map-region fog" />
+                <path d={coast} fill="url(#map-fog)" className="map-fog-hatch" />
+              </g>
+            )
+          }
+          const name = region.name ?? 'Known ground'
+          return (
             <text
+              key={region.id}
               x={region.x}
               y={region.y - region.radius * 0.72 - 2.5}
-              className={region.known ? 'map-region-label' : 'map-fog-label'}
+              className="map-region-label"
               fontSize={regionLabelSize(name, region.radius)}
             >
               {name}
             </text>
-          )
-          return (
-            <g key={region.id}>
-              {region.known ? null : (
-                <>
-                  <path d={coast} className="map-region fog" />
-                  <path d={coast} fill="url(#map-fog)" className="map-fog-hatch" />
-                </>
-              )}
-              {zoomable ? (
-                <g
-                  className="map-region-zoom"
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`Zoom into ${name}`}
-                  onClick={() => onZoomRegion?.(region)}
-                  onKeyDown={(event) => {
-                    if (event.key !== 'Enter' && event.key !== ' ') return
-                    event.preventDefault()
-                    onZoomRegion?.(region)
-                  }}
-                >
-                  <title>{`Zoom into ${name}`}</title>
-                  <path d={coast} className="map-region-hit" />
-                  {label}
-                </g>
-              ) : (
-                label
-              )}
-            </g>
           )
         })}
 
@@ -2298,6 +1914,35 @@ function Sketch({
             </g>
           )
         })}
+
+        {fog?.map((cell) => (
+          <rect
+            key={`fog:${cell.x}:${cell.y}`}
+            x={cell.x}
+            y={cell.y}
+            width={cell.size}
+            height={cell.size}
+            className="map-fog-cell"
+          />
+        ))}
+        {onMark ? (
+          <rect
+            width="100"
+            height="100"
+            fill="transparent"
+            className="map-mark-target"
+            role="button"
+            tabIndex={0}
+            aria-label="Mark a point in the fog"
+            onClick={markPoint}
+          />
+        ) : null}
+        {markedPoint ? (
+          <g className="map-mark-point" transform={`translate(${markedPoint.x} ${markedPoint.y})`}>
+            <path d="M 0 -3.2 L 0 -1.5 M 0 1.5 L 0 3.2 M -3.2 0 L -1.5 0 M 1.5 0 L 3.2 0" />
+            <circle r="1.5" />
+          </g>
+        ) : null}
 
         {routes.map((route) => {
           if (!route.drawn || route.path.length < 2) return null
@@ -2381,11 +2026,21 @@ function Sketch({
           return (
             <g
               key={place.id}
-              className={canChoose ? 'map-place-mark is-choice' : 'map-place-mark'}
+              className={
+                canChoose ? 'map-place-mark is-choice' : 'map-place-mark is-out-of-reach'
+              }
               role={canChoose ? 'button' : undefined}
               tabIndex={canChoose ? 0 : undefined}
-              aria-label={canChoose ? `Show ${place.name} on the map` : undefined}
+              aria-label={
+                canChoose
+                  ? `Show ${place.name} on the map`
+                  : `${place.name}, known but no open road from here`
+              }
               aria-pressed={canChoose ? selectedId === place.id : undefined}
+              onMouseEnter={() => onHover?.(place)}
+              onMouseLeave={() => onHover?.(null)}
+              onFocus={() => onHover?.(place)}
+              onBlur={() => onHover?.(null)}
               onClick={canChoose ? () => onSelect?.(place) : undefined}
               onKeyDown={
                 canChoose
@@ -2477,7 +2132,7 @@ function Sketch({
 /** The compass rose shared by every sketch. */
 function MapCompass() {
   return (
-    <g className="map-compass" aria-hidden="true" transform="translate(88 86)">
+    <g className="map-compass" aria-hidden="true" transform="translate(88 66)">
       <circle r="6.6" className="map-compass-ring" />
       <circle r="4.9" className="map-compass-inner-ring" />
       <path d="M 0 -4.8 L 1.1 0 L 0 4.8 L -1.1 0 Z" className="map-compass-rose" />
@@ -2491,6 +2146,21 @@ function MapCompass() {
   )
 }
 
+/**
+ * The authored place kinds collapse two distinct quarters into `quarter`: the workshop
+ * quarter and the high city. The map names them, so the drawing can distinguish them
+ * without adding a new content kind (and without pretending the data says more than it
+ * does).
+ */
+type LocalGlyph = LocalMarkView['kind'] | 'high-city'
+
+function localGlyph(mark: LocalMarkView): LocalGlyph {
+  if (mark.kind !== 'quarter') return mark.kind
+  if (/workshop/i.test(mark.name) || /workshop/i.test(mark.id)) return 'workshop'
+  if (/high city|upper city|acropolis|citadel/i.test(mark.name)) return 'high-city'
+  return 'quarter'
+}
+
 /** A place mark on the quarter sketch, clickable by pointer and keyboard. */
 function LocalBuildingGlyph({
   kind,
@@ -2499,7 +2169,7 @@ function LocalBuildingGlyph({
   width,
   height,
 }: {
-  kind: LocalMarkView['kind']
+  kind: LocalGlyph
   x: number
   y: number
   width: number
@@ -2614,6 +2284,40 @@ function LocalBuildingGlyph({
           <path
             d={`M ${x - 1.2} ${bottom} L ${x - 1.2} ${bottom - 2.5} L ${x + 1.2} ${bottom - 2.5} L ${x + 1.2} ${bottom} Z`}
           />
+          {/* The chimney and its two curls are the workshop's own silhouette. */}
+          <path
+            d={`M ${right - 3.3} ${top - 3.6} C ${right - 5} ${top - 5.2} ${right - 1.8} ${top - 5.8} ${right - 3.4} ${top - 7.2} M ${right - 1.5} ${top - 4.3} C ${right - 0.2} ${top - 6} ${right - 3.2} ${top - 6.4} ${right - 1.8} ${top - 8}`}
+            className="map-building-smoke"
+          />
+        </g>
+      )
+    case 'high-city':
+      return (
+        <g className={className}>
+          {/* A stepped acropolis with retaining walls, towers and one central tower. */}
+          <path
+            d={`M ${left - 1} ${bottom} L ${left + 1.4} ${top + 4.8} L ${left + 4.6} ${top + 4.8} L ${left + 6.2} ${bottom} Z`}
+          />
+          <path
+            d={`M ${left + 5.4} ${top + 4.8} L ${left + 7.2} ${top + 1.6} L ${x + 2.4} ${top + 1.6} L ${x + 4.2} ${top + 4.8} Z`}
+          />
+          <path
+            d={`M ${x + 2.4} ${top + 1.6} L ${right - 4.4} ${top + 1.6} L ${right - 2.2} ${top + 4.8} L ${x + 4.2} ${top + 4.8} Z`}
+          />
+          <path
+            d={`M ${left + 3.2} ${top + 4.8} L ${right - 3.2} ${top + 4.8} L ${right - 3.2} ${bottom} L ${left + 3.2} ${bottom} Z`}
+          />
+          <path
+            d={`M ${x - 2.4} ${top + 1.6} L ${x + 2.4} ${top + 1.6} L ${x + 2.4} ${bottom - 2.2} L ${x - 2.4} ${bottom - 2.2} Z`}
+          />
+          <path
+            d={`M ${left + 1.6} ${top + 4.8} L ${left + 1.6} ${top + 7.2} M ${right - 1.6} ${top + 4.8} L ${right - 1.6} ${top + 7.2}`}
+            className="map-building-line"
+          />
+          <path
+            d={`M ${x - 1.2} ${bottom} L ${x - 1.2} ${bottom - 3.2} L ${x + 1.2} ${bottom - 3.2} L ${x + 1.2} ${bottom} Z`}
+            className="map-building-door-shape"
+          />
         </g>
       )
     case 'quarter':
@@ -2648,14 +2352,17 @@ function LocalBuilding({
   index,
   selected,
   onVisit,
+  onHover,
 }: {
   mark: LocalMarkView
   building: LocalMapView['buildings'][number]
   index: number
   selected: boolean
   onVisit: (mark: LocalMarkView) => void
+  onHover: (mark: LocalMarkView | null) => void
 }) {
   const { width, height } = building
+  const glyph = localGlyph(mark)
   const top = mark.y - height / 2
   const nearCentre = Math.hypot(mark.x - 50, mark.y - 50) < 18
   const labelY = nearCentre ? top - 1.7 : mark.y + height / 2 + 3.1
@@ -2667,6 +2374,10 @@ function LocalBuilding({
       tabIndex={0}
       aria-label={mark.name}
       aria-pressed={selected}
+      onMouseEnter={() => onHover(mark)}
+      onMouseLeave={() => onHover(null)}
+      onFocus={() => onHover(mark)}
+      onBlur={() => onHover(null)}
       onClick={() => onVisit(mark)}
       onKeyDown={(event) => {
         if (event.key !== 'Enter' && event.key !== ' ') return
@@ -2683,7 +2394,7 @@ function LocalBuilding({
         rx="0.9"
         className="map-building-shadow"
       />
-      <LocalBuildingGlyph kind={mark.kind} x={mark.x} y={mark.y} width={width} height={height} />
+      <LocalBuildingGlyph kind={glyph} x={mark.x} y={mark.y} width={width} height={height} />
       <circle cx={mark.x} cy={mark.y} r="3" className="map-mark-badge" />
       <text x={mark.x} y={mark.y + 1} className="map-mark-index" textAnchor="middle">
         {index + 1}
@@ -2695,17 +2406,61 @@ function LocalBuilding({
   )
 }
 
-/** The quarter around the player: authored marks, no invented geography. */
+/** Decorative, unnamed ground for the quarter sketch. Every named shape remains a mark. */
+const LOCAL_FIELDS: { d: string; tone: string }[] = [
+  { d: 'M -4 7 L 22 3 L 29 22 L 3 30 Z', tone: 'a' },
+  { d: 'M 126 5 L 153 9 L 153 28 L 128 24 Z', tone: 'b' },
+  { d: 'M -4 36 L 17 34 L 19 55 L 1 58 Z', tone: 'b' },
+  { d: 'M 132 34 L 153 30 L 153 53 L 134 55 Z', tone: 'a' },
+  { d: 'M 2 66 L 21 69 L 18 91 L -2 86 Z', tone: 'c' },
+  { d: 'M 129 67 L 153 63 L 153 88 L 131 90 Z', tone: 'c' },
+]
+
+const LOCAL_BLOCKS: [number, number, number, number, number][] = [
+  [8, 12, 8, 4, 0],
+  [18, 18, 5, 8, 0],
+  [132, 13, 7, 6, 0],
+  [140, 27, 8, 4, 0],
+  [6, 48, 6, 9, 0],
+  [13, 58, 5, 5, 0],
+  [134, 58, 7, 5, 0],
+  [141, 69, 6, 8, 0],
+  [16, 78, 8, 5, 0],
+  [24, 84, 5, 6, 0],
+  [124, 89, 9, 5, 0],
+  [114, 94, 6, 4, 0],
+  [4, 22, 5, 5, 0],
+  [146, 44, 5, 7, 0],
+  [58, 92, 8, 4, 0],
+  [77, 95, 6, 4, 0],
+]
+
+const LOCAL_TREES: [number, number][] = [
+  [14, 27], [21, 32], [27, 11], [129, 20], [137, 18], [145, 36],
+  [10, 63], [15, 73], [133, 78], [142, 82], [120, 94], [31, 89],
+]
+
+const LOCAL_WALL_TOWERS: [number, number][] = [
+  [15, 55], [19, 29], [35, 11], [63, 6], [87, 14],
+  [99, 34], [97, 60], [84, 82], [57, 91], [31, 83],
+]
+
+/** The quarter around the player: authored marks, with a map's grain around them. */
 function LocalSketch({
   view,
   selectedId,
   onVisit,
+  onHover,
 }: {
   view: LocalMapView
-  /** The one mark chosen on the sketch; the card under it reads the choice. */
+  /** The one mark chosen on the sketch; the reading above it carries the choice. */
   selectedId?: string
   onVisit: (mark: LocalMarkView) => void
+  onHover: (mark: LocalMarkView | null) => void
 }) {
+  const isPort = view.destination.kind === 'port'
+  const highCity = view.marks.find((mark) => /high city|upper city|acropolis|citadel/i.test(mark.name))
+
   return (
     <div className="map-frame map-frame-local">
       <div className="map-frame-label">
@@ -2713,7 +2468,8 @@ function LocalSketch({
         <span>What people here would name</span>
       </div>
       <svg
-        viewBox="0 0 100 100"
+        viewBox="0 0 150 100"
+        preserveAspectRatio="xMidYMid slice"
         role="group"
         aria-label={`Sketch of the places people name around ${view.destination.name}`}
       >
@@ -2728,54 +2484,140 @@ function LocalSketch({
           <pattern id="map-local-hatch" width="9" height="9" patternUnits="userSpaceOnUse">
             <path d="M -2 9 L 9 -2 M 2 11 L 11 2" className="map-local-hatch-line" />
           </pattern>
+          <pattern id="map-local-furrow" width="4" height="4" patternUnits="userSpaceOnUse">
+            <path d="M 0 4 L 4 0" className="map-local-furrow-line" />
+          </pattern>
+          <linearGradient id="map-local-sea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#2d5c6b" />
+            <stop offset="1" stopColor="#4e8592" />
+          </linearGradient>
           <radialGradient id="map-local-wash" cx="42%" cy="36%" r="74%">
-            <stop offset="0" stopColor="#f1e7d2" />
-            <stop offset="0.62" stopColor="#e8dcc4" />
-            <stop offset="1" stopColor="#d8c9aa" />
+            <stop offset="0" stopColor="#c7b99e" />
+            <stop offset="0.62" stopColor="#b9ac90" />
+            <stop offset="1" stopColor="#a99b7f" />
           </radialGradient>
         </defs>
-        <rect width="100" height="100" className="map-ground" />
-        <rect width="100" height="100" fill="url(#map-local-grain)" />
-        <rect width="100" height="100" fill="url(#map-local-hatch)" />
-        <rect width="100" height="100" fill="url(#map-grid)" />
-        <circle cx="50" cy="50" r="43" className="map-local-boundary" />
-        <circle cx="50" cy="50" r="28" className="map-ring-road" />
-        <circle cx="50" cy="50" r="28" className="map-ring-road-edge" />
+        <rect width="150" height="100" className="map-ground" />
 
-        {view.marks.map((mark, position) => (
-          <g key={`street-${mark.id}`}>
-            <path
-              d={localStreetPath(mark.x, mark.y, position % 2 === 0 ? 1 : -1)}
-              className="map-street"
-            />
-            <path
-              d={localStreetPath(mark.x, mark.y, position % 2 === 0 ? 1 : -1)}
-              className="map-street-line"
-            />
+        {isPort ? (
+          <g className="map-local-sea" aria-hidden="true">
+            <path d="M 0 84 C 17 79 27 88 45 83 C 62 79 74 89 91 84 L 91 100 L 0 100 Z" />
+            <path d="M 4 90 C 19 86 31 93 48 89 C 63 86 73 94 88 90" className="map-local-wave" />
+            <path d="M 12 95 C 24 92 34 97 49 94 C 61 91 70 97 82 94" className="map-local-wave" />
           </g>
-        ))}
+        ) : null}
 
-        {view.marks.map((mark, position) => {
-          const building = view.buildings.find((entry) => entry.id === mark.id)
-          return building ? (
-            <LocalBuilding
-              key={mark.id}
-              mark={mark}
-              building={building}
-              index={position}
-              selected={selectedId === mark.id}
-              onVisit={onVisit}
+        <g className="map-local-country" aria-hidden="true">
+          {LOCAL_FIELDS.map((field) => (
+            <g key={field.d}>
+              <path d={field.d} className={`map-local-field map-local-field-${field.tone}`} />
+              <path d={field.d} className="map-local-field-furrows" />
+            </g>
+          ))}
+          {LOCAL_TREES.map(([x, y]) => (
+            <g key={`tree:${x}:${y}`} className="map-local-tree" transform={`translate(${x} ${y})`}>
+              <path d="M 0 2 L 0 -2" />
+              <circle cx="-1.2" cy="-3" r="1.7" />
+              <circle cx="1.1" cy="-3.7" r="2" />
+              <circle cx="0.7" cy="-1.3" r="1.5" />
+            </g>
+          ))}
+          {LOCAL_BLOCKS.map(([x, y, width, height]) => (
+            <rect
+              key={`block:${x}:${y}`}
+              x={x}
+              y={y}
+              width={width}
+              height={height}
+              rx="0.6"
+              className="map-local-block"
             />
-          ) : null
-        })}
+          ))}
+        </g>
 
-        <g className="map-you-mark" aria-hidden="true">
-          <circle cx="50" cy="50" r="7" className="map-you-ring" />
-          <circle cx="50" cy="50" r="4.4" className="map-place current" />
-          <circle cx="50" cy="50" r="1.5" className="map-you-dot" />
-          <text x="43.5" y="51" textAnchor="end" className="map-local-you">
-            you
-          </text>
+        <rect width="150" height="100" fill="url(#map-local-grain)" />
+        <rect width="150" height="100" fill="url(#map-local-hatch)" />
+        <rect width="150" height="100" fill="url(#map-grid)" />
+
+        <g transform="translate(25 0)" className="map-local-core">
+          <path
+            d="M 18 52 L 22 30 L 36 14 L 62 9 L 84 16 L 96 34 L 94 58 L 82 78 L 58 88 L 34 80 Z"
+            className="map-local-boundary"
+          />
+          <path
+            d="M 15 55 L 19 29 L 35 11 L 63 6 L 87 14 L 99 34 L 97 60 L 84 82 L 57 91 L 31 83 Z"
+            className="map-local-wall"
+          />
+          {LOCAL_WALL_TOWERS.map(([x, y]) => (
+            <rect
+              key={`tower:${x}:${y}`}
+              x={x - 1.3}
+              y={y - 1.3}
+              width="2.6"
+              height="2.6"
+              className="map-local-tower"
+            />
+          ))}
+
+          <path
+            d="M -24 62 C 2 57 20 53 50 50 C 76 47 100 49 124 42"
+            className="map-local-road-edge"
+          />
+          <path
+            d="M -24 62 C 2 57 20 53 50 50 C 76 47 100 49 124 42"
+            className="map-local-road"
+          />
+          <path d="M 50 -12 L 48 22 L 50 50 L 46 78 L 50 112" className="map-local-road-edge" />
+          <path d="M 50 -12 L 48 22 L 50 50 L 46 78 L 50 112" className="map-local-road" />
+
+          {highCity ? (
+            <g className="map-local-high-city-ground" aria-hidden="true">
+              <ellipse cx={highCity.x} cy={highCity.y + 3} rx="22" ry="15" />
+              <ellipse cx={highCity.x} cy={highCity.y + 2} rx="16" ry="10" />
+              <ellipse cx={highCity.x} cy={highCity.y + 1} rx="10" ry="6" />
+            </g>
+          ) : null}
+
+          <circle cx="50" cy="50" r="27" className="map-ring-road" />
+          <circle cx="50" cy="50" r="27" className="map-ring-road-edge" />
+          <circle cx="50" cy="50" r="4.2" className="map-local-plaza" />
+
+          {view.marks.map((mark, position) => (
+            <g key={`street-${mark.id}`}>
+              <path
+                d={localStreetPath(mark.x, mark.y, position % 2 === 0 ? 1 : -1)}
+                className="map-street"
+              />
+              <path
+                d={localStreetPath(mark.x, mark.y, position % 2 === 0 ? 1 : -1)}
+                className="map-street-line"
+              />
+            </g>
+          ))}
+
+          {view.marks.map((mark, position) => {
+            const building = view.buildings.find((entry) => entry.id === mark.id)
+            return building ? (
+              <LocalBuilding
+                key={mark.id}
+                mark={mark}
+                building={building}
+                index={position}
+                selected={selectedId === mark.id}
+                onVisit={onVisit}
+                onHover={onHover}
+              />
+            ) : null
+          })}
+
+          <g className="map-you-mark" aria-hidden="true">
+            <circle cx="50" cy="50" r="7" className="map-you-ring" />
+            <circle cx="50" cy="50" r="4.4" className="map-place current" />
+            <circle cx="50" cy="50" r="1.5" className="map-you-dot" />
+            <text x="43.5" y="51" textAnchor="end" className="map-local-you">
+              you
+            </text>
+          </g>
         </g>
         <MapCompass />
       </svg>
@@ -2783,45 +2625,60 @@ function LocalSketch({
   )
 }
 
-/** A small place portrait for the choosing lists; the name beside it carries the meaning. */
-function PlaceThumb({ art, name, index }: { art?: string; name: string; index: number }) {
-  const thumb = artFor(art)
-
-  return (
-    <span className="map-place-thumb-wrap">
-      {thumb ? (
-        <img className="map-place-thumb" src={thumb.src} alt="" loading="lazy" />
-      ) : (
-        <span className="map-place-thumb-fallback" aria-hidden="true">
-          {name.slice(0, 1)}
-        </span>
-      )}
-      <span className="map-place-number">{index + 1}</span>
-    </span>
-  )
-}
-
-function Map() {
+function Map({ active }: { active: boolean }) {
   const state = useGameStore((s) => s.state)
   const index = useGameStore((s) => s.index)
   const dispatch = useGameStore((s) => s.dispatch)
   const visitPlace = useGameStore((s) => s.visitPlace)
   const focusTravelRoute = useGameStore((s) => s.focusTravelRoute)
   const travelRoute = useGameStore((s) => s.travelRoute)
-  const [scale, setScale] = useState<MapScale>(() =>
-    state?.knowledge.knownRoutes.length ? 'world' : 'local',
-  )
-  // The one place chosen on the map and the one building chosen in the quarter. Both are
-  // presentation only and neither is saved; the first is a store seam so a card check
-  // can choose a place without a pointer landing on a mark.
+  const scale = useGameStore((s) => s.mapDepth)
+  const setScale = useGameStore((s) => s.setMapDepth)
+  const [markMode, setMarkMode] = useState<'foot' | 'boat' | null>(null)
+  const [markedPoint, setMarkedPoint] = useState<{ x: number; y: number } | null>(null)
+  const [marketOpen, setMarketOpen] = useState(false)
+  const [roadsOpen, setRoadsOpen] = useState(false)
+  const [hoveredMark, setHoveredMark] = useState<LocalMarkView | null>(null)
+  const [hoveredPlace, setHoveredPlace] = useState<SketchPlace | null>(null)
+  const [worldZoom, setWorldZoom] = useState(1)
+  // The one place chosen on the world sketch and the one building chosen in the quarter.
+  // Both are presentation only and neither is saved; `placeId` is also the seam a card
+  // check uses, so the card can be read without a pointer landing on a mark.
   const chosenPlace = useGameStore((s) => s.mapPlace)
   const setChosenPlace = useGameStore((s) => s.setMapPlace)
-  const [chosenMark, setChosenMark] = useState<string | null>(null)
+  const placeId = useGameStore((s) => s.placeId)
+  const sceneExit = useGameStore((s) => s.sceneExit)
+
+  // Opening a place closes the other reading surface; the mark itself is the control.
+  useEffect(() => {
+    setMarketOpen(false)
+    setRoadsOpen(false)
+  }, [placeId])
 
   if (!state) return null
+  // The crossing is the map's first face while it is under way; when it ends the
+  // traveller is returned to the quarter, not to a separate page.
+  if (state.narrative.journey) {
+    return (
+      <section className="map-world map-journey" aria-label="The crossing">
+        <Journey />
+      </section>
+    )
+  }
   const local = deriveLocalMap(state, index)
-  const regional = deriveRegionalMap(state, index)
   const world = deriveWorldMap(state, index)
+  const fog = deriveFogGrid(state, index)
+  const mapScaleView = deriveMapScale(state, index)
+  const savedMark = state.player.flags['map.markedPoint']
+  const savedPoint =
+    typeof savedMark === 'string' ? savedMark.split(',').map((value) => Number(value)) : []
+  const readingMark =
+    markedPoint ??
+    (savedPoint.length === 2 &&
+    Number.isFinite(savedPoint[0]) &&
+    Number.isFinite(savedPoint[1])
+      ? { x: savedPoint[0] as number, y: savedPoint[1] as number }
+      : null)
   const here = index.destinations.get(state.player.location)?.name ?? 'here'
   // Travel choices are measured from the ground you are standing on, not from the
   // sketch's current crop: a sea road must stay choosable on the world view.
@@ -2829,11 +2686,20 @@ function Map() {
     (route) => route.from === state.player.location && route.drawn,
   )
   const routeTo = new globalThis.Map(directRoutes.map((route) => [route.to, route]))
-  const destinationName = (id: string) => index.destinations.get(id)?.name ?? id
+  // A mark is a control only when there is an open road to it (or it is the ground
+  // underfoot). A known place with no open road still reads on hover, but cannot be
+  // chosen as if walking there were possible.
+  const reachable = new Set([
+    state.player.location,
+    ...directRoutes.filter((route) => route.open).map((route) => route.to),
+  ])
 
-  const features = scale === 'regional' ? (regional?.features ?? []) : world.features
-  // The marks on the sketch at this depth: the region's places, or the whole world.
-  const places = scale === 'regional' ? (regional?.places ?? []) : world.places
+  const scaleTabs: { id: 'local' | 'world'; label: string }[] = [
+    { id: 'local', label: here },
+    { id: 'world', label: 'The world' },
+  ]
+  const features = world.features
+  const places = world.places
   const chosen = chosenPlace ? places.find((place) => place.id === chosenPlace) : undefined
   const chosenRoute = chosen ? routeTo.get(chosen.id) : undefined
   // A price at a port the traveller has never traded in is knowledge they do not have;
@@ -2847,9 +2713,7 @@ function Map() {
           (thread.state === 'open' || thread.state === 'waiting'),
       )
     : []
-  const mark = chosenMark ? local?.marks.find((entry) => entry.id === chosenMark) : undefined
-  const markView = mark ? derivePlace(state, state.player.location, mark.id, index) : null
-  // A road chosen on the Roads screen still highlights its far end on the sketch.
+  // A road chosen from the Roads sheet still highlights its far end on the sketch.
   const roadTarget = directRoutes.find((route) => route.id === travelRoute)?.to
   const selectedId = chosen?.id ?? roadTarget
   // A convenience once earned: hovering a mark names the prices the traveller knows
@@ -2877,184 +2741,328 @@ function Map() {
     )
   }
 
+  // Hover and focus feed one quiet readout in the chart's margin. The map itself stays
+  // uncluttered; a mark is a control, and the reading is a sentence or two, not a page.
+  const localSelected = local?.marks.find((mark) => mark.id === placeId)
+  const readMark = hoveredMark ?? localSelected
+  const readPlace = hoveredPlace
+  const readRoute = readPlace ? routeTo.get(readPlace.id) : undefined
+  const readCurrent = readPlace?.id === state.player.location
+  const inspection = readPlace
+    ? {
+        name: readPlace.name,
+        kind: placeKindLabel(readPlace.kind),
+        text: readCurrent
+          ? 'You are standing here.'
+          : readRoute
+            ? readRoute.open
+              ? `${readRoute.name} · ${readRoute.days} ${readRoute.days === 1 ? 'day' : 'days'} from ${here}.`
+              : (readRoute.reason ?? 'This road is closed.')
+            : `A known place. Ask in ${here} for the road.`,
+        note: readPlace.current ? 'You are here' : undefined,
+      }
+    : readMark
+      ? {
+          name: readMark.name,
+          kind: placeKindLabel(readMark.kind),
+          text: readMark.description,
+          note: undefined,
+        }
+      : null
+
+  // The mark carries its own picture. If it has none, the readout says so rather than
+  // borrowing a picture of somewhere else.
+  const inspectionArt = readPlace
+    ? index.destinations.get(readPlace.id)?.art
+    : readMark?.art
+  const inspectionImage = artFor(inspectionArt)
+
+  // Zoom keeps the place underfoot in the middle of the crop, but never lets the crop
+  // leave the authored 0–100 sketch. It is presentation only; no save field changes.
+  const zoomFocus = world.places.find((place) => place.current) ?? world.places[0]
+  const half = 50 / worldZoom
+  const zoomX = Math.min(100 - half, Math.max(half, zoomFocus?.x ?? 50))
+  const zoomY = Math.min(100 - half, Math.max(half, zoomFocus?.y ?? 50))
+  const worldViewBox = `${zoomX - half} ${zoomY - half} ${half * 2} ${half * 2}`
+  // The readout floats on the side away from the mark, so it never covers the thing
+  // being read. The chart itself never reflows when the pointer moves.
+  const inspectorSide =
+    readPlace && readPlace.x > 65 ? 'left' : readMark && readMark.x > 62 ? 'left' : 'right'
+
   return (
-    <section className="panel map-panel">
-      <h2>Maps</h2>
-      <p className="note">
-        The map is the middle of the journey. Choose a place to read its roads, the prices you know
-        and the threads that answer there; choose the ground you stand on to walk its quarter and
-        meet the people in it.
-      </p>
+    <section
+      className={`${active ? 'map-world' : 'map-world map-world-passive'}${inspection ? ' has-reading' : ''}`}
+      style={{ '--world-label-inverse': 1 / worldZoom } as CSSProperties}
+      aria-label="The map"
+    >
+      <h1 className="sr-only">Map of {here}</h1>
 
-      <div className="map-tabs" role="group" aria-label="Map scale">
-        {MAP_TABS.map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            className={scale === tab.id ? 'btn small active' : 'btn small'}
-            aria-pressed={scale === tab.id}
-            disabled={tab.id === 'regional' && !regional}
-            onClick={() => setScale(tab.id)}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
+      <header className="map-hud">
+        <div className="map-cartouche">
+          <p className="map-context">{scale === 'local' ? 'Here' : 'The known world'}</p>
+          <h2>{scale === 'local' ? here : 'The world'}</h2>
+          <p className="map-date">{formatDisplayDate(state.calendar.day)}</p>
+        </div>
 
-      <div className="map-key" aria-label="Map key">
-        <span>
-          <i className="map-key-you" /> you are here
-        </span>
-        <span>
-          <i className="map-key-place" /> a place you know
-        </span>
-        <span>
-          <i className="map-key-route" /> a crossing
-        </span>
-        {scale !== 'local' && features.some((feature) => feature.kind === 'mountains') ? (
-          <span>
-            <i className="map-key-ridge" /> a ridge
-          </span>
-        ) : null}
-        {scale !== 'local' && features.some((feature) => feature.kind === 'river') ? (
-          <span>
-            <i className="map-key-river" /> a river
-          </span>
-        ) : null}
-        {scale !== 'local' && features.some((feature) => feature.kind === 'border') ? (
-          <span>
-            <i className="map-key-border" /> a border of knowledge
-          </span>
-        ) : null}
-        {scale === 'world' ? (
-          <span>
-            <i className="map-key-fog" /> unexplored
-          </span>
-        ) : null}
-        {scale === 'local' ? (
-          <span className="map-kind-legend">
-            Shapes: market canopy · harbor mole · palace tower · temple pair · archive shelves ·
-            workshop chimney · quarter cluster
-          </span>
-        ) : null}
-      </div>
+        <div className="map-controls">
+          <div className="map-tabs" role="group" aria-label="Map scale">
+            {scaleTabs.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                className={scale === tab.id ? 'map-tab active' : 'map-tab'}
+                aria-pressed={scale === tab.id}
+                onClick={() => {
+                  setScale(tab.id)
+                  setHoveredMark(null)
+                  setHoveredPlace(null)
+                }}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="map-days" role="group" aria-label="Time">
+            <button
+              type="button"
+              className="map-day-action"
+              title="Pass a day (errands, no recovery)"
+              onClick={() => dispatch({ type: 'advanceTime', days: 1 })}
+            >
+              Pass a day
+            </button>
+            <button
+              type="button"
+              className="map-day-action"
+              title="Rest three days (restores health)"
+              onClick={() => dispatch({ type: 'rest', days: 3 })}
+            >
+              Rest three days
+            </button>
+          </div>
+
+          {scale === 'world' ? (
+            <div className="map-zoom" role="group" aria-label="World zoom">
+              <button
+                type="button"
+                className="map-tool"
+                aria-label="Zoom out"
+                title="Zoom out"
+                disabled={worldZoom <= 1}
+                onClick={() => setWorldZoom((value) => Math.max(1, value - 0.25))}
+              >
+                −
+              </button>
+              <span className="map-zoom-value" aria-live="polite">
+                {Math.round(worldZoom * 100)}%
+              </span>
+              <button
+                type="button"
+                className="map-tool"
+                aria-label="Zoom in"
+                title="Zoom in"
+                disabled={worldZoom >= 2.5}
+                onClick={() => setWorldZoom((value) => Math.min(2.5, value + 0.25))}
+              >
+                +
+              </button>
+            </div>
+          ) : null}
+
+          {scale === 'world' ? (
+            <div className="map-mark-tools" role="group" aria-label="Travel into the fog">
+              <button
+                type="button"
+                className={markMode === 'foot' ? 'map-tool active' : 'map-tool'}
+                aria-pressed={markMode === 'foot'}
+                onClick={() => setMarkMode(markMode === 'foot' ? null : 'foot')}
+              >
+                On foot
+              </button>
+              <button
+                type="button"
+                className={markMode === 'boat' ? 'map-tool active' : 'map-tool'}
+                aria-pressed={markMode === 'boat'}
+                onClick={() => setMarkMode(markMode === 'boat' ? null : 'boat')}
+              >
+                By boat
+              </button>
+            </div>
+          ) : null}
+        </div>
+      </header>
 
       {scale === 'local' ? (
         local ? (
-          <>
-            <div className="map-heading">
-              <div>
-                <p className="eyebrow">The quarter</p>
-                <h3>Around {local.destination.name}</h3>
-              </div>
-              <p className="note">Choose a named place to go there.</p>
-            </div>
-            <div className="map-layout">
-              <LocalSketch
-                view={local}
-                selectedId={chosenMark ?? undefined}
-                onVisit={(entry) => setChosenMark(entry.id)}
-              />
-              <ol className="map-place-list" aria-label="Places in this quarter">
-                {local.marks.map((mark, position) => (
-                  <li key={mark.id}>
-                    <button type="button" onClick={() => visitPlace(mark.id)}>
-                      <PlaceThumb art={mark.art} name={mark.name} index={position} />
-                      <span className="map-place-copy">
-                        <strong>{mark.name}</strong>
-                        <small>{placeKindLabel(mark.kind)}</small>
-                        <span>{mark.description}</span>
-                      </span>
-                      <span className="map-place-go">Enter</span>
-                    </button>
-                  </li>
-                ))}
-              </ol>
-            </div>
-            {mark && markView ? (
-              <QuarterCard
-                view={markView}
-                onEnter={() => visitPlace(mark.id)}
-                onSpeak={(character) => {
-                  setChosenMark(null)
-                  dispatch({ type: 'talkTo', character })
-                }}
-                onClear={() => setChosenMark(null)}
-              />
-            ) : (
-              <p className="note">
-                Choose a building on the sketch to read it and the people in it.
-              </p>
-            )}
-          </>
-        ) : (
-          <p className="empty">There is no quarter to walk until you land.</p>
-        )
-      ) : null}
-
-      {scale === 'regional' ? (
-        regional ? (
-          <>
-            <h3>{regional.region.name}</h3>
-            <Sketch
-              regions={[]}
-              places={regional.places}
-              routes={regional.routes}
-              features={features}
-              label={`Sketch of ${regional.region.name} and the places you know there`}
-              viewBox={regional.bounds ? geoViewBox(regional.bounds) : '0 0 100 100'}
-              bounds={regional.bounds}
-              onSelect={(place) => setChosenPlace(place.id)}
-              selectable={new Set(regional.places.map((place) => place.id))}
-              selectedId={selectedId}
-              placeTips={placeTips}
+          <div className="map-canvas map-canvas-local">
+            <LocalSketch
+              view={local}
+              selectedId={placeId ?? undefined}
+              onVisit={(entry) => {
+                setChosenPlace(null)
+                visitPlace(entry.id)
+              }}
+              onHover={setHoveredMark}
             />
-            <p className="note">
-              This is the region around you. A border here is the edge of what you know, not a
-              treaty line; blank ground is knowledge you do not have yet.
-            </p>
-            {regional.places.length === 1 ? (
-              <p className="note">
-                You know one place in this region. Ask travelers and masters what else lies along
-                this coast.
-              </p>
-            ) : null}
-          </>
+          </div>
         ) : (
-          <p className="empty">You are between regions, or have not learned of a region yet.</p>
+          <p className="map-empty">There is no quarter to walk until you land.</p>
         )
       ) : null}
 
       {scale === 'world' ? (
-        <>
-          <h3>The world you have heard of</h3>
+        <div className="map-canvas map-canvas-world">
           <Sketch
             regions={world.regions}
             places={world.places}
             routes={world.routes}
             features={features}
             label="Sketch of the regions and places you know"
-            onSelect={(place) => setChosenPlace(place.id)}
-            selectable={new Set(world.places.map((place) => place.id))}
+            onSelect={(place) => {
+              visitPlace(null)
+              setChosenPlace(place.id)
+            }}
+            selectable={reachable}
             selectedId={selectedId}
             placeTips={placeTips}
-            onZoomRegion={regional ? () => setScale('regional') : undefined}
-            zoomRegionId={regional?.region.id}
+            viewBox={worldViewBox}
+            preserveAspectRatio="xMidYMid slice"
+            scale={mapScaleView}
+            fog={fog}
+            markedPoint={readingMark ?? undefined}
+            onHover={setHoveredPlace}
+            onMark={
+              markMode
+                ? (point) => {
+                    setMarkedPoint(point)
+                    dispatch({ type: 'explore', x: point.x, y: point.y, mode: markMode })
+                  }
+                : undefined
+            }
           />
-          <p className="note map-fog-note">
-            Blank ground is ground you have not learned. Choose a known place to see its roads.
-          </p>
-          {world.regions.filter((region) => region.known).length < 2 ? (
-            <p className="note">
-              You know one region, so the world sketch shows the same ground as the regional one. It
-              will differ once you learn of another coast.
-            </p>
-          ) : null}
-        </>
+        </div>
       ) : null}
 
-      {scale !== 'local' ? (
-        chosen ? (
+      {markMode ? (
+        <p className="map-mode" role="status">
+          Click the chart to mark the point.
+        </p>
+      ) : null}
+
+      <footer className="map-footer">
+        <div className="map-key" aria-label="Map key">
+          <span>
+            <i className="map-key-you" /> you are here
+          </span>
+          <span>
+            <i className="map-key-place" /> a place you know
+          </span>
+          <span>
+            <i className="map-key-route" /> a crossing
+          </span>
+          {scale === 'world' && features.some((feature) => feature.kind === 'mountains') ? (
+            <span>
+              <i className="map-key-ridge" /> a ridge
+            </span>
+          ) : null}
+          {scale === 'world' && features.some((feature) => feature.kind === 'river') ? (
+            <span>
+              <i className="map-key-river" /> a river
+            </span>
+          ) : null}
+          {scale === 'world' && features.some((feature) => feature.kind === 'border') ? (
+            <span>
+              <i className="map-key-border" /> a border of knowledge
+            </span>
+          ) : null}
+          {scale === 'world' ? (
+            <span>
+              <i className="map-key-fog" /> unexplored
+            </span>
+          ) : null}
+          {scale === 'local' ? (
+            <span className="map-kind-legend">
+              Market canopy · harbor mole · palace tower · temple pair · archive shelves ·
+              workshop chimney · high-city terraces · quarter cluster
+            </span>
+          ) : null}
+        </div>
+        <p className="map-caption">
+          {scale === 'local'
+            ? 'Every named shape is a place. Choose one to read it.'
+            : 'A fogged point is marked, never measured.'}
+        </p>
+      </footer>
+
+      {inspection ? (
+        <aside
+          className={`map-inspector side-${inspectorSide}`}
+          aria-live="polite"
+          aria-label="Chart reading"
+        >
+          <div className="map-inspector-head">
+            <p className="map-inspector-kind">{inspection.kind}</p>
+            {inspection.note ? <p className="map-inspector-note">{inspection.note}</p> : null}
+          </div>
+          <h3>{inspection.name}</h3>
+          <figure className="map-inspector-figure" aria-hidden="true">
+            {inspectionImage ? (
+              <ArtPlate art={inspectionImage} />
+            ) : (
+              <span className="map-inspector-fallback">{inspection.name.slice(0, 1)}</span>
+            )}
+            <figcaption>{inspectionImage ? inspection.name : 'No view recorded'}</figcaption>
+          </figure>
+          <p className="map-inspector-text">
+            <Rich text={inspection.text} />
+          </p>
+          <p className="map-inspector-hint">
+            {scale === 'local' ? 'Choose a mark to enter it.' : 'Choose a mark to read its roads.'}
+          </p>
+        </aside>
+      ) : null}
+
+      {active && placeId && !chosen && !sceneExit && !marketOpen && !roadsOpen && !travelRoute ? (
+        <Dialog labelledBy="place-card-title" onClose={() => visitPlace(null)}>
+          <PlaceCard
+            onTrade={() => setMarketOpen(true)}
+            onRoad={() => setRoadsOpen(true)}
+            onClose={() => visitPlace(null)}
+          />
+        </Dialog>
+      ) : null}
+
+      {active && marketOpen ? (
+        <Dialog
+          labelledBy="market-title"
+          className="dialog-wide"
+          onClose={() => setMarketOpen(false)}
+        >
+          <Market onClose={() => setMarketOpen(false)} />
+        </Dialog>
+      ) : null}
+
+      {active && (roadsOpen || travelRoute) ? (
+        <Dialog
+          labelledBy="roads-title"
+          className="dialog-wide"
+          onClose={() => {
+            setRoadsOpen(false)
+            focusTravelRoute(null)
+          }}
+        >
+          <Roads
+            onClose={() => {
+              setRoadsOpen(false)
+              focusTravelRoute(null)
+            }}
+          />
+        </Dialog>
+      ) : null}
+
+      {active && chosen && !sceneExit && !marketOpen && !roadsOpen ? (
+        <Dialog labelledBy="map-place-title" onClose={() => setChosenPlace(null)}>
           <MapPlaceCard
             place={chosen}
             here={here}
@@ -3064,56 +3072,26 @@ function Map() {
             threads={returning.slice(0, TOWN_BOARD_LIMIT)}
             hiddenThreads={Math.max(0, returning.length - TOWN_BOARD_LIMIT)}
             onPassage={() => {
-              if (chosenRoute) focusTravelRoute(chosenRoute.id)
+              if (!chosenRoute) return
+              setRoadsOpen(true)
+              focusTravelRoute(chosenRoute.id)
             }}
             onQuarter={() => {
               setChosenPlace(null)
               setScale('local')
             }}
-            onRegion={
-              regional && chosen.regionId === regional.region.id
-                ? () => setScale('regional')
-                : undefined
-            }
-            onClear={() => setChosenPlace(null)}
+            onClose={() => setChosenPlace(null)}
           />
-        ) : directRoutes.length > 0 ? (
-          <section className="travel-direct" aria-label={`Direct crossings from ${here}`}>
-            <p className="eyebrow">From {here}</p>
-            <ul>
-              {directRoutes.map((route) => (
-                <li key={route.id}>
-                  <button
-                    type="button"
-                    className="travel-direct-choice"
-                    aria-label={`Choose ${destinationName(route.to)} on the map`}
-                    onClick={() => setChosenPlace(route.to)}
-                  >
-                    <strong>{destinationName(route.to)}</strong>
-                    <span>
-                      {route.open
-                        ? `${route.days} ${route.days === 1 ? 'day' : 'days'} · ${route.name}`
-                        : (route.reason ?? 'This road is closed')}
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : (
-          <p className="note">
-            No road leaves {here} that you know. Ask at the harbor and among travelers.
-          </p>
-        )
+        </Dialog>
       ) : null}
     </section>
   )
 }
 
 /**
- * One place on the map, read under the sketch: the road to it, the prices the traveller
- * has actually seen, and the threads that answer there. The sketch stays the centre of the
- * screen; the card is its reading, not a second menu.
+ * One place on the chart, read over it: the road to it, the prices the traveller has
+ * actually seen, and the threads that answer there. The chart stays the centre of the
+ * screen; this reading is laid on it, not appended below it.
  */
 function MapPlaceCard({
   place,
@@ -3125,8 +3103,7 @@ function MapPlaceCard({
   hiddenThreads,
   onPassage,
   onQuarter,
-  onRegion,
-  onClear,
+  onClose,
 }: {
   place: MapPlaceView
   here: string
@@ -3137,189 +3114,148 @@ function MapPlaceCard({
   hiddenThreads: number
   onPassage: () => void
   onQuarter: () => void
-  onRegion?: () => void
-  onClear: () => void
+  onClose: () => void
 }) {
   return (
-    <aside className="map-card" aria-label={`${place.name} on the map`}>
-      <header className="map-card-head">
+    <aside className="map-card map-place-card" aria-label={`${place.name} on the map`}>
+      <header className="place-card-head">
         <div>
-          <p className="eyebrow">{placeKindLabel(place.kind)}</p>
-          <h3>{place.name}</h3>
+          <p className="place-context">{placeKindLabel(place.kind)}</p>
+          <h2 id="map-place-title">{place.name}</h2>
         </div>
-        <button type="button" className="btn small" onClick={onClear}>
-          Clear
+        <button
+          type="button"
+          className="dialog-close"
+          aria-label="Close"
+          title="Close"
+          data-autofocus
+          onClick={onClose}
+        >
+          ×
         </button>
       </header>
 
-      {current ? (
-        <p className="note">
-          You are standing here. Its roads, its market and its people are the ground under you.
-        </p>
-      ) : route ? (
-        <p className="map-card-road">
-          <strong>{route.name}</strong> ·{' '}
-          {route.open
-            ? `${route.days} ${route.days === 1 ? 'day' : 'days'} from ${here}`
-            : (route.reason ?? 'This road is closed')}
-        </p>
-      ) : (
-        <p className="note">
-          No road you know runs from {here} to {place.name}. Ask at the harbor and among travelers.
-        </p>
-      )}
-
-      {hint ? (
-        <section className="map-card-section" aria-label={`Prices from ${here} to ${place.name}`}>
-          <h4>
-            Buy in {here} · sell in {place.name}
-          </h4>
-          {hint.lines.length > 0 ? (
-            <ul className="map-card-prices">
-              {hint.lines.map((line) => (
-                <li key={line.item}>
-                  <strong>{line.name}</strong>
-                  <span>
-                    {line.buyHere === null ? 'no price here' : `${shekels(line.buyHere)} here`} ·{' '}
-                    {line.sellThere === null
-                      ? 'nobody there buys it'
-                      : line.heard
-                        ? `${shekels(line.sellThere)} there, told on day ${line.heard.day}`
-                        : `${shekels(line.sellThere)} there`}
-                  </span>
-                  <span className="map-card-margin">
-                    {line.margin === null ? 'no margin' : `+${line.margin} on a unit`} ·{' '}
-                    {line.quantity} fit your hold
-                  </span>
-                </li>
-              ))}
-            </ul>
+      <div className="map-place-grid">
+        <div className="map-place-main">
+          {current ? (
+            <p className="place-lead">
+              You are standing here. Its roads, its market and its people are the ground under
+              you.
+            </p>
+          ) : route ? (
+            <p className="map-card-road">
+              <strong>{route.name}</strong> ·{' '}
+              {route.open
+                ? `${route.days} ${route.days === 1 ? 'day' : 'days'} from ${here}`
+                : (route.reason ?? 'This road is closed')}
+            </p>
           ) : (
-            <p className="note">{hint.note}</p>
+            <p className="note">
+              No road you know runs from {here} to {place.name}. Ask at the harbor and among
+              travelers.
+            </p>
           )}
-        </section>
-      ) : null}
 
-      {hint && hint.tips.length > 0 ? (
-        <section className="map-card-section" aria-label={`What you were told of ${place.name}`}>
-          <h4>Told to you there</h4>
-          <ul className="map-card-prices map-card-tips">
-            {hint.tips.map((tip) => (
-              <li key={tip.item}>
-                <strong>{tip.name}</strong>
-                <span>
-                  {shekels(tip.price)} there, told on day {tip.day}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <p className="note">A told price is not a promise.</p>
-        </section>
-      ) : null}
+          {hint ? (
+            <section
+              className="map-card-section"
+              aria-label={`Prices from ${here} to ${place.name}`}
+            >
+              <h4>
+                Buy in {here} · sell in {place.name}
+              </h4>
+              {hint.lines.length > 0 ? (
+                <ul className="map-card-prices">
+                  {hint.lines.map((line) => (
+                    <li key={line.item}>
+                      <strong>{line.name}</strong>
+                      <span>
+                        {line.buyHere === null
+                          ? 'no price here'
+                          : `${shekels(line.buyHere)} here`}{' '}
+                        ·{' '}
+                        {line.sellThere === null
+                          ? 'nobody there buys it'
+                          : line.heard
+                            ? `${shekels(line.sellThere)} there, told on day ${line.heard.day}`
+                            : `${shekels(line.sellThere)} there`}
+                      </span>
+                      <span className="map-card-margin">
+                        {line.margin === null ? 'no margin' : `+${line.margin} on a unit`} ·{' '}
+                        {line.quantity} fit your hold
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="note">{hint.note}</p>
+              )}
+            </section>
+          ) : null}
 
-      <section className="map-card-section" aria-label={`Threads that answer in ${place.name}`}>
-        <h4>Threads that answer here</h4>
-        {threads.length > 0 ? (
-          <ul className="map-card-threads">
-            {threads.map((thread) => (
-              <li key={thread.id}>
-                <strong>{thread.title}</strong>
-                <span>{thread.next}</span>
-                <small>
-                  {thread.giverName} · {thread.lastChange}
-                </small>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="note">No thread you hold answers in {place.name}.</p>
-        )}
-        {hiddenThreads > 0 ? (
-          <p className="note">
-            And {hiddenThreads} more {hiddenThreads === 1 ? 'thread' : 'threads'} for this port,
-            folded into the Journal.
-          </p>
-        ) : null}
-      </section>
-
-      <div className="actions">
-        {current ? (
-          <button type="button" className="btn small" onClick={onQuarter}>
-            Walk the quarter
-          </button>
-        ) : null}
-        {route?.open ? (
-          <button type="button" className="btn small" onClick={onPassage}>
-            Choose a passage
-          </button>
-        ) : null}
-        {onRegion ? (
-          <button type="button" className="btn small" onClick={onRegion}>
-            See this region
-          </button>
-        ) : null}
-      </div>
-    </aside>
-  )
-}
-
-/**
- * One building on the quarter sketch: what it affords, who is in it now, and the two
- * things a map can do for it — speak with a person, or walk in.
- */
-function QuarterCard({
-  view,
-  onEnter,
-  onSpeak,
-  onClear,
-}: {
-  view: PlaceView
-  onEnter: () => void
-  onSpeak: (character: string) => void
-  onClear: () => void
-}) {
-  return (
-    <aside className="map-card" aria-label={`${view.name} in this quarter`}>
-      <header className="map-card-head">
-        <div>
-          <p className="eyebrow">{placeKindLabel(view.kind)}</p>
-          <h3>{view.name}</h3>
+          {hint && hint.tips.length > 0 ? (
+            <section
+              className="map-card-section"
+              aria-label={`What you were told of ${place.name}`}
+            >
+              <h4>Told to you there</h4>
+              <ul className="map-card-prices map-card-tips">
+                {hint.tips.map((tip) => (
+                  <li key={tip.item}>
+                    <strong>{tip.name}</strong>
+                    <span>
+                      {shekels(tip.price)} there, told on day {tip.day}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="note">A told price is not a promise.</p>
+            </section>
+          ) : null}
         </div>
-        <button type="button" className="btn small" onClick={onClear}>
-          Clear
-        </button>
-      </header>
 
-      <p className="place-description">{view.description}</p>
+        <aside className="map-place-side">
+          <section
+            className="map-card-section"
+            aria-label={`Threads that answer in ${place.name}`}
+          >
+            <h4>Work waiting here</h4>
+            {threads.length > 0 ? (
+              <ul className="map-card-threads">
+                {threads.map((thread) => (
+                  <li key={thread.id}>
+                    <strong>{thread.title}</strong>
+                    <span>{thread.next}</span>
+                    <small>
+                      {thread.giverName} · {thread.lastChange}
+                    </small>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="note">No thread you hold answers in {place.name}.</p>
+            )}
+            {hiddenThreads > 0 ? (
+              <p className="note">
+                And {hiddenThreads} more {hiddenThreads === 1 ? 'thread' : 'threads'} for this
+                port, folded into the Journal.
+              </p>
+            ) : null}
+          </section>
 
-      {view.unavailableNote ? <p className="note">{view.unavailableNote}</p> : null}
-      {gateNotes(view.gates).map((gate) => (
-        <p key={gate.id} className="note" data-gate={gate.id}>
-          {gate.note}
-        </p>
-      ))}
-
-      <h4>People here</h4>
-      {view.cast.length > 0 ? (
-        <ul className="map-card-people">
-          {view.cast.map((person) => (
-            <li key={person.id}>
-              <strong>{person.name}</strong>
-              <span>{person.roles.join(' · ')}</span>
-              <button type="button" className="btn small" onClick={() => onSpeak(person.id)}>
-                Speak
+          <div className="actions map-place-actions">
+            {current ? (
+              <button type="button" className="btn small" onClick={onQuarter}>
+                Walk this place
               </button>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="note">Nobody you know is here just now.</p>
-      )}
-
-      <div className="actions">
-        <button type="button" className="btn small" onClick={onEnter}>
-          Enter {view.name}
-        </button>
+            ) : null}
+            {route?.open ? (
+              <button type="button" className="btn small" onClick={onPassage}>
+                Choose a passage
+              </button>
+            ) : null}
+          </div>
+        </aside>
       </div>
     </aside>
   )
@@ -3337,7 +3273,7 @@ function averageShekels(amount: number): string {
   return `${Math.round(amount * 10) / 10}`
 }
 
-function Market() {
+function Market({ onClose }: { onClose: () => void }) {
   const state = useGameStore((s) => s.state)
   const index = useGameStore((s) => s.index)
   const dispatch = useGameStore((s) => s.dispatch)
@@ -3348,22 +3284,30 @@ function Market() {
   const view = deriveMarket(state, state.player.location, index)
   if (!view) return <p className="empty">There is no market here.</p>
 
-  // Trade is reachable from the navigation, not only from the place menu a gate filters.
-  // A market the palace has shut must refuse here too, with the gate's own sentence.
+  // Trade is a sheet inside the cockpit, opened from the building's own card. A market
+  // the palace has shut must refuse here too, with the gate's own sentence.
   const shut = actionClosedNote(state, state.player.location, 'trade', index)
   if (shut)
     return (
-      <section className="panel">
-        <h2>The market at {view.destinationName}</h2>
-        <PlaceBack />
+      <section className="map-sheet" aria-label="Market">
+        <header className="map-card-head">
+          <h3 id="market-title">The market at {view.destinationName}</h3>
+          <button type="button" className="btn small" onClick={onClose}>
+            Close
+          </button>
+        </header>
         <p className="note">{shut}</p>
       </section>
     )
 
   return (
-    <section className="panel">
-      <h2>The market at {view.destinationName}</h2>
-      <PlaceBack />
+    <section className="map-sheet" aria-label="Market">
+      <header className="map-card-head">
+        <h3 id="market-title">The market at {view.destinationName}</h3>
+        <button type="button" className="btn small" onClick={onClose}>
+          Close
+        </button>
+      </header>
       <p className="note">
         {view.hagglingTier === 'unfamiliar'
           ? 'You have no language for this market, so you cannot bargain: you pay the buying price and take the selling price shown.'
@@ -3498,11 +3442,10 @@ function Market() {
   )
 }
 
-function Roads() {
+function Roads({ onClose }: { onClose: () => void }) {
   const state = useGameStore((s) => s.state)
   const index = useGameStore((s) => s.index)
   const dispatch = useGameStore((s) => s.dispatch)
-  const setScreen = useGameStore((s) => s.setScreen)
   const visitPlace = useGameStore((s) => s.visitPlace)
   const focusTravelRoute = useGameStore((s) => s.focusTravelRoute)
   const travelRoute = useGameStore((s) => s.travelRoute)
@@ -3527,16 +3470,13 @@ function Roads() {
     ]
     return fares.length > 0 ? Math.min(...fares) : null
   }
-  const quickestDays = (route: (typeof routes)[number]) => {
-    const days = route.modes.map((mode) => mode.days)
-    return days.length > 0 ? Math.min(...days) : null
-  }
+  const quickestDays = (route: (typeof routes)[number]) =>
+    Number.isFinite(route.days) ? route.days : null
 
   if (routes.length === 0) {
     return (
-      <section className="panel">
-        <h2>Roads you know</h2>
-        <PlaceBack />
+      <section className="map-sheet" aria-label="Roads">
+        <h2 id="roads-title">Roads you know</h2>
         <p className="empty">
           You know of no crossings yet. A master at the harbor keeps the passage lists, and
           travelers will tell you where they came from.
@@ -3550,7 +3490,7 @@ function Roads() {
                 .get(state.player.location)
                 ?.places.find((place) => place.kind === 'harbour')
               if (harbour) visitPlace(harbour.id)
-              else setScreen('destination')
+              else onClose()
             }}
           >
             Go down to the harbor
@@ -3562,12 +3502,12 @@ function Roads() {
 
   if (!focused) {
     return (
-      <section className="panel">
-        <h2>Roads you know</h2>
+      <section className="map-sheet" aria-label="Roads">
+        <h2 id="roads-title">Roads you know</h2>
         <p className="note">Choose a road from {here}. It opens that crossing’s ways to go.</p>
         <div className="actions">
-          <button type="button" className="btn small" onClick={() => setScreen('map')}>
-            Back to the map
+          <button type="button" className="btn small" onClick={onClose}>
+            Close
           </button>
         </div>
         {hereRoutes.length > 0 ? (
@@ -3693,14 +3633,14 @@ function Roads() {
   }
 
   return (
-    <section className="panel route-panel">
-      <h2>{focused.toName}</h2>
+    <section className="map-sheet route-panel" aria-label="Roads">
+      <h2 id="roads-title">{focused.toName}</h2>
       <p className="eyebrow">
         From {focused.fromName} · {focused.name}
       </p>
       <div className="actions">
-        <button type="button" className="btn small" onClick={() => setScreen('map')}>
-          Back to the map
+        <button type="button" className="btn small" onClick={onClose}>
+          Close
         </button>
         <button type="button" className="btn small" onClick={() => focusTravelRoute(null)}>
           Other roads
@@ -4072,11 +4012,73 @@ function ThreadRows({ rows, empty }: { rows: ThreadView[]; empty: string }) {
   )
 }
 
+/**
+ * What the traveller has learned of the world, as one index. It lives in the Journal
+ * because a learned thing is written down, not kept on a screen of its own.
+ */
+function CodexIndex() {
+  const state = useGameStore((s) => s.state)
+  const index = useGameStore((s) => s.index)
+  const [selected, setSelected] = useState<string | null>(null)
+
+  if (!state) return null
+  const entries = deriveCodex(state, index)
+  const shelves = groupCodex(entries)
+  // The index reads by shelf, so open on the first entry of the first shelf rather than
+  // on whatever the pack happened to load first.
+  const active = entries.find((entry) => entry.id === selected) ?? shelves[0]?.entries[0]
+
+  if (entries.length === 0) {
+    return <p className="empty">Nothing has been entered in the codex yet.</p>
+  }
+
+  return (
+    <div className="codex-layout">
+      <nav className="codex-nav" aria-label="Codex entries">
+        <p className="codex-count">
+          {entries.length} {entries.length === 1 ? 'entry' : 'entries'}
+        </p>
+        {shelves.map((shelf) => (
+          <div key={shelf.id} className="codex-group">
+            <h4 className="codex-group-title">{shelf.label}</h4>
+            <ul>
+              {shelf.entries.map((entry) => (
+                <li key={entry.id}>
+                  <button
+                    type="button"
+                    className={entry.id === active?.id ? 'codex-link active' : 'codex-link'}
+                    aria-current={entry.id === active?.id ? 'true' : undefined}
+                    onClick={() => setSelected(entry.id)}
+                  >
+                    {entry.title}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+
+      {active ? (
+        <article className="entry codex-entry" aria-live="polite">
+          <h3>{active.title}</h3>
+          <PacedPassage
+            key={active.id}
+            text={active.text}
+            passage={passageKey.codex(active.id)}
+            beatArt={active.beatArt}
+          />
+        </article>
+      ) : null}
+    </div>
+  )
+}
+
 function Journal() {
   const state = useGameStore((s) => s.state)
   const index = useGameStore((s) => s.index)
   const log = useGameStore((s) => s.dialogueLog)
-  const [tab, setTab] = useState<'threads' | 'entries' | 'log'>('entries')
+  const [tab, setTab] = useState<'threads' | 'entries' | 'codex' | 'log'>('entries')
   const [selected, setSelected] = useState<string | null>(null)
   const [query, setQuery] = useState('')
   const [logQuery, setLogQuery] = useState('')
@@ -4108,6 +4110,9 @@ function Journal() {
         </button>
         <button type="button" aria-pressed={tab === 'entries'} onClick={() => setTab('entries')}>
           Entries <span className="tab-count">{entries.length}</span>
+        </button>
+        <button type="button" aria-pressed={tab === 'codex'} onClick={() => setTab('codex')}>
+          Codex
         </button>
         <button type="button" aria-pressed={tab === 'log'} onClick={() => setTab('log')}>
           Conversation log <span className="tab-count">{log.length}</span>
@@ -4198,15 +4203,13 @@ function Journal() {
             {active ? (
               <article key={active.id} className="entry codex-entry" aria-live="polite">
                 <h3>{active.title}</h3>
-                <PacedPassage
-                  text={active.text}
-                  passage={passageKey.journal(active.id)}
-                  beatArt={active.beatArt}
-                />
+                <JournalPassage text={active.text} beatArt={active.beatArt} />
               </article>
             ) : null}
           </div>
         )
+      ) : tab === 'codex' ? (
+        <CodexIndex />
       ) : (
         <div className="journal-log-panel">
           <div className="log-controls">
@@ -4271,145 +4274,320 @@ function Journal() {
   )
 }
 
-function Codex() {
-  const state = useGameStore((s) => s.state)
-  const index = useGameStore((s) => s.index)
-  const [selected, setSelected] = useState<string | null>(null)
-
-  if (!state) return null
-  const entries = deriveCodex(state, index)
-  const shelves = groupCodex(entries)
-  // The index reads by shelf, so open on the first entry of the first shelf rather than
-  // on whatever the pack happened to load first.
-  const active = entries.find((entry) => entry.id === selected) ?? shelves[0]?.entries[0]
-
+/**
+ * The traveller's own record: what is working on them, what they owe, what they
+ * promised, and what the road has taught them. It lives under People because every one
+ * of those things is a relation to a person or an institution.
+ */
+function ConditionsPanel({ view }: { view: ReturnType<typeof deriveSelf> }) {
   return (
-    <section className="panel">
-      <h2>Codex</h2>
-      <p className="note">What the traveler has learned of the world, and how it fits together.</p>
+    <div className="record-panel">
+      <h3>Your own account</h3>
+      <p>
+        <strong>{view.understanding.label}.</strong> {view.understanding.text}
+      </p>
+      <p className="note">
+        {view.understanding.reason} · since {view.understanding.since}
+      </p>
+      <p className="note">
+        Road: {view.difficulty.name}
+        {view.difficulty.hazardShift === 0
+          ? ''
+          : ` · ${view.difficulty.hazardShift > 0 ? '+' : ''}${view.difficulty.hazardShift}% road risk`}
+        . {view.difficulty.note} This choice is fixed for the journey.
+      </p>
 
-      {entries.length === 0 ? (
-        <p className="empty">Nothing has been entered in the codex yet.</p>
+      <h3>Conditions</h3>
+      {view.afflictions.length === 0 ? (
+        <p className="empty">Nothing is working on you just now.</p>
       ) : (
-        <div className="codex-layout">
-          <nav className="codex-nav" aria-label="Codex entries">
-            <p className="codex-count">
-              {entries.length} {entries.length === 1 ? 'entry' : 'entries'}
-            </p>
-            {shelves.map((shelf) => (
-              <div key={shelf.id} className="codex-group">
-                <h4 className="codex-group-title">{shelf.label}</h4>
-                <ul>
-                  {shelf.entries.map((entry) => (
-                    <li key={entry.id}>
-                      <button
-                        type="button"
-                        className={entry.id === active?.id ? 'codex-link active' : 'codex-link'}
-                        aria-current={entry.id === active?.id ? 'true' : undefined}
-                        onClick={() => setSelected(entry.id)}
-                      >
-                        {entry.title}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </nav>
-
-          {active ? (
-            <article className="entry codex-entry" aria-live="polite">
-              <h3>{active.title}</h3>
-              <PacedPassage
-                key={active.id}
-                text={active.text}
-                passage={passageKey.codex(active.id)}
-                beatArt={active.beatArt}
-              />
-            </article>
-          ) : null}
-        </div>
+        <ul className="list">
+          {view.afflictions.map((affliction) => (
+            <li key={affliction.id}>
+              <strong>{affliction.name}</strong>
+              <span>
+                {affliction.severity} · since day {affliction.sinceDay + 1}
+              </span>
+              <span className="note">{affliction.description}</span>
+              {affliction.remedy ? <span className="note">{affliction.remedy}</span> : null}
+            </li>
+          ))}
+        </ul>
       )}
-    </section>
+
+      <h3>Obligations</h3>
+      {view.obligations.length === 0 ? (
+        <p className="empty">Nothing outstanding.</p>
+      ) : (
+        <ul className="list">
+          {view.obligations.map((obligation) => (
+            <li key={`${obligation.kind}-${obligation.id}`}>
+              <strong>{obligation.name}</strong>
+              <span>
+                {obligation.direction === 'owes-you'
+                  ? `Owes you ${obligation.amount}`
+                  : obligation.direction === 'you-owe'
+                    ? `You owe ${Math.abs(obligation.amount)}`
+                    : obligation.direction === 'faction-owes-you'
+                      ? `Faction obligation to you ${obligation.amount}`
+                      : `Faction obligation ${Math.abs(obligation.amount)}`}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <h3>Promises and debts</h3>
+      <p className="note">
+        A promise is something you said you would do. A debt is a fixed amount or thing you owe.
+        Open records stay here until they are settled or broken.
+      </p>
+      {view.promises.length === 0 ? (
+        <p className="empty">No promises or debts stand open.</p>
+      ) : (
+        <ul className="list">
+          {view.promises.map((promise) => (
+            <li key={promise.id}>
+              <strong>{promise.text}</strong>
+              <span>
+                {promise.kind === 'debt' ? 'Debt' : 'Promise'} ·{' '}
+                {promise.owedBy === 'player'
+                  ? promise.kind === 'debt'
+                    ? 'You owe'
+                    : 'You promised'
+                  : 'Promised to you'}{' '}
+                · {promise.name} · {promise.band}
+              </span>
+              <span className="note">
+                {promise.status === 'open'
+                  ? promise.due
+                    ? `Due ${promise.due}.`
+                    : 'No day was named.'
+                  : promise.status === 'broken'
+                    ? `Broken; it was due ${promise.due ?? 'with no day named'}.`
+                    : `Settled, from ${promise.opened}.`}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <h3>Contracts</h3>
+      {view.contracts.length === 0 ? (
+        <p className="empty">No contract binds you.</p>
+      ) : (
+        <ul className="list">
+          {view.contracts.map((contract) => (
+            <li key={contract.id}>
+              <strong>{contract.name}</strong>
+              <span>
+                {contract.issuerName} · {contract.kind} ·{' '}
+                {contract.overdue ? 'overdue' : contract.status}
+              </span>
+              <span className="note">
+                {contract.summary}. {contract.reward} shekels
+                {contract.status === 'open'
+                  ? contract.overdue
+                    ? `, due ${contract.due}; the day has passed.`
+                    : `, due ${contract.due}.`
+                  : contract.status === 'completed'
+                    ? `, paid ${contract.closed ?? contract.due}.`
+                    : `; closed ${contract.closed ?? contract.due}.`}
+              </span>
+              {contract.penalty !== undefined ? (
+                <span className="note">Penalty {contract.penalty} shekels.</span>
+              ) : contract.penaltyUnreadable ? (
+                <span className="note">
+                  A penalty clause is written here in a hand you cannot read.
+                </span>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <h3>What the road has taught you</h3>
+      {view.knacks.length === 0 ? (
+        <p className="empty">Nothing yet that a stranger would not also know.</p>
+      ) : (
+        <ul className="list">
+          {view.knacks.map((knack) => (
+            <li key={knack.id}>
+              <strong>{knack.name}</strong>
+              <span>{knack.text}</span>
+              <span className="note">
+                {knack.reason} · since {knack.since}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <h3>Deeds</h3>
+      {view.deeds.length === 0 ? (
+        <p className="empty">Nothing yet that anyone would remember.</p>
+      ) : (
+        <ul className="list">
+          {view.deeds.map((deed) => (
+            <li key={deed.id}>
+              <strong>
+                {deedKindLabel(deed.kind)} · {deed.subjectName}
+              </strong>
+              <span>
+                {deed.placeName}, {deed.date}
+              </span>
+              {deed.consequence ? <span className="note">{deed.consequence}</span> : null}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {view.reputation.length > 0 ? (
+        <>
+          <h3>Reputation</h3>
+          <ul className="list">
+            {view.reputation.map((entry) => (
+              <li key={`reputation-${entry.id}`}>
+                <strong>{entry.name}</strong>
+                <span>{entry.band} reputation</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
+
+      <details className="status-fold">
+        <summary>
+          <h3>Stories in motion ({view.arcs.length})</h3>
+        </summary>
+        {view.arcs.length === 0 ? (
+          <p className="empty">Nothing is moving out of your sight.</p>
+        ) : (
+          <ul className="list">
+            {view.arcs.map((entry) => (
+              <li key={entry.id}>
+                <strong>{entry.title}</strong>
+                <span>
+                  {entry.beatTitle} · {entry.ownerName} · {entry.band}
+                  {entry.stranded ? ' · stalled' : ''}
+                </span>
+                <span className="note">
+                  {entry.visibility === 'player-present'
+                    ? 'Waiting for you to be there.'
+                    : 'Moving where you are not.'}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </details>
+    </div>
   )
 }
 
 function People() {
   const state = useGameStore((s) => s.state)
   const index = useGameStore((s) => s.index)
+  const [tab, setTab] = useState<'people' | 'languages' | 'factions' | 'record'>('people')
 
   if (!state) return null
   const people = deriveCharacterIndex(state, index, formatDisplayDate)
   const here = presentCharacters(state, state.player.location, index)
   const hereIds = new Set(here.map((person) => person.id))
+  const languages = deriveLanguages(state, index)
+  const factions = deriveFactions(state, index)
+  const self = deriveSelf(state, index)
 
   return (
     <section className="panel">
       <h2>People</h2>
       <p className="note">
-        Faces you have met, and how they read you. The place screen shows everyone here now.
+        Faces you have met, what you speak, who has noticed you, and what is working on you.
       </p>
-      {people.length === 0 ? (
-        <p className="empty">You have not met anyone worth remembering.</p>
-      ) : null}
-      <ul className="list">
-        {people.map((person) => {
-          const art = artFor(index.characters.get(person.id)?.art)
-          return (
-            <li key={person.id} className="person">
-              {art ? <img className="portrait" src={art.src} alt={art.alt} loading="lazy" /> : null}
-              <strong>
-                {person.name}
-                {hereIds.has(person.id) ? ' · here now' : ''}
-              </strong>
-              <span>
-                {person.lastSeen
-                  ? `Last seen: ${person.lastSeen.placeName}, ${person.lastSeen.date}`
-                  : 'Not placed'}
-              </span>
-              <span className="note">Regard: {person.band}</span>
-              {person.notes.map((note) => (
-                <span key={note} className="note">
-                  {note}
-                </span>
+
+      <div className="tabs" role="group" aria-label="People views">
+        <button type="button" aria-pressed={tab === 'people'} onClick={() => setTab('people')}>
+          People <span className="tab-count">{people.length}</span>
+        </button>
+        <button type="button" aria-pressed={tab === 'languages'} onClick={() => setTab('languages')}>
+          Languages <span className="tab-count">{languages.length}</span>
+        </button>
+        <button type="button" aria-pressed={tab === 'factions'} onClick={() => setTab('factions')}>
+          Factions <span className="tab-count">{factions.length}</span>
+        </button>
+        <button type="button" aria-pressed={tab === 'record'} onClick={() => setTab('record')}>
+          Record
+        </button>
+      </div>
+
+      <div hidden={tab !== 'people'}>
+        {people.length === 0 ? (
+          <p className="empty">You have not met anyone worth remembering.</p>
+        ) : (
+          <ul className="list">
+            {people.map((person) => {
+              const art = artFor(index.characters.get(person.id)?.art)
+              return (
+                <li key={person.id} className="person">
+                  {art ? (
+                    <img className="portrait" src={art.src} alt={art.alt} loading="lazy" />
+                  ) : null}
+                  <strong>
+                    {person.name}
+                    {hereIds.has(person.id) ? ' · here now' : ''}
+                  </strong>
+                  <span>
+                    {person.lastSeen
+                      ? `Last seen: ${person.lastSeen.placeName}, ${person.lastSeen.date}`
+                      : 'Not placed'}
+                  </span>
+                  <span className="note">Regard: {person.band}</span>
+                  {person.notes.map((note) => (
+                    <span key={note} className="note">
+                      {note}
+                    </span>
+                  ))}
+                </li>
+              )
+            })}
+          </ul>
+        )}
+      </div>
+      <div hidden={tab !== 'languages'}>
+          {languages.length === 0 ? <p className="empty">You speak nothing yet.</p> : null}
+          <ul className="list">
+            {languages.map((language) => (
+              <LanguageRow key={language.id} language={language} showProgress />
+            ))}
+          </ul>
+          <p className="note">
+            Language never unlocks trade; it changes what you understand and how well you bargain.
+          </p>
+      </div>
+      <div hidden={tab !== 'factions'}>
+          {factions.length === 0 ? <p className="empty">No faction has noticed you yet.</p> : null}
+          <table className="table">
+            <thead>
+              <tr>
+                <th>Faction</th>
+                <th>Kind</th>
+                <th>Standing</th>
+              </tr>
+            </thead>
+            <tbody>
+              {factions.map((faction) => (
+                <tr key={faction.id}>
+                  <td>{faction.name}</td>
+                  <td>{faction.type}</td>
+                  <td>{faction.band}</td>
+                </tr>
               ))}
-            </li>
-          )
-        })}
-      </ul>
-    </section>
-  )
-}
-
-function Factions() {
-  const state = useGameStore((s) => s.state)
-  const index = useGameStore((s) => s.index)
-
-  if (!state) return null
-  const factions = deriveFactions(state, index)
-
-  return (
-    <section className="panel">
-      <h2>Factions</h2>
-      {factions.length === 0 ? <p className="empty">No faction has noticed you yet.</p> : null}
-      <table className="table">
-        <thead>
-          <tr>
-            <th>Faction</th>
-            <th>Kind</th>
-            <th>Standing</th>
-          </tr>
-        </thead>
-        <tbody>
-          {factions.map((faction) => (
-            <tr key={faction.id}>
-              <td>{faction.name}</td>
-              <td>{faction.type}</td>
-              <td>{faction.band}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+            </tbody>
+          </table>
+      </div>
+      <div hidden={tab !== 'record'}>
+        <ConditionsPanel view={self} />
+      </div>
     </section>
   )
 }
@@ -4455,29 +4633,6 @@ function LanguageRow({
         {showProgress && !language.studied ? ' · not studied' : null}
       </span>
     </li>
-  )
-}
-
-function Languages() {
-  const state = useGameStore((s) => s.state)
-  const index = useGameStore((s) => s.index)
-
-  if (!state) return null
-  const languages = deriveLanguages(state, index)
-
-  return (
-    <section className="panel">
-      <h2>Languages</h2>
-      {languages.length === 0 ? <p className="empty">You speak nothing yet.</p> : null}
-      <ul className="list">
-        {languages.map((language) => (
-          <LanguageRow key={language.id} language={language} showProgress />
-        ))}
-      </ul>
-      <p className="note">
-        Language never unlocks trade; it changes what you understand and how well you bargain.
-      </p>
-    </section>
   )
 }
 
@@ -4598,11 +4753,18 @@ function Settings() {
           <dd>follows your device's reduced-motion setting</dd>
         </div>
       </dl>
+
+      <h3>Journey</h3>
+      <JourneyControls />
     </section>
   )
 }
 
-function SavePanel() {
+/**
+ * Save, load and abandon act on the run the player is in, so they belong where the run's
+ * settings are changed rather than on a screen of their own.
+ */
+function JourneyControls() {
   const state = useGameStore((s) => s.state)
   const index = useGameStore((s) => s.index)
   const save = useGameStore((s) => s.save)
@@ -4616,8 +4778,7 @@ function SavePanel() {
   const journal = state.knowledge.journalEntries.length
 
   return (
-    <section className="panel">
-      <h2>Save</h2>
+    <div className="journey-controls">
       <dl className="facts">
         <div>
           <dt>Day</dt>
@@ -4670,6 +4831,6 @@ function SavePanel() {
       {confirmAbandon ? (
         <p className="note">Abandoning clears this journey and returns to the title.</p>
       ) : null}
-    </section>
+    </div>
   )
 }

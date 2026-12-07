@@ -6,7 +6,7 @@
   "start": "letter",
   "nodes": {
     "letter": {
-      "text": "She puts the tablet on the table between you and does not sit down.\n\n\"The letter. It is addressed to a name I cannot read and a house I do not know. Take it or leave it, but **do not leave it here another month**.\"",
+      "text": "The tablet lands on the table between you. She does not sit down.\n\n\"The letter. It is addressed to a name I cannot read and a house I do not know. Take it or leave it, but **do not leave it here another month**.\"",
       "choices": [
         {
           "text": "Take it.",
@@ -40,7 +40,7 @@
           "next": "read",
           "id": "take-it",
           "intent": "reveal",
-          "outcome": "You take it. It goes into the journal. You keep what you learned."
+          "outcome": "You take it."
         },
         {
           "text": "Leave it.",
@@ -52,12 +52,12 @@
           "next": "left",
           "id": "leave-it",
           "intent": "deflect",
-          "outcome": "You leave it. The choice is made, and it will be remembered."
+          "outcome": "You leave it."
         }
       ]
     },
     "read": {
-      "text": "The seal is Ugarit's. The hand is Hannu's, and the signs are cramped. He wrote quickly. It says: **come back**. It does not say why.\n\nShipti has already turned back to the net.",
+      "text": "Ugarit's seal is pressed into the clay. The hand is Hannu's, and the signs are cramped. He wrote quickly. It says: **come back**. It does not say why.\n\nShipti has already turned back to the net.",
       "choices": [
         {
           "text": "Put it inside your tunic.",

@@ -100,6 +100,45 @@ only use a mode on its own route, and its hold may not exceed that mode's. T07c'
 berth is a second authored arrangement with its own fare, cadence and access condition, not
 a transport rank, upgrade tree or new ledger.
 
+A route may author `distance`; a mode may author `pace`. Days are derived, never a second
+authored count. A route without distance or a mode without pace keeps its authored days.
+A route's waypoints are map and landfall facts: a waypoint may name a scene as one of its
+authored variants, but it must not be the required stop on every crossing. The old fixed
+checkpoint/patrol event is retired; patrols are ordinary encounters with authored
+conditions (near a coast, an approach or a river, plus pressure or contraband). See
+[M9e](milestones/M9e-distance-and-pace.md) and [ADR-0069](DECISIONS/ADR-0069-distance-and-pace-make-days.md).
+
+## 2c. Map and terrain
+
+A region's `mapFeatures` are authored terrain, not decoration: coast, plain, hill,
+mountain, forest, marsh, road, river, lake and sea. Every feature carries provenance
+and uses the shared projection. A destination's `geo` and every waypoint's `geo` project
+to the same place as its mark; a label may move to stay legible, the place may not.
+
+Fog is knowledge, never truth. A region's terrain and its destinations stay off the
+world sketch until a destination in that region is known. Unknown travel marks a fogged
+point; it never names a bearing or a distance. A lake or sea cancels without a boat; a
+boat crosses water and never land. See [M9d](milestones/M9d-map-accuracy.md) and
+[ADR-0070](DECISIONS/ADR-0070-terrain-and-water-rule-the-map.md).
+
+## 2d. Weather
+
+Each season may carry a `weather` pool. An entry has a stable `id`, the one-line `text` the
+day rail shows, a `kind` (`sun`, `cloud`, `rain`, `storm`, `wind`, `heat`, `cold`, `fire`,
+`earthquake`, `fog`) and an optional relative `weight` (default 1). `regions` limits an
+entry to the named regions; a pool with no matching regional entry falls back to its
+entries that name no region, and a pool with neither leaves the sky blank rather than
+borrowing another region's weather.
+
+Weather is chosen from the seed, day, season and region. It is never saved and never a
+random draw. Effects are small and authored: `marketMultiplier` joins the price pipeline,
+`riskDelta` joins road hazard, and `blocksSea` shuts a sea crossing for the day with the
+weather's own sentence as the reason. Keep rare events rare by weight, not by a special
+rule: an earthquake belongs at weight 1 in a pool of hundreds, not among the common skies.
+Weather may colour a city and move a price; it may not rewrite a city's authored people,
+places, markets or history. The design palette and plausible seasonal ranges are in
+[`design/05-the-world-in-1230.md`](design/05-the-world-in-1230.md) §2.
+
 A destination's `currency` references a `CurrencyDef`: the units people count in, what the
 place takes, and how it weighs. The definition is **descriptive**. Every price, fare and
 the traveler's purse are weighed silver in their own ledger, on both shores; the market
@@ -155,7 +194,9 @@ confidence values from M1 onward and warns when a `destinations`, `routes`, `goo
   place kind are examples — because renaming them changes saves or breaks lookups. Never
   rename an identifier to match a spelling pass. The interface follows the same dialect:
   a place or deed kind reaches the screen through its label map (`src/ui/labels.ts`), and
-  `src/ui/copy.test.ts` fails on a British spelling in visible copy.
+  `src/ui/copy.test.ts` fails on a British spelling in visible copy. `prose:lint` and
+  `story:audit` fail one in any authored string, and `tools/prose-lint.test.ts` holds the
+  `harbour`/`harbor` pair as a fixture.
 - A note teaches a rule or a place. It never disclaims the drawing it sits beside: no "a
   sketch of", "not a plan of it", "not a survey". `src/ui/copy.test.ts` holds every
   `<p className="note">` to this.
@@ -165,6 +206,12 @@ confidence values from M1 onward and warns when a `destinations`, `routes`, `goo
   way a", not "like a" — because a comparison makes the reader build the picture
   instead of reading the line (ADR-0052). `prose:lint` fails one in any authored
   string, dialogue, destination intro, ambient text and object description alike.
+- No two passages open with the same five words. A repeated opening is a template, not
+  a voice: it makes a new room arrive already described. `prose:lint` fails it in
+  dialogue, journal, ambient and translated variants, and `tools/prose-lint.test.ts`
+  holds a duplicated opening as a fixture. The seven expansion first meetings —
+  Byblos, Hattusa, Kadesh, Knossos, Mycenae, Pylos and Rhodes — were rewritten against
+  this rule so each opens on its own room, object and stake.
 - Name things specifically: a type of bread, a harbor smell, a tax, a kinship term.
 - Distinguish what a character believes from what is true. Characters can be wrong.
 - Ages and crowds follow `docs/design/04-demography.md`: a young population, few elders
@@ -177,9 +224,22 @@ confidence values from M1 onward and warns when a `destinations`, `routes`, `goo
   when player-facing prose says "the slice", "this game", "the player" or similar, and
   `src/ui/title.test.ts` holds the main menu and the prologue to the same rule.
 
-**Prose budget per destination (slice):** ~1,200 words of scene text, ~400 words of
-codex, and no more than 12 named characters. Expansion regions follow the budget in
-`milestones/M9-M19-production-waves.md`.
+**Prose budget per destination (slice):** 1,200 words of scene text, 400 words of
+codex, and no more than 12 named characters. A scene offers at most seven choices, and a
+choice label is at most 80 characters. Expansion regions follow the budget in
+`milestones/M9-M19-production-waves.md`. These are ceilings, not targets: the budget
+stops a scene growing past what the cockpit can read, and `story:audit` fails one that
+does.
+
+`pnpm story:audit` also owns the shape of Act I. It fails a template marker, a stock
+outcome tail, build talk or a British spelling in player-facing copy; the same long beat
+in two entities; a dialogue node that no start, entry, counsel option or event reaches,
+an arrow to a missing node, or a dead end that is not an ending; a journal entry nothing
+writes; a place or people codex whose unlocking fact no scene teaches; an Act I place
+without a cast, arc, errand, journal entry, place codex, rumor, two ambient observations
+and an event; an Act I contract no scene offers; a want without a stake; and the budgets
+above. The gate reads authored content only; it cannot judge whether a line is good,
+only whether the world can reach it.
 
 ### Pacing and emphasis
 

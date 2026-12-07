@@ -383,8 +383,14 @@ export function checkModel(index: ContentIndex, terminals: TerminalFlag[] = []):
     }
 
     const reachable = new Set<string>()
+    // A generated road variant opens the scene at its own node, so every event's
+    // `sceneNode` is an authored entry point beside `start` and `entries`.
+    const variantNodes = [...index.events.values()]
+      .filter((event) => event.scene === dialogue.id && event.sceneNode)
+      .map((event) => event.sceneNode as string)
     const queue = [
       dialogue.start,
+      ...variantNodes,
       ...(dialogue.entries ?? []).map((entry) => entry.node),
       // Counsel is entered by an option the engine offers rather than by a `next` edge,
       // so its node is a root for the reachability walk too.
@@ -795,13 +801,13 @@ export function checkModel(index: ContentIndex, terminals: TerminalFlag[] = []):
     }
   }
 
-  // A scene happens somewhere. A major scene that fires once must name its place, or
-  // An answer that changes the world must say what it changed. The line is what the
-  // reader carries out of the scene; without it an effect happens off the page.
+  // An answer that leaves the scene must say what it changed: the exit card is all the
+  // reader carries out. An answer with a next beat shows the change on the page, so it
+  // needs no second telling.
   for (const dialogue of index.dialogues.values()) {
     for (const [nodeId, node] of Object.entries(dialogue.nodes)) {
       for (const choice of node.choices) {
-        if ((choice.effects ?? []).length > 0 && !choice.outcome) {
+        if ((choice.effects ?? []).length > 0 && !choice.outcome && !choice.next && !node.nextDialogue) {
           add(
             'error',
             dialogue.id,

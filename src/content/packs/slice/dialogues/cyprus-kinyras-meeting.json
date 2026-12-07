@@ -26,7 +26,7 @@
   ],
   "nodes": {
     "greet": {
-      "text": "He has a board under one arm and a piece of charcoal in the other hand, and he is counting the rough copper blocks the yard calls ingots, in a stack that has already been counted. A boy stands at his elbow with a tally stick and the expression of someone who has been hit for correcting him.\n\n\"You have the smell of the mainland on you. Ugarit?\" He does not look up. \"Do not tell me the crossing was good. Nobody's crossing is good, and I am not in the mood to be lied to before lunch.\"",
+      "text": "He has a board under one arm and a piece of charcoal in the other hand, and he is counting the rough copper blocks the yard calls ingots, in a stack that has already been counted. A boy stands at his elbow with a tally stick and the expression of someone who has been hit for correcting him.\n\n\"You have the smell of the mainland on you. Ugarit?\" He does not look up. \"Do not tell me the crossing was good. Nobody's crossing is good, and I have no patience for a lie before the midday meal.\"",
       "choices": [
         {
           "id": "ask-who-holds-the-island",
@@ -42,7 +42,7 @@
             }
           ],
           "next": "offer",
-          "outcome": "You ask who holds the island now. You keep what you learned."
+          "outcome": "You ask who holds the island now."
         },
         {
           "id": "pay-for-the-cypriot",
@@ -64,7 +64,7 @@
             }
           ],
           "next": "offer",
-          "outcome": "You pay him to put the yard’s Cypriot into Akkadian. It costs you 3 shekels. The words come a little easier."
+          "outcome": "Kinyras pockets the three shekels and gives the yard’s Cypriot back to you in Akkadian."
         },
         {
           "text": "Ugarit.",
@@ -82,8 +82,7 @@
           ],
           "next": "offer",
           "id": "ugarit",
-          "intent": "help",
-          "outcome": "You answer: Ugarit. Something between you eases."
+          "intent": "help"
         },
         {
           "text": "Does it matter?",
@@ -101,8 +100,7 @@
           ],
           "next": "offer",
           "id": "does-it-matter",
-          "intent": "help",
-          "outcome": "You answer: Does it matter. Something between you eases."
+          "intent": "help"
         },
         {
           "text": "Show him the seal and say nothing.",
@@ -142,7 +140,7 @@
           "next": "seal",
           "id": "show-him-the-seal",
           "intent": "help",
-          "outcome": "You show him the seal and say nothing. Those who count such things will remember. It goes into the journal."
+          "outcome": "You show him the seal and say nothing."
         }
       ]
     },
@@ -218,13 +216,29 @@
           "next": "seal",
           "id": "show-him-the-seal",
           "intent": "help",
-          "outcome": "You show him the seal and say nothing. Those who count such things will remember. It goes into the journal."
+          "outcome": "You show him the seal and say nothing."
         },
         {
           "text": "Leave him to the count.",
           "next": null,
           "id": "leave-him-to-the",
           "intent": "deflect"
+        },
+        {
+          "text": "Do you need two ingots carried to Ada?",
+          "next": "ada-errand",
+          "id": "ask-about-the-yard-copper",
+          "intent": "probe",
+          "conditions": {
+            "any": [
+              {
+                "flag": "ada.tin"
+              },
+              {
+                "flag": "ada.work"
+              }
+            ]
+          }
         }
       ]
     },
@@ -275,13 +289,29 @@
           "next": "seal",
           "id": "show-him-the-seal",
           "intent": "help",
-          "outcome": "You show him the seal and say nothing. Those who count such things will remember. It goes into the journal."
+          "outcome": "You show him the seal and say nothing."
         },
         {
           "text": "Leave him to the count.",
           "next": null,
           "id": "leave-him-to-the",
           "intent": "deflect"
+        },
+        {
+          "text": "Do you need two ingots carried to Ada?",
+          "next": "ada-errand",
+          "id": "ask-about-the-yard-copper",
+          "intent": "probe",
+          "conditions": {
+            "any": [
+              {
+                "flag": "ada.tin"
+              },
+              {
+                "flag": "ada.work"
+              }
+            ]
+          }
         }
       ]
     },
@@ -366,7 +396,7 @@
           "next": "share-done",
           "id": "ten-shekels-count-me",
           "intent": "help",
-          "outcome": "You answer: Ten shekels. Count me. It costs you 10 shekels. It goes into the journal."
+          "outcome": "The ten shekels go onto the tally stick, and the boy writes your name beside the fifth."
         },
         {
           "text": "I will think about it.",
@@ -406,12 +436,77 @@
           "next": null,
           "id": "leave-him-to-the",
           "intent": "deflect",
-          "outcome": "You leave him to the count. What follows will find you in 1 days."
+          "outcome": "You leave him to the count."
         }
       ],
       "beatArt": [
         "art.cyprus.kinyras",
         "art.cyprus.arrival"
+      ]
+    },
+    "ada-errand": {
+      "text": "Kinyras keeps his eyes on the board. \"Two ingots. Ada's bench, before the month turns. She will weigh them and pay the yard's price, and you will bring me her tally. Sixteen shekels, and four back if the copper never arrives.\"",
+      "choices": [
+        {
+          "text": "I will take them to her.",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.cyprus.copper-buyer"
+              }
+            }
+          ],
+          "next": null,
+          "id": "take-the-copper",
+          "intent": "help",
+          "outcome": "He marks two ingots off the board and has them set by the door."
+        },
+        {
+          "text": "Why not send your own man?",
+          "next": "ada-errand-why",
+          "id": "ask-why-a-stranger",
+          "intent": "probe"
+        },
+        {
+          "text": "Not this month.",
+          "next": null,
+          "id": "refuse-the-copper",
+          "intent": "deflect",
+          "outcome": "He shrugs and turns the board back to the next seller."
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.yard"
+      ]
+    },
+    "ada-errand-why": {
+      "text": "\"Because my own man would sell them on the way and tell me the boat sank.\" He taps the board. \"A stranger has less imagination.\"\n\nHe says it without heat. The arithmetic is the whole of the argument.",
+      "choices": [
+        {
+          "text": "I will take them to her.",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.cyprus.copper-buyer"
+              }
+            }
+          ],
+          "next": null,
+          "id": "take-the-copper-anyway",
+          "intent": "help",
+          "outcome": "He marks the ingots and does not smile."
+        },
+        {
+          "text": "A stranger also has less reason to come back.",
+          "next": null,
+          "id": "leave-the-copper",
+          "intent": "deflect",
+          "outcome": "He nods once and turns the board back to the next seller."
+        }
+      ],
+      "beatArt": [
+        "art.cyprus.yard",
+        "art.cyprus.kinyras"
       ]
     }
   },

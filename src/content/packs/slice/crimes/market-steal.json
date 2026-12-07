@@ -1,0 +1,38 @@
+{
+  "id": "crime.ugarit.market-steal",
+  "title": "Take from the stall",
+  "text": "Lift a folded cloth from the market stall while the broker is counting. Three shekels if the crowd is thick; if the market is empty, only the act is left.",
+  "kind": "steal",
+  "faction": "faction.ugarit.merchants",
+  "destinations": [
+    "dest.ugarit"
+  ],
+  "when": {
+    "not": {
+      "collapsed": true
+    }
+  },
+  "witnessed": {
+    "flag": "market.busy"
+  },
+  "payoff": {
+    "silver": 3
+  },
+  "response": {
+    "encounter": "conflict.ugarit.guards",
+    "rival": "faction.hattusa.court"
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "A market theft, written for the slice; no legal simulation."
+  },
+  "offer": {
+    "requirement": "The market must still stand, before the collapse.",
+    "risk": "If the market is busy, the brokers see you; the merchants lose faith and the harbor watch answers.",
+    "payoff": "3 shekels."
+  },
+  "places": [
+    "act.ugarit.market"
+  ]
+}

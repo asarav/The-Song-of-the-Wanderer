@@ -3,13 +3,13 @@ import { describe, expect, it } from 'vitest'
 import { placeActionFor } from './place'
 
 describe('place actions', () => {
-  it('opens trade at the market and passage on the map', () => {
+  it('opens trade as a sheet and passage on the map, never as a second screen', () => {
     expect(placeActionFor('trade')).toEqual({
-      screen: 'market',
+      kind: 'trade',
       label: 'Trade at the market',
     })
     expect(placeActionFor('passage')).toEqual({
-      screen: 'map',
+      kind: 'road',
       label: 'Choose a road on the map',
     })
   })

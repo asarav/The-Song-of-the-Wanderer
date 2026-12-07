@@ -129,7 +129,7 @@
   },
   "night": {
     "art": "art.land.levant",
-    "text": "The gate is shut, the market is empty, and the last lamp is carried in from the road.",
+    "text": "The gate is shut. The yard is empty, and the last lamp is carried in from the road.",
     "events": [
       {
         "event": "evt.act1.knossos.evening",

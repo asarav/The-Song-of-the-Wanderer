@@ -2,19 +2,19 @@
   "version": 1,
   "dialogues": {
     "dlg.ugarit.amnit.meeting": {
-      "hash": "4fe2f51dae8ccccf",
-      "reason": "M9-T08b: Amnit harbour and archive north answers now return to their gated hubs, and mystery/story/hymn probes declare ending",
-      "updatedAt": "2026-12-05T06:22:42.107Z"
+      "hash": "3adf475196a2a516",
+      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
+      "updatedAt": "2026-12-06T23:07:54.161Z"
     },
     "dlg.cyprus.ada.smithy": {
-      "hash": "693357ef0c77ced3",
-      "reason": "Remove the dead light/i-have-the-two duplicate: once the tin contract is open the again-tin entry shadows light, so the same answer can only be offered from again-tin",
-      "updatedAt": "2026-12-01T01:12:13.252Z"
+      "hash": "e07f2d0c3672a34f",
+      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
+      "updatedAt": "2026-12-06T23:07:54.161Z"
     },
     "dlg.cyprus.amnit": {
-      "hash": "57aebc4ab84134f8",
-      "reason": "M8b hardening: the collection's return entry and cleared deferral flag add the played return path; choices and a flag write only, no engine mechanic changed",
-      "updatedAt": "2026-12-01T00:15:56.426Z"
+      "hash": "be3d577e80328f79",
+      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
+      "updatedAt": "2026-12-06T23:07:54.161Z"
     },
     "dlg.cyprus.arrival": {
       "hash": "234880632a73644c",
@@ -27,9 +27,9 @@
       "updatedAt": "2026-11-29T16:47:46.776Z"
     },
     "dlg.cyprus.kinyras.meeting": {
-      "hash": "46ceb44ed3d2e63f",
-      "reason": "M9-T08b: scenes declare where they happen (place, or anywhere) and Amnit's gate offers an inland-road probe with an unlockRoute effect; no new effect kind, region or currency",
-      "updatedAt": "2026-12-04T00:15:08.645Z"
+      "hash": "6234debab1f69a28",
+      "reason": "Act I story pass follow-up: moved the palace letter handover to Shipti's letters node, added Belessunu's counsel answer for the temple promise, and routed the Emar court probe back to the count; no new effect kind, region or currency.",
+      "updatedAt": "2026-12-06T18:14:13.467Z"
     },
     "dlg.cyprus.night-kiln": {
       "hash": "c5d0469f7dfd9a17",
@@ -42,94 +42,14 @@
       "updatedAt": "2026-11-28T22:13:43.644Z"
     },
     "dlg.cyprus.shipti.inn": {
-      "hash": "e7ae452b2cd810ee",
-      "reason": "M7-T04 prep: standing counsel — every gate and promise now has a person who will answer for it, offered as one option at the top of that conversation and repeatable on every visit",
-      "updatedAt": "2026-11-29T04:07:41.189Z"
+      "hash": "d3595e0b1d75c94b",
+      "reason": "Act I story pass follow-up: moved the palace letter handover to Shipti's letters node, added Belessunu's counsel answer for the temple promise, and routed the Emar court probe back to the count; no new effect kind, region or currency.",
+      "updatedAt": "2026-12-06T18:14:13.467Z"
     },
     "dlg.slice.opening": {
       "hash": "19f9fb12464b19c1",
       "reason": "Opening aim remains available after asking the oil price",
       "updatedAt": "2026-11-30T03:58:20.724Z"
-    },
-    "dlg.travel.cargo-shift": {
-      "hash": "37aebd68c4f3bb8d",
-      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
-      "updatedAt": "2026-12-04T03:31:09.124Z"
-    },
-    "dlg.travel.checkpoint": {
-      "hash": "60d01cc342e548a8",
-      "reason": "M9-T08b second playtest: Ilu-habdu's crossing is named and a wage-settled return beat opens after the Cyprus crossing",
-      "updatedAt": "2026-12-04T22:40:29.024Z"
-    },
-    "dlg.travel.exhaustion": {
-      "hash": "8eaccc4632616522",
-      "reason": "M4b model migration: stable choice ids, intents and scene contracts",
-      "updatedAt": "2026-11-28T00:46:40.339Z"
-    },
-    "dlg.travel.fellow-sailor": {
-      "hash": "8c618730830c6939",
-      "reason": "M4b model migration: stable choice ids, intents and scene contracts",
-      "updatedAt": "2026-11-28T00:46:40.339Z"
-    },
-    "dlg.travel.harbour-talk": {
-      "hash": "6c18f63a652a33ee",
-      "reason": "ADR-0052: prose is plain; the checkpoint reason drops a comparison",
-      "updatedAt": "2026-12-05T23:24:16.420Z"
-    },
-    "dlg.travel.peril-fever": {
-      "hash": "a7bcb3ea7ba39669",
-      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
-      "updatedAt": "2026-12-04T03:31:09.124Z"
-    },
-    "dlg.travel.peril-thirst": {
-      "hash": "dd35855da6bd27d6",
-      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
-      "updatedAt": "2026-12-04T03:31:09.124Z"
-    },
-    "dlg.travel.peril-wreck": {
-      "hash": "159cedd9f3a6c979",
-      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
-      "updatedAt": "2026-12-04T03:31:09.124Z"
-    },
-    "dlg.travel.quiet-night": {
-      "hash": "82591cd1b3cc0262",
-      "reason": "Playtest revision: directional promises, result nodes, scene exits and corrected continuity",
-      "updatedAt": "2026-11-28T03:37:37.048Z"
-    },
-    "dlg.travel.refugees": {
-      "hash": "8230fb9bbdc29ac5",
-      "reason": "M4b model migration: stable choice ids, intents and scene contracts",
-      "updatedAt": "2026-11-28T00:46:40.339Z"
-    },
-    "dlg.travel.rescue-caravan": {
-      "hash": "ccfc3947464c2b49",
-      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
-      "updatedAt": "2026-12-04T03:31:09.124Z"
-    },
-    "dlg.travel.rescue-healer": {
-      "hash": "6dfdc11fba191871",
-      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
-      "updatedAt": "2026-12-04T03:31:09.124Z"
-    },
-    "dlg.travel.rescue-patrol": {
-      "hash": "3226b1f3e1927ac2",
-      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
-      "updatedAt": "2026-12-04T03:31:09.124Z"
-    },
-    "dlg.travel.spring": {
-      "hash": "f4529ecb83e53c41",
-      "reason": "M9b-T03: authored spring scenes restore Food and Water and clear hunger and thirst",
-      "updatedAt": "2026-12-04T03:47:57.411Z"
-    },
-    "dlg.travel.squall": {
-      "hash": "3a5d927d54e308be",
-      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
-      "updatedAt": "2026-12-04T03:31:09.124Z"
-    },
-    "dlg.travel.wreckage": {
-      "hash": "18012ad6225bd1b6",
-      "reason": "M4b model migration: stable choice ids, intents and scene contracts",
-      "updatedAt": "2026-11-28T00:46:40.339Z"
     },
     "dlg.ugarit.arrival": {
       "hash": "5aa191d08470f296",
@@ -147,9 +67,9 @@
       "updatedAt": "2026-11-29T01:49:28.205Z"
     },
     "dlg.ugarit.hannu.gate": {
-      "hash": "6d15f25bf6cca263",
-      "reason": "M9-T08b: scenes declare where they happen (place, or anywhere) and Amnit's gate offers an inland-road probe with an unlockRoute effect; no new effect kind, region or currency",
-      "updatedAt": "2026-12-04T00:15:08.645Z"
+      "hash": "46110c6da56b3beb",
+      "reason": "Act I story pass: wire the escort, palace letter and yard copper errands and their handovers, record the quiet night, gate the names codex, and correct American spelling in player copy; no new effect kind, region or currency.",
+      "updatedAt": "2026-12-06T18:00:50.294Z"
     },
     "dlg.ugarit.letter": {
       "hash": "353b5fbeceb20512",
@@ -177,9 +97,9 @@
       "updatedAt": "2026-11-30T01:40:15.189Z"
     },
     "dlg.ugarit.tiro.passage": {
-      "hash": "c7db714d5175c3df",
-      "reason": "M7b stance moves, T12d Cyprus ship share, and M9 Tiro inland-road question",
-      "updatedAt": "2026-11-30T02:45:42.482Z"
+      "hash": "3b3e8c2b29077125",
+      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
+      "updatedAt": "2026-12-06T15:41:32.608Z"
     },
     "dlg.ugarit.yada.lesson": {
       "hash": "b3716c4a4b965f71",
@@ -267,34 +187,34 @@
       "updatedAt": "2026-11-29T23:31:06.034Z"
     },
     "dlg.ugarit.ilu-habdu": {
-      "hash": "5b8ac70716a70fae",
-      "reason": "ADR-0051: a price told by a broker or a returning driver is learned as knowledge, so the map can hover it once seen",
-      "updatedAt": "2026-12-05T22:38:25.642Z"
+      "hash": "15faebc595fa958d",
+      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
+      "updatedAt": "2026-12-06T15:41:32.608Z"
     },
     "dlg.cyprus.hospitality": {
-      "hash": "55c2c44e44ccc0c3",
-      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
-      "updatedAt": "2026-12-04T03:31:09.124Z"
+      "hash": "b882159d681541a4",
+      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
+      "updatedAt": "2026-12-06T23:07:54.161Z"
     },
     "dlg.ugarit.hospitality": {
-      "hash": "7dc27748fbbe62d9",
-      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
-      "updatedAt": "2026-12-04T03:31:09.124Z"
+      "hash": "056ced6617973d98",
+      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
+      "updatedAt": "2026-12-06T23:07:54.161Z"
     },
     "dlg.ugarit.law": {
-      "hash": "484902b5acee767a",
-      "reason": "T07c/T08 add availability, hospitality scenes and a harbour-board outcome",
-      "updatedAt": "2026-11-30T01:40:15.189Z"
+      "hash": "82abc1862fa52b48",
+      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
+      "updatedAt": "2026-12-06T23:07:54.161Z"
     },
     "dlg.cyprus.amnit.collection": {
-      "hash": "d41b2b139d6ee6bd",
-      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
-      "updatedAt": "2026-12-04T03:31:09.124Z"
+      "hash": "52c257a9368f96f7",
+      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
+      "updatedAt": "2026-12-06T23:07:54.161Z"
     },
     "dlg.byblos.abiram.meet": {
-      "hash": "1d65e84d7a191b76",
-      "reason": "M9-T05 added interpreter fee, language and knowledge answers using only existing effects; no new mechanic, effect kind, region or currency.",
-      "updatedAt": "2026-12-03T01:48:40.740Z"
+      "hash": "1aa299f5e40cab1c",
+      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
+      "updatedAt": "2026-12-06T23:07:54.161Z"
     },
     "dlg.byblos.abiram.refused": {
       "hash": "028994f72937490a",
@@ -312,14 +232,14 @@
       "updatedAt": "2026-12-02T00:25:21.081Z"
     },
     "dlg.byblos.nebet": {
-      "hash": "84bc574b5dfa1a12",
-      "reason": "M9-T05 added interpreter fee, language and knowledge answers using only existing effects; no new mechanic, effect kind, region or currency.",
-      "updatedAt": "2026-12-03T01:48:40.740Z"
+      "hash": "3075c18ae2594abe",
+      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
+      "updatedAt": "2026-12-06T23:07:54.161Z"
     },
     "dlg.cyprus.kinyras.arc": {
-      "hash": "12bb116ac4e8a23d",
-      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
-      "updatedAt": "2026-12-04T03:31:09.124Z"
+      "hash": "9acb5441c6ecca81",
+      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
+      "updatedAt": "2026-12-06T23:07:54.161Z"
     },
     "dlg.cyprus.kinyras.refused": {
       "hash": "619fbdc6f1f74bdd",
@@ -332,19 +252,19 @@
       "updatedAt": "2026-12-02T00:25:21.081Z"
     },
     "dlg.hattusa.kupanta": {
-      "hash": "f3f331f3d290aa1f",
-      "reason": "M9-T05 added interpreter fee, language and knowledge answers using only existing effects; no new mechanic, effect kind, region or currency.",
-      "updatedAt": "2026-12-03T01:48:40.740Z"
+      "hash": "736aa8df15f539c1",
+      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
+      "updatedAt": "2026-12-06T23:07:54.161Z"
     },
     "dlg.kadesh.ahat-milku": {
-      "hash": "2735159fec684142",
-      "reason": "M9-T05 added interpreter fee, language and knowledge answers using only existing effects; no new mechanic, effect kind, region or currency.",
-      "updatedAt": "2026-12-03T01:48:40.740Z"
+      "hash": "a8b45e61f4a79be0",
+      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
+      "updatedAt": "2026-12-06T23:07:54.161Z"
     },
     "dlg.kadesh.teshub-milku.meet": {
-      "hash": "85d9b823ea95dbac",
-      "reason": "M9 ending scenes gained a terminal closing beat and the two major first-meeting graphs gained a memory entry; no new mechanic, effect kind, region or currency was introduced.",
-      "updatedAt": "2026-12-01T23:58:19.238Z"
+      "hash": "1019939c53727cb4",
+      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
+      "updatedAt": "2026-12-06T23:07:54.161Z"
     },
     "dlg.kadesh.teshub.refused": {
       "hash": "66986ec103e3dd0f",
@@ -352,9 +272,9 @@
       "updatedAt": "2026-12-02T00:25:21.081Z"
     },
     "dlg.kadesh.teshub-milku.resolve": {
-      "hash": "6d778651b619d72c",
-      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
-      "updatedAt": "2026-12-04T03:31:09.124Z"
+      "hash": "7571258596004769",
+      "reason": "Act I story pass: wire the escort, palace letter and yard copper errands and their handovers, record the quiet night, gate the names codex, and correct American spelling in player copy; no new effect kind, region or currency.",
+      "updatedAt": "2026-12-06T18:00:50.294Z"
     },
     "dlg.kadesh.teshub.settled": {
       "hash": "66986ec103e3dd0f",
@@ -362,24 +282,24 @@
       "updatedAt": "2026-12-02T00:25:21.081Z"
     },
     "dlg.knossos.kore": {
-      "hash": "5bed2b730a7b82b8",
-      "reason": "M9-T05 added interpreter fee, language and knowledge answers using only existing effects; no new mechanic, effect kind, region or currency.",
-      "updatedAt": "2026-12-03T01:48:40.740Z"
+      "hash": "49d7e980bf63a29f",
+      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
+      "updatedAt": "2026-12-06T23:07:54.161Z"
     },
     "dlg.mycena.klymenos": {
-      "hash": "16c087196ca3bd9e",
-      "reason": "M9-T05 added interpreter fee, language and knowledge answers using only existing effects; no new mechanic, effect kind, region or currency.",
-      "updatedAt": "2026-12-03T01:48:40.740Z"
+      "hash": "c406be3417f676ca",
+      "reason": "Act I quality pass: rewrote the seven expansion first meetings and their cast voice blocks as distinct authored scenes, with no new effect kind, region, currency or screen.",
+      "updatedAt": "2026-12-06T18:31:20.434Z"
     },
     "dlg.pylos.echephron": {
-      "hash": "5225c7a30c48627c",
-      "reason": "M9-T05 added interpreter fee, language and knowledge answers using only existing effects; no new mechanic, effect kind, region or currency.",
-      "updatedAt": "2026-12-03T01:48:40.740Z"
+      "hash": "96770e43fb71269d",
+      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
+      "updatedAt": "2026-12-06T23:07:54.161Z"
     },
     "dlg.rhodes.iason": {
-      "hash": "5eb14ef6e7e62001",
-      "reason": "M9-T05 added interpreter fee, language and knowledge answers using only existing effects; no new mechanic, effect kind, region or currency.",
-      "updatedAt": "2026-12-03T01:48:40.740Z"
+      "hash": "02587b55e3cd6eaf",
+      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
+      "updatedAt": "2026-12-06T23:07:54.161Z"
     },
     "dlg.ugarit.belet.arc": {
       "hash": "1d13d3325a06d867",
@@ -397,9 +317,9 @@
       "updatedAt": "2026-12-02T00:25:21.081Z"
     },
     "dlg.ugarit.hannu.arc": {
-      "hash": "db433f1c469e9783",
-      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
-      "updatedAt": "2026-12-04T03:31:09.124Z"
+      "hash": "14cd577ca13bb292",
+      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
+      "updatedAt": "2026-12-06T23:07:54.161Z"
     },
     "dlg.ugarit.hannu.refused": {
       "hash": "65a40ebc986e88ec",
@@ -427,9 +347,9 @@
       "updatedAt": "2026-12-02T00:25:21.081Z"
     },
     "dlg.emar.belessunu.temple": {
-      "hash": "4f053d75bf9d5833",
-      "reason": "M9-T08b gives the Emar terminal nodes closing beats and two plates per beat; no effect or condition changed",
-      "updatedAt": "2026-12-04T01:00:19.423Z"
+      "hash": "58a3e7100e5dccec",
+      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
+      "updatedAt": "2026-12-06T23:07:54.161Z"
     },
     "dlg.emar.dagan-belu.gate": {
       "hash": "b7f375f10ae7fa0d",
@@ -437,9 +357,9 @@
       "updatedAt": "2026-12-04T01:00:19.423Z"
     },
     "dlg.emar.shaggar-abu.market": {
-      "hash": "b8db1fd861cf4800",
-      "reason": "M9-T08b gives the Emar terminal nodes closing beats and two plates per beat; no effect or condition changed",
-      "updatedAt": "2026-12-04T01:00:19.423Z"
+      "hash": "0ea7429a62a801ff",
+      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
+      "updatedAt": "2026-12-06T23:07:54.161Z"
     },
     "dlg.byblos.nebet.again": {
       "hash": "2d94c1b558d0827b",
@@ -475,6 +395,121 @@
       "hash": "0b2462d4d6e2bb29",
       "reason": "M9b pruning: collapsed the seven return scenes into one-beat portrait epilogues; their answer nodes and scene cards are gone.",
       "updatedAt": "2026-12-04T23:28:29.770Z"
+    },
+    "dlg.journey.exhaustion": {
+      "hash": "8eaccc4632616522",
+      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
+      "updatedAt": "2026-12-06T15:41:32.608Z"
+    },
+    "dlg.road.ambush": {
+      "hash": "db321aff7dd229c3",
+      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
+      "updatedAt": "2026-12-06T15:41:32.608Z"
+    },
+    "dlg.road.cargo": {
+      "hash": "2a80450b592ad840",
+      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
+      "updatedAt": "2026-12-06T15:41:32.608Z"
+    },
+    "dlg.road.enforcer": {
+      "hash": "4b9af727704d7d61",
+      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
+      "updatedAt": "2026-12-06T15:41:32.608Z"
+    },
+    "dlg.road.faction-boat.enforcer-galley": {
+      "hash": "d5543b0d6000ef86",
+      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
+      "updatedAt": "2026-12-06T15:41:32.608Z"
+    },
+    "dlg.road.faction-boat.tribute-hull": {
+      "hash": "30c80798d540f36f",
+      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
+      "updatedAt": "2026-12-06T15:41:32.608Z"
+    },
+    "dlg.road.faction-boat.war-boat": {
+      "hash": "a52bbc21ad82b6d2",
+      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
+      "updatedAt": "2026-12-06T15:41:32.608Z"
+    },
+    "dlg.road.patrol.approach-search": {
+      "hash": "0c1984a71b84526d",
+      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
+      "updatedAt": "2026-12-06T15:41:32.608Z"
+    },
+    "dlg.road.patrol.coast-hail": {
+      "hash": "c343e4cc238d8b67",
+      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
+      "updatedAt": "2026-12-06T15:41:32.608Z"
+    },
+    "dlg.road.patrol.river-warden": {
+      "hash": "e155fbe6c814d2b8",
+      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
+      "updatedAt": "2026-12-06T15:41:32.608Z"
+    },
+    "dlg.road.people": {
+      "hash": "aa5aa60b143a3901",
+      "reason": "M9f road scenes now teach the language and lore lessons the retired scripts carried, with the new beats illustrated.",
+      "updatedAt": "2026-12-06T15:57:38.873Z"
+    },
+    "dlg.road.quiet": {
+      "hash": "c5768cad46e46380",
+      "reason": "Act I story pass: wire the escort, palace letter and yard copper errands and their handovers, record the quiet night, gate the names codex, and correct American spelling in player copy; no new effect kind, region or currency.",
+      "updatedAt": "2026-12-06T18:00:50.294Z"
+    },
+    "dlg.road.sea-help.boat-in-distress": {
+      "hash": "8ee2f485b1b5539c",
+      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
+      "updatedAt": "2026-12-06T15:41:32.608Z"
+    },
+    "dlg.road.sea-help.leaking-hull": {
+      "hash": "60b5b229b93ac7eb",
+      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
+      "updatedAt": "2026-12-06T15:41:32.608Z"
+    },
+    "dlg.road.sea-help.man-overboard": {
+      "hash": "61dd41e7e765011f",
+      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
+      "updatedAt": "2026-12-06T15:41:32.608Z"
+    },
+    "dlg.road.toll": {
+      "hash": "ab54b49f0346429b",
+      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
+      "updatedAt": "2026-12-06T15:41:32.608Z"
+    },
+    "dlg.road.water": {
+      "hash": "418d6cb3764b8596",
+      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
+      "updatedAt": "2026-12-06T15:41:32.608Z"
+    },
+    "dlg.road.weather": {
+      "hash": "bd313d09e00ebd90",
+      "reason": "M9f road scenes now teach the language and lore lessons the retired scripts carried, with the new beats illustrated.",
+      "updatedAt": "2026-12-06T15:57:38.873Z"
+    },
+    "dlg.road.wreckage": {
+      "hash": "f0335a3a7d9f22df",
+      "reason": "M9f road scenes now teach the language and lore lessons the retired scripts carried, with the new beats illustrated.",
+      "updatedAt": "2026-12-06T15:57:38.873Z"
+    },
+    "dlg.emar.temple-count.refused": {
+      "hash": "e914495b529353e8",
+      "reason": "Act I story pass: wire the escort, palace letter and yard copper errands and their handovers, record the quiet night, gate the names codex, and correct American spelling in player copy; no new effect kind, region or currency.",
+      "updatedAt": "2026-12-06T18:00:50.294Z"
+    },
+    "dlg.emar.temple-count.settled": {
+      "hash": "a401ad606cf3627d",
+      "reason": "Act I story pass: wire the escort, palace letter and yard copper errands and their handovers, record the quiet night, gate the names codex, and correct American spelling in player copy; no new effect kind, region or currency.",
+      "updatedAt": "2026-12-06T18:00:50.294Z"
+    },
+    "dlg.emar.temple-count": {
+      "hash": "406142f7ecf1e70a",
+      "reason": "Act I story pass follow-up: moved the palace letter handover to Shipti's letters node, added Belessunu's counsel answer for the temple promise, and routed the Emar court probe back to the count; no new effect kind, region or currency.",
+      "updatedAt": "2026-12-06T18:14:13.467Z"
+    },
+    "dlg.ugarit.shipti-brother": {
+      "hash": "7798c6ac4f85b5ac",
+      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
+      "updatedAt": "2026-12-06T23:07:54.161Z"
     }
   }
 }

@@ -18,7 +18,7 @@ describe('deriveDayContext', () => {
     expect(context.era).toBe('era.bronze')
     expect(context.phase).toBe('phase.levant.height')
     expect(context.regionPhases['region.levant']).toBe('phase.levant.height')
-    expect(context.weather).toEqual({ id: 'clear', text: 'The sky is clear.' })
+    expect(context.weather).toEqual({ id: 'clear', text: 'The sky is clear.', kind: 'sun' })
   })
 
   it('gives the same answer twice and does not touch the RNG', () => {

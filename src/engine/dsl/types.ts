@@ -6,6 +6,12 @@
  * branch inside `reduce`.
  */
 
+import type { ConflictDef } from '../conflict'
+import type { CrimeEntity } from '../crime'
+import type { WildPlaceDef } from '../wild'
+import type { HonorEntry } from '../honor'
+import type { CollapseEntity } from '../collapse'
+import type { EpiloguePowerEntity } from '../power'
 import type { ZodType } from 'zod'
 
 import type { RngCursor, RngStream } from '../rng'
@@ -36,6 +42,8 @@ export interface DslContent {
   /** The faction, household or person a character's authored allegiance names. */
   characterAllegiance(id: string, kind: 'loyalty' | 'debt' | 'fear' | 'affection'): string | undefined
   routeExists(id: string): boolean
+  /** Both authored ends of a route, or undefined for an unknown route. */
+  routeEnds(id: string): { from: string; to: string } | undefined
   /** The authored rule that closes a route, if any. */
   routeClosedWhen(id: string): Condition | undefined
   /** Goods weight, used for capacity clamping. Unknown goods weigh 1. */
@@ -60,6 +68,18 @@ export interface DslContent {
   destinationLanguages(id: string): readonly string[]
   /** One authored contract, or undefined. The contract ledger reads this narrow view. */
   contract(id: string): ContractRule | undefined
+  /** One authored conflict encounter, or undefined (ADR-0057). */
+  conflict(id: string): ConflictDef | undefined
+  /** One authored wild place, or undefined (ADR-0061). */
+  wild(id: string): WildPlaceDef | undefined
+  /** One authored honor deed or gate, or undefined (ADR-0062). */
+  honor(id: string): HonorEntry | undefined
+  /** The authored reset for a region, or undefined (ADR-0063). */
+  collapse(region: string): CollapseEntity | undefined
+  /** The one authored epilogue power, by id (ADR-0064). */
+  power(id: string): EpiloguePowerEntity | undefined
+  /** One authored crime, or undefined (ADR-0065). */
+  crime(id: string): CrimeEntity | undefined
   /** Whether an object definition exists. Unknown ids are skipped, never created. */
   hasObject(id: string): boolean
   /** An object's authored starting placement, before any saved override. */
@@ -96,6 +116,10 @@ export interface ContractTermRule {
 interface ContractRuleBase {
   id: string
   issuer: { kind: 'faction' | 'character'; id: string }
+  /** Days from acceptance after which an open contract fails (ADR-0054). */
+  pointOfNoReturnDays?: number
+  /** How it comes out of the collapse (ADR-0056). */
+  postCollapseFate?: 'kept' | 'lost' | 'changed'
   terms: readonly ContractTermRule[]
   onAccept?: readonly Effect[]
   onComplete?: readonly Effect[]
@@ -136,6 +160,14 @@ export type Condition =
   | { routeOpen: string }
   | { itemAtLeast: { item: string; quantity: number } }
   | { moneyAtLeast: number }
+  /** The one honor axis at least this value (ADR-0055). */
+  | { honorAtLeast: number }
+  /** A value of the open scene at least this number (ADR-0057). */
+  | { var: { name: string; atLeast: number } }
+  /** A derived conflict stat at least this number (ADR-0057). */
+  | { statAtLeast: { stat: 'body' | 'wits' | 'presence'; atLeast: number } }
+  /** Whether the collapse has come; the world after it reads differently (ADR-0056). */
+  | { collapsed: boolean }
   | { characterAlive: string }
   | { characterAt: { character: string; destination: string } }
   | { hasJournalEntry: string }
@@ -200,6 +232,26 @@ export type Effect =
   | { food: number }
   /** Spends or restores days of water; the same currency as food. */
   | { water: number }
+  /** Moves the one honor axis, clamped at both ends (ADR-0055). */
+  | { honor: number }
+  | { conflict: { encounter: string } }
+  /** Enters an authored wild place; never opens a conflict (ADR-0061). */
+  | { wild: { place: string } }
+  /**
+   * Changes one value of the open scene: distance, the enemy's morale or its condition
+   * (ADR-0057). An authored encounter only; without a scene it is skipped, never
+   * invented.
+   */
+  | { var: { name: string; set?: number; delta?: number } }
+  /**
+   * The authored collapse: once, it resets the network and every thread takes its
+   * declared fate (ADR-0056). A second trigger changes nothing.
+   */
+  | { collapse: { region: string } }
+  /**
+   * The one epilogue power, spent once at a visible cost (ADR-0059, ADR-0064).
+   */
+  | { power: { id: string } }
   /** Adds or removes a lasting affliction by id. */
   | { affliction: { id: string; add?: boolean; source?: string } }
   /** Removes every affliction whose authored treatments include this tag. */
@@ -231,6 +283,10 @@ export type Effect =
         owedBy: 'player' | 'character'
         text: string
         dueDay?: number
+        /** Days from opening after which the promise fails (ADR-0054). */
+        pointOfNoReturnDays?: number
+        /** How it comes out of the collapse (ADR-0056). */
+        fate?: 'kept' | 'lost' | 'changed'
       }
     }
   | { settlePromise: { id: string; status?: 'settled' | 'broken' } }
@@ -318,6 +374,7 @@ export type Effect =
       }
     }
   | { arc: { arc: string; beat: string; owner: string } }
+  | { crime: { entry: string } }
   | {
       deed: {
         id: string

@@ -378,7 +378,6 @@ const PLAYER_PROSE_KEYS = new Set([
   'name',
   'description',
   'unavailableNote',
-  'requirementsNote',
   'closureNote',
 ])
 
@@ -694,8 +693,18 @@ export async function findDialogueDodIssues(index: ContentIndex): Promise<Conten
     // Missing baseline is reported by the coverage gate; here it just means no reasons.
   }
 
+  // A scene named by an event a route deck can draw is reachable in play even when no
+  // checked-in scenario has happened to draw it yet: the deck is the path.
+  const deckScenes = new Set<string>()
+  for (const route of index.routes?.values() ?? []) {
+    for (const entry of route.encounters) {
+      const event = index.events?.get(entry.event)
+      if (event?.scene) deckScenes.add(event.scene)
+    }
+  }
+
   for (const dialogue of index.dialogues.values()) {
-    const reached = sceneText.some((text) => text.includes(dialogue.id))
+    const reached = deckScenes.has(dialogue.id) || sceneText.some((text) => text.includes(dialogue.id))
     if (!reached && !baselined.has(dialogue.id)) {
       issues.push({
         level: 'error',

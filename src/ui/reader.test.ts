@@ -18,11 +18,13 @@ describe('paced reader layout', () => {
     )
   })
 
-  it('keeps whole art at one component-owned measure, whatever the screen', () => {
-    // `<ArtPlate>` owns frame and size. No screen may give a reading picture its own
-    // height, ratio or crop again.
-    expect(css).toContain('.art-plate { display: block; width: auto; max-width: 100%; max-height: 14rem;')
-    expect(css).toContain('.art-plate-place { max-height: 9.5rem; }')
+  it('lets whole art take the reading column instead of a fixed plate measure', () => {
+    // `<ArtPlate>` owns frame and size. The column gives it width; the image keeps its
+    // own ratio, so a wider screen draws a larger picture and a long portrait scrolls
+    // inside the reading column rather than growing the page.
+    expect(css).toContain('.art-plate { display: block; width: 100%; height: auto;')
+    expect(css).toContain('.art-plate-place, .art-plate-portrait, .art-plate-good { width: 100%; }')
+    expect(css).not.toContain('max-height: 14rem;')
     expect(css).not.toContain('.beat-art img {')
     expect(css).not.toContain('.passage-art img {')
     expect(css).not.toMatch(/\.hero-art img \{[^}]*max-height/)

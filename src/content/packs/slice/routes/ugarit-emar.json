@@ -7,6 +7,7 @@
   "from": "dest.ugarit",
   "to": "dest.emar",
   "risk": "moderate",
+  "distance": 43.2,
   "segments": [
     {
       "id": "leg.orontes-gate",
@@ -36,18 +37,22 @@
       "name": "The Orontes ford",
       "kind": "ford",
       "afterDays": 2,
-      "geo": { "lon": 36.3, "lat": 35.2 },
-      "description": "A shallow crossing where a carter argues about the load and a boy sells water to people who have already drunk.",
-      "event": "evt.travel.quiet-night"
+      "geo": {
+        "lon": 36.3,
+        "lat": 35.2
+      },
+      "description": "A shallow crossing where a carter argues about the load and a boy sells water to people who have already drunk."
     },
     {
       "id": "way.alepo-well",
       "name": "The well east of Aleppo",
       "kind": "camp",
       "afterDays": 6,
-      "geo": { "lon": 37.15, "lat": 36.05 },
-      "description": "A well, a rope, and a caravan that will not share the rope until it has shared the news.",
-      "event": "evt.travel.harbour-talk"
+      "geo": {
+        "lon": 37.15,
+        "lat": 36.05
+      },
+      "description": "A well, a rope, and a caravan that will not share the rope until it has shared the news."
     }
   ],
   "modes": [
@@ -55,6 +60,7 @@
       "id": "mode.caravan",
       "name": "Caravan",
       "days": 12,
+      "pace": 3,
       "baseCost": 10,
       "capacity": 20,
       "exertion": 2,
@@ -70,6 +76,7 @@
       "id": "mode.own-pace",
       "name": "On your own pace",
       "days": 16,
+      "pace": 2.25,
       "baseCost": 4,
       "capacity": 12,
       "exertion": 3,
@@ -95,21 +102,69 @@
       "fare": 9,
       "every": 7,
       "offset": 2,
-      "description": "The city's caravan leaves the river landing every seventh day. A place for a traveller and twenty minas on the inland road."
+      "description": "The city's caravan leaves the river landing every seventh day. A place for a traveler and twenty minas on the inland road."
     }
   ],
   "encounters": [
     {
-      "event": "evt.travel.checkpoint",
-      "weight": 1
-    },
-    {
-      "event": "evt.travel.quiet-night",
+      "event": "evt.road.people.starving-family",
       "weight": 2
     },
     {
-      "event": "evt.travel.rescue-caravan",
+      "event": "evt.road.people.lost-child",
       "weight": 1
+    },
+    {
+      "event": "evt.road.people.driver-parcel",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.cargo.shifted-load",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.cargo.broken-axle",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.cargo.spilled-grain",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.water.dry-well",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.water.muddy-spring",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.water.river-ford",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.toll.gate-clerk",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.toll.bridge-fee",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.toll.harbor-seal",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.ambush.rockslide",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.ambush.night-shapes",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.ambush.bridge-block",
+      "weight": 2
     }
   ],
   "encountersPerJourney": {

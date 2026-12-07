@@ -18,7 +18,7 @@
             }
           ],
           "next": "after",
-          "outcome": "You carry the day with you. The choice is made, and it will be remembered."
+          "outcome": "You carry the day with you."
         }
       ],
       "beatArt": [
@@ -26,7 +26,7 @@
       ]
     },
     "after": {
-      "text": "The day closes over the choice. The road is still there in the morning.",
+      "text": "The hymn ends. Belet sets the drum down and does not look at the court. The name stays where the palace put it.",
       "choices": [
         {
           "id": "let-the-day-close",

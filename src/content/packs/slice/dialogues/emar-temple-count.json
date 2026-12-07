@@ -1,0 +1,190 @@
+{
+  "id": "dlg.emar.temple-count",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.emar.belessunu",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [
+      "Emar tablet corpus, temple and offering records, general",
+      "Yamada, 'The King of Carchemish and the Hittite Rule of Emar', Orient 55 (2020)"
+    ],
+    "notes": "The temple count, the palace copy and appeals to Carchemish are documented practice; this dispute and its people are invented."
+  },
+  "start": "open",
+  "nodes": {
+    "open": {
+      "text": "The elders' court is a shaded yard with a bench along one wall and a drain in the middle. Bēlessunu sets two tablets on the bench: the temple's count and the palace's copy. The difference is eight measures of grain, and everyone in the yard has already counted it.\n\nThe palace clerk holds his copy and does not put it down. \"The temple's number is the temple's,\" he says. \"The city's number is the city's. We are here for the city's.\"",
+      "beatArt": [
+        "art.emar.elders-court",
+        "art.emar.belessunu"
+      ],
+      "choices": [
+        {
+          "id": "lay-the-count",
+          "intent": "help",
+          "text": "Set the temple's count where the elders can read it.",
+          "next": "choice"
+        },
+        {
+          "id": "ask-who-hears-this",
+          "intent": "probe",
+          "text": "Ask which king this court answers to.",
+          "next": "court"
+        },
+        {
+          "id": "leave-it",
+          "intent": "deflect",
+          "text": "(Step back and let the yard decide.)",
+          "next": "close"
+        }
+      ]
+    },
+    "court": {
+      "text": "\"The elders hear neighbors,\" Bēlessunu says. \"The king in Carchemish hears appeals. The palace clerk has already written which one he means.\"\n\nThe clerk turns his tablet so the wedges face the bench. \"The appeal is a right, not a threat. The temple may use it.\"",
+      "beatArt": [
+        "art.emar.belessunu",
+        "art.emar.elders-court"
+      ],
+      "choices": [
+        {
+          "id": "back-to-the-count",
+          "intent": "probe",
+          "text": "Go back to the count.",
+          "next": "open"
+        }
+      ]
+    },
+    "choice": {
+      "text": "The eldest man on the bench has not spoken. He looks at the two tablets, then at you, and waits. The yard is quiet enough to hear the river.\n\nBēlessunu does not prompt you. The clerk's stylus is already wet.",
+      "beatArt": [
+        "art.emar.elders-court",
+        "art.emar.belessunu"
+      ],
+      "choices": [
+        {
+          "id": "speak-the-count",
+          "intent": "reveal",
+          "text": "Say the temple's count aloud, measure by measure.",
+          "effects": [
+            {
+              "flag": "emar.count-told"
+            },
+            {
+              "knowledge": {
+                "fact": "emar.temple-count-short",
+                "source": "told",
+                "reliability": 1
+              }
+            }
+          ],
+          "outcome": "You say the number the way she taught it, and the yard hears the eight measures named in the open.",
+          "next": null
+        },
+        {
+          "id": "let-her-speak",
+          "intent": "help",
+          "text": "Let Bēlessunu give the count in her own voice.",
+          "effects": [
+            {
+              "flag": "emar.count-told"
+            },
+            {
+              "flag": "emar.count-hers"
+            },
+            {
+              "knowledge": {
+                "fact": "emar.temple-count-short",
+                "source": "told",
+                "reliability": 1
+              }
+            },
+            {
+              "relationship": {
+                "character": "char.emar.belessunu",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "outcome": "She gives the count without raising her voice. The clerk writes, and the eldest man watches her write it.",
+          "next": null
+        },
+        {
+          "id": "stay-silent",
+          "intent": "deflect",
+          "text": "Say nothing and let the palace copy stand.",
+          "effects": [
+            {
+              "flag": "emar.count-silent"
+            },
+            {
+              "relationship": {
+                "character": "char.emar.belessunu",
+                "dimension": "trust",
+                "delta": -1
+              }
+            }
+          ],
+          "outcome": "The clerk reads the palace copy into the record. Bēlessunu sets her tablet face down.",
+          "next": null
+        }
+      ]
+    },
+    "close": {
+      "text": "You step back into the shade. The eldest man calls the next case, and the two tablets stay on the bench where anyone can read them.",
+      "choices": [
+        {
+          "id": "go",
+          "intent": "reveal",
+          "text": "Go.",
+          "next": null
+        }
+      ],
+      "beatArt": [
+        "art.emar.elders-court"
+      ]
+    }
+  },
+  "situation": {
+    "anchor": {
+      "arc": "arc.emar.temple-count",
+      "beat": "resolve"
+    },
+    "kind": "time-critical",
+    "deadline": {
+      "when": "The elders close the count on the third day",
+      "consequence": "The temple's number is never entered, and the palace copy goes upriver alone."
+    },
+    "exit": {
+      "node": "choice",
+      "choice": "stay-silent",
+      "returnTo": "the elders' court before the count closes",
+      "trace": "journal.emar.count-failed"
+    },
+    "routes": [
+      {
+        "node": "choice",
+        "choice": "speak-the-count",
+        "family": "speech",
+        "reads": "the number Bēlessunu taught you",
+        "cost": "the palace's goodwill",
+        "consequence": "the temple's count is entered beside the palace copy"
+      },
+      {
+        "node": "choice",
+        "choice": "let-her-speak",
+        "family": "speech",
+        "reads": "her place in the yard",
+        "cost": "nothing you can hold",
+        "consequence": "she keeps her count and her voice"
+      }
+    ],
+    "preparation": [
+      {
+        "family": "knowledge",
+        "path": "Ask Bēlessunu what the temple is counting, and say you will carry it."
+      }
+    ]
+  }
+}

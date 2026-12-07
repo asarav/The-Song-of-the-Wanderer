@@ -197,7 +197,7 @@ describe('a favour opens one road and closes another', () => {
     gates: [
       {
         id: 'gate.test.merchant-mole',
-        kind: 'checkpoint',
+        kind: 'passage',
         when: { obligationOpen: { creditor: 'faction.ugarit.merchants', kind: 'favour' } },
         note: 'The merchant mole is closed to you.',
       },
@@ -209,10 +209,10 @@ describe('a favour opens one road and closes another', () => {
     id: 'route.test.palace-road',
     gates: [
       {
-        id: 'gate.test.palace-checkpoint',
-        kind: 'checkpoint',
+        id: 'gate.test.palace-gate',
+        kind: 'passage',
         when: { factionStanding: { faction: 'faction.ugarit.palace', atLeast: 0 } },
-        note: 'The palace checkpoint turns you back.',
+        note: 'The palace gate turns you back.',
       },
     ],
   }
@@ -257,7 +257,7 @@ describe('a favour opens one road and closes another', () => {
 
     expect(routeProblem(ctx.state, merchantRoad, index)).toBeNull()
     expect(routeProblem(ctx.state, palaceRoad, index)).toBe(
-      'The palace checkpoint turns you back.',
+      'The palace gate turns you back.',
     )
   })
 })

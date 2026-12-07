@@ -22,12 +22,12 @@
     "Silver, weighed against the copper the yard already counts."
   ],
   "exchange": [
-    "The yard quotes in copper and weighs silver against it; the traveller's ledger stays silver."
+    "The yard quotes in copper and weighs silver against it; the traveler's ledger stays silver."
   ],
   "note": "The yard weighs copper; your silver is weighed against it, not changed for it.",
   "provenance": {
     "confidence": "documented",
     "sources": ["Cypriot copper and oxhide ingots, Late Bronze Age, general"],
-    "notes": "No Cypriot coinage in this period; the silver ledger is the traveller's, not the island's."
+    "notes": "No Cypriot coinage in this period; the silver ledger is the traveler's, not the island's."
   }
 }

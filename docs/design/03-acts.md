@@ -5,18 +5,23 @@ status: canon
 # Acts and pacing
 
 Source: spec §6, §17. This is the narrative frame the slice must fit into, not a script.
+ADR-0053: an act ends, and the next act begins from how it ended.
 
 ## 1. Act structure
 
 | Act | Promise | Content focus | Slice? |
 |---|---|---|---|
 | Prologue — The Merchant | Learn the loop; one unexplained moment | Ugarit, market, first cast, first recognition | **Yes** |
-| Act I — The Connected World | The world works; reputation and language open doors | Eastern Mediterranean trade, factions, rumors of distance | Partial |
-| Act II — Rumors and Fractures | The world is straining | Shortages, displaced people, risky routes, choices with costs | No |
-| Act III — The Breaking of the Old Networks | Familiar places change or vanish | Destructions, rescues, record preservation, loss | No |
-| Act IV — New Roads | People rebuild; the map redraws | Refugee networks, new communities, South and East | No |
-| Act V — The Long Memory | The protagonist's continuity is undeniable | Descendants, inherited stories, old choices returning | No |
-| Endgame — The Roads That Remain | Meaning, not victory | Combined ending families, optional continued travel | No |
+| Act I — The Connected World | The world works; reputation and language open doors | One region; trade, factions, a language learned, the first rumor of distance | Yes |
+| Act II — The World Before the Collapse | The world is full and worth keeping | Every authored region, its people and networks, its quarrels | No |
+| Act III — The Collapse | Familiar places change or vanish | Destructions, rescue, record preservation, loss, the reset | No |
+| Act IV — The Reaction | People rebuild; the map redraws | Refugee networks, new communities, broken routes, old debts | No |
+| Act V — The Dark Ages | Emergence: the world is smaller and quieter | New arrangements, low horizons, the old names half-forgotten | No |
+| Epilogue — The Roads That Remain | Meaning, not victory | Combined endings, optional continued travel, what the traveller leaves | No |
+
+Act I is the shortest. It ends **well before the collapse**; Act II is the long
+exploration of the world that is about to break. Act III runs through the break itself,
+Act IV through the reaction, and Act V through the emergence that follows it.
 
 ## 2. Prologue and slice content
 
@@ -29,6 +34,14 @@ The slice is the Prologue plus the first step of Act I. It must establish:
 - History is present but not yet catastrophic.
 - One thing happened that the protagonist cannot explain.
 
+Act I is now rebuilt from scratch around stakes, not around a second system. Every
+scene should carry one of: a stake the player can state before choosing, an emotional
+cost on a named person, a piece of Bronze Age exposure that is ordinary before it is
+exotic, or a hint of something the protagonist cannot explain. The opening, Ugarit,
+Cyprus and Emar are written for people, obligations and the first rumor of distance;
+no generated filler, no radiant objective and no fixed patrol. The prose is plain:
+name the thing and what a person did (ADR-0052).
+
 The slice ends on return to Ugarit (or arrival back in Cyprus), with the loop closed and
 a reason to continue: a letter, a rumor, a name, a person who needs help.
 
@@ -37,18 +50,32 @@ a reason to continue: a letter, a rumor, a name, a person who needs help.
 | Act | Built in |
 |---|---|
 | Prologue | M1–M4 (slice) |
-| Act I | M9 (eastern Mediterranean), extended by M10–M14 |
-| Act II | M15 build-up, across all authored regions |
-| Act III | M15 breaking waves |
-| Act IV | M16 new networks and communities |
-| Act V | M16 long memory and descendants |
-| Endgame | M17 |
+| Act I | M9d–M9h (map, travel and stakes), extended by M10–M14 |
+| Act II | M9b–M14 region content plus the road, then M15's full pre-collapse pass |
+| Act III | M15 the collapse waves |
+| Act IV | M16 the reaction and new networks |
+| Act V | M16b the dark ages, a smaller world |
+| Epilogue | M17 endings and continued travel |
 
 Each region milestone authors its own phases from opening state through its end state, so
 Acts II–V are not retrofitted: the data is there from M9 onward. M15 schedules the
 breaking waves across regions; it does not invent the world.
 
-## 3. Pacing rules
+## 3. How one act ends and the next begins
+
+- Every act has **two or three authored endings**. An ending is chosen by what the
+  traveller did, not by a score.
+- An ending writes **flags** into `narrative.acts`. The next act opens with those flags
+  and no others.
+- Between acts **time passes in a visible skip**: the calendar moves, the journal records
+  the gap, and no scene pretends the traveller waited through it.
+- A **quest line may depend on a quest line in a prior act**: what was dropped closes
+  the later line, and what was kept opens it.
+- **Threads and morals run across acts.** A thread is presented in Act I, complicated
+  in Acts II–III, concluded in Act IV, and strengthened in Act V and the epilogue. A
+  moral is posed, tested and either concluded or left open.
+
+## 4. Pacing rules
 
 - Not every journey is a crisis. Aim for roughly one authored complication per 2–3
   journeys, and at least one quiet vignette per journey.
@@ -60,16 +87,16 @@ breaking waves across regions; it does not invent the world.
 - The historical timeline advances through authored triggers, not a visible countdown.
 - Never block the main narrative behind a single skill check, language, or faction.
 
-## 4. Emotional range checklist
+## 5. Emotional range checklist
 
 Every act should contain scenes that produce at least four of:
 
-wonder · warmth · competence · tension · grief · hope · mystery · quiet observation.
+wonder · warmth · competence · tension · grief · hope · mystery · quiet observation
 
 The Bronze Age Collapse is the backdrop, not the whole tone. Ordinary life, humor,
 craft, food, music, and hospitality carry equal weight.
 
-## 5. Endgame logic
+## 6. Endgame logic
 
 - Endings are composed from aims, means, arc outcomes, the ways situations were navigated
   and Providence encounters — not chosen from a menu and not read from one power score.
@@ -80,9 +107,11 @@ craft, food, music, and hospitality carry equal weight.
 - No region is mandatory for every ending.
 - The protagonist's final choice is about what their existence means: remember, preserve,
   protect, belong, move on, accept or refuse the divine name, or be forgotten.
+- The one epilogue power use ([ADR-0059](../DECISIONS/ADR-0059-one-epilogue-power.md))
+  happens here, once, and its cost is part of the ending.
 - Post-ending play reflects the ending; it does not pretend the story reset.
 
-## 6. Tone guardrails
+## 7. Tone guardrails
 
 - No grimdark nihilism. Suffering is specific and human, not decorative.
 - No triumphalism. The player does not conquer history.
@@ -92,7 +121,7 @@ craft, food, music, and hospitality carry equal weight.
 - No fake quotations. Invented speech is clearly authored drama, never "the tablets say".
 - Mystery is maintained by restraint, not by withholding basic information.
 
-## 7. What the slice must prove
+## 8. What the slice must prove
 
 From spec §22.1, restated as testable questions:
 

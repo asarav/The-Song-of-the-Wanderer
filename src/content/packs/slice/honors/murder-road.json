@@ -1,0 +1,16 @@
+{
+  "id": "honor.murder.road",
+  "kind": "deed",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "A quarrel at the ford",
+  "text": "A driver will not be moved from the crossing.",
+  "deed": "murdered",
+  "faction": "faction.kadesh.chariots",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [
+      "Spec §20 (honor)"
+    ]
+  }
+}

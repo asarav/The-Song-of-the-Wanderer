@@ -1,0 +1,425 @@
+{
+  "generatedAt": "2026-12-07T00:13:24.142Z",
+  "runs": [
+    {
+      "path": "docs/playtests/plan-v12/live-opening-1280.png",
+      "kind": "opening",
+      "width": 1280,
+      "console": [
+        {
+          "source": "console",
+          "level": "debug",
+          "text": "[vite] connecting...",
+          "url": "http://127.0.0.1:60952/@vite/client",
+          "line": 934,
+          "column": 9
+        },
+        {
+          "source": "console",
+          "level": "debug",
+          "text": "[vite] connected.",
+          "url": "http://127.0.0.1:60952/@vite/client",
+          "line": 1043,
+          "column": 12
+        },
+        {
+          "source": "console",
+          "level": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+          "url": "http://127.0.0.1:60952/node_modules/.vite/deps/react-dom_client.js?v=e138ad2e",
+          "line": 15803,
+          "column": 49
+        },
+        {
+          "source": "console",
+          "level": "debug",
+          "text": "[vite] connecting...",
+          "url": "http://127.0.0.1:60952/@vite/client",
+          "line": 934,
+          "column": 9
+        },
+        {
+          "source": "console",
+          "level": "debug",
+          "text": "[vite] connected.",
+          "url": "http://127.0.0.1:60952/@vite/client",
+          "line": 1043,
+          "column": 12
+        },
+        {
+          "source": "console",
+          "level": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+          "url": "http://127.0.0.1:60952/node_modules/.vite/deps/react-dom_client.js?v=e138ad2e",
+          "line": 15803,
+          "column": 49
+        }
+      ],
+      "network": [],
+      "layout": {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "document": {
+          "scrollWidth": 1280,
+          "scrollHeight": 900
+        },
+        "horizontalOverflow": false,
+        "verticalOverflow": false,
+        "sceneExitOpen": false,
+        "activeSurface": "scene"
+      }
+    },
+    {
+      "path": "docs/playtests/plan-v12/live-opening-768.png",
+      "kind": "opening",
+      "width": 768,
+      "console": [
+        {
+          "source": "console",
+          "level": "debug",
+          "text": "[vite] connecting...",
+          "url": "http://127.0.0.1:60952/@vite/client",
+          "line": 934,
+          "column": 9
+        },
+        {
+          "source": "console",
+          "level": "debug",
+          "text": "[vite] connected.",
+          "url": "http://127.0.0.1:60952/@vite/client",
+          "line": 1043,
+          "column": 12
+        },
+        {
+          "source": "console",
+          "level": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+          "url": "http://127.0.0.1:60952/node_modules/.vite/deps/react-dom_client.js?v=e138ad2e",
+          "line": 15803,
+          "column": 49
+        },
+        {
+          "source": "console",
+          "level": "debug",
+          "text": "[vite] connecting...",
+          "url": "http://127.0.0.1:60952/@vite/client",
+          "line": 934,
+          "column": 9
+        },
+        {
+          "source": "console",
+          "level": "debug",
+          "text": "[vite] connected.",
+          "url": "http://127.0.0.1:60952/@vite/client",
+          "line": 1043,
+          "column": 12
+        },
+        {
+          "source": "console",
+          "level": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+          "url": "http://127.0.0.1:60952/node_modules/.vite/deps/react-dom_client.js?v=e138ad2e",
+          "line": 15803,
+          "column": 49
+        }
+      ],
+      "network": [],
+      "layout": {
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "document": {
+          "scrollWidth": 768,
+          "scrollHeight": 900
+        },
+        "horizontalOverflow": false,
+        "verticalOverflow": false,
+        "sceneExitOpen": false,
+        "activeSurface": "scene"
+      }
+    },
+    {
+      "path": "docs/playtests/plan-v12/live-map-1280.png",
+      "kind": "map",
+      "width": 1280,
+      "console": [
+        {
+          "source": "console",
+          "level": "debug",
+          "text": "[vite] connecting...",
+          "url": "http://127.0.0.1:60952/@vite/client",
+          "line": 934,
+          "column": 9
+        },
+        {
+          "source": "console",
+          "level": "debug",
+          "text": "[vite] connected.",
+          "url": "http://127.0.0.1:60952/@vite/client",
+          "line": 1043,
+          "column": 12
+        },
+        {
+          "source": "console",
+          "level": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+          "url": "http://127.0.0.1:60952/node_modules/.vite/deps/react-dom_client.js?v=e138ad2e",
+          "line": 15803,
+          "column": 49
+        },
+        {
+          "source": "console",
+          "level": "debug",
+          "text": "[vite] connecting...",
+          "url": "http://127.0.0.1:60952/@vite/client",
+          "line": 934,
+          "column": 9
+        },
+        {
+          "source": "console",
+          "level": "debug",
+          "text": "[vite] connected.",
+          "url": "http://127.0.0.1:60952/@vite/client",
+          "line": 1043,
+          "column": 12
+        },
+        {
+          "source": "console",
+          "level": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+          "url": "http://127.0.0.1:60952/node_modules/.vite/deps/react-dom_client.js?v=e138ad2e",
+          "line": 15803,
+          "column": 49
+        }
+      ],
+      "network": [],
+      "layout": {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "document": {
+          "scrollWidth": 1280,
+          "scrollHeight": 900
+        },
+        "horizontalOverflow": false,
+        "verticalOverflow": false,
+        "sceneExitOpen": false,
+        "activeSurface": "map"
+      }
+    },
+    {
+      "path": "docs/playtests/plan-v12/live-map-768.png",
+      "kind": "map",
+      "width": 768,
+      "console": [
+        {
+          "source": "console",
+          "level": "debug",
+          "text": "[vite] connecting...",
+          "url": "http://127.0.0.1:60952/@vite/client",
+          "line": 934,
+          "column": 9
+        },
+        {
+          "source": "console",
+          "level": "debug",
+          "text": "[vite] connected.",
+          "url": "http://127.0.0.1:60952/@vite/client",
+          "line": 1043,
+          "column": 12
+        },
+        {
+          "source": "console",
+          "level": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+          "url": "http://127.0.0.1:60952/node_modules/.vite/deps/react-dom_client.js?v=e138ad2e",
+          "line": 15803,
+          "column": 49
+        },
+        {
+          "source": "console",
+          "level": "debug",
+          "text": "[vite] connecting...",
+          "url": "http://127.0.0.1:60952/@vite/client",
+          "line": 934,
+          "column": 9
+        },
+        {
+          "source": "console",
+          "level": "debug",
+          "text": "[vite] connected.",
+          "url": "http://127.0.0.1:60952/@vite/client",
+          "line": 1043,
+          "column": 12
+        },
+        {
+          "source": "console",
+          "level": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+          "url": "http://127.0.0.1:60952/node_modules/.vite/deps/react-dom_client.js?v=e138ad2e",
+          "line": 15803,
+          "column": 49
+        }
+      ],
+      "network": [],
+      "layout": {
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "document": {
+          "scrollWidth": 768,
+          "scrollHeight": 900
+        },
+        "horizontalOverflow": false,
+        "verticalOverflow": false,
+        "sceneExitOpen": false,
+        "activeSurface": "map"
+      }
+    },
+    {
+      "path": "docs/playtests/plan-v12/live-journal-1280.png",
+      "kind": "journal",
+      "width": 1280,
+      "console": [
+        {
+          "source": "console",
+          "level": "debug",
+          "text": "[vite] connecting...",
+          "url": "http://127.0.0.1:60952/@vite/client",
+          "line": 934,
+          "column": 9
+        },
+        {
+          "source": "console",
+          "level": "debug",
+          "text": "[vite] connected.",
+          "url": "http://127.0.0.1:60952/@vite/client",
+          "line": 1043,
+          "column": 12
+        },
+        {
+          "source": "console",
+          "level": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+          "url": "http://127.0.0.1:60952/node_modules/.vite/deps/react-dom_client.js?v=e138ad2e",
+          "line": 15803,
+          "column": 49
+        },
+        {
+          "source": "console",
+          "level": "debug",
+          "text": "[vite] connecting...",
+          "url": "http://127.0.0.1:60952/@vite/client",
+          "line": 934,
+          "column": 9
+        },
+        {
+          "source": "console",
+          "level": "debug",
+          "text": "[vite] connected.",
+          "url": "http://127.0.0.1:60952/@vite/client",
+          "line": 1043,
+          "column": 12
+        },
+        {
+          "source": "console",
+          "level": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+          "url": "http://127.0.0.1:60952/node_modules/.vite/deps/react-dom_client.js?v=e138ad2e",
+          "line": 15803,
+          "column": 49
+        }
+      ],
+      "network": [],
+      "layout": {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "document": {
+          "scrollWidth": 1280,
+          "scrollHeight": 900
+        },
+        "horizontalOverflow": false,
+        "verticalOverflow": false,
+        "sceneExitOpen": false,
+        "activeSurface": "ledger"
+      }
+    },
+    {
+      "path": "docs/playtests/plan-v12/live-journal-768.png",
+      "kind": "journal",
+      "width": 768,
+      "console": [
+        {
+          "source": "console",
+          "level": "debug",
+          "text": "[vite] connecting...",
+          "url": "http://127.0.0.1:60952/@vite/client",
+          "line": 934,
+          "column": 9
+        },
+        {
+          "source": "console",
+          "level": "debug",
+          "text": "[vite] connected.",
+          "url": "http://127.0.0.1:60952/@vite/client",
+          "line": 1043,
+          "column": 12
+        },
+        {
+          "source": "console",
+          "level": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+          "url": "http://127.0.0.1:60952/node_modules/.vite/deps/react-dom_client.js?v=e138ad2e",
+          "line": 15803,
+          "column": 49
+        },
+        {
+          "source": "console",
+          "level": "debug",
+          "text": "[vite] connecting...",
+          "url": "http://127.0.0.1:60952/@vite/client",
+          "line": 934,
+          "column": 9
+        },
+        {
+          "source": "console",
+          "level": "debug",
+          "text": "[vite] connected.",
+          "url": "http://127.0.0.1:60952/@vite/client",
+          "line": 1043,
+          "column": 12
+        },
+        {
+          "source": "console",
+          "level": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+          "url": "http://127.0.0.1:60952/node_modules/.vite/deps/react-dom_client.js?v=e138ad2e",
+          "line": 15803,
+          "column": 49
+        }
+      ],
+      "network": [],
+      "layout": {
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "document": {
+          "scrollWidth": 768,
+          "scrollHeight": 900
+        },
+        "horizontalOverflow": false,
+        "verticalOverflow": false,
+        "sceneExitOpen": false,
+        "activeSurface": "ledger"
+      }
+    }
+  ]
+}

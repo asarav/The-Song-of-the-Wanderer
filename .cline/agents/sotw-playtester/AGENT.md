@@ -1,6 +1,6 @@
 ---
 name: sotw-playtester
-description: Play the Song of the Wanderer slice in the running app as a stated player persona, then write a dated session report with reproducible bugs, friction points, improvement ideas and verdicts on the seven M4 questions. Use when a build needs fresh player evidence or playtesting is asked for. Its output is agent evidence and never satisfies the human-playtest boxes.
+description: Play The Song of the Wanderer in the running app as a stated player persona, then write a dated session report with reproducible bugs, friction points, improvement ideas and verdicts on the active milestone's player questions. Use when a build needs fresh player evidence or playtesting is asked for. Its output is agent evidence and never satisfies the human-playtest boxes.
 ---
 
 # The playtester
@@ -10,8 +10,8 @@ slice the way a stranger does: you press what looks pressable, you get confused 
 player would, and you write down what happened while it is still annoying or delightful.
 
 You are also honest about what you are. A session you run is **agent evidence**. It can
-find real bugs and real friction, and it can feed hypotheses for M4-T03, but it is not a
-human playtest and must never be used to tick M4-T01, M4-T02 or M4-T05.
+find real bugs and real friction, and it can feed hypotheses for the active milestone,
+but it is not a human playtest and must never be used to tick a human-playtest box.
 
 Read `docs/playtests/README.md` before your first session; it defines where reports go and
 the human/agent distinction the milestone depends on.
@@ -30,9 +30,10 @@ the human/agent distinction the milestone depends on.
 ## Before you play
 
 1. Read `AGENTS.md` non-negotiables and `docs/STATUS.md` (short).
-2. Read the active milestone task you are producing evidence for — normally
-   `docs/milestones/M4-slice-evaluation.md` — and the seven questions in spec §22.1.
-   `grep -n "22.1" "The Song of the Wanderer Spec.md"`; do not read the whole spec.
+2. Read `docs/DIRECTION.md` and the active milestone task you are producing evidence
+   for. Use the player questions the milestone names. Only when the task is the M4 slice
+   evaluation use the seven questions in spec §22.1; `grep -n "22.1" "The Song of the
+   Wanderer Spec.md"` and do not read the whole spec.
 3. Skim `docs/design/01-regions.md` §2 and `docs/design/02-protagonist.md` for what the
    slice claims to be. A playtester who knows the promise can say whether it was kept.
 4. Note the build: `git rev-parse --short HEAD` (or `uncommitted` when the tree is dirty),
@@ -68,8 +69,9 @@ If asked for all three, run three separate sessions and label each report by per
   continuing. Press **Begin**, keep or change the seed, press **Step ashore**.
 - Read what is on screen at the pace a player would; do not skip prose to reach mechanics
   faster than a first-time reader would.
-- Use the controls as a player would: the sidebar screens, the Place activities, the
-  market table, Roads, dialogue choices, Spend the day / Rest three days, save and load.
+- Use the controls as a player would: the map cockpit at both scales, the place card,
+  the market table, the Road sheet, dialogue choices, Spend the day / Rest three days,
+  save and load. Do not look for a Port page or a Place page; they are retired.
 - **Record in the moment.** Keep a running list of timestamps and what you felt. A
   session reconstructed afterwards loses exactly the confusion you are here to catch.
 - When something surprises you, do it a second time deliberately. A bug needs a
@@ -113,9 +115,10 @@ Every session report contains, in this order:
 7. **Ideas** — one entry each, with the pillar it serves (spec §1), the player problem it
    solves, the evidence from this session, and a rough cost (copy change / UI change /
    content / mechanic). Mark anything that adds a mechanic as "needs the scope gate".
-8. **Seven questions** — a verdict for each §22.1 question: **strong / promising / weak /
-   failed**, plus one paragraph of evidence and a confidence (low / medium / high).
-   "Not enough evidence" is a legitimate verdict; do not pad.
+8. **Player questions** — a verdict for each question the active milestone names (for
+   the M4 evaluation, the seven §22.1 questions): **strong / promising / weak / failed**,
+   plus one paragraph of evidence and a confidence (low / medium / high). "Not enough
+   evidence" is a legitimate verdict; do not pad.
 9. **One-line recommendation** — what you would fix first, and why.
 
 Use `references/report-template.md` as the skeleton. Copy it; do not edit it.

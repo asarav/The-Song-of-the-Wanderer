@@ -26,6 +26,7 @@ import {
   type RelationshipDimension,
   type ReputationBand,
 } from '../state'
+import { CONFLICT_STATS, statOf } from '../state'
 import { tryParseDate } from '../time'
 import { COMBINATORS, MAX_CONDITION_DEPTH, conditionLimitIssue } from './limits'
 import type { Condition, ConditionAtom, ConditionContext } from './types'
@@ -153,6 +154,39 @@ export const CONDITION_ATOMS: Record<string, ConditionAtom> = {
   moneyAtLeast: {
     schema: z.int().min(0),
     evaluate: (payload, ctx) => ctx.state.player.money >= (payload as number),
+  },
+
+  /** The one honor axis at least this value (ADR-0055). */
+  honorAtLeast: {
+    schema: z.int().min(0),
+    evaluate: (payload, ctx) => ctx.state.player.honor >= (payload as number),
+  },
+
+  /** A value of the open scene at least this number: distance or morale (ADR-0057). */
+  var: {
+    schema: z.object({ name: z.string().min(1), atLeast: z.int() }).strict(),
+    evaluate: (payload, ctx) => {
+      const { name, atLeast } = payload as { name: string; atLeast: number }
+      return (ctx.state.narrative.pending?.vars?.[name] ?? 0) >= atLeast
+    },
+  },
+
+  /** Whether the collapse has come (ADR-0056). */
+  collapsed: {
+    schema: z.boolean(),
+    evaluate: (payload, ctx) => (payload as boolean) === (ctx.state.narrative.collapse !== null),
+  },
+
+  /** A derived conflict stat at least this number: body, wits or presence (ADR-0057). */
+  statAtLeast: {
+    schema: z.object({ stat: z.enum(CONFLICT_STATS), atLeast: z.int() }).strict(),
+    evaluate: (payload, ctx) => {
+      const { stat, atLeast } = payload as {
+        stat: (typeof CONFLICT_STATS)[number]
+        atLeast: number
+      }
+      return statOf(ctx.state, stat) >= atLeast
+    },
   },
 
   characterAlive: {
@@ -554,6 +588,10 @@ const ATOM_LABELS: Record<string, string> = {
   routeOpen: 'route is open:',
   itemAtLeast: 'cargo at least',
   moneyAtLeast: 'silver at least',
+  honorAtLeast: 'honor at least',
+  var: 'scene value at least',
+  statAtLeast: 'stat at least',
+  collapsed: 'collapse has come:',
   characterAlive: 'character is alive:',
   characterAt: 'character is at',
   hasJournalEntry: 'journal has',

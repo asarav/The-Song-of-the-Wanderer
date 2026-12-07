@@ -27,7 +27,7 @@
   ],
   "nodes": {
     "present-after": {
-      "text": "Amnit is weighing copper when you find her, though the yard has been quiet since the morning. She does not stop.\n\n\"It is closed,\" she says. \"You were there. That matters to the man who paid and to the watch that counted his purse. It does not make you my witness.\" She turns a jar so the mark faces the wall. \"I am not asking for more than that.\"",
+      "text": "Amnit has copper on the scale when you find her, though the yard has been quiet since the morning. She does not stop.\n\n\"It is closed,\" she says. \"You were there. That matters to the man who paid and to the watch that counted his purse. It does not make you my witness.\" She turns a jar so the mark faces the wall. \"I am not asking for more than that.\"",
       "choices": [
         {
           "id": "leave-it-closed",
@@ -49,7 +49,7 @@
             }
           ],
           "next": null,
-          "outcome": "You offer to stand for her another time. Something between you eases."
+          "outcome": "You offer to stand for her another time."
         }
       ],
       "beatArt": [
@@ -74,7 +74,7 @@
             }
           ],
           "next": null,
-          "outcome": "You offer to make it right. Something between you cools."
+          "outcome": "You offer to make it right."
         },
         {
           "id": "let-the-ledger-close",

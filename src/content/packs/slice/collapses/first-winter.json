@@ -1,0 +1,92 @@
+{
+  "id": "collapse.levant.first-winter",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The first winter",
+  "text": "The copper road closes at the passes and the harbor road empties.",
+  "region": "region.levant",
+  "closes": [
+    "route.ugarit-cyprus"
+  ],
+  "opens": [
+    "route.byblos-kadesh"
+  ],
+  "loses": {
+    "silver": 5,
+    "goods": [
+      {
+        "item": "good.sibtu-cloth",
+        "quantity": 1
+      }
+    ]
+  },
+  "scatters": [
+    "char.ugarit.amnit"
+  ],
+  "reforms": [
+    "faction.hattusa.court"
+  ],
+  "threads": [
+    {
+      "thread": "contract.byblos.cedar-road",
+      "fate": "kept",
+      "note": "The cedar road is still walked by local crews."
+    },
+    {
+      "thread": "contract.cyprus.copper-buyer",
+      "fate": "lost",
+      "note": "The buyer's terms cannot be met without the harbor."
+    },
+    {
+      "thread": "contract.cyprus.tin-ada",
+      "fate": "lost",
+      "note": "Without the harbor the tin never lands."
+    },
+    {
+      "thread": "contract.kadesh.grain-ford",
+      "fate": "kept",
+      "note": "Local terms survive the reset."
+    },
+    {
+      "thread": "contract.pylos.oil-mycenae",
+      "fate": "changed",
+      "note": "The oil goes overland under a new tally."
+    },
+    {
+      "thread": "contract.rhodes.copper-knossos",
+      "fate": "changed",
+      "note": "It returns inland under another issuer."
+    },
+    {
+      "thread": "contract.ugarit.escort-sibtu",
+      "fate": "kept",
+      "note": "The escort is local and never left the valley."
+    },
+    {
+      "thread": "contract.ugarit.grain-palace",
+      "fate": "kept",
+      "note": "Local terms survive the reset."
+    },
+    {
+      "thread": "contract.ugarit.grain-share",
+      "fate": "kept",
+      "note": "Local terms survive the reset."
+    },
+    {
+      "thread": "contract.ugarit.letter-shipti",
+      "fate": "kept",
+      "note": "The letter is local and still carried."
+    },
+    {
+      "thread": "contract.emar.feast-measure",
+      "fate": "changed",
+      "note": "The feast is still held, but the measure comes from Emar's own granary."
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Spec §24 (the collapse is a reset)"
+    ]
+  }
+}

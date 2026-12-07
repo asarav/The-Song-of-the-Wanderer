@@ -554,7 +554,14 @@ type DayContext = {
   regionPhases: Record<RegionId, RegionPhaseId>
   phase: RegionPhaseId | null          // the region the traveller is standing in
   climate: ClimatePhaseId[]
-  weather: { id: string; text: string } | null   // deterministic presentation
+  weather: {
+    id: string
+    text: string
+    kind: 'sun' | 'cloud' | 'rain' | 'storm' | 'wind' | 'heat' | 'cold' | 'fire' | 'earthquake' | 'fog'
+    marketMultiplier?: number
+    riskDelta?: number
+    blocksSea?: boolean
+  } | null                                      // derived from seed, day, season and region
   observances: ObservanceId[]
   astronomical: AstronomicalEventId[]
   activeEvents: EventId[]              // only events the traveller has learned of

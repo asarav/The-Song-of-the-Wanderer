@@ -38,6 +38,8 @@ const content: DslContent = {
     id === 'char.ugarit.amnit' && kind === 'loyalty' ? 'faction.ugarit.merchants' : undefined,
   routeExists: (id) => id === 'route.ugarit-cyprus',
   routeClosedWhen: () => undefined,
+  routeEnds: (id) =>
+    id === 'route.ugarit-cyprus' ? { from: 'dest.ugarit', to: 'dest.cyprus' } : undefined,
   itemWeight: () => 1,
   goodFragile: () => false,
   afflictionTreatments: () => [],
@@ -48,6 +50,12 @@ const content: DslContent = {
   languageExposure: () => null,
   destinationLanguages: () => [],
   contract: () => undefined,
+  conflict: () => undefined,
+  wild: () => undefined,
+  honor: () => undefined,
+  collapse: () => undefined,
+  power: () => undefined,
+  crime: () => undefined,
   hasObject: () => false,
   objectInitial: () => undefined,
 }
@@ -70,8 +78,8 @@ describe('dsl module public surface', () => {
   it('publishes both vocabularies as { schema, run } registries', () => {
     expect(conditionAtomNames()).toEqual(Object.keys(CONDITION_ATOMS).sort())
     expect(effectAtomNames()).toEqual(Object.keys(EFFECT_ATOMS).sort())
-    expect(conditionAtomNames()).toHaveLength(37)
-    expect(effectAtomNames()).toHaveLength(45)
+    expect(conditionAtomNames()).toHaveLength(41)
+    expect(effectAtomNames()).toHaveLength(52)
 
     for (const atom of Object.values(CONDITION_ATOMS)) {
       expect(typeof atom.schema.safeParse).toBe('function')

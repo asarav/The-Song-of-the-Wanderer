@@ -7,18 +7,20 @@ promoted. It complements `TOOLING.md` §10 and `DATA_MODEL.md`.
 
 ## 1. Current state
 
-- The UI shell is graybox. The slice now shows **exploratory illustrations**: eleven
-  places, ten views of the wider world of 1230 BCE for the world gallery, two land views
-  for that gallery, four title-screen journey plates, nine portraits, eleven scene beats (nine of Sibtu's cloth thread and
-  two of the opening) and twelve prologue beats, generated on demand and reviewed for
-  period detail. They are not final
-  art and they are not in the M18 manifest.
+- The slice shows **265 exploratory plates**: 75 places, 46 portraits, 124 scene/beat
+  plates and 20 goods. They are horizon A, c. 1250–1230 BCE, generated on demand and
+  reviewed for period detail. They are not final art and they are not in the M18
+  manifest.
 - Content references `art.*` and `audio.*` IDs, never file paths. The slice's art IDs
-  resolve through `src/ui/art.ts`; the files live in `public/art/` with copies of record
-  and review notes in `assets/exploratory/`.
-- Every `ArtAsset` carries its ADR-0010 horizon (`A`, `B` or `C`). All 71 current
-  exploratory records are horizon A; `art.test.ts` rejects a missing or invalid horizon
-  and keeps the slice A-only.
+  resolve through `src/ui/art.ts`; `public/art/` contains exactly the 265 files the
+  catalog serves. `assets/exploratory/` keeps the generation record and superseded
+  takes, not a duplicate of every served plate.
+- Every `ArtAsset` carries its ADR-0010 horizon (`A`, `B` or `C`). All 265 current
+  exploratory records are horizon A; `art.test.ts` rejects a missing or invalid horizon,
+  a missing file, and an unreferenced file in `public/art/`.
+- `content/art-reviews.json` records all 265 verdicts: **77 pass, 188 residual, 362 named
+  residual notes** after the 2026-12-07 audit. A residual is not a pass; the ledger names
+  what still needs M18 regeneration or human sign-off.
 - Exploratory audio ships in `public/audio/`: ten ambience beds, two original modal cues
   and four one-shot effects. `src/ui/audio.ts` resolves `audio.*` IDs and chooses a bed by
   screen, place and night; `assets/audio/manifest.json` is the licensing ledger. All are
@@ -27,6 +29,34 @@ promoted. It complements `TOOLING.md` §10 and `DATA_MODEL.md`.
 - A missing `art.*` entry is not an error: the screen shows no picture. `art.test.ts`
   keeps the catalog and the authored content in step.
 - `pnpm assets:check` validates IDs and fallback coverage once the tool exists (M8).
+
+### 1.1 Audit — 2026-12-07
+
+All 265 plates were opened in contact sheets, with suspicious plates reopened full size.
+The catalog, file set and ledger were then crossed against each other:
+
+- **Unique:** no exact duplicate and no near-duplicate pair at dHash distance ≤ 4 across
+  the 265 served files.
+- **Relevant:** every catalog entry is referenced by content, the menu, the prologue or a
+  beat; no entry is unused. Seven old portrait files had no catalog ID or content use and
+  were removed from `public/art/` (kept under `assets/exploratory/superseded/`). The new
+  `art.test.ts` file-set check makes an unreferenced file fail.
+- **Process:** the ledger had stale verdicts. `art.ugarit.hannu` was marked residual for
+  a head-band, clay and tablet that the current portrait clearly shows; it now passes.
+  Several painted plates carried a copied "smooth 3D render" residual; those records were
+  corrected. Six Cypriot goods were 1248×832 scenic plates displayed through a 44 px
+  square crop; they are now square 832×832 plates, and their reviews name the remaining
+  object errors. The stale filenames, generation dates and verdicts in
+  `assets/exploratory/README.md` were corrected.
+- **Replaced:** `mycenae-megaron` (classical capitals and framed panel), `ugarit-palace-gate`
+  (glass sconces, paper and steel), `ugarit-archive` (modern shirt, mug, paper and shoes),
+  `world-hattusa` (classical temple and crenellations), `kadesh-hero` (crenellated fort)
+  and `cyprus-good-textile` (knitted cloth). The six superseded files are archived, not
+  deleted.
+- **Still residual:** 188 plates carry named residuals. The largest groups are later
+  architecture (tiled roofs, crenellations, classical orders), later dress (buttons,
+  tailored collars, modern hats and shoes), and the remaining 3D-leaning plates. They are
+  recorded rather than hidden; promotion still needs a new plate and a human look.
 
 ## 2. Art direction: one unified visual language
 
@@ -53,9 +83,10 @@ motifs. They must not change the rendering style, camera language, or level of r
 Every prompt should begin from the same anchors, then add only subject-specific detail:
 
 > Late Bronze Age historical illustration, c. 1230 BCE, textured brushwork, warm local
-> light, period materials, painted plaster and polychrome detail where the region and
-> building type support them, grounded human proportions, no text, no modern elements,
-> no anachronisms.
+> light, deep mineral colour with restrained saturation and strong value contrast, a
+> regionally varied palette, no sepia wash or single brown-beige register, period
+> materials, painted plaster and polychrome detail where the region and building type
+> support them, grounded human proportions, no text, no modern elements, no anachronisms.
 
 Do not substitute "photorealistic", "cartoon", "anime", "3D render", "concept art
 splash", or "cinematic" unless an ADR changes the art direction.
@@ -156,10 +187,12 @@ water. Mediterranean winter is green and wet, spring is flowers and fresh grass,
 summer is dust and stubble. A dry August is not a desert; do not let one season's palette
 decide the region's identity.
 
-**Colour.** Emerald and olive green, wildflower red and violet, damp earth, deep blue and
-green water, reeds, dark pine, warm limestone, ochre, dusty rose, slate and blue-grey
-mountains. Reject an image whose palette is only brown, yellow and beige, even if the
-monument is correct: the rendering style must hold, the ecology must not flatten.
+**Colour.** Deep, low-saturation mineral colour: emerald and olive green, wildflower red
+and violet, damp earth, deep blue and green water, reeds, dark pine, warm limestone,
+ochre, dusty rose, slate and blue-grey mountains. Value contrast carries the picture;
+chroma is restrained. Reject an image whose palette is only brown, yellow and beige, even
+if the monument is correct, and reject a uniform sepia grade: the rendering style must
+hold, the ecology must not flatten.
 
 ### 2.8 Paint, plaster and colour
 
@@ -206,9 +239,11 @@ weathering and regional colour identity from §2.7–2.8.
 
 ### 2.10 Cargo plates
 
-Every good carries an `art` thumbnail. The plates are square, single-object, lit from one
-side on a dark warm ground, and share a camera height so a market or cargo list reads as a
-set rather than twelve unrelated pictures. Show the material as handled: a tied sheaf, a
+Every good carries an `art` thumbnail. The global cargo set is square, single-object,
+lit from one side on a dark warm ground, and shares a camera height so a cargo list reads
+as a set rather than twelve unrelated pictures. A destination market may override a good
+with a local produce plate (`art.cyprus.good-*`); that plate is also square and shown at
+44 px, but keeps its local daylight ground and names the local ware or object. Show the material as handled: a tied sheaf, a
 stopped jar, a patinated ingot, a folded cloth with its own weave and wear. No hands, no
 scales of convenience, no coins with faces, no modern tools or glass. The thumbnail must
 still be legible at 44 px, so favor one clear silhouette over a group of small objects.
@@ -335,8 +370,8 @@ zero.
 
 ### 2.13 The title sequence
 
-The title is not a gallery of places; it is a journey in four stills: a drought road, a
-war coast, a river wonder and a city gate. Each is a wide, layered picture with a human
+The title is not a gallery of places; it is a journey in four stills: a late-summer road
+through green fields and water, a war coast, a river wonder and a city gate. Each is a wide, layered picture with a human
 trace small in the frame, so the world reads as large, costly and worth crossing. The
 sequence shows what travel asks of people, not only what the world contains. Keep the
 scale cinematic through distance, low light and weather; do not add lens flares, letterbox
@@ -350,7 +385,7 @@ until they pass historical review and are wired through the manifest.
 
 ### One style, one builder
 
-The rendering style is **style v3**, locked in `tools/art-style.ts` as `STYLE_BLOCK`. Every
+The rendering style is **style v4**, locked in `tools/art-style.ts` as `STYLE_BLOCK`. Every
 new plate starts from that block and changes only the subject:
 
 ```
@@ -363,11 +398,15 @@ The command prints the style block, the subject, the place and the exclusion lis
 into the generator verbatim; do not hand-write a prompt, and do not paraphrase the block by
 region or subject. Style v1 was the §2.2 anchors alone (the 2026-11-26 to 2026-11-28 set);
 v2 added the gouache-and-oil finish and the architectural and ship exclusions from the
-Byblos pass; v3 adds the wardrobe rule in ADR-0045. Every version was reviewed as one
-rendering language; v3 is now mandatory for new plates, and changing it again needs an
-ADR, not a prompt. `tools/art-style.test.ts` pins the block to the §2.2 anchors, names
-every recurring defect in the exclusions, and fails if this document and the tool drift
-apart.
+Byblos pass; v3 added the wardrobe rule in ADR-0045; v4 replaces the old saturated
+earthy register with deep mineral colour, restrained chroma and a regionally varied
+palette (ADR-0075). Every version was reviewed as one rendering language; v4 is now
+mandatory for new plates, and changing it again needs an ADR, not a prompt. The first v4
+replacements were four desert-dominant environment plates — the Ugarit market, Hattusa,
+Mycenae and the Kadesh camp — repainted with green woodland, river, sea or mixed ground
+rather than one dry register. Their reviews name what each still lacks.
+`tools/art-style.test.ts` pins the block to the §2.2 anchors, names every recurring defect
+in the exclusions, and fails if this document and the tool drift apart.
 
 **The wardrobe rule (ADR-0045).** Clothing is opaque and not sheer. Women wear period
 clothing that covers the breasts; men may be bare-chested where their work and the region
@@ -395,7 +434,7 @@ A plate is directed, not assembled. Before writing a prompt, answer four questio
 
 | Preset | Use | What it guarantees |
 | --- | --- | --- |
-| `lived-in` | kitchens, yards, workshops, inns | eye-height three-quarter camera, hearth or raking light, three depth layers, three signs of use, one saturated accent |
+| `lived-in` | kitchens, yards, workshops, inns | eye-height three-quarter camera, hearth or raking light, three depth layers, three signs of use, one muted accent |
 | `sacred` | temples, shrines, altars | low camera with a strong off-center vertical, fire as the brightest source, smoke in the light, offerings and wear |
 | `open-landscape` | heroes, roads, world views | a high or wide vantage with a scale-giving human trace, low side sun and long shadows, receding distances, weather in the land |
 | `water` | crossings, harbors, sea beats | just-above-water or gunwale camera, horizon off center, a named sky and a light path, close water and a distant coast |

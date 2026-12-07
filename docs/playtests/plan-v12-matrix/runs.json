@@ -1,0 +1,661 @@
+{
+  "generatedAt": "2026-12-06T23:43:22.998Z",
+  "passed": 30,
+  "total": 30,
+  "runs": [
+    {
+      "index": 0,
+      "group": "known",
+      "label": "known crossing · slice-crossing",
+      "seed": "slice-001",
+      "scenario": "slice-crossing",
+      "ok": true,
+      "steps": 9,
+      "finalLocation": "dest.cyprus",
+      "finalDay": 93,
+      "dialogues": [
+        "dlg.ugarit.amnit.meeting",
+        "dlg.road.sea-help.man-overboard",
+        "dlg.road.wreckage",
+        "dlg.cyprus.arrival"
+      ],
+      "slots": [],
+      "placements": [],
+      "failures": []
+    },
+    {
+      "index": 1,
+      "group": "known",
+      "label": "known crossing · slice-crossing-amnit",
+      "seed": "slice-recurring-001",
+      "scenario": "slice-crossing-amnit",
+      "ok": true,
+      "steps": 11,
+      "finalLocation": "dest.cyprus",
+      "finalDay": 93,
+      "dialogues": [
+        "dlg.ugarit.arrival",
+        "dlg.ugarit.amnit.meeting",
+        "dlg.road.quiet",
+        "dlg.road.wreckage",
+        "dlg.road.sea-help.boat-in-distress",
+        "dlg.road.weather",
+        "dlg.cyprus.arrival"
+      ],
+      "slots": [],
+      "placements": [],
+      "failures": []
+    },
+    {
+      "index": 2,
+      "group": "known",
+      "label": "known crossing · slice-crossing-customs",
+      "seed": "slice-checkpoint-customs",
+      "scenario": "slice-crossing-customs",
+      "ok": true,
+      "steps": 24,
+      "finalLocation": "dest.cyprus",
+      "finalDay": 126,
+      "dialogues": [
+        "dlg.ugarit.belet.temple",
+        "dlg.ugarit.mystery",
+        "dlg.ugarit.night-watch",
+        "dlg.ugarit.temple.hymn-short",
+        "dlg.road.quiet",
+        "dlg.road.wreckage",
+        "dlg.road.weather",
+        "dlg.cyprus.arrival"
+      ],
+      "slots": [],
+      "placements": [],
+      "failures": []
+    },
+    {
+      "index": 3,
+      "group": "known",
+      "label": "known crossing · slice-crossing-guide-favor",
+      "seed": "slice-checkpoint-guide-favor-broken",
+      "scenario": "slice-crossing-guide-favor",
+      "ok": true,
+      "steps": 28,
+      "finalLocation": "dest.cyprus",
+      "finalDay": 126,
+      "dialogues": [
+        "dlg.ugarit.belet.temple",
+        "dlg.ugarit.mystery",
+        "dlg.ugarit.night-watch",
+        "dlg.ugarit.temple.hymn-short",
+        "dlg.ugarit.tiro.passage",
+        "dlg.road.weather",
+        "dlg.road.quiet",
+        "dlg.road.wreckage",
+        "dlg.cyprus.arrival"
+      ],
+      "slots": [],
+      "placements": [],
+      "failures": []
+    },
+    {
+      "index": 4,
+      "group": "known",
+      "label": "known crossing · slice-crossing-guide-thanked",
+      "seed": "slice-checkpoint-guide-thanked",
+      "scenario": "slice-crossing-guide-thanked",
+      "ok": true,
+      "steps": 7,
+      "finalLocation": "dest.cyprus",
+      "finalDay": 123,
+      "dialogues": [
+        "dlg.ugarit.tiro.passage",
+        "dlg.road.sea-help.boat-in-distress",
+        "dlg.road.weather",
+        "dlg.road.quiet",
+        "dlg.road.wreckage",
+        "dlg.cyprus.arrival"
+      ],
+      "slots": [],
+      "placements": [],
+      "failures": []
+    },
+    {
+      "index": 5,
+      "group": "known",
+      "label": "known crossing · slice-crossing-guide-wage",
+      "seed": "slice-checkpoint-guide-wage-paid",
+      "scenario": "slice-crossing-guide-wage",
+      "ok": true,
+      "steps": 7,
+      "finalLocation": "dest.cyprus",
+      "finalDay": 123,
+      "dialogues": [
+        "dlg.ugarit.tiro.passage",
+        "dlg.road.wreckage",
+        "dlg.road.faction-boat.tribute-hull",
+        "dlg.road.faction-boat.war-boat",
+        "dlg.cyprus.arrival"
+      ],
+      "slots": [],
+      "placements": [],
+      "failures": []
+    },
+    {
+      "index": 6,
+      "group": "known",
+      "label": "known crossing · slice-cyprus-return",
+      "seed": "slice-cyprus-001",
+      "scenario": "slice-cyprus-return",
+      "ok": true,
+      "steps": 11,
+      "finalLocation": "dest.cyprus",
+      "finalDay": 102,
+      "dialogues": [
+        "dlg.cyprus.arrival",
+        "dlg.cyprus.kinyras.meeting",
+        "dlg.cyprus.copper-offer",
+        "dlg.cyprus.return-letter"
+      ],
+      "slots": [],
+      "placements": [],
+      "failures": []
+    },
+    {
+      "index": 7,
+      "group": "known",
+      "label": "known crossing · slice-travel-alternates",
+      "seed": "slice-recurring-001",
+      "scenario": "slice-travel-alternates",
+      "ok": true,
+      "steps": 11,
+      "finalLocation": "dest.cyprus",
+      "finalDay": 93,
+      "dialogues": [
+        "dlg.ugarit.arrival",
+        "dlg.ugarit.amnit.meeting",
+        "dlg.road.quiet",
+        "dlg.road.wreckage",
+        "dlg.road.sea-help.boat-in-distress",
+        "dlg.road.weather",
+        "dlg.cyprus.arrival"
+      ],
+      "slots": [],
+      "placements": [],
+      "failures": []
+    },
+    {
+      "index": 8,
+      "group": "known",
+      "label": "known crossing · m9-abiram-road-present",
+      "seed": "m9-abiram-road-present",
+      "scenario": "m9-abiram-road-present",
+      "ok": true,
+      "steps": 10,
+      "finalLocation": "dest.kadesh",
+      "finalDay": 128,
+      "dialogues": [
+        "dlg.byblos.abiram.meet",
+        "dlg.road.cargo",
+        "dlg.road.water",
+        "dlg.road.people"
+      ],
+      "slots": [],
+      "placements": [],
+      "failures": []
+    },
+    {
+      "index": 9,
+      "group": "known",
+      "label": "known crossing · m9-act1-road",
+      "seed": "slice-001",
+      "scenario": "m9-act1-road",
+      "ok": true,
+      "steps": 65,
+      "finalLocation": "dest.mycena",
+      "finalDay": 168,
+      "dialogues": [
+        "dlg.ugarit.arrival",
+        "dlg.ugarit.amnit.meeting",
+        "dlg.road.sea-help.man-overboard",
+        "dlg.road.wreckage",
+        "dlg.cyprus.arrival",
+        "dlg.cyprus.amnit",
+        "dlg.cyprus.amnit.collection",
+        "dlg.cyprus.temple-votive",
+        "dlg.road.sea-help.boat-in-distress",
+        "dlg.road.sea-help.leaking-hull",
+        "dlg.road.weather",
+        "dlg.road.quiet",
+        "dlg.road.people",
+        "dlg.road.cargo",
+        "dlg.road.water"
+      ],
+      "slots": [],
+      "placements": [],
+      "failures": []
+    },
+    {
+      "index": 10,
+      "group": "unknown",
+      "label": "unknown land · first mark",
+      "seed": "plan-v12-unknown-land-01",
+      "scenario": "m9-unknown-land",
+      "ok": true,
+      "steps": 2,
+      "finalLocation": "dest.emar",
+      "finalDay": 103,
+      "dialogues": [
+        "dlg.road.people",
+        "dlg.road.water",
+        "dlg.road.cargo",
+        "dlg.emar.dagan-belu.gate"
+      ],
+      "slots": [],
+      "placements": [],
+      "failures": []
+    },
+    {
+      "index": 11,
+      "group": "unknown",
+      "label": "unknown land · second mark",
+      "seed": "plan-v12-unknown-land-02",
+      "scenario": "m9-unknown-land",
+      "ok": true,
+      "steps": 2,
+      "finalLocation": "dest.emar",
+      "finalDay": 103,
+      "dialogues": [
+        "dlg.road.cargo",
+        "dlg.road.water",
+        "dlg.road.people",
+        "dlg.road.toll",
+        "dlg.emar.dagan-belu.gate"
+      ],
+      "slots": [],
+      "placements": [],
+      "failures": []
+    },
+    {
+      "index": 12,
+      "group": "unknown",
+      "label": "unknown land · third mark",
+      "seed": "plan-v12-unknown-land-03",
+      "scenario": "m9-unknown-land",
+      "ok": true,
+      "steps": 2,
+      "finalLocation": "dest.emar",
+      "finalDay": 103,
+      "dialogues": [
+        "dlg.road.cargo",
+        "dlg.road.water",
+        "dlg.road.people",
+        "dlg.road.toll",
+        "dlg.emar.dagan-belu.gate"
+      ],
+      "slots": [],
+      "placements": [],
+      "failures": []
+    },
+    {
+      "index": 13,
+      "group": "unknown",
+      "label": "unknown sea · first mark",
+      "seed": "plan-v12-unknown-sea-01",
+      "scenario": "m9-unknown-sea",
+      "ok": true,
+      "steps": 2,
+      "finalLocation": "dest.cyprus",
+      "finalDay": 95,
+      "dialogues": [
+        "dlg.road.wreckage",
+        "dlg.road.sea-help.leaking-hull",
+        "dlg.road.weather",
+        "dlg.cyprus.arrival"
+      ],
+      "slots": [],
+      "placements": [],
+      "failures": []
+    },
+    {
+      "index": 14,
+      "group": "unknown",
+      "label": "unknown sea · second mark",
+      "seed": "plan-v12-unknown-sea-02",
+      "scenario": "m9-unknown-sea",
+      "ok": true,
+      "steps": 2,
+      "finalLocation": "dest.cyprus",
+      "finalDay": 95,
+      "dialogues": [
+        "dlg.road.weather",
+        "dlg.road.wreckage",
+        "dlg.road.sea-help.man-overboard",
+        "dlg.cyprus.arrival"
+      ],
+      "slots": [],
+      "placements": [],
+      "failures": []
+    },
+    {
+      "index": 15,
+      "group": "unknown",
+      "label": "unknown sea · third mark",
+      "seed": "plan-v12-unknown-sea-03",
+      "scenario": "m9-unknown-sea",
+      "ok": true,
+      "steps": 2,
+      "finalLocation": "dest.cyprus",
+      "finalDay": 95,
+      "dialogues": [
+        "dlg.road.quiet",
+        "dlg.road.sea-help.man-overboard",
+        "dlg.road.weather",
+        "dlg.road.sea-help.boat-in-distress",
+        "dlg.road.wreckage",
+        "dlg.cyprus.arrival"
+      ],
+      "slots": [],
+      "placements": [],
+      "failures": []
+    },
+    {
+      "index": 16,
+      "group": "unknown",
+      "label": "uncrossable land · cancelled",
+      "seed": "plan-v12-unknown-cancel-01",
+      "scenario": "m9-unknown-cancel",
+      "ok": true,
+      "steps": 1,
+      "finalLocation": "dest.ugarit",
+      "finalDay": 90,
+      "dialogues": [],
+      "slots": [],
+      "placements": [],
+      "failures": []
+    },
+    {
+      "index": 17,
+      "group": "unknown",
+      "label": "uncrossable land · alternative",
+      "seed": "plan-v12-unknown-cancel-02",
+      "scenario": "m9-unknown-cancel",
+      "ok": true,
+      "steps": 1,
+      "finalLocation": "dest.ugarit",
+      "finalDay": 90,
+      "dialogues": [],
+      "slots": [],
+      "placements": [],
+      "failures": []
+    },
+    {
+      "index": 18,
+      "group": "unknown",
+      "label": "unknown mark · replanned and aboard",
+      "seed": "plan-v12-unknown-remark-01",
+      "scenario": "m9-unknown-remark",
+      "ok": true,
+      "steps": 2,
+      "finalLocation": "route.ugarit-emar",
+      "finalDay": 92,
+      "dialogues": [
+        "dlg.road.cargo"
+      ],
+      "slots": [],
+      "placements": [],
+      "failures": []
+    },
+    {
+      "index": 19,
+      "group": "unknown",
+      "label": "unknown mark · replanned and aboard again",
+      "seed": "plan-v12-unknown-remark-02",
+      "scenario": "m9-unknown-remark",
+      "ok": true,
+      "steps": 2,
+      "finalLocation": "route.ugarit-emar",
+      "finalDay": 92,
+      "dialogues": [
+        "dlg.road.water"
+      ],
+      "slots": [],
+      "placements": [],
+      "failures": []
+    },
+    {
+      "index": 20,
+      "group": "trade",
+      "label": "trade journey · slice-copper-run",
+      "seed": "copper-run-1",
+      "scenario": "slice-copper-run",
+      "ok": true,
+      "steps": 7,
+      "finalLocation": "dest.ugarit",
+      "finalDay": 95,
+      "dialogues": [
+        "dlg.road.quiet",
+        "dlg.road.wreckage",
+        "dlg.slice.opening",
+        "dlg.ugarit.arrival"
+      ],
+      "slots": [],
+      "placements": [],
+      "failures": []
+    },
+    {
+      "index": 21,
+      "group": "trade",
+      "label": "trade journey · slice-cargo-hold",
+      "seed": "cargo-8",
+      "scenario": "slice-cargo-hold",
+      "ok": true,
+      "steps": 3,
+      "finalLocation": "dest.cyprus",
+      "finalDay": 95,
+      "dialogues": [
+        "dlg.road.quiet",
+        "dlg.road.sea-help.boat-in-distress",
+        "dlg.road.wreckage",
+        "dlg.road.weather",
+        "dlg.cyprus.arrival"
+      ],
+      "slots": [],
+      "placements": [],
+      "failures": []
+    },
+    {
+      "index": 22,
+      "group": "trade",
+      "label": "trade journey · slice-contract-grain",
+      "seed": "slice-001",
+      "scenario": "slice-contract-grain",
+      "ok": true,
+      "steps": 13,
+      "finalLocation": "dest.ugarit",
+      "finalDay": 96,
+      "dialogues": [
+        "dlg.ugarit.amnit.meeting",
+        "dlg.road.sea-help.man-overboard",
+        "dlg.road.wreckage",
+        "dlg.cyprus.arrival",
+        "dlg.road.sea-help.boat-in-distress",
+        "dlg.road.sea-help.leaking-hull",
+        "dlg.road.weather",
+        "dlg.road.quiet",
+        "dlg.slice.opening",
+        "dlg.ugarit.arrival",
+        "dlg.ugarit.hannu.gate"
+      ],
+      "slots": [],
+      "placements": [],
+      "failures": []
+    },
+    {
+      "index": 23,
+      "group": "trade",
+      "label": "trade journey · slice-contract-breach",
+      "seed": "slice-contract-breach-001",
+      "scenario": "slice-contract-breach",
+      "ok": true,
+      "steps": 4,
+      "finalLocation": "dest.ugarit",
+      "finalDay": 103,
+      "dialogues": [
+        "dlg.ugarit.amnit.meeting"
+      ],
+      "slots": [],
+      "placements": [],
+      "failures": []
+    },
+    {
+      "index": 24,
+      "group": "trade",
+      "label": "trade journey · slice-amnit-copper",
+      "seed": "slice-amnit-copper",
+      "scenario": "slice-amnit-copper",
+      "ok": true,
+      "steps": 4,
+      "finalLocation": "dest.ugarit",
+      "finalDay": 90,
+      "dialogues": [
+        "dlg.ugarit.amnit.meeting"
+      ],
+      "slots": [],
+      "placements": [],
+      "failures": []
+    },
+    {
+      "index": 25,
+      "group": "road",
+      "label": "smuggled copper · coast patrol",
+      "seed": "plan-v12-road-01-00",
+      "ok": true,
+      "steps": 2,
+      "finalLocation": "dest.byblos",
+      "finalDay": 64,
+      "dialogues": [
+        "dlg.road.patrol.coast-hail",
+        "dlg.road.quiet"
+      ],
+      "slots": [
+        "evt.road.patrol.coast-hail",
+        "evt.road.quiet.calm-day"
+      ],
+      "placements": [
+        "patrol",
+        "road"
+      ],
+      "failures": [],
+      "note": "copper pressure aboard"
+    },
+    {
+      "index": 26,
+      "group": "road",
+      "label": "smuggled copper · approach search",
+      "seed": "plan-v12-road-02-01",
+      "ok": true,
+      "steps": 3,
+      "finalLocation": "dest.byblos",
+      "finalDay": 64,
+      "dialogues": [
+        "dlg.road.wreckage",
+        "dlg.road.patrol.approach-search",
+        "dlg.road.weather"
+      ],
+      "slots": [
+        "evt.road.wreckage.floating-cargo",
+        "evt.road.patrol.approach-search",
+        "evt.road.weather.squall"
+      ],
+      "placements": [
+        "road",
+        "patrol"
+      ],
+      "failures": [],
+      "note": "copper pressure aboard"
+    },
+    {
+      "index": 27,
+      "group": "road",
+      "label": "smuggled copper · third coastal patrol",
+      "seed": "plan-v12-road-03-01",
+      "ok": true,
+      "steps": 3,
+      "finalLocation": "dest.byblos",
+      "finalDay": 64,
+      "dialogues": [
+        "dlg.road.quiet",
+        "dlg.road.patrol.coast-hail",
+        "dlg.road.weather"
+      ],
+      "slots": [
+        "evt.road.quiet.calm-day",
+        "evt.road.patrol.coast-hail",
+        "evt.road.weather.squall"
+      ],
+      "placements": [
+        "road",
+        "patrol"
+      ],
+      "failures": [],
+      "note": "copper pressure aboard"
+    },
+    {
+      "index": 28,
+      "group": "road",
+      "label": "open witness thread · rockslide ambush",
+      "seed": "plan-v12-road-04-00",
+      "ok": true,
+      "steps": 4,
+      "finalLocation": "dest.emar",
+      "finalDay": 73,
+      "dialogues": [
+        "dlg.road.people",
+        "dlg.road.ambush",
+        "dlg.road.toll",
+        "dlg.emar.dagan-belu.gate"
+      ],
+      "slots": [
+        "evt.road.people.driver-parcel",
+        "evt.road.ambush.rockslide",
+        "evt.road.people.lost-child",
+        "evt.road.toll.gate-clerk"
+      ],
+      "placements": [
+        "road",
+        "scripted"
+      ],
+      "failures": [],
+      "note": "open witness thread"
+    },
+    {
+      "index": 29,
+      "group": "road",
+      "label": "open witness thread · two ambushes",
+      "seed": "plan-v12-road-05-00",
+      "ok": true,
+      "steps": 6,
+      "finalLocation": "dest.emar",
+      "finalDay": 73,
+      "dialogues": [
+        "dlg.road.cargo",
+        "dlg.road.ambush",
+        "dlg.road.people",
+        "dlg.road.water",
+        "dlg.emar.dagan-belu.gate"
+      ],
+      "slots": [
+        "evt.road.cargo.spilled-grain",
+        "evt.road.ambush.rockslide",
+        "evt.road.people.driver-parcel",
+        "evt.road.water.muddy-spring",
+        "evt.road.ambush.night-shapes",
+        "evt.road.water.river-ford"
+      ],
+      "placements": [
+        "road",
+        "scripted"
+      ],
+      "failures": [],
+      "note": "open witness thread"
+    }
+  ]
+}

@@ -131,7 +131,7 @@
   },
   "night": {
     "art": "art.land.levant",
-    "text": "The gate is shut, the market is empty, and the last lamp is carried in from the road.",
+    "text": "The gate is shut. The anchorage is empty, and the last lamp is carried in from the mole.",
     "events": [
       {
         "event": "evt.act1.rhodes.evening",

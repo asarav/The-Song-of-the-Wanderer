@@ -1,0 +1,37 @@
+{
+  "id": "evt.road.sea-help.man-overboard",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "A man overboard",
+  "description": "A boy goes over the side between the hulls and the wash takes him under.",
+  "archetype": "archetype.sea-help",
+  "variant": "man-overboard",
+  "ground": [
+    "coast",
+    "open-water",
+    "approach"
+  ],
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 3,
+  "pool": "road",
+  "tags": [
+    "road",
+    "sea",
+    "help"
+  ],
+  "scene": "dlg.road.sea-help.man-overboard",
+  "sceneNode": "man-overboard",
+  "place": "anywhere",
+  "placeReason": "This encounter can find the traveler on any leg of the crossing.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "A person overboard is a hazard of every crossing; this boy and this crew are invented."
+  }
+}

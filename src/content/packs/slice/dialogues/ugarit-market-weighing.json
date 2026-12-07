@@ -30,7 +30,7 @@
           "next": "true",
           "id": "call-it-true",
           "intent": "help",
-          "outcome": "You hold the beam and call it level when it is. Something between you eases. It goes into the journal."
+          "outcome": "You hold the beam and call it level when it is."
         },
         {
           "text": "Rest your thumb on the pan and call it level early.",
@@ -65,7 +65,7 @@
           "next": "shade",
           "id": "shade-the-beam",
           "intent": "bargain",
-          "outcome": "You rest your thumb on the pan and call it level early. Something between you eases. Those who count such things will remember."
+          "outcome": "You rest your thumb on the pan and call it level early."
         },
         {
           "text": "Say you will not call another person's weight.",
@@ -86,7 +86,7 @@
           "next": "refuse",
           "id": "refuse-to-call",
           "intent": "refuse",
-          "outcome": "You say you will not call another person's weight. Something between you cools. It goes into the journal."
+          "outcome": "You say you will not call another person's weight."
         }
       ]
     },
@@ -106,7 +106,7 @@
           "next": "done",
           "id": "take-the-silver",
           "intent": "reveal",
-          "outcome": "You take the silver. 3 shekels change hands."
+          "outcome": "You take the silver. Three shekels sit light in your palm."
         }
       ]
     },
@@ -126,7 +126,7 @@
           "next": "done",
           "id": "put-the-silver-away",
           "intent": "reveal",
-          "outcome": "You put the silver away. 5 shekels change hands."
+          "outcome": "You put the silver away. Five shekels settle against the others."
         }
       ]
     },

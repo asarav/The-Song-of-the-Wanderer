@@ -18,6 +18,7 @@ import type { KernelContext } from './context'
 export type Command =
   | { type: 'advanceTime'; days: number }
   | { type: 'travel'; route: string; mode: string }
+  | { type: 'explore'; x: number; y: number; mode: 'foot' | 'boat' }
   | { type: 'book'; route: string; service: string }
   | { type: 'giveUpBooking' }
   | { type: 'buy'; item: string; quantity: number }
@@ -29,6 +30,13 @@ export type Command =
   | { type: 'rest'; days: number }
   | { type: 'work'; days: number }
   | { type: 'survivalAction'; action: 'hunt' | 'gather' | 'camp' | 'cook' }
+  | { type: 'conflictMove'; move: string }
+  | { type: 'leaveConflict' }
+  | { type: 'wildAction'; action: string }
+  | { type: 'leaveWild' }
+  | { type: 'honorDeed'; entry: string; caught: boolean }
+  | { type: 'honorGate'; gate: string; escape?: string }
+  | { type: 'crime'; entry: string }
 
 export type CommandType = Command['type']
 
@@ -40,6 +48,21 @@ export const COMMAND_SCHEMAS: Record<CommandType, ZodType<Command>> = {
   advanceTime: z.object({ type: z.literal('advanceTime'), days: z.int() }).strict(),
   rest: z.object({ type: z.literal('rest'), days: z.int() }).strict(),
   work: z.object({ type: z.literal('work'), days: z.int() }).strict(),
+  conflictMove: z.object({ type: z.literal('conflictMove'), move: z.string().min(1) }).strict(),
+  leaveConflict: z.object({ type: z.literal('leaveConflict') }).strict(),
+  wildAction: z.object({ type: z.literal('wildAction'), action: z.string().min(1) }).strict(),
+  leaveWild: z.object({ type: z.literal('leaveWild') }).strict(),
+  honorDeed: z
+    .object({ type: z.literal('honorDeed'), entry: z.string().min(1), caught: z.boolean() })
+    .strict(),
+  honorGate: z
+    .object({
+      type: z.literal('honorGate'),
+      gate: z.string().min(1),
+      escape: z.string().min(1).optional(),
+    })
+    .strict(),
+  crime: z.object({ type: z.literal('crime'), entry: z.string().min(1) }).strict(),
   survivalAction: z
     .object({
       type: z.literal('survivalAction'),
@@ -48,6 +71,14 @@ export const COMMAND_SCHEMAS: Record<CommandType, ZodType<Command>> = {
     .strict(),
   travel: z
     .object({ type: z.literal('travel'), route: z.string().min(1), mode: z.string().min(1) })
+    .strict(),
+  explore: z
+    .object({
+      type: z.literal('explore'),
+      x: z.number().min(0).max(100),
+      y: z.number().min(0).max(100),
+      mode: z.enum(['foot', 'boat']),
+    })
     .strict(),
   book: z
     .object({ type: z.literal('book'), route: z.string().min(1), service: z.string().min(1) })

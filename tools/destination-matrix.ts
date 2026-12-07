@@ -131,8 +131,10 @@ export function textureProblems(index: ContentIndex): string[] {
       (route) => route.from === id || route.to === id,
     )
     for (const road of roads) {
-      if (!(road.waypoints ?? []).some((waypoint) => waypoint.event)) {
-        problems.push(`${id}/${road.id}: no waypoint event on this road`)
+      // A road is a generated deck, not a fixed waypoint stop: it must author the
+      // encounter variants its day draw can show.
+      if (road.encounters.length === 0) {
+        problems.push(`${id}/${road.id}: no encounter deck on this road`)
       }
     }
     if (destination.market.goods.length < 3) {

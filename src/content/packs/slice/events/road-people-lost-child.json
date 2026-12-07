@@ -1,0 +1,36 @@
+{
+  "id": "evt.road.people.lost-child",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "A boy in the wheel-rut",
+  "description": "A child stands in the road saying names to the dust.",
+  "archetype": "archetype.people",
+  "variant": "lost-child",
+  "ground": [
+    "road",
+    "river",
+    "pass"
+  ],
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 3,
+  "pool": "road",
+  "tags": [
+    "child",
+    "road"
+  ],
+  "scene": "dlg.road.people",
+  "sceneNode": "lost-child",
+  "place": "anywhere",
+  "placeReason": "A road encounter can find the traveler on any leg of the crossing.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "A child separated from a cart is an ordinary road accident; the boy is invented."
+  }
+}

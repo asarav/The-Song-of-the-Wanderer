@@ -39,7 +39,7 @@
           "next": "watch",
           "id": "ask-what-he-is",
           "intent": "probe",
-          "outcome": "You ask what he is looking for. The choice is made, and it will be remembered."
+          "outcome": "You ask what he is looking for."
         },
         {
           "text": "Say you could not sleep.",
@@ -51,7 +51,7 @@
           "next": "sleepless",
           "id": "say-you-could-not",
           "intent": "reveal",
-          "outcome": "You say you could not sleep. The choice is made, and it will be remembered."
+          "outcome": "You say you could not sleep."
         },
         {
           "text": "Leave him to the stones.",
@@ -78,7 +78,7 @@
           "next": null,
           "id": "thank-him-and-go",
           "intent": "reveal",
-          "outcome": "You answer: Thank him and go. You keep what you learned."
+          "outcome": "You leave him with the rope and carry the harbor's business with you."
         }
       ]
     },
@@ -102,7 +102,7 @@
           "next": null,
           "id": "walk-a-while",
           "intent": "reveal",
-          "outcome": "You walk a while. You keep what you learned."
+          "outcome": "You walk a while."
         }
       ]
     },

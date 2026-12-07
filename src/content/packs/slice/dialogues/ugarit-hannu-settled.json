@@ -18,7 +18,7 @@
             }
           ],
           "next": "after",
-          "outcome": "You carry the day with you. The choice is made, and it will be remembered."
+          "outcome": "You carry the day with you."
         }
       ],
       "beatArt": [
@@ -26,7 +26,7 @@
       ]
     },
     "after": {
-      "text": "The day closes over the choice. The road is still there in the morning.",
+      "text": "The gate stays open. Hannu writes the answer where the envoy can read it, and the name on the step is the one the quarter uses.",
       "choices": [
         {
           "id": "let-the-day-close",

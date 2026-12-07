@@ -150,14 +150,33 @@ function seeded(): GameState {
     2,
   )
 
-  useGameStore.setState({ state, index, screen: 'status', placeId: 'act.ugarit.market' })
+  useGameStore.setState({ state, index, screen: 'characters', placeId: 'act.ugarit.market' })
   return state
 }
 
+describe('the first ten minutes', () => {
+  it('shows the first step on a genuinely fresh save', () => {
+    useGameStore.getState().start({ seed: 'fresh-onboarding' })
+    for (let step = 0; step < 20 && useGameStore.getState().state?.narrative.pending; step += 1) {
+      useGameStore.getState().dispatch({ type: 'chooseDialogue', choice: 0 })
+    }
+    const state = useGameStore.getState().state
+    expect(state?.narrative.pending ?? null).toBeNull()
+    expect(state?.player.deeds.some((deed) => deed.kind === 'travelled')).toBe(false)
+
+    // No route is known yet: the cockpit must say what to do, not wait for a key that
+    // only a place reading used to write.
+    expect(state?.knowledge.knownRoutes).toEqual([])
+    const text = visibleText(render('map'))
+    expect(text).toContain('First step.')
+    expect(text).toContain('The quarter is your base')
+  })
+})
+
 describe('the rendered interface over a seeded save', () => {
-  it('renders the open contract and its terms on the Status screen', () => {
+  it('renders the open contract and its terms in the People record', () => {
     seeded()
-    const text = visibleText(render('status'))
+    const text = visibleText(render('characters'))
     expect(text).toContain('Contracts')
     expect(text).toContain('Two measures for the palace')
     expect(text).toContain('18 shekels')
@@ -166,9 +185,9 @@ describe('the rendered interface over a seeded save', () => {
     expect(text).not.toContain('contract.ugarit.grain-palace')
   })
 
-  it('renders the promise, the running arc and its current beat on the Status screen', () => {
+  it('renders the promise, the running arc and its current beat in the People record', () => {
     seeded()
-    const text = visibleText(render('status'))
+    const text = visibleText(render('characters'))
 
     expect(text).toContain('Promises')
     expect(text).toContain('Stand as Amnit’s witness when she collects the debt')
@@ -240,8 +259,8 @@ describe('the rendered interface over a seeded save', () => {
       expect(following.length).toBeGreaterThan(120)
       expect(following).not.toMatch(/\bundefined\b|\bNaN\b/)
     } else {
-      useGameStore.setState({ state: ctx.state, screen: 'destination' })
-      expect(visibleText(render('destination'))).toContain('Ugarit')
+      useGameStore.setState({ state: ctx.state, screen: 'map' })
+      expect(visibleText(render('map'))).toContain('Ugarit')
     }
   })
 
@@ -257,9 +276,9 @@ describe('the rendered interface over a seeded save', () => {
     }
     state.narrative.passes = []
     state.player.location = 'dest.ugarit'
-    useGameStore.setState({ placeId: 'act.ugarit.palace-gate', screen: 'place' })
+    useGameStore.setState({ placeId: 'act.ugarit.palace-gate', screen: 'map' })
 
-    const shutMarkup = render('place')
+    const shutMarkup = render('map')
     const shut = visibleText(shutMarkup)
     expect(shut).toContain('The palace gate')
     expect(shut).toContain(
@@ -274,7 +293,7 @@ describe('the rendered interface over a seeded save', () => {
       text: 'The tablet with your name on the outside.',
       grantedDay: 0,
     })
-    const open = visibleText(render('place'))
+    const open = visibleText(render('map'))
     expect(open).toContain('The palace gate')
     expect(open).not.toContain('The scribe takes your name')
   })
@@ -282,9 +301,9 @@ describe('the rendered interface over a seeded save', () => {
   it('hides the market trade action and says why when the palace is watching', () => {
     const state = seeded()
     state.player.location = 'dest.ugarit'
-    useGameStore.setState({ placeId: 'act.ugarit.market', screen: 'place' })
+    useGameStore.setState({ placeId: 'act.ugarit.market', screen: 'map' })
 
-    const clear = visibleText(render('place'))
+    const clear = visibleText(render('map'))
     expect(clear).toContain('Trade at the market')
     expect(clear).not.toContain('The stalls are closed to anyone the palace is watching.')
 
@@ -295,7 +314,7 @@ describe('the rendered interface over a seeded save', () => {
       standing: 0,
       suspicion: 2,
     }
-    const watchedMarkup = render('place')
+    const watchedMarkup = render('map')
     const watched = visibleText(watchedMarkup)
     expect(watched).toContain('The stalls are closed to anyone the palace is watching.')
     expect(watched).not.toContain('Trade at the market')
@@ -304,56 +323,29 @@ describe('the rendered interface over a seeded save', () => {
     expect(watchedMarkup.match(/<p class="note" data-gate=/g)?.length).toBe(1)
   })
 
-  it('refuses trade on the Market screen while the palace has the stalls shut', () => {
+  it('does not keep a separate market page outside the map', () => {
     const state = seeded()
     state.player.location = 'dest.ugarit'
-    useGameStore.setState({ screen: 'market' })
+    useGameStore.setState({ screen: 'map', placeId: 'act.ugarit.market' })
 
-    const clear = visibleText(render('market'))
-    expect(clear).toContain('The market at Ugarit')
-    expect(clear).toContain('Quantity')
-
-    state.narrative.factions['faction.ugarit.palace'] = {
-      trust: 0,
-      favour: 0,
-      obligation: 0,
-      standing: 0,
-      suspicion: 2,
-    }
-    const watched = visibleText(render('market'))
-    expect(watched).toContain('The stalls are closed to anyone the palace is watching.')
-    expect(watched).not.toContain('Quantity')
+    const clear = visibleText(render('map'))
+    expect(clear).toContain('Trade at the market')
+    expect(clear).not.toContain('Quantity')
   })
 
-  it('shows the crossing checkpoint note and drops it on the sealed letter', () => {
+  it('names the local chart after the place and gives the rail name a way back to it', () => {
     const state = seeded()
     state.player.location = 'dest.ugarit'
-    state.narrative.passes = []
-    state.knowledge.knownRoutes = ['route.ugarit-cyprus']
-    state.narrative.factions['faction.ugarit.palace'] = {
-      trust: 0,
-      favour: 0,
-      obligation: 0,
-      standing: 0,
-      suspicion: 2,
-    }
-    useGameStore.setState({ screen: 'routes', travelRoute: 'route.ugarit-cyprus' })
+    useGameStore.setState({ screen: 'map', mapDepth: 'local', mapPlace: null, placeId: null })
 
-    const held = visibleText(render('routes'))
-    expect(held).toContain('The Cyprus crossing')
-    expect(held).toContain(
-      'The palace checkpoint holds the crossing for anyone it is watching, unless a sealed letter says otherwise.',
-    )
-
-    state.narrative.passes.push({
-      id: 'pass.ugarit.palace-letter',
-      kind: 'letter',
-      text: 'The tablet with your name on the outside.',
-      grantedDay: 0,
-    })
-    const open = visibleText(render('routes'))
-    expect(open).toContain('The Cyprus crossing')
-    expect(open).not.toContain('palace checkpoint holds the crossing')
+    const markup = render('map')
+    const text = visibleText(markup)
+    expect(text).toContain('Ugarit')
+    expect(text).not.toContain('This place')
+    expect(markup).toContain('aria-label="Open Ugarit on the local map"')
+    // The old permanent "What you have heard of" margin is gone. The chart reading is
+    // hover/focus-only; without a mark under the pointer there is no inspector at all.
+    expect(markup).not.toContain('class="map-inspector-figure"')
   })
 
   it('shows the scheduled passages, a booked place, a wait and a give-up path', () => {
@@ -361,14 +353,14 @@ describe('the rendered interface over a seeded save', () => {
     state.player.location = 'dest.ugarit'
     state.knowledge.knownRoutes = ['route.ugarit-cyprus']
     state.player.flags['met.tiro'] = true
-    useGameStore.setState({ screen: 'routes', travelRoute: 'route.ugarit-cyprus' })
+    useGameStore.setState({ screen: 'map', travelRoute: 'route.ugarit-cyprus' })
 
-    const offered = visibleText(render('routes'))
+    const offered = visibleText(render('map'))
     expect(offered).toContain("The merchant house's sailing")
     expect(offered).toContain("The house's priority berth")
     expect(offered).toContain('keeps this berth for traders it has counted with')
     expect(offered).toContain('Book a place')
-    expect(offered).toContain('A place for a traveller and twenty minas of cargo')
+    expect(offered).toContain('A place for a traveler and twenty minas of cargo')
     expect(offered).toContain('8 shekels')
     expect(offered).toContain('Scheduled passages')
 
@@ -380,7 +372,7 @@ describe('the rendered interface over a seeded save', () => {
       departureDay: 7,
       farePaid: 8,
     }
-    const booked = visibleText(render('routes'))
+    const booked = visibleText(render('map'))
     expect(booked).toContain('Your place aboard')
     expect(booked).toContain('Wait one day')
     expect(booked).toContain('Give up your place')
@@ -402,9 +394,9 @@ describe('the rendered interface over a seeded save', () => {
     }
     startJourney(ctx, route, 'mode.coastal', 5)
     ctx.state.calendar.day = 7
-    useGameStore.setState({ state: ctx.state, screen: 'journey' })
+    useGameStore.setState({ state: ctx.state, screen: 'map' })
 
-    const markup = render('journey')
+    const markup = render('map')
     const text = visibleText(markup)
     expect(text).toContain('The crossing')
     expect(text).toContain('Day 3 of 5')
@@ -423,15 +415,15 @@ describe('the rendered interface over a seeded save', () => {
     state.player.location = 'dest.ugarit'
     state.knowledge.knownRoutes = ['route.ugarit-cyprus']
     state.knowledge.knownDestinations = ['dest.ugarit', 'dest.cyprus']
-    useGameStore.setState({ screen: 'map', travelRoute: null })
+    useGameStore.setState({ screen: 'map', travelRoute: null, mapPlace: 'dest.cyprus' })
 
     const map = visibleText(render('map'))
-    expect(map).toContain('From Ugarit')
     expect(map).toContain('Cyprus')
     expect(map).toContain('The Cyprus crossing')
+    useGameStore.setState({ mapPlace: null })
 
-    useGameStore.setState({ screen: 'routes', travelRoute: 'route.ugarit-cyprus' })
-    const focused = visibleText(render('routes'))
+    useGameStore.setState({ screen: 'map', travelRoute: 'route.ugarit-cyprus' })
+    const focused = visibleText(render('map'))
     expect(focused).toContain('The Cypriot harbor')
     expect(focused).toContain('From Ugarit')
     expect(focused).not.toContain('Roads you know')
@@ -439,19 +431,18 @@ describe('the rendered interface over a seeded save', () => {
     expect(focused).toContain('Other roads')
   })
 
-  it('shows a compact row per road before one is chosen', () => {
+  it('keeps a chosen place card rather than a separate roads page', () => {
     const state = seeded()
     state.player.location = 'dest.ugarit'
     state.knowledge.knownRoutes = ['route.ugarit-cyprus']
-    useGameStore.setState({ screen: 'routes', travelRoute: null })
+    state.knowledge.knownDestinations = ['dest.ugarit', 'dest.cyprus']
+    useGameStore.setState({ screen: 'map', travelRoute: null, mapPlace: 'dest.cyprus' })
 
-    const board = visibleText(render('routes'))
-    expect(board).toContain('The Cypriot harbor')
-    expect(board).toContain('The Cyprus crossing')
-    expect(board).toContain('3 days · from 1 shekel')
-    expect(board).not.toContain('By sea ·')
-    expect(board).not.toContain('Scheduled passages')
-    expect(board).not.toContain("The merchant house's sailing")
+    const card = visibleText(render('map'))
+    expect(card).toContain('Cyprus')
+    expect(card).toContain('The Cyprus crossing')
+    expect(card).not.toContain('Roads you know')
+    useGameStore.setState({ mapPlace: null })
   })
 
   it('hovers only a price the traveller was told, with its day', () => {
@@ -460,16 +451,15 @@ describe('the rendered interface over a seeded save', () => {
     state.knowledge.knownRoutes = ['route.ugarit-cyprus']
     state.knowledge.knownDestinations = ['dest.ugarit', 'dest.cyprus']
     state.player.inventory.push({ item: 'good.copper', quantity: 2 })
-    useGameStore.setState({ screen: 'map' })
-
-    // Nothing was told: the mark keeps its name and names no price.
+    // Nothing was told: the card names no price.
+    useGameStore.setState({ screen: 'map', mapPlace: 'dest.cyprus' })
     expect(render('map')).not.toContain('told on day')
 
     state.knowledge.prices['dest.cyprus'] = {
       'good.copper': { price: 22, day: 3, source: 'told', reliability: 0.6 },
     }
     const markup = render('map')
-    expect(markup).toContain('22 shekels told on day 3')
+    expect(markup).toContain('22 shekels there, told on day 3')
 
     // The card is the plan of a run: a told figure that pays nothing still shows,
     // and it comes from the store seam rather than from a pointer on a mark.
@@ -507,8 +497,8 @@ describe('the rendered interface over a seeded save', () => {
     for (const destination of index.destinations.values()) {
       state.player.location = destination.id
       for (const place of destination.places) {
-        useGameStore.setState({ placeId: place.id, screen: 'place' })
-        const text = visibleText(render('place'))
+            useGameStore.setState({ placeId: place.id, screen: 'map' })
+        const text = visibleText(render('map'))
         if (!text.includes(place.name)) problems.push(`${place.id}: missing its own name`)
         for (const word of findBritishSpellings(text)) problems.push(`${place.id}: ${word}`)
         for (const phrase of findMetaNotes(text)) problems.push(`${place.id}: ${phrase}`)
@@ -524,8 +514,8 @@ describe('the rendered interface over a seeded save', () => {
     const harbour = index.destinations.get('dest.ugarit')?.places.find((p) => p.kind === 'harbour')
     expect(harbour).toBeDefined()
     state.player.location = 'dest.ugarit'
-    useGameStore.setState({ placeId: harbour?.id, screen: 'place' })
-    const tag = visibleText(render('place'))
+    useGameStore.setState({ placeId: harbour?.id, screen: 'map' })
+    const tag = visibleText(render('map'))
     expect(tag).toContain('The harbor')
     expect(tag).toContain('harbor')
     expect(tag).not.toContain('harbour')
@@ -545,12 +535,85 @@ describe('the rendered interface over a seeded save', () => {
       },
     })
 
-    const html = render('destination')
+    useGameStore.setState({ screen: 'map' })
+    const html = render('map')
     expect(visibleText(html)).toContain('The moment closes')
     expect(visibleText(html)).toContain('A night, and keep your cargo where you can see it.')
     // No modal attributes and no full-screen backdrop: the nav and the screen stay live.
     expect(html).not.toContain('aria-modal')
     expect(html).not.toContain('scene-exit-backdrop')
+  })
+
+  it('shows the authored crimes and their costs at the port and in a wild scene', () => {
+    const state = seeded()
+    state.player.location = 'dest.ugarit'
+    state.player.flags['market.busy'] = false
+    state.player.flags['road.watched'] = false
+    state.player.flags['road.empty'] = true
+    state.narrative.wild = null
+    useGameStore.setState({
+      state,
+      screen: 'map',
+      placeId: 'act.ugarit.market',
+      readPassages: ['place:dest.ugarit'],
+    })
+
+    const portHtml = render('map')
+    const port = visibleText(portHtml)
+    expect(port).toContain('Take from the stall')
+    expect(portHtml).toContain('Requires: The market must still stand, before the collapse.')
+    expect(portHtml).toContain('Risk: If the market is busy, the brokers see you')
+    expect(portHtml).toContain('Payoff: 3 shekels.')
+    expect(port).not.toContain('The night in the high city')
+
+    state.narrative.wild = {
+      place: 'wild.forest',
+      variant: 'variant.wild.forest.day',
+      taken: 0,
+    }
+    const wild = visibleText(render('scene'))
+    expect(wild).toContain('The forest above the road')
+    expect(wild).toContain('Take the grain from the quay')
+    expect(wild).toContain('Risk: If anyone is watching')
+    expect(wild).toContain('Payoff: 1 measure of grain.')
+    expect(wild).not.toContain('Take from the stall')
+  })
+
+  it('offers the fight menu and the ground it depends on', () => {
+    const state = seeded()
+    const index = useGameStore.getState().index
+    const def = index.conflicts.get('conflict.road.bandits')
+    if (!def) throw new Error('the bandit encounter is missing')
+    const variant = def.variants[0]
+    if (!variant) throw new Error('the bandit encounter has no variant')
+    state.narrative.wild = {
+      place: 'wild.forest',
+      variant: 'variant.wild.forest.day',
+      taken: 0,
+    }
+    state.narrative.conflict = {
+      encounter: def.id,
+      variant: variant.id,
+      phase: 'fight',
+      round: 0,
+      distance: 0,
+      morale: 7,
+      condition: 7,
+      fledFailed: false,
+      ended: null,
+      log: [],
+    }
+    useGameStore.setState({ state, screen: 'scene' })
+
+    const html = render('scene')
+    const text = visibleText(html)
+    expect(text).toContain('Trip it')
+    expect(text).toContain('Grapple')
+    expect(text).toContain('Use the ground')
+    expect(text).toContain('What the ground offers')
+    expect(text).toContain('You hook a low branch and pull it off balance.')
+    expect(text).toContain('too close for a ranged move')
+    expect(text).toContain('no room to drive it back')
   })
 
   it('renders the Cypriot temple storylet from its pool, with its scene prose', () => {
@@ -645,21 +708,11 @@ describe('the rendered interface over a seeded save', () => {
     useGameStore.setState({ state: ctx.state, screen: 'scene' })
 
     const anchors: Record<string, string> = {
-      status: 'Promises',
-      characters: 'People',
+      characters: 'Promises',
       journal: 'Journal',
-      destination: 'Ugarit',
       map: 'Map',
-      codex: 'Codex',
-      routes: 'Roads you know',
-      market: 'Market',
       cargo: 'Cargo',
       settings: 'Settings',
-      place: 'The market',
-      night: 'Ugarit',
-      factions: 'Factions',
-      languages: 'Languages',
-      save: 'Save',
       scene: 'The archive is moving',
     }
     const problems: string[] = []

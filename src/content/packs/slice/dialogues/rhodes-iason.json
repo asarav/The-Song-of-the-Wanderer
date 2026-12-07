@@ -7,45 +7,45 @@
   "scene": {
     "goal": "He needs a full hold before the wind turns.",
     "obstacle": "A merchant has offered cargo that is heavier than its manifest.",
-    "turn": "He asks the traveller to look at the load, not the papers.",
-    "stakes": "Iason’s place at the ropewalk, and whether the traveller is useful or merely passing.",
+    "turn": "He asks the traveler to look at the load, not the papers.",
+    "stakes": "Iason’s ship and his crew’s pay, and whether the merchant’s cargo goes aboard.",
     "want": "freight"
   },
   "nodes": {
     "greet": {
-      "text": "Iason is at the ropewalk with the day’s work already half done. He asks the traveller to look at the load, not the papers. He looks at the traveller’s hands before your face, the way people do when they are deciding what you can carry.\n\n\"I have a count that does not agree with itself,\" he says. \"You may listen, or you may go on.\"",
+      "text": "The ropewalk is loud with tar and hemp. Iason walks the length of a new cable with a coil over one arm, stopping to test a strand with his thumb, and the harbor wind moves the loose ends.\n\n\"The wind will turn in two days,\" he says. \"I have a hold half full and a merchant whose cargo is heavier than his manifest. **If I load it, I lose the wind**. If I leave it, I lose the fare. Come to the yard and look at the load, not the paper.\"",
       "beatArt": [
-        "art.cyprus.inn-interior",
-        "art.ugarit.amnit"
+        "art.rhodes.ropewalk",
+        "art.rhodes.iason"
       ],
       "choices": [
         {
           "id": "ask-what-is-wrong",
           "intent": "probe",
-          "text": "Ask what does not agree.",
+          "text": "Ask what the manifest gets wrong.",
           "next": "account"
         },
         {
           "id": "offer-a-hand",
           "intent": "help",
-          "text": "Offer to look at the count with him.",
+          "text": "Offer to look at the load.",
           "next": "account"
         },
         {
           "id": "say-you-are-passing",
           "intent": "deflect",
-          "text": "Say you are only passing through.",
+          "text": "Say the cargo is his problem.",
           "next": "close"
         }
       ]
     },
     "account": {
-      "text": "He turns the tablet or the tally so it faces the light. \"This line says one thing. The harbor says another. The temple will believe the harbor unless someone who is not from here says what they saw.\"\n\nHe does not offer money. He offers the count.",
+      "text": "He sets the coil down and draws the manifest from his belt. The bales are marked with a Cypriot hand, and the figure beside them is the figure an empty crate makes on the scale.\n\n\"A wet bale is a hole in the hold,\" he says. \"If the bales are dry, we sail with the wind. If they are wet, we leave them on the quay and the merchant can shout at the harbor.\"\n\nHe tests the strand again and waits.",
       "choices": [
         {
           "id": "name-a-price",
           "intent": "bargain",
-          "text": "Name a fair price for the morning.",
+          "text": "Name the fee for looking at the load.",
           "effects": [
             {
               "flag": "rhodes.freight.met"
@@ -59,12 +59,12 @@
             }
           ],
           "next": "close",
-          "outcome": "You name a fair price for the morning. Something between you eases."
+          "outcome": "He counts the fee in copper and puts it in your hand before you reach the yard."
         },
         {
           "id": "take-the-count",
           "intent": "help",
-          "text": "Take the count and say you will carry it.",
+          "text": "Take the manifest and say you will look.",
           "effects": [
             {
               "flag": "rhodes.freight.met"
@@ -78,12 +78,12 @@
             }
           ],
           "next": "close",
-          "outcome": "You take the count and say you will carry it. Something between you eases."
+          "outcome": "You take the manifest. He walks beside you to the yard and says nothing."
         },
         {
           "id": "leave-it",
           "intent": "refuse",
-          "text": "Leave the count with him.",
+          "text": "Leave the manifest with him.",
           "next": "close"
         },
         {
@@ -100,16 +100,17 @@
             }
           ],
           "next": "close",
-          "outcome": "You ask why two harbors share one dues list. You keep what you learned."
+          "outcome": "He tells you the two harbors share a list because neither will trust the other’s clerk."
         }
       ],
       "beatArt": [
-        "art.cyprus.copper-board",
-        "art.cyprus.good-copper"
+        "art.rhodes.iason",
+        "art.rhodes.yard",
+        "art.rhodes.ropewalk"
       ]
     },
     "close": {
-      "text": "He puts the count away. \"The road will tell you whether I was right,\" he says, and goes back to work.",
+      "text": "Iason coils the rope and hangs it on its peg. \"The dues list is the only honest thing in this harbor,\" he says. \"That is why nobody trusts it. Be at the yard before the tide turns.\"\n\nHe walks back toward the water.",
       "choices": [
         {
           "id": "go-on",
@@ -119,7 +120,8 @@
         }
       ],
       "beatArt": [
-        "art.cyprus.inn-interior"
+        "art.rhodes.ropewalk",
+        "art.rhodes.iason"
       ]
     }
   },

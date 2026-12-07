@@ -93,6 +93,11 @@ export function poolCounts(index: ContentIndex): Map<string, Map<string, number>
 
 export function storyletProblems(index: ContentIndex, scenarios = loadScenarios()): string[] {
   const problems: string[] = []
+  // Generated road variants are placed by the route decks, not by an event's own
+  // route list: the deck is the authored home of a variant.
+  const decked = new Set(
+    [...index.routes.values()].flatMap((route) => route.encounters.map((entry) => entry.event)),
+  )
 
   const counts = poolCounts(index)
   for (const [destination, pools] of counts) {
@@ -108,7 +113,9 @@ export function storyletProblems(index: ContentIndex, scenarios = loadScenarios(
     const destinations = event.scope?.destinations ?? []
     const routes = event.scope?.routes ?? []
     if (pool === 'road') {
-      if (!routes.length) problems.push(`${event.id}: a road storylet with no route`)
+      if (!routes.length && !decked.has(event.id)) {
+        problems.push(`${event.id}: a road storylet on no route deck`)
+      }
       for (const route of routes) if (!index.routes.has(route)) problems.push(`${event.id}: route ${route}`)
     } else if (!destinations.length) {
       problems.push(`${event.id}: a storylet with no destination`)

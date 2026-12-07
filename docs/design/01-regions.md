@@ -39,9 +39,18 @@ stock, partial Akkadian, and one contact.
 settlement, connected to Aegean, Anatolian, and Levantine networks. The return leg
 creates the first loop.
 
-**Route** — Ugarit to Cyprus by sea, with a coastal option and an open-water option. The
-coastal route is slower, cheaper, and safer; the open-water route is faster and exposes
-different encounters. Both are authored as staged journeys, not loading screens.
+**Route** — Ugarit to Cyprus by sea, with a coastal option and an open-water option.
+The crossing's distance and the mode's pace set its days. The coastal route is slower,
+cheaper and safer; the open-water route is faster and exposes different variants. Each
+leg draws one or two scenes from the route's authored deck. Neither is a fixed
+checkpoint script or a loading screen.
+
+The chart is the world surface. Its two depths are the world and this place; a place is
+a reading over the chart, and the world zooms instead of opening a coast scale. The
+unknown sea is a fogged point, not a bearing and a distance;
+Punt, Nubia and the far east are told before they are travel choices. A river is
+crossed more slowly on foot; a lake or sea cancels without a boat; a boat crosses
+water and never land. Every arrival is an authored landfall.
 
 ## 3. Expansion corridors
 

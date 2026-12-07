@@ -142,8 +142,9 @@ export function astronomicalAt<T extends AstronomyLike>(
 }
 
 /**
- * The price multiplier from the region phase, the season and any observance. One
- * arithmetic path, so a price and the reason shown for it cannot disagree.
+ * The price multiplier from the region phase, the season and any observance. Weather is
+ * composed beside this by `DayContext` and the market, because it also depends on the
+ * seed; the two callers add the same authored weather factor.
  */
 export function marketMultiplierAt(
   source: TimelineSource,

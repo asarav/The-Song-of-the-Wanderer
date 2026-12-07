@@ -165,6 +165,7 @@
   "routes": [
     "route.ugarit-emar"
   ],
+  "onArrival": "evt.emar.arrival",
   "provenance": {
     "confidence": "documented",
     "sources": [

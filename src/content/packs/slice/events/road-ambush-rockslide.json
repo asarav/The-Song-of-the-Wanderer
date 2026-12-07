@@ -1,0 +1,53 @@
+{
+  "id": "evt.road.ambush.rockslide",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "Stones on the road",
+  "description": "The slope comes down across the track, and three men are waiting on the high side.",
+  "archetype": "archetype.ambush",
+  "variant": "rockslide",
+  "ground": [
+    "road",
+    "river",
+    "pass"
+  ],
+  "placement": "scripted",
+  "conditions": {
+    "any": [
+      {
+        "contractStatus": {
+          "contract": "contract.ugarit.grain-share",
+          "status": "open"
+        }
+      },
+      {
+        "promiseOpen": "promise.amnit.witness"
+      },
+      {
+        "promiseOpen": "promise.ugarit.ilu-habdu-wage"
+      }
+    ]
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 3,
+  "pool": "road",
+  "tags": [
+    "road",
+    "ambush",
+    "thread"
+  ],
+  "scene": "dlg.road.ambush",
+  "sceneNode": "rockslide",
+  "place": "anywhere",
+  "placeReason": "An ambush comes to the road the traveler is on, wherever the thread that authored it points.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Late Bronze Age road danger, general"
+    ],
+    "notes": "A staged rockslide is invented; only the existence of road danger is historical."
+  }
+}

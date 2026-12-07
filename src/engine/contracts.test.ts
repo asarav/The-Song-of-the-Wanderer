@@ -296,6 +296,31 @@ describe('contract lifecycle', () => {
     expect(expireContracts({ state: accepted.state, events: [] })).toEqual([])
   })
 
+  it('fails an open contract at its authored point, before the due day', () => {
+    const accepted = apply([{ acceptContract: { contract: escort.id } }], state(10))
+    const record = findContract(accepted.state, escort.id)
+    if (!record) throw new Error('the contract must be open')
+    record.pointOfNoReturnDay = 11
+    accepted.state.calendar.day = 12
+
+    expect(expireContracts({ state: accepted.state, events: [] })).toEqual([escort.id])
+    expect(findContract(accepted.state, escort.id)).toMatchObject({
+      status: 'failed',
+      closedDay: 12,
+    })
+  })
+
+  it('leaves an open contract alone on its point day', () => {
+    const accepted = apply([{ acceptContract: { contract: escort.id } }], state(10))
+    const record = findContract(accepted.state, escort.id)
+    if (!record) throw new Error('the contract must be open')
+    record.pointOfNoReturnDay = 12
+    accepted.state.calendar.day = 12
+
+    expect(expireContracts({ state: accepted.state, events: [] })).toEqual([])
+    expect(findContract(accepted.state, escort.id)?.status).toBe('open')
+  })
+
   it('applies onFail exactly once on expiry, even when time advances again', () => {
     const accepted = apply([{ acceptContract: { contract: escort.id } }], state(10))
 

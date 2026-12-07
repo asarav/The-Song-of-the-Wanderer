@@ -158,14 +158,19 @@ export function applyEvent(
     if (dialogue) {
       // A scene with a place is staged there, without moving the traveller: the place
       // selects the stage, while `player.location` stays the destination the day belongs to.
+      // A generated road variant opens on its own node in the archetype's scene; an
+      // ordinary event starts the dialogue where its author put the beginning.
+      const node = event.sceneNode && dialogue.nodes[event.sceneNode]
+        ? event.sceneNode
+        : dialogue.start
       ctx.state.narrative.pending = {
         kind: 'dialogue',
         dialogue: dialogue.id,
-        node: dialogue.start,
+        node,
         event: event.id,
         ...(event.place && event.place !== 'anywhere' ? { place: event.place } : {}),
       }
-      ctx.events.push({ type: 'DialoguePresented', dialogue: dialogue.id, node: dialogue.start })
+      ctx.events.push({ type: 'DialoguePresented', dialogue: dialogue.id, node })
       return { presented: true }
     }
   }

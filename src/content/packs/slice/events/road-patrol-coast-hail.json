@@ -1,0 +1,57 @@
+{
+  "id": "evt.road.patrol.coast-hail",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "A patrol hail",
+  "description": "A low hull with too many men comes alongside and asks where the boat is bound.",
+  "archetype": "archetype.patrol",
+  "variant": "coast-hail",
+  "ground": [
+    "coast"
+  ],
+  "placement": "patrol",
+  "conditions": {
+    "any": [
+      {
+        "itemAtLeast": {
+          "item": "good.tin",
+          "quantity": 1
+        }
+      },
+      {
+        "itemAtLeast": {
+          "item": "good.copper",
+          "quantity": 1
+        }
+      },
+      {
+        "factionStanding": {
+          "faction": "faction.ugarit.palace",
+          "dimension": "suspicion",
+          "atLeast": 1
+        }
+      }
+    ]
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 3,
+  "pool": "road",
+  "tags": [
+    "road",
+    "watch"
+  ],
+  "scene": "dlg.road.patrol.coast-hail",
+  "sceneNode": "coast-hail",
+  "place": "anywhere",
+  "placeReason": "This encounter can find the traveler on any leg of the crossing.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Late Bronze Age maritime policing, general"
+    ],
+    "notes": "A patrol that hails a coasting boat is plausible; this boat and its speaker are invented."
+  }
+}

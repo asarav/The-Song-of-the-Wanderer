@@ -8,6 +8,7 @@
  *
  * Usage: tsx tools/m9-preflight.ts
  */
+import { spawnSync } from 'node:child_process'
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 
@@ -481,6 +482,38 @@ check(
   labelProblemList.length === 0
     ? `${sketchPlaces.length} labels fit`
     : labelProblemList.slice(0, 5).join('; '),
+)
+
+// 17. Generated travel: the deck breadth, the per-leg draw bounds and the
+// patrol/scripted placement rules are measured by the gate that owns them.
+const road = spawnSync('pnpm', ['road:audit'], {
+  encoding: 'utf8',
+  shell: process.platform === 'win32',
+})
+const roadOk = road.status === 0
+check(
+  'road-deck',
+  'generated decks, per-leg draws and patrol/scripted placement pass road:audit',
+  roadOk,
+  roadOk
+    ? (road.stdout.trim().split('\n').pop() ?? 'road:audit passed')
+    : `${road.stderr || road.stdout}`.trim().split('\n').slice(-3).join('; '),
+)
+
+// 18. Act I is authored around stakes, and its content is reachable. The gate that
+// owns filler, duplicates, dead ends, surfacing and budget is run here.
+const story = spawnSync('pnpm', ['story:audit'], {
+  encoding: 'utf8',
+  shell: process.platform === 'win32',
+})
+const storyOk = story.status === 0
+check(
+  'story-audit',
+  'Act I stakes, reachability, surfacing and prose budgets pass story:audit',
+  storyOk,
+  storyOk
+    ? (story.stdout.trim().split('\n').pop() ?? 'story:audit passed')
+    : `${story.stderr || story.stdout}`.trim().split('\n').slice(-3).join('; '),
 )
 
 const failed = rows.filter((row) => !row.ok)

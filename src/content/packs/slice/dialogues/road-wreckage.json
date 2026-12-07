@@ -1,0 +1,133 @@
+{
+  "id": "dlg.road.wreckage",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "start": "broken-hull",
+  "nodes": {
+    "broken-hull": {
+      "text": "A hull lies against the rocks with its side stove in. The sea goes in and out of it without hurry. There is no one on the deck and no boat near. A crate is wedged in the gap, still tied. The master brings the boat close enough to look and no closer.",
+      "beatArt": [
+        "art.travel.wreckage"
+      ],
+      "choices": [
+        {
+          "text": "Go aboard.",
+          "effects": [
+            {
+              "flag": "boarded.wreck"
+            },
+            {
+              "health": -1
+            }
+          ],
+          "next": "after",
+          "id": "broken-hull-go-aboard",
+          "intent": "cost",
+          "outcome": "You cross the wet boards and come back with salt in your mouth and nothing in your hands."
+        },
+        {
+          "text": "Call out across the water.",
+          "effects": [
+            {
+              "flag": "called.wreck"
+            }
+          ],
+          "next": "after",
+          "id": "broken-hull-call-out",
+          "intent": "probe",
+          "outcome": "Your voice goes out over the water and comes back without an answer."
+        }
+      ]
+    },
+    "floating-cargo": {
+      "text": "Bales of goods float ahead of the boat, still lashed two by two. The ropes are good and the knots are someone's work. There is no ship in sight. The master watches them and waits for you to say something, which is its own kind of question.",
+      "beatArt": [
+        "art.travel.two-boats"
+      ],
+      "choices": [
+        {
+          "text": "Take a bale aboard.",
+          "effects": [
+            {
+              "flag": "took.bale"
+            },
+            {
+              "knowledge": {
+                "fact": "cyprus.copper-by-weight",
+                "source": "witnessed",
+                "reliability": 0.7
+              }
+            }
+          ],
+          "next": "after",
+          "id": "floating-cargo-take-bale",
+          "intent": "bargain",
+          "outcome": "You take a bale, and the crew make room for it without being asked."
+        },
+        {
+          "text": "Leave them and keep the boat light.",
+          "effects": [
+            {
+              "flag": "left.bales"
+            }
+          ],
+          "next": "after",
+          "id": "floating-cargo-leave-bales",
+          "intent": "refuse",
+          "outcome": "You leave the bales where they float, and the master nods once."
+        }
+      ]
+    },
+    "lost-oar": {
+      "text": "An oar comes past the bow, blade up, turning slowly. It is a good oar, and there is a name cut into the loom. The master does not order anyone to take it. The crew look at it and then at the water behind it. The boat has oars enough.",
+      "beatArt": [
+        "art.travel.fishing-hull"
+      ],
+      "choices": [
+        {
+          "text": "Take the oar.",
+          "effects": [
+            {
+              "flag": "took.oar"
+            }
+          ],
+          "next": "after",
+          "id": "lost-oar-take-oar",
+          "intent": "probe",
+          "outcome": "You take the oar and read the name twice before you stow it."
+        },
+        {
+          "text": "Let it pass.",
+          "effects": [
+            {
+              "flag": "let.oar.pass"
+            }
+          ],
+          "next": "after",
+          "id": "lost-oar-let-pass",
+          "intent": "refuse",
+          "outcome": "You let it turn away, and the name stays with you longer than the wood would."
+        }
+      ]
+    },
+    "after": {
+      "text": "The wreck falls behind and the crossing takes up its ordinary work. Nobody in the crew says what they think of what you did, which is how they say it. The sea keeps its own account, and the boat keeps its course.",
+      "beatArt": [
+        "art.travel.words"
+      ],
+      "choices": [
+        {
+          "text": "Go back to your place.",
+          "next": null,
+          "id": "wreckage-back-place",
+          "intent": "reveal"
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "Three wreckage openings for one road archetype; invented."
+  }
+}

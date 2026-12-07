@@ -11,8 +11,8 @@
 import type { DestinationDef, PlaceDef, RegionDef, RouteDef } from '../content'
 import type { ContentIndex } from '../content'
 import type { GameState } from '../state'
-import { routeProblem } from '../world'
-import { project, type GeoBounds } from './geo'
+import { deriveRoute, plannedDays } from '../world'
+import { project, type GeoBounds } from '../geo'
 
 export interface MapPlaceView {
   id: string
@@ -30,11 +30,11 @@ export interface MapRouteView {
   name: string
   from: string
   to: string
-  /** The authored crossing, in 0–100 map units, from `from` to `to`. */
+  /** The crossing, in 0–100 map units, from `from` to `to`. */
   path: { x: number; y: number }[]
   open: boolean
   reason?: string
-  /** Days by the fastest authored mode. */
+  /** Days by the fastest mode, with distance, ground and pace applied. */
   days: number
   /** False when the crossing is known but its far end is not yet on the sketch. */
   drawn: boolean
@@ -104,6 +104,26 @@ export interface WorldMapView {
   places: MapPlaceView[]
   routes: MapRouteView[]
   features: MapFeatureView[]
+}
+
+/**
+ * The sketch's printed scale. Leagues and days per sketch unit are medians over the
+ * authored crossings, so the bar is read from the same `distance` and generated days
+ * the travel engine uses rather than from a decorative grid.
+ */
+export interface MapScaleView {
+  barUnits: number
+  leaguesPerUnit: number
+  daysPerUnit: number
+  leagues: number
+  days: number
+}
+
+/** One coarse fog cell. The grid is read from saved knowledge, not a hidden truth. */
+export interface MapFogCellView {
+  x: number
+  y: number
+  size: number
 }
 
 /**
@@ -248,19 +268,64 @@ function routeViews(
       }
     }
 
-    const problem = routeProblem(state, route, index)
+    // The crossing is read from the end the traveller is standing on, so a route
+    // home is drawn and named in the direction it will be taken.
+    const view = deriveRoute(state, route.id, index)
+    if (!view) {
+      return {
+        id: route.id,
+        name: route.name,
+        from: route.from,
+        to: route.to,
+        path: [],
+        open: false,
+        reason: 'This crossing has no ends.',
+        days: 0,
+        drawn: false,
+      }
+    }
+    const reversed = state.player.location === route.to
     return {
       id: route.id,
       name: route.name,
-      from: route.from,
-      to: route.to,
-      path: routePoints(route, index),
-      open: problem === null,
-      reason: problem ?? undefined,
-      days: Math.min(...route.modes.map((mode) => mode.days)),
-      drawn: onMap.has(route.from) && onMap.has(route.to),
+      from: view.from,
+      to: view.to,
+      path: routePoints(route, index, reversed),
+      open: view.open,
+      reason: view.reason,
+      days: view.days,
+      drawn: onMap.has(view.from) && onMap.has(view.to),
     }
   })
+}
+
+/**
+ * The fog grid. The whole sketch is fogged at the start; sight opens only the cells
+ * around a place the traveller knows. The store of known destinations is what is saved,
+ * so the grid replays from a save. Five-unit cells keep the edge from reading as a
+ * handful of huge blocks while still being cheap to draw.
+ */
+export function deriveFogGrid(state: GameState, index: ContentIndex): MapFogCellView[] {
+  const cell = 5
+  const sight = 9
+  const known = [...new Set([state.player.location, ...state.knowledge.knownDestinations])]
+    .map((id) => index.destinations.get(id))
+    .filter((destination): destination is DestinationDef => Boolean(destination))
+    .map((destination, position) => placePosition(destination, position))
+  const cells: MapFogCellView[] = []
+  for (let y = 0; y < 100; y += cell) {
+    for (let x = 0; x < 100; x += cell) {
+      const seen = known.some(
+        (point) =>
+          // A known place is never left inside a fog cell, even when it sits near the
+          // edge of its cell and the cell's centre is outside the sight radius.
+          (point.x >= x && point.x < x + cell && point.y >= y && point.y < y + cell) ||
+          Math.hypot(point.x - (x + cell / 2), point.y - (y + cell / 2)) <= sight,
+      )
+      if (!seen) cells.push({ x, y, size: cell })
+    }
+  }
+  return cells
 }
 
 /** Known destinations in authored order; the current place is always included. */
@@ -333,6 +398,55 @@ function regionView(
     y: centre.y,
     radius: region.mapRadius ?? 18,
     ...(region.geoBounds ? { bounds: region.geoBounds } : {}),
+  }
+}
+
+function pathLength(points: { x: number; y: number }[]): number {
+  let length = 0
+  for (let index = 1; index < points.length; index += 1) {
+    const from = points[index - 1]
+    const to = points[index]
+    if (!from || !to) continue
+    length += Math.hypot(to.x - from.x, to.y - from.y)
+  }
+  return length
+}
+
+function median(values: number[]): number {
+  if (values.length === 0) return 0
+  const sorted = [...values].sort((a, b) => a - b)
+  const middle = Math.floor(sorted.length / 2)
+  return sorted.length % 2 === 0
+    ? ((sorted[middle - 1] ?? 0) + (sorted[middle] ?? 0)) / 2
+    : (sorted[middle] ?? 0)
+}
+
+/**
+ * A printed bar of ten sketch units. Both figures come from authored crossings:
+ * the median leagues per unit and the median generated days per unit.
+ */
+export function deriveMapScale(state: GameState, index: ContentIndex): MapScaleView {
+  const leagues: number[] = []
+  const days: number[] = []
+  for (const route of index.routes.values()) {
+    if (!route.distance) continue
+    const length = pathLength(routePoints(route, index))
+    if (length < 0.25) continue
+    leagues.push(route.distance / length)
+    const planned = Math.min(
+      ...route.modes.map((mode) => plannedDays(state, route, mode)),
+    )
+    days.push(planned / length)
+  }
+  const barUnits = 10
+  const leaguesPerUnit = median(leagues) || 1
+  const daysPerUnit = median(days) || 1
+  return {
+    barUnits,
+    leaguesPerUnit,
+    daysPerUnit,
+    leagues: Math.max(1, Math.round(leaguesPerUnit * barUnits)),
+    days: Math.max(1, Math.round(daysPerUnit * barUnits)),
   }
 }
 

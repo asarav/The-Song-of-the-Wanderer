@@ -18,7 +18,7 @@ export interface StubContentOptions {
       }[]
     }
   >
-  routes?: Record<string, { closedWhen?: Condition }>
+  routes?: Record<string, { closedWhen?: Condition; from?: string; to?: string }>
   weights?: Record<string, number>
   fragile?: string[]
   afflictions?: Record<string, { treatments: string[] }>
@@ -44,6 +44,10 @@ export function stubContent(options: StubContentOptions = {}): DslContent {
     },
     routeExists: (id) => id in routes,
     routeClosedWhen: (id) => routes[id]?.closedWhen,
+    routeEnds: (id) => {
+      const route = routes[id]
+      return route?.from && route?.to ? { from: route.from, to: route.to } : undefined
+    },
     itemWeight: (id) => weights[id] ?? 1,
     goodFragile: (id) => (options.fragile ?? []).includes(id),
     afflictionTreatments: (id) => afflictions[id]?.treatments ?? [],
@@ -54,6 +58,12 @@ export function stubContent(options: StubContentOptions = {}): DslContent {
     languageExposure: () => null,
     destinationLanguages: () => [],
     contract: () => undefined,
+  conflict: () => undefined,
+  wild: () => undefined,
+  honor: () => undefined,
+  collapse: () => undefined,
+  power: () => undefined,
+  crime: () => undefined,
     hasObject: (id) => id in (options.objects ?? {}),
     objectInitial: (id) => options.objects?.[id],
   }

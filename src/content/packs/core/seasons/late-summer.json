@@ -11,15 +11,59 @@
   "weather": [
     {
       "id": "dust",
-      "text": "Dust hangs over the road and settles on everything."
+      "text": "Dust hangs over the road and settles on everything.",
+      "kind": "wind",
+      "weight": 140,
+      "riskDelta": 2
     },
     {
       "id": "low-streams",
-      "text": "The streams are low and the wells are watched."
+      "text": "The streams are low and the wells are watched.",
+      "kind": "heat",
+      "weight": 100,
+      "marketMultiplier": 1.04,
+      "riskDelta": 1
     },
     {
       "id": "heat",
-      "text": "The heat sits on the town until the sea breeze arrives."
+      "text": "The heat sits on the town until the sea breeze arrives.",
+      "kind": "heat",
+      "weight": 120,
+      "marketMultiplier": 1.03,
+      "riskDelta": 1
+    },
+    {
+      "id": "clear-hot",
+      "text": "There is no cloud and the sun is a white weight.",
+      "kind": "sun",
+      "weight": 80
+    },
+    {
+      "id": "brush-fire",
+      "text": "Smoke lies over the dry hills until the wind moves it.",
+      "kind": "fire",
+      "weight": 10,
+      "regions": [
+        "region.levant",
+        "region.anatolia",
+        "region.aegean"
+      ],
+      "marketMultiplier": 1.12,
+      "riskDelta": 5
+    },
+    {
+      "id": "first-squall",
+      "text": "A squall comes early out of a clear sky and the boats run for the shore.",
+      "kind": "storm",
+      "weight": 6,
+      "regions": [
+        "region.levant",
+        "region.cyprus",
+        "region.aegean"
+      ],
+      "marketMultiplier": 1.1,
+      "riskDelta": 4,
+      "blocksSea": true
     }
   ],
   "provenance": {

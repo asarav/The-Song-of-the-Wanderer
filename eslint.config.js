@@ -19,6 +19,7 @@ const ENGINE_MODULES = [
   'state',
   'testing',
   'time',
+  'geo',
   'views',
   'world',
 ]
@@ -41,7 +42,7 @@ const boundaryPatterns = ENGINE_MODULES.flatMap((module) => [
 
 export default tseslint.config(
   {
-    ignores: ['dist/**', 'node_modules/**', 'coverage/**', 'pnpm-lock.yaml'],
+    ignores: ['dist/**', 'node_modules/**', 'coverage/**', '.cache/**', 'pnpm-lock.yaml'],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,

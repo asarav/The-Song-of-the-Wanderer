@@ -30,6 +30,45 @@ function asCost(value: SupplyCost | undefined): SupplyCost {
   return { food: value?.food ?? 0, water: value?.water ?? 0 }
 }
 
+/** How each kind of ground takes a day's pace from the traveller. */
+const KIND_PACE: Record<RouteSegmentDef['kind'], number> = {
+  coast: 1,
+  'open-water': 1,
+  approach: 0.9,
+  road: 1.2,
+  river: 0.8,
+  pass: 0.65,
+}
+
+/** The weighted pace of the ground a crossing actually covers. */
+function terrainPace(route: RouteDef): number {
+  const segments = route.segments ?? []
+  let days = 0
+  let pace = 0
+  for (const segment of segments) {
+    const weight = segment.days ?? 1
+    days += weight
+    pace += weight * KIND_PACE[segment.kind]
+  }
+  return days > 0 ? pace / days : 1
+}
+
+/**
+ * How many days a crossing takes. Distance and the mode's own pace set it; the
+ * ground makes a road faster and a pass slower. A horse or the pace knack gives a
+ * better day's travel without inventing a second road.
+ */
+export function plannedDays(
+  state: GameState,
+  route: RouteDef,
+  mode: TravelModeDef,
+): number {
+  if (!route.distance || !mode.pace) return mode.days
+  const knack = knackHeld(state, 'knack.pace') ? 1.2 : 1
+  const pace = Math.max(0.1, mode.pace * terrainPace(route) * knack)
+  return Math.max(1, Math.ceil(route.distance / pace))
+}
+
 /** The content's cost for one leg, after the knacks the road has taught. */
 export function legCost(
   state: GameState,
@@ -63,9 +102,10 @@ export function planLegs(
   route: RouteDef,
   mode: TravelModeDef,
   departDay: number,
+  days: number = plannedDays(state, route, mode),
 ): JourneyLegPlan[] {
   const segments = route.segments ?? []
-  const arrival = departDay + mode.days
+  const arrival = departDay + days
 
   if (segments.length === 0) {
     return [
@@ -79,14 +119,14 @@ export function planLegs(
   }
 
   const weights = segments.map((segment) => segment.days ?? 1)
-  const total = weights.reduce((sum, days) => sum + days, 0)
+  const total = weights.reduce((sum, weight) => sum + weight, 0)
   let passed = 0
   return segments.map((segment, index) => {
     passed += weights[index] ?? 1
     const endsAt =
       index === segments.length - 1
         ? arrival
-        : departDay + Math.round((passed / total) * mode.days)
+        : departDay + Math.round((passed / total) * days)
     return {
       id: segment.id,
       name: segment.name,

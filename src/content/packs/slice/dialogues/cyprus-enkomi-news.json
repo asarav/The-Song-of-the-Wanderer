@@ -37,7 +37,7 @@
               }
             }
           ],
-          "outcome": "You tell him what the Ugarit market was paying. Something between you eases. Those who count such things will remember."
+          "outcome": "You tell him what the Ugarit market was paying."
         },
         {
           "id": "buy-answer",
@@ -53,7 +53,7 @@
               "money": -1
             }
           ],
-          "outcome": "You pay him for the Enkomi price. It costs you 1 shekel."
+          "outcome": "The shekel goes into his palm, and he gives you Enkomi's number without making you ask twice."
         },
         {
           "id": "refuse-news",

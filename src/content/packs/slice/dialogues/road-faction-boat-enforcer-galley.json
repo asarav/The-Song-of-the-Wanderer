@@ -1,0 +1,59 @@
+{
+  "id": "dlg.road.faction-boat.enforcer-galley",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "start": "enforcer-galley",
+  "nodes": {
+    "enforcer-galley": {
+      "text": "An enforcer's galley comes up in the afternoon with its oars short and even. The man in the stern asks for a name, not cargo, and reads it off a strip of clay to be sure of it.",
+      "beatArt": [
+        "art.travel.master-pays"
+      ],
+      "choices": [
+        {
+          "id": "give-them-the-name-they-ask-for",
+          "intent": "reveal",
+          "text": "Give them the name they ask for.",
+          "effects": [
+            {
+              "flag": "faction.boat.named"
+            }
+          ],
+          "outcome": "You give them the name. It is written down.",
+          "next": "after"
+        },
+        {
+          "id": "stand-at-the-rail-and-say-nothing",
+          "intent": "refuse",
+          "text": "Stand at the rail and say nothing.",
+          "effects": [
+            {
+              "health": -1
+            }
+          ],
+          "outcome": "You stand at the rail and say nothing.",
+          "next": "after"
+        }
+      ]
+    },
+    "after": {
+      "text": "The galley falls away toward its own shore. Its oars keep their beat. The master spits over the side and tells the crew to keep the sail full.",
+      "beatArt": [
+        "art.travel.empty-sea"
+      ],
+      "choices": [
+        {
+          "id": "watch-the-sail-fill",
+          "intent": "reveal",
+          "text": "Watch the sail fill.",
+          "next": null
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "A house boat enforcing a claim or a tribute is plausible; this boat, its sign and its clerk are invented."
+  }
+}

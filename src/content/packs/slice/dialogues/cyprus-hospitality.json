@@ -46,7 +46,7 @@
             }
           ],
           "next": "paid",
-          "outcome": "You pay her the three coppers. It costs you 3 shekels. You get your breath back."
+          "outcome": "The three coppers ring on the bench, and sleep takes you before the kiln is let down."
         },
         {
           "id": "owe-the-yard-a-morning",
@@ -71,7 +71,7 @@
                   "id": "char.cyprus.kinyras"
                 },
                 "kind": "favour",
-                "text": "Ada put a traveller up on the yard's account; Kinyras will call the morning due."
+                "text": "Ada put a traveler up on the yard's account; Kinyras will call the morning due."
               }
             },
             {
@@ -85,7 +85,7 @@
             }
           ],
           "next": "guest",
-          "outcome": "You answer: Owe the yard a morning. You get your breath back. The promise is made."
+          "outcome": "You get your breath back."
         },
         {
           "id": "take-the-inn",
@@ -131,6 +131,6 @@
     "sources": [
       "Late Cypriot workshop households, general"
     ],
-    "notes": "A smith's household putting up a traveller is plausible; Ada, her daughter, the dog and the terms are invented."
+    "notes": "A smith's household putting up a traveler is plausible; Ada, her daughter, the dog and the terms are invented."
   }
 }

@@ -1,0 +1,52 @@
+{
+  "id": "dlg.emar.temple-count.refused",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.emar.belessunu",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [
+      "Emar tablet corpus, temple and offering records, general"
+    ],
+    "notes": "The elders' procedure is documented in outline; the outcome and people are invented."
+  },
+  "start": "refused",
+  "nodes": {
+    "refused": {
+      "text": "The elders close the count on the palace copy. The clerk sandals his tablet and goes out through the gate with it under his arm. The temple's tablet stays on the bench, face down, until a boy comes to carry it.\n\nBēlessunu picks it up herself. \"The palace will send the copy to Carchemish,\" she says. \"It will say the temple agreed.\"",
+      "choices": [
+        {
+          "id": "leave",
+          "intent": "deflect",
+          "text": "Leave the yard.",
+          "effects": [
+            {
+              "settlePromise": {
+                "id": "promise.emar.count",
+                "status": "broken"
+              }
+            },
+            {
+              "journal": {
+                "entry": "journal.emar.count-failed"
+              }
+            },
+            {
+              "relationship": {
+                "character": "char.emar.belessunu",
+                "dimension": "trust",
+                "delta": -1
+              }
+            }
+          ],
+          "next": null,
+          "outcome": "You leave the yard with the promise broken and the palace copy already moving."
+        }
+      ],
+      "beatArt": [
+        "art.emar.elders-court",
+        "art.emar.belessunu"
+      ]
+    }
+  }
+}

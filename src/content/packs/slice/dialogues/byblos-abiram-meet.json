@@ -45,7 +45,7 @@
             }
           ],
           "next": "offer",
-          "outcome": "You say the two tallies cannot both be honest. The choice is made, and it will be remembered."
+          "outcome": "You say the two tallies cannot both be honest."
         },
         {
           "id": "ask-what-he-wants",
@@ -57,7 +57,7 @@
             }
           ],
           "next": "offer",
-          "outcome": "You ask what he wants from you. The choice is made, and it will be remembered."
+          "outcome": "You ask what he wants from you."
         }
       ],
       "beatArt": [
@@ -78,7 +78,7 @@
             }
           ],
           "next": "offer",
-          "outcome": "You ask why a stranger must carry it. The choice is made, and it will be remembered."
+          "outcome": "You ask why a stranger must carry it."
         },
         {
           "id": "refuse-the-errand",
@@ -90,7 +90,7 @@
             }
           ],
           "next": "offer",
-          "outcome": "You refuse to carry a letter you cannot read. The choice is made, and it will be remembered."
+          "outcome": "You refuse to carry a letter you cannot read."
         }
       ],
       "beatArt": [
@@ -114,7 +114,7 @@
             }
           ],
           "next": "offer",
-          "outcome": "You take the figure and the road with it. The choice is made, and it will be remembered."
+          "outcome": "You take the figure and the road with it."
         },
         {
           "id": "leave-the-figure",
@@ -126,7 +126,7 @@
             }
           ],
           "next": "offer",
-          "outcome": "You leave the figure where it is. The choice is made, and it will be remembered."
+          "outcome": "You leave the figure where it is."
         },
         {
           "id": "ask-the-canaanite-word",
@@ -141,7 +141,7 @@
             }
           ],
           "next": "close",
-          "outcome": "You ask him the Byblos word for the cedar count. The words come a little easier."
+          "outcome": "You ask him the Byblos word for the cedar count."
         }
       ],
       "beatArt": [
@@ -169,7 +169,7 @@
             }
           ],
           "next": "close",
-          "outcome": "You take the tally and go. Something between you eases."
+          "outcome": "You take the tally and go."
         },
         {
           "id": "leave-the-tally",
@@ -211,7 +211,7 @@
   "scene": {
     "goal": "Find out what the cedar broker is really selling",
     "obstacle": "Both of his tallies are internally honest",
-    "turn": "He offers the traveller a road errand instead of a contract",
+    "turn": "He offers the traveler a road errand instead of a contract",
     "stakes": "A brother at the ford and a name that can survive an audit",
     "want": "clear-name"
   },

@@ -3,19 +3,46 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "name": "See Sibtu to the island",
-  "issuer": { "kind": "faction", "id": "faction.ugarit.merchants" },
+  "issuer": {
+    "kind": "faction",
+    "id": "faction.ugarit.merchants"
+  },
   "kind": "escort",
-  "summary": "Travel with Sibtu to the Cypriot harbour and see her safely ashore.",
-  "goal": { "character": "char.ugarit.sibtu", "destination": "dest.cyprus" },
-  "terms": [{ "reward": 20, "deadlineDays": 8, "penalty": 5 }],
+  "summary": "Travel with Sibtu to the Cypriot harbor and see her safely ashore.",
+  "goal": {
+    "character": "char.ugarit.sibtu",
+    "destination": "dest.cyprus"
+  },
+  "terms": [
+    {
+      "reward": 20,
+      "deadlineDays": 8,
+      "penalty": 5
+    }
+  ],
   "onAccept": [
-    { "moveCharacter": { "character": "char.ugarit.sibtu", "to": "travelling" } }
+    {
+      "moveCharacter": {
+        "character": "char.ugarit.sibtu",
+        "to": "travelling"
+      }
+    }
   ],
   "onComplete": [
-    { "moveCharacter": { "character": "char.ugarit.sibtu", "to": "dest.cyprus" } }
+    {
+      "moveCharacter": {
+        "character": "char.ugarit.sibtu",
+        "to": "dest.cyprus"
+      }
+    }
   ],
   "onFail": [
-    { "moveCharacter": { "character": "char.ugarit.sibtu", "to": "dest.ugarit" } }
+    {
+      "moveCharacter": {
+        "character": "char.ugarit.sibtu",
+        "to": "dest.ugarit"
+      }
+    }
   ],
   "provenance": {
     "confidence": "fictional",

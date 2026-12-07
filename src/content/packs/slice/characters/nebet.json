@@ -24,27 +24,27 @@
     }
   ],
   "fears": [
-    "being replaced by someone with a better patron"
+    "the audit will find her own hand in the missing jar"
   ],
-  "contradiction": "They keep the count for others and keep their own count private.",
+  "contradiction": "She keeps the temple’s count honest and her own count short.",
   "voice": {
-    "register": "Working voice: concrete nouns, measured claims, no speeches.",
+    "register": "Temple clerk: counts first, opinions second, short sentences.",
     "address": [
       "you"
     ],
     "tics": [
-      "checking a tally that has already been checked"
+      "touching the second tablet before she answers"
     ],
     "avoid": [
       "grand statements",
       "confession"
     ],
     "sampleLines": [
-      "The count is the count. What you do with it is yours.",
-      "I have work before the light goes.",
-      "Ask the person who wrote it down, not the person who told you."
+      "The harbor count is not wrong. It is unfinished.",
+      "Bring me the sealed token, not the story.",
+      "The audit will ask who carried it."
     ],
-    "maxSentenceWords": 20
+    "maxSentenceWords": 18
   },
   "ties": [
     {

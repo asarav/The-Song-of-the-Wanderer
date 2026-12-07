@@ -1,0 +1,34 @@
+{
+  "id": "wild.forest",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The forest above the road",
+  "kind": "forest",
+  "actions": [
+    "forage",
+    "hunt"
+  ],
+  "variants": [
+    {
+      "id": "variant.wild.forest.day",
+      "weight": 2,
+      "title": "Under the pines",
+      "text": "The forest is loud with cicadas and nothing else."
+    },
+    {
+      "id": "variant.wild.forest.dusk",
+      "weight": 1,
+      "when": {
+        "collapsed": true
+      },
+      "title": "Under the pines after the collapse",
+      "text": "No one has cut wood here since the roads closed."
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Spec §19 (wild places)"
+    ]
+  }
+}

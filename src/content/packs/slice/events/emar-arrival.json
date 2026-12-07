@@ -2,9 +2,9 @@
   "id": "evt.emar.arrival",
   "pack": "pack.slice",
   "contentVersion": 1,
-  "kind": "storylet",
-  "title": "Arrival",
-  "description": "For a moment the gate is a gate and nothing more: a wall, a clerk, a road behind you. Then a man asks whether you have come to sell or to stay, and the day begins.",
+  "kind": "local",
+  "title": "The river gate",
+  "description": "For a moment the gate is a gate and nothing more: a wall, a clerk, a road behind you. Then Dagan-bēlu asks for a name, and the day begins.",
   "scope": {
     "destinations": [
       "dest.emar"
@@ -19,13 +19,11 @@
       }
     ]
   },
-  "priority": 20,
-  "major": false,
-  "cooldownDays": 5,
-  "pool": "arrival",
-  "tags": [
-    "arrival"
-  ],
+  "priority": 100,
+  "major": true,
+  "once": true,
+  "scene": "dlg.emar.dagan-belu.gate",
+  "place": "act.emar.gate",
   "effects": [
     {
       "flag": "emar.seen.arrival"
@@ -36,6 +34,6 @@
     "sources": [
       "Emar tablets and Late Bronze Age Euphrates trade, general"
     ],
-    "notes": "Daily detail and people are invented; the setting is documented."
+    "notes": "The gate list and its clerk are invented around documented Emar gate administration; the setting is documented."
   }
 }

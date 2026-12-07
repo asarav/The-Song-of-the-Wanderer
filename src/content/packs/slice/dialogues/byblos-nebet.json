@@ -5,47 +5,47 @@
   "speaker": "char.byblos.nebet",
   "start": "greet",
   "scene": {
-    "goal": "She keeps the temple’s second tally and has found a line that does not match the harbor’s.",
-    "obstacle": "A cedar broker wants the mismatch buried before the audit.",
-    "turn": "She shows the traveller the line instead of hiding it.",
-    "stakes": "Nebet’s place at the temple terrace, and whether the traveller is useful or merely passing.",
+    "goal": "She keeps the temple’s second tally and has found a jar the harbor wrote twice.",
+    "obstacle": "The broker who took the jar wants the count buried before the audit.",
+    "turn": "She shows the sealed token and asks the traveler to carry the temple’s copy.",
+    "stakes": "Nebet’s place in the temple household, and whether the audit names her or the broker.",
     "want": "temple-tally"
   },
   "nodes": {
     "greet": {
-      "text": "Nebet is at the temple terrace with the day’s work already half done. She shows the traveller the line instead of hiding it. She looks at the traveller’s hands before your face, the way people do when they are deciding what you can carry.\n\n\"I have a count that does not agree with itself,\" she says. \"You may listen, or you may go on.\"",
+      "text": "Cedar dust has settled into the joints of the terrace paving. Nebet kneels at a low bench with two counts open before her, one on a board and one on a tablet, and she touches the second tablet before she answers.\n\n\"The harbor wrote twelve jars of oil,\" she says. \"The temple wrote eleven. **The twelfth went somewhere**, and the audit comes tomorrow. You are not from the harbor, so the gate clerk will hear you.\"",
       "beatArt": [
-        "art.cyprus.inn-interior",
-        "art.ugarit.amnit"
+        "art.byblos.temple",
+        "art.byblos.nebet"
       ],
       "choices": [
         {
           "id": "ask-what-is-wrong",
           "intent": "probe",
-          "text": "Ask what does not agree.",
+          "text": "Ask which count is wrong.",
           "next": "account"
         },
         {
           "id": "offer-a-hand",
           "intent": "help",
-          "text": "Offer to look at the count with her.",
+          "text": "Offer to carry the temple’s copy to the harbor gate.",
           "next": "account"
         },
         {
           "id": "say-you-are-passing",
           "intent": "deflect",
-          "text": "Say you are only passing through.",
+          "text": "Say the audit is not your work.",
           "next": "close"
         }
       ]
     },
     "account": {
-      "text": "She turns the tablet or the tally so it faces the light. \"This line says one thing. The harbor says another. The temple will believe the harbor unless someone who is not from here says what they saw.\"\n\nShe does not offer money. She offers the count.",
+      "text": "Nebet turns the board so the harbor’s hand faces the light. The twelfth jar is entered against Abiram’s yard, and the temple’s copy has the same name crossed out.\n\n\"Abiram will say the jar was returned,\" she says. \"The seal says it was not. If I carry the count, the temple says I lost it. If you carry it, the harbor clerk must write what you saw.\"\n\nShe sets a broken clay token beside the line. It is the temple’s mark, and it is still sealed.",
       "choices": [
         {
           "id": "name-a-price",
           "intent": "bargain",
-          "text": "Name a fair price for the morning.",
+          "text": "Name the fee for carrying a temple count.",
           "effects": [
             {
               "flag": "byblos.temple-tally.met"
@@ -59,12 +59,12 @@
             }
           ],
           "next": "close",
-          "outcome": "You name a fair price for the morning. Something between you eases."
+          "outcome": "She marks the fee on the board and tells you which gate takes the temple’s copy."
         },
         {
           "id": "take-the-count",
           "intent": "help",
-          "text": "Take the count and say you will carry it.",
+          "text": "Take the temple’s copy and say you will carry it.",
           "effects": [
             {
               "flag": "byblos.temple-tally.met"
@@ -78,18 +78,18 @@
             }
           ],
           "next": "close",
-          "outcome": "You take the count and say you will carry it. Something between you eases."
+          "outcome": "You take the temple’s copy. She weights it with a stone so the wind cannot move it."
         },
         {
           "id": "leave-it",
           "intent": "refuse",
-          "text": "Leave the count with her.",
+          "text": "Leave the count on her bench.",
           "next": "close"
         },
         {
           "id": "pay-for-the-rendering",
           "intent": "cost",
-          "text": "Pay the temple fee to hear the harbor clerk’s Akkadian in plain Ugaritic.",
+          "text": "Pay one shekel to hear the harbor clerk’s Akkadian in plain Ugaritic.",
           "conditions": {
             "moneyAtLeast": 1
           },
@@ -106,7 +106,7 @@
             }
           ],
           "next": "close",
-          "outcome": "You pay the temple fee to hear the harbor clerk’s Akkadian in plain Ugaritic. It costs you 1 shekel. The words come a little easier."
+          "outcome": "You pay one shekel to hear the harbor clerk’s Akkadian in plain Ugaritic."
         },
         {
           "id": "ask-about-the-second-tally",
@@ -122,16 +122,17 @@
             }
           ],
           "next": "close",
-          "outcome": "You ask what the second tally is kept for. You keep what you learned."
+          "outcome": "She tells you the second tally is the one the temple keeps for itself."
         }
       ],
       "beatArt": [
-        "art.cyprus.copper-board",
-        "art.cyprus.good-copper"
+        "art.byblos.nebet",
+        "art.byblos.market",
+        "art.byblos.temple"
       ]
     },
     "close": {
-      "text": "She puts the count away. \"The road will tell you whether I was right,\" she says, and goes back to work.",
+      "text": "Nebet sets the board face down and presses the seal flat with her thumb. \"The gate clerk will ask why a stranger carries a temple count,\" she says. \"Tell him the truth. A lie costs more than the truth in a town that writes everything down.\"\n\nShe turns back to the tablets before you reach the stair.",
       "choices": [
         {
           "id": "go-on",
@@ -141,7 +142,8 @@
         }
       ],
       "beatArt": [
-        "art.cyprus.inn-interior"
+        "art.byblos.temple",
+        "art.byblos.nebet"
       ]
     }
   },

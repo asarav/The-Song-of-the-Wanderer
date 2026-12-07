@@ -2,10 +2,10 @@
  * Interface consistency.
  *
  * The screen cannot grow a second way to draw a picture, a second way to navigate a
- * port, or a list that goes past its budget as new places and roads are authored.
+ * place, or a list that goes past its budget as new places and roads are authored.
  *
  * The measure is structural: a single picture component, no screen-sized picture rules,
- * the sticky port heading, the collapsed roads fold, the content budgets in
+ * the chart world, its rail sheets and reading layer, the content budgets in
  * `content/ui-budgets.json`, and one map renderer. Viewport heights are measured live in
  * this run by `ui-measure.ts`; this gate refuses a screen that grew past its ceiling.
  *
@@ -15,6 +15,7 @@
 import { readFile, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
 
+import { MEASURE_SCREENS } from '../src/ui/measureScreens'
 import { loadContent } from './simulate'
 
 export interface Budgets {
@@ -35,23 +36,8 @@ export interface Budgets {
 /** The heights measured by `ui-measure.ts` in this run. */
 export type LiveMeasurements = Record<string, Record<string, number>>
 
-export const SCREENS = [
-  'destination',
-  'market',
-  'cargo',
-  'map',
-  'routes',
-  'journey',
-  'characters',
-  'status',
-  'factions',
-  'languages',
-  'journal',
-  'codex',
-  'settings',
-  'place',
-  'scene',
-]
+/** One list for what is rendered, measured and budgeted. */
+export const SCREENS: readonly string[] = MEASURE_SCREENS
 
 /**
  * The compact pictures that are allowed to keep their own small measure. Every other
@@ -66,13 +52,12 @@ export const THUMBNAIL_CLASSES = ['portrait', 'speaker-portrait', 'good-thumb', 
  */
 export const PICTURE_DECLARATIONS: Record<string, Record<string, string>> = {
   '.art-plate': {
-    width: 'auto',
-    'max-width': '100%',
-    'max-height': '14rem',
+    width: '100%',
+    height: 'auto',
   },
-  '.art-plate-place': { 'max-height': '9.5rem' },
-  '.art-plate-portrait': { 'max-height': '14rem' },
-  '.art-plate-good': { 'max-height': '12rem' },
+  '.art-plate-place': { width: '100%' },
+  '.art-plate-portrait': { width: '100%' },
+  '.art-plate-good': { width: '100%' },
   '.portrait': { width: '2.9rem', height: '2.9rem', 'object-fit': 'cover' },
   '.speaker-portrait': { width: '4.2rem', height: '4.2rem' },
   '.good-thumb': { width: '44px', height: '44px', 'object-fit': 'cover' },
@@ -212,33 +197,33 @@ export function budgetProblems(budgets: Budgets, live: LiveMeasurements): string
 }
 
 /**
- * The card under the map, read for a port the traveller has not stood in and for the
- * one they stand in. A port nobody told them about must say prices are learned by
- * standing in it, and must never name a price it never earned; the port under their
- * feet says so plainly. The card is the "plan a run" surface, so this is the check
- * that a told figure is a tip and not the market's truth.
+ * The chart reading, read for a port the traveller has not stood in and for the one
+ * they stand in. A port nobody told them about must say prices are learned by standing
+ * in it, and must never name a price it never earned; the port under their feet says so
+ * plainly. The reading is the "plan a run" surface, so this is the check that a told
+ * figure is a tip and not the market's truth.
  */
 export function cardProblems(cards: Record<string, string>): string[] {
   const errors: string[] = []
   const unvisited = cards['dest.cyprus']
   if (!unvisited) {
-    errors.push('the map card did not render for a chosen place (dest.cyprus)')
+    errors.push('the chart reading did not render for a chosen place (dest.cyprus)')
   } else {
     if (!unvisited.includes('Cyprus')) {
-      errors.push('the map card for dest.cyprus does not name Cyprus')
+      errors.push('the chart reading for dest.cyprus does not name Cyprus')
     }
     if (!unvisited.includes('learned by standing in it')) {
-      errors.push("the map card no longer says a market's prices are learned by standing in it")
+      errors.push("the chart reading no longer says a market's prices are learned by standing in it")
     }
     if (unvisited.includes('shekels there')) {
-      errors.push('the map card names a price at a port the traveller has not stood in')
+      errors.push('the chart reading names a price at a port the traveller has not stood in')
     }
   }
   const current = cards['dest.ugarit']
   if (!current) {
-    errors.push('the map card did not render for the port the traveller stands in (dest.ugarit)')
+    errors.push('the chart reading did not render for the port the traveller stands in (dest.ugarit)')
   } else if (!current.includes('You are standing here')) {
-    errors.push('the map card does not say the traveller is standing in dest.ugarit')
+    errors.push('the chart reading does not say the traveller is standing in dest.ugarit')
   }
   return errors
 }
@@ -246,22 +231,210 @@ export function cardProblems(cards: Record<string, string>): string[] {
 export function layoutProblems(app: string, css: string): string[] {
   const errors: string[] = []
   const flat = css.replace(/\s+/g, ' ')
+  // The chart is the world. There is no page under it: the map fills the window,
+  // readings open on top of it, and the four ledgers are full screens of their own.
   for (const rule of [
-    '.destination-head { position: sticky;',
-    '.destination-place-list { display: grid;',
-    '.place-tabs {',
-    '.roads-out {',
+    '.map-world {',
+    '.map-canvas {',
+    '.map-hud {',
+    '.map-inspector {',
+    '.stage-ledger {',
+    '.ledger-screen {',
+    '.game-scene {',
+    '.dialog-panel {',
   ]) {
-    if (!flat.includes(rule)) errors.push(`missing layout contract: ${rule}`)
+    if (!flat.includes(rule)) errors.push(`missing chart-world contract: ${rule}`)
   }
-  if (!app.includes('<header className="destination-head">')) {
-    errors.push('the port has no sticky heading')
+  if (!app.includes('<h1 className="sr-only">Map of {here}</h1>')) {
+    errors.push('the chart has no accessible place heading')
   }
-  if (!app.includes('<details className="roads-out">')) {
-    errors.push('the roads out are not a deliberate fold')
+  if (!app.includes("' has-reading'")) {
+    errors.push('the map has no reading-margin state')
+  }
+  if (!app.includes('aria-label="World zoom"')) {
+    errors.push('the world chart has no zoom controls')
+  }
+  if (!app.includes('<DedicatedScreen label="Journal">')) {
+    errors.push('the Journal is not a dedicated screen')
+  }
+  if (app.includes('RailSheet')) {
+    errors.push('the traveller ledgers are still rail sheets over the chart')
+  }
+  if (app.includes('The coast')) {
+    errors.push('the retired coast depth is still in the chart')
+  }
+  const retired = [
+    'destination',
+    'place',
+    'night',
+    'routes',
+    'journey',
+    'status',
+    'codex',
+    'factions',
+    'languages',
+    'save',
+    'market',
+  ]
+  for (const page of retired) {
+    if (new RegExp(`screen === '${page}'\\s*\\?\\s*<`).test(app)) {
+      errors.push(`the retired ${page} page is still routed as a top-level screen`)
+    }
+  }
+  // One building, one control: the sketch mark itself opens the reading. A second
+  // list of the same places beside the chart is exactly what the world view retired.
+  if (!app.includes('onVisit={(entry) => {')) {
+    errors.push('the sketch mark does not open the place reading')
+  }
+  if (!app.includes('onHover={setHoveredMark}')) {
+    errors.push('the quarter marks do not feed the chart reading on hover')
+  }
+  if (!app.includes('onHover={setHoveredPlace}')) {
+    errors.push('the world marks do not feed the chart reading on hover')
+  }
+  if (app.includes('map-place-list') || app.includes('travel-direct')) {
+    errors.push('places are still listed beside the chart instead of inside it')
+  }
+  if (app.includes('function Place()') || app.includes('<Place />')) {
+    errors.push('the retired Place page is still rendered')
+  }
+  if (!app.includes('<Market onClose=')) {
+    errors.push('the market is not a sheet inside the cockpit')
+  }
+  if (!app.includes('roadsOpen || travelRoute')) {
+    errors.push('the chosen crossing is not read as a sheet over the chart')
   }
   if (!(app.match(/<Sketch\b/g) ?? []).length) errors.push('the map has no shared Sketch renderer')
   if (app.includes('<RegionalSketch')) errors.push('a second map renderer exists')
+  if (!/\.map-journey\s*\{[^}]*inset:\s*0 0 0 var\(--rail-w\)/.test(flat)) {
+    errors.push('the crossing is not offset past the traveller rail')
+  }
+  const navRules = [...css.matchAll(/\.game-atlas \.sidebar \.nav\s*\{([^}]*)\}/g)]
+  if (!navRules.some((rule) => /flex-direction:\s*row/.test(rule[1] ?? ''))) {
+    errors.push('the tablet rail navigation is still a column')
+  }
+  return errors
+}
+
+/**
+ * The palette is one owner per surface. A surface token must be painted once and
+ * only once, no artwork or UI may be filtered or blended, and the title must own a
+ * solid warm band rather than a wash over the picture. This catches the shortcut the
+ * old palette used: a second layer that tints a surface instead of fixing it.
+ */
+export function surfaceProblems(css: string): string[] {
+  const errors: string[] = []
+  const flat = css.replace(/\/\*[\s\S]*?\*\//g, '')
+  for (const retired of ['.backdrop-wash', '.backdrop-grain']) {
+    if (flat.includes(retired)) errors.push(`the retired overlay ${retired} is still present`)
+  }
+  for (const effect of ['mix-blend-mode', 'background-blend-mode']) {
+    if (flat.includes(effect)) errors.push(`a ${effect} shortcut is still present`)
+  }
+  if (/(?:^|[;{]\s*)(?:-webkit-)?(?:backdrop-)?filter\s*:/.test(flat)) {
+    errors.push('a CSS filter or backdrop-filter is still present')
+  }
+  if (/\b(title-menu|title-shell)::before\b/.test(flat)) {
+    errors.push('the title still uses a pseudo-element as a scrim')
+  }
+  if (/\/\* --- (?:deep Mediterranean palette|middle ground)/.test(css)) {
+    errors.push('a superseded palette block is still present')
+  }
+  if ((css.match(/\/\* --- palette:/g) ?? []).length !== 1) {
+    errors.push('the palette must have one authoritative block')
+  }
+
+  const surfaces = [
+    'title',
+    'title-panel',
+    'cockpit',
+    'chart',
+    'chart-frame',
+    'stone',
+    'ledger-back',
+    'local-map',
+    'art-frame',
+  ]
+  for (const surface of surfaces) {
+    const pattern = new RegExp(
+      `background(?:-color)?\\s*:\\s*var\\(--surface-${surface}\\)`,
+      'g',
+    )
+    const owners = flat.match(pattern)?.length ?? 0
+    if (owners !== 1) {
+      errors.push(`surface --surface-${surface} has ${owners} owners; expected one`)
+    }
+  }
+
+  const titleRule = [...flat.matchAll(/([^{}]+)\{([^{}]*)\}/g)].find((rule) =>
+    /(?:^|,\s*)\.title-shell\s*(?:,|$)/.test((rule[1] ?? '').trim()) &&
+    /background(?:-color)?\s*:\s*var\(--surface-title\)/.test(rule[2] ?? ''),
+  )
+  if (!titleRule) errors.push('the title has no solid --surface-title owner')
+
+  // The local frame is inside .map-canvas; a chart-frame rule that still matches it
+  // would paint the local map a second time, even though the chart token itself has one
+  // declaration. The local surface must win by selector, not by a later override.
+  const chartFrameMatchesLocal = [...flat.matchAll(/([^{}]+)\{([^{}]*)\}/g)].some(
+    (rule) =>
+      (rule[1] ?? '').includes('.map-canvas .map-frame') &&
+      !(rule[1] ?? '').includes(':not(.map-frame-local)') &&
+      /background(?:-color)?\s*:\s*var\(--surface-chart-frame\)/.test(rule[2] ?? ''),
+  )
+  if (chartFrameMatchesLocal) {
+    errors.push('the chart-frame surface also paints the local map')
+  }
+
+  // A token count alone cannot see a literal second owner or a pseudo-element scrim.
+  // Walk the surface selectors and require their backgrounds to be the named tokens.
+  const ownedSelectors = new Set([
+    '.panel',
+    '.scene',
+    '.art-plate',
+    '.portrait',
+    '.good-thumb',
+    '.map-place-thumb-wrap',
+    '.map-frame',
+    '.sidebar',
+    '.game-atlas .sidebar',
+    '.game-scene .sidebar',
+    '.ledger-screen',
+    '.dialog-panel',
+    '.title-shell',
+  ])
+  const splitSelector = (selector: string): string[] => {
+    const parts: string[] = []
+    let depth = 0
+    let start = 0
+    for (let index = 0; index < selector.length; index += 1) {
+      const char = selector[index]
+      if (char === '(') depth += 1
+      else if (char === ')') depth = Math.max(0, depth - 1)
+      else if (char === ',' && depth === 0) {
+        parts.push(selector.slice(start, index).trim())
+        start = index + 1
+      }
+    }
+    parts.push(selector.slice(start).trim())
+    return parts.filter(Boolean)
+  }
+  for (const rule of flat.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    const selector = (rule[1] ?? '').trim()
+    const body = rule[2] ?? ''
+    for (const part of splitSelector(selector)) {
+      const isMapFrame = /(^|[\s>])\.map-frame(?:\s|:|\.|$)/.test(part) && !part.includes('.map-frame-label')
+      if (!ownedSelectors.has(part) && !isMapFrame) continue
+      if (/background(?:-color|-image)?\s*:/.test(body) && !/var\(--surface-/.test(body)) {
+        errors.push(`surface ${part} still has a non-token background`)
+      }
+      if (/::(?:before|after)\b/.test(part)) {
+        errors.push(`surface ${part} uses a pseudo-element overlay`)
+      }
+      if (/box-shadow\s*:[^;]*\binset\b/.test(body)) {
+        errors.push(`surface ${part} still has an inset shadow`)
+      }
+    }
+  }
   return errors
 }
 
@@ -283,10 +456,10 @@ async function main(): Promise<void> {
   const css = await readFile('src/ui/theme.css', 'utf8')
   const budgets = JSON.parse(await readFile('content/ui-budgets.json', 'utf8')) as Budgets
   const index = await loadContent()
-  const { measureScreens, mapCardTexts } = await import('./ui-measure')
-  const live = await measureScreens()
-  // The chosen place comes from the address, so the card check never needs a pointer.
-  const cards = await mapCardTexts(['dest.cyprus', 'dest.ugarit'])
+  const { measureUi } = await import('./ui-measure')
+  // One browser and one page load cover the screens and the cards; the place is chosen
+  // through the store seam, so the card check never needs a pointer.
+  const { live, cards } = await measureUi(['dest.cyprus', 'dest.ugarit'])
 
   for (const [screen, row] of Object.entries(live)) {
     process.stdout.write(
@@ -299,6 +472,7 @@ async function main(): Promise<void> {
     ...budgetProblems(budgets, live),
     ...cardProblems(cards),
     ...pictureProblems(await uiFiles(), css),
+    ...surfaceProblems(css),
     ...layoutProblems(app, css),
   ]
 
@@ -325,7 +499,7 @@ async function main(): Promise<void> {
 
   for (const error of errors) process.stdout.write(`ui:check ${error}\n`)
   process.stdout.write(
-    `ui:check - ${index.destinations.size} ports, ${index.routes.size} roads, ${errors.length} problems\n`,
+    `ui:check - ${index.destinations.size} places, ${index.routes.size} roads, ${errors.length} problems\n`,
   )
   if (errors.length > 0) process.exitCode = 1
 }

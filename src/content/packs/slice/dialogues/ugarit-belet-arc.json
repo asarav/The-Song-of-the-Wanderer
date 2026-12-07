@@ -33,7 +33,7 @@
       ]
     },
     "choice": {
-      "text": "The choice is narrow and plain. The steward will have the line copied onto the temple text and sung from the board, not from her mouth. The scribe waits with the wax board in sight, and the room has stopped pretending to be busy.\n\n\"A copy can be corrected a word at a time,\" Belet says. \"A singing cannot. That is why he wants it.\"",
+      "text": "The steward holds the wax board flat against his chest. The scribe has already cut the first line into it. Belet stands with the drum against her hip, and the court waits to hear which version will be sung.\n\n\"A copy can be corrected a word at a time,\" Belet says. \"A singing cannot. That is why he wants it.\"",
       "choices": [
         {
           "id": "sing-the-line",
@@ -51,8 +51,7 @@
               }
             }
           ],
-          "next": "settled",
-          "outcome": "You answer: Sing the line where the court can hear it. Something between you eases."
+          "next": "settled"
         },
         {
           "id": "pay-for-the-copy",
@@ -74,7 +73,7 @@
             }
           ],
           "next": "settled-copied",
-          "outcome": "You pay the scribe to copy the line. It costs you 3 shekels."
+          "outcome": "You put three shekels in the scribe’s hand. He writes the line onto the board without looking at Belet."
         },
         {
           "id": "hold-the-court",
@@ -99,7 +98,7 @@
             }
           ],
           "next": "settled-forced",
-          "outcome": "You stand in the court until the steward agrees to a copy. The effort costs you. Something between you cools."
+          "outcome": "You stand in the court until the steward agrees to a copy."
         },
         {
           "id": "give-way",
@@ -110,8 +109,7 @@
               "flag": "belet.refused"
             }
           ],
-          "next": "refused",
-          "outcome": "You answer: Let the steward have it his way. The choice is made, and it will be remembered."
+          "next": "refused"
         },
         {
           "id": "walk-away",
@@ -128,7 +126,7 @@
             }
           ],
           "next": null,
-          "outcome": "You leave before the choice is made. It goes into the journal."
+          "outcome": "You leave before the choice is made."
         }
       ],
       "beatArt": [
@@ -137,7 +135,7 @@
       ]
     },
     "settled": {
-      "text": "The court hears the line in Belet's voice, and the steward has to keep it in the hymn because there is nothing written for him to correct. Belet sings it that night and the choir follows her.\n\n\"The next feast will be different,\" she says. \"Different is not the same as better.\"",
+      "text": "The court hears the line in Belet’s voice, and the steward has to keep it in the hymn because there is nothing written for him to correct. She sings it that night and the choir follows her.\n\n\"The next feast will be different,\" she says. \"Different is not the same as better.\"",
       "choices": [
         {
           "id": "leave",
@@ -167,7 +165,7 @@
       ]
     },
     "settled-forced": {
-      "text": "The steward writes the line because the court is watching and he will not have a scene at the evening offering. The temple gets its copy, and the copy is the version the choir will learn.\n\n\"You stood where he could see you,\" Belet says. \"He will not forget that. Neither will I.\"",
+      "text": "The court is watching, so the steward writes the line. He will not have a scene at the evening offering. The temple gets its copy, and the copy is the version the choir will learn.\n\n\"You stood where he could see you,\" Belet says. \"He will not forget that. Neither will I.\"",
       "choices": [
         {
           "id": "leave-forced",
@@ -197,7 +195,7 @@
       ]
     },
     "close": {
-      "text": "The room goes back to its work. The choice is still there when you look back, but it is no longer yours to make.",
+      "text": "The court returns to its business. Belet is still holding the drum, and the last line is still in the air.",
       "choices": [
         {
           "id": "go",

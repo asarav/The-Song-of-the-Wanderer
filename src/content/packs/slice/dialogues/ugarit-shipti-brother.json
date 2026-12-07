@@ -1,0 +1,52 @@
+{
+  "id": "dlg.ugarit.shipti-brother",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "start": "harbor",
+  "nodes": {
+    "harbor": {
+      "text": "The harbor is between boats. A man sits on an upturned trough with a net across his knees, and when you ask for the brother of the woman who keeps the loom on Cyprus, he does not look surprised.\n\n\"That would be me,\" he says. \"What has she sent?\"\n\nThe net does not move in his hands.",
+      "beatArt": [
+        "art.ugarit.harbour",
+        "art.ugarit.market",
+        "art.ugarit.mole"
+      ],
+      "choices": [
+        {
+          "id": "tell-him-she-has-not-forgiven",
+          "intent": "help",
+          "text": "Tell him she has not forgiven him.",
+          "effects": [
+            {
+              "settlePromise": {
+                "id": "promise.shipti.brother"
+              }
+            }
+          ],
+          "outcome": "He takes it with both hands and holds it a moment before he answers. \"Three years,\" he says. \"She can hold a grudge longer than a warp.\" He works the net once through his hands. \"Tell her the loom can stay unsold. Tell her I said it, not the harbor.\" Then he goes back to the net, and the conversation is over.",
+          "next": null
+        },
+        {
+          "id": "keep-the-words",
+          "intent": "deflect",
+          "text": "Decide not to carry it after all.",
+          "effects": [
+            {
+              "settlePromise": {
+                "id": "promise.shipti.brother",
+                "status": "broken"
+              }
+            }
+          ],
+          "outcome": "You leave him with the net and no word from his sister. He does not call after you. On the walk back, the promise weighs on you; you have put it down in the wrong place.",
+          "next": null
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Shipti's brother and this harbor meeting are invented. A harbor worker in Late Bronze Age Ugarit is plausible."
+  }
+}

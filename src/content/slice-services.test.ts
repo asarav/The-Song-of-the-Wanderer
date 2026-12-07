@@ -22,7 +22,8 @@ const index: ContentIndex = loadContentIndex()
 
 function state(overrides: Partial<Parameters<typeof createInitialState>[0]> = {}): GameState {
   return createInitialState({
-    seed: 'slice-services',
+    // A calm day: this fixture tests booking, not the weather's sea closure.
+    seed: 'slice-services-calm',
     location: 'dest.ugarit',
     money: 20,
     capacity: 20,
@@ -178,28 +179,6 @@ describe('the Cyprus crossing services', () => {
     expect(first.events.map((entry) => entry.event)).toEqual(
       second.events.map((entry) => entry.event),
     )
-  })
-
-  it('cancels the palace errand for a traveller who forced the checkpoint, refunding the fare once', () => {
-    const booked = book(state({ money: 5 }), PALACE)
-    expect(booked.rejected).toBeUndefined()
-    expect(booked.state.narrative.booking?.departureDay).toBe(3)
-
-    booked.state.player.flags['passed.checkpoint.by-force'] = true
-    const waited = reduce(booked.state, { type: 'advanceTime', days: 3 }, index)
-    expect(waited.events.map((entry) => entry.event.type)).toContain('PassageCancelled')
-    expect(waited.state.narrative.booking).toBeNull()
-    expect(waited.state.player.money).toBe(5)
-  })
-
-  it('refuses to sell the palace berth to a traveller who forced the checkpoint', () => {
-    const flagged = state({ money: 5 })
-    flagged.player.flags['passed.checkpoint.by-force'] = true
-    const refused = book(flagged, PALACE)
-
-    expect(refused.rejected?.reason).toContain('checkpoint')
-    expect(refused.state.player.money).toBe(5)
-    expect(refused.state.narrative.booking).toBeNull()
   })
 
   it('delays the merchant sailing when its grain is late, and says so', () => {

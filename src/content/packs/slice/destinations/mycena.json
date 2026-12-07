@@ -6,7 +6,7 @@
   "kind": "city",
   "art": "art.mycena.hero",
   "region": "region.aegean",
-  "intro": "The road comes up through the Argolid between olive slopes and dry stone walls, and then the citadel is above you: a wall of enormous blocks, a gate with two lions over it, and a ramp that turns before it lets you in. \n\nInside, the palace is smaller than the wall promises and busier than it looks from below. A steward counts jars; a smith argues about tin; a woman in a blue robe waits beside a doorway and does not say for whom. From the top of the citadel you can see the whole plain to the sea. This is the far end of the road you have been travelling. It is not an end.",
+  "intro": "The road comes up through the Argolid between olive slopes and dry stone walls, and then the citadel is above you: a wall of enormous blocks, a gate with two lions over it, and a ramp that turns before it lets you in. \n\nInside, the palace is smaller than the wall promises and busier than it looks from below. A steward counts jars; a smith argues about tin; a woman in a blue robe waits beside a doorway and does not say for whom. From the top of the citadel you can see the whole plain to the sea. This is the far end of the road you have been traveling. It is not an end.",
   "languages": [
     "lang.mycenean-greek"
   ],
@@ -128,7 +128,7 @@
   },
   "night": {
     "art": "art.land.levant",
-    "text": "The gate is shut, the market is empty, and the last lamp is carried in from the road.",
+    "text": "The gate is shut. The hill is quiet except for the dogs, and the last lamp is carried up to the hall.",
     "events": [
       {
         "event": "evt.act1.mycena.evening",

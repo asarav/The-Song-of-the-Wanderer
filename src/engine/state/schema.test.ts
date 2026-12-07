@@ -397,6 +397,7 @@ describe('the persisted shape', () => {
         obligations: state.player.obligations,
         flags: state.player.flags,
         knacks: state.player.knacks,
+        honor: state.player.honor,
       },
       knowledge: state.knowledge,
       narrative: state.narrative,
@@ -444,6 +445,7 @@ describe('the persisted shape', () => {
         obligations: [],
         flags: {},
         knacks: [],
+        honor: 50,
       },
       knowledge: {
         entries: [],
@@ -470,6 +472,11 @@ describe('the persisted shape', () => {
         contracts: [],
         passes: [],
         storyletCooldowns: {},
+        power: null,
+        collapse: null,
+        conflict: null,
+        wild: null,
+        witness: null,
       },
       world: {
         objects: [],

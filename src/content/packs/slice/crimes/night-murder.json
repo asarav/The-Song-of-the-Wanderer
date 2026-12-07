@@ -1,0 +1,35 @@
+{
+  "id": "crime.levant.night-murder",
+  "title": "The night in the high city",
+  "text": "A knife in a lane of the high city, where the walls keep the sound in.",
+  "kind": "murder",
+  "faction": "faction.ugarit.palace",
+  "wilds": [
+    "forest",
+    "ruin"
+  ],
+  "witnessed": {
+    "not": {
+      "flag": "road.empty"
+    }
+  },
+  "payoff": {
+    "silver": 2
+  },
+  "response": {
+    "encounter": "conflict.ugarit.guards",
+    "rival": "faction.hattusa.court"
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Authored violence, never a required act; the witness condition is content."
+  },
+  "offer": {
+    "risk": "If anyone is watching, the palace watch answers and the Hattusa court is pleased.",
+    "payoff": "2 shekels."
+  },
+  "places": [
+    "act.ugarit.high-city"
+  ]
+}

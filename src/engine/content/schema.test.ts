@@ -83,6 +83,75 @@ describe('RouteSchema', () => {
  * exhaustive: adding a folder to `ENTITY_SCHEMAS` fails to compile until a sample exists.
  */
 const samples: Record<EntityFolder, Record<string, unknown>> = {
+  wilds: {
+    id: 'wild.test',
+    title: 'A test wood',
+    kind: 'forest',
+    actions: ['forage'],
+    variants: [{ id: 'variant.test', weight: 1, title: 'Under the pines', text: 'Quiet.' }],
+    provenance: { confidence: 'fictional', sources: [] },
+  },
+  honors: {
+    id: 'honor.test',
+    kind: 'deed',
+    title: 'A test hand',
+    text: 'A test hand.',
+    deed: 'helped',
+    provenance: { confidence: 'fictional', sources: [] },
+  },
+  epiloguePowers: {
+    id: 'power.test.road',
+    title: 'A test power',
+    text: 'It costs a night.',
+    costText: 'Costs 6 silver and 1 day.',
+    act: 'epilogue',
+    costs: { silver: 6, days: 1 },
+    effects: [],
+    review: { owner: 'narrative owner' },
+    provenance: { confidence: 'fictional', sources: [] },
+  },
+  crimes: {
+    id: 'crime.test',
+    title: 'A test theft',
+    text: 'A test theft.',
+    kind: 'steal',
+    faction: 'faction.ugarit.palace',
+    destinations: ['dest.ugarit'],
+    witnessed: { flag: 'market.busy' },
+    offer: { risk: 'A test risk.', payoff: '1 shekel.' },
+    response: { encounter: 'conflict.ugarit.guards' },
+    provenance: { confidence: 'fictional', sources: [] },
+  },
+  collapses: {
+    id: 'collapse.test',
+    title: 'A test winter',
+    text: 'The road closes.',
+    region: 'region.levant',
+    closes: ['route.ugarit-cyprus'],
+    opens: ['route.ugarit-inland'],
+    loses: {},
+    scatters: [],
+    reforms: [],
+    threads: [{ thread: 'contract.test', fate: 'kept' }],
+    provenance: { confidence: 'fictional', sources: [] },
+  },
+  conflicts: {
+    id: 'conflict.test',
+    title: 'A test encounter',
+    enemy: {
+      id: 'enemy.test',
+      name: 'A road watch',
+      kind: 'person',
+      body: 3,
+      wits: 2,
+      presence: 3,
+      morale: 4,
+      condition: 4,
+    },
+    variants: [{ id: 'variant.test', weight: 1, title: 'At the narrows', text: 'Two men wait.' }],
+    loot: [],
+    provenance,
+  },
   climates: { id: 'climate.test', name: 'Coastal Levant', provenance },
   religions: {
     id: 'religion.test',
@@ -326,7 +395,7 @@ const folders = Object.keys(ENTITY_SCHEMAS) as EntityFolder[]
 describe('entity schemas', () => {
   it('registers exactly the folders the schemas define', () => {
     expect(folders.sort()).toEqual(Object.keys(samples).sort())
-    expect(folders).toHaveLength(32)
+    expect(folders).toHaveLength(38)
   })
 
   it.each(folders)('accepts a minimal %s entity', (folder) => {

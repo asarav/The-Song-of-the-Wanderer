@@ -36,6 +36,10 @@ export const KNACK_NAMES: Record<KnackId, { name: string; text: string }> = {
     name: 'A head for the water',
     text: 'Every leg of the road asks one day less of water.',
   },
+  'knack.pace': {
+    name: 'A pace that holds',
+    text: 'You keep a steadier pace on foot or with a horse, so the same road takes fewer days.',
+  },
 }
 
 export function knackHeld(state: GameState, id: KnackId): boolean {

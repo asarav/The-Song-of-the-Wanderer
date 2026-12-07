@@ -1,0 +1,135 @@
+{
+  "id": "dlg.road.cargo",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "start": "shifted-load",
+  "nodes": {
+    "shifted-load": {
+      "text": "The load has shifted in the night. One side of the cart sits lower, and the driver is standing in the road with his hands open, looking at the rope and saying nothing.\n\nThe oxen wait. They are not concerned.",
+      "beatArt": [
+        "art.travel.cargo-lashing",
+        "art.travel.work-passage"
+      ],
+      "choices": [
+        {
+          "text": "Help him retie the load.",
+          "effects": [
+            {
+              "health": -1
+            },
+            {
+              "flag": "helped.retie-load"
+            }
+          ],
+          "next": "after",
+          "id": "cargo-load-help-retie",
+          "intent": "help",
+          "outcome": "You help retie the load. It costs you the morning's strength."
+        },
+        {
+          "text": "Show him the knot you use.",
+          "effects": [
+            {
+              "flag": "taught.load-knot"
+            }
+          ],
+          "next": "after",
+          "id": "cargo-load-show-knot",
+          "intent": "reveal",
+          "outcome": "You show him the knot. He copies it twice and gets it the third time."
+        }
+      ]
+    },
+    "broken-axle": {
+      "text": "A cart stands on three wheels at the side of the road, and the driver has already unloaded half of it into the dust rather than let it fall. He asks whether you have an axe, or a spare pin, or a god who answers.\n\nYou have none of these things, or not all of them.",
+      "beatArt": [
+        "art.travel.work-passage",
+        "art.travel.cargo-over-side"
+      ],
+      "choices": [
+        {
+          "text": "Help him lift the axle onto a stone.",
+          "effects": [
+            {
+              "health": -1
+            },
+            {
+              "flag": "helped.lift-axle"
+            }
+          ],
+          "next": "after",
+          "id": "cargo-axle-help-lift",
+          "intent": "help",
+          "outcome": "You help lift the axle onto a stone. Your back will remember it."
+        },
+        {
+          "text": "Wish him well and go on.",
+          "effects": [
+            {
+              "flag": "left.broken-cart"
+            }
+          ],
+          "next": "after",
+          "id": "cargo-axle-wish-well",
+          "intent": "refuse",
+          "outcome": "You wish him well. He does not answer."
+        }
+      ]
+    },
+    "spilled-grain": {
+      "text": "Grain is spilled across the road where a sack gave way, and the driver is on his knees with a scoop, taking up as much of it as the dust will allow. Two men from a field have come to watch, and one of them is already crouching to help himself.\n\nThe driver has not noticed them yet.",
+      "beatArt": [
+        "art.travel.bread-boy",
+        "art.travel.words"
+      ],
+      "choices": [
+        {
+          "text": "Stand between the field men and the grain.",
+          "effects": [
+            {
+              "flag": "guarded.spilled-grain"
+            }
+          ],
+          "next": "after",
+          "id": "cargo-grain-stand-between",
+          "intent": "help",
+          "outcome": "You stand between them and the grain. The men decide the road is long."
+        },
+        {
+          "text": "Kneel and scoop with the driver.",
+          "effects": [
+            {
+              "health": -1
+            },
+            {
+              "flag": "scooped.spilled-grain"
+            }
+          ],
+          "next": "after",
+          "id": "cargo-grain-kneel-scoop",
+          "intent": "cost",
+          "outcome": "You kneel and scoop. It is slower than it looks, and the dust gets into everything."
+        }
+      ]
+    },
+    "after": {
+      "text": "The sacks are tied again, or the cart is left where it is. The road goes on the same either way.",
+      "beatArt": [
+        "art.travel.cargo-over-side"
+      ],
+      "choices": [
+        {
+          "text": "Walk on.",
+          "next": null,
+          "id": "cargo-after-walk-on",
+          "intent": "reveal"
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "Cart trouble and spilled grain are ordinary road hazards; the drivers are invented."
+  }
+}

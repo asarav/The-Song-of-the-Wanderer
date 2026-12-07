@@ -1,0 +1,166 @@
+/**
+ * Map accuracy.
+ *
+ * The sketch is not a decorative pose: every place sits on its authored lon/lat,
+ * the ground under a point is named, the water under it is named, roads and lakes
+ * are drawn, and the printed scale comes from the same distance and pace the
+ * travel engine uses. The fog grid is a read of saved knowledge.
+ *
+ * Usage: `pnpm map:accuracy`
+ */
+
+import { createInitialState } from '../src/engine/state'
+import {
+  deriveFogGrid,
+  deriveMapScale,
+  deriveWorldMap,
+} from '../src/engine/views/map'
+import {
+  GEO_EXTENT,
+  GEO_LAKES,
+  GEO_TERRAIN,
+  GROUND_KINDS,
+  LAKE_PATH,
+  LAND_PATH,
+  ROAD_PATH,
+  TERRAIN_PATHS,
+  project,
+  terrainKind,
+  unproject,
+  waterKind,
+} from '../src/engine/geo'
+import { loadContent } from './simulate'
+
+const problems: string[] = []
+const fail = (reason: string) => problems.push(reason)
+
+const index = await loadContent()
+const state = createInitialState({
+  seed: 'map-accuracy',
+  location: 'dest.ugarit',
+  knownDestinations: ['dest.ugarit'],
+})
+
+if (GROUND_KINDS.length < 9) {
+  // Plain, hill, mountain, forest, marsh, road, river, lake and sea are named in
+  // the direction; the first five are land cover, the last four are lines/water.
+  fail(`ground kinds are incomplete: ${GROUND_KINDS.join(', ')}`)
+}
+for (const kind of ['plain', 'hill', 'mountain', 'forest', 'marsh'] as const) {
+  if (!TERRAIN_PATHS.some((patch) => patch.kind === kind && patch.path.includes('M'))) {
+    fail(`no authored ${kind} patch is drawn`)
+  }
+}
+if (!LAND_PATH.includes('M')) fail('the land layer is not drawn')
+if (!LAKE_PATH.includes('M')) fail('the lake layer is not drawn')
+if (!ROAD_PATH.includes('M')) fail('the road layer is not drawn')
+
+// Every authored destination has a finite sketch point inside the same window.
+for (const destination of index.destinations.values()) {
+  if (!destination.geo) {
+    fail(`${destination.id} has no geography`)
+    continue
+  }
+  const point = project(destination.geo)
+  if (point.x < 0 || point.x > 100 || point.y < 0 || point.y > 100) {
+    fail(`${destination.id} projects outside the sketch`)
+  }
+  if (destination.mapPosition) {
+    if (
+      Math.abs(point.x - destination.mapPosition.x) > 0.01 ||
+      Math.abs(point.y - destination.mapPosition.y) > 0.01
+    ) {
+      fail(`${destination.id} does not sit on its authored coordinates`)
+    }
+  }
+}
+
+// Water and ground are named from the same Natural Earth rings the sketch draws.
+const sea = project({ lon: (GEO_EXTENT.west + GEO_EXTENT.east) / 2, lat: 32 })
+if (waterKind(unproject(sea)) !== 'sea') fail('open sea is not named as sea')
+const ugarit = index.destinations.get('dest.ugarit')
+if (!ugarit?.geo) fail('Ugarit has no geography')
+else if (waterKind(ugarit.geo) !== null) fail('Ugarit is named as water')
+else if (terrainKind(ugarit.geo) !== 'plain') {
+  // Ugarit is on the authored coastal plain; a missing plain means the overlay
+  // and the places have drifted apart.
+  fail('Ugarit is not on the authored plain')
+}
+
+const lake = GEO_LAKES.find((ring) => ring.length > 3)
+if (!lake?.[0]) fail('no lake ring is drawn')
+else {
+  const centre = lake.reduce(
+    (sum, point) => ({ lon: sum.lon + point[0] / lake.length, lat: sum.lat + point[1] / lake.length }),
+    { lon: 0, lat: 0 },
+  )
+  if (waterKind(centre) !== 'lake') fail('a drawn lake is not named as lake')
+}
+
+for (const [index, patch] of TERRAIN_PATHS.entries()) {
+  const ring = GEO_TERRAIN[index]?.points ?? []
+  if (ring.length < 3) {
+    fail(`${patch.kind} patch has no drawn ring`)
+    continue
+  }
+  const centre = ring.reduce(
+    (sum, point) => ({
+      lon: sum.lon + point[0] / ring.length,
+      lat: sum.lat + point[1] / ring.length,
+    }),
+    { lon: 0, lat: 0 },
+  )
+  if (terrainKind(centre) === null) fail(`${patch.kind} patch has no named ground`)
+}
+
+// The printed bar uses the authored distances and generated days, not a fixed grid.
+const scale = deriveMapScale(state, index)
+if (scale.leagues < 1 || scale.days < 1) fail('the printed scale has no leagues or days')
+if (scale.leaguesPerUnit <= 0 || scale.daysPerUnit <= 0) {
+  fail('the printed scale is not derived from distance and pace')
+}
+if (scale.days > scale.leagues * 2) fail('the printed days do not agree with the leagues')
+
+// The fog grid is a deterministic read of saved knowledge, not hidden truth.
+const fogBefore = deriveFogGrid(state, index)
+const fogAgain = deriveFogGrid(state, index)
+if (JSON.stringify(fogBefore) !== JSON.stringify(fogAgain)) fail('the fog grid is not deterministic')
+if (fogBefore.length === 0) fail('the fog grid has no unexplored cell')
+// Five-unit cells: 20 × 20 is the whole sketch, so all of them means no known ground.
+if (fogBefore.length >= 400) fail('the fog grid has no known ground')
+for (const cell of fogBefore) {
+  if (cell.x < 0 || cell.y < 0 || cell.x + cell.size > 100 || cell.y + cell.size > 100) {
+    fail('a fog cell falls outside the sketch')
+  }
+}
+
+const world = deriveWorldMap(state, index)
+// A fogged region withholds its name until a destination in it is known; the
+// terrain layer is drawn under the fog cells, so an unknown region has neither.
+for (const region of world.regions) {
+  if (region.known !== (region.name !== undefined)) {
+    fail(`${region.id} does not agree with itself about whether it is known`)
+  }
+}
+if (!world.regions.some((region) => region.known)) fail('no region is known at the start')
+if (!world.regions.some((region) => !region.known)) fail('the start knows the whole world')
+for (const route of world.routes) {
+  if (!state.knowledge.knownRoutes.includes(route.id)) {
+    fail(`${route.id} is drawn though it is not known`)
+  }
+}
+if (JSON.stringify(world) !== JSON.stringify(deriveWorldMap(state, index))) {
+  fail('the world map is not deterministic')
+}
+for (const place of world.places) {
+  if (place.x < 0 || place.x > 100 || place.y < 0 || place.y > 100) {
+    fail(`${place.id} has a mark outside the sketch`)
+  }
+}
+
+for (const problem of problems) process.stdout.write(`map:accuracy ${problem}\n`)
+process.stdout.write(
+  `map:accuracy - ${index.destinations.size} places, ${TERRAIN_PATHS.length} terrain patches, ` +
+    `${fogBefore.length} fog cells, ${problems.length} problems\n`,
+)
+if (problems.length > 0) process.exitCode = 1

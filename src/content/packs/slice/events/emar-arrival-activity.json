@@ -1,0 +1,43 @@
+{
+  "id": "evt.emar.arrival-activity",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The gate at first light",
+  "description": "A porter sets down his load and counts the jars again before the clerk can. The gate is open, but the morning has not decided what it will charge for it.",
+  "scope": {
+    "destinations": [
+      "dest.emar"
+    ]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "emar.seen.arrival-activity"
+        }
+      }
+    ]
+  },
+  "priority": 10,
+  "major": false,
+  "once": true,
+  "pool": "arrival",
+  "tags": [
+    "act1",
+    "emar",
+    "arrival"
+  ],
+  "effects": [
+    {
+      "flag": "emar.seen.arrival-activity"
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Emar tablets and Late Bronze Age Euphrates trade, general"
+    ],
+    "notes": "The gate scene is invented around documented Emar gate administration and river trade."
+  }
+}

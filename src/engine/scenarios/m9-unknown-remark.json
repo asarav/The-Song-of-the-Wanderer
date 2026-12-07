@@ -1,0 +1,48 @@
+{
+  "id": "scenario.m9.unknown-remark",
+  "seed": "m9-unknown-remark-001",
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.ugarit",
+    "money": 80,
+    "capacity": 20,
+    "health": 8,
+    "knownRoutes": [],
+    "knownDestinations": ["dest.ugarit"]
+  },
+  "expectRejected": 1,
+  "commands": [
+    {
+      "type": "explore",
+      "x": 70,
+      "y": 47.5,
+      "mode": "foot"
+    },
+    {
+      "type": "explore",
+      "x": 78.44,
+      "y": 42.81,
+      "mode": "foot"
+    }
+  ],
+  "assert": [
+    {
+      "step": 0,
+      "path": "accepted",
+      "equals": false
+    },
+    {
+      "step": 1,
+      "path": "accepted",
+      "equals": true
+    },
+    {
+      "path": "narrative.journey.destination",
+      "equals": "dest.emar"
+    },
+    {
+      "path": "knowledge.knownDestinations",
+      "contains": "dest.emar"
+    }
+  ]
+}

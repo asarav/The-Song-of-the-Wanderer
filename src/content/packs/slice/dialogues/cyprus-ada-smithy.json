@@ -11,6 +11,12 @@
   "entries": [
     {
       "when": {
+        "promiseOpen": "promise.ada.bench"
+      },
+      "node": "bench-due"
+    },
+    {
+      "when": {
         "flag": "ada.watched-blade"
       },
       "node": "again-work"
@@ -94,6 +100,43 @@
       ],
       "resolves": "promise.ada.bench"
     },
+    "bench-due": {
+      "beatArt": [
+        "art.cyprus.smithy",
+        "art.cyprus.yard"
+      ],
+      "text": "The bellows are waiting where the boy left them, and Ada has not put the hammer down.\n\n\"You named a morning,\" she says. \"The charcoal is already white.\"",
+      "choices": [
+        {
+          "id": "work-the-morning",
+          "intent": "help",
+          "text": "Take the bellows and work the morning now.",
+          "effects": [
+            {
+              "settlePromise": {
+                "id": "promise.ada.bench"
+              }
+            },
+            {
+              "relationship": {
+                "character": "char.cyprus.ada",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "outcome": "The bellows are heavier than they look. You work until the charcoal is white and the boy comes back with water, and Ada does not once tell you to go faster. When the sun clears the wall she takes the handle from you. \"The morning is paid,\" she says. \"Do not make it a habit.\"",
+          "next": null
+        },
+        {
+          "id": "not-yet-bench",
+          "intent": "deflect",
+          "text": "Not this morning.",
+          "next": null,
+          "outcome": "She picks up the hammer. \"Then the morning is still owed,\" she says, and the anvil takes the next blow."
+        }
+      ]
+    },
     "light": {
       "text": "You are standing in the light.\n\nShe does not stop working. The hammer comes down, the piece turns, the hammer comes down. A girl of about nine — her daughter — is sorting charcoal by size and watching you instead. \"If you are buying, **the price is on the wall**. If you are selling, put it on the scale. If you are admiring, admire from the door; the sparks have opinions.\"",
       "choices": [
@@ -116,8 +159,7 @@
           "next": "contract-tin",
           "id": "do-you-need-tin",
           "intent": "probe",
-          "unavailableNote": "She has already taken your tin contract.",
-          "outcome": "You answer: Do you need tin brought in. The choice is made, and it will be remembered."
+          "unavailableNote": "She has already taken your tin contract."
         },
         {
           "text": "I have tin.",
@@ -152,7 +194,7 @@
           "next": "tin",
           "id": "i-have-tin",
           "intent": "cost",
-          "outcome": "You answer: I have tin. You hand over the tin. 16 shekels change hands."
+          "outcome": "You hand over the tin. Sixteen shekels count out into your palm."
         },
         {
           "text": "What are you making?",
@@ -163,8 +205,7 @@
           ],
           "next": "work",
           "id": "what-are-you-making",
-          "intent": "probe",
-          "outcome": "You answer: What are you making. The choice is made, and it will be remembered."
+          "intent": "probe"
         },
         {
           "text": "I will come back.",
@@ -196,8 +237,7 @@
           "next": "contract-tin",
           "id": "do-you-need-tin",
           "intent": "probe",
-          "unavailableNote": "She has already taken your tin contract.",
-          "outcome": "You answer: Do you need tin brought in. The choice is made, and it will be remembered."
+          "unavailableNote": "She has already taken your tin contract."
         },
         {
           "text": "I have the two ingots.",
@@ -227,8 +267,7 @@
           ],
           "next": "contract-tin-paid",
           "id": "i-have-the-two",
-          "intent": "help",
-          "outcome": "You answer: I have the two ingots. The choice is made, and it will be remembered."
+          "intent": "help"
         },
         {
           "text": "I have tin.",
@@ -260,7 +299,7 @@
           "next": "tin",
           "id": "i-have-tin",
           "intent": "cost",
-          "outcome": "You answer: I have tin. You hand over the tin. 16 shekels change hands."
+          "outcome": "You hand over the tin. Sixteen shekels count out into your palm."
         },
         {
           "text": "Ask what is on the bench now.",
@@ -273,6 +312,36 @@
           "next": null,
           "id": "not-today",
           "intent": "deflect"
+        },
+        {
+          "text": "I have the yard's copper.",
+          "conditions": {
+            "all": [
+              {
+                "contractStatus": {
+                  "contract": "contract.cyprus.copper-buyer",
+                  "status": "open"
+                }
+              },
+              {
+                "itemAtLeast": {
+                  "item": "good.copper",
+                  "quantity": 2
+                }
+              }
+            ]
+          },
+          "effects": [
+            {
+              "completeContract": {
+                "contract": "contract.cyprus.copper-buyer"
+              }
+            }
+          ],
+          "next": "contract-copper-paid",
+          "id": "i-have-the-copper",
+          "intent": "help",
+          "outcome": "She weighs both ingots on the same scale and marks the tally."
         }
       ]
     },
@@ -329,7 +398,7 @@
           "next": "blade",
           "id": "ask-what-the-blade",
           "intent": "probe",
-          "outcome": "You ask what the blade is for. You keep what you learned."
+          "outcome": "You ask what the blade is for."
         },
         {
           "text": "Watch the blade until it cools.",
@@ -353,7 +422,7 @@
             }
           },
           "unavailableNote": "You have already watched one blade cool. She will not make a second performance of it.",
-          "outcome": "You watch the blade until it cools. The words come a little easier."
+          "outcome": "You watch the blade until it cools."
         },
         {
           "text": "Leave her to it.",
@@ -411,7 +480,7 @@
           "next": "word",
           "id": "ask-what-the-islanders",
           "intent": "probe",
-          "outcome": "You ask what the islanders call it. The words come a little easier."
+          "outcome": "You ask what the islanders call it."
         },
         {
           "text": "Watch her finish it.",
@@ -429,7 +498,7 @@
           "next": null,
           "id": "watch-her-finish-it",
           "intent": "reveal",
-          "outcome": "You watch her finish it. The words come a little easier."
+          "outcome": "You watch her finish it."
         }
       ]
     },
@@ -461,7 +530,7 @@
               "flag": "ada.tin"
             }
           ],
-          "outcome": "You answer: Two ingots in ten days. The choice is made, and it will be remembered."
+          "outcome": "She marks the day on the charcoal board and goes back to the hammer."
         }
       ]
     },
@@ -492,6 +561,21 @@
           "next": null,
           "id": "leave-after-watching",
           "intent": "deflect"
+        }
+      ]
+    },
+    "contract-copper-paid": {
+      "text": "\"Kinyras sent a stranger.\" She sets the second ingot down and looks at you properly for the first time. \"Good. He sends his own men when he wants the weight to be wrong.\" She marks the tally and pushes it across the bench.",
+      "beatArt": [
+        "art.cyprus.smithy"
+      ],
+      "choices": [
+        {
+          "text": "Take the tally back to the yard.",
+          "next": null,
+          "id": "take-the-tally",
+          "intent": "reveal",
+          "outcome": "The tally is still warm from her hand when you put it in your bag."
         }
       ]
     }

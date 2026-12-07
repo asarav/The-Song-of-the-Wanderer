@@ -1,0 +1,60 @@
+{
+  "id": "dlg.road.sea-help.boat-in-distress",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "start": "boat-in-distress",
+  "nodes": {
+    "boat-in-distress": {
+      "text": "A small fishing hull lies broadside to the swell, its mast snapped off at the step.\n\nTwo men are bailing with their hands and a cracked jar, and neither stops to wave. The older one looks at your boat, then at the water between you, and says nothing at all.",
+      "beatArt": [
+        "art.travel.fishing-hull",
+        "art.travel.seasick"
+      ],
+      "choices": [
+        {
+          "id": "come-alongside-and-take-them-off",
+          "intent": "help",
+          "text": "Come alongside and take them off.",
+          "effects": [
+            {
+              "flag": "helped.sea.boat"
+            }
+          ],
+          "outcome": "You come alongside and take them off. The sea keeps what it was given.",
+          "next": "after"
+        },
+        {
+          "id": "toss-them-a-rope-and-hold-your-course",
+          "intent": "deflect",
+          "text": "Toss them a rope and hold your course.",
+          "effects": [
+            {
+              "flag": "passed.sea.help-by"
+            }
+          ],
+          "outcome": "You toss them a rope and hold your course. They will remember the rope, or the distance.",
+          "next": "after"
+        }
+      ]
+    },
+    "after": {
+      "text": "The rescued men keep to the far end of the deck while the crew works around them. The master counts what is left and puts the tally away without writing it down. By evening the coast is a different shape, and the rescued men keep to the far end of the deck.",
+      "beatArt": [
+        "art.travel.crew-bow"
+      ],
+      "choices": [
+        {
+          "id": "keep-the-watch-you-were-given",
+          "intent": "reveal",
+          "text": "Keep the watch you were given.",
+          "next": null
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "Help and refusal at sea are ordinary choices; this boat, its crew and the boy are invented."
+  }
+}

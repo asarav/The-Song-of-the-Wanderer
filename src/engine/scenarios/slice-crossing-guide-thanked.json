@@ -1,0 +1,73 @@
+{
+  "id": "scenario.slice.crossing-guide-thanked",
+  "seed": "slice-checkpoint-guide-thanked",
+  "start": {
+    "date": "1230-05-01",
+    "location": "dest.ugarit",
+    "money": 100,
+    "capacity": 20,
+    "health": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit",
+      "dest.cyprus"
+    ],
+    "knownRoutes": [
+      "route.ugarit-cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.tiro"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-about-a-guide",
+      "dialogue": "dlg.ugarit.tiro.passage",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "guide-silver",
+      "dialogue": "dlg.ugarit.tiro.passage",
+      "node": "guide-offer"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "guide-understood",
+      "dialogue": "dlg.ugarit.tiro.passage",
+      "node": "guide-hired"
+    },
+    {
+      "type": "book",
+      "route": "route.ugarit-cyprus",
+      "service": "service.ugarit.master-packet"
+    },
+    {
+      "type": "travel",
+      "route": "route.ugarit-cyprus",
+      "mode": "mode.open"
+    },
+    {
+      "kind": "resolveTravel"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

@@ -18,13 +18,15 @@
  * Usage: `pnpm art:prompt --subject "..." --region "..." [--people "..."]`
  */
 
-export const STYLE_VERSION = 3
+export const STYLE_VERSION = 4
 
 /** Verbatim for every plate. Do not paraphrase per subject or per region. */
 export const STYLE_BLOCK = [
   'Late Bronze Age historical illustration, c. 1230 BCE, hand-painted gouache and oil',
-  'sketch feel, visible brush strokes, textured brushwork, warm local light, saturated',
-  'earthy color, period materials, painted plaster and polychrome detail where the region',
+  'sketch feel, visible brush strokes, textured brushwork, warm local light, deep mineral',
+  'color with restrained saturation, strong value contrast, a regionally varied palette',
+  '(malachite, lapis, madder, ochre, olive, blue-green water), no sepia wash or single',
+  'brown-beige register, period materials, painted plaster and polychrome detail where the region',
   'and building type support them, grounded human proportions, readable at small sizes.',
   'Clothing is opaque and not sheer. Women wear period clothing that covers the breasts;',
   'men may be bare-chested where their work and region support it; all figures are covered',
@@ -130,7 +132,7 @@ export const SCENE_PRESETS: Record<
     life:
       'at least three signs of use: soot, smoke, patched plaster, stacked jars, drying herbs, a dog, a child, laundry, footprints, spills',
     palette:
-      'rich earth pigments with one saturated accent (copper green, madder red, ochre) against neutral plaster and wood',
+      'deep mineral pigments with one muted accent (copper green, madder red, ochre) against cool plaster and dark wood, never a beige wash',
   },
   sacred: {
     conveys: 'a place where people come to ask for something, with the wear of their asking',
@@ -143,7 +145,7 @@ export const SCENE_PRESETS: Record<
     life:
       'signs of devotion and use: burnt fat, ash, ribbons, poured oil, a swept threshold, sandals left at the step, a bowl of grain, a sleeping dog',
     palette:
-      'smoke-stained plaster and dark wood, with pigment surviving in patches: red ochre, lapis blue, gilded bronze, the white of linen',
+      'smoke-stained plaster and dark wood, with pigment surviving in patches: deep lapis, madder, malachite, muted gold, the white of linen',
   },
   'open-landscape': {
     conveys: 'the scale of the land and how small a person is inside it',
@@ -156,7 +158,7 @@ export const SCENE_PRESETS: Record<
     life:
       'weather in the land: wind in the grass, birds, a track, smoke from one steading, water standing after rain, animals small in the distance',
     palette:
-      'a dominant regional green or ochre with a saturated sky and one warm accent at the horizon',
+      'a dominant regional green, blue-green or ochre with a low-saturation sky and one warm accent at the horizon',
   },
   water: {
     conveys: 'the sea as a presence with its own mood, not a blue floor',
@@ -169,7 +171,7 @@ export const SCENE_PRESETS: Record<
     life:
       'weather and work: foam, weed, a distant sail, fish under the surface, a rope trailing, gulls, the wake of something that has passed',
     palette:
-      'deep green-black water, cold sky, one warm note of wood or sail, white only where the water breaks',
+      'deep green-black water, cold slate sky, one warm note of wood or sail, white only where the water breaks',
   },
 }
 
@@ -181,14 +183,14 @@ export const SCENE_PRESETS: Record<
  * The full block above stays the record.
  */
 export const COMPACT_STYLE_BLOCK =
-  'Late Bronze Age historical illustration, c. 1230 BCE, hand-painted gouache and oil sketch, ' +
-  'visible brushwork, warm local light, saturated earth color, painted plaster, grounded ' +
-  'proportions, readable at small sizes. Clothing is opaque: women\'s breasts are ' +
-  'covered, men may be bare-chested; no see-through or clinging fabric, no visible ' +
-  'nipples or areolae. Architecture: mudbrick and rubble stone, flat ' +
-  'reed-and-earth roofs, plain doorways; no classical columns or orders, no pediments, ' +
-  'tiled roofs or arches. Ships: round hull, one square sail, high stern; no lateen rig, ' +
-  'no second mast. No text, no signature, no modern objects, no photo realism.'
+  'Late Bronze Age illustration, c. 1230 BCE, hand-painted gouache and oil, visible ' +
+  'brushwork, warm local light, deep mineral color, restrained saturation, strong value ' +
+  'contrast, regional palette, painted plaster, grounded proportions, legible small. ' +
+  'Clothing is opaque: women\'s breasts covered, men may be bare-chested; no sheer or ' +
+  'clinging fabric, no visible nipples. Architecture: mudbrick and rubble stone, flat ' +
+  'reed roofs, plain doorways; no classical columns, pediments, tiled roofs or arches. ' +
+  'Ships: round hull, one square sail, high stern; no lateen rig or second mast. No text, ' +
+  'signature, modern objects or photo realism.'
 
 /**
  * The exclusions that matter for every plate, used when the 2000-character limit bites.

@@ -1,0 +1,37 @@
+{
+  "id": "evt.road.weather.fog-bank",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "A fog bank",
+  "description": "Fog comes off the headland and takes the boat whole.",
+  "archetype": "archetype.weather",
+  "variant": "fog-bank",
+  "ground": [
+    "coast",
+    "open-water",
+    "approach"
+  ],
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 3,
+  "pool": "road",
+  "tags": [
+    "weather",
+    "sea",
+    "fog"
+  ],
+  "scene": "dlg.road.weather",
+  "sceneNode": "fog-bank",
+  "place": "anywhere",
+  "placeReason": "A weather encounter can find the traveler on any leg of a sea crossing.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "Coastal fog is plausible in the eastern Mediterranean; the scene is invented."
+  }
+}

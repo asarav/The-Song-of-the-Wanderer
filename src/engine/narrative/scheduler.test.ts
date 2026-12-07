@@ -102,6 +102,20 @@ describe('selectEncounter', () => {
 })
 
 describe('applying an event', () => {
+  it('opens the authored scene node, not the dialogue start', () => {
+    const event = index.events.get('evt.test.arrival')
+    if (!event) throw new Error('fixture event missing')
+    const ctx = context()
+
+    expect(applyEvent(ctx, { ...event, sceneNode: 'after' }).presented).toBe(true)
+    expect(ctx.state.narrative.pending?.node).toBe('after')
+    expect(ctx.events).toContainEqual({
+      type: 'DialoguePresented',
+      dialogue: 'dlg.test.arrival',
+      node: 'after',
+    })
+  })
+
   it('honours `once`, even when a stale schedule still names it', () => {
     if (!firstId) throw new Error('fixture event missing')
     const event = index.events.get(firstId)

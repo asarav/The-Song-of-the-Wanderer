@@ -16,7 +16,8 @@ describe('storylet matrix', () => {
     const road = [...index.events.values()].filter(
       (event) => event.kind === 'storylet' && (event as { pool?: string }).pool === 'road',
     )
-    expect(road.length).toBe(17)
+    // Three authored conflict openers (bandit, lion, Halys ford) join the generated road deck.
+    expect(road.length).toBe(41)
     expect(storyletProblems(index, loadScenarios())).toEqual([])
   })
 })

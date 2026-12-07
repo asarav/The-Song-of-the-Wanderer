@@ -24,34 +24,30 @@ import { deriveDayReport, type DayReport } from '@engine/views'
 import { loadContentIndex } from './content'
 import { appendDialogueLog, type DialogueLogEntry } from './dialogueLog'
 
-export type GameScreen =
-  | 'title'
-  | 'world'
-  | 'credits'
-  | 'prologue'
-  | 'new'
-  | 'destination'
-  | 'place'
-  | 'night'
-  | 'status'
-  | 'map'
-  | 'market'
-  | 'routes'
-  | 'journey'
-  | 'scene'
-  | 'journal'
-  | 'codex'
-  | 'characters'
-  | 'factions'
-  | 'languages'
-  | 'cargo'
-  | 'settings'
-  | 'save'
+/**
+ * Every screen the interface can route to. One list, so a declared screen that nothing
+ * can reach fails `guardrail-audit` instead of rendering as an orphan.
+ */
+export const GAME_SCREENS = [
+  'title',
+  'world',
+  'credits',
+  'prologue',
+  'new',
+  'map',
+  'scene',
+  'journal',
+  'characters',
+  'cargo',
+  'settings',
+] as const
+
+export type GameScreen = (typeof GAME_SCREENS)[number]
 
 export const SAVE_KEY = 'song-of-the-wanderer.save.v1'
 export const AUTOSAVE_KEY = 'song-of-the-wanderer.autosave.v1'
 
-const STARTING_PLACES = {
+export const STARTING_PLACES = {
   location: 'dest.ugarit',
   capacity: 20,
   languages: { 'lang.akkadian': { xp: 25, tier: 'basic' as const } },
@@ -116,8 +112,8 @@ interface GameStore {
   /** Paced passages already read this session, so they are not paced twice. */
   readPassages: string[]
   /**
-   * The place the player last entered. Presentation only: not saved, and cleared when
-   * they leave the port, so a scene or the market can return to the place it opened from.
+   * The building chosen on the quarter sketch. Presentation only: not saved. The place
+   * sketch mark sets it, and it is the one reading the chart lays over itself.
    */
   placeId: string | null
   /**
@@ -131,6 +127,8 @@ interface GameStore {
    * without a pointer landing on a mark.
    */
   mapPlace: string | null
+  /** The chart depth the traveller was last reading. Presentation only: not saved. */
+  mapDepth: MapDepth
   start: (options: StartOptions) => void
   noteDialogue: (entry: DialogueLogEntry) => void
   markPassageRead: (passage: string) => void
@@ -138,7 +136,8 @@ interface GameStore {
   setScreen: (screen: GameScreen) => void
   focusTravelRoute: (routeId: string | null) => void
   setMapPlace: (placeId: string | null) => void
-  visitPlace: (placeId: string) => void
+  setMapDepth: (depth: MapDepth) => void
+  visitPlace: (placeId: string | null) => void
   dispatch: (command: Command) => void
   save: () => void
   load: () => void
@@ -146,24 +145,16 @@ interface GameStore {
 }
 
 function screenFor(state: GameState): GameScreen {
-  if (state.narrative.pending) return 'scene'
-  if (state.narrative.journey) return 'journey'
-  return 'destination'
+  return state.narrative.pending ? 'scene' : 'map'
 }
 
 /**
- * Keep the current screen for ordinary commands (a purchase should not eject the player
- * from the market), but follow scenes and journeys as they open and close.
+ * The map is the base. A scene takes the stage while it is pending, and then returns
+ * to the map; every other command keeps the sheet it was issued from open.
  */
-export function screenAfter(
-  state: GameState,
-  current: GameScreen,
-  placeId: string | null = null,
-): GameScreen {
+export function screenAfter(state: GameState, current: GameScreen): GameScreen {
   if (state.narrative.pending) return 'scene'
-  if (state.narrative.journey) return 'journey'
-  if (current === 'scene') return placeId ? 'place' : 'destination'
-  if (current === 'journey') return 'destination'
+  if (current === 'scene') return 'map'
   return current
 }
 
@@ -380,6 +371,8 @@ function sceneExitAfter(
   }
 }
 
+export type MapDepth = 'local' | 'world'
+
 export const useGameStore = create<GameStore>((set, get) => ({
   index: loadContentIndex(),
   state: null,
@@ -394,6 +387,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   placeId: null,
   travelRoute: null,
   mapPlace: null,
+  mapDepth: 'local',
 
   start: ({ seed, difficulty = DEFAULT_DIFFICULTY }) => {
     const index = get().index
@@ -425,6 +419,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       placeId: null,
       travelRoute: null,
       mapPlace: null,
+      mapDepth: 'local',
     })
   },
 
@@ -447,7 +442,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       set({ screen: 'scene' })
       return
     }
-    // The port index is the top level; leaving a place for it forgets the last place.
+    // The map is the base; leaving it for another sheet forgets the selected place.
     // Trade confirmation belongs to the screen it happened on, not every screen after it.
     // Going somewhere is answering the breath after the last scene: the recap is read or
     // set aside, never a thing that follows the player between screens.
@@ -456,7 +451,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       feedback: null,
       sceneExit: null,
       travelRoute: null,
-      ...(screen === 'destination' || screen === 'title' ? { placeId: null } : {}),
+      ...(screen === 'map' || screen === 'title' ? { placeId: null } : {}),
     })
   },
 
@@ -466,10 +461,11 @@ export const useGameStore = create<GameStore>((set, get) => ({
       set({ screen: 'scene' })
       return
     }
-    set({ travelRoute: routeId, screen: 'routes', feedback: null, sceneExit: null })
+    set({ travelRoute: routeId, screen: 'map', feedback: null, sceneExit: null })
   },
 
   setMapPlace: (mapPlace) => set({ mapPlace }),
+  setMapDepth: (mapDepth) => set({ mapDepth }),
 
   visitPlace: (placeId) => {
     const state = get().state
@@ -478,7 +474,9 @@ export const useGameStore = create<GameStore>((set, get) => ({
       set({ screen: 'scene' })
       return
     }
-    set({ screen: 'place', placeId, feedback: null, sceneExit: null })
+    // One card for one building: choosing it keeps the map, and clearing it closes the
+    // card without leaving the cockpit.
+    set({ screen: 'map', placeId, travelRoute: null, feedback: null, sceneExit: null })
   },
 
   dispatch: (command) => {
@@ -513,11 +511,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const pending = Boolean(result.state.narrative.pending)
     const journey = Boolean(result.state.narrative.journey)
     const nightPending = !journey && (to > from || get().nightPending) && pending
-    const nightFalls = !pending && !journey && (to > from || get().nightPending)
 
-    // A place belongs to the port; changing where the player is ends that visit.
+    // A visit belongs to the place; changing where the player is ends it.
     const placeId = result.state.player.location === state.player.location ? get().placeId : null
-    const screen = nightFalls ? 'night' : screenAfter(result.state, get().screen, placeId)
+    const screen = screenAfter(result.state, get().screen)
     const sceneExit = sceneExitAfter(
       state,
       result.state,
@@ -585,6 +582,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       placeId: null,
       travelRoute: null,
       mapPlace: null,
+      mapDepth: 'local',
     })
   },
 
@@ -602,5 +600,6 @@ export const useGameStore = create<GameStore>((set, get) => ({
       placeId: null,
       travelRoute: null,
       mapPlace: null,
+      mapDepth: 'local',
     }),
 }))

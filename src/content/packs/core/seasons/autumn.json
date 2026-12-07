@@ -11,15 +11,56 @@
   "weather": [
     {
       "id": "first-rain",
-      "text": "The first rain has come and everyone remarks on it."
+      "text": "The first rain has come and everyone remarks on it.",
+      "kind": "rain",
+      "weight": 140,
+      "marketMultiplier": 1.02,
+      "riskDelta": 1
     },
     {
       "id": "harvest",
-      "text": "The harvest is in and the carts are heavy."
+      "text": "The harvest is in and the carts are heavy.",
+      "kind": "sun",
+      "weight": 100
     },
     {
       "id": "returning-green",
-      "text": "Green is coming back into the fields."
+      "text": "Green is coming back into the fields.",
+      "kind": "cloud",
+      "weight": 80
+    },
+    {
+      "id": "gray-sea",
+      "text": "The sea is gray and the wind has not decided.",
+      "kind": "cloud",
+      "weight": 60,
+      "riskDelta": 1
+    },
+    {
+      "id": "first-gale",
+      "text": "The first gale of autumn comes in and the harbor empties.",
+      "kind": "storm",
+      "weight": 16,
+      "regions": [
+        "region.levant",
+        "region.cyprus",
+        "region.aegean"
+      ],
+      "marketMultiplier": 1.12,
+      "riskDelta": 5,
+      "blocksSea": true
+    },
+    {
+      "id": "tremor",
+      "text": "A tremor runs through the hill houses and the dogs will not stop.",
+      "kind": "earthquake",
+      "weight": 1,
+      "regions": [
+        "region.anatolia",
+        "region.aegean"
+      ],
+      "marketMultiplier": 1.1,
+      "riskDelta": 8
     }
   ],
   "provenance": {

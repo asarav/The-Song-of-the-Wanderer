@@ -48,7 +48,7 @@
             }
           ],
           "next": null,
-          "outcome": "You take it as thanks. The promise is settled. Something between you eases."
+          "outcome": "You take it as thanks."
         }
       ],
       "beatArt": [
@@ -79,7 +79,7 @@
             }
           ],
           "next": null,
-          "outcome": "You answer: Let the story stand. The promise is settled. Something between you cools."
+          "outcome": "You let the story stand, and Amnit closes the ledger on it."
         }
       ],
       "beatArt": [
@@ -110,7 +110,7 @@
             }
           ],
           "next": null,
-          "outcome": "You put the scrap away. The promise is settled. Something between you eases."
+          "outcome": "You put the scrap away."
         },
         {
           "id": "ask-what-she-owes",
@@ -125,7 +125,7 @@
             }
           ],
           "next": "answer",
-          "outcome": "You ask what she thinks she owes you. The promise is settled."
+          "outcome": "You ask what she thinks she owes you."
         }
       ],
       "beatArt": [

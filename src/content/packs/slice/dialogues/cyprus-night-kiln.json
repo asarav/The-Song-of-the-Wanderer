@@ -46,7 +46,7 @@
           "next": "bellows",
           "id": "take-the-bellows-without",
           "intent": "help",
-          "outcome": "You take the bellows without being asked. The words come a little easier. Something between you eases."
+          "outcome": "You take the bellows without being asked."
         },
         {
           "text": "Ask why she is firing so late.",
@@ -58,7 +58,7 @@
           "next": "why",
           "id": "ask-why-she-is",
           "intent": "probe",
-          "outcome": "You ask why she is firing so late. The choice is made, and it will be remembered."
+          "outcome": "You ask why she is firing so late."
         },
         {
           "text": "Leave her to it.",
@@ -80,7 +80,7 @@
       ]
     },
     "why": {
-      "text": "\"Because the tin came late, and the mold will not wait for daylight,\" she says.\n\nShe turns a clay mold over in her hands. \"Tomorrow a man from Enkomi will tell me **the price of copper has fallen**. Tonight it is still worth what it is worth.\" She sets the mold down. \"My father sold this yard for a debt. I am not going to sell it for a price some man decides on his way to lunch.\"",
+      "text": "\"Because the tin came late, and the mold will not wait for daylight,\" she says.\n\nShe turns a clay mold over in her hands. \"Tomorrow a man from Enkomi will tell me **the price of copper has fallen**. Tonight it is still worth what it is worth.\" She sets the mold down. \"My father sold this yard for a debt. I am not going to sell it for a price some man decides on his way to his midday meal.\"",
       "choices": [
         {
           "text": "Ask what she thinks it will be worth tomorrow.",
@@ -96,7 +96,7 @@
           "next": "worth",
           "id": "ask-what-she-thinks",
           "intent": "probe",
-          "outcome": "You ask what she thinks it will be worth tomorrow. You keep what you learned."
+          "outcome": "You ask what she thinks it will be worth tomorrow."
         },
         {
           "text": "Let her get back to it.",
@@ -137,7 +137,7 @@
           "next": "mend",
           "id": "ask-whether-the-mold",
           "intent": "probe",
-          "outcome": "You ask whether the mold can be mended. The words come a little easier."
+          "outcome": "You ask whether the mold can be mended."
         },
         {
           "text": "Sit with her until the lamp goes down.",

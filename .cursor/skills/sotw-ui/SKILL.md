@@ -1,6 +1,6 @@
 ---
 name: SotW UI and Read Models
-description: Build graybox and final UI for The Song of the Wanderer — React screens, Zustand adapters, read models, accessibility, text extraction, and truth-vs-knowledge discipline. Use when touching src/ui, src/store, screens, or player-facing views.
+description: Build the map cockpit and final UI for The Song of the Wanderer — React screens, Zustand adapters, read models, accessibility, text extraction, and truth-vs-knowledge discipline. Use when touching src/ui, src/store, screens, or player-facing views.
 ---
 
 # UI and read models
@@ -15,7 +15,23 @@ procedure.
 - Player-facing views read **knowledge**, never world truth.
 - No rules in components. Rules belong in the engine.
 - No hard-coded player text. All strings live in content or `src/ui/strings.ts`.
-- Graybox first. Visual polish waits for M18.
+- The map is the base and the cockpit. Do not add a Port page or a Place page.
+
+## Map cockpit
+
+- One map at two depths: **World** and **This place**, with the world zoomable in
+  place instead of a separate coast scale.
+- Hover or focus floats a reading over the chart; choosing a reachable mark opens a
+  reading. The chart itself never reflows, and there is no permanent default panel.
+- Known places with no open road are readable but disabled as destinations; unknown
+  places stay in fog. Fog covers the whole world at the start.
+- A scene is the other full-stage interlude; it returns to the map.
+- The rail keeps five groups: **Map · Caravan · People · Journal · Settings**. Caravan,
+  People, Journal and Settings are dedicated screens, not sheets over the chart.
+- The Caravan screen reads known routes and generated legs; it does not promise a fixed
+  waypoint checkpoint or a patrol on every road.
+- The place reading reads known prices, threads and the two map actions; an unlearned
+  price is absent, never shown as world truth.
 
 ## Read models
 
@@ -27,7 +43,8 @@ procedure.
 | Codex | phase-appropriate authored entries | deliberate ambiguity resolutions |
 | Market | derived destination state + player knowledge | hidden modifiers without an in-world reason |
 | Day context | calendar + phases + active events | events the protagonist has not learned of |
-| Route view | route def + route state + knowledge | unknown closures, waypoints, or dangers |
+| Route view | route def + route state + knowledge | unknown closures, fixed waypoints or dangers |
+| Place card | chosen place + knowledge + derived market/threads | prices or closures the traveller has not learned |
 
 A "no truth leak" test suite is mandatory from M5.
 
@@ -83,4 +100,6 @@ A "no truth leak" test suite is mandatory from M5.
 - [ ] Text survives 150% size.
 - [ ] Strings are extracted.
 - [ ] No rules in components.
+- [ ] No Port/Place page was reintroduced.
+- [ ] Map cockpit, place card, scene and dedicated ledgers are measured by `pnpm ui:check` at 1280/768.
 - [ ] `pnpm check` passes.

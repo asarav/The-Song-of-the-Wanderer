@@ -5,47 +5,47 @@
   "speaker": "char.kadesh.ahat-milku",
   "start": "greet",
   "scene": {
-    "goal": "She sells water at a crossing her family has kept for three generations.",
+    "goal": "She sells water at a ford her family has kept for three generations.",
     "obstacle": "A chariot officer has begun charging for the same water.",
-    "turn": "She asks the traveller to carry a complaint, not a coin.",
-    "stakes": "Ahat-milku’s place at the upper ford, and whether the traveller is useful or merely passing.",
+    "turn": "She asks the traveler to carry a complaint, not a coin.",
+    "stakes": "Ahat-milku’s place at the upper ford, and whether the officer’s mark replaces her family’s.",
     "want": "crossing-rights"
   },
   "nodes": {
     "greet": {
-      "text": "Ahat-milku is at the upper ford with the day’s work already half done. She asks the traveller to carry a complaint, not a coin. She looks at the traveller’s hands before your face, the way people do when they are deciding what you can carry.\n\n\"I have a count that does not agree with itself,\" she says. \"You may listen, or you may go on.\"",
+      "text": "The Orontes is low enough to show the ford’s stones. Ahat-milku stands in the shallows with her skirt kilted above the knee, a water jar on one hip and a notched tally in the other hand; she wipes the jar rim before she speaks.\n\n\"The chariot officer says the ford is his to tax,\" she says. \"My family has sold water here since my grandmother’s time. **He has begun charging for the same water twice**. You are going north. The gate will listen to you before it listens to me.\"",
       "beatArt": [
-        "art.cyprus.inn-interior",
-        "art.ugarit.amnit"
+        "art.kadesh.ford-low",
+        "art.kadesh.ahat-milku"
       ],
       "choices": [
         {
           "id": "ask-what-is-wrong",
           "intent": "probe",
-          "text": "Ask what does not agree.",
+          "text": "Ask which mark came first.",
           "next": "account"
         },
         {
           "id": "offer-a-hand",
           "intent": "help",
-          "text": "Offer to look at the count with her.",
+          "text": "Offer to carry her complaint to the gate.",
           "next": "account"
         },
         {
           "id": "say-you-are-passing",
           "intent": "deflect",
-          "text": "Say you are only passing through.",
+          "text": "Say you are only crossing.",
           "next": "close"
         }
       ]
     },
     "account": {
-      "text": "She turns the tablet or the tally so it faces the light. \"This line says one thing. The officer says another. The temple will believe the officer unless someone who is not from here says what they saw.\"\n\nShe does not offer money. She offers the count.",
+      "text": "She sets the tally on a flat stone and weights it with a pebble. The officer’s mark is cut beside her family’s mark, and the officer’s mark is newer.\n\n\"I do not want coin,\" she says. \"I want a witness who will tell the gate that the water was ours before the horses came. If the officer stops you, show him the tally. If he takes it, let him. I can cut another board.\"\n\nThe river moves around her ankles. She does not step out of it.",
       "choices": [
         {
           "id": "name-a-price",
           "intent": "bargain",
-          "text": "Name a fair price for the morning.",
+          "text": "Name the fee for standing at the gate.",
           "effects": [
             {
               "flag": "kadesh.crossing-rights.met"
@@ -59,12 +59,12 @@
             }
           ],
           "next": "close",
-          "outcome": "You name a fair price for the morning. Something between you eases."
+          "outcome": "She fills the jar and sets it beside you. The fee is water, not silver."
         },
         {
           "id": "take-the-count",
           "intent": "help",
-          "text": "Take the count and say you will carry it.",
+          "text": "Take the tally and say you will show it.",
           "effects": [
             {
               "flag": "kadesh.crossing-rights.met"
@@ -78,18 +78,18 @@
             }
           ],
           "next": "close",
-          "outcome": "You take the count and say you will carry it. Something between you eases."
+          "outcome": "You take the tally. She wraps it in a scrap of cloth before it goes into your hand."
         },
         {
           "id": "leave-it",
           "intent": "refuse",
-          "text": "Leave the count with her.",
+          "text": "Leave the tally on the stone.",
           "next": "close"
         },
         {
           "id": "pay-for-the-akkadian",
           "intent": "cost",
-          "text": "Pay her the ford fee to hear the watch’s Hittite put into plain Akkadian.",
+          "text": "Pay one shekel to hear the watch’s Hittite in plain Akkadian.",
           "conditions": {
             "moneyAtLeast": 1
           },
@@ -106,7 +106,7 @@
             }
           ],
           "next": "close",
-          "outcome": "You pay her the ford fee to hear the watch’s Hittite put into plain Akkadian. It costs you 1 shekel. The words come a little easier."
+          "outcome": "You pay one shekel to hear the watch’s Hittite in plain Akkadian."
         },
         {
           "id": "ask-about-the-watch-list",
@@ -122,16 +122,17 @@
             }
           ],
           "next": "close",
-          "outcome": "You ask why the ford keeps a watch list. You keep what you learned."
+          "outcome": "She tells you the watch list is the officer’s, and her family’s names are not on it."
         }
       ],
       "beatArt": [
-        "art.cyprus.copper-board",
-        "art.cyprus.good-copper"
+        "art.kadesh.ahat-milku",
+        "art.kadesh.ford",
+        "art.kadesh.market"
       ]
     },
     "close": {
-      "text": "She puts the count away. \"The road will tell you whether I was right,\" she says, and goes back to work.",
+      "text": "Ahat-milku lifts the jar to her shoulder. \"The ford was here before the officer,\" she says. \"It will be here after. Tell the gate what you saw.\"\n\nShe turns back to the shallows and the next buyer.",
       "choices": [
         {
           "id": "go-on",
@@ -141,7 +142,8 @@
         }
       ],
       "beatArt": [
-        "art.cyprus.inn-interior"
+        "art.kadesh.ford-low",
+        "art.kadesh.ahat-milku"
       ]
     }
   },

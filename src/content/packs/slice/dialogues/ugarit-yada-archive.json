@@ -32,7 +32,7 @@
           "next": "thanks",
           "id": "take-the-other-handle",
           "intent": "help",
-          "outcome": "You take the other handle. Something between you eases."
+          "outcome": "You take the other handle."
         }
       ]
     },

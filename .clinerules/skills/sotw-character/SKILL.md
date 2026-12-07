@@ -98,14 +98,16 @@ Every appearance must be explained by an itinerary entry:
 ## Validation
 
 ```
-pnpm content:continuity
-pnpm content:coverage
+pnpm test:changed
 pnpm simulate -- --scenario scenario.<arc>
-pnpm test
+pnpm content:continuity
+pnpm check
 ```
 
 The recurrence auditor must pass: no dead speakers, no simultaneous locations, no
 impossible ages, no descendant before birth, no appearance without a feasible route.
+`pnpm coverage:choices` and `pnpm content:coverage` are focused investigations; the full
+check is the handoff gate.
 
 ## Common mistakes
 

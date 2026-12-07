@@ -26,7 +26,7 @@
     {
       "id": "coast.lights-are-farmsteads",
       "taughtBy": [
-        "dlg.travel.quiet-night:night"
+        "dlg.road.quiet:night-watch"
       ]
     },
     {
@@ -42,7 +42,7 @@
     {
       "id": "cyprus.copper-by-weight",
       "taughtBy": [
-        "dlg.travel.fellow-sailor:talk"
+        "dlg.road.wreckage:floating-cargo"
       ]
     },
     {
@@ -66,7 +66,7 @@
     {
       "id": "displacement.inland-to-coast",
       "taughtBy": [
-        "dlg.travel.refugees:bound"
+        "dlg.road.people:starving-family"
       ]
     },
     {
@@ -79,6 +79,12 @@
       "id": "emar.gate-keeps-a-name-list",
       "taughtBy": [
         "dlg.emar.dagan-belu.gate:toll"
+      ]
+    },
+    {
+      "id": "emar.temple-count-short",
+      "taughtBy": [
+        "dlg.emar.temple-count:choice"
       ]
     },
     {
@@ -109,8 +115,7 @@
       "id": "kinyras.buys-at-yard-price",
       "taughtBy": [
         "dlg.cyprus.copper-offer:done",
-        "dlg.cyprus.copper-offer:hard",
-        "dlg.travel.fellow-sailor:news"
+        "dlg.cyprus.copper-offer:hard"
       ]
     },
     {
@@ -157,7 +162,7 @@
     {
       "id": "refugees.moving-to-ugarit",
       "taughtBy": [
-        "evt.travel.refugees"
+        "dlg.road.people:starving-family"
       ]
     },
     {

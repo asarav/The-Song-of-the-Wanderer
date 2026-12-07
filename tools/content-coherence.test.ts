@@ -177,7 +177,6 @@ describe('the edges the knacks actually give', () => {
 
     expect(bargains.sort()).toEqual([
       'deed.cyprus.enkomi-news',
-      'deed.travel.checkpoint-toll',
       'deed.ugarit.gate-fee',
       'deed.ugarit.market-weighing',
     ])
@@ -275,40 +274,6 @@ describe('scenes corrected for cost and possession', () => {
     expect(room?.cost).toEqual({ money: 3, days: 1 })
     choose(ctx, room?.index ?? 0)
     expect(ctx.state.player.money).toBe(15)
-  })
-
-  it('takes the checkpoint fee the settled node says it takes', async () => {
-    const index = await content()
-    const ctx = open(index, 'dlg.travel.checkpoint', { money: 20 })
-
-    const master = scene(ctx).choices.find((choice) => choice.id === 'say-nothing-and-let')
-    expect(master?.cost).toEqual({ money: 6 })
-    choose(ctx, master?.index ?? 0)
-    expect(ctx.state.player.money).toBe(14)
-    expect(scene(ctx).text).toContain('takes his fee')
-  })
-
-  it('pays the four shekels the wreckage rope is sold for', async () => {
-    const index = await content()
-    const ctx = open(index, 'dlg.travel.wreckage', { money: 10 })
-
-    choose(ctx, 0)
-    expect(ctx.state.player.money).toBe(14)
-    expect(scene(ctx).node).toBe('rope')
-    expect(scene(ctx).text).toContain('four shekels')
-  })
-
-  it('keeps the corrected checkpoint argument to the four shekels it charges', async () => {
-    const index = await content()
-    const ctx = open(index, 'dlg.travel.checkpoint', { money: 20 })
-    ctx.state.player.languages['lang.akkadian'] = { xp: 60, tier: 'conversational' }
-
-    const argued = scene(ctx).choices.find((choice) => choice.id === 'argue-the-toll-in')
-    expect(argued?.available).toBe(true)
-    expect(argued?.cost).toEqual({ money: 4 })
-    choose(ctx, argued?.index ?? 0)
-    expect(ctx.state.player.money).toBe(16)
-    expect(scene(ctx).text).toContain('four shekels')
   })
 
   it('gates the free lesson on having no silver, and charges the paid one', async () => {

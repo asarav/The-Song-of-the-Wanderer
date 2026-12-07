@@ -1,170 +1,6 @@
 [
   {
-    "flag": "amnit.met",
-    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
-  },
-  {
-    "flag": "cyprus.sleeps-outside",
-    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
-  },
-  {
-    "flag": "shipti.quiet",
-    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
-  },
-  {
-    "flag": "shipti.shelf-promised",
-    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
-  },
-  {
-    "flag": "went.overboard",
-    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
-  },
-  {
-    "flag": "woke.crew",
-    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
-  },
-  {
-    "flag": "passed.checkpoint.by-seal",
-    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
-  },
-  {
-    "flag": "worked.passage.toll",
-    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
-  },
-  {
-    "flag": "refugees.helped-on-water",
-    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
-  },
-  {
-    "flag": "road.caravan-debt",
-    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
-  },
-  {
-    "flag": "helped.bail",
-    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
-  },
-  {
-    "flag": "stayed.clear",
-    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
-  },
-  {
-    "flag": "took.wreck-rope",
-    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
-  },
-  {
-    "flag": "marked.wreckage",
-    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
-  },
-  {
-    "flag": "arrived.ugarit",
-    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
-  },
-  {
-    "flag": "refugee.helped",
-    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
-  },
-  {
-    "flag": "refugee.refused",
-    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
-  },
-  {
-    "flag": "yada.archive-tag",
-    "reason": "Terminal slice flag: records which version of the story the player chose; no later slice condition branches on it yet."
-  },
-  {
-    "flag": "belet.hymn-kept",
-    "reason": "Terminal slice flag: records which version of the story the player chose; no later slice condition branches on it yet."
-  },
-  {
-    "flag": "belet.hymn-cut",
-    "reason": "Terminal slice flag: records which version of the story the player chose; no later slice condition branches on it yet."
-  },
-  {
-    "flag": "ada.votive",
-    "reason": "Terminal slice flag: records which version of the story the player chose; no later slice condition branches on it yet."
-  },
-  {
-    "flag": "passed.checkpoint.by-force",
-    "reason": "Terminal slice flag: records that the checkpoint was refused by threat; the palace suspicion and the deed carry the consequence."
-  },
-  {
-    "flag": "road.caravan-word",
-    "reason": "Terminal slice flag: records the caravan bargain; the deed and the scene carry the consequence."
-  },
-  {
-    "flag": "road.caravan-paid",
-    "reason": "Terminal slice flag: records the water bought from the caravan; the money and the deed carry the consequence."
-  },
-  {
-    "flag": "road.caravan-labour",
-    "reason": "Terminal slice flag: records the labour given for water; the deed and the scene carry the consequence."
-  },
-  {
-    "flag": "road.caravan-gone",
-    "reason": "Terminal slice flag: records the authored closure of the caravan opportunity; the gone node is the visible outcome."
-  },
-  {
-    "flag": "omen.temple.cup",
-    "reason": "Terminal slice flag: records one answer to the omen; the scene keeps the interpretation unresolved."
-  },
-  {
-    "flag": "omen.temple.poured",
-    "reason": "Terminal slice flag: records one answer to the omen; the scene keeps the interpretation unresolved."
-  },
-  {
-    "flag": "sibtu.hosted-paid",
-    "reason": "Terminal slice flag: records that the traveller paid for Sibtu's corner; the one-time scene and the obligation ledger carry the outcome."
-  },
-  {
-    "flag": "sibtu.hosted-guest",
-    "reason": "Terminal slice flag: records that Sibtu took the traveller in as a guest; the promise and obligation carry the outcome."
-  },
-  {
-    "flag": "ada.hosted-paid",
-    "reason": "Terminal slice flag: records that the traveller paid for Ada's bench; the one-time scene carries the outcome."
-  },
-  {
-    "flag": "ada.hosted-guest",
-    "reason": "Terminal slice flag: records that Ada took the traveller in on the yard's account; the promise and obligation carry the outcome."
-  },
-  {
-    "flag": "law.fine-paid",
-    "reason": "Terminal slice flag: records the harbour-board fine; the money and Hannu trust changes are the visible consequence."
-  },
-  {
-    "flag": "law.witness-spoke",
-    "reason": "Terminal slice flag: records that Amnit answered for the traveller; the promise and the absent fine carry the outcome."
-  },
-  {
-    "flag": "law.fine-refused",
-    "reason": "Terminal slice flag: records that the traveller refused the board's fine; Hannu's trust and the refused node carry the consequence."
-  },
-  {
-    "flag": "abiram.hired",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "abiram.errand",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
     "flag": "abiram.arc-closed",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "abiram.settled",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "abiram.paid",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "abiram.settled-force",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "abiram.refused",
     "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
   },
   {
@@ -172,155 +8,27 @@
     "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
   },
   {
-    "flag": "byblos.temple-tally.returned",
+    "flag": "abiram.errand",
     "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
   },
   {
-    "flag": "kinyras.settled",
+    "flag": "abiram.hired",
     "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
   },
   {
-    "flag": "kinyras.paid",
+    "flag": "abiram.paid",
     "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
   },
   {
-    "flag": "kinyras.force",
+    "flag": "abiram.refused",
     "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
   },
   {
-    "flag": "kinyras.refused",
+    "flag": "abiram.settled",
     "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
   },
   {
-    "flag": "kinyras.deferred",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "kinyras.arc-closed",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "hattusa.clean-tablet.returned",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "kadesh.crossing-rights.returned",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "teshub.witness",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "teshub.arc-closed",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "teshub.settled",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "teshub.paid",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "teshub.settled-force",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "teshub.refused",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "teshub.deferred",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "knossos.fleece-count.returned",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "mycena.gate-vouch.returned",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "pylos.bay-record.returned",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "rhodes.freight.returned",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "belet.settled",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "belet.paid",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "belet.force",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "belet.refused",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "belet.deferred",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "belet.arc-closed",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "hannu.settled",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "hannu.paid",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "hannu.force",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "hannu.refused",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "hannu.deferred",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "hannu.arc-closed",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "sibtu.settled",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "sibtu.paid",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "sibtu.force",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "sibtu.refused",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "sibtu.deferred",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
-    "flag": "sibtu.arc-closed",
+    "flag": "abiram.settled-force",
     "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
   },
   {
@@ -434,5 +142,569 @@
   {
     "flag": "act1.activity.rhodes.temple",
     "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "ada.hosted-guest",
+    "reason": "Terminal slice flag: records that Ada took the traveller in on the yard's account; the promise and obligation carry the outcome."
+  },
+  {
+    "flag": "ada.hosted-paid",
+    "reason": "Terminal slice flag: records that the traveller paid for Ada's bench; the one-time scene carries the outcome."
+  },
+  {
+    "flag": "ada.votive",
+    "reason": "Terminal slice flag: records which version of the story the player chose; no later slice condition branches on it yet."
+  },
+  {
+    "flag": "amnit.met",
+    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
+  },
+  {
+    "flag": "arrived.ugarit",
+    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
+  },
+  {
+    "flag": "asked.toll.gate",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "belet.arc-closed",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "belet.deferred",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "belet.force",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "belet.hymn-cut",
+    "reason": "Terminal slice flag: records which version of the story the player chose; no later slice condition branches on it yet."
+  },
+  {
+    "flag": "belet.hymn-kept",
+    "reason": "Terminal slice flag: records which version of the story the player chose; no later slice condition branches on it yet."
+  },
+  {
+    "flag": "belet.paid",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "belet.refused",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "belet.settled",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "boarded.wreck",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "byblos.temple-tally.returned",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "called.wreck",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "crossed.high-ford",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "cyprus.sleeps-outside",
+    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
+  },
+  {
+    "flag": "denied.enforcer.temple",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "doubled.rope",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "drank.muddy-spring",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "faction.boat.manifest",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "faction.boat.named",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "faction.boat.temple",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "filled.muddy-spring",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "found.shallows",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "guarded.spilled-grain",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "hannu.arc-closed",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "hannu.deferred",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "hannu.force",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "hannu.paid",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "hannu.refused",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "hannu.settled",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "hattusa.clean-tablet.returned",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "heard.shore",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "held.rope",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "helped.ambush.bridge",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "helped.bail",
+    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
+  },
+  {
+    "flag": "helped.lift-axle",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "helped.retie-load",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "helped.road-family",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "helped.sea.boat",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "helped.sea.man",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "kadesh.crossing-rights.returned",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "kinyras.arc-closed",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "kinyras.deferred",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "kinyras.force",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "kinyras.paid",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "kinyras.refused",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "kinyras.settled",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "knossos.fleece-count.returned",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "law.fine-paid",
+    "reason": "Terminal slice flag: records the harbour-board fine; the money and Hannu trust changes are the visible consequence."
+  },
+  {
+    "flag": "law.fine-refused",
+    "reason": "Terminal slice flag: records that the traveller refused the board's fine; Hannu's trust and the refused node carry the consequence."
+  },
+  {
+    "flag": "law.witness-spoke",
+    "reason": "Terminal slice flag: records that Amnit answered for the traveller; the promise and the absent fine carry the outcome."
+  },
+  {
+    "flag": "learned.dry-well-knowledge",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "left.bales",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "left.broken-cart",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "left.lost-child",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "let.oar.pass",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "marked.wreckage",
+    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
+  },
+  {
+    "flag": "mycena.gate-vouch.returned",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "omen.temple.cup",
+    "reason": "Terminal slice flag: records one answer to the omen; the scene keeps the interpretation unresolved."
+  },
+  {
+    "flag": "omen.temple.poured",
+    "reason": "Terminal slice flag: records one answer to the omen; the scene keeps the interpretation unresolved."
+  },
+  {
+    "flag": "paid.ambush.bridge",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "paid.ambush.night",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "paid.ambush.rockslide",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "paid.enforcer.debt",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "paid.enforcer.faction",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "paid.enforcer.temple",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "paid.toll.bridge",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "paid.toll.gate",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "paid.toll.harbor",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "passed.checkpoint.by-force",
+    "reason": "Terminal slice flag: records that the checkpoint was refused by threat; the palace suspicion and the deed carry the consequence."
+  },
+  {
+    "flag": "passed.checkpoint.by-seal",
+    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
+  },
+  {
+    "flag": "passed.sea.drowned",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "passed.sea.help-by",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "patrol.answered",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "patrol.counted",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "patrol.known-name",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "patrol.temple-claim",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "promised.enforcer.faction",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "pylos.bay-record.returned",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "ran.ambush.night",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "refugee.helped",
+    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
+  },
+  {
+    "flag": "refugee.refused",
+    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
+  },
+  {
+    "flag": "refugees.helped-on-water",
+    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
+  },
+  {
+    "flag": "refused.enforcer.debt",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "refused.parcel-witness",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "returned.lost-child",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "rhodes.freight.returned",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "road.caravan-debt",
+    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
+  },
+  {
+    "flag": "road.caravan-gone",
+    "reason": "Terminal slice flag: records the authored closure of the caravan opportunity; the gone node is the visible outcome."
+  },
+  {
+    "flag": "road.caravan-labour",
+    "reason": "Terminal slice flag: records the labour given for water; the deed and the scene carry the consequence."
+  },
+  {
+    "flag": "road.caravan-paid",
+    "reason": "Terminal slice flag: records the water bought from the caravan; the money and the deed carry the consequence."
+  },
+  {
+    "flag": "road.caravan-word",
+    "reason": "Terminal slice flag: records the caravan bargain; the deed and the scene carry the consequence."
+  },
+  {
+    "flag": "rowed.calm",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "rowed.headwind",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "scooped.spilled-grain",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "shared.dry-well",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "shared.water",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "shipti.quiet",
+    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
+  },
+  {
+    "flag": "shipti.shelf-promised",
+    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
+  },
+  {
+    "flag": "showed.toll.harbor",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "sibtu.arc-closed",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "sibtu.deferred",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "sibtu.force",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "sibtu.hosted-guest",
+    "reason": "Terminal slice flag: records that Sibtu took the traveller in as a guest; the promise and obligation carry the outcome."
+  },
+  {
+    "flag": "sibtu.hosted-paid",
+    "reason": "Terminal slice flag: records that the traveller paid for Sibtu's corner; the one-time scene and the obligation ledger carry the outcome."
+  },
+  {
+    "flag": "sibtu.paid",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "sibtu.refused",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "sibtu.settled",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "sounded.depth",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "stayed.clear",
+    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
+  },
+  {
+    "flag": "stayed.place",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "stood.ambush.rockslide",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "taught.load-knot",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "teshub.arc-closed",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "teshub.deferred",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "teshub.paid",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "teshub.refused",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "teshub.settled",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "teshub.settled-force",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "teshub.witness",
+    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "testified.parcel-sealed",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "told.road-family-water",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "took.bale",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "took.oar",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "took.wreck-rope",
+    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
+  },
+  {
+    "flag": "waited.toll.bridge",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "watched.light",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "watched.steering",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "went.overboard",
+    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
+  },
+  {
+    "flag": "woke.crew",
+    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
+  },
+  {
+    "flag": "woke.master",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "worked.passage.toll",
+    "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
+  },
+  {
+    "flag": "yada.archive-tag",
+    "reason": "Terminal slice flag: records which version of the story the player chose; no later slice condition branches on it yet."
+  },
+  {
+    "flag": "emar.count-told",
+    "reason": "Scenario-read terminal flag: the elders heard the count; the settled journal entry is the visible trace."
+  },
+  {
+    "flag": "emar.count-hers",
+    "reason": "Scenario-read terminal flag: Belessunu spoke her own count; the settled journal entry is the visible trace."
+  },
+  {
+    "flag": "emar.count-silent",
+    "reason": "Scenario-read terminal flag: the traveller stayed silent; the failed journal entry is the visible trace."
+  },
+  {
+    "flag": "emar.count-refused",
+    "reason": "Scenario-read terminal flag: the temple refused the court; the refused scene and journal carry the outcome."
   }
 ]

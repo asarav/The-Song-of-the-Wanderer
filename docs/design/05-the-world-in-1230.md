@@ -46,8 +46,17 @@ Mesopotamia, Anatolia and monsoon South Asia keep their own rhythms.
 
 Colours to use: emerald and olive green, wildflower red and violet, damp earth, deep
 blue and green water, reeds, silvery olive, dark pine, warm limestone, ochre and dusty
-rose, slate and blue-grey mountains, snow on the highest peaks. Avoid a single brown-
-yellow-beige register.
+rose, slate and blue-grey mountains, snow on the highest peaks. Keep the chroma
+restrained and the values deep: paint the local colour, not a warm sepia filter over
+every region. Avoid a single brown-yellow-beige register.
+
+Weather follows the same seasonal shape. Winter brings rain, cloud, cold wind and rare
+coastal gales; spring brings showers and dust from the interior; early summer is clear,
+dry and hot; late summer brings dust, low water and the occasional brush fire; autumn
+brings the first rain and the first gales. Snow belongs to the Anatolian plateau, not the
+Levantine coast. Earthquakes are possible in Anatolia and the Aegean but belong at the
+scale of a rare year, not a daily event. These are plausible ranges for the setting, not
+claims about a particular season in 1230 BCE.
 
 ## 3. Climate stress is local
 

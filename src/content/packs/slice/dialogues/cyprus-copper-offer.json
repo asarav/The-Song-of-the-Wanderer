@@ -56,7 +56,7 @@
           "next": "done",
           "id": "agreed",
           "intent": "cost",
-          "outcome": "You answer: Agreed. You hand over the grain. 24 shekels change hands."
+          "outcome": "You hand over the grain. Twenty-four shekels are counted into your hand."
         },
         {
           "text": "Thirty-six, or I carry it to the yard myself.",
@@ -99,7 +99,7 @@
           "next": "hard",
           "id": "thirty-six-or-i",
           "intent": "cost",
-          "outcome": "You answer: Thirty-six, or I carry it to the yard myself. You hand over the grain. 36 shekels change hands."
+          "outcome": "You hand over the grain. Thirty-six shekels are counted into your hand."
         },
         {
           "text": "Ask him to put the yard's Cypriot into Akkadian.",
@@ -142,7 +142,7 @@
           "next": "mediated",
           "id": "ask-him-to-translate",
           "intent": "probe",
-          "outcome": "You ask him to put the yard's Cypriot into Akkadian. It costs you 3 shekels. The words come a little easier."
+          "outcome": "Kinyras takes the three shekels and turns the yard's Cypriot into Akkadian, phrase by phrase."
         },
         {
           "text": "Not today.",
@@ -194,7 +194,7 @@
           "next": null,
           "id": "count-the-silver",
           "intent": "reveal",
-          "outcome": "You count the silver. What follows will find you in 2 days. You keep what you learned."
+          "outcome": "You count the silver twice and put it away before the yard can see how much there is."
         }
       ]
     },
@@ -247,7 +247,7 @@
           "next": null,
           "id": "take-the-silver",
           "intent": "help",
-          "outcome": "You take the silver. Those who count such things will remember. It goes into the journal."
+          "outcome": "You count the silver twice. The buyer has your name now."
         }
       ]
     }

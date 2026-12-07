@@ -1,0 +1,37 @@
+{
+  "id": "evt.road.toll.bridge-fee",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The bridge fee",
+  "description": "A woman with a rope belt and a bowl keeps the near end of a timber bridge.",
+  "archetype": "archetype.toll",
+  "variant": "bridge-fee",
+  "ground": [
+    "river"
+  ],
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 3,
+  "pool": "road",
+  "tags": [
+    "road",
+    "toll",
+    "river"
+  ],
+  "scene": "dlg.road.toll",
+  "sceneNode": "bridge-fee",
+  "place": "anywhere",
+  "placeReason": "A river crossing can hold a fee at either end of its boards.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Bronze Age river crossings and bridge keeping, general"
+    ],
+    "notes": "A kept bridge with a fee is plausible; the woman and her bowl are invented."
+  }
+}

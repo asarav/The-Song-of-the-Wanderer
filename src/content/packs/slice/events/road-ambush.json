@@ -1,0 +1,53 @@
+{
+  "id": "evt.act1.road-ambush",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "Armed men at the narrows",
+  "description": "Two men stand where the road narrows.",
+  "scope": {
+    "routes": [
+      "route.cyprus-byblos",
+      "route.byblos-kadesh",
+      "route.kadesh-hattusa",
+      "route.hattusa-rhodes",
+      "route.rhodes-knossos",
+      "route.knossos-pylos",
+      "route.pylos-mycenae"
+    ]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "act1.ambush.road"
+        }
+      }
+    ]
+  },
+  "priority": 12,
+  "major": false,
+  "cooldownDays": 30,
+  "pool": "road",
+  "tags": [
+    "act1",
+    "road"
+  ],
+  "effects": [
+    {
+      "flag": "act1.ambush.road"
+    },
+    {
+      "conflict": {
+        "encounter": "conflict.road.bandits"
+      }
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 road dossiers, general"
+    ],
+    "notes": "Authored encounter opener."
+  }
+}

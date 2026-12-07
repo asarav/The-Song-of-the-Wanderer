@@ -1,0 +1,51 @@
+{
+  "id": "evt.road.faction-boat.tribute-hull",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "A tribute hull",
+  "description": "A boat flies a great house's cloth and rows close enough for the oars to touch.",
+  "archetype": "archetype.faction-boat",
+  "variant": "tribute-hull",
+  "ground": [
+    "coast",
+    "open-water",
+    "approach"
+  ],
+  "placement": "scripted",
+  "conditions": {
+    "any": [
+      {
+        "contractStatus": {
+          "contract": "contract.ugarit.grain-share",
+          "status": "open"
+        }
+      },
+      {
+        "promiseOpen": "promise.ugarit.ilu-habdu-wage"
+      },
+      {
+        "promiseOpen": "promise.amnit.witness"
+      }
+    ]
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 3,
+  "pool": "road",
+  "tags": [
+    "road",
+    "sea",
+    "claim"
+  ],
+  "scene": "dlg.road.faction-boat.tribute-hull",
+  "sceneNode": "tribute-hull",
+  "place": "anywhere",
+  "placeReason": "This encounter can find the traveler on any leg of the crossing.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "Tribute at sea is plausible in the period; this hull and its price are invented."
+  }
+}

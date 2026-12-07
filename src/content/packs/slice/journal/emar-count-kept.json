@@ -1,0 +1,16 @@
+{
+  "id": "journal.emar.count-kept",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "Not mine to carry",
+  "text": "The temple's own count is short against the palace copy. I told her the count was not mine to carry. She did not argue.\n\nThe number stayed in the temple.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The player's own note about a refusal."
+  },
+  "beatArt": [
+    "art.emar.temple",
+    "art.emar.belessunu"
+  ]
+}

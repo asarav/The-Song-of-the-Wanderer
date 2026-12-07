@@ -1,0 +1,36 @@
+{
+  "id": "evt.road.wreckage.lost-oar",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "A lost oar",
+  "description": "An oar comes past the bow with a name cut into the loom.",
+  "archetype": "archetype.wreckage",
+  "variant": "lost-oar",
+  "ground": [
+    "coast",
+    "open-water",
+    "approach"
+  ],
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 3,
+  "pool": "road",
+  "tags": [
+    "sea",
+    "wreck"
+  ],
+  "scene": "dlg.road.wreckage",
+  "sceneNode": "lost-oar",
+  "place": "anywhere",
+  "placeReason": "An oar can drift past on any leg of a sea crossing.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "A single oar adrift after a loss; invented."
+  }
+}

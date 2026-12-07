@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "viewports": [
     "1280",
     "768"
@@ -8,61 +8,13 @@
   "destinationMaxRoutes": 6,
   "marketMaxGoods": 10,
   "screens": {
-    "destination": {
-      "maxViewportHeights": {
-        "768": 1.2,
-        "1280": 1.05
-      }
-    },
-    "market": {
-      "maxViewportHeights": {
-        "768": 2.1,
-        "1280": 1.4
-      }
-    },
-    "cargo": {
-      "maxViewportHeights": {
-        "768": 1.05,
-        "1280": 1.05
-      }
-    },
     "map": {
-      "maxViewportHeights": {
-        "768": 2.15,
-        "1280": 1.7
-      }
-    },
-    "routes": {
       "maxViewportHeights": {
         "768": 1.02,
         "1280": 1.02
       }
     },
-    "journey": {
-      "maxViewportHeights": {
-        "768": 1.05,
-        "1280": 1.05
-      }
-    },
-    "characters": {
-      "maxViewportHeights": {
-        "768": 1.05,
-        "1280": 1.05
-      }
-    },
-    "status": {
-      "maxViewportHeights": {
-        "768": 2.85,
-        "1280": 2.7
-      }
-    },
-    "factions": {
-      "maxViewportHeights": {
-        "768": 1.05,
-        "1280": 1.05
-      }
-    },
-    "languages": {
+    "crossing": {
       "maxViewportHeights": {
         "768": 1.05,
         "1280": 1.05
@@ -74,22 +26,22 @@
         "1280": 1.05
       }
     },
-    "codex": {
-      "maxViewportHeights": {
-        "768": 1.25,
-        "1280": 1.05
-      }
-    },
-    "settings": {
+    "characters": {
       "maxViewportHeights": {
         "768": 1.05,
         "1280": 1.05
       }
     },
-    "place": {
+    "cargo": {
       "maxViewportHeights": {
-        "768": 1.55,
-        "1280": 1.45
+        "768": 1.05,
+        "1280": 1.05
+      }
+    },
+    "settings": {
+      "maxViewportHeights": {
+        "768": 1.25,
+        "1280": 1.16
       }
     },
     "scene": {

@@ -88,8 +88,7 @@
               }
             }
           ],
-          "intent": "reveal",
-          "outcome": "You answer: Let the net go. Something between you eases."
+          "intent": "reveal"
         }
       ]
     },
@@ -112,8 +111,7 @@
           ],
           "next": "saved",
           "id": "shrug",
-          "intent": "deflect",
-          "outcome": "You answer: Shrug. Something between you eases."
+          "intent": "deflect"
         }
       ]
     },
@@ -137,7 +135,7 @@
           "next": "ruined",
           "id": "step-back",
           "intent": "deflect",
-          "outcome": "You step back. Something between you cools."
+          "outcome": "You step back."
         }
       ]
     },
@@ -187,7 +185,7 @@
           "next": "close",
           "id": "go-back-to-the",
           "intent": "reveal",
-          "outcome": "You go back to the inn. It goes into the journal."
+          "outcome": "You go back to the inn."
         }
       ]
     },
@@ -210,7 +208,7 @@
           "next": null,
           "id": "go-in",
           "intent": "reveal",
-          "outcome": "You go in. It goes into the journal."
+          "outcome": "You go in."
         }
       ]
     }

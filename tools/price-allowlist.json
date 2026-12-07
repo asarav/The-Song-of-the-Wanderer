@@ -8,14 +8,6 @@
     "reason": "The three shekels were paid on the gate choice that led here; this node records the tax."
   },
   {
-    "place": "dlg.travel.wreckage:rope",
-    "reason": "The four shekels were paid on the sight choice that led here; this node narrates the sale."
-  },
-  {
-    "place": "dlg.travel.checkpoint:argued",
-    "reason": "The four-shekel toll was paid on the arguing choice; this node narrates the result."
-  },
-  {
     "place": "dlg.ugarit.sibtu.ask:settled",
     "reason": "The five shekels were paid on the choice that led here; this node narrates the counting."
   },
@@ -38,5 +30,21 @@
   {
     "place": "dlg.ugarit.ilu-habdu:advice-wage",
     "reason": "The guide repeats the wage in counsel; advice may not move money."
+  },
+  {
+    "place": "dlg.ugarit.amnit.meeting:escort-sibtu",
+    "reason": "The house states the contract reward; the silver moves when the contract completes in Cyprus."
+  },
+  {
+    "place": "dlg.cyprus.amnit:sibtu-ashore-paid",
+    "reason": "The escort contract pays its authored twenty shekels through completeContract."
+  },
+  {
+    "place": "dlg.ugarit.hannu.gate:letter-shipti",
+    "reason": "The palace states the contract reward; the silver moves when Shipti takes the letter."
+  },
+  {
+    "place": "dlg.emar.shaggar-abu.market:advice-credit",
+    "reason": "The broker repeats the four-shekel line already opened in the market; payment happens on the again-credit choice."
   }
 ]

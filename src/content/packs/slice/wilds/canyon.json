@@ -1,0 +1,32 @@
+{
+  "id": "wild.canyon",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The canyon mouth",
+  "kind": "canyon",
+  "actions": [
+    "hunt",
+    "forage"
+  ],
+  "knowledge": "journal.slice.aim-crossing",
+  "variants": [
+    {
+      "id": "variant.wild.canyon.spring",
+      "weight": 2,
+      "title": "Water in the canyon",
+      "text": "The stream is high and cold and the deer come down to it."
+    },
+    {
+      "id": "variant.wild.canyon.dry",
+      "weight": 1,
+      "title": "The dry canyon",
+      "text": "The stones are warm and the track is faint."
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Spec §19 (wild places)"
+    ]
+  }
+}

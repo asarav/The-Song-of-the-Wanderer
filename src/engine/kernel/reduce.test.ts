@@ -8,8 +8,72 @@ import { commandNames, commandTypeOf, type Command, type CommandType } from './c
 import { COMMAND_REGISTRY, reduce, type CommandResult } from './reduce'
 import { testContent } from '../testing'
 import type { GameState } from '../state'
+import { ConflictEntitySchema, type ConflictEntity } from '../content'
+import { CrimeSchema, type CrimeEntity } from '../crime'
+import { WildPlaceEntitySchema, type WildPlaceEntity } from '../wild'
+import { HonorEntrySchema, type HonorEntry } from '../honor'
+import { project } from '../geo'
 
+const conflictDef: ConflictEntity = ConflictEntitySchema.parse({
+  id: 'conflict.test',
+  title: 'A test encounter',
+  enemy: { id: 'enemy.test', name: 'A road watch', kind: 'person' as const, body: 3, wits: 2, presence: 3, morale: 4, condition: 4 },
+  variants: [{ id: 'variant.test', weight: 1, title: 'At the narrows', text: 'Two men wait.' }],
+  loot: [],
+  bribe: { silver: 5, standing: 0, line: 'Take this and let us pass.' },
+  provenance: { confidence: 'fictional', sources: [] },
+})
 const index = testContent()
+index.conflicts.set('conflict.test', conflictDef)
+const crimeDef: CrimeEntity = CrimeSchema.parse({
+  id: 'crime.test',
+  title: 'A test theft',
+  text: 'A test theft.',
+  kind: 'steal',
+  faction: 'faction.test',
+  destinations: ['dest.ugarit'],
+  witnessed: { flag: 'market.busy' },
+  offer: { risk: 'A test risk.', payoff: '1 shekel.' },
+  response: { encounter: 'conflict.test' },
+  provenance: { confidence: 'fictional', sources: [] },
+})
+index.crimes.set('crime.test', crimeDef)
+const wildDef: WildPlaceEntity = WildPlaceEntitySchema.parse({
+  id: 'wild.test',
+  title: 'A test wood',
+  kind: 'forest',
+  actions: ['forage'],
+  variants: [{ id: 'variant.test', weight: 1, title: 'Under the pines', text: 'Quiet.' }],
+  provenance: { confidence: 'fictional', sources: [] },
+})
+index.wilds.set('wild.test', wildDef)
+const honorDeedEntry: HonorEntry = HonorEntrySchema.parse({
+  id: 'honor.test.deed',
+  kind: 'deed',
+  title: 'A test hand',
+  text: 'A test hand.',
+  deed: 'helped',
+  provenance: { confidence: 'fictional', sources: [] },
+})
+const honorGateEntry: HonorEntry = HonorEntrySchema.parse({
+  id: 'honor.test.gate',
+  kind: 'gate',
+  title: 'A test gate',
+  text: 'A test gate.',
+  requires: 10,
+  escapes: [
+    {
+      id: 'honor.test.gate.restitution',
+      kind: 'restitution',
+      title: 'Pay the wall',
+      text: 'Pay the wall.',
+      silver: 4,
+    },
+  ],
+  provenance: { confidence: 'fictional', sources: [] },
+})
+index.honors.set('honor.test.deed', honorDeedEntry)
+index.honors.set('honor.test.gate', honorGateEntry)
 
 function start(overrides: Partial<Parameters<typeof createInitialState>[0]> = {}): GameState {
   return createInitialState({
@@ -26,6 +90,27 @@ function start(overrides: Partial<Parameters<typeof createInitialState>[0]> = {}
 
 function run(state: GameState, command: Command, content: ContentIndex = index): CommandResult {
   return reduce(state, command, content)
+}
+
+/** A content index with placed coasts, for the command table's `explore` row. */
+function withPlacedCoasts(): ContentIndex {
+  const content = testContent()
+  const ugarit = content.destinations.get('dest.ugarit')
+  const cyprus = content.destinations.get('dest.cyprus')
+  if (!ugarit || !cyprus) throw new Error('test destinations missing')
+  const ugaritGeo = { lon: 35.6, lat: 35.6 }
+  const cyprusGeo = { lon: 32.8, lat: 34.8 }
+  content.destinations.set(ugarit.id, {
+    ...ugarit,
+    geo: ugaritGeo,
+    mapPosition: project(ugaritGeo),
+  })
+  content.destinations.set(cyprus.id, {
+    ...cyprus,
+    geo: cyprusGeo,
+    mapPosition: project(cyprusGeo),
+  })
+  return content
 }
 
 /** A content index with one scheduled service, for the command table's `book` row. */
@@ -237,13 +322,6 @@ describe('travel', () => {
       run(unknowing, { type: 'travel', route: 'route.ugarit-cyprus', mode: 'mode.coastal' }).rejected
         ?.reason,
     ).toBe('You have not heard of this crossing.')
-  })
-
-  it('rejects an unmet requirement with the authored note', () => {
-    expect(
-      run(start(), { type: 'travel', route: 'route.ugarit-inland', mode: 'mode.walking' }).rejected
-        ?.reason,
-    ).toBe('A pass is needed on this road.')
   })
 
   it('rejects a mode that does not exist or cannot be paid for', () => {
@@ -644,6 +722,22 @@ const commandTable: {
     reason: 'You can work between one and seven days.',
   },
   {
+    type: 'explore',
+    index: withPlacedCoasts(),
+    state: () => start(),
+    accepted: {
+      type: 'explore',
+      ...project({ lon: 33.1, lat: 34.4 }),
+      mode: 'boat',
+    },
+    rejected: {
+      type: 'explore',
+      ...project({ lon: 45, lat: 25 }),
+      mode: 'foot',
+    },
+    reason: 'No authored landfall lies near that mark. Mark another point.',
+  },
+  {
     type: 'buy',
     state: () => start(),
     accepted: { type: 'buy', item: 'good.grain', quantity: 1 },
@@ -677,6 +771,79 @@ const commandTable: {
     accepted: { type: 'chooseDialogue', choice: 0 },
     rejected: { type: 'chooseDialogue', choice: 0 },
     reason: 'There is nothing to answer.',
+  },
+  {
+    type: 'conflictMove',
+    state: () => {
+      const state = start()
+      state.player.money = 50
+      state.narrative.conflict = {
+        encounter: 'conflict.test', variant: 'variant.test', phase: 'parley', round: 0,
+        distance: 2, morale: 4, condition: 4, fledFailed: false, ended: null, log: [],
+      }
+      return state
+    },
+    accepted: { type: 'conflictMove', move: 'bribe' },
+    rejected: { type: 'conflictMove', move: 'fight' },
+    reason: 'There is nothing in front of you.',
+  },
+  {
+    type: 'leaveConflict',
+    state: () => {
+      const state = start()
+      state.narrative.conflict = {
+        encounter: 'conflict.test', variant: 'variant.test', phase: 'fight', round: 1,
+        distance: 0, morale: 1, condition: 3, fledFailed: false,
+        ended: { kind: 'routed', peace: false, loot: false }, log: ['fight'],
+      }
+      return state
+    },
+    accepted: { type: 'leaveConflict' },
+    rejected: { type: 'leaveConflict' },
+    reason: 'There is nothing in front of you.',
+  },
+  {
+    type: 'wildAction',
+    state: () => {
+      const state = start()
+      state.narrative.wild = { place: 'wild.test', variant: 'variant.test', taken: 0 }
+      return state
+    },
+    accepted: { type: 'wildAction', action: 'forage' },
+    rejected: { type: 'wildAction', action: 'forage' },
+    reason: 'You are not out in the wild.',
+  },
+  {
+    type: 'honorDeed',
+    state: () => start(),
+    accepted: { type: 'honorDeed', entry: 'honor.test.deed', caught: false },
+    rejected: { type: 'honorDeed', entry: 'honor.missing', caught: false },
+    reason: 'That deed is not in the content.',
+  },
+  {
+    type: 'honorGate',
+    state: () => start(),
+    accepted: { type: 'honorGate', gate: 'honor.test.gate' },
+    rejected: { type: 'honorGate', gate: 'honor.missing' },
+    reason: 'That gate is not in the content.',
+  },
+  {
+    type: 'crime',
+    state: () => start(),
+    accepted: { type: 'crime', entry: 'crime.test' },
+    rejected: { type: 'crime', entry: 'crime.missing' },
+    reason: 'That is not a crime anyone here has heard of.',
+  },
+  {
+    type: 'leaveWild',
+    state: () => {
+      const state = start()
+      state.narrative.wild = { place: 'wild.test', variant: 'variant.test', taken: 1 }
+      return state
+    },
+    accepted: { type: 'leaveWild' },
+    rejected: { type: 'leaveWild' },
+    reason: 'You are not out in the wild.',
   },
 ]
 
@@ -781,13 +948,21 @@ describe('the command registry', () => {
       'buy',
       'chooseChoice',
       'chooseDialogue',
+      'conflictMove',
+      'crime',
+      'explore',
       'giveUpBooking',
+      'honorDeed',
+      'honorGate',
+      'leaveConflict',
+      'leaveWild',
       'resolveEncounter',
       'rest',
       'sell',
       'survivalAction',
       'talkTo',
       'travel',
+      'wildAction',
       'work',
     ])
 

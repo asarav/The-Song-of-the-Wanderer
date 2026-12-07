@@ -1,0 +1,15 @@
+{
+  "id": "journal.emar.feast-measure-late",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The measure late",
+  "text": "The feast came and the measure did not. Šaggar-abu paid the temple out of his own stock and wrote my name in the margin.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The player's own note about a failed contract."
+  },
+  "beatArt": [
+    "art.emar.market"
+  ]
+}

@@ -7,45 +7,45 @@
   "scene": {
     "goal": "She counts fleeces for the palace and keeps her own mark in the corner.",
     "obstacle": "A shepherd has brought fewer fleeces than his tag claims.",
-    "turn": "She offers the traveller the count before the palace sees it.",
-    "stakes": "Kore’s place at the wool rooms, and whether the traveller is useful or merely passing.",
+    "turn": "She offers the traveler the count before the palace sees it.",
+    "stakes": "Kore’s place at the wool rooms, and whether the palace believes her count.",
     "want": "fleece-count"
   },
   "nodes": {
     "greet": {
-      "text": "Kore is at the wool rooms with the day’s work already half done. She offers the traveller the count before the palace sees it. She looks at the traveller’s hands before your face, the way people do when they are deciding what you can carry.\n\n\"I have a count that does not agree with itself,\" she says. \"You may listen, or you may go on.\"",
+      "text": "Fleeces are stacked to the ceiling of the wool room, and the air is warm with lanolin. Kore stands at a sloping board with a notched tally in one hand, turning it so the light catches each cut.\n\n\"The shepherd’s tag says forty fleeces,\" she says. \"The fold says thirty-eight. **Two are missing**, and the palace scribe comes at noon. You have walked in from the road; the scribe will believe a stranger before he believes me.\"",
       "beatArt": [
-        "art.cyprus.inn-interior",
-        "art.ugarit.amnit"
+        "art.knossos.workshop",
+        "art.knossos.kore"
       ],
       "choices": [
         {
           "id": "ask-what-is-wrong",
           "intent": "probe",
-          "text": "Ask what does not agree.",
+          "text": "Ask where the two fleeces went.",
           "next": "account"
         },
         {
           "id": "offer-a-hand",
           "intent": "help",
-          "text": "Offer to look at the count with her.",
+          "text": "Offer to walk the fold and count.",
           "next": "account"
         },
         {
           "id": "say-you-are-passing",
           "intent": "deflect",
-          "text": "Say you are only passing through.",
+          "text": "Say the palace count is not your work.",
           "next": "close"
         }
       ]
     },
     "account": {
-      "text": "She turns the tablet or the tally so it faces the light. \"This line says one thing. The palace says another. The temple will believe the palace unless someone who is not from here says what they saw.\"\n\nShe does not offer money. She offers the count.",
+      "text": "She lays the tag beside the tally and puts a finger on the gap. The shepherd has written forty; the marks below his name are thirty-eight, and the last two marks are fresher than the rest.\n\n\"The shepherd will say a dog took them,\" she says. \"The palace will say I cannot count. Walk the fold with me and count what I count. Then say it before the scribe writes it down.\"\n\nShe turns the tally board toward the light again. The notches are deep and clean.",
       "choices": [
         {
           "id": "name-a-price",
           "intent": "bargain",
-          "text": "Name a fair price for the morning.",
+          "text": "Name the fee for walking the fold.",
           "effects": [
             {
               "flag": "knossos.fleece-count.met"
@@ -59,12 +59,12 @@
             }
           ],
           "next": "close",
-          "outcome": "You name a fair price for the morning. Something between you eases."
+          "outcome": "She marks the fee on the tally and hands you a blue cloth to carry."
         },
         {
           "id": "take-the-count",
           "intent": "help",
-          "text": "Take the count and say you will carry it.",
+          "text": "Take the tally and say you will count with her.",
           "effects": [
             {
               "flag": "knossos.fleece-count.met"
@@ -78,12 +78,12 @@
             }
           ],
           "next": "close",
-          "outcome": "You take the count and say you will carry it. Something between you eases."
+          "outcome": "You take the tally. She takes the other end of the blue cloth and leads you to the fold."
         },
         {
           "id": "leave-it",
           "intent": "refuse",
-          "text": "Leave the count with her.",
+          "text": "Leave the tally on the board.",
           "next": "close"
         },
         {
@@ -100,16 +100,17 @@
             }
           ],
           "next": "close",
-          "outcome": "You ask why the palace counts the wool. You keep what you learned."
+          "outcome": "She tells you the palace counts the wool because the palace pays for it."
         }
       ],
       "beatArt": [
-        "art.cyprus.copper-board",
-        "art.cyprus.good-copper"
+        "art.knossos.kore",
+        "art.knossos.record",
+        "art.knossos.workshop"
       ]
     },
     "close": {
-      "text": "She puts the count away. \"The road will tell you whether I was right,\" she says, and goes back to work.",
+      "text": "Kore sets the tally down and folds the blue cloth over it. \"The palace will hear one number,\" she says. \"You will have the other. Keep it until the scribe asks.\"\n\nShe goes back to the fleeces and does not watch you leave.",
       "choices": [
         {
           "id": "go-on",
@@ -119,7 +120,8 @@
         }
       ],
       "beatArt": [
-        "art.cyprus.inn-interior"
+        "art.knossos.workshop",
+        "art.knossos.kore"
       ]
     }
   },

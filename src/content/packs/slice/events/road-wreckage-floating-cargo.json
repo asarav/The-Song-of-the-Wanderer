@@ -1,0 +1,36 @@
+{
+  "id": "evt.road.wreckage.floating-cargo",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "Cargo adrift",
+  "description": "Bales of goods float ahead of the boat, still lashed two by two.",
+  "archetype": "archetype.wreckage",
+  "variant": "floating-cargo",
+  "ground": [
+    "coast",
+    "open-water",
+    "approach"
+  ],
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 3,
+  "pool": "road",
+  "tags": [
+    "sea",
+    "cargo"
+  ],
+  "scene": "dlg.road.wreckage",
+  "sceneNode": "floating-cargo",
+  "place": "anywhere",
+  "placeReason": "Loose cargo can drift across any leg of a sea crossing.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "Cargo lost overboard and found adrift; invented."
+  }
+}

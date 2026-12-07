@@ -1,0 +1,32 @@
+{
+  "id": "wild.cave",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The cave mouth",
+  "kind": "cave",
+  "actions": [
+    "mine",
+    "forage"
+  ],
+  "knowledge": "journal.slice.aim-letters",
+  "variants": [
+    {
+      "id": "variant.wild.cave.cool",
+      "weight": 2,
+      "title": "The cave in summer",
+      "text": "Cold air comes out of the rock like breath."
+    },
+    {
+      "id": "variant.wild.cave.dark",
+      "weight": 1,
+      "title": "The cave at night",
+      "text": "You work by touch."
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Spec §19 (wild places)"
+    ]
+  }
+}

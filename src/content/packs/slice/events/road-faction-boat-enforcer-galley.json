@@ -1,0 +1,51 @@
+{
+  "id": "evt.road.faction-boat.enforcer-galley",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "An enforcer's galley",
+  "description": "A galley comes up with its oars short and even and a clerk asking for a name.",
+  "archetype": "archetype.faction-boat",
+  "variant": "enforcer-galley",
+  "ground": [
+    "coast",
+    "open-water",
+    "approach"
+  ],
+  "placement": "scripted",
+  "conditions": {
+    "any": [
+      {
+        "contractStatus": {
+          "contract": "contract.ugarit.grain-share",
+          "status": "open"
+        }
+      },
+      {
+        "promiseOpen": "promise.ugarit.ilu-habdu-wage"
+      },
+      {
+        "promiseOpen": "promise.amnit.witness"
+      }
+    ]
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 3,
+  "pool": "road",
+  "tags": [
+    "road",
+    "sea",
+    "debt"
+  ],
+  "scene": "dlg.road.faction-boat.enforcer-galley",
+  "sceneNode": "enforcer-galley",
+  "place": "anywhere",
+  "placeReason": "This encounter can find the traveler on any leg of the crossing.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "A creditor's enforcers are plausible wherever debt is written; this galley and clerk are invented."
+  }
+}

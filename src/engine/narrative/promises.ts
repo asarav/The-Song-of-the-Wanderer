@@ -15,7 +15,22 @@ export function expirePromises(ctx: KernelContext): number {
   const today = ctx.state.calendar.day
   let broken = 0
   for (const promise of ctx.state.narrative.promises) {
-    if (promise.status !== 'open' || promise.dueDay === undefined) continue
+    if (promise.status !== 'open') continue
+    // A point of no return closes the story before the due day prices it (ADR-0054).
+    if (promise.pointOfNoReturnDay !== undefined && today > promise.pointOfNoReturnDay) {
+      promise.status = 'broken'
+      promise.closedDay = today
+      broken += 1
+      ctx.events.push({
+        type: 'PromiseFailedAtPoint',
+        id: promise.id,
+        character: promise.character,
+        pointOfNoReturnDay: promise.pointOfNoReturnDay,
+      })
+      runReactions(ctx, { moment: 'promise-lost-at-point', character: promise.character })
+      continue
+    }
+    if (promise.dueDay === undefined) continue
     if (today <= promise.dueDay) continue
     promise.status = 'broken'
     promise.closedDay = today

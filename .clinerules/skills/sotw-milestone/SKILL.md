@@ -1,6 +1,6 @@
 ---
 name: SotW Milestone Work
-description: Execute a single task from a milestone on The Song of the Wanderer with tests, documentation updates, and a clean commit. Use when implementing a task, fixing a milestone acceptance criterion, or moving the project to its next milestone.
+description: Execute a single task from a milestone on The Song of the Wanderer with tests and documentation updates. Use when implementing a task, fixing a milestone acceptance criterion, or moving the project to its next milestone.
 ---
 
 # Milestone task lifecycle
@@ -38,26 +38,41 @@ file's non-goals or in `STATUS.md`.
 - Player-facing views read knowledge, never world truth (ADR-0004).
 - Untouched regions derive from the timeline; never persist a derived value (ADR-0005).
 - Do not add a dependency without a one-line justification in `STATUS.md` or an ADR.
-- Do not refactor unrelated code in the same commit.
+- Do not refactor unrelated code in the same change.
 - If the task spans tiers (world event, character arc, UI), use `sotw-world`,
   `sotw-character`, or `sotw-qa` for the specific workflow.
 
 ## 4. Verify
 
+During the edit:
+
+```
+pnpm check:fast
+pnpm test:changed
+```
+
+Before handoff:
+
 ```
 pnpm check
 ```
+
+The full gate currently runs 43 checks, including `map:accuracy`, `road:audit`,
+`explore:audit`, `guardrail-audit` and the live 1280/768 UI measurement. The fast tier
+does not replace it.
 
 Expected additionally, depending on the task:
 
 - New engine behavior has a unit or scenario test.
 - New content has a scenario that reaches it.
 - Save-affecting changes include a migration and a round-trip test.
-- UI changes are reachable with the keyboard and readable at default text size.
-- From M8: `pnpm content:coverage` and `pnpm content:continuity` are clean, and any
-  world/character/economy change gets a short `pnpm simulate:long` run.
+- UI changes are reachable with the keyboard, readable at default text size and measured
+  by `pnpm ui:check`.
+- A world, character or economy change gets a short `pnpm simulate:long` run; use
+  `pnpm content:continuity` and `pnpm content:coverage` for a focused investigation, not
+  as an every-task ritual.
 
-## 5. Update documentation in the same commit
+## 5. Update documentation in the same change
 
 - Tick the milestone checkboxes.
 - Rewrite `docs/STATUS.md`.
@@ -65,13 +80,15 @@ Expected additionally, depending on the task:
 - If you changed a rule, update `ARCHITECTURE.md`, `CONTENT.md`, or `HISTORY.md`.
 - If you changed world truth, update `docs/design/`.
 
-## 6. Commit
+## 6. Handoff
+
+Commit only when the user or the task authorizes it. If no commit is authorized, leave
+the working tree for review and report the full `pnpm check` result. When a commit is
+asked for, use one task per commit and a message such as:
 
 ```
-M2-T04: resolve travel encounters through the event pipeline
+M9f-T08: add the generated-travel audit
 ```
-
-One task per commit. Mention migrations and content IDs in the body if relevant.
 
 ## Stop conditions
 

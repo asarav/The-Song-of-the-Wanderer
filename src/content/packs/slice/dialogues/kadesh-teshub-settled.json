@@ -18,7 +18,7 @@
             }
           ],
           "next": "after",
-          "outcome": "You carry the day with you. The choice is made, and it will be remembered."
+          "outcome": "You carry the day with you."
         }
       ],
       "beatArt": [
@@ -26,7 +26,7 @@
       ]
     },
     "after": {
-      "text": "The day closes over the choice. The road is still there in the morning.",
+      "text": "The ford is open and the tablet is dry. Teshub-milku files it himself, and the caravan hand walks into the water without looking back.",
       "choices": [
         {
           "id": "let-the-day-close",

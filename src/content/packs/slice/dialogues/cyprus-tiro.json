@@ -39,7 +39,7 @@
           "next": "thanks",
           "id": "ask-what-he-needs",
           "intent": "help",
-          "outcome": "You ask what he needs carried back. Something between you eases."
+          "outcome": "You ask what he needs carried back."
         }
       ]
     },

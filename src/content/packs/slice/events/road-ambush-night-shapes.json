@@ -1,0 +1,54 @@
+{
+  "id": "evt.road.ambush.night-shapes",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "Shapes at the edge of the fire",
+  "description": "Four men walk in from the dark slowly enough to be counted.",
+  "archetype": "archetype.ambush",
+  "variant": "night-shapes",
+  "ground": [
+    "road",
+    "river",
+    "pass"
+  ],
+  "placement": "scripted",
+  "conditions": {
+    "any": [
+      {
+        "contractStatus": {
+          "contract": "contract.ugarit.grain-share",
+          "status": "open"
+        }
+      },
+      {
+        "promiseOpen": "promise.amnit.witness"
+      },
+      {
+        "promiseOpen": "promise.ugarit.ilu-habdu-wage"
+      }
+    ]
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 3,
+  "pool": "road",
+  "tags": [
+    "road",
+    "ambush",
+    "thread",
+    "night"
+  ],
+  "scene": "dlg.road.ambush",
+  "sceneNode": "night-shapes",
+  "place": "anywhere",
+  "placeReason": "A night camp on any leg is where the dark can bring someone to the fire.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Late Bronze Age road danger, general"
+    ],
+    "notes": "A night visit by armed men is invented; the road's danger is not."
+  }
+}

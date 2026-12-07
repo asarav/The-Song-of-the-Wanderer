@@ -6,13 +6,30 @@
     "location": "dest.ugarit",
     "money": 100,
     "capacity": 20,
-    "languages": { "lang.akkadian": { "xp": 25, "tier": "basic" } },
-    "knownDestinations": ["dest.ugarit"],
-    "knownRoutes": ["route.ugarit-cyprus"],
-    "inventory": [{ "item": "good.grain", "quantity": 2 }]
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": [
+      "dest.ugarit"
+    ],
+    "knownRoutes": [
+      "route.ugarit-cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      }
+    ]
   },
   "commands": [
-    { "type": "talkTo", "character": "char.ugarit.amnit" },
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.amnit"
+    },
     {
       "type": "chooseChoice",
       "choiceId": "the-palace-is-buying",
@@ -25,126 +42,41 @@
       "dialogue": "dlg.ugarit.amnit.meeting",
       "node": "contract-grain"
     },
-    {"type": "book", "route": "route.ugarit-cyprus", "service": "service.ugarit.master-packet"},
-    { "type": "travel", "route": "route.ugarit-cyprus", "mode": "mode.open" },
     {
-      "type": "chooseChoice",
-      "choiceId": "say-the-word-back",
-      "dialogue": "dlg.travel.harbour-talk",
-      "node": "bow"
+      "type": "book",
+      "route": "route.ugarit-cyprus",
+      "service": "service.ugarit.master-packet"
     },
     {
-      "type": "chooseChoice",
-      "choiceId": "keep-the-four-words",
-      "dialogue": "dlg.travel.harbour-talk",
-      "node": "word"
+      "type": "travel",
+      "route": "route.ugarit-cyprus",
+      "mode": "mode.open"
     },
     {
-      "type": "chooseChoice",
-      "choiceId": "watch-the-water",
-      "dialogue": "dlg.travel.harbour-talk",
-      "node": "kept"
+      "kind": "resolveTravel"
     },
     {
-      "type": "chooseChoice",
-      "choiceId": "drink-and-give-thanks",
-      "dialogue": "dlg.travel.rescue-caravan",
-      "node": "dust"
+      "type": "book",
+      "route": "route.ugarit-cyprus",
+      "service": "service.ugarit.master-packet"
     },
     {
-      "type": "chooseChoice",
-      "choiceId": "stay-until-the-light",
-      "dialogue": "dlg.travel.quiet-night",
-      "node": "night"
+      "type": "travel",
+      "route": "route.ugarit-cyprus",
+      "mode": "mode.open"
     },
     {
-      "type": "chooseChoice",
-      "choiceId": "go-below-as-the",
-      "dialogue": "dlg.travel.quiet-night",
-      "node": "watched"
+      "kind": "resolveTravel"
     },
     {
-      "type": "chooseChoice",
-      "choiceId": "fill-every-skin-at",
-      "dialogue": "dlg.travel.spring",
-      "node": "seep"
+      "type": "buy",
+      "item": "good.grain",
+      "quantity": 2
     },
     {
-      "type": "chooseChoice",
-      "choiceId": "push-off-with-the",
-      "dialogue": "dlg.travel.spring",
-      "node": "watered"
+      "type": "talkTo",
+      "character": "char.ugarit.hannu"
     },
-    {
-      "type": "chooseChoice",
-      "choiceId": "say-nothing-and-let",
-      "dialogue": "dlg.travel.checkpoint",
-      "node": "hail"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "count-what-is-left",
-      "dialogue": "dlg.travel.checkpoint",
-      "node": "settled"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "in-a-small-boat",
-      "dialogue": "dlg.cyprus.arrival",
-      "node": "door"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "not-at-that-price",
-      "dialogue": "dlg.cyprus.arrival",
-      "node": "room"
-    },
-    {"type": "book", "route": "route.ugarit-cyprus", "service": "service.ugarit.master-packet"},
-    { "type": "travel", "route": "route.ugarit-cyprus", "mode": "mode.open" },
-    {
-      "type": "chooseChoice",
-      "choiceId": "pass-them-water",
-      "dialogue": "dlg.travel.refugees",
-      "node": "boat"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "watch-them-until-they",
-      "dialogue": "dlg.travel.refugees",
-      "node": "water"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "say-nothing-and-let",
-      "dialogue": "dlg.travel.checkpoint",
-      "node": "hail"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "count-what-is-left",
-      "dialogue": "dlg.travel.checkpoint",
-      "node": "settled"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "go-up-the-hill",
-      "dialogue": "dlg.slice.opening",
-      "node": "shore"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "give-your-name-and",
-      "dialogue": "dlg.ugarit.arrival",
-      "node": "gate"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "go-up-the-hill",
-      "dialogue": "dlg.ugarit.arrival",
-      "node": "ledger"
-    },
-    { "type": "buy", "item": "good.grain", "quantity": 2 },
-    { "type": "talkTo", "character": "char.ugarit.hannu" },
     {
       "type": "chooseChoice",
       "choiceId": "i-have-two-measures",
@@ -159,11 +91,26 @@
     }
   ],
   "assert": [
-    { "path": "narrative.contracts", "length": 1 },
-    { "path": "narrative.contracts.0.status", "equals": "completed" },
-    { "path": "narrative.contracts.0.reward", "equals": 18 },
-    { "path": "player.money", "equals": 66 },
-    { "path": "player.inventory", "length": 0 },
+    {
+      "path": "narrative.contracts",
+      "length": 1
+    },
+    {
+      "path": "narrative.contracts.0.status",
+      "equals": "completed"
+    },
+    {
+      "path": "narrative.contracts.0.reward",
+      "equals": 18
+    },
+    {
+      "path": "player.money",
+      "equals": 77
+    },
+    {
+      "path": "player.inventory",
+      "length": 0
+    },
     {
       "path": "narrative.relationships.char.ugarit.amnit.trust",
       "equals": 1

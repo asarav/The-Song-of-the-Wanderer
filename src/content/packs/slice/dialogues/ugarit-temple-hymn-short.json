@@ -86,7 +86,7 @@
           "next": "choice",
           "id": "wait-for-her",
           "intent": "reveal",
-          "outcome": "You wait for her to ask. What follows will find you in 1 days."
+          "outcome": "You wait for her to ask."
         }
       ]
     },
@@ -118,7 +118,7 @@
           "next": "keep",
           "id": "keep-the-name",
           "intent": "help",
-          "outcome": "You tell her to sing the long version and keep the name. Something between you eases. It goes into the journal."
+          "outcome": "You tell her to sing the long version and keep the name."
         },
         {
           "text": "Tell her to sing the palace's short version.",
@@ -135,7 +135,7 @@
           "next": "short",
           "id": "sing-the-short",
           "intent": "reveal",
-          "outcome": "You tell her to sing the palace's short version. It goes into the journal."
+          "outcome": "You tell her to sing the palace's short version."
         },
         {
           "text": "Tell her you cannot choose for her.",

@@ -106,7 +106,7 @@ export function testPackEntities(): RawEntityFile[] {
       calendar: 'cal.levant',
       fromDay: 0,
       toDay: 364,
-      weather: [{ id: 'clear', text: 'The sky is clear.' }],
+      weather: [{ id: 'clear', text: 'The sky is clear.', kind: 'sun' }],
       provenance: fiction,
     }),
     file('phases', 'height', {
@@ -365,7 +365,6 @@ export function testPackEntities(): RawEntityFile[] {
         { event: 'evt.fellow-traveller', weight: 1 },
       ],
       encountersPerJourney: { min: 1, max: 2 },
-      requirementsNote: 'A captain must vouch for you.',
       closureNote: 'The harbour is closed to departures.',
       provenance: fiction,
     }),
@@ -385,10 +384,8 @@ export function testPackEntities(): RawEntityFile[] {
           description: 'Slow.',
         },
       ],
-      requirements: { flag: 'has-pass' },
       encounters: [],
       encountersPerJourney: { min: 0, max: 0 },
-      requirementsNote: 'A pass is needed on this road.',
       provenance: fiction,
     }),
     file('events', 'arrival', {
@@ -521,6 +518,10 @@ export function testPackEntities(): RawEntityFile[] {
               next: null,
             },
           ],
+        },
+        after: {
+          text: 'The gate closes behind you, and the street begins.',
+          choices: [{ id: 'go-on', text: 'Go on.', next: null }],
         },
       },
       provenance: fiction,

@@ -1,27 +1,34 @@
 /*
- * The slice's visual language: a bronze-age palette of ochre, terracotta, lapis and
- * gold over the exploratory illustrations. The world sits behind the text as a slow,
- * changing image; the reading surfaces are warm parchment laid on top of it.
+ * The slice's visual language: one owner per surface. Long reading surfaces are muted
+ * limestone with dark ink; the cockpit, chart and title stay deep warm charcoal.
+ * Terracotta, olive, lapis and muted gold carry the accents, and a surface is painted
+ * once rather than covered by a later tint. Chroma stays restrained; value range and
+ * regional colour do the work.
  */
 
 :root {
-  --ink: #241a12;
-  --ink-muted: #6a5741;
-  --parchment: #f4e9d3;
-  --parchment-deep: #e6d5b6;
-  --bronze: #8f4f1e;
-  --bronze-bright: #c07f36;
-  --line: rgba(93, 66, 38, 0.24);
-  --night: #14100c;
-  --lapis: #22384f;
-  --lapis-deep: #16232f;
-  --terracotta: #a5432a;
-  --olive: #5c6438;
-  --gold: #c49a4a;
-  --cream: #f6ecd7;
-  --shadow-lift: 0 18px 46px -26px rgba(12, 9, 6, 0.6);
+  --ink: #e4dccb;
+  --ink-muted: #b0a897;
+  --parchment: #1a1917;
+  --parchment-deep: #24211c;
+  --bronze: #bd8c58;
+  --bronze-bright: #d1a46d;
+  --line: rgba(214, 203, 183, 0.2);
+  --night: #0d0c0b;
+  --lapis: #7896a6;
+  --lapis-deep: #1b303a;
+  --terracotta: #b06048;
+  --olive: #8a8258;
+  --gold: #c09a61;
+  --cream: #efe6d5;
+  --stone: #d9cdb7;
+  --stone-deep: #c9bca4;
+  --stone-ink: #29241d;
+  --stone-muted: #5f5748;
+  --stone-line: rgba(74, 62, 45, 0.25);
+  --shadow-lift: 0 18px 46px -26px rgba(0, 0, 0, 0.62);
 
-  color-scheme: light;
+  color-scheme: dark;
   /* Historic writing systems (Linear B, cuneiform, Ugaritic) fall through to these, so a
      word shown in its own script never renders as boxes. */
   font-family:
@@ -46,8 +53,9 @@ body {
 
 body {
   background-image:
-    radial-gradient(circle at 20% 0%, rgba(176, 122, 63, 0.12), transparent 55%),
-    radial-gradient(circle at 90% 100%, rgba(29, 26, 22, 0.06), transparent 50%);
+    radial-gradient(circle at 14% 0%, rgba(155, 112, 69, 0.2), transparent 58%),
+    radial-gradient(circle at 92% 100%, rgba(65, 84, 102, 0.18), transparent 58%),
+    linear-gradient(160deg, rgba(27, 26, 24, 0.99), rgba(17, 16, 15, 0.99));
   background-attachment: fixed;
 }
 
@@ -159,7 +167,6 @@ h1 {
 
 .panel {
   padding: 2rem;
-  background: rgba(255, 255, 255, 0.35);
   border: 1px solid var(--line);
   border-radius: 3px;
 }
@@ -425,7 +432,6 @@ code {
 .sidebar {
   border-right: 1px solid var(--line);
   padding: 2rem 1.25rem;
-  background: rgba(255, 255, 255, 0.28);
   position: sticky;
   top: 0;
   height: 100vh;
@@ -461,7 +467,6 @@ code {
   font-size: 0.62rem;
   letter-spacing: 0.13em;
   text-align: left;
-  backdrop-filter: none;
 }
 
 .sidebar .sound-toggle::before,
@@ -571,7 +576,6 @@ code {
   border: 1px solid rgba(196, 154, 74, 0.24);
   border-radius: 7px;
   background: rgba(16, 12, 9, 0.58);
-  backdrop-filter: blur(8px);
 }
 
 .screen-tabs button {
@@ -626,7 +630,6 @@ code {
 
 .scene {
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.5);
   padding: 2rem;
   border-radius: 3px;
 }
@@ -805,7 +808,7 @@ code {
 /* One beat at a time: a picture beside the line, not a growing wall of text. */
 .story-beat {
   display: grid;
-  grid-template-columns: minmax(0, clamp(9.5rem, 18vw, 16rem)) minmax(0, 1fr);
+  grid-template-columns: minmax(0, clamp(12rem, 27vw, 27rem)) minmax(0, 1fr);
   gap: 1rem 1.2rem;
   align-items: start;
   animation: beat-in 0.28s ease-out;
@@ -828,31 +831,24 @@ code {
 }
 
 /*
- * One measure for every reading picture, whatever its ratio. The frame is fixed, the
- * whole picture sits inside it and is never cropped, so a portrait and a wide plate no
- * longer make the reading column jump. Thumbnails keep their own compact rules.
+ * A reading picture takes the width it is given. The frame is the column, so a wide
+ * screen makes a larger picture instead of leaving a small plate in the middle of it.
+ * Height follows the image's own ratio; the reading column scrolls internally when a
+ * portrait is taller than the room, which is why the page itself never has to.
  */
 .art-plate {
   display: block;
-  width: auto;
-  max-width: 100%;
-  max-height: 14rem;
-  margin-inline: auto;
+  width: 100%;
+  height: auto;
+  margin-inline: 0;
   border-radius: 2px;
   border: 1px solid var(--line);
-  background: var(--parchment-deep);
 }
 
-.art-plate-place {
-  max-height: 9.5rem;
-}
-
-.art-plate-portrait {
-  max-height: 14rem;
-}
-
+.art-plate-place,
+.art-plate-portrait,
 .art-plate-good {
-  max-height: 12rem;
+  width: 100%;
 }
 
 /*
@@ -1278,7 +1274,6 @@ code {
   object-fit: cover;
   border-radius: 3px;
   border: 1px solid var(--line);
-  background: var(--parchment-deep);
 }
 
 .goods-cell {
@@ -1966,7 +1961,7 @@ code {
   width: 100%;
   height: auto;
   /* A travel map must leave its destinations visible without a scroll first. */
-  max-height: min(38vh, 26rem);
+  max-height: min(36vh, 26rem);
   margin-inline: auto;
 }
 
@@ -2008,7 +2003,11 @@ code {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin: 0.9rem 0 0.25rem;
+  margin: 0.25rem 0;
+}
+
+.map-days {
+  margin-top: 0.55rem;
 }
 
 .map-tabs .btn.active {
@@ -2056,8 +2055,8 @@ code {
   stroke-linejoin: round;
 }
 
-.map-panel {
-  padding: clamp(1.1rem, 3vw, 2.1rem);
+.panel.map-panel {
+  padding: clamp(1.1rem, 2.8vw, 1.6rem);
 }
 
 .map-panel > h2 {
@@ -2178,37 +2177,7 @@ code {
   border-color: rgba(90, 74, 52, 0.42);
   border-radius: 5px;
   overflow: hidden;
-  box-shadow:
-    inset 0 0 42px rgba(91, 67, 34, 0.09),
-    0 12px 26px -24px rgba(29, 26, 22, 0.55);
-  background:
-    radial-gradient(circle at 28% 22%, rgba(255, 250, 233, 0.5), transparent 46%),
-    var(--parchment-deep);
-}
-
-.map-frame::before {
-  content: '';
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  pointer-events: none;
-  border-radius: inherit;
-  background: radial-gradient(
-    ellipse at center,
-    transparent 54%,
-    rgba(91, 67, 34, 0.08) 82%,
-    rgba(91, 67, 34, 0.18) 100%
-  );
-}
-
-.map-frame::after {
-  content: '';
-  position: absolute;
-  z-index: 2;
-  inset: 0;
-  pointer-events: none;
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 1px rgba(255, 250, 233, 0.35);
+  box-shadow: 0 12px 26px -24px rgba(29, 26, 22, 0.55);
 }
 
 .map-frame-label {
@@ -2331,8 +2300,6 @@ code {
   overflow: hidden;
   border: 1px solid rgba(90, 74, 52, 0.28);
   border-radius: 2px;
-  background: var(--parchment-deep);
-  box-shadow: inset 0 0 0 1px rgba(255, 250, 233, 0.3);
 }
 
 .map-place-thumb {
@@ -2340,7 +2307,6 @@ code {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(0.92);
 }
 
 .map-place-thumb-fallback {
@@ -2624,8 +2590,17 @@ code {
   transform: none;
 }
 
-/* The map card: what one place, or one building, affords, read under the sketch. */
+/* The reading: what one place, or one building, affords, laid over the chart. */
 .map-card {
+  margin-top: 1.1rem;
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: rgba(255, 251, 241, 0.55);
+}
+
+/* A sheet opened from the card reads as the same cockpit layer, never a page. */
+.map-sheet {
   margin-top: 1.1rem;
   padding: 0.9rem 1rem 1rem;
   border: 1px solid var(--line);
@@ -2818,6 +2793,103 @@ code {
   stroke: rgba(70, 58, 39, 0.78);
   stroke-width: 0.32;
   stroke-linejoin: round;
+}
+
+.map-terrain {
+  stroke: rgba(90, 74, 52, 0.14);
+  stroke-width: 0.18;
+  pointer-events: none;
+}
+
+.map-terrain-plain {
+  fill: rgba(214, 201, 164, 0.3);
+}
+
+.map-terrain-hill {
+  fill: rgba(190, 173, 131, 0.4);
+}
+
+.map-terrain-mountain {
+  fill: rgba(137, 119, 97, 0.42);
+}
+
+.map-terrain-forest {
+  fill: rgba(115, 139, 96, 0.38);
+}
+
+.map-terrain-marsh {
+  fill: rgba(137, 154, 122, 0.34);
+}
+
+.map-lake-natural {
+  fill: rgba(130, 166, 168, 0.72);
+  stroke: rgba(83, 122, 128, 0.55);
+  stroke-width: 0.24;
+}
+
+.map-road-natural {
+  fill: none;
+  stroke: rgba(104, 82, 52, 0.44);
+  stroke-width: 0.36;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.map-fog-cell {
+  fill: url(#map-fog);
+  opacity: 0.24;
+  pointer-events: none;
+}
+
+.map-mark-target {
+  cursor: crosshair;
+  pointer-events: all;
+}
+
+.map-mark-target:focus-visible {
+  outline: none;
+  stroke: var(--bronze);
+  stroke-width: 0.5;
+}
+
+.map-mark-point {
+  fill: none;
+  stroke: var(--bronze-bright);
+  stroke-width: 0.8;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.map-mark-point circle {
+  fill: var(--parchment);
+}
+
+.map-scale {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.8rem;
+  margin: 0.45rem 0 0;
+}
+
+.map-scale-bar {
+  width: 9rem;
+  height: 0.35rem;
+  border: 1px solid var(--bronze);
+  background: var(--parchment);
+}
+
+.map-scale-bar span {
+  display: block;
+  height: 100%;
+  background: var(--bronze);
+}
+
+.map-scale figcaption {
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.64rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
 }
 
 .map-border-natural {
@@ -3236,7 +3308,6 @@ code {
   object-position: 50% 28%;
   border: 1px solid var(--line);
   border-radius: 2px;
-  background: var(--parchment-deep);
 }
 
 .list li.person {
@@ -3415,7 +3486,6 @@ html[data-name-tone='off'] .name-person {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   cursor: pointer;
-  backdrop-filter: blur(8px);
 }
 
 .sound-toggle:hover {
@@ -3500,7 +3570,6 @@ body {
   background-size: cover;
   opacity: 0;
   transition: opacity 1.5s ease;
-  filter: saturate(1.12) contrast(1.04);
   animation: backdrop-drift 52s ease-in-out infinite alternate;
 }
 
@@ -3508,47 +3577,9 @@ body {
   opacity: 1;
 }
 
-.backdrop-wash {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 72% 18%, rgba(196, 154, 74, 0.3), transparent 52%),
-    linear-gradient(
-      104deg,
-      rgba(14, 11, 8, 0.92) 0%,
-      rgba(19, 14, 10, 0.82) 34%,
-      rgba(24, 18, 12, 0.58) 62%,
-      rgba(16, 12, 9, 0.74) 100%
-    );
-}
 
-.tone-cyprus .backdrop-wash {
-  background:
-    radial-gradient(circle at 74% 22%, rgba(180, 106, 53, 0.34), transparent 54%),
-    linear-gradient(
-      104deg,
-      rgba(10, 16, 17, 0.93) 0%,
-      rgba(14, 22, 23, 0.82) 34%,
-      rgba(21, 27, 24, 0.56) 62%,
-      rgba(12, 16, 15, 0.76) 100%
-    );
-}
 
-.backdrop-grain {
-  position: absolute;
-  inset: 0;
-  opacity: 0.32;
-  mix-blend-mode: overlay;
-  background-image:
-    radial-gradient(rgba(255, 255, 255, 0.16) 0.5px, transparent 0.6px),
-    radial-gradient(rgba(0, 0, 0, 0.22) 0.5px, transparent 0.6px);
-  background-size:
-    3px 3px,
-    5px 5px;
-  background-position:
-    0 0,
-    1px 2px;
-}
+
 
 @keyframes backdrop-drift {
   from {
@@ -3582,70 +3613,9 @@ body {
   border-bottom: 1px solid rgba(196, 154, 74, 0.32);
 }
 
-.title-shell .eyebrow {
-  color: var(--gold);
-}
-
-.title-shell h1 {
-  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
-}
-
-.title-shell .tagline {
-  color: rgba(246, 236, 215, 0.8);
-}
-
 .title-shell .panel {
   padding: 1.75rem 1.9rem 1.9rem;
-  background: rgba(18, 14, 10, 0.62);
-  border: 1px solid rgba(196, 154, 74, 0.28);
   border-radius: 6px;
-  box-shadow: 0 30px 70px -34px rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(9px) saturate(1.05);
-  color: var(--cream);
-}
-
-.title-shell .panel p,
-.title-shell .panel strong {
-  color: rgba(246, 236, 215, 0.92);
-}
-
-.title-shell .note {
-  color: rgba(246, 236, 215, 0.7);
-}
-
-.title-shell .written-reading {
-  color: rgba(246, 236, 215, 0.66);
-}
-
-.title-shell .btn {
-  background: rgba(246, 236, 215, 0.08);
-  border-color: rgba(196, 154, 74, 0.42);
-  color: var(--cream);
-}
-
-.title-shell .btn:hover:not(:disabled) {
-  background: rgba(196, 154, 74, 0.18);
-  border-color: var(--gold);
-}
-
-.title-shell .btn.primary {
-  background: linear-gradient(180deg, #c0813d, #94551f);
-  border-color: #7d4415;
-  color: #fff6e4;
-}
-
-.title-shell label,
-.title-shell label span,
-.title-shell small,
-.title-shell .comfort span {
-  color: rgba(246, 236, 215, 0.74);
-}
-
-.title-shell input,
-.title-shell select {
-  background: rgba(10, 8, 6, 0.55);
-  border: 1px solid rgba(196, 154, 74, 0.4);
-  color: var(--cream);
 }
 
 /* --- the menu's two shores ------------------------------------------------ */
@@ -3872,7 +3842,6 @@ body {
   border-radius: 4px;
   background: rgba(18, 14, 10, 0.58);
   box-shadow: 0 26px 60px -34px rgba(0, 0, 0, 0.9);
-  backdrop-filter: blur(7px) saturate(1.05);
 }
 
 .land-body {
@@ -3938,7 +3907,7 @@ body {
   margin: 0 0 1.35rem;
 }
 
-.prologue-art img {
+.prologue-art .art-plate {
   border: 1px solid rgba(196, 154, 74, 0.3);
   border-radius: 2px;
 }
@@ -3973,11 +3942,9 @@ body {
 }
 
 .sidebar {
-  background: linear-gradient(180deg, rgba(20, 26, 31, 0.9), rgba(22, 17, 12, 0.94));
   border-right: 1px solid rgba(196, 154, 74, 0.26);
   box-shadow: 22px 0 60px -46px rgba(0, 0, 0, 0.9);
   color: var(--cream);
-  backdrop-filter: blur(12px) saturate(1.05);
 }
 
 .sidebar .eyebrow {
@@ -3997,6 +3964,24 @@ body {
 
 .sidebar .where .purse {
   color: rgba(246, 236, 215, 0.66);
+}
+
+/* The sky belongs to the day rail, not to a tracking panel: one line, replaced each day. */
+.sidebar .where .weather {
+  margin: 0.35rem 0 0;
+  max-width: 32ch;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: rgba(246, 236, 215, 0.78);
+}
+
+.sidebar .where .weather-kind {
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
 }
 
 /* One Health bar and two day-counts sit under the purse, spent by the same passage. */
@@ -4032,15 +4017,15 @@ body {
 
 .nav button:hover:not(:disabled) {
   color: #fff8e8;
-  background: rgba(196, 154, 74, 0.12);
-  border-left-color: rgba(196, 154, 74, 0.5);
+  background: rgba(176, 96, 72, 0.14);
+  border-left-color: rgba(209, 164, 109, 0.6);
   transform: translateX(2px);
 }
 
 .nav button[aria-pressed='true'] {
   color: #fff8e8;
-  border-left-color: var(--gold);
-  background: linear-gradient(90deg, rgba(196, 154, 74, 0.24), rgba(196, 154, 74, 0.02));
+  border-left-color: var(--terracotta);
+  background: linear-gradient(90deg, rgba(176, 96, 72, 0.26), rgba(176, 96, 72, 0.02));
 }
 
 .sidebar .comfort span {
@@ -4080,13 +4065,8 @@ body {
 
 .panel,
 .scene {
-  background: rgba(247, 240, 226, 0.95);
   border: 1px solid var(--line);
   border-radius: 6px;
-  box-shadow:
-    var(--shadow-lift),
-    0 1px 0 rgba(255, 255, 255, 0.55) inset;
-  backdrop-filter: blur(2px);
 }
 
 .panel {
@@ -4116,10 +4096,6 @@ h2 {
 
 .stage h3 {
   color: var(--lapis);
-}
-
-.panel p {
-  color: #2c2118;
 }
 
 .note,
@@ -4264,22 +4240,10 @@ select {
   }
 
   .sidebar {
-    background: linear-gradient(180deg, rgba(18, 23, 27, 0.95), rgba(22, 17, 12, 0.97));
   }
 
   .wordmark {
     margin-bottom: 1rem;
-  }
-
-  .backdrop-wash {
-    background:
-      radial-gradient(circle at 70% 12%, rgba(196, 154, 74, 0.26), transparent 55%),
-      linear-gradient(
-        180deg,
-        rgba(13, 10, 8, 0.86) 0%,
-        rgba(18, 13, 9, 0.8) 46%,
-        rgba(12, 9, 7, 0.9) 100%
-      );
   }
 
   .title-shell {
@@ -4401,21 +4365,7 @@ select {
 }
 
 /* A portrait behind a scene is atmosphere, not a second face at the table. */
-.backdrop.is-portrait .backdrop-layer {
-  filter: saturate(1.05) contrast(1.02) blur(2.5px);
-}
 
-.backdrop.is-portrait .backdrop-wash {
-  background:
-    radial-gradient(circle at 72% 18%, rgba(196, 154, 74, 0.22), transparent 52%),
-    linear-gradient(
-      104deg,
-      rgba(14, 11, 8, 0.95) 0%,
-      rgba(19, 14, 10, 0.88) 34%,
-      rgba(24, 18, 12, 0.68) 62%,
-      rgba(16, 12, 9, 0.8) 100%
-    );
-}
 
 .btn.danger {
   border-color: rgba(165, 67, 42, 0.6);
@@ -4617,7 +4567,8 @@ select {
   }
 
   .sidebar .where .flag,
-  .sidebar .where .vitals {
+  .sidebar .where .vitals,
+  .sidebar .where .weather {
     grid-column: 1 / -1;
   }
 }
@@ -4932,14 +4883,12 @@ html {
 /* --- reading controls that stay put -------------------------------------- */
 
 /* A beat of different length used to move Continue up and down the card, so the
-   reader had to chase it with the mouse. The card keeps a page's height and the
-   control sits at its foot, sticking to the viewport while a long beat scrolls. */
+   reader had to chase it with the mouse. The stage now gives the scene the viewport;
+   the story scrolls inside it and the Continue row stays at its foot. */
 .scene {
   display: flex;
   flex-direction: column;
-  /* Tall enough that a short beat cannot drag the Continue row upward; a long beat
-     scrolls under the sticky row instead of pushing it. */
-  min-height: calc(100dvh - 8rem);
+  min-height: 0;
 }
 
 .scene .story {
@@ -5030,7 +4979,6 @@ html {
 
 .ambient-art img {
   border: 1px solid var(--line);
-  filter: saturate(0.9);
 }
 
 @media (min-width: 760px) {
@@ -5114,7 +5062,6 @@ html {
   margin: 0;
   padding: 0;
   border: 0;
-  background: none;
 }
 
 .travel-map .map-frame-label {
@@ -5258,3 +5205,2579 @@ html {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Crime offers sit inside a place's action menu: a title, one authored
+   requirement/risk/payoff line, and the attempt. Kept tight so a placed crime
+   costs no more than the place's other decisions. */
+.crime-offers {
+  margin: 0.25rem 0 0.5rem;
+  padding: 0;
+}
+
+.crime-offer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.1rem 0.6rem;
+  align-items: center;
+  padding: 0.2rem 0;
+}
+
+.crime-offer strong {
+  grid-column: 1;
+  font-size: 0.95em;
+}
+
+.crime-offer .note {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.85em;
+  line-height: 1.3;
+}
+
+.crime-offer .btn {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* --- the chart is the place -------------------------------------------------
+   The world is not a page with a map in it. The chart fills the window; the rail
+   and the reading surfaces sit on top of it. Nothing below the chart is appended
+   and nothing asks the player to scroll the page to find the map. */
+
+:root {
+  --rail-w: clamp(13rem, 17vw, 16rem);
+  --chart-gap: clamp(0.9rem, 1.8vw, 1.8rem);
+  --chart-ink: #e6dfce;
+  --chart-muted: rgba(230, 223, 206, 0.68);
+  --chart-gold: #c1a06e;
+  --chart-panel: rgba(24, 42, 36, 0.94);
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.game-atlas {
+  display: block;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+
+.game-atlas .sidebar {
+  position: absolute;
+  z-index: 50;
+  inset: 0 auto 0 0;
+  width: var(--rail-w);
+  height: 100%;
+  overflow-y: auto;
+  padding: clamp(1rem, 2.2vh, 1.8rem) clamp(0.85rem, 1.5vw, 1.3rem);
+  border-right: 1px solid rgba(211, 170, 98, 0.28);
+  box-shadow: 24px 0 70px -52px #000;
+  scrollbar-width: thin;
+}
+
+.game-atlas .sidebar .where {
+  position: relative;
+  padding-bottom: 0.9rem;
+}
+
+.game-atlas .sidebar .where::after {
+  content: '';
+  display: block;
+  width: 2.2rem;
+  height: 1px;
+  margin-top: 0.85rem;
+  background: linear-gradient(90deg, var(--chart-gold), transparent);
+}
+
+.game-atlas .sidebar .where .place {
+  margin: 0.1rem 0 0;
+  font-size: clamp(1.55rem, 2.2vw, 2rem);
+  line-height: 1.02;
+}
+
+.game-atlas .sidebar .where .weather {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.game-atlas .sidebar .nav {
+  margin: 0.75rem 0 0;
+}
+
+.game-atlas .sidebar .nav button {
+  min-height: 2.5rem;
+  padding: 0.62rem 0.65rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+}
+
+.game-atlas .sidebar-tools {
+  margin-top: clamp(0.8rem, 2vh, 1.4rem);
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(211, 170, 98, 0.16);
+}
+
+.game-atlas .stage-map {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: auto;
+  max-width: none;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  container-type: normal;
+}
+
+.game-atlas .stage-map > section {
+  animation: none;
+}
+
+.map-world {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--ink);
+}
+
+.map-world::after {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 110px rgba(56, 42, 24, 0.2);
+}
+
+.map-world-passive .map-canvas {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.map-world-passive .map-hud,
+.map-world-passive .map-footer,
+.map-world-passive .map-inspector,
+.map-world-passive .map-mode {
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+/* Momentary notes sit on the chart like a hand-written slip, never in a page column. */
+.game-atlas .scene-exit {
+  position: absolute;
+  z-index: 45;
+  top: var(--chart-gap);
+  left: calc(var(--rail-w) + (100vw - var(--rail-w)) / 2);
+  width: min(34rem, calc(100vw - var(--rail-w) - 2rem));
+  max-height: min(70dvh, 34rem);
+  margin: 0;
+  overflow-y: auto;
+  transform: translateX(-50%);
+}
+
+.game-atlas .first-step-hint {
+  position: absolute;
+  z-index: 12;
+  bottom: calc(var(--chart-gap) + 3.2rem);
+  left: calc(var(--rail-w) + (100vw - var(--rail-w)) / 2);
+  width: min(30rem, calc(100vw - var(--rail-w) - 2rem));
+  margin: 0;
+  font-size: 0.82rem;
+  padding: 0.55rem 0.8rem;
+  transform: translateX(-50%);
+  border: 1px solid rgba(90, 74, 52, 0.22);
+  background: rgba(244, 234, 213, 0.94);
+  box-shadow: 0 12px 30px -24px #000;
+}
+
+.game-atlas .feedback {
+  left: calc(var(--rail-w) + (100vw - var(--rail-w)) / 2);
+  bottom: calc(var(--chart-gap) + 3.2rem);
+  z-index: 20;
+}
+
+.map-canvas {
+  position: absolute;
+  inset: 0 0 0 var(--rail-w);
+  display: grid;
+  place-items: center;
+  padding: 6.5rem var(--chart-gap) 4.5rem;
+  overflow: hidden;
+}
+
+.map-canvas .map-frame {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.map-canvas .map-frame svg {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+}
+
+.map-canvas-local .map-frame {
+  width: min(100%, calc(100dvh - 11rem));
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.map-canvas-local .map-frame svg {
+  height: 100%;
+}
+
+.map-frame-caption {
+  display: none;
+}
+
+.map-empty {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: 30ch;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  color: var(--ink-muted);
+  font-style: italic;
+  text-align: center;
+}
+
+.map-hud {
+  position: absolute;
+  z-index: 8;
+  top: var(--chart-gap);
+  right: var(--chart-gap);
+  left: calc(var(--rail-w) + var(--chart-gap));
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  pointer-events: none;
+}
+
+.map-hud > * {
+  pointer-events: auto;
+}
+
+.map-cartouche {
+  min-width: 11rem;
+  max-width: 22rem;
+  padding: 0.7rem 0.95rem 0.75rem;
+  border: 1px solid rgba(211, 170, 98, 0.34);
+  background: var(--chart-panel);
+  color: var(--chart-ink);
+  box-shadow: 0 14px 38px -28px #000;
+}
+
+.map-context,
+.map-date {
+  margin: 0;
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--chart-gold);
+}
+
+.map-date {
+  margin-top: 0.2rem;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  color: var(--chart-muted);
+}
+
+.map-cartouche h2 {
+  margin: 0.12rem 0 0;
+  color: var(--chart-ink);
+  font-size: clamp(1.25rem, 2vw, 1.8rem);
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  line-height: 1.05;
+}
+
+.map-cartouche h2::after {
+  display: none;
+}
+
+.map-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.45rem;
+}
+
+.map-tabs,
+.map-days,
+.map-mark-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  background: rgba(26, 30, 27, 0.28);
+}
+
+.map-tab,
+.map-day-action,
+.map-tool {
+  min-height: 2.35rem;
+  padding: 0.45rem 0.7rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--chart-panel);
+  color: var(--chart-muted);
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition:
+    background 140ms ease,
+    color 140ms ease;
+}
+
+.map-tab:hover,
+.map-day-action:hover,
+.map-tool:hover,
+.map-tab.active,
+.map-tool.active {
+  background: #21423a;
+  color: var(--chart-ink);
+}
+
+.map-tab.active,
+.map-tool.active {
+  box-shadow: inset 0 -2px 0 var(--chart-gold);
+}
+
+.map-mode {
+  position: absolute;
+  z-index: 8;
+  top: 5.3rem;
+  right: var(--chart-gap);
+  margin: 0;
+  padding: 0.35rem 0.6rem;
+  background: var(--chart-panel);
+  color: var(--chart-gold);
+  font: 0.62rem 'Trebuchet MS', system-ui, sans-serif;
+  letter-spacing: 0.08em;
+}
+
+.map-footer {
+  position: absolute;
+  z-index: 7;
+  right: calc(var(--chart-gap) + clamp(16rem, 25vw, 24rem) + 1.5rem);
+  bottom: var(--chart-gap);
+  left: calc(var(--rail-w) + var(--chart-gap));
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  pointer-events: none;
+}
+
+.map-footer .map-key {
+  max-width: 58rem;
+  margin: 0;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid rgba(90, 74, 52, 0.2);
+  color: rgba(58, 48, 35, 0.78);
+  font-size: 0.58rem;
+  letter-spacing: 0.045em;
+}
+
+.map-caption {
+  max-width: 28ch;
+  margin: 0;
+  color: rgba(58, 48, 35, 0.7);
+  font: italic 0.72rem/1.35 Georgia, serif;
+  text-align: right;
+}
+
+.map-inspector {
+  position: absolute;
+  z-index: 9;
+  right: var(--chart-gap);
+  bottom: var(--chart-gap);
+  width: clamp(16rem, 25vw, 24rem);
+  max-height: min(31vh, 17rem);
+  overflow: auto;
+  padding: 0.8rem 1rem 0.9rem;
+  border: 1px solid rgba(211, 170, 98, 0.3);
+  background: var(--chart-panel);
+  color: var(--chart-ink);
+  box-shadow: 0 20px 50px -34px #000;
+}
+
+.map-inspector-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.map-inspector-kind,
+.map-inspector-note {
+  margin: 0;
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--chart-gold);
+}
+
+.map-inspector-note {
+  letter-spacing: 0.06em;
+  text-transform: none;
+  color: var(--chart-muted);
+}
+
+.map-inspector h3 {
+  margin: 0.25rem 0 0.3rem;
+  color: var(--chart-ink);
+  font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+}
+
+.map-inspector-text {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: rgba(244, 234, 212, 0.78);
+  font: 0.83rem/1.45 Georgia, serif;
+  text-wrap: pretty;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.map-inspector-hint {
+  margin: 0.55rem 0 0;
+  color: var(--chart-muted);
+  font: 0.62rem 'Trebuchet MS', system-ui, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+/* --- modal readings: a page laid on the chart --------------------------------- */
+
+.dialog-wash {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: clamp(0.45rem, 3vw, 2.5rem);
+  background: rgba(10, 14, 12, 0.68);
+  animation: dialog-wash-in 160ms ease both;
+}
+
+@keyframes dialog-wash-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.dialog-panel {
+  position: relative;
+  width: min(74rem, 94vw);
+  max-height: min(88dvh, 62rem);
+  overflow-y: auto;
+  border: 1px solid rgba(90, 74, 52, 0.4);
+  border-radius: 3px;
+  box-shadow: 0 36px 90px -38px #000;
+  animation: dialog-panel-in 220ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  scrollbar-width: thin;
+}
+
+.dialog-panel.dialog-wide {
+  width: min(82rem, 94vw);
+}
+
+@keyframes dialog-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.995);
+  }
+}
+
+.dialog-close {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(90, 74, 52, 0.3);
+  border-radius: 50%;
+  background: rgba(255, 252, 243, 0.66);
+  color: var(--ink);
+  font: 1.3rem/1 Georgia, serif;
+  cursor: pointer;
+  transition:
+    background 140ms ease,
+    border-color 140ms ease;
+}
+
+.dialog-close:hover {
+  border-color: var(--bronze);
+  background: #fffaf0;
+}
+
+.dialog-panel .map-card {
+  max-height: none;
+  margin: 0;
+  padding: clamp(1.2rem, 3vw, 2.5rem);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.place-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(90, 74, 52, 0.25);
+}
+
+.place-context {
+  margin: 0;
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+.place-card-head h2 {
+  margin: 0.18rem 0 0;
+  color: var(--ink);
+  font-size: clamp(1.7rem, 3.2vw, 2.7rem);
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  line-height: 1.02;
+}
+
+.place-card-body,
+.map-place-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(16rem, 0.8fr);
+  gap: clamp(1.3rem, 3vw, 2.8rem);
+  margin-top: 1.1rem;
+}
+
+.place-card-main,
+.map-place-main {
+  min-width: 0;
+}
+
+.place-card-main > p,
+.map-place-main > p {
+  max-width: 68ch;
+}
+
+.place-lead {
+  margin: 0;
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1rem, 1.15vw, 1.12rem);
+  line-height: 1.68;
+  text-wrap: pretty;
+  hyphens: auto;
+}
+
+.place-lead::first-letter {
+  float: left;
+  margin: 0.04em 0.12em 0 0;
+  color: var(--bronze);
+  font-size: 3.05em;
+  line-height: 0.82;
+}
+
+.place-card-main p + p,
+.map-place-main p + p {
+  margin-top: 0.8rem;
+}
+
+.place-card-side,
+.map-place-side {
+  min-width: 0;
+  padding-left: clamp(1rem, 2vw, 1.8rem);
+  border-left: 1px solid rgba(90, 74, 52, 0.2);
+}
+
+.place-card-side > * + *,
+.map-place-side > * + * {
+  margin-top: 1.1rem;
+}
+
+.place-card h3,
+.map-place-card h3,
+.place-card h4,
+.map-place-card h4 {
+  margin: 1.3rem 0 0.45rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--bronze);
+}
+
+.map-card-section {
+  margin-top: 1.15rem;
+}
+
+.map-card-section h4 {
+  margin-top: 0;
+}
+
+.map-card-prices,
+.map-card-threads,
+.map-card-people {
+  gap: 0;
+}
+
+.map-card-prices li {
+  padding: 0.4rem 0;
+  border-bottom: 1px dotted rgba(90, 74, 52, 0.22);
+}
+
+.map-card-prices li strong {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.map-card-prices span {
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.map-card-prices .map-card-margin {
+  color: var(--bronze);
+}
+
+.map-card-threads li {
+  padding: 0.45rem 0;
+  border-bottom: 1px dotted rgba(90, 74, 52, 0.2);
+}
+
+.map-card-threads li strong {
+  font-family: Georgia, serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.map-card-threads li span {
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.map-card-threads small {
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  color: var(--bronze);
+}
+
+.place-day-fold {
+  margin-top: 1.2rem;
+  border-top: 1px solid rgba(90, 74, 52, 0.2);
+  border-bottom: 1px solid rgba(90, 74, 52, 0.2);
+}
+
+.place-day-fold summary {
+  padding: 0.6rem 0;
+  color: var(--bronze);
+  font-family: Georgia, serif;
+  font-size: 0.88rem;
+  font-style: italic;
+  cursor: pointer;
+}
+
+.place-day-fold[open] summary {
+  border-bottom: 1px solid rgba(90, 74, 52, 0.14);
+}
+
+.place-day-fold .ambient-passage {
+  padding: 0.5rem 0 0.9rem;
+}
+
+.place-hero {
+  margin: 0;
+}
+
+
+.place-people .list {
+  gap: 0.7rem;
+}
+
+.place-people .person {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.2rem 0.6rem;
+}
+
+.place-people .portrait {
+  width: 2.35rem;
+  height: 2.35rem;
+}
+
+.place-people .btn {
+  align-self: center;
+}
+
+.place-actions,
+.map-place-actions,
+.map-place-actions .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.map-place-actions {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(90, 74, 52, 0.2);
+}
+
+.dialog-panel .map-sheet {
+  margin: 0;
+  padding: clamp(1.2rem, 3vw, 2.5rem);
+  border: 0;
+  background: transparent;
+}
+
+.dialog-panel .map-card-head {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(90, 74, 52, 0.22);
+}
+
+.dialog-panel .map-card-head h3 {
+  font-family: Georgia, serif;
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.dialog-panel .map-sheet > .note {
+  max-width: 70ch;
+  line-height: 1.55;
+}
+
+/* The map's own marks should read at a glance and respond under a pointer. */
+.map-place-mark.is-choice {
+  transition: transform 140ms ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.map-place-mark.is-choice:hover {
+  transform: scale(1.035);
+}
+
+.map-place-mark.is-choice:hover .map-place-target {
+  fill: rgba(181, 112, 52, 0.1);
+}
+
+/* Viewport tiers: the chart is measured in dvh, never in page length. */
+@media (max-height: 46rem) {
+  .map-canvas {
+    padding-top: 5.4rem;
+    padding-bottom: 3.4rem;
+  }
+
+  .map-canvas-local .map-frame {
+    width: min(100%, calc(100dvh - 9.8rem));
+  }
+
+  .map-inspector {
+    max-height: 34vh;
+  }
+
+  .map-cartouche {
+    padding: 0.55rem 0.8rem 0.6rem;
+  }
+
+  .map-tab,
+  .map-day-action,
+  .map-tool {
+    min-height: 2.15rem;
+    padding: 0.4rem 0.6rem;
+  }
+}
+
+@media (max-width: 64rem) {
+  :root {
+    --rail-w: clamp(12rem, 18vw, 14rem);
+  }
+
+  .map-cartouche {
+    max-width: 16rem;
+  }
+
+  .map-footer {
+    right: calc(var(--chart-gap) + 18rem + 1rem);
+  }
+
+  .map-inspector {
+    width: 18rem;
+  }
+
+  .map-caption {
+    display: none;
+  }
+}
+
+@media (max-width: 52rem) {
+  .game-atlas .sidebar {
+    right: 0;
+    bottom: auto;
+    width: auto;
+    height: auto;
+    max-height: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.4rem 0.8rem;
+    padding: 0.55rem 0.7rem 0.5rem;
+    overflow: visible;
+    border-right: 0;
+    border-bottom: 1px solid rgba(211, 170, 98, 0.28);
+  }
+
+  .game-atlas .sidebar .where {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.15rem 0.7rem;
+    padding: 0;
+  }
+
+  .game-atlas .sidebar .where::after,
+  .game-atlas .sidebar .where .weather,
+  .game-atlas .sidebar .where .scene-waiting {
+    display: none;
+  }
+
+  .game-atlas .sidebar .where .place {
+    font-size: 1.05rem;
+  }
+
+  .game-atlas .sidebar .where .purse,
+  .game-atlas .sidebar .where .vitals {
+    font-size: 0.62rem;
+  }
+
+  .game-atlas .sidebar .nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    flex-direction: row;
+    gap: 0.1rem;
+    margin: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .game-atlas .sidebar .nav button {
+    flex: 1 0 auto;
+    min-height: 2rem;
+    padding: 0.4rem 0.55rem;
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+    font-size: 0.62rem;
+  }
+
+  .game-atlas .sidebar .nav button[aria-pressed='true'] {
+    border-bottom-color: var(--gold);
+    border-left-color: transparent;
+  }
+
+  .game-atlas .sidebar-tools {
+    grid-column: 2;
+    grid-row: 1;
+    align-items: flex-end;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .game-atlas .sidebar-tools .comfort {
+    display: none;
+  }
+
+  .game-atlas .stage-map {
+    top: 6.15rem;
+  }
+
+  .map-canvas {
+    inset: 0;
+    padding: 5.3rem 0.55rem 8.8rem;
+  }
+
+  .map-hud {
+    top: 0.55rem;
+    right: 0.55rem;
+    left: 0.55rem;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .map-cartouche {
+    min-width: 0;
+    padding: 0.45rem 0.6rem;
+  }
+
+  .map-cartouche h2 {
+    font-size: 1rem;
+  }
+
+  .map-date {
+    display: none;
+  }
+
+  .map-controls {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+  }
+
+  .map-tab,
+  .map-day-action,
+  .map-tool {
+    flex: 1 1 auto;
+    min-height: 2.05rem;
+    padding: 0.35rem 0.5rem;
+    font-size: 0.56rem;
+  }
+
+  .map-mode {
+    top: 7.8rem;
+    right: 0.55rem;
+  }
+
+  .map-canvas-local .map-frame {
+    width: min(100%, calc(100dvh - 20.2rem));
+  }
+
+  .map-footer {
+    right: 0.55rem;
+    bottom: 8.2rem;
+    left: 0.55rem;
+  }
+
+  .map-footer .map-key {
+    max-height: 3.2rem;
+    overflow: hidden;
+  }
+
+  .map-inspector {
+    right: 0.55rem;
+    bottom: 0.55rem;
+    left: 0.55rem;
+    width: auto;
+    max-height: 7.2rem;
+    padding: 0.55rem 0.75rem;
+  }
+
+  .map-inspector-text {
+    -webkit-line-clamp: 2;
+  }
+
+  .map-inspector-hint {
+    display: none;
+  }
+
+
+  .dialog-wash {
+    padding: 0.35rem;
+  }
+
+  .dialog-panel {
+    width: 100%;
+    max-height: 96dvh;
+  }
+
+  .place-card-body,
+  .map-place-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.4rem;
+  }
+
+  .place-card-side,
+  .map-place-side {
+    padding: 1.1rem 0 0;
+    border-top: 1px solid rgba(90, 74, 52, 0.2);
+    border-left: 0;
+  }
+
+  .place-card-head h2 {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 52rem) {
+  .game-atlas .scene-exit,
+  .game-atlas .first-step-hint,
+  .game-atlas .feedback {
+    left: 50%;
+    width: calc(100vw - 1.1rem);
+    max-width: 34rem;
+  }
+
+  .game-atlas .scene-exit {
+    top: 0.55rem;
+    max-height: 66dvh;
+  }
+
+  .game-atlas .first-step-hint {
+    bottom: 12rem;
+  }
+
+  .game-atlas .feedback {
+    bottom: 15.5rem;
+  }
+}
+
+@media (max-width: 36rem) {
+  .game-atlas .sidebar .where .vitals {
+    display: none;
+  }
+
+  .map-cartouche {
+    display: none;
+  }
+
+  .map-controls {
+    flex: 1 1 100%;
+  }
+
+  .map-footer .map-key {
+    display: none;
+  }
+
+  .map-canvas {
+    padding-bottom: 8.6rem;
+  }
+
+  .map-canvas-local .map-frame {
+    width: min(100%, calc(100dvh - 20.2rem));
+  }
+
+  .map-inspector-text {
+    -webkit-line-clamp: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog-wash,
+  .dialog-panel,
+  .map-place-mark.is-choice {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (min-width: 110rem) {
+  :root {
+    --rail-w: 18rem;
+    --chart-gap: 2rem;
+  }
+
+  .map-inspector {
+    width: 27rem;
+    padding: 1.1rem 1.3rem;
+  }
+
+  .map-inspector-text {
+    font-size: 0.95rem;
+  }
+
+  .map-footer {
+    right: calc(var(--chart-gap) + 27rem + 2rem);
+  }
+
+
+  .dialog-panel {
+    width: min(82rem, 90vw);
+  }
+}
+
+/* --- the chart's colour and reading margin ---------------------------------
+   The chart is a made object, not a blank sheet: lapis and reed-green water,
+   saffron ground, terracotta roads, painted roofs. The reading is a margin of its
+   own, so a hover never lands on a place label. */
+
+:root {
+  --inspector-w: clamp(16rem, 25vw, 24rem);
+}
+
+.sidebar .where .place-link {
+  display: inline-block;
+  width: fit-content;
+  margin: 0.1rem 0 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  color: #fbf2df;
+  font-family: inherit;
+  font-weight: inherit;
+  line-height: 1.02;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition:
+    color 140ms ease,
+    border-color 140ms ease;
+}
+
+.sidebar .where .place-link:hover,
+.sidebar .where .place-link:focus-visible {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+.sidebar .where .place-link:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.game-atlas .map-world {
+  background:
+    radial-gradient(circle at 18% 8%, rgba(211, 170, 98, 0.16), transparent 30%),
+    radial-gradient(circle at 84% 74%, rgba(54, 119, 119, 0.34), transparent 46%),
+    repeating-linear-gradient(0deg, transparent 0 3.4rem, rgba(211, 170, 98, 0.035) 3.4rem 3.45rem),
+    repeating-linear-gradient(90deg, transparent 0 3.4rem, rgba(211, 170, 98, 0.03) 3.4rem 3.45rem),
+    #10262a;
+}
+
+.map-hud {
+  right: calc(var(--chart-gap) + var(--inspector-w) + 1.3rem);
+}
+
+.map-canvas {
+  right: calc(var(--chart-gap) + var(--inspector-w) + 1.3rem);
+  padding-bottom: 6.5rem;
+}
+
+.map-canvas .map-frame {
+  overflow: hidden;
+  border: 1px solid rgba(211, 170, 98, 0.42);
+  box-shadow: 0 30px 80px -42px #000;
+}
+
+.map-canvas-local .map-frame {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.map-sea-line {
+  stroke: rgba(239, 246, 222, 0.28);
+}
+
+.map-land {
+  fill: rgba(216, 185, 120, 0.94);
+  stroke: #5b4328;
+  stroke-width: 0.34;
+}
+
+.map-terrain-plain {
+  fill: rgba(224, 192, 122, 0.32);
+}
+
+.map-terrain-hill {
+  fill: rgba(185, 139, 75, 0.42);
+}
+
+.map-terrain-mountain {
+  fill: rgba(139, 101, 68, 0.48);
+}
+
+.map-terrain-forest {
+  fill: rgba(88, 128, 79, 0.46);
+}
+
+.map-terrain-marsh {
+  fill: rgba(108, 145, 113, 0.4);
+}
+
+.map-lake-natural {
+  fill: rgba(98, 158, 164, 0.78);
+  stroke: rgba(62, 110, 116, 0.72);
+}
+
+.map-route {
+  stroke: #a8522e;
+  stroke-width: 1.25;
+}
+
+.map-route.closed {
+  stroke: #7c5a44;
+}
+
+.map-place {
+  fill: #f8e9c3;
+  stroke: #46311d;
+}
+
+.map-place.current,
+.map-city.current {
+  fill: #e3a33b;
+  stroke: #5f3d1c;
+}
+
+.map-city {
+  fill: #f3dfb2;
+  stroke: #46311d;
+}
+
+.map-local-boundary {
+  stroke: rgba(113, 66, 31, 0.4);
+  stroke-width: 0.62;
+}
+
+.map-ring-road {
+  stroke: rgba(255, 247, 219, 0.82);
+}
+
+.map-street {
+  stroke: rgba(255, 247, 219, 0.8);
+}
+
+.map-building {
+  fill: #ead3a5;
+  stroke: rgba(61, 42, 23, 0.68);
+}
+
+.map-building.market {
+  fill: #e2a75f;
+}
+
+.map-building.harbour {
+  fill: #82b7b2;
+}
+
+.map-building.palace {
+  fill: #d6b05c;
+  stroke: #6d431f;
+}
+
+.map-building.temple {
+  fill: #d98b67;
+}
+
+.map-building.quarter {
+  fill: #d6b184;
+}
+
+.map-building.workshop {
+  fill: #c98b62;
+}
+
+.map-building.archive {
+  fill: #abb88a;
+}
+
+.map-building-group:hover .map-building,
+.map-building-group:focus-visible .map-building {
+  fill: #ffe4a0;
+  stroke: #6f471e;
+}
+
+.map-building-roof {
+  fill: rgba(174, 82, 48, 0.54);
+  stroke: rgba(93, 48, 26, 0.55);
+}
+
+.map-mark-badge {
+  fill: #f5d27d;
+  stroke: rgba(73, 45, 20, 0.7);
+}
+
+.map-mark-index {
+  fill: #3f2a16;
+}
+
+.map-footer {
+  right: calc(var(--chart-gap) + var(--inspector-w) + 1.3rem);
+}
+
+.map-footer .map-key {
+  border-color: rgba(211, 170, 98, 0.3);
+  color: rgba(244, 234, 212, 0.76);
+}
+
+.map-caption {
+  color: rgba(244, 234, 212, 0.68);
+}
+
+.map-inspector {
+  top: clamp(9.5rem, 16vh, 11rem);
+  bottom: var(--chart-gap);
+  display: flex;
+  flex-direction: column;
+  width: var(--inspector-w);
+  max-height: none;
+  overflow: auto;
+  padding: 0.9rem 1rem 1rem;
+  border-color: rgba(211, 170, 98, 0.38);
+}
+
+.map-inspector-figure {
+  margin: 0.65rem 0 0.8rem;
+}
+
+.map-inspector-figure figcaption {
+  margin-top: 0.38rem;
+  color: var(--chart-muted);
+  font: italic 0.62rem/1.3 Georgia, serif;
+}
+
+.map-inspector-fallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 7rem;
+  border: 1px solid rgba(211, 170, 98, 0.3);
+  background: #243c38;
+  color: var(--chart-gold);
+  font: italic 1.8rem/1 Georgia, serif;
+}
+
+.map-inspector-text {
+  -webkit-line-clamp: 5;
+}
+
+.map-inspector-hint {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(211, 170, 98, 0.18);
+}
+
+@media (max-width: 64rem) {
+  :root {
+    --inspector-w: 18rem;
+  }
+
+  .map-inspector {
+    padding: 0.75rem 0.8rem 0.8rem;
+  }
+
+}
+
+@media (max-width: 52rem) {
+  .map-canvas {
+    right: 0;
+    padding-bottom: 12.8rem;
+  }
+
+  .map-hud {
+    right: 0.55rem;
+  }
+
+  .map-footer {
+    right: 0.55rem;
+    bottom: 10.5rem;
+  }
+
+  .map-canvas-local .map-frame {
+    width: 100%;
+    height: 100%;
+  }
+
+  .map-inspector {
+    top: auto;
+    right: 0.55rem;
+    bottom: 0.55rem;
+    left: 0.55rem;
+    display: grid;
+    grid-template-areas:
+      'figure head'
+      'figure title'
+      'figure text';
+    grid-template-columns: 5.2rem minmax(0, 1fr);
+    gap: 0.15rem 0.7rem;
+    width: auto;
+    height: auto;
+    max-height: 9.8rem;
+    padding: 0.55rem 0.7rem;
+    overflow: hidden;
+  }
+
+  .map-inspector-head {
+    grid-area: head;
+  }
+
+  .map-inspector h3 {
+    grid-area: title;
+    margin: 0.08rem 0;
+  }
+
+  .map-inspector-figure {
+    grid-area: figure;
+    align-self: start;
+    margin: 0;
+  }
+
+  .map-inspector-figure figcaption {
+    display: none;
+  }
+
+  .map-inspector-text {
+    grid-area: text;
+    font-size: 0.72rem;
+    -webkit-line-clamp: 2;
+  }
+
+  .map-inspector-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 36rem) {
+  .map-footer .map-key {
+    display: none;
+  }
+
+  .map-inspector {
+    grid-template-columns: 4.4rem minmax(0, 1fr);
+  }
+
+}
+
+@media (min-width: 110rem) {
+  :root {
+    --inspector-w: 27rem;
+  }
+
+}
+
+/* --- dedicated ledgers ------------------------------------------------------
+   The four ledgers are screens of their own, not sheets over the chart. The
+   viewport is the page: the screen scrolls inside it and the document does not. */
+
+.game-atlas .stage-ledger {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 0 var(--rail-w);
+  width: auto;
+  max-width: none;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.ledger-screen {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  padding: clamp(1rem, 3vw, 2.6rem);
+  scrollbar-width: thin;
+}
+
+.ledger-screen .panel {
+  width: min(100rem, 100%);
+  min-height: 100%;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 3vw, 3rem);
+  border: 1px solid rgba(90, 74, 52, 0.28);
+  border-radius: 5px;
+  box-shadow: 0 28px 80px -62px #000;
+}
+
+.ledger-screen .panel > h2 {
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-weight: 500;
+}
+
+.ledger-screen .panel p,
+.ledger-screen .panel li {
+  text-wrap: pretty;
+}
+
+/* --- a scene owns the viewport, not a page under it ----------------------- */
+
+.game-scene {
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.game-scene .stage-scene {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 0 var(--rail-w);
+  width: auto;
+  max-width: none;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.stage-scene .scene {
+  width: min(100%, 96rem);
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  margin: 0 auto;
+  padding: clamp(1rem, 2.5vh, 2rem) clamp(1rem, 3vw, 3rem);
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+}
+
+.stage-scene .scene > .story {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 0.35rem;
+  scrollbar-width: thin;
+}
+
+.stage-scene .scene > .choices {
+  flex: 0 0 auto;
+  max-height: 38vh;
+  overflow-y: auto;
+  margin-top: 0.8rem;
+}
+
+.stage-scene .scene > .scene-head,
+.stage-scene .scene > h2,
+.stage-scene .scene > .scene-text,
+.stage-scene .scene > .conflict-line,
+.stage-scene .scene > .conflict-state {
+  flex: 0 0 auto;
+}
+
+.stage-scene .scene.conflict,
+.stage-scene .scene.wild-scene {
+  overflow-y: auto;
+}
+
+/* --- the chart fills the room; the reading takes its own margin ---------- */
+
+.map-world.has-reading .map-inspector {
+  display: flex;
+}
+
+.map-canvas-local .map-frame {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.map-canvas-local .map-frame svg {
+  width: 100%;
+  height: 100%;
+}
+
+.map-zoom {
+  display: flex;
+  align-items: stretch;
+  gap: 1px;
+  background: rgba(26, 30, 27, 0.28);
+}
+
+.map-zoom-value {
+  display: grid;
+  place-items: center;
+  min-width: 3.4rem;
+  padding: 0 0.35rem;
+  background: var(--chart-panel);
+  color: var(--chart-muted);
+  font: 0.58rem 'Trebuchet MS', system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.map-tool:disabled,
+.map-day-action:disabled {
+  cursor: default;
+  opacity: 0.42;
+}
+
+/* A known place with no open road stays readable but is not a door. */
+.map-place-mark.is-out-of-reach {
+  opacity: 0.56;
+  cursor: default;
+}
+
+.map-place-mark.is-out-of-reach .map-label {
+  fill: rgba(70, 58, 42, 0.82);
+}
+
+.map-place-mark.is-out-of-reach .map-kind {
+  fill: rgba(70, 58, 42, 0.58);
+}
+
+/* --- fog is a surface, not a few lines over a clear map ------------------ */
+
+.map-fog-ground {
+  fill: rgba(35, 49, 43, 0.82);
+}
+
+.map-fog-cell {
+  opacity: 1;
+}
+
+.map-fog-line {
+  stroke: rgba(232, 219, 188, 0.2);
+}
+
+.map-region.fog {
+  fill: rgba(46, 61, 53, 0.9);
+}
+
+/* --- the quarter has a map's grain: fields, water, walls and blocks ------- */
+
+.map-local-sea > path:first-child {
+  fill: url(#map-local-sea);
+  stroke: rgba(43, 95, 98, 0.7);
+  stroke-width: 0.5;
+}
+
+.map-local-wave {
+  fill: none;
+  stroke: rgba(235, 247, 228, 0.58);
+  stroke-width: 0.35;
+  stroke-linecap: round;
+}
+
+.map-local-field {
+  stroke: rgba(92, 105, 58, 0.5);
+  stroke-width: 0.35;
+}
+
+.map-local-field-a {
+  fill: #b7c98b;
+}
+
+.map-local-field-b {
+  fill: #d4bd78;
+}
+
+.map-local-field-c {
+  fill: #a9bf86;
+}
+
+.map-local-field-furrows {
+  fill: url(#map-local-furrow);
+  stroke: none;
+  opacity: 0.46;
+}
+
+.map-local-furrow-line {
+  stroke: rgba(88, 101, 55, 0.55);
+  stroke-width: 0.22;
+}
+
+.map-local-block {
+  fill: #d7bd92;
+  stroke: rgba(94, 63, 35, 0.5);
+  stroke-width: 0.28;
+}
+
+.map-local-tree path {
+  stroke: rgba(65, 79, 47, 0.8);
+  stroke-width: 0.45;
+}
+
+.map-local-tree circle {
+  fill: rgba(105, 132, 74, 0.88);
+  stroke: rgba(65, 79, 47, 0.45);
+  stroke-width: 0.2;
+}
+
+.map-local-wall {
+  fill: none;
+  stroke: rgba(112, 67, 37, 0.75);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.map-local-tower {
+  fill: #c18b56;
+  stroke: rgba(92, 53, 28, 0.8);
+  stroke-width: 0.35;
+}
+
+.map-local-road-edge {
+  fill: none;
+  stroke: rgba(122, 79, 43, 0.55);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+}
+
+.map-local-road {
+  fill: none;
+  stroke: rgba(255, 241, 204, 0.9);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.map-local-plaza {
+  fill: rgba(246, 221, 158, 0.92);
+  stroke: rgba(112, 70, 36, 0.6);
+  stroke-width: 0.45;
+}
+
+.map-local-high-city-ground ellipse {
+  fill: rgba(190, 141, 82, 0.16);
+  stroke: rgba(127, 82, 43, 0.45);
+  stroke-width: 0.35;
+  stroke-dasharray: 1.1 0.8;
+}
+
+.map-local-high-city-ground ellipse + ellipse {
+  fill: rgba(190, 141, 82, 0.22);
+}
+
+.map-building.high-city {
+  fill: #d0a166;
+  stroke: #6d431f;
+}
+
+.map-building.workshop .map-building-smoke {
+  fill: none;
+  stroke: rgba(246, 235, 207, 0.8);
+  stroke-width: 0.42;
+  stroke-linecap: round;
+}
+
+@media (max-width: 52rem) {
+  .stage-scene .scene {
+    width: 100%;
+  }
+
+  .ledger-screen {
+    padding: 0.55rem;
+  }
+
+  .ledger-screen .panel {
+    padding: 1rem;
+  }
+}
+
+/* The transition card breathes over the scene instead of taking a row from it; the
+   scene underneath keeps the whole stage, and the card never becomes a second screen. */
+.game-scene .scene-exit {
+  position: absolute;
+  z-index: 45;
+  top: var(--chart-gap);
+  left: 50%;
+  width: min(34rem, calc(100vw - var(--rail-w) - 2rem));
+  max-height: min(70dvh, 34rem);
+  margin: 0;
+  overflow-y: auto;
+  transform: translateX(-50%);
+}
+
+/* The world fills a wide screen by cropping the empty edges of the authored field, so
+   its labels need a smaller authored measure than the local quarter's. */
+.map-canvas-world .map-label {
+  font-size: calc(2.6px * var(--world-label-inverse, 1));
+}
+
+.map-canvas-world .map-kind {
+  font-size: calc(1.8px * var(--world-label-inverse, 1));
+}
+
+.map-canvas-world .map-you {
+  font-size: calc(2.1px * var(--world-label-inverse, 1));
+}
+
+.map-canvas-world .map-region-label {
+  font-size: calc(2.6px * var(--world-label-inverse, 1));
+}
+
+.map-canvas-world .map-route-label {
+  font-size: calc(2px * var(--world-label-inverse, 1));
+}
+
+/* The HUD already names the chart and carries the scale; the inner frame label would
+   sit under it and be clipped. */
+.map-canvas-local .map-frame-label,
+.map-canvas-world .map-frame-label {
+  display: none;
+}
+
+/* The chart owns the whole width of the screen; the reading floats above the side of
+   the chart away from the mark. It is pointer-transparent so it cannot steal the hover
+   that opened it, and the chart never changes size when a mark is read. */
+.map-world .map-canvas {
+  right: 0;
+}
+
+.map-world .map-hud,
+.map-world .map-footer {
+  right: var(--chart-gap);
+}
+
+.map-world .map-inspector {
+  top: clamp(9.5rem, 16vh, 11rem);
+  bottom: calc(var(--chart-gap) + 4.7rem);
+  max-height: none;
+  pointer-events: none;
+}
+
+.map-world .map-inspector.side-left {
+  right: auto;
+  left: calc(var(--rail-w) + var(--chart-gap));
+}
+
+
+/* While a mark is being read, the first-lesson note would sit on top of the reading
+   margin and the chart. It has done its job once the pointer finds a mark. */
+.game-atlas:has(.map-world.has-reading) .first-step-hint {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 64rem) {
+  /* On a narrow screen the reading dock is a bottom card; the chart stays full-bleed
+     behind it and is not resized. */
+  .map-world .map-inspector,
+  .map-world .map-inspector.side-left {
+    top: auto;
+    right: 0.55rem;
+    bottom: 0.55rem;
+    left: 0.55rem;
+    max-height: 10rem;
+    overflow: hidden;
+  }
+}
+
+/* A scene is a screen, not a caption at the top of one. The picture takes the full
+   height of the reading it sits beside; object-fit keeps its own ratio without
+   stretching the face or growing the page. */
+.stage-scene .scene > .story {
+  display: flex;
+  flex-direction: column;
+}
+
+.stage-scene .story-beat {
+  flex: 1 1 auto;
+  min-height: 100%;
+  align-items: stretch;
+}
+
+.stage-scene .beat-art {
+  display: flex;
+  min-height: 0;
+  height: 100%;
+}
+
+.stage-scene .beat-art .art-plate {
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+@media (max-width: 64rem) {
+  .stage-scene .story-beat {
+    min-height: 0;
+    align-items: start;
+  }
+
+  .stage-scene .beat-art {
+    height: auto;
+  }
+
+  .stage-scene .beat-art .art-plate {
+    height: auto;
+    object-fit: contain;
+  }
+}
+
+/* In a scene the picture is the room, so it gets the larger column; the sentence
+   beside it keeps a comfortable measure rather than a narrow strip. */
+.stage-scene .story-beat {
+  grid-template-columns: minmax(0, 1.1fr) minmax(16rem, 0.9fr);
+}
+
+@media (max-width: 64rem) {
+  .stage-scene .story-beat {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- Act I audit repairs ---------------------------------------------------
+   The remaining narrow-screen rules live last so they settle the older tiers
+   without changing the desktop chart. */
+
+/* A lesson is a note, never a control over the chart beneath it. */
+.first-step-hint {
+  pointer-events: none;
+}
+
+/* The prologue flows: the picture yields height, and the action follows the prose
+   instead of floating over it. A long passage may scroll; it may not be covered. */
+.prologue-panel {
+  min-height: 0;
+}
+
+.prologue-art .art-plate {
+  max-height: min(34vh, 20rem);
+  object-fit: cover;
+}
+
+.prologue-actions {
+  position: static;
+  margin-top: 1.25rem;
+  padding-top: 0;
+  background: none;
+}
+
+/* A finished scene puts the whole passage before its picture. The reading column
+   still scrolls, but the words and the answers are never behind a portrait. */
+.stage-scene .story-complete {
+  display: flex;
+  flex-direction: column;
+}
+
+.stage-scene .story-complete p {
+  order: 1;
+}
+
+.stage-scene .story-complete .passage-art {
+  order: 2;
+  max-height: 24vh;
+  margin: 1rem 0 0;
+  overflow: hidden;
+}
+
+.stage-scene .story-complete .passage-art .art-plate {
+  height: 100%;
+  object-fit: contain;
+}
+
+/* A journal is a ledger, not a scene: the entry is present at once and carries no
+   Continue dots. */
+.journal-passage {
+  max-width: 62rem;
+}
+
+.journal-passage p:last-child {
+  margin-bottom: 0;
+}
+
+.journal-passage-art {
+  max-width: 24rem;
+}
+
+/* Local names get a parchment halo for the crowded quarter, and a little less
+   type at narrow widths so the collision layout has room to work. */
+.map-canvas-local .map-label,
+.map-canvas-local .map-kind,
+.map-canvas-local .map-you {
+  paint-order: stroke;
+  stroke: rgba(247, 241, 226, 0.88);
+  stroke-width: 0.7;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 52rem) {
+  .map-canvas-local .map-label {
+    /* Match the collision model's name size exactly. */
+    font-size: 2.6px;
+  }
+
+  /* The kind and the "you are here" line are a second and third label on the
+     same crowded quarter. The mark already says where the traveler stands; the
+     place card names the kind. Keep the name that identifies the door. */
+  .map-canvas-local .map-kind,
+  .map-canvas-local .map-you {
+    display: none;
+  }
+}
+
+/* At the tablet tier the rail becomes a header again. The stage is placed in the
+   flow below it instead of starting under a guessed height, so they cannot overlap. */
+@media (max-width: 52rem) {
+  .game-atlas,
+  .game-scene {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .game-atlas .sidebar,
+  .game-scene .sidebar {
+    position: relative;
+    inset: auto;
+    z-index: 50;
+    flex: 0 0 auto;
+    width: auto;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .game-atlas .stage-map,
+  .game-atlas .stage-ledger,
+  .game-scene .stage-scene {
+    position: relative;
+    inset: auto;
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .game-atlas .stage-map {
+    top: auto;
+  }
+
+  .game-atlas .map-canvas {
+    inset: 0;
+  }
+
+  /* A scene needs the room more than a disabled navigation row does. */
+  .game-scene .sidebar .nav,
+  .game-scene .sidebar-tools {
+    display: none;
+  }
+
+  .game-scene .sidebar {
+    padding-block: 0.5rem;
+  }
+
+  /* Keep the header to two compact rows: the place and its facts stay on one
+     line and scroll sideways only if the words outrun the screen. */
+  .game-atlas .sidebar .where {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+  }
+
+  .game-atlas .sidebar .where::-webkit-scrollbar {
+    display: none;
+  }
+
+  .game-atlas .sidebar .where .weather {
+    display: -webkit-box;
+    flex: 0 1 16rem;
+    margin: 0;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    font-size: 0.56rem;
+    line-height: 1.35;
+  }
+
+  .title-shell {
+    justify-content: flex-start;
+    padding: 2rem 1.15rem 3rem;
+  }
+
+  .prologue-shell {
+    padding-top: 1.5rem;
+  }
+
+  .prologue-panel {
+    min-height: 0;
+  }
+
+  /* The new-journey form keeps its one primary action in reach; the form reserves
+     the bar's height so no answer or note is hidden underneath it. */
+  .title-shell .form {
+    padding-bottom: 5rem;
+  }
+
+  .title-shell .form > .actions {
+    position: fixed;
+    z-index: 60;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    justify-content: center;
+    margin: 0;
+    padding: 0.65rem 1.15rem calc(0.65rem + env(safe-area-inset-bottom));
+    border-top: 1px solid rgba(196, 154, 74, 0.32);
+    background: rgba(14, 11, 8, 0.93);
+    box-shadow: 0 -12px 34px -24px #000;
+  }
+
+  .title-shell .form > .actions .btn {
+    flex: 0 1 auto;
+    min-width: 8rem;
+  }
+}
+
+/* --- palette: one owner per surface ---------------------------------------
+   Every surface below is painted by exactly one rule. There is no parchment layer,
+   pine layer or later correction layer: the named token and its owner are the
+   contract. Artwork is never filtered, blended or covered by a colour sheet; a
+   reading surface is stone all the way down, and the title is a solid warm band.
+   Accents are terracotta, olive, lapis and gold. */
+
+:root {
+  --surface-night: #0e0d0b;
+  --surface-title: #181512;
+  --surface-title-panel: #221d17;
+  --surface-cockpit: #1b1814;
+  --surface-chart: #1c1a17;
+  --surface-chart-frame: #211e19;
+  --surface-stone: #d9cdb7;
+  --surface-ledger-back: #14120f;
+  --surface-local-map: #b9ad92;
+  --surface-art-frame: #b6aa92;
+  --surface-dialog-scrim: rgba(10, 9, 8, 0.72);
+  --surface-chip: rgba(255, 250, 239, 0.42);
+  --surface-chip-hover: rgba(255, 250, 239, 0.78);
+  --reading-ink: #29241d;
+  --reading-muted: #5f5748;
+  --reading-line: rgba(74, 62, 45, 0.28);
+  --reading-accent: #7a4031;
+  --reading-gold: #8a5a32;
+}
+
+/* The title is a solid band behind the type. The picture begins where the band
+   ends, so no translucent sheet is laid over artwork. New-game and prologue use
+   the same band; the menu pages use the wider title surface. */
+.title-shell,
+.menu {
+  background: var(--surface-title);
+  color: var(--cream);
+}
+
+.title-menu {
+  width: min(50rem, 100%);
+  min-height: 100vh;
+  margin: 0;
+  padding: 4.5rem 2rem 4rem;
+}
+
+@media (min-width: 40rem) and (max-width: 52rem) {
+  .title-menu {
+    width: calc(100% - 9rem);
+  }
+}
+
+.title-shell {
+  width: min(50rem, 100%);
+}
+
+.title-menu .eyebrow,
+.title-shell .eyebrow {
+  color: var(--gold);
+}
+
+.title-menu .tagline,
+.title-shell .tagline {
+  color: rgba(246, 236, 215, 0.8);
+}
+
+.title-shell .panel {
+  background: var(--surface-title-panel);
+  border-color: rgba(201, 167, 101, 0.3);
+  color: var(--cream);
+  box-shadow: 0 30px 70px -34px rgba(0, 0, 0, 0.85);
+}
+
+.title-shell .panel p,
+.title-shell .panel strong {
+  color: rgba(246, 236, 215, 0.92);
+}
+
+.title-shell .note,
+.title-shell .written-reading,
+.title-shell label,
+.title-shell label span,
+.title-shell small,
+.title-shell .comfort span {
+  color: rgba(246, 236, 215, 0.72);
+}
+
+.title-menu .btn,
+.title-shell .btn {
+  background: rgba(246, 236, 215, 0.07);
+  border-color: rgba(196, 154, 74, 0.4);
+  color: var(--cream);
+}
+
+.title-menu .btn:hover:not(:disabled),
+.title-shell .btn:hover:not(:disabled) {
+  background: rgba(176, 96, 72, 0.16);
+  border-color: var(--gold);
+}
+
+.title-menu .btn.primary,
+.title-shell .btn.primary {
+  background: linear-gradient(180deg, #a35b45, #7c4031);
+  border-color: #683529;
+  color: #f8efe1;
+}
+
+.title-menu .btn.primary:hover:not(:disabled),
+.title-shell .btn.primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #b56a51, #8a4938);
+}
+
+.title-shell input,
+.title-shell select {
+  background: #100e0c;
+  border-color: rgba(196, 154, 74, 0.4);
+  color: var(--cream);
+}
+
+/* Cockpit chrome: one solid warm charcoal, raised by borders rather than a wash. */
+.game-atlas,
+.game-scene,
+.game-atlas .sidebar,
+.game-scene .sidebar {
+  background: var(--surface-cockpit);
+}
+
+.game-atlas .sidebar,
+.game-scene .sidebar {
+  border-right-color: rgba(201, 167, 101, 0.24);
+}
+
+.nav button:hover:not(:disabled) {
+  background: rgba(189, 140, 88, 0.14);
+  border-left-color: rgba(209, 164, 109, 0.55);
+}
+
+.nav button[aria-pressed='true'] {
+  color: #fff6e8;
+  border-left-color: #cf9d68;
+  background: linear-gradient(90deg, rgba(176, 96, 72, 0.28), rgba(176, 96, 72, 0.02));
+}
+
+/* The chart ground is a base colour, not a tint over one. */
+.game-atlas .map-world,
+.map-canvas {
+  background: var(--surface-chart);
+}
+
+.map-canvas .map-frame:not(.map-frame-local) {
+  border-color: rgba(201, 167, 101, 0.42);
+  background: var(--surface-chart-frame);
+}
+
+.map-footer .map-key {
+  border-color: rgba(201, 167, 101, 0.3);
+  background: #211e19;
+  color: rgba(244, 234, 212, 0.76);
+}
+
+.map-tab:hover,
+.map-day-action:hover,
+.map-tool:hover,
+.map-tab.active,
+.map-tool.active {
+  background: #3a3025;
+  color: var(--chart-ink);
+}
+
+.game-atlas .first-step-hint {
+  border-color: rgba(201, 167, 101, 0.32);
+  border-left: 3px solid var(--bronze);
+  background: #1b1814;
+  color: var(--ink);
+}
+
+.screen-tabs {
+  border-color: rgba(201, 167, 101, 0.24);
+  background: rgba(60, 49, 36, 0.2);
+}
+
+/* Reading surfaces: one limestone ground and one set of reading tokens. The
+   title panel is the only exception, and it has its own owner above. */
+.stage .panel,
+.scene,
+.map-journey .panel,
+.dialog-panel {
+  --ink: var(--reading-ink);
+  --ink-muted: var(--reading-muted);
+  --line: var(--reading-line);
+  --bronze: var(--reading-accent);
+  --bronze-bright: #92523e;
+  --gold: var(--reading-gold);
+  --cream: #f8efe1;
+  --lapis: #3f6470;
+  background: var(--surface-stone);
+  border-color: var(--reading-line);
+  color: var(--reading-ink);
+  box-shadow: 0 28px 80px -62px #000;
+}
+
+.ledger-screen {
+  background: var(--surface-ledger-back);
+}
+
+:is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) :is(p, li, dd, dt) {
+  color: var(--reading-ink);
+}
+
+:is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) :is(.note, .note p, .empty) {
+  color: var(--reading-muted);
+}
+
+:is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) :is(h2, .eyebrow) {
+  color: var(--reading-accent);
+}
+
+:is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) h3 {
+  color: #5c4c35;
+}
+
+:is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) :is(.btn, .choice) {
+  border-color: var(--reading-line);
+  background: var(--surface-chip);
+  color: var(--reading-ink);
+  box-shadow: none;
+}
+
+:is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) :is(.btn, .choice):hover:not(:disabled) {
+  border-color: #8b5c3d;
+  background: var(--surface-chip-hover);
+  box-shadow: 0 10px 22px -18px rgba(58, 43, 28, 0.7);
+}
+
+:is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) :is(.btn, .choice).primary {
+  background: linear-gradient(180deg, #a35b45, #7c4031);
+  border-color: #683529;
+  color: #f8efe1;
+}
+
+:is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) :is(.btn, .choice).primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #b56a51, #8a4938);
+}
+
+:is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) :is(.btn, .choice):disabled {
+  color: rgba(41, 36, 29, 0.46);
+  background: rgba(255, 250, 239, 0.2);
+  border-color: rgba(74, 62, 45, 0.18);
+}
+
+:is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) .choice:hover:not(:disabled) {
+  box-shadow: -3px 0 0 0 #9b6245;
+}
+
+:is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) :is(input, select, textarea) {
+  border-color: var(--reading-line);
+  background: rgba(255, 250, 239, 0.66);
+  color: var(--reading-ink);
+}
+
+:is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) .tag {
+  border-color: rgba(122, 64, 49, 0.3);
+  background: rgba(122, 64, 49, 0.08);
+  color: var(--reading-accent);
+}
+
+:is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) .screen-tabs {
+  border-color: var(--reading-line);
+  background: rgba(91, 76, 54, 0.08);
+}
+
+:is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) .screen-tabs button {
+  color: var(--reading-muted);
+}
+
+:is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) .screen-tabs button[aria-pressed='true'] {
+  border-color: rgba(122, 64, 49, 0.4);
+  background: rgba(122, 64, 49, 0.1);
+  color: #6f382b;
+}
+
+:is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) :is(.art-plate, .travel-map) {
+  border-color: var(--reading-line);
+}
+
+.scene .story-next {
+  background: linear-gradient(90deg, rgba(217, 205, 183, 0), var(--surface-stone) 18%);
+}
+
+.dialog-wash {
+  background: var(--surface-dialog-scrim);
+}
+
+.dialog-close {
+  border-color: var(--reading-line);
+  background: var(--surface-chip);
+  color: var(--reading-ink);
+}
+
+.dialog-close:hover {
+  border-color: #8b5c3d;
+  background: var(--surface-chip-hover);
+}
+
+/* Crossings and the journey sheet. */
+.map-journey {
+  inset: 0 0 0 var(--rail-w);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  overflow-y: auto;
+}
+
+@media (max-width: 52rem) {
+  .map-journey {
+    inset: 0;
+    padding: 0.75rem 0.7rem 2rem;
+  }
+}
+
+.map-journey .panel {
+  width: min(70rem, 100%);
+  margin: 0 auto;
+}
+
+.map-journey .travel-map {
+  background: var(--surface-chip);
+}
+
+.map-journey .map-label,
+.map-journey .map-region-label {
+  fill: #2f2a20;
+  stroke: rgba(246, 238, 220, 0.9);
+}
+
+.map-journey .map-kind,
+.map-journey .map-fog-label {
+  fill: #5f5748;
+  stroke: rgba(246, 238, 220, 0.82);
+}
+
+/* Art frames are flat surfaces, never graded. Plates, portraits and both thumbnail
+   frames are the same owner; none may add a parchment fill or an inset ring. */
+.art-plate,
+.portrait,
+.good-thumb,
+.map-place-thumb-wrap {
+  border-color: rgba(74, 62, 45, 0.25);
+  background: var(--surface-art-frame);
+}
+
+/* The local map: limestone ground, dark ink labels and a low-contrast grid.
+   Its colour is the frame's own surface, not a translucent sheet over the chart. */
+.map-canvas-local .map-frame {
+  border-color: rgba(74, 62, 45, 0.4);
+  background: var(--surface-local-map);
+}
+
+.map-canvas-local .map-label,
+.map-canvas-local .map-region-label,
+.map-canvas-local .map-building-label {
+  fill: #2f2a20;
+  stroke: rgba(246, 238, 220, 0.9);
+}
+
+.map-canvas-local .map-kind,
+.map-canvas-local .map-fog-label {
+  fill: #5f5748;
+  stroke: rgba(246, 238, 220, 0.82);
+}
+
+.map-canvas-local .map-building-group:hover .map-building-label,
+.map-canvas-local .map-building-group:focus-visible .map-building-label,
+.map-canvas-local .map-building-group.selected .map-building-label {
+  fill: #6d3528;
+}
+
+.map-canvas-local .map-you {
+  fill: #7a4031;
+  stroke: rgba(246, 238, 220, 0.9);
+}
+
+.map-canvas-local .map-place,
+.map-canvas-local .map-city {
+  fill: #f0e3c5;
+  stroke: #3f3122;
+}
+
+.map-canvas-local .map-place.current,
+.map-canvas-local .map-city.current {
+  fill: #c7794f;
+  stroke: #3f3122;
+}
+
+.map-canvas-local .map-place-shadow,
+.map-canvas-local .map-city-shadow {
+  fill: rgba(62, 46, 30, 0.2);
+}
+
+.map-canvas-local .map-place-halo {
+  fill: rgba(122, 64, 49, 0.13);
+}
+
+.map-canvas-local .map-local-field-a { fill: #6d8054; }
+.map-canvas-local .map-local-field-b { fill: #a58a52; }
+.map-canvas-local .map-local-field-c { fill: #4f6d58; }
+.map-canvas-local .map-local-field { stroke: rgba(85, 70, 45, 0.45); }
+.map-canvas-local .map-local-furrow-line { stroke: rgba(92, 76, 47, 0.5); }
+.map-canvas-local .map-local-block { fill: #a77c5c; stroke: rgba(64, 45, 30, 0.5); }
+.map-canvas-local .map-local-tree path { stroke: rgba(45, 64, 39, 0.85); }
+.map-canvas-local .map-local-tree circle { fill: rgba(85, 112, 72, 0.94); stroke: rgba(45, 64, 39, 0.5); }
+.map-canvas-local .map-local-tower { fill: #b07955; stroke: rgba(55, 37, 24, 0.8); }
+.map-canvas-local .map-local-road-edge { stroke: rgba(78, 55, 32, 0.55); }
+.map-canvas-local .map-local-road { stroke: rgba(248, 238, 213, 0.92); }
+.map-canvas-local .map-local-plaza { fill: rgba(232, 211, 168, 0.92); stroke: rgba(78, 55, 32, 0.55); }
+.map-canvas-local .map-local-wall { stroke: rgba(83, 56, 35, 0.72); }
+.map-canvas-local .map-local-boundary { stroke: rgba(83, 56, 35, 0.36); }
+.map-canvas-local .map-building { fill: #b1815d; stroke: rgba(55, 37, 24, 0.68); }
+.map-canvas-local .map-building.market { fill: #c49757; }
+.map-canvas-local .map-building.harbour { fill: #68928f; }
+.map-canvas-local .map-building.palace { fill: #bd8156; }
+.map-canvas-local .map-building.temple { fill: #ab7159; }
+.map-canvas-local .map-building.quarter { fill: #a27e5d; }
+.map-canvas-local .map-building.workshop { fill: #9e7758; }
+.map-canvas-local .map-building.archive { fill: #78835d; }
+.map-canvas-local .map-mark-badge { fill: #f0dfb4; stroke: rgba(55, 37, 24, 0.75); }
+.map-canvas-local .map-mark-index { fill: #44311e; }
+.map-canvas-local .map-building-roof { fill: rgba(160, 82, 54, 0.55); stroke: rgba(72, 45, 27, 0.55); }
+.map-canvas-local .map-compass-ring { fill: rgba(238, 227, 202, 0.75); stroke: rgba(78, 56, 35, 0.5); }
+.map-canvas-local .map-compass-inner-ring { stroke: rgba(78, 56, 35, 0.28); }
+.map-canvas-local .map-compass-rose { fill: rgba(135, 95, 54, 0.24); stroke: rgba(78, 56, 35, 0.45); }
+.map-canvas-local .map-compass-cross { fill: rgba(135, 95, 54, 0.14); stroke: rgba(78, 56, 35, 0.3); }
+.map-canvas-local .map-compass-needle { fill: #a85d3d; stroke: #49331f; }
+.map-canvas-local .map-compass-pin { fill: #49331f; }
+.map-canvas-local .map-fog-ground { fill: rgba(76, 80, 64, 0.82); }
+.map-canvas-local .map-region.fog { fill: rgba(91, 93, 73, 0.86); }
+.map-canvas-local .map-fog-line { stroke: rgba(235, 224, 201, 0.25); }
+
+/* World chart ground, terrain and water. These are map surfaces, not a tint. */
+.map-land { fill: rgba(119, 111, 83, 0.97); stroke: #1b1711; }
+.map-terrain-plain { fill: rgba(132, 121, 86, 0.36); }
+.map-terrain-hill { fill: rgba(135, 111, 74, 0.44); }
+.map-terrain-mountain { fill: rgba(98, 97, 90, 0.55); }
+.map-terrain-forest { fill: rgba(52, 82, 55, 0.56); }
+.map-terrain-marsh { fill: rgba(91, 102, 70, 0.44); }
+.map-lake-natural { fill: rgba(58, 102, 112, 0.9); stroke: rgba(139, 177, 183, 0.65); }
+.map-road-natural { stroke: rgba(210, 190, 143, 0.5); }
+.map-border-natural { stroke: rgba(232, 218, 187, 0.22); }
+.map-river-natural { stroke: rgba(89, 139, 145, 0.76); }

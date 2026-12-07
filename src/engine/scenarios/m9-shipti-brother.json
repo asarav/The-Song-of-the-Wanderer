@@ -1,0 +1,136 @@
+{
+  "id": "scenario.m9.shipti-brother",
+  "seed": "m9-shipti-brother",
+  "newGame": true,
+  "start": {
+    "date": "1230-04-10",
+    "location": "dest.cyprus",
+    "money": 100,
+    "capacity": 20,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownRoutes": [
+      "route.ugarit-cyprus"
+    ],
+    "knownDestinations": [
+      "dest.ugarit",
+      "dest.cyprus"
+    ],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 1
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "chooseChoice",
+      "choiceId": "in-a-small-boat",
+      "dialogue": "dlg.cyprus.arrival",
+      "node": "door"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "not-at-that-price",
+      "dialogue": "dlg.cyprus.arrival"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.cyprus.kinyras"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ugarit",
+      "dialogue": "dlg.cyprus.kinyras.meeting",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-him-to-the",
+      "dialogue": "dlg.cyprus.kinyras.meeting",
+      "node": "offer"
+    },
+    {
+      "type": "advanceTime",
+      "days": 1
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "agreed",
+      "dialogue": "dlg.cyprus.copper-offer",
+      "node": "offer"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "count-the-silver",
+      "dialogue": "dlg.cyprus.copper-offer",
+      "node": "done"
+    },
+    {
+      "type": "advanceTime",
+      "days": 2
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "take-it",
+      "dialogue": "dlg.cyprus.return-letter",
+      "node": "letter"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "put-it-inside-your",
+      "dialogue": "dlg.cyprus.return-letter",
+      "node": "read"
+    },
+    {
+      "type": "book",
+      "route": "route.ugarit-cyprus",
+      "service": "service.ugarit.master-packet"
+    },
+    {
+      "type": "travel",
+      "route": "route.ugarit-cyprus",
+      "mode": "mode.open"
+    },
+    {
+      "kind": "resolveTravel"
+    },
+    {
+      "type": "advanceTime",
+      "days": 1
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "tell-him-she-has-not-forgiven",
+      "dialogue": "dlg.ugarit.shipti-brother",
+      "node": "harbor"
+    }
+  ],
+  "assert": [
+    {
+      "path": "player.location",
+      "equals": "dest.ugarit"
+    },
+    {
+      "path": "narrative.promises",
+      "length": 1
+    },
+    {
+      "path": "narrative.promises.0.id",
+      "equals": "promise.shipti.brother"
+    },
+    {
+      "path": "narrative.promises.0.status",
+      "equals": "settled"
+    },
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

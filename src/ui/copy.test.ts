@@ -82,7 +82,7 @@ describe('interface copy', () => {
 
   it('defines the one health track and the two supply day-counts', () => {
     expect(shipped).toContain('Health</strong> is your one bar')
-    expect(shipped).toContain('Food and Water are day-counts')
+    expect(shipped).toMatch(/Food and Water are\s+day-counts/)
     expect(shipped).toContain('Pass a day (errands, no recovery)')
     expect(shipped).toContain('Rest three days (restores health)')
   })
@@ -96,8 +96,9 @@ describe('interface copy', () => {
 
   it('draws fog as unknown ground and names the local shapes', () => {
     expect(shipped).toContain('map-fog-hatch')
-    expect(shipped).toContain('unexplored · no account')
-    expect(shipped).toContain('Shapes: market canopy')
+    expect(shipped).toContain('map-fog-ground')
+    expect(shipped).not.toContain('no account')
+    expect(shipped).toContain('Market canopy · harbor mole')
   })
 
   it('never prints a raw content id', () => {

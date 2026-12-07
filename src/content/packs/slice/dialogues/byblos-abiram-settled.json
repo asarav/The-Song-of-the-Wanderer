@@ -18,7 +18,7 @@
             }
           ],
           "next": "after",
-          "outcome": "You carry the day with you. The choice is made, and it will be remembered."
+          "outcome": "You carry the day with you."
         }
       ],
       "beatArt": [
@@ -26,7 +26,7 @@
       ]
     },
     "after": {
-      "text": "The day closes over the choice. The road is still there in the morning.",
+      "text": "You leave Byblos with the torn tally in your sleeve. Abiram will tell the harbor a version that keeps his name clean; the brother has the letter.",
       "choices": [
         {
           "id": "let-the-day-close",

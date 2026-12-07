@@ -55,6 +55,17 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Merge tier — full gates and three seeded long runs
         run: pnpm check:merge
+      - name: Guardrail audit
+        run: pnpm guardrail-audit
+      - name: Map accuracy
+        run: pnpm map:accuracy
+      - name: Unknown travel audit
+        run: pnpm explore:audit
+      - name: Generated travel audit
+        run: pnpm road:audit
+
+      - name: Story audit
+        run: pnpm story:audit
       - name: Build
         run: pnpm build
       - name: Playtest pre-pass — trader

@@ -4,7 +4,7 @@
  * Prices are authored bands with a destination modifier, plus authored local-state
  * multipliers. There is no supply and demand simulation (spec §9.5), and a trade never
  * moves a price: only an authored macro change (a war, a drought, a famine, a season,
- * an observance, an event consequence) moves the number (ADR-0036). Language changes
+ * the weather, an observance, an event consequence) moves the number (ADR-0036). Language changes
  * what the player understands about the price and how well they bargain, never whether
  * they can trade at all.
  */
@@ -20,7 +20,7 @@ import {
   type KnowledgeSource,
   type LanguageTier,
 } from '../state'
-import { activeObservancesAt, phaseAt, seasonAt } from '../time'
+import { activeObservancesAt, phaseAt, seasonAt, weatherFor } from '../time'
 import { cargoEntry, cargoWeight, freeCapacity, itemWeight, sellableQuantity } from './inventory'
 
 /**
@@ -144,6 +144,7 @@ export type PriceFactorKind =
   | 'localState'
   | 'regionPhase'
   | 'season'
+  | 'weather'
   | 'observance'
   | 'event'
   | 'haggling'
@@ -195,6 +196,10 @@ function basePriceFactors(
   const season = seasonAt(index, state.calendar.day)
   if (season?.marketMultiplier) {
     factors.push({ kind: 'season', source: season.id, multiplier: season.marketMultiplier })
+  }
+  const weather = weatherFor(season, state.meta.seed, state.calendar.day, destination.region)
+  if (weather?.marketMultiplier) {
+    factors.push({ kind: 'weather', source: weather.id, multiplier: weather.marketMultiplier })
   }
   for (const observance of activeObservancesAt(index, state.calendar.day, {
     region: destination.region,

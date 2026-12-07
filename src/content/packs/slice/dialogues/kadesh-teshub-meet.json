@@ -33,7 +33,7 @@
       ]
     },
     "case": {
-      "text": "He reads the merchant's list without inflection. Two jars of oil, one jar of wine, four measures of grain. The caravan hand listens with his hands open, which is either honesty or a man who has learned what the officer looks at.\n\n\"The merchant wants the hand's pay,\" Teshub-milku says. \"The hand wants the merchant's road licence. Neither of them wants the jar opened.\"",
+      "text": "He reads the merchant's list without inflection. Two jars of oil, one jar of wine, four measures of grain. The caravan hand listens with his hands open, which is either honesty or a man who has learned what the officer looks at.\n\n\"The merchant wants the hand's pay,\" Teshub-milku says. \"The hand wants the merchant's road license. Neither of them wants the jar opened.\"",
       "choices": [
         {
           "id": "open-the-jar",
@@ -45,7 +45,7 @@
             }
           ],
           "next": "hearing",
-          "outcome": "You say the jar should be opened before anyone is paid. The choice is made, and it will be remembered."
+          "outcome": "You say the jar should be opened before anyone is paid."
         },
         {
           "id": "ask-for-the-fee",
@@ -57,7 +57,7 @@
             }
           ],
           "next": "hearing",
-          "outcome": "You ask what the hearing costs. The choice is made, and it will be remembered."
+          "outcome": "You ask what the hearing costs."
         }
       ],
       "beatArt": [
@@ -78,7 +78,7 @@
             }
           ],
           "next": "offer",
-          "outcome": "You say a count should be read where both men can hear it. The choice is made, and it will be remembered."
+          "outcome": "You say a count should be read where both men can hear it."
         },
         {
           "id": "step-back-from-it",
@@ -90,7 +90,7 @@
             }
           ],
           "next": "offer",
-          "outcome": "You say the case is his to hear. The choice is made, and it will be remembered."
+          "outcome": "You say the case is his to hear."
         }
       ],
       "beatArt": [
@@ -118,7 +118,7 @@
             }
           ],
           "next": "close",
-          "outcome": "You accept the witness's place. Something between you eases."
+          "outcome": "You accept the witness's place."
         },
         {
           "id": "refuse-the-witness",
@@ -151,7 +151,7 @@
             }
           ],
           "next": "close",
-          "outcome": "You say you will come. Something between you eases."
+          "outcome": "You say you will come."
         },
         {
           "id": "leave-the-ford",
@@ -183,8 +183,8 @@
   "scene": {
     "goal": "Get a hearing at the ford without becoming a paid witness",
     "obstacle": "Both parties have already bought the people who might speak",
-    "turn": "The officer offers the traveller a place where both sides can see them",
-    "stakes": "A caravan hand’s pay, a merchant’s licence, and the officer’s record",
+    "turn": "The officer offers the traveler a place where both sides can see them",
+    "stakes": "A caravan hand’s pay, a merchant’s license, and the officer’s record",
     "want": "quiet-ford"
   },
   "provenance": {

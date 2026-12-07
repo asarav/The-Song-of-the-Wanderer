@@ -1,0 +1,36 @@
+{
+  "id": "wild.ruin",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The ruin by the road",
+  "kind": "ruin",
+  "actions": [
+    "harvest",
+    "forage"
+  ],
+  "goods": "good.sibtu-cloth",
+  "knowledge": "journal.slice.aim-house",
+  "variants": [
+    {
+      "id": "variant.wild.ruin.tall",
+      "weight": 2,
+      "title": "Walls still standing",
+      "text": "Ashlar courses stand above the thorns."
+    },
+    {
+      "id": "variant.wild.ruin.fallen",
+      "weight": 1,
+      "when": {
+        "collapsed": true
+      },
+      "title": "Walls after the collapse",
+      "text": "The ruin has become a quarry for the valley."
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Spec §19 (wild places)"
+    ]
+  }
+}

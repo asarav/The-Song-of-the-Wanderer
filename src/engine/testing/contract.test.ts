@@ -40,6 +40,7 @@ const crossing: Scenario = {
   commands: [
     { type: 'buy', item: 'good.grain', quantity: 2 },
     { type: 'travel', route: 'route.ugarit-cyprus', mode: 'mode.open' },
+    { kind: 'resolveTravel' },
   ],
   assert: [
     { path: 'player.location', equals: 'dest.cyprus' },
@@ -78,7 +79,12 @@ const arrival: Scenario = {
 
 describe('scenario runner public surface', () => {
   it('publishes both registries and the trace helpers', () => {
-    expect(Object.keys(SCENARIO_ACTIONS)).toEqual(['save', 'presentArcScene', 'runDirector'])
+    expect(Object.keys(SCENARIO_ACTIONS)).toEqual([
+      'save',
+      'presentArcScene',
+      'resolveTravel',
+      'runDirector',
+    ])
     expect(Object.keys(ASSERTION_MATCHERS).sort()).toEqual([
       'contains',
       'count',

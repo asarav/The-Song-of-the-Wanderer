@@ -89,76 +89,7 @@
       "mode": "mode.open"
     },
     {
-      "type": "chooseChoice",
-      "choiceId": "say-the-word-back",
-      "dialogue": "dlg.travel.harbour-talk",
-      "node": "bow"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "keep-the-four-words",
-      "dialogue": "dlg.travel.harbour-talk",
-      "node": "word"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "watch-the-water",
-      "dialogue": "dlg.travel.harbour-talk",
-      "node": "kept"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "go-over-the-side",
-      "dialogue": "dlg.travel.cargo-shift",
-      "node": "shift"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "change-into-something-dry",
-      "dialogue": "dlg.travel.cargo-shift",
-      "node": "wet"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "stay-until-the-light",
-      "dialogue": "dlg.travel.quiet-night",
-      "node": "night"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "go-below-as-the",
-      "dialogue": "dlg.travel.quiet-night",
-      "node": "watched"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "take-the-rope",
-      "dialogue": "dlg.travel.wreckage",
-      "node": "sight"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "leave-it-at-that",
-      "dialogue": "dlg.travel.wreckage",
-      "node": "rope"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "say-nothing-and-let",
-      "dialogue": "dlg.travel.checkpoint",
-      "node": "hail"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "count-what-is-left",
-      "dialogue": "dlg.travel.checkpoint",
-      "node": "settled"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "in-a-small-boat",
-      "dialogue": "dlg.cyprus.arrival",
-      "node": "door"
+      "kind": "resolveTravel"
     },
     {
       "type": "advanceTime",
@@ -243,7 +174,7 @@
     },
     {
       "path": "player.money",
-      "equals": 98
+      "equals": 100
     }
   ]
 }

@@ -16,6 +16,12 @@
       "text": "The temple's own count kept honestly, against the palace's copy",
       "stake": "What the city believes the gods receive",
       "scene": "dlg.emar.belessunu.temple"
+    },
+    {
+      "id": "a-count-entered",
+      "text": "The temple's count entered in the elders' record before the feast",
+      "stake": "Whether the temple's own number survives the palace copy",
+      "scene": "dlg.emar.belessunu.temple"
     }
   ],
   "fears": ["a short count discovered after the feast"],

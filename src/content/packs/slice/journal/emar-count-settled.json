@@ -1,0 +1,16 @@
+{
+  "id": "journal.emar.count-settled",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "Eight measures",
+  "text": "The elders entered the temple's count beside the palace copy. **Eight measures** are now a question the palace has to answer, not a line in a clerk's tablet.\n\nBēlessunu kept her place. The court kept the river.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The player's own note about the hearing."
+  },
+  "beatArt": [
+    "art.emar.elders-court",
+    "art.emar.belessunu"
+  ]
+}

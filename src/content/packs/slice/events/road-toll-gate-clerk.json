@@ -1,0 +1,37 @@
+{
+  "id": "evt.road.toll.gate-clerk",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The gate clerk",
+  "description": "A clerk with a cedar board takes the road's fee before the road leaves the fields.",
+  "archetype": "archetype.toll",
+  "variant": "gate-clerk",
+  "ground": [
+    "road"
+  ],
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 3,
+  "pool": "road",
+  "tags": [
+    "road",
+    "toll",
+    "authority"
+  ],
+  "scene": "dlg.road.toll",
+  "sceneNode": "gate-clerk",
+  "place": "anywhere",
+  "placeReason": "A toll is met wherever the road is narrow enough to hold a table.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Late Bronze Age road and harbor tolls, general"
+    ],
+    "notes": "Road tolls are attested in general terms; this clerk his board and his fee are invented."
+  }
+}

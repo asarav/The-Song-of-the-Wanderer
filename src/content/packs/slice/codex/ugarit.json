@@ -4,6 +4,9 @@
   "contentVersion": 1,
   "title": "Ugarit",
   "category": "place",
+  "unlockedBy": {
+    "knowsFact": "dest.ugarit.control"
+  },
   "text": "A port on the Levantine coast, its harbor sheltered by a headland, its palace keeping the accounts of the sea trade. Scribes here write Akkadian in cuneiform for the palace and Ugaritic in an alphabetic cuneiform for everything closer to home.\n\nThe city's own name, cut in its own alphabet, is 𐎜𐎂𐎗𐎚 (ugrt).\n\nIn 1230 BCE the city is rich, crowded, and ordinary.",
   "provenance": {
     "confidence": "documented",

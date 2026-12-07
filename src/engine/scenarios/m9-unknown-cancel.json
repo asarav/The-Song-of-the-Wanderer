@@ -1,0 +1,42 @@
+{
+  "id": "scenario.m9.unknown-cancel",
+  "seed": "m9-unknown-cancel-001",
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.ugarit",
+    "money": 80,
+    "capacity": 20,
+    "health": 8,
+    "knownRoutes": [],
+    "knownDestinations": ["dest.ugarit"]
+  },
+  "expectRejected": 1,
+  "commands": [
+    {
+      "type": "explore",
+      "x": 70,
+      "y": 47.5,
+      "mode": "foot"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.journey",
+      "equals": null
+    },
+    {
+      "path": "knowledge.knownDestinations",
+      "length": 1
+    },
+    {
+      "step": 0,
+      "path": "accepted",
+      "equals": false
+    },
+    {
+      "step": 0,
+      "path": "reason",
+      "contains": "crosses water"
+    }
+  ]
+}

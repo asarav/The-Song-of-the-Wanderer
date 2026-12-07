@@ -1,0 +1,36 @@
+{
+  "id": "evt.road.cargo.spilled-grain",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "Grain in the road",
+  "description": "A sack has given way and the field men are already coming.",
+  "archetype": "archetype.cargo",
+  "variant": "spilled-grain",
+  "ground": [
+    "road",
+    "river",
+    "pass"
+  ],
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 3,
+  "pool": "road",
+  "tags": [
+    "cargo",
+    "grain"
+  ],
+  "scene": "dlg.road.cargo",
+  "sceneNode": "spilled-grain",
+  "place": "anywhere",
+  "placeReason": "A road encounter can find the traveler on any leg of the crossing.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "Spilled grain and the argument over salvage are plausible; the parties are invented."
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "evt.road.toll.harbor-seal",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The harbor seal",
+  "description": "A harbor gate with a clay seal, a landing fee and a count of everyone who comes ashore.",
+  "archetype": "archetype.toll",
+  "variant": "harbor-seal",
+  "ground": [
+    "coast"
+  ],
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 3,
+  "pool": "road",
+  "tags": [
+    "road",
+    "toll",
+    "harbor"
+  ],
+  "scene": "dlg.road.toll",
+  "sceneNode": "harbor-seal",
+  "place": "anywhere",
+  "placeReason": "A landing fee belongs at the harbor gate, wherever the coast puts it.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Late Bronze Age harbor administration, general"
+    ],
+    "notes": "Harbor fees and stamped tablets are attested in general terms; this gate is invented."
+  }
+}

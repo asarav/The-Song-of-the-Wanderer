@@ -55,7 +55,7 @@
       "exertion": 4,
       "provisions": 3,
       "hazardModifier": 8,
-      "description": "Walk the road alone. The pass is not kind to travellers without a caravan.",
+      "description": "Walk the road alone. The pass is not kind to travelers without a caravan.",
       "supplies": {
         "food": 1,
         "water": 2
@@ -78,33 +78,71 @@
       "description": "The court's carrier leaves the north gate every other day. A place, a toll receipt and twenty minas of cargo."
     }
   ],
-  "requirements": {
-    "any": [
-      {
-        "languageAtLeast": {
-          "language": "lang.akkadian",
-          "tier": "basic"
-        }
-      },
-      {
-        "factionStanding": {
-          "faction": "faction.carchemish.court",
-          "dimension": "standing",
-          "atLeast": 1
-        }
-      }
-    ]
-  },
-  "requirementsNote": "The road clerk will not pass you without a word of Akkadian or a court that will vouch for you.",
   "encounters": [
     {
-      "event": "evt.act1.road-watch",
+      "event": "evt.road.people.starving-family",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.people.lost-child",
       "weight": 1
+    },
+    {
+      "event": "evt.road.people.driver-parcel",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.cargo.shifted-load",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.cargo.broken-axle",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.cargo.spilled-grain",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.water.dry-well",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.water.muddy-spring",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.water.river-ford",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.enforcer.debt-men",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.enforcer.temple-men",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.enforcer.faction-men",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.ambush.rockslide",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.ambush.night-shapes",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.ambush.bridge-block",
+      "weight": 2
     }
   ],
   "encountersPerJourney": {
-    "min": 0,
-    "max": 0
+    "min": 1,
+    "max": 2
   },
   "provenance": {
     "confidence": "documented",
@@ -120,9 +158,11 @@
       "name": "The pass shrine",
       "kind": "pass",
       "afterDays": 6,
-      "geo": { "lon": 35.2, "lat": 37.2 },
-      "description": "A stop on the Act I road, with room for a word and a change of watch.",
-      "event": "evt.act1.road-watch"
+      "geo": {
+        "lon": 35.2,
+        "lat": 37.2
+      },
+      "description": "A stop on the Act I road, with room for a word and a change of watch."
     }
   ]
 }

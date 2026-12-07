@@ -29,7 +29,7 @@
             }
           ],
           "next": "settled",
-          "outcome": "You read the merchant’s list where the porters can hear it. Something between you eases."
+          "outcome": "You read the merchant’s list where the porters can hear it."
         },
         {
           "id": "pay-the-difference",
@@ -51,7 +51,7 @@
             }
           ],
           "next": "settled",
-          "outcome": "You put silver on the stone for the disputed jar. It costs you 8 shekels."
+          "outcome": "The silver goes onto the stone, and the porters see the disputed jar settled."
         },
         {
           "id": "hold-the-ford",
@@ -76,7 +76,7 @@
             }
           ],
           "next": "settled",
-          "outcome": "You stand between the merchant and the hand until the porter speaks. The effort costs you. Something between you cools."
+          "outcome": "You stand between the merchant and the hand until the porter speaks."
         },
         {
           "id": "take-the-fee",
@@ -98,7 +98,7 @@
             }
           ],
           "next": "refused",
-          "outcome": "You take the merchant’s fee and swear the jar was full. 5 shekels change hands. Something between you cools."
+          "outcome": "You take the merchant’s fee and swear the jar was full. Five shekels press against your palm."
         },
         {
           "id": "walk-away",
@@ -115,12 +115,12 @@
             }
           ],
           "next": null,
-          "outcome": "You leave the ford before the oath is asked. It goes into the journal."
+          "outcome": "You leave the ford before the oath is asked."
         }
       ]
     },
     "settled": {
-      "text": "The porter speaks first, because the list was read where he could hear his own name in it. The merchant starts to object and Teshub-milku raises one hand.\n\n\"The jar was opened,\" he says. \"The hand is paid. The licence stands.\" He writes the finding on the tablet and does not look up until the ford is empty.",
+      "text": "The porter speaks first, because the list was read where he could hear his own name in it. The merchant starts to object and Teshub-milku raises one hand.\n\n\"The jar was opened,\" he says. \"The hand is paid. The license stands.\" He writes the finding on the tablet and does not look up until the ford is empty.",
       "choices": [
         {
           "id": "leave-the-ford",
@@ -154,7 +154,7 @@
     "goal": "Settle the ford hearing without selling the oath",
     "obstacle": "The merchant has paid for the story he wants",
     "turn": "The porter will speak only if the count is read in public",
-    "stakes": "A hand’s pay, a licence, and whether the ford remembers a name",
+    "stakes": "A hand’s pay, a license, and whether the ford remembers a name",
     "want": "named-witness",
     "callback": "flag:teshub.witness"
   },

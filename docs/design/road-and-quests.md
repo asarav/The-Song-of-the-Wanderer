@@ -14,35 +14,37 @@ material, not canon, until the M9b tasks land and the slice confirms it.
 ## 1. The loop
 
 ```
-town board / thread  →  load and provision  →  choose a road
-        ↑                                        ↓
-   close or open a thread  ←  arrival  ←  leg events  ←  leg events
+map cockpit  →  load and provision  →  choose a crossing
+     ↑                                    ↓
+close or open a thread  ←  arrival  ←  drawn leg scene
 ```
 
-The town is where the player chooses what to carry and who to help. The road is where the
-choice is tested. Arrival is where the result becomes a relationship, a debt, a price or a
-new thread. The loop is readable without opening a second screen.
+The map is the base: the quarter, the route card and the learned world are all on it.
+The road is where the choice is tested. Arrival is where the result becomes a
+relationship, a debt, a price or a new thread. A scene is the only full-stage
+interlude; a place is a reading over the chart.
 
 ## 2. The leg plan
 
 A route is no longer one scene. It is two to four **legs**, each with:
 
-- a named place and a number of days;
+- a named place and a number of days derived from distance and pace;
 - the conditions under which the leg exists (phase, season, route state, faction control);
-- a small authored deck of events, or a forced waypoint scene;
+- one or two drawn scenes from a deck of twelve to sixteen authored archetypes,
+  each with three to five variants;
 - at least one way to pass without violence, and at least one way that costs something
   concrete;
 - an arrival line that says where the caravan now is and what it can see.
 
-The existing `segments`, `waypoints` and `encounters` fields are the raw material. The
-implementation must choose one of:
+The route's `segments` and `waypoints` are geography and landfall; they are not a
+required stop. The old fixed waypoint checkpoint is retired. The implementation draws
+from the route's authored deck, weighted by the leg's conditions; a patrol is an
+ordinary encounter and is offered only near a coast, an approach or a river, with
+pressure, contraband or a warrant. A scripted ambush, an enforcer or a faction boat
+comes from an open thread. It must not create a parallel route entity.
 
-1. extend a segment with `events` and `eventChoice` (preferred: one leg = one authored
-   unit);
-2. put the leg event on a waypoint and keep `encounters` as the fallback deck.
-
-It must not create a parallel route entity. A leg should be inspectable in the studio and
-replayable in a scenario.
+A leg is inspectable in the studio and replayable in a scenario. The same seed draws
+the same scenes; a later leg never repeats the first leg's scene.
 
 ## 3. Encounter grammar
 
@@ -250,11 +252,11 @@ world changes and the road does not, the phase work is not finished.
 
 ## 10. The map is the home surface
 
-The map is the centre of the game, not a menu beside it: one sketch at three depths —
-the world, the region around the traveller, the quarter they stand in. A mark on the
-sketch is the control; the card under it answers the three questions the player asks —
-what does this road cost, what is worth carrying there, who is waiting for an answer
-there — and the quarter card names the people in a building and lets the player speak.
+The map is the centre of the game, not a menu beside it: one chart at two depths —
+the world, and the quarter they stand in, with the world zoomable in place. A mark on the
+chart is the control; its reading answers the three questions the player asks — what
+does this road cost, what is worth carrying there, who is waiting for an answer there —
+and the quarter reading names the people in a building and lets the player speak.
 
 - **A price is knowledge.** A market's prices show only where the traveller has stood:
   `deriveTradeHint` reads the price in front of them against what a visited market pays
@@ -264,10 +266,10 @@ there — and the quarter card names the people in a building and lets the playe
   figure told. A told figure the paying lines do not show stays in the card as a tip, so a
   plan may rest on a number that pays nothing yet. Once a price is seen or told, hovering
   its mark names it for the goods in the hold — a convenience, never a way into a market.
-  The chosen place is a store seam, so the card under the sketch is read and checked
+  The chosen place is a store seam, so the reading over the chart is read and checked
   without a pointer landing on a mark.
-- **One card, not a second screen.** The card follows the choice under the same sketch;
-  travel, trade and threads stay reachable without leaving the map.
+- **One reading, not a second screen.** The reading opens over the same chart; travel,
+  trade and threads stay reachable without leaving the map.
 - **The map does not replace the fare board.** Booking a scheduled passage keeps its own
   screen, because a fare, a departure and a cargo limit need the room the card lacks.
 
@@ -279,7 +281,7 @@ there — and the quarter card names the people in a building and lets the playe
 | Frontier and Space Trader | The map first, and one compact row of the next destinations | Buying and selling stay in the market, where a quantity and a quote live; the card's figure is a hint, not a transaction |
 | All three | The map as the home surface | The People, Journal and Codex screens stay: the map answers “where”, not “who am I”, and a portrait or a language is not a place |
 
-Two menu rows were cannibalised and one was kept. The direct-crossings strip is now
-the map card's default, and a chosen place's trade and threads read in that same card.
-The Roads screen remains, because a fare, a departure and a cargo limit do not fit a
-card under a sketch.
+Two menu rows were cannibalised and one was kept. The direct-crossings strip is retired:
+the marks themselves are the choices. A chosen place's trade and threads read in its
+reading. The Roads sheet remains, because a fare, a departure and a cargo limit do not
+fit a chart margin.

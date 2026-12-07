@@ -22,12 +22,13 @@ simulate causes.
 | Phase | In-world window (provisional) | Player experience |
 |---|---|---|
 | Prologue | c. 1230 BCE | Ugarit; learn the loop; first unexplained recognition |
-| Act I | c. 1230–1210 | Networks function; reputation and languages grow |
-| Act II | c. 1210–1195 | Rumors, shortages, displacement, risk |
-| Act III | c. 1195–1150 | Regional collapses, route loss, rescue and loss |
-| Act IV | c. 1150–1050 | New arrangements; movement south and east; generations turn |
-| Act V | c. 1050–900 | Long memory; descendants; identity becomes undeniable |
-| Endgame | c. 900 onward (open) | Chosen ending, optional continued travel |
+| Act I | c. 1230–1215 | The tutorial and one region; the connected world works |
+| Act II | c. 1215–1195 | The full world before the collapse: trade, factions, languages |
+| Act III | c. 1195–1175 | The collapse: the network breaks and the reset lands |
+| Act IV | c. 1175–1150 | The reaction: rebuild under worse terms, find who is left |
+| Act V | c. 1150–1050 | The dark ages: a smaller world and what survived |
+| Epilogue | c. 1050 onward (open) | The roads that remain: combined ending, continued travel |
+| Prologue and epilogue are bookends, not acts. | Act I ends well before the collapse; every act ends with a time skip and sets the next act's flags ([ADR-0053](../DECISIONS/ADR-0053-an-act-ends-and-the-next-begins.md)). |
 
 Dates are a planning horizon, not a claim that every region changed on cue. Regional
 storylines carry their own clocks.

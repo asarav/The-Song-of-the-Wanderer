@@ -18,7 +18,7 @@
             }
           ],
           "next": "after",
-          "outcome": "You carry the day with you. The choice is made, and it will be remembered."
+          "outcome": "You carry the day with you."
         }
       ],
       "beatArt": [
@@ -26,7 +26,7 @@
       ]
     },
     "after": {
-      "text": "The day closes over the choice. The road is still there in the morning.",
+      "text": "The workshop is quiet. Sibtu works the loom with her back to the door, and the bolt of cloth is not on the shelf.",
       "choices": [
         {
           "id": "let-the-day-close",

@@ -124,6 +124,31 @@ describe('obligation expiry', () => {
     expect(relationship.trust).toBe(-1)
   })
 
+  it('breaks an open promise at its authored point, before the due day', () => {
+    const ctx = context(testContent())
+    ctx.state.narrative.promises.push({ ...promise('promise.point', 30), pointOfNoReturnDay: 11 })
+    ctx.state.calendar.day = 12
+
+    expect(expirePromises(ctx)).toBe(1)
+    expect(ctx.state.narrative.promises[0]).toMatchObject({ status: 'broken', closedDay: 12 })
+    expect(ctx.events).toEqual([
+      {
+        type: 'PromiseFailedAtPoint',
+        id: 'promise.point',
+        character: CREDITOR,
+        pointOfNoReturnDay: 11,
+      },
+    ])
+  })
+
+  it('leaves an open promise alone on its point day', () => {
+    const ctx = context(testContent())
+    ctx.state.narrative.promises.push({ ...promise('promise.point', 30), pointOfNoReturnDay: 10 })
+
+    expect(expirePromises(ctx)).toBe(0)
+    expect(ctx.state.narrative.promises[0]?.status).toBe('open')
+  })
+
   it('leaves a promise open on its due day', () => {
     const ctx = context(testContent())
     ctx.state.narrative.promises.push(promise('promise.today', 10))

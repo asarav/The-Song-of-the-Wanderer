@@ -4,47 +4,76 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 /**
- * Two layout promises the browser preflight found broken. jsdom computes no layout, so this
- * reads the one stylesheet for the declarations that keep them true: the reading rail never
- * narrows until its header clips, and the recap after a scene is a panel in the reading
- * column rather than a full-screen lid that eats the next click.
+ * Layout promises that jsdom cannot measure: the page is a viewport, not a document.
+ * Charts, ledgers and scenes each get one full-height surface and scroll internally
+ * where a list or a passage is longer than the room. These read the one stylesheet for
+ * the declarations a regression would quietly break.
  */
-const CSS = readFileSync(join(process.cwd(), 'src', 'ui', 'theme.css'), 'utf8')
+const CSS = readFileSync(join(process.cwd(), 'src', 'ui', 'theme.css'), 'utf8').replace(/\s+/g, ' ')
 
 function block(selector: string): string {
   const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  const match = new RegExp(`${escaped}\\s*\\{([^}]*)\\}`, 'm').exec(CSS)
-  return match?.[1] ?? ''
+  // Match complete selectors, not a suffix of a descendant selector such as
+  // `.stage-scene .beat-art .art-plate` for `.art-plate`.
+  const matches = [
+    ...CSS.matchAll(new RegExp(`(?:^|[}{]|\\*/)\\s*${escaped}\\s*\\{([^}]*)\\}`, 'g')),
+  ]
+  return matches.map((match) => match[1]).join(' ')
 }
 
-describe('narrow-window layout', () => {
-  it('keeps the rail wide enough for the date and place to wrap inside it', () => {
-    const columns = block('.game').match(/grid-template-columns:\s*clamp\(([\d.]+)rem/)
+describe('viewport layout', () => {
+  it('keeps the chart and the traveller rail as one viewport', () => {
+    expect(block('.game-atlas')).toContain('height: 100dvh')
+    expect(block('.game-atlas')).toContain('overflow: hidden')
+    const columns = CSS.match(
+      /\.game \{ display: grid;.*?grid-template-columns: clamp\(([\d.]+)rem/,
+    )
     expect(columns).not.toBeNull()
     // 10rem starved the header to 122 px at 816 px; 11.5rem leaves the words room.
     expect(Number(columns?.[1])).toBeGreaterThanOrEqual(11.5)
   })
 
-  it('lets the header words wrap rather than cut at the rail edge', () => {
-    expect(block('.sidebar .where p')).toContain('overflow-wrap')
-    expect(block('.sidebar .where .place')).toContain('overflow-wrap')
+  it('gives each ledger a screen of its own without growing the document', () => {
+    expect(block('.game-atlas .stage-ledger')).toContain('position: absolute')
+    expect(block('.game-atlas .stage-ledger')).toContain('overflow: hidden')
+    expect(CSS).toContain(
+      '.ledger-screen { width: 100%; height: 100%; overflow: auto;',
+    )
+    expect(CSS).toContain('.ledger-screen .panel { width: min(100rem, 100%); min-height: 100%;')
+    expect(CSS).not.toContain('.rail-sheet {')
   })
 
-  it('draws the recap card in the reading column, not over the whole interface', () => {
-    expect(CSS).not.toContain('.scene-exit-backdrop')
-    const card = block('.scene-exit')
-    expect(card).not.toContain('position: fixed')
-    expect(card).toContain('max-width')
+  it('makes the scene its own viewport instead of a page under the rail', () => {
+    expect(block('.game-scene')).toContain('height: 100dvh')
+    expect(block('.game-scene')).toContain('overflow: hidden')
+    expect(block('.game-scene .stage-scene')).toContain('position: absolute')
+    expect(CSS).toContain(
+      '.stage-scene .scene { width: min(100%, 96rem); height: 100%; min-height: 0;',
+    )
+    expect(CSS).not.toContain('calc(100dvh - 8rem)')
+    expect(block('.stage-scene .scene > .story')).toContain('overflow-y: auto')
   })
 
-  it('pins the port heading while the arrival and places scroll under it', () => {
-    expect(block('.destination-head')).toContain('position: sticky')
-    expect(block('.destination-head')).toContain('top: 0')
+  it('lets the picture fill its column and leaves the ratio to the image', () => {
+    const plate = block('.art-plate')
+    expect(plate).toContain('width: 100%')
+    expect(plate).toContain('height: auto')
+    expect(plate).not.toContain('max-height')
+    expect(CSS).toContain('grid-template-columns: minmax(0, clamp(12rem, 27vw, 27rem))')
   })
 
-  it('puts two places to a row on a wide page and one on a narrow one', () => {
-    const list = block('.destination-place-list')
-    expect(list).toContain('display: grid')
-    expect(list).toContain('repeat(auto-fit, minmax(17rem, 1fr))')
+  it('lets the local sketch fill the canvas rather than letterboxing a square', () => {
+    const frame = block('.map-canvas-local .map-frame')
+    expect(frame).toContain('width: 100%')
+    expect(frame).toContain('height: 100%')
+    expect(frame).toContain('aspect-ratio: auto')
+  })
+
+  it('floats the reading over the chart without resizing it', () => {
+    expect(block('.map-world .map-canvas')).toContain('right: 0')
+    expect(CSS).toContain('.map-world .map-inspector.side-left')
+    expect(CSS).toContain('pointer-events: none')
+    expect(CSS).not.toContain('.map-world:not(.has-reading) .map-canvas')
+    expect(CSS).toContain('.map-fog-ground')
   })
 })

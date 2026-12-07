@@ -7,45 +7,45 @@
   "scene": {
     "goal": "He writes the bay’s sails into a record that the palace reads each month.",
     "obstacle": "A ship has been entered twice under two names.",
-    "turn": "He shows the traveller both lines and asks which name is real.",
-    "stakes": "Echephron’s place at the record room, and whether the traveller is useful or merely passing.",
+    "turn": "He shows the traveler both lines and asks which name is real.",
+    "stakes": "Echephron’s place at the record room, and whether the bay record survives the month.",
     "want": "bay-record"
   },
   "nodes": {
     "greet": {
-      "text": "Echephron is at the record room with the day’s work already half done. He shows the traveller both lines and asks which name is real. He looks at the traveller’s hands before your face, the way people do when they are deciding what you can carry.\n\n\"I have a count that does not agree with itself,\" he says. \"You may listen, or you may go on.\"",
+      "text": "The record room is cool and smells of cedar boxes. Echephron has three tablets open on the table and a fourth propped against a jar; he checks a line already checked, then looks at the door.\n\n\"A ship came in from Knossos this morning,\" he says. \"It is written twice: once under her master’s name, once under the name of a man who did not sail. **The bay record will show two ships** unless I find which name is real. You were at the landing. Tell me what you saw.\"",
       "beatArt": [
-        "art.cyprus.inn-interior",
-        "art.ugarit.amnit"
+        "art.pylos.archive",
+        "art.pylos.echephron"
       ],
       "choices": [
         {
           "id": "ask-what-is-wrong",
           "intent": "probe",
-          "text": "Ask what does not agree.",
+          "text": "Ask which name is false.",
           "next": "account"
         },
         {
           "id": "offer-a-hand",
           "intent": "help",
-          "text": "Offer to look at the count with him.",
+          "text": "Offer to name the man you saw.",
           "next": "account"
         },
         {
           "id": "say-you-are-passing",
           "intent": "deflect",
-          "text": "Say you are only passing through.",
+          "text": "Say you did not watch the landing.",
           "next": "close"
         }
       ]
     },
     "account": {
-      "text": "He turns the tablet or the tally so it faces the light. \"This line says one thing. The harbor says another. The temple will believe the harbor unless someone who is not from here says what they saw.\"\n\nHe does not offer money. He offers the count.",
+      "text": "He turns the tablets so the two entries face you. The cargo is the same in both: oil, wool, two jars of perfume. The harbor fee is paid once.\n\n\"The master says the second name is his brother’s,\" Echephron says. \"The brother is not on the landing list. If you were at the bay, tell me which man you saw.\"\n\nHe sets his stylus down and waits.",
       "choices": [
         {
           "id": "name-a-price",
           "intent": "bargain",
-          "text": "Name a fair price for the morning.",
+          "text": "Name the fee for a landing witness.",
           "effects": [
             {
               "flag": "pylos.bay-record.met"
@@ -59,12 +59,12 @@
             }
           ],
           "next": "close",
-          "outcome": "You name a fair price for the morning. Something between you eases."
+          "outcome": "He writes the fee on a broken tablet and sets it aside for you."
         },
         {
           "id": "take-the-count",
           "intent": "help",
-          "text": "Take the count and say you will carry it.",
+          "text": "Take the tablet and say you will name the man.",
           "effects": [
             {
               "flag": "pylos.bay-record.met"
@@ -78,12 +78,12 @@
             }
           ],
           "next": "close",
-          "outcome": "You take the count and say you will carry it. Something between you eases."
+          "outcome": "You take the tablet. He turns it so the two names face you all the way to the door."
         },
         {
           "id": "leave-it",
           "intent": "refuse",
-          "text": "Leave the count with him.",
+          "text": "Leave the tablets on the table.",
           "next": "close"
         },
         {
@@ -100,16 +100,17 @@
             }
           ],
           "next": "close",
-          "outcome": "You ask how often the bay record is read. You keep what you learned."
+          "outcome": "He tells you the palace reads the bay record at the month’s end."
         }
       ],
       "beatArt": [
-        "art.cyprus.copper-board",
-        "art.cyprus.good-copper"
+        "art.pylos.echephron",
+        "art.pylos.landing",
+        "art.pylos.archive"
       ]
     },
     "close": {
-      "text": "He puts the count away. \"The road will tell you whether I was right,\" he says, and goes back to work.",
+      "text": "Echephron writes one name in the margin and draws a line through the other. \"The record is not the truth,\" he says. \"It is what the palace will read. Say what you saw before the month’s end.\"\n\nHe turns the tablet face down and reaches for the next one.",
       "choices": [
         {
           "id": "go-on",
@@ -119,7 +120,8 @@
         }
       ],
       "beatArt": [
-        "art.cyprus.inn-interior"
+        "art.pylos.archive",
+        "art.pylos.echephron"
       ]
     }
   },

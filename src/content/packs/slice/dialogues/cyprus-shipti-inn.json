@@ -142,7 +142,7 @@
         "art.cyprus.shipti-mend-net",
         "art.cyprus.shipti-stools"
       ],
-      "text": "The courtyard is empty except for Shipti, who is mending a net she does not own and listening to everything.\n\n\"The yard is honest and the harbor is not. I said that already, did I?\" She does not look up. \"Sit. The bench is free, and the wine is not, but I am in a good mood and it is early.\"",
+      "text": "The courtyard is empty except for Shipti, who is mending a net she does not own and listening to everything.\n\n\"The yard is honest and the harbor is not. I said that already, did I?\" She does not look up. \"Sit. The bench is free, and the wine is not, but the morning has been kind and it is early.\"",
       "choices": [
         {
           "text": "Who buys copper here?",
@@ -153,8 +153,7 @@
           ],
           "next": "who",
           "id": "who-buys-copper-here",
-          "intent": "probe",
-          "outcome": "You answer: Who buys copper here. The choice is made, and it will be remembered."
+          "intent": "probe"
         },
         {
           "text": "Any letters from the mainland?",
@@ -165,8 +164,7 @@
           ],
           "next": "letters",
           "id": "any-letters-from-the",
-          "intent": "reveal",
-          "outcome": "You answer: Any letters from the mainland. The choice is made, and it will be remembered."
+          "intent": "reveal"
         },
         {
           "text": "Say nothing and drink what you are given.",
@@ -178,7 +176,7 @@
           "next": "quiet",
           "id": "say-nothing-and-drink",
           "intent": "deflect",
-          "outcome": "You say nothing and drink what you are given. The choice is made, and it will be remembered."
+          "outcome": "You say nothing and drink what you are given."
         }
       ]
     },
@@ -205,7 +203,7 @@
           "next": "quiet",
           "id": "say-nothing-and-drink",
           "intent": "deflect",
-          "outcome": "You say nothing and drink what you are given. The choice is made, and it will be remembered."
+          "outcome": "You say nothing and drink what you are given."
         }
       ]
     },
@@ -233,7 +231,7 @@
           "next": "quiet",
           "id": "say-nothing-and-drink",
           "intent": "deflect",
-          "outcome": "You say nothing and drink what you are given. The choice is made, and it will be remembered."
+          "outcome": "You say nothing and drink what you are given."
         }
       ]
     },
@@ -261,7 +259,7 @@
           "next": "quiet",
           "id": "say-nothing-and-drink",
           "intent": "deflect",
-          "outcome": "You say nothing and drink what you are given. The choice is made, and it will be remembered."
+          "outcome": "You say nothing and drink what you are given."
         }
       ]
     },
@@ -325,7 +323,7 @@
           "next": "read",
           "id": "take-it",
           "intent": "reveal",
-          "outcome": "You take it. It goes into the journal. You keep what you learned."
+          "outcome": "You take it."
         },
         {
           "text": "Leave it after all.",
@@ -369,7 +367,7 @@
           "next": null,
           "id": "remember-the-warning",
           "intent": "reveal",
-          "outcome": "You remember the warning. You keep what you learned."
+          "outcome": "You remember the warning."
         }
       ],
       "beatArt": [
@@ -398,8 +396,37 @@
           ],
           "next": "shelf",
           "id": "look-at-the-shelf",
-          "intent": "reveal",
-          "outcome": "You answer: Look at the shelf. What follows will find you in 1 days."
+          "intent": "reveal"
+        },
+        {
+          "text": "I have a letter from Hannu.",
+          "conditions": {
+            "all": [
+              {
+                "flag": "hannu.errand"
+              },
+              {
+                "contractStatus": {
+                  "contract": "contract.ugarit.letter-shipti",
+                  "status": "open"
+                }
+              },
+              {
+                "hasPass": "pass.ugarit.shipti-letter"
+              }
+            ]
+          },
+          "effects": [
+            {
+              "completeContract": {
+                "contract": "contract.ugarit.letter-shipti"
+              }
+            }
+          ],
+          "next": "hannu-letter",
+          "id": "deliver-hannu-letter",
+          "intent": "help",
+          "outcome": "She turns the tablet over once and puts it in her lap."
         }
       ]
     },
@@ -431,6 +458,21 @@
           "id": "go-to-bed",
           "intent": "reveal",
           "effects": []
+        }
+      ]
+    },
+    "hannu-letter": {
+      "text": "She breaks the seal with her thumb and reads the whole tablet twice. Then she sets it face down on the table, the way she sets a net she is not ready to mend. \"My brother is not dead, then,\" she says. \"He has only been told to write to me by someone with a seal.\"",
+      "beatArt": [
+        "art.cyprus.shipti-sealed"
+      ],
+      "choices": [
+        {
+          "text": "Leave her to the letter.",
+          "next": null,
+          "id": "leave-the-letter-with-her",
+          "intent": "reveal",
+          "outcome": "She is still sitting with it when you reach the door."
         }
       ]
     }

@@ -68,18 +68,62 @@
       "fare": 8,
       "every": 1,
       "offset": 0,
-      "description": "The island packet leaves the twin harbor every morning. A place for a traveller and twenty minas of cargo."
+      "description": "The island packet leaves the twin harbor every morning. A place for a traveler and twenty minas of cargo."
     }
   ],
   "encounters": [
     {
-      "event": "evt.act1.road-watch",
+      "event": "evt.road.weather.squall",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.weather.fog-bank",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.weather.headwind",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.quiet.night-watch",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.quiet.anchorage",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.quiet.calm-day",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.wreckage.broken-hull",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.wreckage.floating-cargo",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.wreckage.lost-oar",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.patrol.coast-hail",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.patrol.approach-search",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.patrol.river-warden",
       "weight": 1
     }
   ],
   "encountersPerJourney": {
-    "min": 0,
-    "max": 0
+    "min": 1,
+    "max": 2
   },
   "provenance": {
     "confidence": "strongly-supported",
@@ -94,9 +138,11 @@
       "name": "The island shrine",
       "kind": "shrine",
       "afterDays": 2,
-      "geo": { "lon": 26.8, "lat": 36.0 },
-      "description": "A stop on the Act I road, with room for a word and a change of watch.",
-      "event": "evt.act1.road-watch"
+      "geo": {
+        "lon": 26.8,
+        "lat": 36
+      },
+      "description": "A stop on the Act I road, with room for a word and a change of watch."
     }
   ]
 }

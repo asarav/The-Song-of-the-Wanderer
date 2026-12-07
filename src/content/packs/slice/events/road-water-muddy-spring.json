@@ -1,0 +1,36 @@
+{
+  "id": "evt.road.water.muddy-spring",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "Cattle at the spring",
+  "description": "The spring is shared with cattle and a girl with a cloth over her jar.",
+  "archetype": "archetype.water",
+  "variant": "muddy-spring",
+  "ground": [
+    "road",
+    "river",
+    "pass"
+  ],
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 3,
+  "pool": "road",
+  "tags": [
+    "water",
+    "cattle"
+  ],
+  "scene": "dlg.road.water",
+  "sceneNode": "muddy-spring",
+  "place": "anywhere",
+  "placeReason": "A road encounter can find the traveler on any leg of the crossing.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "A spring shared by people and cattle is ordinary; the girl is invented."
+  }
+}

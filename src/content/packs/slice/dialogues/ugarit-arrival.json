@@ -43,7 +43,7 @@
           "next": "ledger",
           "id": "give-your-name-and",
           "intent": "cost",
-          "outcome": "You give your name, and declare your two jars of oil. It costs you 3 shekels. Something between you eases."
+          "outcome": "Hannu writes your name and the two jars, then takes the three shekels and lets you through."
         },
         {
           "text": "Give your name, and say nothing about the cargo.",
@@ -55,7 +55,7 @@
           "next": "silence",
           "id": "give-your-name-and-2",
           "intent": "reveal",
-          "outcome": "You give your name, and say nothing about the cargo. The choice is made, and it will be remembered."
+          "outcome": "You give your name, and say nothing about the cargo."
         },
         {
           "text": "Show him the palace seal and say nothing.",
@@ -82,7 +82,7 @@
           "id": "show-him-the-palace",
           "intent": "help",
           "hiddenWhenUnavailable": true,
-          "outcome": "You show him the palace seal and say nothing. Those who count such things will remember."
+          "outcome": "You show him the palace seal and say nothing."
         }
       ]
     },

@@ -1,0 +1,47 @@
+{
+  "id": "evt.act1.halys-crossing",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The river in spring",
+  "description": "The ford is deep and fast.",
+  "scope": {
+    "routes": [
+      "route.cyprus-byblos"
+    ]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "act1.halys.crossed"
+        }
+      }
+    ]
+  },
+  "priority": 8,
+  "major": false,
+  "cooldownDays": 90,
+  "pool": "road",
+  "tags": [
+    "act1",
+    "road"
+  ],
+  "effects": [
+    {
+      "flag": "act1.halys.crossed"
+    },
+    {
+      "conflict": {
+        "encounter": "crossing.halys"
+      }
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 road dossiers, general"
+    ],
+    "notes": "Authored encounter opener."
+  }
+}

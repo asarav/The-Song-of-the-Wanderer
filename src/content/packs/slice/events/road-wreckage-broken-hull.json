@@ -1,0 +1,36 @@
+{
+  "id": "evt.road.wreckage.broken-hull",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "A broken hull",
+  "description": "A hull lies against the rocks with its side stove in.",
+  "archetype": "archetype.wreckage",
+  "variant": "broken-hull",
+  "ground": [
+    "coast",
+    "open-water",
+    "approach"
+  ],
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 3,
+  "pool": "road",
+  "tags": [
+    "sea",
+    "wreck"
+  ],
+  "scene": "dlg.road.wreckage",
+  "sceneNode": "broken-hull",
+  "place": "anywhere",
+  "placeReason": "A wreck can be sighted on any leg of a sea crossing.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "A wrecked hull on a rocky shore; invented."
+  }
+}

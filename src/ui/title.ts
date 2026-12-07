@@ -178,13 +178,13 @@ export const WORLD_WONDERS: readonly WorldWonder[] = [
 ]
 
 /**
- * Scenery behind the title, in cycle order: the journey in four stills — drought, war,
- * a river wonder, a city gate — then the two shores the journey itself reaches. The
- * title stays a title rather than a list; the pictures carry the scale and the cost of
+ * Scenery behind the title, in cycle order: the journey in four stills — a late-summer
+ * road, war, a river wonder, a city gate — then the two shores the journey itself reaches.
+ * The title stays a title rather than a list; the pictures carry the scale and the cost of
  * the year.
  */
 export const TITLE_SCENES: readonly string[] = [
-  'art.title.drought-road',
+  'art.title.harvest-road',
   'art.title.war-coast',
   'art.title.river-wonder',
   'art.title.gate-arrival',

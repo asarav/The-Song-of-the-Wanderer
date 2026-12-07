@@ -29,7 +29,7 @@
       "beatArt": [
         "art.ugarit.belet-doorway"
       ],
-      "text": "She is singing to a lamp, or to the space above it, and stops when your shadow falls across the threshold. The temple is cold and the lamps are not doing their job. \"If you have come to look, look from the doorway. If you have come to buy, **the oil is behind me**, and I will not pretend the goddess needs your silver more than she needs the lamp lit.\" She does not turn around. \"The steward has been at me again about a copy of the line. A copy is not the same as a singing, and he knows it.\"",
+      "text": "She stops singing when your shadow falls across the threshold. The temple is cold and the lamps are low. \"If you have come to look, look from the doorway. If you have come to buy, the oil is behind me. The goddess needs the lamp lit more than she needs your silver.\" She does not turn around. \"The steward wants a copy of the line. A copy is not a singing.\"",
       "choices": [
         {
           "text": "What are you singing?",
@@ -40,8 +40,7 @@
           ],
           "next": "hymn",
           "id": "what-are-you-singing",
-          "intent": "probe",
-          "outcome": "You answer: What are you singing. The choice is made, and it will be remembered."
+          "intent": "probe"
         },
         {
           "text": "Do you need oil for the lamps?",
@@ -75,7 +74,7 @@
           "next": "oil",
           "id": "do-you-need-oil",
           "intent": "cost",
-          "outcome": "You answer: Do you need oil for the lamps. You hand over the olive oil. 6 shekels change hands."
+          "outcome": "You hand over the olive oil. Six shekels weigh in your hand."
         },
         {
           "text": "I will answer to the name this city gives me.",
@@ -97,7 +96,7 @@
           "next": null,
           "id": "carry-it-as-a-duty",
           "intent": "reveal",
-          "outcome": "You answer: I will answer to the name this city gives me. You have taken a side, and it will be remembered. Something between you eases."
+          "outcome": "Belet hears the words and sets the lamp where you can see it."
         },
         {
           "text": "I am a traveler. The lamp does not name me.",
@@ -119,7 +118,7 @@
           "next": null,
           "id": "a-person-whatever-the-lamp",
           "intent": "deflect",
-          "outcome": "You answer: I am a traveler. The lamp does not name me. You have taken a side, and it will be remembered. Something between you cools."
+          "outcome": "She lets the words stand and turns back to the hymn."
         },
         {
           "text": "Tell me what the temple means by a name.",
@@ -134,7 +133,7 @@
           "next": null,
           "id": "teach-me-and-i-will-test",
           "intent": "probe",
-          "outcome": "You tell me what the temple means by a name. You have taken a side, and it will be remembered."
+          "outcome": "She considers the question and does not answer it for you."
         },
         {
           "text": "I do not know yet.",
@@ -149,7 +148,7 @@
           "next": null,
           "id": "no-answer-for-the-lamp",
           "intent": "deflect",
-          "outcome": "You answer: I do not know yet. You have taken a side, and it will be remembered."
+          "outcome": "She nods once at the unfinished answer and sings the next line."
         },
         {
           "text": "(Leave.)",
@@ -204,7 +203,7 @@
           "next": "oil",
           "id": "do-you-need-oil",
           "intent": "cost",
-          "outcome": "You answer: Do you need oil for the lamps. You hand over the olive oil. 6 shekels change hands."
+          "outcome": "You hand over the olive oil. Six shekels weigh in your hand."
         },
         {
           "text": "(Say nothing.)",
@@ -250,7 +249,7 @@
           "next": "oil",
           "id": "do-you-need-more",
           "intent": "cost",
-          "outcome": "You answer: Do you need more oil. You hand over the olive oil. 6 shekels change hands."
+          "outcome": "You hand over the olive oil. Six shekels weigh in your hand."
         },
         {
           "text": "What are you singing?",
@@ -261,8 +260,7 @@
           ],
           "next": "hymn",
           "id": "what-are-you-singing",
-          "intent": "probe",
-          "outcome": "You answer: What are you singing. The choice is made, and it will be remembered."
+          "intent": "probe"
         },
         {
           "text": "(Leave.)",
@@ -333,8 +331,7 @@
           ],
           "next": "heard",
           "id": "where-did-you-hear",
-          "intent": "probe",
-          "outcome": "You answer: Where did you hear it. What follows will find you in 1 days. The words come a little easier."
+          "intent": "probe"
         },
         {
           "text": "It is only a name.",

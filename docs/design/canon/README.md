@@ -31,6 +31,7 @@ confused in the same breath.
 - `cast-threads.md` — each recurring character's want, pressure and through-line.
 - `characters/` — one brief per authored character, from the character template.
 - `dossiers/` — one dossier per destination, from the destination template.
+- `act-one-dossier.md` — the Act I wants, costs, unknowns and where each is surfaced.
 - `cast.json` — the cast summary the generated design tables are built from.
 - `canon/facts.json` — the machine-checked facts the timeline, content and docs agree on.
 

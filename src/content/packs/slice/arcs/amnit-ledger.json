@@ -14,7 +14,7 @@
         "flag": "amnit.met"
       },
       "next": "collection",
-      "title": "A favour asked in the copper market"
+      "title": "A favor asked in the copper market"
     },
     {
       "id": "collection",
@@ -66,7 +66,7 @@
     {
       "id": "collected",
       "beat": "settled",
-      "text": "Amnit collected in person, with the traveller standing where the debtor could see."
+      "text": "Amnit collected in person, with the traveler standing where the debtor could see."
     }
   ],
   "failureStates": [

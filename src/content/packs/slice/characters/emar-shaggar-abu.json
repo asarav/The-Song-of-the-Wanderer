@@ -16,6 +16,12 @@
       "text": "A sale the elders will not have to hear twice",
       "stake": "His name on the market's side of the tablet",
       "scene": "dlg.emar.shaggar-abu.market"
+    },
+    {
+      "id": "the-feast-measure-delivered",
+      "text": "The temple's feast measure delivered before the feast",
+      "stake": "Whether the elders read his credit as a favour or a fault",
+      "scene": "dlg.emar.shaggar-abu.market"
     }
   ],
   "fears": ["a bale that weighs short after it has left his yard"],

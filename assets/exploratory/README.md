@@ -2,17 +2,18 @@
 
 On-demand images generated for the slice, following `docs/ASSETS.md` §3. They are
 **exploratory**, not final production art, and they do not belong to the M18 asset
-manifest. The files here are the copies of record; the app serves the same images from
-`public/art/`, and content references them by `art.*` ID through `src/ui/art.ts`.
+manifest. `public/art/` is the served set; this folder keeps the generation record and
+superseded takes, and content references the plates by `art.*` ID through `src/ui/art.ts`.
 
-- **Generated:** 2026-11-26; the cloth-thread scenes and the harbor quay 2026-11-27;
-  the Cyprus smithy regenerated 2026-11-27; the land views and prologue beats
-  2026-11-27, after three rejected rounds; the two night views and twelve cargo thumbnails
-  2026-11-27; the opening unloading and oil-jar beats 2026-11-27
-- **Style:** style v2 (`tools/art-style.ts`), built with `pnpm art:prompt` and never
-  hand-written — Late Bronze Age historical illustration, c. 1230 BCE, hand-painted gouache
-  and oil sketch feel, textured brushwork, warm local light, saturated earthy color, period
-  materials, grounded human proportions. One block for every plate and every portrait.
+- **Generated:** 2026-11-26 onward; the 2026-12-07 audit replaced six plates and
+  archived the superseded takes under `superseded/`.
+- **Style:** the 265 shipped takes were generated under style v3; style v4
+  (`tools/art-style.ts`, ADR-0075) governs new and replaced plates. Built with
+  `pnpm art:prompt`, never hand-written — Late Bronze Age historical illustration,
+  c. 1230 BCE, hand-painted gouache and oil sketch feel, textured brushwork, warm local
+  light, deep mineral color with restrained saturation, strong value contrast, regionally
+  varied palette, period materials, grounded human proportions. One block for every plate
+  and every portrait.
 - **Shared prompt constraints:** uncut woven linen and wool only (no sewn sleeves, collars
   or buttons); barefoot or plain leather sandals; cloth head-wraps; clay, stone, wood, bone
   and bronze vessels and tools only; mud-brick and stone architecture with flat roofs;
@@ -21,23 +22,29 @@ manifest. The files here are the copies of record; the app serves the same image
 - **Regional dress and objects:** dress, hair, beards, ornaments, pottery wares and
   furniture must follow the region in `docs/ASSETS.md` §2.11, not a generic Mediterranean
   or classical default. Occupation and class change the clothing within the same place.
-- **Files:** 165 (13 places, 10 world views, 2 land views, 9 portraits, 108 scene beats,
-  5 prologue beats, 12 cargo thumbnails, and the interior, cloth and travel plates).
+- **Files:** 265 served plates in `public/art/` (75 places, 46 portraits, 124 scene/beat
+  plates and 20 goods). This folder holds 165 generation copies plus 24 superseded takes;
+  it is not a second copy of every served plate.
 - **Where used:** Place screen hero, activity cards, speaker portraits, People list, a
   scene's beat card and the finished passage it settles into, the main menu's land cards,
   the prologue's beats, every travel dialogue beat, and the journal and codex entries.
-- **Review status:** `reviewed` = checked for anachronism, caricature and tone. None is
-  `promoted`; promotion needs the M18 manifest and historical sign-off.
+- **Review status:** 265 reviewed, 0 legacy entries, **77 pass / 188 residual / 362 named
+  residual notes**. A residual is not a pass; current verdicts live in
+  `content/art-reviews.json`, and promotion still needs the M18 manifest and human
+  historical sign-off.
+
+The sections below are the dated generation record. Where a row conflicts with the
+current ledger, the ledger and the 2026-12-07 audit note win.
 
 ## Places
 
 | File                     | Art ID                   | Subject                                                                                                                             | Status                                                                                                                                                                                            |
 | ------------------------ | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `opening-unloading.jpg`  | `art.opening.unloading`  | The opening beat: porters carrying jars down the gangplank of one round-hulled ship, painted warehouses and green hills behind      | reviewed — generated 2026-11-27 for `dlg.slice.opening`; one mast, no modern fittings. A rejected take added a second ship and a glass bottle                                                     |
+| `opening-unloading.jpg`  | `art.opening.unloading`  | The opening beat: porters carrying jars down the gangplank of one round-hulled ship, painted warehouses and green hills behind      | reviewed — regenerated/rechecked 2026-12-07; one mast, no modern fittings; the polychrome geometric quay paving remains a residual (M18)                                                     |
 | `opening-oil.jpg`        | `art.opening.oil`        | The opening beat: two red-banded oil jars and a linen purse on a reed mat, a scribe's hand and reed stylus over a blank clay tablet | reviewed — generated 2026-11-27; the tablet is deliberately blank, and no paper, metal pen or readable letters appear                                                                             |
 | `ugarit-harbour.jpg`     | `art.ugarit.harbour`     | Moles, a round-hulled trader, painted houses and awnings, porters, warehouses, the city on the hill                                 | reviewed — regenerated 2026-11-27 with painted doors, dyed awnings and a patterned quay; the ship still carries a second mast and rigging, to fix in M18                                          |
-| `ugarit-market.jpg`      | `art.ugarit.market`      | Mats, clay jars, a bronze balance, dyed wool, a boy with water                                                                      | reviewed — some patterned textiles are decorative rather than attested; keep in the M18 brief                                                                                                     |
-| `ugarit-palace-gate.jpg` | `art.ugarit.palace-gate` | Painted reliefs, a studded timber door, a striped awning, patterned paving, officials, a scribe, guards                             | reviewed — regenerated 2026-11-27 with colour; the relief figures read more like statues than low orthostats                                                                                      |
+| `ugarit-market.jpg`      | `art.ugarit.market`      | A green market lane with blue and madder doors, grain baskets, a bronze balance, a dog and chicken, traders, wooded hills and the sea | reviewed — regenerated 2026-12-07; residual: a lever door latch, turned table legs, and no clerk at the row's end                                                                                  |
+| `ugarit-palace-gate.jpg` | `art.ugarit.palace-gate` | A working gate: timber door, guard with bronze-tipped spear, scribe with clay tablet, clay lamp on a stone shelf, visitors, cat       | reviewed — regenerated 2026-12-07; no glass sconces, paper, buckle or steel; pass                                                                                                                 |
 | `ugarit-temple.jpg`      | `art.ugarit.temple`      | Altar fire, oil lamps, frame drum, offerings; a singer practicing                                                                   | reviewed — the drummer reads male; canon allows any singer, but check against Belet if the scene is ever pinned to her                                                                            |
 | `ugarit-workshops.jpg`   | `art.ugarit.workshops`   | Hand-turned wheel, warp-weighted loom, kiln, drying pots                                                                            | reviewed — a tiled roof edge at the right; minor                                                                                                                                                  |
 | `ugarit-mole.jpg`        | `art.ugarit.mole`        | The mole along the quay: porters, a ship's stern, warehouses, reed awnings, the city above                                          | reviewed — gives the harbor activity card its own picture, so the hero is not shown twice on the Place screen                                                                                     |
@@ -46,7 +53,7 @@ manifest. The files here are the copies of record; the app serves the same image
 | `cyprus-landing.jpg`     | `art.cyprus.landing`     | Drawn-up boats, coiled rope, clay jars, a bare-backed shipmaster                                                                    | reviewed                                                                                                                                                                                          |
 | `cyprus-smithy.jpg`      | `art.cyprus.smithy`      | Ada at a charcoal hearth with tongs and hammer, her daughter sorting charcoal, bronze bowls and a tripod                            | reviewed — regenerated 2026-11-27: the first cut put a man at the anvil, which contradicted Ada the smith; the stemmed cup on the bench is period-possible but keep it out of the M18 brief       |
 | `cyprus-inn.jpg`         | `art.cyprus.inn`         | Courtyard, low table, brazier, travelers at dusk                                                                                    | reviewed                                                                                                                                                                                          |
-| `ugarit-night.jpg`       | `art.ugarit.night`       | Ugarit at night: lamps on the quay, a moored trader, painted doors, moonlit sea, the city dark behind                               | reviewed — small wall-bracket lamps read later than intended, the ship carries more rigging than a single square sail, and the oxhide ingots read as log bundles; keep all three in the M18 brief |
+| `ugarit-night.jpg`       | `art.ugarit.night`       | Ugarit at night: open flames, a moored trader, painted doors, moonlit sea, the city dark behind                                         | reviewed — audit 2026-12-07; the geometric paving and fixed lamp brackets remain residuals (M18)                                                                                                  |
 | `cyprus-night.jpg`       | `art.cyprus.night`       | A Cypriot yard at night: a glowing kiln, clay lamp on a trestle, plastered reed-roofed houses, a frog cistern, the sea beyond       | reviewed — one white chimney-like roof vent reads a little modern; the frogs are larger than life. The kiln, clay lamp and yard are the point                                                     |
 
 ## Cargo thumbnails
@@ -73,15 +80,15 @@ umber ground and a single-object composition so a row of them reads as a set.
 
 | File                 | Art ID               | Subject                                                        | Status                                                       |
 | -------------------- | -------------------- | -------------------------------------------------------------- | ------------------------------------------------------------ |
-| `ugarit-amnit.jpg`   | `art.ugarit.amnit`   | Merchant, woven linen wrap, clay seal on a cord, tablet        | reviewed                                                     |
-| `ugarit-hannu.jpg`   | `art.ugarit.hannu`   | Harbor official, gray beard, clay seal                         | reviewed                                                     |
-| `ugarit-yada.jpg`    | `art.ugarit.yada`    | Scribe, blank tablet, reed stylus, ink-stained hands           | reviewed                                                     |
-| `ugarit-tiro.jpg`    | `art.ugarit.tiro`    | Shipmaster, rope, furled sail                                  | reviewed                                                     |
-| `ugarit-belet.jpg`   | `art.ugarit.belet`   | Temple singer, veil, faience beads, frame drum, clay lamp      | reviewed                                                     |
-| `ugarit-sibtu.jpg`   | `art.ugarit.sibtu`   | Displaced weaver, headscarf, mantle, loom behind               | reviewed — she holds a small jar rather than loom weights    |
-| `cyprus-kinyras.jpg` | `art.cyprus.kinyras` | Copper broker, bare-chested under a woven fringed shawl, ingot | reviewed                                                     |
-| `cyprus-ada.jpg`     | `art.cyprus.ada`     | Smith, hide apron, soot, hammered bowl, stone forge            | reviewed — the bowl reads steel-grey; bronze would be warmer |
-| `cyprus-shipti.jpg`  | `art.cyprus.shipti`  | Innkeeper, faded wrap, wine jar                                | reviewed                                                     |
+| `amnit-portrait.jpg`   | `art.ugarit.amnit`   | Merchant, woven linen wrap, clay seal on a cord, tablet        | reviewed                                                     |
+| `hannu-portrait.jpg`   | `art.ugarit.hannu`   | Harbor official, white head-band, clay and tablet in a platter | reviewed — rechecked 2026-12-07; the old missing-feature residuals were wrong |
+| `yada-portrait.jpg`    | `art.ugarit.yada`    | Scribe, blank tablet, reed stylus, ink-stained hands           | reviewed                                                     |
+| `tiro-portrait.jpg`    | `art.ugarit.tiro`    | Shipmaster, rope, furled sail                                  | reviewed                                                     |
+| `belet-portrait.jpg`   | `art.ugarit.belet`   | Temple singer, veil, faience beads, frame drum, clay lamp      | reviewed                                                     |
+| `sibtu-portrait.jpg`   | `art.ugarit.sibtu`   | Displaced weaver, headscarf, mantle, loom behind               | reviewed — she holds a small jar rather than loom weights    |
+| `kinyras-portrait.jpg` | `art.cyprus.kinyras` | Copper broker, bare-chested under a woven fringed shawl, ingot | reviewed                                                     |
+| `ada-portrait.jpg`     | `art.cyprus.ada`     | Smith, hide apron, soot, hammered bowl, stone forge            | reviewed — the bowl reads steel-grey; bronze would be warmer |
+| `shipti-portrait.jpg`  | `art.cyprus.shipti`  | Innkeeper, faded wrap, wine jar                                | reviewed                                                     |
 
 ## Scenes: the cloth thread
 
@@ -139,9 +146,9 @@ not roads the journey takes; they are the world it is measured against.
 | ------------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | `world-karnak.jpg`        | `art.world.karnak`        | Two tapering pylons and a gateway, obelisks, painted columns, priests; green Nile fields, a canal and palms beyond the wall                                                                    | reviewed — the hypostyle is implied by four columns rather than shown as a hall                                                           |
 | `world-giza.jpg`          | `art.world.giza`          | Pyramids and Sphinx on the ochre plateau, green flood plain of barley, canals, palms and a village below                                                                                       | reviewed — the field plots read a little modern; the plateau-to-valley contrast is the point                                              |
-| `world-hattusa.jpg`       | `art.world.hattusa`       | Cyclopean gate with lion reliefs, Hittite guards and an ox cart; oak and pine woodland, pasture, a stream, the citadel above                                                                   | regenerated 2026-12-03 — the wall, gate, citadel and lower town now carry the scale; one small columned shrine slipped into the middle ground                                        |
+| `world-hattusa.jpg`       | `art.world.hattusa`       | A green wooded valley: cyclopean wall and plain gate, stone gatehouse, reed-roofed lower town, gardens, stream, carts and cattle   | reviewed — regenerated 2026-12-07; residual: pitched reed roofs read as thatch, gatehouse simplified                                                                                                |
 | `world-chogha-zanbil.jpg` | `art.world.chogha-zanbil` | Five-terraced ziggurat with glazed banding, walled enclosure, priests and servants; irrigated barley, palms, a canal and the Zagros beyond                                                     | reviewed — glazed banding is heavier than the evidence and the summit shrine is simplified                                                |
-| `world-mycenae.jpg`       | `art.world.mycenae`       | The citadel on its rocky hill above the Argive plain: cyclopean walls and Lion Gate small in the middle distance, palace and terraced town on the summit, barley, olives and distant mountains | regenerated 2026-11-28 — the citadel now has scale and the gate is a detail, not the whole subject; the walls still read a little regular |
+| `world-mycenae.jpg`       | `art.world.mycenae`       | A green ridge above the Argive plain: plain cyclopean wall and gate, low reed-roofed buildings, barley and olives, cypress, sea and mountains | reviewed — regenerated 2026-12-07; residual: the Lion Gate is not shown, roofs are pitched, summit generalized                                                                                    |
 | `world-abu-simbel.jpg`    | `art.world.abu-simbel`    | Rock-cut temple with colossi and winged disk; narrow green Nile bank with palms, reeds, barley, a village, a boat and cattle                                                                   | reviewed — only three colossi read clearly, and the winged disk carries a face; fix in the M18 brief                                      |
 | `world-dur-kurigalzu.jpg` | `art.world.dur-kurigalzu` | The ziggurat dominating its temple and palace precinct, irrigated barley, canals, date palms, a reed boat and tiny workers; dry steppe beyond                                                  | regenerated 2026-12-03 — the ziggurat is the subject and the figures are subordinate; the base courts still read a little village-like          |
 | `world-enkomi.jpg`        | `art.world.enkomi`        | Copper town behind a beach: kiln smoke, charcoal, oxhide ingots on a beam balance with clay pans, Cypriot pots; pine and oak hills, olives, vines, blue sea                                    | reviewed — the house has a stovepipe chimney and a glazed window, and the ship's rig is too tall; fix in M18                              |
@@ -159,9 +166,9 @@ orders, no later furniture.
 | ------------------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | `ugarit-high.jpg`         | `art.ugarit.high`         | Ugarit from the acropolis: flat roofs and streets, palace and temple precincts, harbor mole and ships, vineyards, hills and sea           | reviewed — the ships' rig is later than the period; the city scale is the point                  |
 | `ugarit-palace-hall.jpg`  | `art.ugarit.palace-hall`  | Palace hall: ashlar walls, faded painted bands with Egyptianising figures, timber beams, stone column bases, low dais and a few officials | reviewed — the frieze is more Egyptian than the surviving Ugaritic evidence; keep as exploratory |
-| `ugarit-archive.jpg`      | `art.ugarit.archive`      | Archive: baskets and shelves of tablets, a scribe writing by an oil lamp, sealed jars, painted wall band                                  | reviewed — the rolled papers on the floor are a later convention; tablets are the point          |
+| `ugarit-archive.jpg`      | `art.ugarit.archive`      | Archive: shelves and baskets of tablets, a turbaned scribe writing at a low table by a clay lamp, sealed jars, painted wall band       | reviewed — regenerated 2026-12-07; modern shirt, mug, paper and shoes gone; tablet forms and lamp handle remain residuals                                          |
 | `cyprus-inn-interior.jpg` | `art.cyprus.inn-interior` | Inn common room at dusk: red and mauve wall bands, timber beams, plank table, wine bowls, storage jar, brazier and travelers              | reviewed — the wall lamp reads a little modern; the room and its wear are right                  |
-| `mycenae-megaron.jpg`     | `art.mycenae.megaron`     | Megaron: round hearth, four painted columns, low throne, flat red/blue/yellow wall bands, king and attendants small in the room           | reviewed — the column capitals are more classical than Mycenaean; the hearth and plan are right  |
+| `mycenae-megaron.jpg`     | `art.mycenae.megaron`     | Megaron: round hearth, four plain timber posts, low stone benches, flat red/blue/yellow bands and spiral frieze, king and attendant    | reviewed — regenerated 2026-12-07; no classical capitals or framed panel; pass                                                                                    |
 
 Two generated candidates were rejected rather than wired: a temple cella whose divine
 figure read as a Buddha, and a household shrine whose gods did the same. The existing
@@ -175,7 +182,8 @@ A further pass answered the opposite failure: bare stone and mud brick. `docs/AS
 polychrome detail appropriate to the region and the building's wealth, with weathering.
 Regenerated: `land-levant`, `land-cyprus`, `world-karnak`, `world-hattusa`,
 `world-mycenae`, `world-chogha-zanbil`, `world-enkomi`, `world-anyang`,
-`ugarit-harbour` and `ugarit-palace-gate`. The set now reads as decorated: painted
+`ugarit-harbour` and `ugarit-palace-gate`. The Hattusa and Mycenae takes below were
+later replaced by the ground pass of 2026-12-07. The set now reads as decorated: painted
 reliefs and gilded obelisk tips in Egypt, frescoed plaster at Mycenae, red and mauve
 doorframes on Cyprus, glazed and painted bands in Elam, lacquered posts at Anyang, painted
 doors and awnings at Ugarit, with patched and smoke-darkened walls between fresh whitewash.
@@ -198,6 +206,25 @@ Kept with recorded defects, for the M18 brief rather than another generation:
 - `ugarit-palace-gate` — painted relief figures stand proud like statues; orthostats are
   low slabs.
 - `land-levant` — a wall lamp and painted shutters read modern; remove both.
+
+## Ground and palette pass — 2026-12-07
+
+The first palette correction went too far into pine and verdigris in the interface. This
+pass restored the middle ground (ADR-0075) and, more importantly, repainted the
+environment plates and the title whose ground was one brown or one green field. The old takes are under
+`superseded/` with the `-pre-palette` suffix.
+
+| File | Old ground | New take | Review |
+| --- | --- | --- | --- |
+| `ugarit-market.jpg` | beige market lane with no distance | green lane, blue and madder doors, wooded hills and sea | residual: lever latch, turned table legs, no clerk |
+| `world-hattusa.jpg` | red-brown dry hills | green wooded valley, cyclopean wall, gardens, stream and cattle | residual: pitched reed roofs, simplified gatehouse |
+| `world-mycenae.jpg` | golden dry fields and classical-looking summit | green ridge, plain cyclopean wall, barley and olives, blue sea | residual: no Lion Gate, pitched roofs, generalized summit |
+| `kadesh-hero.jpg` | bare desert with a four-horse chariot | green Orontes camp, reeds and poplars, flat-topped fort, no chariot | residual: no ford action |
+| `title-harvest-road.jpg` | cracked, sun-bleached ground | harvest road with two horned oxen, wheat, green fields, river and sea, with a quiet left third | residual: alpine ridge, regular field boundaries |
+
+No CSS filter, saturation grade or colored overlay is applied to these or any other
+plate. The pictures carry their own regional palette; the interface uses a neutral
+legibility scrim only. `content/art-reviews.json` carries the current verdicts.
 
 ## Rejected and superseded
 
@@ -696,3 +723,42 @@ its prose or gallery entry; none is promoted.
 The world gallery plates are compared with the world entry's caption; the scene plates
 with the passage printed by `pnpm art:review --sheet`. The generator cannot remove a
 signature or set a seed, so these residuals go to the M18 brief instead of a third take.
+
+## Audit — 2026-12-07
+
+The full 265-plate audit crossed the catalog, the served files and `content/art-reviews.json`.
+No exact duplicate and no near-duplicate pair at dHash distance <= 4 was found. Seven old
+portrait files (`cyprus-shipti`, `ugarit-amnit`, `ugarit-belet`, `ugarit-hannu`,
+`ugarit-sibtu`, `ugarit-tiro`, `ugarit-yada`) had no catalog ID or content use; they were
+removed from `public/art/` and kept under `superseded/`. `src/ui/art.test.ts` now fails an
+unreferenced file, so the set cannot silently grow again.
+
+**Replaced or recomposed:**
+
+| File | Problem found | Action |
+| --- | --- | --- |
+| `mycenae-megaron.jpg` | classical capitals, fluted shafts, framed fresco, 3D render | regenerated with plain timber posts and a painted band; pass |
+| `ugarit-palace-gate.jpg` | glass wall sconces, paper on the scribe's board, steel spearhead, buckle | regenerated and edited; clay tablet, clay shelf lamp, bronze tip; pass |
+| `ugarit-archive.jpg` | modern buttoned shirt, white mug, paper scrolls, shoes, book-like tablets | regenerated; residual: tablets still read board-like, lamp handle is later |
+| `world-hattusa.jpg` | crenellated gate, tiled roofs, 3D render | regenerated 2026-12-07 in a green wooded valley; no crenellations or chimneys; residual: pitched reed roofs |
+| `world-mycenae.jpg` | classical temple, crenellated wall, red tiled roofs | regenerated 2026-12-07 as a plain cyclopean wall on a green ridge; residual: no Lion Gate, pitched roofs |
+| `kadesh-hero.jpg` | crenellated Roman-looking fort, four horses on one chariot | regenerated 2026-12-07 as a green river camp with no chariot or horse team; residual: no ford action |
+| `cyprus-good-textile.jpg` | knitted/crocheted cloth, 3:2 scenic plate | regenerated as a square woven-cloth cargo plate; pass |
+| `cyprus-good-copper` | 3:2 scenic plate | centre-cropped to 832 square; residual: ingots read as hollow tubes |
+| `cyprus-good-grain` | 3:2 scenic plate | centre-cropped; pass |
+| `cyprus-good-incense` | 3:2 scenic plate | centre-cropped; residual: censer reads as a lidded pot |
+| `cyprus-good-olive-oil` | 3:2 scenic plate | centre-cropped; pass |
+| `cyprus-good-pottery` | 3:2 scenic plate | centre-cropped; pass |
+| `cyprus-good-tin` | 3:2 scenic plate | centre-cropped; residual: one sheet, not three slabs |
+
+**Stale review records corrected:** `ugarit.hannu` now passes (the portrait has the
+head-band, clay and tablet the old residuals said were missing). The false “smooth 3D
+render” note was removed from `knossos.palace`, `land.cyprus` and `mycena.gate`; those now
+pass. The same note remains only where the plate still reads as a 3D render. The old
+duplicate Cypriot-good rows are superseded by the current ledger.
+
+**Not fixed:** 188 plates still carry 362 named residuals. They are listed in
+`content/art-reviews.json`; a residual is not a pass. The largest clusters are later
+architecture (tiled roofs, crenellations, classical orders, chimneys), later dress
+(buttons, tailored collars, modern hats and shoes), and the remaining 3D-leaning prologue
+plates. Promotion needs a new plate and a human look.

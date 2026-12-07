@@ -1,0 +1,16 @@
+{
+  "id": "honor.rob.caravan",
+  "kind": "deed",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The caravan at dusk",
+  "text": "Two mules and one driver, and the road empty behind them.",
+  "deed": "robbed",
+  "faction": "faction.hattusa.court",
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Spec §20 (honor)"
+    ]
+  }
+}

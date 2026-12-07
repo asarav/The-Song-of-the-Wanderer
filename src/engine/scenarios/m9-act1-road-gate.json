@@ -7,8 +7,12 @@
     "money": 80,
     "capacity": 20,
     "health": 8,
-    "knownRoutes": ["route.kadesh-hattusa"],
-    "knownDestinations": ["dest.kadesh"],
+    "knownRoutes": [
+      "route.kadesh-hattusa"
+    ],
+    "knownDestinations": [
+      "dest.kadesh"
+    ],
     "inventory": [
       {
         "item": "good.grain",
@@ -16,7 +20,6 @@
       }
     ]
   },
-  "expectRejected": 2,
   "commands": [
     {
       "type": "book",
@@ -27,26 +30,23 @@
       "type": "travel",
       "route": "route.kadesh-hattusa",
       "mode": "mode.caravan"
+    },
+    {
+      "kind": "resolveTravel"
     }
   ],
   "assert": [
     {
       "path": "player.location",
-      "equals": "dest.kadesh"
-    },
-    {
-      "step": 0,
-      "path": "accepted",
-      "equals": false
-    },
-    {
-      "step": 0,
-      "path": "reason",
-      "contains": "Akkadian"
+      "equals": "dest.hattusa"
     },
     {
       "path": "knowledge.knownDestinations",
-      "contains": "dest.kadesh"
+      "contains": "dest.hattusa"
+    },
+    {
+      "path": "knowledge.knownRoutes",
+      "contains": "route.kadesh-hattusa"
     }
   ]
 }

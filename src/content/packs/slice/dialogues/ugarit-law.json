@@ -5,10 +5,10 @@
   "speaker": "char.ugarit.hannu",
   "start": "board",
   "scene": {
-    "goal": "Get clear of the harbour board's tally without losing more than the morning.",
+    "goal": "Get clear of the harbor board's tally without losing more than the morning.",
     "obstacle": "A porter says a mark was moved, the board already has your name, and Hannu would rather close the matter than find out who is lying.",
-    "turn": "Hannu offers a fine, a witness, or a record that will follow the traveller; each costs something different.",
-    "stakes": "Three shekels, the morning's work, and what the harbour remembers about you."
+    "turn": "Hannu offers a fine, a witness, or a record that will follow the traveler; each costs something different.",
+    "stakes": "Three shekels, the morning's work, and what the harbor remembers about you."
   },
   "nodes": {
     "board": {
@@ -43,7 +43,7 @@
             }
           ],
           "next": "receipt",
-          "outcome": "You pay the three shekels. It costs you 3 shekels. Something between you eases."
+          "outcome": "The three shekels go onto Hannu's board, and he writes the fine closed beside your name."
         },
         {
           "id": "call-amnit",
@@ -67,12 +67,12 @@
                 "character": "char.ugarit.amnit",
                 "kind": "promise",
                 "owedBy": "player",
-                "text": "Give Amnit the morning she spent at the harbour board"
+                "text": "Give Amnit the morning she spent at the harbor board"
               }
             }
           ],
           "next": "witness",
-          "outcome": "You ask Amnit to speak for you. The promise is made."
+          "outcome": "You ask Amnit to speak for you."
         },
         {
           "id": "refuse-the-board",
@@ -91,7 +91,7 @@
             }
           ],
           "next": "refused",
-          "outcome": "You refuse the fine and let the board write it down. Something between you cools."
+          "outcome": "You refuse the fine and let the board write it down."
         }
       ]
     },
@@ -111,7 +111,7 @@
       ]
     },
     "witness": {
-      "text": "Amnit does not hurry. She sets down the weight she was pretending to use and says, \"The mark was mine. I moved it when the porter was at the water jar. The traveller was at the gate.\"\n\nHannu looks at her for a long moment. Then he closes the board. \"A witness,\" he says, and writes it down. \"The board will remember the witness too.\"\n\nAmnit picks up her weight again. \"You owe me a morning,\" she says, to you, in the same tone.",
+      "text": "Amnit does not hurry. She sets down the weight she was pretending to use and says, \"The mark was mine. I moved it when the porter was at the water jar. The traveler was at the gate.\"\n\nHannu looks at her for a long moment. Then he closes the board. \"A witness,\" he says, and writes it down. \"The board will remember the witness too.\"\n\nAmnit picks up her weight again. \"You owe me a morning,\" she says, to you, in the same tone.",
       "beatArt": [
         "art.ugarit.amnit",
         "art.ugarit.market",
@@ -127,7 +127,7 @@
       ]
     },
     "refused": {
-      "text": "Hannu does not raise his voice. He writes one line, turns the board toward you so you can see it, and turns it back.\n\n\"Then it is written,\" he says. \"You can go. The harbour will ask again, and it will not be me asking.\"\n\nThe porter puts his cap on. Amnit has stopped pretending to weigh anything.",
+      "text": "Hannu does not raise his voice. He writes one line, turns the board toward you so you can see it, and turns it back.\n\n\"Then it is written,\" he says. \"You can go. The harbor will ask again, and it will not be me asking.\"\n\nThe porter puts his cap on. Amnit has stopped pretending to weigh anything.",
       "beatArt": [
         "art.ugarit.hannu",
         "art.ugarit.market",

@@ -1,0 +1,15 @@
+{
+  "id": "journal.emar.feast-measure-settled",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The measure delivered",
+  "text": "The measure went into Bēlessunu's hands before the feast. She marked the cord and Šaggar-abu paid without counting it twice.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The player's own note about a completed contract."
+  },
+  "beatArt": [
+    "art.emar.market"
+  ]
+}

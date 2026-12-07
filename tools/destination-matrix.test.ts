@@ -41,17 +41,17 @@ describe('destination × phase activity matrix', () => {
     expect(errors).toContain('dest.ugarit: 0 named cast; the destination needs at least 2')
   })
 
-  it('refuses a road with no waypoint event', async () => {
+  it('refuses a road with no encounter deck', async () => {
     const index = await loadContent()
     const route = [...index.routes.values()].find(
       (entry) => entry.from === 'dest.ugarit' || entry.to === 'dest.ugarit',
     )
     if (!route) throw new Error('Ugarit road missing')
     const routes = new Map(index.routes)
-    routes.set(route.id, { ...route, waypoints: [] })
+    routes.set(route.id, { ...route, encounters: [] })
     const virtual = { ...index, routes } as ContentIndex
     expect(textureProblems(virtual).join('\n')).toContain(
-      `dest.ugarit/${route.id}: no waypoint event on this road`,
+      `dest.ugarit/${route.id}: no encounter deck on this road`,
     )
   })
 

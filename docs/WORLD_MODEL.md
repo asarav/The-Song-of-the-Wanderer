@@ -58,7 +58,7 @@ type DayContext = {
   date: { year: number; month: string; dayOfMonth: number; season: SeasonId }
   regionPhases: Record<RegionId, RegionPhaseId>
   climate: ClimatePhaseId[]
-  weather: WeatherView                  // deterministic presentation, not history
+  weather: WeatherView                  // deterministic sky; small authored effects
   observances: ObservanceId[]           // festivals, fasts, market days
   astronomical: AstronomicalEventId[]   // authored, regionally visible
   activeEvents: EventId[]
@@ -72,7 +72,11 @@ Rules:
 - `DayContext` is derived from calendar, phases, active events, and player knowledge. It
   is never saved.
 - Climate change is an authored phase or regional process, not a simulation. Weather is
-  deterministic local color and may not rewrite history.
+  deterministic local color and may not rewrite history. Each season authors a weighted
+  pool, optionally limited by region. An entry may move prices, add road risk or shut sea
+  crossings for the day; those effects are authored rules, not a weather simulation.
+- Weather is chosen from the seed, day, season and region, so a replay meets the same sky
+  and a player can read the same forecast from the day rail. It is never saved.
 - Astronomical and religious events record what people observe and claim. They do not
   assert metaphysical facts. A ritual can be a fact; a god's appearance is an
   interpretation.
@@ -289,7 +293,9 @@ Routes have phase-dependent availability and requirements:
 - closure reasons: war, weather, politics, destroyed endpoint
 
 Route changes are authored by events, not inferred from destination states, so the
-designer stays in control of the map.
+designer stays in control of the map. A severe storm's one-day sea closure is the narrow
+weather exception: it is derived from the same seeded pool as the day's sky, names the
+harbor in its reason, and never changes a route's saved state.
 
 ## 8. Interactions with other systems
 

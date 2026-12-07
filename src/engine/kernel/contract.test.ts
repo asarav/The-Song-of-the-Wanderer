@@ -49,6 +49,13 @@ const intents: Command[] = [
   { type: 'resolveEncounter', choice: 0 },
   { type: 'chooseDialogue', choice: 0 },
   { type: 'chooseChoice', choiceId: 'go-up-the-hill' },
+  { type: 'conflictMove', move: 'fight' },
+  { type: 'leaveConflict' },
+  { type: 'wildAction', action: 'forage' },
+  { type: 'leaveWild' },
+  { type: 'explore', x: 40, y: 40, mode: 'foot' },
+  { type: 'honorDeed', entry: 'honor.test.deed', caught: false },
+  { type: 'honorGate', gate: 'honor.test.gate' },
 ]
 
 describe('kernel module public surface', () => {
@@ -59,13 +66,21 @@ describe('kernel module public surface', () => {
       'buy',
       'chooseChoice',
       'chooseDialogue',
+      'conflictMove',
+      'crime',
+      'explore',
       'giveUpBooking',
+      'honorDeed',
+      'honorGate',
+      'leaveConflict',
+      'leaveWild',
       'resolveEncounter',
       'rest',
       'sell',
       'survivalAction',
       'talkTo',
       'travel',
+      'wildAction',
       'work',
     ])
     expect(Object.keys(COMMAND_REGISTRY).sort()).toEqual(commandNames())

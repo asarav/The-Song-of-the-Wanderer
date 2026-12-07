@@ -8,6 +8,21 @@
 
 import { z } from 'zod'
 
+import { ConflictDefSchema } from '../conflict'
+import { WildPlaceEntitySchema } from '../wild/schema'
+import { HonorEntrySchema } from '../honor/schema'
+import { CollapseEntitySchema } from '../collapse/schema'
+import { CrimeSchema } from '../crime/schema'
+import { EpiloguePowerSchema } from '../power/schema'
+
+export type { EpiloguePowerEntity } from '../power/schema'
+
+export type { CollapseEntity } from '../collapse/schema'
+
+export type { HonorEntry } from '../honor/schema'
+
+export type { WildPlaceEntity } from '../wild/schema'
+
 import { conditionSchema } from '../dsl'
 import { effectSchema, TREATMENT_TAGS } from '../dsl'
 import { tryParseDate } from '../time'
@@ -417,8 +432,9 @@ export const EraSchema = z
 /**
  * A season is a band of the year, not a mood. The five Mediterranean seasons in
  * `docs/design/05-the-world-in-1230.md` §2 are one authored table; other regions author
- * their own. A season may move prices and road risk, and may carry its own weather copy,
- * which is presentation chosen deterministically from the seed and the day.
+ * their own. A season may move prices and road risk, and may carry its own weather pool.
+ * Weather is chosen deterministically from the seed, the day and the region, and an entry
+ * may carry a modest authored effect on prices, road risk or sea crossings.
  */
 export const SeasonSchema = z
   .object({
@@ -432,9 +448,42 @@ export const SeasonSchema = z
     marketMultiplier: z.number().min(0.5).max(2).optional(),
     /** Added to a road's hazard chance while the season is active. */
     riskDelta: z.int().min(-20).max(20).optional(),
-    /** Deterministic weather flavour. Copy only; never saved and never a rule. */
+    /**
+     * Deterministic weather. Chosen from seed, day and region; never saved. An entry's
+     * weight is its relative share of the season's pool, not a percentage, and its
+     * effects are small authored rules rather than a simulation.
+     */
     weather: z
-      .array(z.object({ id: z.string().min(1), text: z.string().min(1) }).strict())
+      .array(
+        z
+          .object({
+            id: z.string().min(1),
+            text: z.string().min(1),
+            kind: z.enum([
+              'sun',
+              'cloud',
+              'rain',
+              'storm',
+              'wind',
+              'heat',
+              'cold',
+              'fire',
+              'earthquake',
+              'fog',
+            ]),
+            /** Relative share of the season's weather; omitted means one. */
+            weight: z.int().min(1).max(1000).optional(),
+            /** Restrict this weather to these regions; omitted means everywhere. */
+            regions: z.array(z.string()).min(1).optional(),
+            /** Multiplied into market prices while this weather lasts. */
+            marketMultiplier: z.number().min(0.5).max(2).optional(),
+            /** Added to a road's hazard chance while this weather lasts. */
+            riskDelta: z.int().min(-20).max(20).optional(),
+            /** A severe storm closes sea crossings for the day. */
+            blocksSea: z.boolean().optional(),
+          })
+          .strict(),
+      )
       .optional(),
   })
   .strict()
@@ -689,14 +738,7 @@ export const PLACE_ACTIONS = ['trade', 'passage'] as const
 export const PlaceActionSchema = z.enum(PLACE_ACTIONS)
 
 /** What a gate controls. A gate refuses; it never resolves a conflict (ADR-0027). */
-export const GATE_KINDS = [
-  'audience',
-  'market',
-  'toll',
-  'passage',
-  'lodging',
-  'checkpoint',
-] as const
+export const GATE_KINDS = ['audience', 'market', 'toll', 'passage', 'lodging'] as const
 
 /**
  * One authored access rule on a place or a route. `when` is a condition like any other,
@@ -887,6 +929,11 @@ export const TravelModeSchema = z
     id: z.string().min(1),
     name: z.string().min(1),
     days: z.int().min(1),
+    /**
+     * Leagues a day at this mode's own pace. With the route's distance it sets the
+     * crossing's length, so a horse or a faster method gives fewer legs.
+     */
+    pace: z.number().positive().max(100).optional(),
     baseCost: z.int().min(0),
     capacity: z.int().min(1),
     /** The health one departure costs. Omitted means a gentle mode. */
@@ -924,7 +971,7 @@ export const RouteWaypointSchema = z
   .object({
     id: z.string().min(1),
     name: z.string().min(1),
-    kind: z.enum(['anchorage', 'shrine', 'ford', 'pass', 'camp', 'ruin', 'calm', 'checkpoint']),
+    kind: z.enum(['anchorage', 'shrine', 'ford', 'pass', 'camp', 'ruin', 'calm']),
     /** Optional real position, used to place the stop on the route map. */
     geo: z
       .object({ lon: z.number().min(-180).max(180), lat: z.number().min(-90).max(90) })
@@ -1006,21 +1053,19 @@ export const RouteSchema = z
     kind: z.enum(['sea', 'river', 'road', 'pass', 'canyon', 'desert', 'steppe', 'coastal']),
     from: z.string().min(1),
     to: z.string().min(1),
+    /** The authored crossing in leagues; days are derived from pace, never written. */
+    distance: z.number().positive().max(10000).optional(),
     segments: z.array(RouteSegmentSchema).min(1).optional(),
     waypoints: z.array(RouteWaypointSchema).optional(),
     risk: z.enum(ROUTE_RISKS).optional(),
     modes: z.array(TravelModeSchema).min(1),
     /** Authored scheduled passages; a route with none is taken whenever it is open. */
     services: z.array(RouteServiceSchema).optional(),
-    /** What the traveller must satisfy before departure. */
-    requirements: conditionSchema.optional(),
     /** Authored closure rule, evaluated when the route is read. */
     closedWhen: conditionSchema.optional(),
     encounters: z.array(EncounterEntrySchema),
     encountersPerJourney: z.object({ min: z.int().min(0), max: z.int().min(0) }).strict(),
-    /** Shown when a traveller does not satisfy `requirements`. */
-    requirementsNote: z.string().optional(),
-    /** Authored checkpoints and tolls. A shut gate explains itself in its own note. */
+    /** Authored gates and tolls. A shut gate explains itself in its own note. */
     gates: z.array(GateSchema).optional(),
     /** Shown when the route is closed. */
     closureNote: z.string().optional(),
@@ -1241,6 +1286,13 @@ const contractBase = {
   name: z.string().min(1),
   issuer: FactionPartySchema,
   summary: z.string().min(1),
+  /**
+   * Days from acceptance after which an open contract fails (ADR-0054). Not every
+   * contract has one; without it only the deadline prices a broken promise.
+   */
+  pointOfNoReturnDays: z.int().min(1).max(365).optional(),
+  /** How the contract comes out of the collapse (ADR-0056). */
+  postCollapseFate: z.enum(['kept', 'lost', 'changed']).optional(),
   terms: z.array(ContractTermsSchema).min(1),
   onAccept: z.array(effectSchema).max(20).optional(),
   onComplete: z.array(effectSchema).max(20).optional(),
@@ -1311,6 +1363,16 @@ export const ContractSchema = z.discriminatedUnion('kind', [
 
 export type ContractTerms = z.infer<typeof ContractTermsSchema>
 export type ContractDef = z.infer<typeof ContractSchema>
+
+export const ConflictEntitySchema = ConflictDefSchema.extend({
+  pack: z.string().min(1).optional(),
+  contentVersion: z.int().min(0).optional(),
+  tags: z.array(z.string()).optional(),
+  provenance: ProvenanceSchema,
+  art: z.string().min(1).optional(),
+}).strict()
+
+export type ConflictEntity = z.infer<typeof ConflictEntitySchema>
 
 export const AFFLICTION_KINDS = [
   'thirst',
@@ -1599,6 +1661,10 @@ export const FamilySchema = z
 export const STORYLET_POOLS = ['arrival', 'market', 'harbor', 'road', 'temple', 'evening'] as const
 export type StoryletPool = (typeof STORYLET_POOLS)[number]
 
+/** The ground a road encounter can be drawn on, one per authored leg kind. */
+export const TRAVEL_GROUNDS = ['road', 'river', 'pass', 'coast', 'open-water', 'approach'] as const
+export type TravelGround = (typeof TRAVEL_GROUNDS)[number]
+
 /** Effects a storylet may never carry: they belong to arcs and the world's own history. */
 export const STORYLET_FORBIDDEN_EFFECTS = [
   'destinationState',
@@ -1718,6 +1784,18 @@ export const EventSchema = z
     cooldownDays: z.int().min(0).optional(),
     /** Which storylet pool this event belongs to; required for `kind: "storylet"`. */
     pool: z.enum(STORYLET_POOLS).optional(),
+    /**
+     * Generated travel: the archetype this event is one variant of, the variant's own
+     * name, the ground it may be drawn on, and whether it needs a patrol's pressure or
+     * an authored thread. The route deck names variants; the generator groups them by
+     * archetype so a leg draws from a deck rather than a flat table.
+     */
+    archetype: z.string().min(1).optional(),
+    variant: z.string().min(1).optional(),
+    ground: z.array(z.enum(TRAVEL_GROUNDS)).min(1).optional(),
+    placement: z.enum(['patrol', 'scripted']).optional(),
+    /** The dialogue node a variant opens on; defaults to the dialogue's own start. */
+    sceneNode: z.string().min(1).optional(),
     scene: z.string().optional(),
     /** A scene event stages where it happens. It fires only from that place. */
     place: z.string().min(1).optional(),
@@ -1757,6 +1835,39 @@ export const EventSchema = z
       }
     } else if (event.pool) {
       ctx.addIssue({ code: 'custom', path: ['pool'], message: 'only a storylet names a pool' })
+    }
+    const travel = Boolean(
+      event.archetype || event.variant || event.ground || event.placement || event.sceneNode,
+    )
+    if (travel) {
+      if (event.pool !== 'road') {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['pool'],
+          message: 'a generated road encounter must name the road pool',
+        })
+      }
+      if (!event.archetype || !event.variant || !event.ground) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['archetype'],
+          message: 'a road variant names its archetype, its variant and its ground',
+        })
+      }
+      if (event.placement && !event.archetype) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['placement'],
+          message: 'a patrol or a scripted encounter belongs to an archetype',
+        })
+      }
+      if (event.sceneNode && !event.scene) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['sceneNode'],
+          message: 'a scene node without a scene names nowhere to stand',
+        })
+      }
     }
   })
 
@@ -2269,6 +2380,12 @@ export const ENTITY_SCHEMAS = {
   currencies: CurrencySchema,
   economies: RegionalEconomySchema,
   contracts: ContractSchema,
+  conflicts: ConflictEntitySchema,
+  wilds: WildPlaceEntitySchema,
+  honors: HonorEntrySchema,
+  collapses: CollapseEntitySchema,
+  epiloguePowers: EpiloguePowerSchema,
+  crimes: CrimeSchema,
   afflictions: AfflictionSchema,
   characters: CharacterSchema,
   events: EventSchema,
@@ -2306,6 +2423,7 @@ export type AnyEntity =
   | CurrencyDef
   | RegionalEconomyDef
   | ContractDef
+  | ConflictEntity
   | AfflictionDef
   | CharacterDef
   | EventDef

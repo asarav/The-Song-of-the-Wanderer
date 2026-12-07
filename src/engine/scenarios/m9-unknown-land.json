@@ -1,0 +1,57 @@
+{
+  "id": "scenario.m9.unknown-land",
+  "seed": "m9-unknown-land-001",
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.ugarit",
+    "money": 80,
+    "capacity": 20,
+    "health": 8,
+    "knownRoutes": [],
+    "knownDestinations": ["dest.ugarit"]
+  },
+  "commands": [
+    {
+      "type": "explore",
+      "x": 78.44,
+      "y": 42.81,
+      "mode": "foot"
+    },
+    {
+      "kind": "resolveTravel"
+    }
+  ],
+  "assert": [
+    {
+      "path": "player.location",
+      "equals": "dest.emar"
+    },
+    {
+      "path": "narrative.journey",
+      "equals": null
+    },
+    {
+      "target": "events",
+      "path": "types",
+      "contains": "JourneyArrived"
+    },
+    {
+      "step": 1,
+      "path": "accepted",
+      "equals": true
+    },
+    {
+      "path": "knowledge.knownDestinations",
+      "contains": "dest.emar"
+    },
+    {
+      "path": "knowledge.knownRoutes",
+      "contains": "route.ugarit-emar"
+    },
+    {
+      "step": 0,
+      "path": "accepted",
+      "equals": true
+    }
+  ]
+}

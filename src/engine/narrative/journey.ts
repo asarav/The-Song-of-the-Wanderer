@@ -11,49 +11,95 @@
 
 import { advanceDaysLearning } from '../culture'
 import { applyEffects } from '../dsl'
-import type { RouteDef } from '../content'
+import type { TravelGround } from '../content'
+import type { EventDef, RouteDef } from '../content'
 import type { Journey, JourneySlot } from '../state'
 import type { KernelContext } from '../kernel'
 import { advanceGenerations } from './families'
 import { recognise } from './recognition'
 import { applyEvent, isEligible, selectEncounter } from './scheduler'
-import { assessHazard, planLegs } from '../world'
+import { assessHazard, planLegs, plannedDays } from '../world'
 
-/** How many slots a crossing gets, and on which days, both authored per route. */
+/** The grounds on which a patrol may be offered (M9f-T04). */
+const PATROL_GROUNDS: readonly TravelGround[] = ['coast', 'approach', 'river']
+
+/** The ground each leg of a crossing covers, by its authored segment kind. */
+function legGrounds(route: RouteDef, legs: number): TravelGround[] {
+  const fallback: TravelGround = route.kind === 'sea' ? 'coast' : 'road'
+  return Array.from(
+    { length: legs },
+    (_, leg) => (route.segments?.[leg]?.kind ?? fallback) as TravelGround,
+  )
+}
+
+/**
+ * Draw the crossing's encounter slots.
+ *
+ * Each leg has a deck: the route's authored archetype variants that were written for
+ * the ground underfoot. One or two are drawn, by authored weight only — a scene has no
+ * draw priority. A variant is drawn at most once per crossing, so a later leg never
+ * repeats the first leg's scene. Patrols are offered only near a coast, an approach or
+ * a river; a scripted encounter is only eligible while its reading of the world (the
+ * open thread it names) is true.
+ */
 export function generateSlots(
   ctx: KernelContext,
   route: RouteDef,
   days: number,
   departDay: number,
 ): JourneySlot[] {
+  const legs = Math.max(1, route.segments?.length ?? Math.ceil(days / 2))
+  const grounds = legGrounds(route, legs)
+  // The leg windows are the same boundaries `planLegs` builds: segment days are
+  // weights, so a draw belongs to the leg the traveller is actually on.
+  const weights = (route.segments ?? []).map((segment) => segment.days ?? 1)
+  const total = weights.reduce((sum, weight) => sum + weight, 0)
+  let passed = 0
+  const ends = weights.map((weight, index) => {
+    passed += weight
+    return index === weights.length - 1 ? days : Math.round((passed / total) * days)
+  })
   const { min, max } = route.encountersPerJourney
-  const count = ctx.rng.nextInt('encounters', Math.min(min, max), Math.max(min, max))
-  if (count === 0) return []
-
+  const low = Math.max(0, Math.min(min, max))
+  const high = Math.max(low, max)
   const slots: JourneySlot[] = []
   const scheduled = new Set<string>()
   const add = (atDay: number, event: string): void => {
-    // A fixed stop and a random draw may name the same event. One crossing should not
-    // show the same scene twice; keep the first scheduled occurrence.
     if (scheduled.has(event)) return
     scheduled.add(event)
     slots.push({ atDay, event })
   }
 
-  // Authored waypoints are the corridor's fixed stops. A stop whose event is no longer
-  // eligible is skipped by `continueJourney`, not drawn again.
-  for (const waypoint of route.waypoints ?? []) {
-    if (!waypoint.event || waypoint.afterDays > days) continue
-    add(departDay + waypoint.afterDays, waypoint.event)
-  }
+  for (let leg = 0; leg < legs; leg += 1) {
+    const ground = grounds[leg] ?? 'road'
+    const deck = route.encounters
+      .map((entry) => ({ entry, event: ctx.index.events.get(entry.event) }))
+      .filter((candidate): candidate is { entry: typeof candidate.entry; event: EventDef } =>
+        Boolean(candidate.event),
+      )
+      .filter(({ entry }) => entry.weight > 0)
+      .filter(({ event }) => !event.ground || event.ground.includes(ground))
+      .filter(({ event }) => event.placement !== 'patrol' || PATROL_GROUNDS.includes(ground))
+      .filter(({ event }) => isEligible(ctx.state, event, ctx.content, ctx.rng, ctx.index))
+      .filter(({ event }) => !scheduled.has(event.id))
+    if (deck.length === 0) continue
 
-  for (let i = 0; i < count; i += 1) {
-    const offset = ctx.rng.nextInt('travel', 1, Math.max(1, days))
-    const picked = ctx.rng.weightedPick(
-      'encounters',
-      route.encounters.map((entry) => ({ value: entry.event, weight: entry.weight })),
-    )
-    if (picked) add(departDay + offset, picked)
+    const count = ctx.rng.nextInt('encounters', low, high)
+    if (count === 0) continue
+    // The leg's own window, so a later leg does not draw the first leg's scene on
+    // the same day; the seeded draw still makes two identical crossings differ.
+    const from = (leg === 0 ? 0 : (ends[leg - 1] ?? 0)) + 1
+    const to = Math.max(from, ends[leg] ?? days)
+    for (let draw = 0; draw < count; draw += 1) {
+      const offset = ctx.rng.nextInt('travel', from, to)
+      const remaining = deck.filter(({ event }) => !scheduled.has(event.id))
+      if (remaining.length === 0) break
+      const picked = ctx.rng.weightedPick(
+        'encounters',
+        remaining.map(({ entry, event }) => ({ value: event.id, weight: entry.weight })),
+      )
+      if (picked) add(departDay + offset, picked)
+    }
   }
 
   return slots.sort((a, b) => (a.atDay === b.atDay ? a.event.localeCompare(b.event) : a.atDay - b.atDay))
@@ -63,7 +109,7 @@ export function startJourney(
   ctx: KernelContext,
   route: RouteDef,
   modeId: string,
-  days: number,
+  days?: number,
   /** The end of the corridor being sailed to; defaults to the route's authored end. */
   destination: string = route.to,
 ): Journey {
@@ -71,12 +117,13 @@ export function startJourney(
   if (!mode) throw new RangeError(`Unknown travel mode "${modeId}".`)
 
   const departDay = ctx.state.calendar.day
+  const length = days ?? plannedDays(ctx.state, route, mode)
   // Road work belongs to one crossing. A new departure clears the camp, the game in
   // hand, and the debts a failed search left on this crossing's legs.
   for (const flag of ['road.camped', 'road.game', 'road.hunt-failed', 'road.dry-well']) {
     delete ctx.state.player.flags[flag]
   }
-  const legs = planLegs(ctx.state, route, mode, departDay)
+  const legs = planLegs(ctx.state, route, mode, departDay, length)
   // Departure is the first leg boundary. This is the only place the road spends
   // supplies before arrival; walking around the port and sailing a day never do.
   const first = legs[0]
@@ -89,8 +136,8 @@ export function startJourney(
     origin: ctx.state.player.location,
     destination,
     departedAt: departDay,
-    arrivesAt: departDay + days,
-    slots: generateSlots(ctx, route, days, departDay),
+    arrivesAt: departDay + length,
+    slots: generateSlots(ctx, route, length, departDay),
     nextSlot: 0,
     legs,
     leg: 0,
@@ -117,7 +164,7 @@ export function startJourney(
         })) ?? [],
       )
       if (picked && !journey.slots.some((slot) => slot.event === picked)) {
-        const atDay = departDay + ctx.rng.nextInt('hazard', 1, days)
+        const atDay = departDay + ctx.rng.nextInt('hazard', 1, length)
         journey.slots.push({ atDay, event: picked })
         journey.slots.sort((a, b) =>
           a.atDay === b.atDay ? a.event.localeCompare(b.event) : a.atDay - b.atDay,
@@ -127,6 +174,11 @@ export function startJourney(
     }
   }
 
+  // Boarding a crossing teaches it: the route is knowledge from the moment the
+  // traveller is on it, whether they heard of it or marked a fogged point for it.
+  if (!ctx.state.knowledge.knownRoutes.includes(route.id)) {
+    ctx.state.knowledge.knownRoutes.push(route.id)
+  }
   ctx.state.player.location = route.id
   ctx.state.narrative.journey = journey
   ctx.events.push({

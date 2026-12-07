@@ -28,8 +28,7 @@
           ],
           "next": "east",
           "id": "it-is-a-name",
-          "intent": "reveal",
-          "outcome": "You answer: It is a name from the east. A messenger's name. You keep what you learned."
+          "intent": "reveal"
         },
         {
           "text": "I have never heard it.",

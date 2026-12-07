@@ -8,7 +8,7 @@
     "goal": "Find a dry corner for the night without turning a neighbour's kindness into a debt.",
     "obstacle": "Sibtu has four children in one room, a loom she cannot stop, and no flour for the morning.",
     "turn": "She offers the floor and a share of what she has; paying, accepting, and leaving are all real answers.",
-    "stakes": "A night's rest, a household's credit with its neighbour, and what the traveller owes in the morning."
+    "stakes": "A night's rest, a household's credit with its neighbor, and what the traveler owes in the morning."
   },
   "nodes": {
     "roof": {
@@ -46,7 +46,7 @@
             }
           ],
           "next": "paid",
-          "outcome": "You pay her for the corner. It costs you 2 shekels. You get your breath back."
+          "outcome": "The two shekels pass into Sibtu's hand, and the corner is yours before the children stir."
         },
         {
           "id": "accept-as-guest",
@@ -71,7 +71,7 @@
                   "id": "char.ugarit.amnit"
                 },
                 "kind": "favour",
-                "text": "Sibtu kept Amnit's traveller under her roof; Amnit will hear of it."
+                "text": "Sibtu kept Amnit's traveler under her roof; Amnit will hear of it."
               }
             },
             {
@@ -85,7 +85,7 @@
             }
           ],
           "next": "guest",
-          "outcome": "You accept the corner as her guest. You get your breath back. The promise is made."
+          "outcome": "You accept the corner as her guest. You get your breath back."
         },
         {
           "id": "find-another-roof",
@@ -118,6 +118,27 @@
       ],
       "choices": [
         {
+          "id": "work-the-morning",
+          "intent": "help",
+          "text": "Sweep the loom room and carry the wool before you go.",
+          "effects": [
+            {
+              "settlePromise": {
+                "id": "promise.sibtu.roof"
+              }
+            },
+            {
+              "relationship": {
+                "character": "char.ugarit.sibtu",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "outcome": "You sweep the loom room while the children eat, then carry the wool to the market and bring back the empty sack. Sibtu checks the loom before she checks the corners. \"The roof is paid,\" she says, and does not look up from the warp.",
+          "next": null
+        },
+        {
           "id": "leave-guest",
           "intent": "deflect",
           "text": "Leave the bowl by the loom.",
@@ -131,6 +152,6 @@
     "sources": [
       "Ugaritic household and guest practice, general"
     ],
-    "notes": "A crowded workshop-quarter household taking in a traveller is plausible; Sibtu, her children, the amounts and the arrangement are invented."
+    "notes": "A crowded workshop-quarter household taking in a traveler is plausible; Sibtu, her children, the amounts and the arrangement are invented."
   }
 }

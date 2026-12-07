@@ -13,6 +13,7 @@ import { DEFAULT_DIFFICULTY } from './difficulty'
 import {
   GameStateSchema,
   HEALTH_MAX,
+  HONOR_START,
   SUPPLY_START,
   type CargoEntry,
   type Difficulty,
@@ -107,6 +108,7 @@ export function createInitialState(input: NewGameInput): GameState {
       health: input.health ?? HEALTH_MAX,
       food: input.food ?? SUPPLY_START,
       water: input.water ?? SUPPLY_START,
+      honor: HONOR_START,
       afflictions: input.afflictions ?? [],
       transport: input.transport ?? DEFAULT_TRANSPORT,
       languages: input.languages ?? {},
@@ -142,6 +144,11 @@ export function createInitialState(input: NewGameInput): GameState {
       journey: null,
       booking: null,
       storyletCooldowns: {},
+      power: null,
+      collapse: null,
+    conflict: null,
+    wild: null,
+    witness: null,
     },
     rng: createRngState(input.seed),
   }

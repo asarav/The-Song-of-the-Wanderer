@@ -60,8 +60,7 @@
           ],
           "next": "errand",
           "id": "i-need-the-palace",
-          "intent": "reveal",
-          "outcome": "You answer: I need the palace's ear. What follows will find you in 1 days."
+          "intent": "reveal"
         },
         {
           "text": "I have a seal.",
@@ -85,8 +84,7 @@
           ],
           "next": "errand",
           "id": "i-have-a-seal",
-          "intent": "reveal",
-          "outcome": "You answer: I have a seal. What follows will find you in 1 days."
+          "intent": "reveal"
         },
         {
           "text": "I have two measures of grain for the palace.",
@@ -116,14 +114,19 @@
           ],
           "next": "grain-delivered",
           "id": "i-have-two-measures",
-          "intent": "help",
-          "outcome": "You answer: I have two measures of grain for the palace. The choice is made, and it will be remembered."
+          "intent": "help"
         },
         {
           "text": "Only passing.",
           "next": "passing",
           "id": "only-passing",
           "intent": "reveal"
+        },
+        {
+          "text": "Has the palace a letter for Cyprus?",
+          "next": "letter-shipti",
+          "id": "ask-about-the-letter",
+          "intent": "probe"
         }
       ]
     },
@@ -168,8 +171,7 @@
           ],
           "next": "errand",
           "id": "i-need-the-palace",
-          "intent": "reveal",
-          "outcome": "You answer: I need the palace's ear. What follows will find you in 1 days."
+          "intent": "reveal"
         },
         {
           "text": "What does the palace want?",
@@ -205,14 +207,19 @@
           ],
           "next": "grain-delivered",
           "id": "i-have-two-measures",
-          "intent": "help",
-          "outcome": "You answer: I have two measures of grain for the palace. The choice is made, and it will be remembered."
+          "intent": "help"
         },
         {
           "text": "Only passing.",
           "next": "passing",
           "id": "only-passing",
           "intent": "reveal"
+        },
+        {
+          "text": "Has the palace a letter for Cyprus?",
+          "next": "letter-shipti",
+          "id": "ask-about-the-letter",
+          "intent": "probe"
         }
       ]
     },
@@ -257,8 +264,7 @@
           ],
           "next": "grain-delivered",
           "id": "i-have-two-measures",
-          "intent": "help",
-          "outcome": "You answer: I have two measures of grain for the palace. The choice is made, and it will be remembered."
+          "intent": "help"
         },
         {
           "text": "Give him the sealed tablet.",
@@ -283,7 +289,7 @@
           "next": "tablet-handed",
           "id": "give-him-the-tablet",
           "intent": "help",
-          "outcome": "You give him the sealed tablet. The choice is made, and it will be remembered."
+          "outcome": "You give him the sealed tablet."
         },
         {
           "text": "Refuse to say what is written on it.",
@@ -336,7 +342,7 @@
         "art.ugarit.hannu-board-down",
         "art.ugarit.hannu-signs"
       ],
-      "text": "He does not mention the tablet either. He looks at your hands, then at the gate, and writes nothing.\n\n\"You smell of smoke. The gate keeps its own accounts.\" He wets the reed, then puts it down. \"My son asked me once why the gate keeps **two ledgers**. I told him one is for the palace. He is at the harbor school now, learning to keep the other.\"",
+      "text": "The tablet goes unmentioned. He looks at your hands, then at the gate, and writes nothing.\n\n\"You smell of smoke. The gate keeps its own accounts.\" He wets the reed, then puts it down. \"My son asked me once why the gate keeps **two ledgers**. I told him one is for the palace. He is at the harbor school now, learning to keep the other.\"",
       "choices": [
         {
           "text": "Leave him to his board.",
@@ -411,6 +417,71 @@
           "next": null,
           "id": "leave-him-to-it",
           "intent": "deflect"
+        }
+      ]
+    },
+    "letter-shipti": {
+      "text": "He looks at the door before he answers. \"One. A sealed tablet for a woman named Shipti, at the inn below the copper yard. The seal is the palace's and the hand is mine. Put it in her hand and bring back her mark. Twelve shekels, and three back from you if it never leaves your bag.\"",
+      "beatArt": [
+        "art.ugarit.hannu-lamp"
+      ],
+      "choices": [
+        {
+          "text": "I will put it in her hand.",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.ugarit.letter-shipti"
+              }
+            }
+          ],
+          "next": null,
+          "id": "take-the-letter",
+          "intent": "help",
+          "outcome": "He sets the tablet in your palm and closes your fingers over it."
+        },
+        {
+          "text": "What is in it?",
+          "next": "letter-shipti-sealed",
+          "id": "ask-what-is-written",
+          "intent": "probe"
+        },
+        {
+          "text": "Not my errand.",
+          "next": null,
+          "id": "refuse-the-letter",
+          "intent": "deflect",
+          "outcome": "He puts the tablet back under the board without another word."
+        }
+      ]
+    },
+    "letter-shipti-sealed": {
+      "text": "\"A palace writes what it needs the other side to hear.\" He turns the tablet so the seal faces you. \"If you open it, it is not a letter any more. It is a broken seal and your name in a clerk's mouth.\"\n\nHe puts one finger on the seal and leaves it there until you look away.",
+      "beatArt": [
+        "art.ugarit.hannu-gate",
+        "art.ugarit.hannu-sealed"
+      ],
+      "choices": [
+        {
+          "text": "I will carry it sealed.",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.ugarit.letter-shipti"
+              }
+            }
+          ],
+          "next": null,
+          "id": "take-the-letter-sealed",
+          "intent": "help",
+          "outcome": "He gives you the tablet and does not watch you leave."
+        },
+        {
+          "text": "Then find another carrier.",
+          "next": null,
+          "id": "leave-the-letter",
+          "intent": "deflect",
+          "outcome": "He puts the tablet away and calls the next man forward."
         }
       ]
     }

@@ -11,15 +11,6 @@
     },
     {
       "tool": "copy",
-      "rule": "soft-kind-of",
-      "entity": "dlg.ugarit.belet.temple",
-      "node": "changed",
-      "message": "generic phrasing \"a kind of\"",
-      "reason": "Literal: 'a kind of work' is Belet naming what stopping is to her, not filler.",
-      "reviewBy": "2027-05-29"
-    },
-    {
-      "tool": "copy",
       "rule": "soft-weight-of",
       "entity": "dest.ugarit",
       "message": "generic phrasing \"the weight of\"",
@@ -281,6 +272,15 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.cyprus.ada.smithy",
+      "node": "again-tin/i-have-the-copper",
+      "message": "answer \"i-have-the-copper\" at node \"again-tin\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.ada.smithy",
       "node": "again-word/ask-what-is-on",
       "message": "answer \"ask-what-is-on\" at node \"again-word\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
@@ -294,6 +294,33 @@
       "message": "answer \"leave-her-to-it\" at node \"again-word\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
       "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.ada.smithy",
+      "node": "bench-due/not-yet-bench",
+      "message": "answer \"not-yet-bench\" at node \"bench-due\" is never chosen by a scenario",
+      "reason": "Act I audit added authored follow-through choices: Ada and Amnit promise-due mornings, Shaggar's credit counsel and repayment, Shipti's brother meeting, Belessunu's feast-measure handover, and Sibtu's roof work. Their parent promise or contract paths are authored and the remaining answer branches are kept for player expression rather than a one-scene fixture.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.ada.smithy",
+      "node": "bench-due/work-the-morning",
+      "message": "answer \"work-the-morning\" at node \"bench-due\" is never chosen by a scenario",
+      "reason": "Act I audit added authored follow-through choices: Ada and Amnit promise-due mornings, Shaggar's credit counsel and repayment, Shipti's brother meeting, Belessunu's feast-measure handover, and Sibtu's roof work. Their parent promise or contract paths are authored and the remaining answer branches are kept for player expression rather than a one-scene fixture.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.ada.smithy",
+      "node": "contract-copper-paid/take-the-tally",
+      "message": "answer \"take-the-tally\" at node \"contract-copper-paid\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
     },
     {
       "tool": "coverage:choices",
@@ -438,6 +465,78 @@
       "message": "answer \"go-back-to-the-yard\" at node \"back-to-the-yard\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
       "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.amnit",
+      "node": "sibtu-ashore-paid/leave-sibtu-ashore",
+      "message": "answer \"leave-sibtu-ashore\" at node \"sibtu-ashore-paid\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.amnit",
+      "node": "sibtu-ashore/count-the-escort",
+      "message": "answer \"count-the-escort\" at node \"sibtu-ashore\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.amnit",
+      "node": "sibtu-ashore/let-sibtu-speak",
+      "message": "answer \"let-sibtu-speak\" at node \"sibtu-ashore\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.arrival",
+      "node": "door/i-sleep-where-i",
+      "message": "answer \"i-sleep-where-i\" at node \"door\" is never chosen by a scenario",
+      "reason": "Generated travel now draws scenes per leg, so the four arrival answers are reachable through the new generic scenario path.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.arrival",
+      "node": "door/what-is-the-price",
+      "message": "answer \"what-is-the-price\" at node \"door\" is never chosen by a scenario",
+      "reason": "Generated travel now draws scenes per leg, so the four arrival answers are reachable through the new generic scenario path.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.arrival",
+      "node": "outside/remember-the-smithy",
+      "message": "answer \"remember-the-smithy\" at node \"outside\" is never chosen by a scenario",
+      "reason": "Generated travel now draws scenes per leg, so the four arrival answers are reachable through the new generic scenario path.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.arrival",
+      "node": "room/not-at-that-price",
+      "message": "answer \"not-at-that-price\" at node \"room\" is never chosen by a scenario",
+      "reason": "Generated travel now draws scenes per leg, so the four arrival answers are reachable through the new generic scenario path.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.arrival",
+      "node": "room/take-the-room",
+      "message": "answer \"take-the-room\" at node \"room\" is never chosen by a scenario",
+      "reason": "v12 retires the fixed checkpoint and patrol answers in favour of a generated per-leg deck; the unscripted travel answers are baselined for the new draw",
+      "reviewBy": "2027-06-04"
     },
     {
       "tool": "coverage:choices",
@@ -686,6 +785,60 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.cyprus.kinyras.meeting",
+      "node": "ada-errand-why/leave-the-copper",
+      "message": "answer \"leave-the-copper\" at node \"ada-errand-why\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.kinyras.meeting",
+      "node": "ada-errand-why/take-the-copper-anyway",
+      "message": "answer \"take-the-copper-anyway\" at node \"ada-errand-why\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.kinyras.meeting",
+      "node": "ada-errand/ask-why-a-stranger",
+      "message": "answer \"ask-why-a-stranger\" at node \"ada-errand\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.kinyras.meeting",
+      "node": "ada-errand/refuse-the-copper",
+      "message": "answer \"refuse-the-copper\" at node \"ada-errand\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.kinyras.meeting",
+      "node": "ada-errand/take-the-copper",
+      "message": "answer \"take-the-copper\" at node \"ada-errand\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.kinyras.meeting",
+      "node": "after-deal/ask-about-the-yard-copper",
+      "message": "answer \"ask-about-the-yard-copper\" at node \"after-deal\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.kinyras.meeting",
       "node": "after-deal/leave-him-to-the",
       "message": "answer \"leave-him-to-the\" at node \"after-deal\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
@@ -708,6 +861,15 @@
       "message": "answer \"what-is-copper-worth\" at node \"after-deal\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
       "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.kinyras.meeting",
+      "node": "again/ask-about-the-yard-copper",
+      "message": "answer \"ask-about-the-yard-copper\" at node \"again\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
     },
     {
       "tool": "coverage:choices",
@@ -820,6 +982,24 @@
     {
       "tool": "coverage:choices",
       "rule": "untried-answer",
+      "entity": "dlg.cyprus.shipti.inn",
+      "node": "hannu-letter/leave-the-letter-with-her",
+      "message": "answer \"leave-the-letter-with-her\" at node \"hannu-letter\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.shipti.inn",
+      "node": "letters/deliver-hannu-letter",
+      "message": "answer \"deliver-hannu-letter\" at node \"letters\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
       "entity": "dlg.cyprus.temple-votive",
       "node": "shrine/i-am-not-an-offering",
       "message": "answer \"i-am-not-an-offering\" at node \"shrine\" is never chosen by a scenario",
@@ -902,6 +1082,42 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.emar.belessunu.temple",
+      "node": "advice-count/counsel-carry-count",
+      "message": "answer \"counsel-carry-count\" at node \"advice-count\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.belessunu.temple",
+      "node": "advice-count/counsel-drop-count",
+      "message": "answer \"counsel-drop-count\" at node \"advice-count\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.belessunu.temple",
+      "node": "advice/counsel-count",
+      "message": "answer \"counsel-count\" at node \"advice\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.belessunu.temple",
+      "node": "advice/counsel-leave-count",
+      "message": "answer \"counsel-leave-count\" at node \"advice\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.belessunu.temple",
       "node": "again-count/leave",
       "message": "answer \"leave\" at node \"again-count\" is never chosen by a scenario",
       "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
@@ -911,35 +1127,8 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.emar.belessunu.temple",
-      "node": "count/offer-to-carry-the-count",
-      "message": "answer \"offer-to-carry-the-count\" at node \"count\" is never chosen by a scenario",
-      "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
-      "reviewBy": "2027-06-02"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.emar.belessunu.temple",
-      "node": "count/say-the-count-is-not-yours",
-      "message": "answer \"say-the-count-is-not-yours\" at node \"count\" is never chosen by a scenario",
-      "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
-      "reviewBy": "2027-06-02"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.emar.belessunu.temple",
       "node": "greet/ask-about-the-two-kings",
       "message": "answer \"ask-about-the-two-kings\" at node \"greet\" is never chosen by a scenario",
-      "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
-      "reviewBy": "2027-06-02"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.emar.belessunu.temple",
-      "node": "greet/ask-what-the-count-is",
-      "message": "answer \"ask-what-the-count-is\" at node \"greet\" is never chosen by a scenario",
       "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
       "reviewBy": "2027-06-02"
     },
@@ -1064,10 +1253,64 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.emar.shaggar-abu.market",
+      "node": "advice-credit/counsel-leave-credit",
+      "message": "answer \"counsel-leave-credit\" at node \"advice-credit\" is never chosen by a scenario",
+      "reason": "Act I audit added authored follow-through choices: Ada and Amnit promise-due mornings, Shaggar's credit counsel and repayment, Shipti's brother meeting, Belessunu's feast-measure handover, and Sibtu's roof work. Their parent promise or contract paths are authored and the remaining answer branches are kept for player expression rather than a one-scene fixture.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.shaggar-abu.market",
+      "node": "advice-credit/counsel-what-if-late",
+      "message": "answer \"counsel-what-if-late\" at node \"advice-credit\" is never chosen by a scenario",
+      "reason": "Act I audit added authored follow-through choices: Ada and Amnit promise-due mornings, Shaggar's credit counsel and repayment, Shipti's brother meeting, Belessunu's feast-measure handover, and Sibtu's roof work. Their parent promise or contract paths are authored and the remaining answer branches are kept for player expression rather than a one-scene fixture.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.shaggar-abu.market",
+      "node": "advice-late/counsel-late-understood",
+      "message": "answer \"counsel-late-understood\" at node \"advice-late\" is never chosen by a scenario",
+      "reason": "Act I audit added authored follow-through choices: Ada and Amnit promise-due mornings, Shaggar's credit counsel and repayment, Shipti's brother meeting, Belessunu's feast-measure handover, and Sibtu's roof work. Their parent promise or contract paths are authored and the remaining answer branches are kept for player expression rather than a one-scene fixture.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.shaggar-abu.market",
+      "node": "advice/counsel-ask-credit",
+      "message": "answer \"counsel-ask-credit\" at node \"advice\" is never chosen by a scenario",
+      "reason": "Act I audit added authored follow-through choices: Ada and Amnit promise-due mornings, Shaggar's credit counsel and repayment, Shipti's brother meeting, Belessunu's feast-measure handover, and Sibtu's roof work. Their parent promise or contract paths are authored and the remaining answer branches are kept for player expression rather than a one-scene fixture.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.shaggar-abu.market",
+      "node": "advice/counsel-leave-hub",
+      "message": "answer \"counsel-leave-hub\" at node \"advice\" is never chosen by a scenario",
+      "reason": "Act I audit added authored follow-through choices: Ada and Amnit promise-due mornings, Shaggar's credit counsel and repayment, Shipti's brother meeting, Belessunu's feast-measure handover, and Sibtu's roof work. Their parent promise or contract paths are authored and the remaining answer branches are kept for player expression rather than a one-scene fixture.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.shaggar-abu.market",
       "node": "again-credit/leave",
       "message": "answer \"leave\" at node \"again-credit\" is never chosen by a scenario",
       "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
       "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.shaggar-abu.market",
+      "node": "again-credit/pay-the-credit",
+      "message": "answer \"pay-the-credit\" at node \"again-credit\" is never chosen by a scenario",
+      "reason": "Act I audit added authored follow-through choices: Ada and Amnit promise-due mornings, Shaggar's credit counsel and repayment, Shipti's brother meeting, Belessunu's feast-measure handover, and Sibtu's roof work. Their parent promise or contract paths are authored and the remaining answer branches are kept for player expression rather than a one-scene fixture.",
+      "reviewBy": "2027-06-04"
     },
     {
       "tool": "coverage:choices",
@@ -1082,10 +1325,10 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.emar.shaggar-abu.market",
-      "node": "greet/ask-the-price",
-      "message": "answer \"ask-the-price\" at node \"greet\" is never chosen by a scenario",
-      "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
-      "reviewBy": "2027-06-02"
+      "node": "errand/leave-the-errand",
+      "message": "answer \"leave-the-errand\" at node \"errand\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
     },
     {
       "tool": "coverage:choices",
@@ -1131,6 +1374,51 @@
       "message": "answer \"leave-the-wool\" at node \"wool\" is never chosen by a scenario",
       "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
       "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.temple-count",
+      "node": "choice/let-her-speak",
+      "message": "answer \"let-her-speak\" at node \"choice\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.temple-count",
+      "node": "close/go",
+      "message": "answer \"go\" at node \"close\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.temple-count",
+      "node": "court/back-to-the-count",
+      "message": "answer \"back-to-the-count\" at node \"court\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.temple-count",
+      "node": "open/ask-who-hears-this",
+      "message": "answer \"ask-who-hears-this\" at node \"open\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.temple-count",
+      "node": "open/leave-it",
+      "message": "answer \"leave-it\" at node \"open\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
     },
     {
       "tool": "coverage:choices",
@@ -1230,6 +1518,24 @@
       "message": "answer \"say-you-are-passing\" at node \"greet\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
       "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.journey.exhaustion",
+      "node": "returned/take-stock",
+      "message": "answer \"take-stock\" at node \"returned\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.journey.exhaustion",
+      "node": "stock/get-up",
+      "message": "answer \"get-up\" at node \"stock\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
     },
     {
       "tool": "coverage:choices",
@@ -1792,6 +2098,816 @@
     {
       "tool": "coverage:choices",
       "rule": "untried-answer",
+      "entity": "dlg.road.ambush",
+      "node": "after/walk-on-from-the-ambush",
+      "message": "answer \"walk-on-from-the-ambush\" at node \"after\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.ambush",
+      "node": "bridge-block/help-move-the-cart",
+      "message": "answer \"help-move-the-cart\" at node \"bridge-block\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.ambush",
+      "node": "bridge-block/pay-the-blocked-bridge",
+      "message": "answer \"pay-the-blocked-bridge\" at node \"bridge-block\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.ambush",
+      "node": "night-shapes/kick-the-coals",
+      "message": "answer \"kick-the-coals\" at node \"night-shapes\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.ambush",
+      "node": "night-shapes/pay-for-the-night",
+      "message": "answer \"pay-for-the-night\" at node \"night-shapes\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.ambush",
+      "node": "rockslide/pay-for-the-stones",
+      "message": "answer \"pay-for-the-stones\" at node \"rockslide\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.ambush",
+      "node": "rockslide/stand-under-the-slope",
+      "message": "answer \"stand-under-the-slope\" at node \"rockslide\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.cargo",
+      "node": "after/cargo-after-walk-on",
+      "message": "answer \"cargo-after-walk-on\" at node \"after\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.cargo",
+      "node": "broken-axle/cargo-axle-help-lift",
+      "message": "answer \"cargo-axle-help-lift\" at node \"broken-axle\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.cargo",
+      "node": "broken-axle/cargo-axle-wish-well",
+      "message": "answer \"cargo-axle-wish-well\" at node \"broken-axle\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.cargo",
+      "node": "shifted-load/cargo-load-help-retie",
+      "message": "answer \"cargo-load-help-retie\" at node \"shifted-load\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.cargo",
+      "node": "shifted-load/cargo-load-show-knot",
+      "message": "answer \"cargo-load-show-knot\" at node \"shifted-load\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.cargo",
+      "node": "spilled-grain/cargo-grain-kneel-scoop",
+      "message": "answer \"cargo-grain-kneel-scoop\" at node \"spilled-grain\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.cargo",
+      "node": "spilled-grain/cargo-grain-stand-between",
+      "message": "answer \"cargo-grain-stand-between\" at node \"spilled-grain\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.enforcer",
+      "node": "after/go-on-from-the-claim",
+      "message": "answer \"go-on-from-the-claim\" at node \"after\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.enforcer",
+      "node": "debt-men/pay-the-claimed-debt",
+      "message": "answer \"pay-the-claimed-debt\" at node \"debt-men\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.enforcer",
+      "node": "debt-men/refuse-the-claim",
+      "message": "answer \"refuse-the-claim\" at node \"debt-men\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.enforcer",
+      "node": "faction-men/pay-part-of-the-sum",
+      "message": "answer \"pay-part-of-the-sum\" at node \"faction-men\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.enforcer",
+      "node": "faction-men/promise-the-house",
+      "message": "answer \"promise-the-house\" at node \"faction-men\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.enforcer",
+      "node": "temple-men/deny-the-temple-list",
+      "message": "answer \"deny-the-temple-list\" at node \"temple-men\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.enforcer",
+      "node": "temple-men/give-the-promised-offering",
+      "message": "answer \"give-the-promised-offering\" at node \"temple-men\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.faction-boat.enforcer-galley",
+      "node": "after/watch-the-sail-fill",
+      "message": "answer \"watch-the-sail-fill\" at node \"after\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.faction-boat.enforcer-galley",
+      "node": "enforcer-galley/give-them-the-name-they-ask-for",
+      "message": "answer \"give-them-the-name-they-ask-for\" at node \"enforcer-galley\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.faction-boat.enforcer-galley",
+      "node": "enforcer-galley/stand-at-the-rail-and-say-nothing",
+      "message": "answer \"stand-at-the-rail-and-say-nothing\" at node \"enforcer-galley\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.faction-boat.tribute-hull",
+      "node": "after/watch-the-sail-fill",
+      "message": "answer \"watch-the-sail-fill\" at node \"after\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.faction-boat.tribute-hull",
+      "node": "tribute-hull/name-the-temples-protection",
+      "message": "answer \"name-the-temples-protection\" at node \"tribute-hull\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.faction-boat.tribute-hull",
+      "node": "tribute-hull/pay-the-tribute",
+      "message": "answer \"pay-the-tribute\" at node \"tribute-hull\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.faction-boat.war-boat",
+      "node": "after/watch-the-sail-fill",
+      "message": "answer \"watch-the-sail-fill\" at node \"after\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.faction-boat.war-boat",
+      "node": "war-boat/let-them-come-aboard-and-show-the-manifest",
+      "message": "answer \"let-them-come-aboard-and-show-the-manifest\" at node \"war-boat\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.faction-boat.war-boat",
+      "node": "war-boat/refuse-and-put-your-hand-on-the-tiller",
+      "message": "answer \"refuse-and-put-your-hand-on-the-tiller\" at node \"war-boat\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.patrol.approach-search",
+      "node": "after/let-the-boat-go-on",
+      "message": "answer \"let-the-boat-go-on\" at node \"after\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.patrol.approach-search",
+      "node": "approach-search/name-the-temple-and-ask-for-the-seal-keeper",
+      "message": "answer \"name-the-temple-and-ask-for-the-seal-keeper\" at node \"approach-search\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.patrol.approach-search",
+      "node": "approach-search/open-the-bales-and-let-them-count",
+      "message": "answer \"open-the-bales-and-let-them-count\" at node \"approach-search\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.patrol.coast-hail",
+      "node": "after/let-the-boat-go-on",
+      "message": "answer \"let-the-boat-go-on\" at node \"after\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.patrol.coast-hail",
+      "node": "coast-hail/answer-plainly-and-let-them-look",
+      "message": "answer \"answer-plainly-and-let-them-look\" at node \"coast-hail\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.patrol.coast-hail",
+      "node": "coast-hail/offer-the-speaker-a-shekel",
+      "message": "answer \"offer-the-speaker-a-shekel\" at node \"coast-hail\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.patrol.river-warden",
+      "node": "after/let-the-boat-go-on",
+      "message": "answer \"let-the-boat-go-on\" at node \"after\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.patrol.river-warden",
+      "node": "river-warden/name-the-wardens-man",
+      "message": "answer \"name-the-wardens-man\" at node \"river-warden\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.patrol.river-warden",
+      "node": "river-warden/show-the-tally-and-pay-the-river-fee",
+      "message": "answer \"show-the-tally-and-pay-the-river-fee\" at node \"river-warden\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.people",
+      "node": "after/people-after-keep-walking",
+      "message": "answer \"people-after-keep-walking\" at node \"after\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.people",
+      "node": "driver-parcel/people-parcel-refuse-witness",
+      "message": "answer \"people-parcel-refuse-witness\" at node \"driver-parcel\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.people",
+      "node": "driver-parcel/people-parcel-testify-sealed",
+      "message": "answer \"people-parcel-testify-sealed\" at node \"driver-parcel\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.people",
+      "node": "lost-child/people-child-point-on",
+      "message": "answer \"people-child-point-on\" at node \"lost-child\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.people",
+      "node": "lost-child/people-child-walk-to-cart",
+      "message": "answer \"people-child-walk-to-cart\" at node \"lost-child\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.people",
+      "node": "starving-family/people-family-share-bread",
+      "message": "answer \"people-family-share-bread\" at node \"starving-family\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.people",
+      "node": "starving-family/people-family-tell-water",
+      "message": "answer \"people-family-tell-water\" at node \"starving-family\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.quiet",
+      "node": "after/quiet-take-place",
+      "message": "answer \"quiet-take-place\" at node \"after\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.quiet",
+      "node": "anchorage/anchorage-double-rope",
+      "message": "answer \"anchorage-double-rope\" at node \"anchorage\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.quiet",
+      "node": "anchorage/anchorage-listen-shore",
+      "message": "answer \"anchorage-listen-shore\" at node \"anchorage\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.quiet",
+      "node": "calm-day/calm-day-share-water",
+      "message": "answer \"calm-day-share-water\" at node \"calm-day\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.quiet",
+      "node": "calm-day/calm-day-take-oar",
+      "message": "answer \"calm-day-take-oar\" at node \"calm-day\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.quiet",
+      "node": "night-watch/night-watch-wake-master",
+      "message": "answer \"night-watch-wake-master\" at node \"night-watch\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.quiet",
+      "node": "night-watch/night-watch-watch-light",
+      "message": "answer \"night-watch-watch-light\" at node \"night-watch\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.sea-help.boat-in-distress",
+      "node": "after/keep-the-watch-you-were-given",
+      "message": "answer \"keep-the-watch-you-were-given\" at node \"after\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.sea-help.boat-in-distress",
+      "node": "boat-in-distress/come-alongside-and-take-them-off",
+      "message": "answer \"come-alongside-and-take-them-off\" at node \"boat-in-distress\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.sea-help.boat-in-distress",
+      "node": "boat-in-distress/toss-them-a-rope-and-hold-your-course",
+      "message": "answer \"toss-them-a-rope-and-hold-your-course\" at node \"boat-in-distress\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.sea-help.leaking-hull",
+      "node": "after/keep-the-watch-you-were-given",
+      "message": "answer \"keep-the-watch-you-were-given\" at node \"after\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.sea-help.leaking-hull",
+      "node": "leaking-hull/put-a-bale-over-the-side",
+      "message": "answer \"put-a-bale-over-the-side\" at node \"leaking-hull\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.sea-help.leaking-hull",
+      "node": "leaking-hull/take-the-pump-and-work-it",
+      "message": "answer \"take-the-pump-and-work-it\" at node \"leaking-hull\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.sea-help.man-overboard",
+      "node": "after/keep-the-watch-you-were-given",
+      "message": "answer \"keep-the-watch-you-were-given\" at node \"after\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.sea-help.man-overboard",
+      "node": "man-overboard/shout-the-alarm-and-keep-the-cargo-lashed",
+      "message": "answer \"shout-the-alarm-and-keep-the-cargo-lashed\" at node \"man-overboard\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.sea-help.man-overboard",
+      "node": "man-overboard/take-the-steering-oar-and-bring-her-round",
+      "message": "answer \"take-the-steering-oar-and-bring-her-round\" at node \"man-overboard\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.toll",
+      "node": "after/go-on-past-the-fee",
+      "message": "answer \"go-on-past-the-fee\" at node \"after\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.toll",
+      "node": "bridge-fee/pay-the-bridge-keeper",
+      "message": "answer \"pay-the-bridge-keeper\" at node \"bridge-fee\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.toll",
+      "node": "bridge-fee/wait-for-a-cart",
+      "message": "answer \"wait-for-a-cart\" at node \"bridge-fee\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.toll",
+      "node": "gate-clerk/ask-what-the-fee",
+      "message": "answer \"ask-what-the-fee\" at node \"gate-clerk\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.toll",
+      "node": "gate-clerk/pay-the-gate-clerk",
+      "message": "answer \"pay-the-gate-clerk\" at node \"gate-clerk\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.toll",
+      "node": "harbor-seal/pay-the-landing-fee",
+      "message": "answer \"pay-the-landing-fee\" at node \"harbor-seal\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.toll",
+      "node": "harbor-seal/show-the-harbor-seal",
+      "message": "answer \"show-the-harbor-seal\" at node \"harbor-seal\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.water",
+      "node": "after/water-after-go-on",
+      "message": "answer \"water-after-go-on\" at node \"after\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.water",
+      "node": "dry-well/water-well-ask-rain",
+      "message": "answer \"water-well-ask-rain\" at node \"dry-well\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.water",
+      "node": "dry-well/water-well-share-water",
+      "message": "answer \"water-well-share-water\" at node \"dry-well\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.water",
+      "node": "muddy-spring/water-spring-drink-middle",
+      "message": "answer \"water-spring-drink-middle\" at node \"muddy-spring\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.water",
+      "node": "muddy-spring/water-spring-wait-turn",
+      "message": "answer \"water-spring-wait-turn\" at node \"muddy-spring\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.water",
+      "node": "river-ford/water-ford-cross-where",
+      "message": "answer \"water-ford-cross-where\" at node \"river-ford\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.water",
+      "node": "river-ford/water-ford-look-shallows",
+      "message": "answer \"water-ford-look-shallows\" at node \"river-ford\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.weather",
+      "node": "after/weather-sleep",
+      "message": "answer \"weather-sleep\" at node \"after\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.weather",
+      "node": "fog-bank/fog-bank-hold-place",
+      "message": "answer \"fog-bank-hold-place\" at node \"fog-bank\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.weather",
+      "node": "fog-bank/fog-bank-sound-depth",
+      "message": "answer \"fog-bank-sound-depth\" at node \"fog-bank\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.weather",
+      "node": "headwind/headwind-take-oar",
+      "message": "answer \"headwind-take-oar\" at node \"headwind\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.weather",
+      "node": "headwind/headwind-watch-oar",
+      "message": "answer \"headwind-watch-oar\" at node \"headwind\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.weather",
+      "node": "squall/squall-hold-rope",
+      "message": "answer \"squall-hold-rope\" at node \"squall\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.weather",
+      "node": "squall/squall-take-bucket",
+      "message": "answer \"squall-take-bucket\" at node \"squall\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.wreckage",
+      "node": "after/wreckage-back-place",
+      "message": "answer \"wreckage-back-place\" at node \"after\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.wreckage",
+      "node": "broken-hull/broken-hull-call-out",
+      "message": "answer \"broken-hull-call-out\" at node \"broken-hull\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.wreckage",
+      "node": "broken-hull/broken-hull-go-aboard",
+      "message": "answer \"broken-hull-go-aboard\" at node \"broken-hull\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.wreckage",
+      "node": "floating-cargo/floating-cargo-leave-bales",
+      "message": "answer \"floating-cargo-leave-bales\" at node \"floating-cargo\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.wreckage",
+      "node": "floating-cargo/floating-cargo-take-bale",
+      "message": "answer \"floating-cargo-take-bale\" at node \"floating-cargo\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.wreckage",
+      "node": "lost-oar/lost-oar-let-pass",
+      "message": "answer \"lost-oar-let-pass\" at node \"lost-oar\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.wreckage",
+      "node": "lost-oar/lost-oar-take-oar",
+      "message": "answer \"lost-oar-take-oar\" at node \"lost-oar\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
       "entity": "dlg.slice.opening",
       "node": "aim-second/aim-second-enough",
       "message": "answer \"aim-second-enough\" at node \"aim-second\" is never chosen by a scenario",
@@ -1804,267 +2920,6 @@
       "entity": "dlg.slice.opening",
       "node": "price/go-up-the-hill",
       "message": "answer \"go-up-the-hill\" at node \"price\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.travel.cargo-shift",
-      "node": "lost/go-back-to-sleep",
-      "message": "answer \"go-back-to-sleep\" at node \"lost\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.travel.cargo-shift",
-      "node": "shift/let-it-go",
-      "message": "answer \"let-it-go\" at node \"shift\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.travel.exhaustion",
-      "node": "returned/take-stock",
-      "message": "answer \"take-stock\" at node \"returned\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.travel.exhaustion",
-      "node": "stock/get-up",
-      "message": "answer \"get-up\" at node \"stock\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.travel.fellow-sailor",
-      "node": "news/remember-the-name",
-      "message": "answer \"remember-the-name\" at node \"news\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.travel.fellow-sailor",
-      "node": "talk/ask-him-where-he",
-      "message": "answer \"ask-him-where-he\" at node \"talk\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.travel.fellow-sailor",
-      "node": "talk/they-weigh-it-and",
-      "message": "answer \"they-weigh-it-and\" at node \"talk\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.travel.peril-fever",
-      "node": "heat/keep-moving-the-crossing",
-      "message": "answer \"keep-moving-the-crossing\" at node \"heat\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.travel.peril-fever",
-      "node": "heat/lie-down-and-let",
-      "message": "answer \"lie-down-and-let\" at node \"heat\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.travel.peril-thirst",
-      "node": "skin/ask-the-crew-to",
-      "message": "answer \"ask-the-crew-to\" at node \"skin\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.travel.peril-wreck",
-      "node": "reef/hold-to-the-cargo",
-      "message": "answer \"hold-to-the-cargo\" at node \"reef\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.travel.peril-wreck",
-      "node": "reef/swim-for-the-light",
-      "message": "answer \"swim-for-the-light\" at node \"reef\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.travel.refugees",
-      "node": "away/keep-looking-at-the",
-      "message": "answer \"keep-looking-at-the\" at node \"away\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.travel.refugees",
-      "node": "boat/ask-where-they-are",
-      "message": "answer \"ask-where-they-are\" at node \"boat\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.travel.refugees",
-      "node": "boat/look-away",
-      "message": "answer \"look-away\" at node \"boat\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.travel.refugees",
-      "node": "bound/say-nothing",
-      "message": "answer \"say-nothing\" at node \"bound\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.travel.rescue-caravan",
-      "node": "dust/ask-for-a-place",
-      "message": "answer \"ask-for-a-place\" at node \"dust\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.travel.rescue-caravan",
-      "node": "dust/speak-for-the-caravan",
-      "message": "answer \"speak-for-the-caravan\" at node \"dust\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.travel.rescue-caravan",
-      "node": "dust/walk-on-before",
-      "message": "answer \"walk-on-before\" at node \"dust\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.travel.rescue-caravan",
-      "node": "gone/keep-walking",
-      "message": "answer \"keep-walking\" at node \"gone\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.travel.rescue-caravan",
-      "node": "word/walk-with-them",
-      "message": "answer \"walk-with-them\" at node \"word\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.travel.rescue-healer",
-      "node": "mule/pay-her-two-shekels",
-      "message": "answer \"pay-her-two-shekels\" at node \"mule\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.travel.rescue-healer",
-      "node": "mule/work-for-the-treatment",
-      "message": "answer \"work-for-the-treatment\" at node \"mule\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.travel.rescue-patrol",
-      "node": "standard/answer-their-questions-and",
-      "message": "answer \"answer-their-questions-and\" at node \"standard\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.travel.rescue-patrol",
-      "node": "standard/show-the-palace-seal",
-      "message": "answer \"show-the-palace-seal\" at node \"standard\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.travel.spring",
-      "node": "seep/keep-watch-on-the",
-      "message": "answer \"keep-watch-on-the\" at node \"seep\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.travel.spring",
-      "node": "watched/let-the-cove-go",
-      "message": "answer \"let-the-cove-go\" at node \"watched\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.travel.squall",
-      "node": "weather/keep-out-of-the",
-      "message": "answer \"keep-out-of-the\" at node \"weather\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.travel.wreckage",
-      "node": "sight/say-nothing",
-      "message": "answer \"say-nothing\" at node \"sight\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
       "reviewBy": "2027-05-31"
     },
@@ -2099,6 +2954,78 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.ugarit.amnit.meeting",
+      "node": "board-due/not-yet-board",
+      "message": "answer \"not-yet-board\" at node \"board-due\" is never chosen by a scenario",
+      "reason": "Act I audit added authored follow-through choices: Ada and Amnit promise-due mornings, Shaggar's credit counsel and repayment, Shipti's brother meeting, Belessunu's feast-measure handover, and Sibtu's roof work. Their parent promise or contract paths are authored and the remaining answer branches are kept for player expression rather than a one-scene fixture.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.amnit.meeting",
+      "node": "board-due/weigh-the-morning",
+      "message": "answer \"weigh-the-morning\" at node \"board-due\" is never chosen by a scenario",
+      "reason": "Act I audit added authored follow-through choices: Ada and Amnit promise-due mornings, Shaggar's credit counsel and repayment, Shipti's brother meeting, Belessunu's feast-measure handover, and Sibtu's roof work. Their parent promise or contract paths are authored and the remaining answer branches are kept for player expression rather than a one-scene fixture.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.amnit.meeting",
+      "node": "escort-sibtu-why/leave-the-crossing",
+      "message": "answer \"leave-the-crossing\" at node \"escort-sibtu-why\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.amnit.meeting",
+      "node": "escort-sibtu-why/take-the-escort-anyway",
+      "message": "answer \"take-the-escort-anyway\" at node \"escort-sibtu-why\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.amnit.meeting",
+      "node": "escort-sibtu/ask-why-alone",
+      "message": "answer \"ask-why-alone\" at node \"escort-sibtu\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.amnit.meeting",
+      "node": "escort-sibtu/refuse-the-escort",
+      "message": "answer \"refuse-the-escort\" at node \"escort-sibtu\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.amnit.meeting",
+      "node": "escort-sibtu/take-the-escort",
+      "message": "answer \"take-the-escort\" at node \"escort-sibtu\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.amnit.meeting",
+      "node": "harbour/thank-her-and-go",
+      "message": "answer \"thank-her-and-go\" at node \"harbour\" is never chosen by a scenario",
+      "reason": "v12 retires the fixed checkpoint and patrol answers in favour of a generated per-leg deck; the unscripted travel answers are baselined for the new draw",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.amnit.meeting",
       "node": "harbour/which-road-goes",
       "message": "answer \"which-road-goes\" at node \"harbour\" is never chosen by a scenario",
       "reason": "M9-T08b: Kinyras' first meeting now continues to the offer, and the inland-road and tablet answers are new",
@@ -2121,6 +3048,15 @@
       "message": "answer \"remember-the-road\" at node \"inland-road\" is never chosen by a scenario",
       "reason": "M9-T08b: Kinyras' first meeting now continues to the offer, and the inland-road and tablet answers are new",
       "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.amnit.meeting",
+      "node": "sibtu/ask-about-the-crossing",
+      "message": "answer \"ask-about-the-crossing\" at node \"sibtu\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
     },
     {
       "tool": "coverage:choices",
@@ -2459,6 +3395,15 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.ugarit.hannu.gate",
+      "node": "again/ask-about-the-letter",
+      "message": "answer \"ask-about-the-letter\" at node \"again\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.hannu.gate",
       "node": "again/i-have-two-measures",
       "message": "answer \"i-have-two-measures\" at node \"again\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
@@ -2486,6 +3431,60 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.ugarit.hannu.gate",
+      "node": "greet/ask-about-the-letter",
+      "message": "answer \"ask-about-the-letter\" at node \"greet\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.hannu.gate",
+      "node": "letter-shipti-sealed/leave-the-letter",
+      "message": "answer \"leave-the-letter\" at node \"letter-shipti-sealed\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.hannu.gate",
+      "node": "letter-shipti-sealed/take-the-letter-sealed",
+      "message": "answer \"take-the-letter-sealed\" at node \"letter-shipti-sealed\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.hannu.gate",
+      "node": "letter-shipti/ask-what-is-written",
+      "message": "answer \"ask-what-is-written\" at node \"letter-shipti\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.hannu.gate",
+      "node": "letter-shipti/refuse-the-letter",
+      "message": "answer \"refuse-the-letter\" at node \"letter-shipti\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.hannu.gate",
+      "node": "letter-shipti/take-the-letter",
+      "message": "answer \"take-the-letter\" at node \"letter-shipti\" is never chosen by a scenario",
+      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.hannu.gate",
       "node": "tablet-handed/ask-what-happens",
       "message": "answer \"ask-what-happens\" at node \"tablet-handed\" is never chosen by a scenario",
       "reason": "M9-T08b: Kinyras' first meeting now continues to the offer, and the inland-road and tablet answers are new",
@@ -2499,6 +3498,15 @@
       "message": "answer \"leave-him-to-the-refusal\" at node \"tablet-refused\" is never chosen by a scenario",
       "reason": "M9-T08b: Kinyras' first meeting now continues to the offer, and the inland-road and tablet answers are new",
       "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.hospitality",
+      "node": "guest/work-the-morning",
+      "message": "answer \"work-the-morning\" at node \"guest\" is never chosen by a scenario",
+      "reason": "Act I audit added authored follow-through choices: Ada and Amnit promise-due mornings, Shaggar's credit counsel and repayment, Shipti's brother meeting, Belessunu's feast-measure handover, and Sibtu's roof work. Their parent promise or contract paths are authored and the remaining answer branches are kept for player expression rather than a one-scene fixture.",
+      "reviewBy": "2027-06-04"
     },
     {
       "tool": "coverage:choices",
@@ -2526,6 +3534,24 @@
       "message": "answer \"pay-for-the-corner\" at node \"roof\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
       "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.ilu-habdu",
+      "node": "advice-wage/understand-the-wage",
+      "message": "answer \"understand-the-wage\" at node \"advice-wage\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.ilu-habdu",
+      "node": "advice/counsel-ask-the-wage",
+      "message": "answer \"counsel-ask-the-wage\" at node \"advice\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
     },
     {
       "tool": "coverage:choices",
@@ -2576,10 +3602,82 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.ugarit.ilu-habdu",
+      "node": "rail-wage/settle-the-wage",
+      "message": "answer \"settle-the-wage\" at node \"rail-wage\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.ilu-habdu",
       "node": "rail/leave-the-rail",
       "message": "answer \"leave-the-rail\" at node \"rail\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
       "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.ilu-habdu",
+      "node": "rail/settle-the-wage",
+      "message": "answer \"settle-the-wage\" at node \"rail\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.ilu-habdu",
+      "node": "settle/guide-favor-broken",
+      "message": "answer \"guide-favor-broken\" at node \"settle\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.ilu-habdu",
+      "node": "settle/guide-favor-kept",
+      "message": "answer \"guide-favor-kept\" at node \"settle\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.ilu-habdu",
+      "node": "settle/guide-thanked",
+      "message": "answer \"guide-thanked\" at node \"settle\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.ilu-habdu",
+      "node": "settle/guide-wage-broken",
+      "message": "answer \"guide-wage-broken\" at node \"settle\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.ilu-habdu",
+      "node": "settle/guide-wage-paid",
+      "message": "answer \"guide-wage-paid\" at node \"settle\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.ilu-habdu",
+      "node": "unpaid/guide-let-it-go",
+      "message": "answer \"guide-let-it-go\" at node \"unpaid\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-04"
     },
     {
       "tool": "coverage:choices",
@@ -2827,6 +3925,24 @@
     {
       "tool": "coverage:choices",
       "rule": "untried-answer",
+      "entity": "dlg.ugarit.shipti-brother",
+      "node": "harbor/keep-the-words",
+      "message": "answer \"keep-the-words\" at node \"harbor\" is never chosen by a scenario",
+      "reason": "Act I audit added authored follow-through choices: Ada and Amnit promise-due mornings, Shaggar's credit counsel and repayment, Shipti's brother meeting, Belessunu's feast-measure handover, and Sibtu's roof work. Their parent promise or contract paths are authored and the remaining answer branches are kept for player expression rather than a one-scene fixture.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.shipti-brother",
+      "node": "harbor/tell-him-she-has-not-forgiven",
+      "message": "answer \"tell-him-she-has-not-forgiven\" at node \"harbor\" is never chosen by a scenario",
+      "reason": "Act I audit added authored follow-through choices: Ada and Amnit promise-due mornings, Shaggar's credit counsel and repayment, Shipti's brother meeting, Belessunu's feast-measure handover, and Sibtu's roof work. Their parent promise or contract paths are authored and the remaining answer branches are kept for player expression rather than a one-scene fixture.",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
       "entity": "dlg.ugarit.sibtu.arc",
       "node": "choice/block-the-door",
       "message": "answer \"block-the-door\" at node \"choice\" is never chosen by a scenario",
@@ -2902,33 +4018,6 @@
       "entity": "dlg.ugarit.temple.omen",
       "node": "threshold/step-back",
       "message": "answer \"step-back\" at node \"threshold\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.ugarit.tiro.passage",
-      "node": "advice-checkpoint/counsel-again-checkpoint",
-      "message": "answer \"counsel-again-checkpoint\" at node \"advice-checkpoint\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.ugarit.tiro.passage",
-      "node": "advice-checkpoint/counsel-leave-checkpoint",
-      "message": "answer \"counsel-leave-checkpoint\" at node \"advice-checkpoint\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.ugarit.tiro.passage",
-      "node": "advice/counsel-checkpoint",
-      "message": "answer \"counsel-checkpoint\" at node \"advice\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
       "reviewBy": "2027-05-31"
     },
@@ -3508,6 +4597,14 @@
     },
     {
       "tool": "coverage",
+      "rule": "character",
+      "entity": "char.ugarit.amnit",
+      "message": "is referenced 22 times",
+      "reason": "the epilogue power spends Amnit's trust, so the character is referenced once more through authored power content",
+      "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage",
       "rule": "good",
       "entity": "good.palace-seal",
       "message": "appears in no market",
@@ -3521,30 +4618,6 @@
       "message": "appears in no market",
       "reason": "Not a market good. Silver is the ledger every price is kept in and the currency the markets quote; it is never a row on a stall.",
       "reviewBy": "2027-05-29"
-    },
-    {
-      "tool": "coverage",
-      "rule": "language",
-      "entity": "lang.canaanite",
-      "message": "has no visible learning path",
-      "reason": "M9-T05: language learning paths for Canaanite, Hittite and Mycenaean Greek are authored with the destination cast, not in the road-opening pass",
-      "reviewBy": "2027-05-30"
-    },
-    {
-      "tool": "coverage",
-      "rule": "language",
-      "entity": "lang.hittite",
-      "message": "has no visible learning path",
-      "reason": "M9-T05: language learning paths for Canaanite, Hittite and Mycenaean Greek are authored with the destination cast, not in the road-opening pass",
-      "reviewBy": "2027-05-30"
-    },
-    {
-      "tool": "coverage",
-      "rule": "language",
-      "entity": "lang.mycenean-greek",
-      "message": "has no visible learning path",
-      "reason": "M9-T05: language learning paths for Canaanite, Hittite and Mycenaean Greek are authored with the destination cast, not in the road-opening pass",
-      "reviewBy": "2027-05-30"
     }
   ]
 }

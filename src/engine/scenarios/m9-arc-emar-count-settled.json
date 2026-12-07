@@ -1,0 +1,76 @@
+{
+  "id": "scenario.m9.arc.emar.count.settled",
+  "seed": "m9-arc-emar-count-settled",
+  "start": {
+    "date": "1230-05-01",
+    "location": "dest.emar",
+    "money": 20,
+    "capacity": 40,
+    "health": 8
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.emar.belessunu"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-the-count-is",
+      "dialogue": "dlg.emar.belessunu.temple",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "offer-to-carry-the-count",
+      "dialogue": "dlg.emar.belessunu.temple",
+      "node": "count"
+    },
+    {
+      "kind": "presentArcScene",
+      "arc": "arc.emar.temple-count"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "lay-the-count",
+      "dialogue": "dlg.emar.temple-count",
+      "node": "open"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "speak-the-count",
+      "dialogue": "dlg.emar.temple-count",
+      "node": "choice"
+    },
+    {
+      "kind": "runDirector"
+    },
+    {
+      "kind": "presentArcScene",
+      "arc": "arc.emar.temple-count"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave",
+      "dialogue": "dlg.emar.temple-count.settled",
+      "node": "settled"
+    }
+  ],
+  "assert": [
+    {
+      "path": "player.flags.emar.count-told",
+      "equals": true
+    },
+    {
+      "path": "narrative.pending",
+      "equals": null
+    },
+    {
+      "path": "narrative.arcStates.arc.emar.temple-count.current",
+      "equals": "settled"
+    },
+    {
+      "path": "narrative.promises.0.status",
+      "equals": "settled"
+    }
+  ]
+}

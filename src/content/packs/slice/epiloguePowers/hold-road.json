@@ -1,0 +1,27 @@
+{
+  "id": "power.epilogue.hold-road",
+  "title": "Hold the road open",
+  "text": "You keep the Cyprus road open until dawn. It costs six shekels and a night of walking, and the Hattusa court will hear of it.",
+  "act": "epilogue",
+  "costs": {
+    "silver": 6,
+    "days": 1
+  },
+  "effects": [
+    {
+      "unlockRoute": "route.ugarit-cyprus"
+    },
+    {
+      "flag": "power.road-held"
+    }
+  ],
+  "review": {
+    "owner": "narrative owner",
+    "note": "The road stays open one night; the cost is silver and a night, never a stat."
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": []
+  },
+  "costText": "Costs 6 silver and 1 day."
+}

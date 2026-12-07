@@ -32,22 +32,6 @@
     "money": -5
   },
   {
-    "id": "checkpoint-4",
-    "description": "The argued crossing toll is four shekels.",
-    "dialogue": "dlg.travel.checkpoint",
-    "node": "hail",
-    "choice": "argue-the-toll-in",
-    "money": -4
-  },
-  {
-    "id": "rope-4",
-    "description": "The wreck rope is sold for four shekels.",
-    "dialogue": "dlg.travel.wreckage",
-    "node": "sight",
-    "choice": "take-the-rope",
-    "money": 4
-  },
-  {
     "id": "route-unlock",
     "description": "Tiro's booking unlocks the Ugarit-Cyprus route.",
     "dialogue": "dlg.ugarit.tiro.passage",

@@ -1,0 +1,55 @@
+{
+  "id": "conflict.wild.lion",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "A lion on the road",
+  "enemy": {
+    "id": "enemy.wild.lion",
+    "name": "A lion",
+    "kind": "predator",
+    "body": 5,
+    "wits": 3,
+    "presence": 4,
+    "morale": 5,
+    "condition": 5
+  },
+  "feint": {
+    "line": "You step aside; it turns with you."
+  },
+  "strike": {
+    "line": "You bring the staff across its shoulder."
+  },
+  "sand": {
+    "line": "You throw dust; it shakes its head."
+  },
+  "ranged": {
+    "line": "You throw from across the road."
+  },
+  "guard": {
+    "line": "You hold the staff across and wait."
+  },
+  "variants": [
+    {
+      "id": "variant.wild.lion.dusk",
+      "weight": 2,
+      "title": "A lion at dusk",
+      "text": "It stands in the road and does not move."
+    },
+    {
+      "id": "variant.wild.lion.spring",
+      "weight": 1,
+      "when": {
+        "season": "season.spring"
+      },
+      "title": "A lion in spring",
+      "text": "It is thin from winter and close to the road."
+    }
+  ],
+  "loot": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 road dossiers, general"
+    ]
+  }
+}

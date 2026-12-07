@@ -8,12 +8,12 @@
     {
       "name": "shekel",
       "shekels": 1,
-      "note": "The traveller's own ledger and the smallest unit the market names."
+      "note": "The traveler's own ledger and the smallest unit the market names."
     },
     {
       "name": "mina",
       "shekels": 60,
-      "note": "Cargo weight, not a coin; sixty shekels by the harbour's reckoning."
+      "note": "Cargo weight, not a coin; sixty shekels by the harbor's reckoning."
     }
   ],
   "coinage": false,

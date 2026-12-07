@@ -1,0 +1,62 @@
+{
+  "id": "dlg.road.sea-help.man-overboard",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "start": "man-overboard",
+  "nodes": {
+    "man-overboard": {
+      "text": "A boy goes over the side between the hulls. He comes up once, close, and the wash takes him under again. The crew are shouting at the sail and at each other, and nobody has hold of a rope.",
+      "beatArt": [
+        "art.travel.wet-rope"
+      ],
+      "choices": [
+        {
+          "id": "take-the-steering-oar-and-bring-her-round",
+          "intent": "help",
+          "text": "Take the steering oar and bring her round.",
+          "effects": [
+            {
+              "health": -1
+            },
+            {
+              "flag": "helped.sea.man"
+            }
+          ],
+          "outcome": "You take the steering oar and bring her round.",
+          "next": "after"
+        },
+        {
+          "id": "shout-the-alarm-and-keep-the-cargo-lashed",
+          "intent": "deflect",
+          "text": "Shout the alarm and keep the cargo lashed.",
+          "effects": [
+            {
+              "flag": "passed.sea.drowned"
+            }
+          ],
+          "outcome": "You shout the alarm and keep the cargo lashed. The crew hears you.",
+          "next": "after"
+        }
+      ]
+    },
+    "after": {
+      "text": "The man who went over sits wrapped in a sail, and the crew step around him. The master counts the crew and does not write the number down. The man who went over sits wrapped in a sail, and nobody speaks of the morning.",
+      "beatArt": [
+        "art.travel.crew-bow"
+      ],
+      "choices": [
+        {
+          "id": "keep-the-watch-you-were-given",
+          "intent": "reveal",
+          "text": "Keep the watch you were given.",
+          "next": null
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "Help and refusal at sea are ordinary choices; this boat, its crew and the boy are invented."
+  }
+}

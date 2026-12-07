@@ -1,6 +1,6 @@
 {
   "meta": {
-    "saveVersion": 18,
+    "saveVersion": 24,
     "engineVersion": "0.1.0",
     "contentVersions": {},
     "seed": "v0-golden",
@@ -41,6 +41,7 @@
     "health": 8,
     "food": 5,
     "water": 5,
+    "honor": 50,
     "afflictions": [],
     "transport": "transport.on-foot",
     "languages": {},
@@ -75,7 +76,12 @@
     "pending": null,
     "journey": null,
     "booking": null,
-    "storyletCooldowns": {}
+    "storyletCooldowns": {},
+    "conflict": null,
+    "wild": null,
+    "witness": null,
+    "power": null,
+    "collapse": null
   },
   "rng": {
     "market": 331463759,

@@ -11,6 +11,12 @@
   "entries": [
     {
       "when": {
+        "promiseOpen": "promise.law.amnit"
+      },
+      "node": "board-due"
+    },
+    {
+      "when": {
         "flag": "amnit.harbour"
       },
       "node": "again-harbour"
@@ -107,7 +113,7 @@
         "art.ugarit.market",
         "art.ugarit.amnit"
       ],
-      "text": "\"The board's copy,\" she says, without turning from her scale. \"Hannu writes one and keeps one. Bring me the one he keeps, and do not tell him I asked. The clerk at the end of the row will not stop you if he is not looking.\"\n\nShe sets a weight down. \"A morning. Not a favour. A favour would make us even, and I do not want us even.\"",
+      "text": "\"A morning at the scale,\" she says, without turning from it. \"You stand where buyers see your hands, weigh what I name, and do not argue the beam. The clerk at the end of the row will write nothing, because you are not selling.\"\n\nShe sets a weight down. \"A morning, not a favor. A favor would make us even, and I do not want us even.\"",
       "choices": [
         {
           "id": "counsel-again-board",
@@ -123,6 +129,43 @@
         }
       ],
       "resolves": "promise.law.amnit"
+    },
+    "board-due": {
+      "beatArt": [
+        "art.ugarit.market",
+        "art.ugarit.amnit"
+      ],
+      "text": "The board is under the scale and Amnit is already standing where the buyers can see her hands. The apron is folded on the counter, waiting.\n\n\"You said a morning,\" she says. \"The morning is here.\"",
+      "choices": [
+        {
+          "id": "weigh-the-morning",
+          "intent": "help",
+          "text": "Stand at the scale and work the morning.",
+          "effects": [
+            {
+              "settlePromise": {
+                "id": "promise.law.amnit"
+              }
+            },
+            {
+              "relationship": {
+                "character": "char.ugarit.amnit",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "outcome": "The morning goes one scoop at a time. Amnit corrects your hand twice and does not raise her voice either time. At the end she takes the apron back before you can thank her. \"The morning is paid,\" she says. \"The next one is your own. Spend it better.\"",
+          "next": null
+        },
+        {
+          "id": "not-yet-board",
+          "intent": "deflect",
+          "text": "Not yet. The morning will keep.",
+          "next": null,
+          "outcome": "She puts the apron back on the counter. \"It will keep,\" she says. \"I will not.\""
+        }
+      ]
     },
     "greet": {
       "text": "The woman at the scale does not look up. She has a scoop of grain in one hand, a weight in the other, and she watches the beam and does not look away. A boy waits beside her with a tally board and the patience of someone paid by the day. \"You have the look of someone who slept on a boat,\" she says, to the grain. \"**Stand at the end of the mat**. Not that end. The end where I can see your hands.\"",
@@ -143,8 +186,7 @@
           ],
           "next": "laughs",
           "id": "only-the-last-three",
-          "intent": "help",
-          "outcome": "You answer: Only the last three nights. Something between you eases."
+          "intent": "help"
         },
         {
           "text": "I slept on the harbor wall. The tide was generous.",
@@ -162,8 +204,7 @@
           ],
           "next": "laughs",
           "id": "i-slept-on-the",
-          "intent": "help",
-          "outcome": "You answer: I slept on the harbor wall. The tide was generous. Something between you eases."
+          "intent": "help"
         },
         {
           "text": "The palace is buying grain?",
@@ -184,8 +225,7 @@
           "next": "contract-grain",
           "id": "the-palace-is-buying",
           "intent": "probe",
-          "unavailableNote": "You have already taken the palace's grain contract.",
-          "outcome": "You answer: The palace is buying grain. The choice is made, and it will be remembered."
+          "unavailableNote": "You have already taken the palace's grain contract."
         },
         {
           "text": "Ask about the winter lot.",
@@ -228,7 +268,7 @@
               }
             }
           ],
-          "outcome": "You answer: I will bring two measures. It goes into the journal."
+          "outcome": "Amnit writes two measures against your name and tells you which gate takes them."
         }
       ]
     },
@@ -258,7 +298,7 @@
           "next": "grain-share-taken",
           "id": "grain-share-silver",
           "intent": "cost",
-          "outcome": "You put three shekels into the lot. It costs you 3 shekels."
+          "outcome": "The silver goes into the lot, and Amnit writes your name above the measure before she looks up."
         },
         {
           "text": "Put your name on the tally and promise the measure.",
@@ -279,7 +319,7 @@
           "next": "grain-share-taken",
           "id": "grain-share-name",
           "intent": "help",
-          "outcome": "You put your name on the tally and promise the measure. Something between you eases."
+          "outcome": "You put your name on the tally and promise the measure."
         },
         {
           "text": "Read the tally and mark the short measure before you sign.",
@@ -306,7 +346,7 @@
           "next": "grain-share-taken",
           "id": "grain-share-read",
           "intent": "probe",
-          "outcome": "You read the tally and mark the short measure before you sign. The words come a little easier."
+          "outcome": "You read the tally and mark the short measure before you sign."
         },
         {
           "text": "I need time to raise the stake.",
@@ -341,7 +381,7 @@
               }
             }
           ],
-          "outcome": "You answer: I will bring it. It goes into the journal."
+          "outcome": "She marks the measure and the day on the board, where you can both see it."
         }
       ]
     },
@@ -400,8 +440,7 @@
           ],
           "next": "copper",
           "id": "i-have-copper-to",
-          "intent": "reveal",
-          "outcome": "You answer: I have copper to sell. The words come a little easier. It goes into the journal."
+          "intent": "reveal"
         },
         {
           "text": "What is moving through the harbor?",
@@ -423,8 +462,7 @@
           ],
           "next": "harbour",
           "id": "what-is-moving-through",
-          "intent": "probe",
-          "outcome": "You answer: What is moving through the harbor. It goes into the journal. What follows will find you in 1 days."
+          "intent": "probe"
         },
         {
           "text": "The palace is buying grain?",
@@ -445,8 +483,7 @@
           "next": "contract-grain",
           "id": "the-palace-is-buying",
           "intent": "probe",
-          "unavailableNote": "You have already taken the palace's grain contract.",
-          "outcome": "You answer: The palace is buying grain. The choice is made, and it will be remembered."
+          "unavailableNote": "You have already taken the palace's grain contract."
         },
         {
           "text": "Ask about the winter lot.",
@@ -490,8 +527,7 @@
           ],
           "next": "grain-share-paid",
           "id": "i-have-the-measure",
-          "intent": "help",
-          "outcome": "You answer: I have the measure for the share. The choice is made, and it will be remembered."
+          "intent": "help"
         },
         {
           "text": "Another time.",
@@ -540,8 +576,7 @@
           ],
           "next": "copper",
           "id": "i-have-copper-to",
-          "intent": "reveal",
-          "outcome": "You answer: I have copper to sell. The words come a little easier. It goes into the journal."
+          "intent": "reveal"
         },
         {
           "text": "Ask about the winter lot.",
@@ -585,8 +620,7 @@
           ],
           "next": "grain-share-paid",
           "id": "i-have-the-measure",
-          "intent": "help",
-          "outcome": "You answer: I have the measure for the share. The choice is made, and it will be remembered."
+          "intent": "help"
         },
         {
           "text": "Then I will not waste the light.",
@@ -601,7 +635,7 @@
       "textByLanguage": {
         "lang.akkadian": {
           "basic": "Then sit where the light is. The good end of the table is for people who pay; the end by the wall is for people who are still deciding.",
-          "conversational": "Then you will want the good end of the table, where the light is and the wind is not. Sit before the boy decides you are a customer and starts being polite.",
+          "conversational": "The good end of the table is where the light is and the wind is not. Sit before the boy decides you are a buyer and starts being polite.",
           "fluent": "Then you will want the good end of the table. Sit before I change my mind about the light, and do not tell my cousin I have started feeding strangers again."
         }
       },
@@ -636,8 +670,7 @@
           ],
           "next": "copper",
           "id": "i-have-copper-to",
-          "intent": "reveal",
-          "outcome": "You answer: I have copper to sell. The words come a little easier. It goes into the journal."
+          "intent": "reveal"
         },
         {
           "text": "What is moving through the harbor?",
@@ -664,8 +697,7 @@
           ],
           "next": "harbour",
           "id": "what-is-moving-through",
-          "intent": "probe",
-          "outcome": "You answer: What is moving through the harbor. It goes into the journal. What follows will find you in 1 days."
+          "intent": "probe"
         },
         {
           "text": "Ask about the winter lot.",
@@ -712,7 +744,7 @@
           "next": null,
           "id": "it-is-not",
           "intent": "help",
-          "outcome": "You answer: It is not. Something between you eases."
+          "outcome": "She looks at you a moment longer and puts the copper back on the scale."
         }
       ],
       "beatArt": [
@@ -721,7 +753,7 @@
       ]
     },
     "harbour": {
-      "text": "\"Grain is dear. **The inland road is worse**. Two households came down to the coast this month and my cousin has taken in one of them.\"\n\nShe says it the way people say a thing they have already decided not to be frightened of. Then she moves the weight on the scale a finger's width, because the sentence has cost her something and she would rather you looked at that.",
+      "text": "\"Grain is dear. The inland road is worse. Two households came down to the coast this month, and my cousin has taken in one of them.\" She says it without fear. Then she moves the weight on the scale a finger's width. The sentence has cost her something, and she would rather you looked at that.",
       "choices": [
         {
           "text": "Which road goes inland?",
@@ -732,14 +764,19 @@
           ],
           "next": "inland-road",
           "id": "which-road-goes",
-          "intent": "probe",
-          "outcome": "You answer: Which road goes inland. The road opens to you."
+          "intent": "probe"
         },
         {
           "text": "Ask which household.",
           "next": "sibtu",
           "id": "ask-which-household",
           "intent": "probe"
+        },
+        {
+          "text": "Thank her and go back to the stalls.",
+          "next": null,
+          "id": "thank-her-and-go",
+          "intent": "deflect"
         }
       ]
     },
@@ -780,7 +817,7 @@
           "next": null,
           "id": "remember-the-name",
           "intent": "reveal",
-          "outcome": "You remember the name. You keep what you learned."
+          "outcome": "You remember the name."
         },
         {
           "text": "Ask about the weaver instead.",
@@ -790,11 +827,92 @@
           "conditions": {
             "flag": "amnit.harbour"
           }
+        },
+        {
+          "text": "Will the house pay to see her to Cyprus?",
+          "conditions": {
+            "any": [
+              {
+                "hasJournalEntry": "journal.slice.sibtu-cloth-settled"
+              },
+              {
+                "hasJournalEntry": "journal.slice.sibtu-cloth-kept"
+              }
+            ]
+          },
+          "next": "escort-sibtu",
+          "id": "ask-about-the-crossing",
+          "intent": "probe"
         }
       ],
       "beatArt": [
         "art.ugarit.amnit",
         "art.ugarit.market"
+      ]
+    },
+    "escort-sibtu": {
+      "text": "She weighs the question before she answers it. \"The house has a crossing in eight days. She will not go alone, and I will not send a man I have not weighed. See her ashore in Cyprus and bring me her mark on a tally. Twenty shekels, and five back from you if she is not on the boat.\"",
+      "beatArt": [
+        "art.ugarit.amnit"
+      ],
+      "choices": [
+        {
+          "text": "I will see her ashore.",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.ugarit.escort-sibtu"
+              }
+            }
+          ],
+          "next": null,
+          "id": "take-the-escort",
+          "intent": "help",
+          "outcome": "Amnit writes the terms and sets the tally where you can see it."
+        },
+        {
+          "text": "Why will she not go alone?",
+          "next": "escort-sibtu-why",
+          "id": "ask-why-alone",
+          "intent": "probe"
+        },
+        {
+          "text": "Not this crossing.",
+          "next": null,
+          "id": "refuse-the-escort",
+          "intent": "deflect",
+          "outcome": "She puts the tally face down. \"Then she waits.\""
+        }
+      ]
+    },
+    "escort-sibtu-why": {
+      "text": "\"Her sister went to Cyprus two years ago and stopped writing. Sibtu has not said a word about it, which is how I know she is afraid. The house is not being kind. It wants the workshop quarter to see that it can move a woman and bring her back.\"\n\nShe does not soften it. \"A woman who goes and comes back is a woman the quarter will listen to. A woman who goes and stays is a loss the house can price.\"",
+      "beatArt": [
+        "art.ugarit.amnit",
+        "art.ugarit.market"
+      ],
+      "choices": [
+        {
+          "text": "Then I will bring her back.",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.ugarit.escort-sibtu"
+              }
+            }
+          ],
+          "next": null,
+          "id": "take-the-escort-anyway",
+          "intent": "help",
+          "outcome": "She marks the tally and does not thank you."
+        },
+        {
+          "text": "That is the house's work, not mine.",
+          "next": null,
+          "id": "leave-the-crossing",
+          "intent": "deflect",
+          "outcome": "She puts the tally away and turns to the next seller."
+        }
       ]
     }
   },

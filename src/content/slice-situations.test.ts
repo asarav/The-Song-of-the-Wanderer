@@ -45,41 +45,13 @@ function choose(ctx: KernelContext, choiceId: string): void {
   expect(resolveChoice(ctx, choiceIndex)).toBeNull()
 }
 
-function choiceIds(dialogueId: string): string[] {
-  const dialogue = index.dialogues.get(dialogueId)
-  expect(dialogue, `${dialogueId} must exist`).toBeDefined()
-  return Object.values(dialogue?.nodes ?? {})
-    .flatMap((node) => node.choices.map((choice) => choice.id))
-    .filter((id): id is string => typeof id === 'string')
-}
-
-describe('the crossing checkpoint', () => {
-  it('offers a force/threat route with a reserve cost and a palace consequence', () => {
-    const ctx = context()
-    expect(startDialogue(ctx, 'dlg.travel.checkpoint')).toBeNull()
-    const health = ctx.state.player.health
-
-    choose(ctx, 'stand-your-ground')
-
-    expect(ctx.state.player.health).toBe(health - 2)
-    expect(ctx.state.narrative.factions['faction.ugarit.palace']?.suspicion).toBe(1)
-    expect(ctx.state.player.flags['passed.checkpoint.by-force']).toBe(true)
-    expect(ctx.state.player.deeds.map((deed) => deed.id)).toContain(
-      'deed.travel.checkpoint-force',
-    )
-    expect(ctx.state.narrative.pending?.node).toBe('stood-your-ground')
-
-    choose(ctx, 'watch-them-go')
-    expect(ctx.state.narrative.pending).toBeNull()
-  })
-
-  it('states that the patrol will not wait, and offers no Providence option', () => {
-    const dialogue = index.dialogues.get('dlg.travel.checkpoint')
-    expect(dialogue?.nodes.hail?.text).toContain('does not slow')
-    expect(choiceIds('dlg.travel.checkpoint')).not.toContain('pray')
-    expect(
-      choiceIds('dlg.travel.checkpoint').filter((id) => /providence|omen|pray/i.test(id)),
-    ).toEqual([])
+describe('the retired crossing checkpoint', () => {
+  it('leaves no fixed checkpoint scene, event or route gate', () => {
+    expect(index.dialogues.has('dlg.travel.checkpoint')).toBe(false)
+    expect(index.events.has('evt.travel.checkpoint')).toBe(false)
+    for (const route of index.routes.values()) {
+      expect((route.gates ?? []).every((gate) => gate.kind === 'toll')).toBe(true)
+    }
   })
 })
 
@@ -107,44 +79,6 @@ describe('the palace gate queue', () => {
     choose(ctx, 'leave-waiting')
     choose(ctx, 'leave-him-closed')
     expect(ctx.state.narrative.pending?.node).toBe('closed')
-  })
-})
-
-describe('the salt caravan', () => {
-  it('states its deadline and closes the opportunity when the traveller walks on', () => {
-    const ctx = context()
-    expect(startDialogue(ctx, 'dlg.travel.rescue-caravan')).toBeNull()
-    const dust = index.dialogues.get('dlg.travel.rescue-caravan')?.nodes.dust
-    expect(dust?.text).toContain('before the sun moves off the water')
-
-    choose(ctx, 'walk-on-before')
-    expect(ctx.state.player.flags['road.caravan-gone']).toBe(true)
-    expect(ctx.state.narrative.pending?.node).toBe('gone')
-  })
-
-  it('offers speech, silver and labour as non-violent routes', () => {
-    const spoken = context()
-    expect(startDialogue(spoken, 'dlg.travel.rescue-caravan')).toBeNull()
-    choose(spoken, 'speak-for-the-caravan')
-    expect(spoken.state.player.flags['road.caravan-word']).toBe(true)
-    expect(spoken.state.player.deeds.map((deed) => deed.id)).toContain(
-      'deed.travel.caravan-word',
-    )
-
-    const paid = context(10)
-    const purse = paid.state.player.money
-    expect(startDialogue(paid, 'dlg.travel.rescue-caravan')).toBeNull()
-    choose(paid, 'buy-a-full-skin')
-    expect(paid.state.player.money).toBe(purse - 2)
-    expect(paid.state.player.flags['road.caravan-paid']).toBe(true)
-
-    const worked = context()
-    worked.state.player.health = 5
-    const reserve = worked.state.player.health
-    expect(startDialogue(worked, 'dlg.travel.rescue-caravan')).toBeNull()
-    choose(worked, 'take-the-lead-rope')
-    expect(worked.state.player.health).toBe(reserve + 1)
-    expect(worked.state.player.flags['road.caravan-labour']).toBe(true)
   })
 })
 
@@ -210,7 +144,7 @@ describe('situation grammar', () => {
   })
 
   it('has no unreachable node or broken answer in the new scenes', () => {
-    for (const id of ['dlg.travel.rescue-caravan', 'dlg.ugarit.temple.omen']) {
+    for (const id of ['dlg.ugarit.temple.omen']) {
       const dialogue = index.dialogues.get(id)
       expect(dialogue, `${id} is missing`).toBeDefined()
       if (!dialogue) continue

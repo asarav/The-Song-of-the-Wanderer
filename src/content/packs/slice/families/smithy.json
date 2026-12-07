@@ -12,7 +12,7 @@
         "char.cyprus.ada"
       ],
       "from": "1230-01-01",
-      "notes": "The generation the traveller can meet."
+      "notes": "The generation the traveler can meet."
     },
     {
       "index": 2,
@@ -53,7 +53,7 @@
       "kind": "story",
       "from": "char.cyprus.ada",
       "to": "char.cyprus.pygmalion",
-      "text": "The family tells of a traveller who traded a blade for a votive, and left before the story was finished.",
+      "text": "The family tells of a traveler who traded a blade for a votive, and left before the story was finished.",
       "memory": {
         "fact": "cyprus.ada.blade-for-a-votive",
         "belief": "believed"

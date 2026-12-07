@@ -19,6 +19,9 @@ describe('the one art style', () => {
       'c. 1230 BCE',
       'textured brushwork',
       'warm local light',
+      'deep mineral',
+      'restrained saturation',
+      'no sepia wash',
       'period materials',
       'painted plaster',
       'grounded human proportions',
@@ -28,7 +31,13 @@ describe('the one art style', () => {
   })
 
   it('keeps the document and the tool from drifting apart', () => {
-    for (const anchor of ['textured brushwork', 'grounded human proportions', 'no modern elements']) {
+    for (const anchor of [
+      'textured brushwork',
+      'deep mineral colour',
+      'restrained saturation',
+      'grounded human proportions',
+      'no modern elements',
+    ]) {
       expect(assets).toContain(anchor)
     }
     expect(assets).toContain('pnpm art:prompt')

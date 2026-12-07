@@ -42,6 +42,34 @@ export type DomainEvent =
     }
   | { type: 'PromiseSettled'; id: string; character: string; status: string }
   | { type: 'PromiseExpired'; id: string; character: string; dueDay: number }
+  /** Honor moved; the band is the words the interface can read (ADR-0055). */
+  | { type: 'HonorChanged'; delta: number; honor: number; band: string }
+  /** A promise failed at its authored point of no return (ADR-0054). */
+  | {
+      type: 'PromiseFailedAtPoint'
+      id: string
+      character: string
+      pointOfNoReturnDay: number
+    }
+  /** A contract failed at its authored point of no return (ADR-0054). */
+  | { type: 'ContractFailedAtPoint'; contract: string; pointOfNoReturnDay: number }
+  | { type: 'ConflictOpened'; encounter: string; variant: string }
+  | { type: 'ConflictLeft'; encounter: string }
+  | { type: 'WildEntered'; place: string; variant: string }
+  | { type: 'WildGathered'; place: string; action: string }
+  | { type: 'WildLeft'; place: string }
+  | { type: 'HonorDeed'; entry: string; honor: number }
+  | { type: 'HonorWitnessed'; entry: string; faction: string }
+  | { type: 'HonorGatePassed'; gate: string; via: string }
+  | {
+      type: 'ConflictEnded'
+      encounter: string
+      victory: 'wounded' | 'routed'
+      peace: boolean
+      loot: boolean
+    }
+  /** The collapse came; the network resets and every thread takes its fate (ADR-0056). */
+  | { type: 'CollapseCame'; day: number; region: string; lost: string[]; changed: string[] }
   | {
       type: 'ObligationOpened'
       id: string
@@ -54,7 +82,11 @@ export type DomainEvent =
   | { type: 'ObligationExpired'; id: string; dueDay: number }
   | { type: 'ContractAccepted'; contract: string; dueDay: number; reward: number }
   | { type: 'ContractCompleted'; contract: string; reward: number }
-  | { type: 'ContractFailed'; contract: string; reason: 'deadline' | 'abandoned' }
+  | {
+      type: 'ContractFailed'
+      contract: string
+      reason: 'deadline' | 'abandoned' | 'point-of-no-return' | 'collapse'
+    }
   | { type: 'StanceTaken'; from: string; to: string; reason: string }
   | { type: 'ObjectMoved'; object: string; holder: string; condition?: string }
   | { type: 'ObjectLearned'; object: string; source: KnowledgeSource }
@@ -159,6 +191,9 @@ export type DomainEvent =
       applied: number
       reason: string
     }
+  /** The one epilogue power was spent (ADR-0064); it cannot be spent again. */
+  | { type: 'PowerTaken'; id: string; day: number }
+  | { type: 'CrimeCommitted'; crime: string; witnessed: boolean; faction?: string }
   | { type: 'EffectSkipped'; effect: string; reason: string }
   | { type: 'ConditionLimitExceeded'; depth: number }
 

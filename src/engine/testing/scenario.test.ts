@@ -5,6 +5,7 @@ import {
   isScenarioAction,
   resolvePath,
   runScenario,
+  SCENARIO_ACTIONS,
   type Scenario,
   type ScenarioEntry,
 } from './scenario'
@@ -20,8 +21,6 @@ const index = testContent()
 const crossing: Scenario = {
   id: 'scenario.test.crossing',
   seed: 'scenario-001',
-  // The fixture keeps one extra resolve beyond the encounters this seed draws.
-  expectRejected: 1,
   start: {
     date: '1230-04-01',
     location: 'dest.ugarit',
@@ -37,8 +36,7 @@ const crossing: Scenario = {
     { type: 'chooseDialogue', choice: 0 },
     { type: 'chooseDialogue', choice: 1 },
     { type: 'travel', route: 'route.ugarit-cyprus', mode: 'mode.open' },
-    { type: 'resolveEncounter', choice: 0 },
-    { type: 'resolveEncounter', choice: 0 },
+    { kind: 'resolveTravel' },
   ],
   assert: [
     { path: 'player.location', equals: 'dest.cyprus' },
@@ -92,7 +90,11 @@ describe('runScenario', () => {
     const play = (from: typeof opening.finalState, entries: ScenarioEntry[]) => {
       let state = from
       for (const entry of entries) {
-        if (isScenarioAction(entry)) continue
+        if (isScenarioAction(entry)) {
+          const result = SCENARIO_ACTIONS[entry.kind]({ state, index }, entry)
+          if (!result.rejected) state = result.state
+          continue
+        }
         const result = reduce(state, entry, index)
         if (!result.rejected) state = result.state
       }
@@ -303,7 +305,7 @@ describe('seeded draws across a crossing', () => {
     ...crossing,
     id: 'scenario.test.seeded-draws',
     seed: 'scenario-seed-a',
-    expectRejected: 2,
+    expectRejected: 1,
     commands: [
       { type: 'travel', route: 'route.ugarit-cyprus', mode: 'mode.open' },
       { type: 'resolveEncounter', choice: 0 },
@@ -453,8 +455,7 @@ describe('the runner', () => {
       'command',
       'command',
       'save',
-      'command',
-      'command',
+      'resolveTravel',
     ])
     expect(withSave.steps[5]?.accepted).toBe(true)
     expect(withSave.finalState).toEqual(plain.finalState)
@@ -552,8 +553,8 @@ describe('the runner', () => {
   })
 
   it('keeps assertions true across a different seed when the seed cannot matter', () => {
-    const one = runScenario({ ...crossing, seed: 'seed-a', expectRejected: 2 }, index)
-    const two = runScenario({ ...crossing, seed: 'seed-b', expectRejected: 2 }, index)
+    const one = runScenario({ ...crossing, seed: 'seed-a' }, index)
+    const two = runScenario({ ...crossing, seed: 'seed-b' }, index)
 
     expect(one.ok).toBe(true)
     expect(two.ok).toBe(true)

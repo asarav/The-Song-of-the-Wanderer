@@ -5,7 +5,7 @@
   "owner": "char.kadesh.teshub-milku",
   "title": "The ford oath",
   "premise": "A merchant and a caravan hand bring the same jar to the ford with two different counts, and the officer has one morning to hear it.",
-  "stakes": "A hand’s pay, a licence and the officer’s record at the crossing.",
+  "stakes": "A hand’s pay, a license and the officer’s record at the crossing.",
   "beats": [
     {
       "id": "resolve",
@@ -50,7 +50,7 @@
     {
       "id": "kadesh-oath.failed",
       "beat": "refused",
-      "text": "The traveller took the payment and let the false count travel."
+      "text": "The traveler took the payment and let the false count travel."
     }
   ],
   "provenance": {

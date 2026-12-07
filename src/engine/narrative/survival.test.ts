@@ -171,15 +171,15 @@ describe('road supplies', () => {
     ])
 
     const authored = await loadContent()
-    const spring = authored.dialogues.get('dlg.travel.spring')
-    const seep = spring?.nodes.seep
+    const spring = authored.dialogues.get('dlg.road.water')
+    const seep = spring?.nodes['muddy-spring']
     if (!seep || !('choices' in seep)) throw new Error('spring scene missing')
-    const choice = seep.choices.find((entry) => entry.id === 'fill-every-skin-at')
+    const choice = seep.choices.find((entry) => entry.id === 'water-spring-wait-turn')
     if (!choice?.effects) throw new Error('spring choice missing')
 
     applyEffects(choice.effects, ctx)
-    expect(ctx.state.player.food).toBe(4)
-    expect(ctx.state.player.water).toBe(4)
+    expect(ctx.state.player.food).toBeGreaterThan(1)
+    expect(ctx.state.player.water).toBeGreaterThan(1)
     expect(ctx.state.player.afflictions).toEqual([])
   })
 

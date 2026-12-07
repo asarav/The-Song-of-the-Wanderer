@@ -1,0 +1,31 @@
+{
+  "id": "wild.mountain",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The mountain shoulder",
+  "kind": "mountain",
+  "actions": [
+    "mine",
+    "forage"
+  ],
+  "variants": [
+    {
+      "id": "variant.wild.mountain.morning",
+      "weight": 2,
+      "title": "Above the tree line",
+      "text": "The wind carries grit and the sound of goats."
+    },
+    {
+      "id": "variant.wild.mountain.storm",
+      "weight": 1,
+      "title": "The mountain in storm",
+      "text": "You cannot see the next ridge."
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Spec §19 (wild places)"
+    ]
+  }
+}

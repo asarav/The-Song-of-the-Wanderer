@@ -25,12 +25,12 @@ function file(name: string): string {
 }
 
 export const ART: Record<string, ArtAsset> = {
-  'art.title.drought-road': {
-    id: 'art.title.drought-road',
+  'art.title.harvest-road': {
+    id: 'art.title.harvest-road',
     kind: 'scene',
     horizon: 'A',
-    src: file('title-drought-road.jpg'),
-    alt: 'A caravan of donkeys and people crosses cracked, sun-bleached ground toward low mudbrick houses and a distant tower, with dead thorn bushes and dust in the low sun.',
+    src: file('title-harvest-road.jpg'),
+    alt: 'A pair of horned oxen carrying pack frames on a dirt road through ripe wheat, robed travelers walking behind, green irrigated fields and a blue river and sea, olive and cypress, warm limestone hills and blue-gray mountains under a pale sky.',
   },
   'art.title.war-coast': {
     id: 'art.title.war-coast',
@@ -114,7 +114,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'good',
     horizon: 'A',
     src: file('good-textile.jpg'),
-    alt: 'A folded wool cloth with red and blue bands and a clay loom weight.',
+    alt: 'A folded red and blue wool cloth on a dark ground, with a plain clay weight resting on the fold.',
   },
   'art.good.incense': {
     id: 'art.good.incense',
@@ -156,42 +156,42 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'good',
     horizon: 'A',
     src: file('cyprus-good-pottery.jpg'),
-    alt: 'Cypriot White Slip milk bowls and a slender Base Ring juglet stacked on a reed mat beside a clay turntable.',
+    alt: 'Two Cypriot White Slip milk bowls with dark bands stacked beside a burnished plate on a reed mat.',
   },
   'art.cyprus.good-textile': {
     id: 'art.cyprus.good-textile',
     kind: 'good',
     horizon: 'A',
     src: file('cyprus-good-textile.jpg'),
-    alt: 'Bolts of island wool in cream, madder red and murex purple beside a row of pierced clay loom weights and a bone spindle.',
+    alt: 'A folded cream wool cloth with madder-red and purple bands, its woven selvedge visible, on a dark ground.',
   },
   'art.cyprus.good-olive-oil': {
     id: 'art.cyprus.good-olive-oil',
     kind: 'good',
     horizon: 'A',
     src: file('cyprus-good-olive-oil.jpg'),
-    alt: 'Three small dark-slipped Cypriot juglets beside a coarse storage jar, a clay funnel and a dish of green olives.',
+    alt: 'Three small dark-slipped Cypriot juglets beside a coarse storage jar and a shallow dish of green olives.',
   },
   'art.cyprus.good-copper': {
     id: 'art.cyprus.good-copper',
     kind: 'good',
     horizon: 'A',
     src: file('cyprus-good-copper.jpg'),
-    alt: 'Two green-patinated oxhide copper ingots on shingle beside a bronze balance, clay pans and stone weights.',
+    alt: 'Two green-patinated oxhide copper ingots on a shingle beach, a bronze beam balance with clay pans and stone weights beside them.',
   },
   'art.cyprus.good-tin': {
     id: 'art.cyprus.good-tin',
     kind: 'good',
     horizon: 'A',
     src: file('cyprus-good-tin.jpg'),
-    alt: 'Three dull gray tin slabs and a small bun-shaped ingot on a stone bench in a whitewashed courtyard.',
+    alt: 'A single dull gray tin slab standing on a stone bench beside a small clay cup and a red jug in a whitewashed courtyard.',
   },
   'art.cyprus.good-incense': {
     id: 'art.cyprus.good-incense',
     kind: 'good',
     horizon: 'A',
     src: file('cyprus-good-incense.jpg'),
-    alt: 'A horned Cypriot clay censer with a pierced lid, a bowl of dark resin and a cord-tied linen pouch.',
+    alt: 'A round Cypriot clay censer with a pierced lid and a thread of smoke, a small bowl of dark resin and a cord-tied linen pouch.',
   },
   'art.opening.unloading': {
     id: 'art.opening.unloading',
@@ -226,14 +226,14 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'place',
     horizon: 'A',
     src: file('ugarit-market.jpg'),
-    alt: 'The market street of Ugarit at the dead hour: reed awnings over baskets of grain, clay jars, a bronze balance, a spilled measure, flies, a chicken and a dog asleep in the shade.'
+    alt: 'A market lane in Ugarit: plastered mudbrick houses with deep blue and madder-red doors, reed awnings over baskets of grain, a bronze balance on a wooden table, clay jars, a dog asleep on a blue cloth and a chicken, four traders in wrapped linen, and green wooded hills and the sea at the end of the lane.'
   },
   'art.ugarit.palace-gate': {
     id: 'art.ugarit.palace-gate',
     kind: 'place',
     horizon: 'A',
     src: file('ugarit-palace-gate.jpg'),
-    alt: "The palace gate of Ugarit: a plain rectangular opening through a thick mudbrick palace wall, two timber door leaves standing open inward, a worn stone threshold, a guard in a fringed tunic with a spear, a scribe's board and stool with a clay tablet, a small oil lamp burning on a shelf, two robed visitors waiting, one distant cat in the shade, the paved courtyard beyond."
+    alt: "The palace gate of Ugarit: a plain rectangular opening through a thick mudbrick palace wall on a dressed stone base, a timber door standing open inward, a worn stone threshold, a guard in a fringed tunic with a bronze-tipped spear, a scribe's board and stool with a clay tablet, a small clay oil lamp burning on a stone shelf, two robed visitors waiting, a cat in the shade, the paved courtyard beyond."
   },
   'art.ugarit.temple': {
     id: 'art.ugarit.temple',
@@ -341,7 +341,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'place',
     horizon: 'A',
     src: file('land-cyprus.jpg'),
-    alt: 'A Late Cypriot courtyard above a blue bay: dressed stone below painted plaster, a red and mauve band around a timber door, a low tower with a faded painted frieze, an upright betyl, copper slabs and White Slip wares, olive and vines, pine-wooded hills.',
+    alt: 'A Late Cypriot courtyard above a blue bay: dressed stone below painted plaster, a red and mauve band around a timber door, a low tower with a faded painted frieze, an upright betyl, a stretched hide on a bench, White Slip wares, olive and vines, pine-wooded hills.',
   },
   'art.prologue.gate': {
     id: 'art.prologue.gate',
@@ -411,7 +411,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'scene',
     horizon: 'A',
     src: file('mycenae-megaron.jpg'),
-    alt: 'Interior of a Mycenaean megaron: a round central hearth, four painted columns, a low throne against the far wall, white plaster walls with flat red, blue and yellow bands, and a king with attendants small in the monumental room.',
+    alt: 'Interior of a Mycenaean megaron: a round central hearth, four plain timber posts on stone bases, low stone benches against the far wall, white plaster walls with flat red, blue and yellow bands and a spiral frieze, and a king with an attendant small in the monumental room.',
   },
 
   /*
@@ -439,7 +439,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'place',
     horizon: 'A',
     src: file('world-hattusa.jpg'),
-    alt: 'The Hittite capital from across its valley: a long cyclopean wall of huge rough boulders along the ridge with one plain square gate, a crowded flat-roofed citadel behind it, the lower town of flat-roofed mudbrick houses along the valley floor with cooking smoke and carts, a stream, oak and pine, dry mountains beyond.',
+    alt: 'The Hittite capital from across a green wooded valley: a long cyclopean wall of rough gray boulders along the ridge with one plain square gate, a stone gatehouse and a few stone buildings behind it, the lower town of mudbrick houses with reed roofs among oak and pine, walled gardens, a stream, carts and cattle, and blue-gray mountains beyond.',
   },
   'art.world.chogha-zanbil': {
     id: 'art.world.chogha-zanbil',
@@ -453,7 +453,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'place',
     horizon: 'A',
     src: file('world-mycenae.jpg'),
-    alt: 'The citadel of Mycenae on its rocky hill above the Argive plain: cyclopean walls and the Lion Gate in the middle distance, the palace and terraced town on the summit, barley fields, olive groves and distant blue mountains.',
+    alt: 'The citadel of Mycenae on its rocky hill above the Argive plain: a plain cyclopean wall of large polygonal gray stones around the summit with one narrow gate, a low stone compound with reed roofs inside, green barley and olive terraces below, cypress and oak, the blue sea and gray mountains beyond.',
   },
   'art.world.abu-simbel': {
     id: 'art.world.abu-simbel',
@@ -1360,7 +1360,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'place',
     horizon: 'A',
     src: file('kadesh-hero.jpg'),
-    alt: 'The ford of the Orontes below Kadesh: a four-wheeled cart crossing the green shallows, riders and a line of spearmen with round shields on the bank, tents of the Egyptian camp, a low flat-topped mudbrick fort with a square gate on the rise, dry stubble, reeds and a heron.',
+    alt: 'A Hittite camp beside the green Orontes below Kadesh: white tents among poplars and reeds, a low flat-topped mudbrick fort with a plain doorway, spearmen in conical helmets on the bank, a herder with sheep, shallow blue-green water, wooded hills and gray mountains beyond.',
   },
   'art.kadesh.ford-low': {
     id: 'art.kadesh.ford-low',
@@ -1500,7 +1500,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'place',
     horizon: 'A',
     src: file('knossos-palace.jpg'),
-    alt: 'A court at Knossos in the afternoon, empty: great clay jars by a storeroom door, a stone stair, drying herbs, two cats asleep on the paving, olive hills beyond the wall.',
+    alt: 'A court at Knossos in the afternoon, empty: great clay jars by a storeroom door, a stone stair, drying herbs, a cat asleep on the paving, olive hills beyond the wall.',
   },
   'art.knossos.market': {
     id: 'art.knossos.market',
@@ -1661,7 +1661,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'portrait',
     horizon: 'A',
     src: file('hannu-portrait.jpg'),
-    alt: "A harbor official with gray hair under a linen head-band and a red-bordered tunic, holding three lumps of unfired clay.",
+    alt: "A harbor official with gray hair under a linen head-band and a cream tunic with a red-edged slit neckline, holding one lump of unfired clay and a tablet resting in a shallow wooden platter.",
   },
   'art.ugarit.sibtu': {
     id: 'art.ugarit.sibtu',

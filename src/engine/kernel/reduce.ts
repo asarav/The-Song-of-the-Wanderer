@@ -6,6 +6,10 @@
  * event sequence numbers. Expected failure returns the original state and a reason.
  */
 
+import { applyWildYield, resolveWildAction } from '../wild'
+import { commitCrime } from '../crime'
+import { applyHonorDeed, escapeRefusal, honorGatePasses, payHonorEscape } from '../honor'
+import { lootConflict, refusalOf, resolveConflictMove, standingBand } from '@engine/conflict'
 import { characterName, createDslContent, type ContentIndex } from '../content'
 import { applyEffects } from '../dsl'
 import { cargoWeight, deriveService, quoteBuy, quoteSell } from '../economy'
@@ -22,13 +26,15 @@ import {
 } from '../narrative'
 import { RngCursor } from '../rng'
 import { blockingGate, expireObligations } from '../society'
-import { cloneState, type GameState } from '../state'
+import { bodyOf, cloneState, runOver, type GameState } from '../state'
 import { advanceDaysLearning } from '../culture'
 import {
   exertionOf,
   journeyFare,
   performSurvivalAction,
+  plannedDays,
   quoteTravel,
+  resolveUnknown,
   routeProblem,
   routeTolls,
 } from '../world'
@@ -99,6 +105,78 @@ function settleBooking(ctx: KernelContext): void {
 }
 
 /** Take a place aboard a scheduled passage; the fare is paid now, not at the rail. */
+const explore: Handler = (ctx, command) => {
+  if (command.type !== 'explore') return 'Wrong command.'
+  const blocked = guardTravel(ctx)
+  if (blocked) return blocked
+  if (ctx.state.narrative.pending) return 'Finish what is in front of you first.'
+  if (ctx.state.narrative.journey) return 'You are already on the road.'
+
+  const resolution = resolveUnknown(ctx.state, ctx.index, command, command.mode)
+  if ('reason' in resolution) return resolution.reason
+
+  // A fogged point is not a discount. It is quoted before its route is knowledge, and it
+  // pays the same fare, the same open tolls and the same exertion a heard crossing pays.
+  // A refusal here leaves the fog exactly as it was.
+  const quote = quoteTravel(
+    ctx.state,
+    resolution.route.id,
+    resolution.mode.id,
+    ctx.index,
+    0,
+    false,
+  )
+  if (!quote.ok || !quote.mode) return quote.reason ?? 'You cannot travel that way.'
+  const mode = quote.mode
+
+  const tolls = routeTolls(ctx.state, resolution.route, ctx.index)
+  const tollTotal = tolls.reduce((sum, toll) => sum + toll.amount, 0)
+  for (const toll of tolls) {
+    ctx.events.push({
+      type: 'TollPaid',
+      route: resolution.route.id,
+      gate: toll.gate,
+      amount: toll.amount,
+    })
+  }
+  const carriedGrain =
+    ctx.state.player.inventory.find((entry) => entry.item === 'good.grain')?.quantity ?? 0
+  const grain = carriedGrain > 0 ? Math.min(carriedGrain, mode.provisions ?? 0) : 0
+  applyEffects(
+    [
+      { money: -(journeyFare(ctx.state, mode) + tollTotal) },
+      { health: -exertionOf(mode) },
+      ...(grain > 0 ? [{ items: { item: 'good.grain', quantity: -grain } }] : []),
+    ],
+    ctx,
+  )
+  ctx.state.narrative.booking = null
+  delete ctx.state.player.flags['road.exhausted']
+
+  // Knowledge is written only after the crossing is paid for: a refused mark teaches
+  // nothing, and a point seen along the line clears the fog as saved knowledge.
+  for (const id of resolution.revealed) {
+    if (!ctx.state.knowledge.knownDestinations.includes(id)) {
+      ctx.state.knowledge.knownDestinations.push(id)
+    }
+  }
+  for (const id of resolution.learnedRoutes) {
+    if (!ctx.state.knowledge.knownRoutes.includes(id)) {
+      ctx.state.knowledge.knownRoutes.push(id)
+    }
+  }
+  ctx.state.player.flags['map.markedPoint'] = `${command.x.toFixed(2)},${command.y.toFixed(2)}`
+  startJourney(
+    ctx,
+    resolution.route,
+    mode.id,
+    plannedDays(ctx.state, resolution.route, mode),
+    resolution.landfall.id,
+  )
+  continueJourney(ctx)
+  return null
+}
+
 const book: Handler = (ctx, command) => {
   if (command.type !== 'book') return 'Wrong command.'
   const blocked = guardTravel(ctx)
@@ -355,7 +433,13 @@ const travel: Handler = (ctx, command) => {
   // Spending the last of one's strength to get aboard is not a collapse at sea; the
   // return only becomes a scene when a choice spends it on the road itself.
   delete ctx.state.player.flags['road.exhausted']
-  startJourney(ctx, route, quote.mode.id, quote.mode.days + delayDays, destination)
+  startJourney(
+    ctx,
+    route,
+    quote.mode.id,
+    plannedDays(ctx.state, route, quote.mode) + delayDays,
+    destination,
+  )
   continueJourney(ctx)
   return null
 }
@@ -462,6 +546,123 @@ const resolvePending = (ctx: KernelContext, choice: number): string | null => {
   return resolveChoice(ctx, choice)
 }
 
+const conflictMove: Handler = (ctx, command) => {
+  if (command.type !== 'conflictMove') return 'Wrong command.'
+  const conflict = ctx.state.narrative.conflict
+  if (!conflict) return 'There is nothing in front of you.'
+  const def = ctx.content.conflict(conflict.encounter)
+  if (!def) return 'That encounter is not in the content.'
+  if (conflict.ended) return 'The scene is over; step back.'
+  const wild = ctx.state.narrative.wild?.place ?? null
+  const refusal = refusalOf(
+    conflict,
+    def,
+    command.move as never,
+    standingBand(ctx.state),
+    bodyOf(ctx.state),
+    wild,
+  )
+  if (refusal) return `That is not offered: ${refusal}.`
+  if (command.move === 'bribe' && def.bribe && ctx.state.player.money < def.bribe.silver) {
+    return `A bribe costs ${def.bribe.silver} silver.`
+  }
+  if (
+    !resolveConflictMove(
+      { state: ctx.state, rng: ctx.rng, wild },
+      def,
+      command.move as never,
+    )
+  ) {
+    return 'That move is not offered.'
+  }
+  const ended = ctx.state.narrative.conflict?.ended
+  if (ended) {
+    lootConflict(ctx, def)
+    ctx.events.push({
+      type: 'ConflictEnded',
+      encounter: def.id,
+      victory: ended.kind,
+      peace: ended.peace,
+      loot: ended.loot,
+    })
+  }
+  return null
+}
+
+const leaveConflict: Handler = (ctx, command) => {
+  if (command.type !== 'leaveConflict') return 'Wrong command.'
+  const conflict = ctx.state.narrative.conflict
+  if (!conflict) return 'There is nothing in front of you.'
+  if (!conflict.ended) return 'The scene has not finished.'
+  ctx.events.push({ type: 'ConflictLeft', encounter: conflict.encounter })
+  ctx.state.narrative.conflict = null
+  return null
+}
+
+const wildAction: Handler = (ctx, command) => {
+  if (command.type !== 'wildAction') return 'Wrong command.'
+  const wild = ctx.state.narrative.wild
+  if (!wild) return 'You are not out in the wild.'
+  const def = ctx.content.wild(wild.place)
+  if (!def) return 'That place is not in the content.'
+  if (!def.actions.includes(command.action as never)) return 'That is not gathered here.'
+  const gathered = resolveWildAction(def, command.action as never, ctx.rng)
+  applyWildYield(ctx.state, def, wild, gathered)
+  wild.taken += 1
+  ctx.events.push({ type: 'WildGathered', place: def.id, action: command.action })
+  return null
+}
+
+const leaveWild: Handler = (ctx, command) => {
+  if (command.type !== 'leaveWild') return 'Wrong command.'
+  const wild = ctx.state.narrative.wild
+  if (!wild) return 'You are not out in the wild.'
+  ctx.events.push({ type: 'WildLeft', place: wild.place })
+  ctx.state.narrative.wild = null
+  return null
+}
+
+const honorDeed: Handler = (ctx, command) => {
+  if (command.type !== 'honorDeed') return 'Wrong command.'
+  const entry = ctx.content.honor(command.entry)
+  if (!entry || entry.kind !== 'deed') return 'That deed is not in the content.'
+  const applied = applyHonorDeed(ctx.state, entry, command.caught)
+  ctx.events.push({ type: 'HonorDeed', entry: entry.id, honor: applied.honor })
+  if (applied.witness) {
+    ctx.events.push({ type: 'HonorWitnessed', entry: entry.id, faction: applied.witness.faction })
+  }
+  return null
+}
+
+const honorGate: Handler = (ctx, command) => {
+  if (command.type !== 'honorGate') return 'Wrong command.'
+  const gate = ctx.content.honor(command.gate)
+  if (!gate || gate.kind !== 'gate') return 'That gate is not in the content.'
+  const key = `honor.gate.${gate.id}`
+  if (ctx.state.player.flags[key]) return 'That gate is already open.'
+  if (honorGatePasses(ctx.state, gate)) {
+    ctx.state.player.flags[key] = 'honor'
+    ctx.events.push({ type: 'HonorGatePassed', gate: gate.id, via: 'honor' })
+    return null
+  }
+  if (!command.escape) return 'You are not held in honor enough here.'
+  const escape = gate.escapes.find((entry) => entry.id === command.escape)
+  if (!escape) return 'That is not an authored way around.'
+  const refusal = escapeRefusal(ctx.state, escape)
+  if (refusal) return refusal
+  payHonorEscape(ctx.state, escape)
+  ctx.state.player.flags[key] = escape.kind
+  ctx.events.push({ type: 'HonorGatePassed', gate: gate.id, via: escape.kind })
+  return null
+}
+
+/** The one crime command: why it was refused, or what the act did (ADR-0065). */
+const crime: Handler = (ctx, command) => {
+  if (command.type !== 'crime') return 'Wrong command.'
+  const result = commitCrime(ctx, command.entry)
+  return 'reason' in result ? result.reason : null
+}
+
 const resolveEncounter: Handler = (ctx, command) =>
   command.type === 'resolveEncounter' ? resolvePending(ctx, command.choice) : 'Wrong command.'
 
@@ -508,14 +709,22 @@ export const COMMAND_REGISTRY: Record<CommandType, CommandDefinition> = {
   work: { schema: COMMAND_SCHEMAS.work, run: work },
   survivalAction: { schema: COMMAND_SCHEMAS.survivalAction, run: survivalAction },
   travel: { schema: COMMAND_SCHEMAS.travel, run: travel },
+  explore: { schema: COMMAND_SCHEMAS.explore, run: explore },
   book: { schema: COMMAND_SCHEMAS.book, run: book },
   giveUpBooking: { schema: COMMAND_SCHEMAS.giveUpBooking, run: giveUpBooking },
   buy: { schema: COMMAND_SCHEMAS.buy, run: buy },
   sell: { schema: COMMAND_SCHEMAS.sell, run: sell },
   talkTo: { schema: COMMAND_SCHEMAS.talkTo, run: talkTo },
+  conflictMove: { schema: COMMAND_SCHEMAS.conflictMove, run: conflictMove },
+  leaveConflict: { schema: COMMAND_SCHEMAS.leaveConflict, run: leaveConflict },
+  wildAction: { schema: COMMAND_SCHEMAS.wildAction, run: wildAction },
+  leaveWild: { schema: COMMAND_SCHEMAS.leaveWild, run: leaveWild },
+  honorDeed: { schema: COMMAND_SCHEMAS.honorDeed, run: honorDeed },
+  honorGate: { schema: COMMAND_SCHEMAS.honorGate, run: honorGate },
   resolveEncounter: { schema: COMMAND_SCHEMAS.resolveEncounter, run: resolveEncounter },
   chooseDialogue: { schema: COMMAND_SCHEMAS.chooseDialogue, run: chooseDialogue },
   chooseChoice: { schema: COMMAND_SCHEMAS.chooseChoice, run: chooseChoice },
+  crime: { schema: COMMAND_SCHEMAS.crime, run: crime },
 }
 
 function rejection(state: GameState, reason: string): CommandResult {
@@ -523,6 +732,8 @@ function rejection(state: GameState, reason: string): CommandResult {
 }
 
 export function reduce(state: GameState, command: Command, index: ContentIndex): CommandResult {
+  if (runOver(state)) return rejection(state, 'The run is over.')
+
   const type = commandTypeOf(command)
   if (!type) return rejection(state, 'That is not something you can do.')
 

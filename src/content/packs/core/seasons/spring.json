@@ -11,15 +11,54 @@
   "weather": [
     {
       "id": "green-hills",
-      "text": "The hills behind the town have gone green."
+      "text": "The hills behind the town have gone green.",
+      "kind": "sun",
+      "weight": 120
     },
     {
       "id": "wildflowers",
-      "text": "Wildflowers stand in the ditches and the bees are loud."
+      "text": "Wildflowers stand in the ditches and the bees are loud.",
+      "kind": "sun",
+      "weight": 100
     },
     {
       "id": "showers",
-      "text": "Brief showers pass and the stones steam afterwards."
+      "text": "Brief showers pass and the stones steam afterwards.",
+      "kind": "rain",
+      "weight": 120,
+      "marketMultiplier": 1.01,
+      "riskDelta": 1
+    },
+    {
+      "id": "clear-spring",
+      "text": "The air is clear and the new leaves move in it.",
+      "kind": "sun",
+      "weight": 80
+    },
+    {
+      "id": "dust-wind",
+      "text": "Dust comes off the interior on a dry wind and the light goes brown.",
+      "kind": "wind",
+      "weight": 16,
+      "regions": [
+        "region.levant",
+        "region.anatolia"
+      ],
+      "marketMultiplier": 1.02,
+      "riskDelta": 2
+    },
+    {
+      "id": "thunderstorm",
+      "text": "A thunderstorm walks in over the water and the harbor goes quiet.",
+      "kind": "storm",
+      "weight": 12,
+      "regions": [
+        "region.levant",
+        "region.cyprus",
+        "region.aegean"
+      ],
+      "marketMultiplier": 1.08,
+      "riskDelta": 4
     }
   ],
   "provenance": {

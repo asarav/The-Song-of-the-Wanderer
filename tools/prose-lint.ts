@@ -83,7 +83,7 @@ const ANACHRONISMS = [
 const QUOTED = /"[^"]*"|“[^”]*”|‘[^’]*’/g
 
 /** Player-facing British spellings, kept as errors so the interface stays in one dialect. */
-const BRITISH_SPELLINGS = [
+export const BRITISH_SPELLINGS = [
   'harbour',
   'colour',
   'favour',
@@ -109,6 +109,12 @@ const BRITISH_SPELLINGS = [
   'storey',
   'licence',
 ]
+
+/** The first British spelling in a player-facing line, if any. */
+export function britishSpelling(line: string): string | null {
+  const lower = line.toLowerCase()
+  return BRITISH_SPELLINGS.find((word) => new RegExp(`\\b${word}\\b`).test(lower)) ?? null
+}
 
 /** A time word in a return node is stale unless the node checks the calendar. */
 const TIME_ANCHORS = /\b(yesterday|tomorrow|tonight|this morning|last night)\b/i
@@ -263,10 +269,9 @@ export function lintProse(index: ContentIndex): ProseIssue[] {
         add('error', entity, `modern word "${word}" in period prose`, node, source)
       }
     }
-    for (const word of BRITISH_SPELLINGS) {
-      if (new RegExp(`\\b${word}\\b`).test(lower)) {
-        add('error', entity, `British spelling "${word}" in player-facing copy`, node, source)
-      }
+    const british = britishSpelling(narration(text))
+    if (british) {
+      add('error', entity, `British spelling "${british}" in player-facing copy`, node, source)
     }
     if (node?.startsWith('again') && TIME_ANCHORS.test(text)) {
       add(
@@ -414,9 +419,9 @@ export function lintProse(index: ContentIndex): ProseIssue[] {
   }
 
   for (const [opening, places] of openings) {
-    if (places.length >= 3) {
+    if (places.length >= 2) {
       add(
-        'warning',
+        'error',
         (places[0] ?? 'prose').split(':')[0] ?? 'prose',
         `${places.length} passages open with "${opening}"`,
       )

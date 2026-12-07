@@ -1,0 +1,15 @@
+{
+  "id": "honor.help.stranger",
+  "kind": "deed",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "A hand with the load",
+  "text": "A porter's bundle has come apart at the gate.",
+  "deed": "helped",
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Spec §20 (honor)"
+    ]
+  }
+}

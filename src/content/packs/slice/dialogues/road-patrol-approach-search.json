@@ -1,0 +1,61 @@
+{
+  "id": "dlg.road.patrol.approach-search",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "start": "approach-search",
+  "nodes": {
+    "approach-search": {
+      "text": "The patrol waits off the island approach with its oars shipped. A man with a tally board wants the bales opened before the boat is allowed into the roadstead, and he does not step aboard to ask.",
+      "beatArt": [
+        "art.travel.patrol-speaker"
+      ],
+      "choices": [
+        {
+          "id": "open-the-bales-and-let-them-count",
+          "intent": "cost",
+          "text": "Open the bales and let them count.",
+          "effects": [
+            {
+              "flag": "patrol.counted"
+            }
+          ],
+          "outcome": "You open the bales and let them count.",
+          "next": "after"
+        },
+        {
+          "id": "name-the-temple-and-ask-for-the-seal-keeper",
+          "intent": "deflect",
+          "text": "Say the cargo is temple cargo and ask for the seal-keeper.",
+          "effects": [
+            {
+              "flag": "patrol.temple-claim"
+            }
+          ],
+          "outcome": "You name the temple. The tally board lowers.",
+          "next": "after"
+        }
+      ]
+    },
+    "after": {
+      "text": "The patrol lets the boat go on. The speaker makes one mark on his tally and does not look up. The water between the hulls widens, and the search party sits down.",
+      "beatArt": [
+        "art.travel.patrol-leaving"
+      ],
+      "choices": [
+        {
+          "id": "let-the-boat-go-on",
+          "intent": "reveal",
+          "text": "Let the boat go on.",
+          "next": null
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Late Bronze Age maritime policing, general"
+    ],
+    "notes": "Tolls, searches and river wardens are plausible; these officers and their questions are invented."
+  }
+}

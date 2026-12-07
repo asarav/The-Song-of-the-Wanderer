@@ -268,12 +268,13 @@ China passage.
 
 ---
 
-## M15 — The Breaking (Acts II–III)
+## M15 — The Collapse (Act III)
 
 **Goal:** the collapse as authored, regionally varied waves that the player experiences
-through people, not exposition.
+through people, not exposition — and the reset it works on the traveller's network
+([ADR-0056](../DECISIONS/ADR-0056-the-collapse-is-a-reset.md)).
 
-**Window:** c. 1210–1150 BCE, with regional offsets.
+**Window:** c. 1195–1175 BCE, with regional offsets.
 
 **Deliverables:**
 
@@ -289,6 +290,11 @@ through people, not exposition.
 - Record-preservation threads: archives, letters, objects, songs.
 - Knowledge latency: rumors before effects; contradictory reports.
 - Act II build-up and Act III breaking-point scenes.
+- The reset: routes close, caravans and crew scatter or are lost, factions re-form,
+  relationships must be rebuilt. Stats carry; goods, silver and some relationships
+  may be lost.
+- A post-collapse fate for every pre-collapse thread: kept, lost or changed.
+- The map after: old roads closed, new roads open.
 
 **Hard rules:**
 
@@ -303,11 +309,12 @@ persona run reaches Act III without the main narrative blocking on luck.
 
 ---
 
-## M16 — New Roads and the Long Memory (Acts IV–V)
+## M16 — The Reaction and the Dark Ages (Acts IV–V)
 
-**Goal:** rebuild, move on, and make the passage of generations legible.
+**Goal:** rebuild under worse terms, find who is left, and make the era after the
+collapse legible as a smaller, quieter world.
 
-**Window:** c. 1150–900 BCE, with time jumps.
+**Window:** c. 1175–1050 BCE, with time jumps.
 
 **Deliverables:**
 
@@ -333,9 +340,10 @@ character teleports across generations.
 
 ---
 
-## M17 — Endgame and post-ending
+## M17 — Epilogue and post-ending
 
-**Goal:** endings composed from the journey, with no metaphysical verdict.
+**Goal:** endings composed from the journey, with no metaphysical verdict, and the one
+epilogue power use ([ADR-0059](../DECISIONS/ADR-0059-one-epilogue-power.md)).
 
 **Deliverables:**
 

@@ -127,7 +127,6 @@ async function main(): Promise<void> {
       process.exitCode = 1
       return
     }
-    if (route.requirements) reports.push(report(`route ${route.id} requirements`, route.requirements, ctx))
     if (route.closedWhen) reports.push(report(`route ${route.id} closedWhen`, route.closedWhen, ctx))
     for (const gate of route.gates ?? []) {
       const condition = (gate as unknown as { when?: Condition }).when

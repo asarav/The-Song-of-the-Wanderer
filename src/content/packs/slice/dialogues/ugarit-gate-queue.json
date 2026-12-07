@@ -31,7 +31,7 @@
               }
             }
           ],
-          "outcome": "You ask who holds the city. You keep what you learned."
+          "outcome": "You ask who holds the city."
         },
         {
           "id": "vouch",
@@ -46,7 +46,7 @@
               }
             }
           ],
-          "outcome": "You say you know the man’s household. Something between you eases."
+          "outcome": "You say you know the man’s household."
         },
         {
           "id": "pay-fee",
@@ -69,7 +69,7 @@
               }
             }
           ],
-          "outcome": "You offer the gate fee yourself. It costs you 2 shekels. Those who count such things will remember."
+          "outcome": "The two shekels go onto Yada's board, and the petitioner's tablet passes without another question."
         },
         {
           "id": "read-tablet",
@@ -91,7 +91,7 @@
             }
           ],
           "next": "read-it",
-          "outcome": "You read the tablet yourself. The words come a little easier."
+          "outcome": "You read the tablet yourself."
         },
         {
           "id": "pay-to-hear",
@@ -134,7 +134,7 @@
             }
           ],
           "next": "translated",
-          "outcome": "You pay Yada two shekels to say it in Akkadian. It costs you 2 shekels. The words come a little easier."
+          "outcome": "Yada takes the two shekels and gives the seal's words back in Akkadian."
         },
         {
           "id": "leave-waiting",
@@ -228,6 +228,6 @@
     "sources": [
       "Ugaritic palace gate and scribal practice, general"
     ],
-    "notes": "Sealed tablets and gate fees are plausible; the petitioner, Yada’s exchange, the translation fee and the omission are invented. Yada’s translation is authored, not generated: he softens the household claim, and the traveller cannot verify it. The deferral names the concrete means that would open the gate, and leaving the petitioner closes only this visit, not the gate."
+    "notes": "Sealed tablets and gate fees are plausible; the petitioner, Yada’s exchange, the translation fee and the omission are invented. Yada’s translation is authored, not generated: he softens the household claim, and the traveler cannot verify it. The deferral names the concrete means that would open the gate, and leaving the petitioner closes only this visit, not the gate."
   }
 }

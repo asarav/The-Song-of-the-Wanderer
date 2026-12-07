@@ -12,6 +12,11 @@ import type { DomainEvent } from '../kernel'
 import { addLanguageXp } from '../culture'
 import { openObligation, settleObligation } from '../society/obligations'
 import { abandonContract, acceptContract, completeContract } from '../contracts'
+import { collapseCame } from '../state'
+import { takePower } from '../power'
+import { openConflict } from '../conflict'
+import { commitCrime } from '../crime'
+import { openWild } from '../wild'
 import { grantPass, revokePass } from '../society/passes'
 import { createInitialState } from '../state'
 import {
@@ -29,6 +34,8 @@ import {
   REPUTATION_BANDS,
   HEALTH_MAX,
   SUPPLY_MAX,
+  clampHonor,
+  honorBand,
   regardBand,
   type CharacterRuntimeState,
   type FactionState,
@@ -235,6 +242,114 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
       if (after === 0 && ctx.state.narrative.journey) {
         ctx.state.player.flags['road.exhausted'] = true
       }
+    },
+  },
+
+  /**
+   * Moves honor, one axis, clamped at both ends (ADR-0055). The event carries the band
+   * so the interface can say how people will meet the traveller next.
+   */
+  conflict: {
+    schema: z.object({ encounter: z.string().min(1) }).strict(),
+    apply: (payload, ctx) => {
+      const { encounter } = payload as { encounter: string }
+      if (ctx.state.narrative.conflict) {
+        ctx.events.push({ type: 'EffectSkipped', effect: 'conflict', reason: 'a scene is already open' })
+        return
+      }
+      const def = ctx.content.conflict(encounter)
+      if (!def) {
+        ctx.events.push({ type: 'EffectSkipped', effect: 'conflict', reason: `no conflict ${encounter}` })
+        return
+      }
+      const opened = openConflict(ctx, def, (condition) =>
+        evaluateCondition(condition as never, ctx),
+      )
+      ctx.state.narrative.conflict = opened.state
+      ctx.events.push({ type: 'ConflictOpened', encounter: def.id, variant: opened.variant })
+    },
+  },
+
+  /**
+   * Enters an authored wild place (ADR-0061). It opens the scene and never a
+   * conflict; without one open it is skipped, never invented.
+   */
+  wild: {
+    schema: z.object({ place: z.string().min(1) }).strict(),
+    apply: (payload, ctx) => {
+      const { place } = payload as { place: string }
+      if (ctx.state.narrative.wild) {
+        ctx.events.push({ type: 'EffectSkipped', effect: 'wild', reason: 'a wild place is already open' })
+        return
+      }
+      const def = ctx.content.wild(place)
+      if (!def) {
+        ctx.events.push({ type: 'EffectSkipped', effect: 'wild', reason: `no wild place ${place}` })
+        return
+      }
+      const opened = openWild(ctx.rng, def, (condition) =>
+        evaluateCondition(condition as never, ctx),
+      )
+      ctx.state.narrative.wild = opened.state
+      ctx.events.push({ type: 'WildEntered', place: def.id, variant: opened.variant })
+    },
+  },
+
+  honor: {
+    schema: z.int(),
+    apply: (payload, ctx) => {
+      const delta = payload as number
+      const before = ctx.state.player.honor
+      const after = clampHonor(before + delta)
+      ctx.state.player.honor = after
+      ctx.events.push({
+        type: 'HonorChanged',
+        delta: after - before,
+        honor: after,
+        band: honorBand(after),
+      })
+      if (after - before !== delta) {
+        ctx.events.push(clampEvent('honor', delta, after - before, 'honor cannot leave its range'))
+      }
+    },
+  },
+
+  /**
+   * The authored collapse (ADR-0056). It happens once; a second trigger is reported
+   * and changes nothing, because the reset does not repeat.
+   */
+  collapse: {
+    schema: z.object({ region: z.string().min(1) }).strict(),
+    apply: (payload, ctx) => {
+      const { region } = payload as { region: string }
+      collapseCame(ctx, region, ctx.content.collapse(region))
+    },
+  },
+
+  /**
+   * Changes one value of the open scene (ADR-0057): distance, the enemy's morale or its
+   * condition. An authored encounter only; with no scene open it is skipped, not invented.
+   */
+  power: {
+    schema: z.object({ id: z.string().min(1) }).strict(),
+    apply: (payload, ctx) => {
+      takePower(ctx, (payload as { id: string }).id, (effects) => applyEffects(effects, ctx))
+    },
+  },
+
+  var: {
+    schema: z
+      .object({ name: z.string().min(1), set: z.int().optional(), delta: z.int().optional() })
+      .strict(),
+    apply: (payload, ctx) => {
+      const { name, set, delta } = payload as { name: string; set?: number; delta?: number }
+      const pending = ctx.state.narrative.pending
+      if (!pending) {
+        ctx.events.push({ type: 'EffectSkipped', effect: 'var', reason: 'no scene is open' })
+        return
+      }
+      const vars = (pending.vars ??= {})
+      vars[name] = set ?? (vars[name] ?? 0) + (delta ?? 0)
     },
   },
 
@@ -463,17 +578,22 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
         owedBy: z.enum(['player', 'character']),
         text: z.string().min(1),
         dueDay: z.int().min(0).optional(),
+        pointOfNoReturnDays: z.int().min(1).optional(),
+        fate: z.enum(['kept', 'lost', 'changed']).optional(),
       })
       .strict(),
     apply: (payload, ctx) => {
-      const { id, character, kind, owedBy, text, dueDay } = payload as {
-        id: string
-        character: string
-        kind: 'promise' | 'debt'
-        owedBy: 'player' | 'character'
-        text: string
-        dueDay?: number
-      }
+      const { id, character, kind, owedBy, text, dueDay, pointOfNoReturnDays, fate } =
+        payload as {
+          id: string
+          character: string
+          kind: 'promise' | 'debt'
+          owedBy: 'player' | 'character'
+          text: string
+          dueDay?: number
+          pointOfNoReturnDays?: number
+          fate?: 'kept' | 'lost' | 'changed'
+        }
       if (ctx.state.narrative.promises.some((entry) => entry.id === id)) return
       ctx.state.narrative.promises.push({
         id,
@@ -483,6 +603,10 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
         text,
         openedDay: ctx.state.calendar.day,
         ...(dueDay === undefined ? {} : { dueDay }),
+        ...(pointOfNoReturnDays === undefined
+          ? {}
+          : { pointOfNoReturnDay: ctx.state.calendar.day + pointOfNoReturnDays }),
+        ...(fate === undefined ? {} : { fate }),
         status: 'open',
       })
       ctx.events.push({
@@ -695,7 +819,18 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
       if (!def) return
       const terms = contractTerms(def, ctx)
       if (!terms) return
-      if (!acceptContract(ctx, contract, terms)) return
+      const snapshot = {
+        reward: terms.reward,
+        deadlineDays: terms.deadlineDays,
+        ...(terms.penalty === undefined ? {} : { penalty: terms.penalty }),
+        ...(def.pointOfNoReturnDays === undefined
+          ? {}
+          : { pointOfNoReturnDays: def.pointOfNoReturnDays }),
+        ...(def.postCollapseFate === undefined
+          ? {}
+          : { postCollapseFate: def.postCollapseFate }),
+      }
+      if (!acceptContract(ctx, contract, snapshot)) return
       applyEffects(def.onAccept ?? [], ctx)
     },
   },
@@ -905,6 +1040,14 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
       // otherwise the map and travel screens still say you have never heard of it.
       if (!ctx.state.knowledge.knownRoutes.includes(route)) {
         ctx.state.knowledge.knownRoutes.push(route)
+      }
+      // A crossing someone has told you about names both coasts. Learning the road
+      // is learning where it lands, so the fog at those marks clears as knowledge.
+      const ends = ctx.content.routeEnds(route)
+      for (const end of [ends?.from, ends?.to]) {
+        if (!end) continue
+        if (ctx.state.knowledge.knownDestinations.includes(end)) continue
+        ctx.state.knowledge.knownDestinations.push(end)
       }
       ctx.events.push({ type: 'RouteStateChanged', route, state: 'open' })
     },
@@ -1190,6 +1333,21 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
         detail,
       })
       ctx.events.push({ type: 'KnowledgeLearned', fact, source, belief })
+    },
+  },
+
+  /**
+   * One authored crime (ADR-0065). The engine decides what the act costs and who
+   * saw it; a refused act is a skipped effect, never an exception.
+   */
+  crime: {
+    schema: z.object({ entry: z.string().min(1) }).strict(),
+    apply: (payload, ctx) => {
+      const { entry } = payload as { entry: string }
+      const result = commitCrime(ctx, entry)
+      if ('reason' in result) {
+        ctx.events.push({ type: 'EffectSkipped', effect: 'crime', reason: result.reason })
+      }
     },
   },
 }

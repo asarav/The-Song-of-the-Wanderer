@@ -8,7 +8,7 @@ final audio is commissioned.
 
 | Kind | Count | Files |
 |---|---|---|
-| Ambience | 10 | open water, Ugarit harbour/market/temple/workshops/night, Cypriot yard/smithy/inn/night |
+| Ambience | 10 | open water, Ugarit harbor/market/temple/workshops/night, Cypriot yard/smithy/inn/night |
 | Music | 2 | the title theme, a wordless temple sketch |
 | One-shot effects | 4 | weighed silver, hammer, oar, gate |
 

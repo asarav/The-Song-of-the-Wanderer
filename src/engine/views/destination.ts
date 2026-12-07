@@ -17,6 +17,7 @@ import { deriveMarket, type MarketView } from '../economy'
 import { deriveRoute, type RouteView } from '../world'
 import { phaseAt } from '../time'
 import { whereIs } from '../narrative'
+import { placeCrimeOffers, type CrimeOfferView } from './crime'
 
 /**
  * The destination's content in the phase in force: its authored phase state, or the flat
@@ -52,6 +53,8 @@ export interface PlaceView {
   gates: GateView[]
   /** Why nothing here can be done today, when the designer wrote a reason. */
   unavailableNote?: string
+  /** The authored crimes offered at this place, with their requirement, risk and payoff. */
+  crimes: CrimeOfferView[]
 }
 
 export interface DestinationView {
@@ -129,6 +132,7 @@ function placeView(
       .map((characterId) => byId.get(characterId))
       .filter((character): character is PresentCharacter => character !== undefined),
     actions: (place.actions ?? []).filter((action) => !closed.has(action)),
+    crimes: placeCrimeOffers(state, place.id, index),
     gates,
     unavailableNote: place.unavailableNote,
   }

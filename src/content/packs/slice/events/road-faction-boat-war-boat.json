@@ -1,0 +1,51 @@
+{
+  "id": "evt.road.faction-boat.war-boat",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "A war boat with a claim",
+  "description": "A hull with a painted sign holds the same course and calls a claim on the cargo.",
+  "archetype": "archetype.faction-boat",
+  "variant": "war-boat",
+  "ground": [
+    "coast",
+    "open-water",
+    "approach"
+  ],
+  "placement": "scripted",
+  "conditions": {
+    "any": [
+      {
+        "contractStatus": {
+          "contract": "contract.ugarit.grain-share",
+          "status": "open"
+        }
+      },
+      {
+        "promiseOpen": "promise.ugarit.ilu-habdu-wage"
+      },
+      {
+        "promiseOpen": "promise.amnit.witness"
+      }
+    ]
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 3,
+  "pool": "road",
+  "tags": [
+    "road",
+    "sea",
+    "claim"
+  ],
+  "scene": "dlg.road.faction-boat.war-boat",
+  "sceneNode": "war-boat",
+  "place": "anywhere",
+  "placeReason": "This encounter can find the traveler on any leg of the crossing.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "A house boat pressing a claim is plausible; this boat, its sign and its claim are invented."
+  }
+}

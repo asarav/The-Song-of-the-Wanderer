@@ -1,0 +1,54 @@
+{
+  "id": "evt.road.enforcer.debt-men",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "Men with a tablet case",
+  "description": "Two men wait at the bend with a debt, a name and a tablet case.",
+  "archetype": "archetype.enforcer",
+  "variant": "debt-men",
+  "ground": [
+    "road",
+    "coast",
+    "river"
+  ],
+  "placement": "scripted",
+  "conditions": {
+    "any": [
+      {
+        "contractStatus": {
+          "contract": "contract.ugarit.grain-share",
+          "status": "open"
+        }
+      },
+      {
+        "promiseOpen": "promise.amnit.witness"
+      },
+      {
+        "promiseOpen": "promise.ugarit.ilu-habdu-wage"
+      }
+    ]
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 3,
+  "pool": "road",
+  "tags": [
+    "road",
+    "enforcer",
+    "thread",
+    "debt"
+  ],
+  "scene": "dlg.road.enforcer",
+  "sceneNode": "debt-men",
+  "place": "anywhere",
+  "placeReason": "A creditor's men can wait on any road the debtor is known to use.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Late Bronze Age debt and surety, general"
+    ],
+    "notes": "Debt collection is attested in general terms; these men and this claim are invented."
+  }
+}

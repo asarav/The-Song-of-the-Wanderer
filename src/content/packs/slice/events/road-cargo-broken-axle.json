@@ -1,0 +1,36 @@
+{
+  "id": "evt.road.cargo.broken-axle",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "Three wheels",
+  "description": "A cart is down on one axle and half unloaded into the dust.",
+  "archetype": "archetype.cargo",
+  "variant": "broken-axle",
+  "ground": [
+    "road",
+    "river",
+    "pass"
+  ],
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 3,
+  "pool": "road",
+  "tags": [
+    "cargo",
+    "breakdown"
+  ],
+  "scene": "dlg.road.cargo",
+  "sceneNode": "broken-axle",
+  "place": "anywhere",
+  "placeReason": "A road encounter can find the traveler on any leg of the crossing.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "Axle trouble on a laden cart is plausible; the cart and driver are invented."
+  }
+}

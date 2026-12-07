@@ -11,15 +11,55 @@
   "weather": [
     {
       "id": "golden-grain",
-      "text": "The grain is gold and the threshing floors are busy."
+      "text": "The grain is gold and the threshing floors are busy.",
+      "kind": "sun",
+      "weight": 140
     },
     {
       "id": "dry-wind",
-      "text": "A dry wind carries dust along the quay."
+      "text": "A dry wind carries dust along the quay.",
+      "kind": "wind",
+      "weight": 100,
+      "riskDelta": 1
     },
     {
       "id": "clear",
-      "text": "The light is hard and the horizon very far away."
+      "text": "The light is hard and the horizon very far away.",
+      "kind": "sun",
+      "weight": 120
+    },
+    {
+      "id": "first-heat",
+      "text": "The first real heat sits on the town until the sea breeze arrives.",
+      "kind": "heat",
+      "weight": 40,
+      "marketMultiplier": 1.03,
+      "riskDelta": 1
+    },
+    {
+      "id": "brush-fire",
+      "text": "Smoke stands over the dry hills and does not move.",
+      "kind": "fire",
+      "weight": 8,
+      "regions": [
+        "region.levant",
+        "region.anatolia",
+        "region.aegean"
+      ],
+      "marketMultiplier": 1.1,
+      "riskDelta": 5
+    },
+    {
+      "id": "sea-fog",
+      "text": "Fog sits on the water and the far shore is only a sound.",
+      "kind": "fog",
+      "weight": 12,
+      "regions": [
+        "region.levant",
+        "region.cyprus",
+        "region.aegean"
+      ],
+      "riskDelta": 2
     }
   ],
   "provenance": {

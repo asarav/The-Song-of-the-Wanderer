@@ -1,0 +1,137 @@
+{
+  "id": "dlg.road.enforcer",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "start": "debt-men",
+  "nodes": {
+    "debt-men": {
+      "text": "Two men are waiting where the road bends, and one of them is holding a tablet case. They name a debt and the name of the man who says you owe it. They are not shouting. The shorter one stands where he can see both ends of the road, and the taller one asks, politely, whether you will settle it here.",
+      "beatArt": [
+        "art.travel.passenger"
+      ],
+      "choices": [
+        {
+          "text": "Pay what they say is owed.",
+          "effects": [
+            {
+              "money": -2
+            },
+            {
+              "flag": "paid.enforcer.debt"
+            }
+          ],
+          "next": "after",
+          "id": "pay-the-claimed-debt",
+          "intent": "cost",
+          "outcome": "The taller man counts the two shekels into his palm and closes the tablet case."
+        },
+        {
+          "text": "Refuse the claim and keep walking.",
+          "effects": [
+            {
+              "health": -1
+            },
+            {
+              "flag": "refused.enforcer.debt"
+            }
+          ],
+          "next": "after",
+          "id": "refuse-the-claim",
+          "intent": "refuse",
+          "outcome": "You refuse the claim and keep walking."
+        }
+      ]
+    },
+    "temple-men": {
+      "text": "At the harbor steps a temple man in a clean linen wrap is waiting with two servants and a list. The list is of offerings promised and not brought. He reads your name from it without hurrying, then waits. The servants do not look at you; they look at the steps.",
+      "beatArt": [
+        "art.travel.words"
+      ],
+      "choices": [
+        {
+          "text": "Give what the list says was promised.",
+          "effects": [
+            {
+              "money": -2
+            },
+            {
+              "flag": "paid.enforcer.temple"
+            }
+          ],
+          "next": "after",
+          "id": "give-the-promised-offering",
+          "intent": "cost",
+          "outcome": "The two shekels go onto the steps, and the temple man marks the list without looking at you."
+        },
+        {
+          "text": "Say the offering was already made.",
+          "effects": [
+            {
+              "flag": "denied.enforcer.temple"
+            }
+          ],
+          "next": "after",
+          "id": "deny-the-temple-list",
+          "intent": "deflect",
+          "outcome": "You say the offering was already made. He marks the list and says nothing."
+        }
+      ]
+    },
+    "faction-men": {
+      "text": "Three men in the same dyed cloth are standing at the landing where the boats tie up. The one in front names a house and a sum and says the house has waited long enough. He is not asking for the whole sum today. He is asking whether you are still worth the waiting.",
+      "beatArt": [
+        "art.travel.patrol-speaker"
+      ],
+      "choices": [
+        {
+          "text": "Pay part of the sum and keep the house's patience.",
+          "effects": [
+            {
+              "money": -2
+            },
+            {
+              "flag": "paid.enforcer.faction"
+            }
+          ],
+          "next": "after",
+          "id": "pay-part-of-the-sum",
+          "intent": "cost",
+          "outcome": "The front man takes the two shekels and says the house can wait a while longer."
+        },
+        {
+          "text": "Tell him the house will be paid when the work is done.",
+          "effects": [
+            {
+              "flag": "promised.enforcer.faction"
+            }
+          ],
+          "next": "after",
+          "id": "promise-the-house",
+          "intent": "bargain",
+          "outcome": "You tell him the house will be paid when the work is done. He writes nothing down."
+        }
+      ]
+    },
+    "after": {
+      "text": "The claim has been spoken aloud and cannot be taken back. The landing or the road is yours again, and whoever sent them has not forgotten.",
+      "beatArt": [
+        "art.travel.master-pays"
+      ],
+      "choices": [
+        {
+          "text": "Go on.",
+          "next": null,
+          "id": "go-on-from-the-claim",
+          "intent": "reveal"
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [
+      "Late Bronze Age debt surety and temple offerings, general"
+    ],
+    "notes": "The archetype is a named claim before it acts; the men and the sums are invented."
+  }
+}

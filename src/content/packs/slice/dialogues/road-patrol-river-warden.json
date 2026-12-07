@@ -1,0 +1,61 @@
+{
+  "id": "dlg.road.patrol.river-warden",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "start": "river-warden",
+  "nodes": {
+    "river-warden": {
+      "text": "At the ford a warden stands in the shallows with a spear and a tally-stick. He has watched the crossing all morning and wants the river fee before the animals are out of the water.",
+      "beatArt": [
+        "art.travel.toll-silver"
+      ],
+      "choices": [
+        {
+          "id": "show-the-tally-and-pay-the-river-fee",
+          "intent": "cost",
+          "text": "Show the tally and pay the river fee.",
+          "effects": [
+            {
+              "money": -1
+            }
+          ],
+          "outcome": "The shekel goes onto the tally-stick, and the warden steps out of the shallows.",
+          "next": "after"
+        },
+        {
+          "id": "name-the-wardens-man",
+          "intent": "reveal",
+          "text": "Name the warden's man who crossed you before.",
+          "effects": [
+            {
+              "flag": "patrol.known-name"
+            }
+          ],
+          "outcome": "You name the warden's man. He looks at you again.",
+          "next": "after"
+        }
+      ]
+    },
+    "after": {
+      "text": "The warden lets the boat go on. He makes one mark on his tally and waves the next boat toward the bank. The current takes you around the bend.",
+      "beatArt": [
+        "art.travel.patrol-leaving"
+      ],
+      "choices": [
+        {
+          "id": "let-the-boat-go-on",
+          "intent": "reveal",
+          "text": "Let the boat go on.",
+          "next": null
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Late Bronze Age maritime policing, general"
+    ],
+    "notes": "Tolls, searches and river wardens are plausible; these officers and their questions are invented."
+  }
+}

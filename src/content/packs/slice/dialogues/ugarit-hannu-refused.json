@@ -18,7 +18,7 @@
             }
           ],
           "next": "after",
-          "outcome": "You carry the day with you. The choice is made, and it will be remembered."
+          "outcome": "You carry the day with you."
         }
       ],
       "beatArt": [
@@ -26,7 +26,7 @@
       ]
     },
     "after": {
-      "text": "The day closes over the choice. The road is still there in the morning.",
+      "text": "The gate closes on the unanswered letter. Hannu goes back to his board; the palace will send someone to ask, and he will have nothing to show.",
       "choices": [
         {
           "id": "let-the-day-close",

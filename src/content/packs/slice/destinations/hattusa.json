@@ -130,7 +130,7 @@
   },
   "night": {
     "art": "art.land.levant",
-    "text": "The gate is shut, the market is empty, and the last lamp is carried in from the road.",
+    "text": "The gate is shut, and the cold comes down off the ridge and settles in the street. A guard walks the wall and does not look over it.",
     "events": [
       {
         "event": "evt.act1.hattusa.evening",

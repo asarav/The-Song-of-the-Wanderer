@@ -1,0 +1,32 @@
+{
+  "id": "evt.ugarit.shipti-brother",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "Word from Cyprus",
+  "description": "A man at the harbor is mending a net and waiting for word from his sister.",
+  "scope": {
+    "destinations": [
+      "dest.ugarit"
+    ]
+  },
+  "conditions": {
+    "promiseOpen": "promise.shipti.brother"
+  },
+  "priority": 80,
+  "major": false,
+  "once": true,
+  "pool": "harbor",
+  "tags": [
+    "promise",
+    "shipti"
+  ],
+  "scene": "dlg.ugarit.shipti-brother",
+  "place": "act.ugarit.harbour",
+  "effects": [],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The meeting and the brother are invented; the harbor setting is documented, and he works the harbor rather than the gate or the market."
+  }
+}

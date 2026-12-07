@@ -1,0 +1,37 @@
+{
+  "id": "evt.road.quiet.anchorage",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "A quiet anchorage",
+  "description": "The boat lies in a shallow bay with the crew asleep.",
+  "archetype": "archetype.quiet",
+  "variant": "anchorage",
+  "ground": [
+    "coast",
+    "open-water",
+    "approach"
+  ],
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 3,
+  "pool": "road",
+  "tags": [
+    "night",
+    "sea",
+    "harbor"
+  ],
+  "scene": "dlg.road.quiet",
+  "sceneNode": "anchorage",
+  "place": "anywhere",
+  "placeReason": "A quiet anchorage can fall on any night of a sea crossing.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "An overnight anchorage on a coastal crossing; invented."
+  }
+}

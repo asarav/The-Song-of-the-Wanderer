@@ -11,15 +11,67 @@
   "weather": [
     {
       "id": "rain",
-      "text": "Rain comes in from the sea in long gray sheets."
+      "text": "Rain comes in from the sea in long gray sheets.",
+      "kind": "rain",
+      "weight": 180,
+      "marketMultiplier": 1.02,
+      "riskDelta": 1
     },
     {
       "id": "cloud",
-      "text": "The sky is low and the light is flat."
+      "text": "The sky is low and the light is flat.",
+      "kind": "cloud",
+      "weight": 120
     },
     {
       "id": "cold-wind",
-      "text": "A cold wind works through the streets."
+      "text": "A cold wind works through the streets.",
+      "kind": "wind",
+      "weight": 100,
+      "riskDelta": 1
+    },
+    {
+      "id": "clear-cold",
+      "text": "The sky clears and the air is sharp enough to see a long way.",
+      "kind": "sun",
+      "weight": 80
+    },
+    {
+      "id": "coastal-gale",
+      "text": "A gale comes off the sea and the harbor empties.",
+      "kind": "storm",
+      "weight": 12,
+      "regions": [
+        "region.levant",
+        "region.cyprus",
+        "region.aegean"
+      ],
+      "marketMultiplier": 1.15,
+      "riskDelta": 5,
+      "blocksSea": true
+    },
+    {
+      "id": "mountain-snow",
+      "text": "Snow lies on the plateau road and the passes are slow.",
+      "kind": "cold",
+      "weight": 16,
+      "regions": [
+        "region.anatolia"
+      ],
+      "marketMultiplier": 1.04,
+      "riskDelta": 3
+    },
+    {
+      "id": "tremor",
+      "text": "The ground moves once, briefly, and the dogs will not stop.",
+      "kind": "earthquake",
+      "weight": 1,
+      "regions": [
+        "region.anatolia",
+        "region.aegean"
+      ],
+      "marketMultiplier": 1.1,
+      "riskDelta": 8
     }
   ],
   "provenance": {

@@ -1,0 +1,63 @@
+{
+  "id": "scenario.m9.unknown-sea",
+  "seed": "m9-unknown-sea-001",
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.ugarit",
+    "money": 80,
+    "capacity": 20,
+    "health": 8,
+    "knownRoutes": [],
+    "knownDestinations": ["dest.ugarit"],
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    }
+  },
+  "commands": [
+    {
+      "type": "explore",
+      "x": 70.47,
+      "y": 48.75,
+      "mode": "boat"
+    },
+    {
+      "kind": "resolveTravel"
+    }
+  ],
+  "assert": [
+    {
+      "path": "player.location",
+      "equals": "dest.cyprus"
+    },
+    {
+      "path": "narrative.journey",
+      "equals": null
+    },
+    {
+      "target": "events",
+      "path": "types",
+      "contains": "JourneyArrived"
+    },
+    {
+      "step": 1,
+      "path": "accepted",
+      "equals": true
+    },
+    {
+      "path": "knowledge.knownDestinations",
+      "contains": "dest.cyprus"
+    },
+    {
+      "path": "knowledge.knownRoutes",
+      "contains": "route.ugarit-cyprus"
+    },
+    {
+      "step": 0,
+      "path": "accepted",
+      "equals": true
+    }
+  ]
+}

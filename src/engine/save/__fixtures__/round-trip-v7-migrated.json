@@ -1,11 +1,11 @@
 {
-  "saveVersion": 18,
+  "saveVersion": 24,
   "engineVersion": "0.1.0",
   "contentVersions": {},
   "savedAt": "2026-11-26T00:00:00.000Z",
   "state": {
     "meta": {
-      "saveVersion": 18,
+      "saveVersion": 24,
       "engineVersion": "0.1.0",
       "contentVersions": {},
       "seed": "scenario-001",
@@ -52,6 +52,7 @@
       "health": 8,
       "food": 5,
       "water": 5,
+      "honor": 50,
       "afflictions": [],
       "transport": "transport.on-foot",
       "languages": {
@@ -146,7 +147,12 @@
       "storyletCooldowns": {
         "evt.squall": 92,
         "evt.fellow-traveller": 92
-      }
+      },
+      "conflict": null,
+      "wild": null,
+      "witness": null,
+      "power": null,
+      "collapse": null
     },
     "rng": {
       "market": 27252953,

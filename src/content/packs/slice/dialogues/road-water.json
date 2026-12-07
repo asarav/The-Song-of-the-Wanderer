@@ -1,0 +1,142 @@
+{
+  "id": "dlg.road.water",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "start": "dry-well",
+  "nodes": {
+    "dry-well": {
+      "text": "The well is dry, or the rope is gone, or both. A man sits in its shade with a cup in his hand, turning it over and over, and tells you the next water is a day and a half east unless there has been rain in the hills.\n\nThere has been no rain in the hills.",
+      "beatArt": [
+        "art.travel.water-jar",
+        "art.travel.wet-rope"
+      ],
+      "choices": [
+        {
+          "text": "Share your water with him.",
+          "effects": [
+            {
+              "water": -1
+            },
+            {
+              "flag": "shared.dry-well"
+            }
+          ],
+          "next": "after",
+          "id": "water-well-share-water",
+          "intent": "help",
+          "outcome": "You share your water. It is a day's water and you have given it away."
+        },
+        {
+          "text": "Ask him how he knows about the rain.",
+          "effects": [
+            {
+              "flag": "learned.dry-well-knowledge"
+            }
+          ],
+          "next": "after",
+          "id": "water-well-ask-rain",
+          "intent": "probe",
+          "outcome": "He tells you how he knows. It is not a good way of knowing."
+        }
+      ]
+    },
+    "muddy-spring": {
+      "text": "The spring is there, but the cattle have been in it. The water is brown at the edges and clear enough in the middle if you are careful, and a girl is already filling a jar with a cloth over its mouth.\n\nShe watches to see what you will do.",
+      "beatArt": [
+        "art.travel.water-jar",
+        "art.travel.child-stern"
+      ],
+      "choices": [
+        {
+          "text": "Wait your turn and fill carefully.",
+          "effects": [
+            {
+              "flag": "filled.muddy-spring"
+            },
+            {
+              "water": 3
+            },
+            {
+              "food": 3
+            }
+          ],
+          "next": "after",
+          "id": "water-spring-wait-turn",
+          "intent": "reveal",
+          "outcome": "You wait and fill carefully. The water will do."
+        },
+        {
+          "text": "Drink straight from the middle.",
+          "effects": [
+            {
+              "health": -1
+            },
+            {
+              "flag": "drank.muddy-spring"
+            }
+          ],
+          "next": "after",
+          "id": "water-spring-drink-middle",
+          "intent": "cost",
+          "outcome": "You drink. The water is warm and tastes of cattle, and your stomach turns before evening."
+        }
+      ]
+    },
+    "river-ford": {
+      "text": "The ford is higher than it was, and the bottom is not visible. A carter is standing at the edge with his trousers over his arm, testing the current with a staff while his oxen wait.\n\nHe says the crossing is possible. He says it twice, and watches your face while he says it.\n\nThe far bank is lined with reeds, bent flat where the current runs hardest. The carter watches them too.",
+      "beatArt": [
+        "art.travel.wet-rope",
+        "art.travel.two-boats",
+        "art.land.reeds"
+      ],
+      "choices": [
+        {
+          "text": "Cross where he crossed.",
+          "effects": [
+            {
+              "health": -1
+            },
+            {
+              "flag": "crossed.high-ford"
+            }
+          ],
+          "next": "after",
+          "id": "water-ford-cross-where",
+          "intent": "cost",
+          "outcome": "You cross where he crossed. The current takes you to the knee and holds you there a moment."
+        },
+        {
+          "text": "Walk the bank and look for a shallower place.",
+          "effects": [
+            {
+              "flag": "found.shallows"
+            }
+          ],
+          "next": "after",
+          "id": "water-ford-look-shallows",
+          "intent": "probe",
+          "outcome": "You walk the bank. The shallows are further down and no one has told the carter."
+        }
+      ]
+    },
+    "after": {
+      "text": "The water is behind you, or it is not. The road keeps its own count of the day.",
+      "beatArt": [
+        "art.travel.words"
+      ],
+      "choices": [
+        {
+          "text": "Go on.",
+          "next": null,
+          "id": "water-after-go-on",
+          "intent": "reveal"
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "Wells, springs and fords are the ordinary water economy of the road; the people are invented."
+  }
+}

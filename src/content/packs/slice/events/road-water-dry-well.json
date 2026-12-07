@@ -1,0 +1,36 @@
+{
+  "id": "evt.road.water.dry-well",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The well is dry",
+  "description": "A man turns an empty cup in the shade and tells you where the next water is.",
+  "archetype": "archetype.water",
+  "variant": "dry-well",
+  "ground": [
+    "road",
+    "river",
+    "pass"
+  ],
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 3,
+  "pool": "road",
+  "tags": [
+    "water",
+    "thirst"
+  ],
+  "scene": "dlg.road.water",
+  "sceneNode": "dry-well",
+  "place": "anywhere",
+  "placeReason": "A road encounter can find the traveler on any leg of the crossing.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "Water shortage on an inland road is plausible; the man and the well are invented."
+  }
+}

@@ -5,8 +5,8 @@
  * as a silent blank space.
  */
 
-import { existsSync } from 'node:fs'
-import { join } from 'node:path'
+import { existsSync, readdirSync } from 'node:fs'
+import { basename, join } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
@@ -98,7 +98,7 @@ const authoredBeatArt = [
 
 describe('art catalog', () => {
   it('covers every place, person and beat the slice shows', () => {
-    expect(referenced.length).toBe(138)
+    expect(referenced.length).toBe(134)
   })
 
   it('illustrates the menu and every prologue beat', () => {
@@ -116,6 +116,14 @@ describe('art catalog', () => {
   it('resolves nothing for an unknown or absent ID', () => {
     expect(artFor('art.nowhere')).toBeNull()
     expect(artFor(undefined)).toBeNull()
+  })
+
+  it('serves every catalog file and leaves no orphan plate in public/art', () => {
+    const served = new Set(Object.values(ART).map((asset) => basename(publicPath(asset.src))))
+    const present = readdirSync(join(process.cwd(), 'public', 'art')).filter((file) =>
+      file.endsWith('.jpg'),
+    )
+    expect([...present].sort()).toEqual([...served].sort())
   })
 
   it.each(Object.values(ART))('serves $id from a real file', (asset) => {

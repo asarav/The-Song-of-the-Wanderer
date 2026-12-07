@@ -24,27 +24,27 @@
     }
   ],
   "fears": [
-    "being replaced by someone with a better patron"
+    "the wind will turn with a half-empty hold"
   ],
-  "contradiction": "They keep the count for others and keep their own count private.",
+  "contradiction": "He trusts the load and not the paper.",
   "voice": {
-    "register": "Working voice: concrete nouns, measured claims, no speeches.",
+    "register": "Shipmaster: weather first, papers second, no courtesies.",
     "address": [
       "you"
     ],
     "tics": [
-      "checking a tally that has already been checked"
+      "testing a strand of rope with his thumb"
     ],
     "avoid": [
       "grand statements",
       "confession"
     ],
     "sampleLines": [
-      "The count is the count. What you do with it is yours.",
-      "I have work before the light goes.",
-      "Ask the person who wrote it down, not the person who told you."
+      "The wind turns in two days. The manifest can wait.",
+      "A wet bale is a hole in the hold.",
+      "Come to the yard and look at the load."
     ],
-    "maxSentenceWords": 20
+    "maxSentenceWords": 18
   },
   "ties": [],
   "presence": [

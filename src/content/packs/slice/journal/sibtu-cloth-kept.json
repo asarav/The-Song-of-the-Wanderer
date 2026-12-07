@@ -3,8 +3,10 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "title": "The five shekels",
-  "text": "I sold Sibtu's cloth at the Ugarit market and kept the **five shekels**. She did not ask why. She knew the weight of the purse before I did, and she went back to the loom.",
-  "beatArt": ["art.ugarit.cloth-kept"],
+  "text": "The cloth went at the Ugarit market for **five shekels**, and I kept them. She did not ask why. She knew the weight of the purse before I did, and she went back to the loom.",
+  "beatArt": [
+    "art.ugarit.cloth-kept"
+  ],
   "provenance": {
     "confidence": "fictional",
     "sources": [],

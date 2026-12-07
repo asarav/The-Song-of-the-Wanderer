@@ -16,6 +16,10 @@ export interface ContractTermSnapshot {
   reward: number
   deadlineDays: number
   penalty?: number
+  /** Days from acceptance after which an open contract fails (ADR-0054). */
+  pointOfNoReturnDays?: number
+  /** How the contract comes out of the collapse (ADR-0056). */
+  postCollapseFate?: 'kept' | 'lost' | 'changed'
 }
 
 export type ContractGoalRule =
@@ -57,6 +61,12 @@ export function acceptContract(
     dueDay: ctx.state.calendar.day + terms.deadlineDays,
     reward: terms.reward,
     ...(terms.penalty === undefined ? {} : { penalty: terms.penalty }),
+    ...(terms.pointOfNoReturnDays === undefined
+      ? {}
+      : { pointOfNoReturnDay: ctx.state.calendar.day + terms.pointOfNoReturnDays }),
+    ...(terms.postCollapseFate === undefined
+      ? {}
+      : { fate: terms.postCollapseFate }),
   }
   ctx.state.narrative.contracts.push(record)
   ctx.events.push({
@@ -134,11 +144,33 @@ function settleMoney(ctx: ContractContext, delta: number): void {
   }
 }
 
-function fail(ctx: ContractContext, record: ContractState, reason: 'deadline' | 'abandoned'): void {
+function fail(
+  ctx: ContractContext,
+  record: ContractState,
+  reason: 'deadline' | 'abandoned' | 'point-of-no-return' | 'collapse',
+): void {
   record.status = reason === 'abandoned' ? 'abandoned' : 'failed'
   record.closedDay = ctx.state.calendar.day
   if (record.penalty !== undefined && record.penalty > 0) settleMoney(ctx, -record.penalty)
   ctx.events.push({ type: 'ContractFailed', contract: record.contract, reason })
+}
+
+/**
+ * Fail an open contract at its authored point of no return (ADR-0054). A contract
+ * without a point does not fail: the deadline still prices it, and only the authored
+ * point closes the story.
+ */
+export function failContractAtPoint(ctx: ContractContext, id: string): boolean {
+  const record = findContract(ctx.state, id)
+  if (!record || record.status !== 'open') return false
+  if (record.pointOfNoReturnDay === undefined) return false
+  fail(ctx, record, 'point-of-no-return')
+  ctx.events.push({
+    type: 'ContractFailedAtPoint',
+    contract: record.contract,
+    pointOfNoReturnDay: record.pointOfNoReturnDay,
+  })
+  return true
 }
 
 /** Hand in one open contract whose goal is met. Pays once and consumes what it takes. */
@@ -183,7 +215,14 @@ export function expireContracts(ctx: ContractContext): string[] {
   const today = ctx.state.calendar.day
   const failed: string[] = []
   for (const record of ctx.state.narrative.contracts) {
-    if (record.status !== 'open' || today <= record.dueDay) continue
+    if (record.status !== 'open') continue
+    // A point of no return closes the story before the deadline prices it (ADR-0054).
+    if (record.pointOfNoReturnDay !== undefined && today > record.pointOfNoReturnDay) {
+      fail(ctx, record, 'point-of-no-return')
+      failed.push(record.contract)
+      continue
+    }
+    if (today <= record.dueDay) continue
     fail(ctx, record, 'deadline')
     failed.push(record.contract)
   }

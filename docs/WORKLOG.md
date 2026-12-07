@@ -4795,3 +4795,514 @@ not exposing the market (ADR-0051).
   stone weight or balance), Tiro has bare hair and a rope coil (no head-band or steering
   oar). Generated docs, the mechanics fingerprint and the benchmark pages were
   regenerated for the new prose.
+
+## 2026-12-06 — Act I redesign rev 6 — honor, points of no return, the reset
+
+- ADRs 0053–0060 and design docs `honor.md`, `collapse.md`, `conflict.md`,
+  `wild-places.md`, `power.md`, `ai-authoring.md`; `03-acts.md` now carries the five acts,
+  the reset and the thread lifecycle; `00-timeline.md` act windows re-anchored.
+- Save v19 (`player.honor`, `narrative.collapse`, pending-scene `vars`); honor bands and
+  the deed table in `state/honor.ts`; derived conflict stats in `state/stats.ts`; the
+  collapse in `state/collapse.ts`; points of no return on contracts and promises.
+- DSL gains `honor`, `var` and `collapse` effects and `honorAtLeast`, `var`,
+  `statAtLeast` and `collapsed` conditions (48 effects, 41 conditions).
+- Verification: `pnpm typecheck`, 852 engine tests, `pnpm check` 33/33.
+- Notes: conflict and wild-place engines, act content, the measured-screen fold and the
+  four playtest defects are not in this pass; `STATUS.md` names them as open work.
+
+## 2026-12-06 — Act I rev 6 — authored conflict end to end
+
+- `src/engine/conflict/` (model, odds, seeded moves, enemy answers, loot, crossings);
+  `conflict` DSL effect; `conflictMove`/`leaveConflict` commands and reducer handling;
+  Scene-screen `ConflictPanel`; content bandits, lion and river crossing with openers.
+- `tools/combat-audit.ts` registered in `pnpm check` (34 gates) and pinned to
+  `docs/design/conflict.md`; deliberately breaking the odds table failed it, restoring passed.
+- Save v20 with `migrateV19ToV20`; fixtures regenerated.
+- Verification: `pnpm typecheck`, conflict tests (12), `pnpm check`.
+- Still open: wild places and `wild:check`, epilogue power and `power:budget`,
+  `honor:audit`, `collapse:audit`, act content and post-collapse fates, the
+  measured eight-screen fold, the four playtest defects.
+
+## 2026-12-06 — Act I rev 6 — full check green
+
+- Repaired the content-contract, storylet-matrix, ping, docs, locale, schema and
+  typecheck failures that the authored conflict surfaced; no workflow weakened.
+- `pnpm check`: 34/34 gates, `combat:audit` counted. `pnpm combat:audit` is
+  non-vacuous: 0.55 → 0.56 fails with 1 problem; restoring passes with 0.
+- Conflict engine + real-reducer reach tests: 12 passed.
+
+## 2026-12-06 — Act I rev 6 — wild places
+
+- Schema/content: `src/engine/wild/`, `wilds/` in the slice pack (six kinds, twelve
+  variants, provenance), references to goods, journal and events.
+- DSL effect `wild`; `wildAction`/`leaveWild` commands and reducer; save v21 with
+  `migrateV20ToV21`; locale extraction; regenerated schema/fixtures/docs.
+- Gate `wild:check` registered in `pnpm check` (35 gates) and AGENTS.md; it pins the
+  `wild-tables` block in `docs/design/wild-places.md`.
+- Non-vacuous: forage food 2 → 3 fails the gate; restoring passes.
+- Verification: `pnpm check` 35/35, `pnpm wild:check` 0 problems, 7 wild tests and
+  12 conflict tests passed.
+- Still open: honor, collapse, power, act content, screens fold, playtest defects.
+
+## 2026-12-06 — Act I rev 6 — honor
+
+- Honor vocabulary: stole/robbed/murdered added to `DEED_HONOR`; caught deeds drop
+  faction standing one band and set `narrative.witness`.
+- Content: `honors/` (four deeds, one gate with four authored escapes), fiction-only
+  provenance, locale keys, `honorDeed`/`honorGate` commands and reducer handlers.
+- Save v22 with `migrateV21ToV22`; schema/fixtures/docs regenerated.
+- Gate `honor:audit` in `pnpm check` (36 gates) and AGENTS.md; it pins the
+  `honor-tables` block in `docs/design/honor.md`.
+- Non-vacuous: helped 4 → 5 fails; restoring passes. Tests: 8 honor + 12 conflict
+  + 7 wild passed. `pnpm check` 36/36.
+- Still open: collapse, power, act content, screens fold, playtest defects, wild/honor
+  UI.
+
+## 2026-12-06 — Act I rev 6 — the collapse as a reset
+
+- Content: `collapses/first-winter.json` (roads closed/opened, silver and goods lost,
+  relationships scattered, factions re-formed, every authored contract's kept/lost/changed
+  fate, fiction-only provenance); locale keys for collapse titles, texts and thread notes.
+- Engine: `collapseCame(ctx, region, entry?)` applies the authored reset to state;
+  `src/engine/collapse/schema.ts`; the content registry and `DslContent` gain `collapse`.
+- Save v23 (`migrateV22ToV23`) carries the collapse observables; schemas, fixtures,
+  locale and docs regenerated.
+- Gate `collapse:audit` in `pnpm check` (37/37 gates) and AGENTS.md; it pins the
+  `collapse-tables` block in `docs/design/collapse.md`.
+- Non-vacuous: silver 5 → 6 fails (pinned tables drift), restoring passes.
+- Verification: `pnpm check` 37/37, `pnpm typecheck` clean, gate ok with 1 collapse event
+  and 10 declared threads, 3 headless collapse tests and 8 state collapse tests.
+- Still open: power, act content, screens fold, playtest defects, wild/honor/collapse UI.
+
+## 2026-12-06 — Act I rev 6 — the epilogue power
+
+- Content: `epiloguePowers/hold-road.json` and `remember-language.json` (act
+  `epilogue`; silver/days/relationship costs; authored effects; named review;
+  fiction-only provenance), declared in the slice manifest.
+- Engine: `takePower(ctx, id, apply)` skips before the epilogue (flag
+  `act.epilogue`), skips a second use (`narrative.power`, save v24 /
+  `migrateV23ToV24`), checks the cost before spending it, records `PowerTaken`, and
+  applies the authored effects; `power` effect atom and `power(id)` content accessor.
+- Gate `power:budget` in `pnpm check` (38/38 gates) and AGENTS.md; it pins the
+  `power-tables` block in `docs/design/power.md`, refuses combat and mystery
+  effects/costs, and asserts the once-only replay.
+- Non-vacuous: silver 6 → 7 fails (pinned tables drift), restoring passes.
+- Verification: `pnpm check` 38/38, `pnpm typecheck` clean, gate ok with 2 authored
+  acts, 6 headless epilogue-power tests passed.
+- Still open: the ending scene that sets `act.epilogue`, act content, screens fold,
+  playtest defects, wild/honor/collapse/power UI.
+
+## 2026-12-06 — Act I rev 6 — epilogue power re-verified
+
+- Re-read the engine rather than trusting the report. Two real gaps found and fixed
+  at the root cause: the relationship cost was checked against the wrong bound, so
+  an unpayable cost was silently clamped to the edge; and the cost line was prose
+  only, so nothing proved the player reads it.
+- `takePower` now refuses the relationship cost when `before + delta` leaves the
+  dimension range and never clamps; the gate exercises that state.
+- Every power carries a required `costText` ("Costs 6 silver and 1 day.", "Costs 3
+  days and 2 trust.") extracted through the locale pipeline; the gate asserts each
+  declared number appears in it and the pin includes it.
+- The gate also refuses `learnWork` (it carries facts), checks the authored road and
+  culture references exist, and proves a second form cannot be taken after one.
+- 8 headless epilogue-power tests passed (offer/refusal, cost, clamp refusal,
+  cross-form refusal, second-use refusal, replay). `pnpm check` 38/38, `pnpm
+  typecheck` clean.
+- Perturbation: silver 6 → 7 fails ("does not state 7 in its cost line", "pinned
+  power tables drifted"); `costText` without "6" fails; restored passes.
+- Still open: the ending scene that sets `act.epilogue`, act content, screens fold,
+  playtest defects, wild/honor/collapse/power UI.
+
+## 2026-12-06 — Act I rev 6 — crime landed
+
+- Authored three crimes (market theft, road robbery, night murder) and the harbour
+  watch guard response as normal content with provenance; the theft's witness flag
+  `market.busy` is the authored condition, not a die.
+- The pure engine (`commitCrime`) moves the one honor axis for the act, and only a
+  witnessed act lowers faction standing one band, writes the existing witness,
+  opens the authored conflict and raises the rival's favour; an unwitnessed act
+  leaves no standing consequence. No second tracker, no new meter.
+- Added the derived `runOver` (Perilous at 0 health) and a reducer guard, so a fatal
+  crime ends the run and no later command runs. `crime` is a command and an effect
+  atom; content wires through the registry with faction/place/conflict/payoff refs.
+- `crime:audit` gate wired into `pnpm check`, pinning the tables in
+  `docs/design/crime.md`; ADR-0065 and the authored scenario document the model.
+- Verified: `pnpm check` 39/39 gates after the lint fix (typecheck and lint clean),
+  `pnpm crime:audit` 0 problems, 4 headless crime tests passed.
+- Perturbation: the witness flag `market.busy` → `market.quiet` fails the pin and the
+  gate; restoring passes.
+- Still open: crime UI, the ending scene that sets `act.epilogue`, act content, the
+  screens fold, wild/honor/collapse/power UI.
+
+## 2026-12-06 — Act I rev 6 — crime reaches the surface
+
+- The market, harbour and high-city place screens now list the authored crimes
+  whose authored place and requirement hold (theft, robbery and murder are all
+  reachable from a place), and the Scene screen lists the wild-place crimes when an
+  authored wild scene is open. Each offer shows the authored requirement, risk and payoff; its button
+  dispatches the ordinary `crime` command through the store, so honor, standing,
+  witness, guard response and rival favour flow through the same reducer.
+- `crime:audit` now also proves the surface is not an orphan: every authored crime is
+  reachable from a place or wild scene, the shown lines equal the authored lines,
+  every payoff number appears in its payoff line, and the wrong place offers nothing.
+- Added `src/ui/crime-surface.test.ts` (place/wild offers, witnessed vs unwitnessed
+  divergence through the store, fatal Perilous run-end with rejection) and a rendered
+  screen test in `src/ui/App.render.test.tsx`.
+- Still open: the ending scene that sets `act.epilogue`, act content, screens fold,
+  playtest defects.
+
+## 2026-12-06 — Act I rev 6 — the fight menu is the ground and the traveller
+
+- Added the authored fight menu beyond the five fixed verbs: feint, strike, throw
+  sand, ranged and guard, plus trip, grapple, disarm, distract, drive it back and
+  use the ground, each with its own line, odds, cost and effect. The engine offers
+  a move only where its distance, ground, enemy status and recovery allow it.
+- The wild place's kind selects the ground trick and its status (branch, loose
+  stone, lamp, grave goods, broken wall). Ranged and shove need distance; trip,
+  grapple and disarm need arm's length. Heavy exertions recover over rounds based on
+  Body, a miss costs health, statuses are derived from the scene log and expire,
+  and a prone or grappled enemy is easier to hit.
+- `combat:audit` now pins the menu and the odds, checks availability exactly
+  against its refusal, the ground, recovery, statuses, the surface and determinism;
+  `src/engine/conflict/fight-options.test.ts` plays the whole menu headless, and
+  `App.render.test.tsx` reads the ground, its line and the refusals from the
+  rendered forest fight.
+- Still open: the ending scene that sets `act.epilogue`, act content, the screens
+  fold, playtest defects, wild/honor/collapse/power UI.
+
+
+## 2026-12-06 — the map cockpit direction is written down
+
+- Wrote `docs/DIRECTION.md` and `docs/GUARDRAILS.md`: the map is the base and
+  cockpit, travel is generated from authored archetypes, distance and pace make the
+  days, terrain and water rule the map, and unknown travel is a fogged point.
+- Added the milestone files M9d (map accuracy), M9e (distance and pace), M9f
+  (generated travel), M9g (Act I stakes), M9h (unknown map and landfall) and M10
+  (Egypt and the Nile), each with tasks and acceptance criteria. They do not claim
+  the code is complete.
+- Added ADR-0067 (the map is the cockpit), ADR-0068 (travel is generated from
+  archetypes), ADR-0069 (distance and pace make days), ADR-0070 (terrain and water
+  rule the map) and ADR-0071 (unknown travel is a fogged point).
+- Rewrote the documentation index, plan, status and content rules, and updated the
+  road, region, act and pivot design notes. Explicitly retired the Port page, the
+  Place page, the fixed waypoint checkpoint and the fifteen-screen fold.
+- No commit, push, pull request or merge. The implementation, map accuracy,
+  content rewrite and playthroughs remain open work.
+
+## 2026-12-06 — map cockpit, generated travel and clean guardrails
+
+- Made the map the base screen: `screenFor` and `screenAfter` return `map`, a chosen
+  place and a chosen crossing read as sheets under the sketch, and the old
+  Destination, Place, Night, Roads and Journey page branches are deleted. The rail
+  is Map, Caravan, People, Journal, Settings, and a scene returns to the map with
+  its place still chosen.
+- Added route `distance` and mode `pace`; `plannedDays` derives days from distance,
+  pace, ground and the pace knack, and `planLegs` splits them. Booked-passage delays
+  now extend the crossing again.
+- Replaced the fixed waypoint stop with one to two drawn scenes per leg. Cyprus and
+  Emar carry twelve-encounter decks and no waypoint event. A `resolveTravel`
+  scenario action resolves whichever generated scene is present, so 35 scenarios
+  no longer name checkpoint, harbour-talk, spring or wreckage.
+- Rewrote the travel and Act I prose, regenerated locale and schema exports,
+  refreshed the choice-coverage baseline, and rehashed the art ledger against the
+  rewritten prose. The two plates whose pictures may no longer match are named
+  residual; no plate was claimed as visually reopened.
+- Added `guardrail-audit` and wired it into `pnpm check`, preflight and CI. Updated
+  the UI and destination-matrix contracts to the map cockpit and generated decks.
+- `pnpm check` is 40/40. The live UI check reads every screen at 1280 and 768 with
+  0 problems. Thirty headless scenarios pass.
+- Still open: authored terrain and water layers, the marked fogged point and its
+  cancellation/learned-fog flow, distance scale on the sketch, M9g Act I dossier
+  work and M10. Each is named in its milestone, not claimed here.
+- No commit, push, pull request or merge.
+
+## 2026-12-06 — M9d/M9e/M9h — Terrain, fog and unknown travel
+
+- Moved geography to `src/engine/geo` (sealed) with Natural Earth lakes and major
+  roads plus eight authored terrain patches; `terrainKind`/`waterKind` now price
+  travel, and the map prints a derived distance scale.
+- Added `explore { x, y, mode }`, `resolveUnknown` and learned fog; unknown land,
+  unknown sea, a cancellation and a re-marked journey pass headlessly.
+- Added `map:accuracy` and `explore:audit` to `pnpm check`, preflight and CI, with
+  four scenarios and a conversation-fog save test.
+- `pnpm check` is 42/42; `ui:check` reads 0 problems at 1280/768 (map 1.692/2.149);
+  all 219 scenarios pass.
+- Still open: M9f deck breadth and `road:audit`, M9g Act I dossier, M10, and a human
+  look at the new map layers.
+- No commit, push, pull request or merge.
+
+## 2026-12-06 — M9f — Generated travel closed
+
+- Replaced the twenty-three fixed `evt.travel.*` / `dlg.travel.*` scripts with twelve
+  authored archetypes and thirty-six variants (weather, quiet, wreckage, sea-help,
+  patrol, faction-boat, people, cargo, water, toll, ambush, enforcer). All nine routes
+  now carry decks of three to five archetypes with every variant weighted.
+- The generator draws one or two scenes per leg, never repeats an event on a
+  crossing, uses no event priority, and gives each slot the same segment-weight
+  boundary `planLegs` uses. Patrols require coast, approach or river ground plus tin,
+  copper or palace suspicion; ambush, enforcer and faction-boat variants require an
+  open contract or promise. A crossing is learned as a known route at departure and
+  survives a version-24 save; the fogged-point journey draws the same deck.
+- Removed every checkpoint gate, route requirement and waypoint event; the Cyprus
+  toll remains the only gate. Moved the guide wage scenes into
+  `dlg.ugarit.ilu-habdu` and repaired the test reachability and art review they used.
+- Added `road:audit` (12 archetypes, 36 variants, 9 routes, 0 problems) and wired it
+  into `pnpm check`, `preflight:m9` and CI beside `map:accuracy`, `explore:audit` and
+  `guardrail-audit`. It drives seeded known and unknown crossings, measures the deck
+  breadth and draw bounds, checks the patrol and scripted placement rules, and
+  round-trips a crossing through a save.
+- Headless set: ten known crossings produced five distinct deck orders on each of the
+  two measured routes; ten unknown journeys (five land, five sea) all drew their
+  known route's deck; twenty copper-carrying Cyprus–Byblos crossings drew eight
+  patrols, all on coast or approach legs; five threaded Emar crossings drew eight
+  scripted ambushes. All 219 scenarios pass, including the 45-step Act I chain and
+  its three save checkpoints.
+- `pnpm check` is 43/43. `ui:check` reads every screen at 1280/768 with 0 problems;
+  the map measures 1.692/2.149; `road:audit` reads 0 problems.
+- Still open: M9g Act I dossier and rubric, M10 Egypt, and a human look at the map
+  layers and the re-reviewed plates. No commit, push, pull request or merge.
+
+## 2026-12-06 — Tooling pass — faster loop, retired paths, one UI measure
+
+- Cached the validated content index and parsed scenarios in `tools/simulate.ts` for
+  one-shot runs; watch mode bypasses the cache. The suite fell from 41.8s to about
+  12s, and the full 43-gate check from 61.5s to about 28s.
+- Replaced the per-screen browser reloads in `ui:measure` with one page load and the
+  store-driven `window.__measureScreen` seam. `ui:check` fell from about 31s under the
+  gate to 5.7s standalone, with identical live heights and 0 problems.
+- Consolidated the measured screen list in `src/ui/measureScreens.ts`; the browser
+  page, runner and budget audit now share it. Removed the phantom destination, place,
+  night, roads and journey screen values and four stale budget rows.
+- Removed the retired checkpoint gate kind, route `requirements`/`requirementsNote` and
+  their readers in the studio, why, lint and copy tools. Removed six exact-duplicate
+  crossing scenarios, renamed five stale `slice-checkpoint-*` files to
+  `slice-crossing-*`, and kept the one unique guide-favor coverage. The route hazard
+  remains because the difficulty and road-risk surfaces still read it.
+- Updated `AGENTS.md`, `docs/TOOLING.md`, the pivot note and the canonical QA/UI/
+  context/milestone/character skills for the map cockpit, generated travel and the
+  fast/full loop; mirrored all harnesses. Added `test:changed`, removed the unused
+  `agents:sync` alias, and recorded ADR-0072.
+- Verification: `pnpm check` 43/43, 2,708 tests, 0 UI problems, `pnpm preflight:m9`
+  green, `road:audit` 0 problems, `guardrail-audit` 9/9. No commit, push, pull request
+  or merge.
+
+## 2026-12-06 — Cockpit close-out — one card, reachable knowledge, paid fog
+
+- Removed the `status`, `codex`, `factions`, `languages`, `save` and `market` screen ids
+  from `GAME_SCREENS` and the render. Codex is a Journal tab; language tiers, factions,
+  conditions and the personal record are People tabs; save/load/abandon live in Settings.
+- One building, one card: the place list row and the sketch mark both call `visitPlace`
+  and open `PlaceCard`; the old Place panel and `QuarterCard` are gone; the market is a
+  cockpit sheet. The card scrolls into view when chosen.
+- Restored onboarding: removed the dead `passageKey.place` gate; mark controls now appear
+  only on the World scale, with an instruction while armed. The measure page seeds the
+  real opening and keeps a separate card seed.
+- `explore` quotes through `quoteTravel` without requiring knowledge, pays fare, open
+  tolls and exertion, and writes fog knowledge only after payment. `explore:audit`
+  asserts money, toll and health parity.
+- `guardrail-audit` now proves screen reachability, the one-card rule, no retired screen
+  id, the cockpit market sheet, the six measured surfaces and the map/road/explore gates.
+- Verification: typecheck, lint, 2,709 tests, `ui:check` 0 problems, `guardrail-audit`
+  12/12, `explore:audit` 0 problems. No commit, push, pull request or merge.
+
+## 2026-12-06 — M9g — Act I stakes and the story gate
+
+- Rebuilt the opening, Ugarit, Cyprus and Emar around people with work: four Ugarit arcs
+  and errands, the Cypriot copper share, the Emar short count, gated codex, written
+  journals, rumors, 24 ambient observations and their events. Wired the escort, palace
+  letter and yard copper errands into offers and handovers; the three had no scene.
+- Rewrote the seven repeated night lines, removed the last template outcomes, and fixed
+  American spelling across player copy (`harbour` to `harbor` in values, never ids).
+- Added `tools/story-audit.ts` and 11 fixtures: filler, duplicates, unreachable nodes and
+  journals, ungated codex, unoffered Act I contracts, coverage, stakes and budget. Wired
+  it into `pnpm check`, CI, preflight and `guardrail-audit`; updated CONTENT, GUARDRAILS,
+  M9g and the new Act I dossier.
+- Verification: `pnpm check` 44/44, 2,722 tests, `ui:check` 0 problems, `map:accuracy` 0,
+  `road:audit` 0, `explore:audit` 0, `guardrail-audit` 13/13, `story:audit` 0. Mutation
+  proof: a template marker and an unreachable node made `story:audit` fail with 2
+  problems; restoring them returned 0. No commit, push, pull request or merge.
+
+## 2026-12-06 — M9g — Distinct expansion openings
+
+- Rewrote the seven cloned expansion first meetings — Byblos, Hattusa, Kadesh, Knossos,
+  Mycenae, Pylos and Rhodes — as distinct scenes with their own room, object and stake,
+  keeping the existing flags, contracts and knowledge. Rewrote the seven cast fear,
+  contradiction and voice blocks so no two people share a tic or a sample line.
+- Extended `prose:lint` so two passages opening with the same five words are an error,
+  not a warning; added a two-passage fixture to `tools/prose-lint.test.ts`. Reworded the
+  remaining duplicate openings in Ugarit, Cyprus, the patrols, the Belet arc and three
+  journals. `prose:lint` now reports 0 findings, 0 errors and 0 warnings.
+- Mutation proof: injecting "She sets the tally where..." into the Byblos and Hattusa
+  greetings made `prose:lint` fail with 1 error; restoring the files returned 0 findings.
+- Updated CONTENT §4, GUARDRAILS (the rule and the audit list), M9g T11 and its gate
+  note, and STATUS. The regenerated cast, scenes, prices and locale tables are current.
+- Verification: `pnpm check` 44/44, 2,723 tests, `ui:check` 0, `map:accuracy` 0,
+  `road:audit` 0, `explore:audit` 0, `guardrail-audit` 13/13, `story:audit` 0,
+  `art:ledger --check` 0, `audio:check` 0, `docs:check` 0, `prose:lint` 0 findings.
+  No commit, push, pull request or merge.
+
+## 2026-12-06 — Weather cycles with authored effects
+
+- Extended the season weather pool from presentational copy into a deterministic, weighted
+  sky. Each entry now names a `kind`; an optional `regions` list limits it by geography;
+  optional `marketMultiplier`, `riskDelta` and `blocksSea` give it a small authored effect.
+  The pick stays `hash32(seed|day|weather|region)`, now walking weighted shares, and is
+  still recomputed rather than saved.
+- Authored the five Mediterranean seasons around the existing calendar: winter rain,
+  cloud, cold wind, a rare coastal gale, plateau snow and a very rare Anatolian/Aegean
+  tremor; spring showers and interior dust; early-summer heat, coast fog and brush fire;
+  late-summer dust, low water, heat and fire; autumn first rain and first gales. Rare
+  events sit at weight 1 against pools of hundreds, so an earthquake is not a daily event.
+- Prices gained a labelled `weather` step after the season; road hazard gained a weather
+  factor; a coastal storm closes sea crossings for the day and explains itself through
+  `routeProblem`. Land roads stay open. The sidebar now shows one weather line under the
+  place, with no new tracking surface.
+- Registry checks weather region references and duplicate weather ids in one season.
+- Docs: WORLD_MODEL §2.1 and §7.2, CONTENT §2d, DATA_MODEL §7, and the seasonal palette in
+  design/05 §2.
+- Verification: 2,730 tests, `prose:lint` 0 findings, `ui:check` 0 problems,
+  `schema:check` current. At this point the fresh bundle measured 421,133 B gzip against
+  the unchanged 400,000 B ceiling; the next entry records the packaging repair. A sampled
+  year gives 4–7 storm days in the Levant and Cyprus, about 10 gale days in the Aegean, one
+  tremor in an Anatolian/Aegean year and a handful of brush-fire days; spring storms do
+  not close the water, winter and autumn gales do. No commit, push, pull request or merge.
+
+## 2026-12-06 — Perf — The content index leaves the initial JS bundle
+
+- Traced the 21 KB overage before changing packaging: the weather module, season pools,
+  price/hazard labels and rail line measure 1,334 B gzip. The overage was the 594 authored
+  pack JSON files (1.09 MB) still being inlined into the eager entry as JavaScript.
+- `vite.config.ts` now emits `content-index.json` from the packs at build time. Production
+  `loadContentIndex` fetches that one asset behind top-level await; dev and tests keep the
+  eager glob. Every caller is still synchronous after module evaluation, and the same
+  `buildContentIndex` validator runs on the fetched packs.
+- Verification: fresh `pnpm build` -> 235,863 B gzip initial JS (budget 400,000 B),
+  `perf:budget` 5/5. Production preview fetched the index with no console errors and
+  rendered Ugarit with `WEATHER` / “Rain comes in from the sea in long gray sheets.” at
+  1280, with all content intact. Full `pnpm check` 44/44; 2,733 tests; prose, UI, schema,
+  docs and the named audits green. No commit, push, pull request or merge.
+
+## 2026-12-06 — Interface — the chart is the world, not a page
+
+- Replaced the map-page structure with a persistent chart surface. The chart fills the
+  100dvh game frame; the rail is an instrument over it, and Caravan, People, Journal and
+  Settings open as rail sheets while the chart stays visible and dimmed behind them.
+- Removed the duplicate place list and the appended map card. A sketch mark is the only
+  control: hover or focus writes a short readout at the chart edge, and choosing the mark
+  opens a modal reading. Market and Roads are sheets in the same modal layer. The close
+  control, Escape and the wash all dismiss; focus enters, traps and returns.
+- One place-reading component for the quarter and one for the world chart. The reading
+  has a measured 68ch column, an editorial lead, a side plate and a folded ambient
+  passage. The old Clear/Back pair is gone.
+- Design vocabulary and viewport contract are recorded in ADR-0073 and
+  `docs/design/08-interface.md`: chart, mark, reading, rail, sheet, readout, cartouche,
+  fog; 360 px minimum width, 1280 × 720 minimum desktop, 1920 × 1080 reference, 3840 ×
+  2160 maximum. The page does not scroll; only sheets scroll internally.
+- `ui-check` contracts now assert the chart base, hover readout, rail sheets and the
+  absence of a place list. The map budget tightened from 1.82/2.3 to 1.02 at both widths;
+  it measures 1.0. Guardrail audit and its own tests were updated to the new chart
+  contracts.
+- Verification: `pnpm check` 44/44 gates; 2,734 tests; `pnpm build` initial JS 236,814 B
+  gzip (400,000 B ceiling); `ui:check` live map 1.0 at 1280 and 768, 0 problems; `pnpm
+  perf:budget` 5/5. No commit, push, pull request or merge. The layouts were not opened in
+  a browser for a visual review; the live UI gate measured their scroll heights and read
+  the chosen-place readings.
+
+## 2026-12-06 — Interface — the chart names where it stands
+
+- The local depth is no longer called "This place". Its tab carries the name of the
+  place underfoot (Ugarit); the cartouche says **Here** above the same name. The rail's
+  place name is now a button that returns to that local depth and closes any chosen
+  place or sheet.
+- The hover/focus readout moved into a reserved right margin. It shows the place's art
+  through `ArtPlate`, then kind, name and a short reading. The chart, HUD, footer and
+  key reserve the same margin, so the readout cannot land on marks, labels or roads.
+- The chart now fills its frame edge to edge: the local sheet, the regional crop and the
+  world chart all use the full allotted stage. The page remains 100dvh with no scroll.
+- Repainted the charts: lapis and reed-green sea, saffron ground, terracotta roads and
+  roofs, ochre market, blue-green harbour, painted temple, olive archive, gold marks.
+  Hue remains decorative; labels, marks and fog still carry the read.
+- `pnpm check` 44/44; 2,736 tests; `ui:check` map 1.0 at 1280 and 768, 0 problems;
+  `pnpm build` 236,992 B gzip initial JS; `perf:budget` 5/5. The browser was not opened
+  for a visual review; the live gate measured the layout and rendered readings.
+
+## 2026-12-06 — Plan v12 close-out — dedicated ledgers, detailed charts, whole-world fog
+
+- Caravan, People, Journal and Settings are dedicated screens; the chart is full-width
+  and no page scrolls. The local chart gained fields, water, orchards, blocks, walls,
+  towers, streets and a high-city contour; workshop and high-city marks have distinct
+  glyphs. The coast depth is gone and the world zooms in place, with labels counter-scaled.
+  Hover and focus write a reading in the margin without reflowing the chart; a fogged
+  point is marked, never measured. Fog starts over the whole world on a five-unit grid
+  and known marks clear their containing cell.
+- Scene art fills the reading height, Journal and dialogue art fill their columns, and
+  the stage keeps one Continue with the scene-exit overlay.
+- Repaired the stale `m9-abiram-road-present` scenario to resolve generated travel before
+  advancing to Kadesh, added all 18 orphaned Act I and unknown fixtures to the headless
+  suite, and added a fixture-coverage test so a checked-in scenario cannot be skipped.
+  The suite now runs all 215 scenario fixtures.
+- Verification: `pnpm check` 44/44, 2,760 tests; `ui:check` six surfaces at 1280/768, 0
+  problems; `map:accuracy` 388 fog cells, 0; `road:audit` 0; `explore:audit` 0;
+  `story:audit` 0; `guardrail-audit` 13/13. Captures and the 30-run sample are recorded
+  in `docs/playtests/plan-v12-verification.md`. The art plates were not reopened. No
+  commit, push, pull request or merge.
+
+## 2026-12-06 — Plan v12 / Act I audit — promises, contracts, prose and reaudit
+
+- Audited the opening, Ugarit, Cyprus and Emar as one act, then repaired the gaps:
+  Act I contracts now complete, every open promise settles or breaks, Dagan-bēlu and
+  Šaggar-abu gained second wants, arc art returned to its home destination, Emar
+  regained its own arrival storylet, and Shipti's brother gained a harbor scene.
+- Added `story:audit` failures for uncompletable Act I contracts, unsettled promises,
+  fewer than two wants, arc art from another destination, and stock cost lines.
+- Rewrote 35 “It costs you N shekels” outcomes and ten “N shekels change hands” lines;
+  fixed counsel-settlement placement, beat plates, price allowance and prose ceilings.
+- Regenerated docs and locale, refreshed art review hashes after copy edits, and
+  recorded the audit and limits in `docs/playtests/plan-v12-verification.md`.
+- Verification: `pnpm check` 44/44, 2,766 tests; `ui:check` six surfaces at 1280/768,
+  0 problems; `pnpm build` 240,140 B gzip initial JS; `story:audit` 0 problems over
+  102 dialogues. The new `m9-emar-feast-measure` scenario runs the offer and handover
+  end to end. Six key art plates were reopened, not all 265; no human playthrough.
+- No commit, push, pull request or merge.
+
+## 2026-12-06 — Plan v12 / Act I verification — matrix, Shipti harbor and real UI
+
+- Added `scenario.m9.shipti-brother`: the return letter creates the promise, the packet crosses to Ugarit, and the harbor storylet settles it with nothing pending.
+- Added `pnpm playtest:plan-v12`: 10 known, 10 unknown land/sea, 5 trade and 5 contraband-patrol/scripted runs; 30/30 pass with seeds and outcomes recorded.
+- Added `pnpm ui:capture`: three real app runs at 1280 and 768, six screenshots; corrected the harness to wait out the scene-exit card.
+- Re-reviewed the six reopened plates against current prose; corrected the Amnit record, which described an unused tablet JPEG instead of the shipped scale portrait. `art:review --check` 265/265.
+- Verification: `pnpm check` 44/44, 2,767 tests, 217 scenarios; `story:audit` 0; `ui:check` 0; build 240,140 B gzip; report at `docs/playtests/plan-v12-verification.md`.
+- Limits: automated browser runs, not human play; only the six reopened plates re-inspected. No commit, push, pull request or merge.
+
+## 2026-12-06 — Plan v12 / UI console triage — six sessions clean
+
+- Added CDP console, page-exception, failed-request and page-overflow collection to `pnpm ui:capture`; raw evidence is checked in at `docs/playtests/plan-v12/ui-diagnostics.json`. The capture now exits non-zero on a recorded issue.
+- Six sessions (opening, map, journal at 1280/768): 36 console entries, all Vite/React DevTools development messages; 0 page exceptions, 0 failed/error requests, 0 page overflow; each settled on the requested surface with no scene-exit card.
+- First pass found `/favicon.ico` 404 and prologue images aborted by fast navigation; added `public/favicon.svg` and made `startJourney` wait for mounted images, then re-captured clean. Re-inspected all six images: no clipped/overflowing/overlapping controls; the 768 Journal scrolls internally, and the 768 map's dark chart-room field and first-step note are intentional.
+- Verification: `pnpm check` 44/44, 2,767 tests, 217 scenarios; `story:audit` 0; `ui:check` 0; `art:review --check` 265/265; `docs:check` 0; build 240,140 B gzip under 400,000 B.
+- No commit, push, pull request or merge.
+
+## 2026-12-07 — Palette — limestone reading, warm cockpit, repainted grounds
+
+- Replaced the pine/verdigris overlay with a middle ground: warm-charcoal cockpit, title and map chrome; muted limestone scene, ledger and crossing surfaces with dark ink; terracotta, olive, lapis and gold accents; mixed-ground local and world charts. The crossing now sits past the rail; the title scrim is a positioned neutral layer.
+- Removed every CSS colour grade from plates, portraits, thumbnails, ambient art and the backdrop. The title wash is now a neutral legibility scrim; `ui:check` fails a picture colour grade.
+- Repainted `ugarit-market`, `world-hattusa`, `world-mycenae`, `kadesh-hero` and the title harvest road as mixed-ground v4 takes, archived the old files under `assets/exploratory/superseded/`, updated alts, review records, ADR-0075 and the art/interface docs.
+- Verification: `pnpm check` 44/44, 2,772 tests; `ui:check` 0 problems on seven measured screens, including the crossing; `art:review --check` 265/265, 0 problems; `docs:check` 0; `pnpm build` 240,280 B gzip initial JS.
+- Computed contrast: ink on stone 9.80:1, muted note on stone 4.54:1, cream on cockpit 13.85:1. Five plates replaced, not all 265; not a human visual pass.
+- No commit, push, pull request or merge.
+
+## 2026-12-07 — Palette — one owner per surface
+
+- Removed the overlay shortcut at the root. `src/ui/theme.css` had three palette eras (parchment, pine/verdigris, middle ground) plus a full-viewport `.backdrop-wash` and `.backdrop-grain`; the late two eras, the wash, the grain, every `filter`/`backdrop-filter`/`mix-blend-mode` and the title text shadow are gone. Superseded base backgrounds were deleted from the named surfaces rather than covered by another override.
+- Added one final palette block: `--surface-title`, `--surface-title-panel`, `--surface-cockpit`, `--surface-chart`, `--surface-chart-frame`, `--surface-stone`, `--surface-ledger-back`, `--surface-local-map` and `--surface-art-frame`. Each token has exactly one `background` owner: the title band and panel, the warm cockpit/rail, the chart and its frame, scene/ledger/crossing/dialog readings, the local map, and art frames.
+- The title is now an opaque warm-charcoal band, not a sheet over the picture: 800 px of the 1280 stage and 624 px of the 768 stage, with the untouched artwork visible beside it (and as a strip at 768). `src/ui/backdrop.tsx` no longer renders wash or grain.
+- `ui:check` gained `surfaceProblems`: a surface token with zero or two owners, a literal non-token background or pseudo-element overlay on a named surface, the chart frame also painting the local map, a retired `.backdrop-wash`/`.backdrop-grain`, a filter/backdrop-filter, a blend mode, a second palette block, a title pseudo-scrim or a reintroduced old palette marker fails. `ui-check.test.ts` covers the surface contract; the old wash-only colour-grade test helper was removed.
+- The final audit pass removed the remaining base owners (`.panel`, `.scene`, `.art-plate`, `.portrait`, `.good-thumb`, `.map-place-thumb-wrap`, `.map-frame`, `.game-atlas .sidebar`), the map frame's radial vignette pseudo-elements and every inset surface shadow. Portraits and both thumbnail frames now share `--surface-art-frame`. The local map wins by `.map-frame:not(.map-frame-local)` rather than by a later paint, and the guard walks top-level selector parts rather than skipping `:is(...)` rules.
+- CSS line count: 8,757 before, 7,783 after — 974 fewer (11.1%). The count is the actual `wc -l`, not a partial section.
+- Running proof at 1280 and 768: title band `rgb(24, 21, 18)`, artwork filter `none`, wash/grain 0; map rail `rgb(27, 24, 20)`, chart `rgb(28, 26, 23)`, local frame `rgb(185, 173, 146)`; Journal ledger `rgb(20, 18, 15)` with stone panel `rgb(217, 205, 183)` and ink `rgb(41, 36, 29)`; crossing panel the same stone with the rail offset at both widths. Screenshots: `docs/playtests/palette-one-owner-1280-title-final.png`, `palette-one-owner-768-title-final.png`, `palette-one-owner-1280-map-final.png`, `palette-one-owner-768-map-final.png`, `palette-one-owner-1280-journal-final.png`, `palette-one-owner-768-journal-final.png`, `palette-one-owner-1280-crossing-final.png` and `palette-one-owner-768-crossing-final.png` (title, map, journal and crossing at 1280/768).
+- Verification: `pnpm check` 44/44, 2,776 tests; `ui:check` 0 problems on seven measured screens; `guardrail-audit` 13/13; `art:review --check` 265/265; `docs:check` 0; `pnpm build` 240.27 kB gzip initial JS.
+- No commit, push, pull request or merge.
+
+## 2026-12-07 — Palette reaudit
+
+- Final self-reaudit after the second fix pass. **SPEC 9/10:** title, map cockpit, chart/local map, ledger/crossing readings and art frames render their named base surfaces; title is an opaque 800 px/1280 and 624 px/768 band with untouched art; no filter, blend, wash, grain, pseudo-scrim or inset ring remains on a named surface. **DESIGN 9/10:** warm charcoal chrome, limestone reading surfaces with dark ink, stone art frames and local map, accents only; controls use the dialog scrim/chip states and the story-next fade, not a surface compensation. **CORRECTNESS 9/10:** 44/44 gates, 2,776 tests, seven live surfaces at 0, guardrail 13/13, art 265/265, docs 0, build 240.27 kB gzip; computed values and screenshots at both widths. **QUALITY 8/10:** 8,757→7,783 lines (974 fewer, 11.1%), old eras and dead colour-grade helper gone; residual dead legacy CSS (160 background declarations, mostly retired-page selectors) remains and is not a visible named surface. A rendered new-game title shell, an open dialog and a live portrait were not individually photographed; their ownership is covered by CSS selectors and the surface guard. No commit, push, pull request or merge.

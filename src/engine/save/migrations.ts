@@ -10,7 +10,13 @@
  * passes a traveller carries.
  */
 
-import { createInitialState, DEFAULT_DIFFICULTY, HEALTH_MAX, SUPPLY_START } from '../state'
+import {
+  createInitialState,
+  DEFAULT_DIFFICULTY,
+  HEALTH_MAX,
+  HONOR_START,
+  SUPPLY_START,
+} from '../state'
 import { seedStream } from '../rng'
 import type { GameState } from '../state'
 
@@ -611,6 +617,120 @@ function migrateV17ToV18(input: RawSave): RawSave {
   }
 }
 
+/**
+ * v18 → v19: Honor, points of no return, scene values and the collapse.
+ *
+ * v18 had no honor axis, so a migrated run opens in the ordinary band. No thread
+ * carries a point of no return or a post-collapse fate, so none is written. The
+ * collapse has not happened, and an open scene has no values yet.
+ */
+/**
+ * The wild place is content (ADR-0061): an older save has none open and no wild
+ * scene was ever persisted, so the field starts null.
+ */
+/**
+ * Honor is one axis (ADR-0062): a caught deed may leave a witness, and a save before
+ * that consequence has none.
+ */
+/**
+ * The collapse is a reset (ADR-0063): an older save's collapse has no observables yet,
+ * so they start empty and nothing is lost twice.
+ */
+function migrateV22ToV23(input: RawSave): RawSave {
+  const state = (input.state ?? {}) as Record<string, unknown>
+  const narrative = (state.narrative ?? {}) as Record<string, unknown>
+  const collapse = narrative.collapse as Record<string, unknown> | null | undefined
+  if (!collapse) return { ...input, saveVersion: 23 }
+  return {
+    ...input,
+    saveVersion: 23,
+    state: {
+      ...state,
+      narrative: {
+        ...narrative,
+        collapse: {
+          closed: [],
+          opened: [],
+          scattered: [],
+          reformed: [],
+          lostSilver: 0,
+          lostGoods: [],
+          ...collapse,
+        },
+      },
+    },
+  }
+}
+
+function migrateV21ToV22(input: RawSave): RawSave {
+  const state = (input.state ?? {}) as Record<string, unknown>
+  const narrative = (state.narrative ?? {}) as Record<string, unknown>
+  return {
+    ...input,
+    saveVersion: 22,
+    state: { ...state, narrative: { ...narrative, witness: narrative.witness ?? null } },
+  }
+}
+
+function migrateV20ToV21(input: RawSave): RawSave {
+  const state = (input.state ?? {}) as Record<string, unknown>
+  const narrative = (state.narrative ?? {}) as Record<string, unknown>
+  return {
+    ...input,
+    saveVersion: 21,
+    state: { ...state, narrative: { ...narrative, wild: narrative.wild ?? null } },
+  }
+}
+
+function migrateV19ToV20(input: RawSave): RawSave {
+  const state = (input.state ?? {}) as Record<string, unknown>
+  const narrative = (state.narrative ?? {}) as Record<string, unknown>
+  return {
+    ...input,
+    saveVersion: 20,
+    state: { ...state, narrative: { ...narrative, conflict: null } },
+  } as RawSave
+}
+
+function migrateV18ToV19(input: RawSave): RawSave {
+  const state = asRecord(input.state)
+  if (!state) return { ...input, saveVersion: 19 }
+
+  const meta = asRecord(state.meta)
+  const player = asRecord(state.player) ?? {}
+  const narrative = asRecord(state.narrative) ?? {}
+  const pending = asRecord(narrative.pending)
+
+  return {
+    ...input,
+    saveVersion: 19,
+    state: {
+      ...state,
+      ...(meta ? { meta: { ...meta, saveVersion: 19 } } : {}),
+      player: {
+        ...player,
+        honor: typeof player.honor === 'number' ? player.honor : HONOR_START,
+      },
+      narrative: {
+        ...narrative,
+        collapse: narrative.collapse ?? null,
+        ...(pending ? { pending: { ...pending, vars: asRecord(pending.vars) ?? {} } } : {}),
+      },
+    },
+  }
+}
+
+function migrateV23ToV24(input: RawSave): RawSave {
+  const state = (input.state ?? {}) as Record<string, unknown>
+  const narrative = (state.narrative ?? {}) as Record<string, unknown>
+  if (narrative.power !== undefined) return { ...input, saveVersion: 24 }
+  return {
+    ...input,
+    saveVersion: 24,
+    state: { ...state, narrative: { ...narrative, power: null } },
+  }
+}
+
 export const MIGRATIONS: Record<number, Migration> = {
   0: { from: 0, to: 1, migrate: migrateV0ToV1 },
   1: { from: 1, to: 2, migrate: migrateV1ToV2 },
@@ -630,6 +750,12 @@ export const MIGRATIONS: Record<number, Migration> = {
   15: { from: 15, to: 16, migrate: migrateV15ToV16 },
   16: { from: 16, to: 17, migrate: migrateV16ToV17 },
   17: { from: 17, to: 18, migrate: migrateV17ToV18 },
+  18: { from: 18, to: 19, migrate: migrateV18ToV19 },
+  19: { from: 19, to: 20, migrate: migrateV19ToV20 },
+  20: { from: 20, to: 21, migrate: migrateV20ToV21 },
+  21: { from: 21, to: 22, migrate: migrateV21ToV22 },
+  22: { from: 22, to: 23, migrate: migrateV22ToV23 },
+  23: { from: 23, to: 24, migrate: migrateV23ToV24 },
 }
 
 /**

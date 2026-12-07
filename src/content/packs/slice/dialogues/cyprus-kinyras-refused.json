@@ -18,7 +18,7 @@
             }
           ],
           "next": "after",
-          "outcome": "You carry the day with you. The choice is made, and it will be remembered."
+          "outcome": "You carry the day with you."
         }
       ],
       "beatArt": [
@@ -26,7 +26,7 @@
       ]
     },
     "after": {
-      "text": "The day closes over the choice. The road is still there in the morning.",
+      "text": "Work resumes before you reach the gate. The partner’s name is on the tablet now, and the seal is in Kinyras’s hand.",
       "choices": [
         {
           "id": "let-the-day-close",

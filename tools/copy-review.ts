@@ -475,9 +475,8 @@ export function unitsFromIndex(index: ContentIndex): CopyUnit[] {
   for (const route of index.routes.values()) {
     const source = sourceOf(index, route.id)
     units.push({ entity: route.id, kind: 'route', text: route.name, source })
-    for (const field of ['requirementsNote', 'closureNote'] as const) {
-      const text = route[field]
-      if (text) units.push({ entity: route.id, node: field, kind: 'route', text, source })
+    if (route.closureNote) {
+      units.push({ entity: route.id, node: 'closureNote', kind: 'route', text: route.closureNote, source })
     }
     for (const segment of route.segments ?? []) {
       units.push({

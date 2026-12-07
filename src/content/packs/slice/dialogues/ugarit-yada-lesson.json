@@ -136,7 +136,7 @@
         "art.ugarit.yada-board",
         "art.ugarit.yada-signs"
       ],
-      "text": "He does not look up when you stop at his board. \"Copy your name,\" he says. \"If you can.\" You copy it. He turns the tablet around, looks at it longer than a name needs, and sets it down. \"You write well enough. You do not love it.\"\n\nThen he turns the board around. The signs are wedges, and then not wedges: a small alphabet, thirty-odd shapes, each one a sound and not a word. \"**Thirty signs**. Four of them are the same sign being lazy. The palace pays me to teach the sons of men who will never use it. None of them can hold a reed for an hour without complaining. You have held one for a minute. Sit down.\"",
+      "text": "He does not look up when you stop at his board. \"Copy your name,\" he says. \"If you can.\" You copy it. He turns the tablet around, looks at it longer than a name needs, and sets it down. \"You write well enough. You do not love it.\"\n\nThen he turns the board around. The signs are wedges, and then not wedges: a small alphabet, thirty-odd shapes, each one a sound and not a word. \"**Thirty signs**. Four of them are the same sign being lazy. The palace pays me to teach the sons of men who will never use it. None of them can hold a reed until the light moves without complaining. You have held one without complaint. Sit down.\"",
       "choices": [
         {
           "text": "Teach me the alphabet.",
@@ -161,7 +161,7 @@
           "next": "lesson",
           "id": "teach-me-the-alphabet",
           "intent": "cost",
-          "outcome": "You answer: Teach me the alphabet. It costs you 5 shekels. The words come a little easier."
+          "outcome": "Yada takes the five shekels and turns the alphabet toward you."
         },
         {
           "text": "I have no silver for lessons.",
@@ -199,8 +199,7 @@
           ],
           "next": "who",
           "id": "who-taught-you",
-          "intent": "probe",
-          "outcome": "You answer: Who taught you. The choice is made, and it will be remembered."
+          "intent": "probe"
         },
         {
           "text": "Leave him to his board.",
@@ -239,7 +238,7 @@
           "next": "lesson",
           "id": "pay-after-who",
           "intent": "cost",
-          "outcome": "You pay for a lesson. It costs you 5 shekels. The words come a little easier."
+          "outcome": "Yada takes the five shekels and sets a fresh tablet in front of you."
         },
         {
           "text": "Leave him to the board.",
@@ -287,7 +286,7 @@
           "next": null,
           "id": "say-it-back",
           "intent": "reveal",
-          "outcome": "You say it back. The words come a little easier."
+          "outcome": "You say it back."
         }
       ]
     },
@@ -322,7 +321,7 @@
           "next": "lesson",
           "id": "ask-him-to-teach",
           "intent": "cost",
-          "outcome": "You ask him to teach the rest of the signs. It costs you 5 shekels. The words come a little easier."
+          "outcome": "Yada takes the five shekels and turns the board back to the signs you have not learned."
         },
         {
           "text": "Ask whether scribes hire copyists.",
@@ -357,7 +356,7 @@
           "next": null,
           "id": "copy-until-the-signs",
           "intent": "reveal",
-          "outcome": "You copy until the signs are small and even. The words come a little easier."
+          "outcome": "You copy until the signs are small and even."
         }
       ],
       "beatArt": [

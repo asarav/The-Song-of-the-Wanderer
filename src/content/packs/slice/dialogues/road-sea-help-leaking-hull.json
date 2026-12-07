@@ -1,0 +1,61 @@
+{
+  "id": "dlg.road.sea-help.leaking-hull",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "start": "leaking-hull",
+  "nodes": {
+    "leaking-hull": {
+      "text": "A seam opens under {cargo} and the water comes in faster than the boy can bail it. The master puts the pump in your hands without a word and goes forward to trim the boat by the head.",
+      "beatArt": [
+        "art.travel.cargo-over-side"
+      ],
+      "choices": [
+        {
+          "id": "take-the-pump-and-work-it",
+          "intent": "cost",
+          "text": "Take the pump and work it.",
+          "effects": [
+            {
+              "health": -1
+            }
+          ],
+          "outcome": "You take the pump and work it.",
+          "next": "after"
+        },
+        {
+          "id": "put-a-bale-over-the-side",
+          "intent": "cost",
+          "text": "Put a bale of cargo over the side to lighten her.",
+          "effects": [
+            {
+              "loseCargo": {
+                "quantity": 1
+              }
+            }
+          ],
+          "outcome": "You put a bale over the side. The boat rises.",
+          "next": "after"
+        }
+      ]
+    },
+    "after": {
+      "text": "The pumps find their rhythm and the boy stops bailing with his hands. The master counts the cargo twice and does not write the number down. The leak is still there, but the pumps are winning. By evening the coast is a different shape.",
+      "beatArt": [
+        "art.travel.crew-bow"
+      ],
+      "choices": [
+        {
+          "id": "keep-the-watch-you-were-given",
+          "intent": "reveal",
+          "text": "Keep the watch you were given.",
+          "next": null
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "Help and refusal at sea are ordinary choices; this boat, its crew and the boy are invented."
+  }
+}

@@ -28,6 +28,9 @@ const DEED_KIND_LABELS: Record<DeedKind, string> = {
   learned: 'learned',
   preserved: 'preserved',
   betrayed: 'betrayed',
+  stole: 'stole',
+  robbed: 'robbed',
+  murdered: 'murdered',
   witnessed: 'witnessed',
   travelled: 'traveled',
 }

@@ -1,0 +1,33 @@
+{
+  "id": "rumor.cyprus.nameless-buyer",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "aboutKind": "fact",
+  "about": "alashiya.nameless-buyer",
+  "variants": [
+    {
+      "text": "A smith at Enkomi says the copper that leaves the island is bought by a man whose name nobody writes down, and the yard is content to keep it that way.",
+      "distortion": 0.1
+    },
+    {
+      "text": "A smith at Enkomi says the island's copper goes to a king with no name, and the yards are selling to a ghost.",
+      "distortion": 0.5
+    }
+  ],
+  "baseDelayDays": 2,
+  "hops": [
+    {
+      "destination": "dest.ugarit",
+      "delayDays": 2
+    },
+    {
+      "destination": "dest.emar",
+      "delayDays": 6
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "A rumor about the invented buyer behind Alashiya's copper. The nameless buyer is a story the yards tell, not a fact the player can verify."
+  }
+}

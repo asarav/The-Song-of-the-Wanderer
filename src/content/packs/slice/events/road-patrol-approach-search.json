@@ -1,0 +1,55 @@
+{
+  "id": "evt.road.patrol.approach-search",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "A search at the approach",
+  "description": "A patrol waits off the island approach with its oars shipped and a tally board.",
+  "archetype": "archetype.patrol",
+  "variant": "approach-search",
+  "ground": [
+    "approach"
+  ],
+  "placement": "patrol",
+  "conditions": {
+    "any": [
+      {
+        "itemAtLeast": {
+          "item": "good.tin",
+          "quantity": 1
+        }
+      },
+      {
+        "itemAtLeast": {
+          "item": "good.copper",
+          "quantity": 1
+        }
+      },
+      {
+        "factionStanding": {
+          "faction": "faction.ugarit.palace",
+          "dimension": "suspicion",
+          "atLeast": 1
+        }
+      }
+    ]
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 3,
+  "pool": "road",
+  "tags": [
+    "road",
+    "watch"
+  ],
+  "scene": "dlg.road.patrol.approach-search",
+  "sceneNode": "approach-search",
+  "place": "anywhere",
+  "placeReason": "This encounter can find the traveler on any leg of the crossing.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "A search before a harbor approach is plausible wherever a palace counts cargo; the tally board is invented."
+  }
+}

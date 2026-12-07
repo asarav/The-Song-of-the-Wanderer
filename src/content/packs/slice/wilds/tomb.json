@@ -1,0 +1,34 @@
+{
+  "id": "wild.tomb",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The chamber tomb",
+  "kind": "tomb",
+  "actions": [
+    "mine",
+    "harvest"
+  ],
+  "goods": "good.sibtu-cloth",
+  "knowledge": "journal.act1.abiram-deferred",
+  "thread": "evt.act1.wild-lion",
+  "variants": [
+    {
+      "id": "variant.wild.tomb.sealed",
+      "weight": 2,
+      "title": "The sealed tomb",
+      "text": "The dromos has not been opened since the burial."
+    },
+    {
+      "id": "variant.wild.tomb.robbed",
+      "weight": 1,
+      "title": "The robbed tomb",
+      "text": "The grave goods are gone; the cloth remains."
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Spec §19 (wild places)"
+    ]
+  }
+}

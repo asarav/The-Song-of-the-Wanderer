@@ -25,7 +25,7 @@
           "next": "truth",
           "id": "read-it-truly",
           "intent": "help",
-          "outcome": "You read the two names aloud. Something between you eases."
+          "outcome": "You read the two names aloud."
         },
         {
           "text": "Say the light is too poor to read by.",
@@ -170,7 +170,7 @@
           "next": null,
           "id": "go-home",
           "intent": "reveal",
-          "outcome": "You go home. It goes into the journal."
+          "outcome": "You go home."
         }
       ]
     }

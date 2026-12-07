@@ -31,13 +31,13 @@ function setsFlag(
 }
 
 describe('M9-T08b playtest content', () => {
-  it('makes the Ugarit hinge say what it hinges between', () => {
+  it('makes the Ugarit hinge name the stakes between the two powers', () => {
     const shore = index.dialogues.get('dlg.slice.opening')?.nodes['shore']?.text ?? ''
 
-    expect(shore).toContain('joint a door turns on')
     expect(shore).toContain('Hittite')
     expect(shore).toContain('Egypt')
-    expect(shore).toContain('every cargo')
+    expect(shore).toContain('cargo')
+    expect(shore).not.toContain('joint a door turns on')
   })
 
   it('keeps the two kings apart in Emar’s intro and dossier', () => {
@@ -70,14 +70,17 @@ describe('M9-T08b playtest content', () => {
     expect(ART['art.emar.gate']?.alt).toContain('gate of Emar')
   })
 
-  it('gives Emar a real cast and its road a waypoint event', () => {
+  it('gives Emar a real cast and a generated road deck', () => {
     const emar = index.destinations.get('dest.emar')
     const road = index.routes.get('route.ugarit-emar')
 
     expect(emar?.cast.length).toBeGreaterThanOrEqual(2)
     expect((road?.waypoints ?? []).length).toBeGreaterThanOrEqual(1)
+    // The road carries a deck of authored archetypes, not a fixed stop on every
+    // waypoint: the crossing draws one or two of these per leg.
+    expect(road?.encounters.length).toBeGreaterThanOrEqual(12)
     for (const waypoint of road?.waypoints ?? []) {
-      expect(waypoint.event).toBeTruthy()
+      expect(waypoint.event).toBeUndefined()
     }
   })
 
@@ -123,23 +126,17 @@ describe('M9-T08b playtest content', () => {
     expect(hannu?.nodes['tablet-handed']).toBeDefined()
   })
 
-  it('settles Ilu-habdu’s wage only on the named Cyprus crossing', () => {
+  it('settles Ilu-habdu’s wage in his own scene, on the named Cyprus crossing', () => {
     const ilu = index.dialogues.get('dlg.ugarit.ilu-habdu')
-    const checkpoint = index.dialogues.get('dlg.travel.checkpoint')
 
     for (const node of ['rail-wage', 'advice-wage']) {
       expect(ilu?.nodes[node]?.text).toContain('Cyprus crossing')
     }
-    expect(index.events.get('evt.travel.checkpoint')?.scope?.routes).toEqual([
-      'route.ugarit-cyprus',
-    ])
-
+    const settle = ilu?.nodes['settle']
+    expect(settle).toBeDefined()
     for (const choice of ['guide-wage-paid', 'guide-favor-kept'] as const) {
-      const node = 'guide-answers'
-      const paid = checkpoint?.nodes[node]?.choices.find(
-        (entry) => entry.id === choice,
-      )
-      expect(setsFlag(paid, 'guide.wage-settled'), `${node}/${choice}`).toBe(true)
+      const paid = settle?.choices.find((entry) => entry.id === choice)
+      expect(setsFlag(paid, 'guide.wage-settled'), `settle/${choice}`).toBe(true)
     }
   })
 
@@ -171,10 +168,10 @@ describe('M9-T08b playtest content', () => {
     expect(alt).toContain('Great Bath')
   })
 
-  it('describes Ugarit’s palace gate with leaves, guard, board and wall', () => {
+  it('describes Ugarit’s palace gate with its timber door, guard, board and wall', () => {
     const alt = ART['art.ugarit.palace-gate']?.alt ?? ''
 
-    expect(alt).toContain('door leaves')
+    expect(alt).toContain('timber door')
     expect(alt).toContain('guard')
     expect(alt).toContain("scribe's board")
     expect(alt).toContain('palace wall')

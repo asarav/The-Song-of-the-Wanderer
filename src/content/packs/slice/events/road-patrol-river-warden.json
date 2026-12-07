@@ -1,0 +1,56 @@
+{
+  "id": "evt.road.patrol.river-warden",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "A river warden",
+  "description": "At the ford a warden stands in the shallows with a spear and a tally-stick.",
+  "archetype": "archetype.patrol",
+  "variant": "river-warden",
+  "ground": [
+    "river"
+  ],
+  "placement": "patrol",
+  "conditions": {
+    "any": [
+      {
+        "itemAtLeast": {
+          "item": "good.tin",
+          "quantity": 1
+        }
+      },
+      {
+        "itemAtLeast": {
+          "item": "good.copper",
+          "quantity": 1
+        }
+      },
+      {
+        "factionStanding": {
+          "faction": "faction.ugarit.palace",
+          "dimension": "suspicion",
+          "atLeast": 1
+        }
+      }
+    ]
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 3,
+  "pool": "road",
+  "tags": [
+    "road",
+    "watch",
+    "river"
+  ],
+  "scene": "dlg.road.patrol.river-warden",
+  "sceneNode": "river-warden",
+  "place": "anywhere",
+  "placeReason": "This encounter can find the traveler on any leg of the crossing.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "River fords were watched and taxed; this warden and his tally-stick are invented."
+  }
+}

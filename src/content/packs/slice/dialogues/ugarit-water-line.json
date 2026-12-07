@@ -29,8 +29,7 @@
                 "delta": 1
               }
             }
-          ],
-          "outcome": "You answer: Let the woman with the empty jar go ahead. Something between you eases."
+          ]
         },
         {
           "id": "keep-place",
@@ -45,7 +44,7 @@
               }
             }
           ],
-          "outcome": "You keep your place. The morning is yours too. Something between you cools."
+          "outcome": "You keep your place. The morning is yours too."
         },
         {
           "id": "ask-keeper",

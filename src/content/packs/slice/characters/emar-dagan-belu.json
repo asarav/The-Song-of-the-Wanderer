@@ -16,6 +16,12 @@
       "text": "A gate list that still matches the people who come through it",
       "stake": "His place beside the guard",
       "scene": "dlg.emar.dagan-belu.gate"
+    },
+    {
+      "id": "a-name-that-answers",
+      "text": "A name on his list that a living household will answer for",
+      "stake": "Whether the gate can close on a lie he wrote",
+      "scene": "dlg.emar.dagan-belu.gate"
     }
   ],
   "fears": ["a name he wrote that turns out to be false"],

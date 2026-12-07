@@ -18,7 +18,91 @@ const SOURCES = {
     'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_boundary_lines_land.geojson',
   rivers:
     'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_rivers_lake_centerlines.geojson',
+  lakes: 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_lakes.geojson',
+  roads: 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_roads.geojson',
 }
+
+/**
+ * Coarse terrain overlay. Natural Earth has coast, rivers, lakes and roads, but no
+ * Bronze Age land cover, so the playable window carries authored patches: the
+ * Lebanon and Anti-Lebanon ridges, the Cyprus hills, the cedar forest, the Amuq
+ * marsh and the two coastal plains. They are labels for ground, not survey data.
+ */
+const TERRAIN = [
+  {
+    kind: 'mountain',
+    ring: [
+      [35.55, 34.55],
+      [36.15, 34.35],
+      [36.35, 33.75],
+      [35.95, 33.55],
+      [35.55, 34.05],
+    ],
+  },
+  {
+    kind: 'mountain',
+    ring: [
+      [36.1, 34.0],
+      [36.8, 34.15],
+      [36.9, 33.5],
+      [36.25, 33.4],
+    ],
+  },
+  {
+    kind: 'mountain',
+    ring: [
+      [32.5, 37.0],
+      [35.0, 37.5],
+      [36.5, 36.7],
+      [34.5, 36.4],
+    ],
+  },
+  {
+    kind: 'hill',
+    ring: [
+      [32.7, 34.9],
+      [33.2, 35.0],
+      [33.45, 34.8],
+      [33.05, 34.65],
+    ],
+  },
+  {
+    kind: 'forest',
+    ring: [
+      [35.55, 34.15],
+      [35.9, 34.35],
+      [36.05, 34.05],
+      [35.75, 33.9],
+    ],
+  },
+  {
+    kind: 'marsh',
+    ring: [
+      [36.0, 36.35],
+      [36.5, 36.4],
+      [36.55, 36.05],
+      [36.05, 36.0],
+    ],
+  },
+  {
+    kind: 'plain',
+    ring: [
+      [35.3, 35.9],
+      [36.0, 35.9],
+      [36.2, 35.4],
+      [35.5, 35.2],
+    ],
+  },
+  {
+    kind: 'plain',
+    ring: [
+      [33.1, 35.25],
+      [33.9, 35.3],
+      [34.0, 34.95],
+      [33.2, 34.9],
+    ],
+  },
+]
 
 function distanceToSegment(point, start, end) {
   const [x, y] = point
@@ -131,6 +215,20 @@ for (const [name, url] of Object.entries(SOURCES)) {
 const land = reduceFeatures(loaded.land.features, ringsOf)
 const borders = reduceFeatures(loaded.borders.features, linesOf)
 const rivers = reduceFeatures(loaded.rivers.features, linesOf)
+const lakes = reduceFeatures(loaded.lakes.features, ringsOf)
+const roads = reduceFeatures(
+  loaded.roads.features.filter(
+    (feature) =>
+      feature.properties?.type === 'Major Highway' &&
+      typeof feature.properties?.scalerank === 'number' &&
+      feature.properties.scalerank <= 3,
+  ),
+  linesOf,
+)
+const terrain = TERRAIN.map((patch) => ({
+  kind: patch.kind,
+  points: round(simplify(clipRing(patch.ring), TOLERANCE)),
+})).filter((patch) => patch.points.length >= 3)
 
 const body = `/**
  * Natural Earth 1:50m land, country boundaries and rivers, clipped to the playable
@@ -149,9 +247,22 @@ export const GEO_BORDERS: readonly (readonly (readonly [number, number])[])[] = 
 
 /** River centrelines in [lon, lat]. */
 export const GEO_RIVERS: readonly (readonly (readonly [number, number])[])[] = ${JSON.stringify(rivers)}
+
+/** Lake and inland sea rings in [lon, lat]. */
+export const GEO_LAKES: readonly (readonly (readonly [number, number])[])[] = ${JSON.stringify(lakes)}
+
+/** Natural Earth major roads in [lon, lat]. */
+export const GEO_ROADS: readonly (readonly (readonly [number, number])[])[] = ${JSON.stringify(roads)}
+
+/** Authored terrain patches: plain, hill, mountain, forest and marsh. */
+export const GEO_TERRAIN: readonly {
+  kind: 'plain' | 'hill' | 'mountain' | 'forest' | 'marsh'
+  points: readonly (readonly [number, number])[]
+}[] = ${JSON.stringify(terrain)}
 `
 
-writeFileSync('src/engine/views/geo-data.ts', body)
+writeFileSync('src/engine/geo/data.ts', body)
 console.log(
-  `geo-data.ts: ${land.length} land rings, ${borders.length} border lines, ${rivers.length} rivers`,
+  `geo/data.ts: ${land.length} land rings, ${borders.length} border lines, ` +
+    `${rivers.length} rivers, ${lakes.length} lakes, ${roads.length} roads, ${terrain.length} terrain patches`,
 )

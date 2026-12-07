@@ -21,7 +21,7 @@
           "next": "answer",
           "id": "owe-no-one",
           "intent": "refuse",
-          "outcome": "You tell her you owe no one here. The choice is made, and it will be remembered."
+          "outcome": "You tell her you owe no one here."
         },
         {
           "text": "Pour a little water into her bowl.",
@@ -39,8 +39,7 @@
           ],
           "next": "poured",
           "id": "pour-water",
-          "intent": "help",
-          "outcome": "You answer: Pour a little water into her bowl. Those who count such things will remember."
+          "intent": "help"
         },
         {
           "text": "Ask her name.",

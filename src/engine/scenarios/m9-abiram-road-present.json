@@ -55,6 +55,9 @@
       "mode": "mode.caravan"
     },
     {
+      "kind": "resolveTravel"
+    },
+    {
       "type": "advanceTime",
       "days": 1
     }

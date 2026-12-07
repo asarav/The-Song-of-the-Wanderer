@@ -1,0 +1,37 @@
+{
+  "id": "evt.road.weather.headwind",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "A headwind",
+  "description": "The wind holds against the boat all day and the land does not move.",
+  "archetype": "archetype.weather",
+  "variant": "headwind",
+  "ground": [
+    "coast",
+    "open-water",
+    "approach"
+  ],
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 3,
+  "pool": "road",
+  "tags": [
+    "weather",
+    "sea",
+    "wind"
+  ],
+  "scene": "dlg.road.weather",
+  "sceneNode": "headwind",
+  "place": "anywhere",
+  "placeReason": "A weather encounter can find the traveler on any leg of a sea crossing.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "A contrary wind is ordinary on a sailing crossing; the scene is invented."
+  }
+}

@@ -46,7 +46,6 @@ function graph(index: ContentIndex): Record<string, unknown> {
       segments: route.segments ?? [],
       waypoints: route.waypoints ?? [],
       modes: route.modes,
-      requirements: route.requirements ?? null,
       closedWhen: route.closedWhen ?? null,
     })),
     arcs: [...index.arcs.values()].map((arc) => ({
@@ -218,7 +217,7 @@ function dialogueSvg(d) {
     '</svg></div><div><h3>Nodes</h3>'+nodes.map(n=>'<div class="card"><strong>'+esc(n.id)+'</strong><p>'+n.choices.length+' choices</p></div>').join('')+'</div></div>';
 }
 function routeSvg(r) {
-  return '<h3>'+esc(r.id)+'</h3><p>'+esc(r.from)+' → '+esc(r.to)+' · '+esc(r.kind)+'</p><pre>'+esc(JSON.stringify({modes:r.modes,segments:r.segments,waypoints:r.waypoints,requirements:r.requirements,closedWhen:r.closedWhen},null,2))+'</pre>';
+  return '<h3>'+esc(r.id)+'</h3><p>'+esc(r.from)+' → '+esc(r.to)+' · '+esc(r.kind)+'</p><pre>'+esc(JSON.stringify({modes:r.modes,segments:r.segments,waypoints:r.waypoints,closedWhen:r.closedWhen},null,2))+'</pre>';
 }
 function timelineSvg(phases) {
   return '<h3>Timeline</h3><table><thead><tr><th>Phase</th><th>Region</th><th>From</th><th>To</th><th>Destinations</th></tr></thead><tbody>'+phases.map(p=>'<tr><td>'+esc(p.id)+'</td><td>'+esc(p.region)+'</td><td>'+esc(String(p.from))+'</td><td>'+esc(String(p.to))+'</td><td>'+esc((p.destinations||[]).join(', '))+'</td></tr>').join('')+'</tbody></table>';

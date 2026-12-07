@@ -1,7 +1,70 @@
+import { readdir, readFile } from 'node:fs/promises'
+import { join } from 'node:path'
 import { fileURLToPath, URL } from 'node:url'
 
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vitest/config'
+import { defineConfig, type Plugin } from 'vitest/config'
+
+const CONTENT_ROOT = fileURLToPath(new URL('./src/content/packs', import.meta.url))
+
+interface ContentPackFile {
+  manifest: unknown
+  files: { folder: string; file: string; data: unknown }[]
+}
+
+/**
+ * The authored packs as one deterministic data asset. The browser used to receive every
+ * JSON file inside the initial JavaScript bundle; at this size that was most of the
+ * download. The app still validates the packs itself, so this is transport, not a second
+ * source of truth. `src/store/content.ts` reads the same shape from the dev glob.
+ */
+async function readContentPacks(): Promise<ContentPackFile[]> {
+  const packs: ContentPackFile[] = []
+  const entries = (await readdir(CONTENT_ROOT, { withFileTypes: true }))
+    .filter((entry) => entry.isDirectory() && !entry.name.startsWith('__'))
+    .sort((a, b) => a.name.localeCompare(b.name))
+
+  for (const entry of entries) {
+    const root = join(CONTENT_ROOT, entry.name)
+    const manifest = JSON.parse(await readFile(join(root, 'manifest.json'), 'utf8')) as unknown
+    const files: ContentPackFile['files'] = []
+    const folders = (await readdir(root, { withFileTypes: true }))
+      .filter((folder) => folder.isDirectory())
+      .sort((a, b) => a.name.localeCompare(b.name))
+
+    for (const folder of folders) {
+      const names = (await readdir(join(root, folder.name), { withFileTypes: true }))
+        .filter((file) => file.isFile() && file.name.endsWith('.json'))
+        .sort((a, b) => a.name.localeCompare(b.name))
+      for (const file of names) {
+        files.push({
+          folder: folder.name,
+          file: file.name,
+          data: JSON.parse(await readFile(join(root, folder.name, file.name), 'utf8')),
+        })
+      }
+    }
+
+    packs.push({ manifest, files })
+  }
+
+  return packs
+}
+
+function contentIndexAsset(): Plugin {
+  return {
+    name: 'sotw-content-index-asset',
+    apply: 'build',
+    async generateBundle() {
+      const packs = await readContentPacks()
+      this.emitFile({
+        type: 'asset',
+        fileName: 'content-index.json',
+        source: `${JSON.stringify(packs)}\n`,
+      })
+    },
+  }
+}
 
 const alias = {
   '@engine': fileURLToPath(new URL('./src/engine', import.meta.url)),
@@ -11,8 +74,13 @@ const alias = {
 }
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), contentIndexAsset()],
   resolve: { alias },
+  build: {
+    // The content index is fetched at the top level of the store, so the entry waits for
+    // it; top-level await is ES2022. The rest of the bundle is already this modern.
+    target: 'es2022',
+  },
   server: {
     port: 5173,
     host: '127.0.0.1',

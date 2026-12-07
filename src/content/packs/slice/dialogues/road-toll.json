@@ -1,0 +1,134 @@
+{
+  "id": "dlg.road.toll",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "start": "gate-clerk",
+  "nodes": {
+    "gate-clerk": {
+      "text": "A low table stands across the road where it leaves the fields, and a clerk sits behind it with a cedar board and a wet brush. He does not look up until you are close enough to read the marks. The fee is one shekel for a loaded animal, he says, and half for a person walking. Behind him a boy watches to see which of you pays first.",
+      "beatArt": [
+        "art.travel.toll-silver"
+      ],
+      "choices": [
+        {
+          "text": "Pay the clerk and take the road.",
+          "effects": [
+            {
+              "money": -1
+            },
+            {
+              "flag": "paid.toll.gate"
+            }
+          ],
+          "next": "after",
+          "id": "pay-the-gate-clerk",
+          "intent": "cost",
+          "outcome": "The shekel goes onto the clerk's board, and he marks the road open with one wet stroke."
+        },
+        {
+          "text": "Ask what the fee buys.",
+          "effects": [
+            {
+              "flag": "asked.toll.gate"
+            }
+          ],
+          "next": "after",
+          "id": "ask-what-the-fee",
+          "intent": "probe",
+          "outcome": "You ask what the fee buys. The answer is a name and a road kept clear."
+        }
+      ]
+    },
+    "bridge-fee": {
+      "text": "The bridge is two spans of timber over a brown river, and a woman with a rope belt stands at the near end with a bowl. She names the fee before you step onto the boards: one shekel for a back, two for a load. The far bank is only thirty paces away. The water below is loud enough that she has to say it twice.",
+      "beatArt": [
+        "art.travel.master-pays"
+      ],
+      "choices": [
+        {
+          "text": "Pay her and cross.",
+          "effects": [
+            {
+              "money": -1
+            },
+            {
+              "flag": "paid.toll.bridge"
+            }
+          ],
+          "next": "after",
+          "id": "pay-the-bridge-keeper",
+          "intent": "cost",
+          "outcome": "The shekel goes into the bowl, and the boards sound under your boots."
+        },
+        {
+          "text": "Wait for a cart and cross beside it.",
+          "effects": [
+            {
+              "flag": "waited.toll.bridge"
+            }
+          ],
+          "next": "after",
+          "id": "wait-for-a-cart",
+          "intent": "deflect",
+          "outcome": "You wait for a cart and cross beside it, unpaid and unremarked."
+        }
+      ]
+    },
+    "harbor-seal": {
+      "text": "At the harbor gate a man in a stained kilt holds a clay seal up to the light and compares it with the mark on your pass, if you have one. The fee is a quarter shekel for landing and a quarter for leaving, he says, and the harbor keeps its own count. Gulls argue over the fish racks behind him.",
+      "beatArt": [
+        "art.travel.harbor-prayer"
+      ],
+      "choices": [
+        {
+          "text": "Pay the landing fee.",
+          "effects": [
+            {
+              "money": -1
+            },
+            {
+              "flag": "paid.toll.harbor"
+            }
+          ],
+          "next": "after",
+          "id": "pay-the-landing-fee",
+          "intent": "cost",
+          "outcome": "The shekel goes into the seal-man's hand, and he waves you past the fish racks."
+        },
+        {
+          "text": "Show him the seal you carry and ask him to read it.",
+          "effects": [
+            {
+              "flag": "showed.toll.harbor"
+            }
+          ],
+          "next": "after",
+          "id": "show-the-harbor-seal",
+          "intent": "probe",
+          "outcome": "You show him the seal. He reads it slowly, and the gate opens."
+        }
+      ]
+    },
+    "after": {
+      "text": "The fee is marked or it is not, and the road or the water goes on either way. Someone has counted you, and the count will outlast the day.",
+      "beatArt": [
+        "art.travel.words"
+      ],
+      "choices": [
+        {
+          "text": "Go on.",
+          "next": null,
+          "id": "go-on-past-the-fee",
+          "intent": "reveal"
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "Late Bronze Age road and harbor tolls, general"
+    ],
+    "notes": "The archetype is a lawful fee named before payment; the clerks and their sums are invented."
+  }
+}

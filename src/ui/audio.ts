@@ -85,16 +85,6 @@ const NIGHT_AMBIENCE: Record<string, string> = {
   'dest.cyprus': 'audio.ambient.cyprus.night',
 }
 
-const MARKET_AMBIENCE: Record<string, string> = {
-  'dest.ugarit': 'audio.ambient.ugarit.market',
-  'dest.cyprus': 'audio.ambient.cyprus.yard',
-}
-
-const ROUTE_AMBIENCE: Record<string, string> = {
-  'dest.ugarit': 'audio.ambient.ugarit.harbour',
-  'dest.cyprus': 'audio.ambient.cyprus.yard',
-}
-
 const PREGAME_SCREENS = new Set(['title', 'new', 'prologue', 'world', 'credits'])
 
 export interface GameAudioInput {
@@ -103,6 +93,8 @@ export interface GameAudioInput {
   placeId?: string | null
   /** A scene opened by a night encounter is still after dark. */
   atNight?: boolean
+  /** Between one coast and the next: the sea bed belongs to the crossing, not the port. */
+  travelling?: boolean
 }
 
 export interface GameAudio {
@@ -128,22 +120,16 @@ export function gameAudioFor(input: GameAudioInput): GameAudio {
   const placeAmbience = input.placeId ? PLACE_AMBIENCE[input.placeId] : undefined
   const destinationAmbience = destination ? DESTINATION_AMBIENCE[destination] : undefined
   const nightAmbience = destination ? NIGHT_AMBIENCE[destination] : undefined
-  const marketAmbience = destination ? MARKET_AMBIENCE[destination] : undefined
-  const routeAmbience = destination ? ROUTE_AMBIENCE[destination] : undefined
   const temple = input.placeId === 'act.ugarit.temple'
 
   let ambience: string | null | undefined
   if (PREGAME_SCREENS.has(input.screen)) {
     ambience = 'audio.ambient.sea'
-  } else if (input.screen === 'journey') {
+  } else if (input.travelling) {
     ambience = 'audio.ambient.sea'
-  } else if (input.screen === 'night' || input.atNight) {
+  } else if (input.atNight) {
     ambience = nightAmbience ?? destinationAmbience ?? 'audio.ambient.sea'
-  } else if (input.screen === 'market') {
-    ambience = marketAmbience ?? destinationAmbience
-  } else if (input.screen === 'routes') {
-    ambience = routeAmbience ?? destinationAmbience
-  } else if (input.screen === 'place' || input.screen === 'scene') {
+  } else if (input.placeId) {
     ambience = placeAmbience ?? destinationAmbience
   } else {
     ambience = destinationAmbience ?? placeAmbience

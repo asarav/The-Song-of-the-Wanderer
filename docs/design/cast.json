@@ -80,22 +80,22 @@
         }
       ],
       "voice": {
-        "register": "Working voice: concrete nouns, measured claims, no speeches.",
+        "register": "Temple clerk: counts first, opinions second, short sentences.",
         "address": [
           "you"
         ],
         "tics": [
-          "checking a tally that has already been checked"
+          "touching the second tablet before she answers"
         ],
         "avoid": [
           "grand statements",
           "confession"
         ],
-        "maxSentenceWords": 20,
+        "maxSentenceWords": 18,
         "sampleLines": [
-          "The count is the count. What you do with it is yours.",
-          "I have work before the light goes.",
-          "Ask the person who wrote it down, not the person who told you."
+          "The harbor count is not wrong. It is unfinished.",
+          "Bring me the sealed token, not the story.",
+          "The audit will ask who carried it."
         ]
       },
       "ties": [
@@ -318,6 +318,12 @@
           "text": "The temple's own count kept honestly, against the palace's copy",
           "stake": "What the city believes the gods receive",
           "scene": "dlg.emar.belessunu.temple"
+        },
+        {
+          "id": "a-count-entered",
+          "text": "The temple's count entered in the elders' record before the feast",
+          "stake": "Whether the temple's own number survives the palace copy",
+          "scene": "dlg.emar.belessunu.temple"
         }
       ],
       "voice": {
@@ -364,6 +370,12 @@
           "text": "A gate list that still matches the people who come through it",
           "stake": "His place beside the guard",
           "scene": "dlg.emar.dagan-belu.gate"
+        },
+        {
+          "id": "a-name-that-answers",
+          "text": "A name on his list that a living household will answer for",
+          "stake": "Whether the gate can close on a lie he wrote",
+          "scene": "dlg.emar.dagan-belu.gate"
         }
       ],
       "voice": {
@@ -406,6 +418,12 @@
           "id": "a-clean-sale",
           "text": "A sale the elders will not have to hear twice",
           "stake": "His name on the market's side of the tablet",
+          "scene": "dlg.emar.shaggar-abu.market"
+        },
+        {
+          "id": "the-feast-measure-delivered",
+          "text": "The temple's feast measure delivered before the feast",
+          "stake": "Whether the elders read his credit as a favour or a fault",
           "scene": "dlg.emar.shaggar-abu.market"
         }
       ],
@@ -475,12 +493,12 @@
         }
       ],
       "voice": {
-        "register": "Working voice: concrete nouns, measured claims, no speeches.",
+        "register": "Tablet-house scribe: dry, exact, gives the copy before the claim.",
         "address": [
           "you"
         ],
         "tics": [
-          "checking a tally that has already been checked"
+          "wetting a dry stylus before he writes"
         ],
         "avoid": [
           "grand statements",
@@ -488,9 +506,9 @@
         ],
         "maxSentenceWords": 20,
         "sampleLines": [
-          "The count is the count. What you do with it is yours.",
-          "I have work before the light goes.",
-          "Ask the person who wrote it down, not the person who told you."
+          "The first copy is in the archive. This one is not.",
+          "Read the line as it stands. Do not improve it.",
+          "A seal is a witness, not a truth."
         ]
       },
       "ties": [],
@@ -525,22 +543,22 @@
         }
       ],
       "voice": {
-        "register": "Working voice: concrete nouns, measured claims, no speeches.",
+        "register": "Ford keeper: blunt, practical, names the water and the price.",
         "address": [
           "you"
         ],
         "tics": [
-          "checking a tally that has already been checked"
+          "wiping the jar rim before she speaks"
         ],
         "avoid": [
           "grand statements",
           "confession"
         ],
-        "maxSentenceWords": 20,
+        "maxSentenceWords": 18,
         "sampleLines": [
-          "The count is the count. What you do with it is yours.",
-          "I have work before the light goes.",
-          "Ask the person who wrote it down, not the person who told you."
+          "The river is low. The price is not.",
+          "My family kept this ford before the officer kept anything.",
+          "Show the tally at the gate. Let them read it."
         ]
       },
       "ties": [
@@ -668,22 +686,22 @@
         }
       ],
       "voice": {
-        "register": "Working voice: concrete nouns, measured claims, no speeches.",
+        "register": "Wool factor: exact, tired, counts aloud.",
         "address": [
           "you"
         ],
         "tics": [
-          "checking a tally that has already been checked"
+          "turning the tally board toward the light"
         ],
         "avoid": [
           "grand statements",
           "confession"
         ],
-        "maxSentenceWords": 20,
+        "maxSentenceWords": 18,
         "sampleLines": [
-          "The count is the count. What you do with it is yours.",
-          "I have work before the light goes.",
-          "Ask the person who wrote it down, not the person who told you."
+          "Forty on the tag. Thirty-eight in the fold.",
+          "The palace pays for wool, not for excuses.",
+          "Walk the fold with me and count what I count."
         ]
       },
       "ties": [],
@@ -762,12 +780,12 @@
         }
       ],
       "voice": {
-        "register": "Working voice: concrete nouns, measured claims, no speeches.",
+        "register": "Gate steward: formal, guarded, speaks in obligations.",
         "address": [
           "you"
         ],
         "tics": [
-          "checking a tally that has already been checked"
+          "touching the tally tags at his belt"
         ],
         "avoid": [
           "grand statements",
@@ -775,9 +793,9 @@
         ],
         "maxSentenceWords": 20,
         "sampleLines": [
-          "The count is the count. What you do with it is yours.",
-          "I have work before the light goes.",
-          "Ask the person who wrote it down, not the person who told you."
+          "A name is a promise the gate has to keep.",
+          "The caravan waits. The wall does not.",
+          "If you stand for them, stand until they are through."
         ]
       },
       "ties": [],
@@ -801,12 +819,12 @@
         }
       ],
       "voice": {
-        "register": "Working voice: concrete nouns, measured claims, no speeches.",
+        "register": "Palace scribe: quiet, precise, distrusts the summary.",
         "address": [
           "you"
         ],
         "tics": [
-          "checking a tally that has already been checked"
+          "checking a tablet already checked"
         ],
         "avoid": [
           "grand statements",
@@ -814,9 +832,9 @@
         ],
         "maxSentenceWords": 20,
         "sampleLines": [
-          "The count is the count. What you do with it is yours.",
-          "I have work before the light goes.",
-          "Ask the person who wrote it down, not the person who told you."
+          "The bay does not write. I write the bay.",
+          "Two names, one cargo, one fee.",
+          "Tell me what you saw, not what the master said."
         ]
       },
       "ties": [],
@@ -884,22 +902,22 @@
         }
       ],
       "voice": {
-        "register": "Working voice: concrete nouns, measured claims, no speeches.",
+        "register": "Shipmaster: weather first, papers second, no courtesies.",
         "address": [
           "you"
         ],
         "tics": [
-          "checking a tally that has already been checked"
+          "testing a strand of rope with his thumb"
         ],
         "avoid": [
           "grand statements",
           "confession"
         ],
-        "maxSentenceWords": 20,
+        "maxSentenceWords": 18,
         "sampleLines": [
-          "The count is the count. What you do with it is yours.",
-          "I have work before the light goes.",
-          "Ask the person who wrote it down, not the person who told you."
+          "The wind turns in two days. The manifest can wait.",
+          "A wet bale is a hole in the hold.",
+          "Come to the yard and look at the load."
         ]
       },
       "ties": [],
@@ -1122,7 +1140,7 @@
       "appearances": [
         "dlg.ugarit.ilu-habdu",
         "dlg.ugarit.tiro.passage",
-        "dlg.travel.checkpoint"
+        "dlg.road.patrol.coast-hail"
       ]
     },
     {

@@ -1,0 +1,37 @@
+{
+  "id": "evt.road.sea-help.leaking-hull",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "A leaking hull",
+  "description": "A seam opens under the cargo and the water comes in faster than the boy can bail it.",
+  "archetype": "archetype.sea-help",
+  "variant": "leaking-hull",
+  "ground": [
+    "coast",
+    "open-water",
+    "approach"
+  ],
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 3,
+  "pool": "road",
+  "tags": [
+    "road",
+    "sea",
+    "work"
+  ],
+  "scene": "dlg.road.sea-help.leaking-hull",
+  "sceneNode": "leaking-hull",
+  "place": "anywhere",
+  "placeReason": "This encounter can find the traveler on any leg of the crossing.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "Working a leaking hull is ordinary seamanship; the pump and the seam are invented for play."
+  }
+}

@@ -6,7 +6,7 @@
   "start": "door",
   "nodes": {
     "door": {
-      "text": "The island comes up gray and long, and by afternoon the smell reaches you before the harbor does: charcoal, hot stone, and something mineral underneath. You leave the landing with salt on your hands and climb into the town.\n\nThe inn is two rooms and a courtyard, and the woman in the doorway has already decided you are a customer and is prepared to be wrong about it.\n\n\"You came over the water, then. Everyone comes over the water.\"",
+      "text": "The island comes up gray and long, and by afternoon the smell reaches you before the harbor does: charcoal, hot stone, and something mineral underneath. You leave the landing with salt on your hands and climb into the town.\n\nThe inn is two rooms and a courtyard, and the woman in the doorway has already decided you have come to buy and is prepared to be wrong about it.\n\n\"You came over the water, then. Everyone comes over the water.\"",
       "beatArt": [
         "art.cyprus.arrival",
         "art.cyprus.inn",
@@ -26,8 +26,7 @@
           ],
           "next": "room",
           "id": "in-a-small-boat",
-          "intent": "help",
-          "outcome": "You answer: In a small boat, and I paid for the privilege. Something between you eases."
+          "intent": "help"
         },
         {
           "text": "What is the price of a room?",
@@ -44,8 +43,7 @@
           ],
           "next": "outside",
           "id": "i-sleep-where-i",
-          "intent": "reveal",
-          "outcome": "You answer: I sleep where I land. The choice is made, and it will be remembered."
+          "intent": "reveal"
         }
       ]
     },
@@ -111,7 +109,7 @@
           "next": null,
           "id": "take-the-room",
           "intent": "cost",
-          "outcome": "You take the room. It costs you 3 shekels. You get your breath back."
+          "outcome": "The three shekels pass to Shipti, and the room's door shuts out the harbor."
         },
         {
           "text": "Not at that price.",

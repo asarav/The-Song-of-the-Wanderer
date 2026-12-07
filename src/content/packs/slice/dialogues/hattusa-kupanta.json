@@ -7,45 +7,45 @@
   "scene": {
     "goal": "He is copying a treaty tablet that has been corrected twice.",
     "obstacle": "The second correction changes who owes the border garrison.",
-    "turn": "He reads the changed line aloud and waits.",
-    "stakes": "Kupanta’s place at the tablet house, and whether the traveller is useful or merely passing.",
+    "turn": "He reads the changed line aloud and asks the traveler to hear it before the court does.",
+    "stakes": "Kupanta’s place at the tablet house, and which copy the court will believe.",
     "want": "clean-tablet"
   },
   "nodes": {
     "greet": {
-      "text": "Kupanta is at the tablet house with the day’s work already half done. He reads the changed line aloud and waits. He looks at the traveller’s hands before your face, the way people do when they are deciding what you can carry.\n\n\"I have a count that does not agree with itself,\" he says. \"You may listen, or you may go on.\"",
+      "text": "The tablet house smells of wet clay and cold stone. Kupanta holds a drying tablet flat in both hands while a boy wipes the board beneath it; he checks the same line twice before he looks up.\n\n\"The treaty was corrected once in the spring,\" he says. \"It was corrected again this morning. **The second hand changed who feeds the border garrison**. You are not from this room. Hear the line before the court does.\"",
       "beatArt": [
-        "art.cyprus.inn-interior",
-        "art.ugarit.amnit"
+        "art.hattusa.archive",
+        "art.hattusa.kupanta"
       ],
       "choices": [
         {
           "id": "ask-what-is-wrong",
           "intent": "probe",
-          "text": "Ask what does not agree.",
+          "text": "Ask what the correction changes.",
           "next": "account"
         },
         {
           "id": "offer-a-hand",
           "intent": "help",
-          "text": "Offer to look at the count with him.",
+          "text": "Offer to hear the line read aloud.",
           "next": "account"
         },
         {
           "id": "say-you-are-passing",
           "intent": "deflect",
-          "text": "Say you are only passing through.",
+          "text": "Say a scribe’s quarrel is not yours.",
           "next": "close"
         }
       ]
     },
     "account": {
-      "text": "He turns the tablet or the tally so it faces the light. \"This line says one thing. The palace says another. The temple will believe the palace unless someone who is not from here says what they saw.\"\n\nHe does not offer money. He offers the count.",
+      "text": "He sets the tablet on a wooden frame and turns it toward the lamp. The first correction gave the garrison’s barley to a town on the border; the second gives it back to the crown.\n\n\"I can copy the second line,\" he says. \"I cannot make the first line disappear. If you read it aloud before the court, the room will hear which version the tablet house sent.\"\n\nThe stylus in his hand has gone dry. He wets it on the sponge and does not write.",
       "choices": [
         {
           "id": "name-a-price",
           "intent": "bargain",
-          "text": "Name a fair price for the morning.",
+          "text": "Name the fee for reading a tablet aloud.",
           "effects": [
             {
               "flag": "hattusa.clean-tablet.met"
@@ -59,12 +59,12 @@
             }
           ],
           "next": "close",
-          "outcome": "You name a fair price for the morning. Something between you eases."
+          "outcome": "He writes the fee on the edge of the board and turns the tablet toward you."
         },
         {
           "id": "take-the-count",
           "intent": "help",
-          "text": "Take the count and say you will carry it.",
+          "text": "Take the tablet and say you will read it.",
           "effects": [
             {
               "flag": "hattusa.clean-tablet.met"
@@ -78,18 +78,18 @@
             }
           ],
           "next": "close",
-          "outcome": "You take the count and say you will carry it. Something between you eases."
+          "outcome": "You take the tablet. He ties the cloth around it twice and lets go."
         },
         {
           "id": "leave-it",
           "intent": "refuse",
-          "text": "Leave the count with him.",
+          "text": "Leave the tablet in its frame.",
           "next": "close"
         },
         {
           "id": "pay-for-the-reading",
           "intent": "cost",
-          "text": "Pay the scribe to read the Hittite order aloud in Akkadian.",
+          "text": "Pay two shekels to hear the Hittite order in Akkadian.",
           "conditions": {
             "moneyAtLeast": 2
           },
@@ -106,7 +106,7 @@
             }
           ],
           "next": "close",
-          "outcome": "You pay the scribe to read the Hittite order aloud in Akkadian. It costs you 2 shekels. The words come a little easier."
+          "outcome": "You pay two shekels to hear the Hittite order in Akkadian."
         },
         {
           "id": "ask-about-the-road-tongue",
@@ -122,16 +122,17 @@
             }
           ],
           "next": "close",
-          "outcome": "You ask why Akkadian is the road tongue here. You keep what you learned."
+          "outcome": "He tells you Akkadian is the tongue a Hittite order travels in."
         }
       ],
       "beatArt": [
-        "art.cyprus.copper-board",
-        "art.cyprus.good-copper"
+        "art.hattusa.kupanta",
+        "art.hattusa.court",
+        "art.hattusa.archive"
       ]
     },
     "close": {
-      "text": "He puts the count away. \"The road will tell you whether I was right,\" he says, and goes back to work.",
+      "text": "Kupanta rolls the tablet in a cloth and ties the cord twice. \"The court will ask who read it,\" he says. \"Give them your own name. Mine is already on the first copy.\"\n\nHe picks up the dry stylus and turns back to the board.",
       "choices": [
         {
           "id": "go-on",
@@ -141,7 +142,8 @@
         }
       ],
       "beatArt": [
-        "art.cyprus.inn-interior"
+        "art.hattusa.archive",
+        "art.hattusa.kupanta"
       ]
     }
   },

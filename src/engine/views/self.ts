@@ -16,10 +16,13 @@ import { formatDisplayDate } from '../time'
 import {
   difficultyConfig,
   regardBand,
+  HONOR_BAND_LABELS,
+  honorBand,
   HEALTH_MAX,
   SUPPLY_MAX,
   type Difficulty,
   type GameState,
+  type HonorBand,
   type RegardBand,
 } from '../state'
 
@@ -124,6 +127,8 @@ export interface SelfView {
   travelling: boolean
   date: string
   money: number
+  /** Honor, one axis, read as a band of words and never as a number (ADR-0055). */
+  honor: { band: HonorBand; label: string }
   carried: number
   capacity: number
   health: number
@@ -272,6 +277,10 @@ export function deriveSelf(state: GameState, index: ContentIndex): SelfView {
     locationName: destination?.name ?? placeName(index, state.player.location),
     travelling: !destination,
     date: formatDisplayDate(state.calendar.day),
+    honor: {
+      band: honorBand(state.player.honor),
+      label: HONOR_BAND_LABELS[honorBand(state.player.honor)],
+    },
     money: state.player.money,
     carried: goods.reduce((total, good) => total + good.weight, 0),
     capacity: state.player.capacity,

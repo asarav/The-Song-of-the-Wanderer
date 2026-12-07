@@ -1,0 +1,71 @@
+{
+  "id": "conflict.road.bandits",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "Two men at the narrows",
+  "enemy": {
+    "id": "enemy.road.watch",
+    "name": "A road watch",
+    "kind": "person",
+    "body": 3,
+    "wits": 2,
+    "presence": 3,
+    "morale": 4,
+    "condition": 4
+  },
+  "bribe": {
+    "silver": 5,
+    "standing": 0,
+    "line": "Copper changes hands; the road opens."
+  },
+  "persuade": {
+    "line": "You name a kinsman in the port; they step aside."
+  },
+  "intimidate": {
+    "line": "You set the bundle down and wait; they let you pass."
+  },
+  "feint": {
+    "line": "You move left; the spear finds empty air."
+  },
+  "strike": {
+    "line": "You close and put your shoulder into him."
+  },
+  "sand": {
+    "line": "You kick grit into his eyes."
+  },
+  "ranged": {
+    "line": "You throw a stone from across the road."
+  },
+  "guard": {
+    "line": "You cover and let him spend himself."
+  },
+  "variants": [
+    {
+      "id": "variant.road.watch.day",
+      "weight": 2,
+      "title": "The road watch",
+      "text": "Two armed men share bread where the road narrows."
+    },
+    {
+      "id": "variant.road.watch.collapse",
+      "weight": 1,
+      "when": {
+        "collapsed": true
+      },
+      "title": "The road watch after the collapse",
+      "text": "Two men hold the narrows for no one they can name."
+    }
+  ],
+  "loot": [
+    {
+      "item": "good.copper",
+      "quantity": 2
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [
+      "M9 road dossiers, general"
+    ]
+  }
+}

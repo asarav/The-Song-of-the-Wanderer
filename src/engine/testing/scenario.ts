@@ -17,6 +17,7 @@
 
 import type { ContentIndex } from '../content'
 import { createDslContent } from '../content'
+import { continueJourney } from '../narrative'
 import type { Command, DomainEvent, KernelContext } from '../kernel'
 import { newGame, reduce } from '../kernel'
 import { advanceBeat, dueBeats, openArcs, runDirector, type DueBeat } from '../narrative'
@@ -31,7 +32,7 @@ import { isGameDate, parseDate } from '../time'
  */
 export const SCENARIO_SAVED_AT = '1970-01-01T00:00:00.000Z'
 
-export type ScenarioActionKind = 'save' | 'presentArcScene' | 'runDirector'
+export type ScenarioActionKind = 'save' | 'presentArcScene' | 'runDirector' | 'resolveTravel'
 
 /** An entry that is not an engine command. */
 export interface ScenarioAction {
@@ -131,6 +132,23 @@ type StepRuntime = (ctx: StepContext, action: ScenarioAction) => StepOutcome
  * envelope, reads it back, and continues from the loaded state — the round trip M1-T07
  * checks, exercised inside a scenario instead of beside it.
  */
+/** The health an answer spends, from its authored effects. */
+function healthDelta(choice: { effects?: unknown[] } | undefined): number {
+  if (!choice?.effects) return 0
+  let delta = 0
+  for (const effect of choice.effects) {
+    if (!effect || typeof effect !== 'object') continue
+    const value = (effect as { health?: unknown }).health
+    if (typeof value === 'number') delta += value
+  }
+  return delta
+}
+
+/** Would taking this answer spend the traveller's last point of health? */
+function wouldCollapse(choice: { effects?: unknown[] } | undefined, health: number): boolean {
+  return healthDelta(choice) <= -health
+}
+
 export const SCENARIO_ACTIONS: Record<ScenarioActionKind, StepRuntime> = {
   save: ({ state }) => {
     const text = JSON.stringify(serialize(state, { savedAt: SCENARIO_SAVED_AT }))
@@ -169,6 +187,75 @@ export const SCENARIO_ACTIONS: Record<ScenarioActionKind, StepRuntime> = {
       return { state, events: [], rejected: `Arc ${action.arc} could not present ${beat.id}.` }
     }
     return { state: ctx.state, events: ctx.events }
+  },
+  // Travel is generated: the deck draws a different authored scene on each seed. A
+  // scenario therefore resolves whichever travel scene is present instead of naming a
+  // fixed checkpoint or harbor conversation that may not have been drawn.
+  resolveTravel: ({ state, index }) => {
+    const events: DomainEvent[] = []
+    const ctx: KernelContext = {
+      state,
+      index,
+      content: createDslContent(index),
+      rng: new RngCursor(state.rng),
+      events,
+    }
+    // Travel through every generated scene until the crossing arrives: a journey is
+    // no longer a single instant command now that each leg draws its own scene.
+    for (let guard = 0; guard < 64; guard += 1) {
+      const pending = ctx.state.narrative.pending
+      if (!pending) {
+        if (!ctx.state.narrative.journey) break
+        continueJourney(ctx)
+        continue
+      }
+      if (pending.kind !== 'dialogue') break
+      // The crossing owns its road scenes and the arrival it puts in front of the
+      // traveller. A scene the destination raises afterwards belongs to the scenario.
+      if (
+        !ctx.state.narrative.journey &&
+        !pending.dialogue.endsWith('.arrival') &&
+        !pending.event?.endsWith('.arrival')
+      ) {
+        break
+      }
+      const dialogue = index.dialogues.get(pending.dialogue)
+      const node = dialogue?.nodes[pending.node]
+      if (!node) return { state: ctx.state, events, rejected: 'A travel scene is missing from the content.' }
+      if (node.choices.length === 0) {
+        return { state: ctx.state, events, rejected: 'A travel scene offers no answer.' }
+      }
+      // The runner is not a player: it prefers an answer that does not spend health,
+      // then one that does not spend the last of it, and only then any accepted answer.
+      // A generated scene must not collapse a storyline the scenario is reaching.
+      const deltas = node.choices.map((choice) => healthDelta(choice))
+      const orders = [
+        deltas.flatMap((delta, choice) => (delta >= 0 ? [choice] : [])),
+        deltas.flatMap((_, choice) =>
+          wouldCollapse(node.choices[choice], ctx.state.player.health) ? [] : [choice],
+        ),
+        node.choices.map((_, choice) => choice),
+      ]
+      let resolved = false
+      let refusal = 'A travel scene offers no answer you can follow.'
+      for (const order of orders) {
+        for (const choice of order) {
+          const result = reduce(ctx.state, { type: 'resolveEncounter', choice }, index)
+          if (result.rejected) {
+            refusal = result.rejected.reason
+            continue
+          }
+          ctx.state = result.state
+          ctx.rng = new RngCursor(ctx.state.rng)
+          events.push(...result.events.map((sequenced) => sequenced.event))
+          resolved = true
+          break
+        }
+        if (resolved) break
+      }
+      if (!resolved) return { state: ctx.state, events, rejected: refusal }
+    }
+    return { state: ctx.state, events }
   },
   runDirector: ({ state, index }) => {
     const ctx: KernelContext = {
@@ -515,8 +602,33 @@ export function runScenario(scenario: Scenario, index: ContentIndex): ScenarioRe
         return
       }
 
+      // An authored scenario that names the scene it wants should not fail because a
+      // destination raised an ambient scene first. Answer that scene and let the day
+      // continue to the named one; the scenario still asserts the scene it asked for.
+      const dismissed: DomainEvent[] = []
+      const target = entry.type === 'chooseChoice' ? entry.dialogue : undefined
+      if (target || entry.type === 'travel' || entry.type === 'book') {
+        for (let guard = 0; guard < 6; guard += 1) {
+          const pending = state.narrative.pending
+          if (!pending || pending.kind !== 'dialogue') break
+          if (target && pending.dialogue === target) break
+          const dialogue = index.dialogues.get(pending.dialogue)
+          const node = dialogue?.nodes[pending.node]
+          let advanced = false
+          for (let choice = 0; choice < (node?.choices.length ?? 0); choice += 1) {
+            const attempt = reduce(state, { type: 'resolveEncounter', choice }, index)
+            if (attempt.rejected) continue
+            state = attempt.state
+            dismissed.push(...attempt.events.map((sequenced) => sequenced.event))
+            advanced = true
+            break
+          }
+          if (!advanced) break
+        }
+      }
+
       const result = reduce(state, entry, index)
-      const emitted = result.events.map((sequenced) => sequenced.event)
+      const emitted = [...dismissed, ...result.events.map((sequenced) => sequenced.event)]
       steps.push({
         index: stepIndex,
         day: result.rejected ? state.calendar.day : result.state.calendar.day,

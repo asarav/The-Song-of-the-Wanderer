@@ -58,11 +58,13 @@ export function AudioPlayer({
   destinationId,
   placeId,
   atNight,
+  travelling,
 }: {
   screen: string
   destinationId?: string | null
   placeId?: string | null
   atNight?: boolean
+  travelling?: boolean
 }) {
   const cue = useGameStore((s) => s.sfx)
   const [muted, setMuted] = useState(() => {
@@ -72,7 +74,7 @@ export function AudioPlayer({
       return DEFAULT_AUDIO_MUTED
     }
   })
-  const selection = gameAudioFor({ screen, destinationId, placeId, atNight })
+  const selection = gameAudioFor({ screen, destinationId, placeId, atNight, travelling })
   const channels = useRef<{
     ambience: HTMLAudioElement | null
     music: HTMLAudioElement | null

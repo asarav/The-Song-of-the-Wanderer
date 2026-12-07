@@ -29,8 +29,7 @@
                 "delta": 1
               }
             }
-          ],
-          "outcome": "You answer: Steady the basket without taking it. Something between you eases."
+          ]
         },
         {
           "id": "take",
@@ -45,7 +44,7 @@
               }
             }
           ],
-          "outcome": "You take the basket from her. Something between you cools."
+          "outcome": "You take the basket from her."
         },
         {
           "id": "watch",

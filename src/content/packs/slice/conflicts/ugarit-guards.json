@@ -1,0 +1,66 @@
+{
+  "id": "conflict.ugarit.guards",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The harbor watch",
+  "enemy": {
+    "id": "enemy.ugarit.watch",
+    "name": "The harbor watch",
+    "kind": "person",
+    "body": 5,
+    "wits": 3,
+    "presence": 4,
+    "morale": 6,
+    "condition": 6
+  },
+  "bribe": {
+    "silver": 8,
+    "standing": 1,
+    "line": "The watch captain counts the silver, then counts it again."
+  },
+  "persuade": {
+    "line": "You were seen. That is all; the rest is a story about bread."
+  },
+  "intimidate": {
+    "line": "The watch rank closes a step, and the captain lets the rest talk."
+  },
+  "feint": {
+    "line": "You give ground toward the mooring steps."
+  },
+  "strike": {
+    "line": "The first blow goes in, and the watch answers as one."
+  },
+  "sand": {
+    "line": "Grit from the quay, and one guard is blinded for a step."
+  },
+  "ranged": {
+    "line": "A thrown mooring pin; there is still the whole quay between you."
+  },
+  "guard": {
+    "line": "You put the fish crates between you and the watch."
+  },
+  "variants": [
+    {
+      "id": "variant.ugarit-guards.harbour",
+      "weight": 1,
+      "title": "The harbor watch",
+      "text": "Four of the harbor watch, and a captain who has done this before."
+    },
+    {
+      "id": "variant.ugarit-guards.gate",
+      "weight": 1,
+      "title": "The palace watch",
+      "text": "The palace watch, better armed and worse amused.",
+      "when": {
+        "flag": "market.busy"
+      }
+    }
+  ],
+  "loot": [],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [
+      "Act I design, authored guard response"
+    ]
+  }
+}

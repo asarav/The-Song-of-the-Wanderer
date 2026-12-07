@@ -57,7 +57,7 @@
       "id": "audio.ambient.ugarit.harbour",
       "kind": "ambience",
       "file": "ugarit-harbour.mp3",
-      "title": "Ugarit harbour",
+      "title": "Ugarit harbor",
       "loop": true,
       "volume": 0.4,
       "environment": "harbour",

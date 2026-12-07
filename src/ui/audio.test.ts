@@ -71,7 +71,7 @@ describe('audio catalog', () => {
   })
 
   it('puts the crossing on open water and gives it no non-diegetic score', () => {
-    const audio = gameAudioFor({ screen: 'journey' })
+    const audio = gameAudioFor({ screen: 'map', travelling: true })
     expect(audio.ambience?.id).toBe('audio.ambient.sea')
     expect(audio.music).toBeNull()
   })
@@ -90,16 +90,20 @@ describe('audio catalog', () => {
         .ambience?.id,
     ).toBe('audio.ambient.cyprus.smithy')
     expect(
-      gameAudioFor({ screen: 'market', destinationId: 'dest.ugarit' }).ambience?.id,
+      gameAudioFor({
+        screen: 'map',
+        destinationId: 'dest.ugarit',
+        placeId: 'act.ugarit.market',
+      }).ambience?.id,
     ).toBe('audio.ambient.ugarit.market')
     expect(
-      gameAudioFor({ screen: 'routes', destinationId: 'dest.cyprus' }).ambience?.id,
+      gameAudioFor({ screen: 'map', destinationId: 'dest.cyprus' }).ambience?.id,
     ).toBe('audio.ambient.cyprus.yard')
     expect(
-      gameAudioFor({ screen: 'night', destinationId: 'dest.ugarit' }).ambience?.id,
+      gameAudioFor({ screen: 'map', destinationId: 'dest.ugarit', atNight: true }).ambience?.id,
     ).toBe('audio.ambient.ugarit.night')
     expect(
-      gameAudioFor({ screen: 'night', destinationId: 'dest.cyprus' }).ambience?.id,
+      gameAudioFor({ screen: 'map', destinationId: 'dest.cyprus', atNight: true }).ambience?.id,
     ).toBe('audio.ambient.cyprus.night')
   })
 
@@ -139,14 +143,17 @@ describe('audio catalog', () => {
 
   it('has no catalog entry that no screen or cue can reach', () => {
     const used = new Set<string>()
-    for (const screen of ['title', 'new', 'prologue', 'world', 'credits', 'journey']) {
+    for (const screen of ['title', 'new', 'prologue', 'world', 'credits']) {
       used.add(gameAudioFor({ screen }).ambience?.id ?? '')
       used.add(gameAudioFor({ screen }).music?.id ?? '')
     }
+    used.add(gameAudioFor({ screen: 'map', travelling: true }).ambience?.id ?? '')
     for (const destination of index.destinations.values()) {
-      for (const screen of ['destination', 'market', 'routes', 'night'] as const) {
-        used.add(gameAudioFor({ screen, destinationId: destination.id }).ambience?.id ?? '')
-      }
+      used.add(gameAudioFor({ screen: 'map', destinationId: destination.id }).ambience?.id ?? '')
+      used.add(
+        gameAudioFor({ screen: 'map', destinationId: destination.id, atNight: true }).ambience?.id ??
+          '',
+      )
       const selection = gameAudioFor({ screen: 'place', destinationId: destination.id })
       used.add(selection.ambience?.id ?? '')
       used.add(selection.music?.id ?? '')

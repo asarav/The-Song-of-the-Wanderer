@@ -33,7 +33,7 @@
       ]
     },
     "choice": {
-      "text": "The choice is narrow and plain. Sibtu asks the neighbors to come in and count the weave at the door, where the street can see. The household's man holds the rope and says nothing.",
+      "text": "The household’s man holds the rope across both hands. Two neighbors stand in the lane behind him, close enough to hear and far enough not to choose. Sibtu has put herself in the doorway and left her hands where they can be seen.",
       "choices": [
         {
           "id": "count-the-weave",
@@ -52,7 +52,7 @@
             }
           ],
           "next": "settled",
-          "outcome": "You bring the neighbors in and count the weave. Something between you eases."
+          "outcome": "You bring the neighbors in and count the weave."
         },
         {
           "id": "buy-the-cloth",
@@ -74,7 +74,7 @@
             }
           ],
           "next": "settled",
-          "outcome": "You buy the bolt and let the claim close. It costs you 5 shekels."
+          "outcome": "You count five shekels into the household man’s palm. He checks the weight, then lets the rope fall."
         },
         {
           "id": "block-the-door",
@@ -99,19 +99,18 @@
             }
           ],
           "next": "settled",
-          "outcome": "You stand in the workshop door and refuse. The effort costs you. Something between you cools."
+          "outcome": "You stand in the workshop door and refuse."
         },
         {
           "id": "give-way",
           "intent": "refuse",
-          "text": "Let the household have it their way.",
+          "text": "Let the household man take the cloth.",
           "effects": [
             {
               "flag": "sibtu.refused"
             }
           ],
-          "next": "refused",
-          "outcome": "You answer: Let the household have it their way. The choice is made, and it will be remembered."
+          "next": "refused"
         },
         {
           "id": "walk-away",
@@ -128,7 +127,7 @@
             }
           ],
           "next": null,
-          "outcome": "You leave before the choice is made. It goes into the journal."
+          "outcome": "You leave before the choice is made."
         }
       ],
       "beatArt": [
@@ -166,7 +165,7 @@
       ]
     },
     "close": {
-      "text": "The room goes back to its work. The choice is still there when you look back, but it is no longer yours to make.",
+      "text": "The loom starts again. Sibtu counts the weft aloud, and the woman at the second warp answers her.",
       "choices": [
         {
           "id": "go",

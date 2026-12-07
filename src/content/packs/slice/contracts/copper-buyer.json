@@ -3,23 +3,51 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "name": "Find the yard a buyer",
-  "issuer": { "kind": "character", "id": "char.cyprus.kinyras" },
+  "issuer": {
+    "kind": "character",
+    "id": "char.cyprus.kinyras"
+  },
   "kind": "find-buyer",
   "summary": "Carry two ingots of the yard's copper to Ada and close the sale at her bench.",
   "goal": {
-    "goods": [{ "item": "good.copper", "quantity": 2 }],
+    "goods": [
+      {
+        "item": "good.copper",
+        "quantity": 2
+      }
+    ],
     "buyer": "char.cyprus.ada",
     "destination": "dest.cyprus"
   },
-  "terms": [{ "reward": 16, "deadlineDays": 9, "penalty": 4 }],
+  "terms": [
+    {
+      "reward": 16,
+      "deadlineDays": 9,
+      "penalty": 4
+    }
+  ],
   "onComplete": [
     {
-      "relationship": { "character": "char.cyprus.kinyras", "dimension": "trust", "delta": 1 }
+      "relationship": {
+        "character": "char.cyprus.kinyras",
+        "dimension": "trust",
+        "delta": 1
+      }
     }
   ],
   "provenance": {
     "confidence": "fictional",
-    "sources": ["Late Cypriot copper exchange, general"],
+    "sources": [
+      "Late Cypriot copper exchange, general"
+    ],
     "notes": "Kinyras wants the yard's copper placed without haggling at the gate."
-  }
+  },
+  "onAccept": [
+    {
+      "items": {
+        "item": "good.copper",
+        "quantity": 2
+      }
+    }
+  ]
 }

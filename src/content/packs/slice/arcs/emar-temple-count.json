@@ -1,0 +1,70 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "arc.emar.temple-count",
+  "owner": "char.emar.belessunu",
+  "title": "The short count",
+  "premise": "Bēlessunu keeps the temple's offering count against the palace's copy, and the difference is now large enough that one of them has to be read aloud before the elders.",
+  "stakes": "The temple's offerings, the singer's place, and whether the city hears a number it can trust.",
+  "beats": [
+    {
+      "id": "resolve",
+      "title": "The two tablets",
+      "scene": "dlg.emar.temple-count",
+      "conditions": {
+        "any": [
+          {
+            "flag": "emar.temple-count-carried"
+          },
+          {
+            "flag": "emar.count-refused"
+          }
+        ]
+      },
+      "once": true,
+      "next": [
+        "settled",
+        "refused"
+      ]
+    },
+    {
+      "id": "settled",
+      "title": "The count entered",
+      "scene": "dlg.emar.temple-count.settled",
+      "conditions": {
+        "flag": "emar.count-told"
+      },
+      "once": true
+    },
+    {
+      "id": "refused",
+      "title": "The palace copy",
+      "scene": "dlg.emar.temple-count.refused",
+      "conditions": {
+        "flag": "emar.count-silent"
+      },
+      "once": true
+    }
+  ],
+  "resolutionStates": [
+    {
+      "id": "emar.count.resolved",
+      "beat": "settled",
+      "text": "The temple's count was entered beside the palace copy, and the palace has to answer for the eight measures."
+    }
+  ],
+  "failureStates": [
+    {
+      "id": "emar.count.failed",
+      "beat": "refused",
+      "text": "The temple's count stayed face down on the bench, and the palace copy went upriver alone."
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [
+      "Emar tablet corpus, temple and offering records, general"
+    ],
+    "notes": "The temple count, palace copy and elders' hearing are built from documented Emar practice; the dispute and people are invented."
+  }
+}

@@ -8,8 +8,8 @@
     "open": {
       "text": "Hannu has the letter on the gate table, still sealed, with a lamp beside it and a bowl of water for the seal. The envoy’s ship is at the mole, waiting for the tide.\n\n\"I can send it back unopened,\" he says. \"The palace will call that an answer. The envoy will call it an insult. I would like to know which one I am choosing before the tide turns.\"",
       "beatArt": [
-        "art.cyprus.night",
-        "art.cyprus.inn-interior"
+        "art.ugarit.hannu-gate",
+        "art.ugarit.night"
       ],
       "choices": [
         {
@@ -33,7 +33,7 @@
       ]
     },
     "choice": {
-      "text": "The choice is narrow and plain. Hannu offers the traveller the choice of which insult to send. The clerk or the steward waits with the instrument in sight, and the room has stopped pretending to be busy.",
+      "text": "Hannu turns the letter so the seal faces the lamp. The envoy’s ship is already at the mole, and the tide is moving against the pilings. The gate watch has found reasons to stand closer. Hannu holds out the letter, not the knife.",
       "choices": [
         {
           "id": "carry-it-open",
@@ -52,7 +52,7 @@
             }
           ],
           "next": "settled",
-          "outcome": "You carry the answer to the envoy in public. Something between you eases."
+          "outcome": "You walk the answer to the mole with the gate watch behind you. The envoy has to read it where the whole quay can see."
         },
         {
           "id": "pay-the-envoy",
@@ -74,7 +74,7 @@
             }
           ],
           "next": "settled",
-          "outcome": "You pay the envoy to wait for the tide. It costs you 4 shekels."
+          "outcome": "You count four shekels into the envoy’s hand. He does not bow; he looks at Hannu and waits for the tide anyway."
         },
         {
           "id": "bar-the-gate",
@@ -99,19 +99,18 @@
             }
           ],
           "next": "settled",
-          "outcome": "You answer: Bar the gate until the envoy listens. The effort costs you. Something between you cools."
+          "outcome": "You put yourself between the gate and the envoy until he agrees to hear the answer."
         },
         {
           "id": "give-way",
           "intent": "refuse",
-          "text": "Let the steward, envoy, household or clerk have it their way.",
+          "text": "Send the letter back unopened.",
           "effects": [
             {
               "flag": "hannu.refused"
             }
           ],
-          "next": "refused",
-          "outcome": "You answer: Let the steward, envoy, household or clerk have it their way. The choice is made, and it will be remembered."
+          "next": "refused"
         },
         {
           "id": "walk-away",
@@ -128,15 +127,15 @@
             }
           ],
           "next": null,
-          "outcome": "You leave before the choice is made. It goes into the journal."
+          "outcome": "You leave before the choice is made."
         }
       ],
       "beatArt": [
-        "art.ugarit.amnit"
+        "art.ugarit.hannu-board"
       ]
     },
     "settled": {
-      "text": "The envoy reads the answer aloud at the gate, because Hannu asks him to. It is shorter than the letter and colder than the palace wanted. The seal is broken in front of the watch, and nobody can say afterward that the gate read it first.\n\nHannu puts the broken seal in his pouch. \"That is the last one of those I will spend,\" he says.",
+      "text": "The envoy reads the answer aloud at the gate because Hannu asks him to. It is shorter than the letter and colder than the palace wanted. The seal is broken in front of the watch, and nobody can say afterward that the gate read it first.\n\nHannu puts the broken seal in his pouch. \"That is the last one of those I will spend,\" he says.",
       "choices": [
         {
           "id": "leave",
@@ -146,8 +145,8 @@
         }
       ],
       "beatArt": [
-        "art.cyprus.copper-board",
-        "art.cyprus.good-copper"
+        "art.ugarit.hannu-sealed",
+        "art.ugarit.hannu-tablet"
       ]
     },
     "refused": {
@@ -161,12 +160,12 @@
         }
       ],
       "beatArt": [
-        "art.cyprus.copper-board",
-        "art.cyprus.good-copper"
+        "art.ugarit.hannu-sealed",
+        "art.ugarit.hannu-tablet"
       ]
     },
     "close": {
-      "text": "The room goes back to its work. The choice is still there when you look back, but it is no longer yours to make.",
+      "text": "The gate returns to its queue. Hannu sets the letter back under the lamp, still sealed, and calls the next name.",
       "choices": [
         {
           "id": "go",
@@ -176,14 +175,14 @@
         }
       ],
       "beatArt": [
-        "art.cyprus.inn-interior"
+        "art.ugarit.hannu-gate"
       ]
     }
   },
   "scene": {
     "goal": "Answer the palace letter without becoming the palace’s man",
     "obstacle": "The seal is the only proof that the letter was not read",
-    "turn": "Hannu offers the traveller the choice of which insult to send",
+    "turn": "Hannu asks you which insult to send",
     "stakes": "His post at the gate and whether a letter can be answered without being read.",
     "want": "gate",
     "callback": "flag:hannu.errand"

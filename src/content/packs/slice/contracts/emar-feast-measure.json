@@ -1,0 +1,83 @@
+{
+  "id": "contract.emar.feast-measure",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "A measure for the feast",
+  "issuer": {
+    "kind": "character",
+    "id": "char.emar.shaggar-abu"
+  },
+  "kind": "delivery",
+  "summary": "Carry a measure of grain from Šaggar-abu's stall to Bēlessunu at the temple before the feast.",
+  "goal": {
+    "goods": [
+      {
+        "item": "good.grain",
+        "quantity": 1
+      }
+    ],
+    "destination": "dest.emar",
+    "recipient": "char.emar.belessunu"
+  },
+  "terms": [
+    {
+      "reward": 7,
+      "deadlineDays": 3,
+      "penalty": 2
+    }
+  ],
+  "onAccept": [
+    {
+      "items": {
+        "item": "good.grain",
+        "quantity": 1
+      }
+    },
+    {
+      "journal": {
+        "entry": "journal.emar.feast-measure"
+      }
+    }
+  ],
+  "onComplete": [
+    {
+      "relationship": {
+        "character": "char.emar.shaggar-abu",
+        "dimension": "trust",
+        "delta": 1
+      }
+    },
+    {
+      "journal": {
+        "entry": "journal.emar.feast-measure-settled"
+      }
+    }
+  ],
+  "onFail": [
+    {
+      "items": {
+        "item": "good.grain",
+        "quantity": -1
+      }
+    },
+    {
+      "relationship": {
+        "character": "char.emar.shaggar-abu",
+        "dimension": "trust",
+        "delta": -1
+      }
+    },
+    {
+      "journal": {
+        "entry": "journal.emar.feast-measure-late"
+      }
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [
+      "Emar tablet corpus, temple and offering records, general"
+    ],
+    "notes": "A feast measure carried from a market stall to a temple is plausible; the broker, price and deadline are invented."
+  }
+}

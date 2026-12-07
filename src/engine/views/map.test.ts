@@ -192,6 +192,45 @@ describe('deriveWorldMap', () => {
     expect(view.routes[0]?.path.length).toBeGreaterThanOrEqual(2)
   })
 
+  it('reads a known crossing from the end the traveller is standing on', () => {
+    const game = state(
+      ['dest.ugarit', 'dest.cyprus'],
+      ['route.ugarit-cyprus'],
+    )
+    game.player.location = 'dest.cyprus'
+    const view = deriveWorldMap(game, index)
+    const crossing = view.routes.find((route) => route.id === 'route.ugarit-cyprus')
+    const cyprus = view.places.find((place) => place.id === 'dest.cyprus')
+
+    expect(crossing?.from).toBe('dest.cyprus')
+    expect(crossing?.to).toBe('dest.ugarit')
+    expect(crossing?.path[0]?.x).toBeCloseTo(cyprus?.x ?? 0, 0)
+    expect(crossing?.path[0]?.y).toBeCloseTo(cyprus?.y ?? 0, 0)
+    expect(crossing?.drawn).toBe(true)
+  })
+
+  it('counts the crossing by distance and pace, not the authored mode day', () => {
+    const game = state(['dest.ugarit', 'dest.cyprus'], ['route.ugarit-cyprus'])
+    const route = index.routes.get('route.ugarit-cyprus')
+    if (!route) throw new Error('test route missing')
+    const previousDistance = route.distance
+    const previousPace = route.modes.map((mode) => mode.pace)
+    try {
+      route.distance = 26
+      route.modes.forEach((mode) => {
+        ;(mode as { pace?: number }).pace = 2
+      })
+      const view = deriveWorldMap(game, index)
+      const crossing = view.routes.find((entry) => entry.id === route.id)
+      expect(crossing?.days).toBe(13)
+    } finally {
+      route.distance = previousDistance
+      route.modes.forEach((mode, position) => {
+        ;(mode as { pace?: number }).pace = previousPace[position]
+      })
+    }
+  })
+
   it('lists a crossing whose far end is not on the sketch, without drawing it', () => {
     const view = deriveWorldMap(state(['dest.ugarit'], ['route.ugarit-cyprus']), index)
 

@@ -1,0 +1,16 @@
+{
+  "id": "emar.temple-count-short",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.emar",
+  "predicate": "temple-count-short",
+  "value": true,
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [
+      "Emar tablet corpus, temple and offering records, general"
+    ],
+    "notes": "A disputed offering count is plausible; the eight measures, the singer and the dispute are invented."
+  }
+}

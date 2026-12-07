@@ -8,8 +8,9 @@
  */
 
 import { placeName, subjectName, type ContentIndex } from '../content'
+import { findContract } from '../contracts'
 import { formatDisplayDate } from '../time'
-import type { GameState } from '../state'
+import type { GameState, PostCollapseFate } from '../state'
 import { deriveContractView } from './contracts'
 
 export type ThreadState = 'open' | 'waiting' | 'closed' | 'failed' | 'lost'
@@ -31,6 +32,10 @@ export interface ThreadView {
   state: ThreadState
   /** The record this row reads; there is no thread record of its own. */
   source: ThreadSource
+  /** The authored point after which an open thread fails, as a date (ADR-0054). */
+  pointOfNoReturn?: string
+  /** How this thread came out of the collapse, once it has come (ADR-0056). */
+  fate?: PostCollapseFate
 }
 
 const ORDER: Record<ThreadState, number> = {
@@ -57,6 +62,10 @@ export function deriveThreads(state: GameState, index: ContentIndex): ThreadView
     if (!destination) continue
     const place = index.destinations.get(destination)
     if (!place) continue
+    const record = findContract(state, contract.id)
+    const pointPast =
+      record?.pointOfNoReturnDay !== undefined &&
+      state.calendar.day > record.pointOfNoReturnDay
     threads.push({
       id: contract.id,
       title: contract.name,
@@ -72,12 +81,16 @@ export function deriveThreads(state: GameState, index: ContentIndex): ThreadView
       state:
         contract.status === 'completed'
           ? 'closed'
-          : contract.status === 'failed' || contract.status === 'abandoned'
+          : contract.status === 'failed' || contract.status === 'abandoned' || pointPast
             ? 'failed'
             : contract.overdue
               ? 'waiting'
               : 'open',
       source: 'contract',
+      ...(record?.pointOfNoReturnDay === undefined
+        ? {}
+        : { pointOfNoReturn: formatDisplayDate(record.pointOfNoReturnDay) }),
+      ...(record?.fate ? { fate: record.fate } : {}),
     })
   }
 
@@ -100,8 +113,15 @@ export function deriveThreads(state: GameState, index: ContentIndex): ThreadView
           ? 'closed'
           : promise.status === 'broken'
             ? 'failed'
-            : 'open',
+            : promise.pointOfNoReturnDay !== undefined &&
+                state.calendar.day > promise.pointOfNoReturnDay
+              ? 'failed'
+              : 'open',
       source: 'promise',
+      ...(promise.pointOfNoReturnDay === undefined
+        ? {}
+        : { pointOfNoReturn: formatDisplayDate(promise.pointOfNoReturnDay) }),
+      ...(promise.fate ? { fate: promise.fate } : {}),
     })
   }
 

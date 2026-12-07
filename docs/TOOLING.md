@@ -16,6 +16,28 @@ acceptance tests, not side projects.
    on demand.
 5. **Explain the failure.** Every error names the file, the ID, and the rule broken.
 
+### 1.1 Current loop (M9h, 2026-12-06)
+
+The map cockpit replaced the Port/Place pages; the page-screen budgets and the
+fifteen-screen fold are retired. `ui:check` measures seven current surfaces — the map
+cockpit, a crossing, the four dedicated ledgers (Journal, People, Caravan, Settings) and a
+scene — at 1280 and 768, and reads the place card through the map's own card seam in the
+same page load. The chart keeps its size when a hovered mark opens a reading.
+A declared screen with no caller, or a retired screen id in the store or the budgets,
+fails `guardrail-audit`.
+
+| Tier | Command | Use |
+| --- | --- | --- |
+| Edit | `pnpm check:fast` | Typecheck, lint, content lint, continuity and locale in seconds |
+| Edit | `pnpm test:changed` | Vitest only for tests affected by edited files (`vitest run --changed HEAD`) |
+| Edit | `pnpm affected --run` | Map the dirty tree to the exact gates; stops on the first failure |
+| Handoff | `pnpm check` | All 44 gates, including `map:accuracy`, `road:audit`, `explore:audit`, `guardrail-audit` and the live UI measurement |
+| Diagnosis | `pnpm check -- --sequential` | Same gates one at a time when parallel output is hiding a failure |
+
+`tools/simulate.ts` caches the validated content index and parsed scenarios in one-shot
+runs, so a suite that runs many scenarios loads the packs once. Watch mode deliberately
+skips that cache so content edits are seen on the next run.
+
 ## 2. Tool catalog
 
 | Command                                                                                                                                      | Purpose                                                                                                                                     | Milestone                  | Status                                                                                                    |
@@ -49,7 +71,7 @@ acceptance tests, not side projects.
 | `pnpm entity <id>`                                                                                                                           | Definition, source file, wants, ties, scenes, node ids                                                                                      | M4b                        | **Done**                                                                                                  |
 | `pnpm flag <flag>` / `pnpm impact <id>`                                                                                                      | Writers and readers; reverse dependencies by area                                                                                           | M4b                        | **Done**                                                                                                  |
 | `pnpm content:workbench <id>`                                                                                                                | Mechanics, ids, flags, scenarios, prose and guard in one view                                                                               | M4b                        | **Done**                                                                                                  |
-| `pnpm storylet:matrix`                                                                                                                      | Destination pools, shared road pools, arc scenarios and the travel/no-mystery paths; exits non-zero on any problem                                                    | M9                         | **Done**                                                                                                  |
+| `pnpm storylet:matrix`                                                                                                                      | Destination pools, generated road decks, arc scenarios and the travel/no-mystery paths; exits non-zero on any problem                                                | M9                         | **Done**                                                                                                  |
 | `pnpm lore:matrix`                                                                                                                         | Languages, interpreters, intelligibility edges, institutions, economies, contracts and knowledge lessons; exits non-zero on a missed wiring          | M9                         | **Done**                                                                                                  |
 | `pnpm cast:matrix`                                                                                                                         | Cast tiers, appearance and presence, arc ending reachability and situation routes; exits non-zero on any problem                         | M9                         | **Done**                                                                                                  |
 | `pnpm destination:matrix`                                                                                                                     | Destination × phase activity counts, texture stubs and unknown day/night event refs; exits non-zero on any problem                             | M9                         | **Done**                                                                                                  |
@@ -58,7 +80,7 @@ acceptance tests, not side projects.
 | `pnpm coverage:choices`                                                                                                                      | Nodes and answers no checked-in scenario touches                                                                                            | M4b                        | **Done**                                                                                                  |
 | `pnpm coverage:reach`                                                                                                                        | Untried answers per scene, raw and chain-resolved across the whole condition conjunction; `--list` prints per-choice verdicts               | M8c                        | **Done**                                                                                                  |
 | `pnpm depth:audit`                                                                                                                           | Condition and effect atoms no slice content uses; read-only report                                                                          | M7                         | **Done**                                                                                                  |
-| `pnpm why:is <dialogue                                                                                                                       | route                                                                                                                                       | event                      | beat>:<id>`                                                                                               | Atom-level “why is this available?” with the failing requirement; `--state <save>`, `--json` | M8b      | **Done** |
+| `pnpm why:is <kind>:<id>`                                                                                                                    | Atom-level “why is this available?” for a dialogue, route, event or beat; `--state <save>`, `--json`                                        | M8b                        | **Done**                                                                                                  |
 | `pnpm economy:audit`                                                                                                                         | Same-day trade margins per weight and route day, against the documented ceiling                                                             | M7                         | **Done**                                                                                                  |
 | `pnpm affected [--run] [--json]`                                                                                                             | Changed files → exact checks; `--run` executes them and stops at the first failure                                                          | M8c                        | **Done**                                                                                                  |
 | `pnpm docs:sync` / `docs:check`                                                                                                              | Generated cast, facts, flags, scenes and prices; verified, not remembered                                                                   | M4b                        | **Done**                                                                                                  |
@@ -66,15 +88,19 @@ acceptance tests, not side projects.
 | `pnpm art:ledger`                                                                                                                            | Beat plates missing, stale ledger keys, debt total and debt by pool                                                                         | M4b                        | **Done**                                                                                                  |
 | `pnpm art:ledger --check`                                                                                                                    | Every plate is reviewed or named in the bounded legacy list; verdict, prose hash and passage coverage are checked; `--strict` audits the legacy list | M9-T08b                    | **Done**                                                                                                  |
 | `pnpm art:sheet <passage>`                                                                                                                   | Prints a passage's prose and its beat plates together, with each plate's verdict, for a review against the prose                                           | M9-T08b                    | **Done**                                                                                                  |
-| `pnpm ui:check`                                                                                                                              | One picture component, exact picture sizes, sticky port heading, 2-up places, one map renderer, the map card and measured viewport budgets | M9-T08b                    | **Done**                                                                                                  |
+| `pnpm ui:check`                                                                                                                              | One picture component, one map renderer, the one place card, the market as a cockpit sheet, live 1280/768 budgets; no Page/Place/Market page contracts | M9f/M9g                    | **Done**                                                                                                  |
+| `pnpm map:accuracy`                                                                                                                          | One projection, place-mark alignment, terrain and water ground, distance scale and fog grid                                                  | M9d                        | **Done**                                                                                                  |
+| `pnpm road:audit`                                                                                                                            | Archetype and variant breadth, route decks, 1–2 draws per leg, ground, patrol and thread-gated scripted placement, save round-trip              | M9f                        | **Done**                                                                                                  |
+| `pnpm explore:audit`                                                                                                                         | Fogged-point unknown travel, water/terrain cancellation, learned fog and authored landfall                                                   | M9h                        | **Done**                                                                                                  |
+| `pnpm guardrail-audit`                                                                                                                       | Every gate in `pnpm check` belongs to the current direction; no retired page gate survives                                                    | M9                         | **Done**                                                                                                  |
 | `pnpm task:finish`                                                                                                                           | Refuses a missing/closed active task; runs check, build and docs, then the close-out checklist                                              | M8c                        | **Done**                                                                                                  |
-| `pnpm coverage [--strict] [--json] [--fail-on error                                                                                          | warning                                                                                                                                     | none]`                     | Baseline-aware coverage; an unaccepted finding fails, a stale entry and a passed review date are reported | M8c, situations M8b                                                                          | **Done** |
+| `pnpm coverage [--strict] [--json] [--fail-on none,error,warning]`                                                                          | Baseline-aware coverage; an unaccepted finding fails, a stale entry and a passed review date are reported                                  | M8c, situations M8b        | **Done**                                                                                                  |
 | `pnpm coverage -- --update --reason "…"`                                                                                                     | Rebaseline coverage from the current warnings; the reason is required                                                                       | M8c                        | **Done**                                                                                                  |
 | `pnpm copy:check` / `copy:review`                                                                                                            | `copy:check` is baseline-aware and fails on unaccepted warnings; `copy:review` prints the full report                                       | M8c                        | **Done**                                                                                                  |
 | `pnpm schema:export` / `schema:check`                                                                                                        | Derive `docs/design/schema.json` from Zod; one shared `$defs` table, every schema a `$ref`, drift fails                                     | M8c                        | **Done**                                                                                                  |
 | `pnpm region:status [--json]`                                                                                                                | Read-only readiness over the sixteen common region deliverables; knowledge reads facts, rumors, teaching dialogue and the dossier section   | M8c                        | **Done**                                                                                                  |
 | `pnpm simulate -- slice-act-one`                                                                                                             | The canonical whole-slice regression: opening, Ugarit, Cyprus, Emar and the return leg                                                      | M8c                        | **Done**                                                                                                  |
-| `pnpm factory -- new                                                                                                                         | variants                                                                                                                                    | audit                      | check`                                                                                                    | Scaffold, expand authored recipes, audit coverage, gate placeholders                         | M4b      | **Done** |
+| `pnpm factory new, variants, audit, check`                                                                                                  | Scaffold, expand authored recipes, audit coverage, gate placeholders                                                                        | M4b                        | **Done**                                                                                                  |
 | `pnpm ambient:check`                                                                                                                         | Day/night/travel coverage, deterministic selection, no consecutive repeat                                                                   | M4b                        | **Done**                                                                                                  |
 | `pnpm canon:check`                                                                                                                           | Every design document declares canon or draft; canon is in the register; canon JSON parses and every fact row has an id and a taughtBy list | M4c, extended M5           | **Done**                                                                                                  |
 | `pnpm story:new` / `story:check`                                                                                                             | Seven-stage story scaffolds; outline, scenes, characters, endings, coverage                                                                 | M4c                        | **Done**                                                                                                  |
@@ -83,7 +109,7 @@ acceptance tests, not side projects.
 | `pnpm copy:review` / `copy:check`                                                                                                            | AI-slop errors, vague/generic warnings, thin scene contracts; full report and structure view                                                | M7                         | **Done**                                                                                                  |
 | `pnpm room:brief`                                                                                                                            | Budgeted brief per story or scene, with an explicit "not included" list                                                                     | M4c                        | **Done**                                                                                                  |
 | `pnpm bench:snapshot` / `diff` / `check`                                                                                                     | Twelve approved pages; a change needs a dated, reasoned re-approval                                                                         | M4c                        | **Done**                                                                                                  |
-| `pnpm locale:extract` / `locale:check`                                                                                                       | 1,373-key catalog; missing, extra and drifted values fail the gate                                                                          | M8                         | **Done**                                                                                                  |
+| `pnpm locale:extract` / `locale:check`                                                                                                       | Catalog of every player-facing key; missing, extra and drifted values fail the gate                                                        | M8                         | **Done**                                                                                                  |
 | `pnpm assets:check`                                                                                                                          | Missing asset IDs, fallback coverage                                                                                                        | M8                         | Planned                                                                                                   |
 | `pnpm audio:build`                                                                                                                           | Download/cache CC0 beds, generate original cues, normalize, write the audio manifest                                                        | M4 exploratory / M18 final | **Done (exploratory)**                                                                                    |
 | `pnpm audio:check`                                                                                                                           | Audio IDs, files, loop flags, licenses, source records                                                                                      | M4 exploratory             | **Done**                                                                                                  |
@@ -141,8 +167,9 @@ human look unavoidable and make a regression fail:
 - **Plate review.** Every plate is reviewed in `content/art-reviews.json` with
   `depicts`, `excludes`, `reviewedAgainst` (passage keys and prose hashes, or
   `plate:<id>` and the alt hash for a standalone plate), `verdict` and `residuals`.
-  `backlogSeal` hashes the exact sorted legacy set and `backlogCap` bounds it; both are at
-  zero since the 245 pre-contract plates were reviewed one by one (ADR-0050).
+  `backlogSeal` hashes the exact sorted legacy set and `backlogCap` bounds it; the legacy
+  set is empty and all 265 catalogued plates carry a review record (ADR-0050). A record is
+  not a fresh human look: residual art debt stays named in STATUS.
   `pnpm art:ledger --check` fails a new unreviewed plate, a changed seal, a missing
   per-plate or catalog reason, a grown legacy list, a prose or alt hash that changed
   since review, and a plate used by a passage not in `reviewedAgainst`. `--strict` fails
@@ -159,22 +186,23 @@ human look unavoidable and make a regression fail:
   with no place, a probe that does not return to its hub or declare `ending`, an
   effect-bearing choice with no `outcome`, and an unreferenced object.
 - **New-content definition of done.** `destination-matrix` requires a dossier, hero,
-  one plate per intro beat, two placed cast, a waypoint event on every road, lon/lat and
-  schematic positions, night art and text, and provenance. A recurring character needs a
-  portrait, a scene and a place. `content-lint` requires every dialogue to be reached by
-  a checked-in scenario or to carry a dated quality-baseline reason.
+  one plate per intro beat, two placed cast, lon/lat and schematic positions, night art
+  and text, and provenance. A road no longer requires a fixed waypoint event; the route
+  deck owns its generated variants. A recurring character needs a portrait, a scene and a
+  place. `content-lint` requires every dialogue to be reached by a checked-in scenario or
+  to carry a dated quality-baseline reason.
 - **Measured layout.** `content/ui-budgets.json` holds ceilings only; it stores no
   recorded height. Every `pnpm ui:check` and `pnpm preflight:m9` run starts the real Vite
-  app, opens `/measure.html` in headless Chrome or Edge, renders all fifteen screens at
-  1280 and 768, and uses those live `scrollHeight / innerHeight` measurements in that same
-  run. `pnpm ui:measure` prints the numbers alone. `ui:check` fails a live height above
-  its ceiling, a screen with no live measurement, an unparsed screen, a missing browser,
-  or an unknown screen; `layout.test.ts` pins the sticky port heading and the two-up place
-  list. In the same run it also reads the card under the map for a chosen place and the
-  port the traveller stands in: the chosen place is a store seam (`mapPlace`), set from the
-  measure page's address, so the card is checked without a pointer; a card that names a
-  price at a port nobody told the traveller about, or that fails to say prices are learned
-  by standing in it, is a failure. No hand-recorded constant from an earlier date is trusted.
+  app, opens `/measure.html` in headless Chrome or Edge, renders the map cockpit, its place
+  card, a scene and the dedicated ledgers at 1280 and 768, and uses those live
+  `scrollHeight / innerHeight` measurements in that same run. `pnpm ui:measure` prints the
+  numbers alone. `ui:check` fails a live height above its ceiling, a screen with no live
+  measurement, an unparsed screen, a missing browser, or an unknown screen. In the same
+  run it reads the reading over the chart for a chosen place: the chosen place is a store
+  seam (`mapPlace`), set from the measure page's address, so the card is checked without a
+  pointer. A card that names a price nobody told the traveller about, or that fails to say
+  prices are learned by standing in the place, is a failure. No hand-recorded constant from
+  an earlier date is trusted.
 
 Each rule has a broken fixture in `tools/*.test.ts` that asserts the exact failure, so a
 gate that stops checking fails the test gate even while production content is clean.
@@ -436,10 +464,11 @@ playthrough needs neither.
 
 | Tier | When          | Command              | Contents                                                                               | Budget   |
 | ---- | ------------- | -------------------- | -------------------------------------------------------------------------------------- | -------- |
-| 1    | Every commit  | `pnpm check:fast`    | typecheck, lint, content lint, continuity, locale                                      | ~10 s    |
-| 2    | Merge to main | `pnpm check:merge`   | all 28 gates plus three seeded 200-year runs, then build and playtest pre-passes in CI | < 3 min  |
-| 3    | Nightly       | `pnpm check:nightly` | full gates, golden corpus, 200y × 10, personas; artifact uploaded                      | < 60 min |
-| 4    | Wave gate     | manual               | human playtests, historical review, accessibility, full save matrix                    | —        |
+| 1    | Every edit    | `pnpm check:fast` + `pnpm test:changed` | typecheck, lint, content lint, continuity, locale; tests affected by the edit | seconds |
+| 2    | Before handoff | `pnpm check`        | all 44 gates, including map/road/explore/guardrail audits and 1280/768 UI measurement  | ~1 min   |
+| 3    | Merge to main | `pnpm check:merge`   | full gates plus three seeded 200-year runs, then build and playtest pre-passes in CI  | < 3 min  |
+| 4    | Nightly       | `pnpm check:nightly` | full gates, golden corpus, 200y × 10, personas; artifact uploaded                      | < 60 min |
+| 5    | Wave gate     | manual               | human playtests, historical review, accessibility, full save matrix                    | —        |
 
 ## 12. Tool acceptance criteria
 

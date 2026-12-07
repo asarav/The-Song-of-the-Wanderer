@@ -1,0 +1,25 @@
+{
+  "id": "codex.emar",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "Emar",
+  "category": "place",
+  "unlockedBy": {
+    "knowsFact": "emar.two-kings"
+  },
+  "text": "Emar stands where the Euphrates bends west, a walled city of mudbrick and river traffic between the Syrian steppe and the Hittite plateaus. Grain, wool and oil come down to its landing; copper and tin come up from the coast.\n\nThe city has a king of its own, and it has elders. The king of Carchemish holds the Hittite peace over the province and hears appeals that the local court will not settle. A man who says \"the king\" in Emar may mean either one, and the tablets do not always say which.\n\nThe temple keeps its own count of what it receives. The palace keeps a copy and sends it upriver. The difference between the two copies is a civic matter, argued in a yard by the river gate, where the people who will live with the answer can hear it.",
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Emar tablet corpus, Akkadian legal and administrative texts, general",
+      "Yamada, 'The King of Carchemish and the Hittite Rule of Emar', Orient 55 (2020)",
+      "Bryce, The Kingdom of the Hittites (2005)"
+    ],
+    "notes": "Emar's position, its local king and elders, Carchemish's imperial role and the temple's administration are documented. The specific dispute and people are invented for play."
+  },
+  "beatArt": [
+    "art.emar.gate",
+    "art.emar.belessunu",
+    "art.emar.elders-court"
+  ]
+}
