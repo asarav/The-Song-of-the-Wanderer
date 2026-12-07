@@ -45,8 +45,8 @@ exists only if that flag is present.
 | **`arc.cyprus.kinyras-share/settled`** | **crossed, scene lost** | *Send for the partner at the hill press.* → `kinyras.settled: true`, closing beat inside the scene ("Write that down"). Next day the arc advanced to `settled` `offscreen` and `dlg.cyprus.kinyras.settled` never presented — sixth reproduction of `B21`. |
 | `arc.cyprus.kinyras-share/refused` | cost | Needs a second run from `palace-seal` taking *Let the clerk open the seal* or *Take the chisel*; not played. |
 | **`arc.emar.temple-count/resolve`** | **crossed twice** | Checkpoint run 19:52 (*Say the temple's count aloud* → `emar.count-told`) **and** fresh seed `phase3-emar-21` day 16, where the arc presented `player-present` with no carry-over save at all (E2). |
-| **`arc.emar.temple-count/settled`** | **crossed, scene lost** | The beat advanced with `visibility: offscreen`; `dlg.emar.temple-count.settled` never presented. See `B21`. |
-| **`arc.emar.temple-count/refused`** | **crossed, scene lost** | Fresh seed `phase3-emar-21` (E2), Emar day 16: arc on screen `player-present`, *Say nothing and let the palace copy stand.* → **`emar.count-silent`**. Day 17: `refused` `offscreen`, no scene, and `promise.emar.count` **left open**. Seventh `B21` reproduction — `2026-12-06-hand-emar-E2.md`. |
+| **`arc.emar.temple-count/settled`** | **crossed, scene lost on `a22f689`; at HEAD expected one day late — not observed** | On `a22f689` the beat advanced `offscreen` and `dlg.emar.temple-count.settled` never presented. At HEAD, E3 watched the *refused* twin play one day after the refusal; the settled scene is inferred from that, not seen. |
+| **`arc.emar.temple-count/refused`** | **crossed — and at HEAD the closing scene plays, one day late** | E2 (`phase3-emar-21`, `a22f689`): day 16 refuse → **`emar.count-silent`**; day 17 `refused` `offscreen`, no scene, promise left `open`. **E3 (`phase3-emar-22`, HEAD `a6a40c2`): refusal at day 24, `refused` `offscreen` that day, then on day 26 `dlg.emar.temple-count.refused` presented on screen ("The elders close the count on the palace copy…") and `Leave the yard.` closed it.** — `2026-12-07-hand-emar-E3.md` |
 | `arc.kadesh.oath/resolve` | cost | Needs `teshub.met` at Kadesh (Cyprus → Byblos → Kadesh). |
 | `arc.kadesh.oath/settled` | cost | Behind `/resolve`. |
 | `arc.kadesh.oath/refused` | cost | Behind `/resolve`. |
@@ -60,9 +60,13 @@ exists only if that flag is present.
 | **`arc.ugarit.sibtu-house/settled`** | **crossed, scene lost** | Advanced `offscreen`; `dlg.ugarit.sibtu.settled` never presented. Same defect, second arc — `B21`. |
 | **`arc.ugarit.sibtu-house/refused`** | **crossed, scene lost** | `sibtu-kept` checkpoint (day 91, `promise.sibtu.cloth` already **broken**). Passed a day → resolve scene → *Bring the neighbors in* → *Let the household man take the cloth*. The refusal's closing beat plays **inside** the arc dialogue ("We will weave another… She does not say when"), then the arc advanced to `refused` `offscreen` and `dlg.ugarit.sibtu.refused` never presented — third reproduction of `B21`. |
 
-**Systemic note.** Every `resolve` beat is presented; every `settled`/`refused` beat after it
-is consumed by `runDirector` without its scene. That is 8 arcs × 2 second-beats = 16
-authored closing scenes that cannot play while `B21` stands.
+**Systemic note, corrected at HEAD.** On `a22f689` every `resolve` beat was presented and every
+`settled`/`refused` beat after it was consumed by `runDirector` without its scene — 8 arcs × 2
+second-beats. At `a6a40c2` the second beat is **deferred, not consumed**: `runDirector`
+(`src/engine/narrative/director.ts:171-196`) transitions to the next beat and excludes the arc from the
+same pass's due-beat loop (`:198`), so the closing scene presents on the next day the player spends
+(observed once, E3, `arc.emar.temple-count/refused`). The remaining second beats in this table are all
+from `a22f689` and have **not** been re-observed at HEAD.
 
 ## 2. Promises (9, 3 outcomes each: settle / break / time out)
 
@@ -72,8 +76,8 @@ authored closing scenes that cannot play while `B21` stands.
 | `promise.sibtu.cloth` settled | **crossed** | Sent back to `settled` by the arc choice; the promise was already settled in the checkpoint. |
 | `promise.sibtu.cloth` broken | **loaded, confirmed** | The `sibtu-kept` checkpoint's save carries `status: "broken"`; the arc's refusal then left it broken. |
 | `promise.emar.count` open | **crossed** 19:50 | Opened by *Offer to carry the temple's number to the elders* (day 15). |
-| `promise.emar.count` settled | **blocked[code]** | Only `dlg.emar.temple-count.settled` settles it, and `B21` skips that scene. Proven: after the arc reached `settled`, the promise still read `status: "open"` and the Journal listed it as open. |
-| `promise.emar.count` broken | cost | `emar-temple-count-refused.json` breaks it on the refusal path. |
+| `promise.emar.count` settled | **blocked[code] on `a22f689`; not reached at HEAD** | Only `dlg.emar.temple-count.settled` settles it, and on `a22f689` `B21` skipped that scene (the promise still read `open` after the arc reached `settled`). At HEAD E3's arc resolved `refused`, so the settled path was not available on that save. |
+| `promise.emar.count` broken | **crossed at HEAD** | E3, `phase3-emar-22`: refusal day 24, closing scene day 26 → **`status: "broken"`, `closedDay: 26`**, journal +1, "Bēlessunu is wary of you." |
 | `promise.amnit.witness` | cost | Opened in `cyprus-amnit.json`; settled in `cyprus-amnit-ledger-settled.json`. R1 opened it; not settled in any run. |
 | `promise.ugarit.ilu-habdu-wage` | cost | `ugarit-ilu-habdu.json` settles/breaks it; no checkpoint. |
 | `promise.law.amnit` | cost | Opened from `dlg.ugarit.law`; the `ugarit-day-law` event fired in the earlier report's R3 (day 3) but the promise was not taken. |

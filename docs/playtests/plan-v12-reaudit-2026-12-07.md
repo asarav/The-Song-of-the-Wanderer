@@ -61,6 +61,8 @@ drafts:
   verdict, with a §9 HEAD recheck.
 - `docs/playtests/agent/2026-12-07-plan-completion-audit.md` — the coverage audit,
   with a §6 HEAD recheck.
+- `docs/playtests/agent/2026-12-07-hand-emar-E3.md` — the fresh Emar run that watched
+  the refusal's closing scene at HEAD and closed `promise.emar.count`.
 
 The main 2026-12-06 session report and branch map remain in the agent folder as the
 record of those sessions. Their baseline was the earlier `a22f689` tree, which is why
@@ -70,8 +72,11 @@ What the recheck established:
 
 - **B22 was still real at HEAD.** A resolved or failed arc still read as `open` in
   `deriveThreads`. Fixed in `c6dc48d`; `thread-ledger.test.ts` now covers both endings.
-- **B21 no longer reproduces.** `m9-act1-kadesh-arrival` and
-  `m9-arc-emar-count-refused` replay to their authored ends with no pending scene.
+- **B21 is downgraded to a one-day deferral, not lost.** E3 (`phase3-emar-22`) refused the
+  count on day 24; the beat advanced `offscreen` that day, then the closing scene presented
+  on day 26 and the promise closed `broken` at `closedDay: 26`. The scenario proves the
+  engine path; E3 is the observed UI evidence. The remaining cost is the extra day and the
+  chance of leaving before the scene.
 - **Water at zero** applies `aff.thirst`/`aff.hunger` and clears them when supplied;
   the old “no penalty” wording is obsolete, though there is still no dedicated dry
   arrival scene.

@@ -36,10 +36,11 @@ copy and UI friction, and forming hypotheses for M4-T03. They are **not** human 
 no `M4-T01`/`M4-T02`/`M4-T05` checkbox may be ticked on the strength of one, and a report
 must say `Session type: agent session (not human evidence)` in its header.
 
-The 2026-12-07 Act I experience verdict and coverage audit are kept in that folder as
-agent evidence. Their sessions ran on the earlier `a22f689` tree; §9 of the verdict and
-§6 of the audit record what was rechecked after Plan v12. B22 was still present and is
-fixed in the reaudit; the act curtain and grant acknowledgement remain open design items,
+The 2026-12-07 Act I experience verdict, coverage audit and fresh Emar run E3 are kept
+in that folder as agent evidence. The verdict and audit sessions ran on the earlier
+`a22f689` tree; their recheck sections and E3 record what was rechecked after Plan v12.
+B22 was still present and is fixed in the reaudit; B21 is a one-day deferral observed by
+E3, not a lost scene. The act curtain and grant acknowledgement remain open design items,
 not Plan v12 gates.
 
 ## Starting a session

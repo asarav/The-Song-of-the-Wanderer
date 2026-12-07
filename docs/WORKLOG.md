@@ -5336,9 +5336,11 @@ not exposing the market (ADR-0051).
   than archiving them unverified. The HEAD recheck found B22 still present: a resolved or
   failed arc read as `open` in `deriveThreads`. It now reads the authored ending beat,
   with `closed`/`failed` state and the ending text; `thread-ledger.test.ts` covers both.
-- Verified B21 no longer reproduces: `m9-arc-emar-count-refused` presents the refused
-  beat and ends with `narrative.pending: null`. Recorded the act curtain and grant
-  acknowledgement as open design items, not Plan v12 gates.
+- Verified B21 is downgraded, not lost: E3 (`phase3-emar-22`) saw the refusal's closing
+  scene present one day after the refusal, and `promise.emar.count` closed `broken` at
+  `closedDay: 26`. The scenario proves the engine path; the remaining cost is the extra
+  day. Recorded the act curtain and grant acknowledgement as open design items, not
+  Plan v12 gates.
 - Renamed the stale `m9-act1-road-gate` scenario to `m9-act1-kadesh-arrival`; the learned
   Kadesh road books, travels and arrives without a checkpoint. Removed the last dead
   page-tab CSS (`.screen-tabs`), leaving `theme.css` at 7,724 lines.

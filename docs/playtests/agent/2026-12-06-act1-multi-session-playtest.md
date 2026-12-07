@@ -486,10 +486,10 @@ claimed from its existence in content.
 
 | Branch | Class | Why it was not crossed | What would reach it |
 | --- | --- | --- | --- |
-| `arc.emar.temple-count/settled` scene, `promise.emar.count/settled` | blocked[code] | `runDirector` consumes the beat without its scene (B21) | a fix to `director.ts:181-200`, then replay the Emar day |
+| `arc.emar.temple-count/settled` scene, `promise.emar.count/settled` | blocked[code] on `a22f689`; cost at HEAD | `runDirector` consumed the beat without its scene (B21) on the tree this section was written on; at HEAD the twin `refused` scene plays one day late (E3), and the settled path needs a fresh arc showing `emar.count-told` | one fresh Emar run taking *Say the temple's count aloud* (or *Let Bēlessunu give the count*) |
 | `arc.ugarit.sibtu-house/settled` scene | blocked[code] | same — re-confirmed in the Phase 2 pass | same fix, then `sibtu-paid` + 2 days |
 ~~`arc.emar.temple-count/refused`~~ | **crossed — removed from this ledger** | fresh seed `phase3-emar-21`: arc on screen day 16, *Say nothing and let the palace copy stand.* → `emar.count-silent` (§14) | —
-| `dlg.emar.temple-count.refused` scene, and `promise.emar.count` after a refusal | blocked[code] | B21, seventh reproduction; the promise is left `open` by the refusal | `director.ts:181-200`, then one more court day on `phase3-emar-21`'s save |
+~~`dlg.emar.temple-count.refused` scene, and `promise.emar.count` after a refusal~~ | **crossed at HEAD — removed from this ledger** | E3, `phase3-emar-22` on `a6a40c2`: refusal day 24, scene on screen day 26, promise `broken` at `closedDay: 26` (`2026-12-07-hand-emar-E3.md`). On `a22f689` this row was a `blocked[code]` seventh B21 reproduction | — |
 ~~`arc.ugarit.sibtu-house/refused`~~ | **crossed — removed from this ledger** | played from `sibtu-kept` (see §13) | —
 | `arc.amnit.ledger/*` (4 beats) | cost | needs the tally carried back to Cyprus | R1's path to day 23 again, or a checkpoint that holds `amnit.ledger-collected` |
 ~~`arc.cyprus.kinyras-share/*`~~ | **resolve + settled crossed — removed from this ledger** | played from `palace-seal` (see §13); the *refused* half and the second-beat scene are the two rows below | —
@@ -521,7 +521,7 @@ detour for one beat.
 
 | Finding | Verdict | Basis |
 | --- | --- | --- |
-| **B21** | **Valid, blocking for the act's story** | reproduced in two arcs; `director.ts:181-200` explains it; the promise state proves the lost effect |
+| **B21** | **Valid — downgraded to a one-day deferral at HEAD (was blocking on `a22f689`)** | E3 (`phase3-emar-22`, HEAD `a6a40c2`): the refusal's closing scene presented on the next day pass and the promise closed `broken` at `closedDay: 26`; `director.ts:171-198` transitions the beat and excludes the arc from the same pass. Still costs a day, and an act still ends unseen if the player leaves the same day |
 | **B22** | **Valid, major** | `threads.ts:145` has no closed state for arcs; the Journal shows it |
 | **B17** | **Downgraded — dev artefact** | reload clears it; three input paths failed pre-reload, one worked after |
 | **B18** | **Withdrawn** | `emar.seen.arrival` is set in the save |
@@ -670,9 +670,10 @@ carry-over save. Byblos and Kadesh: **cost** — two and three legs out, with th
 proven. Crime and honor refusal: **attempted, nothing earned** — B19 remains unverified. The
 remaining travel blocker is distance and purse, not content and not a broken control.
 
-**The one thing the arc could not finish** is B21: the refusal's closing scene never played and
-the temple's promise is left `open` after a refusal — the seventh reproduction, and the first on
-a seed that never touched a save file.
+**The one thing the arc could not finish** was B21: on `a22f689` the refusal's closing scene never played
+and the temple's promise was left `open` — the seventh reproduction, and the first on a seed that never
+touched a save file. **E3 re-ran the branch on `a6a40c2` and the scene did play, one day late**, closing
+the promise as `broken` (`2026-12-07-hand-emar-E3.md`). What remains is the deferral, not the loss.
 
 ### D1 — a content note, not a bug
 

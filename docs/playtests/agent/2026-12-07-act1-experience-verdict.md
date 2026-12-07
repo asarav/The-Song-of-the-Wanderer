@@ -43,10 +43,16 @@ silver across the Emar run, health 8 → 6, water 5 → 0 — but the *tone* nev
 never once believed I could lose. Nothing was ever at risk, so nothing was ever a high; nothing punished
 me, so nothing was ever a low. The numbers performed the drama the scenes did not.
 
-The clearest example, and it is a real one: the caravan puts you down at Emar on **day 15 with water 0**
+The clearest example on the tree I played: the caravan puts you down at Emar on **day 15 with water 0**
 and the header itself reading **"THIRSTY"** (E2 §1, `routes/ugarit-emar.json`). That is the game's own
 voice declaring a low point. And then — nothing. No scene, no penalty, no remark from anyone. A line was
-crossed in the state and the world shrugged. Travel has costs; it does not yet have *consequences*.
+crossed in the state and the world shrugged. Travel has costs; it did not yet have *consequences*.
+
+**Correction, from E3 at HEAD `a6a40c2`.** That last sentence is no longer true of the current tree: on the
+Emar road, water 0 fired an **affliction** — *"Something new has taken hold. **Dry throat** — By midday
+your tongue is thick…"* (day 19), *"You are no better and no worse"* (day 22), *"The worst of it has
+eased"* (day 24) — authored in `src/content/packs/core/afflictions/thirst.json`. The tone still never
+really turns, but the world no longer shrugs. See §9, item 2.
 
 **The peaks were small, social and specific**, which is where the writing lives:
 
@@ -270,6 +276,58 @@ the next work is economy, not inventory.
 
 ---
 
+## 9. The §8.5 curation items, checked against the tree
+
+Each item is taken to the code that produces it and called **valid / overstated / not a bug / unverified**.
+The calls are made against HEAD `a6a40c2` plus the E3 session (`phase3-emar-22`, 2026-12-07); where a call
+rests on the older `a22f689` evidence it says so.
+
+### 9.1 Closure — **valid, and still unaddressed**
+
+E3 reached the true end of the Emar arc: the refusal's closing scene played and `promise.emar.count` closed
+as `broken` at `closedDay: 26`. And then the game offered *Pass a day*. No curtain, no summary, no name for
+the next horizon — the act has no terminus that a player can recognise. The closing content exists in the
+tree — `collapse.levant.first-winter` (`src/content/packs/slice/collapses/first-winter.json`) and the
+two act-scoped powers with `"act": "epilogue"` (`src/content/packs/slice/epiloguePowers/hold-road.json`,
+`remember-language.json`) — but in 20 sessions none of it has ever announced itself.
+**What would close it:** one screen that says the act is over, what changed, and where the next road goes.
+No engine work; it is authored content plus one surface. **Not a bug**, and the largest single gap.
+
+### 9.2 Consequence — **overstated as of HEAD; valid in its narrow form**
+
+The written claim was "water 0 and the world shrugged". At HEAD that is no longer true: the affliction
+`thirst` fires with onset / persistence / easing lines (`src/content/packs/core/afflictions/thirst.json`,
+E3 days 19, 22, 24), the refusal moves Bēlessunu's trust (`emar-temple-count.json`, `choice` node,
+`relationship … delta −1`, seen as "Bēlessunu is wary of you"), the promise closes `broken` rather than
+lingering, and a journal entry is written. **Still valid in a narrow form:** the consequence is text and
+state, never a scene, and the closing consequence arrives a day late (§2 of E3) — so a player can leave
+before the world answers. **Not a bug.**
+
+### 9.3 Pacing — **valid**
+
+The caravan is twelve authored days plus the departure day (`src/content/packs/slice/routes/ugarit-emar.json`,
+`mode.caravan: 12`), and the journey's `slots` place three events on the whole crossing (E3: days 10, 16,
+19). The rest is the *Pass a day* command (`src/engine/kernel/reduce.ts:243-270`, `advanceTime`), which
+advances the clock, settles bookings, expires promises and runs the director — and shows the player nothing
+but a date line unless a beat happens to be due. E3 spent roughly a dozen day-presses to cross, which is
+where the boredom in §2 comes from. **Valid**, and the fix is content-side: more road scenes, or one screen
+that spends the empty days at once.
+
+### 9.4 Hooks — **valid: the supply is fine, the economy is thin**
+
+The Threads ledger is real (`App.tsx:4111` tab, note `:4126-4127`, "At this port" board `:4134-4147`, full
+ledger `:4152-4165`) and reads promises with `Due …` from `promise.dueDay` (`src/engine/views/threads.ts:97-120`).
+A new promise is announced when it opens (`src/store/gameStore.ts:315`). E3 finished with **9 threads** on
+the ledger while the arc it had just closed still counted among them — arcs only ever report `open` or
+`lost` (`threads.ts:142`), so a resolved arc keeps asking to be revisited (**B22, still valid**). Route
+knowledge, by contrast, is still granted silently (map §10, D1). **Valid**: the inventory needs no new
+entries; the rows need a closed state and a voice.
+
+**Ranking unchanged:** closure → consequence → pacing → hooks. Only the second item moved, and it moved in
+the game's favour.
+
+---
+
 ## 9. Rechecked against the Plan v12 tree (2026-12-07)
 
 This addendum records what changed after the sessions above. It does not rewrite the experience
@@ -281,10 +339,12 @@ record: the play happened on the older tree, and the verdict in this file is wha
   resolved arc is `closed`, a failed arc is `failed`, and a stranded arc stays `lost`. The row's
   next line and last-change line use the authored ending text. `src/content/thread-ledger.test.ts`
   covers both endings.
-- **B21 — no longer reproducible.** `m9-arc-emar-count-refused` replays the refusal, runs the
-  director, presents the `refused` beat, answers it and ends with `narrative.pending: null` and the
-  arc at `refused`. The director now resolves a presented beat's successor after its scene, which
-  is the fix the old audit found in the tree but could not verify.
+- **B21 — downgraded, observed at HEAD.** E3 (`phase3-emar-22`) refused the count on day 24;
+  the `refused` beat advanced `offscreen` that day with no scene, then presented on the next day
+  pass (day 26). Finishing `dlg.emar.temple-count.refused` closed `promise.emar.count` as
+  `broken` at `closedDay: 26`. The old “scene lost forever” defect is fixed, but the closing
+  scene still costs an extra day and can be missed if the player leaves. The scenario
+  `m9-arc-emar-count-refused` proves the engine path; E3 is the observed UI evidence.
 - **Water at zero — the old “no penalty” wording is obsolete.** The current survival rule applies
   `aff.thirst` (and `aff.hunger`) at zero and clears it when supplied; there is still no dedicated
   arrival scene for reaching Emar dry. The condition is real state, not a silent number.
