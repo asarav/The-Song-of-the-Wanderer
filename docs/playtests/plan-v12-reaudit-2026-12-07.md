@@ -3,7 +3,7 @@
 **Session type:** automated and agent verification, not human evidence.
 **Scope:** the approved Plan v12 build order, M9d–M9h, the closed M9b/M9c path, the
 Act I playtest closeout, and M10's status as the next milestone.
-**Implementation/evidence HEAD:** `408efc3de8da0d3daf0fc4b02d7b0bc8d5564c3b`. **Reaudit record commit:** `__RECORD_COMMIT__`.
+**Implementation/evidence HEAD:** `408efc3de8da0d3daf0fc4b02d7b0bc8d5564c3b`. **Reaudit record commit:** `481725919a73b1dc50d114d1aa33457ace05b0aa`.
 **Final HEAD after the pin:** tag `plan-v12-closeout`.
 **Previous checks:** `846ad96` removed the retired page-tab styles; `c6dc48d` fixed
 the thread ledger's arc endings and renamed the stale road-gate scenario; `a002403`
