@@ -55,7 +55,7 @@ started.
 | Distance and pace | Route distance and mode pace derive days and legs; ground changes pace; authored days remain fallback | `plannedDays`/`planLegs`; `explore:audit` — 21 commands, 0 problems; M9e acceptance | Pass |
 | Generated travel | 12 archetypes, 36 variants, 9 route decks; 1–2 scenes per leg; patrol placement; scripted thread trouble | `road:audit` — 12 archetypes, 36 variants, 9 routes, 0 problems; `guardrail-audit` generated-travel | Pass |
 | Act I content | Opening, Ugarit, Cyprus, Emar, cast, arcs, contracts, promises, rumors, codex, journal, ambient, and the Act I closeout curtain | `story:audit` — 3 places, 8 arcs, 11 contracts, 103 dialogues, 19 codex, 55 journal, 3 rumors, 0 problems; `prose:lint` 0; `src/content/act1-closeout.test.ts` | Pass |
-| Unknown travel | Fogged point, no bearing/distance, cancellation without reroute, learned fog, authored landfall | `explore:audit` — 21 commands, 0 problems; `src/engine/scenarios/m9-unknown-*.json` | Pass |
+| Unknown travel | Fogged point, no bearing/distance, cancellation without reroute, learned fog, authored landfall | `explore:audit` — 21 commands, 0 problems; `src/engine/scenarios/m9-unknown-land.json`, `src/engine/scenarios/m9-unknown-sea.json`, `src/engine/scenarios/m9-unknown-cancel.json`, `src/engine/scenarios/m9-unknown-remark.json` | Pass |
 | Guardrails | Current UI gates only; old page pages, checkpoint/road-gate and screen folds retired; CI/preflight run current gates | `guardrail-audit` 13/13; `GAME_SCREENS` has no retired page; no `screen-tabs` CSS or component remains; `tools/simulate.test.ts` fixture list matches 219 files | Pass |
 | Playthroughs | 30 headless (10 known, 10 unknown, 5 trade, 5 patrol/scripted) | `docs/playtests/plan-v12-matrix/report.md`, `docs/playtests/plan-v12-matrix/runs.json` — 30/30 PASS; run 10 (known crossing, `m9-act1-road`) now ends in `dlg.act1.curtain` | Pass |
 | UI runs | Three real app runs at 1280 and 768, screenshots and diagnostics | `docs/playtests/plan-v12/` — six PNGs + `docs/playtests/plan-v12/ui-diagnostics.json`; 3 runs × 2 widths; 0 errors/warnings, 0 page errors, 0 failed requests, 0 overflow | Pass |
@@ -106,30 +106,34 @@ the running app by the paths named in the content:
 
 - **Act I curtain.** `evt.mycena.arrival` now names `dlg.act1.curtain` and stages it at
   `act.mycena.gate`; both endings set `act1.curtain` and their ending flag, and write
-  `journal.act1.curtain-people` or `journal.act1.curtain-road`. `m9-act1-curtain` and
-  `m9-act1-curtain-road` replay the two branches; `act1-closeout.test.ts` holds the
-  event, the endings, the journals and the absence of a silent close. The 30-run
+  `journal.act1.curtain-people` or `journal.act1.curtain-road`.
+  `src/engine/scenarios/m9-act1-curtain.json` and
+  `src/engine/scenarios/m9-act1-curtain-road.json` replay the two branches;
+  `src/content/act1-closeout.test.ts` holds the event, the endings, the journals and
+  the absence of a silent close. The 30-run
   matrix's known-crossing run `m9-act1-road` ends in `dlg.act1.curtain`, so the scene
   is presented by the real arrival path, not only by a fixture.
 - **Route learned.** `unlockRoute` emits `RouteLearned` only when the route is newly
   learned; `routeConfirmation` turns it into
-  “Road learned — {route} is open. It is on the Roads sheet.” `effects.test.ts` asserts
-  exactly one event on the first grant and none on a repeat; `gameStore.test.ts`
-  asserts the status line from a real Tiro answer; `App.render.test.tsx` dispatches
-  that answer and finds the line in the rendered `role="status"` output.
+  “Road learned — {route} is open. It is on the Roads sheet.”
+  `src/engine/dsl/effects.test.ts` asserts exactly one event on the first grant and none
+  on a repeat; `src/store/gameStore.test.ts` asserts the status line from a real Tiro
+  answer; `src/ui/App.render.test.tsx` dispatches that answer and finds the line in the
+  rendered `role="status"` output.
 - **Booking lapse.** `PassageMissed` carries the fare paid, so the store can say which
   passage left, on what date, and the amount lost (a cancellation says the amount
-  refunded). `gameStore.test.ts` waits past a real booking; `App.render.test.tsx`
-  dispatches the same wait and finds the date and “The 8-shekel fare is lost.” in the
-  rendered status output.
+  refunded). `src/store/gameStore.test.ts` waits past a real booking;
+  `src/ui/App.render.test.tsx` dispatches the same wait and finds the date and “The
+  8-shekel fare is lost.” in the rendered status output.
 - **Emar refusal.** `stay-silent` is the third answer at the court's opening node
   (“Say nothing and let the palace copy stand.”), sets `emar.count-silent`, moves
-  Bēlessunu's trust and closes the scene. `m9-arc-emar-count-refused` takes it
-  directly, runs the director, plays the closing scene and ends with no pending
-  dialogue; `act1-closeout.test.ts` holds the node shape.
+  Bēlessunu's trust and closes the scene.
+  `src/engine/scenarios/m9-arc-emar-count-refused.json` takes it directly, runs the
+  director, plays the closing scene and ends with no pending dialogue;
+  `src/content/act1-closeout.test.ts` holds the node shape.
 - **“Step back and let the yard decide.”** The answer and its `close` node are gone;
   no text in the dialogue matches *step back*, and the situation's exit points at
-  `open`/`stay-silent`. `act1-closeout.test.ts` asserts all three.
+  `open`/`stay-silent`. `src/content/act1-closeout.test.ts` asserts all three.
 
 Other rechecked items keep their earlier dispositions:
 
@@ -141,7 +145,8 @@ Other rechecked items keep their earlier dispositions:
   the pass to 18, and the promise closed `settled` at `closedDay: 18` with journal
   *Eight measures*. The mechanism is exact: `runDirector` transitions a
   `player-present` beat to its next step on the first day pass, adds the arc to
-  `transitioned`, and skips that arc in the same pass (`director.ts`); the transition
+  `transitioned`, and skips that arc in the same pass
+  (`src/engine/narrative/director.ts`); the transition
   leaves `lastAdvanced` at the choice day. On the second pass the arc is no longer in
   `transitioned`, `lastAdvanced < day`, and `advanceBeat` presents the closing scene.
   An instrumented refusal on the corrected tree confirmed it: after one pass, day 121,
