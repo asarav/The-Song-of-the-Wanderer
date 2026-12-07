@@ -223,4 +223,6 @@ six reopened records were reviewed again.
 - The two “aboard” unknown rows end mid-crossing by design, as described above; they
   are not treated as arrival playthroughs.
 
-No commit, push, pull request or merge was made.
+The M9 implementation and Plan v12 evidence are committed on `act-one-redesign` at
+`f10c55f`. This file remains the 2026-12-06 session record; later palette and cleanup
+commits are recorded in `STATUS.md` and `WORKLOG.md`.

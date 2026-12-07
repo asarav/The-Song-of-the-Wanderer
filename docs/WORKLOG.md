@@ -5306,3 +5306,16 @@ not exposing the market (ADR-0051).
 ## 2026-12-07 — Palette reaudit
 
 - Final self-reaudit after the second fix pass. **SPEC 9/10:** title, map cockpit, chart/local map, ledger/crossing readings and art frames render their named base surfaces; title is an opaque 800 px/1280 and 624 px/768 band with untouched art; no filter, blend, wash, grain, pseudo-scrim or inset ring remains on a named surface. **DESIGN 9/10:** warm charcoal chrome, limestone reading surfaces with dark ink, stone art frames and local map, accents only; controls use the dialog scrim/chip states and the story-next fade, not a surface compensation. **CORRECTNESS 9/10:** 44/44 gates, 2,776 tests, seven live surfaces at 0, guardrail 13/13, art 265/265, docs 0, build 240.27 kB gzip; computed values and screenshots at both widths. **QUALITY 8/10:** 8,757→7,783 lines (974 fewer, 11.1%), old eras and dead colour-grade helper gone; residual dead legacy CSS (160 background declarations, mostly retired-page selectors) remains and is not a visible named surface. A rendered new-game title shell, an open dialog and a live portrait were not individually photographed; their ownership is covered by CSS selectors and the surface guard. No commit, push, pull request or merge.
+
+## 2026-12-07 — Playtest evidence disposition
+
+- Recovered the six pre-Plan v12 root screenshots from the Git object database and moved
+  them to `docs/playtests/archive/pre-plan-v12/` with a README that marks them historical:
+  they show the retired Port, Trade, Travel, Market and destination pages, so they cannot
+  serve as current map-cockpit evidence.
+- Pointed the playtest index at the committed Plan v12 captures, 30-run matrix, palette
+  captures and the new archive; corrected the verification report's stale “no commit”
+  closing line.
+- No code or content changed. Current evidence remains
+  `docs/playtests/plan-v12/`, `docs/playtests/plan-v12-matrix/` and the eight
+  `palette-one-owner-*-final.png` captures.

@@ -2,6 +2,22 @@
 
 Evidence for M4. Two kinds of session live here, and they are not interchangeable.
 
+## Current Plan v12 and M9 evidence
+
+- `plan-v12/` — six automated app captures (opening, map and Journal at 1280 and 768)
+  and the console/network/page-overflow diagnostics from the same pass.
+- `plan-v12-matrix/` — the 30-run headless playthrough matrix (`report.md` and
+  `runs.json`).
+- `palette-one-owner-{1280,768}-{title,map,journal,crossing}-final.png` — the final
+  one-owner surface captures.
+- `archive/pre-plan-v12/` — historical page-game screenshots retained after the Plan v12
+  direction retired those screens. They are explicitly not current evidence.
+
+`plan-v12-verification.md` is the written verification report for the plan. The gate and
+playtest numbers in that report are the 2026-12-06 session record; later palette work
+raised the test and surface counts, so use the current `STATUS.md` and a fresh
+`pnpm check` for HEAD health.
+
 ## Human sessions — `docs/playtests/human/`
 
 These are the sessions M4-T01 asks for: three recorded playthroughs (trader, curious
