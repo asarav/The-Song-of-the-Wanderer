@@ -32,9 +32,34 @@ authored landfall.
 Act I is authored around people, stakes and the Bronze Age rather than generated filler.
 The current health figures, open limits and exact evidence are in
 [`docs/STATUS.md`](docs/STATUS.md). `pnpm check` passes **49/49 gates**, with **2,999
-tests in 180 files**, a **per-module coverage floor for all 127 engine modules, with a registry gate that fails if any engine file has no floor**, a **246.70 kB gzip** initial JS bundle, a **245,075 B**
+tests in 180 files**, a **per-module coverage floor for all 127 engine modules, with a registry gate that fails if any engine file has no floor**, a **247.40 kB gzip** initial JS bundle, a **245,712 B**
 `perf:budget` measurement, `ui:a11y` clean on 30 rendered surfaces, `format:check` clean, and the
 map, road, story, explore, art ownership, capture-index and guardrail audits at zero problems.
+
+**Audit at `ac4d9f7` (2026-12-08).** `pnpm check` **49/49**; **2,999 tests in 180
+files**; `perf:budget` **5/5** at **245,712 B** (build: JS 247.40 kB gzip, CSS 22.22 kB
+gzip); `format:check` clean; `ui:a11y` **0 problems on 30 surfaces** (447 controls,
+1,217 text pairs, 2,625 forced-state pairs, 449 focus indicators, 361 Tab stops);
+`playtest:review` **0 errors and 0 warnings** on the full set and on the helper,
+curious and trader personas; `ui:check` 0 problems at **360, 768, 1280, 1920 and
+3840**. The crash panel and the content-failure panel are rendered in `ui:a11y` through
+the real `ErrorBoundary` and the real `App`, and both are covered by executed tests.
+
+Four items remain short of a full 10/10, each named with the reason it is not closed:
+
+- **The production-only `if (import.meta.env.PROD)` line is not itself executed by
+  tests.** It calls the exported `fetchPacks()`, and both that function and the panel it
+  feeds are driven in the suite, but the one-line call site runs only in a production
+  build.
+- **`ui:a11y` reads the failure panels at 1280 and 768 only.** The layout gate covers
+  all five widths. Colour and focus do not change with width, so the panels are read at
+  the two widths where every other surface is read.
+- **Seven reviewed re-ask repeats are accepted.** They are recorded with a reason each in
+  `content/playtest-reviewed-repeats.json`. Gating them at the source broke the checked-in
+  scenarios, which ask twice on purpose, so the review accepts a listed repeat and fails
+  when an entry goes stale.
+- **The full scenario review reports 5 informational notes.** They are long opening
+  scenes and two expected refusals, not defects, and they are not warnings.
 
 The music and ambience are exploratory and period-informed: ten 140–180 second layered
 beds and two 150–168 second melodic cues. They are not a reconstruction of a surviving

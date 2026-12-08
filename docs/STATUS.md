@@ -29,12 +29,12 @@ cancellation, a re-marked journey and Shipti's harbor promise settlement; the su
 proves every fixture in `src/engine/scenarios` is run. The six real-app sessions at
 1280 and 768 have their console, page-error and failed-request output triaged clean,
 with no page overflow. A fresh `pnpm build` emits the authored packs as one
-`content-index.json` asset; the initial JS bundle measures 246.70 kB gzip against the
-unchanged 400,000 B `perf:budget` ceiling, and `perf:budget` measures 245,075 B. The
+`content-index.json` asset; the initial JS bundle measures 247.40 kB gzip against the
+unchanged 400,000 B `perf:budget` ceiling, and `perf:budget` measures 245,712 B. The
 UI is one shell plus surface owners: `App.tsx` is 179 lines, and title, shell, scene,
 map/sketch/place card, market, roads, people, cargo, settings, comfort and journal each
 have their own module and stylesheet, with `ground.css` owning the cross-surface ground. The map
-is measured with the other current surfaces at both widths against its tightened 1.02
+is measured with the other current surfaces at all five widths against its tightened 1.02
 ceiling; the build does not inline the pack JSON files into the entry, and the app waits for
 the index at startup before it renders. The audio pass leaves ten 140–180 second layered
 beds and two 150–168 second melodic cues; `audio:check` rejects a looping bed under 90
@@ -91,8 +91,8 @@ settings sheets. `map:capture` photographs the quarter's focus and selected cues
 and a real click), the world chart's fog-target cue, and a keyboard mark made with a real Enter,
 because the contrast rule computes those colours without ever looking at a pixel; all 22 map images
 reproduce byte-identically, so no committed map capture shows the old colours. Reaudited on this tree: `pnpm check` 49/49, **2,999 tests in 180 files**,
-`pnpm build` CSS 107.37 kB / 22.07 kB gzip and JS 246.70 kB gzip, `pnpm perf:budget` 5/5 at
-245,075 B, `format:check` clean, `map:accuracy` 0 problems (10 places, 7 local waters, 8 terrain
+`pnpm build` CSS 108.09 kB / 22.22 kB gzip and JS 247.40 kB gzip, `pnpm perf:budget` 5/5 at
+245,712 B, `format:check` clean, `map:accuracy` 0 problems (10 places, 7 local waters, 8 terrain
 patches, 388 fog cells), `road:audit` 0 (12 archetypes, 36 variants, 9 routes), `explore:audit` 0
 on 22 commands, `story:audit` 0 (3 places, 8 arcs, 11 contracts, 106 dialogues, 19 codex, 59
 journal, 3 rumors) and `guardrail-audit` 17/17. Record:
@@ -112,8 +112,8 @@ ignored (AUD-7), `exactOptionalPropertyTypes` on with 0 errors (AUD-8), `no-cons
 content loader's named exception (AUD-9), `App.tsx` a 179-line shell (AUD-10), per-hop save
 evidence (AUD-11) and the capture index (AUD-12). Verified clean: engine purity and determinism,
 sealed-module enforcement, knowledge-only UI, content as data, save version 25 with its migration
-chain, four runtime dependencies, three-tier CI, and `pnpm build` 246.70 kB gzip with
-`perf:budget` 245,075 B. The closure record scores all five bands **10/10**, each with the command
+chain, four runtime dependencies, three-tier CI, and `pnpm build` 247.40 kB gzip with
+`perf:budget` 245,712 B. The closure record scores all five bands **10/10**, each with the command
 that demonstrates it. Verification earns the 10 because every colour a project stylesheet can paint
 is read: text at rest and in three forced states for 447 controls (Python-free, HTML and SVG), focus
 edges at 3:1 including SVG strokes, and Tab order on every surface. The only unread states are
@@ -448,11 +448,43 @@ sight or conversation. Every arrival is an authored landfall.
   1280 and 768 (six screenshots), their console and network triage, and the seven-surface
   UI measurement.
 
+## Audit status and remaining limits (2026-12-08)
+
+Verified against the tools at `ac4d9f7`: `pnpm check` 49/49 (2,999 tests in 180 files;
+coverage 77.99 / 78.88 / 93.27 / 79.72); `pnpm perf:budget` 5/5 at 245,712 B against the
+400,000 B ceiling (build JS 247.40 kB gzip, CSS 22.22 kB gzip); `pnpm format:check` clean;
+`pnpm ui:a11y` 0 problems on 30 surfaces (447 controls, 1,217 text pairs, 2,625
+forced-state pairs, 449 focus indicators, 361 Tab stops); `pnpm playtest:review` 0 errors
+and 0 warnings on the full set and on the helper, curious and trader personas; `ui:check`
+0 problems at 360, 768, 1280, 1920 and 3840. The crash panel (real `ErrorBoundary` around
+a throwing screen) and the content-failure panel (real `App` with an injected failed fetch)
+are rendered surfaces in `ui:a11y`, and both paths are covered by executed tests.
+
+Four items are short of a full 10/10. Each is named with the reason it cannot be closed
+on this tree:
+
+1. **The production-only `if (import.meta.env.PROD)` call to `fetchPacks()` is not itself
+   executed by tests.** `fetchPacks()` and the panel it feeds are tested, but the one-line
+   call site only runs in a production build; no test runs that build-time branch.
+2. **`ui:a11y` reads the two failure panels at 1280 and 768, while the layout gate covers
+   all five widths.** Colour, heading order and focus do not vary with width, so the
+   accessibility sweep uses the two widths it uses for every surface; width overflow is
+   the layout gate's job, and it covers 360/768/1280/1920/3840.
+3. **Seven reviewed re-ask repeats are accepted rather than rewritten.** The seven are
+   listed in `content/playtest-reviewed-repeats.json` with a reason each: a terminal
+   answer is asked again from a second hub in the same conversation (Amnit's copper,
+   Sibtu's cloth, Ada's tin, Belet's oil, Hannu's errand, Kinyras's price, Tiro's work).
+   Gating them at the source broke checked-in scenarios that ask twice on purpose, so the
+   review reports a listed repeat as an accepted observation and fails when an entry
+   becomes stale.
+4. **The full scenario review reports 5 informational notes.** They are long opening
+   scenes before the next decision and two expected refusals; none names a defect, and
+   none is a warning.
+
 ## Open work
 
-- **M9i** — finish strictness and access gates, per-hop save evidence, the capture
-  index and tracked source. The surface split is closed. M10 is blocked until then.
-- **M10** — Egypt, after M9i.
+- **M10** — Egypt. M9i is closed; its strictness, access, save-hop, capture and
+  tracked-source items landed.
 - **Art review** — the map and the six real UI sessions (three runs at each width) have
   been inspected; the six reopened plates (Amnit, Šaggar-abu, Ada, the Ugarit harbor,
   Bēlessunu and the Cypriot copper board) were re-reviewed against their current prose
@@ -465,9 +497,7 @@ sight or conversation. Every arrival is an authored landfall.
 
 ## Blockers
 
-M10 is blocked by M9i, whose open items are structural rather than content: **44 untracked
-`src/**` files** (119 untracked paths in the tree overall), strictness/contrast gates and
-incomplete save-hop evidence. `App.tsx`
-is no longer a blocker: it is a 179-line shell and M9i-T03 is closed. The art plates remain a named human review. This local-map closeout remains
-uncommitted on `act-one-redesign`: HEAD is still `d925ac3`, and no closeout commit, tag,
-push or pull request was made.
+No delivery blocker. The working tree is clean on `act-one-redesign` at the audit
+commit `ac4d9f7`, with nothing pushed. M9i is closed; the open work above is M10 content
+and the named art review, not unfinished delivery. The four audit limits are recorded in
+their own section and are exceptions with reasons, not blockers.
