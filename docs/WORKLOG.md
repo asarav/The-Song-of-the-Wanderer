@@ -6226,3 +6226,28 @@ malformed`. Each exited 1, and the restored file printed `every file floored`. T
 - Final: `pnpm check` 49/49 in 111.5 s; 2,999 tests in 180 files; coverage unchanged at
   77.99/78.88/93.27/79.72 with 127 files and 127 floors; `perf:budget` 5/5 at 245,712 B;
   `format:check`, `ui:a11y`, `playtest:review` (full set and three personas) all clean.
+
+## 2026-12-08 — audit documentation verified against the tools
+
+Commit `d3ffec6` on `act-one-redesign` (audit work in `ac4d9f7`). Re-ran every
+gate and read the code before writing, and corrected stale claims found on the way:
+build JS is 247.40 kB / CSS 22.22 kB gzip (was 246.70 and 107.37/22.07), `perf:budget`
+is 245,712 B (was 245,075), the map is measured at five widths, M9i is closed, and the
+tree is clean with nothing pushed (the blocker section still said 44 untracked files and
+HEAD `d925ac3`).
+
+README and STATUS now carry the verified final counts: `pnpm check` 49/49 with 2,999
+tests in 180 files and coverage 77.99 / 78.88 / 93.27 / 79.72; `perf:budget` 5/5 at
+245,712 B; `format:check` clean; `ui:a11y` 0 problems on 30 surfaces with 447 controls,
+1,217 text pairs, 2,625 forced-state pairs, 449 focus indicators and 361 Tab stops;
+`playtest:review` 0 errors and 0 warnings on the full set and on all three personas; and
+`ui:check` 0 problems at 360, 768, 1280, 1920 and 3840. Both files record that the crash
+and content-failure panels are rendered in the a11y sweep and driven by executed tests.
+
+Both files now name the four remaining limits and why each stays open: the
+production-only `if (import.meta.env.PROD)` call site is not itself executed by tests
+(the function and the panel are); `ui:a11y` reads the failure panels at 1280 and 768
+while the layout gate covers all five widths; seven reviewed re-asks are accepted in
+`content/playtest-reviewed-repeats.json` with a reason each, because gating them broke
+scenarios that ask twice on purpose; and the full scenario review reports 5 informational
+notes (long opening scenes and two expected refusals), not warnings.

@@ -36,7 +36,7 @@ tests in 180 files**, a **per-module coverage floor for all 127 engine modules, 
 `perf:budget` measurement, `ui:a11y` clean on 30 rendered surfaces, `format:check` clean, and the
 map, road, story, explore, art ownership, capture-index and guardrail audits at zero problems.
 
-**Audit at `ac4d9f7` (2026-12-08).** `pnpm check` **49/49**; **2,999 tests in 180
+**Audit at `ac4d9f7`, documented in `d3ffec6` (2026-12-08).** `pnpm check` **49/49**; **2,999 tests in 180
 files**; `perf:budget` **5/5** at **245,712 B** (build: JS 247.40 kB gzip, CSS 22.22 kB
 gzip); `format:check` clean; `ui:a11y` **0 problems on 30 surfaces** (447 controls,
 1,217 text pairs, 2,625 forced-state pairs, 449 focus indicators, 361 Tab stops);

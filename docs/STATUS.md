@@ -450,7 +450,7 @@ sight or conversation. Every arrival is an authored landfall.
 
 ## Audit status and remaining limits (2026-12-08)
 
-Verified against the tools at `ac4d9f7`: `pnpm check` 49/49 (2,999 tests in 180 files;
+Verified against the tools at `ac4d9f7` and documented in `d3ffec6`: `pnpm check` 49/49 (2,999 tests in 180 files;
 coverage 77.99 / 78.88 / 93.27 / 79.72); `pnpm perf:budget` 5/5 at 245,712 B against the
 400,000 B ceiling (build JS 247.40 kB gzip, CSS 22.22 kB gzip); `pnpm format:check` clean;
 `pnpm ui:a11y` 0 problems on 30 surfaces (447 controls, 1,217 text pairs, 2,625
