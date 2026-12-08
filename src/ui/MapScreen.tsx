@@ -579,9 +579,9 @@ function MapPlaceCard({
               className="map-card-section"
               aria-label={`Prices from ${here} to ${place.name}`}
             >
-              <h4>
+              <h3>
                 Buy in {here} · sell in {place.name}
-              </h4>
+              </h3>
               {hint.lines.length > 0 ? (
                 <ul className="map-card-prices">
                   {hint.lines.map((line) => (
@@ -614,7 +614,7 @@ function MapPlaceCard({
               className="map-card-section"
               aria-label={`What you were told of ${place.name}`}
             >
-              <h4>Told to you there</h4>
+              <h3>Told to you there</h3>
               <ul className="map-card-prices map-card-tips">
                 {hint.tips.map((tip) => (
                   <li key={tip.item}>
@@ -632,7 +632,7 @@ function MapPlaceCard({
 
         <aside className="map-place-side">
           <section className="map-card-section" aria-label={`Threads that answer in ${place.name}`}>
-            <h4>Work waiting here</h4>
+            <h3>Work waiting here</h3>
             {threads.length > 0 ? (
               <ul className="map-card-threads">
                 {threads.map((thread) => (

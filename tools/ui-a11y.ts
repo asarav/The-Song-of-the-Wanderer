@@ -47,6 +47,8 @@ export interface ContrastFinding {
   threshold: number
   /** The control state the run was read in: `rest`, `hover` or `focus`. */
   state?: string
+  /** `text` for a text run, `indicator` for a control's focus cue. */
+  kind?: 'text' | 'indicator'
 }
 
 export interface A11ySnapshot {
@@ -121,6 +123,14 @@ export function contrastProblems(snapshot: A11ySnapshot): string[] {
   const where = `${snapshot.surface} at ${snapshot.width}`
   for (const finding of snapshot.contrast) {
     if (finding.ratio >= finding.threshold) continue
+    if (finding.kind === 'indicator') {
+      problems.push(
+        `${where}: ${finding.label} focus indicator (${finding.text}) reads at ` +
+          `${finding.ratio.toFixed(2)}:1 against ${finding.background}, below ` +
+          `${finding.threshold}:1`,
+      )
+      continue
+    }
     const state = finding.state && finding.state !== 'rest' ? ` on ${finding.state}` : ''
     problems.push(
       `${where}: ${finding.label}${state} reads at ${finding.ratio.toFixed(2)}:1, below ` +
@@ -414,6 +424,9 @@ const COLLECT = `(() => {
       state,
     });
   }
+  // The colour maths has one owner: the indicator pass reuses these functions rather than
+  // re-deriving luminance and compositing a second time.
+  window.__a11yColor = { parseColor, luminance, over, format, colorsIn, backgroundOf, labelOf };
   return {
     surface,
     width,
@@ -485,6 +498,69 @@ const TAG_CONTROLS = `(() => {
  * reading is the control's own text against the background it paints in that state. Every
  * forced state is cleared before the next one, so no two states leak into one reading.
  */
+/**
+ * The focus indicator a control paints, measured as a non-text component (WCAG 1.4.11):
+ * the outline, border colour or box-shadow it gains or changes in the forced focus state,
+ * read against the painted background immediately behind the control. Threshold is 3:1.
+ *
+ * A control with no outline, no changed border and no changed shadow contributes no reading
+ * and is counted as `unmeasured` rather than assumed safe; the closure record says which
+ * indicators the rule cannot see (an SVG stroke or fill cue on a chart mark).
+ */
+const INDICATOR = `(() => {
+  const palette = window.__a11yColor;
+  const node = document.querySelector(window.__a11yControl || '');
+  if (!palette || !node) return { checked: 0, unmeasured: 0, findings: [] };
+  const style = getComputedStyle(node);
+  const rest = (window.__a11yRest || [])[window.__a11yControlIndex] || {};
+  const behind = palette.backgroundOf(node.parentElement || node);
+  const read = [];
+  const outlineWidth = Number.parseFloat(style.outlineWidth) || 0;
+  if (outlineWidth > 0 && style.outlineStyle !== 'none') {
+    read.push({ role: 'outline', colour: palette.parseColor(style.outlineColor) });
+  }
+  if (style.boxShadow && style.boxShadow !== 'none' && style.boxShadow !== rest.boxShadow) {
+    for (const colour of palette.colorsIn(style.boxShadow)) {
+      read.push({ role: 'box-shadow', colour });
+    }
+  }
+  const borderWidth = Number.parseFloat(style.borderTopWidth) || 0;
+  if (borderWidth > 0 && style.borderTopColor !== rest.borderTopColor) {
+    read.push({ role: 'border', colour: palette.parseColor(style.borderTopColor) });
+  }
+  const findings = [];
+  let checked = 0;
+  let unmeasured = 0;
+  for (const entry of read) {
+    if (!entry.colour || !behind || behind.length === 0) {
+      unmeasured += 1;
+      continue;
+    }
+    let worst = null;
+    for (const surface of behind) {
+      const ring = entry.colour.a < 1 ? palette.over(entry.colour, surface) : entry.colour;
+      const lighter = Math.max(palette.luminance(ring), palette.luminance(surface));
+      const darker = Math.min(palette.luminance(ring), palette.luminance(surface));
+      const ratio = (lighter + 0.05) / (darker + 0.05);
+      if (worst === null || ratio < worst.ratio) worst = { ratio, ring, surface };
+    }
+    checked += 1;
+    if (worst.ratio >= 3) continue;
+    findings.push({
+      label: palette.labelOf(node),
+      text: entry.role,
+      color: palette.format(worst.ring),
+      background: palette.format(worst.surface),
+      ratio: Math.round(worst.ratio * 100) / 100,
+      threshold: 3,
+      state: 'focus-indicator',
+      kind: 'indicator',
+    });
+  }
+  if (read.length === 0) unmeasured += 1;
+  return { checked, unmeasured, findings };
+})()`
+
 type CdpChannel = {
   evaluate: <T = unknown>(expression: string) => Promise<T>
   send: <T = unknown>(method: string, params?: Record<string, unknown>) => Promise<T>
@@ -493,9 +569,29 @@ type CdpChannel = {
 async function collectControlStates(
   cdp: CdpChannel,
   surface: string,
-): Promise<{ findings: ContrastFinding[]; checked: number; controls: number }> {
+): Promise<{
+  findings: ContrastFinding[]
+  checked: number
+  controls: number
+  indicatorChecked: number
+  indicatorUnmeasured: number
+}> {
   const count = await cdp.evaluate<number>(TAG_CONTROLS)
-  if (count === 0) return { findings: [], checked: 0, controls: 0 }
+  if (count === 0) {
+    return { findings: [], checked: 0, controls: 0, indicatorChecked: 0, indicatorUnmeasured: 0 }
+  }
+  // Resting signature per control, so the indicator pass reads only what focus changed.
+  await cdp.evaluate<void>(
+    `window.__a11yRest = [...document.querySelectorAll('[data-a11y-control]')].map((node) => {
+      const style = getComputedStyle(node);
+      return {
+        outlineColor: style.outlineColor,
+        outlineWidth: style.outlineWidth,
+        boxShadow: style.boxShadow,
+        borderTopColor: style.borderTopColor,
+      };
+    })`,
+  )
 
   await cdp.send('DOM.enable')
   await cdp.send('CSS.enable')
@@ -510,6 +606,8 @@ async function collectControlStates(
 
   const findings: ContrastFinding[] = []
   let checked = 0
+  let indicatorChecked = 0
+  let indicatorUnmeasured = 0
   try {
     for (const state of CONTROL_STATES) {
       const pseudo = state === 'hover' ? 'hover' : 'focus-visible'
@@ -530,6 +628,16 @@ async function collectControlStates(
         )
         checked += snapshot.contrastChecked
         findings.push(...snapshot.contrast)
+        if (state === 'focus-visible') {
+          const indicator = await cdp.evaluate<{
+            checked: number
+            unmeasured: number
+            findings: ContrastFinding[]
+          }>(`window.__a11yControlIndex = ${index}; ${INDICATOR}`)
+          indicatorChecked += indicator.checked
+          indicatorUnmeasured += indicator.unmeasured
+          findings.push(...indicator.findings)
+        }
         await cdp.send('CSS.forcePseudoState', { nodeId: nodeIds[index], forcedPseudoClasses: [] })
       }
     }
@@ -547,7 +655,13 @@ async function collectControlStates(
   for (const finding of findings) {
     unique.set(`${finding.label}|${finding.state}|${finding.color}|${finding.background}`, finding)
   }
-  return { findings: [...unique.values()], checked, controls: count }
+  return {
+    findings: [...unique.values()],
+    checked,
+    controls: count,
+    indicatorChecked,
+    indicatorUnmeasured,
+  }
 }
 
 async function main(): Promise<void> {
@@ -559,6 +673,8 @@ async function main(): Promise<void> {
   let unresolved = 0
   let interactionChecked = 0
   let interactionControls = 0
+  let indicatorChecked = 0
+  let indicatorUnmeasured = 0
   await withBrowser(async (cdp, base) => {
     await cdp.send('Page.enable')
     await cdp.send('Runtime.enable')
@@ -574,6 +690,8 @@ async function main(): Promise<void> {
       problems.push(...contrastProblems({ ...snapshot, contrast: states.findings }))
       interactionChecked += states.checked
       interactionControls += states.controls
+      indicatorChecked += states.indicatorChecked
+      indicatorUnmeasured += states.indicatorUnmeasured
       surfaces += 1
       controls += snapshot.controls.filter((control) => !control.hidden).length
       images += snapshot.images.filter((image) => !image.hidden).length
@@ -603,12 +721,39 @@ async function main(): Promise<void> {
         problems.push(...contrastProblems({ ...snapshot, contrast: states.findings }))
         interactionChecked += states.checked
         interactionControls += states.controls
+        indicatorChecked += states.indicatorChecked
+        indicatorUnmeasured += states.indicatorUnmeasured
         surfaces += 1
         controls += snapshot.controls.filter((control) => !control.hidden).length
         images += snapshot.images.filter((image) => !image.hidden).length
         checked += snapshot.contrastChecked
         unresolved += snapshot.contrastUnresolved
       }
+    }
+
+    // The modal reading layer. The place card opens over the chart as a dialog, so a player
+    // can be inside it when the gate runs; its text and its focus cues are read by the same
+    // two rules rather than assumed to inherit the surface behind it.
+    await cdp.evaluate<void>(
+      `window.__measureScreen?.('map', 'dest.ugarit').then(() => {
+        if (window.__measureReady !== true) throw new Error('screen did not signal ready')
+      })`,
+    )
+    await waitFor(cdp, "Boolean(document.querySelector('.dialog-panel'))")
+    for (const width of MEASURE_VIEWPORTS) {
+      const snapshot = await collect(cdp, 'map-place-card', Number(width))
+      problems.push(...accessibilityProblems(snapshot))
+      const states = await collectControlStates(cdp, 'map-place-card')
+      problems.push(...contrastProblems({ ...snapshot, contrast: states.findings }))
+      interactionChecked += states.checked
+      interactionControls += states.controls
+      indicatorChecked += states.indicatorChecked
+      indicatorUnmeasured += states.indicatorUnmeasured
+      surfaces += 1
+      controls += snapshot.controls.filter((control) => !control.hidden).length
+      images += snapshot.images.filter((image) => !image.hidden).length
+      checked += snapshot.contrastChecked
+      unresolved += snapshot.contrastUnresolved
     }
   })
 
@@ -617,7 +762,9 @@ async function main(): Promise<void> {
     `ui:a11y - ${surfaces} surfaces at ${MEASURE_VIEWPORTS.join('/')}; ${controls} controls, ` +
       `${images} images, ${checked} text pairs checked (${unresolved} without a resolvable ` +
       `background), ${interactionControls} controls re-read in hover and focus-visible ` +
-      `(${interactionChecked} state pairs), ${problems.length} problems\n`,
+      `(${interactionChecked} state pairs), ${indicatorChecked} focus indicators measured ` +
+      `at 3:1 (${indicatorUnmeasured} with no readable outline, border or shadow), ` +
+      `${problems.length} problems\n`,
   )
   if (problems.length > 0) process.exitCode = 1
 }

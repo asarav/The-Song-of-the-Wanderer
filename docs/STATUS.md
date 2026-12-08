@@ -2,10 +2,11 @@
 
 **Updated:** 2026-12-08 · **Phase:** M10, Egypt (M9i closed)
 
-**Health:** `pnpm check` is 47/47 gates green: 2,922 tests in 173 files, `ui:check` 0
-problems on eight current surfaces at 1280 and 768, `ui:a11y` 0 problems on 18 rendered
-surfaces at both widths (637 text pairs at rest plus 462 pairs re-read with `:hover` and
-`:focus-visible` forced, none below AA), `format:check` clean, and `map:accuracy`,
+**Health:** `pnpm check` is 47/47 gates green: 2,924 tests in 173 files, `ui:check` 0
+problems on eight current surfaces at 1280 and 768, `ui:a11y` 0 problems on 20 rendered
+surfaces at both widths (706 text pairs at rest, 518 re-read with `:hover` and
+`:focus-visible` forced, and 225 focus indicators measured at 3:1 — none below their bar),
+`format:check` clean, and `map:accuracy`,
 `explore:audit`, `road:audit`, `story:audit`, `prose:lint`, `art:ownership` and
 `guardrail-audit` all at 0 findings. All 221 checked-in scenario fixtures pass, including the Act I curtain's
 two endings and the direct Emar refusal, as well as unknown land, unknown sea, a
@@ -14,7 +15,7 @@ proves every fixture in `src/engine/scenarios` is run. The six real-app sessions
 1280 and 768 have their console, page-error and failed-request output triaged clean,
 with no page overflow. A fresh `pnpm build` emits the authored packs as one
 `content-index.json` asset; the initial JS bundle measures 246.61 kB gzip against the
-unchanged 400,000 B `perf:budget` ceiling, and `perf:budget` measures 244,993 B. The
+unchanged 400,000 B `perf:budget` ceiling, and `perf:budget` measures 244,990 B. The
 UI is one shell plus surface owners: `App.tsx` is 179 lines, and title, shell, scene,
 map/sketch/place card, market, roads, people, cargo, settings, comfort and journal each
 have their own module and stylesheet, with `ground.css` owning the cross-surface ground. The map
@@ -32,16 +33,18 @@ omit the key with a conditional spread, with no `any`, `@ts-ignore` or `@ts-expe
 composited, gradient stops parsed from the computed `background-image`, the worst stop deciding
 — and fails below WCAG AA. It found eight real failures, fixed at their owners: `--reading-muted`
 read 4.08:1 on the stone ground and is now `#57503f`; the panel and title primary button's light
-gradient stop read 4.45:1 and is now `#98543f`. Current run: 18 surfaces, 637 text pairs, 0
-unresolvable backgrounds, 0 problems. Both checks are recorded in `GUARDRAILS.md` and run inside
+gradient stop read 4.45:1 and is now `#98543f`. The gate also measures each control's **focus
+indicator** — outline, changed border or changed box-shadow — against the background behind it at
+3:1, and the **modal place card** is now one of the rendered surfaces. Current run: 20 surfaces, 706
+text pairs at rest, 518 forced-state pairs, 225 indicators, 0 unresolvable backgrounds, 0 problems. Both checks are recorded in `GUARDRAILS.md` and run inside
 `pnpm check`. Save-hop evidence is tabulated in `docs/save-hop-evidence.md`: eight authored
 fixtures (v0, v1, v3–v7 and the v7-migrated save) reach v25, and v2 and v8–v24 carry a recorded
 reason asserted in both directions by `src/engine/save/contract.test.ts`. The capture runners now
 write one index — `docs/playtests/plan-v12/capture-index.json` and `.md`, 44 images each naming
 the claim it proves — and `ui:capture` also captures the crossing, scene, people, cargo and
 settings sheets. Reaudited on this tree: `pnpm check` 47/47, **2,921 tests in 173 files**,
-`pnpm build` CSS 107.28 kB / 22.04 kB gzip and JS 246.61 kB gzip, `pnpm perf:budget` 5/5 at
-244,993 B, `format:check` clean, `map:accuracy` 0 problems (10 places, 7 local waters, 8 terrain
+`pnpm build` CSS 107.32 kB / 22.04 kB gzip and JS 246.61 kB gzip, `pnpm perf:budget` 5/5 at
+244,990 B, `format:check` clean, `map:accuracy` 0 problems (10 places, 7 local waters, 8 terrain
 patches, 388 fog cells), `road:audit` 0 (12 archetypes, 36 variants, 9 routes), `explore:audit` 0
 on 22 commands, `story:audit` 0 (3 places, 8 arcs, 11 contracts, 106 dialogues, 19 codex, 59
 journal, 3 rumors) and `guardrail-audit` 17/17. Record:
@@ -60,7 +63,7 @@ content loader's named exception (AUD-9), `App.tsx` a 179-line shell (AUD-10), p
 evidence (AUD-11) and the capture index (AUD-12). Verified clean: engine purity and determinism,
 sealed-module enforcement, knowledge-only UI, content as data, save version 25 with its migration
 chain, four runtime dependencies, three-tier CI, and `pnpm build` 246.61 kB gzip with
-`perf:budget` 244,993 B.
+`perf:budget` 244,990 B.
 
 **Reaudit (2026-12-08):** this pass's independent reaudit is
 [`docs/playtests/2026-12-08-foundation-reaudit.md`](playtests/2026-12-08-foundation-reaudit.md).
@@ -69,9 +72,14 @@ split and delivery hygiene as the two conditions for a 10/10 claim. Both are clo
 surface split by M9i-T03 and delivery hygiene by committing the closeout. A second adversarial
 pass on T04/T05 found five more gaps, all closed: the primary button's **hover** gradient stop
 was still 4.45:1 and is now `#9d5741`, with the gate forcing `:hover` and `:focus-visible` on
-every visible control; the save-hop reasons now name their own hop; the T06 count and the
-"axe" wording are corrected; the bare-state fixture is excluded by name; and the 0.005
-contrast tolerance is gone.
+every visible control; the focus indicator's own 3:1 contrast is now measured rather than assumed,
+proven by breaking a ring and watching the gate fail with 24 named findings; measuring the modal
+place card found and fixed a skipped heading level; the save-hop reasons now name their own hop; the
+T06 count and the "axe" wording are corrected; the bare-state fixture is excluded by name; and the
+0.005 contrast tolerance is gone. The interaction states the rule does not measure — disabled
+controls, SVG stroke cues, the market modal, `:active`, `:visited`, selection and caret colours,
+text over artwork, and focus order — are enumerated with the rule's actual limit in
+`docs/audits/2026-12-08-audit-closure.md`.
 
 **Reaudit (2026-12-07):** Plan v12's named gates are green at `408efc3de8da0d3daf0fc4b02d7b0bc8d5564c3b`:
 44/44 gates, 2,789 tests in 165 files, 219 scenarios, 30/30 headless playthroughs,
@@ -112,8 +120,8 @@ rail: the surface review found the scene's stage covering the last 22px of its s
 ends. The structural tests and audits now
 read the owning module or the full UI source/CSS set rather than only `App.tsx` and
 `theme.css`. Verified: `pnpm check` 47/47, 2,921 tests
-in 173 files, `pnpm build` 246.61 kB gzip JS (CSS 107.28 kB / 22.04 kB gzip), `pnpm
-perf:budget` 244,993 B, `pnpm
+in 173 files, `pnpm build` 246.61 kB gzip JS (CSS 107.32 kB / 22.04 kB gzip), `pnpm
+perf:budget` 244,990 B, `pnpm
 format:check` clean, and `pnpm ui:capture` 3 runs × 2 widths with zero console errors,
 zero warnings and no overflow. Source remains uncommitted.
 

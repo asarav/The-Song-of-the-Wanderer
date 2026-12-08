@@ -104,6 +104,49 @@ describe('accessibility gate', () => {
     )
   })
 
+  it('fails a focus indicator that reads below 3:1 against its adjacent background', () => {
+    const problems = accessibilityProblems(
+      snapshot({
+        contrast: [
+          {
+            label: 'button.btn',
+            text: 'outline',
+            color: 'rgb(201, 188, 164)',
+            background: 'rgb(217, 205, 183)',
+            ratio: 1.19,
+            threshold: 3,
+            state: 'focus-indicator',
+            kind: 'indicator',
+          },
+        ],
+      }),
+    )
+    expect(problems).toContain(
+      'map at 1280: button.btn focus indicator (outline) reads at 1.19:1 against ' +
+        'rgb(217, 205, 183), below 3:1',
+    )
+  })
+
+  it('passes a focus indicator at or above 3:1', () => {
+    const problems = accessibilityProblems(
+      snapshot({
+        contrast: [
+          {
+            label: 'button.btn',
+            text: 'outline',
+            color: 'rgb(122, 64, 49)',
+            background: 'rgb(217, 205, 183)',
+            ratio: 5.13,
+            threshold: 3,
+            state: 'focus-indicator',
+            kind: 'indicator',
+          },
+        ],
+      }),
+    )
+    expect(problems).toEqual([])
+  })
+
   it('passes text at or above the threshold for its size', () => {
     const problems = accessibilityProblems(
       snapshot({

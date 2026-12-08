@@ -29,10 +29,17 @@ is amended and what is gone.
   `background-image` and the worst stop deciding — and fails anything below WCAG AA (4.5:1
   for body text, 3:1 from 24px or 18.66px bold). It reads at rest and again with `:hover`
   and `:focus-visible` forced on each visible control (`CSS.forcePseudoState`), so a state
-  colour is measured rather than assumed; a finding names the state it was read in.
-  Disabled controls are exempt; art that cannot be resolved to a colour is counted
-  separately rather than assumed safe. Current run: 18 surfaces, 637 text pairs at rest
-  plus 462 state pairs over 197 controls, 0 unresolved, 0 findings.
+  colour is measured rather than assumed; a finding names the state it was read in. The
+  same run reads every control's **focus indicator** — its outline, changed border or
+  changed box-shadow — against the background behind it at 3:1 (WCAG 1.4.11), so an
+  invisible focus ring fails instead of passing unmeasured. Disabled controls are exempt;
+  art that cannot be resolved to a colour, and a control with no outline, border or shadow
+  cue, are counted separately rather than assumed safe. Current run: 20 surfaces (the modal
+  place card included), 706 text pairs at rest plus 518 state pairs over 225 controls, 225
+  indicators measured at 3:1, 0 unresolved, 0 findings. The states this rule cannot check —
+  SVG stroke cues, the market modal, `:active`, `:visited`, selection and caret colours,
+  text over artwork — are enumerated with their limits in
+  `docs/audits/2026-12-08-audit-closure.md`.
 - **Formatting.** `pnpm format:check` runs Prettier over the maintained tree and fails on
   any unformatted source, document, config or authored data; generated folders, candidate
   art and the lockfile are excluded.

@@ -88,9 +88,16 @@ foundation milestone, not content. M10 is blocked until its exit criteria pass.
       found the ninth: the same button's **hover** stop still carried the old `#a35b45` at
       4.45:1, now `#9d5741` (4.76:1 cream on colour, 4.53:1 on stone). The forced state is
       proven to work, not assumed: restoring the old stop makes the gate fail with four
-      findings across the settings and scene screens at both widths. Current run: 18
-      surfaces, 637 text pairs at rest plus 462 forced-state pairs over 197 controls, 0
-      unresolvable backgrounds, 0 problems.
+      findings across the settings and scene screens at both widths. The run also measures
+      each control's **focus indicator** — outline, changed border or changed box-shadow —
+      against the background behind it at 3:1, and the modal place card is one of the
+      rendered surfaces. The indicator rule is proven the same way: setting the global ring
+      to the stone ground's own colour fails the gate with 24 named findings, and the
+      stylesheet was restored. Measuring the modal found a real skipped heading level in
+      `MapScreen.tsx`, fixed there. Current run: 20 surfaces, 706 text pairs at rest plus 518
+      forced-state pairs over 225 controls, 225 indicators measured at 3:1, 0 unresolvable
+      backgrounds, 0 problems. The states the rule cannot check are enumerated in
+      `docs/audits/2026-12-08-audit-closure.md`.
 - [x] Record the checks in `GUARDRAILS.md` and the gate runner. `GUARDRAILS.md` lists
       exact optional properties and text contrast; both run inside `pnpm check` as
       `typecheck` and `ui:a11y`.

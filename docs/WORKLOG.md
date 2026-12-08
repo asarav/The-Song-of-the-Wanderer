@@ -5891,3 +5891,32 @@ perf:budget` 5/5. No commit, push, pull request or merge. The layouts were not o
   `git status --porcelain src` is empty. M9i is closed; M10-T01 is the active task.
 - Verification on the final tree: `pnpm check` 47/47, 2,922 tests in 173 files, `pnpm build`,
   `pnpm perf:budget` and `pnpm format:check` all green, `ui:a11y` 0 problems.
+
+### Focus-indicator contrast and a measured 10/10, 2026-12-08
+
+- `ui:a11y` measured text at rest, hover and focus, but never the focus indicator itself, so an
+  invisible ring would have reported 0 problems while the closure record scored every dimension
+  10/10. The rule now reads, for each visible control, the outline, the border colour it gains and
+  any changed box-shadow in the forced `:focus-visible` state — the ring colour against the painted
+  background behind the control at 3:1 (WCAG 1.4.11) — and names the control, the cue and the ratio.
+  The colour maths kept one owner: the text pass exposes its compositing and luminance functions for
+  the indicator pass instead of re-deriving them.
+- Protocol-restore proof: setting the global `:focus-visible` ring to `#c9bca4` (the stone ground's
+  own value) fails the gate with 24 findings such as `button.btn.primary focus indicator (outline)
+reads at 1.19:1 against rgb(217, 205, 183), below 3:1`. The stylesheet was restored to `var(--gold)`
+  and the gate passes. The tolerance-free comparison from the previous pass is unchanged.
+- The modal reading layer is now a measured surface: the run opens the place-card `Dialog` over the
+  chart and reads it at 1280 and 768. Doing so found a real defect — an `h4` under the card's `h2` in
+  `MapScreen.tsx` — promoted to `h3`, with `map.css` updated so the sheet keeps its styling. Surfaces
+  went 18 → 20, controls 213 → 242, text pairs 637 → 706, state pairs 462 → 518, and 225 focus
+  indicators are measured with 0 unmeasured.
+- `tools/ui-a11y.test.ts` gains two tests (an indicator below 3:1 fails with its named message, one at
+  or above passes): 9 tests in the file, 2,924 in the suite.
+- The closure record now cites a command for every 10/10 row, states what each reading does and does
+  not cover, and enumerates the unmeasured states with the rule's actual limit: disabled controls
+  (exempt in WCAG 1.4.3/1.4.11), SVG stroke/fill cues (no outline/border/shadow property), the market
+  modal (opened by local state the measurement page cannot set), `:active`, `:visited` (not exposed to
+  `getComputedStyle`), selection and caret colours, text over artwork (counted unresolved), and focus
+  order (a behavioural gate, not a colour one).
+- Verification on the committed tree: `pnpm check` 47/47, 2,924 tests in 173 files, build, budget and
+  format green, `ui:a11y` 0 problems.
