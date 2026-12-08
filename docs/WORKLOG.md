@@ -6051,3 +6051,26 @@ offscreen" is outside the viewport (-9781,197–-9649,229 in 1280×900)`).
   accessibility surfaces; `TOOLING.md` said 44 gates in two places; `AGENTS.md` and the closure
   record said 47. All current-state statements now read 48/48, 2,935 tests in 174 files, 26
   surfaces, and the closure record carries this pass as a findings table of its own.
+
+### Dependency audit: two official tools added, nothing to prune, 2026-12-08
+
+- `knip` (run through `npx`, not added) reports no unused and no unlisted package. It did find one
+  _unlisted_ one: `vite.config.ts` declares `coverage.include: ['src/engine/**']` while
+  `@vitest/coverage-v8` was never installed, so `vitest --coverage` failed with `MISSING DEPENDENCY`.
+  Added at the matching version; engine coverage now reports 76.54% statements, 77.08% branches,
+  91.61% functions, 78.37% lines. New on-demand script `pnpm test:coverage`.
+- The ESLint config had no React rules at all while ten UI files use hooks. Added
+  `eslint-plugin-react-hooks` (React's own). It found three errors and four warnings, all real:
+  `MapScreen` reset two sheet flags in an effect, `InfoTip` reset placement in a layout effect,
+  `Dialog` wrote its close ref during render, and `audioPlayer` depended on ids while reading the
+  selected assets. Fixed at their causes — the sheets now derive open state from the place key,
+  `InfoTip` leaves placement alone on close, `Dialog` assigns the ref in an effect, and
+  `audioPlayer` memoises the pure `gameAudioFor` selection — and `ui:check` (0 problems),
+  `ui:a11y` (26 surfaces, 0 problems) and 2,935 tests stayed green. A new DOM test
+  (`src/ui/App.map-sheets.dom.test.tsx`) locks the sheet reset: leaving a place closes its sheet
+  and coming back does not revive it, which the old effect-reset could not have promised.
+- The four runtime dependencies stay four; both additions are dev-time. Considered and declined:
+  Radix primitives (the custom dialog already passes the measured focus rules), date libraries (the
+  engine calendar is deterministic and spec-bound), es-toolkit/lodash (no hand-rolled duplicates
+  found to replace), fast-check (property tests would not simplify), axe-core (the gate reads more
+  than axe), prettier-plugin-organize-imports (ESLint already enforces consistent type imports).

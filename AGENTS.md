@@ -59,7 +59,7 @@ Do not read the whole specification. It is 2,000 lines; grep the section you nee
   follow their authored placement rules.
 - **Health:** `pnpm check` currently passes 48/48 gates, including `ui:a11y`,
   `format:check`, `capture:check`, `map:accuracy`, `road:audit`, `explore:audit`, `art:ownership`,
-  `guardrail-audit` and `perf:budget` (2,935 tests in 174 files; initial JS 246.70 kB gzip,
+  `guardrail-audit` and `perf:budget` (2,936 tests in 175 files; initial JS 246.70 kB gzip,
   `perf:budget` 245,075 B against the unchanged 400,000 B ceiling; the authored packs are one
   fetched `content-index.json` asset). UI layouts are measured at 1280 and 768; the accessibility
   gate renders 26 surfaces at both widths, including the modal place card, the market sheet and the
@@ -147,6 +147,7 @@ pnpm check:fast     # small-edit tier: typecheck, lint, content:lint, continuity
 pnpm test:changed   # vitest, only tests affected by the edited files
 pnpm affected --run # changed files → the checks that own them
 pnpm test           # full vitest suite
+pnpm test:coverage  # v8 coverage over src/engine (on demand; not part of the gate)
 pnpm content:lint   # validate authored content
 pnpm model:check   # wants, scene contracts, choice ids, callbacks, ties, terminal flags
 pnpm prose:lint    # POV, anachronism, beat length, voice ceilings, probe-only nodes

@@ -7,7 +7,7 @@
  * honest answer to "why is it silent?".
  */
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { useGameStore } from '@store/gameStore'
 import { audioAsset, entrySfxFor, gameAudioFor, sfxForCommand } from './audio'
@@ -83,7 +83,12 @@ export function AudioPlayer({
       return DEFAULT_AUDIO_MUTED
     }
   })
-  const selection = gameAudioFor({ screen, destinationId, placeId, atNight, travelling })
+  // `gameAudioFor` is a pure lookup; memoising keeps the selection's identity stable so the
+  // effects below can depend on the chosen assets rather than just their ids.
+  const selection = useMemo(
+    () => gameAudioFor({ screen, destinationId, placeId, atNight, travelling }),
+    [screen, destinationId, placeId, atNight, travelling],
+  )
   const channels = useRef<{
     ambience: HTMLAudioElement | null
     music: HTMLAudioElement | null
@@ -147,7 +152,7 @@ export function AudioPlayer({
       fade(current, 0, FADE_MS)
       timers.current.push(pauseAfter(current, FADE_MS + 30))
     }
-  }, [selection.ambience?.id, muted])
+  }, [selection.ambience, muted])
 
   useEffect(() => {
     const channel = 'music' as const
@@ -188,7 +193,7 @@ export function AudioPlayer({
       fade(current, 0, FADE_MS)
       timers.current.push(pauseAfter(current, FADE_MS + 30))
     }
-  }, [selection.music?.id, muted])
+  }, [selection.music, muted])
 
   // One gesture is enough to let the already-created elements play. Keeping the listener
   // installed means a tab that was suspended can recover without a reload.
@@ -214,7 +219,7 @@ export function AudioPlayer({
     if (!cue) return
     const asset = sfxForCommand(cue.command)
     if (asset) playSfx(asset.id)
-  }, [cue?.id])
+  }, [cue])
 
   useEffect(() => {
     const id = selection.ambience?.id ?? null
@@ -223,7 +228,7 @@ export function AudioPlayer({
       playSfx(asset.id)
     }
     previousAmbience.current = id
-  }, [selection.ambience?.id])
+  }, [selection.ambience])
 
   useEffect(
     () => () => {

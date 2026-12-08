@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useState, type CSSProperties } from 'react'
 
 import { deriveKnownPrices, deriveTradeHint, type TradeHintView } from '@engine/economy'
 import { formatDisplayDate } from '@engine/time'
@@ -45,8 +45,11 @@ export function Map({ active }: { active: boolean }) {
   const setScale = useGameStore((s) => s.setMapDepth)
   const [markMode, setMarkMode] = useState<'foot' | 'boat' | null>(null)
   const [markedPoint, setMarkedPoint] = useState<{ x: number; y: number } | null>(null)
-  const [marketOpen, setMarketOpen] = useState(false)
-  const [roadsOpen, setRoadsOpen] = useState(false)
+  // Each sheet remembers the place it was opened from, so opening another place closes it
+  // without an effect: the sheet simply stops matching. `'map'` is the key for a passage
+  // opened from the world side, where there is no quarter place yet.
+  const [marketOpenAt, setMarketOpenAt] = useState<string | null>(null)
+  const [roadsOpenAt, setRoadsOpenAt] = useState<string | null>(null)
   const [hoveredMark, setHoveredMark] = useState<LocalMarkView | null>(null)
   const [hoveredPlace, setHoveredPlace] = useState<SketchPlace | null>(null)
   const [worldZoom, setWorldZoom] = useState(1)
@@ -58,11 +61,18 @@ export function Map({ active }: { active: boolean }) {
   const placeId = useGameStore((s) => s.placeId)
   const sceneExit = useGameStore((s) => s.sceneExit)
 
-  // Opening a place closes the other reading surface; the mark itself is the control.
-  useEffect(() => {
-    setMarketOpen(false)
-    setRoadsOpen(false)
-  }, [placeId])
+  // Opening a place closes the other reading surface; the mark itself is the control. The
+  // reset happens while rendering, which is React's documented way to adjust state when a
+  // prop changes: an effect would paint the old sheet for a frame and cascade a second render.
+  const sheetPlace = placeId ?? 'map'
+  const [sheetsFor, setSheetsFor] = useState(sheetPlace)
+  if (sheetsFor !== sheetPlace) {
+    setSheetsFor(sheetPlace)
+    setMarketOpenAt(null)
+    setRoadsOpenAt(null)
+  }
+  const marketOpen = marketOpenAt !== null && marketOpenAt === sheetPlace
+  const roadsOpen = roadsOpenAt !== null && roadsOpenAt === sheetPlace
 
   if (!state) return null
   // The crossing is the map's first face while it is under way; when it ends the
@@ -445,8 +455,8 @@ export function Map({ active }: { active: boolean }) {
       {placeCardOpen ? (
         <Dialog labelledBy="place-card-title" onClose={() => visitPlace(null)}>
           <PlaceCard
-            onTrade={() => setMarketOpen(true)}
-            onRoad={() => setRoadsOpen(true)}
+            onTrade={() => setMarketOpenAt(sheetPlace)}
+            onRoad={() => setRoadsOpenAt(sheetPlace)}
             onClose={() => visitPlace(null)}
           />
         </Dialog>
@@ -456,9 +466,9 @@ export function Map({ active }: { active: boolean }) {
         <Dialog
           labelledBy="market-title"
           className="dialog-wide"
-          onClose={() => setMarketOpen(false)}
+          onClose={() => setMarketOpenAt(null)}
         >
-          <Market onClose={() => setMarketOpen(false)} />
+          <Market onClose={() => setMarketOpenAt(null)} />
         </Dialog>
       ) : null}
 
@@ -467,13 +477,13 @@ export function Map({ active }: { active: boolean }) {
           labelledBy="roads-title"
           className="dialog-wide"
           onClose={() => {
-            setRoadsOpen(false)
+            setRoadsOpenAt(null)
             focusTravelRoute(null)
           }}
         >
           <Roads
             onClose={() => {
-              setRoadsOpen(false)
+              setRoadsOpenAt(null)
               focusTravelRoute(null)
             }}
           />
@@ -492,7 +502,7 @@ export function Map({ active }: { active: boolean }) {
             hiddenThreads={Math.max(0, returning.length - TOWN_BOARD_LIMIT)}
             onPassage={() => {
               if (!chosenRoute) return
-              setRoadsOpen(true)
+              setRoadsOpenAt(sheetPlace)
               focusTravelRoute(chosenRoute.id)
             }}
             onQuarter={() => {

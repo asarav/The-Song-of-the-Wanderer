@@ -1,4 +1,5 @@
 import js from '@eslint/js'
+import reactHooks from 'eslint-plugin-react-hooks'
 import tseslint from 'typescript-eslint'
 
 /**
@@ -107,6 +108,13 @@ export default tseslint.config(
     rules: {
       'no-console': 'error',
     },
+  },
+  {
+    // React's own hook rules. The UI is written by hand against a store, so a stale
+    // dependency list or a conditional hook is a real defect the type checker cannot see.
+    files: ['src/**/*.{ts,tsx}'],
+    plugins: { 'react-hooks': reactHooks },
+    rules: reactHooks.configs.recommended.rules,
   },
   {
     // The content loader's single diagnostic is the named exception: a pack that fails to

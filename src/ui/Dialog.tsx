@@ -32,7 +32,11 @@ export function Dialog({
 }) {
   const panel = useRef<HTMLDivElement>(null)
   const close = useRef(onClose)
-  close.current = onClose
+  // The handler is kept current by an effect rather than written during render: a ref is
+  // not render state, and the listeners below read it after mount anyway.
+  useEffect(() => {
+    close.current = onClose
+  })
 
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null

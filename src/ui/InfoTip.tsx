@@ -61,10 +61,9 @@ export function InfoTip({
   }, [open])
 
   useLayoutEffect(() => {
-    if (!open) {
-      setPlacement(null)
-      return
-    }
+    // Closing keeps the last placement: the popover is hidden and unmounted, and a reopen
+    // recomputes it here before the next paint, so there is nothing to reset.
+    if (!open) return
 
     const place = () => {
       const anchor = trigger.current?.getBoundingClientRect()

@@ -33,6 +33,7 @@ fails `guardrail-audit`.
 | Tier      | Command                      | Use                                                                                                                                   |
 | --------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | Edit      | `pnpm check:fast`            | Typecheck, lint, content lint, continuity and locale in seconds                                                                       |
+| Measure   | `pnpm test:coverage`         | v8 coverage over `src/engine/**`, on demand (not a gate)                                                                              |
 | Edit      | `pnpm test:changed`          | Vitest only for tests affected by edited files (`vitest run --changed HEAD`)                                                          |
 | Edit      | `pnpm affected --run`        | Map the dirty tree to the exact gates; stops on the first failure                                                                     |
 | Handoff   | `pnpm check`                 | All 48 gates, including `map:accuracy`, `road:audit`, `explore:audit`, `capture:check`, `guardrail-audit` and the live UI measurement |

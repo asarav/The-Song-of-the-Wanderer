@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-08 · **Phase:** M10, Egypt (M9i closed)
 
-**Health:** `pnpm check` is 48/48 gates green: 2,935 tests in 174 files, `ui:check` 0
+**Health:** `pnpm check` is 48/48 gates green: 2,936 tests in 175 files, `ui:check` 0
 problems on eight current surfaces at 1280 and 768, `ui:a11y` 0 problems on 26 rendered
 surfaces at both widths (1,201 text pairs at rest — HTML and SVG alike — 2,613 re-read with
 `:hover`, `:active` and `:focus-visible` forced across 443 controls, 445 focus indicators
@@ -25,6 +25,14 @@ ceiling; the build does not inline the pack JSON files into the entry, and the a
 the index at startup before it renders. The audio pass leaves ten 140–180 second layered
 beds and two 150–168 second melodic cues; `audio:check` rejects a looping bed under 90
 seconds, and a visit enters a bed at a different point rather than replaying its opening.
+
+**Dependencies, audited (2026-12-08):** `knip` reports **no unused and no unlisted package**; the
+four runtime dependencies are unchanged (`react`, `react-dom`, `zod`, `zustand`). Two dev-time
+packages were added with their justification: **`eslint-plugin-react-hooks`** (React's own rules —
+it found three `set-state-in-effect` errors and four stale effect dependency arrays in the UI, all
+fixed) and **`@vitest/coverage-v8`** (the Vite config already declared
+`coverage.include: ['src/engine/**']` but the provider was absent, so `--coverage` failed; it now
+reports **76.5% statements / 77.1% branches / 91.6% functions** over the engine).
 
 **Skills are routed (2026-12-08):** the 13 canonical skills in `.agents/skills/` are mirrored to
 `.freebuff/` as well as the other harness directories, `docs/TOOLING.md` §1.2 lists each with the
@@ -62,7 +70,7 @@ the claim it proves — and `ui:capture` also captures the crossing, scene, peop
 settings sheets. `map:capture` photographs the quarter's focus and selected cues (real Tab presses
 and a real click), the world chart's fog-target cue, and a keyboard mark made with a real Enter,
 because the contrast rule computes those colours without ever looking at a pixel; all 22 map images
-reproduce byte-identically, so no committed map capture shows the old colours. Reaudited on this tree: `pnpm check` 48/48, **2,935 tests in 174 files**,
+reproduce byte-identically, so no committed map capture shows the old colours. Reaudited on this tree: `pnpm check` 48/48, **2,936 tests in 175 files**,
 `pnpm build` CSS 107.37 kB / 22.07 kB gzip and JS 246.70 kB gzip, `pnpm perf:budget` 5/5 at
 245,075 B, `format:check` clean, `map:accuracy` 0 problems (10 places, 7 local waters, 8 terrain
 patches, 388 fog cells), `road:audit` 0 (12 archetypes, 36 variants, 9 routes), `explore:audit` 0

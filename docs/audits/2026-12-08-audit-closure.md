@@ -194,6 +194,34 @@ was passing without checking.
 | Nothing checked that the capture index and the images agree, so an image could ship with no claim (as four did) or an entry could name a missing file.                 | New `capture:check` gate (the 48th), reading both directions and the Markdown table.                         | `pnpm capture:check`; delete an entry and it names the image |
 | README, `AGENTS.md` and `docs/TOOLING.md` still stated 47 gates, 2,917 tests in 173 files, an 18-surface accessibility run and "44 gates" in the tooling tiers.        | Rewritten to the run below.                                                                                  | `pnpm check` → 48/48; `grep -n "48/48" AGENTS.md README.md`  |
 
+## Dependencies, audited (2026-12-08)
+
+Every direct package was checked for reachability, and the tree was read by a maintained
+unused-dependency analyser rather than by grep alone.
+
+| Check                       | Command                                      | Result                                                             |
+| --------------------------- | -------------------------------------------- | ------------------------------------------------------------------ |
+| Unused / unlisted packages  | `npx knip --include dependencies,unlisted`   | no unused; one **unlisted** provider, fixed below (now silent)     |
+| Runtime dependencies        | `node -e "…package.json"`                    | **4** — react, react-dom, zod, zustand (unchanged)                 |
+| ESLint covers React rules   | `pnpm lint` with `eslint-plugin-react-hooks` | 3 real errors + 4 warnings found, all fixed; now clean             |
+| Engine coverage is runnable | `pnpm test:coverage`                         | 76.54% statements, 77.08% branches, 91.61% functions, 78.37% lines |
+
+**Added, with justification.** `eslint-plugin-react-hooks` (React's own hook rules — the config had
+none, and the UI is ten hook-using files against a hand-written store) found that three effects set
+state synchronously (`MapScreen`, `InfoTip`, `Dialog` ref write) and that four effects had stale
+dependency arrays (`audioPlayer`). All were fixed at their causes: the market and roads sheets now
+derive their open state from the place they were opened at, `InfoTip` no longer resets placement on
+close, `Dialog` assigns its close ref in an effect, and `audioPlayer` memoises its pure selection so
+the effects can depend on the chosen assets. `@vitest/coverage-v8` (the official Vitest provider):
+the config already declared engine coverage, so `vitest --coverage` failed with
+`MISSING DEPENDENCY`; it now runs.
+
+**Considered and declined.** Radix-style primitives (the custom dialog already passes focus, trap,
+Escape and restore, measured on 26 surfaces), date libraries (the engine calendar is deterministic
+and spec-bound), `es-toolkit`/`lodash` (no hand-rolled `deepEqual`, `groupBy`, `uniqBy`, `debounce`
+or `throttle` exists to replace), `fast-check` (would add property tests, not simplification), and
+`axe-core` (the gate already reads more — SVG strokes, gradients, forced states — than axe reports).
+
 ## What this record cannot show
 
 The "153 errors across 44 files" figure is the count at the moment the flag was enabled; it cannot be
@@ -204,7 +232,7 @@ re-derived from a tree with zero errors. What a reader can check is the durable 
 
 ```
 pnpm check          # 48/48 gates
-pnpm test           # 2,935 tests in 174 files
+pnpm test           # 2,936 tests in 175 files
 pnpm build          # emitted CSS and JS sizes
 pnpm perf:budget    # 5/5 budgets
 pnpm format:check   # clean
