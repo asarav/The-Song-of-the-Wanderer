@@ -6151,3 +6151,26 @@ offscreen" is outside the viewport (-9781,197–-9649,229 in 1280×900)`).
   and stop at 47/49. With the probe removed and the floors file restored, the gate is 49/49 in
   113 s; the suite and the coverage totals are unchanged at 2,993 tests and 77.99 / 78.88 / 93.27 /
   79.72, and the lowest engine module is still `qa/long-run.ts` at 70.73%.
+
+### Final audit of the coverage work, 2026-12-08
+
+- Re-read the runner instead of trusting the notes: `tools/check.mjs` holds 49 tasks, with
+  `test:coverage` and `coverage:registry` next to each other, and the registry reads
+  `src/engine` at run time — it matched 127 files to 127 floors and excluded only the four
+  overall totals.
+- Proven by running it: a probe file printed `no floor for src/engine/zz-audit-probe.ts … 1
+missing`; a stale key printed `stale floor for src/engine/legacy/gone.ts … 1 stale`; an entry
+  with `"statements": "high"` printed `malformed floor for src/engine/kernel/ids.ts … 1
+malformed`. Each exited 1, and the restored file printed `every file floored`. The malformed
+  case is new: vitest would not enforce an entry without numbers, so an entry that existed but
+  could not be read was still a way out of enforcement.
+- The line-ending defect was real. `core.autocrlf=true` with no attributes wrote CRLF into every
+  tracked text file on checkout, and the floors file failed `format:check` before any edit. A
+  root `.gitattributes` now pins `text=auto eol=lf`, matching Prettier's default. Checked with
+  `git -c core.autocrlf=true checkout-index`: the file comes out LF and Prettier passes, while a
+  deliberately CRLF copy fails, so the pin is what saves it.
+- Measured again on the final tree: 2,993 tests in 178 files; 77.99% statements, 78.88%
+  branches, 93.27% functions, 79.72% lines; 127 engine modules with 127 floors, 24 of them
+  barrel or type-only files with nothing executable; lowest module `qa/long-run.ts` at 70.73%
+  statements and 46.07% branches. All figures in `AGENTS.md`, `README.md`, `docs/STATUS.md`,
+  `docs/TOOLING.md` and the closure record match, and `pnpm check` is 49/49.

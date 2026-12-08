@@ -5,7 +5,9 @@
 **Health:** `pnpm check` is 49/49 gates green: 2,993 tests in 178 files, a **per-module**
 coverage floor for all 127 engine modules (77.99% statements, 78.88% branches, 93.27%
 functions, 79.72% lines overall; lowest module 70.73%) enforced inside the gate, and
-`coverage:registry` fails if any engine file has no floor or the floors list a file that is gone,
+`coverage:registry` fails if any engine file has no floor, the floors list a file that is gone, or
+an entry lacks its four numbers, and `.gitattributes` pins LF so a fresh checkout passes
+`format:check` under either line-ending setting,
 `ui:check` 0
 problems on eight current surfaces at 1280 and 768, `ui:a11y` 0 problems on 26 rendered
 surfaces at both widths (1,201 text pairs at rest — HTML and SVG alike — 2,613 re-read with

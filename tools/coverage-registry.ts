@@ -3,10 +3,10 @@
  *
  * `pnpm coverage:floors` writes one entry per file from a measured run, but a file added or
  * renamed after that run would simply pass: vitest only checks the floors that exist. This
- * gate reads the tree and the floors together, so a missing entry or an entry for a file
- * that no longer exists fails `pnpm check` with the path in the message.
+ * gate reads the tree and the floors together, so a missing entry, an entry for a file that
+ * no longer exists, or an entry without its four numbers fails `pnpm check` with the path.
  *
- * Engines tests are not floored: they are excluded from coverage, so a floor for them would
+ * Engine tests are not floored: they are excluded from coverage, so a floor for them would
  * be a number nobody computes.
  */
 
@@ -15,8 +15,28 @@ import { join } from 'node:path'
 
 const ENGINE = 'src/engine'
 const FLOORS = 'tools/coverage-thresholds.json'
+const METRICS = ['statements', 'branches', 'functions', 'lines'] as const
 /** The four totals in the floors file are not file entries. */
-const TOTALS = new Set(['statements', 'branches', 'functions', 'lines'])
+const TOTALS = new Set<string>(METRICS)
+
+interface Floor {
+  statements: number
+  branches: number
+  functions: number
+  lines: number
+}
+
+/** An entry vitest can actually enforce: all four numbers, no missing metric. */
+function isFloor(value: unknown): value is Floor {
+  if (typeof value !== 'object' || value === null) return false
+  const record = value as Record<string, unknown>
+  return METRICS.every((metric) => typeof record[metric] === 'number')
+}
+
+function die(message: string): never {
+  process.stderr.write(`${message}\n`)
+  process.exit(1)
+}
 
 function walk(directory: string, out: string[] = []): string[] {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
@@ -27,18 +47,24 @@ function walk(directory: string, out: string[] = []): string[] {
   return out
 }
 
+let parsed: Record<string, unknown>
+try {
+  parsed = JSON.parse(readFileSync(FLOORS, 'utf8')) as Record<string, unknown>
+} catch {
+  die(`coverage:registry - cannot read ${FLOORS}; run pnpm test:coverage then pnpm coverage:floors`)
+}
+
 const files = walk(ENGINE)
   .filter((path) => path.endsWith('.ts') && !path.endsWith('.test.ts'))
   .sort()
 
-const floors = Object.keys(JSON.parse(readFileSync(FLOORS, 'utf8')) as Record<string, unknown>)
-  .filter((key) => !TOTALS.has(key))
-  .sort()
-
+const entries = Object.entries(parsed).filter(([key]) => !TOTALS.has(key))
+const floors = entries.map(([key]) => key).sort()
+const malformed = entries.filter(([, value]) => !isFloor(value)).map(([key]) => key)
 const missing = files.filter((path) => !floors.includes(path))
 const stale = floors.filter((path) => !files.includes(path))
 
-if (missing.length > 0 || stale.length > 0) {
+if (missing.length > 0 || stale.length > 0 || malformed.length > 0) {
   for (const path of missing) {
     process.stderr.write(
       `coverage:registry - no floor for ${path}; run pnpm test:coverage then pnpm coverage:floors\n`,
@@ -49,8 +75,13 @@ if (missing.length > 0 || stale.length > 0) {
       `coverage:registry - stale floor for ${path}; the file is gone; run pnpm test:coverage then pnpm coverage:floors\n`,
     )
   }
+  for (const path of malformed) {
+    process.stderr.write(
+      `coverage:registry - malformed floor for ${path}; expected statements, branches, functions and lines as numbers\n`,
+    )
+  }
   process.stderr.write(
-    `coverage:registry - ${files.length} engine files, ${floors.length} floors, ${missing.length} missing, ${stale.length} stale\n`,
+    `coverage:registry - ${files.length} engine files, ${floors.length} floors, ${missing.length} missing, ${stale.length} stale, ${malformed.length} malformed\n`,
   )
   process.exit(1)
 }

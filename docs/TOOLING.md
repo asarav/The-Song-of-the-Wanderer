@@ -35,7 +35,7 @@ fails `guardrail-audit`.
 | Edit      | `pnpm check:fast`            | Typecheck, lint, content lint, continuity and locale in seconds                                                                                                            |
 | Measure   | `pnpm test:coverage`         | v8 coverage over `src/engine/**`; per-module floors are a handoff gate, not just a report                                                                                  |
 | Measure   | `pnpm coverage:floors`       | Regenerate `tools/coverage-thresholds.json` from the last coverage run after adding or changing an engine module                                                           |
-| Handoff   | `pnpm coverage:registry`     | Fail if any `src/engine/**` file has no floor, or the floors file lists a file the tree no longer has; runs inside `pnpm check`                                            |
+| Handoff   | `pnpm coverage:registry`     | Fail if any `src/engine/**` file has no floor, a floor names a file the tree no longer has, or an entry lacks its four numbers; runs inside `pnpm check`                   |
 | Measure   | `pnpm deps:audit`            | `pnpm audit`; on demand, and needs the network, so it is not a gate                                                                                                        |
 | Edit      | `pnpm test:changed`          | Vitest only for tests affected by edited files (`vitest run --changed HEAD`)                                                                                               |
 | Edit      | `pnpm affected --run`        | Map the dirty tree to the exact gates; stops on the first failure                                                                                                          |
