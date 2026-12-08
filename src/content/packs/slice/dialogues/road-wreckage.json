@@ -18,7 +18,7 @@
               "health": -1
             }
           ],
-          "next": "after",
+          "next": "after-broken",
           "id": "broken-hull-go-aboard",
           "intent": "cost",
           "outcome": "You cross the wet boards and come back with salt in your mouth and nothing in your hands."
@@ -30,7 +30,7 @@
               "flag": "called.wreck"
             }
           ],
-          "next": "after",
+          "next": "after-broken",
           "id": "broken-hull-call-out",
           "intent": "probe",
           "outcome": "Your voice goes out over the water and comes back without an answer."
@@ -55,7 +55,7 @@
               }
             }
           ],
-          "next": "after",
+          "next": "after-cargo",
           "id": "floating-cargo-take-bale",
           "intent": "bargain",
           "outcome": "You take a bale, and the crew make room for it without being asked."
@@ -67,7 +67,7 @@
               "flag": "left.bales"
             }
           ],
-          "next": "after",
+          "next": "after-cargo",
           "id": "floating-cargo-leave-bales",
           "intent": "refuse",
           "outcome": "You leave the bales where they float, and the master nods once."
@@ -85,7 +85,7 @@
               "flag": "took.oar"
             }
           ],
-          "next": "after",
+          "next": "after-oar",
           "id": "lost-oar-take-oar",
           "intent": "probe",
           "outcome": "You take the oar and read the name twice before you stow it."
@@ -97,21 +97,45 @@
               "flag": "let.oar.pass"
             }
           ],
-          "next": "after",
+          "next": "after-oar",
           "id": "lost-oar-let-pass",
           "intent": "refuse",
           "outcome": "You let it turn away, and the name stays with you longer than the wood would."
         }
       ]
     },
-    "after": {
-      "text": "The wreck falls behind and the crossing takes up its ordinary work. Nobody in the crew says what they think of what you did, which is how they say it. The sea keeps its own account, and the boat keeps its course.",
-      "beatArt": ["art.travel.words"],
+    "after-broken": {
+      "text": "The wreck stays against the rocks and the boat goes on. The master marks the place on his board and does not read it back to you.",
+      "beatArt": ["art.travel.wreckage"],
       "choices": [
         {
           "text": "Go back to your place.",
           "next": null,
-          "id": "wreckage-back-place",
+          "id": "wreckage-back-place-broken",
+          "intent": "reveal"
+        }
+      ]
+    },
+    "after-cargo": {
+      "text": "The bales fall behind, two by two, until the water takes them. The crew work the boat and do not ask what you saw.",
+      "beatArt": ["art.travel.two-boats"],
+      "choices": [
+        {
+          "text": "Go back to your place.",
+          "next": null,
+          "id": "wreckage-back-place-cargo",
+          "intent": "reveal"
+        }
+      ]
+    },
+    "after-oar": {
+      "text": "The oar turns past the stern and is gone. The master keeps his eyes on the water and gives the crew the stroke.",
+      "beatArt": ["art.travel.fishing-hull"],
+      "choices": [
+        {
+          "text": "Go back to your place.",
+          "next": null,
+          "id": "wreckage-back-place-oar",
           "intent": "reveal"
         }
       ]

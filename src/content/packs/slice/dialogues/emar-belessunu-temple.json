@@ -193,7 +193,7 @@
           "text": "Then I will be in the court when it is heard.",
           "next": null,
           "id": "counsel-carry-count",
-          "intent": "help",
+          "intent": "reveal",
           "outcome": "She nods once, and the nod is the whole agreement."
         },
         {

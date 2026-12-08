@@ -24,7 +24,7 @@
               }
             }
           ],
-          "next": "after",
+          "next": "after-squall",
           "id": "squall-take-bucket",
           "intent": "cost",
           "outcome": "You bail until your arms ache, and the crew makes room for you."
@@ -36,7 +36,7 @@
               "flag": "held.rope"
             }
           ],
-          "next": "after",
+          "next": "after-squall",
           "id": "squall-hold-rope",
           "intent": "help",
           "outcome": "You catch the rope and the boy keeps his footing."
@@ -57,7 +57,7 @@
               "health": -1
             }
           ],
-          "next": "after",
+          "next": "after-fog",
           "id": "fog-bank-sound-depth",
           "intent": "cost",
           "outcome": "You pay out the rope and call the depth until your hands are raw."
@@ -69,7 +69,7 @@
               "flag": "stayed.place"
             }
           ],
-          "next": "after",
+          "next": "after-fog",
           "id": "fog-bank-hold-place",
           "intent": "reveal",
           "outcome": "You stay put and listen, and the water ahead tells you more than the crew will."
@@ -90,7 +90,7 @@
               "health": -1
             }
           ],
-          "next": "after",
+          "next": "after-headwind",
           "id": "headwind-take-oar",
           "intent": "cost",
           "outcome": "You pull with the rowers until the bench becomes a place you have earned."
@@ -102,21 +102,45 @@
               "flag": "watched.steering"
             }
           ],
-          "next": "after",
+          "next": "after-headwind",
           "id": "headwind-watch-oar",
           "intent": "reveal",
           "outcome": "You watch the master's hands and learn how the boat is kept against the wind."
         }
       ]
     },
-    "after": {
-      "text": "By dark the weather has gone round and the sea is only tired. The master stops shouting your name. The boy shares a corner of bread without meeting your eye. The boat goes on toward a land you cannot yet see.",
-      "beatArt": ["art.travel.bread-boy"],
+    "after-squall": {
+      "text": "By dark the squall has gone round and the sea is only tired. The master stops shouting your name. The boat goes on toward a land you cannot yet see.",
+      "beatArt": ["art.travel.squall"],
       "choices": [
         {
           "text": "Sleep before your turn.",
           "next": null,
-          "id": "weather-sleep",
+          "id": "weather-sleep-squall",
+          "intent": "reveal"
+        }
+      ]
+    },
+    "after-fog": {
+      "text": "The fog lifts before noon and the coast comes back a little at a time. The master looks at the sun, then at you, and says nothing about the morning.",
+      "beatArt": ["art.travel.wind-gesture"],
+      "choices": [
+        {
+          "text": "Sleep before your turn.",
+          "next": null,
+          "id": "weather-sleep-fog",
+          "intent": "reveal"
+        }
+      ]
+    },
+    "after-headwind": {
+      "text": "The headwind falls at dusk and the sail stops complaining. The crew take up the oars without being told, and the master keeps his count.",
+      "beatArt": ["art.travel.crew-bow"],
+      "choices": [
+        {
+          "text": "Sleep before your turn.",
+          "next": null,
+          "id": "weather-sleep-headwind",
           "intent": "reveal"
         }
       ]

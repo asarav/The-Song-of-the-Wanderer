@@ -11,7 +11,7 @@
       "choices": [
         {
           "id": "read-correction",
-          "intent": "help",
+          "intent": "reveal",
           "text": "Read the corrected line aloud.",
           "next": null
         },

@@ -11,7 +11,7 @@
       "choices": [
         {
           "id": "name-the-house",
-          "intent": "help",
+          "intent": "reveal",
           "text": "Write the house name into the gate record.",
           "next": null
         },

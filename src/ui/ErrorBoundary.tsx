@@ -19,21 +19,23 @@ interface InterfaceFailureProps {
 /** The panel a player sees when the game cannot draw or cannot load its story. */
 export function InterfaceFailure({ title, message, onReload }: InterfaceFailureProps) {
   return (
-    <div className="crash" role="alert" aria-labelledby="crash-title">
-      <h1 id="crash-title">{title}</h1>
-      <p>{message}</p>
-      <p className="crash-note">Your journey is saved after every action.</p>
-      <button
-        type="button"
-        className="crash-reload"
-        onClick={() => {
-          if (onReload) onReload()
-          else window.location.reload()
-        }}
-      >
-        Reload the game
-      </button>
-    </div>
+    <main className="crash">
+      <div className="crash-alert" role="alert" aria-labelledby="crash-title">
+        <h1 id="crash-title">{title}</h1>
+        <p>{message}</p>
+        <p className="crash-note">Your journey is saved after every action.</p>
+        <button
+          type="button"
+          className="crash-reload"
+          onClick={() => {
+            if (onReload) onReload()
+            else window.location.reload()
+          }}
+        >
+          Reload the game
+        </button>
+      </div>
+    </main>
   )
 }
 

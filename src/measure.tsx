@@ -17,6 +17,7 @@ import type { GameState } from '@engine/state'
 import { STARTING_PLACES, useGameStore } from '@store/gameStore'
 import '@ui/theme.css'
 import { App } from '@ui/App'
+import { ErrorBoundary } from '@ui/ErrorBoundary'
 import { MEASURE_SCREENS } from '@ui/measureScreens'
 
 declare global {
@@ -194,23 +195,52 @@ function afterPaint(): Promise<void> {
   })
 }
 
-const query = new URLSearchParams(window.location.search)
-const requested = query.get('screen') ?? 'map'
-const screen: MeasureScreen = isMeasureScreen(requested) ? requested : 'map'
-
-applyMeasurement(
-  screen,
-  query.get('place'),
-  query.get('dest'),
-  query.get('depth') === 'world' ? 'world' : 'local',
-)
-createRoot(document.getElementById('root')!).render(<App />)
-
-window.__measureScreen = async (next, place = '', depth = 'local'): Promise<void> => {
-  if (!isMeasureScreen(next)) throw new Error(`unknown measure screen ${next}`)
-  window.__measureReady = false
-  applyMeasurement(next, place || null, null, depth === 'world' ? 'world' : 'local')
-  await afterPaint()
+/** A surface that throws, so the measured crash surface is the boundary's real output. */
+function BrokenSurface(): never {
+  throw new Error('measure: the surface failed to draw')
 }
 
-void afterPaint()
+const query = new URLSearchParams(window.location.search)
+const root = createRoot(document.getElementById('root')!)
+const failureMode = query.get('failure')
+
+if (failureMode === 'render' || failureMode === 'content') {
+  /*
+   * The two failure panels are shipped UI, not test doubles. The accessibility gate opens
+   * them here: a render fault through the real boundary, and a content-load fault through
+   * the real App reading an injected message.
+   */
+  root.render(
+    failureMode === 'render' ? (
+      <ErrorBoundary>
+        <BrokenSurface />
+      </ErrorBoundary>
+    ) : (
+      <App failure="The content index could not be loaded (404)." />
+    ),
+  )
+  window.__measureScreen = async (): Promise<void> => {
+    await afterPaint()
+  }
+  void afterPaint()
+} else {
+  const requested = query.get('screen') ?? 'map'
+  const screen: MeasureScreen = isMeasureScreen(requested) ? requested : 'map'
+
+  applyMeasurement(
+    screen,
+    query.get('place'),
+    query.get('dest'),
+    query.get('depth') === 'world' ? 'world' : 'local',
+  )
+  root.render(<App />)
+
+  window.__measureScreen = async (next, place = '', depth = 'local'): Promise<void> => {
+    if (!isMeasureScreen(next)) throw new Error(`unknown measure screen ${next}`)
+    window.__measureReady = false
+    applyMeasurement(next, place || null, null, depth === 'world' ? 'world' : 'local')
+    await afterPaint()
+  }
+
+  void afterPaint()
+}

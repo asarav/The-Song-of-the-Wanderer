@@ -972,3 +972,18 @@ describe('the rendered interface over a seeded save', () => {
     expect(problems).toEqual([])
   })
 })
+
+describe('the content-failure panel', () => {
+  it('names the failed fetch, the autosave, and one action instead of drawing an empty title', () => {
+    const html = renderToStaticMarkup(
+      <App failure="The content index could not be loaded (404)." />,
+    )
+    const text = visibleText(html)
+    expect(text).toContain('The story could not be loaded')
+    expect(text).toContain('The content index could not be loaded (404).')
+    expect(text).toContain('Your journey is saved after every action.')
+    expect(text).toContain('Reload the game')
+    expect(html).toContain('<main class="crash">')
+    expect(text).not.toContain('Begin a journey')
+  })
+})

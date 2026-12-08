@@ -3,7 +3,8 @@
  *
  * The check runs the real app in the same Vite + headless Chrome harness as the layout
  * budgets, then reads the DOM for the title screen and every measured gameplay screen at
- * 1280 and 768. It fails on missing language/title/landmarks, unnamed controls, missing
+ * 1280 and 768, and for the two failure panels (a render fault and a content-load fault) at
+ * the same widths. It fails on missing language/title/landmarks, unnamed controls, missing
  * image alt text, duplicate ids, broken ARIA/label references, hidden focusable content
  * and skipped heading levels. Every assertion is a DOM or page-level fact; no static
  * source pattern stands in for a rendered screen.
@@ -21,7 +22,7 @@
  * Usage: `pnpm ui:a11y`
  */
 
-import { MEASURE_HEIGHT, MEASURE_SCREENS, MEASURE_VIEWPORTS } from '../src/ui/measureScreens'
+import { A11Y_VIEWPORTS, MEASURE_HEIGHT, MEASURE_SCREENS } from '../src/ui/measureScreens'
 import { withBrowser } from './ui-measure'
 
 /**
@@ -1076,7 +1077,7 @@ async function main(): Promise<void> {
     // deterministic measure page switches to each gameplay screen.
     await cdp.send('Page.navigate', { url: `${base}/` })
     await waitFor(cdp, 'Boolean(document.querySelector(".menu"))')
-    for (const width of MEASURE_VIEWPORTS) {
+    for (const width of A11Y_VIEWPORTS) {
       add(
         await measureSurface(
           cdp,
@@ -1089,7 +1090,7 @@ async function main(): Promise<void> {
     await cdp.send('Page.navigate', { url: `${base}/measure.html?screen=map&a11y=1` })
     await waitFor(cdp, 'window.__measureReady === true')
     for (const screen of MEASURE_SCREENS) {
-      for (const width of MEASURE_VIEWPORTS) {
+      for (const width of A11Y_VIEWPORTS) {
         await cdp.send('Emulation.setDeviceMetricsOverride', {
           width: Number(width),
           height: MEASURE_HEIGHT,
@@ -1121,7 +1122,7 @@ async function main(): Promise<void> {
       })`,
     )
     await waitFor(cdp, "Boolean(document.querySelector('.dialog-panel'))")
-    for (const width of MEASURE_VIEWPORTS) {
+    for (const width of A11Y_VIEWPORTS) {
       add(
         await measureSurface(
           cdp,
@@ -1133,7 +1134,7 @@ async function main(): Promise<void> {
 
     // The market sheet, opened by a real click on the trade action of a building card.
     await openMarketSheet(cdp)
-    for (const width of MEASURE_VIEWPORTS) {
+    for (const width of A11Y_VIEWPORTS) {
       add(
         await measureSurface(
           cdp,
@@ -1150,7 +1151,7 @@ async function main(): Promise<void> {
         if (window.__measureReady !== true) throw new Error('screen did not signal ready')
       })`,
     )
-    for (const width of MEASURE_VIEWPORTS) {
+    for (const width of A11Y_VIEWPORTS) {
       add(
         await measureSurface(
           cdp,
@@ -1169,7 +1170,7 @@ async function main(): Promise<void> {
       onFoot?.click()
     })()`)
     await waitFor(cdp, "Boolean(document.querySelector('.map-mark-target'))")
-    for (const width of MEASURE_VIEWPORTS) {
+    for (const width of A11Y_VIEWPORTS) {
       add(
         await measureSurface(
           cdp,
@@ -1178,11 +1179,35 @@ async function main(): Promise<void> {
         ),
       )
     }
+
+    // The two failure panels are shipped UI. A render fault is drawn by the real boundary
+    // around a surface that throws; a content-load fault is drawn by the real App with the
+    // failure recorded. Both are measured like any other screen, so their heading, alert
+    // role, contrast and Reload focus cue are read rather than assumed.
+    for (const [mode, surface] of [
+      ['render', 'crash-render'],
+      ['content', 'crash-content'],
+    ] as const) {
+      await cdp.send('Page.navigate', {
+        url: `${base}/measure.html?failure=${mode}&a11y=1`,
+      })
+      await waitFor(cdp, 'window.__measureReady === true')
+      for (const width of A11Y_VIEWPORTS) {
+        await cdp.send('Emulation.setDeviceMetricsOverride', {
+          width: Number(width),
+          height: MEASURE_HEIGHT,
+          deviceScaleFactor: 1,
+          mobile: false,
+        })
+        await new Promise((resolve) => setTimeout(resolve, 40))
+        add(await measureSurface(cdp, { surface, width: Number(width), modal: false }, problems))
+      }
+    }
   })
 
   for (const problem of problems) process.stdout.write(`ui:a11y ${problem}\n`)
   process.stdout.write(
-    `ui:a11y - ${totals.surfaces} surfaces at ${MEASURE_VIEWPORTS.join('/')}; ` +
+    `ui:a11y - ${totals.surfaces} surfaces at ${A11Y_VIEWPORTS.join('/')}; ` +
       `${totals.controls} controls, ${totals.images} images, ${totals.checked} text pairs checked ` +
       `(${totals.unresolved} without a resolvable background), ${totals.interactionControls} ` +
       `controls re-read in hover, active and focus-visible (${totals.interactionChecked} state ` +

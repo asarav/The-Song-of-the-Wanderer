@@ -11,7 +11,7 @@
       "choices": [
         {
           "id": "write-against",
-          "intent": "help",
+          "intent": "reveal",
           "text": "Write the second count beside the first.",
           "next": null
         },

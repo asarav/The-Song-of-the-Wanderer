@@ -46,7 +46,11 @@ import { Credits, Menu, NewGame, Prologue, World } from './TitleScreens'
 // Kept as a named export for the rendered-market fixtures and existing imports.
 export { Market } from './MarketScreen'
 
-export function App() {
+/**
+ * `failure` is the recorded content-load failure. It defaults to the module's own reading and
+ * is injectable so the panel a failed production fetch shows can be rendered and tested.
+ */
+export function App({ failure = contentFailure() }: { failure?: string | null } = {}) {
   const state = useGameStore((s) => s.state)
   const screen = useGameStore((s) => s.screen)
   const index = useGameStore((s) => s.index)
@@ -73,12 +77,11 @@ export function App() {
   }, [screen])
 
   // A build that could not fetch its story shows what failed instead of an empty title.
-  const storyFailure = contentFailure()
-  if (storyFailure) {
+  if (failure) {
     return (
       <InterfaceFailure
         title="The story could not be loaded"
-        message={`${storyFailure} Check the installation, then reload.`}
+        message={`${failure} Check the installation, then reload.`}
       />
     )
   }

@@ -2783,10 +2783,28 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.road.people",
-      "node": "after/people-after-keep-walking",
-      "message": "answer \"people-after-keep-walking\" at node \"after\" is never chosen by a scenario",
-      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
-      "reviewBy": "2027-06-04"
+      "node": "after-lost/people-after-lost",
+      "message": "answer \"people-after-lost\" at node \"after-lost\" is never chosen by a scenario",
+      "reason": "Split closings belong to variants the seeded deck draws; the checked-in scenarios visit one variant each.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.people",
+      "node": "after-parcel/people-after-parcel",
+      "message": "answer \"people-after-parcel\" at node \"after-parcel\" is never chosen by a scenario",
+      "reason": "Split closings belong to variants the seeded deck draws; the checked-in scenarios visit one variant each.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.people",
+      "node": "after-starving/people-after-starving",
+      "message": "answer \"people-after-starving\" at node \"after-starving\" is never chosen by a scenario",
+      "reason": "Split closings belong to variants the seeded deck draws; the checked-in scenarios visit one variant each.",
+      "reviewBy": "2027-06-06"
     },
     {
       "tool": "coverage:choices",
@@ -2846,10 +2864,28 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.road.quiet",
-      "node": "after/quiet-take-place",
-      "message": "answer \"quiet-take-place\" at node \"after\" is never chosen by a scenario",
-      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
-      "reviewBy": "2027-06-04"
+      "node": "after-anchor/quiet-take-place-anchor",
+      "message": "answer \"quiet-take-place-anchor\" at node \"after-anchor\" is never chosen by a scenario",
+      "reason": "Generated travel decks draw one quiet variant per run; each closing is a terminal acknowledgement, so the three answers stay unscripted.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.quiet",
+      "node": "after-calm/quiet-take-place-calm",
+      "message": "answer \"quiet-take-place-calm\" at node \"after-calm\" is never chosen by a scenario",
+      "reason": "Generated travel decks draw one quiet variant per run; each closing is a terminal acknowledgement, so the three answers stay unscripted.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.quiet",
+      "node": "after-night/quiet-take-place-night",
+      "message": "answer \"quiet-take-place-night\" at node \"after-night\" is never chosen by a scenario",
+      "reason": "Generated travel decks draw one quiet variant per run; each closing is a terminal acknowledgement, so the three answers stay unscripted.",
+      "reviewBy": "2027-06-06"
     },
     {
       "tool": "coverage:choices",
@@ -3161,10 +3197,28 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.road.weather",
-      "node": "after/weather-sleep",
-      "message": "answer \"weather-sleep\" at node \"after\" is never chosen by a scenario",
-      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
-      "reviewBy": "2027-06-04"
+      "node": "after-fog/weather-sleep-fog",
+      "message": "answer \"weather-sleep-fog\" at node \"after-fog\" is never chosen by a scenario",
+      "reason": "Split closings belong to variants the seeded deck draws; the checked-in scenarios visit one variant each.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.weather",
+      "node": "after-headwind/weather-sleep-headwind",
+      "message": "answer \"weather-sleep-headwind\" at node \"after-headwind\" is never chosen by a scenario",
+      "reason": "Split closings belong to variants the seeded deck draws; the checked-in scenarios visit one variant each.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.weather",
+      "node": "after-squall/weather-sleep-squall",
+      "message": "answer \"weather-sleep-squall\" at node \"after-squall\" is never chosen by a scenario",
+      "reason": "Split closings belong to variants the seeded deck draws; the checked-in scenarios visit one variant each.",
+      "reviewBy": "2027-06-06"
     },
     {
       "tool": "coverage:choices",
@@ -3224,10 +3278,28 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.road.wreckage",
-      "node": "after/wreckage-back-place",
-      "message": "answer \"wreckage-back-place\" at node \"after\" is never chosen by a scenario",
-      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
-      "reviewBy": "2027-06-04"
+      "node": "after-broken/wreckage-back-place-broken",
+      "message": "answer \"wreckage-back-place-broken\" at node \"after-broken\" is never chosen by a scenario",
+      "reason": "Split closings belong to variants the seeded deck draws; the checked-in scenarios visit one variant each.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.wreckage",
+      "node": "after-cargo/wreckage-back-place-cargo",
+      "message": "answer \"wreckage-back-place-cargo\" at node \"after-cargo\" is never chosen by a scenario",
+      "reason": "Split closings belong to variants the seeded deck draws; the checked-in scenarios visit one variant each.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.wreckage",
+      "node": "after-oar/wreckage-back-place-oar",
+      "message": "answer \"wreckage-back-place-oar\" at node \"after-oar\" is never chosen by a scenario",
+      "reason": "Split closings belong to variants the seeded deck draws; the checked-in scenarios visit one variant each.",
+      "reviewBy": "2027-06-06"
     },
     {
       "tool": "coverage:choices",

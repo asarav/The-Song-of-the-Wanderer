@@ -158,7 +158,7 @@
           "id": "go-on",
           "text": "Go on through.",
           "next": null,
-          "intent": "bargain"
+          "intent": "reveal"
         }
       ],
       "beatArt": ["art.emar.dagan-belu"]

@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "reason": "Terminal answer nodes that a checked-in scenario asks again from a second hub in the same conversation. Each repeat is a player-chosen re-ask of one question, not a closing shared between two different scenes; the scene still ends on the same answer because that answer is the close.",
+  "repeats": [
+    {
+      "key": "dlg.ugarit.amnit.meeting:copper",
+      "reason": "Amnit names the yard's copper price from three hubs in one conversation (again, again-harbour, laughs). The answer ends the scene, so a second ask from another hub reads the same closing answer; the player chose to ask again."
+    },
+    {
+      "key": "dlg.ugarit.sibtu.ask:need",
+      "reason": "Sibtu's \"ask me tomorrow\" is the close of the cloth question, and the again and story hubs can both lead back to it. The answer is the authored reply to the re-ask, not a different scene's closing."
+    },
+    {
+      "key": "dlg.cyprus.ada.smithy:tin",
+      "reason": "Ada's tin price is asked at the first smithy visit and again from the again-tin hub; the second ask is the same question, and its answer is the close."
+    },
+    {
+      "key": "dlg.ugarit.belet.temple:oil",
+      "reason": "Belet's oil price is asked at the first temple visit and from the again-oil and again-hymn hubs; the answer is the close and the second ask is deliberate."
+    },
+    {
+      "key": "dlg.ugarit.hannu.gate:errand",
+      "reason": "Hannu names the second hour at the first gate visit and from the again hub; the answer is the close of the errand question either way."
+    },
+    {
+      "key": "dlg.cyprus.kinyras.meeting:offer",
+      "reason": "The yard's copper price is asked at the greeting, after the deal and from the again hub; the price answer is the close, and the scenario asks it from two hubs."
+    },
+    {
+      "key": "dlg.ugarit.tiro.passage:work",
+      "reason": "Tiro's passage work is asked at the greeting, the again hubs and the price node; the agreement to work is the close, so the second ask reads the same short answer."
+    }
+  ]
+}

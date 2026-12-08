@@ -24,7 +24,8 @@ A scene is the only full-stage interlude.
   rail keeps five groups: **Map · Caravan · People · Journal · Settings**.
 - No Port page, no Place page, no page-tab row for places, no duplicate Continue.
 - Gameplay fits the viewport at 1280 × 720 through 3840 × 2160, with 360 px as the
-  smallest supported width. The page does not scroll; each dedicated ledger and each
+  smallest supported width. The layout gate measures 360, 768, 1280, 1920 and 3840 at
+  one height, so an overflow at either end fails `pnpm check`. The page does not scroll; each dedicated ledger and each
   scene scrolls internally where its content is longer than the room. Pictures take
   the width of their column rather than a fixed small plate.
   The interface contract is [design/08-interface](design/08-interface.md).

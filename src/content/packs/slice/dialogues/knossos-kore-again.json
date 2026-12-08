@@ -11,7 +11,7 @@
       "choices": [
         {
           "id": "count-again",
-          "intent": "help",
+          "intent": "reveal",
           "text": "Count the new fleece beside the old tally.",
           "next": null
         },

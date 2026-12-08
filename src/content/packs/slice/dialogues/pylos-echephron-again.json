@@ -11,7 +11,7 @@
       "choices": [
         {
           "id": "enter-both-names",
-          "intent": "help",
+          "intent": "reveal",
           "text": "Enter both names on the same line.",
           "next": null
         },

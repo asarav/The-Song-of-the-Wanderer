@@ -11,7 +11,7 @@
       "choices": [
         {
           "id": "recount-load",
-          "intent": "help",
+          "intent": "reveal",
           "text": "Recount the load against the manifest.",
           "next": null
         },

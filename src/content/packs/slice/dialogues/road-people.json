@@ -18,7 +18,7 @@
               "flag": "helped.road-family"
             }
           ],
-          "next": "after",
+          "next": "after-starving",
           "id": "people-family-share-bread",
           "intent": "help",
           "outcome": "You share your bread. The road is longer for it, and the woman remembers your face."
@@ -44,7 +44,7 @@
               }
             }
           ],
-          "next": "after",
+          "next": "after-starving",
           "id": "people-family-tell-water",
           "intent": "reveal",
           "outcome": "You tell her what you know of the water and keep your load."
@@ -62,7 +62,7 @@
               "flag": "returned.lost-child"
             }
           ],
-          "next": "after",
+          "next": "after-lost",
           "id": "people-child-walk-to-cart",
           "intent": "help",
           "outcome": "You walk him to the cart. His people take him without thanks, and the day is older."
@@ -74,7 +74,7 @@
               "flag": "left.lost-child"
             }
           ],
-          "next": "after",
+          "next": "after-lost",
           "id": "people-child-point-on",
           "intent": "refuse",
           "outcome": "You point him down the road. He goes, and you do not look back."
@@ -98,7 +98,7 @@
               }
             }
           ],
-          "next": "after",
+          "next": "after-parcel",
           "id": "people-parcel-testify-sealed",
           "intent": "help",
           "outcome": "You say the parcel was sealed. The man with the stick remembers your face."
@@ -110,21 +110,45 @@
               "flag": "refused.parcel-witness"
             }
           ],
-          "next": "after",
+          "next": "after-parcel",
           "id": "people-parcel-refuse-witness",
           "intent": "deflect",
           "outcome": "You say you saw nothing. The argument goes on without you."
         }
       ]
     },
-    "after": {
-      "text": "The road takes you up again. Behind you the voices go on, or stop; you do not turn to learn which.",
-      "beatArt": ["art.travel.words"],
+    "after-starving": {
+      "text": "The road takes you up again. Behind you the family have stopped asking, and the dust closes over the place where they stood.",
+      "beatArt": ["art.travel.bread-boy"],
       "choices": [
         {
           "text": "Keep walking.",
           "next": null,
-          "id": "people-after-keep-walking",
+          "id": "people-after-starving",
+          "intent": "reveal"
+        }
+      ]
+    },
+    "after-lost": {
+      "text": "The crowd closes behind you. The child is somewhere in it, or has found someone who knows the way.",
+      "beatArt": ["art.travel.child-stern"],
+      "choices": [
+        {
+          "text": "Keep walking.",
+          "next": null,
+          "id": "people-after-lost",
+          "intent": "reveal"
+        }
+      ]
+    },
+    "after-parcel": {
+      "text": "The dust settles behind you. The parcel is lighter or heavier than it was, and the driver's words go with it.",
+      "beatArt": ["art.travel.cargo-lashing"],
+      "choices": [
+        {
+          "text": "Keep walking.",
+          "next": null,
+          "id": "people-after-parcel",
           "intent": "reveal"
         }
       ]

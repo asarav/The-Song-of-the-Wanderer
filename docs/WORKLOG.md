@@ -6202,3 +6202,27 @@ malformed`. Each exited 1, and the restored file printed `every file floored`. T
   77.99 / 78.88 / 93.27 / 79.72 with 127 files and 127 floors; `perf:budget` 5/5 at 245,712 B;
   `story:audit`, `locale:check`, `format:check` and `docs:check` clean. README, AGENTS, STATUS and
   the closure record carry the new counts.
+
+## 2026-12-08 — second pass: close the last audit gaps
+
+- `playtest:review` went from 12 warnings to 0. The nine return-scene acknowledgements tagged
+  `help`/`bargain` recorded nothing, so they are retagged `reveal`; the quiet road closing gained
+  a variant-specific paragraph each; the opening's second aim node gained a closing beat.
+- The wreckage, weather and people decks shared one closing across variants and repeated it in a
+  long run. Each variant now has its own closing and picture. A repeat on a later day is accepted
+  as a new encounter; a repeat inside one day still warns, which is the real defect.
+- Seven terminal answers are re-asked from a second hub in the same conversation. Gating them
+  broke the checked-in scenarios, which ask twice on purpose, so they are recorded in
+  `content/playtest-reviewed-repeats.json` with a reason per entry. The review reports them as
+  accepted observations and fails on a stale entry.
+- The crash panel is now a measured surface: `ui:a11y` opens the real `ErrorBoundary` around a
+  throwing surface and the real `App` with an injected content failure, at both widths. 30
+  surfaces, 447 controls, 1,217 text pairs, 2,625 forced-state pairs, 449 indicators, 361 Tab
+  stops, 0 problems. Both panels were also photographed and looked at.
+- The production content fetch is testable through `fetchPacks(fetcher)`, and `App` takes an
+  injected failure; two fetch tests and one panel test run in the suite.
+- The layout gate now measures 360, 768, 1280, 1920 and 3840 at one height, with per-screen
+  ceilings in `content/ui-budgets.json`; all eight screens read 1.00 at every width.
+- Final: `pnpm check` 49/49 in 111.5 s; 2,999 tests in 180 files; coverage unchanged at
+  77.99/78.88/93.27/79.72 with 127 files and 127 floors; `perf:budget` 5/5 at 245,712 B;
+  `format:check`, `ui:a11y`, `playtest:review` (full set and three personas) all clean.

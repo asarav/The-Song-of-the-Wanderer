@@ -347,14 +347,14 @@
       "updatedAt": "2026-12-02T00:25:21.081Z"
     },
     "dlg.emar.belessunu.temple": {
-      "hash": "58a3e7100e5dccec",
-      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
-      "updatedAt": "2026-12-06T23:07:54.161Z"
+      "hash": "d3745235a14420f8",
+      "reason": "Retagged nine return-scene closing acknowledgements from help/bargain to reveal because they record nothing, split the shared quiet closing into one per variant, and added a closing beat to the opening's second aim node.",
+      "updatedAt": "2026-12-08T23:00:49.083Z"
     },
     "dlg.emar.dagan-belu.gate": {
-      "hash": "b7f375f10ae7fa0d",
-      "reason": "M9-T08b gives the Emar terminal nodes closing beats and two plates per beat; no effect or condition changed",
-      "updatedAt": "2026-12-04T01:00:19.423Z"
+      "hash": "e627e0c79097653f",
+      "reason": "Retagged nine return-scene closing acknowledgements from help/bargain to reveal because they record nothing, split the shared quiet closing into one per variant, and added a closing beat to the opening's second aim node.",
+      "updatedAt": "2026-12-08T23:00:49.083Z"
     },
     "dlg.emar.shaggar-abu.market": {
       "hash": "0c19b01851c8746b",
@@ -362,39 +362,39 @@
       "updatedAt": "2026-12-08T01:39:40.840Z"
     },
     "dlg.byblos.nebet.again": {
-      "hash": "2d94c1b558d0827b",
-      "reason": "M9b pruning: collapsed the seven return scenes into one-beat portrait epilogues; their answer nodes and scene cards are gone.",
-      "updatedAt": "2026-12-04T23:28:29.770Z"
+      "hash": "4ecda22d18ee0c34",
+      "reason": "Retagged nine return-scene closing acknowledgements from help/bargain to reveal because they record nothing, split the shared quiet closing into one per variant, and added a closing beat to the opening's second aim node.",
+      "updatedAt": "2026-12-08T23:00:49.083Z"
     },
     "dlg.hattusa.kupanta.again": {
-      "hash": "7549e1144909019d",
-      "reason": "M9b pruning: collapsed the seven return scenes into one-beat portrait epilogues; their answer nodes and scene cards are gone.",
-      "updatedAt": "2026-12-04T23:28:29.770Z"
+      "hash": "5a95fdc1ae0d609e",
+      "reason": "Retagged nine return-scene closing acknowledgements from help/bargain to reveal because they record nothing, split the shared quiet closing into one per variant, and added a closing beat to the opening's second aim node.",
+      "updatedAt": "2026-12-08T23:00:49.083Z"
     },
     "dlg.kadesh.ahat-milku.again": {
-      "hash": "4f95e2dacd445c23",
-      "reason": "M9b pruning: collapsed the seven return scenes into one-beat portrait epilogues; their answer nodes and scene cards are gone.",
-      "updatedAt": "2026-12-04T23:28:29.770Z"
+      "hash": "30458ed635d7bb12",
+      "reason": "Retagged nine return-scene closing acknowledgements from help/bargain to reveal because they record nothing, split the shared quiet closing into one per variant, and added a closing beat to the opening's second aim node.",
+      "updatedAt": "2026-12-08T23:00:49.083Z"
     },
     "dlg.knossos.kore.again": {
-      "hash": "55de09610c49e64f",
-      "reason": "M9b pruning: collapsed the seven return scenes into one-beat portrait epilogues; their answer nodes and scene cards are gone.",
-      "updatedAt": "2026-12-04T23:28:29.770Z"
+      "hash": "35b767ab8584b688",
+      "reason": "Retagged nine return-scene closing acknowledgements from help/bargain to reveal because they record nothing, split the shared quiet closing into one per variant, and added a closing beat to the opening's second aim node.",
+      "updatedAt": "2026-12-08T23:00:49.083Z"
     },
     "dlg.mycena.klymenos.again": {
-      "hash": "33240fcc0dd0343e",
-      "reason": "M9b pruning: collapsed the seven return scenes into one-beat portrait epilogues; their answer nodes and scene cards are gone.",
-      "updatedAt": "2026-12-04T23:28:29.770Z"
+      "hash": "379f41433ff1588e",
+      "reason": "Retagged nine return-scene closing acknowledgements from help/bargain to reveal because they record nothing, split the shared quiet closing into one per variant, and added a closing beat to the opening's second aim node.",
+      "updatedAt": "2026-12-08T23:00:49.083Z"
     },
     "dlg.pylos.echephron.again": {
-      "hash": "ac03ed21dc43f25b",
-      "reason": "M9b pruning: collapsed the seven return scenes into one-beat portrait epilogues; their answer nodes and scene cards are gone.",
-      "updatedAt": "2026-12-04T23:28:29.770Z"
+      "hash": "826aa5d395f982f1",
+      "reason": "Retagged nine return-scene closing acknowledgements from help/bargain to reveal because they record nothing, split the shared quiet closing into one per variant, and added a closing beat to the opening's second aim node.",
+      "updatedAt": "2026-12-08T23:00:49.083Z"
     },
     "dlg.rhodes.iason.again": {
-      "hash": "0b2462d4d6e2bb29",
-      "reason": "M9b pruning: collapsed the seven return scenes into one-beat portrait epilogues; their answer nodes and scene cards are gone.",
-      "updatedAt": "2026-12-04T23:28:29.770Z"
+      "hash": "181394bb51767bcc",
+      "reason": "Retagged nine return-scene closing acknowledgements from help/bargain to reveal because they record nothing, split the shared quiet closing into one per variant, and added a closing beat to the opening's second aim node.",
+      "updatedAt": "2026-12-08T23:00:49.083Z"
     },
     "dlg.journey.exhaustion": {
       "hash": "8eaccc4632616522",
@@ -447,14 +447,14 @@
       "updatedAt": "2026-12-06T15:41:32.608Z"
     },
     "dlg.road.people": {
-      "hash": "e5bbcfc0bf9bfaa6",
-      "reason": "The sealed-parcel witness choice now teaches the pace knack",
-      "updatedAt": "2026-12-07T15:26:36.063Z"
+      "hash": "c3f94b0827ba4ce2",
+      "reason": "Split the shared wreckage, weather and people closings one per variant, and added a reviewed-repeat list for re-asked answers; no new effect kind.",
+      "updatedAt": "2026-12-08T23:14:07.510Z"
     },
     "dlg.road.quiet": {
-      "hash": "08a931f60a6529f5",
-      "reason": "The quiet road share-water choice now adds one water; prose fixes and same-room arc endings otherwise leave mechanics unchanged.",
-      "updatedAt": "2026-12-07T20:47:00.026Z"
+      "hash": "1e6c3801d78b1591",
+      "reason": "Retagged nine return-scene closing acknowledgements from help/bargain to reveal because they record nothing, split the shared quiet closing into one per variant, and added a closing beat to the opening's second aim node.",
+      "updatedAt": "2026-12-08T23:00:49.083Z"
     },
     "dlg.road.sea-help.boat-in-distress": {
       "hash": "8ee2f485b1b5539c",
@@ -482,14 +482,14 @@
       "updatedAt": "2026-12-08T01:39:40.840Z"
     },
     "dlg.road.weather": {
-      "hash": "bd313d09e00ebd90",
-      "reason": "M9f road scenes now teach the language and lore lessons the retired scripts carried, with the new beats illustrated.",
-      "updatedAt": "2026-12-06T15:57:38.873Z"
+      "hash": "4bf17df597fd848e",
+      "reason": "Split the shared wreckage, weather and people closings one per variant, and added a reviewed-repeat list for re-asked answers; no new effect kind.",
+      "updatedAt": "2026-12-08T23:14:07.510Z"
     },
     "dlg.road.wreckage": {
-      "hash": "f0335a3a7d9f22df",
-      "reason": "M9f road scenes now teach the language and lore lessons the retired scripts carried, with the new beats illustrated.",
-      "updatedAt": "2026-12-06T15:57:38.873Z"
+      "hash": "5d3cb71f9b09b25f",
+      "reason": "Split the shared wreckage, weather and people closings one per variant, and added a reviewed-repeat list for re-asked answers; no new effect kind.",
+      "updatedAt": "2026-12-08T23:14:07.510Z"
     },
     "dlg.emar.temple-count.refused": {
       "hash": "e914495b529353e8",

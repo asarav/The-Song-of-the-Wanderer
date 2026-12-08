@@ -2,25 +2,28 @@
 
 **Updated:** 2026-12-08 · **Phase:** M10, Egypt (M9i closed)
 
-**Health:** `pnpm check` is 49/49 gates green: 2,996 tests in 179 files, a **per-module**
+**Health:** `pnpm check` is 49/49 gates green: 2,999 tests in 180 files, a **per-module**
 coverage floor for all 127 engine modules (77.99% statements, 78.88% branches, 93.27%
 functions, 79.72% lines overall; lowest module 70.73%) enforced inside the gate, and
 `coverage:registry` fails if any engine file has no floor, the floors list a file that is gone, or
 an entry lacks its four numbers, and `.gitattributes` pins LF so a fresh checkout passes
 `format:check` under either line-ending setting,
 `ui:check` 0
-problems on eight current surfaces at 1280 and 768, `ui:a11y` 0 problems on 26 rendered
-surfaces at both widths (1,201 text pairs at rest — HTML and SVG alike — 2,613 re-read with
-`:hover`, `:active` and `:focus-visible` forced across 443 controls, 445 focus indicators
-measured at 3:1, and 357 Tab stops walked for focus order — none below their bar),
+problems on eight current surfaces at 360, 768, 1280, 1920 and 3840, `ui:a11y` 0 problems
+on 30 rendered surfaces at 1280 and 768 (1,217 text pairs at rest — HTML and SVG alike —
+2,625 re-read with `:hover`, `:active` and `:focus-visible` forced across 447 controls, 449
+focus indicators measured at 3:1, and 361 Tab stops walked for focus order — none below
+their bar),
 `format:check` clean, `capture:check` 52 entries against 52 images, and `map:accuracy`,
 `explore:audit`, `road:audit`, `story:audit`, `prose:lint`, `art:ownership` and
 `guardrail-audit` all at 0 findings. A render error or a failed content load draws a readable
 panel with a Reload action instead of a blank page (`src/ui/ErrorBoundary.tsx`), eleven locked
-dialogue answers now say why they are locked instead of the generic fallback, and a one-off
-browser probe found no page or horizontal overflow on any of the eight measured screens at
-360×640, 360×800, 1280×720, 1920×1080 and 3840×2160 (the committed gate still measures only
-1280 and 768). All 221 checked-in scenario fixtures pass, including the Act I curtain's
+dialogue answers now say why they are locked instead of the generic fallback, and the layout gate
+measures all eight screens at 360, 768, 1280, 1920 and 3840, and the accessibility gate
+reads both failure panels through the real error boundary and the real App. The content
+fetch failure is driven through an injected fetcher in a test, and the panel is rendered in
+the suite; `playtest:review` reports 0 errors and 0 warnings on the full scenario set and on
+all three personas. All 221 checked-in scenario fixtures pass, including the Act I curtain's
 two endings and the direct Emar refusal, as well as unknown land, unknown sea, a
 cancellation, a re-marked journey and Shipti's harbor promise settlement; the suite
 proves every fixture in `src/engine/scenarios` is run. The six real-app sessions at
@@ -70,8 +73,8 @@ indicator** — outline, changed border or changed box-shadow — against the ba
 by a real click on its trade action), and every surface's Tab order is walked with real keypresses,
 asserting visible, non-zero, in-viewport stops in document order. The world chart is measured as
 its own surface too, in mark mode as well, so its labels and fog target are read rather than assumed
-to match the quarter. Current run: 26 surfaces, 443 controls, 1,201 text pairs at rest, 2,613 forced-state pairs, 445
-indicators, 357 Tab stops, 0 unresolvable backgrounds, 0 problems. One definition of "control" drives all of it, so inputs, selects, text areas,
+to match the quarter. Current run: 30 surfaces, 447 controls, 1,217 text pairs at rest, 2,625 forced-state pairs, 449
+indicators, 361 Tab stops, 0 unresolvable backgrounds, 0 problems. One definition of "control" drives all of it, so inputs, selects, text areas,
 disclosures and the map's `<g role="button">` buildings are measured too; widening it found and
 fixed four map defects (a 1.50:1 focus stroke, a 1.50:1 selected cue, the fog target's invisible
 cue, and labels at 4.31:1) and brought 126 SVG text runs into the reading. Measuring the world chart
@@ -87,7 +90,7 @@ the claim it proves — and `ui:capture` also captures the crossing, scene, peop
 settings sheets. `map:capture` photographs the quarter's focus and selected cues (real Tab presses
 and a real click), the world chart's fog-target cue, and a keyboard mark made with a real Enter,
 because the contrast rule computes those colours without ever looking at a pixel; all 22 map images
-reproduce byte-identically, so no committed map capture shows the old colours. Reaudited on this tree: `pnpm check` 49/49, **2,996 tests in 179 files**,
+reproduce byte-identically, so no committed map capture shows the old colours. Reaudited on this tree: `pnpm check` 49/49, **2,999 tests in 180 files**,
 `pnpm build` CSS 107.37 kB / 22.07 kB gzip and JS 246.70 kB gzip, `pnpm perf:budget` 5/5 at
 245,075 B, `format:check` clean, `map:accuracy` 0 problems (10 places, 7 local waters, 8 terrain
 patches, 388 fog cells), `road:audit` 0 (12 archetypes, 36 variants, 9 routes), `explore:audit` 0
@@ -112,7 +115,7 @@ sealed-module enforcement, knowledge-only UI, content as data, save version 25 w
 chain, four runtime dependencies, three-tier CI, and `pnpm build` 246.70 kB gzip with
 `perf:budget` 245,075 B. The closure record scores all five bands **10/10**, each with the command
 that demonstrates it. Verification earns the 10 because every colour a project stylesheet can paint
-is read: text at rest and in three forced states for 443 controls (Python-free, HTML and SVG), focus
+is read: text at rest and in three forced states for 447 controls (Python-free, HTML and SVG), focus
 edges at 3:1 including SVG strokes, and Tab order on every surface. The only unread states are
 `:visited`, `::selection` and the caret, and `grep` shows no authored rule paints any of them; the
 record states that adding one would create an unmeasurable state the gate cannot detect.
@@ -130,7 +133,7 @@ place card found and fixed a skipped heading level; the save-hop reasons now nam
 T06 count and the "axe" wording are corrected; the bare-state fixture is excluded by name; and the
 0.005 contrast tolerance is gone. The states that were measurable are no longer exempted: the
 market sheet opens by a driven click, `:active` is forced like the other states, and Tab order is
-walked on all 26 surfaces — each proven by breaking it and watching the gate fail. What no script
+walked on all 30 surfaces — each proven by breaking it and watching the gate fail. What no script
 can read — `:visited` colours, `::selection` and the caret, an SVG stroke play, and text over
 artwork — is enumerated with the rule's concrete limit in
 `docs/audits/2026-12-08-audit-closure.md`, and Verification is scored 9/10 for it.
@@ -376,7 +379,7 @@ sight or conversation. Every arrival is an authored landfall.
 - **Viewport fit.** The chart, rail, readout and reading fit 1280 × 720 through
   3840 × 2160; 360 px is the smallest supported width. The page does not scroll; rail
   sheets scroll internally. `ui:check` budgets the map at 1.02 viewport heights. The
-  Roads passage sheet is measured as its panel's fit ratio at 1280 and 768, including
+  Roads passage sheet is measured as its panel's fit ratio at all five widths, including
   its own-pace and scheduled sections; it reads 1/1, so the two-section list neither
   clips nor scrolls inside the panel. `pnpm roads:capture` writes
   `docs/playtests/plan-v12/roads-passage-1280.png` and

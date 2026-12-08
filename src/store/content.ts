@@ -57,8 +57,12 @@ function loadBundledPacks(): RawPack[] {
   )
 }
 
-async function loadFetchedPacks(): Promise<RawPack[]> {
-  const response = await fetch(`${import.meta.env.BASE_URL}content-index.json`, {
+/**
+ * Fetch the built content index. Exported with an injectable fetcher so the failure path a
+ * production build takes can be driven in a test instead of reasoned about.
+ */
+export async function fetchPacks(fetcher: typeof fetch = fetch): Promise<RawPack[]> {
+  const response = await fetcher(`${import.meta.env.BASE_URL}content-index.json`, {
     cache: 'no-cache',
   })
   if (!response.ok) {
@@ -74,7 +78,7 @@ async function loadFetchedPacks(): Promise<RawPack[]> {
 let failure: string | null = null
 
 const packs = import.meta.env.PROD
-  ? await loadFetchedPacks().catch((error: unknown) => {
+  ? await fetchPacks().catch((error: unknown) => {
       failure = error instanceof Error ? error.message : 'The content could not be loaded.'
       return [] as RawPack[]
     })

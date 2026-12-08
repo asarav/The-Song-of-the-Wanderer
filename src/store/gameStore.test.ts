@@ -372,11 +372,11 @@ describe('game store', () => {
     state.narrative.pending = {
       kind: 'dialogue',
       dialogue: 'dlg.road.quiet',
-      node: 'after',
+      node: 'after-night',
     }
     useGameStore.setState({ state, screen: 'scene', feedback: null })
 
-    useGameStore.getState().dispatch({ type: 'chooseChoice', choiceId: 'quiet-take-place' })
+    useGameStore.getState().dispatch({ type: 'chooseChoice', choiceId: 'quiet-take-place-night' })
 
     expect(useGameStore.getState().feedback).toContain('You come in with dry skins')
     expect(useGameStore.getState().state?.player.afflictions.map((entry) => entry.id)).toContain(

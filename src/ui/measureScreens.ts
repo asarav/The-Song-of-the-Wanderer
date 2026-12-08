@@ -20,5 +20,15 @@ export const MEASURE_SCREENS = [
   'roads',
 ] as const
 
-export const MEASURE_VIEWPORTS = ['1280', '768'] as const
+/**
+ * The widths the layout gate measures at one height. The phone width and the 4K width are
+ * gated rather than probed once, so an overflow regression cannot land at either end.
+ */
+export const MEASURE_VIEWPORTS = ['360', '768', '1280', '1920', '3840'] as const
+
+/**
+ * The widths the accessibility sweep walks. Two are enough for colour and focus, which do
+ * not change with width; the layout gate owns the full range.
+ */
+export const A11Y_VIEWPORTS = ['1280', '768'] as const
 export const MEASURE_HEIGHT = 900

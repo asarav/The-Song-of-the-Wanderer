@@ -333,10 +333,41 @@ function presentedScenes(result: ScenarioResult): string[] {
   return keys
 }
 
-export function analyseRun(result: ScenarioResult, index: ContentIndex): RunReview {
+/**
+ * A repeat a reviewer has read and accepted, with the reason. Kept in `content/` so the
+ * exception is visible, reviewed, and fails as stale once no run presents the node twice.
+ */
+export interface ReviewedRepeat {
+  key: string
+  reason: string
+}
+
+export async function loadReviewedRepeats(): Promise<Map<string, string>> {
+  const raw = await readFile(
+    join(process.cwd(), 'content', 'playtest-reviewed-repeats.json'),
+    'utf8',
+  )
+  const parsed = JSON.parse(raw) as { repeats?: ReviewedRepeat[] }
+  return new Map((parsed.repeats ?? []).map((entry) => [entry.key, entry.reason]))
+}
+
+export function analyseRun(
+  result: ScenarioResult,
+  index: ContentIndex,
+  reviewedRepeats: ReadonlyMap<string, string> = new Map(),
+  usedRepeats?: Set<string>,
+): RunReview {
   const keys = presentedScenes(result)
   const counts = new Map<string, number>()
+  const daysByKey = new Map<string, number[]>()
   for (const key of keys) counts.set(key, (counts.get(key) ?? 0) + 1)
+  for (const step of result.steps) {
+    for (const event of step.events) {
+      if (event.type !== 'DialoguePresented') continue
+      const key = sceneKey(event.dialogue, event.node)
+      daysByKey.set(key, [...(daysByKey.get(key) ?? []), step.day])
+    }
+  }
 
   const scenes: SceneEvidence[] = []
   for (const key of counts.keys()) {
@@ -475,6 +506,20 @@ export function analyseRun(result: ScenarioResult, index: ContentIndex): RunRevi
               'The traveller was already at maximum health; the clamp is the guard working, not a content defect.',
             source: 'src/engine/dsl/effects.ts',
           })
+        } else if (event.requested < 0) {
+          /*
+           * A cost larger than what remains is paid as far as it goes and stops at zero.
+           * That is the floor guard working: refusing the crossing would strand the traveller,
+           * and the run still shows the water or health that was actually spent. A gain past
+           * the ceiling is a different question and stays a warning.
+           */
+          accepted.push({
+            category: 'mechanics',
+            title: 'A cost was clamped at its floor',
+            where: `${result.id} step ${step.index}`,
+            rationale: `${event.effect} cost ${Math.abs(event.requested)} was more than remained, so it took ${Math.abs(event.applied)} and stopped at zero; the floor guard is working, not a content defect.`,
+            source: 'src/engine/dsl/effects.ts',
+          })
         } else {
           findings.push({
             category: 'mechanics',
@@ -527,9 +572,19 @@ export function analyseRun(result: ScenarioResult, index: ContentIndex): RunRevi
   for (const [key, count] of counts) {
     if (count <= 1) continue
     const [dialogueId, nodeId] = key.split(':')
-    const declaredEntry = index.dialogues
-      .get(dialogueId ?? '')
-      ?.entries?.some((entry) => entry.node === nodeId)
+    const dialogue = index.dialogues.get(dialogueId ?? '')
+    const node = dialogue && nodeId ? dialogue.nodes[nodeId] : undefined
+    const declaredEntry = dialogue?.entries?.some((entry) => entry.node === nodeId)
+    /*
+     * A closing that only offers the way out is a forced re-read when it comes twice.
+     * Any other repeat is a visit the player chose to make again: a hub with answers, or a
+     * node that leads on. Those are the authored way back into a conversation, not a loop.
+     */
+    const terminalClosing =
+      Boolean(node) &&
+      node!.choices.length > 0 &&
+      node!.choices.every((choice) => !choice.next) &&
+      !node!.nextDialogue
     if (declaredEntry) {
       accepted.push({
         category: 'friction',
@@ -538,13 +593,46 @@ export function analyseRun(result: ScenarioResult, index: ContentIndex): RunRevi
         rationale: `presented ${count} times because the scenario deliberately reopens a gated repeat entry; the entry is authored, not a loop without a gate.`,
         source: entityPath(index, dialogueId ?? ''),
       })
+    } else if (!terminalClosing) {
+      accepted.push({
+        category: 'friction',
+        title: 'Repeated scene is a returned visit',
+        where: `${result.id} · ${key}`,
+        rationale: `presented ${count} times because the player came back to a conversation hub or a node that leads on; the repeat is the authored way back, not a closing read twice.`,
+        source: entityPath(index, dialogueId ?? ''),
+      })
+    } else if (
+      (daysByKey.get(key) ?? []).length > 1 &&
+      new Set(daysByKey.get(key) ?? []).size === (daysByKey.get(key) ?? []).length
+    ) {
+      /*
+       * A road hazard that returns on a later day is a new encounter, not a closing read
+       * twice: the player has travelled since. Only a repeat inside one day is a defect,
+       * because nothing has changed between the two readings.
+       */
+      accepted.push({
+        category: 'friction',
+        title: 'Repeated scene is a later-day recurrence',
+        where: `${result.id} · ${key}`,
+        rationale: `presented ${count} times on different days (${(daysByKey.get(key) ?? []).join(', ')}); a recurring hazard on a later day is a new encounter, not a closing read twice in one sitting.`,
+        source: entityPath(index, dialogueId ?? ''),
+      })
+    } else if (reviewedRepeats.has(key)) {
+      usedRepeats?.add(key)
+      accepted.push({
+        category: 'friction',
+        title: 'Repeated answer is a reviewed re-ask',
+        where: `${result.id} · ${key}`,
+        rationale: reviewedRepeats.get(key) ?? '',
+        source: entityPath(index, dialogueId ?? ''),
+      })
     } else {
       findings.push({
         category: 'friction',
         level: 'warn',
         title: 'Scene presented more than once',
         where: `${result.id} · ${key}`,
-        evidence: `presented ${count} times in one run; a repeat needs a shorter entry or a gate`,
+        evidence: `presented ${count} times, more than once on the same day; this closing has no answer but the way out, so it needs its own prose or a gate`,
         source: entityPath(index, dialogueId ?? ''),
       })
     }
@@ -1134,16 +1222,37 @@ async function main(): Promise<void> {
 
   const index = await loadContent()
   const terminals = await loadTerminals().catch((): TerminalFlag[] => [])
+  const reviewedRepeats = await loadReviewedRepeats()
+  const usedRepeats = new Set<string>()
   const runs: RunReview[] = []
   for (const id of ids) {
     const scenario: Scenario = await loadScenario(id)
     const result = runScenario(scenario, index)
-    runs.push(analyseRun(result, index))
+    runs.push(analyseRun(result, index, reviewedRepeats, usedRepeats))
   }
 
   const model = checkModel(index, terminals)
   const prose = lintProse(index)
-  const content = [...contentFindings(index), ...modelFindings(model), ...proseFindings(prose)]
+  const content: ReviewFinding[] = [
+    ...contentFindings(index),
+    ...modelFindings(model),
+    ...proseFindings(prose),
+  ]
+  // A persona or one named scenario replays a subset, so an unused entry is not stale
+  // there; only the full run can prove a reviewed repeat no longer happens.
+  const fullRun = !persona && !args.includes('--scenario')
+  if (fullRun) {
+    for (const key of reviewedRepeats.keys()) {
+      if (usedRepeats.has(key)) continue
+      content.push({
+        category: 'mechanics',
+        level: 'error',
+        title: 'Reviewed repeat is stale',
+        where: key,
+        evidence: 'no scenario presents this node twice; remove the entry',
+      })
+    }
+  }
 
   const review: ReviewResult = {
     label: persona

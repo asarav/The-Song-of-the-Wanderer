@@ -11,7 +11,7 @@
       "choices": [
         {
           "id": "carry-forward",
-          "intent": "help",
+          "intent": "reveal",
           "text": "Carry the first count into the new crossing.",
           "next": null
         },

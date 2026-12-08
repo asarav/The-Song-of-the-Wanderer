@@ -114,8 +114,8 @@
       ]
     },
     "aim-second": {
-      "text": "One direction is a beginning, not a whole life. There is room for one more, if you are honest about it. Or the first can stand alone.",
-      "beatArt": ["art.ugarit.harbour"],
+      "text": "One direction is a beginning, not a whole life. There is room for one more, if you are honest about it. Or the first can stand alone.\n\nWhatever you choose, the morning is already moving: the porter takes your answer down the steps toward the workshops, and the looms are loud before the sun is high.",
+      "beatArt": ["art.ugarit.harbour", "art.ugarit.workshops"],
       "choices": [
         {
           "text": "Make the crossing pay.",

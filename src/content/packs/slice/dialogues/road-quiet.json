@@ -15,7 +15,7 @@
               "flag": "woke.master"
             }
           ],
-          "next": "after",
+          "next": "after-night",
           "id": "night-watch-wake-master",
           "intent": "reveal",
           "outcome": "The master comes forward, looks a long time, and says nothing you can use."
@@ -34,7 +34,7 @@
               }
             }
           ],
-          "next": "after",
+          "next": "after-night",
           "id": "night-watch-watch-light",
           "intent": "deflect",
           "outcome": "You keep your eyes on the light and your mouth shut until it goes out."
@@ -55,7 +55,7 @@
               "health": -1
             }
           ],
-          "next": "after",
+          "next": "after-anchor",
           "id": "anchorage-double-rope",
           "intent": "cost",
           "outcome": "You work the second line through the ring until your fingers are raw."
@@ -67,7 +67,7 @@
               "flag": "heard.shore"
             }
           ],
-          "next": "after",
+          "next": "after-anchor",
           "id": "anchorage-listen-shore",
           "intent": "probe",
           "outcome": "You lie still and listen, and the shore gives up more than the crew would."
@@ -88,7 +88,7 @@
               "health": -1
             }
           ],
-          "next": "after",
+          "next": "after-calm",
           "id": "calm-day-take-oar",
           "intent": "cost",
           "outcome": "You row until the count and the stroke are the same thing."
@@ -103,21 +103,61 @@
               "water": 1
             }
           ],
-          "next": "after",
+          "next": "after-calm",
           "id": "calm-day-share-water",
           "intent": "help",
           "outcome": "You drink with the passenger, and the jar makes you two people who have shared something."
         }
       ]
     },
-    "after": {
-      "text": "The quiet does not last, and does not need to. The crew wake, the boat is put in order, and the crossing takes up its ordinary noise. The master looks at the water and then at you, and gives you the place by the steering oar, where the light is behind you.",
-      "beatArt": ["art.travel.headland-light"],
+    "after-night": {
+      "text": "The light holds until the middle of the night, then goes out all at once. By morning there is only sea, and the crew speak of nothing they saw.\n\nThe master looks at the water and then at you, and gives you the place by the steering oar, where the light is behind you.",
+      "beatArt": ["art.travel.headland-light", "art.travel.night-watch"],
       "choices": [
         {
           "text": "Take the place and keep it.",
           "next": null,
-          "id": "quiet-take-place",
+          "id": "quiet-take-place-night",
+          "intent": "reveal",
+          "effects": [
+            {
+              "journal": {
+                "entry": "journal.slice.quiet-night"
+              }
+            }
+          ],
+          "outcome": "The master gives you the place by the steering oar and does not take it back."
+        }
+      ]
+    },
+    "after-anchor": {
+      "text": "The rope holds, and the rock stops working at it before the sky greys. Nothing comes ashore, and nothing goes out to meet it.\n\nThe master wakes first, reads the rope with his hand, and gives you the place by the steering oar without asking what you heard.",
+      "beatArt": ["art.travel.headland-light", "art.travel.empty-sea"],
+      "choices": [
+        {
+          "text": "Take the place and keep it.",
+          "next": null,
+          "id": "quiet-take-place-anchor",
+          "intent": "reveal",
+          "effects": [
+            {
+              "journal": {
+                "entry": "journal.slice.quiet-night"
+              }
+            }
+          ],
+          "outcome": "The master gives you the place by the steering oar and does not take it back."
+        }
+      ]
+    },
+    "after-calm": {
+      "text": "The wind comes back at the turn of the day, and the sail fills. The passenger's jar is empty and the rowers stop counting.\n\nThe master looks at the water and then at you, and gives you the place by the steering oar, where the light is behind you.",
+      "beatArt": ["art.travel.headland-light", "art.travel.wet-rope"],
+      "choices": [
+        {
+          "text": "Take the place and keep it.",
+          "next": null,
+          "id": "quiet-take-place-calm",
           "intent": "reveal",
           "effects": [
             {
