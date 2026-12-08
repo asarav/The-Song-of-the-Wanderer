@@ -6078,3 +6078,24 @@ offscreen" is outside the viewport (-9781,197–-9649,229 in 1280×900)`).
   engine calendar is deterministic and spec-bound), es-toolkit/lodash (no hand-rolled duplicates
   found to replace), fast-check (property tests would not simplify), axe-core (the gate reads more
   than axe), prettier-plugin-organize-imports (ESLint already enforces consistent type imports).
+
+### Coverage became a floor: propagation to parity, 2026-12-08
+
+- `propagation.ts` was the engine's thinnest module at 60.73% statements and 49.58% branches while
+  the suite averaged 76.5%. Fourteen behaviour tests now drive every applier and both scheduled
+  paths: the faction band and its clamp, destination-state idempotence, market and migration rows,
+  rumor delay and reliability, the journal's once-only rule, character status and movement, an arc
+  already running, every target label, a kind outside the vocabulary, an absent list, pending order
+  and pending clamps, and one event scheduled and fired through `reduce` + `advanceTime` rather
+  than through the module. It reads 91.14% statements, 83.47% branches, 100% functions, 98.7%
+  lines; the suite reads 77.21 / 77.79 / 92.14 / 78.93 on 2,961 tests in 175 files.
+- Writing the clamp tests exposed a real bug: a `faction` propagation with an unknown dimension
+  created a zeroed ledger row before rejecting, so a consequence that never applied still left a
+  trace in the save. The dimension is now validated first, and the test asserts the ledger stays
+  empty. Clamp reasons for `destinationState`, `market`, `characterMove`, `migration` and
+  `factionControl` now name the id they could not find, which is what the trace and the tests read.
+- Coverage is enforced, not reported: `coverage.thresholds` in `vite.config.ts` sits at the achieved
+  figures (77.2 / 77.7 / 92.1 / 78.9) and `test:coverage` is a gate in `tools/check.mjs` with the
+  same worker budget as `test`. The gate is 49 now. A run with `--coverage.thresholds.statements=99`
+  exits 1, so a slide fails `pnpm check`; the two statements left uncovered are the unreachable
+  `payload.to !==` type guards.

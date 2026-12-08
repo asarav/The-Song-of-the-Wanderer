@@ -71,6 +71,9 @@ function deferred(
   return null
 }
 
+/** The dimensions a faction ledger holds. A dimension outside this is a content bug. */
+const FACTION_DIMENSIONS = ['trust', 'favour', 'obligation', 'standing', 'suspicion'] as const
+
 function factionState(ctx: PropagationContext, faction: string): FactionState {
   const existing = ctx.state.narrative.factions[faction]
   if (existing) return existing
@@ -137,10 +140,12 @@ const APPLIERS: Record<PropagationDef['to'], Applier> = {
 
   faction: (ctx, payload) => {
     if (payload.to !== 'faction') return 'wrong payload'
+    // The dimension is checked before the ledger row is created: a refused propagation
+    // must leave no trace, and an empty row for a typo would be exactly such a trace.
+    if (!(FACTION_DIMENSIONS as readonly string[]).includes(payload.dimension))
+      return `unknown faction dimension "${payload.dimension}"`
     const state = factionState(ctx, payload.faction)
     const dimensions = state as unknown as Record<string, number>
-    if (!(payload.dimension in dimensions))
-      return `unknown faction dimension "${payload.dimension}"`
     const before = dimensions[payload.dimension] ?? 0
     const next = Math.max(-5, Math.min(5, before + payload.delta))
     dimensions[payload.dimension] = next
@@ -156,7 +161,8 @@ const APPLIERS: Record<PropagationDef['to'], Applier> = {
 
   factionControl: (ctx, payload) => {
     if (payload.to !== 'factionControl') return 'wrong payload'
-    if (!ctx.index.destinations.has(payload.destination)) return 'unknown destination'
+    if (!ctx.index.destinations.has(payload.destination))
+      return `unknown destination "${payload.destination}"`
     // Declared in content as `<destination>.control`; an undeclared one clamps below.
     const factId = `${payload.destination}.control`
     const reason = assertFact(ctx.state, ctx.index, factId, 'propagation', ctx.state.calendar.day)
@@ -181,7 +187,8 @@ const APPLIERS: Record<PropagationDef['to'], Applier> = {
     if (payload.to !== 'characterMove') return 'wrong payload'
     if (!ctx.index.characters.has(payload.character))
       return `unknown character "${payload.character}"`
-    if (!ctx.index.destinations.has(payload.destination)) return 'unknown destination'
+    if (!ctx.index.destinations.has(payload.destination))
+      return `unknown destination "${payload.destination}"`
     if (payload.afterDays) return deferred(ctx, payload, source, payload.afterDays)
     const state = characterState(ctx, payload.character)
     if (!state) return `unknown character "${payload.character}"`
@@ -226,7 +233,8 @@ const APPLIERS: Record<PropagationDef['to'], Applier> = {
 
   market: (ctx, payload) => {
     if (payload.to !== 'market') return 'wrong payload'
-    if (!ctx.index.destinations.has(payload.destination)) return 'unknown destination'
+    if (!ctx.index.destinations.has(payload.destination))
+      return `unknown destination "${payload.destination}"`
     if (!ctx.index.goods.has(payload.good)) return `unknown good "${payload.good}"`
     ctx.state.world.marketModifiers.push({
       destination: payload.destination,
@@ -246,8 +254,9 @@ const APPLIERS: Record<PropagationDef['to'], Applier> = {
 
   migration: (ctx, payload, source) => {
     if (payload.to !== 'migration') return 'wrong payload'
-    if (!ctx.index.destinations.has(payload.from)) return 'unknown origin'
-    if (!ctx.index.destinations.has(payload.destination)) return 'unknown destination'
+    if (!ctx.index.destinations.has(payload.from)) return `unknown origin "${payload.from}"`
+    if (!ctx.index.destinations.has(payload.destination))
+      return `unknown destination "${payload.destination}"`
     if (payload.afterDays) return deferred(ctx, payload, source, payload.afterDays)
     ctx.state.world.migrations.push({
       group: payload.group,

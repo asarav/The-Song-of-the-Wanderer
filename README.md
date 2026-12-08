@@ -31,7 +31,7 @@ authored landfall.
 
 Act I is authored around people, stakes and the Bronze Age rather than generated filler.
 The current health figures, open limits and exact evidence are in
-[`docs/STATUS.md`](docs/STATUS.md). `pnpm check` passes **48/48 gates**, with **2,936
+[`docs/STATUS.md`](docs/STATUS.md). `pnpm check` passes **49/49 gates**, with **2,961
 tests in 175 files**, a **246.70 kB gzip** initial JS bundle, a **245,075 B**
 `perf:budget` measurement, `ui:a11y` clean on 26 rendered surfaces, `format:check` clean, and the
 map, road, story, explore, art ownership, capture-index and guardrail audits at zero problems.

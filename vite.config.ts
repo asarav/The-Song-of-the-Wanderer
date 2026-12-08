@@ -100,7 +100,14 @@ export default defineConfig({
     hookTimeout: 60_000,
     include: ['src/**/*.test.ts', 'src/**/*.test.tsx', 'tools/**/*.test.ts'],
     coverage: {
+      provider: 'v8',
       include: ['src/engine/**'],
+      /*
+       * A floor, not a report. These are the figures the suite achieved on the commit that
+       * set them, taken from `pnpm test:coverage`; `pnpm check` runs the same command, so a
+       * regression fails the gate instead of quietly lowering a number in a log.
+       */
+      thresholds: { statements: 77.2, branches: 77.7, functions: 92.1, lines: 78.9 },
     },
   },
 })

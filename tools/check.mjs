@@ -18,6 +18,7 @@ const TASKS = [
   'typecheck',
   'lint',
   'test',
+  'test:coverage',
   'content:lint',
   'art:ledger --check',
   'art:ownership',
@@ -111,7 +112,10 @@ function stripAnsi(value) {
 }
 
 function commandFor(task) {
+  // The coverage gate runs the same suite with instrumentation; it gets the same worker
+  // budget so the two do not each claim the whole machine.
   if (task === 'test') return `${pnpm} run test -- --maxWorkers=${testWorkers}`
+  if (task === 'test:coverage') return `${pnpm} run test:coverage -- --maxWorkers=${testWorkers}`
   if (task === 'art:ledger --check') return `${pnpm} run art:ledger -- --check`
   return `${pnpm} run ${task}`
 }

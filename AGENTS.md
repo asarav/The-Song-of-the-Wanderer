@@ -57,9 +57,10 @@ Do not read the whole specification. It is 2,000 lines; grep the section you nee
   thirty-six variants across nine route decks; no Port page, Place page, required
   checkpoint, route requirement or fixed waypoint event; patrol and scripted trouble
   follow their authored placement rules.
-- **Health:** `pnpm check` currently passes 48/48 gates, including `ui:a11y`,
+- **Health:** `pnpm check` currently passes 49/49 gates, including `ui:a11y`,
   `format:check`, `capture:check`, `map:accuracy`, `road:audit`, `explore:audit`, `art:ownership`,
-  `guardrail-audit` and `perf:budget` (2,936 tests in 175 files; initial JS 246.70 kB gzip,
+  `guardrail-audit` and `perf:budget` (2,961 tests in 175 files; the coverage floor is enforced
+  by `test:coverage` inside the gate, engine 77.2% statements; initial JS 246.70 kB gzip,
   `perf:budget` 245,075 B against the unchanged 400,000 B ceiling; the authored packs are one
   fetched `content-index.json` asset). UI layouts are measured at 1280 and 768; the accessibility
   gate renders 26 surfaces at both widths, including the modal place card, the market sheet and the
@@ -99,7 +100,7 @@ Do not read the whole specification. It is 2,000 lines; grep the section you nee
   lint, continuity, locale) and `pnpm test:changed` (`vitest run --changed HEAD`).
   `pnpm affected --run` maps the dirty tree to the checks it needs. These shorten the
   loop; they do not replace the full gate.
-- **Full loop.** Before handing off, run `pnpm check`. It runs all 48 gates, including
+- **Full loop.** Before handing off, run `pnpm check`. It runs all 49 gates, including
   the 1280/768 UI measurement. `pnpm check -- --sequential` is the diagnostic mode.
 - Commit only when the user or the task authorizes it; otherwise leave the tree for
   review.
@@ -142,12 +143,12 @@ tools/                linters, simulators, generators, save tools
 
 ```
 pnpm dev            # run the app
-pnpm check          # all 48 gates: typecheck, lint, tests, content and current audits
+pnpm check          # all 49 gates: typecheck, lint, tests, coverage floor, content and current audits
 pnpm check:fast     # small-edit tier: typecheck, lint, content:lint, continuity, locale
 pnpm test:changed   # vitest, only tests affected by the edited files
 pnpm affected --run # changed files → the checks that own them
 pnpm test           # full vitest suite
-pnpm test:coverage  # v8 coverage over src/engine (on demand; not part of the gate)
+pnpm test:coverage  # v8 coverage over src/engine; also a gate, with thresholds enforced
 pnpm deps:audit     # pnpm audit; on demand, needs the network (not part of the gate)
 pnpm content:lint   # validate authored content
 pnpm model:check   # wants, scene contracts, choice ids, callbacks, ties, terminal flags

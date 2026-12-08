@@ -2,7 +2,7 @@
 
 **Status:** current · 2026-12-08
 **Owns:** M9i-T04, M9i-T05, M9i-T06 · **Supersedes the verdict of:** `docs/audits/2026-12-08-repo-audit.md`
-**Gate:** `pnpm check` (48/48)
+**Gate:** `pnpm check` (49/49)
 
 The 2026-12-08 repository audit scored an earlier tree **7.5/10** and named twelve findings. It is
 kept as a historical snapshot of the tree it measured. This document closes each finding, backs every
@@ -204,7 +204,7 @@ unused-dependency analyser rather than by grep alone.
 | Unused / unlisted packages  | `npx knip --include dependencies,unlisted`   | no unused; one **unlisted** provider, fixed below (now silent)           |
 | Runtime dependencies        | `node -e "…package.json"`                    | **4** — react, react-dom, zod, zustand (unchanged)                       |
 | ESLint covers React rules   | `pnpm lint` with `eslint-plugin-react-hooks` | 3 real errors + 4 warnings found, all fixed; now clean                   |
-| Engine coverage is runnable | `pnpm test:coverage`                         | 76.54% statements, 77.08% branches, 91.61% functions, 78.37% lines       |
+| Engine coverage is enforced | `pnpm test:coverage` (inside `pnpm check`)   | floor at 77.2% statements, 77.7% branches, 92.1% functions, 78.9% lines  |
 | Known advisories            | `pnpm deps:audit`                            | 4 under ESLint's tree (1 critical), pinned to patched releases; now none |
 
 **Added, with justification.** `eslint-plugin-react-hooks` (React's own hook rules — the config had
@@ -223,6 +223,19 @@ and spec-bound), `es-toolkit`/`lodash` (no hand-rolled `deepEqual`, `groupBy`, `
 or `throttle` exists to replace), `fast-check` (would add property tests, not simplification), and
 `axe-core` (the gate already reads more — SVG strokes, gradients, forced states — than axe reports).
 
+## Coverage, made a floor (2026-12-08)
+
+Coverage was measurable but never enforced, and one module sat far below the rest.
+
+| Finding                                                                                                                                     | Repair                                                                                                                                                                                                                                                                                                                                                                                                                                    | Evidence                                                                                   |
+| ------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `propagation.ts` was the thinnest module in the engine: **60.73% statements, 49.58% branches**, against a suite figure of 76.5%.            | Fourteen behaviour tests through the module and the kernel: the faction band and its clamp, destination-state idempotence, market and migration rows, rumor delay and reliability, the journal's once-only rule, character status and movement, an arc already running, every target label, an out-of-vocabulary kind, absent lists, pending order and pending clamps, and one scheduled event driven through `reduce` and `advanceTime`. | `pnpm test:coverage` → **91.14% statements, 83.47% branches, 100% functions, 98.7% lines** |
+| A clamped `faction` propagation created an empty ledger row before it rejected an unknown dimension, so a refused consequence left a trace. | The dimension is validated before the row is created; the new test asserts the ledger stays empty.                                                                                                                                                                                                                                                                                                                                        | `pnpm test` → 2,961 tests in 175 files                                                     |
+| Coverage was a report, so nothing stopped it sliding back.                                                                                  | `coverage.thresholds` (77.2 / 77.7 / 92.1 / 78.9) in `vite.config.ts`, and `test:coverage` added to the gate list in `tools/check.mjs`.                                                                                                                                                                                                                                                                                                   | `pnpm check` → 49/49; a run with `--coverage.thresholds.statements=99` exits 1             |
+
+The two statements still uncovered are the `payload.to !==` type guards in the dispatch table, which the
+module's own signature makes unreachable; they are kept as a runtime guard for untyped callers.
+
 ## What this record cannot show
 
 The "153 errors across 44 files" figure is the count at the moment the flag was enabled; it cannot be
@@ -232,8 +245,8 @@ re-derived from a tree with zero errors. What a reader can check is the durable 
 ## Reproduce
 
 ```
-pnpm check          # 48/48 gates
-pnpm test           # 2,936 tests in 175 files
+pnpm check          # 49/49 gates
+pnpm test           # 2,961 tests in 175 files
 pnpm build          # emitted CSS and JS sizes
 pnpm perf:budget    # 5/5 budgets
 pnpm format:check   # clean
