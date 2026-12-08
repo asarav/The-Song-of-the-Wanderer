@@ -30,15 +30,16 @@ opens a reading.
 A declared screen with no caller, or a retired screen id in the store or the budgets,
 fails `guardrail-audit`.
 
-| Tier      | Command                      | Use                                                                                                                                                    |
-| --------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Edit      | `pnpm check:fast`            | Typecheck, lint, content lint, continuity and locale in seconds                                                                                        |
-| Measure   | `pnpm test:coverage`         | v8 coverage over `src/engine/**`; the thresholds below are a handoff gate, not just a report                                                           |
-| Measure   | `pnpm deps:audit`            | `pnpm audit`; on demand, and needs the network, so it is not a gate                                                                                    |
-| Edit      | `pnpm test:changed`          | Vitest only for tests affected by edited files (`vitest run --changed HEAD`)                                                                           |
-| Edit      | `pnpm affected --run`        | Map the dirty tree to the exact gates; stops on the first failure                                                                                      |
-| Handoff   | `pnpm check`                 | All 49 gates, including `map:accuracy`, `road:audit`, `explore:audit`, `capture:check`, `test:coverage`, `guardrail-audit` and the live UI measurement |
-| Diagnosis | `pnpm check -- --sequential` | Same gates one at a time when parallel output is hiding a failure                                                                                      |
+| Tier      | Command                      | Use                                                                                                                                                                        |
+| --------- | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Edit      | `pnpm check:fast`            | Typecheck, lint, content lint, continuity and locale in seconds                                                                                                            |
+| Measure   | `pnpm test:coverage`         | v8 coverage over `src/engine/**`; per-module floors are a handoff gate, not just a report                                                                                  |
+| Measure   | `pnpm coverage:floors`       | Regenerate `tools/coverage-thresholds.json` from the last coverage run after adding or changing an engine module                                                           |
+| Measure   | `pnpm deps:audit`            | `pnpm audit`; on demand, and needs the network, so it is not a gate                                                                                                        |
+| Edit      | `pnpm test:changed`          | Vitest only for tests affected by edited files (`vitest run --changed HEAD`)                                                                                               |
+| Edit      | `pnpm affected --run`        | Map the dirty tree to the exact gates; stops on the first failure                                                                                                          |
+| Handoff   | `pnpm check`                 | All 48 gates, including `map:accuracy`, `road:audit`, `explore:audit`, `capture:check`, `test:coverage` (per-module floors), `guardrail-audit` and the live UI measurement |
+| Diagnosis | `pnpm check -- --sequential` | Same gates one at a time when parallel output is hiding a failure                                                                                                          |
 
 `tools/simulate.ts` caches the validated content index and parsed scenarios in one-shot
 runs, so a suite that runs many scenarios loads the packs once. Watch mode deliberately
@@ -506,7 +507,7 @@ playthrough needs neither.
 | Tier | When           | Command                                 | Contents                                                                                               | Budget   |
 | ---- | -------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------ | -------- |
 | 1    | Every edit     | `pnpm check:fast` + `pnpm test:changed` | typecheck, lint, content lint, continuity, locale; tests affected by the edit                          | seconds  |
-| 2    | Before handoff | `pnpm check`                            | all 49 gates, including map/road/explore/capture/coverage/guardrail audits and 1280/768 UI measurement | ~2 min   |
+| 2    | Before handoff | `pnpm check`                            | all 48 gates, including map/road/explore/capture/coverage/guardrail audits and 1280/768 UI measurement | ~2 min   |
 | 3    | Merge to main  | `pnpm check:merge`                      | full gates plus three seeded 200-year runs, then build and playtest pre-passes in CI                   | < 3 min  |
 | 4    | Nightly        | `pnpm check:nightly`                    | full gates, golden corpus, 200y × 10, personas; artifact uploaded                                      | < 60 min |
 | 5    | Wave gate      | manual                                  | human playtests, historical review, accessibility, full save matrix                                    | —        |

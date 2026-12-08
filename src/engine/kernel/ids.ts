@@ -80,8 +80,8 @@ export function isNamespacedId(id: string, kind: IdKind): boolean {
 
 /** The final dot segment of an ID, which must match the entity's file name. */
 export function idSegment(id: string): string {
-  const parts = id.split('.')
-  return parts.length > 0 ? (parts[parts.length - 1] as string) : id
+  const at = id.lastIndexOf('.')
+  return at < 0 ? id : id.slice(at + 1)
 }
 
 /** The folder-relative name a file must use for an entity ID: `char.a.b` -> `b`. */

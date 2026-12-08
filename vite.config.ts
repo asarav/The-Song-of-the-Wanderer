@@ -5,6 +5,8 @@ import { fileURLToPath, URL } from 'node:url'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vitest/config'
 
+import coverageThresholds from './tools/coverage-thresholds.json' with { type: 'json' }
+
 const CONTENT_ROOT = fileURLToPath(new URL('./src/content/packs', import.meta.url))
 
 interface ContentPackFile {
@@ -102,12 +104,16 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['src/engine/**'],
+      // `json-summary` is what `pnpm coverage:floors` reads; without it a plain coverage run
+      // would clean the file the floors generator needs.
+      reporter: ['text', 'json-summary', 'html'],
       /*
-       * A floor, not a report. These are the figures the suite achieved on the commit that
-       * set them, taken from `pnpm test:coverage`; `pnpm check` runs the same command, so a
-       * regression fails the gate instead of quietly lowering a number in a log.
+       * A floor, not a report, and per module rather than only overall: one engine module
+       * slipping fails the gate even if another is raised. The numbers are generated from a
+       * real run by `pnpm coverage:floors` (see tools/coverage-thresholds.ts). `pnpm check`
+       * runs `test:coverage`, so the floors are enforced by the normal gate.
        */
-      thresholds: { statements: 77.2, branches: 77.7, functions: 92.1, lines: 78.9 },
+      thresholds: { ...coverageThresholds },
     },
   },
 })

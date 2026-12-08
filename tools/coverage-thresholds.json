@@ -1,0 +1,768 @@
+{
+  "statements": 77,
+  "branches": 78,
+  "functions": 93,
+  "lines": 79,
+  "src/engine/collapse/index.ts": {
+    "statements": 0,
+    "branches": 0,
+    "functions": 0,
+    "lines": 0
+  },
+  "src/engine/collapse/schema.ts": {
+    "statements": 100,
+    "branches": 0,
+    "functions": 0,
+    "lines": 100
+  },
+  "src/engine/conflict/engine.ts": {
+    "statements": 84,
+    "branches": 76,
+    "functions": 91,
+    "lines": 92
+  },
+  "src/engine/conflict/index.ts": {
+    "statements": 0,
+    "branches": 0,
+    "functions": 0,
+    "lines": 0
+  },
+  "src/engine/conflict/schema.ts": {
+    "statements": 100,
+    "branches": 0,
+    "functions": 0,
+    "lines": 100
+  },
+  "src/engine/content/index.ts": {
+    "statements": 0,
+    "branches": 0,
+    "functions": 0,
+    "lines": 0
+  },
+  "src/engine/content/names.ts": {
+    "statements": 100,
+    "branches": 100,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/content/registry.ts": {
+    "statements": 87,
+    "branches": 79,
+    "functions": 100,
+    "lines": 90
+  },
+  "src/engine/content/schema.ts": {
+    "statements": 94,
+    "branches": 83,
+    "functions": 93,
+    "lines": 94
+  },
+  "src/engine/contracts.ts": {
+    "statements": 85,
+    "branches": 77,
+    "functions": 94,
+    "lines": 91
+  },
+  "src/engine/crime/engine.ts": {
+    "statements": 91,
+    "branches": 80,
+    "functions": 85,
+    "lines": 98
+  },
+  "src/engine/crime/index.ts": {
+    "statements": 0,
+    "branches": 0,
+    "functions": 0,
+    "lines": 0
+  },
+  "src/engine/crime/schema.ts": {
+    "statements": 100,
+    "branches": 83,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/culture/address.ts": {
+    "statements": 83,
+    "branches": 86,
+    "functions": 80,
+    "lines": 85
+  },
+  "src/engine/culture/exposure.ts": {
+    "statements": 92,
+    "branches": 88,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/culture/index.ts": {
+    "statements": 0,
+    "branches": 0,
+    "functions": 0,
+    "lines": 0
+  },
+  "src/engine/culture/knacks.ts": {
+    "statements": 90,
+    "branches": 100,
+    "functions": 83,
+    "lines": 85
+  },
+  "src/engine/culture/language.ts": {
+    "statements": 88,
+    "branches": 82,
+    "functions": 90,
+    "lines": 88
+  },
+  "src/engine/dsl/conditions.ts": {
+    "statements": 96,
+    "branches": 85,
+    "functions": 98,
+    "lines": 97
+  },
+  "src/engine/dsl/effects.ts": {
+    "statements": 93,
+    "branches": 82,
+    "functions": 98,
+    "lines": 95
+  },
+  "src/engine/dsl/index.ts": {
+    "statements": 0,
+    "branches": 0,
+    "functions": 0,
+    "lines": 0
+  },
+  "src/engine/dsl/limits.ts": {
+    "statements": 76,
+    "branches": 73,
+    "functions": 42,
+    "lines": 76
+  },
+  "src/engine/dsl/types.ts": {
+    "statements": 0,
+    "branches": 0,
+    "functions": 0,
+    "lines": 0
+  },
+  "src/engine/economy/audit.ts": {
+    "statements": 92,
+    "branches": 82,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/economy/balance.ts": {
+    "statements": 94,
+    "branches": 82,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/economy/index.ts": {
+    "statements": 0,
+    "branches": 0,
+    "functions": 0,
+    "lines": 0
+  },
+  "src/engine/economy/inventory.ts": {
+    "statements": 100,
+    "branches": 100,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/economy/market.ts": {
+    "statements": 89,
+    "branches": 71,
+    "functions": 90,
+    "lines": 92
+  },
+  "src/engine/economy/transport.ts": {
+    "statements": 97,
+    "branches": 90,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/geo/curve.ts": {
+    "statements": 95,
+    "branches": 83,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/geo/data.ts": {
+    "statements": 100,
+    "branches": 0,
+    "functions": 0,
+    "lines": 100
+  },
+  "src/engine/geo/index.ts": {
+    "statements": 84,
+    "branches": 76,
+    "functions": 87,
+    "lines": 90
+  },
+  "src/engine/honor/engine.ts": {
+    "statements": 90,
+    "branches": 73,
+    "functions": 80,
+    "lines": 96
+  },
+  "src/engine/honor/index.ts": {
+    "statements": 0,
+    "branches": 0,
+    "functions": 0,
+    "lines": 0
+  },
+  "src/engine/honor/schema.ts": {
+    "statements": 100,
+    "branches": 0,
+    "functions": 0,
+    "lines": 100
+  },
+  "src/engine/journal/index.ts": {
+    "statements": 0,
+    "branches": 0,
+    "functions": 0,
+    "lines": 0
+  },
+  "src/engine/journal/readModels.ts": {
+    "statements": 90,
+    "branches": 81,
+    "functions": 95,
+    "lines": 94
+  },
+  "src/engine/kernel/commands.ts": {
+    "statements": 100,
+    "branches": 100,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/kernel/context.ts": {
+    "statements": 0,
+    "branches": 0,
+    "functions": 0,
+    "lines": 0
+  },
+  "src/engine/kernel/events.ts": {
+    "statements": 100,
+    "branches": 100,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/kernel/ids.ts": {
+    "statements": 100,
+    "branches": 100,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/kernel/index.ts": {
+    "statements": 0,
+    "branches": 0,
+    "functions": 0,
+    "lines": 0
+  },
+  "src/engine/kernel/newGame.ts": {
+    "statements": 100,
+    "branches": 100,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/kernel/reduce.ts": {
+    "statements": 87,
+    "branches": 77,
+    "functions": 100,
+    "lines": 96
+  },
+  "src/engine/narrative/arcs.ts": {
+    "statements": 93,
+    "branches": 82,
+    "functions": 100,
+    "lines": 95
+  },
+  "src/engine/narrative/audit.ts": {
+    "statements": 83,
+    "branches": 77,
+    "functions": 90,
+    "lines": 89
+  },
+  "src/engine/narrative/culture.ts": {
+    "statements": 89,
+    "branches": 76,
+    "functions": 81,
+    "lines": 92
+  },
+  "src/engine/narrative/dialogue.ts": {
+    "statements": 93,
+    "branches": 89,
+    "functions": 100,
+    "lines": 99
+  },
+  "src/engine/narrative/director.ts": {
+    "statements": 84,
+    "branches": 77,
+    "functions": 90,
+    "lines": 95
+  },
+  "src/engine/narrative/families.ts": {
+    "statements": 87,
+    "branches": 81,
+    "functions": 100,
+    "lines": 89
+  },
+  "src/engine/narrative/flags.ts": {
+    "statements": 100,
+    "branches": 75,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/narrative/index.ts": {
+    "statements": 0,
+    "branches": 0,
+    "functions": 0,
+    "lines": 0
+  },
+  "src/engine/narrative/itinerary.ts": {
+    "statements": 82,
+    "branches": 70,
+    "functions": 90,
+    "lines": 91
+  },
+  "src/engine/narrative/journey.ts": {
+    "statements": 92,
+    "branches": 77,
+    "functions": 93,
+    "lines": 96
+  },
+  "src/engine/narrative/memory.ts": {
+    "statements": 92,
+    "branches": 77,
+    "functions": 66,
+    "lines": 95
+  },
+  "src/engine/narrative/promises.ts": {
+    "statements": 100,
+    "branches": 100,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/narrative/reactions.ts": {
+    "statements": 93,
+    "branches": 86,
+    "functions": 100,
+    "lines": 97
+  },
+  "src/engine/narrative/recognition.ts": {
+    "statements": 76,
+    "branches": 68,
+    "functions": 100,
+    "lines": 81
+  },
+  "src/engine/narrative/scheduler.ts": {
+    "statements": 83,
+    "branches": 72,
+    "functions": 87,
+    "lines": 85
+  },
+  "src/engine/narrative/storylets.ts": {
+    "statements": 96,
+    "branches": 94,
+    "functions": 100,
+    "lines": 96
+  },
+  "src/engine/narrative/validate.ts": {
+    "statements": 85,
+    "branches": 79,
+    "functions": 100,
+    "lines": 85
+  },
+  "src/engine/power/index.ts": {
+    "statements": 0,
+    "branches": 0,
+    "functions": 0,
+    "lines": 0
+  },
+  "src/engine/power/record.ts": {
+    "statements": 100,
+    "branches": 0,
+    "functions": 0,
+    "lines": 100
+  },
+  "src/engine/power/schema.ts": {
+    "statements": 100,
+    "branches": 71,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/power/state.ts": {
+    "statements": 93,
+    "branches": 76,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/qa/continuity.ts": {
+    "statements": 97,
+    "branches": 90,
+    "functions": 93,
+    "lines": 100
+  },
+  "src/engine/qa/index.ts": {
+    "statements": 0,
+    "branches": 0,
+    "functions": 0,
+    "lines": 0
+  },
+  "src/engine/qa/inspect.ts": {
+    "statements": 75,
+    "branches": 45,
+    "functions": 68,
+    "lines": 75
+  },
+  "src/engine/qa/long-run.ts": {
+    "statements": 70,
+    "branches": 46,
+    "functions": 78,
+    "lines": 76
+  },
+  "src/engine/rng/index.ts": {
+    "statements": 0,
+    "branches": 0,
+    "functions": 0,
+    "lines": 0
+  },
+  "src/engine/rng/streams.ts": {
+    "statements": 97,
+    "branches": 92,
+    "functions": 100,
+    "lines": 97
+  },
+  "src/engine/save/index.ts": {
+    "statements": 0,
+    "branches": 0,
+    "functions": 0,
+    "lines": 0
+  },
+  "src/engine/save/migrations.ts": {
+    "statements": 94,
+    "branches": 88,
+    "functions": 97,
+    "lines": 97
+  },
+  "src/engine/save/serialize.ts": {
+    "statements": 89,
+    "branches": 84,
+    "functions": 85,
+    "lines": 89
+  },
+  "src/engine/society/access.ts": {
+    "statements": 100,
+    "branches": 100,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/society/factions.ts": {
+    "statements": 100,
+    "branches": 66,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/society/index.ts": {
+    "statements": 0,
+    "branches": 0,
+    "functions": 0,
+    "lines": 0
+  },
+  "src/engine/society/obligations.ts": {
+    "statements": 94,
+    "branches": 92,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/society/passes.ts": {
+    "statements": 100,
+    "branches": 100,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/state/arcKnown.ts": {
+    "statements": 100,
+    "branches": 0,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/state/clone.ts": {
+    "statements": 100,
+    "branches": 100,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/state/collapse.ts": {
+    "statements": 90,
+    "branches": 72,
+    "functions": 80,
+    "lines": 95
+  },
+  "src/engine/state/difficulty.ts": {
+    "statements": 100,
+    "branches": 50,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/state/honor.ts": {
+    "statements": 100,
+    "branches": 100,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/state/index.ts": {
+    "statements": 0,
+    "branches": 0,
+    "functions": 0,
+    "lines": 0
+  },
+  "src/engine/state/initial.ts": {
+    "statements": 83,
+    "branches": 100,
+    "functions": 50,
+    "lines": 83
+  },
+  "src/engine/state/protagonist.ts": {
+    "statements": 100,
+    "branches": 0,
+    "functions": 0,
+    "lines": 100
+  },
+  "src/engine/state/run.ts": {
+    "statements": 100,
+    "branches": 100,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/state/schema.ts": {
+    "statements": 97,
+    "branches": 78,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/state/stats.ts": {
+    "statements": 100,
+    "branches": 87,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/state/validate.ts": {
+    "statements": 100,
+    "branches": 100,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/testing/content.ts": {
+    "statements": 88,
+    "branches": 75,
+    "functions": 83,
+    "lines": 87
+  },
+  "src/engine/testing/fixtures.ts": {
+    "statements": 82,
+    "branches": 76,
+    "functions": 78,
+    "lines": 84
+  },
+  "src/engine/testing/index.ts": {
+    "statements": 0,
+    "branches": 0,
+    "functions": 0,
+    "lines": 0
+  },
+  "src/engine/testing/scenario.ts": {
+    "statements": 89,
+    "branches": 76,
+    "functions": 95,
+    "lines": 93
+  },
+  "src/engine/text/beats.ts": {
+    "statements": 100,
+    "branches": 100,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/text/hash.ts": {
+    "statements": 100,
+    "branches": 0,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/time/advance.ts": {
+    "statements": 100,
+    "branches": 100,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/time/calendar.ts": {
+    "statements": 100,
+    "branches": 100,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/time/index.ts": {
+    "statements": 0,
+    "branches": 0,
+    "functions": 0,
+    "lines": 0
+  },
+  "src/engine/time/timeline.ts": {
+    "statements": 78,
+    "branches": 70,
+    "functions": 75,
+    "lines": 85
+  },
+  "src/engine/time/weather.ts": {
+    "statements": 90,
+    "branches": 88,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/version.ts": {
+    "statements": 100,
+    "branches": 0,
+    "functions": 0,
+    "lines": 100
+  },
+  "src/engine/views/ambient.ts": {
+    "statements": 89,
+    "branches": 78,
+    "functions": 100,
+    "lines": 96
+  },
+  "src/engine/views/contracts.ts": {
+    "statements": 95,
+    "branches": 75,
+    "functions": 100,
+    "lines": 95
+  },
+  "src/engine/views/crime.ts": {
+    "statements": 73,
+    "branches": 64,
+    "functions": 72,
+    "lines": 81
+  },
+  "src/engine/views/day.ts": {
+    "statements": 100,
+    "branches": 87,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/views/destination.ts": {
+    "statements": 90,
+    "branches": 86,
+    "functions": 95,
+    "lines": 98
+  },
+  "src/engine/views/index.ts": {
+    "statements": 0,
+    "branches": 0,
+    "functions": 0,
+    "lines": 0
+  },
+  "src/engine/views/journey.ts": {
+    "statements": 100,
+    "branches": 70,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/views/map.ts": {
+    "statements": 90,
+    "branches": 67,
+    "functions": 96,
+    "lines": 96
+  },
+  "src/engine/views/objects.ts": {
+    "statements": 100,
+    "branches": 89,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/views/self.ts": {
+    "statements": 91,
+    "branches": 62,
+    "functions": 86,
+    "lines": 90
+  },
+  "src/engine/views/threads.ts": {
+    "statements": 94,
+    "branches": 82,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/wild/engine.ts": {
+    "statements": 78,
+    "branches": 78,
+    "functions": 77,
+    "lines": 82
+  },
+  "src/engine/wild/index.ts": {
+    "statements": 0,
+    "branches": 0,
+    "functions": 0,
+    "lines": 0
+  },
+  "src/engine/wild/schema.ts": {
+    "statements": 100,
+    "branches": 0,
+    "functions": 0,
+    "lines": 100
+  },
+  "src/engine/world/dayContext.ts": {
+    "statements": 82,
+    "branches": 70,
+    "functions": 78,
+    "lines": 88
+  },
+  "src/engine/world/facts.ts": {
+    "statements": 88,
+    "branches": 76,
+    "functions": 93,
+    "lines": 94
+  },
+  "src/engine/world/hazard.ts": {
+    "statements": 93,
+    "branches": 75,
+    "functions": 100,
+    "lines": 96
+  },
+  "src/engine/world/index.ts": {
+    "statements": 0,
+    "branches": 0,
+    "functions": 0,
+    "lines": 0
+  },
+  "src/engine/world/knowledge.ts": {
+    "statements": 92,
+    "branches": 85,
+    "functions": 100,
+    "lines": 100
+  },
+  "src/engine/world/propagation.ts": {
+    "statements": 91,
+    "branches": 83,
+    "functions": 100,
+    "lines": 98
+  },
+  "src/engine/world/routes.ts": {
+    "statements": 90,
+    "branches": 80,
+    "functions": 100,
+    "lines": 92
+  },
+  "src/engine/world/rumors.ts": {
+    "statements": 90,
+    "branches": 63,
+    "functions": 75,
+    "lines": 93
+  },
+  "src/engine/world/survival.ts": {
+    "statements": 90,
+    "branches": 77,
+    "functions": 100,
+    "lines": 95
+  },
+  "src/engine/world/unknown.ts": {
+    "statements": 79,
+    "branches": 67,
+    "functions": 80,
+    "lines": 86
+  }
+}

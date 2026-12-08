@@ -10,7 +10,7 @@
 import type { ContentIndex } from '../content'
 import { thresholdsOrDefault, tierForXp } from '../culture'
 import type { GameState } from '../state'
-import { formatDate, parseDate } from '../time'
+import { formatDate, parseDate, tryParseDate } from '../time'
 
 export type ContinuitySeverity = 'error' | 'warning'
 
@@ -210,7 +210,9 @@ function checkAges(state: GameState, index: ContentIndex, findings: ContinuityFi
   for (const [id, runtime] of Object.entries(state.narrative.characterStates)) {
     const character = index.characters.get(id)
     if (!character?.born) continue
-    const bornDay = parseDate(character.born)
+    // A malformed date is content the linter already rejects; continuity reports what it
+    // can and must not throw in the middle of a long run, so it reuses the lenient parse.
+    const bornDay = tryParseDate(character.born)
     if (bornDay === null) continue
     const present = runtime.status === 'alive' && index.destinations.has(runtime.location)
     if (present && bornDay > todayDay) {

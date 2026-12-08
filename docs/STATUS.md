@@ -2,8 +2,9 @@
 
 **Updated:** 2026-12-08 · **Phase:** M10, Egypt (M9i closed)
 
-**Health:** `pnpm check` is 49/49 gates green: 2,961 tests in 175 files, a coverage floor
-(77.2% statements, 77.7% branches, 92.1% functions, 78.9% lines) enforced inside the gate,
+**Health:** `pnpm check` is 48/48 gates green: 2,993 tests in 178 files, a **per-module**
+coverage floor for all 127 engine modules (77.99% statements, 78.88% branches, 93.27%
+functions, 79.72% lines overall; lowest module 70.73%) enforced inside the gate,
 `ui:check` 0
 problems on eight current surfaces at 1280 and 768, `ui:a11y` 0 problems on 26 rendered
 surfaces at both widths (1,201 text pairs at rest — HTML and SVG alike — 2,613 re-read with
@@ -34,8 +35,10 @@ packages were added with their justification: **`eslint-plugin-react-hooks`** (R
 it found three `set-state-in-effect` errors and four stale effect dependency arrays in the UI, all
 fixed) and **`@vitest/coverage-v8`** (the Vite config already declared
 `coverage.include: ['src/engine/**']` but the provider was absent, so `--coverage` failed; it now
-reports **77.2% statements / 77.8% branches / 92.1% functions** over the engine, and its
-thresholds are enforced by the `test:coverage` gate, so those figures can only rise).
+reports **77.99% statements / 78.88% branches / 93.27% functions** over the engine; the
+`test:coverage` gate enforces a floor per module — generated from a real run by
+`pnpm coverage:floors` into `tools/coverage-thresholds.json` — so neither the total nor any
+single module can slide).
 `pnpm deps:audit` reports **no known vulnerabilities**: two advisories under ESLint's tree
 (a critical and a high in `cross-spawn`, a low in `minimatch`) were pinned to their patched
 releases in `pnpm.overrides` — dev-only, and now clean.
@@ -76,7 +79,7 @@ the claim it proves — and `ui:capture` also captures the crossing, scene, peop
 settings sheets. `map:capture` photographs the quarter's focus and selected cues (real Tab presses
 and a real click), the world chart's fog-target cue, and a keyboard mark made with a real Enter,
 because the contrast rule computes those colours without ever looking at a pixel; all 22 map images
-reproduce byte-identically, so no committed map capture shows the old colours. Reaudited on this tree: `pnpm check` 49/49, **2,961 tests in 175 files**,
+reproduce byte-identically, so no committed map capture shows the old colours. Reaudited on this tree: `pnpm check` 48/48, **2,993 tests in 178 files**,
 `pnpm build` CSS 107.37 kB / 22.07 kB gzip and JS 246.70 kB gzip, `pnpm perf:budget` 5/5 at
 245,075 B, `format:check` clean, `map:accuracy` 0 problems (10 places, 7 local waters, 8 terrain
 patches, 388 fog cells), `road:audit` 0 (12 archetypes, 36 variants, 9 routes), `explore:audit` 0

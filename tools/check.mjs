@@ -17,7 +17,9 @@ import { availableParallelism } from 'node:os'
 const TASKS = [
   'typecheck',
   'lint',
-  'test',
+  // One suite run, with coverage on: it reports the test totals and enforces the
+  // per-module floors. A second, coverage-less run would double the workers on the
+  // machine for the same result, which is the contention the worker budget exists to avoid.
   'test:coverage',
   'content:lint',
   'art:ledger --check',
@@ -112,8 +114,6 @@ function stripAnsi(value) {
 }
 
 function commandFor(task) {
-  // The coverage gate runs the same suite with instrumentation; it gets the same worker
-  // budget so the two do not each claim the whole machine.
   if (task === 'test') return `${pnpm} run test -- --maxWorkers=${testWorkers}`
   if (task === 'test:coverage') return `${pnpm} run test:coverage -- --maxWorkers=${testWorkers}`
   if (task === 'art:ledger --check') return `${pnpm} run art:ledger -- --check`

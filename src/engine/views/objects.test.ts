@@ -4,7 +4,7 @@ import { evaluateCondition, runEffects } from '../dsl'
 import { RngCursor } from '../rng'
 import { createInitialState, type GameState } from '../state'
 import { stubContent, testContent } from '../testing'
-import { deriveObjects, objectPlacement } from './objects'
+import { deriveObjects, objectHolderLabel, objectPlacement } from './objects'
 
 const OBJECT = 'obj.test.letter'
 
@@ -36,6 +36,61 @@ describe('object truth and knowledge', () => {
       learnedFrom: 'told',
       condition: 'sound',
     })
+  })
+
+  it('labels a holder as you, a person, a faction, a place, or nowhere', () => {
+    const index = testContent()
+
+    expect(objectHolderLabel(index, { kind: 'player' }, undefined)).toBe('You')
+    expect(
+      objectHolderLabel(index, { kind: 'character', id: 'char.ugarit.amnit' }, undefined),
+    ).toBe('Amnit')
+    expect(
+      objectHolderLabel(index, { kind: 'faction', id: 'faction.ugarit.palace' }, undefined),
+    ).not.toMatch(/faction\./)
+    expect(objectHolderLabel(index, { kind: 'place', id: 'dest.ugarit' }, undefined)).toBe('Ugarit')
+    expect(objectHolderLabel(index, undefined, 'dest.ugarit')).toBe('Ugarit')
+    expect(objectHolderLabel(index, undefined, undefined)).toBe('Nowhere you can name')
+  })
+
+  it('prefers a saved placement over the authored one, condition included', () => {
+    const index = testContent()
+    const current = state()
+    current.world.objects.push({ id: OBJECT, holder: { kind: 'player' }, condition: 'worn' })
+    current.knowledge.objects[OBJECT] = { learnedAt: 1, source: 'witnessed' }
+
+    expect(objectPlacement(index, current, OBJECT)).toMatchObject({
+      holder: { kind: 'player' },
+      condition: 'worn',
+    })
+    expect(deriveObjects(index, current)[0]).toMatchObject({ holder: 'You', condition: 'worn' })
+  })
+
+  it('has no placement for an object the pack does not define', () => {
+    expect(objectPlacement(testContent(), state(), 'obj.ghost')).toBeUndefined()
+  })
+
+  it('orders known objects by name and skips one the pack no longer defines', () => {
+    const index = testContent()
+    const current = state()
+    index.objects.set('obj.test.ring', {
+      id: 'obj.test.ring',
+      pack: 'pack.test',
+      contentVersion: 1,
+      name: 'A copper ring',
+      description: 'A ring of hammered copper.',
+      kind: 'writing',
+      holder: { kind: 'player' },
+      provenance: { confidence: 'fictional', sources: [], notes: 'Objects fixture.' },
+    })
+    current.knowledge.objects[OBJECT] = { learnedAt: 1, source: 'told' }
+    current.knowledge.objects['obj.test.ring'] = { learnedAt: 2, source: 'witnessed' }
+    current.knowledge.objects['obj.ghost'] = { learnedAt: 3, source: 'told' }
+
+    expect(deriveObjects(index, current).map((entry) => entry.name)).toEqual([
+      'A copper ring',
+      'A test letter',
+    ])
   })
 
   it('learns and moves an object through the DSL, with events', () => {

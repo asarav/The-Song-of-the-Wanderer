@@ -6096,6 +6096,40 @@ offscreen" is outside the viewport (-9781,197–-9649,229 in 1280×900)`).
   `factionControl` now name the id they could not find, which is what the trace and the tests read.
 - Coverage is enforced, not reported: `coverage.thresholds` in `vite.config.ts` sits at the achieved
   figures (77.2 / 77.7 / 92.1 / 78.9) and `test:coverage` is a gate in `tools/check.mjs` with the
-  same worker budget as `test`. The gate is 49 now. A run with `--coverage.thresholds.statements=99`
+  same worker budget as `test`. The gate went to 49 with it, then back to 48 when the two suite
+  runs were consolidated into one (see the per-module entry below). A run with
+  `--coverage.thresholds.statements=99`
   exits 1, so a slide fails `pnpm check`; the two statements left uncovered are the unreachable
   `payload.to !==` type guards.
+
+### Per-module coverage floors, 2026-12-08
+
+- A total floor can hide a module sliding while another rises, so the floor is now per module:
+  `tools/coverage-floors.ts` reads the last run's `coverage/coverage-summary.json` and writes
+  `tools/coverage-thresholds.json` (127 modules; each floor is the measured percentage rounded
+  down to a whole point), and `vite.config.ts` spreads it into `coverage.thresholds`. The only
+  margin is the fraction below the next point — enough for the V8 instrumenter differences
+  between a local Node 24 and CI's Node 22, not enough to hide a full-point slide. Coverage now
+  emits `json-summary` by default so the generator always has its input.
+- Five modules sat below the bar of 70% statements and 45% branches the rest of the engine
+  clears, and each was raised with behaviour tests rather than filler: `ids.ts` 15.4%→100 (the id
+  helpers, and `idSegment`'s impossible empty-array branch removed), `economy/balance.ts`
+  61.1%→94.4 (the regional price bands, the shipped contract rewards and language exposure),
+  `economy/inventory.ts` 62.5%→100 (cargo quantity, weight, capacity, fits, what is sellable),
+  `views/objects.ts` 62.5%→100 (holder labels, saved placement over authored, ordering, an object
+  the pack dropped), `qa/continuity.ts` 67.9%→97.2 (fact contradictions, dead and misplaced
+  speakers, journey ends and closed roads, language tiers, duplicate placements, birth windows,
+  arcs gone or stranded, duplicate places, market rows and modes).
+- That last set found a real defect: `checkAges` used `parseDate` on a character's `born` and threw
+  a `RangeError` on an unreadable date, in a tool whose job is to report rather than crash mid-run.
+  It now uses `tryParseDate` and skips, which is what the null guard had always intended.
+- Tree totals are 77.99% statements, 78.88% branches, 93.27% functions, 79.72% lines on 2,993
+  tests in 178 files. The lowest module is `qa/long-run.ts` at 70.73%, a QA simulator whose
+  uncovered lines are report formatting and its 30-second budget branch; no module is an outlier
+  against the 70/45 bar.
+- Enforcement was proven on the real gate, not assumed: raising `propagation.ts`'s statements floor
+  to 99 in the generated file made `pnpm check` report `FAIL test:coverage` and a non-zero exit, with
+  `ERROR: Coverage for statements (91.14%) does not meet "src/engine/world/propagation.ts" threshold
+(99%)`; regenerating the floors and rerunning gave a full green gate. The suite now runs
+  once inside the gate with coverage on (`test:coverage`), not twice, which removed the worker
+  contention that had made one content test flake.
