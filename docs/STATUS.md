@@ -2,9 +2,10 @@
 
 **Updated:** 2026-12-08 · **Phase:** M10, Egypt (M9i closed)
 
-**Health:** `pnpm check` is 48/48 gates green: 2,993 tests in 178 files, a **per-module**
+**Health:** `pnpm check` is 49/49 gates green: 2,993 tests in 178 files, a **per-module**
 coverage floor for all 127 engine modules (77.99% statements, 78.88% branches, 93.27%
-functions, 79.72% lines overall; lowest module 70.73%) enforced inside the gate,
+functions, 79.72% lines overall; lowest module 70.73%) enforced inside the gate, and
+`coverage:registry` fails if any engine file has no floor or the floors list a file that is gone,
 `ui:check` 0
 problems on eight current surfaces at 1280 and 768, `ui:a11y` 0 problems on 26 rendered
 surfaces at both widths (1,201 text pairs at rest — HTML and SVG alike — 2,613 re-read with
@@ -79,7 +80,7 @@ the claim it proves — and `ui:capture` also captures the crossing, scene, peop
 settings sheets. `map:capture` photographs the quarter's focus and selected cues (real Tab presses
 and a real click), the world chart's fog-target cue, and a keyboard mark made with a real Enter,
 because the contrast rule computes those colours without ever looking at a pixel; all 22 map images
-reproduce byte-identically, so no committed map capture shows the old colours. Reaudited on this tree: `pnpm check` 48/48, **2,993 tests in 178 files**,
+reproduce byte-identically, so no committed map capture shows the old colours. Reaudited on this tree: `pnpm check` 49/49, **2,993 tests in 178 files**,
 `pnpm build` CSS 107.37 kB / 22.07 kB gzip and JS 246.70 kB gzip, `pnpm perf:budget` 5/5 at
 245,075 B, `format:check` clean, `map:accuracy` 0 problems (10 places, 7 local waters, 8 terrain
 patches, 388 fog cells), `road:audit` 0 (12 archetypes, 36 variants, 9 routes), `explore:audit` 0

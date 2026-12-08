@@ -21,6 +21,8 @@ const TASKS = [
   // per-module floors. A second, coverage-less run would double the workers on the
   // machine for the same result, which is the contention the worker budget exists to avoid.
   'test:coverage',
+  // A file added after the floors were generated would otherwise have no floor to fail.
+  'coverage:registry',
   'content:lint',
   'art:ledger --check',
   'art:ownership',
