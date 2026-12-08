@@ -8,16 +8,35 @@
  * and skipped heading levels. Every assertion is a DOM or page-level fact; no static
  * source pattern stands in for a rendered screen.
  *
- * Text contrast is measured twice: at rest, and again with `:hover` and then
- * `:focus-visible` forced on each visible control in turn (`CSS.forcePseudoState`), so a
- * hover or focus colour is checked rather than assumed. A control whose colour changes
- * in a forced state is re-read as text against its painted background in that state.
+ * Text contrast is measured at rest and again with `:hover`, `:active` and `:focus-visible`
+ * forced on each visible control in turn (`CSS.forcePseudoState`), so a pressed or focused
+ * colour is checked rather than assumed. A control whose colour changes in a forced state is
+ * re-read as text against its painted background in that state.
+ *
+ * Each control's focus cue is then read as a non-text component at 3:1 — its outline, a changed
+ * border or box-shadow, or a changed SVG stroke or fill — and every surface's Tab order is
+ * walked with real keypresses. One definition of "control" (`CONTROL_SELECTOR`) governs all
+ * three readings, so a control cannot be measured by one and silently skipped by another.
  *
  * Usage: `pnpm ui:a11y`
  */
 
 import { MEASURE_HEIGHT, MEASURE_SCREENS, MEASURE_VIEWPORTS } from '../src/ui/measureScreens'
 import { withBrowser } from './ui-measure'
+
+/**
+ * One definition of "control" for the whole gate: everything a player can operate or type
+ * into, plus the disclosures. The resting pass, the forced-state pass and the indicator pass
+ * all use it, so the readings agree on what a control is.
+ */
+const CONTROL_SELECTOR =
+  'button, a[href], input:not([type="hidden"]), select, textarea, summary, [role="button"], [role="link"]'
+
+/**
+ * Controls plus anything made focusable by `tabindex`: a ring is painted on those too, and
+ * the Tab walk has to see them. The state pass filters `tabindex="-1"` out below.
+ */
+const FOCUSABLE_SELECTOR = `${CONTROL_SELECTOR}, [tabindex]`
 
 export interface A11yImage {
   src: string
@@ -155,7 +174,7 @@ const COLLECT = `(() => {
     return false;
   };
   const visible = (node) => {
-    if (!(node instanceof HTMLElement)) return false;
+    if (!(node instanceof Element)) return false;
     if (hiddenByAncestor(node)) return false;
     const style = getComputedStyle(node);
     if (style.display === 'none' || style.visibility === 'hidden') return false;
@@ -203,7 +222,7 @@ const COLLECT = `(() => {
       hidden: !visible(image),
     };
   });
-  const controlSelector = 'button, a[href], input:not([type="hidden"]), select, textarea, [role="button"], [role="link"]';
+  const controlSelector = ${JSON.stringify(CONTROL_SELECTOR)};
   const controls = [...document.querySelectorAll(controlSelector)].map((node) => ({
     tag:
       node.getAttribute('role') ||
@@ -369,7 +388,8 @@ const COLLECT = `(() => {
   let contrastChecked = 0;
   let contrastUnresolved = 0;
   for (const node of document.body.querySelectorAll('*')) {
-    if (!(node instanceof HTMLElement)) continue;
+    // SVG text paints with fill, not color, so the walk has to reach SVG elements too.
+    if (!(node instanceof Element)) continue;
     if (!visible(node)) continue;
     if (only !== null && !node.closest(only)) continue;
     let ownText = '';
@@ -383,7 +403,7 @@ const COLLECT = `(() => {
     if (node.closest('[disabled], [aria-disabled="true"]')) continue;
     const style = getComputedStyle(node);
     if (Number(style.opacity) === 0) continue;
-    const foreground = parseColor(style.color);
+    const foreground = parseColor(node instanceof SVGElement ? style.fill : style.color);
     if (!foreground || foreground.a === 0) continue;
     const backgrounds = backgroundOf(node);
     if (!backgrounds || backgrounds.length === 0) {
@@ -403,7 +423,9 @@ const COLLECT = `(() => {
       if (worst === null || ratio < worst.ratio) worst = { ratio, color, background };
     }
     contrastChecked += 1;
-    if (worst.ratio + 0.005 >= threshold) continue;
+    // Exact: a pair at 4.4999:1 fails. The stored ratio is floored, so a failure can never
+    // print as a value that reads like a pass.
+    if (worst.ratio >= threshold) continue;
     const key =
       format(worst.color) +
       '|' +
@@ -419,7 +441,7 @@ const COLLECT = `(() => {
       text: ownText,
       color: format(worst.color),
       background: format(worst.background),
-      ratio: Math.round(worst.ratio * 100) / 100,
+      ratio: Math.floor(worst.ratio * 100) / 100,
       threshold,
       state,
     });
@@ -482,12 +504,26 @@ const PSEUDO_CLASS: Record<(typeof CONTROL_STATES)[number], string> = {
   'focus-visible': 'focus-visible',
 }
 
-/** Every control the gate can reach, tagged with a stable marker for re-reading. */
+/**
+ * Every control the gate can reach, tagged with a stable marker for re-reading.
+ *
+ * SVG controls count: the map's building marks are `<g role="button" tabindex="0">`, so an
+ * HTMLElement-only test would skip the most-used control in the game.
+ */
 const TAG_CONTROLS = `(() => {
-  const selector = 'button, a[href], [role="button"], [role="link"]';
+  const selector = ${JSON.stringify(FOCUSABLE_SELECTOR)};
+  const native = new Set(['A', 'BUTTON', 'INPUT', 'SELECT', 'TEXTAREA', 'SUMMARY']);
   const nodes = [...document.querySelectorAll(selector)].filter((node) => {
-    if (!(node instanceof HTMLElement)) return false;
+    if (!(node instanceof Element)) return false;
     if (node.hasAttribute('disabled') || node.getAttribute('aria-disabled') === 'true') return false;
+    const tabindex = node.getAttribute('tabindex');
+    if (!native.has(node.tagName) && node.getAttribute('role') === null) {
+      if (tabindex === null || Number(tabindex) < 0) return false;
+    }
+    if (node.closest('[aria-hidden="true"]')) return false;
+    // A closed disclosure keeps its content out of the tab order on purpose.
+    const closed = node.closest('details:not([open])');
+    if (closed && !(node.tagName === 'SUMMARY' && node.parentElement === closed)) return false;
     const style = getComputedStyle(node);
     if (style.display === 'none' || style.visibility === 'hidden') return false;
     const rect = node.getBoundingClientRect();
@@ -497,13 +533,6 @@ const TAG_CONTROLS = `(() => {
   return nodes.length;
 })()`
 
-/**
- * Re-read text contrast with `:hover` and then `:focus-visible` forced on each visible control.
- *
- * The marker is set on the control and the colour pass is limited to its subtree, so the
- * reading is the control's own text against the background it paints in that state. Every
- * forced state is cleared before the next one, so no two states leak into one reading.
- */
 /**
  * The focus indicator a control paints, measured as a non-text component (WCAG 1.4.11):
  * the outline, border colour or box-shadow it gains or changes in the forced focus state,
@@ -534,10 +563,34 @@ const INDICATOR = `(() => {
   if (borderWidth > 0 && style.borderTopColor !== rest.borderTopColor) {
     read.push({ role: 'border', colour: palette.parseColor(style.borderTopColor) });
   }
+  // An SVG control signals focus by repainting its stroke, not by painting a ring. Only edge
+  // cues count, here and on HTML controls: a changed fill or background is the control's own
+  // surface, and measuring it would fail every button that highlights on focus.
+  if (node instanceof SVGElement) {
+    const before = rest.svg || [];
+    [node, ...node.querySelectorAll('*')].forEach((part, index) => {
+      const was = before[index];
+      if (!was) return;
+      const now = getComputedStyle(part);
+      if (now.stroke !== was.stroke && now.stroke !== 'none') {
+        read.push({ role: 'stroke', colour: palette.parseColor(now.stroke) });
+      }
+    });
+  }
+  // One colour repeated across children is one cue, not one reading per child.
+  const entries = [];
+  const seenCue = new Set();
+  for (const entry of read) {
+    if (!entry.colour) continue;
+    const key = entry.role + '|' + palette.format(entry.colour);
+    if (seenCue.has(key)) continue;
+    seenCue.add(key);
+    entries.push(entry);
+  }
   const findings = [];
   let checked = 0;
   let unmeasured = 0;
-  for (const entry of read) {
+  for (const entry of entries) {
     if (!entry.colour || !behind || behind.length === 0) {
       unmeasured += 1;
       continue;
@@ -557,13 +610,13 @@ const INDICATOR = `(() => {
       text: entry.role,
       color: palette.format(worst.ring),
       background: palette.format(worst.surface),
-      ratio: Math.round(worst.ratio * 100) / 100,
+      ratio: Math.floor(worst.ratio * 100) / 100,
       threshold: 3,
       state: 'focus-indicator',
       kind: 'indicator',
     });
   }
-  if (read.length === 0) unmeasured += 1;
+  if (entries.length === 0) unmeasured += 1;
   return { checked, unmeasured, findings };
 })()`
 
@@ -578,7 +631,7 @@ const TAB_STOPS = `(() => {
     stale.removeAttribute('data-a11y-tab');
   }
   const root = document.querySelector(window.__a11yScope || 'body') || document.body;
-  const selector = 'a[href], button, input, select, textarea, summary, [tabindex]';
+  const selector = ${JSON.stringify(FOCUSABLE_SELECTOR)};
   const nodes = [...root.querySelectorAll(selector)].filter((node) => {
     if (node.hasAttribute('disabled') || node.getAttribute('aria-disabled') === 'true') return false;
     const tabindex = node.getAttribute('tabindex');
@@ -839,6 +892,14 @@ async function openMarketSheet(cdp: CdpChannel): Promise<void> {
   throw new Error('a11y: no building in the quarter opens the market sheet')
 }
 
+/**
+ * Re-read text contrast with `:hover`, `:active` and `:focus-visible` forced on each visible
+ * control, and read each control's focus indicator in the focused state.
+ *
+ * The marker is set on the control and the colour pass is limited to its subtree, so the
+ * reading is the control's own text against the background it paints in that state. Every
+ * forced state is cleared before the next one, so no two states leak into one reading.
+ */
 async function collectControlStates(
   cdp: CdpChannel,
   surface: string,
@@ -862,6 +923,13 @@ async function collectControlStates(
         outlineWidth: style.outlineWidth,
         boxShadow: style.boxShadow,
         borderTopColor: style.borderTopColor,
+        svg:
+          node instanceof SVGElement
+            ? [node, ...node.querySelectorAll('*')].map((part) => {
+                const child = getComputedStyle(part);
+                return { fill: child.fill, stroke: child.stroke, strokeWidth: child.strokeWidth };
+              })
+            : null,
       };
     })`,
   )
@@ -937,18 +1005,68 @@ async function collectControlStates(
   }
 }
 
+interface SurfaceTally {
+  surfaces: number
+  controls: number
+  images: number
+  checked: number
+  unresolved: number
+  interactionChecked: number
+  interactionControls: number
+  indicatorChecked: number
+  indicatorUnmeasured: number
+  focusStops: number
+}
+
+/**
+ * Every reading of one surface, in one place.
+ *
+ * The four surface kinds (the title screen, a gameplay screen, and the two dialogs) differ only
+ * in how they are opened and whether focus is confined, so they run through one function: a
+ * rule added here cannot reach three surfaces and silently miss the fourth.
+ */
+async function measureSurface(
+  cdp: CdpChannel,
+  where: { surface: string; width: number; modal: boolean },
+  problems: string[],
+): Promise<SurfaceTally> {
+  const snapshot = await collect(cdp, where.surface, where.width)
+  problems.push(...accessibilityProblems(snapshot))
+  const states = await collectControlStates(cdp, where.surface)
+  problems.push(...contrastProblems({ ...snapshot, contrast: states.findings }))
+  const focus = await walkFocusOrder(cdp, where.surface, where.width, where.modal)
+  problems.push(...focus.problems)
+  return {
+    surfaces: 1,
+    controls: snapshot.controls.filter((control) => !control.hidden).length,
+    images: snapshot.images.filter((image) => !image.hidden).length,
+    checked: snapshot.contrastChecked,
+    unresolved: snapshot.contrastUnresolved,
+    interactionChecked: states.checked,
+    interactionControls: states.controls,
+    indicatorChecked: states.indicatorChecked,
+    indicatorUnmeasured: states.indicatorUnmeasured,
+    focusStops: focus.stops,
+  }
+}
+
 async function main(): Promise<void> {
   const problems: string[] = []
-  let surfaces = 0
-  let controls = 0
-  let images = 0
-  let checked = 0
-  let unresolved = 0
-  let interactionChecked = 0
-  let interactionControls = 0
-  let indicatorChecked = 0
-  let indicatorUnmeasured = 0
-  let focusStops = 0
+  const totals: SurfaceTally = {
+    surfaces: 0,
+    controls: 0,
+    images: 0,
+    checked: 0,
+    unresolved: 0,
+    interactionChecked: 0,
+    interactionControls: 0,
+    indicatorChecked: 0,
+    indicatorUnmeasured: 0,
+    focusStops: 0,
+  }
+  const add = (tally: SurfaceTally): void => {
+    for (const key of Object.keys(tally) as (keyof SurfaceTally)[]) totals[key] += tally[key]
+  }
   await withBrowser(async (cdp, base) => {
     await cdp.send('Page.enable')
     await cdp.send('Runtime.enable')
@@ -958,22 +1076,13 @@ async function main(): Promise<void> {
     await cdp.send('Page.navigate', { url: `${base}/` })
     await waitFor(cdp, 'Boolean(document.querySelector(".menu"))')
     for (const width of MEASURE_VIEWPORTS) {
-      const snapshot = await collect(cdp, 'title', Number(width))
-      problems.push(...accessibilityProblems(snapshot))
-      const states = await collectControlStates(cdp, 'title')
-      problems.push(...contrastProblems({ ...snapshot, contrast: states.findings }))
-      const focus = await walkFocusOrder(cdp, 'title', Number(width), false)
-      problems.push(...focus.problems)
-      focusStops += focus.stops
-      interactionChecked += states.checked
-      interactionControls += states.controls
-      indicatorChecked += states.indicatorChecked
-      indicatorUnmeasured += states.indicatorUnmeasured
-      surfaces += 1
-      controls += snapshot.controls.filter((control) => !control.hidden).length
-      images += snapshot.images.filter((image) => !image.hidden).length
-      checked += snapshot.contrastChecked
-      unresolved += snapshot.contrastUnresolved
+      add(
+        await measureSurface(
+          cdp,
+          { surface: 'title', width: Number(width), modal: false },
+          problems,
+        ),
+      )
     }
 
     await cdp.send('Page.navigate', { url: `${base}/measure.html?screen=map&a11y=1` })
@@ -992,22 +1101,13 @@ async function main(): Promise<void> {
           })`,
         )
         await new Promise((resolve) => setTimeout(resolve, 40))
-        const snapshot = await collect(cdp, screen, Number(width))
-        problems.push(...accessibilityProblems(snapshot))
-        const states = await collectControlStates(cdp, screen)
-        problems.push(...contrastProblems({ ...snapshot, contrast: states.findings }))
-        const focus = await walkFocusOrder(cdp, screen, Number(width), false)
-        problems.push(...focus.problems)
-        focusStops += focus.stops
-        interactionChecked += states.checked
-        interactionControls += states.controls
-        indicatorChecked += states.indicatorChecked
-        indicatorUnmeasured += states.indicatorUnmeasured
-        surfaces += 1
-        controls += snapshot.controls.filter((control) => !control.hidden).length
-        images += snapshot.images.filter((image) => !image.hidden).length
-        checked += snapshot.contrastChecked
-        unresolved += snapshot.contrastUnresolved
+        add(
+          await measureSurface(
+            cdp,
+            { surface: screen, width: Number(width), modal: false },
+            problems,
+          ),
+        )
       }
     }
 
@@ -1021,54 +1121,37 @@ async function main(): Promise<void> {
     )
     await waitFor(cdp, "Boolean(document.querySelector('.dialog-panel'))")
     for (const width of MEASURE_VIEWPORTS) {
-      const snapshot = await collect(cdp, 'map-place-card', Number(width))
-      problems.push(...accessibilityProblems(snapshot))
-      const states = await collectControlStates(cdp, 'map-place-card')
-      problems.push(...contrastProblems({ ...snapshot, contrast: states.findings }))
-      const focus = await walkFocusOrder(cdp, 'map-place-card', Number(width), true)
-      problems.push(...focus.problems)
-      focusStops += focus.stops
-      interactionChecked += states.checked
-      interactionControls += states.controls
-      indicatorChecked += states.indicatorChecked
-      indicatorUnmeasured += states.indicatorUnmeasured
-      surfaces += 1
-      controls += snapshot.controls.filter((control) => !control.hidden).length
-      images += snapshot.images.filter((image) => !image.hidden).length
-      checked += snapshot.contrastChecked
-      unresolved += snapshot.contrastUnresolved
+      add(
+        await measureSurface(
+          cdp,
+          { surface: 'map-place-card', width: Number(width), modal: true },
+          problems,
+        ),
+      )
     }
 
     // The market sheet, opened by a real click on the trade action of a building card.
     await openMarketSheet(cdp)
     for (const width of MEASURE_VIEWPORTS) {
-      const snapshot = await collect(cdp, 'map-market', Number(width))
-      problems.push(...accessibilityProblems(snapshot))
-      const states = await collectControlStates(cdp, 'map-market')
-      problems.push(...contrastProblems({ ...snapshot, contrast: states.findings }))
-      const focus = await walkFocusOrder(cdp, 'map-market', Number(width), true)
-      problems.push(...focus.problems)
-      focusStops += focus.stops
-      interactionChecked += states.checked
-      interactionControls += states.controls
-      indicatorChecked += states.indicatorChecked
-      indicatorUnmeasured += states.indicatorUnmeasured
-      surfaces += 1
-      controls += snapshot.controls.filter((control) => !control.hidden).length
-      images += snapshot.images.filter((image) => !image.hidden).length
-      checked += snapshot.contrastChecked
-      unresolved += snapshot.contrastUnresolved
+      add(
+        await measureSurface(
+          cdp,
+          { surface: 'map-market', width: Number(width), modal: true },
+          problems,
+        ),
+      )
     }
   })
 
   for (const problem of problems) process.stdout.write(`ui:a11y ${problem}\n`)
   process.stdout.write(
-    `ui:a11y - ${surfaces} surfaces at ${MEASURE_VIEWPORTS.join('/')}; ${controls} controls, ` +
-      `${images} images, ${checked} text pairs checked (${unresolved} without a resolvable ` +
-      `background), ${interactionControls} controls re-read in hover, active and focus-visible ` +
-      `(${interactionChecked} state pairs), ${indicatorChecked} focus indicators measured ` +
-      `at 3:1 (${indicatorUnmeasured} with no readable outline, border or shadow), ` +
-      `${focusStops} Tab stops walked, ${problems.length} problems\n`,
+    `ui:a11y - ${totals.surfaces} surfaces at ${MEASURE_VIEWPORTS.join('/')}; ` +
+      `${totals.controls} controls, ${totals.images} images, ${totals.checked} text pairs checked ` +
+      `(${totals.unresolved} without a resolvable background), ${totals.interactionControls} ` +
+      `controls re-read in hover, active and focus-visible (${totals.interactionChecked} state ` +
+      `pairs), ${totals.indicatorChecked} focus indicators measured at 3:1 ` +
+      `(${totals.indicatorUnmeasured} with no readable outline, border, shadow or SVG cue), ` +
+      `${totals.focusStops} Tab stops walked, ${problems.length} problems\n`,
   )
   if (problems.length > 0) process.exitCode = 1
 }

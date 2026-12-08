@@ -34,11 +34,15 @@ is amended and what is gone.
   changed box-shadow — against the background behind it at 3:1 (WCAG 1.4.11), so an
   invisible focus ring fails instead of passing unmeasured. Disabled controls are exempt;
   art that cannot be resolved to a colour, and a control with no outline, border or shadow
-  cue, are counted separately rather than assumed safe. Current run: 22 surfaces (the modal
-  place card and the market sheet included), 943 text pairs at rest plus 927 state pairs over
-  277 controls, 277 indicators measured at 3:1, 0 unresolved, 0 findings. The states this rule
-  cannot check — `:visited` colours, `::selection` and the caret, an SVG stroke cue, text over
-  artwork — are enumerated with their limits in `docs/audits/2026-12-08-audit-closure.md`.
+  cue, are counted separately rather than assumed safe. One control definition covers HTML and
+  SVG, and SVG text is read through `fill`; a control's own fill or background is not treated as
+  an indicator, for HTML and SVG alike. Current run: 22 surfaces (the modal place card and the
+  market sheet included), 1,069 text pairs at rest plus 2,421 state pairs over 377 controls, 377
+  indicators measured at 3:1, 0 unresolved, 0 findings. Text over artwork is the one state this
+  rule cannot read; `docs/audits/2026-12-08-audit-closure.md` states that limit and why
+  `:visited`, `::selection` and `caret-color` are not applicable here — no project stylesheet
+  paints them, and adding one would create an unmeasurable state the gate cannot detect, so it
+  needs a reviewed note in the same commit.
 - **Focus order.** The same run walks every surface with real Tab presses and reads
   `document.activeElement` at each stop: a stop must be visible, non-zero-sized, inside the
   viewport, in document order and inside the dialog when one is open, and the walk must reach

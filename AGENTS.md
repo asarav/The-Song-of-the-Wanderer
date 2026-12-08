@@ -59,12 +59,14 @@ Do not read the whole specification. It is 2,000 lines; grep the section you nee
   follow their authored placement rules.
 - **Health:** `pnpm check` currently passes 47/47 gates, including `ui:a11y`,
   `format:check`, `map:accuracy`, `road:audit`, `explore:audit`, `art:ownership`,
-  `guardrail-audit` and `perf:budget` (2,925 tests in 173 files; initial JS 246.61 kB gzip,
+  `guardrail-audit` and `perf:budget` (2,935 tests in 174 files; initial JS 246.61 kB gzip,
   `perf:budget` 244,990 B against the unchanged 400,000 B ceiling; the authored packs are one
   fetched `content-index.json` asset). UI layouts are measured at 1280 and 768; the accessibility
   gate renders 22 surfaces at both widths, including the modal place card and the market sheet, and
   reads text contrast at rest and with `:hover`, `:active` and `:focus-visible` forced, each
-  control's focus indicator at 3:1, and the Tab order of every surface.
+  control's focus indicator at 3:1 (outline, border, shadow or SVG stroke), and the Tab order of
+  every surface. One control definition covers HTML and SVG, so the map's `<g role="button">`
+  buildings and its `fill`-painted labels are measured rather than skipped.
 
 ---
 

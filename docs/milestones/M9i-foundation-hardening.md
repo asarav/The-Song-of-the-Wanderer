@@ -101,9 +101,13 @@ foundation milestone, not content. M10 is blocked until its exit criteria pass.
       Each was proven by breaking it — a low-contrast `:active`, a near-stone olive in the
       market (fixed at the reading ground as `--reading-olive: #565130`), a `tabIndex={1}`
       probe and an off-screen probe — and each produced a named finding before the tree was
-      restored. Current run: 22 surfaces, 943 text pairs at rest plus 927 forced-state pairs,
-      277 indicators at 3:1, 289 Tab stops, 0 unresolvable backgrounds, 0 problems. The states
-      no script can read are enumerated in `docs/audits/2026-12-08-audit-closure.md`.
+      restored. Widening the control definition to inputs, selects, text areas,
+      disclosures and the map's SVG controls found four real map defects — a 1.50:1 focus stroke,
+      a 1.50:1 selected cue, a bronze focus stroke on `.map-mark-target`, and labels at 4.31:1 —
+      and brought SVG text into the reading through `fill`. Current run: 22 surfaces, 375
+      controls, 1,069 text pairs at rest plus 2,421 forced-state pairs, 377 indicators at 3:1,
+      289 Tab stops, 0 unresolvable backgrounds, 0 problems. The states no script can read are
+      enumerated in `docs/audits/2026-12-08-audit-closure.md`.
 - [x] Record the checks in `GUARDRAILS.md` and the gate runner. `GUARDRAILS.md` lists
       exact optional properties and text contrast; both run inside `pnpm check` as
       `typecheck` and `ui:a11y`.

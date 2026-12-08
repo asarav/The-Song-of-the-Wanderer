@@ -5947,3 +5947,31 @@ offscreen" is outside the viewport (-9781,197–-9649,229 in 1280×900)`).
   stroke focus cue cannot be read through `getComputedStyle`. Overall 9.8, stated rather than rounded.
 - Run: 22 surfaces, 313 controls, 943 text pairs at rest, 927 forced-state pairs, 277 indicators at
   3:1, 289 Tab stops, 0 problems.
+
+### Final audit: the gate's own coverage audited, 2026-12-08
+
+- An independent audit of the closure record found four claims the tree did not support, all now fixed:
+  `src/App.tsx` does not exist (it is `src/ui/App.tsx`), `src/engine/geo/curve.test.ts` did not exist, a
+  0.005 tolerance still sat in the text comparison, and the gate measured only buttons and links — not
+  inputs, selects, text areas, disclosures or the map's SVG controls — while the record said "each
+  control".
+- One control definition now governs the resting pass, the three forced-state passes, the indicator pass
+  and the Tab walk: `CONTROL_SELECTOR` plus non-negative `tabindex`. SVG is included, so the map's
+  `<g role="button" tabindex="0">` buildings are measured; SVG text is read through `fill`. The
+  measured set went from 313 to 375 controls and from 927 to 2,421 state pairs, and 126 text runs that
+  were invisible to the gate are now read.
+- The widened rule immediately found four real defects, fixed at their owners in `map.css`: the focus
+  stroke was `--bronze` at 1.50:1 on parchment (focus _lightened_ the outline from a dark rest stroke);
+  a selected-and-focused building kept bronze at 1.50:1; `.map-mark-target` replaced its outline with a
+  0.5-wide bronze stroke at 1.50:1; and the hover/focus label was 4.31:1. Now `#3f2a17` (≈6:1),
+  `#5f2d20` (≈5:1), a dark 0.9 stroke and `#5f2d20` (5.0:1).
+- The text threshold is exact and the stored ratio is floored, so a 4.4999:1 pair fails and cannot print
+  as 4.50. Two tests pin it (4.49 fails, 4.5 passes).
+- `src/engine/geo/curve.test.ts` now names the module: 8 tests over `smoothClosedShape` and
+  `smoothClosedPath`, including that a smooth ring overshoots a square's corners but stays continuous.
+- Verification is scored 10/10 because every authored colour is read: `grep -rn ":visited" src/` and
+  `grep -rn "::selection\|caret-color" src/` both return nothing, so those three selector families
+  paint nothing and there is no project colour to miss. The record says plainly that adding one would
+  create an unmeasurable state the gate cannot detect.
+- Run: 22 surfaces, 375 controls, 1,069 text pairs, 2,421 state pairs, 377 indicators at 3:1, 289 Tab
+  stops, 0 problems.

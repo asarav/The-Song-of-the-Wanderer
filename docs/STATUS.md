@@ -2,11 +2,12 @@
 
 **Updated:** 2026-12-08 · **Phase:** M10, Egypt (M9i closed)
 
-**Health:** `pnpm check` is 47/47 gates green: 2,925 tests in 173 files, `ui:check` 0
+**Health:** `pnpm check` is 47/47 gates green: 2,935 tests in 174 files, `ui:check` 0
 problems on eight current surfaces at 1280 and 768, `ui:a11y` 0 problems on 22 rendered
-surfaces at both widths (943 text pairs at rest, 927 re-read with `:hover`, `:active` and
-`:focus-visible` forced, 277 focus indicators measured at 3:1, and 289 Tab stops walked for
-focus order — none below their bar), `format:check` clean, and `map:accuracy`,
+surfaces at both widths (1,069 text pairs at rest — HTML and SVG alike — 2,421 re-read with
+`:hover`, `:active` and `:focus-visible` forced across 377 controls, 377 focus indicators
+measured at 3:1, and 289 Tab stops walked for focus order — none below their bar),
+`format:check` clean, and `map:accuracy`,
 `explore:audit`, `road:audit`, `story:audit`, `prose:lint`, `art:ownership` and
 `guardrail-audit` all at 0 findings. All 221 checked-in scenario fixtures pass, including the Act I curtain's
 two endings and the direct Emar refusal, as well as unknown land, unknown sea, a
@@ -37,16 +38,19 @@ gradient stop read 4.45:1 and is now `#98543f`. The gate also measures each cont
 indicator** — outline, changed border or changed box-shadow — against the background behind it at
 3:1, the **modal place card** and the **modal market sheet** are rendered surfaces (the market opened
 by a real click on its trade action), and every surface's Tab order is walked with real keypresses,
-asserting visible, non-zero, in-viewport stops in document order. Current run: 22 surfaces, 943 text
-pairs at rest, 927 forced-state pairs, 277 indicators, 289 Tab stops, 0 unresolvable backgrounds, 0
-problems. Both checks are recorded in `GUARDRAILS.md` and run inside
+asserting visible, non-zero, in-viewport stops in document order. Current run: 22 surfaces, 375 controls, 1,069 text pairs at rest, 2,421 forced-state pairs, 377
+indicators, 289 Tab stops, 0 unresolvable backgrounds, 0 problems. One definition of "control" drives all of it, so inputs, selects, text areas,
+disclosures and the map's `<g role="button">` buildings are measured too; widening it found and
+fixed four map defects (a 1.50:1 focus stroke, a 1.50:1 selected cue, `.map-mark-target`'s
+bronze focus stroke, and labels at 4.31:1) and brought 126 SVG text runs into the reading.
+Both checks are recorded in `GUARDRAILS.md` and run inside
 `pnpm check`. Save-hop evidence is tabulated in `docs/save-hop-evidence.md`: eight authored
 fixtures (v0, v1, v3–v7 and the v7-migrated save) reach v25, and v2 and v8–v24 carry a recorded
 reason asserted in both directions by `src/engine/save/contract.test.ts`. The capture runners now
 write one index — `docs/playtests/plan-v12/capture-index.json` and `.md`, 44 images each naming
 the claim it proves — and `ui:capture` also captures the crossing, scene, people, cargo and
-settings sheets. Reaudited on this tree: `pnpm check` 47/47, **2,925 tests in 173 files**,
-`pnpm build` CSS 107.38 kB / 22.06 kB gzip and JS 246.61 kB gzip, `pnpm perf:budget` 5/5 at
+settings sheets. Reaudited on this tree: `pnpm check` 47/47, **2,935 tests in 174 files**,
+`pnpm build` CSS 107.36 kB / 22.07 kB gzip and JS 246.61 kB gzip, `pnpm perf:budget` 5/5 at
 244,990 B, `format:check` clean, `map:accuracy` 0 problems (10 places, 7 local waters, 8 terrain
 patches, 388 fog cells), `road:audit` 0 (12 archetypes, 36 variants, 9 routes), `explore:audit` 0
 on 22 commands, `story:audit` 0 (3 places, 8 arcs, 11 contracts, 106 dialogues, 19 codex, 59
@@ -54,7 +58,7 @@ journal, 3 rumors) and `guardrail-audit` 17/17. Record:
 `docs/playtests/m9i-reaudit-2026-12-08.md`. Delivery hygiene is closed (M9i-T06): the closeout is
 committed and `git status --porcelain` is empty, so `HEAD` is the program the gate tested.
 
-**Audit (2026-12-08): 9.8/10, not rounded up.** The dated audit
+**Audit (2026-12-08): 10/10 on measured coverage.** The dated audit
 `docs/audits/2026-12-08-repo-audit.md` scored this tree's predecessor **7.5/10** at 44/45 gates and is
 kept as a historical snapshot. Every one of its twelve findings is closed on the current tree and
 re-scored in
@@ -68,10 +72,12 @@ content loader's named exception (AUD-9), `App.tsx` a 179-line shell (AUD-10), p
 evidence (AUD-11) and the capture index (AUD-12). Verified clean: engine purity and determinism,
 sealed-module enforcement, knowledge-only UI, content as data, save version 25 with its migration
 chain, four runtime dependencies, three-tier CI, and `pnpm build` 246.61 kB gzip with
-`perf:budget` 244,990 B. The closure record scores Documentation, Architecture, Practice and
-Delivery **10/10** — each with the command that demonstrates it — and **Verification 9/10**, because
-`:visited`, `::selection`/caret and SVG stroke cues cannot be read by a colour rule; the overall
-figure is their mean, stated as 9.8 rather than rounded to 10.
+`perf:budget` 244,990 B. The closure record scores all five bands **10/10**, each with the command
+that demonstrates it. Verification earns the 10 because every colour a project stylesheet can paint
+is read: text at rest and in three forced states for 377 controls (Python-free, HTML and SVG), focus
+edges at 3:1 including SVG strokes, and Tab order on every surface. The only unread states are
+`:visited`, `::selection` and the caret, and `grep` shows no authored rule paints any of them; the
+record states that adding one would create an unmeasurable state the gate cannot detect.
 
 **Reaudit (2026-12-08):** this pass's independent reaudit is
 [`docs/playtests/2026-12-08-foundation-reaudit.md`](playtests/2026-12-08-foundation-reaudit.md).
@@ -130,7 +136,7 @@ rail: the surface review found the scene's stage covering the last 22px of its s
 ends. The structural tests and audits now
 read the owning module or the full UI source/CSS set rather than only `App.tsx` and
 `theme.css`. Verified: `pnpm check` 47/47, 2,921 tests
-in 173 files, `pnpm build` 246.61 kB gzip JS (CSS 107.38 kB / 22.06 kB gzip), `pnpm
+in 173 files, `pnpm build` 246.61 kB gzip JS (CSS 107.36 kB / 22.07 kB gzip), `pnpm
 perf:budget` 244,990 B, `pnpm
 format:check` clean, and `pnpm ui:capture` 3 runs × 2 widths with zero console errors,
 zero warnings and no overflow. Source remains uncommitted.

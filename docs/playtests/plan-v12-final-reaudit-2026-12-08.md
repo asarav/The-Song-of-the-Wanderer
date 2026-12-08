@@ -47,6 +47,10 @@ The dated snapshot `docs/audits/2026-12-08-repo-audit.md` is retained as history
 current-tree findings are reconciled here; no reader should use its 44/45 figure as the
 state of this tree.
 
+**Superseded for current disposition:** the rows below record the state at _this_ closeout, not
+today's. `docs/audits/2026-12-08-audit-closure.md` carries the current per-finding disposition and
+scores, including AUD-5, which is now closed by `src/engine/geo/curve.test.ts`.
+
 | Item                                                  | Disposition                              | Current evidence                                                                                                                                                                                                                                                                                                                              |
 | ----------------------------------------------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | AUD-1 — art bands stale after the 21 replacements     | **Verified fixed**                       | `art:ownership` 265/265 shipped plates pass; 4/4 repaint and 1/1 supplemental fixtures rejected; `art:ledger` 945 beats, 0 missing, 0 stale                                                                                                                                                                                                   |

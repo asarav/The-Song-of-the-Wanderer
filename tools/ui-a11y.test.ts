@@ -104,6 +104,44 @@ describe('accessibility gate', () => {
     )
   })
 
+  it('fails a text pair that misses the bar by less than the old 0.005 tolerance', () => {
+    const problems = accessibilityProblems(
+      snapshot({
+        contrast: [
+          {
+            label: 'p.note',
+            text: 'The road is closed',
+            color: 'rgb(87, 80, 63)',
+            background: 'rgb(148, 140, 120)',
+            ratio: 4.49,
+            threshold: 4.5,
+          },
+        ],
+      }),
+    )
+    expect(problems).toHaveLength(1)
+    expect(problems[0]).toContain('reads at 4.49:1')
+  })
+
+  it('passes a text pair exactly at the bar', () => {
+    expect(
+      accessibilityProblems(
+        snapshot({
+          contrast: [
+            {
+              label: 'p.note',
+              text: 'The road is open',
+              color: 'rgb(87, 80, 63)',
+              background: 'rgb(148, 140, 120)',
+              ratio: 4.5,
+              threshold: 4.5,
+            },
+          ],
+        }),
+      ),
+    ).toEqual([])
+  })
+
   it('names the forced state a failing text pair was read in', () => {
     const problems = accessibilityProblems(
       snapshot({

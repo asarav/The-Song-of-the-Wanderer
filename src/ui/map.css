@@ -513,13 +513,15 @@
 .map-building-group:hover .map-building,
 .map-building-group:focus-visible .map-building {
   fill: #f3dfb3;
-  stroke: var(--bronze);
+  /* The resting outline is a dark ink; bronze on parchment is 1.5:1, so focus has to darken
+     rather than lighten to stay a visible state cue (WCAG 1.4.11 wants 3:1). */
+  stroke: #3f2a17;
   stroke-width: 0.9;
 }
 
 .map-building-group:hover .map-building-label,
 .map-building-group:focus-visible .map-building-label {
-  fill: var(--bronze);
+  fill: #3f2a17;
 }
 
 .map-mark-index {
@@ -748,19 +750,21 @@
 }
 
 .map-region-zoom:focus-visible .map-region-hit {
-  stroke: var(--bronze);
+  stroke: #3f2a17;
   stroke-width: 1.2;
   stroke-dasharray: 3 2;
 }
 
+/* A selected building is also the one the market opens from, so this cue is read while the
+   control is focused: bronze on parchment (1.5:1) made both states invisible. */
 .map-building-group.selected .map-building {
   fill: #f3dfb3;
-  stroke: var(--bronze);
+  stroke: #5f2d20;
   stroke-width: 1.1;
 }
 
 .map-building-group.selected .map-building-label {
-  fill: var(--bronze);
+  fill: #5f2d20;
 }
 
 .map-you-dot {
@@ -859,8 +863,9 @@
 
 .map-mark-target:focus-visible {
   outline: none;
-  stroke: var(--bronze);
-  stroke-width: 0.5;
+  /* Bronze on parchment is 1.5:1, so this focus cue was invisible; the dark ink is 6:1. */
+  stroke: #3f2a17;
+  stroke-width: 0.9;
 }
 
 .map-mark-point {
@@ -2948,7 +2953,8 @@
 .map-canvas-local .map-building-group:hover .map-building-label,
 .map-canvas-local .map-building-group:focus-visible .map-building-label,
 .map-canvas-local .map-building-group.selected .map-building-label {
-  fill: #6d3528;
+  /* 4.31:1 on the parchment ground at 4.5:1 required; this is 5.0:1. */
+  fill: #5f2d20;
 }
 
 .map-canvas-local .map-you {
