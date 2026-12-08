@@ -42,13 +42,13 @@ fifty-year-old is exotic.
 
 Of every hundred living people, roughly:
 
-| Band | Share | Who they are in a scene |
-|---|---|---|
-| 0–4 | ~15 | carried, watched, asleep in a doorway; present, not speaking |
-| 5–14 | ~22 | errands, water, charcoal, animals, a trade beginning; can speak and work |
-| 15–29 | ~29 | apprentices, porters, sailors, new mothers, soldiers, junior scribes |
-| 30–49 | ~24 | masters, householders, brokers, priests, smiths, ships' masters |
-| 50+ | ~10 | few, and therefore memorable: memory-keepers, widows, retired masters |
+| Band  | Share | Who they are in a scene                                                  |
+| ----- | ----- | ------------------------------------------------------------------------ |
+| 0–4   | ~15   | carried, watched, asleep in a doorway; present, not speaking             |
+| 5–14  | ~22   | errands, water, charcoal, animals, a trade beginning; can speak and work |
+| 15–29 | ~29   | apprentices, porters, sailors, new mothers, soldiers, junior scribes     |
+| 30–49 | ~24   | masters, householders, brokers, priests, smiths, ships' masters          |
+| 50+   | ~10   | few, and therefore memorable: memory-keepers, widows, retired masters    |
 
 So about **37 of every 100 are under fifteen**, and about 63 are adults. That is a young
 population without being a village of children.
@@ -63,15 +63,15 @@ town can invert it entirely.
 The useful distinction is between the population and **the people a traveler actually
 meets**. A harbor, a mine, a garrison and a farming village do not show the same crowd.
 
-| Settlement | Skew | Who the player sees |
-|---|---|---|
-| Harbor city (Ugarit) | mixed and mobile; young men over-represented on the quay, women and children in the houses behind it | foreign enclaves, porters and ships' boys in their teens and twenties, merchants and officials in their forties and fifties, a few old people in temple and palace service |
-| Copper town (Cypriot harbor) | artisans' households, whole families, fewer transients than Ugarit | smiths, potters and their children in the workshop yard; women at the kiln and the scale; a broker in his forties |
-| Mining camp | young men, few children, almost no old people; short careers | laborers fifteen to thirty, a handful of overseers in their forties, one or two specialists who stay |
-| Garrison | young men, male-skewed, with a tail of older officers | soldiers in their late teens and twenties, a captain of thirty-five or fifty, local suppliers who are mostly women |
-| Farming village | families; the most balanced and the oldest-skewed | children in number, parents in their thirties and forties, grandparents who are still working |
-| Pastoral camp | mobile households; wide age range | boys and girls with animals, young men away with a herd, old women who remember routes and water |
-| Palace or temple household | servants young, specialists middle-aged | trainee scribes and cup-bearers, a master of the archive, a singer in her thirties, one elder with rank |
+| Settlement                   | Skew                                                                                                 | Who the player sees                                                                                                                                                        |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Harbor city (Ugarit)         | mixed and mobile; young men over-represented on the quay, women and children in the houses behind it | foreign enclaves, porters and ships' boys in their teens and twenties, merchants and officials in their forties and fifties, a few old people in temple and palace service |
+| Copper town (Cypriot harbor) | artisans' households, whole families, fewer transients than Ugarit                                   | smiths, potters and their children in the workshop yard; women at the kiln and the scale; a broker in his forties                                                          |
+| Mining camp                  | young men, few children, almost no old people; short careers                                         | laborers fifteen to thirty, a handful of overseers in their forties, one or two specialists who stay                                                                       |
+| Garrison                     | young men, male-skewed, with a tail of older officers                                                | soldiers in their late teens and twenties, a captain of thirty-five or fifty, local suppliers who are mostly women                                                         |
+| Farming village              | families; the most balanced and the oldest-skewed                                                    | children in number, parents in their thirties and forties, grandparents who are still working                                                                              |
+| Pastoral camp                | mobile households; wide age range                                                                    | boys and girls with animals, young men away with a herd, old women who remember routes and water                                                                           |
+| Palace or temple household   | servants young, specialists middle-aged                                                              | trainee scribes and cup-bearers, a master of the archive, a singer in her thirties, one elder with rank                                                                    |
 
 Rule: before populating a place for the first time, decide its profile. Do not carry
 Ugarit's crowd to Cyprus, or a village's crowd to a mine.
@@ -98,17 +98,17 @@ Ugarit's crowd to Cyprus, or a village's crowd to a mine.
 The nine are invented; these ages are **briefs**, not data. The character schema has no
 age field, no screen prints one, and a save never stores one.
 
-| Character | Age | What the age does |
-|---|---|---|
-| Amnit, merchant | early 40s | Old enough to have survived a bad year, young enough to still sail. |
-| Hannu, harbor official | late 50s | Near the end of a career; knows exactly what he will not see. |
-| Yada, scribe | 60s | The archive is his lifetime. He teaches because he is not finished. |
-| Tiro, shipmaster | mid 40s | Still strong, beginning to feel winters. |
-| Belet, temple singer | early 30s | A trained voice and no seniority yet. |
-| Sibtu, weaver | mid 30s | Several children, a household rebuilding, hands that know cloth. |
-| Kinyras, copper broker | late 40s | His name is not yet in a mainland ledger. |
-| Ada, smith | late 30s | A workshop owner in her prime, training a daughter of nine. |
-| Shipti, innkeeper | mid 50s | Has heard everything twice and prices it accordingly. |
+| Character              | Age       | What the age does                                                   |
+| ---------------------- | --------- | ------------------------------------------------------------------- |
+| Amnit, merchant        | early 40s | Old enough to have survived a bad year, young enough to still sail. |
+| Hannu, harbor official | late 50s  | Near the end of a career; knows exactly what he will not see.       |
+| Yada, scribe           | 60s       | The archive is his lifetime. He teaches because he is not finished. |
+| Tiro, shipmaster       | mid 40s   | Still strong, beginning to feel winters.                            |
+| Belet, temple singer   | early 30s | A trained voice and no seniority yet.                               |
+| Sibtu, weaver          | mid 30s   | Several children, a household rebuilding, hands that know cloth.    |
+| Kinyras, copper broker | late 40s  | His name is not yet in a mainland ledger.                           |
+| Ada, smith             | late 30s  | A workshop owner in her prime, training a daughter of nine.         |
+| Shipti, innkeeper      | mid 50s   | Has heard everything twice and prices it accordingly.               |
 
 Three of the nine are over fifty — a third of the cast, against about a tenth of the
 population. That is not an error. **Any cast over-samples people with standing**, because
@@ -119,7 +119,7 @@ the same ratio.
 ## 6. Other regions, later
 
 Keep one baseline and bend it locally. Author each region's profile in its dossier under
-*People and social roles*, and do not reuse Ugarit's:
+_People and social roles_, and do not reuse Ugarit's:
 
 - **Egypt** — a dense Nile population, very young, with Delta harbors drawing migrants;
   household and temple estates hold people of every age.

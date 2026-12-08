@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.ugarit.night-watch
+dialogue: { { dialogue } }
 ---
 
 # dlg.ugarit.night-watch — conversation card

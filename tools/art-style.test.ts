@@ -2,13 +2,8 @@ import { readFileSync } from 'node:fs'
 
 import { describe, expect, it } from 'vitest'
 
-import {
-  NEGATIVES,
-  SCENE_PRESETS,
-  STYLE_BLOCK,
-  STYLE_VERSION,
-  buildArtPrompt,
-} from './art-style'
+import { ART_SCENE_TYPES, REGION_PROFILES } from './art-regions'
+import { NEGATIVES, SCENE_PRESETS, STYLE_BLOCK, STYLE_VERSION, buildArtPrompt } from './art-style'
 
 const assets = readFileSync('docs/ASSETS.md', 'utf8')
 
@@ -25,6 +20,8 @@ describe('the one art style', () => {
       'period materials',
       'painted plaster',
       'grounded human proportions',
+      'Staging is historical epic',
+      'painted staging, not a film still',
     ]) {
       expect(STYLE_BLOCK).toContain(anchor)
     }
@@ -79,7 +76,14 @@ describe('the one art style', () => {
   it('prints the direction in every scene prompt before the exclusions', () => {
     for (const name of Object.keys(SCENE_PRESETS) as (keyof typeof SCENE_PRESETS)[]) {
       const prompt = buildArtPrompt({ subject: 'a place', scene: name })
-      for (const field of ['Composition:', 'Light:', 'Depth:', 'Life:', 'Palette:', 'The picture is for']) {
+      for (const field of [
+        'Composition:',
+        'Light:',
+        'Depth:',
+        'Life:',
+        'Palette:',
+        'The picture is for',
+      ]) {
         expect(prompt, `${name} ${field}`).toContain(field)
       }
       expect(prompt.indexOf('Composition:')).toBeLessThan(prompt.indexOf('Avoid:'))
@@ -91,7 +95,8 @@ describe('the one art style', () => {
       const prompt = buildArtPrompt({
         subject: 'The palace of Pylos above its bay in late afternoon',
         region: 'Pylos, Aegean, c. 1230 BCE',
-        people: 'Workers carrying sheaves up the road, a dog asleep in the shade, two round-hulled boats on the water',
+        people:
+          'Workers carrying sheaves up the road, a dog asleep in the shade, two round-hulled boats on the water',
         scene: name,
         compact: true,
       })
@@ -111,10 +116,20 @@ describe('the one art style', () => {
   })
 
   it('keeps women opaque and never paints anatomy through cloth', () => {
-    for (const rule of ['opaque and not sheer', 'covers the breasts', 'men may be bare-chested', 'no visible nipples']) {
+    for (const rule of [
+      'opaque and not sheer',
+      'covers the breasts',
+      'men may be bare-chested',
+      'no visible nipples',
+    ]) {
       expect(STYLE_BLOCK).toContain(rule)
     }
-    for (const defect of ['sheer fabric', 'visible nipples', 'see-through clothing', 'exposed female breasts']) {
+    for (const defect of [
+      'sheer fabric',
+      'visible nipples',
+      'see-through clothing',
+      'exposed female breasts',
+    ]) {
       expect(NEGATIVES).toContain(defect)
       expect(buildArtPrompt({ subject: 'a wool factor' })).toContain(defect)
       expect(buildArtPrompt({ subject: 'a wool factor', compact: true })).toContain(defect)
@@ -126,9 +141,116 @@ describe('the one art style', () => {
   })
 
   it('names every recurring defect in the exclusions', () => {
-    for (const defect of ['buttons', 'lettering', 'signature', 'tiled roofs', 'lateen sails', 'steel tools']) {
+    for (const defect of [
+      'buttons',
+      'lettering',
+      'signature',
+      'tiled roofs',
+      'lateen sails',
+      'steel tools',
+      'metal door hinges',
+      'glass panes',
+      'crenellations',
+      'stirrups',
+      'film still',
+      'lens flare',
+      'photographic realism',
+    ]) {
       expect(NEGATIVES).toContain(defect)
       expect(buildArtPrompt({ subject: 'a jar' })).toContain(defect)
     }
+  })
+
+  it('carries the regional ground, foliage and materials into a prompt', () => {
+    const cyprus = buildArtPrompt({
+      subject: 'A landing below a low whitewashed house',
+      region: 'Cyprus, c. 1230 BCE',
+      type: 'day',
+      compact: true,
+    })
+    expect(cyprus).toContain('red-brown soil')
+    expect(cyprus).toContain('carob')
+    expect(cyprus).toContain('open desert')
+
+    const egypt = buildArtPrompt({
+      subject: 'The river at first light',
+      region: 'The Nile, Egypt, c. 1230 BCE',
+      type: 'day',
+      compact: true,
+    })
+    expect(egypt).toContain('date palm')
+    expect(egypt).toContain('ochre desert')
+
+    const aegean = buildArtPrompt({
+      subject: 'A palace above its bay',
+      region: 'Pylos, Aegean, c. 1230 BCE',
+      type: 'day',
+      compact: true,
+    })
+    expect(aegean).toContain('olive')
+    expect(aegean).toContain('no sand desert')
+
+    const portrait = buildArtPrompt({
+      subject: 'A wool factor',
+      region: 'Ugarit, Levantine coast, c. 1230 BCE',
+      type: 'portrait',
+      compact: true,
+    })
+    expect(portrait).toContain('No landscape background')
+  })
+
+  it('keeps every regional prompt generation-ready in compact form', () => {
+    for (const profile of Object.values(REGION_PROFILES)) {
+      for (const type of ART_SCENE_TYPES) {
+        const prompt = buildArtPrompt({
+          subject:
+            'The palace gate at the hour when the shadow of the tower crosses the whole yard',
+          regionKey: profile.key as keyof typeof REGION_PROFILES,
+          type,
+          scene: type === 'water' ? 'water' : type === 'interior' ? 'lived-in' : 'epic',
+          compact: true,
+        })
+        expect(
+          prompt.length,
+          `${profile.key}.${type} is ${prompt.length} chars`,
+        ).toBeLessThanOrEqual(2000)
+      }
+    }
+  })
+
+  it('keeps the story beat out of the image prompt', () => {
+    const beat = 'A gate is a promise made to strangers.'
+    const prompt = buildArtPrompt({
+      subject: 'The palace gate at the hour when the shadow of the tower crosses the yard',
+      regionKey: 'levant-coast',
+      type: 'day',
+      beat,
+    })
+
+    expect(prompt).not.toContain(beat)
+    expect(prompt).not.toContain('Story beat')
+  })
+
+  it('uses the epic staging without turning the plate into a film still', () => {
+    const prompt = buildArtPrompt({
+      subject: 'The gate at the hour of the dust storm',
+      regionKey: 'levant-coast',
+      type: 'day',
+      scene: 'epic',
+    })
+    for (const phrase of [
+      'low or wide camera',
+      'one hard directional source',
+      'massed figures',
+      'one intimate face',
+    ]) {
+      expect(prompt).toContain(phrase)
+    }
+    for (const name of ['Gladiator', 'The Odyssey', 'Spartacus', 'Ben-Hur']) {
+      expect(prompt).not.toContain(name)
+      expect(assets).toContain(name)
+    }
+    expect(prompt).toContain('not a film still')
+    expect(prompt).toContain('no photographic realism')
   })
 })

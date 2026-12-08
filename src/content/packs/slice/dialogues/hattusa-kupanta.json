@@ -14,10 +14,7 @@
   "nodes": {
     "greet": {
       "text": "The tablet house smells of wet clay and cold stone. Kupanta holds a drying tablet flat in both hands while a boy wipes the board beneath it; he checks the same line twice before he looks up.\n\n\"The treaty was corrected once in the spring,\" he says. \"It was corrected again this morning. **The second hand changed who feeds the border garrison**. You are not from this room. Hear the line before the court does.\"",
-      "beatArt": [
-        "art.hattusa.archive",
-        "art.hattusa.kupanta"
-      ],
+      "beatArt": ["art.hattusa.archive", "art.hattusa.kupanta"],
       "choices": [
         {
           "id": "ask-what-is-wrong",
@@ -125,11 +122,7 @@
           "outcome": "He tells you Akkadian is the tongue a Hittite order travels in."
         }
       ],
-      "beatArt": [
-        "art.hattusa.kupanta",
-        "art.hattusa.court",
-        "art.hattusa.archive"
-      ]
+      "beatArt": ["art.hattusa.kupanta", "art.hattusa.court", "art.hattusa.archive"]
     },
     "close": {
       "text": "Kupanta rolls the tablet in a cloth and ties the cord twice. \"The court will ask who read it,\" he says. \"Give them your own name. Mine is already on the first copy.\"\n\nHe picks up the dry stylus and turns back to the board.",
@@ -141,10 +134,7 @@
           "next": null
         }
       ],
-      "beatArt": [
-        "art.hattusa.archive",
-        "art.hattusa.kupanta"
-      ]
+      "beatArt": ["art.hattusa.archive", "art.hattusa.kupanta"]
     }
   },
   "provenance": {

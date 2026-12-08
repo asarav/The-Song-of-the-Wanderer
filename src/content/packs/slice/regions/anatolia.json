@@ -4,21 +4,11 @@
   "contentVersion": 1,
   "name": "The Anatolian plateau",
   "climate": "climate.levant-coast",
-  "cultures": [
-    "culture.anatolia.hittite"
-  ],
-  "languages": [
-    "lang.hittite",
-    "lang.akkadian"
-  ],
+  "cultures": ["culture.anatolia.hittite"],
+  "languages": ["lang.hittite", "lang.akkadian"],
   "tradeLanguage": "lang.akkadian",
-  "destinations": [
-    "dest.hattusa"
-  ],
-  "routes": [
-    "route.kadesh-hattusa",
-    "route.hattusa-rhodes"
-  ],
+  "destinations": ["dest.hattusa"],
+  "routes": ["route.kadesh-hattusa", "route.hattusa-rhodes"],
   "mapPosition": {
     "x": 58,
     "y": 20
@@ -26,9 +16,7 @@
   "mapRadius": 22,
   "provenance": {
     "confidence": "documented",
-    "sources": [
-      "Hittite archives and Anatolian archaeology, general"
-    ],
+    "sources": ["Hittite archives and Anatolian archaeology, general"],
     "notes": "The Hittite core and its roads are documented; the map is schematic."
   },
   "geoBounds": {

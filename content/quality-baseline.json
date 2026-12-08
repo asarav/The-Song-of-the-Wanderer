@@ -1298,6 +1298,15 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.emar.shaggar-abu.market",
+      "node": "again-credit/ask-feast-errand-again",
+      "message": "answer \"ask-feast-errand-again\" at node \"again-credit\" is never chosen by a scenario",
+      "reason": "Act I round-2 adds alternate answers in generated travel decks and order-safe Emar/Tiro nodes; checked-in scenarios sample one path.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.shaggar-abu.market",
       "node": "again-credit/leave",
       "message": "answer \"leave\" at node \"again-credit\" is never chosen by a scenario",
       "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
@@ -1711,6 +1720,105 @@
     {
       "tool": "coverage:choices",
       "rule": "untried-answer",
+      "entity": "dlg.knossos.arrival",
+      "node": "count/ask-who-reads",
+      "message": "answer \"ask-who-reads\" at node \"count\" is never chosen by a scenario",
+      "reason": "The new authored arrival scenes carry optional probes for exploration; scenario coverage exercises their opening and landing paths.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.knossos.arrival",
+      "node": "count/say-wool",
+      "message": "answer \"say-wool\" at node \"count\" is never chosen by a scenario",
+      "reason": "The new authored arrival scenes carry optional probes for exploration; scenario coverage exercises their opening and landing paths.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.knossos.arrival",
+      "node": "gate/ask-what-the-palace",
+      "message": "answer \"ask-what-the-palace\" at node \"gate\" is never chosen by a scenario",
+      "reason": "The new authored arrival scenes carry optional probes for exploration; scenario coverage exercises their opening and landing paths.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.knossos.arrival",
+      "node": "gate/wait-for-the-porters",
+      "message": "answer \"wait-for-the-porters\" at node \"gate\" is never chosen by a scenario",
+      "reason": "The new authored arrival scenes carry optional probes for exploration; scenario coverage exercises their opening and landing paths.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.knossos.arrival",
+      "node": "gate/wool-and-no-one",
+      "message": "answer \"wool-and-no-one\" at node \"gate\" is never chosen by a scenario",
+      "reason": "The new authored arrival scenes carry optional probes for exploration; scenario coverage exercises their opening and landing paths.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.knossos.arrival",
+      "node": "porters/follow-the-jars",
+      "message": "answer \"follow-the-jars\" at node \"porters\" is never chosen by a scenario",
+      "reason": "The new authored arrival scenes carry optional probes for exploration; scenario coverage exercises their opening and landing paths.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.knossos.arrival",
+      "node": "porters/state-your-cargo",
+      "message": "answer \"state-your-cargo\" at node \"porters\" is never chosen by a scenario",
+      "reason": "The new authored arrival scenes carry optional probes for exploration; scenario coverage exercises their opening and landing paths.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.knossos.arrival",
+      "node": "reads/go-through",
+      "message": "answer \"go-through\" at node \"reads\" is never chosen by a scenario",
+      "reason": "The new authored arrival scenes carry optional probes for exploration; scenario coverage exercises their opening and landing paths.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.knossos.arrival",
+      "node": "wool/ask-how-long",
+      "message": "answer \"ask-how-long\" at node \"wool\" is never chosen by a scenario",
+      "reason": "The new authored arrival scenes carry optional probes for exploration; scenario coverage exercises their opening and landing paths.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.knossos.arrival",
+      "node": "wool/give-the-yard",
+      "message": "answer \"give-the-yard\" at node \"wool\" is never chosen by a scenario",
+      "reason": "The new authored arrival scenes carry optional probes for exploration; scenario coverage exercises their opening and landing paths.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.knossos.arrival",
+      "node": "yard/find-someone",
+      "message": "answer \"find-someone\" at node \"yard\" is never chosen by a scenario",
+      "reason": "The new authored arrival scenes carry optional probes for exploration; scenario coverage exercises their opening and landing paths.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
       "entity": "dlg.knossos.kore.again",
       "node": "return/count-again",
       "message": "answer \"count-again\" at node \"return\" is never chosen by a scenario",
@@ -1900,6 +2008,105 @@
     {
       "tool": "coverage:choices",
       "rule": "untried-answer",
+      "entity": "dlg.pylos.arrival",
+      "node": "correct/remember-the-month",
+      "message": "answer \"remember-the-month\" at node \"correct\" is never chosen by a scenario",
+      "reason": "The new authored arrival scenes carry optional probes for exploration; scenario coverage exercises their opening and landing paths.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.pylos.arrival",
+      "node": "landing/ask-whose-list",
+      "message": "answer \"ask-whose-list\" at node \"landing\" is never chosen by a scenario",
+      "reason": "The new authored arrival scenes carry optional probes for exploration; scenario coverage exercises their opening and landing paths.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.pylos.arrival",
+      "node": "landing/give-your-name",
+      "message": "answer \"give-your-name\" at node \"landing\" is never chosen by a scenario",
+      "reason": "The new authored arrival scenes carry optional probes for exploration; scenario coverage exercises their opening and landing paths.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.pylos.arrival",
+      "node": "landing/look-at-the-palace",
+      "message": "answer \"look-at-the-palace\" at node \"landing\" is never chosen by a scenario",
+      "reason": "The new authored arrival scenes carry optional probes for exploration; scenario coverage exercises their opening and landing paths.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.pylos.arrival",
+      "node": "list/correct-the-number",
+      "message": "answer \"correct-the-number\" at node \"list\" is never chosen by a scenario",
+      "reason": "The new authored arrival scenes carry optional probes for exploration; scenario coverage exercises their opening and landing paths.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.pylos.arrival",
+      "node": "list/let-the-number",
+      "message": "answer \"let-the-number\" at node \"list\" is never chosen by a scenario",
+      "reason": "The new authored arrival scenes carry optional probes for exploration; scenario coverage exercises their opening and landing paths.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.pylos.arrival",
+      "node": "missing/leave-him-to-it",
+      "message": "answer \"leave-him-to-it\" at node \"missing\" is never chosen by a scenario",
+      "reason": "The new authored arrival scenes carry optional probes for exploration; scenario coverage exercises their opening and landing paths.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.pylos.arrival",
+      "node": "record/ask-missing",
+      "message": "answer \"ask-missing\" at node \"record\" is never chosen by a scenario",
+      "reason": "The new authored arrival scenes carry optional probes for exploration; scenario coverage exercises their opening and landing paths.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.pylos.arrival",
+      "node": "record/make-sure",
+      "message": "answer \"make-sure\" at node \"record\" is never chosen by a scenario",
+      "reason": "The new authored arrival scenes carry optional probes for exploration; scenario coverage exercises their opening and landing paths.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.pylos.arrival",
+      "node": "silence/give-your-name-now",
+      "message": "answer \"give-your-name-now\" at node \"silence\" is never chosen by a scenario",
+      "reason": "The new authored arrival scenes carry optional probes for exploration; scenario coverage exercises their opening and landing paths.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.pylos.arrival",
+      "node": "silence/go-up-to-the-palace",
+      "message": "answer \"go-up-to-the-palace\" at node \"silence\" is never chosen by a scenario",
+      "reason": "The new authored arrival scenes carry optional probes for exploration; scenario coverage exercises their opening and landing paths.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
       "entity": "dlg.pylos.echephron.again",
       "node": "return/choose-one-name",
       "message": "answer \"choose-one-name\" at node \"return\" is never chosen by a scenario",
@@ -1986,6 +2193,105 @@
       "message": "answer \"say-you-are-passing\" at node \"greet\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
       "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.rhodes.arrival",
+      "node": "book/remember-two-books",
+      "message": "answer \"remember-two-books\" at node \"book\" is never chosen by a scenario",
+      "reason": "The new authored arrival scenes carry optional probes for exploration; scenario coverage exercises their opening and landing paths.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.rhodes.arrival",
+      "node": "dues/ask-who-keeps",
+      "message": "answer \"ask-who-keeps\" at node \"dues\" is never chosen by a scenario",
+      "reason": "The new authored arrival scenes carry optional probes for exploration; scenario coverage exercises their opening and landing paths.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.rhodes.arrival",
+      "node": "dues/choose-the-north",
+      "message": "answer \"choose-the-north\" at node \"dues\" is never chosen by a scenario",
+      "reason": "The new authored arrival scenes carry optional probes for exploration; scenario coverage exercises their opening and landing paths.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.rhodes.arrival",
+      "node": "quay/ask-which-harbor",
+      "message": "answer \"ask-which-harbor\" at node \"quay\" is never chosen by a scenario",
+      "reason": "The new authored arrival scenes carry optional probes for exploration; scenario coverage exercises their opening and landing paths.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.rhodes.arrival",
+      "node": "quay/follow-the-rope",
+      "message": "answer \"follow-the-rope\" at node \"quay\" is never chosen by a scenario",
+      "reason": "The new authored arrival scenes carry optional probes for exploration; scenario coverage exercises their opening and landing paths.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.rhodes.arrival",
+      "node": "quay/read-the-masts",
+      "message": "answer \"read-the-masts\" at node \"quay\" is never chosen by a scenario",
+      "reason": "The new authored arrival scenes carry optional probes for exploration; scenario coverage exercises their opening and landing paths.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.rhodes.arrival",
+      "node": "read/choose-the-receipt",
+      "message": "answer \"choose-the-receipt\" at node \"read\" is never chosen by a scenario",
+      "reason": "The new authored arrival scenes carry optional probes for exploration; scenario coverage exercises their opening and landing paths.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.rhodes.arrival",
+      "node": "read/go-ashore",
+      "message": "answer \"go-ashore\" at node \"read\" is never chosen by a scenario",
+      "reason": "The new authored arrival scenes carry optional probes for exploration; scenario coverage exercises their opening and landing paths.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.rhodes.arrival",
+      "node": "rope/ask-what-waiting",
+      "message": "answer \"ask-what-waiting\" at node \"rope\" is never chosen by a scenario",
+      "reason": "The new authored arrival scenes carry optional probes for exploration; scenario coverage exercises their opening and landing paths.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.rhodes.arrival",
+      "node": "rope/leave-the-rope",
+      "message": "answer \"leave-the-rope\" at node \"rope\" is never chosen by a scenario",
+      "reason": "The new authored arrival scenes carry optional probes for exploration; scenario coverage exercises their opening and landing paths.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.rhodes.arrival",
+      "node": "waiting/take-the-south",
+      "message": "answer \"take-the-south\" at node \"waiting\" is never chosen by a scenario",
+      "reason": "The new authored arrival scenes carry optional probes for exploration; scenario coverage exercises their opening and landing paths.",
+      "reviewBy": "2027-06-06"
     },
     {
       "tool": "coverage:choices",
@@ -2144,10 +2450,19 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.road.cargo",
-      "node": "after/cargo-after-walk-on",
-      "message": "answer \"cargo-after-walk-on\" at node \"after\" is never chosen by a scenario",
-      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
-      "reviewBy": "2027-06-04"
+      "node": "axle-left/cargo-after-axle-left",
+      "message": "answer \"cargo-after-axle-left\" at node \"axle-left\" is never chosen by a scenario",
+      "reason": "Act I round-2 adds alternate answers in generated travel decks and order-safe Emar/Tiro nodes; checked-in scenarios sample one path.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.cargo",
+      "node": "axle-lifted/cargo-after-axle-lifted",
+      "message": "answer \"cargo-after-axle-lifted\" at node \"axle-lifted\" is never chosen by a scenario",
+      "reason": "Act I round-2 adds alternate answers in generated travel decks and order-safe Emar/Tiro nodes; checked-in scenarios sample one path.",
+      "reviewBy": "2027-06-06"
     },
     {
       "tool": "coverage:choices",
@@ -2166,6 +2481,42 @@
       "message": "answer \"cargo-axle-wish-well\" at node \"broken-axle\" is never chosen by a scenario",
       "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
       "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.cargo",
+      "node": "grain-guarded/cargo-after-grain-guarded",
+      "message": "answer \"cargo-after-grain-guarded\" at node \"grain-guarded\" is never chosen by a scenario",
+      "reason": "Act I round-2 adds alternate answers in generated travel decks and order-safe Emar/Tiro nodes; checked-in scenarios sample one path.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.cargo",
+      "node": "grain-scooped/cargo-after-grain-scooped",
+      "message": "answer \"cargo-after-grain-scooped\" at node \"grain-scooped\" is never chosen by a scenario",
+      "reason": "Act I round-2 adds alternate answers in generated travel decks and order-safe Emar/Tiro nodes; checked-in scenarios sample one path.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.cargo",
+      "node": "help-tied/cargo-after-help-tied",
+      "message": "answer \"cargo-after-help-tied\" at node \"help-tied\" is never chosen by a scenario",
+      "reason": "Act I round-2 adds alternate answers in generated travel decks and order-safe Emar/Tiro nodes; checked-in scenarios sample one path.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.cargo",
+      "node": "knot-shown/cargo-after-knot-shown",
+      "message": "answer \"cargo-after-knot-shown\" at node \"knot-shown\" is never chosen by a scenario",
+      "reason": "Act I round-2 adds alternate answers in generated travel decks and order-safe Emar/Tiro nodes; checked-in scenarios sample one path.",
+      "reviewBy": "2027-06-06"
     },
     {
       "tool": "coverage:choices",
@@ -2702,15 +3053,6 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.road.water",
-      "node": "after/water-after-go-on",
-      "message": "answer \"water-after-go-on\" at node \"after\" is never chosen by a scenario",
-      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
-      "reviewBy": "2027-06-04"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.road.water",
       "node": "dry-well/water-well-ask-rain",
       "message": "answer \"water-well-ask-rain\" at node \"dry-well\" is never chosen by a scenario",
       "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
@@ -2724,6 +3066,24 @@
       "message": "answer \"water-well-share-water\" at node \"dry-well\" is never chosen by a scenario",
       "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
       "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.water",
+      "node": "ford-crossed/water-after-ford-crossed",
+      "message": "answer \"water-after-ford-crossed\" at node \"ford-crossed\" is never chosen by a scenario",
+      "reason": "Act I round-2 adds alternate answers in generated travel decks and order-safe Emar/Tiro nodes; checked-in scenarios sample one path.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.water",
+      "node": "ford-shallows/water-after-ford-shallows",
+      "message": "answer \"water-after-ford-shallows\" at node \"ford-shallows\" is never chosen by a scenario",
+      "reason": "Act I round-2 adds alternate answers in generated travel decks and order-safe Emar/Tiro nodes; checked-in scenarios sample one path.",
+      "reviewBy": "2027-06-06"
     },
     {
       "tool": "coverage:choices",
@@ -2747,6 +3107,15 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.road.water",
+      "node": "rain-answer/water-after-rain-answer",
+      "message": "answer \"water-after-rain-answer\" at node \"rain-answer\" is never chosen by a scenario",
+      "reason": "Act I round-2 adds alternate answers in generated travel decks and order-safe Emar/Tiro nodes; checked-in scenarios sample one path.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.water",
       "node": "river-ford/water-ford-cross-where",
       "message": "answer \"water-ford-cross-where\" at node \"river-ford\" is never chosen by a scenario",
       "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
@@ -2760,6 +3129,33 @@
       "message": "answer \"water-ford-look-shallows\" at node \"river-ford\" is never chosen by a scenario",
       "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
       "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.water",
+      "node": "spring-filled/water-after-spring-filled",
+      "message": "answer \"water-after-spring-filled\" at node \"spring-filled\" is never chosen by a scenario",
+      "reason": "Act I round-2 adds alternate answers in generated travel decks and order-safe Emar/Tiro nodes; checked-in scenarios sample one path.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.water",
+      "node": "spring-sick/water-after-spring-sick",
+      "message": "answer \"water-after-spring-sick\" at node \"spring-sick\" is never chosen by a scenario",
+      "reason": "Act I round-2 adds alternate answers in generated travel decks and order-safe Emar/Tiro nodes; checked-in scenarios sample one path.",
+      "reviewBy": "2027-06-06"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.water",
+      "node": "well-shared/water-after-well-shared",
+      "message": "answer \"water-after-well-shared\" at node \"well-shared\" is never chosen by a scenario",
+      "reason": "Act I round-2 adds alternate answers in generated travel decks and order-safe Emar/Tiro nodes; checked-in scenarios sample one path.",
+      "reviewBy": "2027-06-06"
     },
     {
       "tool": "coverage:choices",
@@ -3993,6 +4389,15 @@
       "message": "answer \"step-back\" at node \"threshold\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
       "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.tiro.passage",
+      "node": "again-booked/ask-inland-road-booked",
+      "message": "answer \"ask-inland-road-booked\" at node \"again-booked\" is never chosen by a scenario",
+      "reason": "Act I round-2 adds alternate answers in generated travel decks and order-safe Emar/Tiro nodes; checked-in scenarios sample one path.",
+      "reviewBy": "2027-06-06"
     },
     {
       "tool": "coverage:choices",

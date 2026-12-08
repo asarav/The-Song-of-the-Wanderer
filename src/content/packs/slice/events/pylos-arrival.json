@@ -5,9 +5,7 @@
   "kind": "local",
   "title": "Arrival at Pylos",
   "scope": {
-    "destinations": [
-      "dest.pylos"
-    ]
+    "destinations": ["dest.pylos"]
   },
   "conditions": {
     "all": [
@@ -21,7 +19,15 @@
   "priority": 100,
   "major": true,
   "once": true,
+  "scene": "dlg.pylos.arrival",
+  "place": "anywhere",
+  "placeReason": "The crossing ends at the landing under the palace; the scene stages the bay record there.",
   "effects": [
+    {
+      "journal": {
+        "entry": "journal.slice.pylos-arrival"
+      }
+    },
     {
       "flag": "act1.seen.pylos"
     },
@@ -31,9 +37,7 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 road-opening research pass; destination dossier is draft"
-    ],
-    "notes": "Arrival bookkeeping is authored for play; the place is documented in its dossier."
+    "sources": ["M9 road-opening research pass; destination dossier is draft"],
+    "notes": "Arrival scene and landfall journal are authored for play; the place is documented in its dossier."
   }
 }

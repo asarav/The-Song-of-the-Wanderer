@@ -51,9 +51,7 @@ describe('object truth and knowledge', () => {
       new RngCursor(current.rng),
     )
 
-    expect(result.state.world.objects).toEqual([
-      { id: OBJECT, holder: { kind: 'player' } },
-    ])
+    expect(result.state.world.objects).toEqual([{ id: OBJECT, holder: { kind: 'player' } }])
     expect(result.state.knowledge.objects[OBJECT]).toEqual({
       learnedAt: 0,
       source: 'witnessed',
@@ -95,7 +93,10 @@ describe('holdsObject', () => {
       objects: { [OBJECT]: { holder: { kind: 'player' } } },
     })
     expect(
-      evaluateCondition({ holdsObject: OBJECT }, { state: current, content, rng: new RngCursor(current.rng) }),
+      evaluateCondition(
+        { holdsObject: OBJECT },
+        { state: current, content, rng: new RngCursor(current.rng) },
+      ),
     ).toBe(true)
     expect(current.knowledge.objects[OBJECT]).toBeUndefined()
   })
@@ -106,7 +107,10 @@ describe('holdsObject', () => {
       objects: { [OBJECT]: { holder: { kind: 'character', id: 'char.ugarit.amnit' } } },
     })
     expect(
-      evaluateCondition({ holdsObject: OBJECT }, { state: current, content, rng: new RngCursor(current.rng) }),
+      evaluateCondition(
+        { holdsObject: OBJECT },
+        { state: current, content, rng: new RngCursor(current.rng) },
+      ),
     ).toBe(false)
   })
 })

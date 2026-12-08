@@ -6,9 +6,7 @@
   "nodes": {
     "night-watch": {
       "text": "Your turn at the bow. The sea is black and the sky is not much better. A light shows off the port side, low and steady, where no lamp should be at this hour. The crew are asleep except for the man at the steering oar, who has not seen it. The light does not swing or rise with the swell.",
-      "beatArt": [
-        "art.travel.night-watch"
-      ],
+      "beatArt": ["art.travel.night-watch"],
       "choices": [
         {
           "text": "Wake the master.",
@@ -45,9 +43,7 @@
     },
     "anchorage": {
       "text": "The boat lies in a shallow bay with the land close enough to smell. The crew sleep on the boards. The rope that holds the boat works against the rock every time the swell comes. No one else is awake to hear it. You can see where the strands are going.",
-      "beatArt": [
-        "art.travel.empty-sea"
-      ],
+      "beatArt": ["art.travel.empty-sea"],
       "choices": [
         {
           "text": "Double the rope.",
@@ -80,9 +76,7 @@
     },
     "calm-day": {
       "text": "No wind at all. The sail hangs and the sea lies flat enough to show the sky. The rowers pull with their eyes closed. A passenger offers water from a jar and is refused, then offers it again to you. The master counts the strokes aloud and does not stop.",
-      "beatArt": [
-        "art.travel.wet-rope"
-      ],
+      "beatArt": ["art.travel.wet-rope"],
       "choices": [
         {
           "text": "Take the oar and row.",
@@ -104,6 +98,9 @@
           "effects": [
             {
               "flag": "shared.water"
+            },
+            {
+              "water": 1
             }
           ],
           "next": "after",
@@ -114,11 +111,8 @@
       ]
     },
     "after": {
-      "text": "The quiet does not last, and does not need to. The crew wake, the boat is put in order, and the crossing takes up its ordinary noise. The master looks at the water and then at you, and gives you a place that is neither the bow nor the stern.\n\nThe master gives you the place by the steering oar, where the light is behind you.",
-      "beatArt": [
-        "art.travel.headland-light",
-        "art.travel.night-watch"
-      ],
+      "text": "The quiet does not last, and does not need to. The crew wake, the boat is put in order, and the crossing takes up its ordinary noise. The master looks at the water and then at you, and gives you the place by the steering oar, where the light is behind you.",
+      "beatArt": ["art.travel.headland-light"],
       "choices": [
         {
           "text": "Take the place and keep it.",

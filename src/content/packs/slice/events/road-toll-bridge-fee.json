@@ -7,9 +7,7 @@
   "description": "A woman with a rope belt and a bowl keeps the near end of a timber bridge.",
   "archetype": "archetype.toll",
   "variant": "bridge-fee",
-  "ground": [
-    "river"
-  ],
+  "ground": ["river"],
   "conditions": {
     "all": []
   },
@@ -17,11 +15,7 @@
   "major": false,
   "cooldownDays": 3,
   "pool": "road",
-  "tags": [
-    "road",
-    "toll",
-    "river"
-  ],
+  "tags": ["road", "toll", "river"],
   "scene": "dlg.road.toll",
   "sceneNode": "bridge-fee",
   "place": "anywhere",
@@ -29,9 +23,7 @@
   "effects": [],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Bronze Age river crossings and bridge keeping, general"
-    ],
+    "sources": ["Bronze Age river crossings and bridge keeping, general"],
     "notes": "A kept bridge with a fee is plausible; the woman and her bowl are invented."
   }
 }

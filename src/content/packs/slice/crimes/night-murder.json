@@ -4,10 +4,7 @@
   "text": "A knife in a lane of the high city, where the walls keep the sound in.",
   "kind": "murder",
   "faction": "faction.ugarit.palace",
-  "wilds": [
-    "forest",
-    "ruin"
-  ],
+  "wilds": ["forest", "ruin"],
   "witnessed": {
     "not": {
       "flag": "road.empty"
@@ -29,7 +26,5 @@
     "risk": "If anyone is watching, the palace watch answers and the Hattusa court is pleased.",
     "payoff": "2 shekels."
   },
-  "places": [
-    "act.ugarit.high-city"
-  ]
+  "places": ["act.ugarit.high-city"]
 }

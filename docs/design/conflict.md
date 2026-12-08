@@ -25,10 +25,10 @@ meet a bandit
 
 Stats are **derived**, never saved, and equipment and knacks move them.
 
-| Stat | Derived from |
-|---|---|
-| Body | health and the weight carried |
-| Wits | languages learned, deeds witnessed, knacks |
+| Stat     | Derived from                               |
+| -------- | ------------------------------------------ |
+| Body     | health and the weight carried              |
+| Wits     | languages learned, deeds witnessed, knacks |
 | Presence | honor and how the other person regards you |
 
 The encounter's numbers live in `docs/design/conflict.md` §4 and in the content's
@@ -41,19 +41,19 @@ only when its distance, its ground, the enemy's status and the traveller's recov
 all allow it; otherwise the scene shows the refusal. Every move carries its own
 authored line, odds, cost and effect.
 
-| Move | Reaches | Ground | On a hit | On a miss |
-|---|---|---|---|---|
-| feint | the fight | any | morale −2 | nothing |
-| strike | the fight | any | morale −3 | nothing |
-| throw sand | the fight | any | morale −1 | nothing |
-| throw from a distance | distance > 0 | any | morale −2 | nothing |
-| guard | the fight | any | morale −1 | nothing |
-| trip it | arm's length | any | condition −1, morale −1, prone | health −1 |
-| grapple | arm's length | any | condition −2, morale −1, grappled | health −1 |
-| disarm it | arm's length | any | condition −1, morale −2, off-balance | health −1 |
-| distract it | the fight | any | morale −1, off-balance | nothing |
-| drive it back | distance > 0 | any | distance +1, morale −1, condition −1 | health −1 |
-| use the ground | arm's length | forest, canyon, mountain, cave, tomb, ruin | condition −2, morale −1, and the ground's status | health −1 |
+| Move                  | Reaches      | Ground                                     | On a hit                                         | On a miss |
+| --------------------- | ------------ | ------------------------------------------ | ------------------------------------------------ | --------- |
+| feint                 | the fight    | any                                        | morale −2                                        | nothing   |
+| strike                | the fight    | any                                        | morale −3                                        | nothing   |
+| throw sand            | the fight    | any                                        | morale −1                                        | nothing   |
+| throw from a distance | distance > 0 | any                                        | morale −2                                        | nothing   |
+| guard                 | the fight    | any                                        | morale −1                                        | nothing   |
+| trip it               | arm's length | any                                        | condition −1, morale −1, prone                   | health −1 |
+| grapple               | arm's length | any                                        | condition −2, morale −1, grappled                | health −1 |
+| disarm it             | arm's length | any                                        | condition −1, morale −2, off-balance             | health −1 |
+| distract it           | the fight    | any                                        | morale −1, off-balance                           | nothing   |
+| drive it back         | distance > 0 | any                                        | distance +1, morale −1, condition −1             | health −1 |
+| use the ground        | arm's length | forest, canyon, mountain, cave, tomb, ruin | condition −2, morale −1, and the ground's status | health −1 |
 
 Distance, ground and status gate the menu: the scene names a refused move and its
 reason rather than hiding it. A heavy exertion (trip, grapple, disarm, drive it back
@@ -74,6 +74,7 @@ Distance and morale are authored scene values (`pending.vars`), set by the encou
 and changed by its choices. A choice gated on distance is refused at close range; a
 choice gated on morale is refused while the enemy still stands firm. Every value is
 visible: the screen says what the traveller can and cannot do.
+
 ## 4. Distance, morale and the scene
 
 Distance and morale are authored scene values (`pending.vars`), set by the encounter

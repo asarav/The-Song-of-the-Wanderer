@@ -4,10 +4,7 @@
   "contentVersion": 1,
   "title": "The ruin by the road",
   "kind": "ruin",
-  "actions": [
-    "harvest",
-    "forage"
-  ],
+  "actions": ["harvest", "forage"],
   "goods": "good.sibtu-cloth",
   "knowledge": "journal.slice.aim-house",
   "variants": [
@@ -29,8 +26,6 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Spec §19 (wild places)"
-    ]
+    "sources": ["Spec §19 (wild places)"]
   }
 }

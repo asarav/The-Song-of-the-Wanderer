@@ -24,12 +24,12 @@ authored times, and the traveller experiences it where they stand.
 
 ## 2. What carries and what breaks
 
-| Carries | Breaks |
-|---|---|
-| Health, honor, languages, knacks | Trade routes and road state |
-| Body, Wits, Presence | Caravans, crew and their contracts |
-| The purse's silver, the goods in the hold | Faction standing and access |
-| Promises the traveller personally made | The institutions that guaranteed them |
+| Carries                                   | Breaks                                |
+| ----------------------------------------- | ------------------------------------- |
+| Health, honor, languages, knacks          | Trade routes and road state           |
+| Body, Wits, Presence                      | Caravans, crew and their contracts    |
+| The purse's silver, the goods in the hold | Faction standing and access           |
+| Promises the traveller personally made    | The institutions that guaranteed them |
 
 ## 3. Post-collapse fate
 
@@ -62,12 +62,8 @@ collapse with no fate is a content bug.
 ```json collapse-tables
 {
   "region.levant": {
-    "closes": [
-      "route.ugarit-cyprus"
-    ],
-    "opens": [
-      "route.byblos-kadesh"
-    ],
+    "closes": ["route.ugarit-cyprus"],
+    "opens": ["route.byblos-kadesh"],
     "loses": {
       "silver": 5,
       "goods": [
@@ -77,12 +73,8 @@ collapse with no fate is a content bug.
         }
       ]
     },
-    "scatters": [
-      "char.ugarit.amnit"
-    ],
-    "reforms": [
-      "faction.hattusa.court"
-    ],
+    "scatters": ["char.ugarit.amnit"],
+    "reforms": ["faction.hattusa.court"],
     "threads": {
       "contract.byblos.cedar-road": "kept",
       "contract.cyprus.copper-buyer": "lost",

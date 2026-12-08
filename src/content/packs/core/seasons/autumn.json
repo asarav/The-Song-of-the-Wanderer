@@ -41,11 +41,7 @@
       "text": "The first gale of autumn comes in and the harbor empties.",
       "kind": "storm",
       "weight": 16,
-      "regions": [
-        "region.levant",
-        "region.cyprus",
-        "region.aegean"
-      ],
+      "regions": ["region.levant", "region.cyprus", "region.aegean"],
       "marketMultiplier": 1.12,
       "riskDelta": 5,
       "blocksSea": true
@@ -55,19 +51,14 @@
       "text": "A tremor runs through the hill houses and the dogs will not stop.",
       "kind": "earthquake",
       "weight": 1,
-      "regions": [
-        "region.anatolia",
-        "region.aegean"
-      ],
+      "regions": ["region.anatolia", "region.aegean"],
       "marketMultiplier": 1.1,
       "riskDelta": 8
     }
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "docs/design/05-the-world-in-1230.md §2"
-    ],
+    "sources": ["docs/design/05-the-world-in-1230.md §2"],
     "notes": "The five seasons are the design palette, not a palaeoclimate record."
   }
 }

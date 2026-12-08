@@ -5,27 +5,27 @@ import { backdropFor, toneFor } from './backdrop'
 
 describe('backdrop selection', () => {
   it('puts a speaker portrait behind a scene', () => {
-    expect(
-      backdropFor({ screen: 'scene', speakerArtId: 'art.cyprus.kinyras' })?.id,
-    ).toBe('art.cyprus.kinyras')
+    expect(backdropFor({ screen: 'scene', speakerArtId: 'art.cyprus.kinyras' })?.id).toBe(
+      'art.cyprus.kinyras',
+    )
   })
 
   it('puts the current place behind its screens', () => {
-    expect(
-      backdropFor({ screen: 'destination', placeArtId: 'art.ugarit.market' })?.id,
-    ).toBe('art.ugarit.market')
+    expect(backdropFor({ screen: 'map', placeArtId: 'art.ugarit.market' })?.id).toBe(
+      'art.ugarit.market',
+    )
   })
 
   it('shows the harbor a journey is making for while at sea', () => {
-    expect(
-      backdropFor({ screen: 'journey', journeyArtId: 'art.cyprus.arrival' })?.id,
-    ).toBe('art.cyprus.arrival')
+    expect(backdropFor({ screen: 'map', journeyArtId: 'art.cyprus.arrival' })?.id).toBe(
+      'art.cyprus.arrival',
+    )
   })
 
   it('prefers the crossing over the port left behind', () => {
     expect(
       backdropFor({
-        screen: 'journey',
+        screen: 'map',
         placeArtId: 'art.ugarit.harbour',
         journeyArtId: 'art.cyprus.arrival',
       })?.id,
@@ -50,7 +50,7 @@ describe('backdrop selection', () => {
   it('shows no picture rather than another coast', () => {
     expect(
       backdropFor({
-        screen: 'destination',
+        screen: 'map',
         placeArtId: 'art.cyprus.yard',
         avoid: ['art.cyprus.yard'],
       }),

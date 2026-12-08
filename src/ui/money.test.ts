@@ -29,10 +29,7 @@ const destinations = readdirSync(destinationDirectory)
 
 const currencies = readdirSync(currencyDirectory)
   .filter((name) => name.endsWith('.json'))
-  .map(
-    (name) =>
-      JSON.parse(readFileSync(new URL(name, currencyDirectory), 'utf8')) as Currency,
-  )
+  .map((name) => JSON.parse(readFileSync(new URL(name, currencyDirectory), 'utf8')) as Currency)
 
 describe('one purse of silver', () => {
   it('references a defined currency from every place', () => {

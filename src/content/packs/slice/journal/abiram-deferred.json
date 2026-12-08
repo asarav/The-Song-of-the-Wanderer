@@ -9,7 +9,5 @@
     "sources": [],
     "notes": "Deferral trace for an M9 situation; plain return address for the player."
   },
-  "beatArt": [
-    "art.land.levant"
-  ]
+  "beatArt": ["art.land.levant"]
 }

@@ -7,11 +7,7 @@
   "description": "A cart is turned across the bridge, and a man on the parapet explains the price of crossing.",
   "archetype": "archetype.ambush",
   "variant": "bridge-block",
-  "ground": [
-    "road",
-    "river",
-    "pass"
-  ],
+  "ground": ["road", "river", "pass"],
   "placement": "scripted",
   "conditions": {
     "any": [
@@ -33,12 +29,7 @@
   "major": false,
   "cooldownDays": 3,
   "pool": "road",
-  "tags": [
-    "road",
-    "ambush",
-    "thread",
-    "river"
-  ],
+  "tags": ["road", "ambush", "thread", "river"],
   "scene": "dlg.road.ambush",
   "sceneNode": "bridge-block",
   "place": "anywhere",
@@ -46,9 +37,7 @@
   "effects": [],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Late Bronze Age road danger, general"
-    ],
+    "sources": ["Late Bronze Age road danger, general"],
     "notes": "A blocked bridge is invented; it uses no historical event."
   }
 }

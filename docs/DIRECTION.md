@@ -50,8 +50,11 @@ grid of what the traveller has not learned.
 
 - On foot a river may be crossed more slowly. A lake or sea cancels without a boat.
 - A boat crosses river, lake and sea, and never land. A road is faster than open
-  ground; hill, mountain, forest and marsh are slower.
+  ground; a river or a pass is slower. Hill, mountain, forest and marsh are drawn ground;
+  a mountain blocks an unknown foot line without a known pass.
 - Fog clears within sight or through conversation and is saved as knowledge.
+- The quarter sketch shows the water beside the city: a port has a sea, a river town its
+  river, and a landlocked city no invented coast. `map:accuracy` rejects the contradiction.
 - Unknown travel is chosen by marking a fogged point, never by naming a bearing or a
   distance. If the path meets uncrossable water or ground, the map cancels and asks for
   another point; there is no automatic reroute.

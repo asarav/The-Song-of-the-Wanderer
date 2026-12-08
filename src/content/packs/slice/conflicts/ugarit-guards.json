@@ -59,8 +59,6 @@
   "loot": [],
   "provenance": {
     "confidence": "fictional",
-    "sources": [
-      "Act I design, authored guard response"
-    ]
+    "sources": ["Act I design, authored guard response"]
   }
 }

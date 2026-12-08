@@ -9,15 +9,15 @@ ADR-0053: an act ends, and the next act begins from how it ended.
 
 ## 1. Act structure
 
-| Act | Promise | Content focus | Slice? |
-|---|---|---|---|
-| Prologue — The Merchant | Learn the loop; one unexplained moment | Ugarit, market, first cast, first recognition | **Yes** |
-| Act I — The Connected World | The world works; reputation and language open doors | One region; trade, factions, a language learned, the first rumor of distance | Yes |
-| Act II — The World Before the Collapse | The world is full and worth keeping | Every authored region, its people and networks, its quarrels | No |
-| Act III — The Collapse | Familiar places change or vanish | Destructions, rescue, record preservation, loss, the reset | No |
-| Act IV — The Reaction | People rebuild; the map redraws | Refugee networks, new communities, broken routes, old debts | No |
-| Act V — The Dark Ages | Emergence: the world is smaller and quieter | New arrangements, low horizons, the old names half-forgotten | No |
-| Epilogue — The Roads That Remain | Meaning, not victory | Combined endings, optional continued travel, what the traveller leaves | No |
+| Act                                    | Promise                                             | Content focus                                                                | Slice?  |
+| -------------------------------------- | --------------------------------------------------- | ---------------------------------------------------------------------------- | ------- |
+| Prologue — The Merchant                | Learn the loop; one unexplained moment              | Ugarit, market, first cast, first recognition                                | **Yes** |
+| Act I — The Connected World            | The world works; reputation and language open doors | One region; trade, factions, a language learned, the first rumor of distance | Yes     |
+| Act II — The World Before the Collapse | The world is full and worth keeping                 | Every authored region, its people and networks, its quarrels                 | No      |
+| Act III — The Collapse                 | Familiar places change or vanish                    | Destructions, rescue, record preservation, loss, the reset                   | No      |
+| Act IV — The Reaction                  | People rebuild; the map redraws                     | Refugee networks, new communities, broken routes, old debts                  | No      |
+| Act V — The Long Memory                | Emergence: the world is smaller and quieter         | Inherited stories, descendants, the old names half-forgotten                 | No      |
+| Epilogue — The Roads That Remain       | Meaning, not victory                                | Combined endings, optional continued travel, what the traveller leaves       | No      |
 
 Act I is the shortest. It ends **well before the collapse**; Act II is the long
 exploration of the world that is about to break. Act III runs through the break itself,
@@ -47,15 +47,15 @@ a reason to continue: a letter, a rumor, a name, a person who needs help.
 
 ## 2b. Milestone mapping
 
-| Act | Built in |
-|---|---|
-| Prologue | M1–M4 (slice) |
-| Act I | M9d–M9h (map, travel and stakes), extended by M10–M14 |
-| Act II | M9b–M14 region content plus the road, then M15's full pre-collapse pass |
-| Act III | M15 the collapse waves |
-| Act IV | M16 the reaction and new networks |
-| Act V | M16b the dark ages, a smaller world |
-| Epilogue | M17 endings and continued travel |
+| Act      | Built in                                                    |
+| -------- | ----------------------------------------------------------- |
+| Prologue | M1–M4 (slice)                                               |
+| Act I    | M9d–M9h (map, travel and stakes)                            |
+| Act II   | M10–M14 region content, gated by M14b scale and M14c access |
+| Act III  | M15 the collapse waves                                      |
+| Act IV   | M16 the reaction and new networks                           |
+| Act V    | M16b the long memory, a smaller world                       |
+| Epilogue | M17 endings and continued travel                            |
 
 Each region milestone authors its own phases from opening state through its end state, so
 Acts II–V are not retrofitted: the data is there from M9 onward. M15 schedules the

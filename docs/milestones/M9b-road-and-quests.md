@@ -62,16 +62,16 @@ this choice cost, and why am I going there. The full grammar is in
 
 ## What exists and is reused
 
-| Existing piece | Used for | Change |
-| --- | --- | --- |
-| `route.segments`, `waypoints`, `encounters` | The road's place and event spine | Legs become authored units; the deck is scoped to a leg |
-| Storylets, `conditions`, `effects`, scopes, cooldowns | Road events and town boards | Deck selection uses the same event shape; no new encounter entity |
-| Situations (ADR-0040/0041/0044) | Fight/flee/talk/pay grammar | Road situations use the same three-route, exit and preparation rules |
-| `HEALTH_MAX`, Food/Water days, modes' `supplies` | Survival costs | Hunt/gather/ration scenes spend days or health; no new meter |
-| Contracts, promises, obligations, arcs, journal | Thread sources | One derived Thread view; no saved quest record |
-| Phases, regional events, rumours, factions | World change on the road | They select and alter legs and decks |
-| Dialogue graph and conditions | Recurring-character conversations | Topic hubs with a plain exit; repeat greetings gated |
-| `ArtPlate` and the art ledger | Road and encounter pictures | No new sizing rules; verdicts still required |
+| Existing piece                                        | Used for                          | Change                                                               |
+| ----------------------------------------------------- | --------------------------------- | -------------------------------------------------------------------- |
+| `route.segments`, `waypoints`, `encounters`           | The road's place and event spine  | Legs become authored units; the deck is scoped to a leg              |
+| Storylets, `conditions`, `effects`, scopes, cooldowns | Road events and town boards       | Deck selection uses the same event shape; no new encounter entity    |
+| Situations (ADR-0040/0041/0044)                       | Fight/flee/talk/pay grammar       | Road situations use the same three-route, exit and preparation rules |
+| `HEALTH_MAX`, Food/Water days, modes' `supplies`      | Survival costs                    | Hunt/gather/ration scenes spend days or health; no new meter         |
+| Contracts, promises, obligations, arcs, journal       | Thread sources                    | One derived Thread view; no saved quest record                       |
+| Phases, regional events, rumours, factions            | World change on the road          | They select and alter legs and decks                                 |
+| Dialogue graph and conditions                         | Recurring-character conversations | Topic hubs with a plain exit; repeat greetings gated                 |
+| `ArtPlate` and the art ledger                         | Road and encounter pictures       | No new sizing rules; verdicts still required                         |
 
 ## Task status
 
@@ -191,14 +191,24 @@ first visit, Amnit’s Sibtu question before and after meeting her, the mystery�
 staging, and every Ugarit probe node through the engine. The conversation-hub conversion
 and scene-contract checks in T05 remain open.
 
-**Progress — town board (2026-12-05):** `deriveTownBoard` filters that ledger to open or
-waiting threads that return to the current port and caps the board at five, reporting the
-remainder as hidden. The Journal shows **At this port** above a folded **All threads**
-ledger, so more authored questlines never become one longer list. The branch-width rule is
+**Progress — town board (2026-12-05; thread layout superseded 2026-12-07):**
+`deriveTownBoard` filters that ledger to open or waiting threads that return to the
+current port and caps the board at five, reporting the remainder as hidden. The Journal's
+Threads tab shows the same ledger as one master-detail view with **Active**, **Here**,
+**Done** and **All**, so more authored questlines never become one longer list. The branch-width rule is
 written in `docs/design/road-and-quests.md` §6 and is already gated by the situation
 coverage. A planted board test covers six local threads (five shown, one hidden) and a
 closed thread that stays in the ledger but leaves the board. The road strip, the Thread
 gate, and the studio/scenario proof remain open.
+
+**Progress — thread index (2026-12-07):** the folded board was retired. The Journal's
+**Threads** tab is now a master-detail index with **Active**, **Here**, **Done** and
+**All** filters and a search over title, next step, giver and return place. The selected
+thread carries its next step, source, giver, return, last change, point of no return and
+collapse fate. The town board remains on the map; the derived ledger is still the only
+source and no quest record is saved. An arc appears only after a beat has been presented;
+opening every arc offscreen at world start therefore cannot leak unknown names into the
+Journal or the town board. A knowledge-index fallback keeps arcs known by older saves.
 
 ### M9b-T05 — Conversations that return
 
@@ -258,17 +268,17 @@ existing gates.
 
 The old Gate C asked whether the network was legible. M9b adds the journey test:
 
-| Criterion | How M9b proves it |
-| --- | --- |
-| A road is a sequence of authored legs | T02 scenario and studio eligibility |
-| Repeatable encounters change with place and story | T02/T06 variants and studio |
-| Encounters resolve through means, not combat | T01 gate and T02/T07 content |
-| Skills and knacks visibly change the stakes | T01 gate and T07 run |
-| Health, food and water create stakes without per-step bookkeeping | T03 gate and T07 run |
-| A thread ledger makes the next step clear | T04 gate and studio |
-| A recurring conversation returns | T05 gate and browser run |
-| The world changes the road | T06 variant and scenario |
-| One complete run is playable in the browser | T07 preflight |
+| Criterion                                                         | How M9b proves it                   |
+| ----------------------------------------------------------------- | ----------------------------------- |
+| A road is a sequence of authored legs                             | T02 scenario and studio eligibility |
+| Repeatable encounters change with place and story                 | T02/T06 variants and studio         |
+| Encounters resolve through means, not combat                      | T01 gate and T02/T07 content        |
+| Skills and knacks visibly change the stakes                       | T01 gate and T07 run                |
+| Health, food and water create stakes without per-step bookkeeping | T03 gate and T07 run                |
+| A thread ledger makes the next step clear                         | T04 gate and studio                 |
+| A recurring conversation returns                                  | T05 gate and browser run            |
+| The world changes the road                                        | T06 variant and scenario            |
+| One complete run is playable in the browser                       | T07 preflight                       |
 
 After T01–T07, the paused M9-T08 session is rewritten as one human session covering the
 road run, one thread deferral and return, and the five player questions. M9-T06b and T07

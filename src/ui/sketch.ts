@@ -70,26 +70,20 @@ export function peakPath(points: SketchPoint[], spacing = 5, rise = 2.6): string
   return parts.join(' ')
 }
 
+export { smoothClosedPath } from '../engine/geo'
+
 /**
  * A coastline for a known region: an ellipse with a deterministic, gentle irregularity,
  * so the chart reads as land rather than a diagram. Points are 0–100 sketch units.
  */
-export function coastPath(
-  x: number,
-  y: number,
-  rx: number,
-  ry: number,
-  variant = 0,
-): string {
+export function coastPath(x: number, y: number, rx: number, ry: number, variant = 0): string {
   const steps = 20
   const points: SketchPoint[] = []
 
   for (let index = 0; index < steps; index += 1) {
     const angle = (index / steps) * Math.PI * 2
     const wobble =
-      1 +
-      Math.sin(angle * 3 + variant * 1.7) * 0.055 +
-      Math.cos(angle * 5 - variant * 0.9) * 0.025
+      1 + Math.sin(angle * 3 + variant * 1.7) * 0.055 + Math.cos(angle * 5 - variant * 0.9) * 0.025
     points.push({
       x: x + Math.cos(angle) * rx * wobble,
       y: y + Math.sin(angle) * ry * wobble,

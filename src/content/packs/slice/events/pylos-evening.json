@@ -6,9 +6,7 @@
   "title": "Bay water",
   "description": "The bay goes dark before the land does. A drum from the palace carries across the water and stops.",
   "scope": {
-    "destinations": [
-      "dest.pylos"
-    ]
+    "destinations": ["dest.pylos"]
   },
   "conditions": {
     "all": []
@@ -17,11 +15,7 @@
   "major": false,
   "cooldownDays": 7,
   "pool": "evening",
-  "tags": [
-    "act1",
-    "pylos",
-    "evening"
-  ],
+  "tags": ["act1", "pylos", "evening"],
   "effects": [
     {
       "flag": "act1.activity.pylos.evening"
@@ -29,9 +23,7 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 destination dossier, general"
-    ],
+    "sources": ["M9 destination dossier, general"],
     "notes": "Destination-specific evening activity for Pylos; invented for play."
   }
 }

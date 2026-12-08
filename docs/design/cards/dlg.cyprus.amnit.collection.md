@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.cyprus.amnit.collection
+dialogue: { { dialogue } }
 ---
 
 # dlg.cyprus.amnit.collection — conversation card

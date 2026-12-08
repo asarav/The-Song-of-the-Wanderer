@@ -7,18 +7,13 @@
   "generations": [
     {
       "index": 1,
-      "members": [
-        "char.cyprus.kinyras",
-        "char.cyprus.ada"
-      ],
+      "members": ["char.cyprus.kinyras", "char.cyprus.ada"],
       "from": "1230-01-01",
       "notes": "The generation the traveler can meet."
     },
     {
       "index": 2,
-      "members": [
-        "char.cyprus.pygmalion"
-      ],
+      "members": ["char.cyprus.pygmalion"],
       "from": "1140-01-01",
       "notes": "A great-grandson who keeps the name and the anvil, and has only the family story."
     }

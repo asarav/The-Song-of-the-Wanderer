@@ -25,7 +25,10 @@ interface Setup {
   inventory?: { item: string; quantity: number }[]
   flags?: string[]
   journal?: string[]
-  languages?: Record<string, { xp: number; tier: 'unfamiliar' | 'basic' | 'conversational' | 'fluent' | 'deep' }>
+  languages?: Record<
+    string,
+    { xp: number; tier: 'unfamiliar' | 'basic' | 'conversational' | 'fluent' | 'deep' }
+  >
 }
 
 let cached: ContentIndex | null = null
@@ -253,18 +256,16 @@ describe('the harbour gate tax', () => {
 })
 
 describe('scenes corrected for cost and possession', () => {
-  it('charges the room on the answer that takes it, once the inn will keep it for you', async () => {
+  it('makes the room a money choice and charges it once', async () => {
     const index = await content()
-    const shut = open(index, 'dlg.cyprus.arrival', { money: 18 })
+    const shut = open(index, 'dlg.cyprus.arrival', { money: 2 })
 
     choose(shut, 1)
     const refused = scene(shut).choices.find((choice) => choice.text === 'Take the room.')
     expect(refused?.available).toBe(false)
-    expect(refused?.reason).toContain('Shipti keeps the rooms')
+    expect(refused?.reason).toContain('three shekels')
 
     const ctx = open(index, 'dlg.cyprus.arrival', { money: 18 })
-    ctx.state.player.knacks.push({ id: 'knack.reference', day: 0, reason: 'A test beat' })
-
     choose(ctx, 1)
     expect(scene(ctx).node).toBe('room')
     expect(ctx.state.player.money).toBe(18)
@@ -473,9 +474,10 @@ describe('scenes corrected for cost and possession', () => {
     const working = open(index, 'dlg.ugarit.tiro.passage', { money: 20 })
     choose(working, 1)
     expect(scene(working).node).toBe('work')
-    expect(scene(working).text).toContain('will not pay your passage')
+    expect(scene(working).text).toContain('a shekel off the fare')
     choose(working, 0)
     expect(working.state.player.flags['tiro.passage']).toBe(true)
+    expect(working.state.player.knacks.map((knack) => knack.id)).toContain('knack.road-fare')
   })
 
   it('does not claim the gate wrote a name the silent answer never gave', async () => {
@@ -492,9 +494,13 @@ describe('languages, interpreters and the gate', () => {
     for (const language of index.languages.values()) {
       for (const edge of language.related ?? []) {
         expect(edge.language).not.toBe(language.id)
-        const back = index.languages.get(edge.language)?.related?.find((candidate) => candidate.language === language.id)
+        const back = index.languages
+          .get(edge.language)
+          ?.related?.find((candidate) => candidate.language === language.id)
         expect(back, `${language.id} → ${edge.language}`).toBeDefined()
-        expect(Math.abs((back?.intelligibility ?? 0) - edge.intelligibility)).toBeLessThanOrEqual(0.01)
+        expect(Math.abs((back?.intelligibility ?? 0) - edge.intelligibility)).toBeLessThanOrEqual(
+          0.01,
+        )
       }
     }
   })
@@ -518,9 +524,13 @@ describe('languages, interpreters and the gate', () => {
     const outsider = open(index, 'dlg.ugarit.gate-queue', { money: 20 })
     const before = outsider.state.player.money
     const choices = scene(outsider).choices
-    const mediated = choices.findIndex((choice) => choice.text === 'Pay Yada two shekels to say it in Akkadian.')
+    const mediated = choices.findIndex(
+      (choice) => choice.text === 'Pay Yada two shekels to say it in Akkadian.',
+    )
     expect(mediated).toBeGreaterThanOrEqual(0)
-    expect(choices.find((choice) => choice.text === 'Read the tablet yourself.')?.available).toBe(false)
+    expect(choices.find((choice) => choice.text === 'Read the tablet yourself.')?.available).toBe(
+      false,
+    )
 
     choose(outsider, mediated)
     const view = scene(outsider)
@@ -532,12 +542,18 @@ describe('languages, interpreters and the gate', () => {
 
     const reader = open(index, 'dlg.ugarit.gate-queue', {
       money: 20,
-      languages: { 'lang.akkadian': { xp: 25, tier: 'basic' }, 'lang.ugaritic': { xp: 25, tier: 'basic' } },
+      languages: {
+        'lang.akkadian': { xp: 25, tier: 'basic' },
+        'lang.ugaritic': { xp: 25, tier: 'basic' },
+      },
     })
     const readerChoices = scene(reader).choices
-    expect(readerChoices.find((choice) => choice.text === 'Read the tablet yourself.')?.available).toBe(true)
     expect(
-      readerChoices.find((choice) => choice.text === 'Pay Yada two shekels to say it in Akkadian.')?.available,
+      readerChoices.find((choice) => choice.text === 'Read the tablet yourself.')?.available,
+    ).toBe(true)
+    expect(
+      readerChoices.find((choice) => choice.text === 'Pay Yada two shekels to say it in Akkadian.')
+        ?.available,
     ).toBe(false)
   })
 
@@ -549,7 +565,8 @@ describe('languages, interpreters and the gate', () => {
     })
     // Fluent Akkadian drops two tiers against Ugaritic: basic, enough to read the tablet.
     expect(
-      scene(viaAkkadian).choices.find((choice) => choice.text === 'Read the tablet yourself.')?.available,
+      scene(viaAkkadian).choices.find((choice) => choice.text === 'Read the tablet yourself.')
+        ?.available,
     ).toBe(true)
   })
 })

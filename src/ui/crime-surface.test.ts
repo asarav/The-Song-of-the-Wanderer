@@ -103,13 +103,13 @@ describe('the crime surface', () => {
   it('offers the rod and murder only where their authored places hold', () => {
     const port = seeded(false)
     expect(
-      derivePlace(port, 'dest.ugarit', 'act.ugarit.market', index)?.crimes.map(
-        (entry) => entry.id,
-      ),
+      derivePlace(port, 'dest.ugarit', 'act.ugarit.market', index)?.crimes.map((entry) => entry.id),
     ).toEqual([STEAL])
-    expect(deriveDestination(port, 'dest.ugarit', index)?.places.find(
-      (place) => place.id === 'act.ugarit.temple',
-    )?.crimes).toEqual([])
+    expect(
+      deriveDestination(port, 'dest.ugarit', index)?.places.find(
+        (place) => place.id === 'act.ugarit.temple',
+      )?.crimes,
+    ).toEqual([])
 
     port.player.flags['road.watched'] = true
     port.narrative.wild = {

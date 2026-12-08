@@ -121,6 +121,7 @@
     {
       "id": "knossos.wool-is-counted-by-the-palace",
       "taughtBy": [
+        "dlg.knossos.arrival:yard",
         "dlg.knossos.kore:account"
       ]
     },
@@ -156,6 +157,7 @@
     {
       "id": "pylos.the-bay-record-is-read-monthly",
       "taughtBy": [
+        "dlg.pylos.arrival:correct",
         "dlg.pylos.echephron:account"
       ]
     },
@@ -168,6 +170,7 @@
     {
       "id": "rhodes.two-harbors-one-dues-list",
       "taughtBy": [
+        "dlg.rhodes.arrival:dues",
         "dlg.rhodes.iason:account"
       ]
     },

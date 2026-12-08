@@ -6,9 +6,7 @@
   "nodes": {
     "tribute-hull": {
       "text": "The boat flies a great house's cloth and rows close enough for the oars to touch. The man at the bow wants tribute for the water ahead and says the price is the same for everyone who passes.",
-      "beatArt": [
-        "art.travel.patrol-hail"
-      ],
+      "beatArt": ["art.travel.patrol-hail"],
       "choices": [
         {
           "id": "pay-the-tribute",
@@ -38,9 +36,7 @@
     },
     "after": {
       "text": "The tribute hull falls away toward its own shore. Nobody on either deck raises a hand. The master counts the jars again and tells the crew to keep the sail full.",
-      "beatArt": [
-        "art.travel.empty-sea"
-      ],
+      "beatArt": ["art.travel.empty-sea"],
       "choices": [
         {
           "id": "watch-the-sail-fill",

@@ -21,9 +21,7 @@
           "outcome": "You carry the day with you."
         }
       ],
-      "beatArt": [
-        "art.cyprus.inn-interior"
-      ]
+      "beatArt": ["art.cyprus.inn-interior"]
     },
     "after": {
       "text": "The last line of the hymn is the old one. The court hears it, the palace hears it, and Belet keeps her place.",
@@ -35,9 +33,7 @@
           "next": null
         }
       ],
-      "beatArt": [
-        "art.land.levant"
-      ]
+      "beatArt": ["art.land.levant"]
     }
   },
   "provenance": {

@@ -5,17 +5,11 @@
   "name": "Nestor",
   "culture": "culture.aegean.palace",
   "pronunciation": "NES-tor",
-  "languages": [
-    "lang.mycenean-greek"
-  ],
+  "languages": ["lang.mycenean-greek"],
   "home": "dest.pylos",
   "tier": "local",
-  "roles": [
-    "gate elder"
-  ],
-  "presence": [
-    "dest.pylos"
-  ],
+  "roles": ["gate elder"],
+  "presence": ["dest.pylos"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],

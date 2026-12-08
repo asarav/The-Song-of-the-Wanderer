@@ -5,9 +5,7 @@
   "kind": "local",
   "title": "Landfall on Cyprus",
   "scope": {
-    "destinations": [
-      "dest.cyprus"
-    ]
+    "destinations": ["dest.cyprus"]
   },
   "conditions": {
     "all": []

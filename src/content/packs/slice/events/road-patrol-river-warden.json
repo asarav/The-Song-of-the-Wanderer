@@ -7,9 +7,7 @@
   "description": "At the ford a warden stands in the shallows with a spear and a tally-stick.",
   "archetype": "archetype.patrol",
   "variant": "river-warden",
-  "ground": [
-    "river"
-  ],
+  "ground": ["river"],
   "placement": "patrol",
   "conditions": {
     "any": [
@@ -38,11 +36,7 @@
   "major": false,
   "cooldownDays": 3,
   "pool": "road",
-  "tags": [
-    "road",
-    "watch",
-    "river"
-  ],
+  "tags": ["road", "watch", "river"],
   "scene": "dlg.road.patrol.river-warden",
   "sceneNode": "river-warden",
   "place": "anywhere",

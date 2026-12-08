@@ -4,7 +4,13 @@ import { createDslContent } from '../content'
 import { RngCursor } from '../rng'
 import { createInitialState } from '../state'
 import { testContent } from '../testing'
-import { applyEvent, dueScheduled, isEligible, selectEncounter, type SchedulerContext } from './scheduler'
+import {
+  applyEvent,
+  dueScheduled,
+  isEligible,
+  selectEncounter,
+  type SchedulerContext,
+} from './scheduler'
 
 const index = testContent()
 const [firstId, secondId] = [...index.events.keys()]

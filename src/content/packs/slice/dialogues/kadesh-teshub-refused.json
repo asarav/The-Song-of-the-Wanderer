@@ -21,9 +21,7 @@
           "outcome": "You carry the day with you."
         }
       ],
-      "beatArt": [
-        "art.cyprus.inn-interior"
-      ]
+      "beatArt": ["art.cyprus.inn-interior"]
     },
     "after": {
       "text": "The ford is still open. You cross it with the caravan hand’s silence behind you, and the officer’s fee written where the next clerk will find it.",
@@ -35,9 +33,7 @@
           "next": null
         }
       ],
-      "beatArt": [
-        "art.land.levant"
-      ]
+      "beatArt": ["art.land.levant"]
     }
   },
   "provenance": {

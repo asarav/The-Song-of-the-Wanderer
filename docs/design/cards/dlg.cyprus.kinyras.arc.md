@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.cyprus.kinyras.arc
+dialogue: { { dialogue } }
 ---
 
 # dlg.cyprus.kinyras.arc — conversation card

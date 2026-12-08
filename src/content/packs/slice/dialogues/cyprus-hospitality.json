@@ -13,11 +13,7 @@
   "nodes": {
     "bench": {
       "text": "The smithy is open to the yard and the kiln has not been let down. Ada is quenching something small; her daughter is asleep on a folded sack behind the anvil, and the dog has stopped barking but has not stopped watching.\n\n\"Shipti sent word that you were looking for a bed,\" Ada says. \"She has already priced you, so I will not pretend this is charity. The bench is out of the wind. Three coppers, or you can owe the yard a morning.\"\n\nShe turns the piece in the quench and does not look at you for an answer.",
-      "beatArt": [
-        "art.cyprus.smithy",
-        "art.cyprus.inn",
-        "art.cyprus.yard"
-      ],
+      "beatArt": ["art.cyprus.smithy", "art.cyprus.inn", "art.cyprus.yard"],
       "choices": [
         {
           "id": "pay-for-the-bench",
@@ -97,10 +93,7 @@
     },
     "paid": {
       "text": "Ada counts the coppers into a bowl of charcoal and does not thank you. The bench is warm at one end and cold at the other. The dog lies down between you and the yard gate.\n\nAt first light the daughter is already sorting charcoal, and Ada has begun before the sun has cleared the wall. Nobody wakes you. The work simply starts around you until you get up.",
-      "beatArt": [
-        "art.cyprus.smithy",
-        "art.cyprus.yard"
-      ],
+      "beatArt": ["art.cyprus.smithy", "art.cyprus.yard"],
       "choices": [
         {
           "id": "leave-paid",
@@ -112,10 +105,7 @@
     },
     "guest": {
       "text": "Ada moves the sack so the child is further from the kiln and gives you the bench without another word about copper. \"A morning,\" she says. \"Not a day. A morning.\"\n\nThe child wakes once and asks whether you are the one who brought the tin. Ada tells her to go back to sleep. In the morning there is a hammer in your hand before you have asked for one, and Ada is already at the anvil.",
-      "beatArt": [
-        "art.cyprus.smithy",
-        "art.cyprus.inn"
-      ],
+      "beatArt": ["art.cyprus.smithy", "art.cyprus.inn"],
       "choices": [
         {
           "id": "leave-guest",
@@ -128,9 +118,7 @@
   },
   "provenance": {
     "confidence": "fictional",
-    "sources": [
-      "Late Cypriot workshop households, general"
-    ],
+    "sources": ["Late Cypriot workshop households, general"],
     "notes": "A smith's household putting up a traveler is plausible; Ada, her daughter, the dog and the terms are invented."
   }
 }

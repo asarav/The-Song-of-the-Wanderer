@@ -12,13 +12,8 @@
         "tier": "basic"
       }
     },
-    "knownRoutes": [
-      "route.ugarit-cyprus"
-    ],
-    "knownDestinations": [
-      "dest.ugarit",
-      "dest.cyprus"
-    ],
+    "knownRoutes": ["route.ugarit-cyprus"],
+    "knownDestinations": ["dest.ugarit", "dest.cyprus"],
     "inventory": [
       {
         "item": "good.copper",
@@ -52,7 +47,7 @@
     },
     {
       "path": "player.inventory",
-      "length": 1
+      "length": 2
     },
     {
       "path": "player.inventory.0.item",
@@ -63,8 +58,12 @@
       "equals": 2
     },
     {
-      "path": "player.inventory.0.quantity",
-      "equals": 2
+      "path": "player.inventory.1.item",
+      "equals": "good.grain"
+    },
+    {
+      "path": "player.inventory.1.quantity",
+      "equals": 1
     }
   ]
 }

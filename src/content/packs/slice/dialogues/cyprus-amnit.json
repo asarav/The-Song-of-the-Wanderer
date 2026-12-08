@@ -33,9 +33,7 @@
   ],
   "nodes": {
     "advice": {
-      "beatArt": [
-        "art.cyprus.yard"
-      ],
+      "beatArt": ["art.cyprus.yard"],
       "text": "\"Plainly?\" She hands the tally board to a boy and gives you her whole attention, which she does not do often. \"Then ask plainly.\"",
       "choices": [
         {
@@ -64,10 +62,7 @@
       ]
     },
     "advice-witness": {
-      "beatArt": [
-        "art.cyprus.copper-board",
-        "art.cyprus.yard"
-      ],
+      "beatArt": ["art.cyprus.copper-board", "art.cyprus.yard"],
       "text": "\"Stand where he can see you and say nothing. That is the whole of it.\" She counts something off on her fingers. \"A man pays a witness the way he pays a god: because someone is watching. If he asks your name, give it. If he asks what you are owed, say nothing. You are not owed. You are standing.\"\n\nShe takes the board back. \"When it is done, I will tell you it is done.\"",
       "choices": [
         {
@@ -86,9 +81,7 @@
       "resolves": "promise.amnit.witness"
     },
     "advice-debt": {
-      "beatArt": [
-        "art.cyprus.yard"
-      ],
+      "beatArt": ["art.cyprus.yard"],
       "text": "\"A man who pays a messenger has already decided not to pay me. It has to be a face he can be ashamed in front of.\" She shrugs. \"So I am here, in the yard, in the morning, counting somebody else's copper until he comes. It is not clever. It is only patient.\"",
       "choices": [
         {
@@ -226,10 +219,7 @@
     },
     "back-to-the-yard": {
       "text": "She is still at the board when you come back, and the debtor is still pretending the morning is not over. \"You came back,\" she says, and does not make it a question.\n\nShe turns the board so you can see the figures, which she has not done before, and waits for you to take your place beside her.",
-      "beatArt": [
-        "art.cyprus.yard",
-        "art.cyprus.copper-board"
-      ],
+      "beatArt": ["art.cyprus.yard", "art.cyprus.copper-board"],
       "nextDialogue": "dlg.cyprus.amnit.collection",
       "choices": [
         {
@@ -242,10 +232,7 @@
     },
     "to-the-yard": {
       "text": "She looks toward the gate, where a man with two servants has just come in and is pretending to admire the copper. \"He is here now,\" she says. \"I did not think he would come to me.\"\n\nShe picks up the tally board and does not ask you again.",
-      "beatArt": [
-        "art.cyprus.yard",
-        "art.cyprus.copper-board"
-      ],
+      "beatArt": ["art.cyprus.yard", "art.cyprus.copper-board"],
       "nextDialogue": "dlg.cyprus.amnit.collection",
       "choices": [
         {
@@ -258,9 +245,7 @@
     },
     "sibtu-ashore": {
       "text": "Sibtu comes through the yard gate with her bag on her shoulder and stops when she sees Amnit. For a moment neither of them speaks. \"You brought her,\" Amnit says at last, and it is not clear whether that is surprise or a debt being counted.",
-      "beatArt": [
-        "art.cyprus.yard"
-      ],
+      "beatArt": ["art.cyprus.yard"],
       "choices": [
         {
           "text": "She is ashore. Count it.",
@@ -293,9 +278,7 @@
     },
     "sibtu-ashore-paid": {
       "text": "Amnit counts twenty shekels into your hand. Sibtu has already turned toward the workshop street, and does not look back to see whether you are watching. \"She will write,\" Amnit says. \"That is what the tally is for.\"",
-      "beatArt": [
-        "art.cyprus.yard"
-      ],
+      "beatArt": ["art.cyprus.yard"],
       "choices": [
         {
           "text": "Leave her to it.",

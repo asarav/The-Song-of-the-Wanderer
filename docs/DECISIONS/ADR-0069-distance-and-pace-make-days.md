@@ -17,8 +17,8 @@ horse, boat, caravan or pace knack gives fewer days.
   the open sea, approach slightly slower.
 - `plannedDays` derives crossing length from distance, mode pace, ground and the pace
   knack.
-- `planLegs` splits the derived days across authored segments; the last arrival stays
-  exact.
+- `planRoad` composes the derived days with `planLegs` and the drawn scenes, so departure
+  stores one plan; the last arrival stays exact.
 - A route without distance or a mode without pace keeps its authored day count. No
   save field is added without a migration.
 

@@ -6,9 +6,7 @@
   "nodes": {
     "leaking-hull": {
       "text": "A seam opens under {cargo} and the water comes in faster than the boy can bail it. The master puts the pump in your hands without a word and goes forward to trim the boat by the head.",
-      "beatArt": [
-        "art.travel.cargo-over-side"
-      ],
+      "beatArt": ["art.travel.cargo-over-side"],
       "choices": [
         {
           "id": "take-the-pump-and-work-it",
@@ -40,9 +38,7 @@
     },
     "after": {
       "text": "The pumps find their rhythm and the boy stops bailing with his hands. The master counts the cargo twice and does not write the number down. The leak is still there, but the pumps are winning. By evening the coast is a different shape.",
-      "beatArt": [
-        "art.travel.crew-bow"
-      ],
+      "beatArt": ["art.travel.crew-bow"],
       "choices": [
         {
           "id": "keep-the-watch-you-were-given",

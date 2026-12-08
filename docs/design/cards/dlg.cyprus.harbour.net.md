@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.cyprus.harbour.net
+dialogue: { { dialogue } }
 ---
 
 # dlg.cyprus.harbour.net — conversation card

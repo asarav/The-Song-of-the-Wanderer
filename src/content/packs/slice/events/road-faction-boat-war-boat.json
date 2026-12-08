@@ -7,11 +7,7 @@
   "description": "A hull with a painted sign holds the same course and calls a claim on the cargo.",
   "archetype": "archetype.faction-boat",
   "variant": "war-boat",
-  "ground": [
-    "coast",
-    "open-water",
-    "approach"
-  ],
+  "ground": ["coast", "open-water", "approach"],
   "placement": "scripted",
   "conditions": {
     "any": [
@@ -33,11 +29,7 @@
   "major": false,
   "cooldownDays": 3,
   "pool": "road",
-  "tags": [
-    "road",
-    "sea",
-    "claim"
-  ],
+  "tags": ["road", "sea", "claim"],
   "scene": "dlg.road.faction-boat.war-boat",
   "sceneNode": "war-boat",
   "place": "anywhere",

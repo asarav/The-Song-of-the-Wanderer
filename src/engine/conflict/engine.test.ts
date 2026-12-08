@@ -41,7 +41,11 @@ function open(state: GameState, id: string): void {
 function move(state: GameState, name: string): void {
   const conflict = state.narrative.conflict
   if (!conflict) return
-  resolveConflictMove({ state, rng: new RngCursor(state.rng) }, def(conflict.encounter), name as never)
+  resolveConflictMove(
+    { state, rng: new RngCursor(state.rng) },
+    def(conflict.encounter),
+    name as never,
+  )
 }
 
 describe('authored conflict', () => {
@@ -65,7 +69,16 @@ describe('authored conflict', () => {
     }
     expect(conflictOffers(conflict, bandits)).not.toContain('trip')
     conflict.distance = 0
-    for (const verb of ['feint', 'strike', 'sand', 'guard', 'trip', 'grapple', 'disarm', 'distract']) {
+    for (const verb of [
+      'feint',
+      'strike',
+      'sand',
+      'guard',
+      'trip',
+      'grapple',
+      'disarm',
+      'distract',
+    ]) {
       expect(conflictOffers(conflict, bandits)).toContain(verb)
     }
     expect(conflictOffers(conflict, bandits)).not.toContain('ranged')

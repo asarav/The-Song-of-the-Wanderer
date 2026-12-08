@@ -50,9 +50,7 @@ function choose(ctx: KernelContext, choiceId: string): void {
 }
 
 function promise(ctx: KernelContext) {
-  return ctx.state.narrative.promises.find(
-    (entry) => entry.id === 'promise.ugarit.ilu-habdu-wage',
-  )
+  return ctx.state.narrative.promises.find((entry) => entry.id === 'promise.ugarit.ilu-habdu-wage')
 }
 
 function offer(ctx: KernelContext): void {
@@ -141,9 +139,7 @@ describe('Ilu-habdu, the first retainer', () => {
 
     expect(promise(ctx)?.status).toBe('broken')
     expect(ctx.state.player.flags['guide.wage-owed']).toBe(false)
-    expect(
-      ctx.state.narrative.relationships['char.ugarit.ilu-habdu']?.trust,
-    ).toBe(-1)
+    expect(ctx.state.narrative.relationships['char.ugarit.ilu-habdu']?.trust).toBe(-1)
     expect(ctx.state.knowledge.journalEntries).toContain('journal.slice.guide-wage-broken')
     expect(ctx.state.narrative.pending?.node).toBe('unpaid')
     choose(ctx, 'guide-let-it-go')

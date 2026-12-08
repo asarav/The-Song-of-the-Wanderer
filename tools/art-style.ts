@@ -15,10 +15,12 @@
  * takes. The repo also has no crop or composite step, so a stray signature cannot be
  * removed after the fact.
  *
- * Usage: `pnpm art:prompt --subject "..." --region "..." [--people "..."]`
+ * Usage: `pnpm art:prompt --subject "..." --region "..." --type day [--people "..."]`
  */
 
-export const STYLE_VERSION = 4
+import { REGION_PROFILES, regionContractLine, regionFor, type ArtSceneType } from './art-regions'
+
+export const STYLE_VERSION = 6
 
 /** Verbatim for every plate. Do not paraphrase per subject or per region. */
 export const STYLE_BLOCK = [
@@ -39,6 +41,14 @@ export const STYLE_BLOCK = [
   'sail on a horizontal yard and a high stern; no lateen rig, no second mast. No text, no',
   'lettering, no signature, no modern elements, no fantasy glow, no cinematic lens',
   'effects, no photographic realism, no 3D render, no watermark.',
+  "The ground and plants are the place's own: olive, fig, vine, cypress, pine, oak, cedar,",
+  'tamarisk, poplar, reed or palm only where that region grows them; no open desert or',
+  'dune field outside Egypt and the desert edge, no tropical jungle, no eucalyptus or',
+  'cactus. Every visible foot, hand and limb connects to a body in the frame.',
+  'Staging is historical epic: a deep foreground, middle ground and distance, human',
+  'figures for scale, one hard directional source, dust, smoke or spray, and tactile worn',
+  'surfaces. It is painted staging, not a film still: no letterbox, lens flare, anamorphic',
+  'bokeh, photographic realism or 3D render.',
 ].join(' ')
 
 /**
@@ -66,9 +76,17 @@ export const NEGATIVES = [
   'stovepipes',
   'chimneys',
   'tiled roofs',
+  'terracotta roof tiles',
   'classical orders',
   'pediments',
   'arches',
+  'crenellations',
+  'machicolations',
+  'metal door hinges',
+  'wrought iron',
+  'iron tools',
+  'stirrups',
+  'glass panes',
   'lateen sails',
   'second masts',
   'steel tools',
@@ -83,6 +101,20 @@ export const NEGATIVES = [
   'modern haircuts',
   '1950s side partings',
   'cosmetic makeup',
+  'film still',
+  'letterbox',
+  'lens flare',
+  'anamorphic bokeh',
+  'photographic realism',
+  '3D render',
+  'concept-art splash',
+  'open desert in a green region',
+  'sand dunes outside the desert',
+  'palm trees in the Aegean or Anatolian highlands',
+  'tropical jungle',
+  'eucalyptus',
+  'saguaro cactus',
+  'baobab',
   'sheer fabric',
   'clinging fabric',
   'translucent fabric',
@@ -111,14 +143,22 @@ export interface SceneDirection {
   life: string
   /** The color plan, with at least one saturated accent. */
   palette: string
+  /** A compact form for the 2,000-character generator limit; same direction, fewer words. */
+  short?: {
+    framing: string
+    light: string
+    depth: string
+    life: string
+    palette: string
+  }
 }
 
 /**
- * Four directions that cover the scene types in the slice. They are starting points, not
+ * Five directions that cover the scene types in the slice. They are starting points, not
  * costumes: add the specific objects of the beat, keep every field.
  */
 export const SCENE_PRESETS: Record<
-  'lived-in' | 'sacred' | 'open-landscape' | 'water',
+  'lived-in' | 'sacred' | 'open-landscape' | 'water' | 'epic',
   SceneDirection
 > = {
   'lived-in': {
@@ -129,10 +169,18 @@ export const SCENE_PRESETS: Record<
       'one named source — hearth fire, lamp, or raking sun through the door — warm light, cool shadow, visible falloff into the back of the room',
     depth:
       'three layers: a close foreground of worn tools and vessels, a middle ground where the work happens, and a farther room, street or landscape through an opening',
-    life:
-      'at least three signs of use: soot, smoke, patched plaster, stacked jars, drying herbs, a dog, a child, laundry, footprints, spills',
+    life: 'at least three signs of use: soot, smoke, patched plaster, stacked jars, drying herbs, a dog, a child, laundry, footprints, spills',
     palette:
       'deep mineral pigments with one muted accent (copper green, madder red, ochre) against cool plaster and dark wood, never a beige wash',
+    short: {
+      framing:
+        'eye-height three-quarter camera through a door or across a yard, foreground objects framing the work',
+      light: 'one hearth, lamp or raking sun; warm light, cool shadow, falloff into the room',
+      depth: 'close tools, middle-ground work, a farther room or street beyond',
+      life: 'soot, patched plaster, stacked jars, drying herbs, a dog or child, footprints',
+      palette:
+        'deep mineral pigment, one muted copper, madder or ochre accent, cool plaster and dark wood',
+    },
   },
   sacred: {
     conveys: 'a place where people come to ask for something, with the wear of their asking',
@@ -142,10 +190,18 @@ export const SCENE_PRESETS: Record<
       'the fire is the brightest thing, throwing warm light up the wall; daylight enters from one side and cools the shadow, with smoke catching the beam',
     depth:
       'foreground offerings and worn threshold, middle ground altar and officiant, a dark cella or a bright landscape beyond',
-    life:
-      'signs of devotion and use: burnt fat, ash, ribbons, poured oil, a swept threshold, sandals left at the step, a bowl of grain, a sleeping dog',
+    life: 'signs of devotion and use: burnt fat, ash, ribbons, poured oil, a swept threshold, sandals left at the step, a bowl of grain, a sleeping dog',
     palette:
       'smoke-stained plaster and dark wood, with pigment surviving in patches: deep lapis, madder, malachite, muted gold, the white of linen',
+    short: {
+      framing:
+        'low camera inside the precinct, strong off-center doorpost or flame, altar at one third',
+      light: 'fire brightest, warm light up the wall, cool side daylight, smoke in the beam',
+      depth: 'offerings and threshold, altar and officiant, dark cella or bright land beyond',
+      life: 'burnt fat, ash, ribbons, poured oil, swept threshold, grain bowl, sleeping dog',
+      palette:
+        'smoke-stained plaster, dark wood, lapis, madder, malachite, muted gold, linen white',
+    },
   },
   'open-landscape': {
     conveys: 'the scale of the land and how small a person is inside it',
@@ -155,10 +211,16 @@ export const SCENE_PRESETS: Record<
       'low sun from one side: long shadows across the ground, warm rim light on the ridges, cool blue shadow in the folds, haze at the horizon',
     depth:
       'a sharp near foreground, a middle ground of fields, herds or walls, and two receding distances that fade in atmosphere',
-    life:
-      'weather in the land: wind in the grass, birds, a track, smoke from one steading, water standing after rain, animals small in the distance',
+    life: 'weather in the land: wind in the grass, birds, a track, smoke from one steading, water standing after rain, animals small in the distance',
     palette:
       'a dominant regional green, blue-green or ochre with a low-saturation sky and one warm accent at the horizon',
+    short: {
+      framing: 'high or wide over the land, near grass or ridge, one human trace for scale',
+      light: 'low side sun, long shadows, warm rim light, cool folds, haze at the horizon',
+      depth: 'sharp near ground, fields or herds or walls, two receding distances',
+      life: 'wind in grass, birds, a track, one smoke, standing water, small animals',
+      palette: 'regional green, blue-green or ochre, low-saturation sky, one warm horizon accent',
+    },
   },
   water: {
     conveys: 'the sea as a presence with its own mood, not a blue floor',
@@ -168,10 +230,40 @@ export const SCENE_PRESETS: Record<
       'a named sky: dawn, squall or late sun, with a bright path on the water and dark weather behind it, spray catching the light',
     depth:
       'close water and wet wood in the foreground, a swell in the middle ground, a dim coast or empty horizon beyond',
-    life:
-      'weather and work: foam, weed, a distant sail, fish under the surface, a rope trailing, gulls, the wake of something that has passed',
+    life: 'weather and work: foam, weed, a distant sail, fish under the surface, a rope trailing, gulls, the wake of something that has passed',
     palette:
       'deep green-black water, cold slate sky, one warm note of wood or sail, white only where the water breaks',
+    short: {
+      framing:
+        'just above water or from the gunwale, horizon off center, one diagonal wave, rope or hull',
+      light: 'named sky — dawn, squall or late sun; bright path, dark weather, spray in light',
+      depth: 'close water and wet wood, a swell, dim coast or empty horizon',
+      life: 'foam, weed, a distant sail, fish below, trailing rope, gulls, a wake',
+      palette: 'deep green-black water, cold slate sky, warm wood or sail, white break',
+    },
+  },
+  epic: {
+    conveys: 'the scale of a historical moment and the small human life caught inside it',
+    framing:
+      'low or wide camera at the edge of a crowd or procession, a near figure anchoring one third of the frame, monumental architecture or weather filling the rest, never a symmetrical postcard',
+    light:
+      'one hard directional source — low sun through dust, fire in a dark hall, or a break in storm cloud — with warm light on faces and cool deep shadow, smoke or spray catching the beam',
+    depth:
+      'three clear planes: a sharp foreground of worn hands, cloth or stone; a middle ground of massed figures and work; a distant gate, ship or ridge that gives the scale',
+    life: 'weather and labour in the frame: dust on feet, sweat, wind in cloth, smoke, animals, a crowd that is working rather than posing, one intimate face among many',
+    palette:
+      'a restrained epic script — ochre, olive, oxblood and warm limestone against slate, sea-green or cold shadow — with one saturated accent, never a sepia or Technicolor wash',
+    short: {
+      framing:
+        'low or wide at crowd edge, one near figure at a third, monumental architecture or weather, no postcard symmetry',
+      light:
+        'one hard source — low sun through dust, fire, storm break; warm faces, cool shadow, smoke or spray',
+      depth:
+        'sharp foreground of hands, cloth or stone, massed workers, distant gate or ship or ridge',
+      life: 'dust on feet, sweat, wind in cloth, smoke, animals, working crowd, one intimate face',
+      palette:
+        'ochre, olive, oxblood and limestone against slate or sea-green, one saturated accent',
+    },
   },
 }
 
@@ -182,15 +274,66 @@ export const SCENE_PRESETS: Record<
  * different style, and `tools/art-style.test.ts` fails if it drifts from the locked one.
  * The full block above stays the record.
  */
+/**
+ * Staging references, not finish references. The films are named in the asset document
+ * and this code so a future art pass can recover the intent; their names never enter a
+ * generation prompt, where they would pull the model toward Roman costume, actor
+ * likeness, film grain or a literal film still. The usable grammar is in `SCENE_PRESETS`.
+ */
+export const EPIC_REFERENCES = [
+  {
+    film: 'Gladiator',
+    year: 2000,
+    use: 'hard sun through dust and smoke, low camera, intimate faces inside massed action, tactile worn material',
+    doNotImport: 'Roman armour, sandals, marble, tiled roofs, actor likeness, film grade',
+  },
+  {
+    film: 'The Odyssey',
+    year: 2026,
+    use: 'large-format naturalism, real sea and weather, practical fire, intimate story inside elemental scale',
+    doNotImport: 'mythic creatures, film still, IMAX grain or lens artefacts, actor likeness',
+  },
+  {
+    film: 'Spartacus',
+    year: 1960,
+    use: 'massed figures as a moral force, bold colour blocks, theatrical wide tableau',
+    doNotImport: 'Technicolor saturation as a default, Roman costume, arena spectacle',
+  },
+  {
+    film: 'Ben-Hur',
+    year: 1959,
+    use: 'deep staging, monumental scale, heat and dust, crowd rhythm, one human anchor',
+    doNotImport: 'Roman monument vocabulary, chariot spectacle, actor likeness',
+  },
+] as const
+
+/**
+ * Storytelling references are about what a picture does in a sequence, not how it is
+ * painted. The Prince of Egypt earns its place because images carry stakes, dread, scale
+ * and emotion without prose, and a sequence can hold a whole beat. Its frames are not a
+ * compositional target; its sail rigs, dress, architecture, 2D design, musical staging and
+ * animation finish are not imported.
+ */
+export const STORY_REFERENCES = [
+  {
+    film: 'The Prince of Egypt',
+    year: 1998,
+    use: 'stakes, dread, scale and emotion carried without prose; one decisive gesture; a sequence of images can hold a whole beat',
+    doNotImport:
+      'its shots as a compositional or stylistic target, its sail rigs, dress or architecture, DreamWorks 2D character design, musical-number staging, animation finish, Exodus iconography as literal plot',
+  },
+] as const
+
 export const COMPACT_STYLE_BLOCK =
   'Late Bronze Age illustration, c. 1230 BCE, hand-painted gouache and oil, visible ' +
   'brushwork, warm local light, deep mineral color, restrained saturation, strong value ' +
-  'contrast, regional palette, painted plaster, grounded proportions, legible small. ' +
-  'Clothing is opaque: women\'s breasts covered, men may be bare-chested; no sheer or ' +
-  'clinging fabric, no visible nipples. Architecture: mudbrick and rubble stone, flat ' +
-  'reed roofs, plain doorways; no classical columns, pediments, tiled roofs or arches. ' +
-  'Ships: round hull, one square sail, high stern; no lateen rig or second mast. No text, ' +
-  'signature, modern objects or photo realism.'
+  'contrast, painted plaster, grounded proportions, legible small. ' +
+  'Ground and plants follow the place: no desert dunes outside Egypt, no palms in the ' +
+  'Aegean, no tropical foliage. Epic painted staging: deep planes, human scale, hard ' +
+  "directional light, dust or spray; no film still. Clothing is opaque: women's breasts " +
+  'covered, no sheer fabric. Architecture: mudbrick and rubble stone, flat reed roofs, ' +
+  'plain doorways; no classical columns, tiled roofs or arches. Ships: round hull, one ' +
+  'square sail, high stern. No text, signature or modern objects.'
 
 /**
  * The exclusions that matter for every plate, used when the 2000-character limit bites.
@@ -198,21 +341,20 @@ export const COMPACT_STYLE_BLOCK =
  */
 export const CORE_NEGATIVES = [
   'buttons',
-  'button plackets',
   'signature',
   'lettering',
-  'buckles',
-  'sewn set-in sleeves',
   'glass windows',
   'chimneys',
+  'metal door hinges',
+  'crenellations',
+  'tiled roofs',
   'classical orders',
-  'pediments',
   'arches',
   'lateen sails',
   'second masts',
   'steel tools',
-  'modern haircuts',
-  'cosmetic makeup',
+  'film still',
+  'lens flare',
   'sheer fabric',
   'see-through clothing',
   'visible nipples',
@@ -224,6 +366,12 @@ export interface ArtPromptOptions {
   subject: string
   /** Region and date, e.g. "Byblos, Levantine coast, c. 1230 BCE". */
   region?: string
+  /** A profile key when the subject already knows its region. */
+  regionKey?: keyof typeof REGION_PROFILES
+  /** The plate's scene type; selects the ground/foliage/materials line. */
+  type?: ArtSceneType
+  /** The emotional turn the plate must carry, in one line. */
+  beat?: string
   /** For a figure: garment construction, hair, ornament, work traces. */
   people?: string
   /** The scene direction: a preset name, or a preset with the beat's own details. */
@@ -234,27 +382,67 @@ export interface ArtPromptOptions {
   compact?: boolean
 }
 
+function firstClause(text: string, limit = 70): string {
+  const clause = text.split(/[,;]/)[0] ?? text
+  if (clause.length <= limit) return clause.replace(/[.,;]+$/, '')
+  const words = clause.split(/\s+/)
+  const kept: string[] = []
+  for (const word of words) {
+    if ([...kept, word].join(' ').length > limit) break
+    kept.push(word)
+  }
+  while (
+    kept.length > 1 &&
+    /^(a|an|the|and|or|of|in|at|to|with|for|from)$/i.test(kept.at(-1) ?? '')
+  ) {
+    kept.pop()
+  }
+  return kept.join(' ').replace(/[.,;]+$/, '')
+}
+
 /** Style first, then the subject, the direction, then everything to keep out. */
 export function buildArtPrompt(options: ArtPromptOptions): string {
-  const lines = [options.compact ? COMPACT_STYLE_BLOCK : STYLE_BLOCK, '', `Subject: ${options.subject}`]
+  const lines = [
+    options.compact ? COMPACT_STYLE_BLOCK : STYLE_BLOCK,
+    '',
+    `Subject: ${options.subject}`,
+  ]
   if (options.region) lines.push(`Place: ${options.region}.`)
+  // The beat is an authoring note, not prompt text. Text-to-image models have
+  // rendered the sentence itself as a sign or caption; the beat still steers the
+  // subject, but must never be pasted into the generator.
   if (options.people) lines.push(`People: ${options.people}`)
-  const scene =
-    typeof options.scene === 'string' ? SCENE_PRESETS[options.scene] : options.scene
+  const profile = options.regionKey
+    ? REGION_PROFILES[options.regionKey]
+    : (regionFor(options.region) ?? (options.type === 'water' ? REGION_PROFILES.sea : undefined))
+  if (profile) lines.push(regionContractLine(profile, options.type, options.compact))
+  const scene = typeof options.scene === 'string' ? SCENE_PRESETS[options.scene] : options.scene
   if (scene) {
-    lines.push(
-      `Composition: ${scene.framing}.`,
-      `Light: ${scene.light}.`,
-      `Depth: ${scene.depth}.`,
-      `Life: ${scene.life}.`,
-      `Palette: ${scene.palette}.`,
-      `The picture is for ${scene.conveys}.`,
-    )
+    if (options.compact) {
+      const short = scene.short
+      lines.push(
+        `Composition: ${short?.framing ?? firstClause(scene.framing)}.`,
+        `Light: ${short?.light ?? firstClause(scene.light)}.`,
+        `Depth: ${short?.depth ?? firstClause(scene.depth)}.`,
+        `Life: ${short?.life ?? firstClause(scene.life)}.`,
+        `Palette: ${short?.palette ?? firstClause(scene.palette)}.`,
+      )
+    } else {
+      lines.push(
+        `Composition: ${scene.framing}.`,
+        `Light: ${scene.light}.`,
+        `Depth: ${scene.depth}.`,
+        `Life: ${scene.life}.`,
+        `Palette: ${scene.palette}.`,
+        `The picture is for ${scene.conveys}.`,
+      )
+    }
   }
   const avoid = [
     ...(options.compact ? CORE_NEGATIVES : NEGATIVES),
+    ...(profile?.avoid ?? []),
     ...(options.extraNegatives ?? []),
   ]
-  lines.push('', `Avoid: ${avoid.join(', ')}.`)
+  lines.push('', `Avoid: ${[...new Set(avoid)].join(', ')}.`)
   return lines.join('\n')
 }

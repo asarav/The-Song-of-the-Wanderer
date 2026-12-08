@@ -6,7 +6,7 @@
 
 ## Context
 
-The engine already knew the day (`calendar.day`) and the season of a *destination* only
+The engine already knew the day (`calendar.day`) and the season of a _destination_ only
 through hand-written copy. The timeline design calls for eras, regional phases, seasons,
 local observances and astronomy. The tempting implementation is to write the current era,
 the phase of every region and the season into the save whenever a day passes.
@@ -45,6 +45,6 @@ calendar day and authored tables**. They are never persisted.
 - A phase table is content and is validated: gaps, overlaps, transitions outside the
   range, season tables that do not tile the year, observances on impossible days, and
   astronomy visible nowhere are all `timeline:validate` failures.
-- The save format moves to v8 for the *world partition* (facts, overrides, pending,
+- The save format moves to v8 for the _world partition_ (facts, overrides, pending,
   market modifiers, rumor deliveries). ADR-0007's "v2" was the partition name, not the
   format number; that ADR is amended rather than renumbered.

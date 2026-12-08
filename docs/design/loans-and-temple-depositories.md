@@ -25,17 +25,17 @@ second economy, a banking screen, or a parallel item model.
 
 ## What history supports
 
-| Claim | Confidence | What it means for the game |
-| --- | --- | --- |
-| By 1230 BCE, on the eve of the Bronze Age Collapse, credit networks at hubs such as Ugarit were complex and largely private, while debt remained central to the non-monetary economy and could bind people, households and property. | strongly-supported | Credit belongs in this setting, but it is social and institutional, not a modern retail bank. |
-| Stored silver, copper or grain in a palace or temple treasury did not earn passive interest. Deposit banking — taking a deposit, lending it out and paying the depositor a share — is a later development. | strongly-supported | A temple depository stores value; it does not pay a return. |
-| Interest-bearing loans were standard. The familiar Mesopotamian benchmarks are 20% per year on silver and about 33.3% on grain, but the rate and form varied by place, period and contract. | documented for Mesopotamia; plausible for Ugarit | A fixed fee may borrow the benchmark for flavour, but the game must not present one rate as a universal law. |
-| Ugaritic merchants used credit instruments — promissory notes, letters of credit and debt-transfer contracts — to finance trade without moving silver. | plausible; the forms are attested in the wider record, but do not portray them as modern paper banking | These can be scene language or named documents later, not a new payment system now. |
-| Royal debt relief was less available in the late Bronze Age than in earlier Mesopotamian practice; drought, crop failure and war worsened arrears, land forfeiture and debt bondage. | plausible as the broad frame; the Ugaritic specifics are unresolved | Use this as background pressure and prose, not a player-facing debt-slavery simulator. |
-| A formal bank offering transferable deposits at sight, fractional-reserve lending or compound interest is not attested for Late Bronze Age Ugarit. | unresolved; treat any such feature as fiction, not history | Do not portray modern banking under an ancient name. |
-| Merchant houses kept ships, cargo and agents, and could act as creditors; household and craft debt to a merchant or temple was part of the local economy. | merchant firms `documented`/`strongly-supported`; local debt `plausible` | A merchant house can be the creditor in a scene; no new institution or bank is needed. |
-| A documented foreclosure wave at Ugarit is not attested. | `unresolved`; do not assert one | A debt can fail in one authored consequence; no foreclosure system, land market or title registry. |
-| Silver circulated by weight, not as coinage. | documented; already canon | All amounts stay in the existing silver ledger; no new coin type. |
+| Claim                                                                                                                                                                                                                                | Confidence                                                                                             | What it means for the game                                                                                   |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| By 1230 BCE, on the eve of the Bronze Age Collapse, credit networks at hubs such as Ugarit were complex and largely private, while debt remained central to the non-monetary economy and could bind people, households and property. | strongly-supported                                                                                     | Credit belongs in this setting, but it is social and institutional, not a modern retail bank.                |
+| Stored silver, copper or grain in a palace or temple treasury did not earn passive interest. Deposit banking — taking a deposit, lending it out and paying the depositor a share — is a later development.                           | strongly-supported                                                                                     | A temple depository stores value; it does not pay a return.                                                  |
+| Interest-bearing loans were standard. The familiar Mesopotamian benchmarks are 20% per year on silver and about 33.3% on grain, but the rate and form varied by place, period and contract.                                          | documented for Mesopotamia; plausible for Ugarit                                                       | A fixed fee may borrow the benchmark for flavour, but the game must not present one rate as a universal law. |
+| Ugaritic merchants used credit instruments — promissory notes, letters of credit and debt-transfer contracts — to finance trade without moving silver.                                                                               | plausible; the forms are attested in the wider record, but do not portray them as modern paper banking | These can be scene language or named documents later, not a new payment system now.                          |
+| Royal debt relief was less available in the late Bronze Age than in earlier Mesopotamian practice; drought, crop failure and war worsened arrears, land forfeiture and debt bondage.                                                 | plausible as the broad frame; the Ugaritic specifics are unresolved                                    | Use this as background pressure and prose, not a player-facing debt-slavery simulator.                       |
+| A formal bank offering transferable deposits at sight, fractional-reserve lending or compound interest is not attested for Late Bronze Age Ugarit.                                                                                   | unresolved; treat any such feature as fiction, not history                                             | Do not portray modern banking under an ancient name.                                                         |
+| Merchant houses kept ships, cargo and agents, and could act as creditors; household and craft debt to a merchant or temple was part of the local economy.                                                                            | merchant firms `documented`/`strongly-supported`; local debt `plausible`                               | A merchant house can be the creditor in a scene; no new institution or bank is needed.                       |
+| A documented foreclosure wave at Ugarit is not attested.                                                                                                                                                                             | `unresolved`; do not assert one                                                                        | A debt can fail in one authored consequence; no foreclosure system, land market or title registry.           |
+| Silver circulated by weight, not as coinage.                                                                                                                                                                                         | documented; already canon                                                                              | All amounts stay in the existing silver ledger; no new coin type.                                            |
 
 The 20% / 33.3% figures are earlier Mesopotamian benchmarks, not a Ugaritic statute; do
 not put a rate table in content. Temple households kept stores and valuables, but the
@@ -168,15 +168,15 @@ were M7-T12–T13; this proposal does not schedule them.
 ## Sources consulted
 
 - Kevin McGeough, “Debt and Credit: Entangling the Marginal and Liminal in the
-  Non-monetary Economies of Bronze Age Ugarit,” *Journal of Ancient Near Eastern History*
+  Non-monetary Economies of Bronze Age Ugarit,” _Journal of Ancient Near Eastern History_
   9.2 (2022): 243–258.
 - Steven J. Garfinkle, “Shepherds, Merchants, and Credit: Some Observations on Lending
-  Practices in Ur III Mesopotamia,” *Journal of the Economic and Social History of the
-  Orient*.
+  Practices in Ur III Mesopotamia,” _Journal of the Economic and Social History of the
+  Orient_.
 - Michael Hudson, “Origins of Money and Interest: Palatial Credit, Not Barter,” in
-  *Handbook of the History of Money and Currency* (2020).
-- Michael Hudson, *… and forgive them their debts: Lending, Foreclosure and Redemption
-  from Bronze Age Finance to the Jubilee Year* (2018), for the debt-relief background.
+  _Handbook of the History of Money and Currency_ (2020).
+- Michael Hudson, _… and forgive them their debts: Lending, Foreclosure and Redemption
+  from Bronze Age Finance to the Jubilee Year_ (2018), for the debt-relief background.
 
 These sources support the general frame. They do not establish a specific Ugaritic
 depository, rate or loan contract, and the proposal does not invent one.

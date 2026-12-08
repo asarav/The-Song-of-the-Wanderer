@@ -21,9 +21,7 @@
           "outcome": "You carry the day with you."
         }
       ],
-      "beatArt": [
-        "art.cyprus.inn-interior"
-      ]
+      "beatArt": ["art.cyprus.inn-interior"]
     },
     "after": {
       "text": "The workshop is quiet. Sibtu works the loom with her back to the door, and the bolt of cloth is not on the shelf.",
@@ -35,9 +33,7 @@
           "next": null
         }
       ],
-      "beatArt": [
-        "art.land.levant"
-      ]
+      "beatArt": ["art.land.levant"]
     }
   },
   "provenance": {

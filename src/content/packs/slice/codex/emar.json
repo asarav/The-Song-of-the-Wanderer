@@ -17,9 +17,5 @@
     ],
     "notes": "Emar's position, its local king and elders, Carchemish's imperial role and the temple's administration are documented. The specific dispute and people are invented for play."
   },
-  "beatArt": [
-    "art.emar.gate",
-    "art.emar.belessunu",
-    "art.emar.elders-court"
-  ]
+  "beatArt": ["art.emar.gate", "art.emar.belessunu", "art.emar.elders-court"]
 }

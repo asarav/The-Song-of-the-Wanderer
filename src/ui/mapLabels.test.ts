@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { labelProblems, placeLabelLayout, regionLabelSize } from './mapLabels'
+import { labelProblems, localLabelsAbove, placeLabelLayout, regionLabelSize } from './mapLabels'
 
 const at = (id: string, name: string, x: number, y: number) => ({ id, name, x, y })
 
@@ -34,6 +34,20 @@ describe('map label layout', () => {
       at('cyprus', 'The Cypriot harbor', 70, 66),
     ]
     expect(labelProblems(places)).toEqual([])
+  })
+
+  it('moves crowded local names above their buildings, not over each other', () => {
+    const above = localLabelsAbove([
+      { id: 'temple', x: 48, y: 16 },
+      { id: 'high-city', x: 38, y: 22 },
+      { id: 'palace', x: 74, y: 22 },
+      { id: 'archive', x: 64, y: 28 },
+      { id: 'workshop', x: 26, y: 34 },
+      { id: 'market', x: 58, y: 44 },
+      { id: 'harbor', x: 24, y: 75 },
+    ])
+
+    expect([...above].sort()).toEqual(['palace', 'temple'])
   })
 
   it('shrinks a long region name over a small shape', () => {

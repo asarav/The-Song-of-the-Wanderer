@@ -1,10 +1,5 @@
 {
   "id": "dlg.cyprus.harbour.net",
   "scene": "dlg.cyprus.harbour.net",
-  "allowed": [
-    "dlg.cyprus.harbour.net",
-    "charcoal-yard",
-    "smithy-word",
-    "sibtu-settle"
-  ]
+  "allowed": ["dlg.cyprus.harbour.net", "charcoal-yard", "smithy-word", "sibtu-settle"]
 }

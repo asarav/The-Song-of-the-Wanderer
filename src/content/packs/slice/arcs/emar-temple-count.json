@@ -22,10 +22,7 @@
         ]
       },
       "once": true,
-      "next": [
-        "settled",
-        "refused"
-      ]
+      "next": ["settled", "refused"]
     },
     {
       "id": "settled",
@@ -62,9 +59,7 @@
   ],
   "provenance": {
     "confidence": "fictional",
-    "sources": [
-      "Emar tablet corpus, temple and offering records, general"
-    ],
+    "sources": ["Emar tablet corpus, temple and offering records, general"],
     "notes": "The temple count, palace copy and elders' hearing are built from documented Emar practice; the dispute and people are invented."
   }
 }

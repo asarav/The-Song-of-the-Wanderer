@@ -140,8 +140,6 @@ describe('situation coverage', () => {
 
   it('flags an arc with no authored situation', () => {
     const entry = dialogue(good, { anchor: { arc: 'arc.other', beat: 'collect' } })
-    expect(situationMessages(indexWith(entry)).join('\n')).toContain(
-      'has no authored situation',
-    )
+    expect(situationMessages(indexWith(entry)).join('\n')).toContain('has no authored situation')
   })
 })

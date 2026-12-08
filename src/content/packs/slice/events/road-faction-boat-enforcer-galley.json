@@ -7,11 +7,7 @@
   "description": "A galley comes up with its oars short and even and a clerk asking for a name.",
   "archetype": "archetype.faction-boat",
   "variant": "enforcer-galley",
-  "ground": [
-    "coast",
-    "open-water",
-    "approach"
-  ],
+  "ground": ["coast", "open-water", "approach"],
   "placement": "scripted",
   "conditions": {
     "any": [
@@ -33,11 +29,7 @@
   "major": false,
   "cooldownDays": 3,
   "pool": "road",
-  "tags": [
-    "road",
-    "sea",
-    "debt"
-  ],
+  "tags": ["road", "sea", "debt"],
   "scene": "dlg.road.faction-boat.enforcer-galley",
   "sceneNode": "enforcer-galley",
   "place": "anywhere",

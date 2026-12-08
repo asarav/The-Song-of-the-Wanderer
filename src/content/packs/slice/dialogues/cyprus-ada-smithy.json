@@ -54,9 +54,7 @@
   ],
   "nodes": {
     "advice": {
-      "beatArt": [
-        "art.cyprus.smithy"
-      ],
+      "beatArt": ["art.cyprus.smithy"],
       "text": "Ada sets the hammer down on the anvil and looks at you the way she looks at a piece of metal that has not decided what it is. \"Ask,\" she says. \"The yard has already heard everything else.\"",
       "choices": [
         {
@@ -79,10 +77,7 @@
       ]
     },
     "advice-bench": {
-      "beatArt": [
-        "art.cyprus.smithy",
-        "art.cyprus.yard"
-      ],
+      "beatArt": ["art.cyprus.smithy", "art.cyprus.yard"],
       "text": "\"Bellows,\" she says. \"Not the hammer; you would break it. The bellows until the charcoal is white, then the charcoal until the boy comes back with the water. When the sun is over the wall, you are done.\"\n\nShe picks the hammer up again. \"If you are late, the morning is still owed. The work does not shrink because you did.\"",
       "choices": [
         {
@@ -101,10 +96,7 @@
       "resolves": "promise.ada.bench"
     },
     "bench-due": {
-      "beatArt": [
-        "art.cyprus.smithy",
-        "art.cyprus.yard"
-      ],
+      "beatArt": ["art.cyprus.smithy", "art.cyprus.yard"],
       "text": "The bellows are waiting where the boy left them, and Ada has not put the hammer down.\n\n\"You named a morning,\" she says. \"The charcoal is already white.\"",
       "choices": [
         {
@@ -364,10 +356,7 @@
     },
     "again-work": {
       "text": "The tripod went to its man. She is starting something with a narrower neck — a blade blank, longer than her forearm — and the girl is pumping the bellows without being told.\n\n\"You again,\" she says. \"Stand clear of the sparks or go back to the yard. And do not talk to the girl while she is counting. She loses count and then I lose my temper.\"",
-      "beatArt": [
-        "art.cyprus.smithy",
-        "art.cyprus.ada"
-      ],
+      "beatArt": ["art.cyprus.smithy", "art.cyprus.ada"],
       "choices": [
         {
           "text": "Ask what the blade is for.",
@@ -434,10 +423,7 @@
     },
     "blade": {
       "text": "\"A votive,\" she says. \"Someone promised a blade to a goddess and then did not want to give up a good one. So I make a bad one beautifully.\"\n\nShe turns the blank over. \"That is most of my work, if you want the truth of it. The good blades go to men who will use them and never think of me. The beautiful bad ones go to the goddess, and she does not write.\"",
-      "beatArt": [
-        "art.cyprus.ada",
-        "art.cyprus.smithy"
-      ],
+      "beatArt": ["art.cyprus.ada", "art.cyprus.smithy"],
       "choices": [
         {
           "text": "Leave her to it.",
@@ -514,10 +500,7 @@
       ]
     },
     "contract-tin": {
-      "beatArt": [
-        "art.cyprus.smithy",
-        "art.cyprus.yard"
-      ],
+      "beatArt": ["art.cyprus.smithy", "art.cyprus.yard"],
       "text": "She does not stop the hammer. \"Two ingots. Not the gray stuff.\" The girl writes a mark on the charcoal board and Ada lets her. \"You bring them here, I weigh them, and the yard hears that I paid before it hears what I paid. **Ten days**. After that I buy from someone who is standing in front of me.\"\n\nThe hammer falls once, and the yard goes back to its own noise.",
       "choices": [
         {
@@ -535,10 +518,7 @@
       ]
     },
     "contract-tin-paid": {
-      "beatArt": [
-        "art.cyprus.ada",
-        "art.cyprus.smithy"
-      ],
+      "beatArt": ["art.cyprus.ada", "art.cyprus.smithy"],
       "text": "She weighs both ingots, then the two together, then one alone. \"Good.\" The silver is counted onto the bench in a stack she does not bother to hide. \"Tell the yard you sold to Ada. They will not believe you, but it will make them ask.\"\n\nThe girl has already taken the ingots to the rack.",
       "choices": [
         {
@@ -551,10 +531,7 @@
     },
     "watched": {
       "text": "The blade goes from yellow to straw to a dull gray that is not a color so much as a decision. Ada turns it once, tests the edge against her thumb, and sets it in the rack.\n\n“There,” she says. “Now you have seen the whole of it. The rest is the same work, and the same hands, and nobody watches twice.” She takes up the next blank. “Go and sell something.”",
-      "beatArt": [
-        "art.cyprus.smithy",
-        "art.cyprus.ada"
-      ],
+      "beatArt": ["art.cyprus.smithy", "art.cyprus.ada"],
       "choices": [
         {
           "text": "Leave her to the next piece.",
@@ -566,9 +543,7 @@
     },
     "contract-copper-paid": {
       "text": "\"Kinyras sent a stranger.\" She sets the second ingot down and looks at you properly for the first time. \"Good. He sends his own men when he wants the weight to be wrong.\" She marks the tally and pushes it across the bench.",
-      "beatArt": [
-        "art.cyprus.smithy"
-      ],
+      "beatArt": ["art.cyprus.smithy"],
       "choices": [
         {
           "text": "Take the tally back to the yard.",
@@ -582,9 +557,7 @@
   },
   "provenance": {
     "confidence": "fictional",
-    "sources": [
-      "Late Cypriot bronze working, general"
-    ],
+    "sources": ["Late Cypriot bronze working, general"],
     "notes": "Ada and the workshop are invented; copper and tin working on the island is attested."
   },
   "scene": {

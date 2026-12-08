@@ -7,9 +7,7 @@
   "nodes": {
     "return": {
       "text": "Iason has the manifest on a board and the load still in the hull. \"You came back,\" he says. \"The first count was taken before the sea moved things. The sea has moved things.\"",
-      "beatArt": [
-        "art.rhodes.iason"
-      ],
+      "beatArt": ["art.rhodes.iason"],
       "choices": [
         {
           "id": "recount-load",

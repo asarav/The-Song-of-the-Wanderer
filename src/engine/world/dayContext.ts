@@ -11,7 +11,12 @@
  * eclipse report once it is visible where they are standing.
  */
 
-import { createDslContent, type AstronomicalEventDef, type ContentIndex, type RegionPhaseDef } from '../content'
+import {
+  createDslContent,
+  type AstronomicalEventDef,
+  type ContentIndex,
+  type RegionPhaseDef,
+} from '../content'
 import { evaluateCondition } from '../dsl'
 import { RngCursor } from '../rng'
 import type { GameState, KnowledgeState } from '../state'
@@ -55,7 +60,7 @@ export interface DayContext {
   modifiers: {
     market: number
     risk: number
-    routes: { route: string; state: 'open' | 'risky' | 'closed'; note?: string }[]
+    routes: { route: string; state: 'open' | 'risky' | 'closed'; note?: string | undefined }[]
     encounters: string[]
   }
   arrivals: RumorArrival[]

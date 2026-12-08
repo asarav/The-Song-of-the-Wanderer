@@ -6,14 +6,18 @@
   "title": "The board at the scale",
   "description": "A porter says a tally was moved, and the harbor board has your name.",
   "scope": {
-    "destinations": [
-      "dest.ugarit"
-    ]
+    "destinations": ["dest.ugarit"]
   },
   "conditions": {
-    "all": [
+    "any": [
       {
-        "hasJournalEntry": "journal.slice.opening"
+        "hasJournalEntry": "journal.slice.weighing-true"
+      },
+      {
+        "hasJournalEntry": "journal.slice.weighing-shaded"
+      },
+      {
+        "hasJournalEntry": "journal.slice.weighing-refused"
       }
     ]
   },
@@ -22,23 +26,14 @@
   "once": true,
   "cooldownDays": 30,
   "pool": "market",
-  "tags": [
-    "law",
-    "harbour",
-    "market"
-  ],
-  "cast": [
-    "char.ugarit.hannu",
-    "char.ugarit.amnit"
-  ],
+  "tags": ["law", "harbour", "market"],
+  "cast": ["char.ugarit.hannu", "char.ugarit.amnit"],
   "scene": "dlg.ugarit.law",
   "place": "act.ugarit.market",
   "effects": [],
   "provenance": {
     "confidence": "fictional",
-    "sources": [
-      "Ugaritic harbour administration and beam scales, general"
-    ],
+    "sources": ["Ugaritic harbour administration and beam scales, general"],
     "notes": "A moved tally and a harbour fine are plausible; the porter, the amount and the scene are invented."
   }
 }

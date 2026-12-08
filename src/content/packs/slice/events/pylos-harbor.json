@@ -6,9 +6,7 @@
   "title": "The bay watch",
   "description": "A watchman counts sails from the shrine steps. He writes the count on a sherd and puts it in his sleeve.",
   "scope": {
-    "destinations": [
-      "dest.pylos"
-    ]
+    "destinations": ["dest.pylos"]
   },
   "conditions": {
     "all": []
@@ -17,11 +15,7 @@
   "major": false,
   "cooldownDays": 7,
   "pool": "harbor",
-  "tags": [
-    "act1",
-    "pylos",
-    "harbor"
-  ],
+  "tags": ["act1", "pylos", "harbor"],
   "effects": [
     {
       "flag": "act1.activity.pylos.harbor"
@@ -29,9 +23,7 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 destination dossier, general"
-    ],
+    "sources": ["M9 destination dossier, general"],
     "notes": "Destination-specific harbor activity for Pylos; invented for play."
   }
 }

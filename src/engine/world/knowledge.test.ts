@@ -24,14 +24,29 @@ describe('learning', () => {
     })
 
     expect(changed).toBe(true)
-    expect(entry).toMatchObject({ fact: 'ugarit.gate-count', source: 'told', reliability: 0.6, belief: 'believed' })
+    expect(entry).toMatchObject({
+      fact: 'ugarit.gate-count',
+      source: 'told',
+      reliability: 0.6,
+      belief: 'believed',
+    })
     expect(at.knowledge.entries).toHaveLength(1)
   })
 
   it('strengthens a telling it already holds rather than duplicating it', () => {
     const at = state()
-    learnFact(at, { fact: 'ugarit.gate-count', source: 'rumor', reliability: 0.4, rumor: 'rumor.x' })
-    const second = learnFact(at, { fact: 'ugarit.gate-count', source: 'rumor', reliability: 0.8, rumor: 'rumor.x' })
+    learnFact(at, {
+      fact: 'ugarit.gate-count',
+      source: 'rumor',
+      reliability: 0.4,
+      rumor: 'rumor.x',
+    })
+    const second = learnFact(at, {
+      fact: 'ugarit.gate-count',
+      source: 'rumor',
+      reliability: 0.8,
+      rumor: 'rumor.x',
+    })
 
     expect(second.changed).toBe(false)
     expect(at.knowledge.entries).toHaveLength(1)
@@ -40,8 +55,18 @@ describe('learning', () => {
 
   it('keeps a competing account as its own entry', () => {
     const at = state()
-    learnFact(at, { fact: 'ugarit.gate-count', source: 'rumor', reliability: 0.5, detail: 'Seven.' })
-    learnFact(at, { fact: 'ugarit.gate-count', source: 'rumor', reliability: 0.5, detail: 'None left.' })
+    learnFact(at, {
+      fact: 'ugarit.gate-count',
+      source: 'rumor',
+      reliability: 0.5,
+      detail: 'Seven.',
+    })
+    learnFact(at, {
+      fact: 'ugarit.gate-count',
+      source: 'rumor',
+      reliability: 0.5,
+      detail: 'None left.',
+    })
 
     expect(at.knowledge.entries).toHaveLength(2)
   })
@@ -50,7 +75,12 @@ describe('learning', () => {
 describe('belief and trust', () => {
   it('a false belief persists until it is corrected', () => {
     const at = state()
-    learnFact(at, { fact: 'ugarit.gate-count', source: 'told', reliability: 0.9, belief: 'doubted' })
+    learnFact(at, {
+      fact: 'ugarit.gate-count',
+      source: 'told',
+      reliability: 0.9,
+      belief: 'doubted',
+    })
 
     expect(at.knowledge.entries[0]?.belief).toBe('doubted')
     expect(correctBelief(at, 'ugarit.gate-count', 'disbelieved')).toBe(1)
@@ -63,9 +93,12 @@ describe('belief and trust', () => {
     learnFact(at, { fact: 'market.talk-of-the-road-inland', source: 'witnessed', reliability: 0.8 })
 
     expect(distrustSource(at, 'told', 0.5)).toBe(1)
-    expect(at.knowledge.entries.find((entry) => entry.fact === 'ugarit.gate-count')?.reliability).toBe(0.4)
     expect(
-      at.knowledge.entries.find((entry) => entry.fact === 'market.talk-of-the-road-inland')?.reliability,
+      at.knowledge.entries.find((entry) => entry.fact === 'ugarit.gate-count')?.reliability,
+    ).toBe(0.4)
+    expect(
+      at.knowledge.entries.find((entry) => entry.fact === 'market.talk-of-the-road-inland')
+        ?.reliability,
     ).toBe(0.8)
   })
 })

@@ -6,9 +6,7 @@
   "nodes": {
     "war-boat": {
       "text": "A hull with a painted sign comes out from the land side and holds the same course as yours, neither gaining nor falling back. A man in the bow calls across the water that his house has a claim on your cargo, and names the house.",
-      "beatArt": [
-        "art.travel.two-boats"
-      ],
+      "beatArt": ["art.travel.two-boats"],
       "choices": [
         {
           "id": "let-them-come-aboard-and-show-the-manifest",
@@ -38,9 +36,7 @@
     },
     "after": {
       "text": "The war boat falls away toward its own shore. Its rowers do not look back. The master spits over the side and holds the tiller with both hands.",
-      "beatArt": [
-        "art.travel.empty-sea"
-      ],
+      "beatArt": ["art.travel.empty-sea"],
       "choices": [
         {
           "id": "watch-the-sail-fill",

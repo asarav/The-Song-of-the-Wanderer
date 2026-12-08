@@ -29,10 +29,7 @@
   "major": false,
   "cooldownDays": 60,
   "pool": "road",
-  "tags": [
-    "act1",
-    "road"
-  ],
+  "tags": ["act1", "road"],
   "effects": [
     {
       "flag": "act1.lion.road"
@@ -45,9 +42,7 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 road dossiers, general"
-    ],
+    "sources": ["M9 road dossiers, general"],
     "notes": "Authored encounter opener."
   }
 }

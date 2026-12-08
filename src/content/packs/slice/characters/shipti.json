@@ -5,15 +5,10 @@
   "name": "Shipti",
   "art": "art.cyprus.shipti",
   "culture": "culture.cyprus.harbour",
-  "languages": [
-    "lang.akkadian",
-    "lang.cypriot"
-  ],
+  "languages": ["lang.akkadian", "lang.cypriot"],
   "home": "dest.cyprus",
   "tier": "local",
-  "roles": [
-    "innkeeper"
-  ],
+  "roles": ["innkeeper"],
   "dialogue": "dlg.cyprus.shipti.inn",
   "wants": [
     {
@@ -29,13 +24,9 @@
       "scene": "dlg.cyprus.shipti.inn"
     }
   ],
-  "fears": [
-    "a quiet season"
-  ],
+  "fears": ["a quiet season"],
   "contradiction": "She pretends not to listen and remembers everything.",
-  "presence": [
-    "dest.cyprus"
-  ],
+  "presence": ["dest.cyprus"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],
@@ -43,17 +34,9 @@
   },
   "voice": {
     "register": "Oblique and watchful; hospitality as a weapon. Remembers everything she pretends not to hear.",
-    "address": [
-      "you"
-    ],
-    "tics": [
-      "mending a net she does not own",
-      "biting thread"
-    ],
-    "avoid": [
-      "direct questions about her brother",
-      "thanks"
-    ],
+    "address": ["you"],
+    "tics": ["mending a net she does not own", "biting thread"],
+    "avoid": ["direct questions about her brother", "thanks"],
     "sampleLines": [
       "The yard is honest and the harbor is not.",
       "I am not its keeper, and I am not yours.",
@@ -72,10 +55,7 @@
       "fact": "letter.addressed-from-ugarit"
     }
   ],
-  "appearances": [
-    "dlg.cyprus.arrival",
-    "dlg.cyprus.shipti.inn"
-  ],
+  "appearances": ["dlg.cyprus.arrival", "dlg.cyprus.shipti.inn"],
   "reactionRules": [
     {
       "id": "shipti.promise-broken",

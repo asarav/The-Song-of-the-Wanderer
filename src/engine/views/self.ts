@@ -53,7 +53,7 @@ export interface SelfPromiseView {
   owedBy: 'player' | 'character'
   status: string
   opened: string
-  due?: string
+  due?: string | undefined
 }
 
 /** An arc beat reads the same way: the owner's band, and the beat's own title. */
@@ -77,7 +77,7 @@ export interface SelfDeedView {
   date: string
   placeName: string
   subjectName: string
-  consequence?: string
+  consequence?: string | undefined
 }
 
 export interface SelfReputationView {
@@ -100,7 +100,7 @@ export interface SelfAfflictionView {
   name: string
   severity: 'light' | 'grave'
   description: string
-  remedy?: string
+  remedy?: string | undefined
   sinceDay: number
 }
 
@@ -209,14 +209,19 @@ export function deriveSelf(state: GameState, index: ContentIndex): SelfView {
         name: subjectName(index, id),
         amount: faction.obligation,
         kind: 'faction' as const,
-        direction:
-          faction.obligation > 0 ? ('faction-owes-you' as const) : ('faction' as const),
+        direction: faction.obligation > 0 ? ('faction-owes-you' as const) : ('faction' as const),
       })),
   ]
 
   const bandOf = (id: string): RegardBand =>
     regardBand(
-      state.narrative.relationships[id] ?? { trust: 0, affection: 0, obligation: 0, respect: 0, fear: 0 },
+      state.narrative.relationships[id] ?? {
+        trust: 0,
+        affection: 0,
+        obligation: 0,
+        respect: 0,
+        fear: 0,
+      },
     )
 
   const promises: SelfPromiseView[] = state.narrative.promises.map((promise) => ({

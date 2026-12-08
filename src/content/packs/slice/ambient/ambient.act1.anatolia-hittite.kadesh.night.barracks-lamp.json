@@ -3,33 +3,20 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "context": "night",
-  "cultures": [
-    "culture.anatolia.hittite"
-  ],
+  "cultures": ["culture.anatolia.hittite"],
   "scope": {
-    "destinations": [
-      "dest.kadesh"
-    ]
+    "destinations": ["dest.kadesh"]
   },
   "conditions": {
     "all": []
   },
   "weight": 1,
-  "tags": [
-    "act1",
-    "night",
-    "kadesh",
-    "barracks-lamp"
-  ],
+  "tags": ["act1", "night", "kadesh", "barracks-lamp"],
   "text": "A lamp burns in the barracks door while a scribe reads the day's names aloud.",
-  "beatArt": [
-    "art.kadesh.barracks"
-  ],
+  "beatArt": ["art.kadesh.barracks"],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 Kadesh dossier, general"
-    ],
+    "sources": ["M9 Kadesh dossier, general"],
     "notes": "The Hittite garrison at Kadesh seen from the yard. Specific people are invented."
   }
 }

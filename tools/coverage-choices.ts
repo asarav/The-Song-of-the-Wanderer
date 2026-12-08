@@ -43,15 +43,12 @@ async function main(): Promise<void> {
   const taken = new Set<string>()
 
   for (const file of scenarios) {
-    const scenario = JSON.parse(
-      await readFile(`${SCENARIO_ROOT}/${file}`, 'utf8'),
-    ) as Parameters<typeof runScenario>[0]
+    const scenario = JSON.parse(await readFile(`${SCENARIO_ROOT}/${file}`, 'utf8')) as Parameters<
+      typeof runScenario
+    >[0]
     const result = runScenario(scenario, index)
     for (const step of result.steps) {
-      if (
-        step.accepted &&
-        step.command?.type === 'chooseChoice'
-      ) {
+      if (step.accepted && step.command?.type === 'chooseChoice') {
         const command = step.command
         taken.add(`${command.dialogue ?? ''}:${command.node ?? ''}:${command.choiceId}`)
       }
@@ -98,12 +95,7 @@ async function main(): Promise<void> {
   const expired = expiredEntries(accepted.length ? baseline.entries : [])
 
   if (update) {
-    const entries = nextEntries(
-      'coverage:choices',
-      findings,
-      baseline,
-      reason as string,
-    )
+    const entries = nextEntries('coverage:choices', findings, baseline, reason as string)
     await saveBaseline({ version: 1, entries })
     process.stdout.write(
       `coverage:choices - ${scenarios.length} scenarios, ${untouchedNodes} unvisited nodes, ${untouchedChoices} untried answers (${findings.length} baselined)\n`,

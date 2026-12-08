@@ -34,7 +34,7 @@ const KIND_LABELS: Record<string, string> = {
   delivery: 'delivery',
   procurement: 'procurement',
   escort: 'escort',
-  'letter': 'letter',
+  letter: 'letter',
   'find-buyer': 'find a buyer',
 }
 
@@ -80,9 +80,7 @@ export function deriveContractView(state: GameState, index: ContentIndex): Contr
       overdue: record.status === 'open' && record.dueDay < state.calendar.day,
       accepted: formatDisplayDate(record.acceptedDay),
       due: formatDisplayDate(record.dueDay),
-      ...(record.closedDay === undefined
-        ? {}
-        : { closed: formatDisplayDate(record.closedDay) }),
+      ...(record.closedDay === undefined ? {} : { closed: formatDisplayDate(record.closedDay) }),
       reward: record.reward,
       ...(record.penalty !== undefined && readable ? { penalty: record.penalty } : {}),
       penaltyUnreadable: record.penalty !== undefined && !readable,

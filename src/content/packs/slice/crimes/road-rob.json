@@ -4,11 +4,7 @@
   "text": "Take a measure of grain from a moored boat at the harbor quay, and be gone before the tally.",
   "kind": "rob",
   "faction": "faction.kadesh.chariots",
-  "wilds": [
-    "canyon",
-    "mountain",
-    "forest"
-  ],
+  "wilds": ["canyon", "mountain", "forest"],
   "witnessed": {
     "flag": "road.watched"
   },
@@ -33,7 +29,5 @@
     "risk": "If anyone is watching, the chariots are called and the Ugarit merchants take note.",
     "payoff": "1 measure of grain."
   },
-  "places": [
-    "act.ugarit.harbour"
-  ]
+  "places": ["act.ugarit.harbour"]
 }

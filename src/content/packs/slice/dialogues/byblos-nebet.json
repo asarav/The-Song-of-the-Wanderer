@@ -14,10 +14,7 @@
   "nodes": {
     "greet": {
       "text": "Cedar dust has settled into the joints of the terrace paving. Nebet kneels at a low bench with two counts open before her, one on a board and one on a tablet, and she touches the second tablet before she answers.\n\n\"The harbor wrote twelve jars of oil,\" she says. \"The temple wrote eleven. **The twelfth went somewhere**, and the audit comes tomorrow. You are not from the harbor, so the gate clerk will hear you.\"",
-      "beatArt": [
-        "art.byblos.temple",
-        "art.byblos.nebet"
-      ],
+      "beatArt": ["art.byblos.temple", "art.byblos.nebet"],
       "choices": [
         {
           "id": "ask-what-is-wrong",
@@ -125,11 +122,7 @@
           "outcome": "She tells you the second tally is the one the temple keeps for itself."
         }
       ],
-      "beatArt": [
-        "art.byblos.nebet",
-        "art.byblos.market",
-        "art.byblos.temple"
-      ]
+      "beatArt": ["art.byblos.nebet", "art.byblos.market", "art.byblos.temple"]
     },
     "close": {
       "text": "Nebet sets the board face down and presses the seal flat with her thumb. \"The gate clerk will ask why a stranger carries a temple count,\" she says. \"Tell him the truth. A lie costs more than the truth in a town that writes everything down.\"\n\nShe turns back to the tablets before you reach the stair.",
@@ -141,10 +134,7 @@
           "next": null
         }
       ],
-      "beatArt": [
-        "art.byblos.temple",
-        "art.byblos.nebet"
-      ]
+      "beatArt": ["art.byblos.temple", "art.byblos.nebet"]
     }
   },
   "provenance": {

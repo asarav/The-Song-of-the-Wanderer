@@ -5,17 +5,11 @@
   "name": "Elektra",
   "culture": "culture.aegean.palace",
   "pronunciation": "eh-LEK-trah",
-  "languages": [
-    "lang.mycenean-greek"
-  ],
+  "languages": ["lang.mycenean-greek"],
   "home": "dest.mycena",
   "tier": "local",
-  "roles": [
-    "gate scribe"
-  ],
-  "presence": [
-    "dest.mycena"
-  ],
+  "roles": ["gate scribe"],
+  "presence": ["dest.mycena"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],

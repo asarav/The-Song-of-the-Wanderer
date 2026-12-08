@@ -33,7 +33,7 @@ the human/agent distinction the milestone depends on.
 2. Read `docs/DIRECTION.md` and the active milestone task you are producing evidence
    for. Use the player questions the milestone names. Only when the task is the M4 slice
    evaluation use the seven questions in spec §22.1; `grep -n "22.1" "The Song of the
-   Wanderer Spec.md"` and do not read the whole spec.
+Wanderer Spec.md"` and do not read the whole spec.
 3. Skim `docs/design/01-regions.md` §2 and `docs/design/02-protagonist.md` for what the
    slice claims to be. A playtester who knows the promise can say whether it was kept.
 4. Note the build: `git rev-parse --short HEAD` (or `uncommitted` when the tree is dirty),

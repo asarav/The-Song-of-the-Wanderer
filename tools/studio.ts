@@ -90,7 +90,11 @@ function references(entities: StudioEntity[]): Record<string, string[]> {
   return inbound
 }
 
-function page(entities: StudioEntity[], inbound: Record<string, string[]>, graphs: unknown): string {
+function page(
+  entities: StudioEntity[],
+  inbound: Record<string, string[]>,
+  graphs: unknown,
+): string {
   const payload = JSON.stringify({ entities, inbound, graphs }).replaceAll('<', '\\u003c')
   return `<!doctype html>
 <html lang="en">
@@ -342,7 +346,10 @@ async function main(): Promise<void> {
     .sort((a, b) => a.id.localeCompare(b.id))
 
   await mkdir(STUDIO_DIR, { recursive: true })
-  await writeFile(join(STUDIO_DIR, 'index.html'), page(entities, references(entities), graph(index)))
+  await writeFile(
+    join(STUDIO_DIR, 'index.html'),
+    page(entities, references(entities), graph(index)),
+  )
   process.stdout.write(`studio - ${entities.length} entities written to ${STUDIO_DIR}/index.html\n`)
   process.stdout.write('studio - read-only; open the file in a browser, no server needed\n')
 }

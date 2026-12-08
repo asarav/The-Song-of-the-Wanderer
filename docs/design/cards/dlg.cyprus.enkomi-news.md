@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.cyprus.enkomi-news
+dialogue: { { dialogue } }
 ---
 
 # dlg.cyprus.enkomi-news — conversation card

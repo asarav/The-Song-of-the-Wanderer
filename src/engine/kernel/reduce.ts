@@ -12,7 +12,15 @@ import { applyHonorDeed, escapeRefusal, honorGatePasses, payHonorEscape } from '
 import { lootConflict, refusalOf, resolveConflictMove, standingBand } from '@engine/conflict'
 import { characterName, createDslContent, type ContentIndex } from '../content'
 import { applyEffects } from '../dsl'
-import { cargoWeight, deriveService, quoteBuy, quoteSell } from '../economy'
+import {
+  CARAVAN_MODE,
+  cargoWeight,
+  deriveMarket,
+  deriveService,
+  quoteBuy,
+  quoteSell,
+  serviceOffered,
+} from '../economy'
 import { expireContracts } from '../contracts'
 import { resolveChoice, startDialogue } from '../narrative'
 import { continueJourney, startJourney } from '../narrative'
@@ -22,14 +30,16 @@ import {
   fireDay,
   fireDue,
   fireNight,
+  presentChainedEnding,
   runDirector,
 } from '../narrative'
 import { RngCursor } from '../rng'
 import { blockingGate, expireObligations } from '../society'
-import { bodyOf, cloneState, runOver, type GameState } from '../state'
+import { bodyOf, cloneState, runOver, SUPPLY_MAX, type GameState } from '../state'
 import { advanceDaysLearning } from '../culture'
 import {
   exertionOf,
+  foodReserve,
   journeyFare,
   performSurvivalAction,
   plannedDays,
@@ -37,6 +47,7 @@ import {
   resolveUnknown,
   routeProblem,
   routeTolls,
+  spendSupplies,
 } from '../world'
 import {
   COMMAND_SCHEMAS,
@@ -72,7 +83,6 @@ function guardTravel(ctx: KernelContext): string | null {
 function settleBooking(ctx: KernelContext): void {
   const booking = ctx.state.narrative.booking
   if (!booking) return
-  if (ctx.state.calendar.day < booking.departureDay) return
 
   const route = ctx.index.routes.get(booking.route)
   const service = route?.services?.find((candidate) => candidate.id === booking.service)
@@ -81,7 +91,23 @@ function settleBooking(ctx: KernelContext): void {
     return
   }
 
-  if (deriveService(ctx.state, route, service, ctx.index).cancelled) {
+  const view = deriveService(ctx.state, route, service, ctx.index)
+  const hereSize = ctx.index.destinations.get(ctx.state.player.location)?.size
+  if (!serviceOffered(view, ctx.state.player.location, hereSize)) {
+    ctx.state.narrative.booking = null
+    applyEffects([{ money: booking.farePaid }], ctx)
+    ctx.events.push({
+      type: 'PassageCancelled',
+      route: route.id,
+      service: service.id,
+      refund: booking.farePaid,
+    })
+    return
+  }
+
+  if (ctx.state.calendar.day < booking.departureDay) return
+
+  if (view.cancelled) {
     ctx.state.narrative.booking = null
     applyEffects([{ money: booking.farePaid }], ctx)
     ctx.events.push({
@@ -119,14 +145,7 @@ const explore: Handler = (ctx, command) => {
   // A fogged point is not a discount. It is quoted before its route is knowledge, and it
   // pays the same fare, the same open tolls and the same exertion a heard crossing pays.
   // A refusal here leaves the fog exactly as it was.
-  const quote = quoteTravel(
-    ctx.state,
-    resolution.route.id,
-    resolution.mode.id,
-    ctx.index,
-    0,
-    false,
-  )
+  const quote = quoteTravel(ctx.state, resolution.route.id, resolution.mode.id, ctx.index, 0, false)
   if (!quote.ok || !quote.mode) return quote.reason ?? 'You cannot travel that way.'
   const mode = quote.mode
 
@@ -140,15 +159,8 @@ const explore: Handler = (ctx, command) => {
       amount: toll.amount,
     })
   }
-  const carriedGrain =
-    ctx.state.player.inventory.find((entry) => entry.item === 'good.grain')?.quantity ?? 0
-  const grain = carriedGrain > 0 ? Math.min(carriedGrain, mode.provisions ?? 0) : 0
   applyEffects(
-    [
-      { money: -(journeyFare(ctx.state, mode) + tollTotal) },
-      { health: -exertionOf(mode) },
-      ...(grain > 0 ? [{ items: { item: 'good.grain', quantity: -grain } }] : []),
-    ],
+    [{ money: -(journeyFare(ctx.state, mode) + tollTotal) }, { health: -exertionOf(mode) }],
     ctx,
   )
   ctx.state.narrative.booking = null
@@ -201,6 +213,12 @@ const book: Handler = (ctx, command) => {
   const view = deriveService(ctx.state, route, service, ctx.index)
   if (view.cancelled) return view.cancelNote ?? 'That passage is not sailing.'
   if (!view.available) return view.unavailableNote ?? 'That passage is not open to you.'
+  const hereSize = ctx.index.destinations.get(ctx.state.player.location)?.size
+  if (!serviceOffered(view, ctx.state.player.location, hereSize)) {
+    return view.mode === CARAVAN_MODE
+      ? 'No caravan is leaving from here.'
+      : 'That passage does not leave from here.'
+  }
   if (cargoWeight(ctx.state, ctx.index) > service.capacity) {
     return 'Your cargo is too heavy for this passage.'
   }
@@ -275,6 +293,10 @@ const rest: Handler = (ctx, command) => {
   }
   const blocked = guardTravel(ctx)
   if (blocked) return blocked
+  const provisions = Math.max(1, Math.ceil(command.days / 2))
+  if (foodReserve(ctx.state) < provisions || ctx.state.player.water < provisions) {
+    return 'You do not have the provisions to rest that long.'
+  }
 
   advanceDaysLearning(ctx, command.days)
   ctx.events.push({ type: 'TimeAdvanced', days: command.days, day: ctx.state.calendar.day })
@@ -286,9 +308,11 @@ const rest: Handler = (ctx, command) => {
   }
   advanceGenerations(ctx)
   runDirector(ctx)
-  // Rest is the only command that restores the one health track. Spending a day at a
-  // port is errands, not recovery.
+  // Rest is the only command that restores the one health track, and it now draws on
+  // the same food and water a passage does. The healing keeps its authored pace; the
+  // price is what makes a long rest a choice rather than a free reset.
   applyEffects([{ health: command.days * 2 }], ctx)
+  spendSupplies(ctx, { food: provisions, water: provisions }, 'rest')
   applyEffects([{ treatment: 'rest' }, { treatment: 'town' }], ctx)
   return null
 }
@@ -352,10 +376,33 @@ const travel: Handler = (ctx, command) => {
     if (booking.mode !== command.mode) return 'That is not the passage you booked.'
     const service = route.services?.find((candidate) => candidate.id === booking.service)
     if (!service) {
+      // A service removed from the route is a stale booking. Refund it through an
+      // accepted command, or `reduce` discards the clear and leaves the place held.
       ctx.state.narrative.booking = null
-      return 'That passage is no longer sailing, and the silver is gone.'
+      applyEffects([{ money: booking.farePaid }], ctx)
+      ctx.events.push({
+        type: 'PassageCancelled',
+        route: route.id,
+        service: booking.service,
+        refund: booking.farePaid,
+      })
+      return null
     }
     const view = deriveService(ctx.state, route, service, ctx.index)
+    const hereSize = ctx.index.destinations.get(ctx.state.player.location)?.size
+    if (!serviceOffered(view, ctx.state.player.location, hereSize)) {
+      ctx.state.narrative.booking = null
+      applyEffects([{ money: booking.farePaid }], ctx)
+      ctx.events.push({
+        type: 'PassageCancelled',
+        route: route.id,
+        service: service.id,
+        refund: booking.farePaid,
+      })
+      // The command is accepted so the refund and the cleared booking survive `reduce`;
+      // the event is what tells the player why no journey started.
+      return null
+    }
     if (view.cancelled) {
       ctx.state.narrative.booking = null
       applyEffects([{ money: booking.farePaid }], ctx)
@@ -365,7 +412,7 @@ const travel: Handler = (ctx, command) => {
         service: service.id,
         refund: booking.farePaid,
       })
-      return view.cancelNote ?? 'That passage is not sailing. Your fare is returned.'
+      return null
     }
     if (ctx.state.calendar.day < booking.departureDay) return 'Your passage has not left yet.'
     if (ctx.state.calendar.day > booking.departureDay) {
@@ -377,13 +424,15 @@ const travel: Handler = (ctx, command) => {
         day: booking.departureDay,
         farePaid: booking.farePaid,
       })
-      return 'The passage left without you.'
+      return null
     }
     if (cargoWeight(ctx.state, ctx.index) > service.capacity) {
       return 'Your cargo is too heavy for this passage.'
     }
     delayDays = view.delayDays
-  } else if ((route.services ?? []).length > 0) {
+  } else if ((route.services ?? []).some((service) => service.mode === command.mode)) {
+    // Only a scheduled service needs a booking. A route that also runs a caravan or
+    // packet does not force a walker to buy a place on it.
     return 'Take a place aboard before you travel.'
   }
 
@@ -408,21 +457,9 @@ const travel: Handler = (ctx, command) => {
 
   const exertion = exertionOf(quote.mode)
   const remainingFare = booking ? 0 : journeyFare(ctx.state, quote.mode)
-  // Grain remains a trade good, but it is not required to board. If the hold has it,
-  // the crossing eats one measure; if not, Food and Water at the leg boundaries are
-  // the only passage supply cost. This keeps old authored routes loading without
-  // making the player manage a second, hidden food counter.
-  const carriedGrain =
-    ctx.state.player.inventory.find((entry) => entry.item === 'good.grain')?.quantity ?? 0
-  const grain = carriedGrain > 0 ? Math.min(carriedGrain, quote.mode.provisions ?? 0) : 0
-  applyEffects(
-    [
-      { money: -(remainingFare + tollTotal) },
-      { health: -exertion },
-      ...(grain > 0 ? [{ items: { item: 'good.grain', quantity: -grain } }] : []),
-    ],
-    ctx,
-  )
+  // Grain stays cargo until a leg or a rest is short of Food; `spendSupplies` owns
+  // that rule once the crossing begins. Boarding itself never eats a measure.
+  applyEffects([{ money: -(remainingFare + tollTotal) }, { health: -exertion }], ctx)
   if (delayDays > 0 && booking) {
     ctx.events.push({
       type: 'PassageDelayed',
@@ -459,6 +496,39 @@ function marketRefusal(ctx: KernelContext): string | null {
     const gate = blockingGate(ctx.state, ctx.index, place.gates, 'trade')
     if (gate) return gate.note ?? 'The market is closed to you.'
   }
+  return null
+}
+
+const provision: Handler = (ctx, command) => {
+  if (command.type !== 'provision') return 'Wrong command.'
+  if (!Number.isInteger(command.quantity) || command.quantity < 1) {
+    return 'You can take on at least one day at a time.'
+  }
+
+  const blocked = guardTravel(ctx)
+  if (blocked) return blocked
+  const market = deriveMarket(ctx.state, ctx.state.player.location, ctx.index)
+  if (!market) return 'There is no market here.'
+  const shut = marketRefusal(ctx)
+  if (shut) return shut
+
+  const current = command.supply === 'food' ? ctx.state.player.food : ctx.state.player.water
+  if (current + command.quantity > SUPPLY_MAX) return 'You cannot carry more than twelve days.'
+  const unit = command.supply === 'food' ? 2 : 1
+  const cost = unit * command.quantity
+  if (ctx.state.player.money < cost) {
+    return command.supply === 'food'
+      ? 'You cannot pay for that much food.'
+      : 'You cannot pay for that much water.'
+  }
+
+  applyEffects(
+    [
+      { money: -cost },
+      command.supply === 'food' ? { food: command.quantity } : { water: command.quantity },
+    ],
+    ctx,
+  )
   return null
 }
 
@@ -500,10 +570,7 @@ const sell: Handler = (ctx, command) => {
   if (!quote.ok) return quote.reason ?? 'That trade is not possible.'
 
   applyEffects(
-    [
-      { items: { item: command.item, quantity: -command.quantity } },
-      { money: quote.total ?? 0 },
-    ],
+    [{ items: { item: command.item, quantity: -command.quantity } }, { money: quote.total ?? 0 }],
     ctx,
   )
   return null
@@ -568,13 +635,7 @@ const conflictMove: Handler = (ctx, command) => {
   if (command.move === 'bribe' && def.bribe && ctx.state.player.money < def.bribe.silver) {
     return `A bribe costs ${def.bribe.silver} silver.`
   }
-  if (
-    !resolveConflictMove(
-      { state: ctx.state, rng: ctx.rng, wild },
-      def,
-      command.move as never,
-    )
-  ) {
+  if (!resolveConflictMove({ state: ctx.state, rng: ctx.rng, wild }, def, command.move as never)) {
     return 'That move is not offered.'
   }
   const ended = ctx.state.narrative.conflict?.ended
@@ -716,6 +777,7 @@ export const COMMAND_REGISTRY: Record<CommandType, CommandDefinition> = {
   giveUpBooking: { schema: COMMAND_SCHEMAS.giveUpBooking, run: giveUpBooking },
   buy: { schema: COMMAND_SCHEMAS.buy, run: buy },
   sell: { schema: COMMAND_SCHEMAS.sell, run: sell },
+  provision: { schema: COMMAND_SCHEMAS.provision, run: provision },
   talkTo: { schema: COMMAND_SCHEMAS.talkTo, run: talkTo },
   conflictMove: { schema: COMMAND_SCHEMAS.conflictMove, run: conflictMove },
   leaveConflict: { schema: COMMAND_SCHEMAS.leaveConflict, run: leaveConflict },
@@ -757,6 +819,11 @@ export function reduce(state: GameState, command: Command, index: ContentIndex):
   if (reason) return rejection(state, reason)
 
   fireDue(ctx)
+  // A scene that just closed may have made its own ending due. Present that authored
+  // consequence in the room, not on a later day pass (B21).
+  if (ctx.events.some((event) => event.type === 'DialogueEnded')) {
+    presentChainedEnding(ctx)
+  }
 
   /*
    * A single day spent at a destination ends in a night, which may bring one authored

@@ -4,9 +4,7 @@
   "text": "Lift a folded cloth from the market stall while the broker is counting. Three shekels if the crowd is thick; if the market is empty, only the act is left.",
   "kind": "steal",
   "faction": "faction.ugarit.merchants",
-  "destinations": [
-    "dest.ugarit"
-  ],
+  "destinations": ["dest.ugarit"],
   "when": {
     "not": {
       "collapsed": true
@@ -32,7 +30,5 @@
     "risk": "If the market is busy, the brokers see you; the merchants lose faith and the harbor watch answers.",
     "payoff": "3 shekels."
   },
-  "places": [
-    "act.ugarit.market"
-  ]
+  "places": ["act.ugarit.market"]
 }

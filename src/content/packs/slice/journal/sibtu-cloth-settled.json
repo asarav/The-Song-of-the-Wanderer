@@ -9,7 +9,5 @@
     "sources": [],
     "notes": "The consignment is returned to Sibtu. Invented."
   },
-  "beatArt": [
-    "art.ugarit.cloth-settled"
-  ]
+  "beatArt": ["art.ugarit.cloth-settled"]
 }

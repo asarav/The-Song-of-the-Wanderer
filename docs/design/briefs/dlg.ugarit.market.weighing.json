@@ -1,10 +1,5 @@
 {
   "id": "dlg.ugarit.market.weighing",
   "scene": "dlg.ugarit.market.weighing",
-  "allowed": [
-    "dlg.ugarit.market.weighing",
-    "charcoal-yard",
-    "smithy-word",
-    "sibtu-settle"
-  ]
+  "allowed": ["dlg.ugarit.market.weighing", "charcoal-yard", "smithy-word", "sibtu-settle"]
 }

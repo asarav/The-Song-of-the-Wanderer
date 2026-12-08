@@ -29,7 +29,9 @@ export function reachableBeats(arc: ArcDef): Set<string> {
 /** Terminal beats are the ones no authored step follows. */
 export function terminalBeats(arc: ArcDef): string[] {
   return arc.beats
-    .filter((beat) => beat.next === undefined || (Array.isArray(beat.next) && beat.next.length === 0))
+    .filter(
+      (beat) => beat.next === undefined || (Array.isArray(beat.next) && beat.next.length === 0),
+    )
     .map((beat) => beat.id)
 }
 
@@ -73,11 +75,15 @@ export function validateArcs(index: ContentIndex): string[] {
         }
       }
       if (beat.memory && !index.facts.has(beat.memory.fact)) {
-        problems.push(`arc "${arc.id}" beat "${beat.id}" remembers undeclared fact "${beat.memory.fact}"`)
+        problems.push(
+          `arc "${arc.id}" beat "${beat.id}" remembers undeclared fact "${beat.memory.fact}"`,
+        )
       }
       for (const [choice, effects] of Object.entries(beat.consequences ?? {})) {
         if (effects.length === 0) {
-          problems.push(`arc "${arc.id}" beat "${beat.id}" has an empty consequence for choice "${choice}"`)
+          problems.push(
+            `arc "${arc.id}" beat "${beat.id}" has an empty consequence for choice "${choice}"`,
+          )
         }
       }
     }
@@ -88,14 +94,18 @@ export function validateArcs(index: ContentIndex): string[] {
       if (!ids.has(ending.beat)) {
         problems.push(`arc "${arc.id}" ending "${ending.id}" names unknown beat "${ending.beat}"`)
       } else if (!reachable.has(ending.beat)) {
-        problems.push(`arc "${arc.id}" ending "${ending.id}" cannot be reached from the opening beat`)
+        problems.push(
+          `arc "${arc.id}" ending "${ending.id}" cannot be reached from the opening beat`,
+        )
       }
     }
 
     for (const ending of endings) {
       const beat = arc.beats.find((entry) => entry.id === ending.beat)
       if (beat?.next !== undefined) {
-        problems.push(`arc "${arc.id}" beat "${ending.beat}" continues after its ending "${ending.id}"`)
+        problems.push(
+          `arc "${arc.id}" beat "${ending.beat}" continues after its ending "${ending.id}"`,
+        )
       }
     }
 

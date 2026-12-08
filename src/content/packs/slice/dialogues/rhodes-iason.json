@@ -14,10 +14,7 @@
   "nodes": {
     "greet": {
       "text": "The ropewalk is loud with tar and hemp. Iason walks the length of a new cable with a coil over one arm, stopping to test a strand with his thumb, and the harbor wind moves the loose ends.\n\n\"The wind will turn in two days,\" he says. \"I have a hold half full and a merchant whose cargo is heavier than his manifest. **If I load it, I lose the wind**. If I leave it, I lose the fare. Come to the yard and look at the load, not the paper.\"",
-      "beatArt": [
-        "art.rhodes.ropewalk",
-        "art.rhodes.iason"
-      ],
+      "beatArt": ["art.rhodes.ropewalk", "art.rhodes.iason"],
       "choices": [
         {
           "id": "ask-what-is-wrong",
@@ -103,11 +100,7 @@
           "outcome": "He tells you the two harbors share a list because neither will trust the other’s clerk."
         }
       ],
-      "beatArt": [
-        "art.rhodes.iason",
-        "art.rhodes.yard",
-        "art.rhodes.ropewalk"
-      ]
+      "beatArt": ["art.rhodes.iason", "art.rhodes.yard", "art.rhodes.ropewalk"]
     },
     "close": {
       "text": "Iason coils the rope and hangs it on its peg. \"The dues list is the only honest thing in this harbor,\" he says. \"That is why nobody trusts it. Be at the yard before the tide turns.\"\n\nHe walks back toward the water.",
@@ -119,10 +112,7 @@
           "next": null
         }
       ],
-      "beatArt": [
-        "art.rhodes.ropewalk",
-        "art.rhodes.iason"
-      ]
+      "beatArt": ["art.rhodes.ropewalk", "art.rhodes.iason"]
     }
   },
   "provenance": {

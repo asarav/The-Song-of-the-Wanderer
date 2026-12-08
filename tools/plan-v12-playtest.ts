@@ -13,6 +13,7 @@
 
 import { mkdir, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
+import { format, resolveConfig } from 'prettier'
 import type { ContentIndex } from '../src/engine/content'
 import { createDslContent } from '../src/engine/content'
 import type { KernelContext } from '../src/engine/kernel'
@@ -77,16 +78,56 @@ const KNOWN: readonly string[] = [
 ]
 
 const UNKNOWN: readonly { scenario: string; seed: string; label: string }[] = [
-  { scenario: 'm9-unknown-land', seed: 'plan-v12-unknown-land-01', label: 'unknown land · first mark' },
-  { scenario: 'm9-unknown-land', seed: 'plan-v12-unknown-land-02', label: 'unknown land · second mark' },
-  { scenario: 'm9-unknown-land', seed: 'plan-v12-unknown-land-03', label: 'unknown land · third mark' },
-  { scenario: 'm9-unknown-sea', seed: 'plan-v12-unknown-sea-01', label: 'unknown sea · first mark' },
-  { scenario: 'm9-unknown-sea', seed: 'plan-v12-unknown-sea-02', label: 'unknown sea · second mark' },
-  { scenario: 'm9-unknown-sea', seed: 'plan-v12-unknown-sea-03', label: 'unknown sea · third mark' },
-  { scenario: 'm9-unknown-cancel', seed: 'plan-v12-unknown-cancel-01', label: 'uncrossable land · cancelled' },
-  { scenario: 'm9-unknown-cancel', seed: 'plan-v12-unknown-cancel-02', label: 'uncrossable land · alternative' },
-  { scenario: 'm9-unknown-remark', seed: 'plan-v12-unknown-remark-01', label: 'unknown mark · replanned and aboard' },
-  { scenario: 'm9-unknown-remark', seed: 'plan-v12-unknown-remark-02', label: 'unknown mark · replanned and aboard again' },
+  {
+    scenario: 'm9-unknown-land',
+    seed: 'plan-v12-unknown-land-01',
+    label: 'unknown land · first mark',
+  },
+  {
+    scenario: 'm9-unknown-land',
+    seed: 'plan-v12-unknown-land-02',
+    label: 'unknown land · second mark',
+  },
+  {
+    scenario: 'm9-unknown-land',
+    seed: 'plan-v12-unknown-land-03',
+    label: 'unknown land · third mark',
+  },
+  {
+    scenario: 'm9-unknown-sea',
+    seed: 'plan-v12-unknown-sea-01',
+    label: 'unknown sea · first mark',
+  },
+  {
+    scenario: 'm9-unknown-sea',
+    seed: 'plan-v12-unknown-sea-02',
+    label: 'unknown sea · second mark',
+  },
+  {
+    scenario: 'm9-unknown-sea',
+    seed: 'plan-v12-unknown-sea-03',
+    label: 'unknown sea · third mark',
+  },
+  {
+    scenario: 'm9-unknown-cancel',
+    seed: 'plan-v12-unknown-cancel-01',
+    label: 'uncrossable land · cancelled',
+  },
+  {
+    scenario: 'm9-unknown-cancel',
+    seed: 'plan-v12-unknown-cancel-02',
+    label: 'uncrossable land · alternative',
+  },
+  {
+    scenario: 'm9-unknown-remark',
+    seed: 'plan-v12-unknown-remark-01',
+    label: 'unknown mark · replanned and aboard',
+  },
+  {
+    scenario: 'm9-unknown-remark',
+    seed: 'plan-v12-unknown-remark-02',
+    label: 'unknown mark · replanned and aboard again',
+  },
 ]
 
 const TRADE: readonly string[] = [
@@ -107,9 +148,19 @@ const ROAD: readonly { seed: string; pressure: boolean; scripted: boolean; label
 
 function entries(): Entry[] {
   return [
-    ...KNOWN.map((scenario) => ({ kind: 'scenario' as const, group: 'known' as const, label: `known crossing · ${scenario}`, scenario })),
+    ...KNOWN.map((scenario) => ({
+      kind: 'scenario' as const,
+      group: 'known' as const,
+      label: `known crossing · ${scenario}`,
+      scenario,
+    })),
     ...UNKNOWN.map((entry) => ({ kind: 'scenario' as const, group: 'unknown' as const, ...entry })),
-    ...TRADE.map((scenario) => ({ kind: 'scenario' as const, group: 'trade' as const, label: `trade journey · ${scenario}`, scenario })),
+    ...TRADE.map((scenario) => ({
+      kind: 'scenario' as const,
+      group: 'trade' as const,
+      label: `trade journey · ${scenario}`,
+      scenario,
+    })),
     ...ROAD.map((entry, index) => ({
       kind: 'road' as const,
       group: 'road' as const,
@@ -167,7 +218,11 @@ function answerPending(ctx: KernelContext): boolean {
   const deltas = node.choices.map((choice) => {
     let delta = 0
     for (const effect of choice.effects ?? []) {
-      if (effect && typeof effect === 'object' && typeof (effect as { health?: unknown }).health === 'number') {
+      if (
+        effect &&
+        typeof effect === 'object' &&
+        typeof (effect as { health?: unknown }).health === 'number'
+      ) {
         delta += (effect as { health: number }).health
       }
     }
@@ -204,7 +259,9 @@ function playRoad(seed: string, pressure: boolean, scripted: boolean): RoadOutco
   const routeId = scripted ? 'route.ugarit-emar' : 'route.cyprus-byblos'
   const route = INDEX.routes.get(routeId)
   if (!route) return null
-  const mode = route.modes.find((entry) => entry.id === (scripted ? 'mode.caravan' : 'mode.coastal')) ?? route.modes[0]
+  const mode =
+    route.modes.find((entry) => entry.id === (scripted ? 'mode.caravan' : 'mode.coastal')) ??
+    route.modes[0]
   if (!mode) return null
 
   startJourney(ctx, route, mode.id)
@@ -225,7 +282,10 @@ function playRoad(seed: string, pressure: boolean, scripted: boolean): RoadOutco
     .map((event) => String((event as { dialogue?: string }).dialogue ?? ''))
   for (let guard = 0; guard < 256; guard += 1) {
     if (ctx.state.narrative.pending) {
-      if (ctx.state.narrative.pending.kind === 'dialogue' && !dialogues.includes(ctx.state.narrative.pending.dialogue)) {
+      if (
+        ctx.state.narrative.pending.kind === 'dialogue' &&
+        !dialogues.includes(ctx.state.narrative.pending.dialogue)
+      ) {
         dialogues.push(ctx.state.narrative.pending.dialogue)
       }
       if (!answerPending(ctx)) {
@@ -245,7 +305,8 @@ function playRoad(seed: string, pressure: boolean, scripted: boolean): RoadOutco
     ctx.events = []
   }
   if (ctx.state.narrative.journey) failures.push('the journey did not arrive')
-  if (ctx.state.narrative.pending) failures.push(`scene left pending: ${ctx.state.narrative.pending.dialogue}`)
+  if (ctx.state.narrative.pending)
+    failures.push(`scene left pending: ${ctx.state.narrative.pending.dialogue}`)
   const destination = scripted ? 'dest.emar' : 'dest.byblos'
   if (ctx.state.player.location !== destination) {
     failures.push(`arrived at ${ctx.state.player.location}, expected ${destination}`)
@@ -315,7 +376,12 @@ function pickRoadSeeds(entry: RoadEntry, indexNumber: number, used: Set<string>)
   }
 }
 
-function roadRun(entry: RoadEntry, indexNumber: number, seed: string, outcome: RoadOutcome): MatrixRun {
+function roadRun(
+  entry: RoadEntry,
+  indexNumber: number,
+  seed: string,
+  outcome: RoadOutcome,
+): MatrixRun {
   return {
     index: indexNumber,
     group: 'road',
@@ -391,8 +457,21 @@ const output = join('docs', 'playtests', 'plan-v12-matrix')
 await mkdir(dirname(join(output, 'runs.json')), { recursive: true })
 const runs = await runMatrix()
 const passed = runs.filter((run) => run.ok).length
-await writeFile(join(output, 'runs.json'), `${JSON.stringify({ generatedAt: new Date().toISOString(), passed, total: runs.length, runs }, null, 2)}\n`)
-await writeFile(join(output, 'report.md'), markdown(runs))
+const jsonPath = join(output, 'runs.json')
+const reportPath = join(output, 'report.md')
+// The matrix is evidence, not a formatter test: emit exactly what `pnpm format` would
+// write so a fresh playtest run cannot turn the handoff gate red. The API does not read
+// .prettierrc from `filepath`; it has to be resolved explicitly.
+const prettierOptions = (await resolveConfig(reportPath)) ?? {}
+await writeFile(
+  jsonPath,
+  await format(
+    `${JSON.stringify({ generatedAt: new Date().toISOString(), passed, total: runs.length, runs }, null, 2)}\n`,
+    { ...prettierOptions, filepath: jsonPath },
+  ),
+)
+const report = await format(markdown(runs), { ...prettierOptions, filepath: reportPath })
+await writeFile(reportPath, report)
 
-console.log(markdown(runs))
+console.log(report)
 if (passed !== runs.length) process.exitCode = 1

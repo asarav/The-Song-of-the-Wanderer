@@ -144,7 +144,9 @@ describe('scenario runner public surface', () => {
     expect(result.failures).toEqual([
       { path: 'accepted', step: 0, message: 'expected false, found true' },
     ])
-    expect(formatTrace(result)).toContain('scenario contract.test.failing (seed "contract-001") — FAILED')
+    expect(formatTrace(result)).toContain(
+      'scenario contract.test.failing (seed "contract-001") — FAILED',
+    )
   })
 
   it('opens a state the runner would build, for comparison', () => {

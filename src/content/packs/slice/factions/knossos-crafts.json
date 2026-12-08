@@ -4,9 +4,7 @@
   "contentVersion": 1,
   "name": "The palace workshops",
   "type": "guild",
-  "territory": [
-    "dest.knossos"
-  ],
+  "territory": ["dest.knossos"],
   "interests": [
     "the wool count staying where the weavers can see it",
     "a share of the oil and the dye that the palace books",
@@ -27,9 +25,7 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Linear B craft and ration tablets, general"
-    ],
+    "sources": ["Linear B craft and ration tablets, general"],
     "notes": "Palace-attached craft personnel are documented; a single body with stated interests is a narrative abstraction."
   }
 }

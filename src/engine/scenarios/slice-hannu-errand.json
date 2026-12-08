@@ -77,6 +77,22 @@
     {
       "path": "narrative.pending",
       "equals": null
+    },
+    {
+      "path": "narrative.relationships.char.ugarit.hannu.trust",
+      "equals": 1
+    },
+    {
+      "path": "player.money",
+      "equals": 97
+    },
+    {
+      "path": "knowledge.entries.0.fact",
+      "equals": "ugarit.harbor-tax"
+    },
+    {
+      "path": "player.flags.hannu.errand",
+      "equals": true
     }
   ],
   "newGame": true

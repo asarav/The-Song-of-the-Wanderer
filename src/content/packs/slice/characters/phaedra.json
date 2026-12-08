@@ -5,17 +5,11 @@
   "name": "Phaedra",
   "culture": "culture.aegean.palace",
   "pronunciation": "FY-drah",
-  "languages": [
-    "lang.mycenean-greek"
-  ],
+  "languages": ["lang.mycenean-greek"],
   "home": "dest.knossos",
   "tier": "local",
-  "roles": [
-    "loom worker"
-  ],
-  "presence": [
-    "dest.knossos"
-  ],
+  "roles": ["loom worker"],
+  "presence": ["dest.knossos"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],

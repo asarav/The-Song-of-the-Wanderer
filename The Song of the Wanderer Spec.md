@@ -1,4 +1,5 @@
 The Song of the Wanderer
+
 ## Full Game Design Specification
 
 **Document status:** Foundational game specification  
@@ -10,7 +11,7 @@ The Song of the Wanderer
 
 ## 1. High concept
 
-*The Song of the Wanderer* is a long-form, narrative-led adventure set across the interconnected worlds of the Late Bronze Age and the centuries of transformation that follow.
+_The Song of the Wanderer_ is a long-form, narrative-led adventure set across the interconnected worlds of the Late Bronze Age and the centuries of transformation that follow.
 
 The player begins as a seemingly ordinary merchant. They travel between ports, cities, river settlements, courts, temples, caravan stops, and distant communities. They trade goods, learn languages, cultivate relationships, earn the trust of influential people, and become entangled in the lives of ordinary families and powerful rulers.
 
@@ -34,6 +35,7 @@ The game is about the people who inhabit history—and the extraordinary continu
 6. **The protagonist is a mystery, not a power fantasy.** Their possible divine nature creates wonder and narrative continuity, not a combat or progression superpower.
 7. **Curiosity is rewarded.** Language learning, exploration, observation, and relationships reveal optional stories, useful information, and new possibilities.
 8. **The game respects historical uncertainty.** Documented facts, scholarly interpretations, and fictional storylines must be distinguishable in the development process and, where appropriate, in the in-game journal.
+
 ---
 
 ## 2. Player experience
@@ -138,6 +140,7 @@ Long-distance movement into South Asia and China should be possible through a ch
 Potential destinations include Mycenaean centers, island communities, and coastal settlements. This region should show palace-centered societies and their disruption, followed by local adaptation and changing patterns of settlement and exchange.
 
 Possible experiences:
+
 - Palace officials and local elites.
 - Bronze workers, shipbuilders, farmers, and traders.
 - Religious festivals and local cult practices.
@@ -151,6 +154,7 @@ Potential destinations include Hittite territories and former centers of Hittite
 Cyprus should be a major commercial and cultural crossroads. It can serve as a natural transition between the Aegean, Levant, Anatolia, and wider maritime networks.
 
 Possible experiences:
+
 - Copper extraction, smelting, and trade.
 - Merchant houses and harbor communities.
 - Local rulers and competing external interests.
@@ -164,6 +168,7 @@ Potential destinations include Ugarit, other coastal cities, inland settlements,
 Ugarit is an ideal opening location because it offers a rich commercial and diplomatic setting, a port, a palace, temples, scribal culture, and a well-documented historical association with the end of the Late Bronze Age.
 
 Possible experiences:
+
 - International merchants and interpreters.
 - Palace correspondence and political intrigue.
 - Scribes, archives, and the preservation or loss of records.
@@ -177,6 +182,7 @@ The player may witness Ugarit's final crisis, but the game should not reduce its
 Egypt should be a major region with multiple destinations rather than one generic capital.
 
 Possible locations and settings:
+
 - Major administrative and religious centers.
 - Nile towns and agricultural settlements.
 - Delta ports and Mediterranean connections.
@@ -184,6 +190,7 @@ Possible locations and settings:
 - Southern Nile routes toward Nubia.
 
 Possible experiences:
+
 - Royal administration and court access.
 - Priests, scribes, soldiers, craftspeople, and farmers.
 - Temple festivals and ritual life.
@@ -200,6 +207,7 @@ This region is essential to the southern expansion of the game.
 Potential destinations should include historically appropriate Nile settlements, trading centers, and communities farther south. Kerma and other Nubian cultural and political centers should be researched carefully for the selected dates. The game must distinguish the earlier Kerma kingdom from later political formations and avoid casually projecting the later Napatan or Meroitic kingdoms backward into this period.
 
 Possible experiences:
+
 - Nile trade and transport.
 - Gold, livestock, ivory, animal products, and other regional goods.
 - Local elites, officials, craftspeople, and pastoral communities.
@@ -214,6 +222,7 @@ The Red Sea should be a meaningful travel corridor, not merely a decorative edge
 Potential destinations may include coastal settlements, ports, and regions associated with Egyptian expeditions and trade with Punt. Because Punt's precise location and boundaries are uncertain, the game should avoid presenting one exact location or a fully known state structure as fact.
 
 Possible experiences:
+
 - Maritime expeditions and coastal travel.
 - Incense, resins, aromatic woods, ivory, and animal products.
 - Local guides and trading communities.
@@ -225,6 +234,7 @@ Possible experiences:
 Potential destinations include major cities and regional centers in Babylonia, Assyria, and surrounding areas, selected according to the date and political situation.
 
 Possible experiences:
+
 - Urban commercial life and scribal institutions.
 - Temple economies and religious traditions.
 - Palace politics, diplomacy, and military service.
@@ -238,6 +248,7 @@ This region provides the overland bridge toward South Asia.
 Potential destinations and routes should be selected through detailed historical and archaeological research. The game should not imply a single unified Iranian empire at this date. It should represent a patchwork of regions, settlements, local powers, pastoral communities, and routes.
 
 Possible experiences:
+
 - Caravan travel and mountain passes.
 - Pack animals and local guides.
 - Metals, stones, textiles, livestock, and other regional goods.
@@ -252,6 +263,7 @@ South Asia must be a fully playable region, not merely a distant reference.
 The player should be able to reach multiple distinct cultural and ecological zones, including northwestern regions associated with the post-urban Indus world and regions farther east where new settlement patterns and cultural forms were developing.
 
 Possible experiences:
+
 - Communities living among the material and urban legacies of the Indus civilization.
 - Regional settlements, farmers, pastoralists, craftspeople, and traders.
 - River systems and changing settlement patterns.
@@ -266,6 +278,7 @@ The game should not portray India as a single kingdom or unified civilization. I
 China should also be a fully playable destination, with a strong focus on the Late Shang world and the transition toward Zhou rule.
 
 A major destination should be the Anyang/Yinxu world, where the player can encounter:
+
 - Royal authority and court politics.
 - Oracle-bone divination and ritual specialists.
 - Bronze production and elite exchange.
@@ -282,6 +295,7 @@ Further eastern destinations may be included where historical evidence supports 
 The map should show the player what is known and what is uncertain.
 
 For long-distance travel:
+
 - Routes should be built as connected stages.
 - The player may need to find a guide, interpreter, caravan, ship, or merchant contact for the next stage.
 - Some routes may be unavailable until the player has established relationships or learned enough about the region.
@@ -296,6 +310,7 @@ The design should avoid anachronistically labeling the network a fully developed
 Destinations are presented through illustrated location screens, not walkable city environments.
 
 Each destination may offer a subset of activities:
+
 - Marketplace
 - Harbor, river landing, or caravanserai-like stopping place where historically appropriate
 - Palace, administrative compound, or local ruler's residence
@@ -309,6 +324,7 @@ Each destination may offer a subset of activities:
 These are narrative locations and activity choices. They do not need to be separate explorable maps.
 
 Each destination should have:
+
 - A compact cultural-life profile covering local foods, ingredients, common meals, drinks, hospitality, and feasts.
 - A music profile covering instruments, performers, social contexts, and what can or cannot be reconstructed historically.
 - A storytelling profile covering myths, legends, epics, fables, proverbs, and the people who tell them.
@@ -332,6 +348,7 @@ Each destination should have:
 The protagonist begins as a traveling merchant: someone who knows how to recognize value, negotiate, arrange passage, read people, and make a living by moving between communities. They are not initially a famous hero, ruler, priest, or warrior. Their public identity is modest enough that they can enter ordinary spaces and speak with people from many walks of life.
 
 The player should be able to shape the protagonist's outward identity:
+
 - Name or commonly used name.
 - Appearance and presentation.
 - A small number of background details that influence opening dialogue or contacts.
@@ -345,6 +362,7 @@ The deeper origin should remain partially obscured. The game should not begin wi
 The protagonist's occupation is the narrative key that allows them to cross social boundaries. A merchant can have a reason to speak with a farmer about grain, a sailor about a route, a craftsperson about materials, a priest about an offering, a noble about a contract, or a ruler about the movement of goods.
 
 They are not simply a shopkeeper. They are:
+
 - A traveler who sees how different communities live.
 - A negotiator who learns what people value.
 - A carrier of goods, letters, stories, news, and sometimes people.
@@ -361,6 +379,7 @@ The protagonist has supernatural roots. The possibility that they are a demigod�
 Their nature is associated with travel, exchange, roads, boundaries, language, messages, hospitality, luck, negotiation, and the movement of people and goods. These associations make them recognizable in different cultural settings, but the game must not assume that every culture has an identical merchant god or that distinct deities are interchangeable.
 
 Different civilizations may have their own divine figures associated with commerce, travelers, messengers, roads, cunning, luck, boundaries, protection, or hospitality. These figures can provide a rich comparative framework for the protagonist's mystery. The protagonist may be interpreted as:
+
 - A local god traveling in disguise.
 - A demigod or child of a deity.
 - A human who has been blessed, cursed, or adopted by a divine power.
@@ -375,6 +394,7 @@ The game should explore similarities without collapsing differences. A Greek or 
 The protagonist may be known by different names in different regions and periods. These names are a central narrative device.
 
 They may appear as:
+
 - A local epithet meaning traveler, messenger, guide, stranger, guest, trader, or boundary-crosser.
 - A name used in a folktale or local religious tradition.
 - A title bestowed by a ruler, temple, or community.
@@ -391,6 +411,7 @@ Some names may be contradictory. One culture may regard the figure as benevolent
 The protagonist's supernatural nature permits them to remain present across an extended chronology. The exact mechanism should remain uncertain, but the narrative must be consistent.
 
 Preferred direction:
+
 - The protagonist ages very slowly, stops visibly aging after a point, or changes in a way that is never fully explained.
 - They remain vulnerable to injury, imprisonment, loss, deprivation, and emotional suffering.
 - Their apparent age may be noticed by a small number of recurring characters.
@@ -405,6 +426,7 @@ Longevity should create emotional stakes rather than erase them. The protagonist
 Actual gods may appear in the story, but their presence should be handled with deliberate ambiguity and cultural specificity.
 
 Possible forms:
+
 - A deity appears in human guise and interacts with the protagonist.
 - A figure in a story or ritual seems to describe the protagonist.
 - A stranger demonstrates knowledge that should be impossible.
@@ -421,6 +443,7 @@ Where a deity is directly represented, the writing should draw from the relevant
 The player shapes the protagonist through decisions, not a rigid alignment meter.
 
 Possible tendencies include:
+
 - Compassionate or pragmatic.
 - Cautious or daring.
 - Diplomatic or confrontational.
@@ -439,6 +462,7 @@ The player should also shape how the protagonist understands their own nature. T
 The protagonist needs an emotional arc as substantial as the historical story.
 
 The arc should explore:
+
 - What it means to belong when one can never remain unchanged with a place.
 - Whether long life is a gift, burden, punishment, or obligation.
 - Whether the protagonist's role is to observe, intervene, protect, profit, or connect.
@@ -526,6 +550,7 @@ The following acts are a narrative framework, not a fixed calendar. Exact dates 
 The ending is determined by the player's journey, not a single final boss or one mandatory destination.
 
 Potential ending families include:
+
 - **The Keeper of Names:** The protagonist becomes a living custodian of stories, records, and memories across cultures. One that survives Dark Ages.
 - **The Friend of Peoples:** The protagonist's most consequential legacy is the people and communities they helped survive and rebuild. His legacy will live on in the pantheons of the civilizations these people create.
 - **The King's Companion:** The protagonist becomes closely tied to one or more ruling houses, courts, or political legacies and elevates a lineage into god status through their accomplishments and impact.
@@ -541,6 +566,7 @@ Regardless of the ending, we want to emphasize impact and weave an emotional thr
 ### 6.3 Narrative pacing
 
 The game should balance:
+
 - Main historical developments.
 - Regional story arcs.
 - Recurring character arcs.
@@ -567,21 +593,25 @@ The player should meet people in the context of their ordinary lives: buying gra
 The cast should represent a broad cross-section of ancient society. The exact roles and status of each profession must be researched for the region and date.
 
 **Everyday households**
+
 - Farmers, herders, fishers, gardeners, millers, cooks, brewers, bakers, and household managers.
 - Parents, children, elders, siblings, spouses, apprentices, and extended families.
 - People who maintain homes, prepare food, care for animals, make clothing, and manage seasonal work.
 
 **Craftspeople and makers**
+
 - Potters, weavers, dyers, carpenters, shipwrights, metalworkers, stoneworkers, leatherworkers, jewelers, and basket makers.
 - Apprentices and workshop owners.
 - Specialists whose knowledge is valuable to merchants, rulers, temples, and communities.
 
 **Merchants and travelers**
+
 - Local traders, long-distance merchants, brokers, ship owners, sailors, caravan leaders, porters, guides, interpreters, and messengers.
 - People who know particular routes, languages, markets, and political conditions.
 - Commercial rivals who may become allies, friends, or recurring antagonists.
 
 **Performers and keepers of oral tradition**
+
 - Bards, singers, musicians, dancers, storytellers, praise-singers, lament singers, and performers at feasts or ceremonies.
 - People who preserve genealogies, heroic tales, local legends, and accounts of migration.
 - Traveling performers who carry stories between communities and adapt them for new audiences.
@@ -589,16 +619,19 @@ The cast should represent a broad cross-section of ancient society. The exact ro
 The term “bard” should be used carefully where it is a convenient design label rather than a historically attested local occupational title. The game should use culturally and linguistically appropriate names for performers in each setting.
 
 **Religious and ritual life**
+
 - Priests, priestesses, temple administrators, ritual specialists, diviners, healers, ascetics where appropriate, funerary specialists, and custodians of local shrines.
 - People responsible for offerings, festivals, purification, burial, divination, and the maintenance of sacred spaces.
 - Individuals whose religious roles are also embedded in families, politics, or local economies.
 
 **Political and military life**
+
 - Kings, queens, princes, nobles, local rulers, governors, envoys, scribes, administrators, judges, guards, soldiers, commanders, and veterans.
 - People responsible for fortifications, patrols, diplomacy, taxation, and the movement of troops.
 - Court attendants and household officials who may wield influence despite not holding the highest formal rank.
 
 **Knowledge and specialist roles**
+
 - Scribes, record keepers, teachers, healers, physicians, astronomers, diviners, surveyors, and people with specialized technical knowledge.
 - Individuals who know how to read particular scripts, interpret omens, calculate measures, or preserve records.
 - Scholars and experts should be represented according to the institutions and forms of knowledge actually present in each culture.
@@ -611,6 +644,7 @@ That said, we do want certain recurring characters among those who are capable o
 Actual historical figures may appear as characters when the evidence and narrative justify it.
 
 They may include:
+
 - Rulers and members of royal families.
 - Military leaders and diplomats.
 - Religious or political authorities.
@@ -620,6 +654,7 @@ They may include:
 Historical figures should not be inserted merely as recognizable cameos. Their portrayal must respect chronology, known relationships, political context, and the limits of surviving evidence.
 
 For each historical figure:
+
 - Record the evidence for their existence and dates.
 - Separate documented actions from reconstructed motivations.
 - Avoid inventing private conversations and presenting them as fact.
@@ -636,6 +671,7 @@ The game may include actual gods, demigods, culture heroes, spirits, and legenda
 This is a major source of narrative possibility, but it requires a disciplined approach.
 
 A divine figure may:
+
 - Appear openly in a culturally appropriate sacred or mythic context.
 - Travel in human guise.
 - Be mistaken for an ordinary traveler, merchant, performer, soldier, or stranger.
@@ -653,6 +689,7 @@ The protagonist's merchant-traveler nature offers a recurring thematic counterpa
 Stories should be part of daily life, not confined to codex entries.
 
 Characters may tell stories:
+
 - At meals and feasts.
 - During long journeys.
 - While working in workshops or fields.
@@ -666,6 +703,7 @@ Characters may tell stories:
 The game should draw on the myths, epics, fables, proverbs, folktales, heroic cycles, and ritual narratives that are appropriate to each culture and period.
 
 Possible story forms include:
+
 - Creation and origin stories.
 - Divine conflicts and journeys.
 - Heroic exploits and tragic returns.
@@ -686,6 +724,7 @@ The game must distinguish a story's cultural role from whether its events are tr
 Musicians and storytellers should have their own arcs and social roles.
 
 They may:
+
 - Perform at feasts, courts, temples, markets, funerals, and public celebrations.
 - Travel between settlements.
 - Carry news and stories.
@@ -700,6 +739,7 @@ A recurring performer can provide a particularly effective way to show historica
 ### 7.7 Character arc structure
 
 A significant character should have:
+
 - An introduction rooted in their daily life.
 - A personal situation, motivation, and immediate concern.
 - Relationships with other characters.
@@ -717,6 +757,7 @@ Character arcs may span several chapters or decades. Some characters may recur o
 Families make the passage of time tangible.
 
 The player may:
+
 - Help a family escape a threatened settlement.
 - Reunite relatives separated during flight.
 - Find a place for a family to settle.
@@ -730,6 +771,7 @@ The game should not require the player to track every NPC's family tree. Generat
 ### 7.9 Character reappearance rules
 
 Reappearances should feel earned and plausible:
+
 - A merchant travels along a known route.
 - A refugee relocates to a destination the player can later visit.
 - A performer joins a caravan or ship.
@@ -742,6 +784,7 @@ Do not teleport characters simply to provide fan service. If a character reappea
 ### 7.10 Character consequences
 
 The player's actions may influence:
+
 - Trust and affection.
 - Commercial cooperation.
 - Access to places and people.
@@ -758,6 +801,7 @@ Not every outcome should be visible immediately. Delayed consequences are import
 Every major character should be designed around more than occupation and quest function.
 
 A character brief should include:
+
 - Name, pronunciation, and culturally appropriate form of address.
 - Approximate age and life stage.
 - Home region, language(s), and social context.
@@ -785,6 +829,7 @@ The player can become an important intermediary in these movements.
 ### 8.2 Player actions
 
 The player may:
+
 - Escort people to a safer destination.
 - Pay for passage aboard a ship or with a caravan.
 - Negotiate safe passage with a faction.
@@ -802,6 +847,7 @@ These actions should be narrative decisions with modest, comprehensible resource
 ### 8.3 Migration chains
 
 A group helped in one region may:
+
 1. Reach a temporary refuge.
 2. Encounter difficulties establishing themselves.
 3. Find work or a patron.
@@ -824,6 +870,7 @@ Fictional refugee stories should be plausible and grounded in the period's mater
 ### 9.1 Role of trading
 
 Trading is a meaningful but approachable gameplay system. It provides:
+
 - A reason to travel.
 - A source of money and progression.
 - Opportunities to meet people.
@@ -850,6 +897,7 @@ It is not intended to become a detailed economic simulation.
 Goods should be regionally and historically appropriate.
 
 Potential categories:
+
 - Food and agricultural products.
 - Textiles and finished clothing.
 - Metals and metal goods.
@@ -870,6 +918,7 @@ Do not assume every item is freely traded everywhere. Some goods may be controll
 The player has a finite carrying capacity, determined by their current transport and arrangements.
 
 Inventory decisions should be simple:
+
 - Cargo has weight or space.
 - Some goods are fragile, perishable, or risky to carry.
 - Travel mode affects capacity and cost.
@@ -883,6 +932,7 @@ Avoid complex packing physics or individual item condition simulation.
 Prices should be authored or generated through simple location- and event-based rules.
 
 Factors may include:
+
 - Regional availability.
 - Local demand.
 - Historical disruption.
@@ -899,6 +949,7 @@ Prices should be believable but not claim false historical precision. The econom
 ### 9.6 Contracts and commercial relationships
 
 Examples:
+
 - Deliver goods to a known merchant.
 - Find a specific material.
 - Carry a letter or sealed package.
@@ -913,6 +964,7 @@ Contracts should create stories and relationships, not just fetch quests.
 ### 9.7 Transport and progression
 
 The player may improve their travel capabilities through:
+
 - Better pack animals or carts where appropriate.
 - Access to reliable ships or caravans.
 - Commercial partnerships.
@@ -938,6 +990,7 @@ The player should not need to become extraordinarily wealthy to see the main nar
 Travel should feel like movement through a living world, not a loading screen between shops.
 
 The player chooses:
+
 - Destination.
 - Route.
 - Travel mode or transport arrangement.
@@ -949,6 +1002,7 @@ The game then presents a sequence of travel events and atmospheric moments.
 ### 10.2 Travel modes
 
 Possible modes include:
+
 - Walking.
 - Donkey or other appropriate pack-animal travel.
 - Ox cart or other regionally appropriate wheeled transport.
@@ -962,6 +1016,7 @@ Availability must be date- and region-specific. The game should not use anachron
 ### 10.3 Journey structure
 
 A journey can contain:
+
 - A departure scene.
 - One or more encounters.
 - A choice or complication.
@@ -986,6 +1041,7 @@ Not every trip needs several branching events. Short routes should remain short.
 ### 10.5 Encounter design
 
 Encounters should be curated and contextual. They are selected based on:
+
 - Route and region.
 - Date and historical phase.
 - Travel mode.
@@ -1001,6 +1057,7 @@ Randomness can select among eligible authored encounters, but major events and i
 ### 10.6 Conflict resolution
 
 Combat should not be the default solution. Most encounters should support some combination of:
+
 - Conversation.
 - Negotiation.
 - Payment.
@@ -1018,6 +1075,7 @@ If physical danger is included, keep it lightweight and consistent with the game
 Faction relationships should have direct travel consequences.
 
 For example:
+
 - A favorable relationship with a regional power may allow passage through a checkpoint.
 - A letter from a ruler or official may provide protection.
 - A merchant guild or caravan leader may arrange safe travel.
@@ -1042,6 +1100,7 @@ Learning a language improves the quality and depth of interaction. It unlocks nu
 ### 11.2 Learning languages
 
 Language ability improves through:
+
 - Spending time in a region where the language is spoken.
 - Speaking with characters.
 - Repeated interactions with the same person.
@@ -1067,6 +1126,7 @@ Not every language needs all levels represented in every scene.
 ### 11.4 Language benefits
 
 Higher proficiency can unlock:
+
 - More dialogue choices.
 - Better prices or more transparent negotiations.
 - Recognition of deception, sarcasm, or double meanings.
@@ -1085,6 +1145,7 @@ Language should not become a universal key that automatically grants faction fav
 Interpreters should be recurring characters where possible. They may become companions, trusted contacts, commercial partners, or important political intermediaries.
 
 An interpreter can help the player communicate before they learn a language, but may:
+
 - Charge a fee.
 - Have their own loyalties.
 - Omit or reinterpret information.
@@ -1098,6 +1159,7 @@ The player should not be punished for using interpreters. Learning the language 
 The game should not display every conversation as incomprehensible foreign text. That would make the mechanic tedious.
 
 Instead:
+
 - The interface can communicate the protagonist's approximate understanding.
 - Early interactions may show uncertainty or summarize meaning.
 - Higher proficiency reveals more exact dialogue.
@@ -1131,6 +1193,7 @@ Not every faction needs a visible numerical reputation bar.
 ### 12.3 Relationship dimensions
 
 A faction relationship may reflect:
+
 - Trust.
 - Favor.
 - Obligation.
@@ -1145,6 +1208,7 @@ The system should use a small number of understandable underlying values and pre
 ### 12.4 How reputation changes
 
 Reputation can change through:
+
 - Completing contracts.
 - Helping or harming members.
 - Supporting one faction during a dispute.
@@ -1160,6 +1224,7 @@ Reputation can change through:
 ### 12.5 Political access
 
 Relationships may unlock:
+
 - Audience with a ruler or official.
 - Safe passage.
 - Reduced tolls.
@@ -1177,6 +1242,7 @@ The player may become a trusted associate of a king, noble, ruler, or court, but
 Relationships should create meaningful tension.
 
 Helping one faction may:
+
 - Damage relations with a rival.
 - Put a merchant contact at risk.
 - Close a route.
@@ -1208,6 +1274,7 @@ Each region should have its own traditions, sacred spaces, ritual specialists, s
 Actual gods may appear as characters, including in human disguise. Some may be central to a regional storyline; others may appear briefly, indirectly, or ambiguously.
 
 Possible presentations:
+
 - A human stranger whose words or actions echo a known divine story.
 - A traveler who appears at a threshold, crossroads, harbor, or border.
 - A figure who visits a ruler, household, or religious specialist in disguise.
@@ -1222,6 +1289,7 @@ A divine figure should have motives and a cultural identity, not merely dispense
 The protagonist is associated with travel, trade, messages, cunning, luck, boundaries, and exchange. Different cultures have their own figures connected to some of these domains.
 
 The writing team should research those figures individually. They may serve as:
+
 - Mirrors of the protagonist.
 - Possible relatives, patrons, rivals, or counterparts.
 - Figures who recognize the protagonist under a local name.
@@ -1235,6 +1303,7 @@ Do not assume every civilization has one direct equivalent of a merchant-travele
 Myths and stories should appear throughout ordinary gameplay.
 
 The player may hear:
+
 - Epic and heroic narratives.
 - Stories of gods and divine journeys.
 - Fables and trickster tales.
@@ -1251,6 +1320,7 @@ The player may learn that a story is associated with a particular temple, city, 
 ### 13.5 Ritual and religious interaction
 
 The player may:
+
 - Visit temples and shrines.
 - Attend public festivals or ceremonies.
 - Speak with religious specialists.
@@ -1266,6 +1336,7 @@ Religious interactions may affect relationships and access, but there should be 
 ### 13.6 The protagonist's mystery
 
 The protagonist's possible divinity is expressed through ambiguity:
+
 - Other names.
 - Unusual longevity.
 - Dreams.
@@ -1287,6 +1358,7 @@ It should help the player remember a large cast, long storylines, distant locati
 ### 14.1 Journal
 
 The journal records:
+
 - Important events.
 - Personal promises and obligations.
 - Character encounters.
@@ -1302,6 +1374,7 @@ Entries should be written in the protagonist's voice where appropriate. Some ent
 ### 14.2 Character index
 
 The player can review:
+
 - Characters encountered.
 - Where they were last seen.
 - Known relationships.
@@ -1314,6 +1387,7 @@ The index should not reveal information the protagonist has not learned.
 ### 14.3 Map and route knowledge
 
 The map should distinguish:
+
 - Known destinations.
 - Known routes.
 - Rumored destinations.
@@ -1324,6 +1398,7 @@ The map should distinguish:
 ### 14.4 Historical codex
 
 The codex provides optional context about:
+
 - Regions.
 - Peoples and political entities.
 - Goods and crafts.
@@ -1342,6 +1417,7 @@ It should not interrupt the story with lectures. Short entries and optional deep
 ### 15.1 Visual direction
 
 The game should have a distinctive illustrated presentation that communicates the ancient world through:
+
 - Location paintings or carefully composed illustrated screens.
 - Character portraits.
 - Maps.
@@ -1354,6 +1430,7 @@ The art should feel evocative rather than generic fantasy. Avoid making every re
 ### 15.2 Regional identity
 
 Each region should have a distinct visual language based on research:
+
 - Architecture and construction materials.
 - Clothing, hairstyles, and adornment.
 - Tools, vessels, furniture, and domestic objects.
@@ -1368,6 +1445,7 @@ Do not use a single generic “ancient civilization” art style for all destina
 Food should be a recurring part of the world's identity. The player should encounter local ingredients, meals, drinks, food preparation, hospitality customs, market stalls, feasts, and differences between everyday and elite diets.
 
 Each major destination should have a researched **food profile** containing:
+
 - Common staple crops and ingredients.
 - Typical household foods and methods of preparation.
 - Breads, porridges, stews, pulses, vegetables, fruits, nuts, and animal products where attested or plausible.
@@ -1380,6 +1458,7 @@ Each major destination should have a researched **food profile** containing:
 - Food-related customs, hospitality practices, taboos, and ritual uses where supported.
 
 Food should appear naturally:
+
 - A host offers the player a meal.
 - A merchant explains why a particular ingredient is expensive.
 - A family prepares food for a festival.
@@ -1397,6 +1476,7 @@ The design must not invent a famous “national dish” for a civilization when 
 Music is central to the atmosphere and should be researched as a cultural and social practice, not simply assigned as a generic regional soundtrack.
 
 For each major culture or destination, develop a music profile that considers:
+
 - Instruments supported by archaeological, iconographic, or textual evidence.
 - Singing, chanting, instrumental performance, and ensemble practices where known.
 - Music's role in feasts, temples, processions, work, mourning, military settings, and entertainment.
@@ -1407,6 +1487,7 @@ For each major culture or destination, develop a music profile that considers:
 The game may use historically informed original compositions. It should not claim to reproduce exact ancient melodies unless a surviving musical source genuinely supports that claim. Where the sound is speculative, the production notes should say so.
 
 Music should be heard diegetically as well as in the score:
+
 - A singer performing in a courtyard.
 - A musician entertaining a merchant household.
 - A ritual chant or ceremonial performance.
@@ -1422,6 +1503,7 @@ A recurring musical theme can become a narrative motif. A melody heard in one ci
 Stories are a major way the player learns how people understand their world.
 
 Every major region should have a researched **storytelling profile** containing:
+
 - Important myths, epics, fables, and heroic cycles attested in or relevant to the period.
 - Stories about gods, ancestors, rulers, animals, landscapes, origins, and the afterlife.
 - Local proverbs, riddles, warnings, and sayings where evidence permits.
@@ -1430,6 +1512,7 @@ Every major region should have a researched **storytelling profile** containing:
 - What is known from contemporary sources versus later written versions.
 
 The player may hear stories from:
+
 - Bards, singers, and traveling performers.
 - Priests, priestesses, and ritual specialists.
 - Farmers and herders.
@@ -1449,18 +1532,18 @@ Every major destination should have a compact cultural profile used by writers, 
 
 At minimum, it should include:
 
-| Profile area | Required content |
-|---|---|
-| Food | Staples, common meals, drinks, ingredients, markets, hospitality, feasts |
-| Music | Instruments, performance contexts, performers, sound palette, confidence of reconstruction |
-| Stories | Myths, legends, epics, fables, proverbs, oral traditions, variant versions |
-| Religion | Deities, local cults, rituals, sacred places, funerary practices, religious roles |
-| Daily life | Household routines, work, clothing, crafts, social spaces, seasonal rhythms |
-| People | Social roles, professions, family structures, local elites, travelers |
-| Language | Languages, scripts, multilingualism, forms of address, trade communication |
-| Material culture | Architecture, tools, vessels, textiles, ornaments, transport |
-| Sensory environment | Weather, landscape, smells, sounds, colors, animals, crowd life |
-| Historical context | Political situation, regional changes, trade links, uncertainty and sources |
+| Profile area        | Required content                                                                           |
+| ------------------- | ------------------------------------------------------------------------------------------ |
+| Food                | Staples, common meals, drinks, ingredients, markets, hospitality, feasts                   |
+| Music               | Instruments, performance contexts, performers, sound palette, confidence of reconstruction |
+| Stories             | Myths, legends, epics, fables, proverbs, oral traditions, variant versions                 |
+| Religion            | Deities, local cults, rituals, sacred places, funerary practices, religious roles          |
+| Daily life          | Household routines, work, clothing, crafts, social spaces, seasonal rhythms                |
+| People              | Social roles, professions, family structures, local elites, travelers                      |
+| Language            | Languages, scripts, multilingualism, forms of address, trade communication                 |
+| Material culture    | Architecture, tools, vessels, textiles, ornaments, transport                               |
+| Sensory environment | Weather, landscape, smells, sounds, colors, animals, crowd life                            |
+| Historical context  | Political situation, regional changes, trade links, uncertainty and sources                |
 
 A destination should not feel complete merely because it has a market, a palace, and a temple. It should feel inhabited. The player should be able to understand what people eat, what they hear, what they make, what they tell children, what they fear, and what they celebrate.
 
@@ -1473,6 +1556,7 @@ Portraits should communicate personality and context without relying on stereoty
 ### 15.8 Music direction and soundtrack
 
 The soundtrack should support:
+
 - Distinct regional identities.
 - Travel and discovery.
 - Quiet domestic scenes.
@@ -1511,6 +1595,7 @@ The player should not choose a fixed class such as warrior, merchant, priest, or
 Perks should be modest, contextual, and narrative-facing.
 
 Examples:
+
 - Better negotiation with a particular class of merchant.
 - Lower costs when arranging passage.
 - Better understanding of local customs.
@@ -1534,6 +1619,7 @@ The player should not need to repeat identical actions to raise skills. Language
 There should be several substantial endings, determined by the player's journey and accumulated relationships rather than a final binary choice.
 
 Relevant factors may include:
+
 - Which regions the player visited.
 - Which characters and families they helped.
 - Which factions they supported or alienated.
@@ -1555,6 +1641,7 @@ No single region should be mandatory for every ending. Some endings should requi
 The final story should ask what the protagonist wants their extraordinary existence to mean.
 
 Possible themes:
+
 - To be remembered.
 - To preserve what is being lost.
 - To protect people rather than institutions.
@@ -1603,6 +1690,7 @@ After the main ending, the player should be able to continue traveling if the ch
 ### 18.3 Accessibility
 
 Include:
+
 - Adjustable text size.
 - Remappable controls.
 - Subtitles for all spoken dialogue.
@@ -1620,6 +1708,7 @@ Include:
 ### 19.1 Save data
 
 The save should preserve:
+
 - Current date and narrative phase.
 - Current location and travel status.
 - Inventory, money, and transport.
@@ -1636,6 +1725,7 @@ The save should preserve:
 ### 19.2 Time advancement
 
 Time advances through meaningful actions:
+
 - Travel.
 - Waiting for a ship or caravan.
 - Certain contracts.
@@ -1649,6 +1739,7 @@ Time should be used to support character arcs and historical progression, not to
 ### 19.3 Long chronology
 
 The game must make the passage of years and decades legible:
+
 - Display the current approximate date.
 - Use chapter and regional timeline summaries.
 - Show aging or generational changes in recurring characters.
@@ -1671,6 +1762,7 @@ No live LLM-generated dialogue or story content is required for the game.
 ### 20.2 Event record
 
 An event may include:
+
 - Unique identifier.
 - Title and short description.
 - Date or date range.
@@ -1689,6 +1781,7 @@ An event may include:
 ### 20.3 Consequence types
 
 Keep consequences explicit and limited to understandable categories:
+
 - Change money or inventory.
 - Advance time.
 - Change a character relationship.
@@ -1707,6 +1800,7 @@ Keep consequences explicit and limited to understandable categories:
 The event system should use eligibility and authored priority.
 
 Examples:
+
 - A specific historical event occurs in a defined date range.
 - A refugee encounter becomes available after a nearby settlement is disrupted.
 - A recurring character appears if they are alive, traveling, and plausibly on the route.
@@ -1718,6 +1812,7 @@ Random selection should be limited to suitable pools of minor encounters. Major 
 ### 20.5 Deterministic behavior
 
 For debugging and reliable saves:
+
 - Use a seeded random generator.
 - Save its state.
 - Keep event eligibility and consequences testable.
@@ -1772,6 +1867,7 @@ The full game is ambitious. Development should validate its core experience in a
 **Route:** Ugarit to Cyprus, around 1230 BCE.
 
 Include:
+
 - One illustrated starting destination.
 - A small but memorable cast.
 - Basic dialogue and character state.
@@ -1789,6 +1885,7 @@ Include:
 - A visible passage of time.
 
 The vertical slice should answer:
+
 1. Is the travel loop enjoyable?
 2. Does trading give the player a satisfying reason to travel?
 3. Are characters memorable enough that the player wants to see them again?
@@ -1800,6 +1897,7 @@ The vertical slice should answer:
 ### 22.2 Production stages
 
 **Stage 1 — Foundations**
+
 - Finalize the historical scope and protagonist rules.
 - Define the map and regional route network.
 - Create the narrative timeline.
@@ -1807,6 +1905,7 @@ The vertical slice should answer:
 - Build the first playable slice.
 
 **Stage 2 — Core experience**
+
 - Expand travel and encounter variety.
 - Implement recurring characters and character arcs.
 - Implement language progression.
@@ -1814,6 +1913,7 @@ The vertical slice should answer:
 - Add journal, map knowledge, and save/load polish.
 
 **Stage 3 — Regional expansion**
+
 - Add Egypt, Nubia, the Red Sea, Mesopotamia, and the Iranian plateau.
 - Add South Asia as a fully playable region.
 - Add the Late Shang world in China.
@@ -1821,18 +1921,21 @@ The vertical slice should answer:
 - Expand refugee and migration arcs.
 
 **Stage 4 — Historical transformation**
+
 - Implement the major regional disruptions and their consequences.
 - Add new routes, changed destinations, and post-crisis communities.
 - Advance recurring characters and families through time.
 - Add later political and cultural developments.
 
 **Stage 5 — Endgame**
+
 - Implement protagonist identity revelations and unresolved interpretations.
 - Add ending conditions and regional ending variations.
 - Add post-ending travel where appropriate.
 - Complete journal and codex content.
 
 **Stage 6 — Polish and release**
+
 - Art, music, sound, and localization.
 - Accessibility.
 - Narrative continuity testing.
@@ -1847,6 +1950,7 @@ The vertical slice should answer:
 The game should meet the following standards.
 
 ### Narrative
+
 - Important characters have motivations beyond serving the player.
 - Recurring characters reappear for plausible reasons.
 - Choices have consequences, including delayed consequences.
@@ -1855,6 +1959,7 @@ The game should meet the following standards.
 - The protagonist's mystery remains intriguing without becoming incoherent.
 
 ### Worldbuilding
+
 - Regions have distinct material cultures and social structures.
 - Ordinary life is represented alongside rulers and wars.
 - Historical uncertainty is handled responsibly.
@@ -1863,6 +1968,7 @@ The game should meet the following standards.
 - Do not only consider what is in each city or hub or region, but also what is between them. The nature, the deserts, the harsh conditions, the flora and fauna. A calm moment to oneself to reflect, meditate, philosophize even.
 
 ### Gameplay
+
 - Trading is understandable and satisfying without requiring optimization.
 - Travel is the primary source of discovery.
 - Language creates advantages but does not block basic progress.
@@ -1871,6 +1977,7 @@ The game should meet the following standards.
 - The player can make progress through multiple styles of play.
 
 ### Presentation
+
 - Art and music make destinations memorable.
 - The UI supports a large cast and long chronology.
 - The game communicates changes in time and place clearly.
@@ -1883,28 +1990,35 @@ The game should meet the following standards.
 The following sources are starting points for research, not an exhaustive bibliography. Historical content should be reviewed by region and date before final writing.
 
 ### Late Bronze Age crisis
-- Knapp, A. Bernard, and Sturt W. Manning. “Crisis in Context: The End of the Late Bronze Age in the Eastern Mediterranean.” *American Journal of Archaeology* 120.1 (2016). [Article](https://www.journals.uchicago.edu/doi/10.3764/aja.120.1.0099)
+
+- Knapp, A. Bernard, and Sturt W. Manning. “Crisis in Context: The End of the Late Bronze Age in the Eastern Mediterranean.” _American Journal of Archaeology_ 120.1 (2016). [Article](https://www.journals.uchicago.edu/doi/10.3764/aja.120.1.0099)
 - The crisis should be treated as a series of regionally varied transformations, not one universally accepted causal event.
 
 ### South Asia
+
 - The Metropolitan Museum of Art, Heilbrunn Timeline of Art History. “South Asia, 2000–1000 B.C.” [Overview](https://www.metmuseum.org/toah/ht/03/ssa)
 - Research should distinguish the post-urban Harappan regional worlds, early Vedic textual traditions, and archaeological cultures. Correlations between material cultures and textual identities must be treated cautiously.
 
 ### China
-- Cambridge University Press, *The Shang Economy*, excerpt and chronology. [Excerpt](https://assets.cambridge.org/97810095/65172/excerpt/9781009565172_excerpt.pdf)
+
+- Cambridge University Press, _The Shang Economy_, excerpt and chronology. [Excerpt](https://assets.cambridge.org/97810095/65172/excerpt/9781009565172_excerpt.pdf)
 - Keightley and other scholarship on Shang oracle-bone inscriptions and royal divination should inform the Anyang storyline.
 - The Late Shang period and the transition to Zhou rule should be researched with attention to archaeological chronology and the distinction between contemporary evidence and later historical narratives.
 
 ### Nubia and Kush
-- Bruce Beyer Williams, “Kush in the Wider World During the Kerma Period,” in *The Oxford Handbook of Ancient Nubia*. [Oxford Academic](https://academic.oup.com/edited-volume/35472/chapter-abstract/303801032)
+
+- Bruce Beyer Williams, “Kush in the Wider World During the Kerma Period,” in _The Oxford Handbook of Ancient Nubia_. [Oxford Academic](https://academic.oup.com/edited-volume/35472/chapter-abstract/303801032)
 - Research must distinguish Kerma-period political history from later Kushite states.
 
 ### Punt and the Red Sea
+
 - John Baines, “Ancient Egypt – The Land of Punt,” Historical Association. [Overview](https://www.history.org.uk/podcasts/podcast/696/ancient-egypt-the-land-of-punt)
-- “Adulis and the transshipment of baboons during classical antiquity,” *eLife*, including discussion of the uncertainty around Punt's location and the long history of Red Sea exchange. [Article](https://doi.org/10.7554/eLife.87513)
+- “Adulis and the transshipment of baboons during classical antiquity,” _eLife_, including discussion of the uncertainty around Punt's location and the long history of Red Sea exchange. [Article](https://doi.org/10.7554/eLife.87513)
 
 ### Research requirements for production
+
 For every major location, route, historical event, good, transport mode, ritual, and named historical figure:
+
 1. Record the date range.
 2. Record the relevant primary and secondary sources.
 3. Note what is directly attested and what is reconstructed.
@@ -1932,6 +2046,7 @@ For each major city, settlement, port, court, or regional hub, create a **destin
 10. **Sensory identity:** The sounds, colors, materials, smells, weather, landscape, animals, and visual details that distinguish this place.
 
 The dossier should separate:
+
 - Evidence directly attested for this place and period.
 - Evidence known from a nearby region or a somewhat different period.
 - Reasonable reconstruction.
@@ -1942,6 +2057,7 @@ Do not copy a cultural profile from one city to another merely because both belo
 ### Mythological character research standard
 
 For each deity, demigod, culture hero, or legendary figure considered for a character role:
+
 - Identify the culture and period in which the tradition is attested.
 - Record the relevant names, epithets, domains, stories, and iconography.
 - Distinguish contemporary evidence from much later literary sources.
@@ -1960,7 +2076,7 @@ Historical people can be characters, but their dramatic role must be grounded in
 
 ## 26. Final design statement
 
-*The Song of the Wanderer* is about traveling through a world that is both familiar and strange, meeting people whose lives continue beyond the player's immediate attention, and discovering how history is experienced by those who must live through it.
+_The Song of the Wanderer_ is about traveling through a world that is both familiar and strange, meeting people whose lives continue beyond the player's immediate attention, and discovering how history is experienced by those who must live through it.
 
 The player begins with a small amount of money and a few contacts. Their first contact may even be someone who worships them. They learn how to travel, trade, speak, negotiate, and build trust. They come to know cities and communities. They become involved in the lives of merchants, families, rulers, religious figures, refugees, and ordinary people. They watch old networks fracture and new ones form. They follow people and stories across regions and generations, from the Mediterranean to the Nile, from Mesopotamia toward South Asia, and eventually to the Shang world of ancient China.
 

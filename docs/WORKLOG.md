@@ -3805,6 +3805,7 @@ tools/schema-export.test.ts` (5 tests).
   `pnpm check` 29/29; `pnpm preflight:m9` 16/16; `copy.test.ts` and `portraitBriefs.test.ts` 10/10 (gray, not grey, in visible copy).
 - Residual: brimmed cone headwear (Teshub, Kupanta, Thrasymedes), Hannu's clay lumps
   reading as stones, Yada's marks reading as letters, and two people named Kinyras.
+
 ## 2026-12-02 — M9-T06b art — review closed: rename, scene plates, one record
 
 - Renamed Cyprus's second Kinyras to **Pygmalion** (`char.cyprus.pygmalion`,
@@ -3824,6 +3825,7 @@ tools/schema-export.test.ts` (5 tests).
   Collapsed the two review documents into that one record.
 - Verification: art/brief/copy suites 418 passed; `pnpm check` 29/29; `pnpm preflight:m9`
   16/16. `public/review2` and `public/tmp-check` deleted. Nothing committed.
+
 ## 2026-12-02 — M9-T06b art — unique names, regional cast, one style
 
 - Names: the cast already had one name per person after the Pygmalion rename, so the rule
@@ -3852,6 +3854,7 @@ tools/schema-export.test.ts` (5 tests).
 - Verification: culture/art-style/brief suites 29 passed; `pnpm check` 29/29;
   `pnpm preflight:m9` 16/16; `ambient:check` 74 observations, 0 problems; coverage 70
   warnings, all accepted. Nothing committed.
+
 ## 2026-12-02 — M9-T06b art — the prompt method run end to end
 
 - Rebuilt the three placket plates through `pnpm art:prompt` with the locked block and the
@@ -4019,7 +4022,7 @@ tools/schema-export.test.ts` (5 tests).
   `coverage:choices` reports 215 scenarios, 136 unvisited nodes, 284 untried answers, all 284
   accepted in the baseline, 0 unexpected. The travel chain is proven by
   `pnpm simulate m9-act1-road`, which reaches Mycenae and asserts `notContains
-  journal.slice.mystery`; `pnpm simulate m9-arc-belet-settled`, `-defer-refuse` and
+journal.slice.mystery`; `pnpm simulate m9-arc-belet-settled`, `-defer-refuse` and
   `slice-amnit-witness` run their beats through `presentArcScene`, with the witness run ending
   in `PromiseSettled`. No placeholder or TODO/TBD from the T06 row survives.
 
@@ -4352,8 +4355,7 @@ Nothing was committed, pushed, merged or opened as a pull request.
   `{ "plate": "art.…", "backlogReason": "…" }` entries instead of one shared string.
   `backlogSeal` (`0f061544f84e9e92`) hashes the exact sorted set; a new plate cannot be
   added by count, prefix, wildcard, date or substitution without changing the seal and
-  failing. `--check` verifies the seal and every per-plate reason; `--strict` still names all
-  252. No reviews were invented.
+  failing. `--check` verifies the seal and every per-plate reason; `--strict` still names all 252. No reviews were invented.
 - **Art proof.** A planted `art.planted.unreviewed` entry in `src/ui/art.ts` made
   `pnpm art:ledger --check` exit 1:
   `art.planted.unreviewed: plate has no review and is not in the declared legacy list`.
@@ -4363,7 +4365,7 @@ Nothing was committed, pushed, merged or opened as a pull request.
   `greet` → `again` choice in `src/content/packs/slice/dialogues/cyprus-kinyras-meeting.json`
   made `pnpm model:check` exit 1 with
   `node "again" is a repeat ("again") reachable without a condition; gate it or give the
-  first meeting its own answer`. Restoring the file returned 44 characters / 95 dialogues,
+first meeting its own answer`. Restoring the file returned 44 characters / 95 dialogues,
   0 errors / 0 warnings (exit 0).
 - **Production definition-of-done proof.** A planted `dest.emar-dod-plant` destination
   (valid file, manifest entry, dossier and presence, but no `mapPosition`) made
@@ -4393,7 +4395,7 @@ Nothing was committed, pushed, merged or opened as a pull request.
   `src/content/slice-supplies.test.ts` checks every self-provisioned leg in the pack and
   proves the water empties before the food on the Ugarit–Emar caravan.
 - **A leg is paid when it begins.** `continueJourney` paid the next leg at that leg's
-  *end* and waited to the next leg's end, so the last leg's cost landed on arrival. It now
+  _end_ and waited to the next leg's end, so the last leg's cost landed on arrival. It now
   pays at the current leg's last day and waits only to that boundary
   (`src/engine/narrative/journey.ts`); the new engine test holds a crossing at the boundary
   with the second leg already paid.
@@ -4458,23 +4460,23 @@ Every finding in the approved plan is now either pinned by a test that fails whe
 is undone, or recorded as human picture review. `src/content/m9-t08b-playtest.test.ts`
 adds fourteen checks (the suite runs in `pnpm test`):
 
-| Finding | Fix in the tree | Proof |
-| --- | --- | --- |
-| Dur-Kurigalzu reads as a pristine Mesoamerican pyramid | Plate regenerated; alt now says squat, battered, eroded mudbrick ziggurat with a temple cella | Alt test; appearance is human-only in the art ledger backlog |
-| Mohenjo-daro is one courtyard with goats | Plate regenerated; alt now says city-scale citadel, Great Bath, grid and granary | Alt test; appearance is human-only in the backlog |
-| Emar borrows the intro’s road/gate plates | Emar’s intro now uses its own `art.emar.road`, `art.emar.hero`, `art.emar.gate`, `art.emar.market`; hero has road and wall | Own-plate/one-per-beat test plus `beatArt.test` |
-| Ugarit’s palace gate is a niche with cats | Alt now has open leaves, guard, scribe’s board, lamp and palace wall | Alt test; the picture itself is human review (hash awaits) |
-| Hinge never explains itself | Opening says “joint a door turns on”, with Hittite north/Egyptian south and cargo changing hands | Hinge test |
-| Carchemish viceroy called “the Hittite king” | Emar intro says the king of Carchemish and Emar’s own king; dossier says the viceroy is not Emar’s king | Two-kings test (intro and dossier) |
-| Ilu-habdu’s crossing, wage and no reminder | Wage lines name the Cyprus crossing; checkpoint is scoped to that route; settled outcomes set `guide.wage-settled`; `after-crossing` returns to the rail | Ilu crossing and return-beat tests |
-| Kinyras opens on “You again” | First visit starts `greet`; every path to `again` is conditioned | New gating test plus `dialogue-memory.test` |
-| “Any word of Sibtu?” is unconditional | The answer is gated on not having met her | Sibtu test |
-| The name in the hymn stages where you stand | `evt.ugarit.mystery.place` is the temple | Mystery test |
-| The gate talks about the tablet but offers none | `after-answered` has the sealed-tablet answer leading to `tablet-handed` | Tablet test |
-| Probe nodes have no way back | The model gate rejects a probe that neither returns nor ends | `gates.test` probe test |
-| Picture height follows each ratio | One `ArtPlate` frame with a fixed measure; no `.beat-art img` | `reader.test` layout contract |
-| Region map redraws the world | Regional view uses its own bounds, region places and region terrain | `map.test` regional tests |
-| Emar has no cast and one waypoint event | Emar has three named cast; the inland road has two waypoint events | Cast/waypoint test plus `destination-matrix.test` |
+| Finding                                                | Fix in the tree                                                                                                                                          | Proof                                                        |
+| ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Dur-Kurigalzu reads as a pristine Mesoamerican pyramid | Plate regenerated; alt now says squat, battered, eroded mudbrick ziggurat with a temple cella                                                            | Alt test; appearance is human-only in the art ledger backlog |
+| Mohenjo-daro is one courtyard with goats               | Plate regenerated; alt now says city-scale citadel, Great Bath, grid and granary                                                                         | Alt test; appearance is human-only in the backlog            |
+| Emar borrows the intro’s road/gate plates              | Emar’s intro now uses its own `art.emar.road`, `art.emar.hero`, `art.emar.gate`, `art.emar.market`; hero has road and wall                               | Own-plate/one-per-beat test plus `beatArt.test`              |
+| Ugarit’s palace gate is a niche with cats              | Alt now has open leaves, guard, scribe’s board, lamp and palace wall                                                                                     | Alt test; the picture itself is human review (hash awaits)   |
+| Hinge never explains itself                            | Opening says “joint a door turns on”, with Hittite north/Egyptian south and cargo changing hands                                                         | Hinge test                                                   |
+| Carchemish viceroy called “the Hittite king”           | Emar intro says the king of Carchemish and Emar’s own king; dossier says the viceroy is not Emar’s king                                                  | Two-kings test (intro and dossier)                           |
+| Ilu-habdu’s crossing, wage and no reminder             | Wage lines name the Cyprus crossing; checkpoint is scoped to that route; settled outcomes set `guide.wage-settled`; `after-crossing` returns to the rail | Ilu crossing and return-beat tests                           |
+| Kinyras opens on “You again”                           | First visit starts `greet`; every path to `again` is conditioned                                                                                         | New gating test plus `dialogue-memory.test`                  |
+| “Any word of Sibtu?” is unconditional                  | The answer is gated on not having met her                                                                                                                | Sibtu test                                                   |
+| The name in the hymn stages where you stand            | `evt.ugarit.mystery.place` is the temple                                                                                                                 | Mystery test                                                 |
+| The gate talks about the tablet but offers none        | `after-answered` has the sealed-tablet answer leading to `tablet-handed`                                                                                 | Tablet test                                                  |
+| Probe nodes have no way back                           | The model gate rejects a probe that neither returns nor ends                                                                                             | `gates.test` probe test                                      |
+| Picture height follows each ratio                      | One `ArtPlate` frame with a fixed measure; no `.beat-art img`                                                                                            | `reader.test` layout contract                                |
+| Region map redraws the world                           | Regional view uses its own bounds, region places and region terrain                                                                                      | `map.test` regional tests                                    |
+| Emar has no cast and one waypoint event                | Emar has three named cast; the inland road has two waypoint events                                                                                       | Cast/waypoint test plus `destination-matrix.test`            |
 
 The eight human plate re-looks are the only red in `pnpm check`; the source and content
 suite is green at 2,530 tests in 146 files, and the preflight is 17/17.
@@ -4599,7 +4601,7 @@ adding no new choice. They are now one-beat portrait epilogues outside the story
   corrected in the authored content; this pass tightened the gate and pinned those fixes
   rather than re-authoring them.
 - Verification: `pnpm exec vitest run src/content/ugarit-scroll.test.ts
-  src/content/m9-t08b-playtest.test.ts tools/gates.test.ts` 79/79; `pnpm model:check`
+src/content/m9-t08b-playtest.test.ts tools/gates.test.ts` 79/79; `pnpm model:check`
   44 characters, 95 dialogues, 0 errors; `pnpm typecheck`; full `pnpm check` 33/33; live
   `ui:check` at 1280/768; `git diff --check`. Nothing was staged, committed, pushed,
   merged or opened as a pull request.
@@ -4854,7 +4856,7 @@ not exposing the market (ADR-0051).
 - Gate `honor:audit` in `pnpm check` (36 gates) and AGENTS.md; it pins the
   `honor-tables` block in `docs/design/honor.md`.
 - Non-vacuous: helped 4 → 5 fails; restoring passes. Tests: 8 honor + 12 conflict
-  + 7 wild passed. `pnpm check` 36/36.
+  - 7 wild passed. `pnpm check` 36/36.
 - Still open: collapse, power, act content, screens fold, playtest defects, wild/honor
   UI.
 
@@ -4907,7 +4909,7 @@ not exposing the market (ADR-0051).
   culture references exist, and proves a second form cannot be taken after one.
 - 8 headless epilogue-power tests passed (offer/refusal, cost, clamp refusal,
   cross-form refusal, second-use refusal, replay). `pnpm check` 38/38, `pnpm
-  typecheck` clean.
+typecheck` clean.
 - Perturbation: silver 6 → 7 fails ("does not state 7 in its cost line", "pinned
   power tables drifted"); `costText` without "6" fails; restored passes.
 - Still open: the ending scene that sets `act.epilogue`, act content, screens fold,
@@ -4969,7 +4971,6 @@ not exposing the market (ADR-0051).
   rendered forest fight.
 - Still open: the ending scene that sets `act.epilogue`, act content, the screens
   fold, playtest defects, wild/honor/collapse/power UI.
-
 
 ## 2026-12-06 — the map cockpit direction is written down
 
@@ -5204,7 +5205,7 @@ not exposing the market (ADR-0051).
   contracts.
 - Verification: `pnpm check` 44/44 gates; 2,734 tests; `pnpm build` initial JS 236,814 B
   gzip (400,000 B ceiling); `ui:check` live map 1.0 at 1280 and 768, 0 problems; `pnpm
-  perf:budget` 5/5. No commit, push, pull request or merge. The layouts were not opened in
+perf:budget` 5/5. No commit, push, pull request or merge. The layouts were not opened in
   a browser for a visual review; the live UI gate measured their scroll heights and read
   the chosen-place readings.
 
@@ -5409,7 +5410,9 @@ not exposing the market (ADR-0051).
   checks `role="status"` output for both that line and the road acknowledgement.
 - E5's false purse note is corrected to “The line is four shekels, and it is not yours
   to pay now.” The Emar road terms now quote the scheduled service the player can book:
-  *13 days fastest · fares from 9 shekels*; the old *from 4* was an own-pace mode the
+  _9 days fastest · fares from 9 shekels_ after the scheduled post horses joined the
+  caravan (a later correction also fixed a floating-point ceiling that briefly printed
+  13 for the caravan's 12-day crossing); the old _from 4_ was an own-pace mode the
   Roads sheet does not offer while a schedule exists. The opened road and the card share
   the same generated days and fare.
 - B21 still defers the Emar closing scene by two day-passes. Instrumented on this tree:
@@ -5420,3 +5423,471 @@ not exposing the market (ADR-0051).
 - Record: `docs/playtests/plan-v12-reaudit-2026-12-07.md`; evidence under
   `docs/playtests/plan-v12/` and `docs/playtests/plan-v12-matrix/` regenerated at this
   tree.
+
+## 2026-12-07 — Audio pass — long beds, melodic cues
+
+- Replaced ten 32–36 second ambience beds with 140–180 second layered mixes. The field
+  layers are filtered and cross-faded, with generated wind, forge, loom and creak layers
+  carrying the long span; the old long fade-to-silence at every loop point is gone.
+- Rewrote the two procedural cues as original period-informed melodies rather than short
+  modal patterns: a 168-second title theme for lyre, end-blown pipe and frame drum with
+  returning A/B phrases, and a 150-second temple hymn built as lyre calls answered by a
+  pipe. The score uses a just-intonation seven-note Dorian collection, a drone and
+  heterophony; it is not a transcription of the Hurrian Hymn or any surviving melody.
+- Lowered the shipped levels: beds 0.22–0.27, cues 0.14–0.16 against the old 0.22–0.26
+  music and 0.34–0.40 beds; effects 0.34–0.38. An ambience visit now enters its bed at a
+  different point, so the same gull or market phrase is not pinned to the same moment.
+- `audio:check` now validates a declared duration and rejects any looping bed under 90
+  seconds; `audio.test.ts` makes the same assertion. The manifest records duration and
+  the regenerated sources.
+- Verification: `pnpm check` 44/44 in 24.9s; 2,790 tests in 165 files; `pnpm build` green
+  at 241.04 kB gzip initial JS; `audio:check` 16 assets / 16 files / 0 errors;
+  `perf:budget` 239,268 B. The audio files were analyzed for duration and loudness
+  (beds and cues near −24 LUFS integrated) but were not judged by ear in this session.
+- Open: final regional profiles, commissioned recordings and a human listening pass
+  remain M18 work.
+
+## 2026-12-07 — Plan v12 final reconciliation
+
+- Reconciled every Plan v12 bullet against the repo rather than the earlier closeout
+  record. The map cockpit, generated travel, unknown-point travel, Act I content, current
+  guardrails and 30-run matrix are implemented; M9b/M9c are explicitly closed and
+  folded, M9d–M9h are complete, and M10 is the active unstarted milestone.
+- Corrected stale documentation found by the reconciliation: the root `README.md` still
+  described M0 as the whole project and the UI as a greybox; `AGENTS.md` carried the old
+  238,572 B perf figure and a place-card description; `docs/PLAN.md` listed M9/M9b/M9c as
+  in progress or merely done; the cross-harness skills still said 43 checks and place
+  card; ADR-0013/0072 and the design notes still implied short audio sketches or the
+  fifteen-screen gate; and `docs/TOOLING.md` did not mention the audio duration gate.
+- Documented the historical checkpoint table in the superseded M9 file as retired, and
+  kept historical WORKLOG/playtest records as history rather than rewriting their
+  original evidence.
+- Corrected `m9-preflight`'s stale situation rule to the schema and design grammar: every
+  arc needs a two-or-three-route situation with an exit and at least one non-violent route;
+  a time-critical situation must name its deadline, and a deferral its return. It now reads
+  8 situations and 19/19 mechanical checks pass; the previous rule rejected the
+  time-critical Emar temple count for not being deferrable and for having two routes.
+- Reaudit at this tree: `pnpm check` 44/44 in 42.1s; 2,793 tests in 165 files; 219
+  scenario fixtures; `pnpm build` 241.09 kB gzip initial JS; `perf:budget` 239,311 B;
+  `map:accuracy` 0, `road:audit` 0 (12/36/9), `story:audit` 0 (103 dialogues, 55
+  journal), `explore:audit` 0, `guardrail-audit` 13/13, `art:review --check` 265/265,
+  `coverage:choices` 446 accepted / 0 unexpected, `docs:check` 0, `audio:check` 16/16.
+- Playthroughs regenerated: `pnpm playtest:plan-v12` 30/30 (10 known, 10 unknown, 5
+  trade, 5 patrol/scripted); `pnpm ui:capture` six screenshots (opening, map, Journal at
+  1280 and 768) with 0 console errors/warnings, 0 page errors, 0 failed requests and 0
+  overflow. Evidence is `docs/playtests/plan-v12-matrix/` and `docs/playtests/plan-v12/`.
+- Closed the residual plan gaps in the same tree: `planRoad` now composes the derived
+  days, leg boundaries and drawn scenes once and departure stores that plan; the two
+  land roads author `mode.horse`; Byblos–Kadesh carries `distance` and mode pace so its
+  Orontes river leg actually slows the crossing; the exact-day floating-point ceiling
+  is fixed; the sealed-parcel witness choice now teaches the pace knack, so its fewer
+  days are reachable in play. `m9-preflight` now checks the schema's two-or-three-route
+  situation grammar rather than the retired three-route/deferrable rule.
+- The complete audio pass remains uncommitted with this reconciliation, as requested.
+  No commit, push or pull request was made.
+
+## 2026-12-07 — Local maps stop contradicting their cities
+
+- Moved local water out of a `kind === 'port'` conditional and into authored
+  `destinations[].localMap.water`. Ugarit, Byblos, Cyprus, Pylos and Rhodes now show
+  their sea; Emar shows the Euphrates and Kadesh the Orontes; Hattusa, Knossos and
+  Mycenae stay inland. Every local place has an authored `mapPosition`.
+- The sketch smooths the authored outline with `smoothClosedPath`, draws the water over
+  the shared wall/street layer so no wall or road runs into the sea, and curls the
+  decorative fields instead of drawing hard quadrilaterals. Building footprints remain
+  rectilinear because they are buildings seen from above.
+- Extended `map:accuracy`: seven local waters, a port must author a sea, a harbour or
+  ford must touch its water, and no other mark may stand in water. Added engine and
+  sketch tests for the water outline, point-in-water helper and smooth path.
+- Regenerated `docs/design/schema.json`, the locale, `live-map-*.png` and the UI
+  diagnostics; no save field or save version changed.
+- Verification at this tree: `pnpm check` 44/44; 2,796 tests in 165 files; `pnpm build`
+  241.60 kB gzip initial JS; `perf:budget` 239,820 B; `map:accuracy` reports seven local
+  waters and 0 problems. The Ugarit, Byblos, Emar, Kadesh and Hattusa quarters were
+  inspected in the running app at 1280/768.
+
+## 2026-12-07 — Ten local quarters proven at both widths
+
+- Added `pnpm local:capture`: it opens the real cockpit on `measure.html` with a `dest`
+  query for each destination, waits for fonts and two paints, and writes all ten quarters at 1280
+  and 768 under `docs/playtests/plan-v12/local-*.png`. The evidence page fixes the store
+  state to one destination and hides only the first-run hint; it draws no map geometry.
+- Moved authored marks that crowded the “you” marker or another label: Byblos market,
+  Emar’s market/gate/landing, Hattusa’s market/archive, Knossos’s market, Mycenae’s
+  market/workshop, Pylos’s archive/landing, and the Ugarit, Cyprus, Kadesh and Rhodes
+  quays. The fixes are `mapPosition` data, not renderer exceptions.
+- `map:accuracy` now tests the drawn footprint, not a mark centre: a harbour, landing or
+  ford must have water inside its footprint; no land footprint may enter water; water no
+  mark uses is rejected. It also rejects a shoreline with fewer than four points, a
+  30-unit straight run, a turn sharper than 60 degrees, and a local field without a cubic
+  segment or with a straight `L` edge. `LOCAL_FIELDS` moved to
+  `src/ui/localMapGeometry.ts` so the gate reads the same data the sketch draws.
+- Proved the new gate by mutation: a rectangular Ugarit sea, a Ugarit harbour moved fifteen
+  units inland, and an invented Hattusa coast each failed with the expected messages;
+  restoring the files returned zero problems.
+- Inspected all twenty captures at both widths: every quay/landing meets water, Emar’s
+  river landing and Kadesh’s upper ford sit on their rivers, Hattusa/Knossos/Mycenae show
+  no coast, shorelines and fields are curved, and the repositioned labels are clear.
+  Inventory: `docs/playtests/plan-v12/local-map-evidence.md`.
+- Reaudit: the first 768 Pylos shot still crowded “The record room” against “you”; moved
+  the record room to `(28, 58)` and recaptured. Moved the smooth shoreline into
+  `LocalWaterView.outline` so `map:accuracy` checks the path the sketch actually paints;
+  added the inland, footprint-centre and field-command guards and their broken fixtures.
+- Verification at this tree: `pnpm check` 44/44; 2,802 tests in 166 files; `pnpm build`
+  241.82 kB gzip initial JS; `perf:budget` 239,820 B; `map:accuracy` 0 problems; 20
+  local captures. No commit, push or pull request.
+
+## 2026-12-07 — Own pace first; caravans are a town privilege
+
+- The Roads panel now lists the traveller's own-pace mode first even when a route has
+  scheduled services, and the route summary prices that own mode as well as the carriers.
+  Caravan/horse services remain below it under “Scheduled passages”.
+- A resident caravan is offered only from a city or large port. At a village or camp, a
+  caravan service is filtered out unless it is marked `passing` and its `availableWhen`
+  condition is true at its authored `origin`; `caravanAllowedAt` and the `book` handler
+  also refuse the direct caravan mode when no merchant is there. A booked passing place
+  is cleared and refunded if the merchant leaves before the sailing.
+- Ships are intentionally exempt: every harbor that authors a boat still offers that
+  service, whatever the settlement size. The rule is declared on the caravan service, not
+  on `mode.caravan` globally.
+- `road:audit` now rejects a resident caravan at a non-city endpoint and a `passing`
+  service with no origin or presence condition. Engine tests cover a city, a village, a passing
+  merchant who is present and one who has moved on; the rendered Roads test proves own
+  pace precedes the caravan and the summary price includes it.
+- Recorded the rule in ADR-0076; the engine owns `serviceOffered`, `ownModes` and the
+  refund path, so the UI no longer makes the offer decision.
+- Verification: `pnpm check` 44/44; 2,810 tests in 166 files; `pnpm build` 242.40 kB
+  gzip; `road:audit` 0; `ui:check` 0; `docs:check` 0. Schema export regenerated for the
+  new `passing` field. No commit, push or pull request.
+- `perf:budget` measures 240,648 B gzip against the unchanged 400,000 B ceiling.
+
+## 2026-12-07 — Settlement size and the measured Roads sheet
+
+- Replaced kind-based caravan eligibility with authored destination `size`; all ten
+  destinations declare it (Cyprus and Rhodes are small ports; every resident-caravan
+  origin is large). `isLargeSettlement`, `serviceOffered`, `book`, `settleBooking`,
+  `travel` and `road:audit` use that one decision; the audit's local list is gone.
+- Added Roads to the measured screens and budget. Its panel fit ratio fails internal
+  scrolling or clipping; `pnpm roads:capture` writes both evidence shots, both fit 1/1.
+- Tests: small settlement own-pace-only, present passing caravan, resident city caravan,
+  refused booking, stale passing refund on settle and travel, cancelled/missed/removed
+  service on travel, and a small-harbor ship.
+- Verification: `pnpm test` 2,817; `pnpm check` 44/44; `ui:check` 0; `road:audit` 0;
+  `pnpm build` 242.36 kB gzip; `perf:budget` 240,624 B. No commit.
+
+## 2026-12-07 — Journal threads are a navigable ledger
+
+- The Journal now opens on **Threads** when any active thread exists and on **Entries**
+  otherwise. Its four sections are a real tablist; arrow keys move between them and the
+  active section is carried in `aria-selected` rather than a second pressed-button state.
+- Replaced the folded **All threads** list with a master-detail thread ledger: **Active**,
+  **Here**, **Done** and **All** filters, a search over title, next step, giver and return
+  place, and a selected-thread reading with the source, next step, giver, return, last
+  change, deadline and collapse fate. Threads answerable at the current place sort first.
+- Closed the thread ledger's knowledge leak: an arc appears only after a beat has been
+  presented, marked by its reserved `thread.known` flag; an older save's known owner is
+  accepted as a fallback. The director still opens every arc offscreen at world start,
+  but the Journal and town board no longer expose unmet names.
+- Save v25 backfills `thread.known` on every existing arc state, so a pre-flag save keeps
+  the rows it already showed. One `markArcPresented` helper now owns the flag on the
+  director, dialogue-handoff and effect paths.
+- The Journal measure now builds a populated state and fails before measuring unless the
+  Threads tab and a selected thread detail are actually on screen. The narrow layout uses
+  a vertical thread list with its own scroll instead of an unmarked horizontal rail.
+- Added a rendered test for the tablist and selected-thread detail, plus the unknown-owner
+  arc case, plus the filter/search policy and tab/panel names. Verification: `pnpm test`
+  2,826 in 167 files; `pnpm check` 44/44; `ui:check` 0 with Journal 1/1 at 1280/768;
+  `pnpm build` 243.69 kB gzip; `perf:budget` 241,942 B; `docs:check` 0. No commit, push
+  or pull request.
+
+## 2026-12-07 — Journal surface extraction
+
+- Moved `Journal`, `ThreadIndex` and `ThreadDetail` into `src/ui/JournalScreen.tsx`, with
+  the shared toned prose and beat pacer in `src/ui/reading.tsx`; `App.tsx` now only imports
+  and mounts the surface.
+- Moved every journal, thread, codex and conversation-log rule out of `theme.css` into
+  `src/ui/journal.css`, and taught `ui:check` to read both stylesheets.
+- Added `JournalScreen.dom.test.tsx`: real jsdom clicks, arrow/Home/End focus, all filters
+  including empty Done, search typing/clearing, thread selection, Show on map, and the
+  empty-thread Entries fallback.
+- Regenerated the 1280/768 Journal captures from the populated Threads measure entry;
+  updated the verification record and the design and slice-audit descriptions.
+- Added `pnpm journal:live`, a CDP pointer/keyboard check at 1280 and 390; both widths
+  passed. The dev-only DOM harness adds Testing Library and jsdom, with no runtime change.
+- Verification: `pnpm test` 2,831 in 168 files; `pnpm check` 44/44; `ui:check` 0 with
+  Journal 1/1; build 243.69 kB gzip; `perf:budget` 241,931 B; docs 0; lint 0. No commit.
+
+## 2026-12-07 — Art — ownership bands and quarantine
+
+- Added `art:ownership` with per-scene-type hue, chroma, value, warm/cool, bright-edge and
+  light-direction bands derived from the 265 plates in `public/art`, pinned by image,
+  mapping and catalog digests, plus `art-scene-types.json`, `art-ownership.json`, its test,
+  and the four repaint plus disembodied-arm fixtures outside the shipped path.
+- The gate rejects all four repaints with named measures and keeps `public/art` at exactly
+  265 files. Documented eight reject rules; wired check/preflight/CI/guardrail; ADR-0077.
+- Verification: `pnpm check` 45/45; 2,844 tests in 169 files; preflight 19/19 and guardrail
+  17/17; `art:review --check` 265/265; build 244.06 kB gzip; `perf:budget` 242,305 B. No commit.
+
+## 2026-12-08 — Art reaudit and 21 v6 replacements
+
+- Rebuilt 21 shipped plates through the v6 regional prompt contract: Ugarit's gate, palace
+  hall and temple; Cyprus and Pylos landings; the water jar; Pylos palace; Emar's gate and
+  road; the prologue shrine and bronze store; the gate, war-coast and Nile titles; the
+  Ugarit mole; the patrol speaker; Shapshu, Anna, Klymene and Kadesh's camp; and the Cyprus
+  inn common room. Every install updated its alt and review contract, and the ownership
+  bands were re-derived from the shipped pixels.
+- Removed classical colonnades, crenellations, lateen and multi-mast rigs, glass goblets
+  and windows, modern clothing and furniture, bare-breasted frescoes, desert ground, agave
+  and painted signage. The final contact sheets caught three defects that individual checks
+  missed: Pylos's later square rig and modern shorts, the war-coast title's lateen sail, and
+  the Nile title's lateen sail. A full-size check also found black metal hinges on Cyprus's
+  house doors. All four were edited again before install; the Nile boat is now under oars
+  with one bare mast, and Cyprus has plain wooden doors on wooden pivots.
+- Moved the story beat out of the pasted image prompt. `art-prompt` prints it as a separate
+  authoring note above the style block, and a regression test in `tools/art-style.test.ts`
+  fails if the beat enters the image text; the gate-slogan incident is recorded in ASSETS
+  §2.15 and ADR-0079.
+- Verification: `pnpm check` 45/45; 2,849 tests in 169 files; `art:review` 265/265;
+  `art:ownership` 265/265 with 4/4 repaint and 1/1 supplemental fixtures rejected;
+  preflight 19/19 and guardrail 17/17; build 244.20 kB gzip; `perf:budget` 242,457 B. The
+  full ledger and contact sheets are `docs/playtests/plan-v12-art-reaudit-2026-12-08.md`.
+  No commit, push or pull request.
+
+## 2026-12-08 — Repository audit: documentation, code state, practice
+
+- Wrote `docs/audits/2026-12-08-repo-audit.md`: five audits (documentation against itself and
+  against the tree, code state against the AGENTS.md non-negotiables, tests and the 45-gate runner,
+  engineering practice, and direction conformance), twelve numbered findings with the command that
+  reproduces each, a scorecard and an ordered fix list.
+- `pnpm check` is **44/45 on this tree**: the `art:ownership` test fails its staleness assertion
+  (`shipped image digest changed`) because the band file's aggregate `sourceDigest` (`derivedAt`
+  2026-12-08) predates the 21 plates now modified in `public/art`, while the CLI gate still passes
+  265/265. The other 44 gates pass; the suite is 2,849 tests in 169 files and the simulator
+  enumerates 224 authored scenarios.
+- Largest finding is delivery hygiene: ten `src/**` files the docs call landed — `JournalScreen.tsx`
+  and its CSS and DOM test, `reading.tsx`, `localMapGeometry.ts`, `arcKnown.ts`, `geo/curve.ts`,
+  `migration-v25.test.ts` and two arc scenarios — are **untracked**, so `HEAD` is not the program
+  these documents describe.
+- Also recorded: `AGENTS.md` health block stale (2,844 tests / 244.06 kB against this run's
+  2,849 / 244.20 kB); Prettier reports 1,385 unformatted files with no gate running it;
+  `geo/curve.ts` is the only engine module no test names; no accessibility gate; `exactOptionalPropertyTypes`
+  off; `.art-audit/`, `.art-candidates/` and a root `dev-server.log` unignored; `App.tsx` still 4,376 lines.
+- Verified clean in the same pass: engine purity (no React/Zustand/DOM/time/random), sealed-module
+  lint boundaries, knowledge-only UI (no `engine/state` import in `src/ui`), content-as-data with no
+  `eval`, save version 25 with its migration chain, four runtime dependencies, three-tier CI,
+  `docs:check` 15 required / 6 generated / 0 problems, 79 ADRs with unique numbers, and
+  `pnpm build` 244.20 kB gzip with `perf:budget` 5/5 at 242,457 B.
+- Verification: `pnpm check` 44/45; `pnpm docs:check` 0 problems; `pnpm skills:check` pass;
+  `pnpm art:ownership` 265/265 plus 4/4 and 1/1 fixtures rejected; `pnpm build` 244.20 kB gzip;
+  `pnpm perf:budget` 242,457 B; `pnpm format:check` 1,385 files. No commit, push or pull request.
+
+## 2026-12-08 — Storytelling reference: The Prince of Egypt
+
+- Recorded _The Prince of Egypt_ (DreamWorks, 1998) in `docs/ASSETS.md` §2.15, ADR-0079 and
+  `STORY_REFERENCES` as a genuine recommendation of its storytelling: a shot can carry
+  stakes, dread, scale or emotion without prose, and a sequence of images can hold a whole
+  beat. It is a storytelling reference only.
+- Stated the limitation in the same places: our plates are not meant to correspond to its
+  shots, because the art style is different — Bronze Age exposure, our own rig, regional
+  dress and palette — so its frames are neither a compositional nor a stylistic target. Do
+  not copy its sail rigs, dress or architecture, and do not import its 2D character design,
+  musical-number staging, animation finish or literal Exodus iconography.
+- Corrected the same section's `--beat` description to the current behaviour: the beat is a
+  separate authoring note above the style block, never pasted into the image prompt.
+- Verification: `docs:check` 15 required / 6 generated / 0 problems; `canon:check` 0
+  problems; `prose:lint` 0 findings; `content:lint` 0 errors (18 existing warnings);
+  `pnpm check` 45/45. No art review, image generation, commit, push or pull request.
+
+## 2026-12-08 — Final count and record reconciliation
+
+- Captured the exact suite at **2,849 tests in 169 files** after the art retakes and the
+  story-beat regression test, and rebuilt at **244.20 kB gzip** with `perf:budget`
+  **242,457 B**. The current gate is **45/45**; the repository audit's 44/45 finding was
+  the stale ownership digest, which was re-derived after the replacement review.
+- Corrected the older 2,848 and 2,844 counts in `docs/STATUS.md`, `README.md`, `AGENTS.md`
+  and `docs/playtests/plan-v12-art-reaudit-2026-12-08.md`; removed the now-false 44/45
+  paragraph from the status audit note; recorded the exact count in the worklog.
+- The Plan v12 playtest reaudit remains `docs/playtests/plan-v12-reaudit-2026-12-07.md`,
+  and the art reaudit remains `docs/playtests/plan-v12-art-reaudit-2026-12-08.md`.
+- Verification: `pnpm check` 47/47; 2,854 tests in 170 files; `docs:check` 0 problems;
+  `canon:check` 0; `prose:lint` 0 findings. No art review, image generation, commit, push or
+  pull request.
+
+## 2026-12-08 — Final reaudit and 47-gate closeout
+
+- Added `ui:a11y`: it renders the shipped title and all eight measured gameplay screens at
+  1280/768 (18 surfaces) and fails missing language/title/main, skipped headings, missing
+  image alt text, unnamed controls, duplicate ids, broken ARIA/label references and hidden
+  focusable content. Added a focused unit test for the assertion set; fixed the one real
+  finding, a dialogue scene with no heading.
+- Added `format:check` to `tools/check.mjs`, CI and `preflight:m9`; formatted the maintained
+  tree and updated the front-matter and beat-ledger parsers that the formatter exposed.
+  Generated docs/schema/lock/candidate artifacts are excluded by `.prettierignore` and are
+  checked by their own staleness gates.
+- Gitignored `.art-audit/` and `.art-candidates/`; regenerated 49 cards, six docs tables and the
+  schema from their owners; fixed story front-matter parsing for Prettier-wrapped arrays and the
+  art beat ledger for single-quoted backlog keys.
+- Wrote the authoritative final reaudit at
+  `docs/playtests/plan-v12-final-reaudit-2026-12-08.md`, which supersedes the 2026-12-07 Plan v12
+  reaudit and the 2026-12-08 art reaudit and records every Plan section and AUD-1–AUD-12 as
+  verified or a named residual. The dated repository audit remains a historical snapshot.
+- Verification: **`pnpm check` 47/47**; **2,854 tests in 170 files**; `ui:a11y` 18 surfaces,
+  0 problems; `format:check` clean; `preflight:m9` 19/19 mechanical + 17/17 guardrail plus the
+  closeout gates; `pnpm build` 244.22 kB gzip; `pnpm perf:budget` 5/5 at 242,479 B; 30/30
+  headless playthroughs and 3 UI runs × 2 widths regenerated with no failures. Source remains
+  uncommitted; no commit, tag, push or pull request.
+
+## 2026-12-08 — Act I round-2 — top-ten remediation and reaudit
+
+- Closed the validity pass's top ten: N52/N59, N2/N54, N1, N45–N47, N9/N8, N14,
+  N43/N55, N5/N40/N41, N7/N49 and N3/N4/N31/N33/N32/N13; added N53/N56/N57/N6/N16/N18.
+- Added market provisioning and priced rest, rewrote the two road branches, fixed route owners,
+  local-map quarters/keys/labels, scene layout, Codex pacing and the act-close band.
+- Added focused content, kernel, view, copy and store regression tests; refreshed art review
+  hashes, mechanics lock, choice baseline, locale keys, road/UI playtest evidence and STATUS.
+- Verification: `pnpm check` 47/47; 2,878 tests in 171 files; build 246.09 kB gzip;
+  perf 5/5 at 244,284 B; preflight 19/19 + 17/17; 30/30 headless and 3 UI runs × 2 widths.
+- Record and residuals: `docs/playtests/act1-r2-remediation-reaudit-2026-12-08.md`. No commit.
+
+## 2026-12-08 — Act I round-2 — residual closeout and world chart repair
+
+- Fixed N10 (four arrival journals), N12 (Rhodes/Knossos/Pylos arrival scenes), N15 (dry arrival applies `aff.thirst` and speaks), N42 (dotted fog grid, no region hatch/fill, one current-place label, inspected 1280/768) and N48 (Tiro's work grants `knack.road-fare`).
+- Retired N17 with the toll→trust→Hannu errand proof, N50 by the approved archetype-sharing direction and `road:audit`, and N51 as subjective; the report's open list is empty.
+- Added the store-state grain test (Food +1, grain stack −1) and a landfall-scene reachability rule to content lint.
+- Verification: `pnpm check` 47/47; 2,888 tests in 172 files; build 246.13 kB gzip; perf 5/5 at 244,326 B; 30/30 headless; world chart inspected at 1280/768.
+- Source remains uncommitted; no commit, tag, push or pull request.
+
+## 2026-12-08 — M9i — Grain last resort and foundation audit
+
+- Made grain cargo until Food is short: one `spendSupplies` owner, `GrainOpened`
+  messaging, no departure provisions and no manual market conversion; hunger only when
+  Food and grain are both gone.
+- Wrote ADR-0080, amended ADR-0014/0046, and aligned `DATA_MODEL`, `ARCHITECTURE`,
+  `SCALING`, the Act/route design docs and the milestone map to the running schema.
+- Added M9i (active; M10 blocked), M14b, M14c and M16b; split M16/M18; expanded M10 to a
+  full task set with the five destinations, entry bridge and geography.
+- Verification: `pnpm check` 47/47; 2,917 tests in 173 files; build 246.38 kB gzip;
+  `perf:budget` 244,583 B; `playtest:plan-v12` 30/30; `schema:check` and `content:guard`
+  clean (106 dialogues unchanged); `content:lint` 0 errors. Source remains uncommitted.
+
+## 2026-12-08 — M9i-T03 — One owner per UI surface
+
+- Split `App.tsx` from 4,530 to 173 lines (179 after the load-order comment added in the
+  follow-up review): title, shell, scene, map/sketch/place card,
+  market, roads, people, cargo, settings and comfort now own their modules; Journal was
+  already extracted. Largest residual is `MapSketch.tsx` at 976 lines of shared SVG
+  drawing primitives; no surface keeps app-level state.
+- Split the 7,555-line `theme.css` into shared design-system lines plus surface
+  stylesheets, carrying the original 1,396 selectors in their original order. The split
+  first left the cross-surface groups in `theme.css` at the wrong cascade position; the
+  follow-up review moved them to a last-loaded `ground.css` and pruned four duplicate rule
+  sets, which settles the sheets at 1,482 lines of theme and 1,392 selectors in total, with
+  one owner per surface token.
+- Updated the structural copy/layout/reader/title/written/script tests and the UI, map,
+  guardrail, combat and crime audits to read the owning module or the full UI source/CSS
+  set through `src/ui/sourceText.ts`; no assertion was weakened.
+- Verification: `pnpm check` 47/47; `pnpm test` 2,917 tests in 173 files; `pnpm build`
+  246.61 kB gzip; `pnpm perf:budget` 5/5 at 244,993 B; `pnpm format:check` clean;
+  `pnpm ui:capture` 3 runs × 2 widths with 0 errors, 0 warnings and no overflow.
+- Source remains uncommitted; no commit, tag, push or pull request.
+
+### M9i-T03 follow-up — cascade fidelity, 2026-12-08
+
+- Removed the four exact duplicate rule sets the split carried over from the single
+  stylesheet: `map.css`'s `.map-card-section h4`, the 52rem `.map-inspector-hint` hide, the
+  36rem `.map-footer .map-key` hide and the local-map frame sizing. Each pair was
+  declaration-identical, so the earlier copy was dropped and the surviving last copy still
+  decides; A/B captures of all twenty local maps and both road passages were pixel-identical.
+- Repaired two real cascade regressions the split introduced by loading `theme.css` first:
+  `.comfort select` had started beating `.sidebar select` (a light text-size control on the
+  dark rail), and the chart and reading ground in `theme.css` was being overridden by
+  surface rules loaded after it. Comfort now loads before shell, and the cross-surface
+  ground moved into a single last-loaded `ground.css`, so `--surface-stone` keeps one owner
+  and `ui:check` passes its ownership rule.
+- Proof rather than assertion: a throwaway computed-style audit swapped the pre-split
+  stylesheet back into the running app and compared every element's computed style on map,
+  crossing, journal, scene, roads and two local maps at 1280 and 768 — 0 differences. The
+  audit tool was deleted afterwards; the shipped gate is unchanged.
+- Re-verified: `pnpm check` 47/47, `pnpm build` (CSS 107.89 kB / 22.11 kB gzip),
+  `pnpm perf:budget` 5/5 at 244,993 B, `pnpm format:check` clean, `pnpm ui:capture` 3 runs
+  × 2 widths with 0 errors, 0 warnings and no overflow, and `local:capture`/`roads:capture`
+  refreshed. Source remains uncommitted.
+
+### M9i-T03 post-split surface review, 2026-12-08
+
+- Re-captured every named surface at 1280 and 768 from the current tree and looked at each
+  one: title, world map, place card, market sheet, crossing, scene, roads, people, cargo,
+  settings, journal and two local quarters. The measure-page screens come from the same
+  Vite + headless Chrome path as the layout gate; the title and the market are driven on the
+  real app, with the market opened from the market building's own card.
+- One surface read wrong. At 1280 the scene's stage is inset by `--rail-w` (217.6px) while
+  the sidebar kept the base page width (240px), so the stage covered the rail's last 22px
+  and cut the date, weather and vitals lines at its edge. Fixed at the owner: `shell.css`
+  now gives `.game-scene .sidebar` `width: var(--rail-w)`, above the narrow-layout reset, so
+  the stage begins exactly where the rail ends. The stacked 768 masthead is unchanged.
+- Everything else read coherently at both widths: correct chart and reading ground, legible
+  dark-rail and panel text, no clipped or overlapping controls, no doubled or missing
+  borders, nothing shifted or off-canvas. The 1280 market and place card leave the map
+  footer visible below the sheet, which is the cockpit chrome and matches the other sheets;
+  the narrow local map letterboxes on the chart ground exactly as it did before the split.
+- Scope proof: the computed-style swap audit was re-run — thirteen of fourteen states are
+  still identical to the pre-split stylesheet; the only differences are the scene sidebar
+  and its boxes at 1280 (15 elements), and the 768 scene is identical.
+- Verification on the final tree: `pnpm check` 47/47, `pnpm test` 2,917 tests in 173 files,
+  `pnpm build` (CSS 107.28 kB / 22.04 kB gzip, JS 246.61 kB gzip), `pnpm perf:budget` 5/5
+  at 244,993 B, `pnpm format:check` clean, and `pnpm ui:capture` 3 runs x 2 widths with 0
+  errors, 0 warnings and no overflow. Delivery remains open: 44 untracked `src/**` files
+  (119 untracked paths overall). No commit, tag, push or pull request.
+
+### M9i-T04/T05 — strictness, contrast, save-hop evidence and the reaudit, 2026-12-08
+
+- Enabled `exactOptionalPropertyTypes`. 153 errors across 44 files, repaired at the declaring
+  interface: optional members that genuinely carry absence read `x?: T | undefined`; the few
+  one-offs omit the key with a conditional spread. Engine, tools, UI and content tests were
+  repaired as separate ownership areas and each re-ran its own tests. No `any`, `@ts-ignore`,
+  `@ts-expect-error` or `as unknown as`.
+- `ui:a11y` gained the contrast rule: ancestor layers composited, gradient stops parsed from the
+  computed `background-image`, the worst stop deciding, WCAG AA. It found eight real failures —
+  `--reading-muted` at 4.08:1 on the stone ground and the panel/title primary button gradient at
+  4.45:1 — fixed at their owners in `theme.css`, `shell.css` and `title.css`. Now 18 surfaces,
+  637 text pairs, 0 unresolvable backgrounds, 0 problems.
+- Save-hop evidence: eight authored fixtures reach v25, and v2 and v8–v24 carry a recorded reason,
+  asserted in both directions by `contract.test.ts` (32 tests). Table in
+  `docs/save-hop-evidence.md`.
+- Capture index: `tools/capture-index.ts` writes `capture-index.json` and `.md`; `ui:capture`,
+  `roads:capture` and `local:capture` record their own claims (44 images), and `ui:capture` also
+  captures the crossing, scene, people, cargo and settings sheets.
+- Reaudit on this tree: `pnpm check` 47/47, 2,921 tests in 173 files, build CSS 107.28 kB /
+  22.04 kB gzip and JS 246.61 kB gzip, `perf:budget` 244,993 B, `format:check` clean;
+  `map:accuracy`, `road:audit`, `explore:audit`, `story:audit` and `guardrail-audit` (17/17) all
+  0 problems. Record: `docs/playtests/m9i-reaudit-2026-12-08.md`.
+- Still open: 44 untracked `src/**` files (124 untracked paths overall), so M10 stays blocked. No
+  commit, tag, push or pull request.
+
+### Audit closure — 10/10 across the board, 2026-12-08
+
+- The 2026-12-08 repository audit scored the predecessor tree **7.5/10** (Docs 8, Architecture 9,
+  Verification 9, Practice 7, Delivery 4). It was never closed to 10/10; this pass does that.
+  `docs/audits/2026-12-08-audit-closure.md` closes AUD-1..AUD-12 with the command that shows each
+  one, and the audit file stays as the historical snapshot it is.
+- The adversarial pass on T04/T05 found a real defect the gate had let through: only the primary
+  button's **resting** gradient stop had been repaired. `shell.css` and `title.css` still painted
+  the hover stop `#a35b45` at 4.45:1, and `ui:a11y` never forced `:hover`. Both now use `#9d5741`
+  (4.76:1 cream, 4.53:1 stone).
+- `ui:a11y` now forces `:hover` and `:focus-visible` on every visible control through
+  `CSS.forcePseudoState`, marks the control and re-reads contrast inside its subtree, so a state
+  colour is measured rather than assumed; findings name the state. Run: 18 surfaces, 637 resting
+  pairs plus 462 forced-state pairs over 197 controls, 0 problems. The mechanism is proven by
+  restoring the old stop: the gate then fails with four findings on settings and scene at both
+  widths. The 0.005 contrast tolerance is gone — the unrounded ratio is compared with the bar.
+- Save-hop reasons now name their own hop (`v8 → v9: …`) and a test requires it, and
+  `v0-migrated-state.json` is excluded by name in `BARE_STATE_FIXTURES` rather than by prose. The
+  doc says plainly that one shared cause is recorded because nothing in the repo records when each
+  version shipped. `contract.test.ts` is 33 tests.
+- Docs made literal: the save envelope in `ARCHITECTURE.md` and `SCALING.md` now names all six
+  `meta` keys the strict schema declares (`difficulty` and `eventSequence` were missing); the
+  milestone stops calling the contrast rule an "axe" check; T06 says 44 untracked files, not 20.
+- Delivery hygiene closed by committing the closeout: `HEAD` is the program the gate tested and
+  `git status --porcelain src` is empty. M9i is closed; M10-T01 is the active task.
+- Verification on the final tree: `pnpm check` 47/47, 2,922 tests in 173 files, `pnpm build`,
+  `pnpm perf:budget` and `pnpm format:check` all green, `ui:a11y` 0 problems.

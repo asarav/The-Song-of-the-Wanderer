@@ -6,9 +6,7 @@
   "title": "The two lists",
   "description": "A landing clerk writes the same cargo into two lists, one for the temple and one for the harbor. He keeps the lists apart with a flat stone.",
   "scope": {
-    "destinations": [
-      "dest.byblos"
-    ]
+    "destinations": ["dest.byblos"]
   },
   "conditions": {
     "all": []
@@ -17,11 +15,7 @@
   "major": false,
   "cooldownDays": 7,
   "pool": "harbor",
-  "tags": [
-    "act1",
-    "byblos",
-    "harbor"
-  ],
+  "tags": ["act1", "byblos", "harbor"],
   "effects": [
     {
       "flag": "act1.activity.byblos.harbor"
@@ -29,9 +23,7 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 destination dossier, general"
-    ],
+    "sources": ["M9 destination dossier, general"],
     "notes": "Destination-specific harbor activity for Byblos; invented for play."
   }
 }

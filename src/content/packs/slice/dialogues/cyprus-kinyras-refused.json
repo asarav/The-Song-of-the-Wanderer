@@ -21,9 +21,7 @@
           "outcome": "You carry the day with you."
         }
       ],
-      "beatArt": [
-        "art.cyprus.inn-interior"
-      ]
+      "beatArt": ["art.cyprus.inn-interior"]
     },
     "after": {
       "text": "Work resumes before you reach the gate. The partner’s name is on the tablet now, and the seal is in Kinyras’s hand.",
@@ -35,9 +33,7 @@
           "next": null
         }
       ],
-      "beatArt": [
-        "art.land.levant"
-      ]
+      "beatArt": ["art.land.levant"]
     }
   },
   "provenance": {

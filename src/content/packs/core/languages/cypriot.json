@@ -19,9 +19,7 @@
   "notes": "The language spoken on the island. Its own name is not recorded, and its undeciphered script is not read aloud in play: writing on the island is a picture the traveler can recognize but not read. Nothing related to it is attested, so no other tongue helps.",
   "provenance": {
     "confidence": "unresolved",
-    "sources": [
-      "Cypro-Minoan corpus, general"
-    ],
+    "sources": ["Cypro-Minoan corpus, general"],
     "notes": "The language and its Cypro-Minoan script are attested; neither the language’s own name nor a reading of the script survives. The name Cypriot is a modern label used by the interface. No intelligibility edge is authored because none is known, not because none existed."
   }
 }

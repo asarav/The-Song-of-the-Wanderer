@@ -5,9 +5,7 @@
   "kind": "local",
   "title": "Two houses, one errand",
   "scope": {
-    "destinations": [
-      "dest.ugarit"
-    ]
+    "destinations": ["dest.ugarit"]
   },
   "conditions": {
     "all": [

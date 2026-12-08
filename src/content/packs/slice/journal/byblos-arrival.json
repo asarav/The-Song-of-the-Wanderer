@@ -1,0 +1,13 @@
+{
+  "id": "journal.slice.byblos-arrival",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "Cedar and a second tally",
+  "text": "The harbor smells of **cedar** before it comes into sight: cut timber stacked higher than a house, and sawdust trodden into the quay. A boy crosses the yard with a tablet held face down against his chest. When a priest calls him, he turns the tablet inward before he answers.\n\nI have been in ports where the temple counts what the palace counts. Here the two counts do not meet, and everyone walks between them without looking at either.",
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossier, general"],
+    "notes": "Byblos landfall; invented for play, from the destination's cedar trade and temple tally."
+  },
+  "beatArt": ["art.byblos.hero", "art.byblos.harbour"]
+}

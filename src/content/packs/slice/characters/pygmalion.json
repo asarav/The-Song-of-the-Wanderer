@@ -4,23 +4,14 @@
   "contentVersion": 1,
   "name": "Pygmalion",
   "culture": "culture.cyprus.harbour",
-  "languages": [
-    "lang.akkadian",
-    "lang.cypriot"
-  ],
+  "languages": ["lang.akkadian", "lang.cypriot"],
   "home": "dest.cyprus",
   "tier": "local",
-  "roles": [
-    "smith"
-  ],
+  "roles": ["smith"],
   "family": "family.cyprus.smithy",
   "born": "1135-03-01",
-  "presence": [
-    "dest.cyprus"
-  ],
-  "fears": [
-    "being the one who let the fire go out"
-  ],
+  "presence": ["dest.cyprus"],
+  "fears": ["being the one who let the fire go out"],
   "contradiction": "He repeats a family story he cannot check and resents anyone who asks for proof.",
   "recognitionRules": [
     {

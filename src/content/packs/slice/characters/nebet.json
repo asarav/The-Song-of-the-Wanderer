@@ -5,15 +5,10 @@
   "name": "Nebet",
   "culture": "culture.levant.canaanite",
   "pronunciation": "NEB-et",
-  "languages": [
-    "lang.ugaritic",
-    "lang.akkadian"
-  ],
+  "languages": ["lang.ugaritic", "lang.akkadian"],
   "home": "dest.byblos",
   "tier": "recurring",
-  "roles": [
-    "temple household clerk"
-  ],
+  "roles": ["temple household clerk"],
   "dialogue": "dlg.byblos.nebet",
   "wants": [
     {
@@ -23,22 +18,13 @@
       "scene": "dlg.byblos.nebet"
     }
   ],
-  "fears": [
-    "the audit will find her own hand in the missing jar"
-  ],
+  "fears": ["the audit will find her own hand in the missing jar"],
   "contradiction": "She keeps the temple’s count honest and her own count short.",
   "voice": {
     "register": "Temple clerk: counts first, opinions second, short sentences.",
-    "address": [
-      "you"
-    ],
-    "tics": [
-      "touching the second tablet before she answers"
-    ],
-    "avoid": [
-      "grand statements",
-      "confession"
-    ],
+    "address": ["you"],
+    "tics": ["touching the second tablet before she answers"],
+    "avoid": ["grand statements", "confession"],
     "sampleLines": [
       "The harbor count is not wrong. It is unfinished.",
       "Bring me the sealed token, not the story.",
@@ -52,18 +38,13 @@
       "kind": "neighbor"
     }
   ],
-  "presence": [
-    "dest.byblos"
-  ],
+  "presence": ["dest.byblos"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],
     "notes": "Invented recurring temple household clerk at dest.byblos; supports the M9 road texture."
   },
-  "appearances": [
-    "dlg.byblos.nebet",
-    "dlg.byblos.nebet.again"
-  ],
+  "appearances": ["dlg.byblos.nebet", "dlg.byblos.nebet.again"],
   "interpreter": {
     "pairs": [
       {

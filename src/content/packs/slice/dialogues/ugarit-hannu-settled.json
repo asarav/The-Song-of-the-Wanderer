@@ -21,9 +21,7 @@
           "outcome": "You carry the day with you."
         }
       ],
-      "beatArt": [
-        "art.cyprus.inn-interior"
-      ]
+      "beatArt": ["art.cyprus.inn-interior"]
     },
     "after": {
       "text": "The gate stays open. Hannu writes the answer where the envoy can read it, and the name on the step is the one the quarter uses.",
@@ -35,9 +33,7 @@
           "next": null
         }
       ],
-      "beatArt": [
-        "art.land.levant"
-      ]
+      "beatArt": ["art.land.levant"]
     }
   },
   "provenance": {

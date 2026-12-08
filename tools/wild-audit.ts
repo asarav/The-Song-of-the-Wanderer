@@ -44,11 +44,13 @@ for (const kind of WILD_KINDS) {
 }
 for (const place of places) {
   if (place.provenance.sources.length === 0) bad(`${place.id} carries no source`)
-  if (!place.variants.some((variant) => variant.weight > 0)) bad(`${place.id} has no weighted variant`)
+  if (!place.variants.some((variant) => variant.weight > 0))
+    bad(`${place.id} has no weighted variant`)
   for (const action of place.actions) {
     if (!WILD_ACTIONS.includes(action)) bad(`${place.id} offers ${action}, not an authored action`)
   }
-  if (place.goods && !index.goods.has(place.goods)) bad(`${place.id} gathers an unknown good ${place.goods}`)
+  if (place.goods && !index.goods.has(place.goods))
+    bad(`${place.id} gathers an unknown good ${place.goods}`)
   if (place.knowledge) {
     const known = index.journal.has(place.knowledge) || index.codex.has(place.knowledge)
     if (!known) bad(`${place.id} gives unknown knowledge ${place.knowledge}`)
@@ -131,7 +133,11 @@ if (!fenced) {
 const giftPlace = places.find((place) => place.knowledge || place.thread)
 if (giftPlace) {
   const state = base('wild-audit-gift')
-  const scene = { place: giftPlace.id, variant: giftPlace.variants[0]?.id ?? 'variant.test', taken: 1 }
+  const scene = {
+    place: giftPlace.id,
+    variant: giftPlace.variants[0]?.id ?? 'variant.test',
+    taken: 1,
+  }
   const knownBefore = state.knowledge.journalEntries.length
   applyWildYield(state, giftPlace, scene, { food: 1 })
   if (state.knowledge.journalEntries.length !== knownBefore) {

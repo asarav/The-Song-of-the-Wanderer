@@ -77,6 +77,7 @@ function baseEntities(): RawEntityFile[] {
       id: 'dest.ugarit',
       name: 'Ugarit',
       kind: 'port',
+      size: 'large',
       region: 'region.levant',
       intro: 'A harbour city of merchants and scribes.',
       cultures: ['culture.levant.coastal'],
@@ -107,6 +108,7 @@ function baseEntities(): RawEntityFile[] {
       id: 'dest.cyprus',
       name: 'The Cypriot harbour',
       kind: 'port',
+      size: 'small',
       region: 'region.levant',
       intro: 'A copper-working harbour.',
       cast: [],
@@ -702,12 +704,12 @@ describe('goods taxonomy and currency references', () => {
   })
 
   it('refuses a substitute that names itself, an unknown good, or the same good twice', () => {
-    expect(errors(withBronze({ substitutes: [{ good: 'good.bronze', ratio: 0.7 }] })).join(' ')).toMatch(
-      /cannot substitute for itself/,
-    )
-    expect(errors(withBronze({ substitutes: [{ good: 'good.peat', ratio: 0.7 }] })).join(' ')).toMatch(
-      /unknown good/,
-    )
+    expect(
+      errors(withBronze({ substitutes: [{ good: 'good.bronze', ratio: 0.7 }] })).join(' '),
+    ).toMatch(/cannot substitute for itself/)
+    expect(
+      errors(withBronze({ substitutes: [{ good: 'good.peat', ratio: 0.7 }] })).join(' '),
+    ).toMatch(/unknown good/)
     expect(
       errors(
         withBronze({
@@ -759,7 +761,8 @@ describe('regional economies', () => {
   ): RawPack {
     const entities = baseEntities()
     const region = entities.find(
-      (entry) => entry.folder === 'regions' && (entry.data as { id: string }).id === 'region.levant',
+      (entry) =>
+        entry.folder === 'regions' && (entry.data as { id: string }).id === 'region.levant',
     )
     if (!region) throw new Error('base region missing')
     region.data = { ...(region.data as Record<string, unknown>), economy: 'economy.test' }
@@ -822,20 +825,13 @@ describe('regional economies', () => {
     expect(errors(withEconomy({ produces: ['good.tin'] })).join(' ')).toMatch(
       /stocked by no market/,
     )
-    expect(errors(withEconomy({}, 'currency.other')).join(' ')).toMatch(
-      /but the economy names/,
-    )
+    expect(errors(withEconomy({}, 'currency.other')).join(' ')).toMatch(/but the economy names/)
   })
 })
 
 describe('contract definitions', () => {
   function errorsWith(contract: unknown): string[] {
-    return buildContentIndex([
-      pack([
-        ...baseEntities(),
-        file('contracts', 'test', contract),
-      ]),
-    ])
+    return buildContentIndex([pack([...baseEntities(), file('contracts', 'test', contract)])])
       .issues.filter((entry) => entry.level === 'error')
       .map((entry) => entry.message)
   }
@@ -891,9 +887,9 @@ describe('contract definitions', () => {
   })
 
   it('refuses a negative reward and a deadline outside its bound', () => {
-    expect(errorsWith(delivery({ terms: [{ reward: -1, deadlineDays: 0 }] })).length).toBeGreaterThan(
-      0,
-    )
+    expect(
+      errorsWith(delivery({ terms: [{ reward: -1, deadlineDays: 0 }] })).length,
+    ).toBeGreaterThan(0)
   })
 
   it('refuses a goal that omits a field its kind requires', () => {

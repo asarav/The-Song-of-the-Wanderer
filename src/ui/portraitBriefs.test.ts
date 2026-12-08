@@ -19,10 +19,7 @@ describe('portrait briefs', () => {
 
   it('fails on a duplicated brief', () => {
     const twin = real[0]!
-    const problems = portraitBriefProblems([
-      twin,
-      { ...twin, id: 'char.test.copy' },
-    ])
+    const problems = portraitBriefProblems([twin, { ...twin, id: 'char.test.copy' }])
     expect(problems.some((problem) => problem.includes('shares a brief'))).toBe(true)
   })
 
@@ -37,8 +34,7 @@ describe('portrait briefs', () => {
       {
         id: 'b',
         destination: 'dest.test',
-        appearance:
-          'A head-cloth and a coarse wool tunic tied with a cord, holding a clay cup.',
+        appearance: 'A head-cloth and a coarse wool tunic tied with a cord, holding a clay cup.',
       },
     ])
     expect(problems.some((problem) => problem.includes('same head and garment'))).toBe(true)

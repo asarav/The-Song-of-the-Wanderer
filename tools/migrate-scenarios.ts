@@ -35,7 +35,10 @@ interface ScenarioFile {
   assert: unknown[]
 }
 
-function opening(scenario: ScenarioFile, index: Awaited<ReturnType<typeof loadContent>>): GameState {
+function opening(
+  scenario: ScenarioFile,
+  index: Awaited<ReturnType<typeof loadContent>>,
+): GameState {
   const start = { ...scenario.start }
   if (typeof start.date === 'string') start.day = parseDate(start.date)
   delete start.date

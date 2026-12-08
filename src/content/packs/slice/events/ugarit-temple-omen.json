@@ -5,9 +5,7 @@
   "kind": "local",
   "title": "The woman at the threshold",
   "scope": {
-    "destinations": [
-      "dest.ugarit"
-    ]
+    "destinations": ["dest.ugarit"]
   },
   "conditions": {
     "all": []

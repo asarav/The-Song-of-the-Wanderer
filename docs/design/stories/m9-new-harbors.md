@@ -1,8 +1,26 @@
 ---
 id: m9-new-harbors
 status: draft
-scenes: [dlg.byblos.nebet, dlg.kadesh.ahat-milku, dlg.hattusa.kupanta, dlg.rhodes.iason, dlg.knossos.kore, dlg.pylos.echephron, dlg.mycena.klymenos]
-characters: [char.byblos.nebet, char.kadesh.ahat-milku, char.hattusa.kupanta, char.rhodes.iason, char.knossos.kore, char.pylos.echephron, char.mycena.klymenos]
+scenes:
+  [
+    dlg.byblos.nebet,
+    dlg.kadesh.ahat-milku,
+    dlg.hattusa.kupanta,
+    dlg.rhodes.iason,
+    dlg.knossos.kore,
+    dlg.pylos.echephron,
+    dlg.mycena.klymenos,
+  ]
+characters:
+  [
+    char.byblos.nebet,
+    char.kadesh.ahat-milku,
+    char.hattusa.kupanta,
+    char.rhodes.iason,
+    char.knossos.kore,
+    char.pylos.echephron,
+    char.mycena.klymenos,
+  ]
 ---
 
 # m9-new-harbors

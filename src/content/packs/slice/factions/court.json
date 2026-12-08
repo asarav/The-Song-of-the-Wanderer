@@ -4,9 +4,7 @@
   "id": "faction.hattusa.court",
   "name": "The court at Hattusa",
   "type": "court",
-  "territory": [
-    "dest.hattusa"
-  ],
+  "territory": ["dest.hattusa"],
   "interests": [
     "keeping the border garrisons supplied",
     "tablets that agree with the seal",

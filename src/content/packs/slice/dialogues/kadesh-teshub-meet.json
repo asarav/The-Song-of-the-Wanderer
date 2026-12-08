@@ -7,10 +7,7 @@
   "nodes": {
     "ford": {
       "text": "Teshub-milku stands at the ford with a tablet under one arm and a chariot behind him that nobody is allowed to lean on. The water is low enough to cross, which means the argument is about who may cross and what they must leave behind.\n\n\"A merchant says a caravan hand stole from him,\" he says. \"The caravan hand says the merchant is counting the same jar twice. I have one morning to hear it and no witness who is not already paid.\"",
-      "beatArt": [
-        "art.cyprus.night",
-        "art.cyprus.inn-interior"
-      ],
+      "beatArt": ["art.cyprus.night", "art.cyprus.inn-interior"],
       "choices": [
         {
           "id": "ask-to-hear-it",
@@ -60,10 +57,7 @@
           "outcome": "You ask what the hearing costs."
         }
       ],
-      "beatArt": [
-        "art.cyprus.night",
-        "art.cyprus.inn-interior"
-      ]
+      "beatArt": ["art.cyprus.night", "art.cyprus.inn-interior"]
     },
     "belief": {
       "text": "\"I believe the man with the shorter list,\" he says. \"That is not evidence. That is a habit.\"\n\nHe looks toward the ford, where the merchant is already explaining something to a porter who has heard it before. \"If you have a habit that is better than mine, I will hear it.\"",
@@ -93,10 +87,7 @@
           "outcome": "You say the case is his to hear."
         }
       ],
-      "beatArt": [
-        "art.ugarit.amnit",
-        "art.cyprus.copper-board"
-      ]
+      "beatArt": ["art.ugarit.amnit", "art.cyprus.copper-board"]
     },
     "offer": {
       "text": "He turns the tablet so you can see the charge. \"Stand where they can see you. Say what you saw at the loading, if you saw anything. If you did not, say that too. A witness who invents is worse than no witness.\"",
@@ -127,9 +118,7 @@
           "next": "close"
         }
       ],
-      "beatArt": [
-        "art.cyprus.inn-interior"
-      ]
+      "beatArt": ["art.cyprus.inn-interior"]
     },
     "hearing": {
       "text": "The merchant begins before he is asked. Teshub-milku lets him finish, then reads the list back in a flatter voice. The caravan hand watches the tablet, not the officer.\n\n\"Tomorrow at the ford,\" Teshub-milku says. \"Bring the jar. Bring the porter who loaded it. Bring whatever you think a name is worth.\"",
@@ -160,10 +149,7 @@
           "next": "close"
         }
       ],
-      "beatArt": [
-        "art.cyprus.copper-board",
-        "art.cyprus.good-copper"
-      ]
+      "beatArt": ["art.cyprus.copper-board", "art.cyprus.good-copper"]
     },
     "close": {
       "text": "The chariot is led away. The ford keeps its sound, which is the sound of water and people pretending not to listen.",
@@ -175,9 +161,7 @@
           "next": null
         }
       ],
-      "beatArt": [
-        "art.cyprus.inn-interior"
-      ]
+      "beatArt": ["art.cyprus.inn-interior"]
     }
   },
   "scene": {

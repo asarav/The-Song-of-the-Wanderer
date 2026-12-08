@@ -22,7 +22,7 @@ function publicPath(src: string): string {
   return join(process.cwd(), 'public', relative)
 }
 
-const referenced: { kind: string; id: string; art?: string }[] = [
+const referenced: { kind: string; id: string; art?: string | undefined }[] = [
   ...[...index.destinations.values()].map((destination) => ({
     kind: 'destination',
     id: destination.id,
@@ -189,10 +189,17 @@ describe('art catalog', () => {
       expect(character.art, `${character.id} has no art`).toBeTruthy()
       expect(ART[character.art!]?.kind, `${character.id} does not use a portrait`).toBe('portrait')
       expect(character.appearance, `${character.id} has no appearance brief`).toBeTruthy()
-      expect(character.appearance!.length, `${character.id} appearance is too thin`).toBeGreaterThan(60)
-      expect(character.appearance, `${character.id} still has the placeholder brief`).not.toMatch(/road dust/)
+      expect(
+        character.appearance!.length,
+        `${character.id} appearance is too thin`,
+      ).toBeGreaterThan(60)
+      expect(character.appearance, `${character.id} still has the placeholder brief`).not.toMatch(
+        /road dust/,
+      )
     }
-    expect(new Set(appearances).size, 'two characters share an appearance brief').toBe(appearances.length)
+    expect(new Set(appearances).size, 'two characters share an appearance brief').toBe(
+      appearances.length,
+    )
   })
 
   it('never puts one picture in two places on the same screen', () => {

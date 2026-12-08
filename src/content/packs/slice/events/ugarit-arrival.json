@@ -5,9 +5,7 @@
   "kind": "local",
   "title": "Ugarit, at the end of the day",
   "scope": {
-    "destinations": [
-      "dest.ugarit"
-    ]
+    "destinations": ["dest.ugarit"]
   },
   "conditions": {
     "all": []

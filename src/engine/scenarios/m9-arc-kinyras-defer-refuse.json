@@ -64,13 +64,6 @@
       "node": "refused"
     },
     {
-      "kind": "runDirector"
-    },
-    {
-      "kind": "presentArcScene",
-      "arc": "arc.cyprus.kinyras-share"
-    },
-    {
       "type": "chooseChoice",
       "choiceId": "carry-it",
       "dialogue": "dlg.cyprus.kinyras.refused",

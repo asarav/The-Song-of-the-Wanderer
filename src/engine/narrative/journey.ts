@@ -12,13 +12,14 @@
 import { advanceDaysLearning } from '../culture'
 import { applyEffects } from '../dsl'
 import type { TravelGround } from '../content'
-import type { EventDef, RouteDef } from '../content'
+import type { EventDef, RouteDef, TravelModeDef } from '../content'
 import type { Journey, JourneySlot } from '../state'
 import type { KernelContext } from '../kernel'
 import { advanceGenerations } from './families'
 import { recognise } from './recognition'
 import { applyEvent, isEligible, selectEncounter } from './scheduler'
-import { assessHazard, planLegs, plannedDays } from '../world'
+import { assessHazard, planLegs, plannedDays, spendSupplies } from '../world'
+import type { JourneyLegPlan } from '../world'
 
 /** The grounds on which a patrol may be offered (M9f-T04). */
 const PATROL_GROUNDS: readonly TravelGround[] = ['coast', 'approach', 'river']
@@ -102,7 +103,35 @@ export function generateSlots(
     }
   }
 
-  return slots.sort((a, b) => (a.atDay === b.atDay ? a.event.localeCompare(b.event) : a.atDay - b.atDay))
+  return slots.sort((a, b) =>
+    a.atDay === b.atDay ? a.event.localeCompare(b.event) : a.atDay - b.atDay,
+  )
+}
+
+/** The whole crossing, planned once: its length, its leg boundaries and its scenes. */
+export interface RoadPlan {
+  days: number
+  legs: JourneyLegPlan[]
+  slots: JourneySlot[]
+}
+
+/**
+ * Plan a crossing from distance, pace and ground. `startJourney` stores this plan, so
+ * the day count, the leg boundaries and the drawn scenes cannot disagree.
+ */
+export function planRoad(
+  ctx: KernelContext,
+  route: RouteDef,
+  mode: TravelModeDef,
+  days?: number,
+  departDay: number = ctx.state.calendar.day,
+): RoadPlan {
+  const length = days ?? plannedDays(ctx.state, route, mode)
+  return {
+    days: length,
+    legs: planLegs(ctx.state, route, mode, departDay, length),
+    slots: generateSlots(ctx, route, length, departDay),
+  }
 }
 
 export function startJourney(
@@ -117,18 +146,19 @@ export function startJourney(
   if (!mode) throw new RangeError(`Unknown travel mode "${modeId}".`)
 
   const departDay = ctx.state.calendar.day
-  const length = days ?? plannedDays(ctx.state, route, mode)
+  const plan = planRoad(ctx, route, mode, days, departDay)
+  const length = plan.days
   // Road work belongs to one crossing. A new departure clears the camp, the game in
   // hand, and the debts a failed search left on this crossing's legs.
   for (const flag of ['road.camped', 'road.game', 'road.hunt-failed', 'road.dry-well']) {
     delete ctx.state.player.flags[flag]
   }
-  const legs = planLegs(ctx.state, route, mode, departDay, length)
+  const legs = plan.legs
   // Departure is the first leg boundary. This is the only place the road spends
   // supplies before arrival; walking around the port and sailing a day never do.
   const first = legs[0]
   if (first) {
-    applyEffects([{ food: -first.supplies.food }, { water: -first.supplies.water }], ctx)
+    spendSupplies(ctx, first.supplies, 'leg')
   }
   const journey: Journey = {
     route: route.id,
@@ -137,7 +167,7 @@ export function startJourney(
     destination,
     departedAt: departDay,
     arrivesAt: departDay + length,
-    slots: generateSlots(ctx, route, length, departDay),
+    slots: plan.slots,
     nextSlot: 0,
     legs,
     leg: 0,
@@ -217,10 +247,7 @@ export function continueJourney(ctx: KernelContext): void {
     const currentLeg = journey.legs[journey.leg]
     if (nextLeg && currentLeg && ctx.state.calendar.day >= currentLeg.endsAt) {
       journey.leg += 1
-      applyEffects(
-        [{ food: -nextLeg.supplies.food }, { water: -nextLeg.supplies.water }],
-        ctx,
-      )
+      spendSupplies(ctx, nextLeg.supplies, 'leg')
       ctx.events.push({
         type: 'LegCompleted',
         route: journey.route,
@@ -325,7 +352,24 @@ function arrive(ctx: KernelContext): void {
     knowledge: [],
   })
 
-  ctx.events.push({ type: 'JourneyArrived', destination: journey.destination, day: ctx.state.calendar.day })
+  ctx.events.push({
+    type: 'JourneyArrived',
+    destination: journey.destination,
+    day: ctx.state.calendar.day,
+  })
+
+  // A dry arrival is not scenery. If the waterskin is empty when the hull touches, the
+  // road leaves its mark: the thirsty state appears here, with the arrival, instead of
+  // waiting for the map chip to explain it later.
+  if (
+    ctx.state.player.water <= 0 &&
+    !ctx.state.player.afflictions.some((entry) => entry.id === 'aff.thirst')
+  ) {
+    applyEffects(
+      [{ affliction: { id: 'aff.thirst', source: 'arrived with an empty waterskin' } }],
+      ctx,
+    )
+  }
 
   // A long crossing can outlast an authored generation, so the family clock runs before
   // anyone is asked whether they know the traveller.

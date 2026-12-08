@@ -50,6 +50,6 @@ describe('authored seasonal storms', () => {
     expect(routeProblem(state, route, index)).toBeNull()
 
     state.calendar.day = firstDayOf('season.winter', 'coastal-gale', seed)
-    expect(routeProblem(state, route, index)).toContain('No boat will put out')
+    expect(routeProblem(state, route, index)).toContain('No boat will put in at')
   })
 })

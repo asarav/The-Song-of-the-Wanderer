@@ -22,9 +22,9 @@ export type BackdropTone = 'ugarit' | 'cyprus'
 
 export interface BackdropInput {
   screen: string
-  placeArtId?: string | null
-  speakerArtId?: string | null
-  journeyArtId?: string | null
+  placeArtId?: string | null | undefined
+  speakerArtId?: string | null | undefined
+  journeyArtId?: string | null | undefined
   /** Pictures the stage is already showing. The world behind never repeats one. */
   avoid?: readonly (string | null | undefined)[]
 }
@@ -119,7 +119,9 @@ export function Backdrop({ art }: { art: ArtAsset | null }) {
       {layers.map((layer, position) => (
         <div
           key={layer.id}
-          className={position === layers.length - 1 ? 'backdrop-layer is-current' : 'backdrop-layer'}
+          className={
+            position === layers.length - 1 ? 'backdrop-layer is-current' : 'backdrop-layer'
+          }
           style={layer.src ? { backgroundImage: `url("${layer.src}")` } : undefined}
         />
       ))}

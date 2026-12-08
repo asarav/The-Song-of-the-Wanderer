@@ -4,6 +4,7 @@
   "contentVersion": 1,
   "name": "Ugarit",
   "kind": "port",
+  "size": "large",
   "art": "art.ugarit.harbour",
   "region": "region.levant",
   "beatArt": [
@@ -14,22 +15,33 @@
     "art.ugarit.tiro"
   ],
   "intro": "The harbor smells of **tar, fish, wet rope**, and someone's burnt porridge. Beyond the moles the city climbs a low hill in the color of bread crust — flat roofs, a few taller rooms, and a **palace wall** keeping its own weather.\n\nCarts come down to the water between **warehouses**. A clerk argues with a sailor about the weight of a jar, and both of them are right. **Scribes** sit in the shade of the gate with their boards on their knees, and a boy sells water from a jar taller than he is.\n\nNobody hurries, and everything is being counted. The sea is on three sides of the air here; gulls take what falls. In the evening the wind turns and carries a **hymn** up from the temple, thin and deliberate, practiced rather than performed.\n\nYou have been in this harbor before. Or in one so like it that the difference does not matter yet.\n\nThe boat that crosses to Cyprus is **Tiro's**, at the mole. He will not come to you; no shipmaster ever does.",
-  "cultures": [
-    "culture.levant.coastal"
-  ],
-  "languages": [
-    "lang.akkadian",
-    "lang.ugaritic"
-  ],
+  "cultures": ["culture.levant.coastal"],
+  "languages": ["lang.akkadian", "lang.ugaritic"],
   "currency": "currency.silver-levant",
   "mapPosition": {
     "x": 74.66,
     "y": 45
   },
-  "institutions": [
-    "faction.ugarit.palace",
-    "faction.ugarit.merchants"
-  ],
+  "localMap": {
+    "water": {
+      "kind": "sea",
+      "name": "The sea below Ugarit",
+      "shape": [
+        { "x": 0, "y": 72 },
+        { "x": 18, "y": 75 },
+        { "x": 34, "y": 76 },
+        { "x": 52, "y": 78 },
+        { "x": 70, "y": 80 },
+        { "x": 92, "y": 79 },
+        { "x": 110, "y": 82 },
+        { "x": 130, "y": 80 },
+        { "x": 150, "y": 84 },
+        { "x": 150, "y": 100 },
+        { "x": 0, "y": 100 }
+      ]
+    }
+  },
+  "institutions": ["faction.ugarit.palace", "faction.ugarit.merchants"],
   "cast": [
     "char.ugarit.amnit",
     "char.ugarit.hannu",
@@ -49,12 +61,8 @@
       "name": "The market",
       "kind": "market",
       "description": "Mats, jars, and a scale that everyone watches. Grain, oil, and cloth change hands; copper comes up from the ships.",
-      "cast": [
-        "char.ugarit.amnit"
-      ],
-      "actions": [
-        "trade"
-      ],
+      "cast": ["char.ugarit.amnit"],
+      "actions": ["trade"],
       "gates": [
         {
           "id": "gate.ugarit.market-watch",
@@ -78,18 +86,13 @@
       "art": "art.ugarit.mole",
       "mapPosition": {
         "x": 24,
-        "y": 72
+        "y": 75
       },
       "name": "The harbor",
       "kind": "harbour",
       "description": "Masters, porters, and ships' boys. Passage can be arranged here, and news arrives before cargo does.",
-      "cast": [
-        "char.ugarit.hannu",
-        "char.ugarit.tiro"
-      ],
-      "actions": [
-        "passage"
-      ]
+      "cast": ["char.ugarit.hannu", "char.ugarit.tiro"],
+      "actions": ["passage"]
     },
     {
       "id": "act.ugarit.palace-gate",
@@ -101,9 +104,7 @@
       "name": "The palace gate",
       "kind": "palace",
       "description": "Officials, petitioners, and a scribe who decides who is worth the gate's time.",
-      "cast": [
-        "char.ugarit.yada"
-      ],
+      "cast": ["char.ugarit.yada"],
       "gates": [
         {
           "id": "gate.ugarit.palace-audience",
@@ -136,9 +137,7 @@
       "name": "The temple",
       "kind": "temple",
       "description": "Cool stone, oil smoke, and a singer practicing a hymn for a feast that has not been announced.",
-      "cast": [
-        "char.ugarit.belet"
-      ]
+      "cast": ["char.ugarit.belet"]
     },
     {
       "id": "act.ugarit.workshops",
@@ -150,9 +149,7 @@
       "name": "The workshop quarter",
       "kind": "quarter",
       "description": "Potters, weavers, and a household that has taken in relatives from inland and has not yet decided how to feel about it.",
-      "cast": [
-        "char.ugarit.sibtu"
-      ]
+      "cast": ["char.ugarit.sibtu"]
     },
     {
       "id": "act.ugarit.archive",
@@ -197,9 +194,7 @@
   },
   "night": {
     "art": "art.ugarit.night",
-    "beatArt": [
-      "art.ugarit.night"
-    ],
+    "beatArt": ["art.ugarit.night"],
     "text": "The gate is shut and the moles are lit with oil lamps. Water slaps at the hulls; a dog answers another dog across the quarter; the temple keeps one light burning above the roofs.",
     "events": [
       {
@@ -282,10 +277,7 @@
     ]
   },
   "onArrival": "evt.ugarit.arrival",
-  "states": [
-    "tense",
-    "festival"
-  ],
+  "states": ["tense", "festival"],
   "stateNotes": {
     "tense": "The inland road is spoken of carefully and food is dear; grain costs more than it did last month.",
     "festival": "A feast has been announced, and every stall asks a little more for the trouble."
@@ -294,19 +286,14 @@
     {
       "state": "tense",
       "multiplier": 1.25,
-      "categories": [
-        "food"
-      ]
+      "categories": ["food"]
     },
     {
       "state": "festival",
       "multiplier": 1.1
     }
   ],
-  "routes": [
-    "route.ugarit-cyprus",
-    "route.ugarit-emar"
-  ],
+  "routes": ["route.ugarit-cyprus", "route.ugarit-emar"],
   "phaseStates": [
     {
       "phase": "phase.levant.height",
@@ -319,10 +306,7 @@
         "act.ugarit.archive",
         "act.ugarit.high-city"
       ],
-      "routes": [
-        "route.ugarit-cyprus",
-        "route.ugarit-emar"
-      ]
+      "routes": ["route.ugarit-cyprus", "route.ugarit-emar"]
     }
   ],
   "provenance": {

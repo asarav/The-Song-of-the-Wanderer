@@ -16,7 +16,12 @@ import { accrueLanguageExposure } from './exposure'
 const AKT = { basic: 15, conversational: 45, fluent: 110, deep: 240 }
 const CYP = { basic: 30, conversational: 90, fluent: 200, deep: 400 }
 
-function stateWith(languages: Record<string, { xp: number; tier: 'unfamiliar' | 'basic' | 'conversational' | 'fluent' | 'deep' }>) {
+function stateWith(
+  languages: Record<
+    string,
+    { xp: number; tier: 'unfamiliar' | 'basic' | 'conversational' | 'fluent' | 'deep' }
+  >,
+) {
   const state = createInitialState({ seed: 'lang-t04', location: 'dest.ugarit' })
   state.player.languages = languages
   return state
@@ -134,16 +139,15 @@ function exposureContent(): DslContent {
     phaseOf: () => undefined,
     languageRelated: () => [],
     languageThresholds: (id) => (id === 'lang.akkadian' ? AKT : undefined),
-    languageExposure: (id) =>
-      id === 'lang.akkadian' ? { xpPerDay: 2, cap: 30 } : null,
+    languageExposure: (id) => (id === 'lang.akkadian' ? { xpPerDay: 2, cap: 30 } : null),
     destinationLanguages: (id) => (id === 'dest.ugarit' ? ['lang.akkadian'] : []),
     contract: () => undefined,
-  conflict: () => undefined,
-  wild: () => undefined,
-  honor: () => undefined,
-  collapse: () => undefined,
-  power: () => undefined,
-  crime: () => undefined,
+    conflict: () => undefined,
+    wild: () => undefined,
+    honor: () => undefined,
+    collapse: () => undefined,
+    power: () => undefined,
+    crime: () => undefined,
     hasObject: () => false,
     objectInitial: () => undefined,
   }

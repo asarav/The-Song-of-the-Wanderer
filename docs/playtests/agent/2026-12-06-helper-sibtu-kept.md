@@ -12,22 +12,22 @@ Chrome 1280×800.
 
 ## Run
 
-1. *Pass a day* (91 → 92): `dlg.ugarit.sibtu.arc` at the workshop door.
-2. *Bring the neighbors in and count it.* (entry) → the five-option node.
-3. *Let the household man take the cloth.* → `sibtu.refused: true`; in-scene close ("The
+1. _Pass a day_ (91 → 92): `dlg.ugarit.sibtu.arc` at the workshop door.
+2. _Bring the neighbors in and count it._ (entry) → the five-option node.
+3. _Let the household man take the cloth._ → `sibtu.refused: true`; in-scene close ("The
    cloth goes out the door with the household's man… 'We will weave another,' Sibtu says. She
-   does not say when."), ending on *Leave anyway.*
-4. *Pass a day* (92 → 93): arc moved to **`refused`, `visibility: "offscreen"`**.
+   does not say when."), ending on _Leave anyway._
+4. _Pass a day_ (92 → 93): arc moved to **`refused`, `visibility: "offscreen"`**.
    `dlg.ugarit.sibtu.refused` never presented; a night-watch event took the screen.
 
 ## Branches
 
-| Branch | Class | Mark |
-| --- | --- | --- |
-| `arc.ugarit.sibtu-house`→`sibtu.refused` | **crossed** | flag set; in-scene closing beat |
-| `dlg.ugarit.sibtu.refused` | **blocked[B21]** | beat offscreen; scene never shown |
-| `promise.sibtu.cloth/broken` | **loaded, confirmed** | save carries `status: "broken"`; the refusal left it broken |
-| *Buy the bolt* (5s) / *Stand in the door and refuse* (−2 health) / *Leave* | not taken | three options of the same node remain unplayed |
+| Branch                                                                     | Class                 | Mark                                                        |
+| -------------------------------------------------------------------------- | --------------------- | ----------------------------------------------------------- |
+| `arc.ugarit.sibtu-house`→`sibtu.refused`                                   | **crossed**           | flag set; in-scene closing beat                             |
+| `dlg.ugarit.sibtu.refused`                                                 | **blocked[B21]**      | beat offscreen; scene never shown                           |
+| `promise.sibtu.cloth/broken`                                               | **loaded, confirmed** | save carries `status: "broken"`; the refusal left it broken |
+| _Buy the bolt_ (5s) / _Stand in the door and refuse_ (−2 health) / _Leave_ | not taken             | three options of the same node remain unplayed              |
 
 ## Verdict
 

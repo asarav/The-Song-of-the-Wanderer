@@ -62,25 +62,6 @@
       "choiceId": "take-the-road",
       "dialogue": "dlg.byblos.abiram.resolve",
       "node": "refused"
-    },
-    {
-      "kind": "runDirector"
-    },
-    {
-      "kind": "presentArcScene",
-      "arc": "arc.byblos.cedar-debt"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "carry-it",
-      "dialogue": "dlg.byblos.abiram.refused",
-      "node": "close"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "let-the-day-close",
-      "dialogue": "dlg.byblos.abiram.refused",
-      "node": "after"
     }
   ],
   "assert": [

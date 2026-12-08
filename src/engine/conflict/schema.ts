@@ -46,7 +46,6 @@ export {
   type ConflictVictory,
 } from '../state'
 
-
 /**
  * The odds, pinned. `docs/design/conflict.md` carries the same table in a fenced
  * `conflict-odds` block; `pnpm combat:audit` compares the two and fails a drift.
@@ -106,13 +105,34 @@ export const ConflictDefSchema = z
       })
       .strict()
       .optional(),
-    persuade: z.object({ line: z.string().min(1) }).strict().optional(),
-    intimidate: z.object({ line: z.string().min(1) }).strict().optional(),
-    feint: z.object({ line: z.string().min(1) }).strict().optional(),
-    strike: z.object({ line: z.string().min(1) }).strict().optional(),
-    sand: z.object({ line: z.string().min(1) }).strict().optional(),
-    ranged: z.object({ line: z.string().min(1) }).strict().optional(),
-    guard: z.object({ line: z.string().min(1) }).strict().optional(),
+    persuade: z
+      .object({ line: z.string().min(1) })
+      .strict()
+      .optional(),
+    intimidate: z
+      .object({ line: z.string().min(1) })
+      .strict()
+      .optional(),
+    feint: z
+      .object({ line: z.string().min(1) })
+      .strict()
+      .optional(),
+    strike: z
+      .object({ line: z.string().min(1) })
+      .strict()
+      .optional(),
+    sand: z
+      .object({ line: z.string().min(1) })
+      .strict()
+      .optional(),
+    ranged: z
+      .object({ line: z.string().min(1) })
+      .strict()
+      .optional(),
+    guard: z
+      .object({ line: z.string().min(1) })
+      .strict()
+      .optional(),
     /** A bridge, canyon or river: around costs days, across is a check and a cost. */
     crossing: z
       .object({ aroundDays: z.int().min(1), acrossCost: z.int().min(1) })
@@ -185,19 +205,150 @@ export const CONFLICT_ODDS = {
     perEnemyBody: -0.03,
   },
   fight: {
-    feint: { base: 0.5, perBody: 0, perWits: 0, perPresence: 0, perEnemyCondition: 0, morale: 2, condition: 1, cooldown: 0, effort: 0, failHealth: 0 },
-    strike: { base: 0.55, perBody: 0, perWits: 0, perPresence: 0, perEnemyCondition: 0, morale: 3, condition: 1, cooldown: 0, effort: 0, failHealth: 0 },
-    sand: { base: 0.4, perBody: 0, perWits: 0, perPresence: 0, perEnemyCondition: 0, morale: 1, condition: 1, cooldown: 0, effort: 0, failHealth: 0 },
-    ranged: { base: 0.45, perBody: 0, perWits: 0, perPresence: 0, perEnemyCondition: 0, morale: 2, condition: 1, cooldown: 0, effort: 0, failHealth: 0 },
-    guard: { base: 0.35, perBody: 0, perWits: 0, perPresence: 0, perEnemyCondition: 0, morale: 1, condition: 1, cooldown: 0, effort: 0, failHealth: 0 },
+    feint: {
+      base: 0.5,
+      perBody: 0,
+      perWits: 0,
+      perPresence: 0,
+      perEnemyCondition: 0,
+      morale: 2,
+      condition: 1,
+      cooldown: 0,
+      effort: 0,
+      failHealth: 0,
+    },
+    strike: {
+      base: 0.55,
+      perBody: 0,
+      perWits: 0,
+      perPresence: 0,
+      perEnemyCondition: 0,
+      morale: 3,
+      condition: 1,
+      cooldown: 0,
+      effort: 0,
+      failHealth: 0,
+    },
+    sand: {
+      base: 0.4,
+      perBody: 0,
+      perWits: 0,
+      perPresence: 0,
+      perEnemyCondition: 0,
+      morale: 1,
+      condition: 1,
+      cooldown: 0,
+      effort: 0,
+      failHealth: 0,
+    },
+    ranged: {
+      base: 0.45,
+      perBody: 0,
+      perWits: 0,
+      perPresence: 0,
+      perEnemyCondition: 0,
+      morale: 2,
+      condition: 1,
+      cooldown: 0,
+      effort: 0,
+      failHealth: 0,
+    },
+    guard: {
+      base: 0.35,
+      perBody: 0,
+      perWits: 0,
+      perPresence: 0,
+      perEnemyCondition: 0,
+      morale: 1,
+      condition: 1,
+      cooldown: 0,
+      effort: 0,
+      failHealth: 0,
+    },
     /** Close moves reach only at arm's length, and a fall leaves it prone. */
-    trip: { base: 0.55, perBody: 0.03, perWits: 0, perPresence: 0, perEnemyCondition: 0.02, morale: 1, condition: 1, cooldown: 2, effort: 1, failHealth: 1, status: 'prone', statusRounds: 2 },
-    grapple: { base: 0.45, perBody: 0.04, perWits: 0, perPresence: 0, perEnemyCondition: 0.02, morale: 1, condition: 2, cooldown: 3, effort: 2, failHealth: 1, status: 'grappled', statusRounds: 3 },
-    disarm: { base: 0.4, perBody: 0, perWits: 0.04, perPresence: 0, perEnemyCondition: 0.02, morale: 2, condition: 1, cooldown: 3, effort: 2, failHealth: 1, status: 'off-balance', statusRounds: 1 },
-    distract: { base: 0.55, perBody: 0, perWits: 0, perPresence: 0.04, perEnemyCondition: 0, morale: 1, condition: 1, cooldown: 2, effort: 0, failHealth: 0, status: 'off-balance', statusRounds: 1 },
-    shove: { base: 0.5, perBody: 0.04, perWits: 0, perPresence: 0, perEnemyCondition: 0, morale: 1, condition: 1, cooldown: 2, effort: 1, failHealth: 1, distance: 1 },
+    trip: {
+      base: 0.55,
+      perBody: 0.03,
+      perWits: 0,
+      perPresence: 0,
+      perEnemyCondition: 0.02,
+      morale: 1,
+      condition: 1,
+      cooldown: 2,
+      effort: 1,
+      failHealth: 1,
+      status: 'prone',
+      statusRounds: 2,
+    },
+    grapple: {
+      base: 0.45,
+      perBody: 0.04,
+      perWits: 0,
+      perPresence: 0,
+      perEnemyCondition: 0.02,
+      morale: 1,
+      condition: 2,
+      cooldown: 3,
+      effort: 2,
+      failHealth: 1,
+      status: 'grappled',
+      statusRounds: 3,
+    },
+    disarm: {
+      base: 0.4,
+      perBody: 0,
+      perWits: 0.04,
+      perPresence: 0,
+      perEnemyCondition: 0.02,
+      morale: 2,
+      condition: 1,
+      cooldown: 3,
+      effort: 2,
+      failHealth: 1,
+      status: 'off-balance',
+      statusRounds: 1,
+    },
+    distract: {
+      base: 0.55,
+      perBody: 0,
+      perWits: 0,
+      perPresence: 0.04,
+      perEnemyCondition: 0,
+      morale: 1,
+      condition: 1,
+      cooldown: 2,
+      effort: 0,
+      failHealth: 0,
+      status: 'off-balance',
+      statusRounds: 1,
+    },
+    shove: {
+      base: 0.5,
+      perBody: 0.04,
+      perWits: 0,
+      perPresence: 0,
+      perEnemyCondition: 0,
+      morale: 1,
+      condition: 1,
+      cooldown: 2,
+      effort: 1,
+      failHealth: 1,
+      distance: 1,
+    },
     /** The ground itself: branches, a loose stone, grave goods or a lamp. */
-    terrain: { base: 0.55, perBody: 0, perWits: 0.04, perPresence: 0, perEnemyCondition: 0.03, morale: 1, condition: 2, cooldown: 2, effort: 1, failHealth: 1, statusRounds: 2 },
+    terrain: {
+      base: 0.55,
+      perBody: 0,
+      perWits: 0.04,
+      perPresence: 0,
+      perEnemyCondition: 0.03,
+      morale: 1,
+      condition: 2,
+      cooldown: 2,
+      effort: 1,
+      failHealth: 1,
+      statusRounds: 2,
+    },
   },
   /** A status left by an earlier move turns the odds of the next one. */
   statusBonus: {

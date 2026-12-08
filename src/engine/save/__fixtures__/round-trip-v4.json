@@ -63,13 +63,8 @@
     },
     "knowledge": {
       "entries": [],
-      "knownRoutes": [
-        "route.ugarit-cyprus"
-      ],
-      "knownDestinations": [
-        "dest.ugarit",
-        "dest.cyprus"
-      ],
+      "knownRoutes": ["route.ugarit-cyprus"],
+      "knownDestinations": ["dest.ugarit", "dest.cyprus"],
       "characterIndex": {
         "char.ugarit.amnit": {
           "name": "Amnit",
@@ -79,9 +74,7 @@
           }
         }
       },
-      "journalEntries": [
-        "journal.test.squall"
-      ]
+      "journalEntries": ["journal.test.squall"]
     },
     "narrative": {
       "arcStates": {},

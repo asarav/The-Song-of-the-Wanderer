@@ -9,7 +9,10 @@
   "description": "The Hittite viceroy's court at Carchemish, the direct overlord of Emar. It rules through the local king and elders but keeps diplomacy, commerce and appeals in its own hands.",
   "provenance": {
     "confidence": "documented",
-    "sources": ["Yamada, 'The King of Carchemish and the Hittite Rule of Emar', Orient 55 (2020)", "Bryce, The Kingdom of the Hittites (2005)"],
+    "sources": [
+      "Yamada, 'The King of Carchemish and the Hittite Rule of Emar', Orient 55 (2020)",
+      "Bryce, The Kingdom of the Hittites (2005)"
+    ],
     "notes": "The office and its authority are documented; this faction's interests are an authored reading."
   }
 }

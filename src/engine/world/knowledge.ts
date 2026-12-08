@@ -77,7 +77,11 @@ export function correctBelief(
  * Stop trusting a source: every entry that came from it loses reliability. Used when a
  * character is caught lying; it does not erase what was learned, it devalues it.
  */
-export function distrustSource(state: GameState, source: KnowledgeEntry['source'], factor: number): number {
+export function distrustSource(
+  state: GameState,
+  source: KnowledgeEntry['source'],
+  factor: number,
+): number {
   const keep = Math.max(0, Math.min(1, factor))
   let changed = 0
   for (const entry of state.knowledge.entries) {

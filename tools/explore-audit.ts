@@ -79,11 +79,7 @@ else {
   const passDays = plannedDays(start, withSegment('pass'), mode)
   if (!(roadDays < riverDays)) fail('a road is not faster than a river crossing')
   if (!(passDays > riverDays)) fail('a pass is not slower than a river crossing')
-  const doubled = plannedDays(
-    start,
-    { ...withSegment('road'), distance: 24 },
-    mode,
-  )
+  const doubled = plannedDays(start, { ...withSegment('road'), distance: 24 }, mode)
   if (doubled !== roadDays * 2) fail('a doubled distance does not double the days')
   const faster = plannedDays(start, withSegment('road'), { ...mode, pace: 10 })
   if (faster * 2 !== roadDays) fail('a doubled pace does not halve the days')
@@ -109,7 +105,8 @@ if (cyprus?.geo) {
   if ('reason' in sea) fail(`unknown sea refused: ${sea.reason}`)
   else {
     if (sea.landfall.id !== 'dest.cyprus') fail('unknown sea did not resolve to Cyprus')
-    if (sea.route.id !== 'route.ugarit-cyprus') fail('unknown sea did not use the authored crossing')
+    if (sea.route.id !== 'route.ugarit-cyprus')
+      fail('unknown sea did not use the authored crossing')
     if (sea.route.encounters.length < 12) fail('unknown sea has no generated deck')
     const result = reduce(
       start,
@@ -133,10 +130,16 @@ if (cyprus?.geo) {
         JSON.parse(JSON.stringify(serialize(result.state, { savedAt: 'audit' }))),
       )
       if (!saved.ok) fail('the unknown journey does not survive a save round-trip')
-      else if (deriveFogGrid(saved.state, index).length !== deriveFogGrid(result.state, index).length) {
+      else if (
+        deriveFogGrid(saved.state, index).length !== deriveFogGrid(result.state, index).length
+      ) {
         fail('fog knowledge does not survive a save round-trip')
       }
-      if (saved.ok && saved.state.player.flags['map.markedPoint'] !== `${waterMark.x.toFixed(2)},${waterMark.y.toFixed(2)}`) {
+      if (
+        saved.ok &&
+        saved.state.player.flags['map.markedPoint'] !==
+          `${waterMark.x.toFixed(2)},${waterMark.y.toFixed(2)}`
+      ) {
         fail('the marked point does not survive a save round-trip')
       }
       if (journey) {
@@ -163,7 +166,10 @@ if (cyprus?.geo) {
       if (!quote.ok || !quote.mode) {
         fail(`the heard crossing is not quotable: ${quote.reason ?? 'no mode'}`)
       } else {
-        const tolls = routeTolls(known, sea.route, index).reduce((sum, toll) => sum + toll.amount, 0)
+        const tolls = routeTolls(known, sea.route, index).reduce(
+          (sum, toll) => sum + toll.amount,
+          0,
+        )
         const fare = journeyFare(known, quote.mode)
         const exertion = exertionOf(quote.mode)
         const marked = reduce(
@@ -229,7 +235,11 @@ if (cyprus?.geo) {
   // state is untouched, and the player must mark a new point: no reroute.
   const seaMark = project({ lon: cyprus.geo.lon, lat: cyprus.geo.lat })
   const before = deriveFogGrid(start, index).length
-  const refused = reduce(start, { type: 'explore', x: seaMark.x, y: seaMark.y, mode: 'foot' }, index)
+  const refused = reduce(
+    start,
+    { type: 'explore', x: seaMark.x, y: seaMark.y, mode: 'foot' },
+    index,
+  )
   if (!refused.rejected) fail('a foot mark across the sea was not refused')
   if (refused.state.narrative.journey !== start.narrative.journey) {
     fail('a refused mark rerouted the journey')

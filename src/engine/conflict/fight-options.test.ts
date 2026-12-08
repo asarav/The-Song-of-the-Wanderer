@@ -44,9 +44,7 @@ function open(state: GameState, wild: string | null = null): ConflictState {
   conflict.distance = 0
   conflict.morale = 10
   conflict.condition = 10
-  state.narrative.wild = wild
-    ? { place: wild, variant: 'variant.wild.forest.day', taken: 0 }
-    : null
+  state.narrative.wild = wild ? { place: wild, variant: 'variant.wild.forest.day', taken: 0 } : null
   return conflict
 }
 
@@ -63,7 +61,17 @@ describe('the fight menu', () => {
     const state = base('fight-menu')
     const conflict = open(state)
     expect(conflictOffers(conflict, def(), 5, 'wild.forest')).toEqual(
-      expect.arrayContaining(['feint', 'strike', 'sand', 'guard', 'trip', 'grapple', 'disarm', 'distract', 'terrain']),
+      expect.arrayContaining([
+        'feint',
+        'strike',
+        'sand',
+        'guard',
+        'trip',
+        'grapple',
+        'disarm',
+        'distract',
+        'terrain',
+      ]),
     )
     expect(conflictOffers(conflict, def(), 5, 'wild.forest')).not.toContain('ranged')
     expect(conflictOffers(conflict, def(), 5, 'wild.forest')).not.toContain('shove')
@@ -148,7 +156,9 @@ describe('the fight menu', () => {
     if (!conflict) throw new Error('the encounter did not open')
     expect(conflictOffers(conflict, def(), 5)).not.toContain('trip')
     for (const move of ['trip', 'grapple', 'terrain'] as const) {
-      expect(fightRefusal(conflict, def(), move, 5)).toBe('the enemy has not been offered violence yet')
+      expect(fightRefusal(conflict, def(), move, 5)).toBe(
+        'the enemy has not been offered violence yet',
+      )
     }
   })
 })

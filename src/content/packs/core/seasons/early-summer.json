@@ -41,11 +41,7 @@
       "text": "Smoke stands over the dry hills and does not move.",
       "kind": "fire",
       "weight": 8,
-      "regions": [
-        "region.levant",
-        "region.anatolia",
-        "region.aegean"
-      ],
+      "regions": ["region.levant", "region.anatolia", "region.aegean"],
       "marketMultiplier": 1.1,
       "riskDelta": 5
     },
@@ -54,19 +50,13 @@
       "text": "Fog sits on the water and the far shore is only a sound.",
       "kind": "fog",
       "weight": 12,
-      "regions": [
-        "region.levant",
-        "region.cyprus",
-        "region.aegean"
-      ],
+      "regions": ["region.levant", "region.cyprus", "region.aegean"],
       "riskDelta": 2
     }
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "docs/design/05-the-world-in-1230.md §2"
-    ],
+    "sources": ["docs/design/05-the-world-in-1230.md §2"],
     "notes": "The five seasons are the design palette, not a palaeoclimate record."
   }
 }

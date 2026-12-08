@@ -35,16 +35,16 @@ procedure.
 
 ## Read models
 
-| View | Built from | Must not reveal |
-|---|---|---|
-| Journal | knowledge entries + journal content | facts the protagonist never learned |
-| Character index | knowledge + character defs | current status if unknown |
-| Map | known destinations/routes + rumor state | closed routes the player has not heard about |
-| Codex | phase-appropriate authored entries | deliberate ambiguity resolutions |
-| Market | derived destination state + player knowledge | hidden modifiers without an in-world reason |
-| Day context | calendar + phases + active events | events the protagonist has not learned of |
-| Route view | route def + route state + knowledge | unknown closures, fixed waypoints or dangers |
-| Place card | chosen place + knowledge + derived market/threads | prices or closures the traveller has not learned |
+| View            | Built from                                        | Must not reveal                                  |
+| --------------- | ------------------------------------------------- | ------------------------------------------------ |
+| Journal         | knowledge entries + journal content               | facts the protagonist never learned              |
+| Character index | knowledge + character defs                        | current status if unknown                        |
+| Map             | known destinations/routes + rumor state           | closed routes the player has not heard about     |
+| Codex           | phase-appropriate authored entries                | deliberate ambiguity resolutions                 |
+| Market          | derived destination state + player knowledge      | hidden modifiers without an in-world reason      |
+| Day context     | calendar + phases + active events                 | events the protagonist has not learned of        |
+| Route view      | route def + route state + knowledge               | unknown closures, fixed waypoints or dangers     |
+| Place card      | chosen place + knowledge + derived market/threads | prices or closures the traveller has not learned |
 
 A "no truth leak" test suite is mandatory from M5.
 
@@ -82,15 +82,15 @@ A "no truth leak" test suite is mandatory from M5.
 
 ## Common mistakes
 
-| Symptom | Fix |
-|---|---|
-| Component contains a rule | Move the rule to the engine and test it |
-| Journal shows an unlearned fact | Read knowledge, not facts |
-| Map reveals a closed route | Gate route state by knowledge |
-| Text overflows at 150% | Use flexible layout and extracted strings |
-| Button only works with a mouse | Add keyboard handlers and focus styles |
-| Hard-coded JSX string | Move it to content or `strings.ts` |
-| Store mutates state | Dispatch a command instead |
+| Symptom                         | Fix                                       |
+| ------------------------------- | ----------------------------------------- |
+| Component contains a rule       | Move the rule to the engine and test it   |
+| Journal shows an unlearned fact | Read knowledge, not facts                 |
+| Map reveals a closed route      | Gate route state by knowledge             |
+| Text overflows at 150%          | Use flexible layout and extracted strings |
+| Button only works with a mouse  | Add keyboard handlers and focus styles    |
+| Hard-coded JSX string           | Move it to content or `strings.ts`        |
+| Store mutates state             | Dispatch a command instead                |
 
 ## Checklist
 

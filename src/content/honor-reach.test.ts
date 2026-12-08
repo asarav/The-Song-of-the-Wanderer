@@ -20,12 +20,7 @@ function start(seed: string) {
   state.narrative.pending = null
   state.player.reputation['faction.hattusa.court'] = 'trusted'
   state.player.money = 10
-  return runEffects(
-    state,
-    [{ honor: 0 }],
-    createDslContent(index),
-    new RngCursor(state.rng),
-  ).state
+  return runEffects(state, [{ honor: 0 }], createDslContent(index), new RngCursor(state.rng)).state
 }
 
 describe('authored honor in a run', () => {
@@ -73,11 +68,7 @@ describe('authored honor in a run', () => {
 
   it('refuses a gate below honor, then works off a debt to pass it', () => {
     const opened = start('honor-reach-3')
-    const refused = reduce(
-      opened,
-      { type: 'honorGate', gate: 'honor.gate.gate-watch' },
-      index,
-    )
+    const refused = reduce(opened, { type: 'honorGate', gate: 'honor.gate.gate-watch' }, index)
 
     expect(refused.rejected?.reason).toBe('You are not held in honor enough here.')
 
@@ -95,29 +86,19 @@ describe('authored honor in a run', () => {
     expect(passed.rejected).toBeUndefined()
     expect(passed.state.calendar.day).toBe(dayBefore + 3)
     expect(passed.state.player.flags['honor.gate.honor.gate.gate-watch']).toBe('debt')
-    expect(
-      passed.events.some((entry) => entry.event.type === 'HonorGatePassed'),
-    ).toBe(true)
+    expect(passed.events.some((entry) => entry.event.type === 'HonorGatePassed')).toBe(true)
   })
 
   it('pays restitution with silver and never opens the same gate twice', () => {
     const opened = start('honor-reach-4')
     opened.player.honor = 100
-    const passed = reduce(
-      opened,
-      { type: 'honorGate', gate: 'honor.gate.gate-watch' },
-      index,
-    )
+    const passed = reduce(opened, { type: 'honorGate', gate: 'honor.gate.gate-watch' }, index)
 
     expect(passed.rejected).toBeUndefined()
     expect(passed.state.player.money).toBe(10)
     expect(passed.state.player.flags['honor.gate.honor.gate.gate-watch']).toBe('honor')
 
-    const again = reduce(
-      passed.state,
-      { type: 'honorGate', gate: 'honor.gate.gate-watch' },
-      index,
-    )
+    const again = reduce(passed.state, { type: 'honorGate', gate: 'honor.gate.gate-watch' }, index)
     expect(again.rejected?.reason).toBe('That gate is already open.')
   })
 })

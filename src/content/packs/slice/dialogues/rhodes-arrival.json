@@ -1,0 +1,133 @@
+{
+  "id": "dlg.rhodes.arrival",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "start": "quay",
+  "nodes": {
+    "quay": {
+      "text": "Rhodes comes up as two harbors. The north one is a wall of rope and noise, hulls packed so close that men cross deck to deck without touching water. The south one takes the wind straight on, and the boats there lie at their lines with their bows into it.\n\nA clerk on the quay watches you decide. He has a wax board under one arm and no urgency at all.",
+      "beatArt": ["art.rhodes.hero", "art.rhodes.harbour"],
+      "choices": [
+        {
+          "text": "Ask which harbor takes a foreign hull.",
+          "next": "dues",
+          "id": "ask-which-harbor",
+          "intent": "probe"
+        },
+        {
+          "text": "Follow the rope sounds north.",
+          "next": "rope",
+          "id": "follow-the-rope",
+          "intent": "reveal"
+        },
+        {
+          "text": "Stand still and read the masts.",
+          "next": "read",
+          "id": "read-the-masts",
+          "intent": "deflect"
+        }
+      ]
+    },
+    "dues": {
+      "text": "\"Both take you. Both pay dues.\" He taps the board. \"The difference is who writes the receipt. In the north, the harbor writes it. In the south, the temple does. A man who trades again likes his name in the harbor book.\"\n\nHe does not say the rest.",
+      "beatArt": ["art.rhodes.harbour", "art.rhodes.hero"],
+      "choices": [
+        {
+          "text": "Ask who keeps the harbor book.",
+          "next": "book",
+          "id": "ask-who-keeps",
+          "intent": "probe"
+        },
+        {
+          "text": "Choose the north harbor.",
+          "next": null,
+          "id": "choose-the-north",
+          "intent": "reveal",
+          "outcome": "The clerk marks the north harbor on your board and turns to the next hull.",
+          "effects": [
+            {
+              "knowledge": {
+                "fact": "rhodes.two-harbors-one-dues-list",
+                "source": "told",
+                "reliability": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "book": {
+      "text": "\"The harbor master keeps it. The temple keeps a copy.\" He says it without lowering his voice. \"You asked. Most do not.\" Then he is done with you, and the board goes back under his arm.",
+      "beatArt": ["art.rhodes.hero"],
+      "choices": [
+        {
+          "text": "Remember the two books.",
+          "next": null,
+          "id": "remember-two-books",
+          "intent": "reveal"
+        }
+      ]
+    },
+    "rope": {
+      "text": "The north harbor is louder close up. A ropewalker on the strand looks at your hands, then at your cargo, and decides you are neither a buyer nor a hauler. \"Loading berths are past the second crane,\" he says. \"Waiting berths are south. You look like waiting.\"",
+      "beatArt": ["art.rhodes.ropewalk"],
+      "choices": [
+        {
+          "text": "Ask what waiting costs.",
+          "next": "waiting",
+          "id": "ask-what-waiting",
+          "intent": "probe"
+        },
+        {
+          "text": "Leave him to his rope.",
+          "next": null,
+          "id": "leave-the-rope",
+          "intent": "deflect"
+        }
+      ]
+    },
+    "waiting": {
+      "text": "\"A berth, a guard and a receipt. The same as loading, without the hurry.\" He spits over the side. \"The wind decides which harbor you want. The dues decide which harbor wants you.\"",
+      "beatArt": ["art.rhodes.harbour"],
+      "choices": [
+        {
+          "text": "Take the south harbor.",
+          "next": null,
+          "id": "take-the-south",
+          "intent": "reveal"
+        }
+      ]
+    },
+    "read": {
+      "text": "North: deep hulls, heavy cargo, men working in a line. South: smaller boats, clean lines, a watchman sitting where he can see the whole anchorage. Two harbors, two ways of being counted.",
+      "beatArt": ["art.rhodes.hero"],
+      "choices": [
+        {
+          "text": "Choose the harbor that writes the receipt.",
+          "next": "dues",
+          "id": "choose-the-receipt",
+          "intent": "probe"
+        },
+        {
+          "text": "Go ashore without choosing.",
+          "next": null,
+          "id": "go-ashore",
+          "intent": "deflect"
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossier, general"],
+    "notes": "Rhodes arrival scene; invented from the twin harbors and their dues lists."
+  },
+  "scene": {
+    "goal": "Bring a foreign hull into a harbor that will remember the name",
+    "obstacle": "Two harbors with two ledgers and a clerk who will not choose for you",
+    "turn": "The clerk admits the temple keeps a second copy of the harbor book",
+    "stakes": "A landing that can be traded from again",
+    "want": "a-receipt-that-travels",
+    "callback": "journal:journal.slice.rhodes-arrival"
+  }
+}

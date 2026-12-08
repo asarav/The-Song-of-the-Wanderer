@@ -14,12 +14,8 @@
         "tier": "basic"
       }
     },
-    "knownRoutes": [
-      "route.ugarit-cyprus"
-    ],
-    "knownDestinations": [
-      "dest.ugarit"
-    ],
+    "knownRoutes": ["route.ugarit-cyprus"],
+    "knownDestinations": ["dest.ugarit"],
     "inventory": [
       {
         "item": "good.olive-oil",
@@ -148,6 +144,12 @@
       "node": "done"
     },
     {
+      "type": "chooseChoice",
+      "choiceId": "take-the-thanks",
+      "dialogue": "dlg.cyprus.amnit.ledger-settled",
+      "node": "force-after"
+    },
+    {
       "type": "advanceTime",
       "days": 1
     },
@@ -162,16 +164,6 @@
       "choiceId": "step-back-into-the-street",
       "dialogue": "dlg.cyprus.temple-votive",
       "node": "smoke"
-    },
-    {
-      "type": "advanceTime",
-      "days": 1
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "take-the-thanks",
-      "dialogue": "dlg.cyprus.amnit.ledger-settled",
-      "node": "force-after"
     }
   ],
   "assert": [

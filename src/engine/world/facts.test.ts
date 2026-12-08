@@ -59,7 +59,11 @@ describe('the facts ledger', () => {
     const at = state()
     const definition = index.facts.get('ugarit.gate-count')
     if (!definition) throw new Error('fixture fact missing')
-    index.facts.set('ugarit.gate-count-alt', { ...definition, id: 'ugarit.gate-count-alt', value: 9 })
+    index.facts.set('ugarit.gate-count-alt', {
+      ...definition,
+      id: 'ugarit.gate-count-alt',
+      value: 9,
+    })
 
     // Hand-written records can overlap; the ledger must say so.
     at.world.facts.push(

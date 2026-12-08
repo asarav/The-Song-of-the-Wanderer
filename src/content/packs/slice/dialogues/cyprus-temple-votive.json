@@ -91,11 +91,7 @@
           "next": "smoke"
         }
       ],
-      "beatArt": [
-        "art.cyprus.landing",
-        "art.cyprus.inn",
-        "art.cyprus.shipti-shelf"
-      ]
+      "beatArt": ["art.cyprus.landing", "art.cyprus.inn", "art.cyprus.shipti-shelf"]
     },
     "smoke": {
       "text": "The smoke goes sideways, finds the gap under the roof, and is gone. The shelf keeps its figures.\n\nNobody thanks you. The fire keeps burning, which is the only answer it gives.",
@@ -107,10 +103,7 @@
           "next": null
         }
       ],
-      "beatArt": [
-        "art.cyprus.night",
-        "art.cyprus.shipti-shelf"
-      ]
+      "beatArt": ["art.cyprus.night", "art.cyprus.shipti-shelf"]
     }
   },
   "provenance": {

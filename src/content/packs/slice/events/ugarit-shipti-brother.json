@@ -6,9 +6,7 @@
   "title": "Word from Cyprus",
   "description": "A man at the harbor is mending a net and waiting for word from his sister.",
   "scope": {
-    "destinations": [
-      "dest.ugarit"
-    ]
+    "destinations": ["dest.ugarit"]
   },
   "conditions": {
     "promiseOpen": "promise.shipti.brother"
@@ -17,10 +15,7 @@
   "major": false,
   "once": true,
   "pool": "harbor",
-  "tags": [
-    "promise",
-    "shipti"
-  ],
+  "tags": ["promise", "shipti"],
   "scene": "dlg.ugarit.shipti-brother",
   "place": "act.ugarit.harbour",
   "effects": [],

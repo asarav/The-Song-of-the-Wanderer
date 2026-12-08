@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.cyprus.shipti.inn
+dialogue: { { dialogue } }
 ---
 
 # dlg.cyprus.shipti.inn — conversation card

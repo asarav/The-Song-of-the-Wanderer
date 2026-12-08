@@ -7,11 +7,7 @@
   "description": "A sack has given way and the field men are already coming.",
   "archetype": "archetype.cargo",
   "variant": "spilled-grain",
-  "ground": [
-    "road",
-    "river",
-    "pass"
-  ],
+  "ground": ["road", "river", "pass"],
   "conditions": {
     "all": []
   },
@@ -19,10 +15,7 @@
   "major": false,
   "cooldownDays": 3,
   "pool": "road",
-  "tags": [
-    "cargo",
-    "grain"
-  ],
+  "tags": ["cargo", "grain"],
   "scene": "dlg.road.cargo",
   "sceneNode": "spilled-grain",
   "place": "anywhere",

@@ -9,16 +9,16 @@ decision).
 
 ## The comparison
 
-| | Gentle (G1) | Perilous (P1) |
-| --- | --- | --- |
-| Seed | `phase3-emar-11` | `phase3-perilous-11` |
-| Purse on landing | **60 shekels** | **24 shekels** |
-| Health | **8/8** | **6/8** |
-| Food / Water | 5 days / 5 days | 5 days / 5 days |
-| Weather line (day 1) | "Rain comes in from the sea in long gray sheets." | "A cold wind works through the streets." |
-| Opening narration | identical | identical |
-| First decision | *Go up the hill to the gate.* / *Ask the man with the tally board what oil fetches here.* / *Stand a moment, and name what I am here for.* | **identical, same order, same words** |
-| Aim options offered | *Make the crossing pay.* / *Learn what the scribes write.* / *Find a house that will stand for me.* | not reached in P1 (stopped at the first decision) |
+|                      | Gentle (G1)                                                                                                                                | Perilous (P1)                                     |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------- |
+| Seed                 | `phase3-emar-11`                                                                                                                           | `phase3-perilous-11`                              |
+| Purse on landing     | **60 shekels**                                                                                                                             | **24 shekels**                                    |
+| Health               | **8/8**                                                                                                                                    | **6/8**                                           |
+| Food / Water         | 5 days / 5 days                                                                                                                            | 5 days / 5 days                                   |
+| Weather line (day 1) | "Rain comes in from the sea in long gray sheets."                                                                                          | "A cold wind works through the streets."          |
+| Opening narration    | identical                                                                                                                                  | identical                                         |
+| First decision       | _Go up the hill to the gate._ / _Ask the man with the tally board what oil fetches here._ / _Stand a moment, and name what I am here for._ | **identical, same order, same words**             |
+| Aim options offered  | _Make the crossing pay._ / _Learn what the scribes write._ / _Find a house that will stand for me._                                        | not reached in P1 (stopped at the first decision) |
 
 ## What Perilous actually changes
 
@@ -37,12 +37,12 @@ decision).
 
 ## Marks
 
-| Branch | Class | Mark |
-| --- | --- | --- |
-| difficulty `perilous` (the unplayed setting) | **crossed** | state: difficulty `perilous`, 24 shekels, health 6/8 |
-| difficulty `gentle` | **crossed** (G1) | 60 shekels, health 8/8 |
-| first decision `name what I am here for` | **crossed in G1**, offered identically in P1 | aim flags in G1 |
-| `perilous` aim path | **cost** | P1 stopped at the first decision; the aim scene was not taken on this difficulty |
+| Branch                                       | Class                                        | Mark                                                                             |
+| -------------------------------------------- | -------------------------------------------- | -------------------------------------------------------------------------------- |
+| difficulty `perilous` (the unplayed setting) | **crossed**                                  | state: difficulty `perilous`, 24 shekels, health 6/8                             |
+| difficulty `gentle`                          | **crossed** (G1)                             | 60 shekels, health 8/8                                                           |
+| first decision `name what I am here for`     | **crossed in G1**, offered identically in P1 | aim flags in G1                                                                  |
+| `perilous` aim path                          | **cost**                                     | P1 stopped at the first decision; the aim scene was not taken on this difficulty |
 
 No bug from the comparison: the difficulty promise ("the odds the road asks of you") holds for
 resources and shows no sign of gating choices at the opening.

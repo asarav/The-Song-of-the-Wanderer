@@ -3,11 +3,7 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "context": "travel",
-  "cultures": [
-    "culture.levant.canaanite",
-    "culture.anatolia.hittite",
-    "culture.aegean.palace"
-  ],
+  "cultures": ["culture.levant.canaanite", "culture.anatolia.hittite", "culture.aegean.palace"],
   "scope": {
     "routes": [
       "route.cyprus-byblos",
@@ -23,19 +19,12 @@
     "all": []
   },
   "weight": 1,
-  "tags": [
-    "road",
-    "road-water"
-  ],
+  "tags": ["road", "road-water"],
   "text": "A boy sells water from a skin at the bend. The water is warm and tastes of the skin; nobody who buys it complains.",
-  "beatArt": [
-    "art.travel.passenger"
-  ],
+  "beatArt": ["art.travel.passenger"],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 travel dossiers, general"
-    ],
+    "sources": ["M9 travel dossiers, general"],
     "notes": "Roadside detail is authored for play; no specific event is claimed."
   }
 }

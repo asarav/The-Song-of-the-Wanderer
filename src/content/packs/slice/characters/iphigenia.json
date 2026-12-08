@@ -5,17 +5,11 @@
   "name": "Iphigenia",
   "culture": "culture.aegean.palace",
   "pronunciation": "ih-fih-jeh-NEE-ah",
-  "languages": [
-    "lang.mycenean-greek"
-  ],
+  "languages": ["lang.mycenean-greek"],
   "home": "dest.mycena",
   "tier": "local",
-  "roles": [
-    "shrine attendant"
-  ],
-  "presence": [
-    "dest.mycena"
-  ],
+  "roles": ["shrine attendant"],
+  "presence": ["dest.mycena"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],

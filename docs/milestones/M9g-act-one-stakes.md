@@ -60,52 +60,73 @@ Ugarit and Cyprus as `rumor.emar.short-count`.
 ## Tasks
 
 ### M9g-T01 — Opening
+
 - [x] `dlg.slice.opening` states the oil, the closing gate and
-  the reason to leave the mole; the dossier records where each is paid off.
+      the reason to leave the mole; the dossier records where each is paid off.
+
 ### M9g-T02 — Ugarit
+
 - [x] Harbor, palace, temple, market and scribal household each
-  have a person with work; twenty-one events and eight ambient observations carry the
-  working day.
+      have a person with work; twenty-one events and eight ambient observations carry the
+      working day.
+
 ### M9g-T03 — Cyprus
+
 - [x] Copper, the harbor community and the return that changes what
-  the traveller is for; `arc.cyprus.kinyras-share` and the copper errand pay it off.
+      the traveller is for; `arc.cyprus.kinyras-share` and the copper errand pay it off.
+
 ### M9g-T04 — Emar
+
 - [x] The inland road, the elders' court and a different way of
-  asking; the short count is the act's clearest dead end made into a choice.
+      asking; the short count is the act's clearest dead end made into a choice.
+
 ### M9g-T05 — Cast
+
 - [x] Every Act I recurring person has two wants with a stake, a
-  fear, a voice and a scene; no one waits in one spot as a dispenser.
+      fear, a voice and a scene; no one waits in one spot as a dispenser.
+
 ### M9g-T06 — Contracts and promises
+
 - [x] Every Act I errand is offered by a person,
-  has a deadline, a penalty and a handover; the temple promise is opened in the scene and
-  settled in the court.
+      has a deadline, a penalty and a handover; the temple promise is opened in the scene and
+      settled in the court.
+
 ### M9g-T07 — Rumors
+
 - [x] Three told facts travel the road; Alashiya and the Emar short
-  count are heard before they are marks on the map.
+      count are heard before they are marks on the map.
+
 ### M9g-T08 — Codex and journal
+
 - [x] Place and people entries are gated on a fact a
-  scene teaches; every journal entry is written by a scene, an event or a choice.
+      scene teaches; every journal entry is written by a scene, an event or a choice.
+
 ### M9g-T09 — Ambient
+
 - [x] Twenty-four authored observations, eight per Act I place.
+
 ### M9g-T10 — Rubric
+
 - [x] The act passes the rubric below and `pnpm story:audit`.
+
 ### M9g-T11 — Repeated openings
+
 - [x] No two passages open with the same five words. Byblos, Hattusa, Kadesh,
-  Knossos, Mycenae, Pylos and Rhodes each open on their own room, object and stake;
-  `prose:lint` treats a repeated opening as an error and
-  `tools/prose-lint.test.ts` holds a duplicated opening as a fixture.
+      Knossos, Mycenae, Pylos and Rhodes each open on their own room, object and stake;
+      `prose:lint` treats a repeated opening as an error and
+      `tools/prose-lint.test.ts` holds a duplicated opening as a fixture.
 
 ## Acceptance
 
 - [x] The opening can be described in three sentences: a trader wants a market for two
-  jars of oil and a name; the gate shuts at dark; the hill, the price or the aim decides
-  what the first day is for.
+      jars of oil and a name; the gate shuts at dark; the hill, the price or the aim decides
+      what the first day is for.
 - [x] Ugarit, Cyprus and Emar each have at least one person whose life continues without
-  the player (Amnit's ledger, Kinyras's share, Bēlessunu's count) and one thing that can
-  only be learned there (the Ugarit archive, the Cypriot copper scale, the Emar court).
+      the player (Amnit's ledger, Kinyras's share, Bēlessunu's count) and one thing that can
+      only be learned there (the Ugarit archive, the Cypriot copper scale, the Emar court).
 - [x] A player can name one choice, one person and one changed place after the act.
 - [x] `pnpm story:check`, `pnpm story:audit` and `pnpm prose:lint` pass; `prose:lint`
-  reports no errors and no warnings, and a duplicated opening fails it.
+      reports no errors and no warnings, and a duplicated opening fails it.
 
 ## The gate
 

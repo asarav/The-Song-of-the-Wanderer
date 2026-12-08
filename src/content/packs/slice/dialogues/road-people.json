@@ -6,10 +6,7 @@
   "nodes": {
     "starving-family": {
       "text": "A woman sits at the edge of the road with two children and a folded mat. The mat is what they carried. She does not hold out her hand; she asks whether the road ahead has water, and waits for the answer.\n\nThe smaller child watches your load, not your face.",
-      "beatArt": [
-        "art.travel.bread-boy",
-        "art.travel.passenger"
-      ],
+      "beatArt": ["art.travel.bread-boy", "art.travel.passenger"],
       "choices": [
         {
           "text": "Share what bread you have.",
@@ -56,10 +53,7 @@
     },
     "lost-child": {
       "text": "A boy stands in the wheel-rut with his mouth open. He says a name, then another name, and looks past you down the road when neither is answered.\n\nA cart has gone on ahead. You can see its dust.",
-      "beatArt": [
-        "art.travel.child-stern",
-        "art.travel.words"
-      ],
+      "beatArt": ["art.travel.child-stern", "art.travel.words"],
       "choices": [
         {
           "text": "Walk him to the cart.",
@@ -89,16 +83,19 @@
     },
     "driver-parcel": {
       "text": "A driver has set down a parcel wrapped in cloth and is arguing with a man who wants to look inside it. The driver sees you and asks you to say what you saw: the parcel was sealed when he took it, and he will swear to that.\n\nThe other man has a stick and no hurry.",
-      "beatArt": [
-        "art.travel.cargo-lashing",
-        "art.travel.passenger"
-      ],
+      "beatArt": ["art.travel.cargo-lashing", "art.travel.passenger"],
       "choices": [
         {
           "text": "Say the parcel was sealed.",
           "effects": [
             {
               "flag": "testified.parcel-sealed"
+            },
+            {
+              "grantKnack": {
+                "id": "knack.pace",
+                "reason": "The driver walks beside you a mile and sets a pace you can hold"
+              }
             }
           ],
           "next": "after",
@@ -122,9 +119,7 @@
     },
     "after": {
       "text": "The road takes you up again. Behind you the voices go on, or stop; you do not turn to learn which.",
-      "beatArt": [
-        "art.travel.words"
-      ],
+      "beatArt": ["art.travel.words"],
       "choices": [
         {
           "text": "Keep walking.",

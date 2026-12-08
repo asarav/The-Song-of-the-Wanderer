@@ -443,11 +443,23 @@ describe('script words', () => {
 })
 
 describe('dialogue definition of done', () => {
+  it('counts a destination landfall scene as reachable', async () => {
+    const index = {
+      dialogues: new Map([['dlg.test.arrival', { id: 'dlg.test.arrival', nodes: {} }]]),
+      routes: new Map(),
+      events: new Map([
+        ['evt.test.arrival', { id: 'evt.test.arrival', scene: 'dlg.test.arrival' }],
+      ]),
+      destinations: new Map([['dest.test', { id: 'dest.test', onArrival: 'evt.test.arrival' }]]),
+      byId: new Map(),
+    } as unknown as ContentIndex
+
+    await expect(findDialogueDodIssues(index)).resolves.toEqual([])
+  })
+
   it('refuses a dialogue no scenario reaches and no baseline reasons', async () => {
     const index = {
-      dialogues: new Map([
-        ['dlg.test.unscripted', { id: 'dlg.test.unscripted', nodes: {} }],
-      ]),
+      dialogues: new Map([['dlg.test.unscripted', { id: 'dlg.test.unscripted', nodes: {} }]]),
       byId: new Map(),
     } as unknown as ContentIndex
     const issues = await findDialogueDodIssues(index)

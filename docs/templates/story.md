@@ -1,5 +1,5 @@
 ---
-id: {{id}}
+id: { { id } }
 status: draft
 scenes: []
 characters: []

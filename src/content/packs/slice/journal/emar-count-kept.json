@@ -9,8 +9,5 @@
     "sources": [],
     "notes": "The player's own note about a refusal."
   },
-  "beatArt": [
-    "art.emar.temple",
-    "art.emar.belessunu"
-  ]
+  "beatArt": ["art.emar.temple", "art.emar.belessunu"]
 }

@@ -4,12 +4,12 @@ status: draft
 
 # The road and the threads
 
-**Status:** working design, approved direction · 2026-12-04
+**Status:** current generated-travel design · 2026-12-04; M9b closed, M9f implemented
 **Decision:** [ADR-0046](../DECISIONS/ADR-0046-the-road-is-an-event-chain.md)
 **Related:** [Ways through](ways-through.md) · [Stakes and provisioning](stakes-and-provisioning.md) · [Aims and means](aims-and-means.md)
 
 This document turns the design direction into a buildable grammar. It is working
-material, not canon, until the M9b tasks land and the slice confirms it.
+material, not canon; M9f and `road:audit` now implement it.
 
 ## 1. The loop
 
@@ -56,14 +56,14 @@ An encounter is an authored scene with a situation, not a random fight. The scen
   guide. The ask is visible before the player chooses.
 - **Two or three routes.** Each route reads an existing mean and names its cost:
 
-| Route | Reads | Typical cost | What it can leave |
-| --- | --- | --- | --- |
-| Talk | language tier, custom, standing, relationship | time, a promise, a lie's later cost | a rumour, a return address, a favour |
-| Pay | silver, goods, credit | silver or cargo | a debt, a receipt, a resentful witness |
-| Stand | reserve, gear, retinue, fear | reserve, injury, cargo, a feud | respect, a scar, a patrol's attention |
-| Run | reserve, route knowledge, load | cargo, days, a lost animal | escape, a story, a damaged reputation |
-| Craft | knack, tool, repair, sailing | time, a tool, damage | a repair, a shortcut, a useful object |
-| Know | language, culture, fact, route | prior learning or a document | access, a name, a corrected rumour |
+| Route | Reads                                         | Typical cost                        | What it can leave                      |
+| ----- | --------------------------------------------- | ----------------------------------- | -------------------------------------- |
+| Talk  | language tier, custom, standing, relationship | time, a promise, a lie's later cost | a rumour, a return address, a favour   |
+| Pay   | silver, goods, credit                         | silver or cargo                     | a debt, a receipt, a resentful witness |
+| Stand | reserve, gear, retinue, fear                  | reserve, injury, cargo, a feud      | respect, a scar, a patrol's attention  |
+| Run   | reserve, route knowledge, load                | cargo, days, a lost animal          | escape, a story, a damaged reputation  |
+| Craft | knack, tool, repair, sailing                  | time, a tool, damage                | a repair, a shortcut, a useful object  |
+| Know  | language, culture, fact, route                | prior learning or a document        | access, a name, a corrected rumour     |
 
 - **No dead end.** Every route has an outcome line. A failed stand or run is a change of
   situation, not a game-over. It can cost reserve, cargo, days, a relationship or a route,
@@ -80,20 +80,23 @@ The journey shows **Health** (one body bar) and **Food** and **Water** (each mea
 days). The supplies are spent when a leg begins, not ticked every day: departure pays the
 first leg, and the previous leg's last day pays the next one, so the last leg is paid before
 arrival rather than on it. Water is the thinner count — every self-provisioned leg costs one
-Food day and two Water days — so water runs out first while both stay day-counts. At zero,
-starvation or thirst becomes a named condition with a stated health cost and a visible
-penalty on the next leg. Health reaching zero is an authored collapse or return, not a
-death screen.
+Food day and two Water days — so water runs out first while both stay day-counts. At zero
+Food, carried grain is opened a measure at a time, only as far as the shortfall needs, and
+the road says so; starvation begins only when Food and grain are both gone, and thirst at
+zero Water. Either is a named condition with a stated health cost and a visible penalty
+on the next leg. Health reaching zero is an authored collapse or return, not a death
+screen.
 
 A leg can ask:
 
-- **Ration** — spend grain or water; no scene, a small day cost.
+- **Ration** — eat from Food; a shortfall opens carried grain as the last resort. No scene
+  and no manual conversion.
 - **Hunt** — spend a day; a craft/reserve check; result is meat, a skin, a delay or an
   encounter with something else.
 - **Gather** — spend a day; find water, fodder, fruit, reeds or nothing.
 - **Buy** — pay a caravan, a well-keeper or a village; the price is visible.
 - **Ask** — use a relationship or a custom; cost is a favour or a story.
-- **Press on** — save a day, risk reserve or an affliction.
+- **Press on** — save a day, risk Health or an affliction.
 
 Health is the one body bar. A failed hunt costs health, food or days; it does not create a
 second body meter. The road should make the player ask “can I afford the detour?”, not
@@ -103,7 +106,7 @@ every mouthful.
 The first road-work implementation is four choices in the Journey screen, each spending a
 day: **Hunt**, **Gather**, **Make camp** and **Cook the game**. Foraging turns a hunt into
 meat; Wayfinding turns a gather into a seep. A failed hunt or a dry well still changes the
-situation: it adds one day-count to the *next* leg instead of ending the run. Camp can be
+situation: it adds one day-count to the _next_ leg instead of ending the run. Camp can be
 made once per crossing and sometimes draws other travellers to the fire. Cooking turns
 road game into three Food; there is no separate hunger meter and no parallel inventory.
 
@@ -113,19 +116,20 @@ A route mode may declare `suppliedBy: "carrier"`. On such a passage the shipmast
 provisions the traveller: the leg costs `0` Food and `0` Water, and the traveller’s own
 day-counts are not spent at the boundary. This is responsibility, not a discount — the
 cost lives with the person who took the passenger on. A self-supplied mode spends the
-traveller’s own Food and Water at departure and at each leg boundary. The distinction is a
-field on the authored mode, so a new passage does not need a branch in the screen.
+traveller’s own Food and Water at each leg boundary; a shortfall opens carried grain as the
+last resort, never at boarding (ADR-0080). The distinction is a field on the authored mode,
+so a new passage does not need a branch in the screen.
 
 ### How stakes level with skill
 
 A small road-skill set changes the odds and the cost, visibly:
 
-| Skill | What it changes |
-| --- | --- |
-| Foraging | Finds water or food on a gather/hunt scene; reduces the day cost of a failed search |
-| Wayfinding | Opens a cheaper or safer leg; reveals a shortcut or a dry-road warning |
-| Watch | Reduces theft, ambush or night loss; turns a surprise into a choice |
-| Parley | Improves the talk route with patrols, marauders and officials; lowers a bribe or a demand |
+| Skill      | What it changes                                                                           |
+| ---------- | ----------------------------------------------------------------------------------------- |
+| Foraging   | Finds water or food on a gather/hunt scene; reduces the day cost of a failed search       |
+| Wayfinding | Opens a cheaper or safer leg; reveals a shortcut or a dry-road warning                    |
+| Watch      | Reduces theft, ambush or night loss; turns a surprise into a choice                       |
+| Parley     | Improves the talk route with patrols, marauders and officials; lowers a bribe or a demand |
 
 Existing knacks can stand in for a skill where the fiction fits. Skills improve through
 authored training, a mentor, a job or a significant success, not a repeatable grind. The
@@ -171,7 +175,8 @@ the player the Frontier/Caravaneer board they need.
 
 The town board is the same view filtered to the current destination. It shows at most five
 open or waiting threads, each with one next line and one return address; the rest are
-behind a fold. More questlines live in more ports, not in one longer board.
+reported as a count, not expanded into a longer board. More questlines live in more ports,
+not in one longer board.
 
 ### The questline rule
 
@@ -195,9 +200,15 @@ step. **Caravaneer** is the reference for a board small enough to read. The game
 first's clarity and the second's size, and neither one's volume for its own sake.
 [ADR-0049](../DECISIONS/ADR-0049-questlines-are-capped-threads.md) records the rule.
 
-The first slice of the ledger is the Journal's **Threads** tab: a derived view over
-contracts, promises and running arcs. The town board is the same view with a narrower
-filter; the road strip is still to be built.
+The Journal's **Threads** tab is a master-detail ledger over contracts, promises and
+running arcs. It opens on the active work when any exists, and narrows the same derived
+list with **Active**, **Here**, **Done** and **All**, plus a title/person/place search.
+The selected thread carries its next step, giver, return place, last change and authored
+deadline in one reading; when the return place is elsewhere, **Show on map** closes the
+Journal and opens the world chart there. The town board is the same view with a narrower
+filter; the road strip is still to be built. An arc enters the ledger only after a beat
+has been presented; the director's offscreen opening is not a visible quest, and an older
+save that already knows the owner keeps that row.
 
 ## 7. Conversations
 
@@ -232,23 +243,23 @@ world changes and the road does not, the phase work is not finished.
 
 ## 9. What this reuses and what it changes
 
-| Reuse | Change |
-| --- | --- |
-| Route segments, waypoints, services | A route becomes a leg plan; the crossing is no longer one cutscene |
-| Storylets, conditions, scopes, cooldowns | Leg decks use the same event shape; no new encounter entity |
-| Situations and the five families | Road encounters use the same grammar and exit rule |
-| Health, food, water, goods, prices | One health bar; supplies counted in days and spent at leg boundaries |
-| Contracts, promises, obligations, arcs, journal | A derived Thread ledger gives one view over them |
-| Phases, rumours, faction standing | They select and alter road events |
-| Dialogue graph | Topic hubs with return choices; no terminal probes |
+| Reuse                                           | Change                                                               |
+| ----------------------------------------------- | -------------------------------------------------------------------- |
+| Route segments, waypoints, services             | A route becomes a leg plan; the crossing is no longer one cutscene   |
+| Storylets, conditions, scopes, cooldowns        | Leg decks use the same event shape; no new encounter entity          |
+| Situations and the five families                | Road encounters use the same grammar and exit rule                   |
+| Health, food, water, goods, prices              | One health bar; supplies counted in days and spent at leg boundaries |
+| Contracts, promises, obligations, arcs, journal | A derived Thread ledger gives one view over them                     |
+| Phases, rumours, faction standing               | They select and alter road events                                    |
+| Dialogue graph                                  | Topic hubs with return choices; no terminal probes                   |
 
-| Retire or fold | Reason |
-| --- | --- |
-| “Travel is a fare and a cutscene” | The road must carry story |
-| `encountersPerJourney` as the only road shape | It cannot express legs, places or survival choices |
-| A separate quest log with objectives | Duplicates contracts and arcs |
-| Any combat screen, HP or stat block | Not this game; force is an authored cost |
-| A per-step hunger/thirst meter | One health bar and two day-counts carry the tension without bookkeeping |
+| Retire or fold                                | Reason                                                                  |
+| --------------------------------------------- | ----------------------------------------------------------------------- |
+| “Travel is a fare and a cutscene”             | The road must carry story                                               |
+| `encountersPerJourney` as the only road shape | It cannot express legs, places or survival choices                      |
+| A separate quest log with objectives          | Duplicates contracts and arcs                                           |
+| Any combat screen, HP or stat block           | Not this game; force is an authored cost                                |
+| A per-step hunger/thirst meter                | One health bar and two day-counts carry the tension without bookkeeping |
 
 ## 10. The map is the home surface
 
@@ -275,11 +286,11 @@ and the quarter reading names the people in a building and lets the player speak
 
 ### What the reference UIs differ in, and what stays
 
-| Reference | Taken | Left, and why |
-| --- | --- | --- |
-| Caravaneer 2 | The world map and the town map, one place panel, the next stop at a glance | A price list at a town not yet traded in: here a market's prices are the traveller's knowledge, learned by standing in it or told by someone who has come from there, and a hover only repeats what was seen or told (ADR-0004, ADR-0051) |
-| Frontier and Space Trader | The map first, and one compact row of the next destinations | Buying and selling stay in the market, where a quantity and a quote live; the card's figure is a hint, not a transaction |
-| All three | The map as the home surface | The People, Journal and Codex screens stay: the map answers “where”, not “who am I”, and a portrait or a language is not a place |
+| Reference                 | Taken                                                                      | Left, and why                                                                                                                                                                                                                             |
+| ------------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Caravaneer 2              | The world map and the town map, one place panel, the next stop at a glance | A price list at a town not yet traded in: here a market's prices are the traveller's knowledge, learned by standing in it or told by someone who has come from there, and a hover only repeats what was seen or told (ADR-0004, ADR-0051) |
+| Frontier and Space Trader | The map first, and one compact row of the next destinations                | Buying and selling stay in the market, where a quantity and a quote live; the card's figure is a hint, not a transaction                                                                                                                  |
+| All three                 | The map as the home surface                                                | The People, Journal and Codex screens stay: the map answers “where”, not “who am I”, and a portrait or a language is not a place                                                                                                          |
 
 Two menu rows were cannibalised and one was kept. The direct-crossings strip is retired:
 the marks themselves are the choices. A chosen place's trade and threads read in its

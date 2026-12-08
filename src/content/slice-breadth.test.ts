@@ -18,7 +18,9 @@ const dialogues = [
   'dlg.cyprus.harbour.net',
 ] as const
 
-function context(input: { location?: string; items?: { item: string; quantity: number }[] } = {}): KernelContext {
+function context(
+  input: { location?: string; items?: { item: string; quantity: number }[] } = {},
+): KernelContext {
   const state = createInitialState({
     seed: 'slice-breadth',
     location: input.location ?? 'dest.ugarit',
@@ -130,7 +132,10 @@ describe('slice breadth', () => {
       for (const choice of node.choices) {
         expect(choice.text.trim().length).toBeGreaterThan(0)
         if (choice.next) {
-          expect(dialogue.nodes[choice.next], `${dialogueId}:${nodeId} -> ${choice.next}`).toBeDefined()
+          expect(
+            dialogue.nodes[choice.next],
+            `${dialogueId}:${nodeId} -> ${choice.next}`,
+          ).toBeDefined()
           queue.push(choice.next)
         }
       }
@@ -174,11 +179,16 @@ describe('slice breadth', () => {
   })
 
   it('spends the oil, warms Ada, and puts the blade on the shelf', () => {
-    const ctx = context({ location: 'dest.cyprus', items: [{ item: 'good.olive-oil', quantity: 1 }] })
+    const ctx = context({
+      location: 'dest.cyprus',
+      items: [{ item: 'good.olive-oil', quantity: 1 }],
+    })
     expect(startDialogue(ctx, 'dlg.cyprus.yard.pouring')).toBeNull()
     play(ctx, [0, 0, 0, 0, 0])
     expect(ctx.state.narrative.pending).toBeNull()
-    expect(ctx.state.player.inventory.find((stack) => stack.item === 'good.olive-oil')).toBeUndefined()
+    expect(
+      ctx.state.player.inventory.find((stack) => stack.item === 'good.olive-oil'),
+    ).toBeUndefined()
     expect(ctx.state.player.flags['ada.votive']).toBe(true)
     assertJournal(ctx, 'journal.slice.votive')
   })

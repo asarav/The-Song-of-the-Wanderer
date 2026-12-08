@@ -17,10 +17,7 @@
         "tier": "basic"
       }
     },
-    "knownDestinations": [
-      "dest.ugarit",
-      "dest.cyprus"
-    ],
+    "knownDestinations": ["dest.ugarit", "dest.cyprus"],
     "inventory": [
       {
         "item": "good.grain",
@@ -56,6 +53,10 @@
     {
       "path": "narrative.pending",
       "equals": null
+    },
+    {
+      "path": "player.knacks.0.id",
+      "equals": "knack.road-fare"
     }
   ]
 }

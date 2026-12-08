@@ -7,9 +7,7 @@
   "nodes": {
     "return": {
       "text": "Ahat-milku stands at the ford with the first count on a waxed board and the water already over the stepping stones. \"You came back,\" she says. \"The crossing you paid for is not the crossing in front of you. The river has been working too.\"",
-      "beatArt": [
-        "art.kadesh.ahat-milku"
-      ],
+      "beatArt": ["art.kadesh.ahat-milku"],
       "choices": [
         {
           "id": "carry-forward",

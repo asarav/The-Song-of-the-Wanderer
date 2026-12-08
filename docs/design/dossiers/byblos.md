@@ -13,13 +13,13 @@ M9-T03–T06 work. Where a section is thin, it says so.
 
 ## 1. People and social roles
 
-| Role | Attested? | Notes |
-|---|---|---|
-| Harbor broker | reconstructed | Buys and sells cargo by weight; keeps a written list and a second, spoken list. |
-| Cedar crews | documented | Fell, trim and float cedar; work is seasonal and organized by crews rather than a single guild. |
-| Temple households | plausible | Serve the city goddess, keep offerings, and lend authority to oaths and storage. |
-| Scribes and clerks | documented | Write Akkadian and local alphabetic script; a clerk at the landing may serve the palace or a merchant house. |
-| Porters and boatmen | reconstructed | Move cargo between mole, warehouse and market; their knowledge of the town is a practical map. |
+| Role                | Attested?     | Notes                                                                                                        |
+| ------------------- | ------------- | ------------------------------------------------------------------------------------------------------------ |
+| Harbor broker       | reconstructed | Buys and sells cargo by weight; keeps a written list and a second, spoken list.                              |
+| Cedar crews         | documented    | Fell, trim and float cedar; work is seasonal and organized by crews rather than a single guild.              |
+| Temple households   | plausible     | Serve the city goddess, keep offerings, and lend authority to oaths and storage.                             |
+| Scribes and clerks  | documented    | Write Akkadian and local alphabetic script; a clerk at the landing may serve the palace or a merchant house. |
+| Porters and boatmen | reconstructed | Move cargo between mole, warehouse and market; their knowledge of the town is a practical map.               |
 
 ## 2. Food and drink
 
@@ -78,19 +78,19 @@ M9-T03–T06 work. Where a section is thin, it says so.
 - No destruction or collapse is staged in this phase.
 - The phase table does not claim a political event in 1185; that date is a play boundary.
 
-| Phase | From | To | What changes here | Evidence |
-|---|---|---|---|---|
+| Phase                 | From       | To         | What changes here                                                                                                    | Evidence                                                     |
+| --------------------- | ---------- | ---------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | `phase.levant.height` | 1230-01-01 | 1185-01-01 | The road opening: the destination is reachable, its market and passage work, and its wider cast is not yet authored. | Phase boundary is a play convention, not a historical event. |
 
 ## 9. Recurring characters and visitors
 
 These are planned briefs, not authored runtime characters in this pass.
 
-| Name | Role | Lives/visits | Arc potential |
-|---|---|---|---|
-| Abiram | Harbor broker | resident | A cedar debt that is older than the current clerk; three routes: pay, witness, refuse. |
-| Elishat | Temple singer | resident | Knows which oaths were sworn and which were only spoken; potential witness. |
-| Sakarbaal | Cedar crew master | visits seasonally | His crew's contract is the source of the debt; may leave before it is settled. |
+| Name      | Role              | Lives/visits      | Arc potential                                                                          |
+| --------- | ----------------- | ----------------- | -------------------------------------------------------------------------------------- |
+| Abiram    | Harbor broker     | resident          | A cedar debt that is older than the current clerk; three routes: pay, witness, refuse. |
+| Elishat   | Temple singer     | resident          | Knows which oaths were sworn and which were only spoken; potential witness.            |
+| Sakarbaal | Cedar crew master | visits seasonally | His crew's contract is the source of the debt; may leave before it is settled.         |
 
 ## 10. Sensory identity
 
@@ -113,12 +113,12 @@ These are planned briefs, not authored runtime characters in this pass.
 
 ## Evidence ledger
 
-| Claim | Category | Source | Notes |
-|---|---|---|---|
-| The place existed and was occupied in the Late Bronze Age | documented | Excavation and survey literature, general | The destination is not invented. |
-| The route connection is plausible for this period | strongly-supported / plausible | See the route provenance | Exact schedules, fares and services are game abstraction. |
-| Prices, crowd sizes and individual biographies | fictional | none | Authored for play; not historical claims. |
-| Local cult names and political arrangements | partly unresolved | See open questions | The dossier avoids filling gaps with false certainty. |
+| Claim                                                     | Category                       | Source                                    | Notes                                                     |
+| --------------------------------------------------------- | ------------------------------ | ----------------------------------------- | --------------------------------------------------------- |
+| The place existed and was occupied in the Late Bronze Age | documented                     | Excavation and survey literature, general | The destination is not invented.                          |
+| The route connection is plausible for this period         | strongly-supported / plausible | See the route provenance                  | Exact schedules, fares and services are game abstraction. |
+| Prices, crowd sizes and individual biographies            | fictional                      | none                                      | Authored for play; not historical claims.                 |
+| Local cult names and political arrangements               | partly unresolved              | See open questions                        | The dossier avoids filling gaps with false certainty.     |
 
 ## Open questions
 

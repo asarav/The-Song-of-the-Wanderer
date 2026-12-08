@@ -19,14 +19,7 @@
       "abi",
       "nebet"
     ],
-    "theophoric": [
-      "ilu",
-      "baal",
-      "yam",
-      "mot",
-      "shapsh",
-      "kotar"
-    ],
+    "theophoric": ["ilu", "baal", "yam", "mot", "shapsh", "kotar"],
     "pattern": "A short household or trade name, sometimes joined to the name of a power: the town writes a person the way it writes a jar, by what the household is known for.",
     "exceptions": []
   },
@@ -135,23 +128,11 @@
       "text": "Silver by weight, counted in shekels at the gate and in the palace's own units in the accounts."
     }
   ],
-  "festivals": [
-    "obs.levant.first-fruits",
-    "obs.levant.harbor-market-day"
-  ],
-  "art": [
-    "work.levant.gate-inscription"
-  ],
-  "music": [
-    "work.levant.hymn-ninshubur",
-    "work.levant.lament-for-the-inland"
-  ],
-  "literature": [
-    "work.levant.hymn-ninshubur"
-  ],
-  "religions": [
-    "religion.levant.coastal"
-  ],
+  "festivals": ["obs.levant.first-fruits", "obs.levant.harbor-market-day"],
+  "art": ["work.levant.gate-inscription"],
+  "music": ["work.levant.hymn-ninshubur", "work.levant.lament-for-the-inland"],
+  "literature": ["work.levant.hymn-ninshubur"],
+  "religions": ["religion.levant.coastal"],
   "provenance": {
     "confidence": "plausible",
     "sources": [

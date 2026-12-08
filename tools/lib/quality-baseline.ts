@@ -22,7 +22,7 @@ export interface FindingLike {
   /** Coverage calls this `area`; copy calls it `rule`. */
   rule: string
   entity: string
-  node?: string
+  node?: string | undefined
   message: string
 }
 
@@ -30,7 +30,7 @@ export interface BaselineEntry {
   tool: string
   rule: string
   entity: string
-  node?: string
+  node?: string | undefined
   message: string
   reason: string
   reviewBy: string
@@ -145,10 +145,7 @@ export function renderBaseline(baseline: BaselineFile): string {
   return `${JSON.stringify({ version: 1, entries: baseline.entries }, null, 2)}\n`
 }
 
-export async function saveBaseline(
-  baseline: BaselineFile,
-  path = BASELINE_PATH,
-): Promise<void> {
+export async function saveBaseline(baseline: BaselineFile, path = BASELINE_PATH): Promise<void> {
   await writeFile(path, renderBaseline(baseline))
 }
 

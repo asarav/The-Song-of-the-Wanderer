@@ -111,11 +111,7 @@ for (const gate of gates) {
   if (!refused.rejected) bad(`${gate.id} did not refuse at low honor without an escape`)
   const escape = open[0]
   if (escape) {
-    const passed = reduce(
-      low,
-      { type: 'honorGate', gate: gate.id, escape: escape.id },
-      index,
-    )
+    const passed = reduce(low, { type: 'honorGate', gate: gate.id, escape: escape.id }, index)
     if (passed.rejected) bad(`${gate.id} refused its authored escape: ${passed.rejected.reason}`)
     if (!passed.state.player.flags[`honor.gate.${gate.id}`]) {
       bad(`${gate.id} did not record its authored way around`)
@@ -130,7 +126,9 @@ for (let honor = 0; honor <= 100; honor += 1) {
   if (bands.at(-1)?.band !== band) bands.push({ band, at: honor })
 }
 const thresholds = Object.fromEntries(
-  gates.map((gate) => [gate.id, gate.requires]).sort(([a], [b]) => String(a).localeCompare(String(b))),
+  gates
+    .map((gate) => [gate.id, gate.requires])
+    .sort(([a], [b]) => String(a).localeCompare(String(b))),
 )
 const doc = readFileSync('docs/design/honor.md', 'utf8')
 const fenced = doc.match(/```json honor-tables\n([\s\S]*?)```/)
@@ -172,7 +170,7 @@ if (restitutionGate) {
 
   const refusing = reduce(
     state,
-    { type: 'honorGate', gate: restitutionGate.id, escape: escape?.id },
+    { type: 'honorGate', gate: restitutionGate.id, ...(escape ? { escape: escape.id } : {}) },
     index,
   )
   if (!refusing.rejected) bad('a gate with no silver was passed anyway')

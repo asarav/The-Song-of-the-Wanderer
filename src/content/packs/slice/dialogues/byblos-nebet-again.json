@@ -7,9 +7,7 @@
   "nodes": {
     "return": {
       "text": "Nebet has the first tally open on the bench and a second tablet under her thumb. \"You came back,\" she says, not looking up. \"The first count is not wrong. It is only finished. If you write the second, write it against the first.\"",
-      "beatArt": [
-        "art.byblos.nebet"
-      ],
+      "beatArt": ["art.byblos.nebet"],
       "choices": [
         {
           "id": "write-against",

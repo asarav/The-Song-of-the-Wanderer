@@ -52,11 +52,7 @@ describe('wild places', () => {
 
   it('forage feeds and hunt sells, the same way twice', () => {
     const foraged = resolveWildAction(def, 'forage', new RngCursor(start('wild-gather-1').rng))
-    const foragedAgain = resolveWildAction(
-      def,
-      'forage',
-      new RngCursor(start('wild-gather-1').rng),
-    )
+    const foragedAgain = resolveWildAction(def, 'forage', new RngCursor(start('wild-gather-1').rng))
     const hunted = resolveWildAction(def, 'hunt', new RngCursor(start('wild-gather-1').rng))
 
     expect(foraged).toEqual(foragedAgain)

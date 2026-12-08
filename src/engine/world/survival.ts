@@ -58,15 +58,14 @@ function terrainPace(route: RouteDef): number {
  * ground makes a road faster and a pass slower. A horse or the pace knack gives a
  * better day's travel without inventing a second road.
  */
-export function plannedDays(
-  state: GameState,
-  route: RouteDef,
-  mode: TravelModeDef,
-): number {
+export function plannedDays(state: GameState, route: RouteDef, mode: TravelModeDef): number {
   if (!route.distance || !mode.pace) return mode.days
   const knack = knackHeld(state, 'knack.pace') ? 1.2 : 1
   const pace = Math.max(0.1, mode.pace * terrainPace(route) * knack)
-  return Math.max(1, Math.ceil(route.distance / pace))
+  // A road at 1.2 pace and 43.2 leagues lands on exactly twelve days in decimal, but
+  // binary arithmetic can produce 12.000000000000002. Round that edge down; a real
+  // fraction still rounds up to the next day.
+  return Math.max(1, Math.ceil(route.distance / pace - 1e-9))
 }
 
 /** The content's cost for one leg, after the knacks the road has taught. */
@@ -83,13 +82,60 @@ export function legCost(
   const authored = asCost(segment?.supplies ?? mode.supplies)
   // Foraging and Wayfinding are existing knacks wired to the existing economy:
   // they reduce the leg without inventing a second skill or a parallel perk.
-  const food = knackHeld(state, 'knack.foraging')
-    ? Math.max(0, authored.food - 1)
-    : authored.food
+  const food = knackHeld(state, 'knack.foraging') ? Math.max(0, authored.food - 1) : authored.food
   const water = knackHeld(state, 'knack.wayfinding')
     ? Math.max(0, authored.water - 1)
     : authored.water
   return { food, water }
+}
+
+/** The cargo good the world treats as the last-resort food reserve. */
+export const GRAIN_ITEM = 'good.grain'
+
+/** Measures of grain still in the hold, whatever their market purpose. */
+export function grainInHold(state: GameState): number {
+  return state.player.inventory.find((entry) => entry.item === GRAIN_ITEM)?.quantity ?? 0
+}
+
+/** Food available before the grain reserve is opened: prepared days plus measures. */
+export function foodReserve(state: GameState): number {
+  return state.player.food + grainInHold(state)
+}
+
+/**
+ * Spend one leg's or one rest's supplies.
+ *
+ * Food is prepared days first. Only when those do not cover the cost does the traveller
+ * open carried grain, one measure per missing Food day. Grain is never consumed while
+ * prepared Food is sufficient, and it is never a market conversion: this function is
+ * the single owner of that rule. If grain remains after the spend, Food reaching zero
+ * is a reserve state, not hunger; the health condition is applied only when both are
+ * gone (see `supplyChanged`).
+ */
+export function spendSupplies(ctx: KernelContext, cost: SupplyCost, reason: 'leg' | 'rest'): void {
+  const wantFood = Math.max(0, cost.food)
+  const wantWater = Math.max(0, cost.water)
+  const missing = Math.max(0, wantFood - ctx.state.player.food)
+  const opened = Math.min(grainInHold(ctx.state), missing)
+
+  if (opened > 0) {
+    // Add the opened days before removing the measures so the food treatment clears
+    // hunger in the same step; the final spend decides whether hunger returns.
+    applyEffects([{ food: opened }], ctx)
+    applyEffects([{ items: { item: GRAIN_ITEM, quantity: -opened } }], ctx)
+  }
+  if (wantFood > 0) applyEffects([{ food: -wantFood }], ctx)
+  if (wantWater > 0) applyEffects([{ water: -wantWater }], ctx)
+
+  if (opened > 0) {
+    ctx.events.push({
+      type: 'GrainOpened',
+      measures: opened,
+      food: ctx.state.player.food,
+      grain: grainInHold(ctx.state),
+      reason,
+    })
+  }
 }
 
 /**
@@ -124,9 +170,7 @@ export function planLegs(
   return segments.map((segment, index) => {
     passed += weights[index] ?? 1
     const endsAt =
-      index === segments.length - 1
-        ? arrival
-        : departDay + Math.round((passed / total) * days)
+      index === segments.length - 1 ? arrival : departDay + Math.round((passed / total) * days)
     return {
       id: segment.id,
       name: segment.name,
@@ -146,7 +190,7 @@ export interface RoadActionOption {
   cost: string
   risk: string
   available: boolean
-  reason?: string
+  reason?: string | undefined
 }
 
 function flagNumber(state: GameState, name: string): number {
@@ -240,7 +284,8 @@ export function performSurvivalAction(ctx: KernelContext, action: RoadActionId):
       food: ctx.state.player.food,
       water: ctx.state.player.water,
       health: ctx.state.player.health,
-      outcome: 'Wayfinding finds the seep behind the rocks. You fill the skins and carry a little food.',
+      outcome:
+        'Wayfinding finds the seep behind the rocks. You fill the skins and carry a little food.',
     })
     return null
   }
@@ -248,17 +293,15 @@ export function performSurvivalAction(ctx: KernelContext, action: RoadActionId):
   if (action === 'cook') {
     if (flagNumber(ctx.state, 'road.game') < 1) return 'There is no game to cook.'
     spendDay()
-    applyEffects(
-      [{ food: 3 }, { flag: { name: 'road.game', value: 0 } }],
-      ctx,
-    )
+    applyEffects([{ food: 3 }, { flag: { name: 'road.game', value: 0 } }], ctx)
     ctx.events.push({
       type: 'SurvivalAction',
       action,
       food: ctx.state.player.food,
       water: ctx.state.player.water,
       health: ctx.state.player.health,
-      outcome: 'The boar is cooked over the fire. There is enough for the boat and a little left over.',
+      outcome:
+        'The boar is cooked over the fire. There is enough for the boat and a little left over.',
     })
     return null
   }
@@ -267,10 +310,7 @@ export function performSurvivalAction(ctx: KernelContext, action: RoadActionId):
     return 'You have already made camp on this crossing.'
   }
   spendDay()
-  applyEffects(
-    [{ health: 1 }, { flag: { name: 'road.camped', value: 1 } }],
-    ctx,
-  )
+  applyEffects([{ health: 1 }, { flag: { name: 'road.camped', value: 1 } }], ctx)
   const shared = ctx.rng.chance('narrative', 0.4)
   if (shared) {
     applyEffects([{ food: 1 }, { water: 1 }], ctx)

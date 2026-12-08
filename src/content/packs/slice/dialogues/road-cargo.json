@@ -6,10 +6,7 @@
   "nodes": {
     "shifted-load": {
       "text": "The load has shifted in the night. One side of the cart sits lower, and the driver is standing in the road with his hands open, looking at the rope and saying nothing.\n\nThe oxen wait. They are not concerned.",
-      "beatArt": [
-        "art.travel.cargo-lashing",
-        "art.travel.work-passage"
-      ],
+      "beatArt": ["art.travel.cargo-lashing", "art.travel.work-passage"],
       "choices": [
         {
           "text": "Help him retie the load.",
@@ -21,7 +18,7 @@
               "flag": "helped.retie-load"
             }
           ],
-          "next": "after",
+          "next": "help-tied",
           "id": "cargo-load-help-retie",
           "intent": "help",
           "outcome": "You help retie the load. It costs you the morning's strength."
@@ -33,7 +30,7 @@
               "flag": "taught.load-knot"
             }
           ],
-          "next": "after",
+          "next": "knot-shown",
           "id": "cargo-load-show-knot",
           "intent": "reveal",
           "outcome": "You show him the knot. He copies it twice and gets it the third time."
@@ -42,10 +39,7 @@
     },
     "broken-axle": {
       "text": "A cart stands on three wheels at the side of the road, and the driver has already unloaded half of it into the dust rather than let it fall. He asks whether you have an axe, or a spare pin, or a god who answers.\n\nYou have none of these things, or not all of them.",
-      "beatArt": [
-        "art.travel.work-passage",
-        "art.travel.cargo-over-side"
-      ],
+      "beatArt": ["art.travel.work-passage", "art.travel.cargo-over-side"],
       "choices": [
         {
           "text": "Help him lift the axle onto a stone.",
@@ -57,7 +51,7 @@
               "flag": "helped.lift-axle"
             }
           ],
-          "next": "after",
+          "next": "axle-lifted",
           "id": "cargo-axle-help-lift",
           "intent": "help",
           "outcome": "You help lift the axle onto a stone. Your back will remember it."
@@ -69,7 +63,7 @@
               "flag": "left.broken-cart"
             }
           ],
-          "next": "after",
+          "next": "axle-left",
           "id": "cargo-axle-wish-well",
           "intent": "refuse",
           "outcome": "You wish him well. He does not answer."
@@ -78,10 +72,7 @@
     },
     "spilled-grain": {
       "text": "Grain is spilled across the road where a sack gave way, and the driver is on his knees with a scoop, taking up as much of it as the dust will allow. Two men from a field have come to watch, and one of them is already crouching to help himself.\n\nThe driver has not noticed them yet.",
-      "beatArt": [
-        "art.travel.bread-boy",
-        "art.travel.words"
-      ],
+      "beatArt": ["art.travel.bread-boy", "art.travel.words"],
       "choices": [
         {
           "text": "Stand between the field men and the grain.",
@@ -90,7 +81,7 @@
               "flag": "guarded.spilled-grain"
             }
           ],
-          "next": "after",
+          "next": "grain-guarded",
           "id": "cargo-grain-stand-between",
           "intent": "help",
           "outcome": "You stand between them and the grain. The men decide the road is long."
@@ -105,24 +96,103 @@
               "flag": "scooped.spilled-grain"
             }
           ],
-          "next": "after",
+          "next": "grain-scooped",
           "id": "cargo-grain-kneel-scoop",
           "intent": "cost",
           "outcome": "You kneel and scoop. It is slower than it looks, and the dust gets into everything."
         }
       ]
     },
-    "after": {
-      "text": "The sacks are tied again, or the cart is left where it is. The road goes on the same either way.",
-      "beatArt": [
-        "art.travel.cargo-over-side"
-      ],
+    "help-tied": {
+      "text": "The rope comes back over the load and the cart levels. The driver tests it with his weight, then opens his own pouch and gives you a twist of dates without making a ceremony of it.\n\n\"For the morning you spent,\" he says. The oxen move before he has finished speaking.",
+      "beatArt": ["art.travel.cargo-lashing", "art.travel.words"],
+      "choices": [
+        {
+          "text": "Take the dates and walk on.",
+          "next": null,
+          "id": "cargo-after-help-tied",
+          "intent": "reveal",
+          "effects": [
+            {
+              "food": 1
+            }
+          ],
+          "outcome": "You take the dates. The cart rolls level behind you."
+        }
+      ]
+    },
+    "knot-shown": {
+      "text": "He tries the knot on the empty air, then on the rope, then on the rope again. By the third attempt it holds. He turns it over twice and does not give it back at once.\n\n\"That is worth something,\" he says. \"Not silver. But something.\" He waves you ahead of the oxen, where the road is clear.",
+      "beatArt": ["art.travel.cargo-lashing", "art.travel.work-passage"],
+      "choices": [
+        {
+          "text": "Walk on ahead of the cart.",
+          "next": null,
+          "id": "cargo-after-knot-shown",
+          "intent": "reveal",
+          "outcome": "You walk ahead of the cart. The driver is still practicing the knot behind you."
+        }
+      ]
+    },
+    "axle-lifted": {
+      "text": "The axle comes up on the stone, and the driver fits the pin he did not know he had. He pours water over your hands from his own jar before he offers it to you to drink.\n\nThe cart is still heavy. The road is still long. But the wheel turns.",
+      "beatArt": ["art.travel.work-passage", "art.travel.water-jar"],
+      "choices": [
+        {
+          "text": "Drink and walk on.",
+          "next": null,
+          "id": "cargo-after-axle-lifted",
+          "intent": "reveal",
+          "effects": [
+            {
+              "water": 1
+            }
+          ],
+          "outcome": "You drink and walk on. He is still cursing the pin, but the cart is moving."
+        }
+      ]
+    },
+    "axle-left": {
+      "text": "The cart shrinks behind you by degrees, the driver still standing beside it with his hands on his hips. You hear him say something to the oxen, and the oxen do not answer.\n\nBy the next rise the road has taken him out of sight.",
+      "beatArt": ["art.travel.cargo-over-side", "art.travel.words"],
+      "choices": [
+        {
+          "text": "Go on.",
+          "next": null,
+          "id": "cargo-after-axle-left",
+          "intent": "reveal",
+          "outcome": "You go on. The cart does not follow."
+        }
+      ]
+    },
+    "grain-guarded": {
+      "text": "The field men look at you, then at the road, then at each other. One of them shrugs and takes his hands out of the grain. They go back toward their field without a word.\n\nThe driver looks up at last. \"You did not have to stand there,\" he says. \"I know.\" He goes back to his scoop.",
+      "beatArt": ["art.travel.bread-boy", "art.travel.words"],
       "choices": [
         {
           "text": "Walk on.",
           "next": null,
-          "id": "cargo-after-walk-on",
-          "intent": "reveal"
+          "id": "cargo-after-grain-guarded",
+          "intent": "reveal",
+          "outcome": "You walk on. The driver is still scooping, but no one is taking from him."
+        }
+      ]
+    },
+    "grain-scooped": {
+      "text": "You kneel beside him and the work goes faster. The driver does not talk. When the clean grain is back in the sack, he presses a scoopful into your hands and folds your fingers around it.\n\n\"Take it,\" he says. \"The road will make you pay for it later.\"",
+      "beatArt": ["art.travel.bread-boy", "art.travel.words"],
+      "choices": [
+        {
+          "text": "Take the grain and walk on.",
+          "next": null,
+          "id": "cargo-after-grain-scooped",
+          "intent": "reveal",
+          "effects": [
+            {
+              "food": 1
+            }
+          ],
+          "outcome": "You take the grain. It is still warm from the road."
         }
       ]
     }

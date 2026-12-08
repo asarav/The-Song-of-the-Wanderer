@@ -10,9 +10,9 @@
 **Scope:** Plan v12 build order, M9d–M9h, and the Act I close-out. M10 is the next
 milestone and was not started.
 **Verdict:** the plan is implemented, the Act I audit is closed, the 30-run matrix is
-green against the current build, three real app runs at each width reached the opening,
-map and journal with their console, page-error and network output triaged clean, and
-the gates are green. The named limits are at the end.
+green against the current build, two fresh app runs and the populated Journal capture at
+each width reached the opening, map and Threads ledger with their console, page-error and
+network output triaged clean, and the gates are green. The named limits are at the end.
 
 ## Gate
 
@@ -42,38 +42,38 @@ evidence is `docs/playtests/plan-v12-matrix/runs.json`; the per-run table is als
 generated road runs (three contraband-smuggling patrols and two scripted-thread
 crossings).
 
-| # | Group | Run | Seed | Result | Final |
-| --- | --- | --- | --- | --- | --- |
-| 1 | known | known crossing · slice-crossing | `slice-001` | PASS | dest.cyprus · day 93 |
-| 2 | known | known crossing · slice-crossing-amnit | `slice-recurring-001` | PASS | dest.cyprus · day 93 |
-| 3 | known | known crossing · slice-crossing-customs | `slice-checkpoint-customs` | PASS | dest.cyprus · day 126 |
-| 4 | known | known crossing · slice-crossing-guide-favor | `slice-checkpoint-guide-favor-broken` | PASS | dest.cyprus · day 126 |
-| 5 | known | known crossing · slice-crossing-guide-thanked | `slice-checkpoint-guide-thanked` | PASS | dest.cyprus · day 123 |
-| 6 | known | known crossing · slice-crossing-guide-wage | `slice-checkpoint-guide-wage-paid` | PASS | dest.cyprus · day 123 |
-| 7 | known | known crossing · slice-cyprus-return | `slice-cyprus-001` | PASS | dest.cyprus · day 102 |
-| 8 | known | known crossing · slice-travel-alternates | `slice-recurring-001` | PASS | dest.cyprus · day 93 |
-| 9 | known | known crossing · m9-abiram-road-present | `m9-abiram-road-present` | PASS | dest.kadesh · day 128 |
-| 10 | known | known crossing · m9-act1-road | `slice-001` | PASS | dest.mycena · day 168 |
-| 11 | unknown | unknown land · first mark | `plan-v12-unknown-land-01` | PASS | dest.emar · day 103 |
-| 12 | unknown | unknown land · second mark | `plan-v12-unknown-land-02` | PASS | dest.emar · day 103 |
-| 13 | unknown | unknown land · third mark | `plan-v12-unknown-land-03` | PASS | dest.emar · day 103 |
-| 14 | unknown | unknown sea · first mark | `plan-v12-unknown-sea-01` | PASS | dest.cyprus · day 95 |
-| 15 | unknown | unknown sea · second mark | `plan-v12-unknown-sea-02` | PASS | dest.cyprus · day 95 |
-| 16 | unknown | unknown sea · third mark | `plan-v12-unknown-sea-03` | PASS | dest.cyprus · day 95 |
-| 17 | unknown | uncrossable land · cancelled | `plan-v12-unknown-cancel-01` | PASS | dest.ugarit · day 90 |
-| 18 | unknown | uncrossable land · alternative | `plan-v12-unknown-cancel-02` | PASS | dest.ugarit · day 90 |
-| 19 | unknown | unknown mark · replanned and aboard | `plan-v12-unknown-remark-01` | PASS | route.ugarit-emar · day 92 |
-| 20 | unknown | unknown mark · replanned and aboard again | `plan-v12-unknown-remark-02` | PASS | route.ugarit-emar · day 92 |
-| 21 | trade | trade journey · slice-copper-run | `copper-run-1` | PASS | dest.ugarit · day 95 |
-| 22 | trade | trade journey · slice-cargo-hold | `cargo-8` | PASS | dest.cyprus · day 95 |
-| 23 | trade | trade journey · slice-contract-grain | `slice-001` | PASS | dest.ugarit · day 96 |
-| 24 | trade | trade journey · slice-contract-breach | `slice-contract-breach-001` | PASS | dest.ugarit · day 103 |
-| 25 | trade | trade journey · slice-amnit-copper | `slice-amnit-copper` | PASS | dest.ugarit · day 90 |
-| 26 | road | smuggled copper · coast patrol | `plan-v12-road-01-00` | PASS | dest.byblos · day 64 |
-| 27 | road | smuggled copper · approach search | `plan-v12-road-02-01` | PASS | dest.byblos · day 64 |
-| 28 | road | smuggled copper · third coastal patrol | `plan-v12-road-03-01` | PASS | dest.byblos · day 64 |
-| 29 | road | open witness thread · rockslide ambush | `plan-v12-road-04-00` | PASS | dest.emar · day 73 |
-| 30 | road | open witness thread · two ambushes | `plan-v12-road-05-00` | PASS | dest.emar · day 73 |
+| #   | Group   | Run                                           | Seed                                  | Result | Final                      |
+| --- | ------- | --------------------------------------------- | ------------------------------------- | ------ | -------------------------- |
+| 1   | known   | known crossing · slice-crossing               | `slice-001`                           | PASS   | dest.cyprus · day 93       |
+| 2   | known   | known crossing · slice-crossing-amnit         | `slice-recurring-001`                 | PASS   | dest.cyprus · day 93       |
+| 3   | known   | known crossing · slice-crossing-customs       | `slice-checkpoint-customs`            | PASS   | dest.cyprus · day 126      |
+| 4   | known   | known crossing · slice-crossing-guide-favor   | `slice-checkpoint-guide-favor-broken` | PASS   | dest.cyprus · day 126      |
+| 5   | known   | known crossing · slice-crossing-guide-thanked | `slice-checkpoint-guide-thanked`      | PASS   | dest.cyprus · day 123      |
+| 6   | known   | known crossing · slice-crossing-guide-wage    | `slice-checkpoint-guide-wage-paid`    | PASS   | dest.cyprus · day 123      |
+| 7   | known   | known crossing · slice-cyprus-return          | `slice-cyprus-001`                    | PASS   | dest.cyprus · day 102      |
+| 8   | known   | known crossing · slice-travel-alternates      | `slice-recurring-001`                 | PASS   | dest.cyprus · day 93       |
+| 9   | known   | known crossing · m9-abiram-road-present       | `m9-abiram-road-present`              | PASS   | dest.kadesh · day 128      |
+| 10  | known   | known crossing · m9-act1-road                 | `slice-001`                           | PASS   | dest.mycena · day 168      |
+| 11  | unknown | unknown land · first mark                     | `plan-v12-unknown-land-01`            | PASS   | dest.emar · day 103        |
+| 12  | unknown | unknown land · second mark                    | `plan-v12-unknown-land-02`            | PASS   | dest.emar · day 103        |
+| 13  | unknown | unknown land · third mark                     | `plan-v12-unknown-land-03`            | PASS   | dest.emar · day 103        |
+| 14  | unknown | unknown sea · first mark                      | `plan-v12-unknown-sea-01`             | PASS   | dest.cyprus · day 95       |
+| 15  | unknown | unknown sea · second mark                     | `plan-v12-unknown-sea-02`             | PASS   | dest.cyprus · day 95       |
+| 16  | unknown | unknown sea · third mark                      | `plan-v12-unknown-sea-03`             | PASS   | dest.cyprus · day 95       |
+| 17  | unknown | uncrossable land · cancelled                  | `plan-v12-unknown-cancel-01`          | PASS   | dest.ugarit · day 90       |
+| 18  | unknown | uncrossable land · alternative                | `plan-v12-unknown-cancel-02`          | PASS   | dest.ugarit · day 90       |
+| 19  | unknown | unknown mark · replanned and aboard           | `plan-v12-unknown-remark-01`          | PASS   | route.ugarit-emar · day 92 |
+| 20  | unknown | unknown mark · replanned and aboard again     | `plan-v12-unknown-remark-02`          | PASS   | route.ugarit-emar · day 92 |
+| 21  | trade   | trade journey · slice-copper-run              | `copper-run-1`                        | PASS   | dest.ugarit · day 95       |
+| 22  | trade   | trade journey · slice-cargo-hold              | `cargo-8`                             | PASS   | dest.cyprus · day 95       |
+| 23  | trade   | trade journey · slice-contract-grain          | `slice-001`                           | PASS   | dest.ugarit · day 96       |
+| 24  | trade   | trade journey · slice-contract-breach         | `slice-contract-breach-001`           | PASS   | dest.ugarit · day 103      |
+| 25  | trade   | trade journey · slice-amnit-copper            | `slice-amnit-copper`                  | PASS   | dest.ugarit · day 90       |
+| 26  | road    | smuggled copper · coast patrol                | `plan-v12-road-01-00`                 | PASS   | dest.byblos · day 64       |
+| 27  | road    | smuggled copper · approach search             | `plan-v12-road-02-01`                 | PASS   | dest.byblos · day 64       |
+| 28  | road    | smuggled copper · third coastal patrol        | `plan-v12-road-03-01`                 | PASS   | dest.byblos · day 64       |
+| 29  | road    | open witness thread · rockslide ambush        | `plan-v12-road-04-00`                 | PASS   | dest.emar · day 73         |
+| 30  | road    | open witness thread · two ambushes            | `plan-v12-road-05-00`                 | PASS   | dest.emar · day 73         |
 
 What the groups exercised:
 
@@ -113,15 +113,18 @@ reachable through the normal content and leaves no stuck state.
 
 ## UI runs
 
-`pnpm ui:capture` drove three fresh journeys through the real app — title, prologue,
-new-journey form, arrival — and captured the requested surface at 1280 and 768. That is
-three runs at each width, six images in all:
+`pnpm ui:capture` captured the opening and map from fresh journeys through the real app
+— title, prologue, new-journey form, arrival — and captured the Journal from the
+deterministic populated `/measure.html?screen=journal` entry at 1280 and 768. A fresh
+journey has no live threads, so it could only prove the Entries fallback; the populated
+entry is the running app with the Threads ledger the player actually sees. That is three
+captures at each width, six images in all:
 
-| Run | 1280 | 768 | Outcome |
-| --- | --- | --- | --- |
-| Opening scene | [live-opening-1280](plan-v12/live-opening-1280.png) | [live-opening-768](plan-v12/live-opening-768.png) | title → prologue → form → arrival reached; the scene fills the stage and the Continue control is present |
-| Map | [live-map-1280](plan-v12/live-map-1280.png) | [live-map-768](plan-v12/live-map-768.png) | arrival completed, scene-exit card dismissed, chart and first-step reading render |
-| Journal | [live-journal-1280](plan-v12/live-journal-1280.png) | [live-journal-768](plan-v12/live-journal-768.png) | chart reached, Journal opened from the rail, ledger renders and scrolls inside the viewport at 768 |
+| Run           | 1280                                                | 768                                               | Outcome                                                                                                                                                            |
+| ------------- | --------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Opening scene | [live-opening-1280](plan-v12/live-opening-1280.png) | [live-opening-768](plan-v12/live-opening-768.png) | title → prologue → form → arrival reached; the scene fills the stage and the Continue control is present                                                           |
+| Map           | [live-map-1280](plan-v12/live-map-1280.png)         | [live-map-768](plan-v12/live-map-768.png)         | arrival completed, scene-exit card dismissed, chart and first-step reading render                                                                                  |
+| Journal       | [live-journal-1280](plan-v12/live-journal-1280.png) | [live-journal-768](plan-v12/live-journal-768.png) | populated Threads master-detail at both widths; Threads is selected, the Active/Here/Done/All filters and search render, and the selected-thread detail is visible |
 
 The real app runs exposed one harness problem: the first capture took the map while the
 “The moment closes” transition card was still up. `captureAppSessions` now waits for the
@@ -137,22 +140,22 @@ exits non-zero if any error or warning console entry, page exception, failed/err
 request or page overflow is recorded, so a green capture is fail-closed. Every entry in
 the final pass is accounted for:
 
-| Run | Console entries | Page errors | Failed/error requests | Settled surface | Page overflow |
-| --- | --- | --- | --- | --- | --- |
-| Opening 1280 | 6 | 0 | 0 | scene, no scene-exit | none |
-| Opening 768 | 6 | 0 | 0 | scene, no scene-exit | none |
-| Map 1280 | 6 | 0 | 0 | map, no scene-exit | none |
-| Map 768 | 6 | 0 | 0 | map, no scene-exit | none |
-| Journal 1280 | 6 | 0 | 0 | ledger, no scene-exit | none |
-| Journal 768 | 6 | 0 | 0 | ledger, no scene-exit | none |
+| Run          | Console entries | Page errors | Failed/error requests | Settled surface       | Page overflow |
+| ------------ | --------------- | ----------- | --------------------- | --------------------- | ------------- |
+| Opening 1280 | 6               | 0           | 0                     | scene, no scene-exit  | none          |
+| Opening 768  | 6               | 0           | 0                     | scene, no scene-exit  | none          |
+| Map 1280     | 6               | 0           | 0                     | map, no scene-exit    | none          |
+| Map 768      | 6               | 0           | 0                     | map, no scene-exit    | none          |
+| Journal 1280 | 3               | 0           | 0                     | ledger, no scene-exit | none          |
+| Journal 768  | 3               | 0           | 0                     | ledger, no scene-exit | none          |
 
-All 36 console entries are the same three development messages, emitted twice because
-the harness reloads the app once to clear storage: `[vite] connecting...` (debug),
-`[vite] connected.` (debug), and the React DevTools “Download the React DevTools” info
-line. The Vite lines come from the development HMR client, not game code, and disappear
-from a production build; the React DevTools line is a development-build suggestion, not
-a warning from the render. There were no warning-level entries, no page exceptions, no
-`Log.entryAdded` errors and no response at or above 400 in the final pass.
+All 30 console entries are the same three development messages, emitted twice for the
+four fresh-journey runs and once for each Journal measure load: `[vite] connecting...`
+(debug), `[vite] connected.` (debug), and the React DevTools “Download the React DevTools”
+info line. The Vite lines come from the development HMR client, not game code, and
+disappear from a production build; the React DevTools line is a development-build
+suggestion, not a warning from the render. There were no warning-level entries, no page
+exceptions, no `Log.entryAdded` errors and no response at or above 400 in the final pass.
 
 The first pass did find two real defects. `/favicon.ico` returned 404 and logged a
 network error; `index.html` now declares `public/favicon.svg`. The harness also clicked
@@ -172,8 +175,15 @@ scrollbar, so its lower text is reachable rather than cut off. The six captured 
 were reopened at both widths and showed no clipped text, layout overflow or overlapping
 controls.
 
+A separate `pnpm journal:live` run drives the populated Journal through Chrome DevTools
+pointer and keyboard events at 1280 and 390. It clicks the Entries and Threads tabs,
+crosses the Here, Done, All and Active filters, types and clears the thread search,
+selects the away tin contract and clicks **Show on map**; both widths passed. That is the
+live pointer check; the jsdom interaction tests in `JournalScreen.dom.test.tsx` cover the
+same wiring plus the empty Done state in the suite.
+
 No gameplay, prose, flow or console/runtime defect survived the final pass. The separate
-`ui:check` still measures all six current surfaces at both widths at 0 problems.
+`ui:check` still measures all eight current surfaces at both widths at 0 problems.
 
 ## Art review
 
@@ -181,14 +191,14 @@ The six plates reopened by the Act I prose edits were looked at against the curr
 beats and their review records were rewritten with what the shipped pictures actually
 show. `pnpm art:review --check` passes all 265 records.
 
-| Art | Verdict | Review finding |
-| --- | --- | --- |
-| `art.ugarit.amnit` | pass | The shipped plate is `amnit-portrait.jpg`: Amnit at the scale, holding a stone weight with the beam pans behind her. The old record described an unused tablet JPEG, not the picture the app renders; it is corrected. |
-| `art.emar.shaggar-abu` | residual | Broker, striped coat and beam balance match the wool scene; the deep fur collar and thin chains read later than the plain cloak and cord the prose implies. |
-| `art.cyprus.smithy` | pass | Ada at the hearth with tongs and hammer, her daughter sorting charcoal; the bench and vessels match the smithy. |
-| `art.ugarit.harbour` | residual | The quay, cedar, ship, porters, dog and citadel match the place; the Shipti beat's upturned trough and net are not in this place plate, and the citadel/ship read a little later than the harbor prose. |
-| `art.emar.belessunu` | residual | Singer, fringed shawl, drum and smoke match the temple; the tall metal lamp stands are later than the small oil lamps of the prose, and the dress pattern is generic. |
-| `art.cyprus.copper-board` | residual | Notched tally and three jars match the copper board; the hands are pale and the notches shallow, so the plate is not a clean pass against the alt's sunburnt hands. |
+| Art                       | Verdict  | Review finding                                                                                                                                                                                                         |
+| ------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `art.ugarit.amnit`        | pass     | The shipped plate is `amnit-portrait.jpg`: Amnit at the scale, holding a stone weight with the beam pans behind her. The old record described an unused tablet JPEG, not the picture the app renders; it is corrected. |
+| `art.emar.shaggar-abu`    | residual | Broker, striped coat and beam balance match the wool scene; the deep fur collar and thin chains read later than the plain cloak and cord the prose implies.                                                            |
+| `art.cyprus.smithy`       | pass     | Ada at the hearth with tongs and hammer, her daughter sorting charcoal; the bench and vessels match the smithy.                                                                                                        |
+| `art.ugarit.harbour`      | residual | The quay, cedar, ship, porters, dog and citadel match the place; the Shipti beat's upturned trough and net are not in this place plate, and the citadel/ship read a little later than the harbor prose.                |
+| `art.emar.belessunu`      | residual | Singer, fringed shawl, drum and smoke match the temple; the tall metal lamp stands are later than the small oil lamps of the prose, and the dress pattern is generic.                                                  |
+| `art.cyprus.copper-board` | residual | Notched tally and three jars match the copper board; the hands are pale and the notches shallow, so the plate is not a clean pass against the alt's sunburnt hands.                                                    |
 
 No plate was replaced in this pass: the two stale findings were wrong review records
 (the Amnit tablet and the copper-board “not reopened” note), not wrong pictures. The
@@ -220,9 +230,10 @@ six reopened records were reviewed again.
 - M10 Egypt and the Nile is the next milestone, not part of M9d–M9h or this close-out.
   It remains unstarted.
 - The UI evidence is automated browser capture, not a human hand-on-mouse playthrough.
-  The six sessions cover the opening, map and Journal at 1280 and 768 with console, page
-  error and failed-request triage; other screens and a manual screen-reader pass are not
-  part of this evidence.
+  The opening and map captures are fresh journeys at 1280 and 768; the Journal captures
+  use its populated measure entry, and `pnpm journal:live` separately drives real CDP
+  pointer and keyboard events at 1280 and 390. Other screens and a manual screen-reader
+  pass are not part of this evidence.
 - The six reopened plates were reviewed again; the other 259 art records were not
   individually re-inspected in this pass.
 - The two “aboard” unknown rows end mid-crossing by design, as described above; they

@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.ugarit.hannu.gate
+dialogue: { { dialogue } }
 ---
 
 # dlg.ugarit.hannu.gate — conversation card

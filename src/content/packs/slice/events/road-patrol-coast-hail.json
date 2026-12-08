@@ -7,9 +7,7 @@
   "description": "A low hull with too many men comes alongside and asks where the boat is bound.",
   "archetype": "archetype.patrol",
   "variant": "coast-hail",
-  "ground": [
-    "coast"
-  ],
+  "ground": ["coast"],
   "placement": "patrol",
   "conditions": {
     "any": [
@@ -38,10 +36,7 @@
   "major": false,
   "cooldownDays": 3,
   "pool": "road",
-  "tags": [
-    "road",
-    "watch"
-  ],
+  "tags": ["road", "watch"],
   "scene": "dlg.road.patrol.coast-hail",
   "sceneNode": "coast-hail",
   "place": "anywhere",
@@ -49,9 +44,7 @@
   "effects": [],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Late Bronze Age maritime policing, general"
-    ],
+    "sources": ["Late Bronze Age maritime policing, general"],
     "notes": "A patrol that hails a coasting boat is plausible; this boat and its speaker are invented."
   }
 }

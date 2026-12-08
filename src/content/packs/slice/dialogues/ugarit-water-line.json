@@ -13,9 +13,7 @@
   "nodes": {
     "queue": {
       "text": "Sibtu is three places from the well with a jar against her hip and a child asleep on her shoulder. The woman ahead of her has set down an empty jar and is arguing with the well keeper about whose turn it is.",
-      "beatArt": [
-        "art.ugarit.sibtu"
-      ],
+      "beatArt": ["art.ugarit.sibtu"],
       "choices": [
         {
           "id": "give-place",
@@ -56,9 +54,7 @@
     },
     "answer": {
       "text": "\"By the mark on the rope,\" the keeper says, \"and by who complains loudest.\" Sibtu laughs once, without moving the child. The woman with the empty jar does not.",
-      "beatArt": [
-        "art.ugarit.workshops"
-      ],
+      "beatArt": ["art.ugarit.workshops"],
       "choices": [
         {
           "id": "leave-answer",
@@ -70,9 +66,7 @@
     },
     "settled": {
       "text": "The line moves. Sibtu fills her jar, gives the child a drink first, and does not say whether she thinks you did well. The water is cold and tastes of stone.",
-      "beatArt": [
-        "art.ugarit.workshops"
-      ],
+      "beatArt": ["art.ugarit.workshops"],
       "choices": [
         {
           "id": "go",
@@ -86,9 +80,7 @@
   },
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Ugaritic household water use, general"
-    ],
+    "sources": ["Ugaritic household water use, general"],
     "notes": "A well queue is plausible; Sibtu, the keeper and the exchange are invented."
   }
 }

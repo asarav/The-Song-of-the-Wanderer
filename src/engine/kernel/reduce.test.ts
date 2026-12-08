@@ -17,7 +17,16 @@ import { project } from '../geo'
 const conflictDef: ConflictEntity = ConflictEntitySchema.parse({
   id: 'conflict.test',
   title: 'A test encounter',
-  enemy: { id: 'enemy.test', name: 'A road watch', kind: 'person' as const, body: 3, wits: 2, presence: 3, morale: 4, condition: 4 },
+  enemy: {
+    id: 'enemy.test',
+    name: 'A road watch',
+    kind: 'person' as const,
+    body: 3,
+    wits: 2,
+    presence: 3,
+    morale: 4,
+    condition: 4,
+  },
   variants: [{ id: 'variant.test', weight: 1, title: 'At the narrows', text: 'Two men wait.' }],
   loot: [],
   bribe: { silver: 5, standing: 0, line: 'Take this and let us pass.' },
@@ -162,9 +171,9 @@ describe('buy', () => {
     )
 
     const loaded = start({ capacity: 2 })
-    expect(run(loaded, { type: 'buy', item: 'good.grain', quantity: 2 }).rejected?.reason).toContain(
-      'cannot hold',
-    )
+    expect(
+      run(loaded, { type: 'buy', item: 'good.grain', quantity: 2 }).rejected?.reason,
+    ).toContain('cannot hold')
 
     expect(run(start(), { type: 'buy', item: 'good.nothing', quantity: 1 }).rejected?.reason).toBe(
       'This market does not sell that.',
@@ -185,15 +194,89 @@ describe('buy', () => {
 
   it('records what the purchase cost and releases it as the cargo is sold', () => {
     const bought = apply(start(), { type: 'buy', item: 'good.grain', quantity: 2 })
-    expect(bought.player.inventory).toEqual([
-      { item: 'good.grain', quantity: 2, costBasis: 8 },
-    ])
+    expect(bought.player.inventory).toEqual([{ item: 'good.grain', quantity: 2, costBasis: 8 }])
 
     const sold = apply(bought, { type: 'sell', item: 'good.grain', quantity: 1 })
-    expect(sold.player.inventory).toEqual([
+    expect(sold.player.inventory).toEqual([{ item: 'good.grain', quantity: 1, costBasis: 4 }])
+    expect(sold.player.money).toBe(95)
+  })
+})
+
+describe('provision', () => {
+  it('buys a day of food or water at the market and keeps within the skin', () => {
+    const food = run(start({ food: 3, water: 3, money: 10 }), {
+      type: 'provision',
+      supply: 'food',
+      quantity: 2,
+    })
+    expect(food.rejected).toBeUndefined()
+    expect(food.state.player.food).toBe(5)
+    expect(food.state.player.money).toBe(6)
+
+    const water = run(start({ food: 3, water: 3, money: 10 }), {
+      type: 'provision',
+      supply: 'water',
+      quantity: 2,
+    })
+    expect(water.rejected).toBeUndefined()
+    expect(water.state.player.water).toBe(5)
+    expect(water.state.player.money).toBe(8)
+  })
+
+  it('opens carried grain only when a rest runs out of Food', () => {
+    const result = run(
+      start({ health: 1, food: 0, water: 4, inventory: [{ item: 'good.grain', quantity: 2 }] }),
+      { type: 'rest', days: 3 },
+    )
+
+    expect(result.rejected).toBeUndefined()
+    expect(result.state.player.health).toBe(7)
+    expect(result.state.player.food).toBe(0)
+    expect(result.state.player.inventory).toEqual([])
+    expect(result.events.map((entry) => entry.event.type)).toContain('GrainOpened')
+  })
+
+  it('refuses a full skin or a purse that cannot cover it', () => {
+    expect(
+      run(start({ food: 12 }), { type: 'provision', supply: 'food', quantity: 1 }).rejected?.reason,
+    ).toBe('You cannot carry more than twelve days.')
+    expect(
+      run(start({ money: 1 }), { type: 'provision', supply: 'food', quantity: 1 }).rejected?.reason,
+    ).toBe('You cannot pay for that much food.')
+  })
+})
+
+describe('rest', () => {
+  it('draws on supplies and heals a measured amount', () => {
+    const result = run(start({ health: 1, food: 4, water: 4 }), { type: 'rest', days: 3 })
+
+    expect(result.rejected).toBeUndefined()
+    expect(result.state.player.health).toBe(7)
+    expect(result.state.player.food).toBe(2)
+    expect(result.state.player.water).toBe(2)
+    expect(result.state.calendar.day).toBe(3)
+  })
+
+  it('refuses a rest the traveller cannot provision', () => {
+    expect(run(start({ food: 1, water: 1 }), { type: 'rest', days: 3 }).rejected?.reason).toBe(
+      'You do not have the provisions to rest that long.',
+    )
+  })
+})
+
+describe('buy', () => {
+  it('leaves bought grain as cargo', () => {
+    const result = run(start({ food: 2, water: 5 }), {
+      type: 'buy',
+      item: 'good.grain',
+      quantity: 1,
+    })
+
+    expect(result.rejected).toBeUndefined()
+    expect(result.state.player.food).toBe(2)
+    expect(result.state.player.inventory).toEqual([
       { item: 'good.grain', quantity: 1, costBasis: 4 },
     ])
-    expect(sold.player.money).toBe(95)
   })
 })
 
@@ -222,7 +305,9 @@ describe('sell', () => {
     expect(run(start(), { type: 'sell', item: 'good.copper', quantity: 1 }).rejected?.reason).toBe(
       'You are not carrying that much.',
     )
-    const protectedState = start({ inventory: [{ item: 'good.copper', quantity: 1, protected: true }] })
+    const protectedState = start({
+      inventory: [{ item: 'good.copper', quantity: 1, protected: true }],
+    })
     expect(
       run(protectedState, { type: 'sell', item: 'good.copper', quantity: 1 }).rejected?.reason,
     ).toBe('You are not carrying that much.')
@@ -242,9 +327,9 @@ describe('talkTo and dialogue', () => {
   })
 
   it('refuses to talk to someone who is not here', () => {
-    expect(run(start(), { type: 'talkTo', character: 'char.cyprus.kinyras' }).rejected?.reason).toBe(
-      'Kinyras is not here.',
-    )
+    expect(
+      run(start(), { type: 'talkTo', character: 'char.cyprus.kinyras' }).rejected?.reason,
+    ).toBe('Kinyras is not here.')
     expect(run(start(), { type: 'talkTo', character: 'char.nobody' }).rejected?.reason).toBe(
       'There is no one of that name here.',
     )
@@ -291,10 +376,10 @@ describe('talkTo and dialogue', () => {
     const scene = deriveScene(laughs, index, createDslContent(index))
     expect(scene?.text).toBe('Then sit where the light is.')
 
-    const fluent = apply(
-      start({ languages: { 'lang.akkadian': { xp: 300, tier: 'deep' } } }),
-      { type: 'talkTo', character: 'char.ugarit.amnit' },
-    )
+    const fluent = apply(start({ languages: { 'lang.akkadian': { xp: 300, tier: 'deep' } } }), {
+      type: 'talkTo',
+      character: 'char.ugarit.amnit',
+    })
     const fluentLaughs = apply(fluent, { type: 'chooseDialogue', choice: 0 })
     expect(deriveScene(fluentLaughs, index, createDslContent(index))?.text).toBe(
       'Then you will want the good end of the table.',
@@ -314,13 +399,13 @@ describe('talkTo and dialogue', () => {
 
 describe('travel', () => {
   it('rejects an unknown or unheard-of route', () => {
-    expect(run(start(), { type: 'travel', route: 'route.none', mode: 'mode.coastal' }).rejected?.reason).toBe(
-      'There is no such crossing.',
-    )
+    expect(
+      run(start(), { type: 'travel', route: 'route.none', mode: 'mode.coastal' }).rejected?.reason,
+    ).toBe('There is no such crossing.')
     const unknowing = start({ knownRoutes: [] })
     expect(
-      run(unknowing, { type: 'travel', route: 'route.ugarit-cyprus', mode: 'mode.coastal' }).rejected
-        ?.reason,
+      run(unknowing, { type: 'travel', route: 'route.ugarit-cyprus', mode: 'mode.coastal' })
+        .rejected?.reason,
     ).toBe('You have not heard of this crossing.')
   })
 
@@ -332,7 +417,8 @@ describe('travel', () => {
 
     const poor = start({ money: 1 })
     expect(
-      run(poor, { type: 'travel', route: 'route.ugarit-cyprus', mode: 'mode.open' }).rejected?.reason,
+      run(poor, { type: 'travel', route: 'route.ugarit-cyprus', mode: 'mode.open' }).rejected
+        ?.reason,
     ).toBe('You cannot pay the passage.')
   })
 
@@ -344,8 +430,33 @@ describe('travel', () => {
     ).toBe('Your cargo is too heavy for this passage.')
   })
 
+  it('departs without buying a place when the chosen way is not the service', () => {
+    const result = run(
+      start(),
+      { type: 'travel', route: 'route.ugarit-cyprus', mode: 'mode.open' },
+      withFerry(),
+    )
+
+    expect(result.rejected).toBeUndefined()
+    expect(result.state.narrative.journey?.mode).toBe('mode.open')
+  })
+
+  it('still requires a booking for the scheduled service itself', () => {
+    const result = run(
+      start(),
+      { type: 'travel', route: 'route.ugarit-cyprus', mode: 'mode.coastal' },
+      withFerry(),
+    )
+
+    expect(result.rejected?.reason).toBe('Take a place aboard before you travel.')
+  })
+
   it('departs, pays the fare, and puts the player on the route', () => {
-    const result = run(start(), { type: 'travel', route: 'route.ugarit-cyprus', mode: 'mode.coastal' })
+    const result = run(start(), {
+      type: 'travel',
+      route: 'route.ugarit-cyprus',
+      mode: 'mode.coastal',
+    })
     expect(result.rejected).toBeUndefined()
     expect(result.state.player.money).toBe(92)
     expect(result.state.player.location).toBe('route.ugarit-cyprus')
@@ -429,7 +540,11 @@ describe('travel', () => {
   })
 
   it('resumes identically when the save is taken mid-crossing', () => {
-    const departed = apply(start(), { type: 'travel', route: 'route.ugarit-cyprus', mode: 'mode.open' })
+    const departed = apply(start(), {
+      type: 'travel',
+      route: 'route.ugarit-cyprus',
+      mode: 'mode.open',
+    })
     const snapshot = JSON.parse(JSON.stringify(departed)) as GameState
 
     let direct = departed
@@ -443,7 +558,11 @@ describe('travel', () => {
   })
 
   it('refuses a second departure while already travelling', () => {
-    const departed = apply(start(), { type: 'travel', route: 'route.ugarit-cyprus', mode: 'mode.open' })
+    const departed = apply(start(), {
+      type: 'travel',
+      route: 'route.ugarit-cyprus',
+      mode: 'mode.open',
+    })
     expect(
       run(departed, { type: 'travel', route: 'route.ugarit-cyprus', mode: 'mode.open' }).rejected
         ?.reason,
@@ -472,7 +591,9 @@ describe('time', () => {
 
     first.world.scheduled.push({ event: 'evt.test.letter', dueDay: 5 })
     const second = apply(first, { type: 'advanceTime', days: 5 })
-    expect(second.knowledge.journalEntries.filter((id) => id === 'journal.test.letter')).toHaveLength(1)
+    expect(
+      second.knowledge.journalEntries.filter((id) => id === 'journal.test.letter'),
+    ).toHaveLength(1)
   })
 
   it('does not fire an event whose scope excludes the player', () => {
@@ -489,7 +610,11 @@ describe('time', () => {
     expect(run(start(), { type: 'advanceTime', days: 400 }).rejected?.reason).toBe(
       'Time cannot pass that way.',
     )
-    const departed = apply(start(), { type: 'travel', route: 'route.ugarit-cyprus', mode: 'mode.open' })
+    const departed = apply(start(), {
+      type: 'travel',
+      route: 'route.ugarit-cyprus',
+      mode: 'mode.open',
+    })
     expect(run(departed, { type: 'advanceTime', days: 1 }).rejected?.reason).toBe(
       'You are already on the road.',
     )
@@ -567,11 +692,13 @@ describe('time', () => {
 
 describe('reducer guarantees', () => {
   it('never mutates its input state', () => {
-    const state = deepFreeze(
-      start({ inventory: [{ item: 'good.copper', quantity: 1 }] }),
-    )
-    expect(() => reduce(state, { type: 'buy', item: 'good.grain', quantity: 1 }, index)).not.toThrow()
-    expect(() => reduce(state, { type: 'talkTo', character: 'char.ugarit.amnit' }, index)).not.toThrow()
+    const state = deepFreeze(start({ inventory: [{ item: 'good.copper', quantity: 1 }] }))
+    expect(() =>
+      reduce(state, { type: 'buy', item: 'good.grain', quantity: 1 }, index),
+    ).not.toThrow()
+    expect(() =>
+      reduce(state, { type: 'talkTo', character: 'char.ugarit.amnit' }, index),
+    ).not.toThrow()
     expect(state.player.money).toBe(100)
   })
 
@@ -745,6 +872,13 @@ const commandTable: {
     reason: 'This market does not sell that.',
   },
   {
+    type: 'provision',
+    state: () => start({ food: 3, water: 3 }),
+    accepted: { type: 'provision', supply: 'food', quantity: 1 },
+    rejected: { type: 'provision', supply: 'food', quantity: 0 },
+    reason: 'That is not something you can do.',
+  },
+  {
     type: 'sell',
     state: () => start({ inventory: [{ item: 'good.copper', quantity: 1 }] }),
     accepted: { type: 'sell', item: 'good.copper', quantity: 1 },
@@ -760,7 +894,8 @@ const commandTable: {
   },
   {
     type: 'resolveEncounter',
-    state: () => apply(start(), { type: 'travel', route: 'route.ugarit-cyprus', mode: 'mode.open' }),
+    state: () =>
+      apply(start(), { type: 'travel', route: 'route.ugarit-cyprus', mode: 'mode.open' }),
     accepted: { type: 'resolveEncounter', choice: 0 },
     rejected: { type: 'resolveEncounter', choice: 0 },
     reason: 'There is nothing to answer.',
@@ -778,8 +913,16 @@ const commandTable: {
       const state = start()
       state.player.money = 50
       state.narrative.conflict = {
-        encounter: 'conflict.test', variant: 'variant.test', phase: 'parley', round: 0,
-        distance: 2, morale: 4, condition: 4, fledFailed: false, ended: null, log: [],
+        encounter: 'conflict.test',
+        variant: 'variant.test',
+        phase: 'parley',
+        round: 0,
+        distance: 2,
+        morale: 4,
+        condition: 4,
+        fledFailed: false,
+        ended: null,
+        log: [],
       }
       return state
     },
@@ -792,9 +935,16 @@ const commandTable: {
     state: () => {
       const state = start()
       state.narrative.conflict = {
-        encounter: 'conflict.test', variant: 'variant.test', phase: 'fight', round: 1,
-        distance: 0, morale: 1, condition: 3, fledFailed: false,
-        ended: { kind: 'routed', peace: false, loot: false }, log: ['fight'],
+        encounter: 'conflict.test',
+        variant: 'variant.test',
+        phase: 'fight',
+        round: 1,
+        distance: 0,
+        morale: 1,
+        condition: 3,
+        fledFailed: false,
+        ended: { kind: 'routed', peace: false, loot: false },
+        log: ['fight'],
       }
       return state
     },
@@ -852,45 +1002,57 @@ describe('every command', () => {
     expect(commandTable.map((entry) => entry.type).sort()).toEqual(commandNames())
   })
 
-  it.each(commandTable)('applies $type and numbers its events', ({ state, accepted, index: content }) => {
-    const before = state()
-    const base = before.meta.eventSequence
-    const result = run(before, accepted, content)
+  it.each(commandTable)(
+    'applies $type and numbers its events',
+    ({ state, accepted, index: content }) => {
+      const before = state()
+      const base = before.meta.eventSequence
+      const result = run(before, accepted, content)
 
-    expect(result.rejected).toBeUndefined()
-    expect(result.events.length).toBeGreaterThan(0)
-    expect(result.events.map((entry) => entry.sequence)).toEqual(
-      result.events.map((_, offset) => base + offset + 1),
-    )
-    expect(result.state.meta.eventSequence).toBe(base + result.events.length)
-  })
+      expect(result.rejected).toBeUndefined()
+      expect(result.events.length).toBeGreaterThan(0)
+      expect(result.events.map((entry) => entry.sequence)).toEqual(
+        result.events.map((_, offset) => base + offset + 1),
+      )
+      expect(result.state.meta.eventSequence).toBe(base + result.events.length)
+    },
+  )
 
-  it.each(commandTable)('refuses $type with its reason and no side effects', ({ rejected, reason, index: content }) => {
-    // Every refusal in the table is one a fresh state produces, so the accepted path's
-    // extra setup (a scene, a journey) cannot make the rejected intent legal.
-    const before = start({ inventory: [] })
-    const result = run(before, rejected, content)
+  it.each(commandTable)(
+    'refuses $type with its reason and no side effects',
+    ({ rejected, reason, index: content }) => {
+      // Every refusal in the table is one a fresh state produces, so the accepted path's
+      // extra setup (a scene, a journey) cannot make the rejected intent legal.
+      const before = start({ inventory: [] })
+      const result = run(before, rejected, content)
 
-    expect(result.rejected?.reason).toBe(reason)
-    expect(result.events).toEqual([])
-    expect(result.state).toBe(before)
-  })
+      expect(result.rejected?.reason).toBe(reason)
+      expect(result.events).toEqual([])
+      expect(result.state).toBe(before)
+    },
+  )
 
-  it.each(commandTable)('runs $type identically twice from one state', ({ state, accepted, index: content }) => {
-    expect(JSON.stringify(run(state(), accepted, content))).toBe(
-      JSON.stringify(run(state(), accepted, content)),
-    )
-  })
+  it.each(commandTable)(
+    'runs $type identically twice from one state',
+    ({ state, accepted, index: content }) => {
+      expect(JSON.stringify(run(state(), accepted, content))).toBe(
+        JSON.stringify(run(state(), accepted, content)),
+      )
+    },
+  )
 
-  it.each(commandTable)('leaves a deep-frozen state untouched for $type', ({ state, accepted, rejected, index: content }) => {
-    const frozen = deepFreeze(state())
-    const before = JSON.stringify(frozen)
-    const active = content ?? index
+  it.each(commandTable)(
+    'leaves a deep-frozen state untouched for $type',
+    ({ state, accepted, rejected, index: content }) => {
+      const frozen = deepFreeze(state())
+      const before = JSON.stringify(frozen)
+      const active = content ?? index
 
-    expect(() => reduce(frozen, accepted, active)).not.toThrow()
-    expect(() => reduce(frozen, rejected, active)).not.toThrow()
-    expect(JSON.stringify(frozen)).toBe(before)
-  })
+      expect(() => reduce(frozen, accepted, active)).not.toThrow()
+      expect(() => reduce(frozen, rejected, active)).not.toThrow()
+      expect(JSON.stringify(frozen)).toBe(before)
+    },
+  )
 })
 
 describe('a day of harbor work', () => {
@@ -956,6 +1118,7 @@ describe('the command registry', () => {
       'honorGate',
       'leaveConflict',
       'leaveWild',
+      'provision',
       'resolveEncounter',
       'rest',
       'sell',
@@ -969,7 +1132,11 @@ describe('the command registry', () => {
     for (const name of commandNames()) {
       expect(typeof COMMAND_REGISTRY[name].schema.safeParse).toBe('function')
       expect(typeof COMMAND_REGISTRY[name].run).toBe('function')
-      expect(COMMAND_REGISTRY[name].schema.safeParse(commandTable.find((entry) => entry.type === name)?.accepted).success).toBe(true)
+      expect(
+        COMMAND_REGISTRY[name].schema.safeParse(
+          commandTable.find((entry) => entry.type === name)?.accepted,
+        ).success,
+      ).toBe(true)
     }
   })
 

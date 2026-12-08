@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.cyprus.charcoal
+dialogue: { { dialogue } }
 ---
 
 # dlg.cyprus.charcoal — conversation card

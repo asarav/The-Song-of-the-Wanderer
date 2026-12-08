@@ -22,7 +22,13 @@ export interface StubContentOptions {
   weights?: Record<string, number>
   fragile?: string[]
   afflictions?: Record<string, { treatments: string[] }>
-  objects?: Record<string, { holder?: { kind: 'player' | 'character' | 'faction' | 'place'; id?: string }; location?: string }>
+  objects?: Record<
+    string,
+    {
+      holder?: { kind: 'player' | 'character' | 'faction' | 'place'; id?: string }
+      location?: string
+    }
+  >
 }
 
 /**
@@ -58,12 +64,12 @@ export function stubContent(options: StubContentOptions = {}): DslContent {
     languageExposure: () => null,
     destinationLanguages: () => [],
     contract: () => undefined,
-  conflict: () => undefined,
-  wild: () => undefined,
-  honor: () => undefined,
-  collapse: () => undefined,
-  power: () => undefined,
-  crime: () => undefined,
+    conflict: () => undefined,
+    wild: () => undefined,
+    honor: () => undefined,
+    collapse: () => undefined,
+    power: () => undefined,
+    crime: () => undefined,
     hasObject: (id) => id in (options.objects ?? {}),
     objectInitial: (id) => options.objects?.[id],
   }
@@ -89,6 +95,9 @@ export function withCharacters(
 ): GameState {
   return {
     ...state,
-    narrative: { ...state.narrative, characterStates: { ...state.narrative.characterStates, ...entries } },
+    narrative: {
+      ...state.narrative,
+      characterStates: { ...state.narrative.characterStates, ...entries },
+    },
   }
 }

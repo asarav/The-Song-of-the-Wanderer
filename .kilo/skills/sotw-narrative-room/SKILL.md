@@ -34,11 +34,11 @@ design owner accepts the prose. No model ever owns "does the story work".
    `docs/design/briefs/<id>.md` and nothing else. The brief names what it left out.
 4. **Draft** — write the prose against the brief.
 5. **Independent critique** — a second pass that sees only the brief and the draft, never
-the reasoning that produced it, and answers: what does each person want in this beat,
-what does the player understand, what changed, what is doing work the card did not ask
-for, and the reader test from `07-player.md` — can a modern player who does not know this
-period say what is happening, what is at stake, and what each answer does from this scene
-and the last?
+   the reasoning that produced it, and answers: what does each person want in this beat,
+   what does the player understand, what changed, what is doing work the card did not ask
+   for, and the reader test from `07-player.md` — can a modern player who does not know this
+   period say what is happening, what is at stake, and what each answer does from this scene
+   and the last?
 6. **Revise** — at most twice. A third failure means the structure is wrong: go back to the
    story or the card, not the sentences.
 7. **Accept** — the Director reads the prose. Acceptance is a human act; the gates only

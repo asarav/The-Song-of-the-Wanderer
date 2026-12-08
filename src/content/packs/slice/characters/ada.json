@@ -5,16 +5,10 @@
   "name": "Ada",
   "art": "art.cyprus.ada.portrait",
   "culture": "culture.cyprus.harbour",
-  "languages": [
-    "lang.cypriot",
-    "lang.akkadian"
-  ],
+  "languages": ["lang.cypriot", "lang.akkadian"],
   "home": "dest.cyprus",
   "tier": "recurring",
-  "roles": [
-    "smith",
-    "workshop owner"
-  ],
+  "roles": ["smith", "workshop owner"],
   "dialogue": "dlg.cyprus.ada.smithy",
   "wants": [
     {
@@ -30,13 +24,9 @@
       "scene": "dlg.cyprus.night-kiln"
     }
   ],
-  "fears": [
-    "a workshop without metal"
-  ],
+  "fears": ["a workshop without metal"],
   "contradiction": "She is proud of work she considers invisible.",
-  "presence": [
-    "dest.cyprus"
-  ],
+  "presence": ["dest.cyprus"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],
@@ -44,18 +34,9 @@
   },
   "voice": {
     "register": "Blunt, technical, talks to the metal. Affection arrives as instruction.",
-    "address": [
-      "you",
-      "girl"
-    ],
-    "tics": [
-      "weighing tin in her hand before the scale",
-      "watching the color of the coals"
-    ],
-    "avoid": [
-      "praise of her own work",
-      "saying the girl’s name in front of strangers"
-    ],
+    "address": ["you", "girl"],
+    "tics": ["weighing tin in her hand before the scale", "watching the color of the coals"],
+    "avoid": ["praise of her own work", "saying the girl’s name in front of strangers"],
     "sampleLines": [
       "Put it on the scale. Do not tell me it is good; the scale decides.",
       "The good blades go to men who will use them and never think of me.",
@@ -68,10 +49,7 @@
       "fact": "cyprus.ada.father-sold-yard"
     }
   ],
-  "appearances": [
-    "dlg.cyprus.ada.smithy",
-    "dlg.cyprus.night-kiln"
-  ],
+  "appearances": ["dlg.cyprus.ada.smithy", "dlg.cyprus.night-kiln"],
   "family": "family.cyprus.smithy",
   "appearance": "A strong-armed smith of forty-five with soot on her brow, dark hair bound in a patterned head-cloth, a high-necked undyed wool dress with short sleeves under a plain leather apron tied with cord, both shoulders covered, a pair of long bronze tongs in her hands at the anvil."
 }

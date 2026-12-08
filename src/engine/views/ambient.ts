@@ -25,7 +25,9 @@ export interface AmbientView {
 function culturesAt(state: GameState, index: ContentIndex, context: AmbientViewContext): string[] {
   if (context === 'travel') {
     const journey = state.narrative.journey
-    const route = journey ? index.routes.get(journey.route) : index.routes.get(state.player.location)
+    const route = journey
+      ? index.routes.get(journey.route)
+      : index.routes.get(state.player.location)
     if (!route) return []
     const cultures = new Set<string>()
     for (const id of [route.from, route.to]) {
@@ -41,7 +43,9 @@ function culturesAt(state: GameState, index: ContentIndex, context: AmbientViewC
 function regionsAt(state: GameState, index: ContentIndex, context: AmbientViewContext): string[] {
   if (context === 'travel') {
     const journey = state.narrative.journey
-    const route = journey ? index.routes.get(journey.route) : index.routes.get(state.player.location)
+    const route = journey
+      ? index.routes.get(journey.route)
+      : index.routes.get(state.player.location)
     if (!route) return []
     const regions = new Set<string>()
     for (const id of [route.from, route.to]) {
@@ -66,7 +70,9 @@ function scopeMatches(
 
   const location = state.player.location
   const routeId = state.narrative.journey?.route ?? (context === 'travel' ? location : undefined)
-  const hasScope = Boolean(scope.destinations?.length || scope.routes?.length || scope.regions?.length)
+  const hasScope = Boolean(
+    scope.destinations?.length || scope.routes?.length || scope.regions?.length,
+  )
   if (!hasScope) return true
 
   if (scope.destinations?.includes(location)) return true
@@ -87,7 +93,10 @@ function eligible(
     .filter((entry) => entry.context === context)
     .filter((entry) => entry.cultures.some((culture) => cultures.includes(culture)))
     .filter((entry) => scopeMatches(entry, state, context, regions))
-    .filter((entry) => !entry.conditions || evaluateCondition(entry.conditions, { state, content: dsl, rng }))
+    .filter(
+      (entry) =>
+        !entry.conditions || evaluateCondition(entry.conditions, { state, content: dsl, rng }),
+    )
     .filter((entry) => entry.weight > 0)
     .sort((a, b) => a.id.localeCompare(b.id))
 }
@@ -153,7 +162,8 @@ export function deriveAmbient(
     }
     if (sharesTag(chosen, selected)) {
       const differentTone = candidates.find(
-        (entry) => entry.id !== selected?.id && !sharesTag(entry, selected as AmbientObservationDef),
+        (entry) =>
+          entry.id !== selected?.id && !sharesTag(entry, selected as AmbientObservationDef),
       )
       selected = differentTone ?? chosen
       continue

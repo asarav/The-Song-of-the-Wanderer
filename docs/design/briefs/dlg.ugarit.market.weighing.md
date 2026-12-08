@@ -2,11 +2,13 @@
 
 Everything a drafting pass needs, and nothing else. Write to this packet; if the packet
 is missing what you need, the brief is wrong and should be rebuilt, not supplemented.
+
 ## Story
 
 Story: `the-weighing`
 
 ### Premise
+
 Amnit is weighing a caravan's grain at the market beam scale. Her tally is one measure
 short of the sacks, and she asks the player to hold the beam and call it level while she
 writes. The player can call it true, shade it with a thumb on the pan, or refuse. The
@@ -14,6 +16,7 @@ missing measure went to Sibtu's household; Amnit never says so, but a blue threa
 short measure's wrap is Sibtu's.
 
 ### Reader
+
 Assume no knowledge of beam scales, weighed grain or a measure. The story must teach: grain
 is sold by weight; the scale is a beam with a pan at each end and a fixed stone; the clerk
 calls "level" when it balances; a measure is a standard basket, about a week's grain for a
@@ -22,6 +25,7 @@ level a finger early, which makes her grain weigh heavier. The reader test is wh
 player can say what each choice does to the count and to Amnit before choosing.
 
 ### Beginning, middle, end
+
 Beginning: the scale, the clerk, the fixed stone, the sacks and Amnit's request. Middle:
 the player holds the beam and calls it true, shades it, or refuses; Amnit pays three
 shekels, five, or nothing. End: the caravan moves on, Amnit writes the last line, and the
@@ -29,6 +33,7 @@ blue thread on the short measure's wrap is left without comment. The grain is co
 favour is not resolved.
 
 ### Character arcs
+
 Amnit wants a grain contract that survives the winter and her household's name kept clean.
 She believes a count can be made to serve the household without becoming a lie. She does
 not confess or explain the missing measure. What changes is what she knows about the
@@ -118,16 +123,19 @@ Stakes: A measure of grain and her name
 ## Three approved pages
 
 ### charcoal-yard
+
 Why it is the standard: The tightest example of stakes that are domestic rather than dramatic: a child's pride, a workshop's fuel, and a stranger who can help by not helping.
 
 > The girl comes across the yard with the basket against her chest and her chin up. Ada watches from the forge without moving. "She will drop it," Ada says, "or she will not. It is her basket."
 
 ### smithy-word
+
 Why it is the standard: Learning a word by being laughed at. The vocabulary the game teaches arrives inside a joke, never as a glossary.
 
 > She says it twice, slowly, and then laughs at your face. "You will not need it. Nobody buys a three-legged stand twice." The girl says it again, quieter, and Ada pretends not to hear, which is as good as saying she is pleased.
 
 ### sibtu-settle
+
 Why it is the standard: The five shekels change hands in three sentences and the register does not rise. The slice's clearest proof that a resolution can be quiet.
 
 > "You sold it, then." She sets the shuttle down and holds out her hand, palm up, as if the price were a weight she could check. "Five. **The market gives five**, and I am not asking for more than the market."

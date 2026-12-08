@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest'
 import { createDslContent } from '@engine/content'
 import type { ContentIndex } from '@engine/content'
 import { reduce } from '@engine/kernel'
-import { applyEvent } from '@engine/narrative'
+import { applyEvent, isEligible } from '@engine/narrative'
 import { RngCursor } from '@engine/rng'
 import { createInitialState, type GameState } from '@engine/state'
 import { loadContentIndex } from '@store/content'
@@ -54,11 +54,7 @@ describe('T08 hospitality', () => {
       dialogue: 'dlg.ugarit.hospitality',
       node: 'roof',
     })
-    const hosted = reduce(
-      game,
-      { type: 'chooseChoice', choiceId: 'accept-as-guest' },
-      index,
-    )
+    const hosted = reduce(game, { type: 'chooseChoice', choiceId: 'accept-as-guest' }, index)
 
     expect(hosted.rejected).toBeUndefined()
     expect(hosted.state.narrative.obligations).toContainEqual(
@@ -118,11 +114,7 @@ describe('T08 hospitality', () => {
     game.knowledge.journalEntries.push('journal.slice.cyprus-arrival')
     present(game, 'evt.cyprus.night-roof')
 
-    const hosted = reduce(
-      game,
-      { type: 'chooseChoice', choiceId: 'owe-the-yard-a-morning' },
-      index,
-    )
+    const hosted = reduce(game, { type: 'chooseChoice', choiceId: 'owe-the-yard-a-morning' }, index)
     expect(hosted.rejected).toBeUndefined()
     expect(hosted.state.narrative.obligations).toContainEqual(
       expect.objectContaining({
@@ -151,9 +143,28 @@ describe('T08 hospitality', () => {
 })
 
 describe('T08 local law', () => {
+  it('does not accuse a traveller who has only just arrived', () => {
+    const game = state()
+    const event = index.events.get('evt.ugarit.day-law')
+    if (!event) throw new Error('missing local-law event')
+    const ctx = {
+      state: game,
+      index,
+      content: createDslContent(index),
+      rng: new RngCursor(game.rng),
+      events: [],
+    }
+
+    game.knowledge.journalEntries.push('journal.slice.opening')
+    expect(isEligible(game, event, ctx.content, ctx.rng, index)).toBe(false)
+
+    game.knowledge.journalEntries.push('journal.slice.weighing-true')
+    expect(isEligible(game, event, ctx.content, ctx.rng, index)).toBe(true)
+  })
+
   it('takes the authored fine, records it and leaves the traveller clear to go', () => {
     const game = state()
-    game.knowledge.journalEntries.push('journal.slice.opening')
+    game.knowledge.journalEntries.push('journal.slice.weighing-true')
     present(game, 'evt.ugarit.day-law')
 
     const paid = reduce(game, { type: 'chooseChoice', choiceId: 'pay-the-fine' }, index)
@@ -186,7 +197,7 @@ describe('T08 local law', () => {
 
   it('keeps refusal as a real exit and writes the cost on the relationship, not a meter', () => {
     const game = state()
-    game.knowledge.journalEntries.push('journal.slice.opening')
+    game.knowledge.journalEntries.push('journal.slice.weighing-true')
     present(game, 'evt.ugarit.day-law')
 
     const refused = reduce(game, { type: 'chooseChoice', choiceId: 'refuse-the-board' }, index)

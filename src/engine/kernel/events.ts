@@ -6,19 +6,21 @@
  * adding a field is fine, renaming one is a breaking change for scenarios and tests.
  */
 
-import type {
-  Belief,
-  CharacterStatus,
-  KnowledgeSource,
-  LanguageTier,
-  RouteState,
-} from '../state'
+import type { Belief, CharacterStatus, KnowledgeSource, LanguageTier, RouteState } from '../state'
 
 export type DomainEvent =
   | { type: 'TimeAdvanced'; days: number; day: number }
   | { type: 'MoneyChanged'; delta: number; money: number }
   | { type: 'HealthChanged'; delta: number; health: number }
   | { type: 'SuppliesChanged'; food: number; water: number; deltaFood: number; deltaWater: number }
+  /** Grain kept as cargo was opened because Food no longer covered the cost. */
+  | {
+      type: 'GrainOpened'
+      measures: number
+      food: number
+      grain: number
+      reason: 'leg' | 'rest'
+    }
   | { type: 'AfflictionChanged'; id: string; active: boolean }
   | { type: 'Treated'; treatment: string; removed: string[] }
   | { type: 'ItemChanged'; item: string; delta: number; quantity: number }

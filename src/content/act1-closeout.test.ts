@@ -4,7 +4,10 @@ import { loadContentIndex } from '@store/content'
 
 const index = loadContentIndex()
 
-function setsFlag(choice: { effects?: readonly unknown[] } | undefined, name: string): boolean {
+function setsFlag(
+  choice: { effects?: readonly unknown[] | undefined } | undefined,
+  name: string,
+): boolean {
   return (choice?.effects ?? []).some((effect) => {
     if (!effect || typeof effect !== 'object') return false
     return (effect as { flag?: unknown }).flag === name

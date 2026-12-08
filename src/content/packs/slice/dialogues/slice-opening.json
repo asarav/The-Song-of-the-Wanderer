@@ -40,10 +40,7 @@
     },
     "price": {
       "text": "\"**Oil** is oil,\" he says, without looking up from the board. \"Seven the jar up the hill this week. Nine if the levies are late and the palace decides it is buying.\"\n\nHe wets the stylus, writes something that is not about you, and waits for you to move.",
-      "beatArt": [
-        "art.ugarit.hannu",
-        "art.good.palace-seal"
-      ],
+      "beatArt": ["art.ugarit.hannu", "art.good.palace-seal"],
       "choices": [
         {
           "text": "Go up the hill to the gate.",
@@ -62,9 +59,7 @@
     },
     "aim": {
       "text": "Before the gate, you make yourself say it plainly. You did not cross a sea to stand still. There is room in a life for one direction before the harbor starts spending it for you.",
-      "beatArt": [
-        "art.prologue.purse"
-      ],
+      "beatArt": ["art.prologue.purse"],
       "choices": [
         {
           "text": "Make the crossing pay.",
@@ -120,9 +115,7 @@
     },
     "aim-second": {
       "text": "One direction is a beginning, not a whole life. There is room for one more, if you are honest about it. Or the first can stand alone.",
-      "beatArt": [
-        "art.ugarit.harbour"
-      ],
+      "beatArt": ["art.ugarit.harbour"],
       "choices": [
         {
           "text": "Make the crossing pay.",

@@ -167,9 +167,7 @@ function migrateV4ToV5(input: RawSave): RawSave {
     saveVersion: 5,
     state: {
       ...state,
-      ...(meta
-        ? { meta: { ...meta, saveVersion: 5, difficulty: DEFAULT_DIFFICULTY } }
-        : {}),
+      ...(meta ? { meta: { ...meta, saveVersion: 5, difficulty: DEFAULT_DIFFICULTY } } : {}),
     },
   }
 }
@@ -329,9 +327,7 @@ function migrateV8ToV9(input: RawSave): RawSave {
     state: {
       ...state,
       ...(meta ? { meta: { ...meta, saveVersion: 9 } } : {}),
-      ...(narrative
-        ? { narrative: { ...narrative, characterStates: migratedCharacters } }
-        : {}),
+      ...(narrative ? { narrative: { ...narrative, characterStates: migratedCharacters } } : {}),
     },
   }
 }
@@ -462,9 +458,7 @@ function migrateV13ToV14(input: RawSave): RawSave {
     state: {
       ...state,
       ...(meta ? { meta: { ...meta, saveVersion: 14 } } : {}),
-      ...(narrative
-        ? { narrative: { ...narrative, contracts: narrative.contracts ?? [] } }
-        : {}),
+      ...(narrative ? { narrative: { ...narrative, contracts: narrative.contracts ?? [] } } : {}),
     },
   }
 }
@@ -731,6 +725,39 @@ function migrateV23ToV24(input: RawSave): RawSave {
   }
 }
 
+/**
+ * v24 → v25.
+ *
+ * Before v25 the Thread ledger showed every arc that had a runtime, including arcs the
+ * director opened offscreen. Mark those existing arc states known so loading an older
+ * save keeps the rows the player could already see. New v25 saves start with an empty
+ * flag and gain it only when a beat is presented.
+ */
+function migrateV24ToV25(input: RawSave): RawSave {
+  const state = asRecord(input.state) ?? {}
+  const narrative = asRecord(state.narrative) ?? {}
+  const arcStates = asRecord(narrative.arcStates) ?? {}
+  const meta = asRecord(state.meta)
+  const migratedArcs = Object.fromEntries(
+    Object.entries(arcStates).map(([id, value]) => {
+      const runtime = asRecord(value)
+      if (!runtime) return [id, value]
+      const flags = asRecord(runtime.flags) ?? {}
+      return [id, { ...runtime, flags: { ...flags, 'thread.known': true } }]
+    }),
+  )
+
+  return {
+    ...input,
+    saveVersion: 25,
+    state: {
+      ...state,
+      ...(meta ? { meta: { ...meta, saveVersion: 25 } } : {}),
+      narrative: { ...narrative, arcStates: migratedArcs },
+    },
+  }
+}
+
 export const MIGRATIONS: Record<number, Migration> = {
   0: { from: 0, to: 1, migrate: migrateV0ToV1 },
   1: { from: 1, to: 2, migrate: migrateV1ToV2 },
@@ -756,6 +783,7 @@ export const MIGRATIONS: Record<number, Migration> = {
   21: { from: 21, to: 22, migrate: migrateV21ToV22 },
   22: { from: 22, to: 23, migrate: migrateV22ToV23 },
   23: { from: 23, to: 24, migrate: migrateV23ToV24 },
+  24: { from: 24, to: 25, migrate: migrateV24ToV25 },
 }
 
 /**

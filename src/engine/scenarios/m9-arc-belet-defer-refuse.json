@@ -70,13 +70,6 @@
       "node": "refused"
     },
     {
-      "kind": "runDirector"
-    },
-    {
-      "kind": "presentArcScene",
-      "arc": "arc.ugarit.belet-votive"
-    },
-    {
       "type": "chooseChoice",
       "choiceId": "carry-it",
       "dialogue": "dlg.ugarit.belet.refused",

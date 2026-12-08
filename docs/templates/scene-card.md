@@ -1,5 +1,5 @@
 ---
-dialogue: {{dialogue}}
+dialogue: { { dialogue } }
 ---
 
 # {{dialogue}} — conversation card

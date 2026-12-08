@@ -15,6 +15,52 @@ export interface MapLabelPlace {
   y: number
 }
 
+export interface LocalLabelMark {
+  id: string
+  x: number
+  y: number
+}
+
+const LOCAL_LABEL_NORTH = 45
+const LOCAL_LABEL_NEAR_CENTRE = 18
+const LOCAL_LABEL_CLOSE_ABOVE_Y = 20
+const LOCAL_LABEL_CLOSE_ABOVE_X = 10
+const LOCAL_LABEL_HIGHER_Y = 14
+const LOCAL_LABEL_HIGHER_X = 16
+
+/**
+ * Which local place names must sit above their building rather than below it.
+ *
+ * A label below a building is the default, but a dense quarter writes one name over
+ * the next. The rule is deterministic: a mark north of the middle takes the upper row
+ * unless another mark is already there; a mark near the player is moved above the ring
+ * unless a close northern neighbour needs the room; marks on the waterfront stay below.
+ * Keeping the thresholds here lets the renderer and its test agree on the layout.
+ */
+export function localLabelsAbove(marks: LocalLabelMark[]): Set<string> {
+  const above = new Set<string>()
+  for (const mark of marks) {
+    const closeAbove = marks.some(
+      (other) =>
+        other.id !== mark.id &&
+        other.y < mark.y &&
+        other.y > mark.y - LOCAL_LABEL_CLOSE_ABOVE_Y &&
+        Math.abs(other.x - mark.x) < LOCAL_LABEL_CLOSE_ABOVE_X,
+    )
+    if (closeAbove) continue
+    const nearCentre = Math.hypot(mark.x - 50, mark.y - 50) < LOCAL_LABEL_NEAR_CENTRE
+    const higherNeighbour = marks.some(
+      (other) =>
+        other.id !== mark.id &&
+        other.y < mark.y &&
+        other.y > mark.y - LOCAL_LABEL_HIGHER_Y &&
+        Math.abs(other.x - mark.x) < LOCAL_LABEL_HIGHER_X,
+    )
+    if (nearCentre || (mark.y < LOCAL_LABEL_NORTH && !higherNeighbour)) above.add(mark.id)
+  }
+  return above
+}
+
 export interface MapLabelBox {
   id: string
   /** Which edge of the label the place stands on. */
@@ -51,8 +97,7 @@ function boxFor(
 ): Omit<MapLabelBox, 'kindY'> & { kindY: number } {
   const width = Math.max(place.name.length * NAME_CHAR, 4)
   const x = place.x + dx
-  const left =
-    anchor === 'middle' ? x - width / 2 : anchor === 'end' ? x - width : x
+  const left = anchor === 'middle' ? x - width / 2 : anchor === 'end' ? x - width : x
   return {
     id: place.id,
     anchor,
@@ -100,9 +145,7 @@ export function placeLabelLayout(places: MapLabelPlace[]): Map<string, MapLabelB
     }
     layout.set(
       place.id,
-      chosen ??
-        inFrame ??
-        boxFor(place, anchorFor(place.x), place.y + 7 + LABEL_OFFSETS.at(-1)!),
+      chosen ?? inFrame ?? boxFor(place, anchorFor(place.x), place.y + 7 + LABEL_OFFSETS.at(-1)!),
     )
   }
   return layout

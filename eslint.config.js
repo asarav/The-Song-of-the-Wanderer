@@ -74,12 +74,19 @@ export default tseslint.config(
         'error',
         { name: 'window', message: 'src/engine must not touch the DOM.' },
         { name: 'document', message: 'src/engine must not touch the DOM.' },
-        { name: 'localStorage', message: 'src/engine must not touch storage; saves are passed in.' },
+        {
+          name: 'localStorage',
+          message: 'src/engine must not touch storage; saves are passed in.',
+        },
       ],
       'no-restricted-properties': [
         'error',
         { object: 'Math', property: 'random', message: 'Use the seeded engine RNG.' },
-        { object: 'Date', property: 'now', message: 'Use the engine calendar, never the wall clock.' },
+        {
+          object: 'Date',
+          property: 'now',
+          message: 'Use the engine calendar, never the wall clock.',
+        },
       ],
     },
   },
@@ -93,6 +100,21 @@ export default tseslint.config(
           patterns: boundaryPatterns,
         },
       ],
+    },
+  },
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    rules: {
+      'no-console': 'error',
+    },
+  },
+  {
+    // The content loader's single diagnostic is the named exception: a pack that fails to
+    // load must leave one line in the console before the error screen, and there is no UI
+    // available at that point.
+    files: ['src/store/content.ts'],
+    rules: {
+      'no-console': 'off',
     },
   },
   {

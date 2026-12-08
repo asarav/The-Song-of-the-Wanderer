@@ -13,18 +13,18 @@ playtest. The browser preflight is recorded separately in
 
 ## Runs
 
-| # | Scenario | Branch proved | Result | Declared refusals |
-| -: | --- | --- | --- | --: |
-| 1 | `m9-act1-road` | Ugarit → Cyprus → Byblos → Kadesh → Hattusa → Rhodes → Knossos → Pylos → Mycenae, with return and arrival ordering | pass | 0 |
-| 2 | `m9-act1-road-gate` | Kadesh north-road refusal and recovery | pass | 2 |
-| 3 | `slice-amnit-collection` | Cyprus collection by force | pass | 0 |
-| 4 | `slice-amnit-silver` | Cyprus collection by silver | pass | 0 |
-| 5 | `slice-amnit-witness` | Cyprus collection by witness | pass | 0 |
-| 6 | `slice-amnit-defer-return` | Deferral, walk-away and return to the collection | pass | 0 |
-| 7 | `slice-kinyras-seal` | Kinyras's palace-seal path | pass | 0 |
-| 8 | `slice-belet-hymn` | Belet's hymn path | pass | 0 |
-| 9 | `slice-hannu-errand` | Hannu's gate errand | pass | 0 |
-| 10 | `slice-sibtu-kept` | Sibtu's cloth/witness path | pass | 0 |
+|   # | Scenario                   | Branch proved                                                                                                      | Result | Declared refusals |
+| --: | -------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------ | ----------------: |
+|   1 | `m9-act1-road`             | Ugarit → Cyprus → Byblos → Kadesh → Hattusa → Rhodes → Knossos → Pylos → Mycenae, with return and arrival ordering | pass   |                 0 |
+|   2 | `m9-act1-road-gate`        | Kadesh north-road refusal and recovery                                                                             | pass   |                 2 |
+|   3 | `slice-amnit-collection`   | Cyprus collection by force                                                                                         | pass   |                 0 |
+|   4 | `slice-amnit-silver`       | Cyprus collection by silver                                                                                        | pass   |                 0 |
+|   5 | `slice-amnit-witness`      | Cyprus collection by witness                                                                                       | pass   |                 0 |
+|   6 | `slice-amnit-defer-return` | Deferral, walk-away and return to the collection                                                                   | pass   |                 0 |
+|   7 | `slice-kinyras-seal`       | Kinyras's palace-seal path                                                                                         | pass   |                 0 |
+|   8 | `slice-belet-hymn`         | Belet's hymn path                                                                                                  | pass   |                 0 |
+|   9 | `slice-hannu-errand`       | Hannu's gate errand                                                                                                | pass   |                 0 |
+|  10 | `slice-sibtu-kept`         | Sibtu's cloth/witness path                                                                                         | pass   |                 0 |
 
 All ten runs reported `ok: true`. No unexpected rejection or runtime error occurred. The
 Kadesh gate's two refusals are the authored refusals the scenario declares.
@@ -35,20 +35,20 @@ Twelve further runs close the former high finding. Each major has a `settled` ru
 `defer-refuse` run; the latter walks away, re-presents the same authored arc beat, then
 refuses it. All twelve pass with zero rejections and zero expected rejections.
 
-| Scenario | Branch proved | Assertions |
-| --- | --- | --- |
-| `m9-arc-abiram-settled` | Byblos cedar debt, public count | settled flag, arc current `settled` |
-| `m9-arc-abiram-defer-refuse` | Byblos, walk away, return, take silver | deferred + refused flags, arc current `refused` |
-| `m9-arc-teshub-settled` | Kadesh ford oath, list read | settled flag, arc current `settled` |
-| `m9-arc-teshub-defer-refuse` | Kadesh, walk away, return, take fee | deferred + refused flags, arc current `refused` |
-| `m9-arc-belet-settled` | Ugarit temple, sing the line | settled flag, arc current `settled` |
-| `m9-arc-belet-defer-refuse` | Ugarit, defer, return, give way | deferred + refused flags, arc current `refused` |
-| `m9-arc-hannu-settled` | Ugarit gate, carry the letter open | settled flag, arc current `settled` |
-| `m9-arc-hannu-defer-refuse` | Ugarit, defer, return, give way | deferred + refused flags, arc current `refused` |
-| `m9-arc-sibtu-settled` | Ugarit workshop, count the weave | settled flag, arc current `settled` |
-| `m9-arc-sibtu-defer-refuse` | Ugarit, defer, return, give way | deferred + refused flags, arc current `refused` |
-| `m9-arc-kinyras-settled` | Cyprus, call the partner | settled flag, arc current `settled` |
-| `m9-arc-kinyras-defer-refuse` | Cyprus, defer, return, give way | deferred + refused flags, arc current `refused` |
+| Scenario                      | Branch proved                          | Assertions                                      |
+| ----------------------------- | -------------------------------------- | ----------------------------------------------- |
+| `m9-arc-abiram-settled`       | Byblos cedar debt, public count        | settled flag, arc current `settled`             |
+| `m9-arc-abiram-defer-refuse`  | Byblos, walk away, return, take silver | deferred + refused flags, arc current `refused` |
+| `m9-arc-teshub-settled`       | Kadesh ford oath, list read            | settled flag, arc current `settled`             |
+| `m9-arc-teshub-defer-refuse`  | Kadesh, walk away, return, take fee    | deferred + refused flags, arc current `refused` |
+| `m9-arc-belet-settled`        | Ugarit temple, sing the line           | settled flag, arc current `settled`             |
+| `m9-arc-belet-defer-refuse`   | Ugarit, defer, return, give way        | deferred + refused flags, arc current `refused` |
+| `m9-arc-hannu-settled`        | Ugarit gate, carry the letter open     | settled flag, arc current `settled`             |
+| `m9-arc-hannu-defer-refuse`   | Ugarit, defer, return, give way        | deferred + refused flags, arc current `refused` |
+| `m9-arc-sibtu-settled`        | Ugarit workshop, count the weave       | settled flag, arc current `settled`             |
+| `m9-arc-sibtu-defer-refuse`   | Ugarit, defer, return, give way        | deferred + refused flags, arc current `refused` |
+| `m9-arc-kinyras-settled`      | Cyprus, call the partner               | settled flag, arc current `settled`             |
+| `m9-arc-kinyras-defer-refuse` | Cyprus, defer, return, give way        | deferred + refused flags, arc current `refused` |
 
 `m9-act1-road` also passes with an added `notContains` assertion for
 `journal.slice.mystery`: the full travel chain reaches Mycenae without the main mystery.

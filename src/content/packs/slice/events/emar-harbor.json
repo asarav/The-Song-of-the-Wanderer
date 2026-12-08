@@ -6,9 +6,7 @@
   "title": "Harbor",
   "description": "A boatman offers to take a letter downriver for a shekel. He does not ask what is in it, which is either discretion or a price of its own.",
   "scope": {
-    "destinations": [
-      "dest.emar"
-    ]
+    "destinations": ["dest.emar"]
   },
   "conditions": {
     "all": [
@@ -23,9 +21,7 @@
   "major": false,
   "cooldownDays": 5,
   "pool": "harbor",
-  "tags": [
-    "harbor"
-  ],
+  "tags": ["harbor"],
   "effects": [
     {
       "flag": "emar.seen.harbor"
@@ -33,9 +29,7 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Emar tablets and Late Bronze Age Euphrates trade, general"
-    ],
+    "sources": ["Emar tablets and Late Bronze Age Euphrates trade, general"],
     "notes": "Daily detail and people are invented; the setting is documented."
   }
 }

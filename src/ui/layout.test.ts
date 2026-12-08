@@ -1,7 +1,6 @@
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
-
 import { describe, expect, it } from 'vitest'
+
+import { readUiCss } from './sourceText'
 
 /**
  * Layout promises that jsdom cannot measure: the page is a viewport, not a document.
@@ -9,7 +8,7 @@ import { describe, expect, it } from 'vitest'
  * where a list or a passage is longer than the room. These read the one stylesheet for
  * the declarations a regression would quietly break.
  */
-const CSS = readFileSync(join(process.cwd(), 'src', 'ui', 'theme.css'), 'utf8').replace(/\s+/g, ' ')
+const CSS = readUiCss().replace(/\s+/g, ' ')
 
 function block(selector: string): string {
   const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
@@ -36,9 +35,7 @@ describe('viewport layout', () => {
   it('gives each ledger a screen of its own without growing the document', () => {
     expect(block('.game-atlas .stage-ledger')).toContain('position: absolute')
     expect(block('.game-atlas .stage-ledger')).toContain('overflow: hidden')
-    expect(CSS).toContain(
-      '.ledger-screen { width: 100%; height: 100%; overflow: auto;',
-    )
+    expect(CSS).toContain('.ledger-screen { width: 100%; height: 100%; overflow: auto;')
     expect(CSS).toContain('.ledger-screen .panel { width: min(100rem, 100%); min-height: 100%;')
     expect(CSS).not.toContain('.rail-sheet {')
   })

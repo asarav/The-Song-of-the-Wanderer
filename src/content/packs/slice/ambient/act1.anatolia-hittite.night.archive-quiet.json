@@ -3,32 +3,20 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "context": "night",
-  "cultures": [
-    "culture.anatolia.hittite"
-  ],
+  "cultures": ["culture.anatolia.hittite"],
   "scope": {
-    "destinations": [
-      "dest.hattusa"
-    ]
+    "destinations": ["dest.hattusa"]
   },
   "conditions": {
     "all": []
   },
   "weight": 1,
-  "tags": [
-    "act1",
-    "night",
-    "archive-quiet"
-  ],
+  "tags": ["act1", "night", "archive-quiet"],
   "text": "The archive is sealed, but a scribe sits outside the door and waits.",
-  "beatArt": [
-    "art.land.levant"
-  ],
+  "beatArt": ["art.land.levant"],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 destination dossiers, general"
-    ],
+    "sources": ["M9 destination dossiers, general"],
     "notes": "Road-opening ambient detail. Specific people are invented."
   }
 }

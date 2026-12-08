@@ -146,9 +146,9 @@ export function createInitialState(input: NewGameInput): GameState {
       storyletCooldowns: {},
       power: null,
       collapse: null,
-    conflict: null,
-    wild: null,
-    witness: null,
+      conflict: null,
+      wild: null,
+      witness: null,
     },
     rng: createRngState(input.seed),
   }

@@ -37,10 +37,7 @@
   "nodes": {
     "after-crossing": {
       "text": "\"The Cyprus crossing is behind you,\" Ilu-habdu says, \"and the wage with it. I do not remind a man of a thing he has already done. But the next boat out of this harbor will want a guide, and I will be at the mole.\"\n\nHe takes up the rope again, and it lies as neat as before.",
-      "beatArt": [
-        "art.ugarit.mole",
-        "art.travel.patrol-leaving"
-      ],
+      "beatArt": ["art.ugarit.mole", "art.travel.patrol-leaving"],
       "choices": [
         {
           "id": "ask-the-next-crossing",
@@ -76,10 +73,7 @@
     },
     "inland-price": {
       "text": "\"A driver came down with the last caravan,\" he says, \"and he had grain at **fourteen** at Emar. Wool scarce, he said, and nothing moving fast. I would not swear to the fourteen. He had been three days on the road and his tally was wet.\"\n\nHe takes the rope up again. \"Fourteen is what was told. Carry your grain inland for the asking, not for the price.\"",
-      "beatArt": [
-        "art.ugarit.mole",
-        "art.emar.road"
-      ],
+      "beatArt": ["art.ugarit.mole", "art.emar.road"],
       "choices": [
         {
           "id": "after-inland-price",
@@ -92,9 +86,7 @@
     },
     "rail": {
       "text": "Ilu-habdu is coiling a rope that already lies neat. He does not stop. \"If you want the patrol behind you, Tiro knows where I sit. If you want to talk about the wage first, talk.\"",
-      "beatArt": [
-        "art.ugarit.mole"
-      ],
+      "beatArt": ["art.ugarit.mole"],
       "choices": [
         {
           "id": "settle-the-wage",
@@ -118,10 +110,7 @@
     },
     "rail-wage": {
       "text": "\"Two shekels when the patrol is past on the Cyprus crossing,\" he says. \"Or the favor, if you know the forms. The boat does not wait for either. Pay before it is out of sight, or tell me you cannot. I will remember which one you chose.\"\n\nHe runs the rope through his hand once and lets it fall straight.",
-      "beatArt": [
-        "art.ugarit.mole",
-        "art.travel.patrol-leaving"
-      ],
+      "beatArt": ["art.ugarit.mole", "art.travel.patrol-leaving"],
       "choices": [
         {
           "id": "settle-the-wage",
@@ -139,9 +128,7 @@
     },
     "advice": {
       "text": "He waits with the rope in his hands. \"Ask it plainly. The tide is not listening, but I am.\"",
-      "beatArt": [
-        "art.ugarit.mole"
-      ],
+      "beatArt": ["art.ugarit.mole"],
       "choices": [
         {
           "id": "counsel-ask-the-wage",
@@ -159,10 +146,7 @@
     },
     "advice-wage": {
       "text": "\"The wage is two shekels when the patrol is past on the Cyprus crossing,\" he says. \"Or the favor, if you know the forms. The boat does not wait for either.\"\n\nHe runs the rope through his hand once and lets it fall straight.",
-      "beatArt": [
-        "art.ugarit.mole",
-        "art.travel.patrol-leaving"
-      ],
+      "beatArt": ["art.ugarit.mole", "art.travel.patrol-leaving"],
       "choices": [
         {
           "id": "understand-the-wage",
@@ -175,10 +159,7 @@
     },
     "settle": {
       "text": "Ilu-habdu steps to the rail before you can answer. He speaks to the patrol in the harbor's own form, names the officer once, and waits. The patrol boat turns away without asking for the toll.\n\n\"At the rail,\" he says. The low hull is still in sight. \"Two shekels, or the favor.\"",
-      "beatArt": [
-        "art.travel.patrol-speaker",
-        "art.travel.patrol-leaving"
-      ],
+      "beatArt": ["art.travel.patrol-speaker", "art.travel.patrol-leaving"],
       "choices": [
         {
           "text": "Put two shekels in his hand.",
@@ -386,10 +367,7 @@
     },
     "unpaid": {
       "text": "He watches the patrol boat until it is small. \"Then we are not even,\" he says. \"I will remember which one you chose.\"\n\nHe does not ask again, and he does not step back from the rail while the boat is still in sight.",
-      "beatArt": [
-        "art.travel.patrol-speaker",
-        "art.travel.patrol-leaving"
-      ],
+      "beatArt": ["art.travel.patrol-speaker", "art.travel.patrol-leaving"],
       "choices": [
         {
           "text": "Let the boat go on.",

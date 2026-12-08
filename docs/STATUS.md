@@ -1,21 +1,77 @@
 # Status
 
-**Updated:** 2026-12-07 · **Phase:** M10, Egypt and the Nile
+**Updated:** 2026-12-08 · **Phase:** M10, Egypt (M9i closed)
 
-**Health:** `pnpm check` is 44/44 gates green: 2,789 tests in 165 files, `ui:check` 0
-problems on seven current surfaces at 1280 and 768, and `map:accuracy`,
-`explore:audit`, `road:audit`, `story:audit`, `prose:lint` and `guardrail-audit` all at
-0 findings. All 219 checked-in scenario fixtures pass, including the Act I curtain's
+**Health:** `pnpm check` is 47/47 gates green: 2,922 tests in 173 files, `ui:check` 0
+problems on eight current surfaces at 1280 and 768, `ui:a11y` 0 problems on 18 rendered
+surfaces at both widths (637 text pairs at rest plus 462 pairs re-read with `:hover` and
+`:focus-visible` forced, none below AA), `format:check` clean, and `map:accuracy`,
+`explore:audit`, `road:audit`, `story:audit`, `prose:lint`, `art:ownership` and
+`guardrail-audit` all at 0 findings. All 221 checked-in scenario fixtures pass, including the Act I curtain's
 two endings and the direct Emar refusal, as well as unknown land, unknown sea, a
 cancellation, a re-marked journey and Shipti's harbor promise settlement; the suite
 proves every fixture in `src/engine/scenarios` is run. The six real-app sessions at
 1280 and 768 have their console, page-error and failed-request output triaged clean,
 with no page overflow. A fresh `pnpm build` emits the authored packs as one
-`content-index.json` asset; the initial JS bundle measures 240.66 kB gzip against the
-unchanged 400,000 B `perf:budget` ceiling, and `perf:budget` measures 238,886 B. The map
-measures 1.0 viewport heights at both widths against its tightened 1.02 ceiling; the
-build does not inline the pack JSON files into the entry, and the app waits for the
-index at startup before it renders.
+`content-index.json` asset; the initial JS bundle measures 246.61 kB gzip against the
+unchanged 400,000 B `perf:budget` ceiling, and `perf:budget` measures 244,993 B. The
+UI is one shell plus surface owners: `App.tsx` is 179 lines, and title, shell, scene,
+map/sketch/place card, market, roads, people, cargo, settings, comfort and journal each
+have their own module and stylesheet, with `ground.css` owning the cross-surface ground. The map
+is measured with the other current surfaces at both widths against its tightened 1.02
+ceiling; the build does not inline the pack JSON files into the entry, and the app waits for
+the index at startup before it renders. The audio pass leaves ten 140–180 second layered
+beds and two 150–168 second melodic cues; `audio:check` rejects a looping bed under 90
+seconds, and a visit enters a bed at a different point rather than replaying its opening.
+
+**Completed 2026-12-08 — M9i-T04 and M9i-T05:** `exactOptionalPropertyTypes` is on in
+`tsconfig.json`; its 153 errors across 44 files were repaired at the declaring interfaces
+(optional members that genuinely carry absence now read `x?: T | undefined`; the few one-offs
+omit the key with a conditional spread, with no `any`, `@ts-ignore` or `@ts-expect-error`).
+`ui:a11y` now resolves every visible text run against its painted background — ancestor layers
+composited, gradient stops parsed from the computed `background-image`, the worst stop deciding
+— and fails below WCAG AA. It found eight real failures, fixed at their owners: `--reading-muted`
+read 4.08:1 on the stone ground and is now `#57503f`; the panel and title primary button's light
+gradient stop read 4.45:1 and is now `#98543f`. Current run: 18 surfaces, 637 text pairs, 0
+unresolvable backgrounds, 0 problems. Both checks are recorded in `GUARDRAILS.md` and run inside
+`pnpm check`. Save-hop evidence is tabulated in `docs/save-hop-evidence.md`: eight authored
+fixtures (v0, v1, v3–v7 and the v7-migrated save) reach v25, and v2 and v8–v24 carry a recorded
+reason asserted in both directions by `src/engine/save/contract.test.ts`. The capture runners now
+write one index — `docs/playtests/plan-v12/capture-index.json` and `.md`, 44 images each naming
+the claim it proves — and `ui:capture` also captures the crossing, scene, people, cargo and
+settings sheets. Reaudited on this tree: `pnpm check` 47/47, **2,921 tests in 173 files**,
+`pnpm build` CSS 107.28 kB / 22.04 kB gzip and JS 246.61 kB gzip, `pnpm perf:budget` 5/5 at
+244,993 B, `format:check` clean, `map:accuracy` 0 problems (10 places, 7 local waters, 8 terrain
+patches, 388 fog cells), `road:audit` 0 (12 archetypes, 36 variants, 9 routes), `explore:audit` 0
+on 22 commands, `story:audit` 0 (3 places, 8 arcs, 11 contracts, 106 dialogues, 19 codex, 59
+journal, 3 rumors) and `guardrail-audit` 17/17. Record:
+`docs/playtests/m9i-reaudit-2026-12-08.md`. Source remains uncommitted: 44 untracked `src/**`
+files (124 untracked paths overall), so M10 stays blocked.
+
+**Audit (2026-12-08): closed at 10/10.** The dated audit `docs/audits/2026-12-08-repo-audit.md`
+scored this tree's predecessor **7.5/10** at 44/45 gates and is kept as a historical snapshot. Every
+one of its twelve findings is closed on the current tree and re-scored in
+`docs/audits/2026-12-08-audit-closure.md`: art bands re-derived after review (AUD-1), the closeout
+committed so `HEAD` is the tested program (AUD-2), health numbers that now agree across `AGENTS.md`
+and this file (AUD-3), `format:check` in the gate (AUD-4), the curve module tested (AUD-5),
+`ui:a11y` measuring contrast at rest and in forced hover/focus states (AUD-6), working directories
+ignored (AUD-7), `exactOptionalPropertyTypes` on with 0 errors (AUD-8), `no-console` with the
+content loader's named exception (AUD-9), `App.tsx` a 179-line shell (AUD-10), per-hop save
+evidence (AUD-11) and the capture index (AUD-12). Verified clean: engine purity and determinism,
+sealed-module enforcement, knowledge-only UI, content as data, save version 25 with its migration
+chain, four runtime dependencies, three-tier CI, and `pnpm build` 246.61 kB gzip with
+`perf:budget` 244,993 B.
+
+**Reaudit (2026-12-08):** this pass's independent reaudit is
+[`docs/playtests/2026-12-08-foundation-reaudit.md`](playtests/2026-12-08-foundation-reaudit.md).
+It scored the tree SPEC 7, DESIGN 5, CORRECTNESS 9 and QUALITY 6, and named the surface
+split and delivery hygiene as the two conditions for a 10/10 claim. Both are closed: the
+surface split by M9i-T03 and delivery hygiene by committing the closeout. A second adversarial
+pass on T04/T05 found five more gaps, all closed: the primary button's **hover** gradient stop
+was still 4.45:1 and is now `#9d5741`, with the gate forcing `:hover` and `:focus-visible` on
+every visible control; the save-hop reasons now name their own hop; the T06 count and the
+"axe" wording are corrected; the bare-state fixture is excluded by name; and the 0.005
+contrast tolerance is gone.
 
 **Reaudit (2026-12-07):** Plan v12's named gates are green at `408efc3de8da0d3daf0fc4b02d7b0bc8d5564c3b`:
 44/44 gates, 2,789 tests in 165 files, 219 scenarios, 30/30 headless playthroughs,
@@ -28,11 +84,138 @@ dev-server limits. The full record is `docs/playtests/plan-v12-reaudit-2026-12-0
 
 **Active milestone:** M10 — Egypt and the Nile
 **Active milestone file:** docs/milestones/M10-egypt.md
-**Active task:** M10-T01 (next; the Act I audit and playtest closeout are complete).
+**Active task:** M10-T01 (geography). M9i is **closed**: T01 grain, T02 documents, T03 surface
+split, T04 strictness and accessibility, T05 save and evidence integrity and T06 delivery hygiene
+are complete, including the commit that made `HEAD` the program the gate tested.
+
+**Completed 2026-12-08 — UI surface split (M9i-T03):** `App.tsx` is **179 lines** and owns
+only the screen choice, stage class, backdrop and store wiring. The extracted owners are
+`TitleScreens` 355, `Shell` 345, `SceneScreen` 363, `MapScreen` 679, `MapSketch` 976,
+`PlaceCard` 222, `MarketScreen` 228, `RoadsScreen` 638, `PeopleScreen` 380,
+`CargoScreen` 96, `SettingsScreen` 124, `ComfortControls` 84 and `JournalScreen` 564
+lines. `MapSketch` is the one residual above the ~900 guide: it is the shared SVG
+drawing primitives, not app state. `theme.css` is 1,482 lines of shared design-system
+rules (tokens, base elements and shared controls), with `title.css` 733, `shell.css`
+1,330, `map.css` 3,169, `scene.css` 228, `market.css` 258, `roads.css` 624, `journal.css`
+649, `cargo.css` 31, `settings.css` 30, `comfort.css` 24, `people.css` 1 and `ground.css`
+40 beside their owners. `ground.css` is the single owner of the cross-surface ground — the
+chart ground, the limestone reading ground and its reading tokens — and loads last because
+those groups override surface sheets. The split carries the original 1,396 selectors and
+declaration order; four exact duplicate rule sets already present in the single
+stylesheet were removed, leaving 1,392, and no duplicate rule set, no duplicate
+declaration across sheets and no multi-owner surface token remains. Cascade fidelity is
+measured, not assumed: swapping the pre-split stylesheet back into the running app leaves
+the computed style of every element identical on thirteen of fourteen states at 1280 and
+768 (map, crossing, journal, scene, roads and two local maps). The fourteenth is the scene
+rail: the surface review found the scene's stage covering the last 22px of its sidebar at
+1280, and `.game-scene .sidebar` now takes `--rail-w`, so the stage starts where the rail
+ends. The structural tests and audits now
+read the owning module or the full UI source/CSS set rather than only `App.tsx` and
+`theme.css`. Verified: `pnpm check` 47/47, 2,921 tests
+in 173 files, `pnpm build` 246.61 kB gzip JS (CSS 107.28 kB / 22.04 kB gzip), `pnpm
+perf:budget` 244,993 B, `pnpm
+format:check` clean, and `pnpm ui:capture` 3 runs × 2 widths with zero console errors,
+zero warnings and no overflow. Source remains uncommitted.
+
+**Completed 2026-12-08 — Act I round-2 remediation:** the validity pass's top ten are closed: order-safe
+Emar and Tiro answers; the unavailable-control and booking-path fixes; inland `passage` actions; a
+branch-specific cargo and water road rewrite; market `provision` (2s Food, 1s Water, 12-day cap) with
+bought grain held as cargo and opened only when Food runs short, with a spoken transition; a generic curtain recap; explicit drop cap and centred scene layout; dynamic
+local-map keys, three quarter cores, wrapped labels and a subordinate ring; priced rest (+2 health
+day, `ceil(days/2)` Food and Water); vehicle-specific travel verbs; owner-correct route services; one
+close control; no repeated band quote; no Codex pacer; and the act-close line on the band and map.
+Adjacent N53, N56, N57, N6, N16 and N18 are also closed. A follow-up closeout then
+fixed N10, N12, N15, N42 and N48 and retired N17, N50 and N51; the report's open list is
+empty. The record is in `docs/playtests/act1-r2-remediation-reaudit-2026-12-08.md`.
+Verification: `pnpm check` 47/47;
+**2,917 tests in 173 files**; `pnpm build` 246.38 kB gzip; `pnpm perf:budget` 5/5 at 244,583 B;
+`pnpm preflight:m9` 19/19 mechanical and 17/17 guardrail; `pnpm ui:capture` 3 runs × 2 widths with
+no console errors or overflow; `pnpm playtest:plan-v12` 30/30. Source remains uncommitted.
+
+**Completed 2026-12-08 — final closeout:** added the accessibility gate (`ui:a11y`), which renders
+the shipped title and every measured gameplay screen at 1280/768 and checks language, title, main
+landmark, headings, image alt text, control names, unique ids, ARIA/label references and
+hidden-focus rules; added `format:check` to the gate runner, CI and preflight and formatted the
+maintained tree; ignored `.art-audit/` and `.art-candidates/`; regenerated cards, docs tables and the
+schema from their owners; fixed the front-matter and beat-ledger parsers exposed by formatting; and
+added the single final reaudit at
+`docs/playtests/plan-v12-final-reaudit-2026-12-08.md`. At that closeout: `pnpm check` 47/47,
+2,854 tests in 170 files; `ui:a11y` 18 surfaces, 0 problems; `format:check` clean; `pnpm
+preflight:m9` 19/19 mechanical and 17/17 guardrail plus the closeout gates; `pnpm build` 244.22 kB
+gzip; `pnpm perf:budget` 242,479 B. The source remains uncommitted for the user.
+
+**Completed 2026-12-07 — Journal surface extraction:** the Journal, thread index and
+thread detail now live in `src/ui/JournalScreen.tsx`; the shared toned-prose and beat
+pacer live in `src/ui/reading.tsx`; the complete journal, codex and conversation styles
+live in `src/ui/journal.css`. `App.tsx` only imports and mounts the surface. DOM-level
+tests drive the real component through every tab, arrow/Home/End focus movement, all
+four filters including empty Done, search typing/clearing, thread selection, Show on
+map and the empty-thread Entries fallback. `pnpm journal:live` repeats the pointer and
+keyboard path at 1280 and 390 through CDP. The checked-in Journal captures were
+regenerated from the populated measure entry. The DOM harness adds `@testing-library/react`,
+`@testing-library/user-event`, `@testing-library/dom` and `jsdom` as dev-only test
+dependencies; no runtime dependency changed.
+
+**Completed 2026-12-08 — art reaudit and v6 replacements (historical; superseded by the Act I
+round-2 closeout above):** 21 shipped plates were rebuilt
+through the regional prompt builder and installed, closing every clear defect in the
+technical art audit: the Ugarit gate; Cyprus and Pylos landings; the water jar; Pylos
+palace; Ugarit palace hall and temple; Emar gate and road; the prologue shrine and bronze
+store; the gate and war-coast titles; the Ugarit mole; the patrol speaker; Shapshu, Anna
+and Klymene; the Cyprus inn common room; the Kadesh camp; and the Nile title. The pass
+removed classical colonnades, crenellations, lateen and multi-mast rigs, glass, modern
+clothing and furniture, desert ground, bare-breasted fresco figures, metal door furniture,
+agave and painted signage. `art:review` is 265/265 and `art:ownership` is 265/265 with the
+four repaint and one supplemental fixtures still rejected. The story beat is now a separate
+authoring note, never part of the pasted image prompt; a regression test holds it there.
+The 21-plate contact sheets and the exact plate ledger are in
+`docs/playtests/plan-v12-art-reaudit-2026-12-08.md`; the last retakes removed Pylos's later
+square rig, the war-coast and Nile lateens, and Cyprus's black door hinges. At that closeout:
+`pnpm check` 47/47, 2,854 tests in 170 files; `pnpm preflight:m9` 19/19 mechanical and 17/17
+guardrail; `pnpm build` 244.22 kB gzip; `pnpm perf:budget` 242,479 B. No commit, push or pull
+request.
+
+**Completed 2026-12-07 — art ownership audit:** `art:ownership` now derives a hue,
+chroma, value, warm/cool, bright-edge and light-direction band for each scene type from
+the 265 plates in `public/art`, and runs in `pnpm check`, preflight and CI. It passes
+265/265 shipped plates and rejects the four repaint candidates on named measures:
+Ugarit's gate on `lightDirection`, Cyprus's landing on `meanV` and `paper`, the
+water-jar handoff on `meanS`, `paintedS90` and `paper`, and Pylos's landing on
+`paintedS90`. The four candidates and the earlier disembodied-arm fixture are quarantined
+under `tools/fixtures/art-ownership/quarantine/`; none was installed, and `public/art`
+remains exactly 265 files. The fixture contract records the signature, metal hinges,
+teapot lamp, chimney, lateen sail, gull-on-water, misdirected pour and disembodied limb,
+with a normalized box and a measured region for each. Bands and classification are in
+`content/art-ownership.json` and `content/art-scene-types.json`; the contract is ADR-0077.
+Verification: `pnpm check` 45/45, 2,844 tests in 169 files; `pnpm preflight:m9` 19/19
+mechanical checks plus 17/17 guardrail checks; `pnpm art:review --check` 265/265;
+`pnpm build` 244.06 kB gzip; `pnpm perf:budget` 242,305 B. No commit, push or pull request.
+
+**Completed 2026-12-07 — local map water:** every local quarter now authors its water:
+the five ports show a sea, Emar and Kadesh show the Euphrates and Orontes, and the
+inland cities show no invented coast. The sketch draws a smooth shoreline over the
+street plan rather than the old conditional sea rectangle, and its fields are curved
+rather than hard-edged polygons. `map:accuracy` checks seven local waters, a quay whose
+footprint must reach water, land footprints that may not enter water, water no mark
+uses, and shorelines/fields that may not regress to hard corners. All ten quarters were
+inspected at 1280 and 768; the 20 captures are `docs/playtests/plan-v12/local-*.png`,
+regenerated by `pnpm local:capture`.
+
+**Completed 2026-12-07 — caravan access:** own pace is now the first land option even
+when a scheduled carrier is present. A destination authored `size: "large"` keeps its
+resident caravan; a `small` settlement shows one only when a `passing` merchant service
+is actually available. Size is authored, never inherited from `kind`: a port may be
+small. Its `origin` must name the end where the merchant is, and a booking is refunded if
+the merchant leaves before the sailing. Ships are deliberately not gated this way: every
+harbor with an authored boat still offers it. `road:audit` asserts against the engine's
+`serviceOffered` predicate, and engine/UI fixtures cover a small port, a present and
+absent passing merchant, a city, refusal, both refund paths and a small-harbor ship. The
+decision is recorded in [ADR-0076](DECISIONS/ADR-0076-caravans-need-a-town-or-a-passing-merchant.md).
+
 M9d–M9h are complete: twelve archetypes, thirty-six variants, nine route decks and the
 `road:audit` guardrail; unknown travel and its fog; and Act I around stakes with
-`story:audit`. Their milestone files record the evidence. M10 is the next task, opened
-in `docs/milestones/M10-egypt.md`.
+`story:audit`. Their milestone files record the evidence. M9i is the active task in
+`docs/milestones/M9i-foundation-hardening.md`; M10 remains blocked until M9i exits.
 
 The Act I audit then reopened the commitments that had only metadata: every Act I
 contract now has an authored completion, every open promise a settlement or a break,
@@ -129,7 +312,12 @@ sight or conversation. Every arrival is an authored landfall.
   (`Market`) is opened from the building's own reading; it is not a top-level screen.
 - **Viewport fit.** The chart, rail, readout and reading fit 1280 × 720 through
   3840 × 2160; 360 px is the smallest supported width. The page does not scroll; rail
-  sheets scroll internally. `ui:check` budgets the map at 1.02 viewport heights.
+  sheets scroll internally. `ui:check` budgets the map at 1.02 viewport heights. The
+  Roads passage sheet is measured as its panel's fit ratio at 1280 and 768, including
+  its own-pace and scheduled sections; it reads 1/1, so the two-section list neither
+  clips nor scrolls inside the panel. `pnpm roads:capture` writes
+  `docs/playtests/plan-v12/roads-passage-1280.png` and
+  `docs/playtests/plan-v12/roads-passage-768.png`.
 - **Console evidence.** `pnpm ui:capture` now records console calls, page exceptions,
   failed/error responses and page overflow for the opening, map and Journal at both
   widths in `docs/playtests/plan-v12/ui-diagnostics.json`. The capture now fails closed
@@ -159,12 +347,12 @@ sight or conversation. Every arrival is an authored landfall.
   handful of days in a rare year, not a daily event. Cities and their authored people,
   places and histories do not change; weather is derived from seed, day and region and is
   never saved.
-- **Generated travel.** `planLegs` splits derived days; twelve archetypes with three
+- **Generated travel.** `planRoad` plans and `planLegs` splits derived days; twelve archetypes with three
   variants each fill nine route decks of three to five archetypes. Each leg draws one
   or two scenes, with no fixed waypoint event, no checkpoint gate and no draw
   priority. Patrols need coast, approach or river ground plus tin, copper or palace
   suspicion; ambushes, enforcers and faction boats need an open thread. The twenty-
-  three old travel scripts are gone. A crossing starts known and survives a version-24
+  three old travel scripts are gone. A crossing starts known and survives a version-25
   save; the fogged-point flow draws the same deck.
 - **Unknown travel.** `explore { x, y, mode }` marks a fogged point and resolves it to
   the nearest authored landfall within 9 units, reusing that crossing's deck and
@@ -183,7 +371,8 @@ sight or conversation. Every arrival is an authored landfall.
   unoffered or uncompletable Act I contracts, promises with no settlement or break,
   fewer than two wants, arc art owned by another destination, stock cost lines, and
   budget overruns; `prose:lint` fails a duplicated opening.
-- **Audits.** `map:accuracy` (10 places, 8 terrain patches, 388 fog cells),
+- **Audits.** `map:accuracy` (10 places, 7 local waters, 8 terrain patches, 388 fog
+  cells),
   `explore:audit` (21 commands), `road:audit` (12 archetypes, 36 variants, 9 route
   decks) and `story:audit` (3 places, 8 arcs, 11 contracts, 103 dialogues) run in
   `pnpm check`, `preflight:m9` and CI. All four read 0 problems. `effects.test.ts`
@@ -195,7 +384,9 @@ sight or conversation. Every arrival is an authored landfall.
 
 ## Open work
 
-- **M10** — Egypt, after M9d–M9h.
+- **M9i** — finish strictness and access gates, per-hop save evidence, the capture
+  index and tracked source. The surface split is closed. M10 is blocked until then.
+- **M10** — Egypt, after M9i.
 - **Art review** — the map and the six real UI sessions (three runs at each width) have
   been inspected; the six reopened plates (Amnit, Šaggar-abu, Ada, the Ugarit harbor,
   Bēlessunu and the Cypriot copper board) were re-reviewed against their current prose
@@ -208,6 +399,9 @@ sight or conversation. Every arrival is an authored landfall.
 
 ## Blockers
 
-No hard blocker. M10 is the next milestone, not a failing gate, and the art plates remain
-a named human review. The reaudit evidence and its code fixes are committed on
-`act-one-redesign`; the latest implementation commit is `408efc3de8da0d3daf0fc4b02d7b0bc8d5564c3b`, and the closeout record and evidence are at tag `plan-v12-closeout`.
+M10 is blocked by M9i, whose open items are structural rather than content: **44 untracked
+`src/**` files** (119 untracked paths in the tree overall), strictness/contrast gates and
+incomplete save-hop evidence. `App.tsx`
+is no longer a blocker: it is a 179-line shell and M9i-T03 is closed. The art plates remain a named human review. This local-map closeout remains
+uncommitted on `act-one-redesign`: HEAD is still `d925ac3`, and no closeout commit, tag,
+push or pull request was made.

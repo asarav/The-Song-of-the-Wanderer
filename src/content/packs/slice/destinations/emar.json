@@ -4,81 +4,76 @@
   "contentVersion": 1,
   "name": "Emar",
   "kind": "city",
+  "size": "large",
   "art": "art.emar.hero",
-  "beatArt": [
-    "art.emar.road",
-    "art.emar.hero",
-    "art.emar.gate",
-    "art.emar.market"
-  ],
+  "beatArt": ["art.emar.road", "art.emar.hero", "art.emar.gate", "art.emar.market"],
   "region": "region.levant",
   "intro": "The road comes down to the Euphrates through fields that have been counted for generations. Emar is a walled city on the river's bend, its mudbrick the color of the water in late afternoon. Boats work the current; carts come in from the west with wool and oil and go back with grain.\n\nAt the gate a man writes names on a tablet and another man watches him write. Neither is in a hurry. The king of Carchemish holds the Hittite peace over this province, far up the river, and Emar has a king of its own with the elders; you can hear which king a man means only by how he says it.\n\nIn the market the talk is of the river, the road and who has been called before the elders. A woman weighs silver against a stone and does not look up. The temple is close enough that the smoke of its offerings crosses the street when the wind changes.\n\nThis is not a Hattusan city. The names are local, the tablets are Akkadian, and the law is read aloud by people who have to live here afterward.",
-  "cultures": [
-    "culture.syria.emar"
-  ],
-  "languages": [
-    "lang.akkadian"
-  ],
+  "cultures": ["culture.syria.emar"],
+  "languages": ["lang.akkadian"],
   "currency": "currency.silver-levant",
   "mapPosition": {
     "x": 78.13,
     "y": 43.91
   },
-  "institutions": [
-    "faction.emar.elders",
-    "faction.carchemish.court"
-  ],
-  "cast": [
-    "char.emar.dagan-belu",
-    "char.emar.belessunu",
-    "char.emar.shaggar-abu"
-  ],
+  "localMap": {
+    "water": {
+      "kind": "river",
+      "name": "The Euphrates",
+      "shape": [
+        { "x": 0, "y": 78 },
+        { "x": 18, "y": 80 },
+        { "x": 38, "y": 83 },
+        { "x": 60, "y": 81 },
+        { "x": 82, "y": 85 },
+        { "x": 104, "y": 82 },
+        { "x": 126, "y": 86 },
+        { "x": 150, "y": 83 },
+        { "x": 150, "y": 100 },
+        { "x": 0, "y": 100 }
+      ]
+    }
+  },
+  "institutions": ["faction.emar.elders", "faction.carchemish.court"],
+  "cast": ["char.emar.dagan-belu", "char.emar.belessunu", "char.emar.shaggar-abu"],
   "places": [
     {
       "id": "act.emar.gate",
       "art": "art.emar.gate",
       "mapPosition": {
-        "x": 50,
-        "y": 22
+        "x": 46,
+        "y": 72
       },
       "name": "The river gate",
       "kind": "quarter",
       "description": "A clerk, a tablet, and a guard who has heard every story about the road and believes none of them.",
       "actions": [],
-      "cast": [
-        "char.emar.dagan-belu"
-      ]
+      "cast": ["char.emar.dagan-belu"]
     },
     {
       "id": "act.emar.market",
       "art": "art.emar.market",
       "mapPosition": {
-        "x": 44,
+        "x": 28,
         "y": 54
       },
       "name": "The market",
       "kind": "market",
       "description": "Grain, oil, wool and river fish, weighed in silver. The coast's copper is welcome and its prices are argued over.",
-      "actions": [
-        "trade"
-      ],
-      "cast": [
-        "char.emar.shaggar-abu"
-      ]
+      "actions": ["trade"],
+      "cast": ["char.emar.shaggar-abu"]
     },
     {
       "id": "act.emar.landing",
       "art": "art.emar.day",
       "mapPosition": {
         "x": 66,
-        "y": 72
+        "y": 81
       },
       "name": "The river landing",
       "kind": "harbour",
       "description": "Boats working up and down the Euphrates, and a caravan yard where the west road begins.",
-      "actions": [
-        "passage"
-      ]
+      "actions": ["passage"]
     },
     {
       "id": "act.emar.temple",
@@ -90,9 +85,7 @@
       "name": "The temple",
       "kind": "temple",
       "description": "A small mudbrick temple with a stepped altar and a singer who keeps the offering count against the palace copy.",
-      "cast": [
-        "char.emar.belessunu"
-      ],
+      "cast": ["char.emar.belessunu"],
       "actions": []
     },
     {
@@ -162,9 +155,7 @@
       }
     ]
   },
-  "routes": [
-    "route.ugarit-emar"
-  ],
+  "routes": ["route.ugarit-emar"],
   "onArrival": "evt.emar.arrival",
   "provenance": {
     "confidence": "documented",
@@ -184,9 +175,7 @@
         "weight": 1
       }
     ],
-    "beatArt": [
-      "art.emar.night"
-    ]
+    "beatArt": ["art.emar.night"]
   },
   "geo": {
     "lon": 38,

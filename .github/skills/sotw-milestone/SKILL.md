@@ -57,9 +57,9 @@ Before handoff:
 pnpm check
 ```
 
-The full gate currently runs 43 checks, including `map:accuracy`, `road:audit`,
-`explore:audit`, `guardrail-audit` and the live 1280/768 UI measurement. The fast tier
-does not replace it.
+The full gate currently runs 44 checks, including `map:accuracy`, `road:audit`,
+`explore:audit`, `guardrail-audit`, `audio:check` and the live 1280/768 UI measurement.
+The fast tier does not replace it.
 
 Expected additionally, depending on the task:
 

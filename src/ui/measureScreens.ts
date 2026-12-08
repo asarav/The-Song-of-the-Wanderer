@@ -4,8 +4,10 @@
  * cannot be measured at one place and rendered at another.
  *
  * The list is the current direction: the map cockpit, a crossing, the four rail
- * sheets and a scene. The place card is measured through the map's card reader, not
- * as a screen of its own.
+ * sheets, a scene and the Roads passage sheet. The place card is measured through the
+ * map's card reader, not as a screen of its own. Roads is measured as the sheet itself:
+ * its own-pace list and the conditional scheduled section must fit without the panel or
+ * either list scrolling or clipping (ADR-0076).
  */
 export const MEASURE_SCREENS = [
   'map',
@@ -15,6 +17,7 @@ export const MEASURE_SCREENS = [
   'cargo',
   'settings',
   'scene',
+  'roads',
 ] as const
 
 export const MEASURE_VIEWPORTS = ['1280', '768'] as const

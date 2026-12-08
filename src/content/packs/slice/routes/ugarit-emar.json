@@ -64,7 +64,6 @@
       "baseCost": 10,
       "capacity": 20,
       "exertion": 2,
-      "provisions": 2,
       "hazardModifier": 0,
       "description": "Join a donkey caravan on the inland road. Slow, dusty and scheduled by water and daylight rather than by a shipmaster.",
       "supplies": {
@@ -80,9 +79,23 @@
       "baseCost": 4,
       "capacity": 12,
       "exertion": 3,
-      "provisions": 2,
       "hazardModifier": 5,
       "description": "Walk with your own load and buy water as you go. Cheaper than a caravan place, and with nobody to stand watch while you sleep.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
+    },
+    {
+      "id": "mode.horse",
+      "name": "Horse",
+      "days": 9,
+      "pace": 4,
+      "baseCost": 14,
+      "capacity": 8,
+      "exertion": 2,
+      "hazardModifier": 2,
+      "description": "Hire a horse and a boy to lead it. The road is the same road, but the water stops come faster and there is less room for a load.",
       "supplies": {
         "food": 1,
         "water": 2
@@ -103,6 +116,20 @@
       "every": 7,
       "offset": 2,
       "description": "The city's caravan leaves the river landing every seventh day. A place for a traveler and twenty minas on the inland road."
+    },
+    {
+      "id": "service.emar.horse",
+      "name": "The post horses",
+      "mode": "mode.horse",
+      "owner": {
+        "kind": "faction",
+        "id": "faction.emar.elders"
+      },
+      "capacity": 8,
+      "fare": 14,
+      "every": 2,
+      "offset": 1,
+      "description": "A horse and a boy at the river landing, leaving every other morning. Faster than the caravan, with less room and no company."
     }
   ],
   "encounters": [

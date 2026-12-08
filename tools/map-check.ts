@@ -12,12 +12,11 @@ import { readFile } from 'node:fs/promises'
 
 import { loadContent } from './simulate'
 import { BORDER_PATH, GEO_EXTENT, LAND_PATH, RIVER_PATH, project } from '../src/engine/geo'
+import { readUiCss, readUiSource } from '../src/ui/sourceText'
 
 const errors: string[] = []
-const app = await readFile('src/ui/App.tsx', 'utf8')
-const css = await readFile('src/ui/theme.css', 'utf8').then((value) =>
-  value.replace(/\s+/g, ' '),
-)
+const app = readUiSource()
+const css = readUiCss().replace(/\s+/g, ' ')
 
 if (!app.includes('deriveLocalMap') || !app.includes('deriveWorldMap')) {
   errors.push('the quarter and world views are not both derived')
@@ -72,7 +71,12 @@ for (const region of index.regions.values()) {
   if (!(west < east) || !(south < north)) {
     errors.push(`${region.id} has inverted geographic bounds`)
   }
-  if (west < GEO_EXTENT.west || east > GEO_EXTENT.east || south < GEO_EXTENT.south || north > GEO_EXTENT.north) {
+  if (
+    west < GEO_EXTENT.west ||
+    east > GEO_EXTENT.east ||
+    south < GEO_EXTENT.south ||
+    north > GEO_EXTENT.north
+  ) {
     errors.push(`${region.id} geographic bounds fall outside the authored world`)
   }
 }

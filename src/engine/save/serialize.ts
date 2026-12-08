@@ -12,11 +12,7 @@ import { validateState, type ValidationIssue } from '../state'
 import type { GameState } from '../state'
 import { asRecord, migrateOnce, migrationFrom } from './migrations'
 
-export type SaveErrorCode =
-  | 'not-a-save'
-  | 'newer-save'
-  | 'migration-failed'
-  | 'invalid-state'
+export type SaveErrorCode = 'not-a-save' | 'newer-save' | 'migration-failed' | 'invalid-state'
 
 export interface SaveEnvelope {
   saveVersion: number
@@ -29,7 +25,7 @@ export interface SaveEnvelope {
 
 export class SaveError extends Error {
   readonly code: SaveErrorCode
-  readonly issues?: ValidationIssue[]
+  readonly issues?: ValidationIssue[] | undefined
 
   constructor(code: SaveErrorCode, message: string, issues?: ValidationIssue[]) {
     super(message)
@@ -50,7 +46,7 @@ export function serialize(state: GameState, options: { savedAt: string }): SaveE
 }
 
 export type LoadResult =
-  | { ok: true; state: GameState; migratedFrom?: number }
+  | { ok: true; state: GameState; migratedFrom?: number | undefined }
   | { ok: false; error: SaveError }
 
 export function deserialize(input: unknown): LoadResult {
@@ -144,9 +140,11 @@ export function inspectSave(state: GameState): string {
     `money     ${state.player.money}`,
     `capacity  ${state.player.capacity} · transport ${state.player.transport}`,
     `cargo     ${state.player.inventory.map((entry) => `${entry.item} x${entry.quantity}`).join(', ') || '(empty)'}`,
-    `languages ${Object.entries(state.player.languages)
-      .map(([id, entry]) => `${id} ${entry.tier} (${entry.xp})`)
-      .join(', ') || '(none)'}`,
+    `languages ${
+      Object.entries(state.player.languages)
+        .map(([id, entry]) => `${id} ${entry.tier} (${entry.xp})`)
+        .join(', ') || '(none)'
+    }`,
     `journal   ${state.knowledge.journalEntries.length} entries`,
     `knowledge ${state.knowledge.entries.length} facts`,
     `deeds     ${state.player.deeds.length}`,

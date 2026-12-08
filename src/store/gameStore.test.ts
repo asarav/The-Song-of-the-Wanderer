@@ -1,8 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { createDslContent } from '@engine/content'
+import { startJourney } from '@engine/narrative'
+import { RngCursor } from '@engine/rng'
 import { deserialize, serialize } from '@engine/save'
 import { createInitialState } from '@engine/state'
 import { formatDisplayDate } from '@engine/time'
+import { loadContentIndex } from './content'
 import { AUTOSAVE_KEY, SAVE_KEY, hasSavedJourney, screenAfter, useGameStore } from './gameStore'
 
 const start = () => useGameStore.getState().start({ seed: 'store-test-001' })
@@ -148,7 +152,7 @@ describe('game store', () => {
 
     const exit = useGameStore.getState().sceneExit
     expect(exit).not.toBeNull()
-    expect(exit?.line.length).toBeGreaterThan(20)
+    expect(exit?.id).toBeGreaterThan(0)
     useGameStore.getState().dismissSceneExit()
     expect(useGameStore.getState().sceneExit).toBeNull()
   })
@@ -163,7 +167,6 @@ describe('game store', () => {
       sceneExit: {
         id: 77,
         speaker: 'Shipti',
-        line: 'A night, and keep your cargo where you can see it.',
         destination: 'The Cypriot harbor',
         night: false,
       },
@@ -272,6 +275,28 @@ describe('game store', () => {
     )
   })
 
+  it('announces the inland road when Tiro names it', () => {
+    const state = createInitialState({ seed: 'store-inland-route', location: 'dest.ugarit' })
+    state.narrative.pending = {
+      kind: 'dialogue',
+      dialogue: 'dlg.ugarit.tiro.passage',
+      node: 'inland',
+    }
+    useGameStore.setState({ state, screen: 'scene', feedback: null })
+
+    useGameStore.getState().dispatch({
+      type: 'chooseChoice',
+      choiceId: 'inland-noted',
+      dialogue: 'dlg.ugarit.tiro.passage',
+      node: 'inland',
+    })
+
+    expect(useGameStore.getState().state?.knowledge.knownRoutes).toContain('route.ugarit-emar')
+    expect(useGameStore.getState().feedback).toBe(
+      'Road learned — The inland road is open. It is on the Roads sheet.',
+    )
+  })
+
   it('says when a booked passage leaves without the traveller', () => {
     const state = createInitialState({ seed: 'store-booking', location: 'dest.ugarit', money: 100 })
     state.narrative.booking = {
@@ -289,6 +314,73 @@ describe('game store', () => {
     expect(useGameStore.getState().state?.narrative.booking).toBeNull()
     expect(useGameStore.getState().feedback).toBe(
       `The Cyprus crossing left without you on ${formatDisplayDate(1)}. The 8-shekel fare is lost.`,
+    )
+  })
+
+  it('announces grain opened to cover a rest when Food runs out', () => {
+    const state = createInitialState({
+      seed: 'store-grain-measure',
+      location: 'dest.knossos',
+      money: 20,
+      capacity: 20,
+      health: 1,
+      food: 0,
+      water: 4,
+      inventory: [{ item: 'good.grain', quantity: 2 }],
+    })
+    useGameStore.setState({ state, screen: 'map', feedback: null })
+
+    useGameStore.getState().dispatch({ type: 'rest', days: 3 })
+
+    const after = useGameStore.getState().state
+    expect(after?.player.food).toBe(0)
+    expect(after?.player.inventory).toEqual([])
+    expect(useGameStore.getState().feedback).toBe(
+      'Your Food ran out for the rest. You opened 2 measures of grain; that was the last 2 measures of grain.',
+    )
+  })
+
+  it('speaks a dry landfall when the last leg comes in with an empty waterskin', () => {
+    const index = loadContentIndex()
+    const state = createInitialState({
+      seed: 'store-dry-arrival',
+      location: 'dest.ugarit',
+      money: 20,
+      capacity: 20,
+      knownRoutes: ['route.ugarit-cyprus'],
+      knownDestinations: ['dest.ugarit', 'dest.cyprus'],
+    })
+    const route = index.routes.get('route.ugarit-cyprus')
+    if (!route) throw new Error('test route missing')
+    startJourney(
+      {
+        state,
+        index,
+        content: createDslContent(index),
+        rng: new RngCursor(state.rng),
+        events: [],
+      },
+      route,
+      'mode.coastal',
+      1,
+    )
+    const journey = state.narrative.journey
+    if (!journey) throw new Error('journey did not start')
+    journey.slots = []
+    journey.nextSlot = 0
+    state.player.water = 0
+    state.narrative.pending = {
+      kind: 'dialogue',
+      dialogue: 'dlg.road.quiet',
+      node: 'after',
+    }
+    useGameStore.setState({ state, screen: 'scene', feedback: null })
+
+    useGameStore.getState().dispatch({ type: 'chooseChoice', choiceId: 'quiet-take-place' })
+
+    expect(useGameStore.getState().feedback).toContain('You come in with dry skins')
+    expect(useGameStore.getState().state?.player.afflictions.map((entry) => entry.id)).toContain(
+      'aff.thirst',
     )
   })
 
@@ -390,6 +482,37 @@ describe('game store', () => {
 
       useGameStore.getState().load()
       expect(useGameStore.getState().state?.player.money).toBe(7)
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
+  it('sets down a saved scene whose dialogue no longer exists instead of soft-locking', () => {
+    const storage = new Map<string, string>()
+    vi.stubGlobal('window', {
+      localStorage: {
+        getItem: (key: string) => storage.get(key) ?? null,
+        setItem: (key: string, value: string) => storage.set(key, value),
+        removeItem: (key: string) => storage.delete(key),
+      },
+    })
+
+    try {
+      const stranded = createInitialState({ seed: 'stale-scene', location: 'dest.ugarit' })
+      stranded.narrative.pending = {
+        kind: 'dialogue',
+        dialogue: 'dlg.removed.from.the.build',
+        node: 'start',
+      }
+      storage.set(
+        SAVE_KEY,
+        JSON.stringify(serialize(stranded, { savedAt: '2026-01-01T00:00:00.000Z' })),
+      )
+
+      useGameStore.getState().load()
+      expect(useGameStore.getState().state?.narrative.pending).toBeNull()
+      expect(useGameStore.getState().screen).toBe('map')
+      expect(useGameStore.getState().feedback).toContain('no longer in the story')
     } finally {
       vi.unstubAllGlobals()
     }

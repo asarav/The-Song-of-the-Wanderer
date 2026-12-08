@@ -11,9 +11,9 @@ This dossier feeds `dest.<slug>`. The entity shape and profile references are in
 
 ## 1. People and social roles
 
-| Role | Attested? | Notes |
-|---|---|---|
-| | attested / borrowed / reconstructed / invented | |
+| Role | Attested?                                      | Notes |
+| ---- | ---------------------------------------------- | ----- |
+|      | attested / borrowed / reconstructed / invented |       |
 
 Households, crafts, trade, performance, religion, power, and the poor. Who is missing
 from the usual historical picture?
@@ -71,8 +71,8 @@ from the usual historical picture?
 ## 8. Historical change
 
 | Phase | What changes here | Evidence |
-|---|---|---|
-| | | |
+| ----- | ----------------- | -------- |
+|       |                   |          |
 
 What is directly supported, what is reconstructed, and what is fictional connective
 narrative.
@@ -80,8 +80,8 @@ narrative.
 ## 9. Recurring characters and visitors
 
 | Name | Role | Lives/visits | Arc potential |
-|---|---|---|---|
-| | | | |
+| ---- | ---- | ------------ | ------------- |
+|      |      |              |               |
 
 Who might flee, return, or be remembered by descendants?
 
@@ -106,9 +106,9 @@ Who might flee, return, or be remembered by descendants?
 
 ## Evidence ledger
 
-| Claim | Category | Source | Notes |
-|---|---|---|---|
-| | documented / strongly-supported / plausible / fictional / unresolved | | |
+| Claim | Category                                                             | Source | Notes |
+| ----- | -------------------------------------------------------------------- | ------ | ----- |
+|       | documented / strongly-supported / plausible / fictional / unresolved |        |       |
 
 ## Open questions
 

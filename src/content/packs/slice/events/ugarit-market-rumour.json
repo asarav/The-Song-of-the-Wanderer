@@ -5,9 +5,7 @@
   "kind": "storylet",
   "title": "A rumor in the market",
   "scope": {
-    "destinations": [
-      "dest.ugarit"
-    ]
+    "destinations": ["dest.ugarit"]
   },
   "conditions": {
     "all": []
@@ -16,10 +14,7 @@
   "major": false,
   "cooldownDays": 4,
   "pool": "market",
-  "tags": [
-    "rumor",
-    "trade"
-  ],
+  "tags": ["rumor", "trade"],
   "effects": [
     {
       "languageXp": {

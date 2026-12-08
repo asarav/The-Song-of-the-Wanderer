@@ -15,7 +15,9 @@ const scenarios = [
   'm9-act1-road',
   'm9-act1-kadesh-arrival',
   'm9-arc-abiram-defer-refuse',
+  'm9-arc-abiram-refused-room',
   'm9-arc-abiram-settled',
+  'm9-arc-abiram-settled-room',
   'm9-arc-belet-defer-refuse',
   'm9-arc-belet-settled',
   'm9-arc-emar-count-refused',
@@ -228,7 +230,6 @@ const scenarios = [
   'slice-yada-who',
   'slice-yard-girl',
   'slice-yard-watch',
-
 ]
 
 describe('authored scenarios', () => {

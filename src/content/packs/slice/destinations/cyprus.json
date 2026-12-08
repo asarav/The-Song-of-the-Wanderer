@@ -4,36 +4,38 @@
   "contentVersion": 1,
   "name": "The Cypriot harbor",
   "kind": "port",
+  "size": "small",
   "art": "art.cyprus.arrival",
   "region": "region.cyprus",
-  "beatArt": [
-    "art.cyprus.arrival",
-    "art.cyprus.yard",
-    "art.cyprus.shipti",
-    "art.cyprus.smithy"
-  ],
+  "beatArt": ["art.cyprus.arrival", "art.cyprus.yard", "art.cyprus.shipti", "art.cyprus.smithy"],
   "intro": "The harbor is smaller than Ugarit's and busier in a different way. Nobody is writing anything down.\n\nCopper sits in the yard in stacks, dull where it has cooled. A woman splits ingots with a wedge and a boy carries the pieces. The houses are stone at the base and mud above, roofs of reed and earth, and the light off the white walls is a physical thing you have to turn away from.\n\nPeople speak to each other in a tongue you cannot follow. They speak to you in Akkadian, slowly, and then in gestures, and then — a clay tablet held up, a mark traced with a thumb — in a kind of writing that is not cuneiform and that nobody here will read aloud for you.\n\nThe wind is steady. Everything smells of the workshop and the sea at once.",
-  "cultures": [
-    "culture.cyprus.harbour"
-  ],
-  "languages": [
-    "lang.cypriot",
-    "lang.akkadian"
-  ],
+  "cultures": ["culture.cyprus.harbour"],
+  "languages": ["lang.cypriot", "lang.akkadian"],
   "currency": "currency.copper-cyprus",
   "mapPosition": {
     "x": 71.67,
     "y": 46.38
   },
-  "institutions": [
-    "faction.ugarit.merchants"
-  ],
-  "cast": [
-    "char.cyprus.kinyras",
-    "char.cyprus.ada",
-    "char.cyprus.shipti",
-    "char.ugarit.amnit"
-  ],
+  "localMap": {
+    "water": {
+      "kind": "sea",
+      "name": "The sea below the Cypriot landing",
+      "shape": [
+        { "x": 0, "y": 82 },
+        { "x": 20, "y": 80 },
+        { "x": 42, "y": 84 },
+        { "x": 64, "y": 82 },
+        { "x": 86, "y": 86 },
+        { "x": 108, "y": 83 },
+        { "x": 130, "y": 87 },
+        { "x": 150, "y": 84 },
+        { "x": 150, "y": 100 },
+        { "x": 0, "y": 100 }
+      ]
+    }
+  },
+  "institutions": ["faction.ugarit.merchants"],
+  "cast": ["char.cyprus.kinyras", "char.cyprus.ada", "char.cyprus.shipti", "char.ugarit.amnit"],
   "places": [
     {
       "id": "act.cyprus.market",
@@ -45,29 +47,21 @@
       "name": "The copper yard",
       "kind": "market",
       "description": "Ingots by weight, and a broker who will tell you what they are worth elsewhere before you ask.",
-      "cast": [
-        "char.cyprus.kinyras"
-      ],
-      "actions": [
-        "trade"
-      ]
+      "cast": ["char.cyprus.kinyras"],
+      "actions": ["trade"]
     },
     {
       "id": "act.cyprus.harbour",
       "art": "art.cyprus.landing",
       "mapPosition": {
         "x": 28,
-        "y": 76
+        "y": 80
       },
       "name": "The landing",
       "kind": "harbour",
       "description": "Boats drawn up on the shingle, nets mended in the shade, and a passage back to the mainland to arrange.",
-      "cast": [
-        "char.ugarit.amnit"
-      ],
-      "actions": [
-        "passage"
-      ]
+      "cast": ["char.ugarit.amnit"],
+      "actions": ["passage"]
     },
     {
       "id": "act.cyprus.smithy",
@@ -79,9 +73,7 @@
       "name": "The smithy",
       "kind": "workshop",
       "description": "A workshop open on one side to the yard, where a girl of nine sorts charcoal by size while her mother works the bronze.",
-      "cast": [
-        "char.cyprus.ada"
-      ]
+      "cast": ["char.cyprus.ada"]
     },
     {
       "id": "act.cyprus.inn",
@@ -93,9 +85,7 @@
       "name": "The inn",
       "kind": "quarter",
       "description": "Two rooms and a courtyard where travelers are fed and quietly assessed.",
-      "cast": [
-        "char.cyprus.shipti"
-      ],
+      "cast": ["char.cyprus.shipti"],
       "gates": [
         {
           "id": "gate.cyprus.inn-lodging",
@@ -140,9 +130,7 @@
   },
   "night": {
     "art": "art.cyprus.night",
-    "beatArt": [
-      "art.cyprus.night"
-    ],
+    "beatArt": ["art.cyprus.night"],
     "text": "The yard is quiet. A kiln still glows at the edge of the town, frogs keep at the cistern, and the sea is louder at night than it has any right to be.",
     "events": [
       {
@@ -216,34 +204,21 @@
     ]
   },
   "onArrival": "evt.cyprus.arrival",
-  "states": [
-    "busy"
-  ],
+  "states": ["busy"],
   "stateNotes": {
     "busy": "The yard is working at full tilt; everyone here has somewhere else to be."
   },
-  "routes": [
-    "route.ugarit-cyprus"
-  ],
+  "routes": ["route.ugarit-cyprus"],
   "phaseStates": [
     {
       "phase": "phase.cyprus.harbour",
-      "places": [
-        "act.cyprus.market",
-        "act.cyprus.harbour",
-        "act.cyprus.smithy",
-        "act.cyprus.inn"
-      ],
-      "routes": [
-        "route.ugarit-cyprus"
-      ]
+      "places": ["act.cyprus.market", "act.cyprus.harbour", "act.cyprus.smithy", "act.cyprus.inn"],
+      "routes": ["route.ugarit-cyprus"]
     }
   ],
   "provenance": {
     "confidence": "strongly-supported",
-    "sources": [
-      "Late Cypriot copper production and harbor settlements, general"
-    ],
+    "sources": ["Late Cypriot copper production and harbor settlements, general"],
     "notes": "Copper working and maritime exchange are well attested. The settlement, its people, and its prices are a composite invented for play."
   },
   "geo": {

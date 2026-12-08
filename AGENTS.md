@@ -50,16 +50,20 @@ Do not read the whole specification. It is 2,000 lines; grep the section you nee
 
 ## Current state
 
-- **Active milestone:** M10 — Egypt and the Nile. M9d–M9h are closed; M9f generated
-  travel, M9g Act I stakes and M9h unknown map are complete.
+- **Active milestone:** M10 — Egypt and the Nile, beginning at M10-T01 (geography).
+  M9i is closed: T01–T06 landed, including the commit that made `HEAD` the program the gate
+  tests. M9d–M9h are also closed.
 - **Direction:** map cockpit at two depths; generated travel from twelve archetypes and
   thirty-six variants across nine route decks; no Port page, Place page, required
   checkpoint, route requirement or fixed waypoint event; patrol and scripted trouble
   follow their authored placement rules.
-- **Health:** `pnpm check` currently passes 44/44 gates, including `map:accuracy`,
-  `road:audit`, `explore:audit`, `guardrail-audit` and `perf:budget` (initial JS
-  238,572 B gzip against the unchanged 400,000 B ceiling; the authored packs are one
-  fetched `content-index.json` asset). UI layouts are measured at 1280 and 768.
+- **Health:** `pnpm check` currently passes 47/47 gates, including `ui:a11y`,
+  `format:check`, `map:accuracy`, `road:audit`, `explore:audit`, `art:ownership`,
+  `guardrail-audit` and `perf:budget` (2,922 tests in 173 files; initial JS 246.61 kB gzip,
+  `perf:budget` 244,993 B against the unchanged 400,000 B ceiling; the authored packs are one
+  fetched `content-index.json` asset). UI layouts are measured at 1280 and 768; the accessibility
+  gate renders 18 surfaces at both widths and reads contrast at rest and with `:hover` and
+  `:focus-visible` forced.
 
 ---
 
@@ -67,8 +71,8 @@ Do not read the whole specification. It is 2,000 lines; grep the section you nee
 
 **Start**
 
-1. Read `docs/STATUS.md` (≤150 lines: phase, active task, next tasks, blockers).
-2. Open the active milestone file, currently `docs/milestones/M10-egypt.md`.
+1. Read the top of `docs/STATUS.md` (phase, active task, health, blockers).
+2. Open the active milestone file, currently `docs/milestones/M9i-foundation-hardening.md`.
 3. Read only the docs that task touches:
    - engine / state / saves → `docs/ARCHITECTURE.md`, `docs/DATA_MODEL.md` §1–4, §14
    - time/events/rumors → `docs/WORLD_MODEL.md`, `docs/DATA_MODEL.md` §7, §13
@@ -88,7 +92,7 @@ Do not read the whole specification. It is 2,000 lines; grep the section you nee
   lint, continuity, locale) and `pnpm test:changed` (`vitest run --changed HEAD`).
   `pnpm affected --run` maps the dirty tree to the checks it needs. These shorten the
   loop; they do not replace the full gate.
-- **Full loop.** Before handing off, run `pnpm check`. It runs all 44 gates, including
+- **Full loop.** Before handing off, run `pnpm check`. It runs all 47 gates, including
   the 1280/768 UI measurement. `pnpm check -- --sequential` is the diagnostic mode.
 - Commit only when the user or the task authorizes it; otherwise leave the tree for
   review.
@@ -119,7 +123,7 @@ docs/milestones/      one file per milestone with task IDs and acceptance criter
 docs/templates/       dossier, region timeline, character, arc, event, route templates
 src/engine/           pure deterministic simulation (no UI)
 src/content/          authored JSON packs
-src/ui/               React screens: map cockpit, place card, scene and dedicated ledgers
+src/ui/               React screens: map cockpit and reading, scene and dedicated ledgers
 src/store/            Zustand adapters that dispatch commands into the engine
 src/studio/           dev inspector (from M8)
 tools/                linters, simulators, generators, save tools
@@ -131,7 +135,7 @@ tools/                linters, simulators, generators, save tools
 
 ```
 pnpm dev            # run the app
-pnpm check          # all 44 gates: typecheck, lint, tests, content and current audits
+pnpm check          # all 47 gates: typecheck, lint, tests, content and current audits
 pnpm check:fast     # small-edit tier: typecheck, lint, content:lint, continuity, locale
 pnpm test:changed   # vitest, only tests affected by the edited files
 pnpm affected --run # changed files → the checks that own them

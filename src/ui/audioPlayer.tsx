@@ -11,11 +11,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import { useGameStore } from '@store/gameStore'
 import { audioAsset, entrySfxFor, gameAudioFor, sfxForCommand } from './audio'
-import {
-  AUDIO_MUTED_KEY,
-  DEFAULT_AUDIO_MUTED,
-  readAudioMuted,
-} from './comfort'
+import { AUDIO_MUTED_KEY, DEFAULT_AUDIO_MUTED, readAudioMuted } from './comfort'
 
 const FADE_MS = 900
 const MUTE_FADE_MS = 450
@@ -51,6 +47,19 @@ function pauseAfter(audio: HTMLAudioElement, delay: number): number {
   return window.setTimeout(() => {
     audio.pause()
   }, delay)
+}
+
+/**
+ * A bed is long enough to enter at a different point each visit. Music always starts at
+ * its opening phrase.
+ */
+function startAmbienceAtRandomPoint(audio: HTMLAudioElement): void {
+  const seek = () => {
+    if (!Number.isFinite(audio.duration) || audio.duration <= 0) return
+    audio.currentTime = audio.duration * (0.04 + Math.random() * 0.32)
+  }
+  if (audio.readyState >= 1) seek()
+  else audio.addEventListener('loadedmetadata', seek, { once: true })
 }
 
 export function AudioPlayer({
@@ -128,6 +137,7 @@ export function AudioPlayer({
     next.volume = 0
     next.dataset.assetId = asset.id
     channels.current[channel] = next
+    startAmbienceAtRandomPoint(next)
     void next.play().catch(() => {
       // Autoplay is waiting for the gesture listener below.
     })
@@ -228,9 +238,7 @@ export function AudioPlayer({
       type="button"
       className="sound-toggle"
       aria-pressed={!muted}
-      aria-label={
-        muted ? 'Sound is off. Turn sound on.' : 'Sound is on. Mute sound.'
-      }
+      aria-label={muted ? 'Sound is off. Turn sound on.' : 'Sound is on. Mute sound.'}
       onClick={() => setMuted((value) => !value)}
     >
       {muted ? 'Sound off' : 'Sound on'}

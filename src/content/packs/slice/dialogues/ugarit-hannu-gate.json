@@ -32,9 +32,7 @@
   ],
   "nodes": {
     "greet": {
-      "beatArt": [
-        "art.ugarit.hannu-gate"
-      ],
+      "beatArt": ["art.ugarit.hannu-gate"],
       "text": "The gate remembers faces better than names. Yours is familiar and he cannot place it, which is the worst of both. He has a board in front of him and a lamp that smokes, and he turns the board a little as you stop. \"If you are selling, **the market is up the hill**. If you are complaining, I am the wrong desk.\"",
       "choices": [
         {
@@ -131,10 +129,7 @@
       ]
     },
     "grain-delivered": {
-      "beatArt": [
-        "art.ugarit.hannu-gate",
-        "art.good.grain"
-      ],
+      "beatArt": ["art.ugarit.hannu-gate", "art.good.grain"],
       "text": "He counts the measures twice, then writes a mark beside your name that is not a name. \"The palace has it,\" he says. \"**Do not tell Amnit I counted twice**. She will say I do not trust her. Then I will have to explain that I do not trust anyone.\"\n\nThe silver comes from a drawer, not a purse, and he counts that twice too.",
       "choices": [
         {
@@ -146,9 +141,7 @@
       ]
     },
     "again": {
-      "beatArt": [
-        "art.ugarit.hannu-lamp"
-      ],
+      "beatArt": ["art.ugarit.hannu-lamp"],
       "text": "\"**Second hour**. You know where the shadow is.\" He turns the board so you cannot read it. \"Or have you come to tell me you have forgotten?\" The lamp smokes between you. He does not move it. \"Men forget. The board does not.\"",
       "choices": [
         {
@@ -224,10 +217,7 @@
       ]
     },
     "after-answered": {
-      "beatArt": [
-        "art.ugarit.hannu-tablet",
-        "art.ugarit.hannu-shadow"
-      ],
+      "beatArt": ["art.ugarit.hannu-tablet", "art.ugarit.hannu-shadow"],
       "text": "He does not mention the tablet.\n\n\"You went to the shadow and I was not there. You did as you were told, which is not the same as being trusted.\" He looks at the gate behind you. \"Do not come back with a story. Come back with **the thing itself**, or do not come back.\"",
       "choices": [
         {
@@ -310,9 +300,7 @@
       ]
     },
     "tablet-handed": {
-      "beatArt": [
-        "art.ugarit.hannu-tablet"
-      ],
+      "beatArt": ["art.ugarit.hannu-tablet"],
       "text": "\"You carried it and did not open it. That is the whole of the thing, and it is more than most men manage.\" He turns the tablet once in his hand without looking at its face, then sets it under the board. \"The palace will say I took it. Let them.\"",
       "choices": [
         {
@@ -324,9 +312,7 @@
       ]
     },
     "tablet-refused": {
-      "beatArt": [
-        "art.ugarit.hannu-sealed"
-      ],
+      "beatArt": ["art.ugarit.hannu-sealed"],
       "text": "He does not ask again. \"A man who will not say what he carries is either honest or careful,\" he says, \"and both are expensive.\" He wets the reed and draws a line under something already written. \"Come back when the carrier has decided, or do not.\"",
       "choices": [
         {
@@ -338,10 +324,7 @@
       ]
     },
     "after-burned": {
-      "beatArt": [
-        "art.ugarit.hannu-board-down",
-        "art.ugarit.hannu-signs"
-      ],
+      "beatArt": ["art.ugarit.hannu-board-down", "art.ugarit.hannu-signs"],
       "text": "The tablet goes unmentioned. He looks at your hands, then at the gate, and writes nothing.\n\n\"You smell of smoke. The gate keeps its own accounts.\" He wets the reed, then puts it down. \"My son asked me once why the gate keeps **two ledgers**. I told him one is for the palace. He is at the harbor school now, learning to keep the other.\"",
       "choices": [
         {
@@ -353,10 +336,7 @@
       ]
     },
     "wants": {
-      "beatArt": [
-        "art.ugarit.hannu-seal",
-        "art.ugarit.hannu-reed"
-      ],
+      "beatArt": ["art.ugarit.hannu-seal", "art.ugarit.hannu-reed"],
       "text": "\"A man who can carry a thing from one gate to another **without opening it**.\"\n\nHe wets the reed at last. \"That is all I will say at this gate. If you repeat it I will say I said nothing. The wall has ears and the wall does not pay for them.\"",
       "choices": [
         {
@@ -368,10 +348,7 @@
       ]
     },
     "finished": {
-      "beatArt": [
-        "art.ugarit.hannu-board",
-        "art.ugarit.hannu-sealed"
-      ],
+      "beatArt": ["art.ugarit.hannu-board", "art.ugarit.hannu-sealed"],
       "text": "\"It was finished before you went.\"\n\nHe says it without apology, and goes back to the board. Then, because he is not a cruel man: \"**You did not open it**. That is the part that mattered.\"",
       "choices": [
         {
@@ -393,9 +370,7 @@
       ]
     },
     "errand": {
-      "beatArt": [
-        "art.ugarit.hannu-bread"
-      ],
+      "beatArt": ["art.ugarit.hannu-bread"],
       "text": "\"Not here.\" He does not look up. \"Come back **at the second hour** and stand where the wall is in shadow. If I am not there, I was never asked.\" He pushes the bread along the wall toward you, an inch. \"Eat something. You look tired. You have been sleeping on the harbor wall. The palace does not bargain with the tired.\"",
       "choices": [
         {
@@ -407,9 +382,7 @@
       ]
     },
     "passing": {
-      "beatArt": [
-        "art.ugarit.hannu-baskets"
-      ],
+      "beatArt": ["art.ugarit.hannu-baskets"],
       "text": "\"Everyone is passing. Some of them are passing through my ledger.\" He turns the board a little, and the lamp smokes.",
       "choices": [
         {
@@ -422,9 +395,7 @@
     },
     "letter-shipti": {
       "text": "He looks at the door before he answers. \"One. A sealed tablet for a woman named Shipti, at the inn below the copper yard. The seal is the palace's and the hand is mine. Put it in her hand and bring back her mark. Twelve shekels, and three back from you if it never leaves your bag.\"",
-      "beatArt": [
-        "art.ugarit.hannu-lamp"
-      ],
+      "beatArt": ["art.ugarit.hannu-lamp"],
       "choices": [
         {
           "text": "I will put it in her hand.",
@@ -457,10 +428,7 @@
     },
     "letter-shipti-sealed": {
       "text": "\"A palace writes what it needs the other side to hear.\" He turns the tablet so the seal faces you. \"If you open it, it is not a letter any more. It is a broken seal and your name in a clerk's mouth.\"\n\nHe puts one finger on the seal and leaves it there until you look away.",
-      "beatArt": [
-        "art.ugarit.hannu-gate",
-        "art.ugarit.hannu-sealed"
-      ],
+      "beatArt": ["art.ugarit.hannu-gate", "art.ugarit.hannu-sealed"],
       "choices": [
         {
           "text": "I will carry it sealed.",

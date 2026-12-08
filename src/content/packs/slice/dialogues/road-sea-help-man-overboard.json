@@ -6,9 +6,7 @@
   "nodes": {
     "man-overboard": {
       "text": "A boy goes over the side between the hulls. He comes up once, close, and the wash takes him under again. The crew are shouting at the sail and at each other, and nobody has hold of a rope.",
-      "beatArt": [
-        "art.travel.wet-rope"
-      ],
+      "beatArt": ["art.travel.wet-rope"],
       "choices": [
         {
           "id": "take-the-steering-oar-and-bring-her-round",
@@ -40,10 +38,8 @@
       ]
     },
     "after": {
-      "text": "The man who went over sits wrapped in a sail, and the crew step around him. The master counts the crew and does not write the number down. The man who went over sits wrapped in a sail, and nobody speaks of the morning.",
-      "beatArt": [
-        "art.travel.crew-bow"
-      ],
+      "text": "The man who went over sits wrapped in a sail, and the crew step around him. The master counts the crew and does not write the number down. Nobody speaks of the morning.",
+      "beatArt": ["art.travel.crew-bow"],
       "choices": [
         {
           "id": "keep-the-watch-you-were-given",

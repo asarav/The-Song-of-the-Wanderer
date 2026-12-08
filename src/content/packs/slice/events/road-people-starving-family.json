@@ -7,11 +7,7 @@
   "description": "A woman and two children wait by the road with a folded mat and a question about water.",
   "archetype": "archetype.people",
   "variant": "starving-family",
-  "ground": [
-    "road",
-    "river",
-    "pass"
-  ],
+  "ground": ["road", "river", "pass"],
   "conditions": {
     "all": []
   },
@@ -19,10 +15,7 @@
   "major": false,
   "cooldownDays": 3,
   "pool": "road",
-  "tags": [
-    "hunger",
-    "household"
-  ],
+  "tags": ["hunger", "household"],
   "scene": "dlg.road.people",
   "sceneNode": "starving-family",
   "place": "anywhere",

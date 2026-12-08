@@ -7,7 +7,21 @@
 
 import { readFileSync } from 'node:fs'
 
-import { enemyAnswers, CONFLICT_ODDS, CONFLICT_VICTORIES, ENEMY_BEHAVIOURS, FIGHT_MOVES, FIGHT_MOVE_LABELS, conflictOffers, enemyStatuses, fightOptions, fightRefusal, openConflict, refusalOf, resolveConflictMove } from '../src/engine/conflict'
+import {
+  enemyAnswers,
+  CONFLICT_ODDS,
+  CONFLICT_VICTORIES,
+  ENEMY_BEHAVIOURS,
+  FIGHT_MOVES,
+  FIGHT_MOVE_LABELS,
+  conflictOffers,
+  enemyStatuses,
+  fightOptions,
+  fightRefusal,
+  openConflict,
+  refusalOf,
+  resolveConflictMove,
+} from '../src/engine/conflict'
 import type { ConflictDef } from '../src/engine/conflict'
 import { RngCursor } from '../src/engine/rng'
 import { createInitialState } from '../src/engine/state'
@@ -41,11 +55,15 @@ if (persons.length === 0) bad('no hostile person encounter is authored')
 if (predators.length === 0) bad('no predator encounter is authored')
 if (crossings.length === 0) bad('no bridge, canyon or river crossing is authored')
 for (const conflict of conflicts) {
-  if (!conflict.provenance || conflict.provenance.sources.length === 0) bad(`${conflict.id} has no provenance`)
-  if (/generated at runtime|generate at runtime/i.test(JSON.stringify(conflict))) bad(`${conflict.id} asks for runtime generation`)
+  if (!conflict.provenance || conflict.provenance.sources.length === 0)
+    bad(`${conflict.id} has no provenance`)
+  if (/generated at runtime|generate at runtime/i.test(JSON.stringify(conflict)))
+    bad(`${conflict.id} asks for runtime generation`)
   if (conflict.variants.length === 0) bad(`${conflict.id} has no authored variant`)
-  for (const variant of conflict.variants) if (variant.weight <= 0) bad(`${variant.id} has no weight`)
-  if (!conflict.variants.some((variant) => variant.when)) bad(`${conflict.id} has no clamped variant`)
+  for (const variant of conflict.variants)
+    if (variant.weight <= 0) bad(`${variant.id} has no weight`)
+  if (!conflict.variants.some((variant) => variant.when))
+    bad(`${conflict.id} has no clamped variant`)
 }
 
 // 2. Pre-violence offers, then a fight's verbs; ranged needs distance.
@@ -56,7 +74,8 @@ const scene = state.narrative.conflict
 if (!scene) bad('the sample encounter did not open')
 else {
   const offered = conflictOffers(scene, sample)
-  for (const move of ['flee', 'fight'] as const) if (!offered.includes(move)) bad(`${move} is not offered before violence`)
+  for (const move of ['flee', 'fight'] as const)
+    if (!offered.includes(move)) bad(`${move} is not offered before violence`)
   scene.phase = 'fight'
   scene.distance = 2
   for (const move of FIGHT_MOVES) {
@@ -66,12 +85,14 @@ else {
     if (refused !== null && offered) bad(`fight move ${move} is refused but still offered`)
   }
   for (const move of ['feint', 'strike', 'sand', 'ranged', 'guard', 'distract'] as const) {
-    if (!conflictOffers(scene, sample, 5).includes(move)) bad(`fight move ${move} is unreachable at distance`)
+    if (!conflictOffers(scene, sample, 5).includes(move))
+      bad(`fight move ${move} is unreachable at distance`)
   }
   if (conflictOffers(scene, sample, 5).includes('trip')) bad('trip reaches at a distance')
   scene.distance = 0
   for (const move of ['trip', 'grapple', 'disarm', 'distract'] as const) {
-    if (!conflictOffers(scene, sample, 5).includes(move)) bad(`close move ${move} is unreachable at arm's length`)
+    if (!conflictOffers(scene, sample, 5).includes(move))
+      bad(`close move ${move} is unreachable at arm's length`)
   }
   if (conflictOffers(scene, sample, 5).includes('ranged')) bad('ranged is offered at no distance')
   if (conflictOffers(scene, sample, 5).includes('shove')) bad('shove is offered with no room')
@@ -90,10 +111,15 @@ else {
     forest.narrative.wild = { place: 'wild.forest', variant: 'variant.wild.forest.day', taken: 0 }
     ground.phase = 'fight'
     ground.distance = 0
-    if (fightRefusal(ground, sample, 'terrain', 5, 'wild.forest') !== null) bad('the forest ground is refused')
-    if (!conflictOffers(ground, sample, 5, 'wild.forest').includes('terrain')) bad('the forest ground is never offered')
-    const terrain = fightOptions({ state: forest }, sample, 'wild.forest').find((option) => option.move === 'terrain')
-    if (!terrain || !terrain.line.includes('branch')) bad('the forest ground does not name its own line')
+    if (fightRefusal(ground, sample, 'terrain', 5, 'wild.forest') !== null)
+      bad('the forest ground is refused')
+    if (!conflictOffers(ground, sample, 5, 'wild.forest').includes('terrain'))
+      bad('the forest ground is never offered')
+    const terrain = fightOptions({ state: forest }, sample, 'wild.forest').find(
+      (option) => option.move === 'terrain',
+    )
+    if (!terrain || !terrain.line.includes('branch'))
+      bad('the forest ground does not name its own line')
   }
 
   const road = base('combat-audit-road')
@@ -103,7 +129,8 @@ else {
   else {
     pavement.phase = 'fight'
     pavement.distance = 0
-    if (fightRefusal(pavement, sample, 'terrain', 5, null) === null) bad('the road offers ground to use')
+    if (fightRefusal(pavement, sample, 'terrain', 5, null) === null)
+      bad('the road offers ground to use')
   }
 
   const winded = base('combat-audit-winded')
@@ -117,7 +144,8 @@ else {
     if (!resolveConflictMove({ state: winded, rng: new RngCursor(winded.rng) }, sample, 'trip')) {
       bad('a trip was refused at close range')
     }
-    if (fightRefusal(exertion, sample, 'trip', 2) === null) bad('a heavy exertion was offered again immediately')
+    if (fightRefusal(exertion, sample, 'trip', 2) === null)
+      bad('a heavy exertion was offered again immediately')
     exertion.round = 4
     if (fightRefusal(exertion, sample, 'trip', 2) !== null) bad('a heavy exertion never recovered')
   }
@@ -144,8 +172,12 @@ else {
     else {
       bare.phase = 'fight'
       bare.distance = 0
-      const plainStrike = fightOptions({ state: plain }, sample).find((option) => option.move === 'strike')
-      const proneStrike = fightOptions({ state: marked }, sample).find((option) => option.move === 'strike')
+      const plainStrike = fightOptions({ state: plain }, sample).find(
+        (option) => option.move === 'strike',
+      )
+      const proneStrike = fightOptions({ state: marked }, sample).find(
+        (option) => option.move === 'strike',
+      )
       if (!plainStrike || !proneStrike || proneStrike.chance <= plainStrike.chance) {
         bad('a prone enemy does not make a strike more likely')
       }
@@ -181,7 +213,8 @@ for (let n = 0; n < 120; n += 1) {
   enemyAnswers({ state: other, rng: new RngCursor(other.rng) }, sample, conflict)
   for (const line of conflict.log) if (line.startsWith('enemy:')) seen.add(line.slice(6))
 }
-for (const behaviour of ENEMY_BEHAVIOURS) if (!seen.has(behaviour)) bad(`the enemy behaviour ${behaviour} is never handled`)
+for (const behaviour of ENEMY_BEHAVIOURS)
+  if (!seen.has(behaviour)) bad(`the enemy behaviour ${behaviour} is never handled`)
 if (predators[0]) {
   const other = base('combat-audit-predator')
   open(other, predators[0].id)
@@ -204,10 +237,12 @@ for (let round = 0; round < 40; round += 1) {
   resolveConflictMove({ state: winner, rng: new RngCursor(winner.rng) }, sample, 'strike')
 }
 if (!winner.narrative.conflict?.ended) bad('a fight never ended')
-else if (!CONFLICT_VICTORIES.includes(winner.narrative.conflict.ended.kind)) bad('a fight ended without a wound or a rout')
+else if (!CONFLICT_VICTORIES.includes(winner.narrative.conflict.ended.kind))
+  bad('a fight ended without a wound or a rout')
 
 // 5. No victory requires a death.
-for (const kind of CONFLICT_VICTORIES) if (/death|die|kill|dead/i.test(kind)) bad(`a victory requires a death: ${kind}`)
+for (const kind of CONFLICT_VICTORIES)
+  if (/death|die|kill|dead/i.test(kind)) bad(`a victory requires a death: ${kind}`)
 
 // 6. Determinism: the same seed and the same moves give the same state.
 const a = base('combat-audit-replay')
@@ -221,14 +256,16 @@ for (const move of ['persuade', 'strike', 'sand', 'guard', 'strike'] as const) {
   resolveConflictMove({ state: a, rng: new RngCursor(a.rng) }, sample, move)
   resolveConflictMove({ state: b, rng: new RngCursor(b.rng) }, sample, move)
 }
-if (JSON.stringify(a.narrative.conflict) !== JSON.stringify(b.narrative.conflict)) bad('the same seed and moves did not replay identically')
+if (JSON.stringify(a.narrative.conflict) !== JSON.stringify(b.narrative.conflict))
+  bad('the same seed and moves did not replay identically')
 
 // 7. The design doc pins the same menu and the same odds the engine ships.
 const doc = readFileSync('docs/design/conflict.md', 'utf8')
 const after = (marker: string) => doc.split(marker)[1]?.split('```')[0]?.trim()
 const block = after('conflict-odds')
 if (!block) bad('docs/design/conflict.md has no conflict-odds block')
-else if (JSON.stringify(JSON.parse(block)) !== JSON.stringify(CONFLICT_ODDS)) bad('the pinned odds in docs/design/conflict.md drifted from the engine')
+else if (JSON.stringify(JSON.parse(block)) !== JSON.stringify(CONFLICT_ODDS))
+  bad('the pinned odds in docs/design/conflict.md drifted from the engine')
 const menu = after('fight-moves')
 if (!menu) bad('docs/design/conflict.md has no fight-moves block')
 else if (
@@ -237,10 +274,12 @@ else if (
 ) {
   bad('the pinned fight menu in docs/design/conflict.md drifted from the engine')
 }
-const app = readFileSync('src/ui/App.tsx', 'utf8')
-if (!app.includes('What the ground offers')) bad('the scene screen never names the ground it offers')
-if (!app.includes('fightOptions(')) bad('the scene screen never asks the engine for the fight menu')
-if (!app.includes('enemyStatuses(')) bad('the scene screen never shows the enemy status')
+const sceneScreen = readFileSync('src/ui/SceneScreen.tsx', 'utf8')
+if (!sceneScreen.includes('What the ground offers'))
+  bad('the scene screen never names the ground it offers')
+if (!sceneScreen.includes('fightOptions('))
+  bad('the scene screen never asks the engine for the fight menu')
+if (!sceneScreen.includes('enemyStatuses(')) bad('the scene screen never shows the enemy status')
 
 if (problems.length > 0) {
   for (const line of problems) process.stdout.write(`combat:audit - ${line}\n`)

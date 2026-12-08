@@ -11,7 +11,13 @@ import type { RouteDef, TravelModeDef } from '../content'
 import { createDslContent, placeName, type ContentIndex } from '../content'
 import { RngCursor } from '../rng'
 import type { GameState } from '../state'
-import { cargoWeight, deriveServices, type ServiceView } from '../economy'
+import {
+  CARAVAN_MODE,
+  caravanAllowedAt,
+  cargoWeight,
+  deriveServices,
+  type ServiceView,
+} from '../economy'
 import { knackHeld } from '../culture'
 import { gateOpen, gateViews, type GateView } from '../society/access'
 import { phaseAt, seasonAt, seasonClosureAt, weatherFor, type WeatherView } from '../time'
@@ -30,10 +36,12 @@ export interface RouteView {
   /** Display names for the two ends, so no screen ever prints a raw id. */
   fromName: string
   toName: string
-  risk?: RouteDef['risk']
+  risk?: RouteDef['risk'] | undefined
   segments: NonNullable<RouteDef['segments']>
   waypoints: NonNullable<RouteDef['waypoints']>
   modes: TravelModeDef[]
+  /** Modes the traveller can take directly, with own pace first on land. */
+  ownModes: TravelModeDef[]
   /** Authored departures on this route, read for today (ADR-0038). */
   services: ServiceView[]
   /** The derived road risk for each mode, in the same order as `modes`. */
@@ -47,10 +55,14 @@ export interface RouteView {
   known: boolean
   open: boolean
   usable: boolean
-  reason?: string
+  reason?: string | undefined
 }
 
-function conditionHolds(state: GameState, index: ContentIndex, condition: RouteDef['closedWhen']): boolean {
+function conditionHolds(
+  state: GameState,
+  index: ContentIndex,
+  condition: RouteDef['closedWhen'],
+): boolean {
   if (!condition) return false
   return evaluateCondition(condition, {
     state,
@@ -106,7 +118,7 @@ export function routeProblem(
 
   // A storm shuts the water for the day; the harbor reopens when the weather turns.
   const storm = seaStorm(state, route, index)
-  if (storm) return `${storm.weather.text} No boat will put out from ${storm.place} today.`
+  if (storm) return `${storm.weather.text} No boat will put in at ${storm.place} today.`
 
   if (conditionHolds(state, index, route.closedWhen)) {
     return route.closureNote ?? 'This crossing is closed for now.'
@@ -195,6 +207,14 @@ export function deriveRoute(
     }
   }
 
+  const services = deriveServices(state, route, index)
+  const caravanOffered = services.some((service) => service.mode === CARAVAN_MODE)
+  const modes = route.modes.filter((mode) => mode.id !== CARAVAN_MODE || caravanOffered)
+  const serviceModes = new Set(services.map((service) => service.mode))
+  const ownModes = modes
+    .filter((mode) => mode.id === 'mode.own-pace' || !serviceModes.has(mode.id))
+    .sort((a, b) => Number(b.id === 'mode.own-pace') - Number(a.id === 'mode.own-pace'))
+
   return {
     id: route.id,
     name: route.name,
@@ -206,8 +226,9 @@ export function deriveRoute(
     risk: route.risk,
     segments: reversed ? [...segments].reverse() : segments,
     waypoints: reversed ? [...waypoints].reverse() : waypoints,
-    modes: route.modes,
-    services: deriveServices(state, route, index),
+    modes,
+    ownModes,
+    services,
     hazards,
     waypointNotes,
     gates: gateViews(state, index, route.gates),
@@ -229,7 +250,7 @@ export function deriveKnownRoutes(state: GameState, index: ContentIndex): RouteV
 
 export interface TravelQuote {
   ok: boolean
-  reason?: string
+  reason?: string | undefined
   mode?: TravelModeDef
 }
 
@@ -260,6 +281,10 @@ export function quoteTravel(
 
   const mode = route.modes.find((candidate) => candidate.id === modeId)
   if (!mode) return { ok: false, reason: 'There is no such way to travel.' }
+
+  if (mode.id === CARAVAN_MODE && !caravanAllowedAt(state, route, index)) {
+    return { ok: false, reason: 'No caravan is leaving from here.' }
+  }
 
   // A corridor has two ends. Anywhere else, the fare and the boat are not there.
   if (state.player.location !== route.from && state.player.location !== route.to) {

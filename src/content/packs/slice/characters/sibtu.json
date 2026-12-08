@@ -5,15 +5,10 @@
   "name": "Sibtu",
   "art": "art.ugarit.sibtu",
   "culture": "culture.levant.coastal",
-  "languages": [
-    "lang.ugaritic"
-  ],
+  "languages": ["lang.ugaritic"],
   "home": "dest.ugarit",
   "tier": "major",
-  "roles": [
-    "weaver",
-    "household head"
-  ],
+  "roles": ["weaver", "household head"],
   "dialogue": "dlg.ugarit.sibtu.ask",
   "wants": [
     {
@@ -29,15 +24,9 @@
       "scene": "dlg.ugarit.refugee-ask"
     }
   ],
-  "fears": [
-    "being sent back inland",
-    "the children forgetting their father's house"
-  ],
+  "fears": ["being sent back inland", "the children forgetting their father's house"],
   "contradiction": "She asks for help and resents needing it.",
-  "presence": [
-    "dest.ugarit",
-    "dest.cyprus"
-  ],
+  "presence": ["dest.ugarit", "dest.cyprus"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],
@@ -45,17 +34,9 @@
   },
   "voice": {
     "register": "Terse, concrete, refuses pity. Speaks to the loom; uses the children to end a conversation.",
-    "address": [
-      "you"
-    ],
-    "tics": [
-      "cutting thread with her teeth",
-      "not looking up from the shuttle"
-    ],
-    "avoid": [
-      "begging",
-      "saying her husband is dead"
-    ],
+    "address": ["you"],
+    "tics": ["cutting thread with her teeth", "not looking up from the shuttle"],
+    "avoid": ["begging", "saying her husband is dead"],
     "sampleLines": [
       "Sit, if you can sit without being asked twice.",
       "I cannot go to the yard myself without someone deciding I am for sale.",
@@ -81,8 +62,6 @@
     "dlg.ugarit.sibtu.settled",
     "dlg.ugarit.sibtu.refused"
   ],
-  "arcs": [
-    "arc.ugarit.sibtu-house"
-  ],
+  "arcs": ["arc.ugarit.sibtu-house"],
   "appearance": "A weathered weaver of forty with strong blue-stained hands, dark hair wrapped in a striped head-cloth, a long opaque undyed wool dress with a high round neckline, a woven shawl crossed over her chest and pinned at both shoulders with bone pins, a wide woven belt, a spindle in one hand and a ball of dyed yarn in the other; a wooden loom and a trader's ship at the harbor wall beyond."
 }

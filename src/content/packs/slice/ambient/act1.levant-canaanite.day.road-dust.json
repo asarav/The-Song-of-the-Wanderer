@@ -3,33 +3,20 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "context": "day",
-  "cultures": [
-    "culture.levant.canaanite"
-  ],
+  "cultures": ["culture.levant.canaanite"],
   "scope": {
-    "destinations": [
-      "dest.byblos",
-      "dest.kadesh"
-    ]
+    "destinations": ["dest.byblos", "dest.kadesh"]
   },
   "conditions": {
     "all": []
   },
   "weight": 1,
-  "tags": [
-    "act1",
-    "day",
-    "road-dust"
-  ],
+  "tags": ["act1", "day", "road-dust"],
   "text": "Dust from the inland road hangs over the lower town until the afternoon wind takes it.",
-  "beatArt": [
-    "art.land.levant"
-  ],
+  "beatArt": ["art.land.levant"],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 destination dossiers, general"
-    ],
+    "sources": ["M9 destination dossiers, general"],
     "notes": "Road-opening ambient detail. Specific people are invented."
   }
 }

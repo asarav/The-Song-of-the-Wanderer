@@ -9,8 +9,5 @@
     "sources": [],
     "notes": "The player's own opening note."
   },
-  "beatArt": [
-    "art.opening.oil",
-    "art.prologue.purse"
-  ]
+  "beatArt": ["art.opening.oil", "art.prologue.purse"]
 }

@@ -1,13 +1,7 @@
 {
   "dlg.cyprus.amnit.collection": {
     "who": "Amnit, the traveler, a debtor with two servants",
-    "nodes": [
-      "yard",
-      "wavers",
-      "bluff",
-      "return",
-      "done"
-    ],
+    "nodes": ["yard", "wavers", "bluff", "return", "done"],
     "wants": "Amnit: the debt collected in front of a witness, without buying the man's story",
     "knows": "who owes her; that he pays a messenger last; that the harbor watch is already looking",
     "conceals": "how much of the debt she has already written off",
@@ -32,11 +26,7 @@
   },
   "dlg.ugarit.refugee-ask": {
     "who": "Sibtu, the traveler",
-    "nodes": [
-      "ask",
-      "thanks",
-      "refused"
-    ],
+    "nodes": ["ask", "thanks", "refused"],
     "wants": "Sibtu: a buyer for five shekels of cloth, without going to the market herself",
     "knows": "the inland farms failed; the flax did not come; asking is the only road left",
     "conceals": "that she has already sold the loom's spare beam to buy flax",
@@ -89,11 +79,7 @@
   },
   "dlg.ugarit.water-line": {
     "who": "Sibtu, the traveler, the queue",
-    "nodes": [
-      "queue",
-      "answer",
-      "settled"
-    ],
+    "nodes": ["queue", "answer", "settled"],
     "wants": "Sibtu: her jar filled before the household wakes; the queue: its order kept",
     "knows": "which well runs low in the afternoon; whose turn is whose",
     "conceals": "that she is tired enough to accept a place she did not earn",
@@ -110,12 +96,7 @@
   },
   "dlg.ugarit.gate-queue": {
     "who": "Yada, a petitioner, the traveler",
-    "nodes": [
-      "gate",
-      "accepted",
-      "closed",
-      "preparing"
-    ],
+    "nodes": ["gate", "accepted", "closed", "preparing"],
     "wants": "Yada: the tablet read correctly; the petitioner: admission",
     "knows": "the marks on the seal; what the hall will and will not hear",
     "conceals": "that he could admit the petitioner and chooses not to",
@@ -162,13 +143,7 @@
   },
   "dlg.ugarit.night-watch": {
     "who": "Hannu, the traveler",
-    "nodes": [
-      "greet",
-      "watch",
-      "sleepless",
-      "again",
-      "again-walked"
-    ],
+    "nodes": ["greet", "watch", "sleepless", "again", "again-walked"],
     "wants": "Hannu: the mole walked, the night passed, no company required",
     "knows": "which warehouses are watched; what the fee is for a locker",
     "conceals": "that he walks because he cannot sleep in the house",
@@ -216,12 +191,7 @@
   },
   "dlg.cyprus.charcoal": {
     "who": "Ada, the girl, the traveler",
-    "nodes": [
-      "yard",
-      "steady-result",
-      "take-result",
-      "watch-result"
-    ],
+    "nodes": ["yard", "steady-result", "take-result", "watch-result"],
     "wants": "Ada: the firing fed; the girl: to carry it herself",
     "knows": "the girl cannot see her feet; the basket is too heavy and is hers anyway",
     "conceals": "the pride behind letting her try",
@@ -238,14 +208,7 @@
   },
   "dlg.cyprus.night-kiln": {
     "who": "Ada, the traveler",
-    "nodes": [
-      "greet",
-      "bellows",
-      "why",
-      "worth",
-      "again",
-      "mend"
-    ],
+    "nodes": ["greet", "bellows", "why", "worth", "again", "mend"],
     "wants": "Ada: the firing finished before dawn, alone if she must",
     "knows": "where the mould cracked; what a votive is worth against a blade",
     "conceals": "that she has been sleeping in the yard since the debt",
@@ -266,14 +229,7 @@
   },
   "dlg.cyprus.kinyras.meeting": {
     "who": "Kinyras, the traveler",
-    "nodes": [
-      "greet",
-      "again",
-      "after-deal",
-      "seal",
-      "grain",
-      "offer"
-    ],
+    "nodes": ["greet", "again", "after-deal", "seal", "grain", "offer"],
     "wants": "Kinyras: to know whether the traveler counts like a man or talks like one",
     "knows": "the yard price; what the palace seal is worth; that his father lost the yard to charm",
     "conceals": "that he counted the stack himself before anyone came",
@@ -294,11 +250,7 @@
   },
   "dlg.cyprus.copper-offer": {
     "who": "Kinyras, the traveler",
-    "nodes": [
-      "offer",
-      "done",
-      "hard"
-    ],
+    "nodes": ["offer", "done", "hard"],
     "wants": "Kinyras: the measure sold at the yard price, or an argument he can respect",
     "knows": "nine to a Cypriot, ten to a stranger, and what the board will bear",
     "conceals": "that he would rather have a repeat customer than the extra shekel",
@@ -319,12 +271,7 @@
   },
   "dlg.cyprus.enkomi-news": {
     "who": "Kinyras, the traveler",
-    "nodes": [
-      "news",
-      "trade-result",
-      "buy-result",
-      "refuse-result"
-    ],
+    "nodes": ["news", "trade-result", "buy-result", "refuse-result"],
     "wants": "Kinyras: to know whether the Enkomi price is real before the market does",
     "knows": "what a rumour is worth in the hour before it is public",
     "conceals": "that he has already sent a boy to check",
@@ -341,11 +288,7 @@
   },
   "dlg.cyprus.arrival": {
     "who": "Shipti, the traveler",
-    "nodes": [
-      "door",
-      "room",
-      "outside"
-    ],
+    "nodes": ["door", "room", "outside"],
     "wants": "Shipti: a paying guest and a letter delivered when the time comes",
     "knows": "who is in the courtyard; which room is free; what the post brings",
     "conceals": "that the letter she is holding is not for her",
@@ -399,10 +342,7 @@
   },
   "dlg.cyprus.tiro": {
     "who": "Tiro, the traveler",
-    "nodes": [
-      "greet",
-      "thanks"
-    ],
+    "nodes": ["greet", "thanks"],
     "wants": "Tiro: a return fare agreed before the mast is set",
     "knows": "when the boat leaves; who has already paid; what the crossing costs",
     "conceals": "that he would take the traveler for less and cannot say so in front of the crew",
@@ -419,13 +359,7 @@
   },
   "dlg.ugarit.arrival": {
     "who": "Hannu, the traveler",
-    "nodes": [
-      "gate",
-      "ledger",
-      "silence",
-      "seal",
-      "work"
-    ],
+    "nodes": ["gate", "ledger", "silence", "seal", "work"],
     "wants": "Hannu: the queue moved, the ledger closed, no incident",
     "knows": "what the seal says; which names the hall will hear; what work is on offer",
     "conceals": "that the ledger is the only thing he is proud of",
@@ -477,14 +411,7 @@
   },
   "dlg.ugarit.mystery": {
     "who": "Belet, the traveler",
-    "nodes": [
-      "recognize",
-      "east",
-      "never",
-      "want",
-      "joke",
-      "cannot"
-    ],
+    "nodes": ["recognize", "east", "never", "want", "joke", "cannot"],
     "wants": "Belet: to be recognized as herself, or left alone with the name",
     "knows": "that the name travels east; that she cannot follow it",
     "conceals": "that she has decided not to follow it",
@@ -548,10 +475,7 @@
   },
   "dlg.ugarit.yada.archive": {
     "who": "Yada, the traveler",
-    "nodes": [
-      "greet",
-      "thanks"
-    ],
+    "nodes": ["greet", "thanks"],
     "wants": "Yada: the tablets moved without being treated as furniture",
     "knows": "what is in the boxes; which shelf is dry; who else has asked",
     "conceals": "that his own work is the least valuable thing in the room",
@@ -652,12 +576,7 @@
   },
   "dlg.cyprus.amnit": {
     "who": "Amnit, the traveler",
-    "nodes": [
-      "yard",
-      "again",
-      "answer",
-      "debt"
-    ],
+    "nodes": ["yard", "again", "answer", "debt"],
     "wants": "Amnit: the debt collected in person, which means being seen",
     "knows": "who owes her; which yard will not pay; what the traveler is owed",
     "conceals": "that she has already written the debt off and came anyway",
@@ -709,14 +628,7 @@
   },
   "dlg.ugarit.archive.lamp": {
     "who": "Yada, a palace scribe, and the traveler",
-    "nodes": [
-      "step",
-      "writes",
-      "counts",
-      "steward",
-      "done",
-      "close"
-    ],
+    "nodes": ["step", "writes", "counts", "steward", "done", "close"],
     "wants": "Yada: a record that he was there; the traveler: to decide whether a copy counts",
     "knows": "the room's catalogue line; that the sealed door will not open for him",
     "conceals": "that writing his name is a small defiance, not a plan",
@@ -741,16 +653,7 @@
   },
   "dlg.ugarit.temple.hymn-short": {
     "who": "Belet, temple singer, and the traveler",
-    "nodes": [
-      "lamps",
-      "wants",
-      "both",
-      "choice",
-      "keep",
-      "short",
-      "refuse",
-      "done"
-    ],
+    "nodes": ["lamps", "wants", "both", "choice", "keep", "short", "refuse", "done"],
     "wants": "Belet: the feast sung properly, and to know what the name is owed",
     "knows": "both versions; what the temple asked for; what her sister sang",
     "conceals": "that she has already decided the short version is safer",
@@ -779,15 +682,7 @@
   },
   "dlg.cyprus.yard.pouring": {
     "who": "Ada, smith; her daughter; the traveler",
-    "nodes": [
-      "bench",
-      "promised",
-      "pour",
-      "girl",
-      "watch",
-      "done",
-      "close"
-    ],
+    "nodes": ["bench", "promised", "pour", "girl", "watch", "done", "close"],
     "wants": "Ada: the votive on the shelf before the buyer comes; the girl: to carry it",
     "knows": "the buyer's promise; that the blade is deliberately weak; that the oil is for the people who see it",
     "conceals": "that she is proud of the girl and will not say so",
@@ -816,13 +711,7 @@
   },
   "dlg.ugarit.market.weighing": {
     "who": "Amnit, grain trader; a caravan clerk; the traveler",
-    "nodes": [
-      "scale",
-      "true",
-      "shade",
-      "refuse",
-      "done"
-    ],
+    "nodes": ["scale", "true", "shade", "refuse", "done"],
     "wants": "Amnit: the caravan counted and her household's name kept clean",
     "knows": "the tally is one measure short; the blue thread is Sibtu's; what the clerk will accept",
     "conceals": "where the missing measure went",
@@ -851,17 +740,7 @@
   },
   "dlg.cyprus.harbour.net": {
     "who": "Shipti, innkeeper; the traveler; an absent neighbor",
-    "nodes": [
-      "shore",
-      "whose",
-      "hold",
-      "knot",
-      "cut",
-      "saved",
-      "ruined",
-      "done",
-      "close"
-    ],
+    "nodes": ["shore", "whose", "hold", "knot", "cut", "saved", "ruined", "done", "close"],
     "wants": "Shipti: the net freed without her being the one who touched it first",
     "knows": "the tide; whose net it is; that the owner is inland",
     "conceals": "that she will not let it be lost if the player does nothing",
@@ -882,11 +761,7 @@
   },
   "dlg.ugarit.hospitality": {
     "who": "Sibtu, the traveler",
-    "nodes": [
-      "roof",
-      "paid",
-      "guest"
-    ],
+    "nodes": ["roof", "paid", "guest"],
     "wants": "Sibtu: the corner filled without a scene about charity; the household: the morning fed",
     "knows": "that Amnit's name is on her door; what a night's keep costs in flour",
     "conceals": "which of the children is coughing and how long it has gone on",
@@ -911,11 +786,7 @@
   },
   "dlg.cyprus.hospitality": {
     "who": "Ada, the traveler",
-    "nodes": [
-      "bench",
-      "paid",
-      "guest"
-    ],
+    "nodes": ["bench", "paid", "guest"],
     "wants": "Ada: the traveller housed without the yard thinking her soft",
     "knows": "what Shipti charges; how much charcoal a night of company burns",
     "conceals": "that the child has been sleeping behind the anvil for a week",
@@ -940,12 +811,7 @@
   },
   "dlg.ugarit.law": {
     "who": "Hannu, Amnit, the porter, the traveler",
-    "nodes": [
-      "board",
-      "receipt",
-      "witness",
-      "refused"
-    ],
+    "nodes": ["board", "receipt", "witness", "refused"],
     "wants": "Hannu: the board closed without an inquiry; Amnit: the mark answered without a fine",
     "knows": "who moved the mark; that the board will ask again whoever writes today",
     "conceals": "that he does not believe the porter and cannot say so",
@@ -970,11 +836,7 @@
   },
   "dlg.act1.curtain": {
     "who": "The traveller, the steward counting jars, the smith arguing about tin, and the names the road has left owing",
-    "nodes": [
-      "gate",
-      "kept",
-      "going"
-    ],
+    "nodes": ["gate", "kept", "going"],
     "wants": "The traveller: to know what the first road has made of them before the next one begins",
     "knows": "The names carried from Ugarit, Cyprus and Emar; which promises are settled, broken or still open",
     "conceals": "That the next road has no name yet",
@@ -991,14 +853,7 @@
   },
   "dlg.byblos.abiram.meet": {
     "who": "Abiram, the traveller",
-    "nodes": [
-      "yard",
-      "contract",
-      "brother",
-      "price",
-      "offer",
-      "close"
-    ],
+    "nodes": ["yard", "contract", "brother", "price", "offer", "close"],
     "wants": "Abiram: A cedar contract with no second ledger",
     "knows": "Both of his tallies are internally honest",
     "conceals": "how much of the outcome they have already decided before the traveller speaks",
@@ -1019,11 +874,7 @@
   },
   "dlg.byblos.abiram.resolve": {
     "who": "Abiram, the traveller",
-    "nodes": [
-      "road",
-      "settled",
-      "refused"
-    ],
+    "nodes": ["road", "settled", "refused"],
     "wants": "Abiram: A cedar contract with no second ledger",
     "knows": "He has porters, a mule and a legal-looking paper",
     "conceals": "how much of the outcome they have already decided before the traveller speaks",
@@ -1052,11 +903,7 @@
   },
   "dlg.byblos.nebet": {
     "who": "Nebet, the traveller",
-    "nodes": [
-      "greet",
-      "account",
-      "close"
-    ],
+    "nodes": ["greet", "account", "close"],
     "wants": "Nebet: The temple’s second tally kept honest",
     "knows": "A cedar broker wants the mismatch buried before the audit.",
     "conceals": "how much of the outcome they have already decided before the traveller speaks",
@@ -1077,13 +924,7 @@
   },
   "dlg.cyprus.kinyras.arc": {
     "who": "Kinyras, the traveller",
-    "nodes": [
-      "open",
-      "choice",
-      "settled",
-      "refused",
-      "close"
-    ],
+    "nodes": ["open", "choice", "settled", "refused", "close"],
     "wants": "Kinyras: A buyer who will not argue about weight",
     "knows": "The palace will read any delay as a confession",
     "conceals": "how much of the outcome they have already decided before the traveller speaks",
@@ -1112,11 +953,7 @@
   },
   "dlg.hattusa.kupanta": {
     "who": "Kupanta, the traveller",
-    "nodes": [
-      "greet",
-      "account",
-      "close"
-    ],
+    "nodes": ["greet", "account", "close"],
     "wants": "Kupanta: A tablet copied without a mistake",
     "knows": "The second correction changes who owes the border garrison.",
     "conceals": "how much of the outcome they have already decided before the traveller speaks",
@@ -1137,11 +974,7 @@
   },
   "dlg.kadesh.ahat-milku": {
     "who": "Ahat-milku, the traveller",
-    "nodes": [
-      "greet",
-      "account",
-      "close"
-    ],
+    "nodes": ["greet", "account", "close"],
     "wants": "Ahat-milku: Her family’s right to sell water at the ford",
     "knows": "A chariot officer has begun charging for the same water.",
     "conceals": "how much of the outcome they have already decided before the traveller speaks",
@@ -1162,14 +995,7 @@
   },
   "dlg.kadesh.teshub-milku.meet": {
     "who": "Teshub-milku, the traveller",
-    "nodes": [
-      "ford",
-      "case",
-      "belief",
-      "offer",
-      "hearing",
-      "close"
-    ],
+    "nodes": ["ford", "case", "belief", "offer", "hearing", "close"],
     "wants": "Teshub-milku: A ford with no incident on his watch",
     "knows": "Both parties have already bought the people who might speak",
     "conceals": "how much of the outcome they have already decided before the traveller speaks",
@@ -1190,11 +1016,7 @@
   },
   "dlg.kadesh.teshub-milku.resolve": {
     "who": "Teshub-milku, the traveller",
-    "nodes": [
-      "hearing",
-      "settled",
-      "refused"
-    ],
+    "nodes": ["hearing", "settled", "refused"],
     "wants": "Teshub-milku: A ford with no incident on his watch",
     "knows": "The merchant has paid for the story he wants",
     "conceals": "how much of the outcome they have already decided before the traveller speaks",
@@ -1223,11 +1045,7 @@
   },
   "dlg.knossos.kore": {
     "who": "Kore, the traveller",
-    "nodes": [
-      "greet",
-      "account",
-      "close"
-    ],
+    "nodes": ["greet", "account", "close"],
     "wants": "Kore: A count the palace cannot dispute",
     "knows": "A shepherd has brought fewer fleeces than his tag claims.",
     "conceals": "how much of the outcome they have already decided before the traveller speaks",
@@ -1248,11 +1066,7 @@
   },
   "dlg.mycena.klymenos": {
     "who": "Klymenos, the traveller",
-    "nodes": [
-      "greet",
-      "account",
-      "close"
-    ],
+    "nodes": ["greet", "account", "close"],
     "wants": "Klymenos: A stranger vouched for at the Lion Gate",
     "knows": "A caravan has arrived without a house name.",
     "conceals": "how much of the outcome they have already decided before the traveller speaks",
@@ -1273,11 +1087,7 @@
   },
   "dlg.pylos.echephron": {
     "who": "Echephron, the traveller",
-    "nodes": [
-      "greet",
-      "account",
-      "close"
-    ],
+    "nodes": ["greet", "account", "close"],
     "wants": "Echephron: A harbor record that matches the bay",
     "knows": "A ship has been entered twice under two names.",
     "conceals": "how much of the outcome they have already decided before the traveller speaks",
@@ -1298,11 +1108,7 @@
   },
   "dlg.rhodes.iason": {
     "who": "Iason, the traveller",
-    "nodes": [
-      "greet",
-      "account",
-      "close"
-    ],
+    "nodes": ["greet", "account", "close"],
     "wants": "Iason: A full hold before the wind turns",
     "knows": "A merchant has offered cargo that is heavier than its manifest.",
     "conceals": "how much of the outcome they have already decided before the traveller speaks",
@@ -1323,13 +1129,7 @@
   },
   "dlg.ugarit.belet.arc": {
     "who": "Belet, the traveller",
-    "nodes": [
-      "open",
-      "choice",
-      "settled",
-      "refused",
-      "close"
-    ],
+    "nodes": ["open", "choice", "settled", "refused", "close"],
     "wants": "Belet: The feast sung properly",
     "knows": "The temple steward can lose her place with one word to the palace",
     "conceals": "how much of the outcome they have already decided before the traveller speaks",
@@ -1358,13 +1158,7 @@
   },
   "dlg.ugarit.hannu.arc": {
     "who": "Hannu, the traveller",
-    "nodes": [
-      "open",
-      "choice",
-      "settled",
-      "refused",
-      "close"
-    ],
+    "nodes": ["open", "choice", "settled", "refused", "close"],
     "wants": "Hannu: No incident he has to explain",
     "knows": "The seal is the only proof that the letter was not read",
     "conceals": "how much of the outcome they have already decided before the traveller speaks",
@@ -1393,13 +1187,7 @@
   },
   "dlg.ugarit.sibtu.arc": {
     "who": "Sibtu, the traveller",
-    "nodes": [
-      "open",
-      "choice",
-      "settled",
-      "refused",
-      "close"
-    ],
+    "nodes": ["open", "choice", "settled", "refused", "close"],
     "wants": "Sibtu: Work for three more pairs of hands",
     "knows": "The quarter will side with the household if the street is made angry",
     "conceals": "how much of the outcome they have already decided before the traveller speaks",
@@ -1425,5 +1213,56 @@
     "understand": "Sibtu asks the neighbors to come in and count the weave",
     "voice": "Terse, concrete, refuses pity. Speaks to the loom; uses the children to end a conversation.",
     "forbidden": "a problem solved by a speech alone; a local who exists only to explain the road"
+  },
+  "dlg.rhodes.arrival": {
+    "who": "The harbor clerk, and a ropewalker in the north harbor",
+    "nodes": ["quay", "dues", "book", "rope", "waiting", "read"],
+    "wants": "The clerk wants the next hull counted and the choice off his desk; the ropewalker wants his stretch of strand left to him.",
+    "knows": "The clerk knows both harbors and both ledgers; the ropewalker knows the berths and who waits in them.",
+    "conceals": "The clerk hides that a second, temple copy of the harbor book makes a receipt worth keeping.",
+    "wontSay": "The name of anyone who keeps the temple copy.",
+    "changes": [
+      {
+        "effect": "knowledge",
+        "text": "the traveler learns that the two harbors keep two dues books"
+      }
+    ],
+    "understand": "A landing is a name in a book, and two books can disagree.",
+    "voice": "Clerk: flat, unhurried, answers in receipts. Ropewalker: practical, dismissive, exact about labor.",
+    "forbidden": "A harbor that is scenery only; a choice with no record behind it."
+  },
+  "dlg.knossos.arrival": {
+    "who": "The gate woman with the seal box, and the palace porters",
+    "nodes": ["gate", "wool", "count", "reads", "porters", "yard"],
+    "wants": "The gate woman wants every arrival written down; the traveler wants to get past her with a cargo she will accept.",
+    "knows": "She knows what the palace counts; the porters know the yard and say nothing about it.",
+    "conceals": "That the yard is a holding place for people whose word is not enough.",
+    "wontSay": "Whether the steward will ever remember a stranger.",
+    "changes": [
+      {
+        "effect": "knowledge",
+        "text": "the traveler learns the palace counts wool and strangers at the gate"
+      }
+    ],
+    "understand": "The palace counts people as goods, and a name needs a sponsor.",
+    "voice": "Gate: short declaratives, stylus already moving. Porters: silence and the weight of jars.",
+    "forbidden": "A palace that explains itself; a gate that can be talked past by charm."
+  },
+  "dlg.pylos.arrival": {
+    "who": "The landing scribe, and the palace's counting yard",
+    "nodes": ["landing", "list", "correct", "record", "missing", "silence"],
+    "wants": "The scribe wants the day's list closed; the traveler wants a name in the bay record.",
+    "knows": "The scribe knows what the bay record is read for; the yard knows the count.",
+    "conceals": "That a missing name leaves no trace, which is the record's real use.",
+    "wontSay": "What it costs to be left off the list.",
+    "changes": [
+      {
+        "effect": "knowledge",
+        "text": "the traveler learns the bay record is read at the palace once a month"
+      }
+    ],
+    "understand": "Being recorded is not the same as being remembered, but it is the beginning.",
+    "voice": "Scribe: tired, exact, reads names back wrong. Yard: numbers and sheep.",
+    "forbidden": "A scribe who becomes a friend; a record that solves the scene by itself."
   }
 }

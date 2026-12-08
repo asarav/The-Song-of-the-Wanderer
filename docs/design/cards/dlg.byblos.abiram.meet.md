@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.byblos.abiram.meet
+dialogue: { { dialogue } }
 ---
 
 # dlg.byblos.abiram.meet — conversation card

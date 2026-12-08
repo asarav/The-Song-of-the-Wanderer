@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "quarantineDirectory": "tools/fixtures/art-ownership/quarantine",
+  "repaints": [
+    {
+      "id": "repaint.ugarit-palace-gate",
+      "file": "ugarit-palace-gate-v3.jpg",
+      "sceneType": "day",
+      "expectedFailures": ["lightDirection"],
+      "defects": [
+        {
+          "code": "signature",
+          "bbox": [0.8, 0.86, 0.1, 0.13],
+          "regionMeasure": "inkFraction",
+          "minimum": 0.005,
+          "evidence": "J.B. initials in the paper margin below the painting"
+        },
+        {
+          "code": "metal-hinges",
+          "bbox": [0.35, 0.22, 0.14, 0.52],
+          "regionMeasure": "edgeFraction",
+          "minimum": 0.01,
+          "evidence": "dark metal strap hinges and latch on the timber door"
+        },
+        {
+          "code": "teapot-lamp",
+          "bbox": [0.8, 0.5, 0.13, 0.15],
+          "regionMeasure": "edgeFraction",
+          "minimum": 0.01,
+          "evidence": "handled, spouted vessel on the stone shelf reads as a teapot, not a pinched-spout clay lamp"
+        }
+      ]
+    },
+    {
+      "id": "repaint.cyprus-landing",
+      "file": "cyprus-landing-v2.jpg",
+      "sceneType": "water",
+      "expectedFailures": ["meanV", "paper"],
+      "defects": [
+        {
+          "code": "chimney",
+          "bbox": [0.14, 0.11, 0.22, 0.17],
+          "regionMeasure": "brightFraction",
+          "minimum": 0.01,
+          "evidence": "two white chimney stacks rise from the thatched roof"
+        },
+        {
+          "code": "lateen-sail",
+          "bbox": [0.62, 0.16, 0.31, 0.45],
+          "regionMeasure": "edgeFraction",
+          "minimum": 0.01,
+          "evidence": "triangular fore-and-aft sail instead of one square sail on a horizontal yard"
+        }
+      ]
+    },
+    {
+      "id": "repaint.travel-water-jar",
+      "file": "travel-water-jar-v2.jpg",
+      "sceneType": "water",
+      "expectedFailures": ["meanS", "paper"],
+      "defects": [
+        {
+          "code": "misdirected-pour",
+          "bbox": [0.48, 0.34, 0.16, 0.28],
+          "regionMeasure": "edgeFraction",
+          "minimum": 0.005,
+          "evidence": "the water stream falls between the boats instead of into the man's jar"
+        }
+      ]
+    },
+    {
+      "id": "repaint.pylos-landing",
+      "file": "pylos-landing-v2.jpg",
+      "sceneType": "water",
+      "expectedFailures": ["paintedS90"],
+      "defects": [
+        {
+          "code": "gull-on-water",
+          "bbox": [0.74, 0.6, 0.14, 0.2],
+          "regionMeasure": "whiteFraction",
+          "minimum": 0.01,
+          "evidence": "white gull stands on the water surface with no stone, shore or spar beneath it"
+        }
+      ]
+    }
+  ],
+  "supplemental": [
+    {
+      "id": "defect.travel-water-jar-v1",
+      "file": "travel-water-jar-v1.jpg",
+      "sceneType": "water",
+      "expectedFailures": [],
+      "defects": [
+        {
+          "code": "disembodied-limb",
+          "bbox": [0.76, 0.18, 0.24, 0.38],
+          "regionMeasure": "edgeFraction",
+          "minimum": 0.005,
+          "evidence": "a forearm enters from the right edge with no body inside the boat or frame"
+        }
+      ]
+    }
+  ]
+}

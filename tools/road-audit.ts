@@ -12,6 +12,7 @@
  */
 
 import { createDslContent } from '../src/engine/content'
+import { CARAVAN_MODE, deriveService, serviceOffered } from '../src/engine/economy'
 import { project } from '../src/engine/geo'
 import type { KernelContext } from '../src/engine/kernel'
 import { startJourney } from '../src/engine/narrative/journey'
@@ -32,6 +33,7 @@ const fail = (reason: string): void => {
 
 const index = await loadContent()
 const content = createDslContent(index)
+const serviceState = createInitialState({ seed: 'road-audit-services', location: 'dest.ugarit' })
 
 const PATROL_GROUNDS = new Set(['coast', 'approach', 'river'])
 const THREAD_ATOMS = new Set(['contractStatus', 'promiseOpen'])
@@ -76,10 +78,49 @@ for (const [id, route] of index.routes) {
     if (gate.kind === 'toll') tollRoutes.add(id)
   }
   for (const waypoint of route.waypoints ?? []) {
-    if ('event' in waypoint && waypoint.event) fail(`${id}/${waypoint.id} still holds a fixed event`)
+    if ('event' in waypoint && waypoint.event)
+      fail(`${id}/${waypoint.id} still holds a fixed event`)
   }
 }
 if (!tollRoutes.has('route.ugarit-cyprus')) fail('the Cyprus crossing lost its toll gate')
+
+// A resident caravan belongs to a settlement whose authored size is large. A small
+// place may show one only as a merchant passing through, and that merchant must say
+// where it is and when it is there. The offer decision belongs to the engine predicate;
+// this audit asserts against it instead of keeping a second size list.
+for (const [routeId, route] of index.routes) {
+  for (const service of route.services ?? []) {
+    if (service.mode !== CARAVAN_MODE) continue
+    const view = deriveService(serviceState, route, service, index)
+    if (!service.passing) {
+      for (const end of [route.from, route.to]) {
+        const destination = index.destinations.get(end)
+        if (!destination) {
+          fail(`${routeId}/${service.id} ends at unknown destination ${end}`)
+        } else if (!serviceOffered(view, end, destination.size)) {
+          fail(
+            `${routeId}/${service.id} is a resident caravan but ${end} is authored ${destination.size}`,
+          )
+        }
+      }
+      continue
+    }
+    if (!service.origin) {
+      fail(`${routeId}/${service.id} is passing but names no endpoint`)
+    } else if (service.origin !== route.from && service.origin !== route.to) {
+      fail(`${routeId}/${service.id} is passing from a place off its route`)
+    } else {
+      const away = service.origin === route.from ? route.to : route.from
+      const destination = index.destinations.get(away)
+      if (destination && serviceOffered(view, away, destination.size)) {
+        fail(`${routeId}/${service.id} is offered at ${away}, away from its origin`)
+      }
+    }
+    if (!service.availableWhen) {
+      fail(`${routeId}/${service.id} is passing but never says when it is present`)
+    }
+  }
+}
 
 // --- archetype breadth ------------------------------------------------------------
 const byArchetype = new Map<string, EventDef[]>()
@@ -145,7 +186,9 @@ for (const [id, route] of index.routes) {
   for (const kind of new Set((route.segments ?? []).map((segment) => segment.kind))) {
     const eligible = new Set(
       events
-        .filter((event) => !event.placement || event.placement !== 'patrol' || PATROL_GROUNDS.has(kind))
+        .filter(
+          (event) => !event.placement || event.placement !== 'patrol' || PATROL_GROUNDS.has(kind),
+        )
         .filter((event) => !event.ground || event.ground.includes(kind))
         .map((event) => event.archetype),
     )

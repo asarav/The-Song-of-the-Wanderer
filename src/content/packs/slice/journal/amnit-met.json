@@ -9,7 +9,5 @@
     "sources": [],
     "notes": "A note about a character met."
   },
-  "beatArt": [
-    "art.ugarit.amnit"
-  ]
+  "beatArt": ["art.ugarit.amnit"]
 }

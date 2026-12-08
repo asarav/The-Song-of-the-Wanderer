@@ -51,10 +51,7 @@
           "outcome": "You take it as thanks."
         }
       ],
-      "beatArt": [
-        "art.cyprus.yard",
-        "art.cyprus.night"
-      ]
+      "beatArt": ["art.cyprus.yard", "art.cyprus.night"]
     },
     "silver-after": {
       "text": "\"You paid a debt that was not yours,\" Amnit says, and the flatness in her voice is worse than anger. \"He will tell the harbor that I brought a stranger to buy him out. It is a story he can live in.\"\n\nShe puts the board away. \"The debt is closed. Do not expect him to thank you, and do not expect me to explain you.\"",
@@ -82,10 +79,7 @@
           "outcome": "You let the story stand, and Amnit closes the ledger on it."
         }
       ],
-      "beatArt": [
-        "art.cyprus.copper-board",
-        "art.cyprus.inn-interior"
-      ]
+      "beatArt": ["art.cyprus.copper-board", "art.cyprus.inn-interior"]
     },
     "yard": {
       "text": "\"You stood where he could see you,\" Amnit says. \"He paid. Not because of you. Because he saw that somebody would remember.\"\n\nShe puts a folded scrap of cloth in your hand and closes your fingers over it before you can look. \"Do not open it in the street. It is not silver. It is the name of the man who owed me, and the day he paid. If he ever says otherwise, show that to anyone with a tally board.\"",
@@ -128,10 +122,7 @@
           "outcome": "You ask what she thinks she owes you."
         }
       ],
-      "beatArt": [
-        "art.ugarit.amnit",
-        "art.cyprus.copper-board"
-      ]
+      "beatArt": ["art.ugarit.amnit", "art.cyprus.copper-board"]
     },
     "answer": {
       "text": "\"Nothing,\" she says, and means it. \"A witness is not a creditor. That is the whole use of one.\"\n\nShe goes back to the tally board and does not look up again.",
@@ -143,10 +134,7 @@
           "next": null
         }
       ],
-      "beatArt": [
-        "art.cyprus.inn-interior",
-        "art.cyprus.good-copper"
-      ]
+      "beatArt": ["art.cyprus.inn-interior", "art.cyprus.good-copper"]
     }
   },
   "provenance": {

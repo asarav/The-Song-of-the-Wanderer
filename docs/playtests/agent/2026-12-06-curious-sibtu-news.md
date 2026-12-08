@@ -17,17 +17,17 @@ sea on `route.ugarit-cyprus`, 94 silver, health 6/8, food 5, water 5, 2 oil + 1 
    pending scene or pass the day.
 2. Diagnosis: the save's pending id `dlg.travel.squall` **does not exist in this build** — the
    travel dialogues were renamed to `dlg.road.weather` (nodes `squall / fog-bank / headwind /
-   after`), and `travel-squall.json` is deleted from the pack. The pending can never resolve.
+after`), and `travel-squall.json` is deleted from the pack. The pending can never resolve.
    Filed as **B23**.
 3. To reach the checkpoint's actual subject I re-pointed the pending **in the browser save**
    (no repo file touched) to `dlg.road.weather/squall`, reloaded, and played on:
-   - squall: *Hold the rope the boy cannot reach.* → "By dark the weather has gone round…
+   - squall: _Hold the rope the boy cannot reach._ → "By dark the weather has gone round…
      The boy shares a corner of bread without meeting your eye."
-   - *Sleep before your turn.* → *Pass a day* (96) → **landfall at Cyprus**, arrival scene at
+   - _Sleep before your turn._ → _Pass a day_ (96) → **landfall at Cyprus**, arrival scene at
      the inn ("the woman in the doorway has already decided you have come to buy").
-   - *In a small boat, and I paid for the privilege.* → *Take the room* (96 → 97, 94 → 91
+   - _In a small boat, and I paid for the privilege._ → _Take the room_ (96 → 97, 94 → 91
      silver).
-   - *Pass a day* (97 → 98): **`journal.slice.sibtu-news` appeared in the journal.**
+   - _Pass a day_ (97 → 98): **`journal.slice.sibtu-news` appeared in the journal.**
 
 ## What the "news" decision turned out to be
 
@@ -39,12 +39,12 @@ by deciding.
 
 ## Marks
 
-| Branch | Class | Mark |
-| --- | --- | --- |
-| `evt.cyprus.arrival-news` | **crossed** | `journal.slice.sibtu-news` written on the day pass at Cyprus |
-| news **not** delivered | **no path (content)** | the storylet has no scene, no choice and no refusal; the only way to withhold it is never to arrive |
-| `dlg.travel.squall` (the save's own pending) | **blocked[dead id]** | "Nothing is waiting." — B23 |
-| squall / rescue branch | **crossed** (adjusted) | `dlg.road.weather/squall`, rope-to-the-boy, then `after` |
+| Branch                                       | Class                  | Mark                                                                                                |
+| -------------------------------------------- | ---------------------- | --------------------------------------------------------------------------------------------------- |
+| `evt.cyprus.arrival-news`                    | **crossed**            | `journal.slice.sibtu-news` written on the day pass at Cyprus                                        |
+| news **not** delivered                       | **no path (content)**  | the storylet has no scene, no choice and no refusal; the only way to withhold it is never to arrive |
+| `dlg.travel.squall` (the save's own pending) | **blocked[dead id]**   | "Nothing is waiting." — B23                                                                         |
+| squall / rescue branch                       | **crossed** (adjusted) | `dlg.road.weather/squall`, rope-to-the-boy, then `after`                                            |
 
 ## Verdict
 

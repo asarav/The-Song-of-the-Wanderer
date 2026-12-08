@@ -22,13 +22,7 @@ import { PowerStateSchema } from '../power/record'
 
 import { RNG_STREAMS } from '../rng'
 
-export const LANGUAGE_TIERS = [
-  'unfamiliar',
-  'basic',
-  'conversational',
-  'fluent',
-  'deep',
-] as const
+export const LANGUAGE_TIERS = ['unfamiliar', 'basic', 'conversational', 'fluent', 'deep'] as const
 export type LanguageTier = (typeof LANGUAGE_TIERS)[number]
 
 export const RELATIONSHIP_DIMENSIONS = [
@@ -49,13 +43,7 @@ export const FACTION_DIMENSIONS = [
 ] as const
 export type FactionDimension = (typeof FACTION_DIMENSIONS)[number]
 
-export const CHARACTER_STATUSES = [
-  'alive',
-  'missing',
-  'dead',
-  'displaced',
-  'unknown',
-] as const
+export const CHARACTER_STATUSES = ['alive', 'missing', 'dead', 'displaced', 'unknown'] as const
 export type CharacterStatus = (typeof CHARACTER_STATUSES)[number]
 
 export const KNOWLEDGE_SOURCES = [
@@ -97,12 +85,7 @@ export type Presentation = (typeof PRESENTATIONS)[number]
 export const DIFFICULTIES = ['gentle', 'wanderer', 'perilous'] as const
 export type Difficulty = (typeof DIFFICULTIES)[number]
 
-export const SELF_UNDERSTANDINGS = [
-  'embraced',
-  'rejected',
-  'investigating',
-  'undecided',
-] as const
+export const SELF_UNDERSTANDINGS = ['embraced', 'rejected', 'investigating', 'undecided'] as const
 export type SelfUnderstanding = (typeof SELF_UNDERSTANDINGS)[number]
 
 export const REPUTATION_BANDS = ['unknown', 'noted', 'trusted', 'honoured', 'suspect'] as const
@@ -146,13 +129,7 @@ export const HEALTH_MAX = 8
  */
 export const HONOR_MAX = 100
 export const HONOR_START = 50
-export const HONOR_BANDS = [
-  'kept',
-  'watched',
-  'ordinary',
-  'trusted',
-  'remembered',
-] as const
+export const HONOR_BANDS = ['kept', 'watched', 'ordinary', 'trusted', 'remembered'] as const
 export type HonorBand = (typeof HONOR_BANDS)[number]
 
 /**
@@ -582,7 +559,11 @@ export const CharacterStateSchema = z
     /** What they are known for, by region, faction and stratum. Derived bands, stored deltas. */
     fame: z.record(z.string(), z.int().min(-5).max(5)).optional(),
     position: z
-      .object({ role: z.string().min(1), rank: z.string().optional(), institution: z.string().optional() })
+      .object({
+        role: z.string().min(1),
+        rank: z.string().optional(),
+        institution: z.string().optional(),
+      })
       .strict()
       .optional(),
     allegiances: z
@@ -725,7 +706,6 @@ export const PassSchema = z
 export type PassIssuer = z.infer<typeof PassIssuerSchema>
 export type PassRecord = z.infer<typeof PassSchema>
 
-
 // --- conflict ---------------------------------------------------------------
 
 /** Conflict is an authored scene; its state lives only while the scene is open. */
@@ -851,10 +831,7 @@ export const NarrativeSchema = z
     /** The wild place the traveller is standing in, if one is open (ADR-0061). */
     wild: WildSceneSchema.nullable(),
     /** The witness a caught deed leaves behind, if one was left (ADR-0062). */
-    witness: z
-      .object({ deed: IdSchema, faction: IdSchema, day: DaySchema })
-      .strict()
-      .nullable(),
+    witness: z.object({ deed: IdSchema, faction: IdSchema, day: DaySchema }).strict().nullable(),
     /** The collapse that resets the network, once it has happened (ADR-0056). */
     /** The one epilogue power, once; null until it is spent (ADR-0064). */
     power: PowerStateSchema.nullable().default(null),

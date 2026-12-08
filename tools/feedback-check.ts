@@ -24,13 +24,9 @@ interface Ledger {
 }
 
 const errors: string[] = []
-const ledger = JSON.parse(
-  await readFile('content/playtest-feedback.json', 'utf8'),
-) as Ledger
+const ledger = JSON.parse(await readFile('content/playtest-feedback.json', 'utf8')) as Ledger
 const source = await readFile('tools/check.mjs', 'utf8')
-const gates = new Set(
-  [...source.matchAll(/^ {2}'([^']+)',$/gm)].map((match) => match[1] ?? ''),
-)
+const gates = new Set([...source.matchAll(/^ {2}'([^']+)',$/gm)].map((match) => match[1] ?? ''))
 
 if (!Array.isArray(ledger.findings) || ledger.findings.length === 0) {
   errors.push('no playtest findings are recorded')

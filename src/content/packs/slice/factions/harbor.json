@@ -4,9 +4,7 @@
   "id": "faction.rhodes.harbor",
   "name": "The harbor authority of Rhodes",
   "type": "community",
-  "territory": [
-    "dest.rhodes"
-  ],
+  "territory": ["dest.rhodes"],
   "interests": [
     "two harbors with one set of dues",
     "cargo that matches its manifest",

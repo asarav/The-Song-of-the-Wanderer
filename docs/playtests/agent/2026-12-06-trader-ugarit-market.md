@@ -13,19 +13,19 @@ Chrome 1280×800, `http://127.0.0.1:5173`.
 
 ## Run
 
-1. *Continue a saved journey* → the Ugarit chart.
-2. *The market* mark → "Mats, jars, and a scale that everyone watches." → *Trade at the market*.
+1. _Continue a saved journey_ → the Ugarit chart.
+2. _The market_ mark → "Mats, jars, and a scale that everyone watches." → _Trade at the market_.
 3. The sheet is a real table: **Grain · food · 2 minas · Buy 4 shekels · Sell 3 shekels ·
    gain/loss "−3 on 3 carried · paid 4 each" · Stock 30 · Carried 2 · quantity + Buy/Sell**.
 4. Bought **1 grain**: **109 → 105 silver**, `good.grain` **2 → 3**.
 
 ## Marks
 
-| Branch | Class | Mark |
-| --- | --- | --- |
-| market sheet / purchase | **crossed** | silver −4, grain +1 |
-| `deed.*` / journal from a purchase | **none set** | no journal line, no deed — a purchase leaves counters only |
-| `crime.ugarit.market-steal` / `honor.steal.market` | not attempted | requires the theft action |
+| Branch                                             | Class         | Mark                                                       |
+| -------------------------------------------------- | ------------- | ---------------------------------------------------------- |
+| market sheet / purchase                            | **crossed**   | silver −4, grain +1                                        |
+| `deed.*` / journal from a purchase                 | **none set**  | no journal line, no deed — a purchase leaves counters only |
+| `crime.ugarit.market-steal` / `honor.steal.market` | not attempted | requires the theft action                                  |
 
 ## What it showed
 

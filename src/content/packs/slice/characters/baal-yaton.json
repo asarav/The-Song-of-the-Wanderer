@@ -5,17 +5,11 @@
   "name": "Baal-yaton",
   "culture": "culture.levant.canaanite",
   "pronunciation": "BAH-al YAH-ton",
-  "languages": [
-    "lang.ugaritic"
-  ],
+  "languages": ["lang.ugaritic"],
   "home": "dest.byblos",
   "tier": "local",
-  "roles": [
-    "temple doorkeeper"
-  ],
-  "presence": [
-    "dest.byblos"
-  ],
+  "roles": ["temple doorkeeper"],
+  "presence": ["dest.byblos"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],

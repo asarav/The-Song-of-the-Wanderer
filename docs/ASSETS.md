@@ -21,10 +21,10 @@ promoted. It complements `TOOLING.md` §10 and `DATA_MODEL.md`.
 - `content/art-reviews.json` records all 265 verdicts: **77 pass, 188 residual, 362 named
   residual notes** after the 2026-12-07 audit. A residual is not a pass; the ledger names
   what still needs M18 regeneration or human sign-off.
-- Exploratory audio ships in `public/audio/`: ten ambience beds, two original modal cues
-  and four one-shot effects. `src/ui/audio.ts` resolves `audio.*` IDs and chooses a bed by
-  screen, place and night; `assets/audio/manifest.json` is the licensing ledger. All are
-  CC0.
+- Exploratory audio ships in `public/audio/`: ten 140–180 second ambience beds, two
+  original period-informed melodic cues (168 seconds and 150 seconds) and four one-shot
+  effects. `src/ui/audio.ts` resolves `audio.*` IDs and chooses a bed by screen, place and
+  night; `assets/audio/manifest.json` is the licensing ledger. All are CC0.
 - The asset manifest maps IDs to files and fallback descriptors.
 - A missing `art.*` entry is not an error: the screen shows no picture. `art.test.ts`
   keeps the catalog and the authored content in step.
@@ -87,9 +87,16 @@ Every prompt should begin from the same anchors, then add only subject-specific 
 > regionally varied palette, no sepia wash or single brown-beige register, period
 > materials, painted plaster and polychrome detail where the region and building type
 > support them, grounded human proportions, no text, no modern elements, no anachronisms.
+>
+> Staging is historical epic: deep foreground, middle ground and distance; human figures
+> for scale; one hard directional source; dust, smoke or spray; tactile worn surfaces.
+> It is painted staging, not a film still: no letterbox, lens flare, photographic realism
+> or 3D render.
 
 Do not substitute "photorealistic", "cartoon", "anime", "3D render", "concept art
-splash", or "cinematic" unless an ADR changes the art direction.
+splash", or "cinematic" unless an ADR changes the art direction. Here **cinematic means
+staging**, never film finish: no grading, grain, flares, shallow photographic bokeh or a
+letterboxed frame.
 
 ### 2.3 Consistency checks
 
@@ -149,11 +156,11 @@ knowledge model — but it is content work for a later pass, not art alone.
 Cyprus and Ugarit are not static across the Late Bronze Age. Every image is dated to one
 horizon (ADR-0010); the slice uses **A** only.
 
-| Horizon | Cyprus | Ugarit and the coast | In the game |
-|---|---|---|---|
-| **A — c. 1250–1230** | Late Cypriot IIC: White Slip II, Base Ring II, Mycenaean IIIA2–IIIB imports, ashlar public buildings | Last palace phase; Egyptianising ivories, Baal stela, Cypriot and Mycenaean imports | The slice. All current images |
-| **B — c. 1200** | Late Cypriot IIIA begins: locally made Mycenaean IIIC:1, new ashlar complexes, Aegean-style figurines, arriving settlers | Under pressure; destroyed c. 1185 | Phase variants only, new files |
-| **C — c. 1175** | Towns rebuilt on new plans; Aegean-style wares established; iron appearing | Gone | Phase variants only, new files |
+| Horizon              | Cyprus                                                                                                                   | Ugarit and the coast                                                                | In the game                    |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- | ------------------------------ |
+| **A — c. 1250–1230** | Late Cypriot IIC: White Slip II, Base Ring II, Mycenaean IIIA2–IIIB imports, ashlar public buildings                     | Last palace phase; Egyptianising ivories, Baal stela, Cypriot and Mycenaean imports | The slice. All current images  |
+| **B — c. 1200**      | Late Cypriot IIIA begins: locally made Mycenaean IIIC:1, new ashlar complexes, Aegean-style figurines, arriving settlers | Under pressure; destroyed c. 1185                                                   | Phase variants only, new files |
+| **C — c. 1175**      | Towns rebuilt on new plans; Aegean-style wares established; iron appearing                                               | Gone                                                                                | Phase variants only, new files |
 
 Do not put a B or C object in an A scene: no Mycenaean IIIC, no Philistine bichrome, no
 iron. Do not repaint an A image to become B — the difference is the evidence. A later
@@ -202,15 +209,15 @@ dyed textiles were part of how a building looked. An image of a palace or temple
 nothing but exposed masonry is as wrong as a classical portico. The regional identity and
 the evidence behind it are in `docs/design/05-the-world-in-1230.md` §4.
 
-| Region | Architectural colour identity |
-| --- | --- |
-| Egypt | White limestone with painted reliefs and hieroglyphs; vivid blue, green, red, yellow, black and gold; painted columns and dark blue star ceilings |
-| Ugarit and the Levant | Pale lime plaster over mud brick, warm stone, timber; painted interiors and doorways, patterned bands, dyed awnings and hangings |
-| Cyprus | Warm stone and plastered mud brick, red and mauve painted accents, dressed stone lower walls under painted upper walls; ordinary houses simpler |
-| Mycenaean Greece | White plaster with strong flat reds, blues, yellows and black; figurative frescoes in palaces, painted floors and ceilings |
-| Hittite Anatolia | Earthy stone, timber and plaster with restrained painted bands and details; polychrome fragments are known, extensive murals are not |
-| Mesopotamia | Mud brick plastered and painted, coloured architectural elements and carved detail; **no later Ishtar Gate glazed-brick aesthetic** in 1230 BCE |
-| Elam | Brick and plaster with glazed and painted detail where evidenced, as on the ziggurat terraces |
+| Region                | Architectural colour identity                                                                                                                     |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Egypt                 | White limestone with painted reliefs and hieroglyphs; vivid blue, green, red, yellow, black and gold; painted columns and dark blue star ceilings |
+| Ugarit and the Levant | Pale lime plaster over mud brick, warm stone, timber; painted interiors and doorways, patterned bands, dyed awnings and hangings                  |
+| Cyprus                | Warm stone and plastered mud brick, red and mauve painted accents, dressed stone lower walls under painted upper walls; ordinary houses simpler   |
+| Mycenaean Greece      | White plaster with strong flat reds, blues, yellows and black; figurative frescoes in palaces, painted floors and ceilings                        |
+| Hittite Anatolia      | Earthy stone, timber and plaster with restrained painted bands and details; polychrome fragments are known, extensive murals are not              |
+| Mesopotamia           | Mud brick plastered and painted, coloured architectural elements and carved detail; **no later Ishtar Gate glazed-brick aesthetic** in 1230 BCE   |
+| Elam                  | Brick and plaster with glazed and painted detail where evidenced, as on the ziggurat terraces                                                     |
 
 **Pigments.** Red and yellow ochre, iron oxide, orpiment; Egyptian blue (manufactured) and
 azurite; malachite and copper greens; charcoal and soot black; lime, gypsum and chalk
@@ -284,17 +291,17 @@ classical, medieval or modern Mediterranean defaults.
 
 **Slice guardrails.**
 
-| Region | Dress and person | Pottery and furniture | Avoid |
-| --- | --- | --- | --- |
-| Ugarit / Levantine coast | Wrapped linen and wool, simple kilts and sheath garments, fringed shawls; bare torsos for heavy work; cloth head-wraps; dark hair, regional beards | Levantine jars, bowls and juglets with red slip or simple painted bands; low stools, benches, mats, chests | Roman toga, Greek chiton, medieval tunic, tailored waistcoats, horned helmets |
-| Cyprus | Wrapped wool and linen with patterned borders; hide aprons and soot for smiths; head-wraps; mixed beards and clean-shaven faces | Base-ring and White Slip wares, Red Polished and plain wares; low stools, mats, benches; Mycenaean imports only when named | Classical Greek dress, Venetian/medieval island costume, blue-and-white china |
-| Egypt | Linen kilts and sheath dresses, broad collars, kohl, shaved heads or wigs | Egyptian silt wares; low chairs and stools, chests, mats | Greek chiton, Roman toga, modern Egyptian tourist dress |
-| Hatti / Anatolia | Long wrapped robes and cloaks, curved shoes; conical headwear for royal or divine figures | Hittite monochrome wares; low furniture, chests | Classical columns, Greek dress, later Ottoman clothing |
-| Mycenae / Aegean | Wrapped and patterned wool and linen, flounced skirts, kilts; boar's-tusk armour only in martial scenes | Mycenaean stirrup jars and kylikes; low furniture | Classical togas, hoplite armour, black-figure pottery |
-| Mesopotamia | Fringed wrapped wool, long robes, conical caps, elaborate elite beards | Plain and painted wares; low furniture, chests | Later Persian/Islamic dress, glazed tiles on pottery |
-| Elam / Iranian plateau | Wrapped woollens, regional headwear and beards | Plain wares; glazed brick is architecture, not tableware | Achaemenid or later Persian dress |
-| Shang / Yellow River | Silk and hemp robes, different silhouette and hair binding | Bronze vessels and local wares; low furniture | Mediterranean dress, later Chinese imperial costume |
-| Indus | Cotton and wrapped cloth, beads and bangles | Local painted wares; low furniture, drains and brick | Vedic or later Indian dress, temple architecture |
+| Region                   | Dress and person                                                                                                                                   | Pottery and furniture                                                                                                      | Avoid                                                                         |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Ugarit / Levantine coast | Wrapped linen and wool, simple kilts and sheath garments, fringed shawls; bare torsos for heavy work; cloth head-wraps; dark hair, regional beards | Levantine jars, bowls and juglets with red slip or simple painted bands; low stools, benches, mats, chests                 | Roman toga, Greek chiton, medieval tunic, tailored waistcoats, horned helmets |
+| Cyprus                   | Wrapped wool and linen with patterned borders; hide aprons and soot for smiths; head-wraps; mixed beards and clean-shaven faces                    | Base-ring and White Slip wares, Red Polished and plain wares; low stools, mats, benches; Mycenaean imports only when named | Classical Greek dress, Venetian/medieval island costume, blue-and-white china |
+| Egypt                    | Linen kilts and sheath dresses, broad collars, kohl, shaved heads or wigs                                                                          | Egyptian silt wares; low chairs and stools, chests, mats                                                                   | Greek chiton, Roman toga, modern Egyptian tourist dress                       |
+| Hatti / Anatolia         | Long wrapped robes and cloaks, curved shoes; conical headwear for royal or divine figures                                                          | Hittite monochrome wares; low furniture, chests                                                                            | Classical columns, Greek dress, later Ottoman clothing                        |
+| Mycenae / Aegean         | Wrapped and patterned wool and linen, flounced skirts, kilts; boar's-tusk armour only in martial scenes                                            | Mycenaean stirrup jars and kylikes; low furniture                                                                          | Classical togas, hoplite armour, black-figure pottery                         |
+| Mesopotamia              | Fringed wrapped wool, long robes, conical caps, elaborate elite beards                                                                             | Plain and painted wares; low furniture, chests                                                                             | Later Persian/Islamic dress, glazed tiles on pottery                          |
+| Elam / Iranian plateau   | Wrapped woollens, regional headwear and beards                                                                                                     | Plain wares; glazed brick is architecture, not tableware                                                                   | Achaemenid or later Persian dress                                             |
+| Shang / Yellow River     | Silk and hemp robes, different silhouette and hair binding                                                                                         | Bronze vessels and local wares; low furniture                                                                              | Mediterranean dress, later Chinese imperial costume                           |
+| Indus                    | Cotton and wrapped cloth, beads and bangles                                                                                                        | Local painted wares; low furniture, drains and brick                                                                       | Vedic or later Indian dress, temple architecture                              |
 
 These are guardrails, not costumes to copy blindly: a harbor laborer and a palace official
 in the same city should not share a wardrobe, and a place's art should show that difference.
@@ -368,6 +375,36 @@ compared against; it cannot prove who looked, and it still cannot judge a pictur
 `pnpm art:ledger --check --strict` fails any plate left without a verdict, and now holds at
 zero.
 
+### 2.12.2 Art ownership bands
+
+The prose ledger proves a look, not a palette. `content/art-scene-types.json` classifies
+every shipped plate as day exterior, water, interior, night, portrait or good thumbnail;
+`content/art-ownership.json` is derived from the pixels of the plates currently in
+`public/art` and records each type's accepted hue distribution, chroma, value structure,
+warm/cool balance, bright-edge range and named light direction. `pnpm art:ownership` runs
+in the normal gate, preflight and CI: it fails a plate outside its band with the measured
+value and accepted range, fails an extra or missing image in `public/art`, and fails a
+quarantined candidate that unexpectedly passes. A shipped plate that fails its own band is
+a derivation bug; correct the classification or measurement and re-derive with
+`pnpm art:ownership:derive`. It is never a reason to widen the gate to nothing.
+
+The four repaint candidates are retained only under
+`tools/fixtures/art-ownership/quarantine/`, with their signature, metal hinges, teapot lamp,
+chimney, lateen sail, gull-on-water, misdirected pour and disembodied limb recorded as
+fixture defects. None of those four was installed. The bands do not replace the prose review
+in §2.12.1; they add the palette and inventory contract that a prose hash cannot see. See
+[ADR-0077](../DECISIONS/ADR-0077-art-ownership-bands.md).
+
+The v6 contract then drove a replacement pass on 2026-12-08: 21 shipped plates were rebuilt
+through the regional prompt builder, candidate-checked, looked at full size, installed only
+when they matched their alt and review, and re-labelled in `content/art-reviews.json`. The
+pass removed classical colonnades, crenellations, lateen and multi-mast rigs, glass,
+modern clothing and furniture, desert ground, bare-breasted female figures, bare board
+writing, metal door furniture and painted signage. The four quarantine fixtures still fail
+after the bands are re-derived from the shipped pixels; a re-derived band is still a
+guardrail, not a reason to admit a known defect. The full ledger and contact sheets are in
+`docs/playtests/plan-v12-art-reaudit-2026-12-08.md`.
+
 ### 2.13 The title sequence
 
 The title is not a gallery of places; it is a journey in four stills: a late-summer road
@@ -378,6 +415,54 @@ scale cinematic through distance, low light and weather; do not add lens flares,
 bars, dramatic grading or other film-set effects. After the four, the title cycles the two
 shores the journey itself reaches.
 
+### 2.14 Epic staging: scale, intimacy, weather
+
+The historical-epic references are for **staging and feeling**, not finish. They are
+mid-century and modern films about Rome or Homer; this game is painted Late Bronze Age,
+and none of their costume, architecture, armour, actor likeness or film stock belongs in a
+plate. What transfers is how a picture holds a human being inside a scale larger than them.
+
+| Reference                               | What we take                                                                                                            | What we never import                                                                   |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| _Gladiator_ (Ridley Scott, 2000)        | hard sun through dust and smoke, low camera, intimate faces inside massed action, tactile worn material, practical fire | Roman armour, sandals, marble, tiled roofs, arena spectacle, actor likeness, its grade |
+| _The Odyssey_ (Christopher Nolan, 2026) | large-format naturalism, real sea and weather, practical fire, an intimate story inside elemental scale                 | mythic creatures, a film still, IMAX grain or lens artefacts, actor likeness           |
+| _Spartacus_ (Stanley Kubrick, 1960)     | massed figures as a moral force, bold colour blocks, theatrical wide tableau                                            | Technicolor saturation as the default, Roman costume, arena spectacle                  |
+| _Ben-Hur_ (William Wyler, 1959)         | deep staging, monumental scale, heat and dust, crowd rhythm, one human anchor                                           | Roman monument vocabulary, chariot spectacle, actor likeness                           |
+
+The usable grammar is in the `epic` preset and the §2.1 anchors. Translate the references
+into paint terms; never put a film title in a generation prompt. A prompt that says
+"Gladiator" pulls Roman armour, a film grade and an actor's face; a prompt that says "low
+camera, hard sun through dust, one intimate face among massed workers" pulls a painted
+epic. The test suite checks that the film names stay in the document and out of prompts.
+
+**Colour scripts.** Use one restrained script per plate, then let the regional palette
+(§2.7) dominate: Gladiator's ochre, charcoal and oxblood; The Odyssey's sea-slate,
+sea-green, bleached linen, bronze and fire; Spartacus's terracotta, red and gold against
+deep blue; Ben-Hur's limestone, dust, blue sky and one Tyrian accent. None of these is a
+sepia wash or a Technicolor default.
+
+**Scale and intimacy together.** The wide view is not a postcard. Put a near foreground
+of worn hands, cloth, rope or stone in the frame, a middle ground of people working, and a
+distant gate, ship or ridge that gives the scale. The nearest human being should be
+readable at small size; the far world should feel costly to cross.
+
+### 2.15 The image as a story beat
+
+**Storytelling reference: _The Prince of Egypt_ (DreamWorks, 1998).** This is a genuine
+recommendation of the film's storytelling, and a storytelling reference only. It shows how a
+shot can carry stakes, dread, scale or emotion without prose, and how a sequence of images
+can hold a whole beat. Our plates are **not meant to correspond to its shots**: the art
+style is different — Bronze Age exposure, our own rig, regional dress and palette — so its
+frames are neither a compositional nor a stylistic target. Do not copy its sail rigs, dress
+or architecture; do not import its 2D character design, musical-number staging, animation
+finish or literal Exodus iconography. This is not a licence to imitate its look.
+
+Every new plate prompt should name the beat it serves in one sentence. The `--beat` field
+is printed as a separate authoring note above the style block and is never pasted into the
+image prompt; the subject and composition must carry the emotional fact, not only a list of
+objects or a line of lettering. A plate that is beautiful but does not carry the beat is a
+failed plate, even when its palette passes.
+
 ## 3. On-demand exploratory generation
 
 Exploratory images can be generated on demand during design work. They are **not canon**
@@ -385,28 +470,55 @@ until they pass historical review and are wired through the manifest.
 
 ### One style, one builder
 
-The rendering style is **style v4**, locked in `tools/art-style.ts` as `STYLE_BLOCK`. Every
+The rendering style is **style v6**, locked in `tools/art-style.ts` as `STYLE_BLOCK`. Every
 new plate starts from that block and changes only the subject:
 
 ```
 pnpm art:prompt --subject "a cedar quay from the water" \
   --region "Byblos, Levantine coast, c. 1230 BCE" \
+  --type water \
+  --beat "The quay is rich because the sea is dangerous" \
   --people "porters in wrapped linen, cloth head-wraps, bare feet"
 ```
 
-The command prints the style block, the subject, the place and the exclusion list. Paste it
-into the generator verbatim; do not hand-write a prompt, and do not paraphrase the block by
-region or subject. Style v1 was the §2.2 anchors alone (the 2026-11-26 to 2026-11-28 set);
-v2 added the gouache-and-oil finish and the architectural and ship exclusions from the
-Byblos pass; v3 added the wardrobe rule in ADR-0045; v4 replaces the old saturated
-earthy register with deep mineral colour, restrained chroma and a regionally varied
-palette (ADR-0075). Every version was reviewed as one rendering language; v4 is now
-mandatory for new plates, and changing it again needs an ADR, not a prompt. The first v4
-replacements were four desert-dominant environment plates — the Ugarit market, Hattusa,
-Mycenae and the Kadesh camp — repainted with green woodland, river, sea or mixed ground
-rather than one dry register. Their reviews name what each still lacks.
+The command prints the style block, the subject, the place contract, the composition and
+the exclusion list. Paste it into the generator verbatim; do not hand-write a prompt, and
+do not paraphrase the block by region or subject. Style v1 was the §2.2 anchors alone (the
+2026-11-26 to 2026-11-28 set); v2 added the gouache-and-oil finish and the architectural
+and ship exclusions from the Byblos pass; v3 added the wardrobe rule in ADR-0045; v4
+replaced the old saturated earthy register with deep mineral colour, restrained chroma and
+a regionally varied palette (ADR-0075); v5 added the regional ground, foliage and materials
+contract (ADR-0078); v6 added epic painted staging and the story-beat field (ADR-0079).
+Every version was reviewed as one rendering language; v6 is now mandatory for new plates,
+and changing it again needs an ADR, not a prompt. The first v4 replacements were four
+desert-dominant environment plates — the Ugarit market, Hattusa, Mycenae and the Kadesh
+camp — repainted with green woodland, river, sea or mixed ground rather than one dry
+register. Their reviews name what each still lacks.
+
+**The place contract.** `--region` resolves to a regional profile (Levantine coast,
+Cyprus, Emar, Kadesh, Hattusa, Aegean, Egypt, Mesopotamia, Indus, Yellow River, sea or a
+handled object). `--region-key` selects one explicitly. The prompt then states the
+region's palette, actual ground and period plants, not just its name. It says "green
+terraces, sand only at the shore" for Byblos and "no sand desert" for the Aegean; it
+allows date palms and the ochre plateau for Egypt, and forbids palms in the Aegean and
+Anatolian highlands. This is the fix for the recurring desert backdrop and wrong-foliage
+failure (ADR-0078).
+
+**The story beat.** `--beat "..."` records the emotional fact the plate must carry. The
+command prints it as a separate `# story beat for composition` note above the style block;
+**never paste that note into the image prompt**. The beat is carried by the subject and
+composition, not by lettering. A generation pass showed that a beat sentence inside the
+prompt can be painted onto a gate as a sign, so the builder keeps it out of the image text
+(ADR-0079). The image is not an object list.
+
+**Compact mode.** `--compact` keeps every field but shortens the style, regional and
+composition wording to fit the generator's 2,000-character limit. It is the same contract,
+not an exemption; `tools/art-style.test.ts` builds every region × scene type in compact
+form and fails the length budget.
+
 `tools/art-style.test.ts` pins the block to the §2.2 anchors, names every recurring defect
-in the exclusions, and fails if this document and the tool drift apart.
+in the exclusions, checks every regional profile and compact prompt, and fails if this
+document and the tool drift apart.
 
 **The wardrobe rule (ADR-0045).** Clothing is opaque and not sheer. Women wear period
 clothing that covers the breasts; men may be bare-chested where their work and the region
@@ -432,12 +544,13 @@ A plate is directed, not assembled. Before writing a prompt, answer four questio
 
 `pnpm art:prompt --preset <name>` injects a full direction:
 
-| Preset | Use | What it guarantees |
-| --- | --- | --- |
-| `lived-in` | kitchens, yards, workshops, inns | eye-height three-quarter camera, hearth or raking light, three depth layers, three signs of use, one muted accent |
-| `sacred` | temples, shrines, altars | low camera with a strong off-center vertical, fire as the brightest source, smoke in the light, offerings and wear |
-| `open-landscape` | heroes, roads, world views | a high or wide vantage with a scale-giving human trace, low side sun and long shadows, receding distances, weather in the land |
-| `water` | crossings, harbors, sea beats | just-above-water or gunwale camera, horizon off center, a named sky and a light path, close water and a distant coast |
+| Preset           | Use                                                    | What it guarantees                                                                                                                                                        |
+| ---------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `lived-in`       | kitchens, yards, workshops, inns                       | eye-height three-quarter camera, hearth or raking light, three depth layers, three signs of use, one muted accent                                                         |
+| `sacred`         | temples, shrines, altars                               | low camera with a strong off-center vertical, fire as the brightest source, smoke in the light, offerings and wear                                                        |
+| `open-landscape` | heroes, roads, world views                             | a high or wide vantage with a scale-giving human trace, low side sun and long shadows, receding distances, weather in the land                                            |
+| `water`          | crossings, harbors, sea beats                          | just-above-water or gunwale camera, horizon off center, a named sky and a light path, close water and a distant coast                                                     |
+| `epic`           | gates, processions, armies, title plates, massed labor | low or wide camera at the edge of a crowd, one near human anchor, one hard directional source through dust/smoke/spray, three planes and a distant scale-giving structure |
 
 The presets are starting points: add the beat's own objects and keep every field.
 `tools/art-style.test.ts` fails a preset that loses its framing, light, depth, life or
@@ -591,7 +704,7 @@ Reference assets should carry:
   "period": "Late Bronze Age",
   "culture": "Canaanite",
   "use": "dossier-reference | placeholder | codex | style-reference",
-  "reviewStatus": "draft | reviewed | approved-reference"
+  "reviewStatus": "draft | reviewed | approved-reference",
 }
 ```
 
@@ -684,11 +797,11 @@ Reference or shipped audio should carry:
   "performer": "Name or ensemble",
   "recordingDate": "YYYY or range",
   "use": "reference | placeholder | codex | shipped",
-  "reviewStatus": "draft | reviewed | approved-reference | licensed"
+  "reviewStatus": "draft | reviewed | approved-reference | licensed",
 }
 ```
 
-### 6.7 Current limitation
+### 6.7 Current state and limitation
 
 The slice now has exploratory audio, but not a final soundtrack. `pnpm audio:build`
 synthesises the original cues and effects and mixes the CC0 field beds; it needs ffmpeg
@@ -696,6 +809,14 @@ and network access. The built MP3s and manifest are committed, so play does not.
 recordings, regional profiles, and commissioned performances remain M18 work. Any new
 generated or sourced audio must still follow the same manifest, license, and
 unified-direction rules.
+
+The 2026-12-07 audio pass closed the slice's short-loop problem. The ten beds are 140–180
+second layered mixes rather than 32–36 second samples with long fades at every loop point;
+the two cues are 168 and 150 seconds. The score is original and period-informed: a
+just-intonation seven-note modal collection, lyre-like plucks, an end-blown pipe, frame
+drum, drone and heterophony, with singable phrases that develop and return. It is not a
+transcription or reconstruction of the Hurrian Hymn or any surviving melody. `audio:check`
+rejects a looping bed under 90 seconds.
 
 ### 6.8 Ambient audio and environments
 
@@ -721,6 +842,8 @@ showcase.
 - **Slice mapping:** `gameAudioFor` keeps the title on open water and its theme, a journey
   on open water, a night scene after dark, and a place scene in its own room. The market
   and the roads have their own beds. There is no non-diegetic score over ordinary play.
+  The beds are 140–180 seconds and a visit enters at a different point in the bed, so the
+  same gull or market phrase is not pinned to the same moment of every scene.
 
 ### 6.9 Ambient manifest fields
 
@@ -734,7 +857,7 @@ showcase.
   "source": "Archive or recording",
   "license": "public-domain | cc0 | cc-by | cc-by-sa | all-rights-reserved | unknown",
   "use": "reference | placeholder | shipped",
-  "reviewStatus": "draft | reviewed | approved-reference | licensed"
+  "reviewStatus": "draft | reviewed | approved-reference | licensed",
 }
 ```
 
@@ -781,17 +904,17 @@ residual is named below. The first take of all three had returned a two-masted s
 Baal-yaton a chest placket, Dorieus a belt buckle and Nestor a chimney — which is the value
 of reading full size rather than at card scale.
 
-| Plate | What is painted | Route |
-| --- | --- | --- |
-| `dorieus-portrait` | Three round fastenings at the chest survived two takes; the buckle and ships are gone | One more take with the fringed shawl drawn across the chest, or a head-and-shoulders crop. Do not put a button in the brief |
-| `huzziya-portrait` | The cloak tie passes through two metal eyelets; signature bottom-left | One take naming a cloth knot, no eyelets, no signature; otherwise a crop step is needed |
-| `karpathos-portrait` | Riveted shoulder pad, oiled heroic torso, chest rope reads as a bandolier; signature bottom-left | Dress him in a sleeveless tunic, or crop the signature; wording alone has not shifted this habit |
-| `klymenos-portrait` | Two tally tags and a stack of wooden boards with pseudo-writing, where the brief wants clay | Name wax boards and a stylus, or drop the prop from the composition |
-| `iason-portrait`, `tiro-portrait` | Background boats carry two masts each, against the one-square-sail rule | Repaint against a plain harbor wall, or one sail per hull |
-| `elektra-portrait`, `melantho-portrait`, `iphigenia-portrait` | A knitted-looking sleeve seam on a dress or tunic | Change the pose to a shawl across both shoulders; wording has not shifted it. Simple short cloth sleeves elsewhere are accepted as work dress |
-| `belet-portrait`, `amnit-portrait` | Modern made-up faces | Older subject, three-quarter framing, or a post-process pass |
-| `hannu-portrait`, `echephron-portrait`, `yada-portrait`, `shapshu-portrait`, `kore-portrait` | Clay painted hard, or tablets that read as boards at card size | Show wet clay at larger scale (a potter's wheel, a thumbprint), or accept the board reading and let the scene name it |
-| `teshub-milku-portrait`, `kupanta-portrait`, `thrasymedes-portrait`, `tudhaliya-portrait` | Brimmed conical headwear | Paint the head bare, or composite the cap; needs a compositing step |
+| Plate                                                                                        | What is painted                                                                                  | Route                                                                                                                                         |
+| -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dorieus-portrait`                                                                           | Three round fastenings at the chest survived two takes; the buckle and ships are gone            | One more take with the fringed shawl drawn across the chest, or a head-and-shoulders crop. Do not put a button in the brief                   |
+| `huzziya-portrait`                                                                           | The cloak tie passes through two metal eyelets; signature bottom-left                            | One take naming a cloth knot, no eyelets, no signature; otherwise a crop step is needed                                                       |
+| `karpathos-portrait`                                                                         | Riveted shoulder pad, oiled heroic torso, chest rope reads as a bandolier; signature bottom-left | Dress him in a sleeveless tunic, or crop the signature; wording alone has not shifted this habit                                              |
+| `klymenos-portrait`                                                                          | Two tally tags and a stack of wooden boards with pseudo-writing, where the brief wants clay      | Name wax boards and a stylus, or drop the prop from the composition                                                                           |
+| `iason-portrait`, `tiro-portrait`                                                            | Background boats carry two masts each, against the one-square-sail rule                          | Repaint against a plain harbor wall, or one sail per hull                                                                                     |
+| `elektra-portrait`, `melantho-portrait`, `iphigenia-portrait`                                | A knitted-looking sleeve seam on a dress or tunic                                                | Change the pose to a shawl across both shoulders; wording has not shifted it. Simple short cloth sleeves elsewhere are accepted as work dress |
+| `belet-portrait`, `amnit-portrait`                                                           | Modern made-up faces                                                                             | Older subject, three-quarter framing, or a post-process pass                                                                                  |
+| `hannu-portrait`, `echephron-portrait`, `yada-portrait`, `shapshu-portrait`, `kore-portrait` | Clay painted hard, or tablets that read as boards at card size                                   | Show wet clay at larger scale (a potter's wheel, a thumbprint), or accept the board reading and let the scene name it                         |
+| `teshub-milku-portrait`, `kupanta-portrait`, `thrasymedes-portrait`, `tudhaliya-portrait`    | Brimmed conical headwear                                                                         | Paint the head bare, or composite the cap; needs a compositing step                                                                           |
 
 No exemption, baseline entry or relaxed rule was added to make any of these pass.
 
@@ -808,10 +931,10 @@ shows two keepers feeding a fire in a low room open to the hills; `travel-empty-
 and weed in a green dawn swell, no boat and no land. `pylos-hero` was attempted three times and refused.
 The old plate stays.
 
-| Plate | What is painted | Route |
-| --- | --- | --- |
-| `pylos-hero` | Three takes returned a thatched stone village house with a wooden balcony, or a farm of tiled roofs, never an ashlar palace; the existing plate is kept | Prompt the megaron from inside its porch (hearth, four wooden posts on stone bases, throne, fresco) or as a small silhouette above the road. The model maps "palace" to a country house, so name the building parts instead |
-| `byblos-temple` | The fire stands on a dressed stone plinth with a small incised mark that can read as a cross, and a carved table beside it | One take naming a rough undressed stone hearth and no incision; wording has not shifted the dressed-stone habit |
+| Plate           | What is painted                                                                                                                                         | Route                                                                                                                                                                                                                       |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pylos-hero`    | Three takes returned a thatched stone village house with a wooden balcony, or a farm of tiled roofs, never an ashlar palace; the existing plate is kept | Prompt the megaron from inside its porch (hearth, four wooden posts on stone bases, throne, fresco) or as a small silhouette above the road. The model maps "palace" to a country house, so name the building parts instead |
+| `byblos-temple` | The fire stands on a dressed stone plinth with a small incised mark that can read as a cross, and a carved table beside it                              | One take naming a rough undressed stone hearth and no incision; wording has not shifted the dressed-stone habit                                                                                                             |
 
 ### Destination texture pass — 2026-12-02 (M9-T03)
 
@@ -829,11 +952,11 @@ in every gate). Two play-visible plates were rebuilt through the presets and fil
 Three destination heroes were attempted and refused after two takes each; the existing
 plates stay.
 
-| Plate | What is painted | Route |
-| --- | --- | --- |
-| `ugarit-hero` | Porters in modern hats and jackets, tiled roofs and a crenellated citadel in the first take; a straw hat, tiled town houses, a mizzen sail and crenellations in the second | Prompt the quay with no people closer than the middle ground, or paint from the water; name "no hats, no tiled roofs, no battlements, one mast" as separate exclusions. The harbour-as-warehouse plate in the tree is closer |
-| `kadesh-hero` | Two takes kept crenellations; the third fixed the walls and added a signature and modern shorts | One take with the clothes and the signature as the only change: knee-length tunics, no shorts, no signature, plain-topped walls |
-| `hattusa-hero` | A crenellated castle with chimneys, then a crenellated wall with thatched roofs and a helmeted guard | Paint the inside of the gate (paving, post bases, a storehouse) or name a rubble wall with a plain top and no towers; "citadel" keeps returning as a medieval castle |
+| Plate          | What is painted                                                                                                                                                            | Route                                                                                                                                                                                                                        |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ugarit-hero`  | Porters in modern hats and jackets, tiled roofs and a crenellated citadel in the first take; a straw hat, tiled town houses, a mizzen sail and crenellations in the second | Prompt the quay with no people closer than the middle ground, or paint from the water; name "no hats, no tiled roofs, no battlements, one mast" as separate exclusions. The harbour-as-warehouse plate in the tree is closer |
+| `kadesh-hero`  | Two takes kept crenellations; the third fixed the walls and added a signature and modern shorts                                                                            | One take with the clothes and the signature as the only change: knee-length tunics, no shorts, no signature, plain-topped walls                                                                                              |
+| `hattusa-hero` | A crenellated castle with chimneys, then a crenellated wall with thatched roofs and a helmeted guard                                                                       | Paint the inside of the gate (paving, post bases, a storehouse) or name a rubble wall with a plain top and no towers; "citadel" keeps returning as a medieval castle                                                         |
 
 ### Destination hero pass — 2026-12-02 (T03, second attempt)
 
@@ -844,12 +967,12 @@ to (beat micro-plates, older duplicates) are outside this pass. The hero set was
 alts rewritten; `cyprus-arrival` and `emar-hero` were filed earlier. Four heroes were
 refused after the takes below and their existing plates kept.
 
-| Plate | What is painted | Route |
-| --- | --- | --- |
-| `hattusa-hero` | A timber-framed storehouse with a balcony, a helmeted guard and a farmyard, which reads northern European rather than Hittite | Paint a stone-built storehouse with a flat roof, no balcony or exposed frame; keep the gate paving and the red cloak, drop the helmet for a cloth cap |
-| `rhodes-hero` | A ropewalker in a straw hat and modern trousers, tiled roofs and chimneys, multi-masted boats | Name "no hats, no trousers, no tiled roofs, no chimneys, one mast per hull" and put the ropewalk in the middle ground with no close figure |
-| `pylos-hero` | Chimneys on the hall, a three-masted ship and a signature | Smoke from a roof opening, one square sail, no signature; the composition itself (reeds, sheep, ridge) works and should be kept |
-| `byblos-hero` | The temple terrace rendered as a classical temple with columns and a pediment; tiled roofs and a second sail | Name the terrace as a plain walled platform with a small cella and an open altar, and add "no pediments, no colonnades, no tiled roofs" to the exclusions |
+| Plate          | What is painted                                                                                                               | Route                                                                                                                                                     |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `hattusa-hero` | A timber-framed storehouse with a balcony, a helmeted guard and a farmyard, which reads northern European rather than Hittite | Paint a stone-built storehouse with a flat roof, no balcony or exposed frame; keep the gate paving and the red cloak, drop the helmet for a cloth cap     |
+| `rhodes-hero`  | A ropewalker in a straw hat and modern trousers, tiled roofs and chimneys, multi-masted boats                                 | Name "no hats, no trousers, no tiled roofs, no chimneys, one mast per hull" and put the ropewalk in the middle ground with no close figure                |
+| `pylos-hero`   | Chimneys on the hall, a three-masted ship and a signature                                                                     | Smoke from a roof opening, one square sail, no signature; the composition itself (reeds, sheep, ridge) works and should be kept                           |
+| `byblos-hero`  | The temple terrace rendered as a classical temple with columns and a pediment; tiled roofs and a second sail                  | Name the terrace as a plain walled platform with a small cella and an open altar, and add "no pediments, no colonnades, no tiled roofs" to the exclusions |
 
 Residuals accepted with the filed plates: `ugarit-harbour` keeps a crenellated citadel on the
 far hill and a small foresail; `kadesh-hero` keeps one boy in shorts; `knossos-hero` keeps a
@@ -868,10 +991,10 @@ sleeping dog). Alts rewritten to the paint.
 
 Refused, existing plates kept:
 
-| Plate | What is painted | Exclusion to add next time |
-| --- | --- | --- |
-| `ugarit-mole` | Porters from behind in straw hats and modern trousers, crenellated walls, two masts and a jib on the leading ship | "bare heads, knee-length tunics with no trousers, one mast, plain-topped walls" as separate items; the hats and trousers survive every general instruction |
-| `ugarit-palace-gate` | A foreground man in a modern shirt and belt, guards in Roman helmets and armour, scribes writing on paper with pens, a wall lamp | No paper, pens or lamps; guards in cloth caps and plain tunics; state "no helmets, no armour" explicitly |
+| Plate                | What is painted                                                                                                                  | Exclusion to add next time                                                                                                                                 |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ugarit-mole`        | Porters from behind in straw hats and modern trousers, crenellated walls, two masts and a jib on the leading ship                | "bare heads, knee-length tunics with no trousers, one mast, plain-topped walls" as separate items; the hats and trousers survive every general instruction |
+| `ugarit-palace-gate` | A foreground man in a modern shirt and belt, guards in Roman helmets and armour, scribes writing on paper with pens, a wall lamp | No paper, pens or lamps; guards in cloth caps and plain tunics; state "no helmets, no armour" explicitly                                                   |
 
 Filed after the dead-hour rework: `hattusa-market` (sacks, wool baskets, handcart, crows, dog),
 `kadesh-market` (loaves, jars, rope, donkey, dog) and `knossos-palace` (jars, stair, herbs, two
@@ -881,13 +1004,13 @@ distant white house in the Knossos hills. All three are small, and each is recor
 
 Refused on the same pass:
 
-| Plate | What is painted | Exclusion to add next time |
-| --- | --- | --- |
+| Plate            | What is painted                                                                                    | Exclusion to add next time                                                                                       |
+| ---------------- | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | `ugarit-archive` | A man in a modern polo shirt and jeans reading a bound book with a pen, a glass bowl, a brass lamp | No people at all in the archive; tablets in baskets, a lamp, a stool. "No shirts, no books, no glass" explicitly |
-| `ugarit-high` | A steamship with a smoking funnel in the harbour, lateen rigs on the distant boats | "No funnels, no steamships, one square sail per hull"; put the harbour lower and smaller in the frame |
-| `cyprus-yard` | Glass bottles and jugs of oil among the copper, an enamel pot | "Clay and bronze vessels only, no glass"; the ingots and wool read well and should be kept |
-| `cyprus-landing` | Two-masted boats with bowsprits, a steamship in the background, a tiled-roof cottage | One mast, no bowsprit, no funnel, no tiled roofs; the pebble foreground and nets work |
-| `byblos-market` | Two wall-mounted plates that read as light switches, otherwise a good empty market | "No wall-mounted plates, switches or fixtures"; re-file the same composition with those removed |
+| `ugarit-high`    | A steamship with a smoking funnel in the harbour, lateen rigs on the distant boats                 | "No funnels, no steamships, one square sail per hull"; put the harbour lower and smaller in the frame            |
+| `cyprus-yard`    | Glass bottles and jugs of oil among the copper, an enamel pot                                      | "Clay and bronze vessels only, no glass"; the ingots and wool read well and should be kept                       |
+| `cyprus-landing` | Two-masted boats with bowsprits, a steamship in the background, a tiled-roof cottage               | One mast, no bowsprit, no funnel, no tiled roofs; the pebble foreground and nets work                            |
+| `byblos-market`  | Two wall-mounted plates that read as light switches, otherwise a good empty market                 | "No wall-mounted plates, switches or fixtures"; re-file the same composition with those removed                  |
 
 The remaining place plates are refused against the destination-level route rather than attempted
 one by one, because each representative attempt from that destination collapsed the same way
@@ -913,8 +1036,8 @@ Attempted with the dead-hour / one-figure route and the destination's exclusions
 
 Refused, existing plates kept, with the prompt that was actually run:
 
-| Plate | Prompt run | Visible defect | Exclusion to add next time |
-| --- | --- | --- | --- |
+| Plate             | Prompt run                                                                                             | Visible defect                                                                        | Exclusion to add next time                                                                                                     |
+| ----------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | `rhodes-ropewalk` | Ropewalk at first light, one ropewalker seen from behind with fibre at his waist, open side to the sea | Straw hat, modern trousers and boots on the walker; stone building with modern window | "Bare head, knee-length tunic, bare feet, no boots, no hats, no window frames"; or leave the walk empty with the fibre and dog |
 
 Attempted after the set-level pass, with the recorded exclusions. Filed:
@@ -924,15 +1047,15 @@ Attempted after the set-level pass, with the recorded exclusions. Filed:
 
 Refused after a prompt was actually run (existing files kept):
 
-| Plate | Prompt run | Visible defect | Exclusion to add next time |
-| --- | --- | --- | --- |
-| `ugarit-mole` | Mole at dusk, wet stone at water level, one round ship furled, cedar baulks, wall low behind | A three-masted schooner with bowsprit and gaff sails, a cast-iron bollard, a modern metal pot, crenellated castle, two-storey windows | "No bowsprit, exactly one mast with one square yard, no gaff or jib, rope-and-stone mooring only, no metal bollards or cups"; shoot the empty stone at dusk instead |
-| `byblos-harbour` | Cedar quay from the water at dawn, baulks under matting, one ship, terrace above | Two masts plus bowsprit, jib and lateen sails; hillside houses with tiled roofs and chimneys; wall lamps; a modern clinker dinghy | "One mast, one square sail, no tiled roofs, no chimneys, no wall lamps"; the same quay with no ship at all |
-| `pylos-harbour` | Shallow bay at dawn, boats drawn up, nets on stakes, hall on the ridge | Two-masted rig with jib, tiled-roof hillside houses with chimneys, boats shaped like twentieth-century caiques | "One mast, no jib, flat roofs only, boats as open hulls"; or the empty beach and nets only |
-| `rhodes-harbour` | Pebble strand and quay at the dead hour, boats, neck of land and second bay | Two-masted rig with bowsprit, a blue-painted modern caique, tiled roofs and chimneys, a crenellated tower | "One mast, no bowsprit, no paint, no crenellations, flat roofs"; empty pebbles, rope and water only |
-| `hattusa-archive` | Archive empty, tablets in baskets on shelves, reed shutter closed, light from the open door only | Round brass door knob and modern strap hinges on the door; tablets read as flat boards | "No door hardware, a plain timber latch, hide or matting over the doorway"; or crop to the shelves |
-| `ugarit-workshops` | Potters' and weavers' quarter at the dead hour, kick wheel, drying jars, loom, dye vats | A large spoked cart wheel standing in for the wheelhead, a modern straw broom, a wall plaque, a blue-glazed jar | "No spoked wheels, a low stone wheelhead, no brooms or plaques, coarse clay only" |
-| `knossos-workshop` | Palace workshops at the dead hour, bench with bronze tools, carved cup, wheel, racks, loom | Spoked cart wheels on the loom frame, a modern wood rasp | "No spoked wheels, weighted warp loom without wheels, bronze tools only" |
+| Plate              | Prompt run                                                                                       | Visible defect                                                                                                                        | Exclusion to add next time                                                                                                                                          |
+| ------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ugarit-mole`      | Mole at dusk, wet stone at water level, one round ship furled, cedar baulks, wall low behind     | A three-masted schooner with bowsprit and gaff sails, a cast-iron bollard, a modern metal pot, crenellated castle, two-storey windows | "No bowsprit, exactly one mast with one square yard, no gaff or jib, rope-and-stone mooring only, no metal bollards or cups"; shoot the empty stone at dusk instead |
+| `byblos-harbour`   | Cedar quay from the water at dawn, baulks under matting, one ship, terrace above                 | Two masts plus bowsprit, jib and lateen sails; hillside houses with tiled roofs and chimneys; wall lamps; a modern clinker dinghy     | "One mast, one square sail, no tiled roofs, no chimneys, no wall lamps"; the same quay with no ship at all                                                          |
+| `pylos-harbour`    | Shallow bay at dawn, boats drawn up, nets on stakes, hall on the ridge                           | Two-masted rig with jib, tiled-roof hillside houses with chimneys, boats shaped like twentieth-century caiques                        | "One mast, no jib, flat roofs only, boats as open hulls"; or the empty beach and nets only                                                                          |
+| `rhodes-harbour`   | Pebble strand and quay at the dead hour, boats, neck of land and second bay                      | Two-masted rig with bowsprit, a blue-painted modern caique, tiled roofs and chimneys, a crenellated tower                             | "One mast, no bowsprit, no paint, no crenellations, flat roofs"; empty pebbles, rope and water only                                                                 |
+| `hattusa-archive`  | Archive empty, tablets in baskets on shelves, reed shutter closed, light from the open door only | Round brass door knob and modern strap hinges on the door; tablets read as flat boards                                                | "No door hardware, a plain timber latch, hide or matting over the doorway"; or crop to the shelves                                                                  |
+| `ugarit-workshops` | Potters' and weavers' quarter at the dead hour, kick wheel, drying jars, loom, dye vats          | A large spoked cart wheel standing in for the wheelhead, a modern straw broom, a wall plaque, a blue-glazed jar                       | "No spoked wheels, a low stone wheelhead, no brooms or plaques, coarse clay only"                                                                                   |
+| `knossos-workshop` | Palace workshops at the dead hour, bench with bronze tools, carved cup, wheel, racks, loom       | Spoked cart wheels on the loom frame, a modern wood rasp                                                                              | "No spoked wheels, weighted warp loom without wheels, bronze tools only"                                                                                            |
 
 The four harbor plates fail the same way: the ship prior is a nineteenth-century schooner no
 matter what the prompt forbids, and the town prior adds tiled roofs and chimneys. That is a
@@ -948,14 +1071,14 @@ Attempted in the next pass, in the requested order. Filed:
 
 Refused after a prompt was actually run (existing files kept):
 
-| Plate | Prompt run | Visible defect | Exclusion to add next time |
-| --- | --- | --- | --- |
-| `hattusa-temple` | Empty cella at noon, altar block, shallow basin, bright doorway | Modern plank door with a round brass knob and strap hinges | "No door leaves in frame, plain opening to daylight"; or crop inside the altar |
-| `knossos-shrine` | Shrine at noon, bench of figurines, kernos ring, painted panel | A framed panel reading as a gilt-framed painting, tiled roofs through the door, concrete-like basins | "Painted plaster band only, no frame, no tiled roofs, stone ring without cement" |
-| `kadesh-gate` | Gate passage at the dead hour, bench, jar, road beyond | Modern plank door with knob and hinges; dressed ashlar facing | "No door leaves, no knob or hinges, mudbrick only, timber lintel bare" |
-| `cyprus-smithy` | Empty forge yard, trough, ingot, anvil stone, hammer stones | Horned steel anvil, galvanised tub, enamel pot, circular-sawn timber stack | "No metal vessels, no horned anvil, no sawn ends; clay troughs and stone hammers only" |
-| `rhodes-yard` | Shipyard at the dead hour, half-built hull, adzes, pitch pot | Galvanised buckets and enamel pot, machine-cut plank ends, crate-like bench | "No metal pails, no crates, adze-worked timber only"; or the bare stocks without a hull |
-| `mycena-workshop` | Workshop yard, ivory inlay, bow drill, moulds, trough | A modern claw hammer, a rubber mallet and a steel trowel on the ground | "Bronze and stone tools only, no rubber or steel, no trowels" |
+| Plate             | Prompt run                                                      | Visible defect                                                                                       | Exclusion to add next time                                                              |
+| ----------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `hattusa-temple`  | Empty cella at noon, altar block, shallow basin, bright doorway | Modern plank door with a round brass knob and strap hinges                                           | "No door leaves in frame, plain opening to daylight"; or crop inside the altar          |
+| `knossos-shrine`  | Shrine at noon, bench of figurines, kernos ring, painted panel  | A framed panel reading as a gilt-framed painting, tiled roofs through the door, concrete-like basins | "Painted plaster band only, no frame, no tiled roofs, stone ring without cement"        |
+| `kadesh-gate`     | Gate passage at the dead hour, bench, jar, road beyond          | Modern plank door with knob and hinges; dressed ashlar facing                                        | "No door leaves, no knob or hinges, mudbrick only, timber lintel bare"                  |
+| `cyprus-smithy`   | Empty forge yard, trough, ingot, anvil stone, hammer stones     | Horned steel anvil, galvanised tub, enamel pot, circular-sawn timber stack                           | "No metal vessels, no horned anvil, no sawn ends; clay troughs and stone hammers only"  |
+| `rhodes-yard`     | Shipyard at the dead hour, half-built hull, adzes, pitch pot    | Galvanised buckets and enamel pot, machine-cut plank ends, crate-like bench                          | "No metal pails, no crates, adze-worked timber only"; or the bare stocks without a hull |
+| `mycena-workshop` | Workshop yard, ivory inlay, bow drill, moulds, trough           | A modern claw hammer, a rubber mallet and a steel trowel on the ground                               | "Bronze and stone tools only, no rubber or steel, no trowels"                           |
 
 The recurring defect across this pass is modern joinery and modern metal: door knobs, hinges,
 galvanised pails, enamel pots, horned anvils, sawn timber and rubber mallets. Interiors and
@@ -968,24 +1091,24 @@ no wheel in frame; walls, bare ground, straw, cloth, water and animals instead.
 
 Filed, with alts rewritten:
 
-| Plate | What the paint shows | Residual accepted |
-| --- | --- | --- |
-| `ugarit-palace-gate` | Plain opening in a thick mudbrick wall, worn threshold, bench with two cats, red cloth, wheat, bright ground beyond | None seen |
-| `cyprus-inn` | Emptied courtyard, stone bench, straw bedding, folded wool blanket, cold fire pit, dog and cat, bright opening | Two timber-framed wall openings read a little milled |
-| `byblos-market` | Bare packed earth, low walls, furled reed awnings, kerb, dog, crows, pale sea | None seen |
-| `byblos-landing-clerk` | Clerk from behind on wet steps, bare head and knee-length tunic, satchel, rope coils, green water, weed, gull, dog on the wall | Stone wall reads as dressed blocks with mortar |
-| `hattusa-palace` | Long wall face, raised mudbrick platform, shaded openings, swept ground, two cats, crow, red cloth | Platform coursing reads closer to fired brick than mudbrick |
-| `hattusa-court` | Empty yard, stone bench, straw mat and bales, one guard from behind in tunic and bare head, dog asleep | A plain planked leaf is visible in the left opening |
-| `kadesh-barracks` | Bare yard, mudbrick sleeping platforms, straw, timber stave rack, cracked stone trough, two dogs, crows | Two openings have plank shutters; trough reads slightly concrete-like |
-| `knossos-market` | Bare swept earth, kerbs, furled awnings, benches, cat, crow, olives, pale hills | A clay pithos and a wooden pail sit at the right edge |
-| `pylos-palace` | Swept hall, bench with blue cloth, stone hearth with cold ash and dog, blue-and-red wall band, cat, broom | None seen |
-| `rhodes-market` | Bare earth, low walls, awnings, benches with cats, birds, red cloth, dry hills | A woven basket sits by a wall |
-| `mycena-court` | Empty yard, bench with dog beneath, straw matting rolls, woven mat and red cloth, crows, hills | None seen |
+| Plate                  | What the paint shows                                                                                                           | Residual accepted                                                     |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------- |
+| `ugarit-palace-gate`   | Plain opening in a thick mudbrick wall, worn threshold, bench with two cats, red cloth, wheat, bright ground beyond            | None seen                                                             |
+| `cyprus-inn`           | Emptied courtyard, stone bench, straw bedding, folded wool blanket, cold fire pit, dog and cat, bright opening                 | Two timber-framed wall openings read a little milled                  |
+| `byblos-market`        | Bare packed earth, low walls, furled reed awnings, kerb, dog, crows, pale sea                                                  | None seen                                                             |
+| `byblos-landing-clerk` | Clerk from behind on wet steps, bare head and knee-length tunic, satchel, rope coils, green water, weed, gull, dog on the wall | Stone wall reads as dressed blocks with mortar                        |
+| `hattusa-palace`       | Long wall face, raised mudbrick platform, shaded openings, swept ground, two cats, crow, red cloth                             | Platform coursing reads closer to fired brick than mudbrick           |
+| `hattusa-court`        | Empty yard, stone bench, straw mat and bales, one guard from behind in tunic and bare head, dog asleep                         | A plain planked leaf is visible in the left opening                   |
+| `kadesh-barracks`      | Bare yard, mudbrick sleeping platforms, straw, timber stave rack, cracked stone trough, two dogs, crows                        | Two openings have plank shutters; trough reads slightly concrete-like |
+| `knossos-market`       | Bare swept earth, kerbs, furled awnings, benches, cat, crow, olives, pale hills                                                | A clay pithos and a wooden pail sit at the right edge                 |
+| `pylos-palace`         | Swept hall, bench with blue cloth, stone hearth with cold ash and dog, blue-and-red wall band, cat, broom                      | None seen                                                             |
+| `rhodes-market`        | Bare earth, low walls, awnings, benches with cats, birds, red cloth, dry hills                                                 | A woven basket sits by a wall                                         |
+| `mycena-court`         | Empty yard, bench with dog beneath, straw matting rolls, woven mat and red cloth, crows, hills                                 | None seen                                                             |
 
 Refused after a prompt was actually run (existing files kept):
 
 | Plate | Prompt run | Visible defect | Exclusion to add next time |
-| --- | --- | --- | --- |
+| ----- | ---------- | -------------- | -------------------------- |
 
 Every plate named in the request has now been generated and judged. Nothing in the place set is
 recorded as not attempted, and no refusal rests on an image that was not produced. The residual
@@ -997,12 +1120,12 @@ Each of the four was generated again with its recorded exclusion written into th
 hard constraint, and judged at full size. All four now hold and are filed. The earlier refusal
 rows for them are superseded.
 
-| Plate | Second prompt's hard constraint | What the paint shows |
-| --- | --- | --- |
-| `pylos-temple` | Plain painted band only, no pictorial scene or painted animals, no bench, no sawn trestles | A plastered wall with one flat blue and one red band and nothing painted on it, a low altar of a single stone block with cold ash, dry herbs and grass, a worm and a fly, a stone threshold |
-| `pylos-landing` | No signature or marks, sleeveless or pinned wrap, bare heads, wet stone, rope and water only, no ship parts named | Two men from behind on wet steps, bare heads and bare arms in wrap-cloth pinned at one shoulder with red sashes, coils of rope, reeds, dark green water, a floating gull, bare hills and a wall |
-| `rhodes-shrine` | No window, no glazing, no frame or mullions, light only from the opening | A whitewashed room with no window, one stone altar block, a straw mat and dried herbs, a red cloth, daylight falling in a single wedge |
-| `mycena-market` | No windows or glazing on any wall face, no door leaf, no vessels | Bare packed earth on a slope, reed awnings furled on poles, solid stone benches with three cats asleep, crows on the thatch and a pole, dry grass and a red cloth, plain stone walls carrying one small unglazed recess, bare hills beyond |
+| Plate           | Second prompt's hard constraint                                                                                   | What the paint shows                                                                                                                                                                                                                       |
+| --------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `pylos-temple`  | Plain painted band only, no pictorial scene or painted animals, no bench, no sawn trestles                        | A plastered wall with one flat blue and one red band and nothing painted on it, a low altar of a single stone block with cold ash, dry herbs and grass, a worm and a fly, a stone threshold                                                |
+| `pylos-landing` | No signature or marks, sleeveless or pinned wrap, bare heads, wet stone, rope and water only, no ship parts named | Two men from behind on wet steps, bare heads and bare arms in wrap-cloth pinned at one shoulder with red sashes, coils of rope, reeds, dark green water, a floating gull, bare hills and a wall                                            |
+| `rhodes-shrine` | No window, no glazing, no frame or mullions, light only from the opening                                          | A whitewashed room with no window, one stone altar block, a straw mat and dried herbs, a red cloth, daylight falling in a single wedge                                                                                                     |
+| `mycena-market` | No windows or glazing on any wall face, no door leaf, no vessels                                                  | Bare packed earth on a slope, reed awnings furled on poles, solid stone benches with three cats asleep, crows on the thatch and a pole, dry grass and a red cloth, plain stone walls carrying one small unglazed recess, bare hills beyond |
 
 Verdicts, stated without hedge:
 
@@ -1016,6 +1139,7 @@ Verdicts, stated without hedge:
 With these four filed, every play-referenced destination place plate is either filed with an
 image that matches its own prompt or refused with a row that names what the generated image
 showed. No row carries a hedge or a promise of a future crop.
+
 ### 1.1 Second playtest pass (2026-12-03)
 
 The world gallery's Dur-Kurigalzu and Mohenjo-daro plates, Emar's hero, road and gate,

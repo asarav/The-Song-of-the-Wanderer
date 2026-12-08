@@ -9,7 +9,7 @@ Two costs dominated the development loop after the v12 pivot:
 
 - Every scenario test rebuilt the whole content index, so the suite paid for the same
   validation hundreds of times. The suite took 41.8s and the full gate 61.5s.
-- `ui:check` reloaded the measurement page for each of the fifteen screens at two widths,
+- `ui:check` reloaded the measurement page for each of the then-fifteen screens at two widths,
   and again for every chart reading. That was 32 page loads for one layout verdict.
 
 Neither cost protected correctness. Both made the feedback loop slower than the work.
@@ -24,7 +24,7 @@ Neither cost protected correctness. Both made the feedback loop slower than the 
   measurement resets the state, waits for fonts and two paints, then signals ready.
 - `ui:measure` loads the page once, measures every screen and width through that seam,
   and reads every chart reading from the same page.
-- The full gate keeps its 43 checks and its parallel runner. `test:changed` is the
+- The full gate kept its then-43 checks and its parallel runner. `test:changed` is the
   edit-time convenience for tests; it does not replace the full suite before handoff.
 
 ## Consequences
@@ -36,3 +36,10 @@ Neither cost protected correctness. Both made the feedback loop slower than the 
   `ui:check` fails otherwise.
 - Removing a screen also removes its budget row; the retired destination, place, roads
   and journey rows are gone, and night was already outside the measured list.
+
+## 2026-12-07 amendment
+
+Plan v12 reduced the measured surfaces from the historical fifteen to seven: the map
+cockpit, a crossing, the four dedicated ledgers and a scene. The full gate is now 44
+checks. The caching and one-page measurement decisions above stand; the old counts and
+the fifteen-screen context are historical.

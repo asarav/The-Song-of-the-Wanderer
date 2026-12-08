@@ -44,8 +44,16 @@ describe('religion graph', () => {
   it('refuses a power id declared by two religions', () => {
     const messages = errors(
       withFiles([
-        { folder: 'religions', file: 'a.json', data: religion('religion.test.a', ['power.test.shared']) },
-        { folder: 'religions', file: 'b.json', data: religion('religion.test.b', ['power.test.shared']) },
+        {
+          folder: 'religions',
+          file: 'a.json',
+          data: religion('religion.test.a', ['power.test.shared']),
+        },
+        {
+          folder: 'religions',
+          file: 'b.json',
+          data: religion('religion.test.b', ['power.test.shared']),
+        },
       ]),
     )
 
@@ -55,8 +63,16 @@ describe('religion graph', () => {
   it('refuses a cult that keeps a power from another religion', () => {
     const messages = errors(
       withFiles([
-        { folder: 'religions', file: 'a.json', data: religion('religion.test.a', ['power.test.one']) },
-        { folder: 'religions', file: 'b.json', data: religion('religion.test.b', ['power.test.two']) },
+        {
+          folder: 'religions',
+          file: 'a.json',
+          data: religion('religion.test.a', ['power.test.one']),
+        },
+        {
+          folder: 'religions',
+          file: 'b.json',
+          data: religion('religion.test.b', ['power.test.two']),
+        },
         {
           folder: 'cults',
           file: 'a.json',
@@ -74,7 +90,9 @@ describe('religion graph', () => {
       ]),
     )
 
-    expect(messages.join('\n')).toMatch(/power "power\.test\.two" does not belong to religion "religion\.test\.a"/)
+    expect(messages.join('\n')).toMatch(
+      /power "power\.test\.two" does not belong to religion "religion\.test\.a"/,
+    )
   })
 
   it('refuses a sacred place or a cult place that is not a place', () => {
@@ -110,7 +128,11 @@ describe('religion graph', () => {
   it('accepts a cult whose powers belong and whose place exists', () => {
     const messages = errors(
       withFiles([
-        { folder: 'religions', file: 'a.json', data: religion('religion.test.a', ['power.test.one']) },
+        {
+          folder: 'religions',
+          file: 'a.json',
+          data: religion('religion.test.a', ['power.test.one']),
+        },
         {
           folder: 'cults',
           file: 'a.json',

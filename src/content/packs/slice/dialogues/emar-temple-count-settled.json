@@ -5,9 +5,7 @@
   "speaker": "char.emar.belessunu",
   "provenance": {
     "confidence": "fictional",
-    "sources": [
-      "Emar tablet corpus, temple and offering records, general"
-    ],
+    "sources": ["Emar tablet corpus, temple and offering records, general"],
     "notes": "The form of the count and the elders' hearing are documented practice; the outcome is invented."
   },
   "start": "settled",
@@ -43,10 +41,7 @@
           "outcome": "You leave the court with the count entered and the temple's number still its own."
         }
       ],
-      "beatArt": [
-        "art.emar.elders-court",
-        "art.emar.belessunu"
-      ]
+      "beatArt": ["art.emar.elders-court", "art.emar.belessunu"]
     }
   }
 }

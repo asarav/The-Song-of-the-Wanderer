@@ -5,14 +5,10 @@
   "name": "Klymenos",
   "pronunciation": "KLIH-meh-nos",
   "culture": "culture.aegean.palace",
-  "languages": [
-    "lang.mycenean-greek"
-  ],
+  "languages": ["lang.mycenean-greek"],
   "home": "dest.mycena",
   "tier": "recurring",
-  "roles": [
-    "palace steward"
-  ],
+  "roles": ["palace steward"],
   "dialogue": "dlg.mycena.klymenos",
   "wants": [
     {
@@ -22,22 +18,13 @@
       "scene": "dlg.mycena.klymenos"
     }
   ],
-  "fears": [
-    "a name he vouched for will be used against the gate"
-  ],
+  "fears": ["a name he vouched for will be used against the gate"],
   "contradiction": "He guards the gate and remembers every name he let through.",
   "voice": {
     "register": "Gate steward: formal, guarded, speaks in obligations.",
-    "address": [
-      "you"
-    ],
-    "tics": [
-      "touching the tally tags at his belt"
-    ],
-    "avoid": [
-      "grand statements",
-      "confession"
-    ],
+    "address": ["you"],
+    "tics": ["touching the tally tags at his belt"],
+    "avoid": ["grand statements", "confession"],
     "sampleLines": [
       "A name is a promise the gate has to keep.",
       "The caravan waits. The wall does not.",
@@ -46,18 +33,13 @@
     "maxSentenceWords": 20
   },
   "ties": [],
-  "presence": [
-    "dest.mycena"
-  ],
+  "presence": ["dest.mycena"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],
     "notes": "Invented recurring palace steward at dest.mycena; supports the M9 road texture."
   },
-  "appearances": [
-    "dlg.mycena.klymenos",
-    "dlg.mycena.klymenos.again"
-  ],
+  "appearances": ["dlg.mycena.klymenos", "dlg.mycena.klymenos.again"],
   "art": "art.mycena.klymenos",
   "appearance": "A Mycenaean palace steward of fifty with thick gray hair and a short gray beard, wearing a heavy wool tunic with a cord-tied neck and a rope belt. A cord at his belt carries two flat tally tags, one hand holds a pair of them, the other rests on a stack of flat wooden tally boards."
 }

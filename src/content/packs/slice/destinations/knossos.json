@@ -4,12 +4,11 @@
   "contentVersion": 1,
   "name": "Knossos",
   "kind": "city",
+  "size": "large",
   "art": "art.knossos.hero",
   "region": "region.aegean",
   "intro": "The palace is not one building. It is a worked hill: courts inside courts, stairs that turn back on themselves, storerooms with jars taller than a man, and a throne room that keeps the cold of the earth. \n\nThe administration is Mycenaean now, or the people who write the tablets are. They count sheep, wool, oil and chariot wheels in a script that is legible to a mainland scribe and opaque to everyone else. The old rooms do not care who is counting. In the town below, a wool factor is arguing with a shepherd in two languages and losing in both.",
-  "languages": [
-    "lang.mycenean-greek"
-  ],
+  "languages": ["lang.mycenean-greek"],
   "mapPosition": {
     "x": 58.06,
     "y": 45.94
@@ -26,41 +25,36 @@
       "name": "The palace court",
       "kind": "palace",
       "description": "A court with a sacred stone, storerooms behind it, and scribes counting wool by the flock.",
-      "actions": [],
+      "actions": ["passage"],
+      "mapPosition": { "x": 50, "y": 34 },
       "art": "art.knossos.palace",
-      "cast": [
-        "char.knossos.ariadne"
-      ]
+      "cast": ["char.knossos.ariadne"]
     },
     {
       "id": "act.knossos.market",
       "name": "The town market",
       "kind": "market",
       "description": "Wool, oil, wine and pottery, with the palace wall above and the road to the harbor below.",
-      "actions": [
-        "trade"
-      ],
+      "actions": ["trade"],
+      "mapPosition": { "x": 30, "y": 52 },
       "art": "art.knossos.market",
-      "cast": [
-        "char.knossos.minos"
-      ]
+      "cast": ["char.knossos.minos"]
     },
     {
       "id": "act.knossos.workshop",
       "name": "The wool rooms",
       "kind": "workshop",
       "description": "Long rooms of loom weights, dyed skeins and counted fleeces. The palace keeps the count and the women keep the work.",
+      "mapPosition": { "x": 66, "y": 48 },
       "art": "art.knossos.workshop",
-      "cast": [
-        "char.knossos.kore",
-        "char.knossos.phaedra"
-      ]
+      "cast": ["char.knossos.kore", "char.knossos.phaedra"]
     },
     {
       "id": "act.knossos.shrine",
       "name": "The pillar shrine",
       "kind": "temple",
       "description": "A low room with a painted pillar and a stone bench. The air is cool and smells of oil.",
+      "mapPosition": { "x": 64, "y": 24 },
       "art": "art.knossos.shrine"
     }
   ],
@@ -89,10 +83,7 @@
       }
     ]
   },
-  "routes": [
-    "route.rhodes-knossos",
-    "route.knossos-pylos"
-  ],
+  "routes": ["route.rhodes-knossos", "route.knossos-pylos"],
   "onArrival": "evt.knossos.arrival",
   "provenance": {
     "confidence": "documented",
@@ -103,14 +94,9 @@
     ],
     "notes": "The palace, storerooms and Mycenaean Linear B administration are documented. The factor, market and prose are invented."
   },
-  "cultures": [
-    "culture.aegean.palace"
-  ],
+  "cultures": ["culture.aegean.palace"],
   "currency": "currency.silver-levant",
-  "beatArt": [
-    "art.knossos.hero",
-    "art.knossos.record"
-  ],
+  "beatArt": ["art.knossos.hero", "art.knossos.record"],
   "day": {
     "events": [
       {
@@ -136,9 +122,7 @@
         "weight": 1
       }
     ],
-    "beatArt": [
-      "art.knossos.market"
-    ]
+    "beatArt": ["art.knossos.market"]
   },
   "geo": {
     "lon": 25.16,

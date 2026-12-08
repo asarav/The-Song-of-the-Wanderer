@@ -6,10 +6,7 @@
   "nodes": {
     "dry-well": {
       "text": "The well is dry, or the rope is gone, or both. A man sits in its shade with a cup in his hand, turning it over and over, and tells you the next water is a day and a half east unless there has been rain in the hills.\n\nThere has been no rain in the hills.",
-      "beatArt": [
-        "art.travel.water-jar",
-        "art.travel.wet-rope"
-      ],
+      "beatArt": ["art.travel.water-jar", "art.travel.wet-rope"],
       "choices": [
         {
           "text": "Share your water with him.",
@@ -21,7 +18,7 @@
               "flag": "shared.dry-well"
             }
           ],
-          "next": "after",
+          "next": "well-shared",
           "id": "water-well-share-water",
           "intent": "help",
           "outcome": "You share your water. It is a day's water and you have given it away."
@@ -33,19 +30,42 @@
               "flag": "learned.dry-well-knowledge"
             }
           ],
-          "next": "after",
+          "next": "rain-answer",
           "id": "water-well-ask-rain",
           "intent": "probe",
           "outcome": "He tells you how he knows. It is not a good way of knowing."
         }
       ]
     },
+    "rain-answer": {
+      "text": "\"The hills hold the sound,\" he says. \"When there is rain coming, the birds go quiet before the wind turns. Yesterday the birds were loud all morning. Today there is nothing but the wind.\"\n\nHe turns the cup over again. \"My knee says the same. The knee is older than the birds. It has been wrong before.\"\n\nHe does not offer you anything. You did not ask him for anything but the answer.",
+      "beatArt": ["art.travel.water-jar", "art.travel.words", "art.travel.headland-light"],
+      "choices": [
+        {
+          "text": "Go on with the answer.",
+          "next": null,
+          "id": "water-after-rain-answer",
+          "intent": "reveal",
+          "outcome": "You go on. The birds are quiet. The wind is already turning."
+        }
+      ]
+    },
+    "well-shared": {
+      "text": "He drinks and watches the well over the rim of the cup. When he lowers it he looks at you properly for the first time.\n\n\"The next water is still a day and a half,\" he says. \"But there is a shepherd's track that cuts it shorter, if you can find the stones.\" He draws it in the dust with one finger, and the wind takes it before you can copy it.",
+      "beatArt": ["art.travel.water-jar", "art.travel.words"],
+      "choices": [
+        {
+          "text": "Go on toward the next water.",
+          "next": null,
+          "id": "water-after-well-shared",
+          "intent": "reveal",
+          "outcome": "You go on toward the next water. He stays where he is, holding the empty cup."
+        }
+      ]
+    },
     "muddy-spring": {
       "text": "The spring is there, but the cattle have been in it. The water is brown at the edges and clear enough in the middle if you are careful, and a girl is already filling a jar with a cloth over its mouth.\n\nShe watches to see what you will do.",
-      "beatArt": [
-        "art.travel.water-jar",
-        "art.travel.child-stern"
-      ],
+      "beatArt": ["art.travel.water-jar", "art.travel.child-stern"],
       "choices": [
         {
           "text": "Wait your turn and fill carefully.",
@@ -60,7 +80,7 @@
               "food": 3
             }
           ],
-          "next": "after",
+          "next": "spring-filled",
           "id": "water-spring-wait-turn",
           "intent": "reveal",
           "outcome": "You wait and fill carefully. The water will do."
@@ -75,20 +95,42 @@
               "flag": "drank.muddy-spring"
             }
           ],
-          "next": "after",
+          "next": "spring-sick",
           "id": "water-spring-drink-middle",
           "intent": "cost",
           "outcome": "You drink. The water is warm and tastes of cattle, and your stomach turns before evening."
         }
       ]
     },
+    "spring-filled": {
+      "text": "The girl shows you where the cloth keeps the worst of it out. You fill the skins slowly, and she fills hers beside you, and neither of you says much.\n\nAt the end she takes the cloth back and ties it around her own jar. \"The men drink straight from the middle,\" she says. \"They are always sick. Nobody asks us.\"",
+      "beatArt": ["art.travel.water-jar", "art.travel.child-stern"],
+      "choices": [
+        {
+          "text": "Go on with full skins.",
+          "next": null,
+          "id": "water-after-spring-filled",
+          "intent": "reveal",
+          "outcome": "You go on with full skins. The girl stays at the spring, waiting for the next one to ask."
+        }
+      ]
+    },
+    "spring-sick": {
+      "text": "The water goes down warm and stays where it is. By evening your stomach has turned, and the road makes you stop twice before the next rise.\n\nThe girl with the cloth is far behind you now. You do not remember whether she said anything as you left.",
+      "beatArt": ["art.travel.water-jar", "art.travel.words"],
+      "choices": [
+        {
+          "text": "Walk it off.",
+          "next": null,
+          "id": "water-after-spring-sick",
+          "intent": "cost",
+          "outcome": "You walk it off. The road is longer than it was."
+        }
+      ]
+    },
     "river-ford": {
       "text": "The ford is higher than it was, and the bottom is not visible. A carter is standing at the edge with his trousers over his arm, testing the current with a staff while his oxen wait.\n\nHe says the crossing is possible. He says it twice, and watches your face while he says it.\n\nThe far bank is lined with reeds, bent flat where the current runs hardest. The carter watches them too.",
-      "beatArt": [
-        "art.travel.wet-rope",
-        "art.travel.two-boats",
-        "art.land.reeds"
-      ],
+      "beatArt": ["art.travel.wet-rope", "art.travel.two-boats", "art.land.reeds"],
       "choices": [
         {
           "text": "Cross where he crossed.",
@@ -100,7 +142,7 @@
               "flag": "crossed.high-ford"
             }
           ],
-          "next": "after",
+          "next": "ford-crossed",
           "id": "water-ford-cross-where",
           "intent": "cost",
           "outcome": "You cross where he crossed. The current takes you to the knee and holds you there a moment."
@@ -112,24 +154,36 @@
               "flag": "found.shallows"
             }
           ],
-          "next": "after",
+          "next": "ford-shallows",
           "id": "water-ford-look-shallows",
           "intent": "probe",
           "outcome": "You walk the bank. The shallows are further down and no one has told the carter."
         }
       ]
     },
-    "after": {
-      "text": "The water is behind you, or it is not. The road keeps its own count of the day.",
-      "beatArt": [
-        "art.travel.words"
-      ],
+    "ford-crossed": {
+      "text": "The current takes you to the knee and holds you there. You feel the stones turn under your feet and then you are across, wet to the waist, breathing harder than the crossing deserved.\n\nThe carter is still on the far bank. He has not moved. He is watching the reeds, not you.",
+      "beatArt": ["art.travel.wet-rope", "art.travel.words"],
       "choices": [
         {
-          "text": "Go on.",
+          "text": "Go on wet.",
           "next": null,
-          "id": "water-after-go-on",
-          "intent": "reveal"
+          "id": "water-after-ford-crossed",
+          "intent": "reveal",
+          "outcome": "You go on wet. The far bank is quiet behind you."
+        }
+      ]
+    },
+    "ford-shallows": {
+      "text": "The shallows are further down, where the bank opens and the current spreads. The bottom is visible there. You cross without wetting more than your feet.\n\nWhen you look back, the carter is still standing at the high place. He has not seen where you went.",
+      "beatArt": ["art.travel.wet-rope", "art.travel.words"],
+      "choices": [
+        {
+          "text": "Go on dry-shod.",
+          "next": null,
+          "id": "water-after-ford-shallows",
+          "intent": "reveal",
+          "outcome": "You go on dry-shod. The ford is behind you."
         }
       ]
     }

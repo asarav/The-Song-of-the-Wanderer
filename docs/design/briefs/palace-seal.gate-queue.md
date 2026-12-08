@@ -2,17 +2,20 @@
 
 Everything a drafting pass needs, and nothing else. Write to this packet; if the packet
 is missing what you need, the brief is wrong and should be rebuilt, not supplemented.
+
 ## Story
 
 Story: `palace-seal`
 
 ### Premise
+
 The palace needs something carried and cannot write it down; the gate is the machine that
 turns a person into a line in a ledger. The story is about what a favour costs when it is
 granted by an institution rather than a friend, and why the man at the gate keeps two
 ledgers. The player should end it unsure whether they were trusted or used.
 
 ### Beginning, middle, end
+
 Beginning: a petitioner waits at the gate and Yada decides what the seal says, not what
 the man says — the gate reads marks, not appeals. Middle: Hannu gives the errand at the
 second hour, in shadow, with the bread pushed an inch along the wall; the player may take
@@ -21,6 +24,7 @@ his house is empty. End: the seal reaches Kinyras and the count is short, or the
 never returns; Hannu's disappointment is administrative, not angry.
 
 ### Character arcs
+
 Hannu wants a year without an incident and a son's place at the harbor school; he believes
 that rules he finds foolish are the only thing between the gate and chaos. He does not
 change; he admits, once, that his house is empty, and goes on walking. Yada wants the
@@ -103,16 +107,19 @@ Stakes: A stranger’s errand and Yada’s trust.
 ## Three approved pages
 
 ### charcoal-yard
+
 Why it is the standard: The tightest example of stakes that are domestic rather than dramatic: a child's pride, a workshop's fuel, and a stranger who can help by not helping.
 
 > The girl comes across the yard with the basket against her chest and her chin up. Ada watches from the forge without moving. "She will drop it," Ada says, "or she will not. It is her basket."
 
 ### smithy-word
+
 Why it is the standard: Learning a word by being laughed at. The vocabulary the game teaches arrives inside a joke, never as a glossary.
 
 > She says it twice, slowly, and then laughs at your face. "You will not need it. Nobody buys a tripod twice." The girl says it again, quieter, and Ada pretends not to hear, which is as good as saying she is pleased.
 
 ### sibtu-settle
+
 Why it is the standard: The five shekels change hands in three sentences and the register does not rise. The slice's clearest proof that a resolution can be quiet.
 
 > "You sold it, then." She sets the shuttle down and holds out her hand, palm up, as if the price were a weight she could check. "Five. **The market gives five**, and I am not asking for more than the market."

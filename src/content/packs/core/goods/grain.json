@@ -9,9 +9,7 @@
   "description": "Sacks of barley and emmer, weighed at the harbor scale.",
   "provenance": {
     "confidence": "documented",
-    "sources": [
-      "Late Bronze Age ration and shipment records, general"
-    ],
+    "sources": ["Late Bronze Age ration and shipment records, general"],
     "notes": "Grain moved in bulk through Levantine ports; sack sizes are abstracted."
   }
 }

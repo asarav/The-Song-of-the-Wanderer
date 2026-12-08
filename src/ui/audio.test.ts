@@ -11,13 +11,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import { loadContentIndex } from '@store/content'
-import {
-  AUDIO,
-  audioAsset,
-  entrySfxFor,
-  gameAudioFor,
-  sfxForCommand,
-} from './audio'
+import { AUDIO, audioAsset, entrySfxFor, gameAudioFor, sfxForCommand } from './audio'
 
 const index = loadContentIndex()
 const base = import.meta.env.BASE_URL
@@ -40,6 +34,7 @@ describe('audio catalog', () => {
       expect(existsSync(publicPath(asset.src)), `${asset.src} is missing`).toBe(true)
       expect(asset.volume).toBeGreaterThan(0)
       expect(asset.volume).toBeLessThanOrEqual(1)
+      expect(asset.duration, `${asset.id} duration`).toBeGreaterThan(0)
       expect(['ambience', 'music', 'sfx']).toContain(asset.kind)
       expect(['cc0', 'public-domain']).toContain(asset.license)
       expect(asset.sources.length).toBeGreaterThan(0)
@@ -54,6 +49,13 @@ describe('audio catalog', () => {
   it('loops only the beds and plays only the effects once', () => {
     for (const asset of Object.values(AUDIO)) {
       expect(asset.loop, `${asset.id} loop flag`).toBe(asset.kind !== 'sfx')
+    }
+  })
+
+  it('does not ship short loop beds', () => {
+    for (const asset of Object.values(AUDIO)) {
+      if (asset.kind === 'sfx') continue
+      expect(asset.duration, `${asset.id} is too short to loop`).toBeGreaterThanOrEqual(90)
     }
   })
 
@@ -78,15 +80,15 @@ describe('audio catalog', () => {
 
   it('routes each place, market and night to the matching bed', () => {
     expect(
-      gameAudioFor({ screen: 'place', destinationId: 'dest.ugarit', placeId: 'act.ugarit.temple' })
+      gameAudioFor({ screen: 'scene', destinationId: 'dest.ugarit', placeId: 'act.ugarit.temple' })
         .ambience?.id,
     ).toBe('audio.ambient.ugarit.temple')
     expect(
-      gameAudioFor({ screen: 'place', destinationId: 'dest.ugarit', placeId: 'act.ugarit.temple' })
+      gameAudioFor({ screen: 'scene', destinationId: 'dest.ugarit', placeId: 'act.ugarit.temple' })
         .music?.id,
     ).toBe('audio.music.temple')
     expect(
-      gameAudioFor({ screen: 'place', destinationId: 'dest.cyprus', placeId: 'act.cyprus.smithy' })
+      gameAudioFor({ screen: 'scene', destinationId: 'dest.cyprus', placeId: 'act.cyprus.smithy' })
         .ambience?.id,
     ).toBe('audio.ambient.cyprus.smithy')
     expect(
@@ -96,9 +98,9 @@ describe('audio catalog', () => {
         placeId: 'act.ugarit.market',
       }).ambience?.id,
     ).toBe('audio.ambient.ugarit.market')
-    expect(
-      gameAudioFor({ screen: 'map', destinationId: 'dest.cyprus' }).ambience?.id,
-    ).toBe('audio.ambient.cyprus.yard')
+    expect(gameAudioFor({ screen: 'map', destinationId: 'dest.cyprus' }).ambience?.id).toBe(
+      'audio.ambient.cyprus.yard',
+    )
     expect(
       gameAudioFor({ screen: 'map', destinationId: 'dest.ugarit', atNight: true }).ambience?.id,
     ).toBe('audio.ambient.ugarit.night')
@@ -126,8 +128,8 @@ describe('audio catalog', () => {
   })
 
   it('falls back to silence when there is no place or destination', () => {
-    expect(gameAudioFor({ screen: 'destination' }).ambience).toBeNull()
-    expect(gameAudioFor({ screen: 'destination' }).music).toBeNull()
+    expect(gameAudioFor({ screen: 'map' }).ambience).toBeNull()
+    expect(gameAudioFor({ screen: 'map' }).music).toBeNull()
   })
 
   it('maps the action one-shots and the smithy entry', () => {
@@ -135,9 +137,7 @@ describe('audio catalog', () => {
     expect(sfxForCommand('sell')?.id).toBe('audio.sfx.balance')
     expect(sfxForCommand('travel')?.id).toBe('audio.sfx.oar')
     expect(sfxForCommand('talkTo')).toBeNull()
-    expect(entrySfxFor(audioAsset('audio.ambient.cyprus.smithy'))?.id).toBe(
-      'audio.sfx.hammer',
-    )
+    expect(entrySfxFor(audioAsset('audio.ambient.cyprus.smithy'))?.id).toBe('audio.sfx.hammer')
     expect(entrySfxFor(audioAsset('audio.ambient.ugarit.market'))).toBeNull()
   })
 
@@ -151,16 +151,16 @@ describe('audio catalog', () => {
     for (const destination of index.destinations.values()) {
       used.add(gameAudioFor({ screen: 'map', destinationId: destination.id }).ambience?.id ?? '')
       used.add(
-        gameAudioFor({ screen: 'map', destinationId: destination.id, atNight: true }).ambience?.id ??
-          '',
+        gameAudioFor({ screen: 'map', destinationId: destination.id, atNight: true }).ambience
+          ?.id ?? '',
       )
-      const selection = gameAudioFor({ screen: 'place', destinationId: destination.id })
+      const selection = gameAudioFor({ screen: 'scene', destinationId: destination.id })
       used.add(selection.ambience?.id ?? '')
       used.add(selection.music?.id ?? '')
     }
     for (const entry of places) {
       const selection = gameAudioFor({
-        screen: 'place',
+        screen: 'scene',
         destinationId: entry.destination,
         placeId: entry.place,
       })

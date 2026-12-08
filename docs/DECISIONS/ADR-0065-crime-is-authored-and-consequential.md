@@ -6,7 +6,7 @@
 ## Context
 
 Honor already moved on authored deeds, and a caught deed lowered faction standing
-and left a witness (ADR-0062). But there was no authored *act* to perform: a scene
+and left a witness (ADR-0062). But there was no authored _act_ to perform: a scene
 could not offer stealing, robbing or murdering, so the honor movement, the witness
 and the guard response existed only in the abstract, and nothing proved that a
 witnessed act diverges from an unwitnessed one.

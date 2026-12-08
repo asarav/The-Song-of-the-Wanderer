@@ -5,12 +5,7 @@
   "name": "The Anatolian plateau",
   "region": "region.anatolia",
   "currency": "currency.silver-levant",
-  "produces": [
-    "good.grain",
-    "good.textile",
-    "good.copper",
-    "good.tin"
-  ],
+  "produces": ["good.grain", "good.textile", "good.copper", "good.tin"],
   "consumes": [],
   "bands": [
     {

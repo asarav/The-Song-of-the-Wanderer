@@ -51,14 +51,14 @@ function withPromise(state: GameState, status: 'open' | 'broken' = 'open'): void
   })
 }
 
-function withArc(state: GameState, stranded = false): void {
+function withArc(state: GameState, stranded = false, known = true): void {
   const arc = index.arcs.get(ARC)
   if (!arc) throw new Error('the pack is missing the ledger arc')
   state.narrative.arcStates[ARC] = {
     arc: ARC,
     owner: arc.owner,
     current: arc.beats[0]?.id ?? 'terms',
-    flags: {},
+    flags: known ? { 'thread.known': true } : {},
     lastAdvanced: 4,
     visibility: 'player-present',
     stranded,
@@ -90,9 +90,7 @@ describe('deriveThreads', () => {
     withContract(overdue)
     overdue.narrative.contracts[0]!.dueDay = 0
     overdue.calendar.day = 5
-    expect(deriveThreads(overdue, index).find((row) => row.id === CONTRACT)?.state).toBe(
-      'waiting',
-    )
+    expect(deriveThreads(overdue, index).find((row) => row.id === CONTRACT)?.state).toBe('waiting')
 
     const completed = game()
     withContract(completed, 'completed')
@@ -117,9 +115,20 @@ describe('deriveThreads', () => {
   it('reads a broken promise as failed and a stranded arc as lost', () => {
     const broken = game()
     withPromise(broken, 'broken')
-    expect(deriveThreads(broken, index).find((row) => row.id === PROMISE)?.state).toBe(
-      'failed',
-    )
+    broken.narrative.promises[0]!.closedDay = 7
+    const brokenThread = deriveThreads(broken, index).find((row) => row.id === PROMISE)
+    expect(brokenThread?.state).toBe('failed')
+    expect(brokenThread?.next).toBe('Broken. The ledger remembers.')
+    expect(brokenThread?.lastChange).toContain('Broken')
+
+    const settled = game()
+    withPromise(settled)
+    settled.narrative.promises[0]!.status = 'settled'
+    settled.narrative.promises[0]!.closedDay = 8
+    const settledThread = deriveThreads(settled, index).find((row) => row.id === PROMISE)
+    expect(settledThread?.state).toBe('closed')
+    expect(settledThread?.next).toBe('Kept. Nothing more is owed.')
+    expect(settledThread?.lastChange).toContain('Kept')
 
     const stranded = game()
     withArc(stranded, true)
@@ -138,6 +147,13 @@ describe('deriveThreads', () => {
     expect(thread?.giverName).toBe('Amnit')
     expect(thread?.returnName).toBe('Ugarit')
     expect(thread?.state).toBe('open')
+  })
+
+  it('leaves out an arc whose owner the traveller has never met', () => {
+    const state = game()
+    withArc(state, false, false)
+
+    expect(deriveThreads(state, index).some((row) => row.id === ARC)).toBe(false)
   })
 
   it('closes a resolved arc and fails an arc that ended badly', () => {

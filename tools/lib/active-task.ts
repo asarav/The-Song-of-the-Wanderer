@@ -148,7 +148,9 @@ export function resolveHandoff(status: string, files: Map<string, string>): Hand
   }
 
   if (!active.milestoneFile.endsWith('.md')) {
-    problems.push(`STATUS.md names ${active.milestoneFile} as the milestone file; it is not Markdown`)
+    problems.push(
+      `STATUS.md names ${active.milestoneFile} as the milestone file; it is not Markdown`,
+    )
   }
 
   const tasks = parseTasks(text)
@@ -160,7 +162,9 @@ export function resolveHandoff(status: string, files: Map<string, string>): Hand
   }
 
   if (task.acceptance.length === 0) {
-    problems.push(`${active.taskId} in ${active.milestoneFile} has no unchecked acceptance criteria; it is closed`)
+    problems.push(
+      `${active.taskId} in ${active.milestoneFile} has no unchecked acceptance criteria; it is closed`,
+    )
   }
 
   return { active, task, problems }

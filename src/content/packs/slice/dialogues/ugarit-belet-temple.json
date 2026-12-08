@@ -26,9 +26,7 @@
   ],
   "nodes": {
     "greet": {
-      "beatArt": [
-        "art.ugarit.belet-doorway"
-      ],
+      "beatArt": ["art.ugarit.belet-doorway"],
       "text": "She stops singing when your shadow falls across the threshold. The temple is cold and the lamps are low. \"If you have come to look, look from the doorway. If you have come to buy, the oil is behind me. The goddess needs the lamp lit more than she needs your silver.\" She does not turn around. \"The steward wants a copy of the line. A copy is not a singing.\"",
       "choices": [
         {
@@ -160,9 +158,7 @@
       "art": "art.ugarit.temple"
     },
     "again-hymn": {
-      "beatArt": [
-        "art.ugarit.belet-cloth"
-      ],
+      "beatArt": ["art.ugarit.belet-cloth"],
       "text": "\"You again.\" She is folding a cloth that has already been folded. \"I have not found another verse, if that is what you came for. I have found three versions of the same line and none of them sing.\"",
       "choices": [
         {
@@ -214,10 +210,7 @@
       ]
     },
     "again-oil": {
-      "beatArt": [
-        "art.ugarit.belet-altar-fire",
-        "art.ugarit.sibtu-again-stool"
-      ],
+      "beatArt": ["art.ugarit.belet-altar-fire", "art.ugarit.sibtu-again-stool"],
       "text": "The jar is gone and the lamps are still burning. She looks at you for a long moment.\n\n\"You are becoming reliable. I am not sure it suits a traveler.\" She moves a stool with her foot, which is as close as she comes to asking you to stay.",
       "choices": [
         {
@@ -271,10 +264,7 @@
       ]
     },
     "after-mystery": {
-      "beatArt": [
-        "art.ugarit.belet-threshold",
-        "art.ugarit.belet-lamp"
-      ],
+      "beatArt": ["art.ugarit.belet-threshold", "art.ugarit.belet-lamp"],
       "text": "She does not sing now. The doorway is the same and the stillness in it is not.\n\n\"You came back. Good. I have stopped singing it at strangers, and the temple has noticed.\" She looks at the lamp. \"They have asked me to sing the palace version at the feast — **the third evening after the next market**. The short one.\"",
       "choices": [
         {
@@ -292,10 +282,7 @@
       ]
     },
     "changed": {
-      "beatArt": [
-        "art.ugarit.belet-wall",
-        "art.ugarit.belet-offering-mat"
-      ],
+      "beatArt": ["art.ugarit.belet-wall", "art.ugarit.belet-offering-mat"],
       "text": "\"Nothing changed. I only stopped.\"\n\nShe says it slowly. Then, because you are still there: \"My sister used to say the long version was for people with time to be sad. She had time. I have a feast to prepare.\"",
       "choices": [
         {
@@ -307,10 +294,7 @@
       ]
     },
     "hymn": {
-      "beatArt": [
-        "art.ugarit.belet-incense",
-        "art.ugarit.belet-drum"
-      ],
+      "beatArt": ["art.ugarit.belet-incense", "art.ugarit.belet-drum"],
       "text": "\"A hymn to the lady of the evening. My grandmother's version, which is longer and worse than the palace's.\" She sings four lines under her breath, then stops on the last one. \"There is a name in it that does not belong to this city. **Ninshubur**.\"\n\nShe waits for you to say something, and when you do not, she adds, quieter: \"My sister sang it at the funeral. I thought it was grief, making a word strange. It has been a year and the word is still strange.\"",
       "choices": [
         {
@@ -342,10 +326,7 @@
       ]
     },
     "heard": {
-      "beatArt": [
-        "art.ugarit.belet-wine-jar",
-        "art.ugarit.belet-cup-pour"
-      ],
+      "beatArt": ["art.ugarit.belet-wine-jar", "art.ugarit.belet-cup-pour"],
       "text": "\"From **a trader who came down from the north** with a jar of bad wine and a good story. He said it the way you say a man's name, not a god's. Then he would not say it again.\"\n\nShe looks at the door, and then at you, and then at the door again. \"My sister gave him a cup and he gave her a name. That is all I know. If you find him, **do not tell him I have been singing it**.\"",
       "choices": [
         {
@@ -357,9 +338,7 @@
       ]
     },
     "only": {
-      "beatArt": [
-        "art.ugarit.belet-lamp-trim"
-      ],
+      "beatArt": ["art.ugarit.belet-lamp-trim"],
       "text": "\"Names are not only names. If they were, I would be out of work.\" She turns the lamp down, not enough to put it out. \"And my sister would still be alive, which is a different argument.\"",
       "choices": [
         {
@@ -371,9 +350,7 @@
       ]
     },
     "oil": {
-      "beatArt": [
-        "art.ugarit.belet-oil-jars"
-      ],
+      "beatArt": ["art.ugarit.belet-oil-jars"],
       "text": "She weighs the jar in her hands, sniffs it, and pays without haggling. The oil was worth more. \"Good oil,\" she says, and stops. \"The goddess will not notice, but I will.\"",
       "choices": [
         {
@@ -387,9 +364,7 @@
   },
   "provenance": {
     "confidence": "fictional",
-    "sources": [
-      "Ninshubur in Sumerian and Akkadian sources, general"
-    ],
+    "sources": ["Ninshubur in Sumerian and Akkadian sources, general"],
     "notes": "Belet is invented. The theonym is attested; the trader's story, the sister and the recognition are fiction and assert no identity."
   },
   "scene": {

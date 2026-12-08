@@ -88,9 +88,9 @@ export interface ScenarioStep {
   day: number
   /** `command` for engine intents, otherwise the action kind. */
   kind: string
-  command?: Command
+  command?: Command | undefined
   accepted: boolean
-  reason?: string
+  reason?: string | undefined
   eventTypes: string[]
   /** The events this step emitted, for payload assertions. */
   events: DomainEvent[]
@@ -133,7 +133,7 @@ type StepRuntime = (ctx: StepContext, action: ScenarioAction) => StepOutcome
  * checks, exercised inside a scenario instead of beside it.
  */
 /** The health an answer spends, from its authored effects. */
-function healthDelta(choice: { effects?: unknown[] } | undefined): number {
+function healthDelta(choice: { effects?: unknown[] | undefined } | undefined): number {
   if (!choice?.effects) return 0
   let delta = 0
   for (const effect of choice.effects) {
@@ -145,7 +145,10 @@ function healthDelta(choice: { effects?: unknown[] } | undefined): number {
 }
 
 /** Would taking this answer spend the traveller's last point of health? */
-function wouldCollapse(choice: { effects?: unknown[] } | undefined, health: number): boolean {
+function wouldCollapse(
+  choice: { effects?: unknown[] | undefined } | undefined,
+  health: number,
+): boolean {
   return healthDelta(choice) <= -health
 }
 
@@ -168,7 +171,8 @@ export const SCENARIO_ACTIONS: Record<ScenarioActionKind, StepRuntime> = {
     }
     const arc = index.arcs.get(action.arc)
     const beat = arc?.beats.find((entry) => entry.id === runtime.current)
-    if (!arc || !beat) return { state, events: [], rejected: `Arc ${action.arc} has no current beat.` }
+    if (!arc || !beat)
+      return { state, events: [], rejected: `Arc ${action.arc} has no current beat.` }
 
     const ctx: KernelContext = {
       state,
@@ -181,7 +185,8 @@ export const SCENARIO_ACTIONS: Record<ScenarioActionKind, StepRuntime> = {
       arc,
       beat,
       owner: arc.owner,
-      present: dueBeats(state, index, ctx).find((entry) => entry.arc.id === arc.id)?.present ?? true,
+      present:
+        dueBeats(state, index, ctx).find((entry) => entry.arc.id === arc.id)?.present ?? true,
     }
     if (!advanceBeat(ctx, due)) {
       return { state, events: [], rejected: `Arc ${action.arc} could not present ${beat.id}.` }
@@ -190,7 +195,7 @@ export const SCENARIO_ACTIONS: Record<ScenarioActionKind, StepRuntime> = {
   },
   // Travel is generated: the deck draws a different authored scene on each seed. A
   // scenario therefore resolves whichever travel scene is present instead of naming a
-  // fixed checkpoint or harbor conversation that may not have been drawn.
+  // fixed scene that may not have been drawn.
   resolveTravel: ({ state, index }) => {
     const events: DomainEvent[] = []
     const ctx: KernelContext = {
@@ -221,7 +226,8 @@ export const SCENARIO_ACTIONS: Record<ScenarioActionKind, StepRuntime> = {
       }
       const dialogue = index.dialogues.get(pending.dialogue)
       const node = dialogue?.nodes[pending.node]
-      if (!node) return { state: ctx.state, events, rejected: 'A travel scene is missing from the content.' }
+      if (!node)
+        return { state: ctx.state, events, rejected: 'A travel scene is missing from the content.' }
       if (node.choices.length === 0) {
         return { state: ctx.state, events, rejected: 'A travel scene offers no answer.' }
       }
@@ -317,13 +323,7 @@ export function resolvePath(value: unknown, path: string): unknown {
 }
 
 export type AssertionKind =
-  | 'equals'
-  | 'contains'
-  | 'notContains'
-  | 'length'
-  | 'count'
-  | 'order'
-  | 'noRepeatPerDay'
+  'equals' | 'contains' | 'notContains' | 'length' | 'count' | 'order' | 'noRepeatPerDay'
 
 interface AssertionMatcher {
   /** `null` when the assertion holds, otherwise the readable reason it does not. */

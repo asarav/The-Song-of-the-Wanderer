@@ -25,7 +25,7 @@ Companion to `WORLD_MODEL.md`. Implementation lands in M6; M1–M4 must not cont
 
 ```ts
 type CharacterDef = {
-  id: CharacterId                  // char.<home>.<slug>
+  id: CharacterId // char.<home>.<slug>
   name: string
   pronunciation?: string
   pronouns: PronounSet
@@ -33,21 +33,21 @@ type CharacterDef = {
   languages: LanguageId[]
   home: DestinationId
   tier: 'major' | 'recurring' | 'local' | 'ambient'
-  roles: RoleId[]                  // merchant, scribe, priestess, smith...
+  roles: RoleId[] // merchant, scribe, priestess, smith...
   household?: FamilyId
   position: { role: RoleId; rank?: RankId; institution?: FactionId }
   allegiances: AllegianceRef[]
-  fame: Record<FameKey, number>    // region / faction / social stratum
+  fame: Record<FameKey, number> // region / faction / social stratum
   wants: string[]
   fears: string[]
   contradiction: string
   worldview: WorldviewRef
-  brief: DossierRef                // docs/design/characters/<id>.md
+  brief: DossierRef // docs/design/characters/<id>.md
   appearance: AppearanceRef
   voice: VoiceRef
   itinerary: ItineraryEntry[]
   arcs: ArcId[]
-  knowledge: KnownFactRef[]        // what they know at introduction
+  knowledge: KnownFactRef[] // what they know at introduction
   relationships: InitialRelationship[]
   reactionRules: ReactionRule[]
   provenance: Provenance
@@ -68,19 +68,19 @@ type CharacterState = {
   relationships: Record<CharacterId, Relationship>
   flags: Record<string, boolean | number | string>
   lastSeenByPlayer?: { day: Day; location: DestinationId }
-  nameUsedByPlayer?: string[]       // local names and titles the player knows
-  memory: CharacterMemory           // what they believe about the player
+  nameUsedByPlayer?: string[] // local names and titles the player knows
+  memory: CharacterMemory // what they believe about the player
 }
 ```
 
 ### 2.3 Tiers and budget
 
-| Tier | Count per region | Appearance budget | Requirements |
-|---|---|---|---|
-| Major | 3–5 | 3+ scenes across 2+ acts | Arc with ≥1 resolution; family or household; possible descendant |
-| Recurring | 8–15 | 2–4 appearances | Reason to travel; one relationship arc |
-| Local | 20–40 | 1–2 scenes | Daily life, one want, one piece of knowledge |
-| Ambient | pooled | 1 scene | Role, voice, one detail; no arc |
+| Tier      | Count per region | Appearance budget        | Requirements                                                     |
+| --------- | ---------------- | ------------------------ | ---------------------------------------------------------------- |
+| Major     | 3–5              | 3+ scenes across 2+ acts | Arc with ≥1 resolution; family or household; possible descendant |
+| Recurring | 8–15             | 2–4 appearances          | Reason to travel; one relationship arc                           |
+| Local     | 20–40            | 1–2 scenes               | Daily life, one want, one piece of knowledge                     |
+| Ambient   | pooled           | 1 scene                  | Role, voice, one detail; no arc                                  |
 
 The cast budget is a design constraint, not a target. Coverage tooling reports characters
 used once and never again, and characters used so often they become a tour guide.
@@ -159,15 +159,15 @@ type ArcDef = {
   stakes: string
   beats: BeatDef[]
   branches: BranchDef[]
-  resolutionStates: ResolutionState[]   // at least one must be reachable
-  failureStates: ResolutionState[]      // at least one authored failure
+  resolutionStates: ResolutionState[] // at least one must be reachable
+  failureStates: ResolutionState[] // at least one authored failure
   successor?: { character?: CharacterId; family?: FamilyId; apprentice?: CharacterId }
   provenance: Provenance
 }
 
 type BeatDef = {
   id: BeatId
-  title?: string        // what the player reads in Stories, never the id
+  title?: string // what the player reads in Stories, never the id
   scene: SceneId
   conditions: Condition
   window?: { from: Day; to?: Day }
@@ -194,6 +194,10 @@ type ArcState = {
 The definition says what can happen next; the state says where the arc is, who owns it, and
 whether it has stalled. A beat can resolve off-screen and arrive later as a letter, rumor,
 changed status, or inherited obligation.
+
+`flags['thread.known']` is reserved: it is set when a beat is presented, including a
+direct dialogue handoff. The Thread ledger reads it so an arc opened offscreen at world
+start is not shown before the player has seen it; a known owner is the older-save fallback.
 
 ### 4.2 Director
 
@@ -248,7 +252,7 @@ type FamilyDef = {
   id: FamilyId
   name: string
   home: DestinationId
-  generations: Generation[]   // { index, members, from?, notes? }
+  generations: Generation[] // { index, members, from?, notes? }
   inheritance: InheritanceRule[]
   provenance: Provenance
 }
@@ -317,14 +321,15 @@ appearance, and an arc whose current beat is stranded.
 Recognition is a rule, not a mood:
 
 ```ts
-type RecognitionRule = {           // nested on CharacterDef.recognitionRules
+type RecognitionRule = {
+  // nested on CharacterDef.recognitionRules
   id: RecognitionId
   basis: 'met-before' | 'family-story' | 'token' | 'name' | 'resemblance' | 'ritual'
   via?: { fact?: FactId; item?: ItemId }
   minYearsSinceMeeting?: number
   requires?: Condition
   outcome: 'recognises-person' | 'recognises-name' | 'mistakes-identity' | 'claims-divine'
-  ambiguity?: string              // required for claims-divine (ADR-0025)
+  ambiguity?: string // required for claims-divine (ADR-0025)
   effects?: Effect[]
   memory?: { fact: FactId; belief?: Belief }
 }
@@ -372,7 +377,7 @@ Storylets keep the world inhabited between major beats.
 type StoryletDef = EventDef & {
   kind: 'storylet'
   pool: 'arrival' | 'market' | 'harbor' | 'road' | 'temple' | 'evening'
-  tags: string[]                  // 'food', 'music', 'rumour', 'craft', 'grief'...
+  tags: string[] // 'food', 'music', 'rumour', 'craft', 'grief'...
   cooldownDays: number
   priority: number
 }
@@ -406,13 +411,13 @@ it is pooled and reachable.
 
 Keep dimensions small and legible:
 
-| Dimension | Meaning | Shown as |
-|---|---|---|
-| trust | Will they believe or rely on you? | narrative bands |
-| affection | Do they like you? | narrative bands |
-| obligation | What do they owe or expect? | explicit promises |
-| fear | Are they afraid of you? | narrative bands |
-| respect | Do they value your judgment? | narrative bands |
+| Dimension  | Meaning                           | Shown as          |
+| ---------- | --------------------------------- | ----------------- |
+| trust      | Will they believe or rely on you? | narrative bands   |
+| affection  | Do they like you?                 | narrative bands   |
+| obligation | What do they owe or expect?       | explicit promises |
+| fear       | Are they afraid of you?           | narrative bands   |
+| respect    | Do they value your judgment?      | narrative bands   |
 
 Rules:
 
@@ -434,7 +439,7 @@ Each character has a coarse belief model:
 
 ```ts
 type CharacterMemory = {
-  knows: FactId[]                        // facts they have heard of
+  knows: FactId[] // facts they have heard of
   believes: Record<FactId, 'believed' | 'doubted' | 'disbelieved'>
   aboutPlayer?: { regard?: string; deeds?: string[] }
 }
@@ -477,7 +482,7 @@ The continuity checker (M8) enforces:
 - ages consistent with dates,
 - no scene before its prerequisites,
 - no route used while closed or unknown,
-- no language-dependent line above the player's *derived* comprehension (own tier plus
+- no language-dependent line above the player's _derived_ comprehension (own tier plus
   related languages at their reduced band, ADR-0034);
 - no interpreter fee or omission that the scene does not state, and no interpreter pair
   naming a language the registry does not hold;
@@ -498,14 +503,14 @@ Narrative QA also covers:
 
 A recurring merchant in the slice, extended across the full game.
 
-| Phase | Amnit |
-|---|---|
-| Prologue (1230) | Mid-sized household; grain and oil contracts; wary of palace officials. Meets the player over a disputed cargo weight. |
-| Act I (1220s) | Profits from coastal trade; introduces the player to a Cypriot copper buyer. Arc beat: whether to take a risky open-water contract. |
-| Act II (1205) | Grain prices rise; a palace requisition ruins a contract. Player can lend money, find a new buyer, or advise her to leave. |
-| Act III (1190s) | If helped: family flees to Cyprus with goods and a letter of introduction. If not: household splits; son stays, daughter leaves with nothing. |
-| Act IV (1130) | If helped: her granddaughter runs a workshop in Cyprus and knows the player's local name from a family story. If not: a descendant is a harbor laborer who resents the name. |
-| Act V (1040) | A family account of "the one who came before the ships stopped" appears in a Cypriot song. The player may correct or preserve it. |
+| Phase           | Amnit                                                                                                                                                                        |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Prologue (1230) | Mid-sized household; grain and oil contracts; wary of palace officials. Meets the player over a disputed cargo weight.                                                       |
+| Act I (1220s)   | Profits from coastal trade; introduces the player to a Cypriot copper buyer. Arc beat: whether to take a risky open-water contract.                                          |
+| Act II (1205)   | Grain prices rise; a palace requisition ruins a contract. Player can lend money, find a new buyer, or advise her to leave.                                                   |
+| Act III (1190s) | If helped: family flees to Cyprus with goods and a letter of introduction. If not: household splits; son stays, daughter leaves with nothing.                                |
+| Act IV (1130)   | If helped: her granddaughter runs a workshop in Cyprus and knows the player's local name from a family story. If not: a descendant is a harbor laborer who resents the name. |
+| Act V (1040)    | A family account of "the one who came before the ships stopped" appears in a Cypriot song. The player may correct or preserve it.                                            |
 
 This is the shape every major arc should take: a personal stake, a decision, a delayed
 consequence, a generational echo, and a connection to the world model.

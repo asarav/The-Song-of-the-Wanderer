@@ -23,7 +23,10 @@
   "performanceContext": "Work music: it exists to make eight men pull at once, and the words are secondary to the count.",
   "provenance": {
     "confidence": "plausible",
-    "sources": ["Eastern Mediterranean maritime practice, general", "Late Cypriot copper production, general"],
+    "sources": [
+      "Eastern Mediterranean maritime practice, general",
+      "Late Cypriot copper production, general"
+    ],
     "notes": "Work songs are attested in many periods; this one is invented for play."
   }
 }

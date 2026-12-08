@@ -30,7 +30,7 @@ describe('deriveAmbient', () => {
     expect(second).not.toBe(first)
   })
 
-  it('avoids repeating the previous day\'s tag when another observation exists', () => {
+  it("avoids repeating the previous day's tag when another observation exists", () => {
     const first = deriveAmbient(stateAt(3), index, 'day')
     const second = deriveAmbient(stateAt(4), index, 'day')
     expect(first?.tags.some((tag) => second?.tags.includes(tag))).toBe(false)

@@ -264,7 +264,12 @@ function requireHolder(
   field: string,
 ): void {
   if (!holder || holder.kind === 'player') return
-  const folder = holder.kind === 'character' ? 'characters' : holder.kind === 'faction' ? 'factions' : 'destinations'
+  const folder =
+    holder.kind === 'character'
+      ? 'characters'
+      : holder.kind === 'faction'
+        ? 'factions'
+        : 'destinations'
   requireRef(index, issues, folder, holder.id ?? '', path, field)
 }
 
@@ -311,11 +316,13 @@ function checkConditionsAndEffects(
     for (const service of route.services ?? []) {
       if (service.cancelWhen) {
         const parsed = parseCondition(service.cancelWhen)
-        if (!parsed.ok) issue(issues, path, `services.${service.id}.cancelWhen: ${parsed.issues.join('; ')}`)
+        if (!parsed.ok)
+          issue(issues, path, `services.${service.id}.cancelWhen: ${parsed.issues.join('; ')}`)
       }
       if (service.delay) {
         const parsed = parseCondition(service.delay.when)
-        if (!parsed.ok) issue(issues, path, `services.${service.id}.delay.when: ${parsed.issues.join('; ')}`)
+        if (!parsed.ok)
+          issue(issues, path, `services.${service.id}.delay.when: ${parsed.issues.join('; ')}`)
       }
     }
   }
@@ -404,7 +411,6 @@ function checkDialogue(
   // The counsel node is opened by an option the engine adds to the top of the
   // conversation, so it is an opening for reachability even though no choice points at it.
   if (dialogue.counsel) {
-
     if (!dialogue.nodes[dialogue.counsel.node]) {
       issue(issues, path, `counsel node "${dialogue.counsel.node}" does not exist`)
     } else {
@@ -711,7 +717,8 @@ export function buildContentIndex(packs: RawPack[]): BuildResult {
   for (const [id, object] of index.objects) {
     const path = `objects/${id}`
     requireHolder(index, issues, object.holder, path, 'holder')
-    if (object.location) requireRef(index, issues, 'destinations', object.location, path, 'location')
+    if (object.location)
+      requireRef(index, issues, 'destinations', object.location, path, 'location')
   }
 
   for (const [id, good] of index.goods) {
@@ -804,7 +811,14 @@ export function buildContentIndex(packs: RawPack[]): BuildResult {
 
   for (const [id, contract] of index.contracts) {
     const path = `contracts/${id}`
-    requireRef(index, issues, contract.issuer.kind === 'faction' ? 'factions' : 'characters', contract.issuer.id, path, 'issuer')
+    requireRef(
+      index,
+      issues,
+      contract.issuer.kind === 'faction' ? 'factions' : 'characters',
+      contract.issuer.id,
+      path,
+      'issuer',
+    )
     requireRef(index, issues, 'destinations', contract.goal.destination, path, 'goal.destination')
     if ('goods' in contract.goal) {
       for (const good of contract.goal.goods) {
@@ -929,8 +943,7 @@ export function buildContentIndex(packs: RawPack[]): BuildResult {
     }
     const serviceIds = new Set<string>()
     for (const service of route.services ?? []) {
-      if (serviceIds.has(service.id))
-        issue(issues, path, `service "${service.id}" is listed twice`)
+      if (serviceIds.has(service.id)) issue(issues, path, `service "${service.id}" is listed twice`)
       serviceIds.add(service.id)
       const mode = modeById.get(service.mode)
       if (!mode) {
@@ -1091,9 +1104,7 @@ export function createDslContent(index: ContentIndex): DslContent {
     hasCharacter: (id) => index.characters.has(id),
     characterHome: (id) => index.characters.get(id)?.home,
     characterAllegiance: (id, kind) => {
-      const allegiance = index.characters
-        .get(id)
-        ?.allegiances?.find((entry) => entry.kind === kind)
+      const allegiance = index.characters.get(id)?.allegiances?.find((entry) => entry.kind === kind)
       return allegiance?.faction ?? allegiance?.household ?? allegiance?.character
     },
     routeExists: (id) => index.routes.has(id),
@@ -1143,7 +1154,11 @@ function checkLanguageGraph(index: ContentIndex, issues: ContentIssue[]): void {
         .get(edge.language)
         ?.related?.find((candidate) => candidate.language === id)
       if (back && Math.abs(back.intelligibility - edge.intelligibility) > 0.01) {
-        issue(issues, path, `related ${edge.language} must state the same intelligibility both ways`)
+        issue(
+          issues,
+          path,
+          `related ${edge.language} must state the same intelligibility both ways`,
+        )
       }
     }
   }
@@ -1216,7 +1231,14 @@ function checkTimelineReferences(index: ContentIndex, issues: ContentIssue[]): v
 
   for (const [id, rumor] of index.rumors) {
     const path = `rumors/${id}`
-    requireRef(index, issues, rumor.aboutKind === 'event' ? 'events' : 'facts', rumor.about, path, 'about')
+    requireRef(
+      index,
+      issues,
+      rumor.aboutKind === 'event' ? 'events' : 'facts',
+      rumor.about,
+      path,
+      'about',
+    )
     for (const hop of rumor.hops)
       requireRef(index, issues, 'destinations', hop.destination, path, 'hops')
     if (rumor.sourceDestination)
@@ -1284,7 +1306,8 @@ function checkCultureGraph(index: ContentIndex, issues: ContentIssue[]): void {
       requireRef(index, issues, 'observances', observance, path, 'festivals')
     }
     for (const place of religion.sacredPlaces ?? []) {
-      if (!placeExists(index, place)) issue(issues, path, `sacredPlaces cites unknown place "${place}"`)
+      if (!placeExists(index, place))
+        issue(issues, path, `sacredPlaces cites unknown place "${place}"`)
     }
     for (const work of religion.texts ?? []) {
       requireRef(index, issues, 'works', work, path, 'texts')
@@ -1315,11 +1338,7 @@ function checkCultureGraph(index: ContentIndex, issues: ContentIssue[]): void {
     const religion = index.religions.get(cult.religion)
     for (const power of cult.powers) {
       if (religion && !religion.powers.some((entry) => entry.id === power)) {
-        issue(
-          issues,
-          path,
-          `power "${power}" does not belong to religion "${cult.religion}"`,
-        )
+        issue(issues, path, `power "${power}" does not belong to religion "${cult.religion}"`)
       }
     }
   }

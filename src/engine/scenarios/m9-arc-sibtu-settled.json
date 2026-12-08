@@ -54,13 +54,6 @@
       "node": "settled"
     },
     {
-      "kind": "runDirector"
-    },
-    {
-      "kind": "presentArcScene",
-      "arc": "arc.ugarit.sibtu-house"
-    },
-    {
       "type": "chooseChoice",
       "choiceId": "carry-it",
       "dialogue": "dlg.ugarit.sibtu.settled",

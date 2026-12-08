@@ -5,17 +5,11 @@
   "name": "Agamemnon",
   "culture": "culture.aegean.palace",
   "pronunciation": "ah-gah-MEM-non",
-  "languages": [
-    "lang.mycenean-greek"
-  ],
+  "languages": ["lang.mycenean-greek"],
   "home": "dest.mycena",
   "tier": "local",
-  "roles": [
-    "gate guard"
-  ],
-  "presence": [
-    "dest.mycena"
-  ],
+  "roles": ["gate guard"],
+  "presence": ["dest.mycena"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],

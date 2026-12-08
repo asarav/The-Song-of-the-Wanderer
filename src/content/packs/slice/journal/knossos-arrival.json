@@ -1,0 +1,13 @@
+{
+  "id": "journal.slice.knossos-arrival",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "Rooms that keep count",
+  "text": "The palace does not show a face. It goes on: court into storeroom into court, jars in rows in the dark, a woman counting them by touch while a boy holds the lamp. She does not look up when my shadow crosses the door.\n\nAt the gate they asked what I carried and who would speak for it. I said wool. The officer wrote something shorter than the word. **The palace counts what it can weigh**, and it has already decided what I am.",
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossier, general"],
+    "notes": "Knossos landfall; invented for play, from palace storerooms and counted wool."
+  },
+  "beatArt": ["art.knossos.hero", "art.knossos.palace"]
+}

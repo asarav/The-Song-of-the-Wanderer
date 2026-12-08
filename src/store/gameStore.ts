@@ -78,7 +78,6 @@ export interface TimePassed {
 export interface SceneExit {
   id: number
   speaker: string | null
-  line: string
   /** What the answer changed, when the choice authored one. */
   outcome?: string
   destination: string | null
@@ -182,6 +181,20 @@ export function hasSavedJourney(storage?: Pick<Storage, 'getItem'>): boolean {
     }
   }
   return false
+}
+
+/**
+ * A save written before a content rename can point at a dialogue or node this build no
+ * longer has. The scene surface has nothing to render and no way to answer, so the run
+ * soft-locks. On load, set the stale scene down and say so once.
+ */
+function clearStalePending(state: GameState, index: ContentIndex): boolean {
+  const pending = state.narrative.pending
+  if (!pending) return false
+  const dialogue = index.dialogues.get(pending.dialogue)
+  if (dialogue?.nodes[pending.node]) return false
+  state.narrative.pending = null
+  return true
 }
 
 function readSave(): { state: GameState } | { error: SaveError } {
@@ -307,6 +320,35 @@ function survivalConfirmation(events: SequencedEvent[]): string | null {
   return action?.outcome ?? null
 }
 
+/**
+ * Grain is food only when Food has run out. Say when the reserve was opened, and how
+ * much is left, so the change is never a silent inventory edit.
+ */
+function grainConfirmation(events: SequencedEvent[]): string | null {
+  const opened = eventsOfType(events, 'GrainOpened').at(-1)
+  if (!opened) return null
+  const lead =
+    opened.reason === 'rest' ? 'Your Food ran out for the rest.' : 'Your Food ran out on the road.'
+  const measures = opened.measures === 1 ? 'measure' : 'measures'
+  const total = opened.measures === 1 ? 'the last measure' : `the last ${opened.measures} measures`
+  const left =
+    opened.grain === 0
+      ? `that was ${total} of grain.`
+      : `${opened.grain} ${opened.grain === 1 ? 'measure remains' : 'measures remain'}.`
+  return `${lead} You opened ${opened.measures} ${measures} of grain; ${left}`
+}
+
+/**
+ * A dry landfall is a state, not a chip the player has to notice. Say it in the same
+ * breath as the arrival; the affliction itself is applied by the engine at the quay.
+ */
+function arrivalThirstConfirmation(events: SequencedEvent[], water: number): string | null {
+  if (water > 0) return null
+  return eventsOfType(events, 'JourneyArrived').length > 0
+    ? 'You come in with dry skins. Your tongue is thick; find water before the day gets away.'
+    : null
+}
+
 /** A promise or debt is a standing record, so it is announced when it is opened. */
 function promiseConfirmation(events: SequencedEvent[], index: ContentIndex): string | null {
   const opened = eventsOfType(events, 'PromiseOpened')[0]
@@ -333,7 +375,8 @@ function passageConfirmation(events: SequencedEvent[], index: ContentIndex): str
   const missed = eventsOfType(events, 'PassageMissed')[0]
   if (missed) {
     const route = index.routes.get(missed.route)
-    const fare = missed.farePaid > 0 ? `The ${missed.farePaid}-shekel fare is lost.` : 'The fare is lost.'
+    const fare =
+      missed.farePaid > 0 ? `The ${missed.farePaid}-shekel fare is lost.` : 'The fare is lost.'
     return `${route?.name ?? 'The passage'} left without you on ${formatDisplayDate(missed.day)}. ${fare}`
   }
   const cancelled = eventsOfType(events, 'PassageCancelled')[0]
@@ -349,24 +392,8 @@ let soundCues = 0
 let exits = 0
 
 /**
- * The last spoken line of a scene, without markdown emphasis. A scene often closes on a
- * line of narration after the speaker has stopped; quoting that sentence would put the
- * narrator's description in the speaker's mouth.
- */
-function closingLine(text: string): string {
-  const plain = text.replace(/\*\*/g, '').replace(/\n+/g, ' ').trim()
-  const spoken = [...plain.matchAll(/["“]([^"”]+)["”]/g)]
-  if (spoken.length > 0) return spoken.at(-1)?.[1]?.trim() ?? plain
-  const sentences = plain.split(/(?<=[.!?])\s+/).filter(Boolean)
-  const line = sentences.at(-1) ?? plain
-  // The card supplies its own quotation marks; do not double them when the line already
-  // ends inside a character's speech.
-  return line.replace(/^["“]/, '').replace(/["”]$/, '')
-}
-
-/**
- * A scene that ends is a moment, not a cut. The card names who was speaking and keeps
- * their last line in front of the reader until they choose to go on.
+ * A scene that ends is a moment, not a cut. The card names who was speaking and what
+ * their answer changed until the reader chooses to go on.
  */
 function sceneExitAfter(
   before: GameState,
@@ -392,7 +419,6 @@ function sceneExitAfter(
   return {
     id: (exits += 1),
     speaker,
-    line: closingLine(node.text),
     ...(outcome ? { outcome } : {}),
     destination,
     night: overnight,
@@ -555,6 +581,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
     )
     const confirmation = [
       survivalConfirmation(result.events),
+      grainConfirmation(result.events),
+      arrivalThirstConfirmation(result.events, result.state.player.water),
       tradeConfirmation(command, result.events, index),
       languageConfirmation(result.events, index),
       regardConfirmation(result.events, index),
@@ -599,10 +627,13 @@ export const useGameStore = create<GameStore>((set, get) => ({
       set({ feedback: loaded.error.message })
       return
     }
+    const stale = clearStalePending(loaded.state, get().index)
     set({
       state: loaded.state,
       screen: screenFor(loaded.state),
-      feedback: null,
+      feedback: stale
+        ? 'The scene this journey was waiting on is no longer in the story. The road goes on.'
+        : null,
       timePassed: null,
       sfx: null,
       sceneExit: null,

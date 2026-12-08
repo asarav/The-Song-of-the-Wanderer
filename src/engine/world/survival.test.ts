@@ -6,7 +6,13 @@ import { RngCursor } from '../rng'
 import { createInitialState } from '../state'
 import { testContent } from '../testing'
 import { startJourney } from '../narrative'
-import { legCost, performSurvivalAction, roadActionOptions } from './survival'
+import {
+  grainInHold,
+  legCost,
+  performSurvivalAction,
+  roadActionOptions,
+  spendSupplies,
+} from './survival'
 
 const index = testContent()
 const route = index.routes.get('route.ugarit-cyprus')
@@ -49,6 +55,55 @@ describe('who provisions the road', () => {
 
     startJourney(ctx, route, 'mode.coastal', 5)
     expect([ctx.state.player.food, ctx.state.player.water]).toEqual([4, 4])
+  })
+
+  it('keeps grain as cargo while Food covers the leg', () => {
+    const ctx = travelling('grain-cargo')
+    ctx.state.player.inventory.push({ item: 'good.grain', quantity: 3 })
+
+    startJourney(ctx, route, 'mode.coastal', 5)
+
+    expect([ctx.state.player.food, ctx.state.player.water]).toEqual([4, 4])
+    expect(grainInHold(ctx.state)).toBe(3)
+    expect(ctx.events.some((event) => event.type === 'GrainOpened')).toBe(false)
+  })
+
+  it('opens one grain only when Food runs out, and says so', () => {
+    const ctx = travelling('grain-last-resort')
+    ctx.state.player.food = 0
+    ctx.state.player.inventory.push({ item: 'good.grain', quantity: 3 })
+
+    startJourney(ctx, route, 'mode.coastal', 5)
+
+    expect([ctx.state.player.food, ctx.state.player.water]).toEqual([0, 4])
+    expect(grainInHold(ctx.state)).toBe(2)
+    expect(ctx.events).toContainEqual({
+      type: 'GrainOpened',
+      measures: 1,
+      food: 0,
+      grain: 2,
+      reason: 'leg',
+    })
+    expect(ctx.state.player.afflictions.some((entry) => entry.id === 'aff.hunger')).toBe(false)
+  })
+
+  it('stops drawing grain at the shortfall and leaves hunger when the reserve is gone', () => {
+    const ctx = travelling('grain-shortfall')
+    ctx.state.player.food = 1
+    ctx.state.player.inventory.push({ item: 'good.grain', quantity: 1 })
+
+    spendSupplies(ctx, { food: 3, water: 1 }, 'leg')
+
+    expect([ctx.state.player.food, ctx.state.player.water]).toEqual([0, 4])
+    expect(grainInHold(ctx.state)).toBe(0)
+    expect(ctx.events).toContainEqual({
+      type: 'GrainOpened',
+      measures: 1,
+      food: 0,
+      grain: 0,
+      reason: 'leg',
+    })
+    expect(ctx.state.player.afflictions.some((entry) => entry.id === 'aff.hunger')).toBe(true)
   })
 })
 
@@ -105,9 +160,7 @@ describe('road work', () => {
     startJourney(ctx, route, 'mode.coastal', 5)
     expect(performSurvivalAction(ctx, 'camp')).toBeNull()
     expect(ctx.state.player.flags['road.camped']).toBe(1)
-    expect(performSurvivalAction(ctx, 'camp')).toBe(
-      'You have already made camp on this crossing.',
-    )
+    expect(performSurvivalAction(ctx, 'camp')).toBe('You have already made camp on this crossing.')
 
     const camp = roadActionOptions(ctx.state).find((option) => option.id === 'camp')
     expect(camp?.available).toBe(false)

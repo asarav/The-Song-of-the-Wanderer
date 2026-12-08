@@ -23,10 +23,16 @@ export type Command =
   | { type: 'giveUpBooking' }
   | { type: 'buy'; item: string; quantity: number }
   | { type: 'sell'; item: string; quantity: number }
+  | { type: 'provision'; supply: 'food' | 'water'; quantity: number }
   | { type: 'talkTo'; character: string }
   | { type: 'resolveEncounter'; choice: number }
   | { type: 'chooseDialogue'; choice: number }
-  | { type: 'chooseChoice'; choiceId: string; dialogue?: string; node?: string }
+  | {
+      type: 'chooseChoice'
+      choiceId: string
+      dialogue?: string | undefined
+      node?: string | undefined
+    }
   | { type: 'rest'; days: number }
   | { type: 'work'; days: number }
   | { type: 'survivalAction'; action: 'hunt' | 'gather' | 'camp' | 'cook' }
@@ -35,7 +41,7 @@ export type Command =
   | { type: 'wildAction'; action: string }
   | { type: 'leaveWild' }
   | { type: 'honorDeed'; entry: string; caught: boolean }
-  | { type: 'honorGate'; gate: string; escape?: string }
+  | { type: 'honorGate'; gate: string; escape?: string | undefined }
   | { type: 'crime'; entry: string }
 
 export type CommandType = Command['type']
@@ -86,6 +92,13 @@ export const COMMAND_SCHEMAS: Record<CommandType, ZodType<Command>> = {
   giveUpBooking: z.object({ type: z.literal('giveUpBooking') }).strict(),
   buy: z.object({ type: z.literal('buy'), item: z.string().min(1), quantity: z.int() }).strict(),
   sell: z.object({ type: z.literal('sell'), item: z.string().min(1), quantity: z.int() }).strict(),
+  provision: z
+    .object({
+      type: z.literal('provision'),
+      supply: z.enum(['food', 'water']),
+      quantity: z.int().min(1).max(12),
+    })
+    .strict(),
   talkTo: z.object({ type: z.literal('talkTo'), character: z.string().min(1) }).strict(),
   resolveEncounter: z.object({ type: z.literal('resolveEncounter'), choice: z.int() }).strict(),
   chooseDialogue: z.object({ type: z.literal('chooseDialogue'), choice: z.int() }).strict(),

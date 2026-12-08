@@ -5,15 +5,10 @@
   "name": "Ilu-habdu",
   "pronunciation": "EE-loo HAB-doo",
   "culture": "culture.levant.coastal",
-  "languages": [
-    "lang.ugaritic",
-    "lang.akkadian"
-  ],
+  "languages": ["lang.ugaritic", "lang.akkadian"],
   "home": "dest.ugarit",
   "tier": "local",
-  "roles": [
-    "guide"
-  ],
+  "roles": ["guide"],
   "dialogue": "dlg.ugarit.ilu-habdu",
   "wants": [
     {
@@ -33,14 +28,8 @@
     "Being paid in a promise he cannot spend.",
     "A patrol that remembers his face and not the passenger's."
   ],
-  "presence": [
-    "dest.ugarit"
-  ],
-  "appearances": [
-    "dlg.ugarit.ilu-habdu",
-    "dlg.ugarit.tiro.passage",
-    "dlg.road.patrol.coast-hail"
-  ],
+  "presence": ["dest.ugarit"],
+  "appearances": ["dlg.ugarit.ilu-habdu", "dlg.ugarit.tiro.passage", "dlg.road.patrol.coast-hail"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],

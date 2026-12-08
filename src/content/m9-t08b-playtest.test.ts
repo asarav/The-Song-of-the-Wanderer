@@ -19,7 +19,7 @@ import { splitBeats } from '../ui/story'
 const index = loadContentIndex()
 
 function setsFlag(
-  choice: { effects?: readonly unknown[] } | undefined,
+  choice: { effects?: readonly unknown[] | undefined } | undefined,
   name: string,
 ): boolean {
   return (choice?.effects ?? []).some((effect) => {
@@ -168,13 +168,13 @@ describe('M9-T08b playtest content', () => {
     expect(alt).toContain('Great Bath')
   })
 
-  it('describes Ugarit’s palace gate with its timber door, guard, board and wall', () => {
+  it('describes Ugarit’s palace gate with its open doorway, guard, tablet and wall', () => {
     const alt = ART['art.ugarit.palace-gate']?.alt ?? ''
 
-    expect(alt).toContain('timber door')
+    expect(alt).toContain('plain opening')
     expect(alt).toContain('guard')
-    expect(alt).toContain("scribe's board")
-    expect(alt).toContain('palace wall')
+    expect(alt).toContain('clay tablet')
+    expect(alt).toContain('mudbrick wall')
   })
 
   it('records the picture findings as review work, never as code', () => {

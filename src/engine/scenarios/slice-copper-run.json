@@ -12,13 +12,8 @@
         "tier": "basic"
       }
     },
-    "knownRoutes": [
-      "route.ugarit-cyprus"
-    ],
-    "knownDestinations": [
-      "dest.ugarit",
-      "dest.cyprus"
-    ]
+    "knownRoutes": ["route.ugarit-cyprus"],
+    "knownDestinations": ["dest.ugarit", "dest.cyprus"]
   },
   "commands": [
     {
@@ -62,7 +57,15 @@
     },
     {
       "path": "player.inventory",
-      "length": 0
+      "length": 1
+    },
+    {
+      "path": "player.inventory.0.item",
+      "equals": "good.grain"
+    },
+    {
+      "path": "player.inventory.0.quantity",
+      "equals": 1
     },
     {
       "path": "player.money",

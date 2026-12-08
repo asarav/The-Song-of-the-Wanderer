@@ -7,11 +7,7 @@
   "description": "A seam opens under the cargo and the water comes in faster than the boy can bail it.",
   "archetype": "archetype.sea-help",
   "variant": "leaking-hull",
-  "ground": [
-    "coast",
-    "open-water",
-    "approach"
-  ],
+  "ground": ["coast", "open-water", "approach"],
   "conditions": {
     "all": []
   },
@@ -19,11 +15,7 @@
   "major": false,
   "cooldownDays": 3,
   "pool": "road",
-  "tags": [
-    "road",
-    "sea",
-    "work"
-  ],
+  "tags": ["road", "sea", "work"],
   "scene": "dlg.road.sea-help.leaking-hull",
   "sceneNode": "leaking-hull",
   "place": "anywhere",

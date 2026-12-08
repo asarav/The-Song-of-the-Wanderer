@@ -84,7 +84,9 @@ export function textureProblems(index: ContentIndex): string[] {
   const problems: string[] = []
   for (const [id, destination] of index.destinations) {
     if (destination.intro.trim().length < 200) {
-      problems.push(`${id}: intro is ${destination.intro.trim().length} characters, so it is a stub`)
+      problems.push(
+        `${id}: intro is ${destination.intro.trim().length} characters, so it is a stub`,
+      )
     }
     if (!destination.night?.text.trim()) {
       problems.push(`${id}: no night text`)
@@ -93,7 +95,10 @@ export function textureProblems(index: ContentIndex): string[] {
       problems.push(`${id}: no night art`)
     }
     if (!destination.art) problems.push(`${id}: no hero art`)
-    if (!destination.provenance?.sources?.length && destination.provenance?.confidence !== 'fictional') {
+    if (
+      !destination.provenance?.sources?.length &&
+      destination.provenance?.confidence !== 'fictional'
+    ) {
       problems.push(`${id}: no provenance source; a new destination must say where it comes from`)
     }
     if (!destination.geo) {
@@ -111,7 +116,9 @@ export function textureProblems(index: ContentIndex): string[] {
       problems.push(`${id}: no dossier at docs/design/dossiers/${slug}.md`)
     }
     if (destination.cast.length < 2) {
-      problems.push(`${id}: ${destination.cast.length} named cast; the destination needs at least 2`)
+      problems.push(
+        `${id}: ${destination.cast.length} named cast; the destination needs at least 2`,
+      )
     }
     for (const characterId of destination.cast) {
       const character = index.characters.get(characterId)
@@ -127,9 +134,7 @@ export function textureProblems(index: ContentIndex): string[] {
         problems.push(`${id}/${characterId}: is not placed in any quarter`)
       }
     }
-    const roads = [...index.routes.values()].filter(
-      (route) => route.from === id || route.to === id,
-    )
+    const roads = [...index.routes.values()].filter((route) => route.from === id || route.to === id)
     for (const road of roads) {
       // A road is a generated deck, not a fixed waypoint stop: it must author the
       // encounter variants its day draw can show.
@@ -138,11 +143,15 @@ export function textureProblems(index: ContentIndex): string[] {
       }
     }
     if (destination.market.goods.length < 3) {
-      problems.push(`${id}: ${destination.market.goods.length} market rows, so the market is a stub`)
+      problems.push(
+        `${id}: ${destination.market.goods.length} market rows, so the market is a stub`,
+      )
     }
     for (const place of destination.places) {
       if (place.description.trim().length < 40) {
-        problems.push(`${id}/${place.id}: place description is ${place.description.trim().length} characters`)
+        problems.push(
+          `${id}/${place.id}: place description is ${place.description.trim().length} characters`,
+        )
       }
     }
     const entries = [...(destination.day?.events ?? []), ...(destination.night?.events ?? [])]
@@ -170,7 +179,9 @@ export function matrixProblems(index: ContentIndex): string[] {
   const problems: string[] = []
   for (const row of destinationMatrix(index)) {
     if (!row.phase) {
-      problems.push(`destination "${row.destination}" belongs to no phase, so its activities have no pair`)
+      problems.push(
+        `destination "${row.destination}" belongs to no phase, so its activities have no pair`,
+      )
       continue
     }
     if (row.activities < 4) {

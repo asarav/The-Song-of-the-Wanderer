@@ -6,9 +6,7 @@
   "nodes": {
     "broken-hull": {
       "text": "A hull lies against the rocks with its side stove in. The sea goes in and out of it without hurry. There is no one on the deck and no boat near. A crate is wedged in the gap, still tied. The master brings the boat close enough to look and no closer.",
-      "beatArt": [
-        "art.travel.wreckage"
-      ],
+      "beatArt": ["art.travel.wreckage"],
       "choices": [
         {
           "text": "Go aboard.",
@@ -41,9 +39,7 @@
     },
     "floating-cargo": {
       "text": "Bales of goods float ahead of the boat, still lashed two by two. The ropes are good and the knots are someone's work. There is no ship in sight. The master watches them and waits for you to say something, which is its own kind of question.",
-      "beatArt": [
-        "art.travel.two-boats"
-      ],
+      "beatArt": ["art.travel.two-boats"],
       "choices": [
         {
           "text": "Take a bale aboard.",
@@ -80,9 +76,7 @@
     },
     "lost-oar": {
       "text": "An oar comes past the bow, blade up, turning slowly. It is a good oar, and there is a name cut into the loom. The master does not order anyone to take it. The crew look at it and then at the water behind it. The boat has oars enough.",
-      "beatArt": [
-        "art.travel.fishing-hull"
-      ],
+      "beatArt": ["art.travel.fishing-hull"],
       "choices": [
         {
           "text": "Take the oar.",
@@ -112,9 +106,7 @@
     },
     "after": {
       "text": "The wreck falls behind and the crossing takes up its ordinary work. Nobody in the crew says what they think of what you did, which is how they say it. The sea keeps its own account, and the boat keeps its course.",
-      "beatArt": [
-        "art.travel.words"
-      ],
+      "beatArt": ["art.travel.words"],
       "choices": [
         {
           "text": "Go back to your place.",

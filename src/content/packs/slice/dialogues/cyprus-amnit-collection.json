@@ -15,10 +15,7 @@
   "nodes": {
     "yard": {
       "text": "The man who owes her comes into the yard with two servants and a smile he has used before. He does not look at the tally board. Amnit does not stand up.\n\n\"You know why I am here,\" she says. He spreads his hands and smiles. The servants stay by the gate, where the harbor watch can see them and can also see you.",
-      "beatArt": [
-        "art.cyprus.yard",
-        "art.cyprus.copper-board"
-      ],
+      "beatArt": ["art.cyprus.yard", "art.cyprus.copper-board"],
       "choices": [
         {
           "id": "stand-witness",
@@ -83,10 +80,7 @@
     },
     "wavers": {
       "text": "The smile stays, but it has stopped doing any work. He looks at you, then at the board, then at the servants by the gate, who have begun to find the harbor very interesting.\n\n\"A witness,\" he says flatly. Amnit turns the tally so the figures face him and waits with the patience of a woman who has already been paid in worse currencies.",
-      "beatArt": [
-        "art.cyprus.copper-board",
-        "art.cyprus.yard"
-      ],
+      "beatArt": ["art.cyprus.copper-board", "art.cyprus.yard"],
       "choices": [
         {
           "id": "hold-his-eyes",
@@ -159,10 +153,7 @@
     },
     "bluff": {
       "text": "You say it quietly, which is the only way it works. The servants stop looking at the harbor. One of them takes a step back toward the gate, and the man who owes her hears the step.\n\n\"You are a stranger here,\" he says, and it is not quite a question. The harbor watch has turned its head. Amnit has not moved, and the tally board is still waiting.",
-      "beatArt": [
-        "art.cyprus.yard",
-        "art.cyprus.night"
-      ],
+      "beatArt": ["art.cyprus.yard", "art.cyprus.night"],
       "choices": [
         {
           "id": "hold-the-yard",
@@ -257,10 +248,7 @@
     },
     "return": {
       "text": "You come back before the evening tide. The debtor is still in the yard, which means Amnit is still patient, which means the morning has not gone well for him.\n\nShe does not ask where you went. She moves the tally board half an inch toward you and says, \"You are here now.\"",
-      "beatArt": [
-        "art.cyprus.copper-board",
-        "art.ugarit.amnit"
-      ],
+      "beatArt": ["art.cyprus.copper-board", "art.ugarit.amnit"],
       "choices": [
         {
           "id": "stand-now",
@@ -314,10 +302,7 @@
     },
     "done": {
       "text": "The tally is closed. The man leaves with his servants and his smile, which has come back now that the yard is behind him.\n\nAmnit writes the day on her board and does not offer you the board to read. \"It is done,\" she says. \"The rest is the harbor's business.\"",
-      "beatArt": [
-        "art.cyprus.good-copper",
-        "art.cyprus.inn-interior"
-      ],
+      "beatArt": ["art.cyprus.good-copper", "art.cyprus.inn-interior"],
       "choices": [
         {
           "id": "let-it-close",

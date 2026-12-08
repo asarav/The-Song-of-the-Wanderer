@@ -6,9 +6,7 @@
   "title": "The ford price",
   "description": "A woman sells water by the cup and refuses to sell it by the jar. The jar is for the horses.",
   "scope": {
-    "destinations": [
-      "dest.kadesh"
-    ]
+    "destinations": ["dest.kadesh"]
   },
   "conditions": {
     "all": []
@@ -17,11 +15,7 @@
   "major": false,
   "cooldownDays": 7,
   "pool": "market",
-  "tags": [
-    "act1",
-    "kadesh",
-    "market"
-  ],
+  "tags": ["act1", "kadesh", "market"],
   "effects": [
     {
       "flag": "act1.activity.kadesh.market"
@@ -29,9 +23,7 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 destination dossier, general"
-    ],
+    "sources": ["M9 destination dossier, general"],
     "notes": "Destination-specific market activity for Kadesh; invented for play."
   }
 }

@@ -64,7 +64,13 @@ function indexWith(entry: FamilyDef): ContentIndex {
 
 function context(index: ContentIndex): KernelContext {
   const state = newGame({ seed: 'families', location: 'dest.ugarit', day: 0 }, index).state
-  return { state, index, content: createDslContent(index), rng: new RngCursor(state.rng), events: [] }
+  return {
+    state,
+    index,
+    content: createDslContent(index),
+    rng: new RngCursor(state.rng),
+    events: [],
+  }
 }
 
 describe('families and generations', () => {
@@ -123,9 +129,7 @@ describe('families and generations', () => {
     expect(problems).toContain(
       'family "family.test.smithy" generation 1 names unknown character "char.cyprus.nobody"',
     )
-    expect(problems).toContain(
-      'family "family.test.smithy" numbers its generations 1..2; found 3',
-    )
+    expect(problems).toContain('family "family.test.smithy" numbers its generations 1..2; found 3')
     expect(problems).toContain('family "family.test.smithy" generation 3 has no start date')
     expect(problems).toContain(
       'family "family.test.smithy" inheritance "backwards" does not move to a later generation',
@@ -136,9 +140,7 @@ describe('families and generations', () => {
     const problems = validateFamilies(
       indexWith(
         family({
-          inheritance: [
-            { id: 'outside', kind: 'name', from: 'char.ugarit.amnit', to: DESCENDANT },
-          ],
+          inheritance: [{ id: 'outside', kind: 'name', from: 'char.ugarit.amnit', to: DESCENDANT }],
         }),
       ),
     )

@@ -51,7 +51,11 @@ const PRESSURE_LABEL: Record<string, string> = {
   unrest: 'Unrest at the port',
 }
 
-function languageFactor(state: GameState, destinationId: string, index: ContentIndex): HazardFactor | null {
+function languageFactor(
+  state: GameState,
+  destinationId: string,
+  index: ContentIndex,
+): HazardFactor | null {
   const languages = index.destinations.get(destinationId)?.languages ?? []
   if (languages.length === 0) return null
 
@@ -83,7 +87,11 @@ function healthFactor(state: GameState, index: ContentIndex): HazardFactor | nul
   return { label: 'Health and reserve', delta: Math.min(12, delta) }
 }
 
-function tiesFactor(state: GameState, destinationId: string, index: ContentIndex): HazardFactor | null {
+function tiesFactor(
+  state: GameState,
+  destinationId: string,
+  index: ContentIndex,
+): HazardFactor | null {
   let ties = 0
   for (const [characterId, relationship] of Object.entries(state.narrative.relationships)) {
     if (relationship.trust < 2) continue

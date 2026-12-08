@@ -23,7 +23,8 @@ The current model already has most of the machinery:
 - storylets with conditions, scopes and cooldowns;
 - situations with three routes and an exit (ADR-0040, ADR-0041, ADR-0044);
 - reserve, language tiers, knacks, relationships, standing, gear and silver;
-- provisions and the grain/water costs of a passage;
+- provisions and the grain/water costs of a passage (the grain-provision line is
+  historical; ADR-0080 now makes grain last-resort cargo);
 - contracts, promises, obligations, arcs, journal entries and knowledge.
 
 What is missing is a settled grammar that joins them into a journey, and a clear player-

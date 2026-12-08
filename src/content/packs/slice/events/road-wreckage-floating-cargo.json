@@ -7,11 +7,7 @@
   "description": "Bales of goods float ahead of the boat, still lashed two by two.",
   "archetype": "archetype.wreckage",
   "variant": "floating-cargo",
-  "ground": [
-    "coast",
-    "open-water",
-    "approach"
-  ],
+  "ground": ["coast", "open-water", "approach"],
   "conditions": {
     "all": []
   },
@@ -19,10 +15,7 @@
   "major": false,
   "cooldownDays": 3,
   "pool": "road",
-  "tags": [
-    "sea",
-    "cargo"
-  ],
+  "tags": ["sea", "cargo"],
   "scene": "dlg.road.wreckage",
   "sceneNode": "floating-cargo",
   "place": "anywhere",

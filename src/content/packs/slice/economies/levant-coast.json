@@ -5,7 +5,14 @@
   "name": "The Levantine coast",
   "region": "region.levant",
   "currency": "currency.silver-levant",
-  "produces": ["good.grain", "good.olive-oil", "good.wine", "good.cedar", "good.pottery", "good.textile"],
+  "produces": [
+    "good.grain",
+    "good.olive-oil",
+    "good.wine",
+    "good.cedar",
+    "good.pottery",
+    "good.textile"
+  ],
   "consumes": ["good.copper", "good.tin", "good.incense"],
   "bands": [
     { "good": "good.grain", "min": 3, "max": 6 },

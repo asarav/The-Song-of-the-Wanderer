@@ -20,9 +20,7 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Ugarit harbor administration, general"
-    ],
+    "sources": ["Ugarit harbor administration, general"],
     "notes": "Hannu's night watch and the warehouse counting are invented; the harbor setting is plausible."
   },
   "nodes": {
@@ -108,10 +106,7 @@
     },
     "again": {
       "text": "The lamp comes up, finds your face, and goes on down the mole.\n\n\"Still walking,\" Hannu says. \"So am I. The difference is that I am paid for it.\" He stops at the last hull and holds the lamp low. \"Tell me the truth. Does the gate look smaller at night, or is it the lamp?\"",
-      "beatArt": [
-        "art.ugarit.night",
-        "art.ugarit.hannu"
-      ],
+      "beatArt": ["art.ugarit.night", "art.ugarit.hannu"],
       "choices": [
         {
           "text": "Walk with him as far as the last hull.",
@@ -123,10 +118,7 @@
     },
     "again-walked": {
       "text": "Hannu lifts the lamp before you have decided to speak, and this time he does not move on at once.\n\n“You walked,” Hannu says. “So did I. The gate does not look smaller in the dark. You are just tired enough to see it straight.” He holds the lamp lower. “Go on. I will remember that you did not ask me for anything.”",
-      "beatArt": [
-        "art.ugarit.night",
-        "art.ugarit.hannu"
-      ],
+      "beatArt": ["art.ugarit.night", "art.ugarit.hannu"],
       "choices": [
         {
           "text": "Walk back to the inn.",

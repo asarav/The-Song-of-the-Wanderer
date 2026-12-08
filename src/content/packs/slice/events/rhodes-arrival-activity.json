@@ -6,9 +6,7 @@
   "title": "Two winds",
   "description": "One harbor is sheltered and full of rope; the other takes the wind straight on, and the boats there sit differently. A ropewalker on the strand measures you with the same look he gives a cable that has lain out too long.",
   "scope": {
-    "destinations": [
-      "dest.rhodes"
-    ]
+    "destinations": ["dest.rhodes"]
   },
   "conditions": {
     "all": [
@@ -23,11 +21,7 @@
   "major": false,
   "once": true,
   "pool": "arrival",
-  "tags": [
-    "act1",
-    "rhodes",
-    "arrival"
-  ],
+  "tags": ["act1", "rhodes", "arrival"],
   "effects": [
     {
       "flag": "act1.arrival.rhodes"
@@ -35,9 +29,7 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 destination dossier, general"
-    ],
+    "sources": ["M9 destination dossier, general"],
     "notes": "Destination-specific arrival activity for Rhodes; invented for play."
   }
 }

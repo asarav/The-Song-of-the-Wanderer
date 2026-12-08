@@ -14,7 +14,7 @@ import { isBorn } from './families'
 import { placementOn } from './itinerary'
 import { remember, runReactions } from './reactions'
 import { openingNode } from './dialogue'
-import type { ArcState, GameState } from '../state'
+import { markArcPresented, type ArcState, type GameState } from '../state'
 import type { KernelContext } from '../kernel'
 import { tryParseDate } from '../time'
 
@@ -73,6 +73,9 @@ export function dueBeats(state: GameState, index: ContentIndex, ctx?: KernelCont
       continue
     }
     const last = state.narrative.storyletCooldowns[`${arc.id}:${beat.id}`]
+    // A `once` beat has already said what it has to say. Without this, a terminal beat
+    // such as a settled count would be offered again on every later day pass.
+    if (beat.once && last !== undefined) continue
     if (last !== undefined && state.calendar.day <= last + (beat.cooldownDays ?? 0)) continue
     due.push({ arc, beat, owner: arc.owner, present: ownerIsHere(state, arc.owner, index) })
   }
@@ -123,11 +126,50 @@ function nextBeat(arc: ArcDef, beat: BeatDef, ctx?: KernelContext): BeatDef | nu
   return null
 }
 
+/** Whether a beat is one of the arc's authored endings. */
+function isEnding(arc: ArcDef, beatId: string): boolean {
+  return [...arc.resolutionStates, ...arc.failureStates].some((ending) => ending.beat === beatId)
+}
+
+/**
+ * A scene that has just closed can author its own consequence. When the next step is the
+ * arc's ending and its owner is standing there, present it in the same moment rather than
+ * waiting for the next day's director pass: a choice that costs a line of state is not yet
+ * a choice the player can feel. Mid-arc beats keep their authored day gate, so this does
+ * not chain a whole arc in one sitting.
+ */
+export function presentChainedEnding(ctx: KernelContext): boolean {
+  let presented = false
+  for (const runtime of Object.values(ctx.state.narrative.arcStates)) {
+    if (runtime.visibility !== 'player-present') continue
+    const arc = ctx.index.arcs.get(runtime.arc)
+    if (!arc) continue
+    const beat = arc.beats.find((entry) => entry.id === runtime.current)
+    if (!beat) continue
+
+    const following = nextBeat(arc, beat, ctx)
+    runtime.visibility = 'offscreen'
+    if (!following) continue
+    runtime.current = following.id
+    if (presented || ctx.state.narrative.pending) continue
+    if (!isEnding(arc, following.id) || !following.scene) continue
+    if (!ownerIsHere(ctx.state, arc.owner, ctx.index)) continue
+
+    const due: DueBeat = { arc, beat: following, owner: arc.owner, present: true }
+    if (advanceBeat(ctx, due, ctx.state.calendar.day)) presented = true
+  }
+  return presented
+}
+
 /**
  * Advance one due beat. A present beat waits in the queue; an absent one resolves now and
  * reports through its effects. Returns whether anything advanced.
  */
-export function advanceBeat(ctx: KernelContext, due: DueBeat, today = ctx.state.calendar.day): boolean {
+export function advanceBeat(
+  ctx: KernelContext,
+  due: DueBeat,
+  today = ctx.state.calendar.day,
+): boolean {
   const runtime = ctx.state.narrative.arcStates[due.arc.id]
   if (!runtime) return false
   const following = nextBeat(due.arc, due.beat, ctx)
@@ -136,11 +178,15 @@ export function advanceBeat(ctx: KernelContext, due: DueBeat, today = ctx.state.
   if (due.present) {
     const dialogue = ctx.index.dialogues.get(due.beat.scene)
     const node = dialogue ? openingNode(ctx, dialogue) : undefined
-    ctx.state.narrative.pending = { kind: 'dialogue', dialogue: due.beat.scene, node: node ?? 'start' }
+    ctx.state.narrative.pending = {
+      kind: 'dialogue',
+      dialogue: due.beat.scene,
+      node: node ?? 'start',
+    }
     // The beat is not finished until its scene is. If the player walks away, the
     // director can offer the same beat again instead of advancing past a decision
     // the scene never made.
-    runtime.visibility = 'player-present'
+    markArcPresented(runtime)
   } else {
     if (due.beat.effects) applyEffects(due.beat.effects, ctx)
     runtime.visibility = 'offscreen'
@@ -179,7 +225,8 @@ export function runDirector(ctx: KernelContext): number {
     const beat = arc?.beats.find((entry) => entry.id === runtime.current)
     const pending = ctx.state.narrative.pending
     const leavingPresentedScene =
-      !pending || (pending.kind === 'dialogue' && beat !== undefined && pending.dialogue !== beat.scene)
+      !pending ||
+      (pending.kind === 'dialogue' && beat !== undefined && pending.dialogue !== beat.scene)
     if (runtime.visibility === 'player-present' && leavingPresentedScene) {
       if (arc && beat) {
         const following = nextBeat(arc, beat, ctx)
@@ -207,11 +254,7 @@ export function runDirector(ctx: KernelContext): number {
 }
 
 /** An arc whose current beat has no authored step and no ending is stranded, not paused. */
-export function markStranded(
-  state: GameState,
-  index: ContentIndex,
-  ctx?: KernelContext,
-): string[] {
+export function markStranded(state: GameState, index: ContentIndex, ctx?: KernelContext): string[] {
   const stranded: string[] = []
   for (const [id, runtime] of Object.entries(state.narrative.arcStates)) {
     const arc = index.arcs.get(id)
@@ -236,7 +279,12 @@ export function markStranded(
 }
 
 /** Whether the owner's belief makes a reaction rule apply, when the rule names a belief. */
-export function believes(state: GameState, character: string, fact: string, belief: string): boolean {
+export function believes(
+  state: GameState,
+  character: string,
+  fact: string,
+  belief: string,
+): boolean {
   const memory = state.narrative.characterStates[character]?.memory
   if (!memory) return false
   return memory.believes[fact] === belief

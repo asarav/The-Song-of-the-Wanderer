@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.mycena.klymenos
+dialogue: { { dialogue } }
 ---
 
 # dlg.mycena.klymenos — conversation card

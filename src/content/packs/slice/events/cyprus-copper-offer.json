@@ -5,9 +5,7 @@
   "kind": "local",
   "title": "Kinyras makes an offer",
   "scope": {
-    "destinations": [
-      "dest.cyprus"
-    ]
+    "destinations": ["dest.cyprus"]
   },
   "conditions": {
     "itemAtLeast": {

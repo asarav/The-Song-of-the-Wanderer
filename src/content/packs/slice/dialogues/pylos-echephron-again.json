@@ -7,9 +7,7 @@
   "nodes": {
     "return": {
       "text": "Echephron has the record tablet open and the ship's two names written on separate slips. \"You came back,\" he says. \"The first entry is not false. It is only one of the names the harbor uses.\"",
-      "beatArt": [
-        "art.pylos.echephron"
-      ],
+      "beatArt": ["art.pylos.echephron"],
       "choices": [
         {
           "id": "enter-both-names",

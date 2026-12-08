@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.pylos.echephron
+dialogue: { { dialogue } }
 ---
 
 # dlg.pylos.echephron — conversation card

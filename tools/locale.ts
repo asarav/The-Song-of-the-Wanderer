@@ -61,7 +61,11 @@ export function extractLocale(index: ContentIndex): Record<string, string> {
       for (const [choiceIndex, choice] of node.choices.entries()) {
         const choiceKey = choice.id ?? String(choiceIndex)
         text(choice.text, `dialogue.${entity.id}.${nodeId}.${choiceKey}.text`, out)
-        text(choice.unavailableNote, `dialogue.${entity.id}.${nodeId}.${choiceKey}.unavailable`, out)
+        text(
+          choice.unavailableNote,
+          `dialogue.${entity.id}.${nodeId}.${choiceKey}.unavailable`,
+          out,
+        )
       }
     }
   }
@@ -72,7 +76,11 @@ export function extractLocale(index: ContentIndex): Record<string, string> {
       text(role, `character.${entity.id}.role.${indexInList}`, out)
     }
     for (const [indexInList, want] of (entity.wants ?? []).entries()) {
-      text(typeof want === 'string' ? want : want.text, `character.${entity.id}.want.${indexInList}`, out)
+      text(
+        typeof want === 'string' ? want : want.text,
+        `character.${entity.id}.want.${indexInList}`,
+        out,
+      )
     }
     for (const [indexInList, fear] of (entity.fears ?? []).entries()) {
       text(fear, `character.${entity.id}.fear.${indexInList}`, out)
@@ -215,7 +223,9 @@ async function main(): Promise<void> {
   if (write) {
     await mkdir(dirname(LOCALE_FILE), { recursive: true })
     await writeFile(LOCALE_FILE, `${JSON.stringify(expected, null, 2)}\n`)
-    process.stdout.write(`locale:extract - wrote ${Object.keys(expected).length} keys to ${LOCALE_FILE}\n`)
+    process.stdout.write(
+      `locale:extract - wrote ${Object.keys(expected).length} keys to ${LOCALE_FILE}\n`,
+    )
     return
   }
 
@@ -230,7 +240,9 @@ async function main(): Promise<void> {
     process.stdout.write(`${JSON.stringify({ ok: problems.length === 0, problems }, null, 2)}\n`)
   } else {
     for (const problem of problems) process.stdout.write(`locale:check ${problem}\n`)
-    process.stdout.write(`locale:check - ${Object.keys(expected).length} keys, ${problems.length} problems\n`)
+    process.stdout.write(
+      `locale:check - ${Object.keys(expected).length} keys, ${problems.length} problems\n`,
+    )
   }
   if (problems.length > 0) process.exitCode = 1
 }

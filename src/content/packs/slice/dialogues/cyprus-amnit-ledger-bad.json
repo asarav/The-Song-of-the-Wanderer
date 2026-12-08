@@ -52,10 +52,7 @@
           "outcome": "You offer to stand for her another time."
         }
       ],
-      "beatArt": [
-        "art.cyprus.yard",
-        "art.ugarit.amnit"
-      ]
+      "beatArt": ["art.cyprus.yard", "art.ugarit.amnit"]
     },
     "yard": {
       "text": "Amnit is weighing copper when you find her. She does not stop.\n\n\"I collected it myself,\" she says. \"In person, as I said. It went badly, as I said it would.\" She turns a jar so the mark faces the wall. \"You were not there. I am not asking why. I have stopped asking people why.\"\n\nShe weighs the next lot before she speaks again. \"The name is still good. That is what I have. Do not mistake it for a door.\"",
@@ -83,11 +80,7 @@
           "next": null
         }
       ],
-      "beatArt": [
-        "art.cyprus.kinyras",
-        "art.ugarit.archive",
-        "art.cyprus.night"
-      ]
+      "beatArt": ["art.cyprus.kinyras", "art.ugarit.archive", "art.cyprus.night"]
     }
   },
   "provenance": {

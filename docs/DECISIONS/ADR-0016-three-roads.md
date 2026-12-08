@@ -24,14 +24,15 @@ every future tuning change a three-way decision.
   rebalanced; every earlier save opens there.
 - **A mode changes three starting/parametric values only:**
 
-  | Mode | Starting silver | Starting reserve | Road-risk shift |
-  |---|---:|---:|---:|
-  | Gentle | 60 | 8 | −8 |
-  | Wanderer | 40 | 8 | 0 |
-  | Perilous | 24 | 6 | +10 |
+  | Mode     | Starting silver | Starting reserve | Road-risk shift |
+  | -------- | --------------: | ---------------: | --------------: |
+  | Gentle   |              60 |                8 |              −8 |
+  | Wanderer |              40 |                8 |               0 |
+  | Perilous |              24 |                6 |             +10 |
 
   The opening Ugarit–Cyprus coastal crossing therefore reads **12% / 20% / 30%**; open
   water reads **17% / 25% / 35%**.
+
 - **The mode is persisted in `meta.difficulty`.** It is not a derived view and it is not
   duplicated in the player state. The Status screen reads it through `deriveSelf` and the
   roads screen includes the shift among the hazard factors.

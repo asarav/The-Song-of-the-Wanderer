@@ -5,17 +5,11 @@
   "name": "Anna",
   "culture": "culture.anatolia.hittite",
   "pronunciation": "AH-nah",
-  "languages": [
-    "lang.hittite"
-  ],
+  "languages": ["lang.hittite"],
   "home": "dest.hattusa",
   "tier": "local",
-  "roles": [
-    "bread seller"
-  ],
-  "presence": [
-    "dest.hattusa"
-  ],
+  "roles": ["bread seller"],
+  "presence": ["dest.hattusa"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],

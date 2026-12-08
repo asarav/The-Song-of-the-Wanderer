@@ -5,9 +5,7 @@
   "kind": "local",
   "title": "Arrival at Byblos",
   "scope": {
-    "destinations": [
-      "dest.byblos"
-    ]
+    "destinations": ["dest.byblos"]
   },
   "conditions": {
     "all": [
@@ -23,6 +21,11 @@
   "once": true,
   "effects": [
     {
+      "journal": {
+        "entry": "journal.slice.byblos-arrival"
+      }
+    },
+    {
       "flag": "act1.seen.byblos"
     },
     {
@@ -31,9 +34,7 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 road-opening research pass; destination dossier is draft"
-    ],
-    "notes": "Arrival bookkeeping is authored for play; the place is documented in its dossier."
+    "sources": ["M9 road-opening research pass; destination dossier is draft"],
+    "notes": "Arrival bookkeeping and landfall journal are authored for play; the place is documented in its dossier."
   }
 }

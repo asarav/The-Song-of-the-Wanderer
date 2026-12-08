@@ -2,11 +2,13 @@
 
 Everything a drafting pass needs, and nothing else. Write to this packet; if the packet
 is missing what you need, the brief is wrong and should be rebuilt, not supplemented.
+
 ## Story
 
 Story: `the-short-hymn`
 
 ### Premise
+
 The palace has sent a shorter version of the feast hymn. The short version cuts the four
 lines that carry the name Ninshubur — the name from the east that Belet already explained
 to the player. Her sister sang the long version at her funeral a year ago. On the last
@@ -14,6 +16,7 @@ rehearsal before the feast, Belet sings both and asks which the goddess would he
 feast happens off-stage; the story is the choice, not the performance.
 
 ### Reader
+
 Assume the player has already heard the name Ninshubur explained in the mystery scene and
 remembers that it would not leave Belet. The story must teach: the feast is close; the
 palace has sent its own version; the short version removes four specific lines; the long
@@ -23,12 +26,14 @@ before choosing: the short one keeps the temple's peace and loses the name; the 
 keeps the name and risks the temple's displeasure.
 
 ### Beginning, middle, end
+
 Beginning: Belet states the palace's version and her part in it. Middle: she sings both,
 short then long, and the missing lines are audible as a room opening. End: she asks the
 player to choose. The player can keep the name, cut it, or refuse; a refusal becomes the
 short version by her own decision. The feast is never shown.
 
 ### Character arcs
+
 Belet wants the feast sung properly and wants to know why the name will not leave her.
 She believes the temple's version is easier and her sister's is a reason, and she cannot
 tell which of those should win. She does not resolve the name's meaning. What changes is
@@ -120,16 +125,19 @@ Stakes: The feast and her sister's memory
 ## Three approved pages
 
 ### charcoal-yard
+
 Why it is the standard: The tightest example of stakes that are domestic rather than dramatic: a child's pride, a workshop's fuel, and a stranger who can help by not helping.
 
 > The girl comes across the yard with the basket against her chest and her chin up. Ada watches from the forge without moving. "She will drop it," Ada says, "or she will not. It is her basket."
 
 ### smithy-word
+
 Why it is the standard: Learning a word by being laughed at. The vocabulary the game teaches arrives inside a joke, never as a glossary.
 
 > She says it twice, slowly, and then laughs at your face. "You will not need it. Nobody buys a three-legged stand twice." The girl says it again, quieter, and Ada pretends not to hear, which is as good as saying she is pleased.
 
 ### sibtu-settle
+
 Why it is the standard: The five shekels change hands in three sentences and the register does not rise. The slice's clearest proof that a resolution can be quiet.
 
 > "You sold it, then." She sets the shuttle down and holds out her hand, palm up, as if the price were a weight she could check. "Five. **The market gives five**, and I am not asking for more than the market."

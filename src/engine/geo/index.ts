@@ -16,6 +16,7 @@ import {
   GEO_ROADS,
   GEO_TERRAIN,
 } from './data'
+export { smoothClosedPath, smoothClosedShape, type SketchPoint } from './curve'
 
 export { GEO_EXTENT, GEO_LAKES, GEO_TERRAIN }
 

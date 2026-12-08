@@ -33,6 +33,7 @@ import {
 } from '../src/engine/views'
 import type { DomainEvent } from '../src/engine/kernel'
 import { RngCursor } from '../src/engine/rng'
+import { readUiSource } from '../src/ui/sourceText'
 import { loadContent } from './simulate'
 
 const problems: string[] = []
@@ -90,7 +91,8 @@ for (const crime of crimes) {
   if (crime.provenance.confidence !== 'fictional' && crime.provenance.sources.length === 0) {
     bad(`${crime.id} carries no source for a ${crime.provenance.confidence} claim`)
   }
-  if (!index.factions.has(crime.faction)) bad(`${crime.id} names an unknown faction ${crime.faction}`)
+  if (!index.factions.has(crime.faction))
+    bad(`${crime.id} names an unknown faction ${crime.faction}`)
   if (!index.conflicts.has(crime.response.encounter)) {
     bad(`${crime.id} names an unknown guard response ${crime.response.encounter}`)
   }
@@ -124,7 +126,7 @@ if (!steal) bad('no theft is authored')
 
 // The surface is not an orphan: every authored crime must be reachable from a place
 // or a wild scene, carrying its authored requirement, risk and payoff.
-const app = readFileSync('src/ui/App.tsx', 'utf8')
+const app = readUiSource()
 if (!app.includes("type: 'crime'")) bad('the app never dispatches a crime')
 if (!app.includes('<CrimeOffers')) bad('the app renders no crime offers')
 if (!app.includes('view.crimes')) bad('the destination surface does not read its crime offers')
@@ -205,9 +207,7 @@ if (forest) {
     variant: forest.variants[0]?.id ?? forest.id,
     taken: 0,
   }
-  if (
-    wildCrimeOffers(port, index).some((view) => view.id === 'crime.ugarit.market-steal')
-  ) {
+  if (wildCrimeOffers(port, index).some((view) => view.id === 'crime.ugarit.market-steal')) {
     bad('the market theft is offered in the wild')
   }
 }
@@ -278,7 +278,8 @@ if (steal) {
   second.player.reputation[steal.faction] = 'trusted'
   const firstRun = attempt(first, steal.id)
   const secondRun = attempt(second, steal.id)
-  if (JSON.stringify(first) !== JSON.stringify(second)) bad('the same seed did not replay the theft')
+  if (JSON.stringify(first) !== JSON.stringify(second))
+    bad('the same seed did not replay the theft')
   if (JSON.stringify(firstRun.events) !== JSON.stringify(secondRun.events)) {
     bad('the same seed did not replay the theft events')
   }
@@ -385,10 +386,7 @@ const canon = (value: unknown): unknown =>
 const design = readFileSync('docs/design/crime.md', 'utf8')
 if (!design.includes('## 7. Scenario')) bad('docs/design/crime.md has no authored scenario')
 if (!design.includes('crime:audit')) bad('docs/design/crime.md does not name the gate')
-const adr = readFileSync(
-  'docs/DECISIONS/ADR-0065-crime-is-authored-and-consequential.md',
-  'utf8',
-)
+const adr = readFileSync('docs/DECISIONS/ADR-0065-crime-is-authored-and-consequential.md', 'utf8')
 if (!adr.includes('ADR-0065')) bad('ADR-0065 is missing or not named')
 if (!adr.includes('crime:audit')) bad('ADR-0065 does not name the gate')
 const doc = design

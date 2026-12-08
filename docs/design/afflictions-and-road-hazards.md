@@ -57,21 +57,21 @@ by time alone. It is removed by a place, a person, an item or a rite.
 
 Persisted state is only `{id, sinceDay, source?}`. The definition, prose and remedies are
 content. A condition is either present or absent; it is not a bar that drains
-continuously, and there is no hidden arithmetic in the UI. M9b's Food and Water are
+continuously, and there is no hidden arithmetic in the UI. The road's Food and Water are
 day-counts spent at leg boundaries, not affliction meters: when either reaches zero, the
 authored condition `aff.hunger` or `aff.thirst` is inflicted and the next leg shows its
 cost.
 
 The six authored conditions in the core pack:
 
-| Id | Kind | Severity | Cured by |
-|---|---|---|---|
-| `aff.thirst` | thirst | light | town, water |
-| `aff.hunger` | hunger | light | town, food |
-| `aff.wound` | wound | grave | rest, healer |
-| `aff.fever` | fever | grave | rest, healer |
-| `aff.poison` | poison | grave | antidote, healer |
-| `aff.curse` | curse | grave | shrine |
+| Id           | Kind   | Severity | Cured by         |
+| ------------ | ------ | -------- | ---------------- |
+| `aff.thirst` | thirst | light    | town, water      |
+| `aff.hunger` | hunger | light    | town, food       |
+| `aff.wound`  | wound  | grave    | rest, healer     |
+| `aff.fever`  | fever  | grave    | rest, healer     |
+| `aff.poison` | poison | grave    | antidote, healer |
+| `aff.curse`  | curse  | grave    | shrine           |
 
 The world currently inflicts thirst, hunger, wound and fever on the road. Poison and curse
 are authored and supported by the engine but have no slice source yet; they are waiting
@@ -102,12 +102,12 @@ Every command that moves the calendar derives a report from the afflictions befo
 after it (`src/engine/views/day.ts`). It is presentation only: nothing new is saved, and
 there is no hidden condition meter. The report classifies each condition:
 
-| Before | After | Line | Report |
-|---|---|---|---|
-| absent | present | `onset` | **worse** |
-| present | present | `daily` | **same** |
-| present | absent | `recovery` | **better** |
-| one arrives while another lifts | both | both | **mixed** |
+| Before                          | After   | Line       | Report     |
+| ------------------------------- | ------- | ---------- | ---------- |
+| absent                          | present | `onset`    | **worse**  |
+| present                         | present | `daily`    | **same**   |
+| present                         | absent  | `recovery` | **better** |
+| one arrives while another lifts | both    | both       | **mixed**  |
 
 The day note shows the count of days, the new date, a short headline and up to four
 condition lines; it stays on screen longer than a bare date. A three-day Rest reports once
@@ -140,17 +140,17 @@ A route may author:
 
 The displayed chance is derived, never stored:
 
-| Factor | Delta |
-|---|---|
-| Route risk | low 0 · moderate +4 · high +8 |
-| Mode | authored `hazardModifier` (coastal 0, open water +5) |
-| Destination language | unfamiliar +5 · basic +2 · conversational 0 · fluent −2 · deep −4 |
-| Known destinations beyond the first two | −1 each, capped at −5 |
-| Local ties | −3 per trusted character with a home at the destination, capped at −6 |
-| Active afflictions | +2 each; grave conditions +5 |
-| Low reserve (< 3) | +5 |
-| Route marked risky | +5 |
-| Destination pressure | war +8 · famine +6 · disease +6 · unrest +4 |
+| Factor                                  | Delta                                                                 |
+| --------------------------------------- | --------------------------------------------------------------------- |
+| Route risk                              | low 0 · moderate +4 · high +8                                         |
+| Mode                                    | authored `hazardModifier` (coastal 0, open water +5)                  |
+| Destination language                    | unfamiliar +5 · basic +2 · conversational 0 · fluent −2 · deep −4     |
+| Known destinations beyond the first two | −1 each, capped at −5                                                 |
+| Local ties                              | −3 per trusted character with a home at the destination, capped at −6 |
+| Active afflictions                      | +2 each; grave conditions +5                                          |
+| Low reserve (< 3)                       | +5                                                                    |
+| Route marked risky                      | +5                                                                    |
+| Destination pressure                    | war +8 · famine +6 · disease +6 · unrest +4                           |
 
 The raw value is clamped to 5–60%. On **Wanderer**, the opening Ugarit–Cyprus coastal crossing is exactly **20%**: base 14,
 moderate crossing +4, basic Akkadian +2. Open water is 25%. The three run-wide modes shift
@@ -239,7 +239,7 @@ outcome table. None needs a second hidden difficulty number.
 - No per-day condition tick. A condition persists until treated; it does not silently
   worsen on a timer.
 - No random death and no forced game over.
-- No combat, combat HP, attack roll or wound locations. M9b's Health is a consequence
+- No combat, combat HP, attack roll or wound locations. The road's Health is a consequence
   track, not a fight pool.
 - No generic "medicine" item yet. `healer` and `antidote` are tags; the item that carries
   an antidote is future content.

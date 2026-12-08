@@ -7,11 +7,7 @@
   "description": "Fog comes off the headland and takes the boat whole.",
   "archetype": "archetype.weather",
   "variant": "fog-bank",
-  "ground": [
-    "coast",
-    "open-water",
-    "approach"
-  ],
+  "ground": ["coast", "open-water", "approach"],
   "conditions": {
     "all": []
   },
@@ -19,11 +15,7 @@
   "major": false,
   "cooldownDays": 3,
   "pool": "road",
-  "tags": [
-    "weather",
-    "sea",
-    "fog"
-  ],
+  "tags": ["weather", "sea", "fog"],
   "scene": "dlg.road.weather",
   "sceneNode": "fog-bank",
   "place": "anywhere",

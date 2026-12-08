@@ -5,10 +5,7 @@
   "name": "The shrine above the harbor",
   "religion": "religion.cyprus.harbour",
   "place": "act.cyprus.harbour",
-  "powers": [
-    "power.cyprus.great-goddess",
-    "power.cyprus.smith"
-  ],
+  "powers": ["power.cyprus.great-goddess", "power.cyprus.smith"],
   "practices": [
     {
       "id": "practice.cyprus.shrine.figures",
@@ -24,9 +21,7 @@
   "secrecy": "reserved",
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Late Cypriot figurine and sanctuary evidence, general"
-    ],
+    "sources": ["Late Cypriot figurine and sanctuary evidence, general"],
     "notes": "Votive figures at a harbor shrine are plausible; the shrine, its priestess and this shelf are invented."
   }
 }

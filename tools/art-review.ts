@@ -237,9 +237,7 @@ export function check(
       const standalone = standalonePlate(against.passage)
       if (standalone !== null) {
         if (standalone !== id) {
-          errors.push(
-            `${id}: a standalone review must name its own plate, not ${against.passage}`,
-          )
+          errors.push(`${id}: a standalone review must name its own plate, not ${against.passage}`)
         }
         if (!plates.has(standalone)) {
           errors.push(`${id}: standalone review names missing plate ${standalone}`)
@@ -275,9 +273,7 @@ export function check(
   for (const passage of rows.values()) {
     for (const id of passage.beatArt ?? []) {
       if (!reviewed.has(id) && !backlog.has(id)) {
-        errors.push(
-          `${id}: beat plate in ${passage.key} has no review and is not legacy debt`,
-        )
+        errors.push(`${id}: beat plate in ${passage.key} has no review and is not legacy debt`)
         continue
       }
       const review = reviews[id]
@@ -315,9 +311,7 @@ export function sheet(key: string, rows: Map<string, Passage>, catalog: Catalog)
 }
 
 async function main(): Promise<void> {
-  const catalog = JSON.parse(
-    await readFile('content/art-reviews.json', 'utf8'),
-  ) as Catalog
+  const catalog = JSON.parse(await readFile('content/art-reviews.json', 'utf8')) as Catalog
   const index = await loadContent()
   const rows = passages(index)
 

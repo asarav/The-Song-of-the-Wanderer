@@ -29,6 +29,7 @@ export interface AudioAsset {
   src: string
   title: string
   loop: boolean
+  duration: number
   volume: number
   environment: string | null
   layers: string[]
@@ -89,12 +90,12 @@ const PREGAME_SCREENS = new Set(['title', 'new', 'prologue', 'world', 'credits']
 
 export interface GameAudioInput {
   screen: string
-  destinationId?: string | null
-  placeId?: string | null
+  destinationId?: string | null | undefined
+  placeId?: string | null | undefined
   /** A scene opened by a night encounter is still after dark. */
-  atNight?: boolean
+  atNight?: boolean | undefined
   /** Between one coast and the next: the sea bed belongs to the crossing, not the port. */
-  travelling?: boolean
+  travelling?: boolean | undefined
 }
 
 export interface GameAudio {

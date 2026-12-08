@@ -606,7 +606,13 @@ export function findEventEnvelopeIssues(index: ContentIndex): ContentIssue[] {
   }
 
   const scoped = (event: {
-    scope?: { destinations?: string[]; routes?: string[]; waypoints?: string[] }
+    scope?:
+      | {
+          destinations?: string[] | undefined
+          routes?: string[] | undefined
+          waypoints?: string[] | undefined
+        }
+      | undefined
   }): boolean =>
     Boolean(
       event.scope?.destinations?.length ||
@@ -694,17 +700,23 @@ export async function findDialogueDodIssues(index: ContentIndex): Promise<Conten
   }
 
   // A scene named by an event a route deck can draw is reachable in play even when no
-  // checked-in scenario has happened to draw it yet: the deck is the path.
-  const deckScenes = new Set<string>()
+  // checked-in scenario has happened to draw it yet: the deck is the path. A landfall
+  // scene is the same fact: the destination's onArrival event is what the engine applies.
+  const reachableScenes = new Set<string>()
   for (const route of index.routes?.values() ?? []) {
     for (const entry of route.encounters) {
       const event = index.events?.get(entry.event)
-      if (event?.scene) deckScenes.add(event.scene)
+      if (event?.scene) reachableScenes.add(event.scene)
     }
+  }
+  for (const destination of index.destinations?.values() ?? []) {
+    const event = destination.onArrival ? index.events?.get(destination.onArrival) : undefined
+    if (event?.scene) reachableScenes.add(event.scene)
   }
 
   for (const dialogue of index.dialogues.values()) {
-    const reached = deckScenes.has(dialogue.id) || sceneText.some((text) => text.includes(dialogue.id))
+    const reached =
+      reachableScenes.has(dialogue.id) || sceneText.some((text) => text.includes(dialogue.id))
     if (!reached && !baselined.has(dialogue.id)) {
       issues.push({
         level: 'error',

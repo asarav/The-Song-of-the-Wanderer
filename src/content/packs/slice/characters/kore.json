@@ -5,14 +5,10 @@
   "name": "Kore",
   "pronunciation": "KOR-ay",
   "culture": "culture.aegean.palace",
-  "languages": [
-    "lang.mycenean-greek"
-  ],
+  "languages": ["lang.mycenean-greek"],
   "home": "dest.knossos",
   "tier": "recurring",
-  "roles": [
-    "wool factor"
-  ],
+  "roles": ["wool factor"],
   "dialogue": "dlg.knossos.kore",
   "wants": [
     {
@@ -22,22 +18,13 @@
       "scene": "dlg.knossos.kore"
     }
   ],
-  "fears": [
-    "the palace will count her rooms and find them short"
-  ],
+  "fears": ["the palace will count her rooms and find them short"],
   "contradiction": "She counts for the palace and keeps a private mark in the corner.",
   "voice": {
     "register": "Wool factor: exact, tired, counts aloud.",
-    "address": [
-      "you"
-    ],
-    "tics": [
-      "turning the tally board toward the light"
-    ],
-    "avoid": [
-      "grand statements",
-      "confession"
-    ],
+    "address": ["you"],
+    "tics": ["turning the tally board toward the light"],
+    "avoid": ["grand statements", "confession"],
     "sampleLines": [
       "Forty on the tag. Thirty-eight in the fold.",
       "The palace pays for wool, not for excuses.",
@@ -46,18 +33,13 @@
     "maxSentenceWords": 18
   },
   "ties": [],
-  "presence": [
-    "dest.knossos"
-  ],
+  "presence": ["dest.knossos"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],
     "notes": "Invented recurring wool factor at dest.knossos; supports the M9 road texture."
   },
-  "appearances": [
-    "dlg.knossos.kore",
-    "dlg.knossos.kore.again"
-  ],
+  "appearances": ["dlg.knossos.kore", "dlg.knossos.kore.again"],
   "art": "art.knossos.kore",
   "appearance": "A spare, weathered Cretan wool factor of forty with a square jaw and deep lines at the eyes, cropped dark hair under a plain blue head-cloth tied at the nape, a long opaque undyed wool dress with a woven madder-red border at the neck and hem, a heavy fringed shawl crossed over her chest and pinned at both shoulders with bone pins, a broad woven belt, bare feet, a notched wooden tally board and a folded blue cloth over one arm."
 }

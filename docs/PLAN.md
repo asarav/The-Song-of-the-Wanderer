@@ -1,6 +1,6 @@
 # Development plan
 
-**Status:** living document · **Owner:** whoever holds `STATUS.md` · **Updated:** 2026-12-06
+**Status:** living document · **Owner:** whoever holds `STATUS.md` · **Updated:** 2026-12-08
 **Horizon:** vertical slice → full multi-region, multi-century game
 
 ## 1. What we are building
@@ -25,50 +25,57 @@ Four movements, each with a hard gate:
 3. **Fill the world** region by region, with the whole chronology authored from
    the start (M9–M14). M9d makes the map accurate; M9e derives days from
    distance and pace; M9f generates travel from authored archetypes; M9g rebuilds
-   Act I around stakes; M9h makes unknown travel a fogged point. M10 adds Egypt
-   after those foundations.
-4. **Break it, rebuild it, end it** (M15–M17), then production (M18–M19).
+   Act I around stakes; M9h makes unknown travel a fogged point. M9i makes that
+   slice a clean, reviewable foundation; M10 adds Egypt after it.
+4. **Break it, rebuild it, end it** (M15–M17), then production (M18a–M19).
+   M14b proves scale and M14c proves accessibility/localisation before the
+   collapse adds another state layer.
 
 ## 3. Milestone board
 
-| ID | Milestone | Outcome | Status |
-|---|---|---|---|
-| M0 | Bootstrap | Docs, skills, toolchain, shell | Done |
-| M1 | Engine spine | Deterministic state, time, RNG, DSL, registry, saves | Done |
-| M2 | Slice systems and graybox UI | Market, travel, dialogue, journal, language, relationships | Done |
-| M3 | Slice content | Ugarit and Cyprus authored end to end | Done |
-| M4 | Playtest and evaluation | Evidence for the slice questions; revise | Done |
-| M4b | Slice revision | Cast, first twenty minutes, legibility, factory | Done |
-| M4c | Narrative room | Canon, story-before-scene, cards, clarity, briefs | Done |
-| M5 | World model and timeline | Eras, phases, propagation, truth vs knowledge | Done |
-| M6 | Characters, arcs, lineages | Lives that continue off-screen; recurring cast | Done |
-| M7 | Society, culture, economy | Factions, obligations, language, customs, trade | Done |
-| M7b | The protagonist's own account | One authored stance, no meter, no answer | Done |
-| M8 | Authoring and QA utilities | Studio, coverage, continuity, long-run simulation | Done |
-| M8c | Foundation pass | Handoff, baseline, scenarios, faster check | Done |
-| M9 | Act I — Eastern Mediterranean | Ugarit, Cyprus, Emar, the connected world | In progress — M9d–M9h complete; M10 next |
-| M9b | The road and the threads | Legs, encounters, health/food/water, Thread ledger | Done — superseded by M9f where fixed stops remain |
-| M9c | Stakes and consequence | Honor, points of no return, the collapse, conflict, wild places | Done |
-| M9d | Map accuracy and terrain | One projection, authored terrain and water, fog grid | Done |
-| M9e | Distance and pace | Days and legs derived from route distance and mode pace | Done |
-| M9f | Generated travel | One to two scenes per leg from twelve to sixteen archetypes | Done |
-| M9g | Act I stakes | Opening, Ugarit, Cyprus, Emar, cast, contracts, rumors, prose | Done |
-| M9h | Unknown map and landfall | A fogged point, cancellation, learned fog, authored landfall | Done |
-| M10 | Egypt and the Nile | Court, temple, army, frontier, river, Delta, valley | Active |
-| M11 | Nubia, Red Sea, Punt | Southern river and maritime networks | Planned |
-| M12 | Mesopotamia and Iran | Urban commerce, temple economies, caravan corridors | Planned |
-| M13 | South Asia | Post-urban Indus worlds and regional polities | Planned |
-| M14 | China | Late Shang Anyang toward Zhou | Planned |
-| M15 | The Collapse | Authored waves, route loss, migrations, fates, record loss | Planned |
-| M16 | The Reaction | Rebuilt networks, refugee communities, old debts | Planned |
-| M16b | The Dark Ages | A smaller, quieter world | Planned |
-| M17 | Epilogue and post-ending | Combined endings, one epilogue power, continued travel | Planned |
-| M18 | Presentation, accessibility, localization | Art/audio pipeline, access options, translation readiness | Planned |
-| M19 | Release engineering | Build, store integration, save compatibility, QA | Planned |
+| ID   | Milestone                                | Outcome                                                         | Status                             |
+| ---- | ---------------------------------------- | --------------------------------------------------------------- | ---------------------------------- |
+| M0   | Bootstrap                                | Docs, skills, toolchain, shell                                  | Done                               |
+| M1   | Engine spine                             | Deterministic state, time, RNG, DSL, registry, saves            | Done                               |
+| M2   | Slice systems and graybox UI             | Market, travel, dialogue, journal, language, relationships      | Done                               |
+| M3   | Slice content                            | Ugarit and Cyprus authored end to end                           | Done                               |
+| M4   | Playtest and evaluation                  | Evidence for the slice questions; revise                        | Done                               |
+| M4b  | Slice revision                           | Cast, first twenty minutes, legibility, factory                 | Done                               |
+| M4c  | Narrative room                           | Canon, story-before-scene, cards, clarity, briefs               | Done                               |
+| M5   | World model and timeline                 | Eras, phases, propagation, truth vs knowledge                   | Done                               |
+| M6   | Characters, arcs, lineages               | Lives that continue off-screen; recurring cast                  | Done                               |
+| M7   | Society, culture, economy                | Factions, obligations, language, customs, trade                 | Done                               |
+| M7b  | The protagonist's own account            | One authored stance, no meter, no answer                        | Done                               |
+| M8   | Authoring and QA utilities               | Studio, coverage, continuity, long-run simulation               | Done                               |
+| M8c  | Foundation pass                          | Handoff, baseline, scenarios, faster check                      | Done                               |
+| M9   | Act I — Eastern Mediterranean            | Ugarit, Cyprus, Emar, the connected world                       | Closed — M9i next                  |
+| M9b  | The road and the threads                 | Legs, encounters, health/food/water, Thread ledger              | Closed — folded into M9f           |
+| M9c  | Stakes and consequence                   | Honor, points of no return, the collapse, conflict, wild places | Closed — folded into Plan v12      |
+| M9d  | Map accuracy and terrain                 | One projection, authored terrain and water, fog grid            | Done                               |
+| M9e  | Distance and pace                        | Days and legs derived from route distance and mode pace         | Done                               |
+| M9f  | Generated travel                         | One to two scenes per leg from twelve to sixteen archetypes     | Done                               |
+| M9g  | Act I stakes                             | Opening, Ugarit, Cyprus, Emar, cast, contracts, rumors, prose   | Done                               |
+| M9h  | Unknown map and landfall                 | A fogged point, cancellation, learned fog, authored landfall    | Done                               |
+| M9i  | Foundation hardening                     | One supply owner, surface owners, contract docs, tracked source | Active — M10 is blocked until exit |
+| M10  | Egypt and the Nile                       | Court, temple, army, frontier, river, Delta, valley             | Blocked — M9i first                |
+| M11  | Nubia, Red Sea, Punt                     | Southern river and maritime networks                            | Planned                            |
+| M12  | Mesopotamia and Iran                     | Urban commerce, temple economies, caravan corridors             | Planned                            |
+| M13  | South Asia                               | Post-urban Indus worlds and regional polities                   | Planned                            |
+| M14  | China                                    | Late Shang Anyang toward Zhou                                   | Planned                            |
+| M14b | Scale and performance gate               | Full-world load, save, memory and long-run evidence             | Planned                            |
+| M14c | Accessibility and localisation readiness | Text size, keyboard, contrast and string contracts before M15   | Planned                            |
+| M15  | The Collapse                             | Authored waves, route loss, migrations, fates, record loss      | Planned                            |
+| M16  | The Reaction                             | Rebuilt networks, refugee communities, old debts (Act IV)       | Planned                            |
+| M16b | The Long Memory                          | A smaller, quieter world and inherited stories (Act V)          | Planned                            |
+| M17  | Epilogue and post-ending                 | Combined endings, one epilogue power, continued travel          | Planned                            |
+| M18a | Art and audio                            | One visual identity, regional art bible, soundtrack             | Planned                            |
+| M18b | Accessibility and UX                     | 200% text, remapping, contrast, dialogue log, autosave          | Planned                            |
+| M18c | Localisation                             | Extraction, glossary, expansion tests, cultural review          | Planned                            |
+| M19  | Release engineering                      | Build, store integration, save compatibility, QA                | Planned                            |
 
-Detailed files exist for M0–M10. M9d–M9h are closed; M10 is the next milestone.
-Later regions are split when their wave begins, so their content is planned with the
-knowledge gained earlier.
+Detailed files exist for M0–M10, M9i, M14b, M14c and M16b. M9d–M9h are closed; M9i is
+the real next gate and M10 is blocked until it exits. Later regions are split when their
+wave begins, so their content is planned with the knowledge gained earlier.
 
 ## 4. What changed
 

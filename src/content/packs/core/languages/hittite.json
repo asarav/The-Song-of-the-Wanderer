@@ -20,9 +20,7 @@
   "notes": "The court and archive language of Hattusa, written in cuneiform. Akkadian remains the diplomatic tongue, so a traveler can reach the court without Hittite and still miss what the household says.",
   "provenance": {
     "confidence": "documented",
-    "sources": [
-      "Hittite cuneiform archives, general"
-    ],
+    "sources": ["Hittite cuneiform archives, general"],
     "notes": "Hittite is documented; thresholds are play balance."
   }
 }

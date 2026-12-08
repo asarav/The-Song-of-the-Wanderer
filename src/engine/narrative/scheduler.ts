@@ -69,7 +69,10 @@ function playerScopeMatches(state: GameState, event: EventDef, index: ContentInd
       )
     }) ?? false
   const hasScope = Boolean(
-    scope.destinations?.length || scope.routes?.length || scope.regions?.length || scope.waypoints?.length,
+    scope.destinations?.length ||
+    scope.routes?.length ||
+    scope.regions?.length ||
+    scope.waypoints?.length,
   )
   if (!hasScope) return true
   return inDestinations || onRoute || waypoint || inRegions
@@ -160,9 +163,8 @@ export function applyEvent(
       // selects the stage, while `player.location` stays the destination the day belongs to.
       // A generated road variant opens on its own node in the archetype's scene; an
       // ordinary event starts the dialogue where its author put the beginning.
-      const node = event.sceneNode && dialogue.nodes[event.sceneNode]
-        ? event.sceneNode
-        : dialogue.start
+      const node =
+        event.sceneNode && dialogue.nodes[event.sceneNode] ? event.sceneNode : dialogue.start
       ctx.state.narrative.pending = {
         kind: 'dialogue',
         dialogue: dialogue.id,
@@ -222,7 +224,9 @@ export function deliverRumors(ctx: SchedulerContext): void {
       continue
     }
 
-    const roll = hash32(`${ctx.state.meta.seed}|${rumor.id}|${delivery.destination}|${delivery.dueDay}`)
+    const roll = hash32(
+      `${ctx.state.meta.seed}|${rumor.id}|${delivery.destination}|${delivery.dueDay}`,
+    )
     const variant = variantFor(rumor, (roll % 1000) / 1000, (condition) =>
       evaluateCondition(condition, ctx),
     )
@@ -236,7 +240,12 @@ export function deliverRumors(ctx: SchedulerContext): void {
       detail: variant.text,
       rumor: rumor.id,
     })
-    ctx.events.push({ type: 'KnowledgeLearned', fact: rumor.about, source: 'rumor', belief: 'believed' })
+    ctx.events.push({
+      type: 'KnowledgeLearned',
+      fact: rumor.about,
+      source: 'rumor',
+      belief: 'believed',
+    })
     ctx.events.push({
       type: 'RumorArrived',
       rumor: rumor.id,
@@ -280,7 +289,10 @@ export function selectEncounter(
   candidates: readonly { event: string; weight: number }[],
 ): EventDef | null {
   const eligible = candidates
-    .map((candidate) => ({ event: ctx.index.events.get(candidate.event), weight: candidate.weight }))
+    .map((candidate) => ({
+      event: ctx.index.events.get(candidate.event),
+      weight: candidate.weight,
+    }))
     .filter((entry): entry is { event: EventDef; weight: number } => Boolean(entry.event))
     .filter((entry) => !entry.event.major)
     .filter((entry) => entry.weight > 0)
@@ -323,7 +335,12 @@ export function fireDay(ctx: SchedulerContext): void {
   // its authored weight.
   const candidates = new Map<string, number>()
   for (const entry of destination.day?.events ?? []) candidates.set(entry.event, entry.weight)
-  for (const entry of storyletCandidates(ctx.index, destination.id, ['arrival', 'market', 'harbor', 'temple'])) {
+  for (const entry of storyletCandidates(ctx.index, destination.id, [
+    'arrival',
+    'market',
+    'harbor',
+    'temple',
+  ])) {
     if (!candidates.has(entry.event)) candidates.set(entry.event, entry.weight)
   }
   if (candidates.size === 0) return

@@ -39,7 +39,11 @@ const opening = {
 
 /** The real opening: the cockpit is measured as a new player first meets it. */
 const fresh = newGame(
-  { seed: 'ui-measure-2026-12-04', ...opening, contentVersions: { 'pack.core': 1, 'pack.slice': 1 } },
+  {
+    seed: 'ui-measure-2026-12-04',
+    ...opening,
+    contentVersions: { 'pack.core': 1, 'pack.slice': 1 },
+  },
   index,
 ).state
 
@@ -66,11 +70,75 @@ function isMeasureScreen(value: string): value is MeasureScreen {
  * Build the deterministic state for one screen. The base state is cloned for every
  * measurement, so a journey or a cleared scene cannot leak into the next screen.
  */
-function stateFor(screen: MeasureScreen, card: boolean): GameState {
+function stateFor(screen: MeasureScreen, card: boolean, destination: string | null): GameState {
   const state = structuredClone(card ? readingSeed : fresh)
+  if (destination) {
+    state.player.location = destination
+    if (!state.knowledge.knownDestinations.includes(destination)) {
+      state.knowledge.knownDestinations.push(destination)
+    }
+  }
   // The opening arrival scene is the one scene the page measures; every other screen
   // starts after it, so the nav and the screen itself are reachable.
   if (screen !== 'scene') state.narrative.pending = null
+  if (screen === 'journal') {
+    // The layout gate must measure Threads, not an empty Entries fallback. This state
+    // carries live local work, a live away thread and a completed row, so the filter
+    // counts, the two-pane index and the selected detail all have real content.
+    state.knowledge.knownDestinations = ['dest.ugarit', 'dest.cyprus']
+    state.narrative.contracts.push(
+      {
+        contract: 'contract.ugarit.grain-palace',
+        status: 'open',
+        acceptedDay: 0,
+        dueDay: 12,
+        reward: 18,
+        penalty: 4,
+      },
+      {
+        contract: 'contract.cyprus.tin-ada',
+        status: 'open',
+        acceptedDay: 0,
+        dueDay: 20,
+        reward: 34,
+      },
+      {
+        contract: 'contract.ugarit.escort-sibtu',
+        status: 'completed',
+        acceptedDay: 0,
+        dueDay: 8,
+        reward: 20,
+        closedDay: 4,
+      },
+    )
+    state.narrative.promises.push({
+      id: 'promise.amnit.witness',
+      character: 'char.ugarit.amnit',
+      kind: 'promise',
+      owedBy: 'player',
+      text: 'Stand as Amnit’s witness when she collects the debt',
+      openedDay: 0,
+      status: 'open',
+    })
+    state.narrative.arcStates['arc.amnit.ledger'] = {
+      arc: 'arc.amnit.ledger',
+      owner: 'char.ugarit.amnit',
+      current: 'collection',
+      flags: { 'thread.known': true },
+      lastAdvanced: 0,
+      visibility: 'offscreen',
+      stranded: false,
+    }
+    state.knowledge.characterIndex['char.ugarit.amnit'] = { name: 'Amnit' }
+  }
+  if (screen === 'roads') {
+    // The two-section state needs the focused Byblos–Kadesh passage: own pace is the
+    // direct way, and The cedar caravan is the resident scheduled service. Both are
+    // derived by the engine; this page only stands the traveller at the right end.
+    state.player.location = 'dest.byblos'
+    state.knowledge.knownDestinations = ['dest.byblos', 'dest.kadesh']
+    state.knowledge.knownRoutes = ['route.byblos-kadesh']
+  }
   if (screen === 'crossing') {
     const route = index.routes.get('route.ugarit-cyprus')
     const mode = route?.modes[0]
@@ -87,10 +155,14 @@ function stateFor(screen: MeasureScreen, card: boolean): GameState {
   return state
 }
 
-function applyMeasurement(screen: MeasureScreen, place: string | null): void {
+function applyMeasurement(
+  screen: MeasureScreen,
+  place: string | null,
+  destination: string | null,
+): void {
   useGameStore.setState({
-    state: stateFor(screen, Boolean(place)),
-    screen: screen === 'crossing' ? 'map' : screen,
+    state: stateFor(screen, Boolean(place), destination),
+    screen: screen === 'crossing' || screen === 'roads' ? 'map' : screen,
     placeId: null,
     feedback: null,
     timePassed: null,
@@ -99,7 +171,7 @@ function applyMeasurement(screen: MeasureScreen, place: string | null): void {
     nightPending: false,
     dialogueLog: [],
     readPassages: [],
-    travelRoute: null,
+    travelRoute: screen === 'roads' ? 'route.byblos-kadesh' : null,
     mapPlace: screen === 'map' ? place : null,
     mapDepth: 'local',
   })
@@ -123,13 +195,13 @@ const query = new URLSearchParams(window.location.search)
 const requested = query.get('screen') ?? 'map'
 const screen: MeasureScreen = isMeasureScreen(requested) ? requested : 'map'
 
-applyMeasurement(screen, query.get('place'))
+applyMeasurement(screen, query.get('place'), query.get('dest'))
 createRoot(document.getElementById('root')!).render(<App />)
 
 window.__measureScreen = async (next, place = ''): Promise<void> => {
   if (!isMeasureScreen(next)) throw new Error(`unknown measure screen ${next}`)
   window.__measureReady = false
-  applyMeasurement(next, place || null)
+  applyMeasurement(next, place || null, null)
   await afterPaint()
 }
 

@@ -9,8 +9,5 @@
     "sources": [],
     "notes": "The player's own note about the hearing."
   },
-  "beatArt": [
-    "art.emar.elders-court",
-    "art.emar.belessunu"
-  ]
+  "beatArt": ["art.emar.elders-court", "art.emar.belessunu"]
 }

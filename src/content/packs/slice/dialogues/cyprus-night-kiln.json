@@ -14,9 +14,7 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Late Cypriot copper and pottery working, general"
-    ],
+    "sources": ["Late Cypriot copper and pottery working, general"],
     "notes": "A night firing is plausible; Ada's words and the yard scene are invented."
   },
   "nodes": {
@@ -119,10 +117,7 @@
     },
     "again": {
       "text": "The kiln is cold. Ada sits on the bench with a cracked mold in her lap, turning it over and over.\n\n\"Not every night is a firing,\" she says. \"Sit if you are staying.\" The girl is asleep against the wall with the charcoal basket still in her arms. \"She will not leave it. I have stopped asking.\"",
-      "beatArt": [
-        "art.cyprus.night",
-        "art.cyprus.ada"
-      ],
+      "beatArt": ["art.cyprus.night", "art.cyprus.ada"],
       "choices": [
         {
           "text": "Ask whether the mold can be mended.",
@@ -149,9 +144,7 @@
     },
     "mend": {
       "text": "\"It can be fired again and it will crack in the same place. It can be broken clean and made into something smaller.\" She sets it down. \"Most things are like that. The girl wants to keep it as it is. I want to make a cup.\"",
-      "beatArt": [
-        "art.cyprus.ada"
-      ],
+      "beatArt": ["art.cyprus.ada"],
       "choices": [
         {
           "text": "Let her get back to it.",

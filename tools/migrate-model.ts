@@ -87,7 +87,8 @@ const CHARACTERS: Record<string, CharacterUpgrade> = {
       },
     ],
     voice: {
-      register: 'Bureaucratic, terse, numbers before names. Dry mercy when he thinks no one is looking.',
+      register:
+        'Bureaucratic, terse, numbers before names. Dry mercy when he thinks no one is looking.',
       address: ['you'],
       tics: ['wetting a stylus he does not need', 'turning the board so it cannot be read'],
       avoid: ['confession', 'compliments'],
@@ -116,7 +117,8 @@ const CHARACTERS: Record<string, CharacterUpgrade> = {
       },
     ],
     voice: {
-      register: 'Precise and contemptuous; corrections are affection. Bad proverbs, never explained.',
+      register:
+        'Precise and contemptuous; corrections are affection. Bad proverbs, never explained.',
       address: ['you'],
       tics: ['turning a reed between two fingers', 'tapping the empty corner of the board'],
       avoid: ['praise', 'explaining the joke'],
@@ -202,7 +204,8 @@ const CHARACTERS: Record<string, CharacterUpgrade> = {
       },
     ],
     voice: {
-      register: 'Terse, concrete, refuses pity. Speaks to the loom; uses the children to end a conversation.',
+      register:
+        'Terse, concrete, refuses pity. Speaks to the loom; uses the children to end a conversation.',
       address: ['you'],
       tics: ['cutting thread with her teeth', 'not looking up from the shuttle'],
       avoid: ['begging', 'saying her husband is dead'],
@@ -232,7 +235,8 @@ const CHARACTERS: Record<string, CharacterUpgrade> = {
       },
     ],
     voice: {
-      register: 'Jovial, familiar; “my friend” is a warning. Numbers as endearments; never threatens.',
+      register:
+        'Jovial, familiar; “my friend” is a warning. Numbers as endearments; never threatens.',
       address: ['you', 'my friend'],
       tics: ['turning a charcoal stick', 'tapping the tally board once'],
       avoid: ['anger', 'explaining the trick'],
@@ -291,7 +295,8 @@ const CHARACTERS: Record<string, CharacterUpgrade> = {
       },
     ],
     voice: {
-      register: 'Oblique and watchful; hospitality as a weapon. Remembers everything she pretends not to hear.',
+      register:
+        'Oblique and watchful; hospitality as a weapon. Remembers everything she pretends not to hear.',
       address: ['you'],
       tics: ['mending a net she does not own', 'biting thread'],
       avoid: ['direct questions about her brother', 'thanks'],

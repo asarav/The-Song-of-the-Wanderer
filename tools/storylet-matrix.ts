@@ -69,9 +69,7 @@ function presentsArc(scenario: Scenario, arc: string): boolean {
 }
 
 function asserts(scenario: Scenario, path: string, value: unknown): boolean {
-  return (scenario.assert ?? []).some(
-    (check) => check.path === path && check.equals === value,
-  )
+  return (scenario.assert ?? []).some((check) => check.path === path && check.equals === value)
 }
 
 export function poolCounts(index: ContentIndex): Map<string, Map<string, number>> {
@@ -116,7 +114,8 @@ export function storyletProblems(index: ContentIndex, scenarios = loadScenarios(
       if (!routes.length && !decked.has(event.id)) {
         problems.push(`${event.id}: a road storylet on no route deck`)
       }
-      for (const route of routes) if (!index.routes.has(route)) problems.push(`${event.id}: route ${route}`)
+      for (const route of routes)
+        if (!index.routes.has(route)) problems.push(`${event.id}: route ${route}`)
     } else if (!destinations.length) {
       problems.push(`${event.id}: a storylet with no destination`)
     }
@@ -128,15 +127,23 @@ export function storyletProblems(index: ContentIndex, scenarios = loadScenarios(
     const settled = scenarios.find(
       (scenario) =>
         presentsArc(scenario, arc.id) &&
-        arc.resolutionStates.some((ending) => asserts(scenario, `narrative.arcStates.${arc.id}.current`, ending.beat)),
+        arc.resolutionStates.some((ending) =>
+          asserts(scenario, `narrative.arcStates.${arc.id}.current`, ending.beat),
+        ),
     )
     if (!settled) problems.push(`${arc.id}: no settled scenario`)
     const deferred = scenarios.find(
       (scenario) =>
         presentsArc(scenario, arc.id) &&
-        arc.failureStates.some((ending) => asserts(scenario, `narrative.arcStates.${arc.id}.current`, ending.beat)) &&
-        (scenario.assert ?? []).some((check) => check.path.endsWith('.deferred') && check.equals === true) &&
-        (scenario.assert ?? []).some((check) => check.path.endsWith('.refused') && check.equals === true),
+        arc.failureStates.some((ending) =>
+          asserts(scenario, `narrative.arcStates.${arc.id}.current`, ending.beat),
+        ) &&
+        (scenario.assert ?? []).some(
+          (check) => check.path.endsWith('.deferred') && check.equals === true,
+        ) &&
+        (scenario.assert ?? []).some(
+          (check) => check.path.endsWith('.refused') && check.equals === true,
+        ),
     )
     if (!deferred) problems.push(`${arc.id}: no defer→return→refuse scenario`)
   }
@@ -147,7 +154,15 @@ export function storyletProblems(index: ContentIndex, scenarios = loadScenarios(
     if (!asserts(road, 'player.location', 'dest.mycena')) {
       problems.push('travel: the chain does not reach Mycenae')
     }
-    for (const destination of ['byblos', 'kadesh', 'hattusa', 'rhodes', 'knossos', 'pylos', 'mycena']) {
+    for (const destination of [
+      'byblos',
+      'kadesh',
+      'hattusa',
+      'rhodes',
+      'knossos',
+      'pylos',
+      'mycena',
+    ]) {
       if (!asserts(road, `player.flags.act1.seen.${destination}`, true)) {
         problems.push(`travel: ${destination} is not proven visited`)
       }
@@ -182,7 +197,9 @@ export function formatMatrix(index: ContentIndex, scenarios = loadScenarios()): 
   const road = [...index.events.values()].filter(
     (event) => event.kind === 'storylet' && (event as { pool?: string }).pool === 'road',
   )
-  lines.push(`storylets ${[...index.events.values()].filter((event) => event.kind === 'storylet').length}, road ${road.length}`)
+  lines.push(
+    `storylets ${[...index.events.values()].filter((event) => event.kind === 'storylet').length}, road ${road.length}`,
+  )
   for (const arc of index.arcs.values()) {
     const owner = index.characters.get(arc.owner)
     if (owner?.tier !== 'major') continue

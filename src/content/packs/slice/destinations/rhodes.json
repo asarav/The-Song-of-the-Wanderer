@@ -4,16 +4,29 @@
   "contentVersion": 1,
   "name": "Rhodes",
   "kind": "port",
+  "size": "small",
   "art": "art.rhodes.hero",
   "region": "region.aegean",
   "intro": "The island comes up as three ridges and a harbor that faces both ways. Boats from the Anatolian coast are drawn up beside boats from the south, and the yard between them is full of cargo waiting for a wind that will suit somebody. People here speak a Greek that is not the Greek of the mainland courts, and a trade Akkadian that is nobody's home tongue. A Rhodian master will take a passenger to Knossos and ask, before the fare, whether you have been to Mycenae. \n\nThe sea road bends here. Nothing about the harbor says so; the harbor is simply busy.",
-  "languages": [
-    "lang.mycenean-greek",
-    "lang.akkadian"
-  ],
+  "languages": ["lang.mycenean-greek", "lang.akkadian"],
   "mapPosition": {
     "x": 62.84,
     "y": 42.41
+  },
+  "localMap": {
+    "water": {
+      "kind": "sea",
+      "name": "The sea around Rhodes",
+      "shape": [
+        { "x": 150, "y": 38 },
+        { "x": 138, "y": 48 },
+        { "x": 126, "y": 58 },
+        { "x": 118, "y": 70 },
+        { "x": 114, "y": 84 },
+        { "x": 114, "y": 100 },
+        { "x": 150, "y": 100 }
+      ]
+    }
   },
   "cast": [
     "char.rhodes.iason",
@@ -27,23 +40,18 @@
       "name": "The twin harbor",
       "kind": "harbour",
       "description": "Coastal ships, a repair beach, and a master who knows every shallow between the islands.",
-      "actions": [
-        "passage"
-      ],
+      "actions": ["passage"],
+      "mapPosition": { "x": 86, "y": 71 },
       "art": "art.rhodes.harbour",
-      "cast": [
-        "char.rhodes.iason",
-        "char.rhodes.karpathos"
-      ]
+      "cast": ["char.rhodes.iason", "char.rhodes.karpathos"]
     },
     {
       "id": "act.rhodes.market",
       "name": "The harbor market",
       "kind": "market",
       "description": "Oil, wine, wool and Anatolian copper, sold under awnings that move with the wind.",
-      "actions": [
-        "trade"
-      ],
+      "actions": ["trade"],
+      "mapPosition": { "x": 54, "y": 46 },
       "art": "art.rhodes.market"
     },
     {
@@ -51,20 +59,18 @@
       "name": "The harbor shrine",
       "kind": "temple",
       "description": "A small shrine facing the water, its floor packed hard by bare feet. Sailors leave pinch pots and broken oars.",
+      "mapPosition": { "x": 66, "y": 24 },
       "art": "art.rhodes.shrine",
-      "cast": [
-        "char.rhodes.dorieus"
-      ]
+      "cast": ["char.rhodes.dorieus"]
     },
     {
       "id": "act.rhodes.ropewalk",
       "name": "The ropewalk",
       "kind": "workshop",
       "description": "A long shed open at both ends, where flax is twisted into cord and the smell of tar follows you out.",
+      "mapPosition": { "x": 36, "y": 54 },
       "art": "art.rhodes.ropewalk",
-      "cast": [
-        "char.rhodes.melantho"
-      ]
+      "cast": ["char.rhodes.melantho"]
     }
   ],
   "market": {
@@ -92,10 +98,7 @@
       }
     ]
   },
-  "routes": [
-    "route.hattusa-rhodes",
-    "route.rhodes-knossos"
-  ],
+  "routes": ["route.hattusa-rhodes", "route.rhodes-knossos"],
   "onArrival": "evt.rhodes.arrival",
   "provenance": {
     "confidence": "strongly-supported",
@@ -105,14 +108,9 @@
     ],
     "notes": "Aegean and Anatolian traffic through Rhodes is strongly supported in general terms. The harbor, people and prices are a composite for play."
   },
-  "cultures": [
-    "culture.aegean.palace"
-  ],
+  "cultures": ["culture.aegean.palace"],
   "currency": "currency.silver-levant",
-  "beatArt": [
-    "art.rhodes.hero",
-    "art.rhodes.yard"
-  ],
+  "beatArt": ["art.rhodes.hero", "art.rhodes.yard"],
   "day": {
     "events": [
       {
@@ -138,9 +136,7 @@
         "weight": 1
       }
     ],
-    "beatArt": [
-      "art.land.levant"
-    ]
+    "beatArt": ["art.land.levant"]
   },
   "geo": {
     "lon": 28.22,

@@ -7,10 +7,7 @@
   "nodes": {
     "road": {
       "text": "The Kadesh road narrows where the cedar carts have cut the bank. Abiram is waiting under a terebinth with two porters and a mule, and the mule is carrying the temple tally.\n\n\"You have my brother's tablet,\" he says. \"I will take it now, and you will forget which list you carried.\" The porters do not move. One of them is holding a goad.",
-      "beatArt": [
-        "art.cyprus.night",
-        "art.cyprus.inn-interior"
-      ],
+      "beatArt": ["art.cyprus.night", "art.cyprus.inn-interior"],
       "choices": [
         {
           "id": "speak-the-tally",
@@ -129,10 +126,7 @@
           "next": null
         }
       ],
-      "beatArt": [
-        "art.cyprus.copper-board",
-        "art.cyprus.good-copper"
-      ]
+      "beatArt": ["art.cyprus.copper-board", "art.cyprus.good-copper"]
     },
     "refused": {
       "text": "The purse is lighter than the mule, and Abiram knows it. He counts the silver into your hand with the care of a man who has decided to call this a transaction.\n\n\"The road is yours,\" he says. \"The name on the tally is mine.\" The porters turn the mule north, and dust settles where the tallies were read.",
@@ -144,10 +138,7 @@
           "next": null
         }
       ],
-      "beatArt": [
-        "art.cyprus.copper-board",
-        "art.cyprus.good-copper"
-      ]
+      "beatArt": ["art.cyprus.copper-board", "art.cyprus.good-copper"]
     }
   },
   "scene": {

@@ -5,15 +5,10 @@
   "name": "Kinyras",
   "art": "art.cyprus.kinyras.portrait",
   "culture": "culture.cyprus.harbour",
-  "languages": [
-    "lang.akkadian",
-    "lang.cypriot"
-  ],
+  "languages": ["lang.akkadian", "lang.cypriot"],
   "home": "dest.cyprus",
   "tier": "major",
-  "roles": [
-    "copper broker"
-  ],
+  "roles": ["copper broker"],
   "dialogue": "dlg.cyprus.kinyras.meeting",
   "wants": [
     {
@@ -29,14 +24,9 @@
       "scene": "dlg.cyprus.copper-offer"
     }
   ],
-  "fears": [
-    "a shipment that arrives short",
-    "being cut out of the mainland trade"
-  ],
+  "fears": ["a shipment that arrives short", "being cut out of the mainland trade"],
   "contradiction": "He bargains hard and keeps his word exactly.",
-  "presence": [
-    "dest.cyprus"
-  ],
+  "presence": ["dest.cyprus"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],
@@ -44,17 +34,9 @@
   },
   "voice": {
     "register": "Jovial, familiar; “my friend” is a warning. Numbers as endearments; never threatens.",
-    "address": [
-      "you"
-    ],
-    "tics": [
-      "turning a charcoal stick",
-      "tapping the tally board once"
-    ],
-    "avoid": [
-      "anger",
-      "explaining the trick"
-    ],
+    "address": ["you"],
+    "tics": ["turning a charcoal stick", "tapping the tally board once"],
+    "avoid": ["anger", "explaining the trick"],
     "sampleLines": [
       "Do not tell me the crossing was good. Nobody’s crossing is good.",
       "I do not weigh opinions.",
@@ -95,8 +77,6 @@
     "dlg.cyprus.kinyras.refused"
   ],
   "family": "family.cyprus.smithy",
-  "arcs": [
-    "arc.cyprus.kinyras-share"
-  ],
+  "arcs": ["arc.cyprus.kinyras-share"],
   "appearance": "A copper broker in his fifties with short gray hair and a close-trimmed gray beard, wearing a plain linen tunic closed with a round bronze disc pin. A small wooden beam balance with two bronze pans sits on the bench beside him; he holds a flat oxhide-shaped copper ingot in both hands, its edges green with patina."
 }

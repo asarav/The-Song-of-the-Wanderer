@@ -4,9 +4,7 @@
   "contentVersion": 1,
   "name": "The craft households",
   "type": "guild",
-  "territory": [
-    "dest.hattusa"
-  ],
+  "territory": ["dest.hattusa"],
   "interests": [
     "keeping the palace's allotment of copper and tin coming",
     "a workshop that is not called away to the fields at harvest",
@@ -27,9 +25,7 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Hittite institutional texts on craft personnel, general"
-    ],
+    "sources": ["Hittite institutional texts on craft personnel, general"],
     "notes": "Craft households attached to palace or temple are attested; treating them as one body with interests is a narrative abstraction."
   }
 }

@@ -12,19 +12,19 @@ import { DAYS_PER_YEAR, dayOfYearOf, dayToDate, tryParseDate } from './calendar'
 export interface EraLike {
   id: string
   from: string
-  to?: string
+  to?: string | undefined
 }
 
 export interface PhaseLike {
   id: string
   region: string
   from: string
-  to?: string
-  climate?: string
-  destinations?: string[]
-  marketMultiplier?: number
-  riskDelta?: number
-  transitions?: { to: string; when?: unknown }[]
+  to?: string | undefined
+  climate?: string | undefined
+  destinations?: string[] | undefined
+  marketMultiplier?: number | undefined
+  riskDelta?: number | undefined
+  transitions?: { to: string; when?: unknown }[] | undefined
 }
 
 export interface SeasonLike {
@@ -32,18 +32,18 @@ export interface SeasonLike {
   calendar: string
   fromDay: number
   toDay: number
-  marketMultiplier?: number
-  riskDelta?: number
+  marketMultiplier?: number | undefined
+  riskDelta?: number | undefined
 }
 
 export interface ObservanceLike {
   id: string
   month: number
   dayOfMonth: number
-  days?: number
-  regions?: string[]
-  destinations?: string[]
-  marketMultiplier?: number
+  days?: number | undefined
+  regions?: string[] | undefined
+  destinations?: string[] | undefined
+  marketMultiplier?: number | undefined
 }
 
 export interface AstronomyLike {
@@ -62,7 +62,10 @@ export interface TimelineSource {
 }
 
 /** The era in force on `day`, or null when the day falls outside every authored era. */
-export function eraAt<T extends EraLike>(source: { eras?: ReadonlyMap<string, T> }, day: number): T | null {
+export function eraAt<T extends EraLike>(
+  source: { eras?: ReadonlyMap<string, T> },
+  day: number,
+): T | null {
   for (const era of source.eras?.values() ?? []) {
     const from = tryParseDate(era.from)
     const to = era.to === undefined ? Infinity : tryParseDate(era.to)
@@ -114,7 +117,7 @@ function observanceCovers(entry: ObservanceLike, dayOfYear: number): boolean {
 export function activeObservancesAt(
   source: TimelineSource,
   day: number,
-  where: { region?: string; destination?: string },
+  where: { region?: string | undefined; destination?: string | undefined },
 ): ObservanceLike[] {
   const { dayOfYear } = dayToDate(day)
   return [...(source.observances?.values() ?? [])]
@@ -149,7 +152,7 @@ export function astronomicalAt<T extends AstronomyLike>(
 export function marketMultiplierAt(
   source: TimelineSource,
   day: number,
-  where: { region?: string; destination?: string },
+  where: { region?: string | undefined; destination?: string | undefined },
 ): number {
   let multiplier = 1
   const phase = where.region ? phaseAt(source, where.region, day) : null
@@ -178,8 +181,14 @@ export function riskDeltaAt(source: TimelineSource, day: number, region?: string
 export function seasonClosureAt(
   source: TimelineSource,
   day: number,
-  seasonality: { season: string; state?: 'open' | 'risky' | 'closed'; note?: string }[] | undefined,
-): { state: 'open' | 'risky' | 'closed'; note?: string } | null {
+  seasonality:
+    | {
+        season: string
+        state?: 'open' | 'risky' | 'closed' | undefined
+        note?: string | undefined
+      }[]
+    | undefined,
+): { state: 'open' | 'risky' | 'closed'; note?: string | undefined } | null {
   if (!seasonality || seasonality.length === 0) return null
   const season = seasonAt(source, day)
   if (!season) return null
@@ -197,8 +206,15 @@ export function validateTimeline(source: TimelineSource): string[] {
   const problems: string[] = []
 
   const eras = [...(source.eras?.values() ?? [])]
-    .map((era) => ({ era, from: tryParseDate(era.from), to: era.to ? tryParseDate(era.to) : Infinity }))
-    .filter((entry): entry is { era: EraLike; from: number; to: number } => entry.from !== null && entry.to !== null)
+    .map((era) => ({
+      era,
+      from: tryParseDate(era.from),
+      to: era.to ? tryParseDate(era.to) : Infinity,
+    }))
+    .filter(
+      (entry): entry is { era: EraLike; from: number; to: number } =>
+        entry.from !== null && entry.to !== null,
+    )
     .sort((a, b) => a.from - b.from)
   for (let index = 1; index < eras.length; index += 1) {
     const previous = eras[index - 1]
@@ -275,14 +291,18 @@ export function validateTimeline(source: TimelineSource): string[] {
       cursor = Math.max(cursor, season.toDay + 1)
     }
     if (cursor < DAYS_PER_YEAR) {
-      problems.push(`calendar "${calendar}" has no season covering the last ${DAYS_PER_YEAR - cursor} days`)
+      problems.push(
+        `calendar "${calendar}" has no season covering the last ${DAYS_PER_YEAR - cursor} days`,
+      )
     }
   }
 
   for (const observance of source.observances?.values() ?? []) {
     const day = tryParseDate(`1230-${observance.month}-${observance.dayOfMonth}`)
     if (day === null) {
-      problems.push(`observance "${observance.id}" has no such day (month ${observance.month}, day ${observance.dayOfMonth})`)
+      problems.push(
+        `observance "${observance.id}" has no such day (month ${observance.month}, day ${observance.dayOfMonth})`,
+      )
     }
   }
 

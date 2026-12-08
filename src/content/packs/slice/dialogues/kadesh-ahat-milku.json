@@ -14,10 +14,7 @@
   "nodes": {
     "greet": {
       "text": "The Orontes is low enough to show the ford’s stones. Ahat-milku stands in the shallows with her skirt kilted above the knee, a water jar on one hip and a notched tally in the other hand; she wipes the jar rim before she speaks.\n\n\"The chariot officer says the ford is his to tax,\" she says. \"My family has sold water here since my grandmother’s time. **He has begun charging for the same water twice**. You are going north. The gate will listen to you before it listens to me.\"",
-      "beatArt": [
-        "art.kadesh.ford-low",
-        "art.kadesh.ahat-milku"
-      ],
+      "beatArt": ["art.kadesh.ford-low", "art.kadesh.ahat-milku"],
       "choices": [
         {
           "id": "ask-what-is-wrong",
@@ -125,11 +122,7 @@
           "outcome": "She tells you the watch list is the officer’s, and her family’s names are not on it."
         }
       ],
-      "beatArt": [
-        "art.kadesh.ahat-milku",
-        "art.kadesh.ford",
-        "art.kadesh.market"
-      ]
+      "beatArt": ["art.kadesh.ahat-milku", "art.kadesh.ford", "art.kadesh.market"]
     },
     "close": {
       "text": "Ahat-milku lifts the jar to her shoulder. \"The ford was here before the officer,\" she says. \"It will be here after. Tell the gate what you saw.\"\n\nShe turns back to the shallows and the next buyer.",
@@ -141,10 +134,7 @@
           "next": null
         }
       ],
-      "beatArt": [
-        "art.kadesh.ford-low",
-        "art.kadesh.ahat-milku"
-      ]
+      "beatArt": ["art.kadesh.ford-low", "art.kadesh.ahat-milku"]
     }
   },
   "provenance": {

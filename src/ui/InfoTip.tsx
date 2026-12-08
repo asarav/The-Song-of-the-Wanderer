@@ -11,14 +11,7 @@
  */
 
 import { createPortal } from 'react-dom'
-import {
-  useEffect,
-  useId,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type ReactNode,
-} from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 
 const MARGIN = 8
 const GAP = 8

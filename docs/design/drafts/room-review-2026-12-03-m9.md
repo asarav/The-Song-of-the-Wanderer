@@ -12,11 +12,11 @@ deterministic editors.
 
 ## Scenes
 
-| Story | Scenes | Critiques |
-| --- | ---: | --- |
-| `m9-inland-road` | 4 | `critique-dlg.byblos.abiram.meet`, `.resolve`, `critique-dlg.kadesh.teshub-milku.meet`, `.resolve` |
-| `m9-household-counts` | 4 | `critique-dlg.ugarit.belet.arc`, `critique-dlg.ugarit.hannu.arc`, `critique-dlg.ugarit.sibtu.arc`, `critique-dlg.cyprus.kinyras.arc` |
-| `m9-new-harbors` | 14 | one `critique-dlg.*` per first meeting and return |
+| Story                 | Scenes | Critiques                                                                                                                            |
+| --------------------- | -----: | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `m9-inland-road`      |      4 | `critique-dlg.byblos.abiram.meet`, `.resolve`, `critique-dlg.kadesh.teshub-milku.meet`, `.resolve`                                   |
+| `m9-household-counts` |      4 | `critique-dlg.ugarit.belet.arc`, `critique-dlg.ugarit.hannu.arc`, `critique-dlg.ugarit.sibtu.arc`, `critique-dlg.cyprus.kinyras.arc` |
+| `m9-new-harbors`      |     14 | one `critique-dlg.*` per first meeting and return                                                                                    |
 
 Every story keeps its `## Reader` unchanged and now carries a dated `## Review` with the
 scenes read, the reader-test verdict, findings, fixes and open items, each naming its

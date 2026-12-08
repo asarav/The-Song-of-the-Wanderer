@@ -6,9 +6,7 @@
   "title": "The fleece count",
   "description": "A factor counts fleeces into tens and makes a mark for every ten. A shepherd watches the marks, not the fleeces.",
   "scope": {
-    "destinations": [
-      "dest.knossos"
-    ]
+    "destinations": ["dest.knossos"]
   },
   "conditions": {
     "all": []
@@ -17,11 +15,7 @@
   "major": false,
   "cooldownDays": 7,
   "pool": "market",
-  "tags": [
-    "act1",
-    "knossos",
-    "market"
-  ],
+  "tags": ["act1", "knossos", "market"],
   "effects": [
     {
       "flag": "act1.activity.knossos.market"
@@ -29,9 +23,7 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 destination dossier, general"
-    ],
+    "sources": ["M9 destination dossier, general"],
     "notes": "Destination-specific market activity for Knossos; invented for play."
   }
 }

@@ -14,10 +14,7 @@
   "nodes": {
     "greet": {
       "text": "The record room is cool and smells of cedar boxes. Echephron has three tablets open on the table and a fourth propped against a jar; he checks a line already checked, then looks at the door.\n\n\"A ship came in from Knossos this morning,\" he says. \"It is written twice: once under her master’s name, once under the name of a man who did not sail. **The bay record will show two ships** unless I find which name is real. You were at the landing. Tell me what you saw.\"",
-      "beatArt": [
-        "art.pylos.archive",
-        "art.pylos.echephron"
-      ],
+      "beatArt": ["art.pylos.archive", "art.pylos.echephron"],
       "choices": [
         {
           "id": "ask-what-is-wrong",
@@ -103,11 +100,7 @@
           "outcome": "He tells you the palace reads the bay record at the month’s end."
         }
       ],
-      "beatArt": [
-        "art.pylos.echephron",
-        "art.pylos.landing",
-        "art.pylos.archive"
-      ]
+      "beatArt": ["art.pylos.echephron", "art.pylos.landing", "art.pylos.archive"]
     },
     "close": {
       "text": "Echephron writes one name in the margin and draws a line through the other. \"The record is not the truth,\" he says. \"It is what the palace will read. Say what you saw before the month’s end.\"\n\nHe turns the tablet face down and reaches for the next one.",
@@ -119,10 +112,7 @@
           "next": null
         }
       ],
-      "beatArt": [
-        "art.pylos.archive",
-        "art.pylos.echephron"
-      ]
+      "beatArt": ["art.pylos.archive", "art.pylos.echephron"]
     }
   },
   "provenance": {

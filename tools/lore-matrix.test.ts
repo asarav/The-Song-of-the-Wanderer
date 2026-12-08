@@ -13,8 +13,6 @@ describe('lore matrix', () => {
     const index = await loadContent()
     const debt = lessonDebt(index, contentFiles())
     expect(debt).toHaveLength(8)
-    expect(debt).not.toContain(
-      'lang.ugaritic: node again-harbour in dlg.ugarit.amnit.meeting',
-    )
+    expect(debt).not.toContain('lang.ugaritic: node again-harbour in dlg.ugarit.amnit.meeting')
   })
 })

@@ -21,7 +21,8 @@ describe('balance report', () => {
     const report = auditBalance(index)
     expect(
       report.findings.some(
-        (entry) => entry.kind === 'route-cost' && entry.level === 'watch' && entry.id.startsWith(route.id),
+        (entry) =>
+          entry.kind === 'route-cost' && entry.level === 'watch' && entry.id.startsWith(route.id),
       ),
     ).toBe(true)
   })

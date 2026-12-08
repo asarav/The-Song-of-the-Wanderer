@@ -2,11 +2,13 @@
 
 Everything a drafting pass needs, and nothing else. Write to this packet; if the packet
 is missing what you need, the brief is wrong and should be rebuilt, not supplemented.
+
 ## Story
 
 Story: `the-empty-shelf`
 
 ### Premise
+
 The palace is moving its tablets into a dry room off the courtyard. The steward's clay
 tag names the scribes who will keep the room; Yada, who taught the steward his signs, is
 not one of them. He asks the player to read the tag because his eyes are tired and because
@@ -15,6 +17,7 @@ teacher promised him should be, and finds only the dead man's tag. That night he
 the room's catalogue line onto a blank tag and writes his own name under it.
 
 ### Reader
+
 Assume no knowledge of clay tablets, archive baskets, clay tags or stewards. The story
 must teach, in action: tablets are the palace's records and are kept in labelled baskets;
 the label is a clay tag tied to the basket; the steward is the official who decides who
@@ -25,6 +28,7 @@ can say, after the first scene, why a man who taught the steward is reading his 
 exclusion from a label.
 
 ### Beginning, middle, end
+
 Beginning: Yada asks for a reading and gets one, or a polite evasion, or a question that
 makes him say what he expected. Middle: the north basket is opened and the promised text
 is not in it; the dead teacher's tag is. End: after the archive is sealed, Yada copies the
@@ -32,6 +36,7 @@ room's line and adds his own name. The palace never grants him the room. The tag
 change the palace; it changes what he can say he did.
 
 ### Character arcs
+
 Yada wants the text his teacher promised and a student who does not waste his morning.
 He believes a list is a thing that can be answered with another list. He does not stop
 believing it. What changes is that he stops waiting to be entered and writes himself a
@@ -123,16 +128,19 @@ Stakes: Whether he goes with the archive
 ## Three approved pages
 
 ### charcoal-yard
+
 Why it is the standard: The tightest example of stakes that are domestic rather than dramatic: a child's pride, a workshop's fuel, and a stranger who can help by not helping.
 
 > The girl comes across the yard with the basket against her chest and her chin up. Ada watches from the forge without moving. "She will drop it," Ada says, "or she will not. It is her basket."
 
 ### smithy-word
+
 Why it is the standard: Learning a word by being laughed at. The vocabulary the game teaches arrives inside a joke, never as a glossary.
 
 > She says it twice, slowly, and then laughs at your face. "You will not need it. Nobody buys a three-legged stand twice." The girl says it again, quieter, and Ada pretends not to hear, which is as good as saying she is pleased.
 
 ### sibtu-settle
+
 Why it is the standard: The five shekels change hands in three sentences and the register does not rise. The slice's clearest proof that a resolution can be quiet.
 
 > "You sold it, then." She sets the shuttle down and holds out her hand, palm up, as if the price were a weight she could check. "Five. **The market gives five**, and I am not asking for more than the market."

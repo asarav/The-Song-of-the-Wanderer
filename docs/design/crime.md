@@ -60,18 +60,13 @@ taking the blame and leaving town are all still open.
     "payoff": {
       "silver": 2
     },
-    "places": [
-      "act.ugarit.high-city"
-    ],
+    "places": ["act.ugarit.high-city"],
     "response": {
       "encounter": "conflict.ugarit.guards",
       "rival": "faction.hattusa.court"
     },
     "when": null,
-    "wilds": [
-      "forest",
-      "ruin"
-    ],
+    "wilds": ["forest", "ruin"],
     "witnessed": {
       "not": {
         "flag": "road.empty"
@@ -90,35 +85,25 @@ taking the blame and leaving town are all still open.
         }
       ]
     },
-    "places": [
-      "act.ugarit.harbour"
-    ],
+    "places": ["act.ugarit.harbour"],
     "response": {
       "encounter": "conflict.ugarit.guards",
       "rival": "faction.ugarit.merchants"
     },
     "when": null,
-    "wilds": [
-      "canyon",
-      "mountain",
-      "forest"
-    ],
+    "wilds": ["canyon", "mountain", "forest"],
     "witnessed": {
       "flag": "road.watched"
     }
   },
   "crime.ugarit.market-steal": {
-    "destinations": [
-      "dest.ugarit"
-    ],
+    "destinations": ["dest.ugarit"],
     "faction": "faction.ugarit.merchants",
     "kind": "steal",
     "payoff": {
       "silver": 3
     },
-    "places": [
-      "act.ugarit.market"
-    ],
+    "places": ["act.ugarit.market"],
     "response": {
       "encounter": "conflict.ugarit.guards",
       "rival": "faction.hattusa.court"

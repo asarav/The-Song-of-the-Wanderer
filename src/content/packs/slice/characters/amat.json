@@ -5,17 +5,11 @@
   "name": "Amat",
   "culture": "culture.levant.canaanite",
   "pronunciation": "AH-mat",
-  "languages": [
-    "lang.canaanite"
-  ],
+  "languages": ["lang.canaanite"],
   "home": "dest.kadesh",
   "tier": "local",
-  "roles": [
-    "water seller"
-  ],
-  "presence": [
-    "dest.kadesh"
-  ],
+  "roles": ["water seller"],
+  "presence": ["dest.kadesh"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],

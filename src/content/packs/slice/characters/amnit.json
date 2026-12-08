@@ -6,16 +6,10 @@
   "pronunciation": "AM-nit",
   "art": "art.ugarit.amnit",
   "culture": "culture.levant.coastal",
-  "languages": [
-    "lang.ugaritic",
-    "lang.akkadian"
-  ],
+  "languages": ["lang.ugaritic", "lang.akkadian"],
   "home": "dest.ugarit",
   "tier": "recurring",
-  "roles": [
-    "merchant",
-    "household head"
-  ],
+  "roles": ["merchant", "household head"],
   "dialogue": "dlg.ugarit.amnit.meeting",
   "dialogueByDestination": {
     "dest.cyprus": "dlg.cyprus.amnit"
@@ -34,15 +28,9 @@
       "scene": "dlg.cyprus.amnit"
     }
   ],
-  "fears": [
-    "a palace requisition",
-    "being thought a bad creditor"
-  ],
+  "fears": ["a palace requisition", "being thought a bad creditor"],
   "contradiction": "She distrusts officials and needs their permission.",
-  "presence": [
-    "dest.ugarit",
-    "dest.cyprus"
-  ],
+  "presence": ["dest.ugarit", "dest.cyprus"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],
@@ -50,17 +38,9 @@
   },
   "voice": {
     "register": "Brisk merchant. Short declaratives, dry arithmetic, weights as feeling.",
-    "address": [
-      "you"
-    ],
-    "tics": [
-      "weighing a thing before naming a price",
-      "turning a jar so the mark faces the wall"
-    ],
-    "avoid": [
-      "self-pity",
-      "raised voice"
-    ],
+    "address": ["you"],
+    "tics": ["weighing a thing before naming a price", "turning a jar so the mark faces the wall"],
+    "avoid": ["self-pity", "raised voice"],
     "sampleLines": [
       "Ask me something worth the interruption.",
       "That is the yard’s price. The price for you is the same, because I have decided to like you.",
@@ -83,13 +63,8 @@
       "fact": "sibtu.lives-in-workshop-quarter"
     }
   ],
-  "appearances": [
-    "dlg.ugarit.amnit.meeting",
-    "dlg.cyprus.amnit"
-  ],
-  "arcs": [
-    "arc.amnit.ledger"
-  ],
+  "appearances": ["dlg.ugarit.amnit.meeting", "dlg.cyprus.amnit"],
+  "arcs": ["arc.amnit.ledger"],
   "family": "family.ugarit.amnit",
   "appearance": "A merchant woman of forty-five, dark hair coiled under a narrow plain linen head-band tied at the back, a red-bordered fringed shawl pinned at one shoulder over a long linen sheath, a carnelian necklace, a stone weight held between finger and thumb and a folded cloth over her other arm."
 }

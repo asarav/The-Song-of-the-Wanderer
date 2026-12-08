@@ -2,17 +2,20 @@
 
 Everything a drafting pass needs, and nothing else. Write to this packet; if the packet
 is missing what you need, the brief is wrong and should be rebuilt, not supplemented.
+
 ## Story
 
 Story: `ada-tin`
 
 ### Premise
+
 Ada makes good blades for men who will never think of her and beautiful bad ones for a
 goddess who does not write. The story is about craft as inheritance and as stubbornness:
 she will not sell the yard for a price some man decides on his way to lunch. The player
 should leave understanding that the tin mattered less than being weighed honestly.
 
 ### Beginning, middle, end
+
 Beginning: the player sells tin at the forge and Ada lets the girl watch the weighing,
 which is a courtesy and a lesson at once. Middle: the girl carries charcoal too heavy for
 her, and the player decides whether to take a handle, let her carry it, or watch; the
@@ -21,6 +24,7 @@ and Ada talking about her father. End: the blade is finished and goes to the god
 to its man, and the girl is still sorting charcoal by size — the arrangement holds.
 
 ### Character arcs
+
 Ada wants the yard kept and the girl taught; she believes that being paid honestly is
 worth more than being liked, and that her father's sale is a debt she is still paying.
 She does not soften, but she does let a stranger stand at the forge, and she says the
@@ -103,16 +107,19 @@ Stakes: A child’s pride and a workshop’s fuel.
 ## Three approved pages
 
 ### smithy-word
+
 Why it is the standard: Learning a word by being laughed at. The vocabulary the game teaches arrives inside a joke, never as a glossary.
 
 > She says it twice, slowly, and then laughs at your face. "You will not need it. Nobody buys a tripod twice." The girl says it again, quieter, and Ada pretends not to hear, which is as good as saying she is pleased.
 
 ### sibtu-settle
+
 Why it is the standard: The five shekels change hands in three sentences and the register does not rise. The slice's clearest proof that a resolution can be quiet.
 
 > "You sold it, then." She sets the shuttle down and holds out her hand, palm up, as if the price were a weight she could check. "Five. **The market gives five**, and I am not asking for more than the market."
 
 ### hannu-errand
+
 Why it is the standard: A favour granted by an institution: the bread moves an inch, the hour is named, and nothing is called trust.
 
 > "Not here." He does not look up. "Come back **at the second hour** and stand where the wall is in shadow. If I am not there, I was never asked." He pushes the bread along the wall toward you, an inch. "Eat something. You look like a man who has been sleeping on the mole. The palace does not bargain with the tired."

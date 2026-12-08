@@ -29,7 +29,7 @@ export interface JournalEntryView {
   id: string
   title: string
   text: string
-  beatArt?: string[]
+  beatArt?: string[] | undefined
 }
 
 /**
@@ -74,8 +74,9 @@ function regardOf(
   return dimensions
     .filter((dimension) => !skip.includes(dimension))
     .map((dimension) => ({ dimension, value: record[dimension] }))
-    .filter((entry): entry is { dimension: string; value: number } =>
-      typeof entry.value === 'number' && entry.value !== 0,
+    .filter(
+      (entry): entry is { dimension: string; value: number } =>
+        typeof entry.value === 'number' && entry.value !== 0,
     )
     .map((entry) => ({
       dimension: entry.dimension,
@@ -85,14 +86,16 @@ function regardOf(
 }
 
 export function formatRegard(regard: readonly RegardView[]): string {
-  return regard.map((entry) => `${entry.label} ${entry.value > 0 ? '+' : ''}${entry.value}`).join(' · ')
+  return regard
+    .map((entry) => `${entry.label} ${entry.value > 0 ? '+' : ''}${entry.value}`)
+    .join(' · ')
 }
 
 export interface CharacterIndexView {
   id: string
   name: string
-  lastSeen?: { day: number; location: string; placeName: string; date: string }
-  status?: string
+  lastSeen?: { day: number; location: string; placeName: string; date: string } | undefined
+  status?: string | undefined
   notes: string[]
   regard: RegardView[]
   /** The one word the People screen prints instead of a dimension score. */
@@ -140,7 +143,7 @@ export interface CodexEntryView {
   id: string
   title: string
   text: string
-  beatArt?: string[]
+  beatArt?: string[] | undefined
   /** The shelf the entry sits on; the reader groups the index by it. */
   category: CodexCategory
 }

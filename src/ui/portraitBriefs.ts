@@ -19,7 +19,7 @@
 export interface PortraitBrief {
   id: string
   destination: string
-  culture?: string
+  culture?: string | undefined
   appearance: string
 }
 
@@ -74,10 +74,68 @@ const CULTURE_DRESS: Record<string, string[]> = {
   // a shawl. The list stays narrow enough that a generic "tunic" does not pass for
   // Hittite dress, which is the failure the fixture below guards.
   'culture.anatolia.hittite': ['braid', 'felt cap', 'conical', 'robe', 'cloak'],
-  'culture.levant.coastal': ['head-band', 'head-cloth', 'head-wrap', 'veil', 'kilt', 'sleeveless tunic', 'fringed tunic', 'fringed shawl', 'striped shawl', 'shawl', 'robe', 'cloak', 'shaved', 'bald'],
-  'culture.levant.canaanite': ['head-band', 'head-cloth', 'head-wrap', 'veil', 'kilt', 'sleeveless tunic', 'fringed tunic', 'fringed shawl', 'striped shawl', 'shawl', 'robe', 'cloak', 'shaved', 'bald'],
-  'culture.aegean.palace': ['braid', 'braided', 'coiled', 'topknot', 'plait', 'temple locks', 'kilt', 'cloak', 'heavy wool tunic', 'wool tunic', 'wool dress', 'linen dress', 'sleeveless tunic', 'dress', 'robe', 'shawl', 'fringed shawl', 'apron'],
-  'culture.cyprus.harbour': ['head-cloth', 'apron', 'soot', 'hide apron', 'striped shawl', 'linen tunic', 'robe', 'shawl'],
+  'culture.levant.coastal': [
+    'head-band',
+    'head-cloth',
+    'head-wrap',
+    'veil',
+    'kilt',
+    'sleeveless tunic',
+    'fringed tunic',
+    'fringed shawl',
+    'striped shawl',
+    'shawl',
+    'robe',
+    'cloak',
+    'shaved',
+    'bald',
+  ],
+  'culture.levant.canaanite': [
+    'head-band',
+    'head-cloth',
+    'head-wrap',
+    'veil',
+    'kilt',
+    'sleeveless tunic',
+    'fringed tunic',
+    'fringed shawl',
+    'striped shawl',
+    'shawl',
+    'robe',
+    'cloak',
+    'shaved',
+    'bald',
+  ],
+  'culture.aegean.palace': [
+    'braid',
+    'braided',
+    'coiled',
+    'topknot',
+    'plait',
+    'temple locks',
+    'kilt',
+    'cloak',
+    'heavy wool tunic',
+    'wool tunic',
+    'wool dress',
+    'linen dress',
+    'sleeveless tunic',
+    'dress',
+    'robe',
+    'shawl',
+    'fringed shawl',
+    'apron',
+  ],
+  'culture.cyprus.harbour': [
+    'head-cloth',
+    'apron',
+    'soot',
+    'hide apron',
+    'striped shawl',
+    'linen tunic',
+    'robe',
+    'shawl',
+  ],
 }
 
 /**
@@ -292,7 +350,11 @@ export function portraitBriefProblems(briefs: PortraitBrief[]): string[] {
     if (!firstMatch(text, SIGNATURE)) {
       problems.push(`${brief.id}: brief names no separating feature`)
     }
-    const normalized = text.toLowerCase().replace(/[^a-z ]/g, '').replace(/\s+/g, ' ').trim()
+    const normalized = text
+      .toLowerCase()
+      .replace(/[^a-z ]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
     const duplicate = seen.get(normalized)
     if (duplicate) problems.push(`${brief.id}: shares a brief with ${duplicate}`)
     else seen.set(normalized, brief.id)

@@ -5,17 +5,11 @@
   "name": "Tudhaliya",
   "culture": "culture.anatolia.hittite",
   "pronunciation": "too-HAH-lee-ya",
-  "languages": [
-    "lang.hittite"
-  ],
+  "languages": ["lang.hittite"],
   "home": "dest.hattusa",
   "tier": "local",
-  "roles": [
-    "gate guard"
-  ],
-  "presence": [
-    "dest.hattusa"
-  ],
+  "roles": ["gate guard"],
+  "presence": ["dest.hattusa"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],

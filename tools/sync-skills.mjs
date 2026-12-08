@@ -112,7 +112,9 @@ for (const collection of collections) {
       }
       for (const item of targetItems) {
         if (!canonicalItems.includes(item)) {
-          errors.push(`${target}: extra ${collection.name.slice(0, -1)} ${item} is not in canonical`)
+          errors.push(
+            `${target}: extra ${collection.name.slice(0, -1)} ${item} is not in canonical`,
+          )
         }
       }
     } else {

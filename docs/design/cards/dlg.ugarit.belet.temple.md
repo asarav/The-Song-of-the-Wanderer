@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.ugarit.belet.temple
+dialogue: { { dialogue } }
 ---
 
 # dlg.ugarit.belet.temple — conversation card

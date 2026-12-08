@@ -9,10 +9,7 @@
     "destinations": ["dest.ugarit"]
   },
   "conditions": {
-    "any": [
-      { "flag": "yada.paid-lesson" },
-      { "flag": "yada.free-lesson" }
-    ]
+    "any": [{ "flag": "yada.paid-lesson" }, { "flag": "yada.free-lesson" }]
   },
   "priority": 31,
   "major": false,

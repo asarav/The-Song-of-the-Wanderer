@@ -23,7 +23,12 @@ const SAVED_AT = '1970-01-01T00:00:00.000Z'
 const MAX_BODY = 20 * 1024 * 1024
 const PAGE = join(process.cwd(), 'dist', 'studio', 'index.html')
 
-function send(response: ServerResponse, status: number, body: string, type = 'application/json'): void {
+function send(
+  response: ServerResponse,
+  status: number,
+  body: string,
+  type = 'application/json',
+): void {
   response.writeHead(status, {
     'content-type': type,
     'cache-control': 'no-store',

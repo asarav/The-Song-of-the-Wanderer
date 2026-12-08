@@ -45,7 +45,8 @@ export const NEW_KINDS = [
 export type NewKind = (typeof NEW_KINDS)[number]
 
 const FIXTURE_PACK = 'pack.fixture'
-const NOTE = 'Generated fixture scaffold. Not canon; do not add it to a shipped manifest or a player route.'
+const NOTE =
+  'Generated fixture scaffold. Not canon; do not add it to a shipped manifest or a player route.'
 
 const provenance = {
   confidence: 'fictional' as const,
@@ -78,13 +79,18 @@ function assertId(kind: NewKind, id: string): void {
   if (!/^[a-z0-9]+(?:[.-][a-z0-9]+)*$/.test(id)) {
     throw new Error(`${kind}: "${id}" is not a lower-case dotted id`)
   }
-  if (kind !== 'pack' && kind !== 'scenario' && !id.startsWith(kind === 'object' ? 'obj.' : `${kind}.`)) {
+  if (
+    kind !== 'pack' &&
+    kind !== 'scenario' &&
+    !id.startsWith(kind === 'object' ? 'obj.' : `${kind}.`)
+  ) {
     throw new Error(`${kind}: a fixture id must start with "${kind === 'object' ? 'obj' : kind}."`)
   }
 }
 
 export function fixturePath(kind: NewKind, id: string, root = process.cwd()): string {
-  if (kind === 'pack') return join(root, 'src', 'content', 'fixtures', 'packs', slug(id), 'manifest.json')
+  if (kind === 'pack')
+    return join(root, 'src', 'content', 'fixtures', 'packs', slug(id), 'manifest.json')
   if (kind === 'scenario') {
     return join(root, 'src', 'engine', 'fixtures', 'scenarios', `${slug(id)}.json`)
   }
@@ -117,6 +123,7 @@ export function fixtureScaffold(kind: NewKind, id: string): Record<string, unkno
         id,
         name: `Fixture place ${slug(id)}`,
         kind: 'camp',
+        size: 'small',
         region: 'region.levant',
         intro: 'A fixture camp. It exists only to exercise the schema.',
         cast: [],
@@ -234,7 +241,9 @@ export function validateFixture(kind: NewKind, data: unknown): string[] {
   }
   if (kind === 'pack') {
     const parsed = ManifestSchema.safeParse(data)
-    return parsed.success ? [] : parsed.error.issues.map((issue) => `${issue.path.join('.')}: ${issue.message}`)
+    return parsed.success
+      ? []
+      : parsed.error.issues.map((issue) => `${issue.path.join('.')}: ${issue.message}`)
   }
   const schema =
     kind === 'region'
@@ -251,7 +260,9 @@ export function validateFixture(kind: NewKind, data: unknown): string[] {
                 ? ObjectSchema
                 : RouteSchema
   const parsed = schema.safeParse(data)
-  return parsed.success ? [] : parsed.error.issues.map((issue) => `${issue.path.join('.')}: ${issue.message}`)
+  return parsed.success
+    ? []
+    : parsed.error.issues.map((issue) => `${issue.path.join('.')}: ${issue.message}`)
 }
 
 export interface FixtureWrite {
@@ -290,7 +301,9 @@ async function main(): Promise<void> {
     json
       ? `${JSON.stringify({ kind, id, ...result }, null, 2)}\n`
       : `new:${kind} - ${result.wrote ? 'wrote' : 'dry run'} ${result.path}\n` +
-        (result.wrote ? '' : 'Add --write to create this fixture. It is never added to a shipped pack.\n'),
+          (result.wrote
+            ? ''
+            : 'Add --write to create this fixture. It is never added to a shipped pack.\n'),
   )
 }
 

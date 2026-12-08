@@ -107,7 +107,12 @@ describe('story audit', () => {
     const written = doc('dialogues/test.json', {
       id: 'dlg.test',
       nodes: {
-        start: { text: 'A.', choices: [{ text: 'Rest.', next: null, effects: [{ journal: { entry: 'journal.test.quiet' } }] }] },
+        start: {
+          text: 'A.',
+          choices: [
+            { text: 'Rest.', next: null, effects: [{ journal: { entry: 'journal.test.quiet' } }] },
+          ],
+        },
       },
     })
     expect(journalProblems([journal, written])).toEqual([])
@@ -135,7 +140,9 @@ describe('story audit', () => {
             {
               text: 'Look.',
               next: null,
-              effects: [{ knowledge: { fact: 'fact.place.control', source: 'told', reliability: 0.8 } }],
+              effects: [
+                { knowledge: { fact: 'fact.place.control', source: 'told', reliability: 0.8 } },
+              ],
             },
           ],
         },
@@ -150,7 +157,10 @@ describe('story audit', () => {
       name: 'Amnit',
       dialogue: 'dlg.amnit',
     })
-    const faction = doc('factions/merchants.json', { id: 'faction.ugarit.merchants', name: 'The house' })
+    const faction = doc('factions/merchants.json', {
+      id: 'faction.ugarit.merchants',
+      name: 'The house',
+    })
     const contract = doc('contracts/escort.json', {
       id: 'contract.ugarit.escort',
       issuer: { kind: 'character', id: 'char.ugarit.amnit' },

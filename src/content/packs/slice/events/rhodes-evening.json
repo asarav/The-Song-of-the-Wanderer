@@ -6,9 +6,7 @@
   "title": "Rope and tar",
   "description": "The ropewalk closes. A lamp is hung at the shrine and the harbor quiets.",
   "scope": {
-    "destinations": [
-      "dest.rhodes"
-    ]
+    "destinations": ["dest.rhodes"]
   },
   "conditions": {
     "all": []
@@ -17,11 +15,7 @@
   "major": false,
   "cooldownDays": 7,
   "pool": "evening",
-  "tags": [
-    "act1",
-    "rhodes",
-    "evening"
-  ],
+  "tags": ["act1", "rhodes", "evening"],
   "effects": [
     {
       "flag": "act1.activity.rhodes.evening"
@@ -29,9 +23,7 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 destination dossier, general"
-    ],
+    "sources": ["M9 destination dossier, general"],
     "notes": "Destination-specific evening activity for Rhodes; invented for play."
   }
 }

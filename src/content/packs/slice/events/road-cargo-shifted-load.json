@@ -7,11 +7,7 @@
   "description": "The night has shifted a cart's load and the driver is staring at the rope.",
   "archetype": "archetype.cargo",
   "variant": "shifted-load",
-  "ground": [
-    "road",
-    "river",
-    "pass"
-  ],
+  "ground": ["road", "river", "pass"],
   "conditions": {
     "all": []
   },
@@ -19,10 +15,7 @@
   "major": false,
   "cooldownDays": 3,
   "pool": "road",
-  "tags": [
-    "cargo",
-    "labour"
-  ],
+  "tags": ["cargo", "labour"],
   "scene": "dlg.road.cargo",
   "sceneNode": "shifted-load",
   "place": "anywhere",

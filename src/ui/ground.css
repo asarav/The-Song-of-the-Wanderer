@@ -1,0 +1,40 @@
+/*
+ * Cross-surface ground.
+ *
+ * These two rule groups paint the surfaces several sheets share: the chart ground under
+ * the world map and the limestone reading ground with its reading tokens. In the single
+ * stylesheet they sat near the end, after the shell, map, scene and roads rules they have
+ * to override, and the arithmetic behind them is one design-system decision, not a
+ * surface's private style.
+ *
+ * So they keep a single owner here, loaded after every surface sheet. Splitting them per
+ * surface would duplicate the reading tokens and hand the same surface several owners.
+ */
+
+/* The chart ground is a base colour, not a tint over one. */
+
+.game-atlas .map-world,
+.map-canvas {
+  background: var(--surface-chart);
+}
+
+/* Reading surfaces: one limestone ground and one set of reading tokens. The
+   title panel is the only exception, and it has its own owner above. */
+
+.stage .panel,
+.scene,
+.map-journey .panel,
+.dialog-panel {
+  --ink: var(--reading-ink);
+  --ink-muted: var(--reading-muted);
+  --line: var(--reading-line);
+  --bronze: var(--reading-accent);
+  --bronze-bright: #92523e;
+  --gold: var(--reading-gold);
+  --cream: #f8efe1;
+  --lapis: #3f6470;
+  background: var(--surface-stone);
+  border-color: var(--reading-line);
+  color: var(--reading-ink);
+  box-shadow: 0 28px 80px -62px #000;
+}

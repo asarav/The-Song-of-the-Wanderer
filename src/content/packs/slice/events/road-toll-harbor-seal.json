@@ -7,9 +7,7 @@
   "description": "A harbor gate with a clay seal, a landing fee and a count of everyone who comes ashore.",
   "archetype": "archetype.toll",
   "variant": "harbor-seal",
-  "ground": [
-    "coast"
-  ],
+  "ground": ["coast"],
   "conditions": {
     "all": []
   },
@@ -17,11 +15,7 @@
   "major": false,
   "cooldownDays": 3,
   "pool": "road",
-  "tags": [
-    "road",
-    "toll",
-    "harbor"
-  ],
+  "tags": ["road", "toll", "harbor"],
   "scene": "dlg.road.toll",
   "sceneNode": "harbor-seal",
   "place": "anywhere",
@@ -29,9 +23,7 @@
   "effects": [],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Late Bronze Age harbor administration, general"
-    ],
+    "sources": ["Late Bronze Age harbor administration, general"],
     "notes": "Harbor fees and stamped tablets are attested in general terms; this gate is invented."
   }
 }

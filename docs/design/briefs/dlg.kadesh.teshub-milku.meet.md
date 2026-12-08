@@ -2,26 +2,31 @@
 
 Everything a drafting pass needs, and nothing else. Write to this packet; if the packet
 is missing what you need, the brief is wrong and should be rebuilt, not supplemented.
+
 ## Story
 
 Story: `m9-inland-road`
 
 ### Premise
+
 Abiram sells cedar against two lists and needs a stranger to carry his brother’s tablet to
 Kadesh. Teshub-milku holds the ford and must settle a merchant’s claim before the caravan
 leaves. Both scenes end with a public count, a payment, or a deferral.
 
 ### Reader
+
 The player should understand that the cedar tally is a fraud before the road confrontation,
 and that the ford case is about who will be named rather than who is guilty. Neither scene
 requires the main mystery.
 
 ### Beginning, middle, end
+
 Beginning: the broker or officer states the problem in work terms. Middle: the traveller is
 offered a place where the count can be made public. End: the count is read, paid for, or
 deferred, and the arc records which.
 
 ### Character arcs
+
 Abiram wants his name clean without admitting the second list. Teshub-milku wants a record
 that will survive Hattusa. Each can be helped, paid, forced, or refused; the resolution and
 failure are both reachable.
@@ -108,16 +113,19 @@ Stakes: A caravan hand’s pay, a merchant’s licence, and the officer’s reco
 ## Three approved pages
 
 ### charcoal-yard
+
 Why it is the standard: The tightest example of stakes that are domestic rather than dramatic: a child's pride, a workshop's fuel, and a stranger who can help by not helping.
 
 > The girl comes across the yard with the basket against her chest and her chin up. Ada watches from the forge without moving. "She will drop it," Ada says, "or she will not. It is her basket."
 
 ### smithy-word
+
 Why it is the standard: Learning a word by being laughed at. The vocabulary the game teaches arrives inside a joke, never as a glossary.
 
 > She says it twice, slowly, and then laughs at your face. "You will not need it. Nobody buys a three-legged stand twice." The girl says it again, quieter, and Ada pretends not to hear, which is as good as saying she is pleased.
 
 ### sibtu-settle
+
 Why it is the standard: The five shekels change hands in three sentences and the register does not rise. The slice's clearest proof that a resolution can be quiet.
 
 > "You sold it, then." She sets the shuttle down and holds out her hand, palm up, as if the price were a weight she could check. "Five. **The market gives five**, and I am not asking for more than the market."

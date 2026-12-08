@@ -23,10 +23,10 @@ import { loadContent } from './simulate'
 export interface ProseIssue {
   level: 'error' | 'warning'
   entity: string
-  node?: string
+  node?: string | undefined
   message: string
   /** Source file from the content index, when the entity has one. */
-  source?: string
+  source?: string | undefined
 }
 
 const FIRST_PERSON = /\b(I|me|my|mine|myself|we|us|our|ours)\b/gi
@@ -169,9 +169,7 @@ function narration(text: string): string {
 
 /** Only quoted lines are the character's own sentences; narration is the narrator's. */
 function quotedSpeech(text: string): string[] {
-  return [...text.matchAll(/"([^"]*)"|“([^”]*)”/g)].map(
-    (match) => match[1] ?? match[2] ?? '',
-  )
+  return [...text.matchAll(/"([^"]*)"|“([^”]*)”/g)].map((match) => match[1] ?? match[2] ?? '')
 }
 
 function sentences(text: string): string[] {
@@ -195,7 +193,8 @@ function words(text: string): number {
  */
 const COMPARISON = /\b(?:as if|as though|the way (?:a|an))\b/i
 const LIKE_COMPARISON = /\blike (?:a|an)\b/i
-const LIKING = /\b(?:I|you|he|she|we|they|it|would|do|does|did|not|never|still)\s+like\s+(?:a|an)\b/i
+const LIKING =
+  /\b(?:I|you|he|she|we|they|it|would|do|does|did|not|never|still)\s+like\s+(?:a|an)\b/i
 
 /** The comparison in a line, when there is one; null when the line says what happened. */
 export function figurativePhrase(line: string): string | null {
@@ -407,7 +406,14 @@ export function lintProse(index: ContentIndex): ProseIssue[] {
     checkText(phase.id, phase.description, undefined, undefined, false, sourceOf(index, phase.id))
   }
   for (const observance of index.observances?.values() ?? []) {
-    checkText(observance.id, observance.text, undefined, undefined, false, sourceOf(index, observance.id))
+    checkText(
+      observance.id,
+      observance.text,
+      undefined,
+      undefined,
+      false,
+      sourceOf(index, observance.id),
+    )
   }
   for (const event of index.astronomy?.values() ?? []) {
     checkText(event.id, event.text, undefined, undefined, false, sourceOf(index, event.id))

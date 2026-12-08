@@ -67,7 +67,11 @@ export const CONDITION_ATOMS: Record<string, ConditionAtom> = {
       // Comprehension includes related languages at their reduced tier; a scene that asks
       // for conversational Ugaritic is satisfied by fluent Akkadian where content says the
       // two are close enough to follow.
-      const understood = comprehensionFor(ctx.state, language, ctx.content.languageRelated(language))
+      const understood = comprehensionFor(
+        ctx.state,
+        language,
+        ctx.content.languageRelated(language),
+      )
       const required = LANGUAGE_TIERS.indexOf(tier)
       return LANGUAGE_TIERS.indexOf(understood.tier) >= required && required >= 0
     },
@@ -253,8 +257,7 @@ export const CONDITION_ATOMS: Record<string, ConditionAtom> = {
 
   knowsFact: {
     schema: z.string().min(1),
-    evaluate: (payload, ctx) =>
-      ctx.state.knowledge.entries.some((entry) => entry.fact === payload),
+    evaluate: (payload, ctx) => ctx.state.knowledge.entries.some((entry) => entry.fact === payload),
   },
 
   regardBand: {
@@ -302,7 +305,9 @@ export const CONDITION_ATOMS: Record<string, ConditionAtom> = {
   },
 
   chance: {
-    schema: z.object({ p: z.number().min(0).max(1), stream: z.enum(RNG_STREAMS).optional() }).strict(),
+    schema: z
+      .object({ p: z.number().min(0).max(1), stream: z.enum(RNG_STREAMS).optional() })
+      .strict(),
     evaluate: (payload, ctx) => {
       const { p, stream } = payload as { p: number; stream?: (typeof RNG_STREAMS)[number] }
       return ctx.rng.chance(stream ?? 'narrative', p)
@@ -429,8 +434,7 @@ export const CONDITION_ATOMS: Record<string, ConditionAtom> = {
         status?: 'open' | 'completed' | 'failed' | 'abandoned'
       }
       return ctx.state.narrative.contracts.some(
-        (entry) =>
-          entry.contract === contract && (status === undefined || entry.status === status),
+        (entry) => entry.contract === contract && (status === undefined || entry.status === status),
       )
     },
   },
@@ -482,10 +486,11 @@ const atomSchemas: z.ZodType[] = Object.entries(CONDITION_ATOMS).map(([name, ato
 /** Any syntactically valid condition. Size limits are checked by `parseCondition`. */
 export const conditionSchema: z.ZodType<Condition> = z.lazy(
   () =>
-    z.union([
-      ...combinatorSchemas,
-      ...atomSchemas,
-    ] as unknown as [z.ZodType, z.ZodType, ...z.ZodType[]]) as unknown as z.ZodType<Condition>,
+    z.union([...combinatorSchemas, ...atomSchemas] as unknown as [
+      z.ZodType,
+      z.ZodType,
+      ...z.ZodType[],
+    ]) as unknown as z.ZodType<Condition>,
 )
 
 export interface ConditionParseResult {
@@ -518,18 +523,16 @@ export function parseCondition(input: unknown): ConditionParseResult {
  * Depth is guarded so malformed content can never overflow the stack: an over-deep tree
  * evaluates to `false` rather than throwing during play.
  */
-export function evaluateCondition(
-  condition: Condition,
-  ctx: ConditionContext,
-  depth = 0,
-): boolean {
+export function evaluateCondition(condition: Condition, ctx: ConditionContext, depth = 0): boolean {
   if (depth > MAX_CONDITION_DEPTH) return false
 
   const record = condition as unknown as Record<string, unknown>
 
   if ('all' in record) {
     const list = record['all']
-    return Array.isArray(list) ? list.every((child) => evaluateCondition(child as Condition, ctx, depth + 1)) : false
+    return Array.isArray(list)
+      ? list.every((child) => evaluateCondition(child as Condition, ctx, depth + 1))
+      : false
   }
   if ('any' in record) {
     const list = record['any']

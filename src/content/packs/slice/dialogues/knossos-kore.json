@@ -14,10 +14,7 @@
   "nodes": {
     "greet": {
       "text": "Fleeces are stacked to the ceiling of the wool room, and the air is warm with lanolin. Kore stands at a sloping board with a notched tally in one hand, turning it so the light catches each cut.\n\n\"The shepherd’s tag says forty fleeces,\" she says. \"The fold says thirty-eight. **Two are missing**, and the palace scribe comes at noon. You have walked in from the road; the scribe will believe a stranger before he believes me.\"",
-      "beatArt": [
-        "art.knossos.workshop",
-        "art.knossos.kore"
-      ],
+      "beatArt": ["art.knossos.workshop", "art.knossos.kore"],
       "choices": [
         {
           "id": "ask-what-is-wrong",
@@ -103,11 +100,7 @@
           "outcome": "She tells you the palace counts the wool because the palace pays for it."
         }
       ],
-      "beatArt": [
-        "art.knossos.kore",
-        "art.knossos.record",
-        "art.knossos.workshop"
-      ]
+      "beatArt": ["art.knossos.kore", "art.knossos.record", "art.knossos.workshop"]
     },
     "close": {
       "text": "Kore sets the tally down and folds the blue cloth over it. \"The palace will hear one number,\" she says. \"You will have the other. Keep it until the scribe asks.\"\n\nShe goes back to the fleeces and does not watch you leave.",
@@ -119,10 +112,7 @@
           "next": null
         }
       ],
-      "beatArt": [
-        "art.knossos.workshop",
-        "art.knossos.kore"
-      ]
+      "beatArt": ["art.knossos.workshop", "art.knossos.kore"]
     }
   },
   "provenance": {

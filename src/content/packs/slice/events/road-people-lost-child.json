@@ -7,11 +7,7 @@
   "description": "A child stands in the road saying names to the dust.",
   "archetype": "archetype.people",
   "variant": "lost-child",
-  "ground": [
-    "road",
-    "river",
-    "pass"
-  ],
+  "ground": ["road", "river", "pass"],
   "conditions": {
     "all": []
   },
@@ -19,10 +15,7 @@
   "major": false,
   "cooldownDays": 3,
   "pool": "road",
-  "tags": [
-    "child",
-    "road"
-  ],
+  "tags": ["child", "road"],
   "scene": "dlg.road.people",
   "sceneNode": "lost-child",
   "place": "anywhere",

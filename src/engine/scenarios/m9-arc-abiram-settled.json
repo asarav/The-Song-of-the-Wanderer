@@ -52,25 +52,6 @@
       "choiceId": "leave-him",
       "dialogue": "dlg.byblos.abiram.resolve",
       "node": "settled"
-    },
-    {
-      "kind": "runDirector"
-    },
-    {
-      "kind": "presentArcScene",
-      "arc": "arc.byblos.cedar-debt"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "carry-it",
-      "dialogue": "dlg.byblos.abiram.settled",
-      "node": "close"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "let-the-day-close",
-      "dialogue": "dlg.byblos.abiram.settled",
-      "node": "after"
     }
   ],
   "assert": [

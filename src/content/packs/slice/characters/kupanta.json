@@ -5,15 +5,10 @@
   "name": "Kupanta",
   "pronunciation": "koo-PAN-ta",
   "culture": "culture.anatolia.hittite",
-  "languages": [
-    "lang.hittite",
-    "lang.akkadian"
-  ],
+  "languages": ["lang.hittite", "lang.akkadian"],
   "home": "dest.hattusa",
   "tier": "recurring",
-  "roles": [
-    "court scribe"
-  ],
+  "roles": ["court scribe"],
   "dialogue": "dlg.hattusa.kupanta",
   "wants": [
     {
@@ -23,22 +18,13 @@
       "scene": "dlg.hattusa.kupanta"
     }
   ],
-  "fears": [
-    "a copying error traced to his hand"
-  ],
+  "fears": ["a copying error traced to his hand"],
   "contradiction": "He copies the king’s words and edits them to keep them true.",
   "voice": {
     "register": "Tablet-house scribe: dry, exact, gives the copy before the claim.",
-    "address": [
-      "you"
-    ],
-    "tics": [
-      "wetting a dry stylus before he writes"
-    ],
-    "avoid": [
-      "grand statements",
-      "confession"
-    ],
+    "address": ["you"],
+    "tics": ["wetting a dry stylus before he writes"],
+    "avoid": ["grand statements", "confession"],
     "sampleLines": [
       "The first copy is in the archive. This one is not.",
       "Read the line as it stands. Do not improve it.",
@@ -47,18 +33,13 @@
     "maxSentenceWords": 20
   },
   "ties": [],
-  "presence": [
-    "dest.hattusa"
-  ],
+  "presence": ["dest.hattusa"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],
     "notes": "Invented recurring court scribe at dest.hattusa; supports the M9 road texture."
   },
-  "appearances": [
-    "dlg.hattusa.kupanta",
-    "dlg.hattusa.kupanta.again"
-  ],
+  "appearances": ["dlg.hattusa.kupanta", "dlg.hattusa.kupanta.again"],
   "interpreter": {
     "pairs": [
       {

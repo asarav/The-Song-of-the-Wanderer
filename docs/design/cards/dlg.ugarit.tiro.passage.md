@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.ugarit.tiro.passage
+dialogue: { { dialogue } }
 ---
 
 # dlg.ugarit.tiro.passage — conversation card

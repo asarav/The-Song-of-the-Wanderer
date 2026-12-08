@@ -318,10 +318,7 @@
     "seal": {
       "art": "art.good.palace-seal",
       "text": "You put the seal on the board between you and say nothing.\n\nHe looks at it for exactly as long as it takes to decide not to look at it. \"Tell the gate **the count is short**. They will know what it means.\" Then, because the boy is listening: \"And tell them Kinyras counted it himself. Twice.\"",
-      "beatArt": [
-        "art.good.palace-seal",
-        "art.cyprus.kinyras"
-      ],
+      "beatArt": ["art.good.palace-seal", "art.cyprus.kinyras"],
       "choices": [
         {
           "text": "Take it back.",
@@ -343,10 +340,7 @@
       ]
     },
     "share": {
-      "beatArt": [
-        "art.cyprus.kinyras",
-        "art.cyprus.yard"
-      ],
+      "beatArt": ["art.cyprus.kinyras", "art.cyprus.yard"],
       "text": "\"A share.\" He puts the charcoal down. \"Ten shekels buys you one fifth of the copper I put aboard the merchant sailing. Not a promise of profit. A **right to be counted** when the cargo is weighed at Ugarit, and to argue with me if the count is short.\"\n\nThe boy writes something on the tally stick. Kinyras does not stop him. \"If the boat goes down, your ten shekels go with it. If I sell cheap, you may wish they had.\"",
       "choices": [
         {
@@ -407,9 +401,7 @@
       ]
     },
     "share-done": {
-      "beatArt": [
-        "art.cyprus.yard"
-      ],
+      "beatArt": ["art.cyprus.yard"],
       "text": "He takes the silver, weighs it once, and does not weigh it again. \"Then you are on the manifest.\" He turns the board around so you can see the row where your name has been added in charcoal. \"Do not lose the token. I will not remember your face at the count.\"",
       "choices": [
         {
@@ -439,10 +431,7 @@
           "outcome": "You leave him to the count."
         }
       ],
-      "beatArt": [
-        "art.cyprus.kinyras",
-        "art.cyprus.arrival"
-      ]
+      "beatArt": ["art.cyprus.kinyras", "art.cyprus.arrival"]
     },
     "ada-errand": {
       "text": "Kinyras keeps his eyes on the board. \"Two ingots. Ada's bench, before the month turns. She will weigh them and pay the yard's price, and you will bring me her tally. Sixteen shekels, and four back if the copper never arrives.\"",
@@ -475,9 +464,7 @@
           "outcome": "He shrugs and turns the board back to the next seller."
         }
       ],
-      "beatArt": [
-        "art.cyprus.yard"
-      ]
+      "beatArt": ["art.cyprus.yard"]
     },
     "ada-errand-why": {
       "text": "\"Because my own man would sell them on the way and tell me the boat sank.\" He taps the board. \"A stranger has less imagination.\"\n\nHe says it without heat. The arithmetic is the whole of the argument.",
@@ -504,10 +491,7 @@
           "outcome": "He nods once and turns the board back to the next seller."
         }
       ],
-      "beatArt": [
-        "art.cyprus.yard",
-        "art.cyprus.kinyras"
-      ]
+      "beatArt": ["art.cyprus.yard", "art.cyprus.kinyras"]
     }
   },
   "provenance": {

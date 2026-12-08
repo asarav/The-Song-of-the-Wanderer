@@ -13,7 +13,7 @@ scripts and archives; every individual, price, and building-as-activity is inven
 Ugarit is the best-documented harbor on the northern Levantine coast for this period: a
 palace archive, a scribal tradition in two scripts, and a merchant correspondence that
 shows goods, ships, and obligations moving between the Levant, Cyprus, Anatolia, and
-Egypt. It gives the slice a place where a stranger with a commodity is *legible*: there
+Egypt. It gives the slice a place where a stranger with a commodity is _legible_: there
 are officials to satisfy, scribes to learn from, and households that remember a debt.
 
 ## The city as the slice uses it
@@ -106,6 +106,6 @@ biographies are fiction. Briefs in `design/characters/slice-cast.md`.
 
 ## M9 phase table
 
-| Phase | From | To | What changes here | Evidence |
-|---|---|---|---|---|
+| Phase                 | From       | To         | What changes here                                                                                     | Evidence                                                        |
+| --------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
 | `phase.levant.height` | 1230-01-01 | 1185-01-01 | The harbor and palace checkpoint remain open; the Cyprus crossing is the first leg of the Act I road. | Play phase boundary; the city's wider chronology is documented. |

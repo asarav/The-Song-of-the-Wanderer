@@ -43,11 +43,7 @@
       "text": "Smoke lies over the dry hills until the wind moves it.",
       "kind": "fire",
       "weight": 10,
-      "regions": [
-        "region.levant",
-        "region.anatolia",
-        "region.aegean"
-      ],
+      "regions": ["region.levant", "region.anatolia", "region.aegean"],
       "marketMultiplier": 1.12,
       "riskDelta": 5
     },
@@ -56,11 +52,7 @@
       "text": "A squall comes early out of a clear sky and the boats run for the shore.",
       "kind": "storm",
       "weight": 6,
-      "regions": [
-        "region.levant",
-        "region.cyprus",
-        "region.aegean"
-      ],
+      "regions": ["region.levant", "region.cyprus", "region.aegean"],
       "marketMultiplier": 1.1,
       "riskDelta": 4,
       "blocksSea": true
@@ -68,9 +60,7 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "docs/design/05-the-world-in-1230.md §2"
-    ],
+    "sources": ["docs/design/05-the-world-in-1230.md §2"],
     "notes": "The five seasons are the design palette, not a palaeoclimate record."
   }
 }

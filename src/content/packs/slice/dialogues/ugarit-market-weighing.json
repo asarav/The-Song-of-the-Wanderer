@@ -7,9 +7,7 @@
   "nodes": {
     "scale": {
       "text": "Amnit stands at the beam scale with a tally board under one arm. A caravan clerk waits at the other end with a fixed stone in his hand. Sacks of grain are stacked behind them. \"Hold the beam,\" Amnit says. \"Call it when it is level. I have to write.\" She taps the tally. \"A measure is a week's grain for a household, and I am one short.\"",
-      "beatArt": [
-        "art.ugarit.market"
-      ],
+      "beatArt": ["art.ugarit.market"],
       "choices": [
         {
           "text": "Hold the beam and call it level when it is.",
@@ -92,9 +90,7 @@
     },
     "true": {
       "text": "The beam settles and the clerk marks the tally. Amnit writes the last line, then looks at the short count. \"One measure short,\" she says. \"I will make it up from my own.\" She counts three shekels into your hand. \"For the hour. Not for the silence.\"",
-      "beatArt": [
-        "art.ugarit.amnit"
-      ],
+      "beatArt": ["art.ugarit.amnit"],
       "choices": [
         {
           "text": "Take the silver.",
@@ -112,9 +108,7 @@
     },
     "shade": {
       "text": "Your thumb steadies the pan and the beam comes level a finger early. The clerk marks it and moves on. Amnit watches your hand, then writes. At the end she counts five shekels into your palm. \"For the hour,\" she says. \"The rest is between me and the measure.\"",
-      "beatArt": [
-        "art.ugarit.amnit"
-      ],
+      "beatArt": ["art.ugarit.amnit"],
       "choices": [
         {
           "text": "Put the silver away.",
@@ -132,9 +126,7 @@
     },
     "refuse": {
       "text": "She takes the beam herself without a word. The count goes slowly and she does not look at you until it is done. \"One measure short,\" she says. \"I will make it up.\" She does not offer silver.",
-      "beatArt": [
-        "art.ugarit.market"
-      ],
+      "beatArt": ["art.ugarit.market"],
       "choices": [
         {
           "text": "Let her finish.",
@@ -146,9 +138,7 @@
     },
     "done": {
       "text": "The clerk ties the sacks and the caravan moves on. Amnit stays at the scale, writing the last line. A blue thread is tied around the short measure's wrap; she does not look at it.",
-      "beatArt": [
-        "art.ugarit.market"
-      ],
+      "beatArt": ["art.ugarit.market"],
       "choices": [
         {
           "text": "Leave her to the tally.",
@@ -161,9 +151,7 @@
   },
   "provenance": {
     "confidence": "fictional",
-    "sources": [
-      "Ugaritic grain accounting and beam scales, general"
-    ],
+    "sources": ["Ugaritic grain accounting and beam scales, general"],
     "notes": "The caravan, the clerk and the short measure are invented. Weighed grain and tally boards are period-plausible."
   },
   "scene": {

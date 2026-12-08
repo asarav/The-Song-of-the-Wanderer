@@ -21,16 +21,16 @@ before changing the world. This skill is the working procedure.
 
 ## What belongs where
 
-| Kind of truth | Home |
-|---|---|
-| Protagonist, mystery, voice, longevity | `docs/design/02-protagonist.md` |
-| Act structure, pacing, endings | `docs/design/03-acts.md` |
-| Region scope, corridors, rollout order | `docs/design/01-regions.md` |
-| Shared historical anchors | `docs/design/00-timeline.md` |
-| Destination research | `docs/design/dossiers/<destination>.md` |
-| Character research | `docs/design/characters/<character>.md` |
-| Reversible structural decisions | `docs/DECISIONS/ADR-*.md` |
-| Current plan and task order | `docs/PLAN.md`, `docs/milestones/` |
+| Kind of truth                          | Home                                    |
+| -------------------------------------- | --------------------------------------- |
+| Protagonist, mystery, voice, longevity | `docs/design/02-protagonist.md`         |
+| Act structure, pacing, endings         | `docs/design/03-acts.md`                |
+| Region scope, corridors, rollout order | `docs/design/01-regions.md`             |
+| Shared historical anchors              | `docs/design/00-timeline.md`            |
+| Destination research                   | `docs/design/dossiers/<destination>.md` |
+| Character research                     | `docs/design/characters/<character>.md` |
+| Reversible structural decisions        | `docs/DECISIONS/ADR-*.md`               |
+| Current plan and task order            | `docs/PLAN.md`, `docs/milestones/`      |
 
 ## ADR rules
 
@@ -72,14 +72,14 @@ An ADR states context, decision, consequences, alternatives, and revisit conditi
 
 ## Common mistakes
 
-| Symptom | Fix |
-|---|---|
-| Agent reads the whole spec | Point them to the distilled design doc |
-| Canon appears in content first | Move it to `docs/design/` and cite it |
-| A reversible choice is buried in a commit | Write an ADR |
-| Dossier is skipped | Stop and write it before content |
-| Mystery is resolved | Remove the confirmation and leave ambiguity |
-| Region feels interchangeable | Add culture, language, and sensory specifics |
+| Symptom                                   | Fix                                          |
+| ----------------------------------------- | -------------------------------------------- |
+| Agent reads the whole spec                | Point them to the distilled design doc       |
+| Canon appears in content first            | Move it to `docs/design/` and cite it        |
+| A reversible choice is buried in a commit | Write an ADR                                 |
+| Dossier is skipped                        | Stop and write it before content             |
+| Mystery is resolved                       | Remove the confirmation and leave ambiguity  |
+| Region feels interchangeable              | Add culture, language, and sensory specifics |
 
 ## Checklist
 

@@ -1,23 +1,20 @@
 {
   "version": 1,
-  "updated": "2026-11-27",
-  "note": "Shipped exploratory audio. Field recordings are CC0; music and effects are original synthesis dedicated to CC0. This is atmosphere, not a reconstruction of a surviving melody.",
+  "updated": "2026-12-07",
+  "note": "Shipped exploratory audio. Field recordings are CC0; music and effects are original synthesis dedicated to CC0. The music is period-informed atmosphere, not a reconstruction of a surviving melody.",
   "assets": [
     {
       "id": "audio.ambient.sea",
       "kind": "ambience",
       "file": "sea.mp3",
       "title": "Open water",
+      "duration": 180,
       "loop": true,
-      "volume": 0.38,
+      "volume": 0.27,
       "environment": "sea",
-      "layers": [
-        "waves",
-        "wind",
-        "ship-creak"
-      ],
-      "source": "Beach: Small Waves + Gulls on the Harbor + Sea creaks",
-      "performer": "Joseph SARDIN + Joseph SARDIN + Synthesized for the project",
+      "layers": ["waves", "wind", "ship-creak"],
+      "source": "Beach: Small Waves + Gulls on the Harbor + Wind bed + Sea creaks",
+      "performer": "Joseph SARDIN + Joseph SARDIN + Synthesized for the project + Synthesized for the project",
       "recordingDate": "n.d. / 2026",
       "sources": [
         {
@@ -27,7 +24,7 @@
           "performer": "Joseph SARDIN",
           "recordingDate": "n.d.",
           "license": "cc0",
-          "modification": "trimmed to 34s, filtered, looped and mixed"
+          "modification": "trimmed to 180s, filtered, looped and mixed"
         },
         {
           "name": "Gulls on the Harbor",
@@ -36,7 +33,16 @@
           "performer": "Joseph SARDIN",
           "recordingDate": "n.d.",
           "license": "cc0",
-          "modification": "trimmed to 34s, filtered, looped and mixed"
+          "modification": "trimmed to 110s, filtered and mixed"
+        },
+        {
+          "name": "Wind bed",
+          "url": null,
+          "author": "The Song of the Wanderer project",
+          "performer": "Synthesized for the project",
+          "recordingDate": "2026",
+          "license": "cc0",
+          "modification": "original procedural synthesis, generated for this project"
         },
         {
           "name": "Sea creaks",
@@ -51,127 +57,51 @@
       "license": "cc0",
       "use": "shipped",
       "reviewStatus": "licensed",
-      "note": "Open water, not a storm; the creak is a wooden hull working, not a modern engine."
+      "note": "Open water, not a storm: waves and wind across three minutes, with a wooden hull working now and then."
     },
     {
       "id": "audio.ambient.ugarit.harbour",
       "kind": "ambience",
       "file": "ugarit-harbour.mp3",
       "title": "Ugarit harbor",
+      "duration": 150,
       "loop": true,
-      "volume": 0.4,
+      "volume": 0.27,
       "environment": "harbour",
-      "layers": [
-        "gulls",
-        "water",
-        "quay-murmur"
-      ],
-      "source": "Gulls on the Harbor + Beach: Small Waves + Outdoor Market #1",
-      "performer": "Joseph SARDIN + Joseph SARDIN + Joseph SARDIN",
-      "recordingDate": "n.d.",
-      "sources": [
-        {
-          "name": "Gulls on the Harbor",
-          "url": "https://bigsoundbank.com/gulls-on-the-harbor-s2573.html",
-          "author": "Joseph SARDIN",
-          "performer": "Joseph SARDIN",
-          "recordingDate": "n.d.",
-          "license": "cc0",
-          "modification": "trimmed to 34s, filtered, looped and mixed"
-        },
-        {
-          "name": "Beach: Small Waves",
-          "url": "https://bigsoundbank.com/beach-small-waves-s0265.html",
-          "author": "Joseph SARDIN",
-          "performer": "Joseph SARDIN",
-          "recordingDate": "n.d.",
-          "license": "cc0",
-          "modification": "trimmed to 34s, filtered, looped and mixed"
-        },
-        {
-          "name": "Outdoor Market #1",
-          "url": "https://bigsoundbank.com/outdoor-market-1-s2728.html",
-          "author": "Joseph SARDIN",
-          "performer": "Joseph SARDIN",
-          "recordingDate": "n.d.",
-          "license": "cc0",
-          "modification": "trimmed to 34s, filtered, looped and mixed"
-        }
-      ],
-      "license": "cc0",
-      "use": "shipped",
-      "reviewStatus": "licensed",
-      "note": "Gulls, water at the mole, and a low quay murmur; no port machinery."
-    },
-    {
-      "id": "audio.ambient.ugarit.market",
-      "kind": "ambience",
-      "file": "ugarit-market.mp3",
-      "title": "Ugarit market",
-      "loop": true,
-      "volume": 0.34,
-      "environment": "market",
-      "layers": [
-        "crowd-murmur",
-        "footsteps",
-        "distant-harbour"
-      ],
-      "source": "Outdoor Market #1 + Gulls on the Harbor",
-      "performer": "Joseph SARDIN + Joseph SARDIN",
-      "recordingDate": "n.d.",
-      "sources": [
-        {
-          "name": "Outdoor Market #1",
-          "url": "https://bigsoundbank.com/outdoor-market-1-s2728.html",
-          "author": "Joseph SARDIN",
-          "performer": "Joseph SARDIN",
-          "recordingDate": "n.d.",
-          "license": "cc0",
-          "modification": "trimmed to 32s, filtered, looped and mixed"
-        },
-        {
-          "name": "Gulls on the Harbor",
-          "url": "https://bigsoundbank.com/gulls-on-the-harbor-s2573.html",
-          "author": "Joseph SARDIN",
-          "performer": "Joseph SARDIN",
-          "recordingDate": "n.d.",
-          "license": "cc0",
-          "modification": "trimmed to 32s, filtered, looped and mixed"
-        }
-      ],
-      "license": "cc0",
-      "use": "shipped",
-      "reviewStatus": "licensed",
-      "note": "A working market murmur with no intelligible modern speech."
-    },
-    {
-      "id": "audio.ambient.ugarit.temple",
-      "kind": "ambience",
-      "file": "ugarit-temple.mp3",
-      "title": "Ugarit temple",
-      "loop": true,
-      "volume": 0.28,
-      "environment": "temple",
-      "layers": [
-        "stone-room",
-        "wind",
-        "oil-lamp-hush"
-      ],
-      "source": "Beach: Small Waves + Temple drone",
-      "performer": "Joseph SARDIN + Synthesized for the project",
+      "layers": ["gulls", "water", "quay-murmur"],
+      "source": "Gulls on the Harbor + Beach: Small Waves + Outdoor Market #1 + Wind bed",
+      "performer": "Joseph SARDIN + Joseph SARDIN + Joseph SARDIN + Synthesized for the project",
       "recordingDate": "n.d. / 2026",
       "sources": [
         {
+          "name": "Gulls on the Harbor",
+          "url": "https://bigsoundbank.com/gulls-on-the-harbor-s2573.html",
+          "author": "Joseph SARDIN",
+          "performer": "Joseph SARDIN",
+          "recordingDate": "n.d.",
+          "license": "cc0",
+          "modification": "trimmed to 110s, filtered and mixed"
+        },
+        {
           "name": "Beach: Small Waves",
           "url": "https://bigsoundbank.com/beach-small-waves-s0265.html",
           "author": "Joseph SARDIN",
           "performer": "Joseph SARDIN",
           "recordingDate": "n.d.",
           "license": "cc0",
-          "modification": "trimmed to 36s, filtered, looped and mixed"
+          "modification": "trimmed to 150s, filtered, looped and mixed"
         },
         {
-          "name": "Temple drone",
+          "name": "Outdoor Market #1",
+          "url": "https://bigsoundbank.com/outdoor-market-1-s2728.html",
+          "author": "Joseph SARDIN",
+          "performer": "Joseph SARDIN",
+          "recordingDate": "n.d.",
+          "license": "cc0",
+          "modification": "trimmed to 150s, filtered and mixed"
+        },
+        {
+          "name": "Wind bed",
           "url": null,
           "author": "The Song of the Wanderer project",
           "performer": "Synthesized for the project",
@@ -183,22 +113,19 @@
       "license": "cc0",
       "use": "shipped",
       "reviewStatus": "licensed",
-      "note": "A cool stone room and a low, breathing hush; no bell, choir or modern reverb."
+      "note": "Gulls kept soft and distant, water at the mole, and a low quay murmur; no port machinery."
     },
     {
-      "id": "audio.ambient.ugarit.workshops",
+      "id": "audio.ambient.ugarit.market",
       "kind": "ambience",
-      "file": "ugarit-workshops.mp3",
-      "title": "Ugarit workshop quarter",
+      "file": "ugarit-market.mp3",
+      "title": "Ugarit market",
+      "duration": 180,
       "loop": true,
-      "volume": 0.34,
-      "environment": "workshop",
-      "layers": [
-        "loom",
-        "kiln",
-        "voices"
-      ],
-      "source": "Outdoor Market #1 + Fireplace #1 + Loom bed",
+      "volume": 0.24,
+      "environment": "market",
+      "layers": ["crowd-murmur", "footsteps", "distant-harbour"],
+      "source": "Outdoor Market #1 + Gulls on the Harbor + Wind bed",
       "performer": "Joseph SARDIN + Joseph SARDIN + Synthesized for the project",
       "recordingDate": "n.d. / 2026",
       "sources": [
@@ -209,19 +136,19 @@
           "performer": "Joseph SARDIN",
           "recordingDate": "n.d.",
           "license": "cc0",
-          "modification": "trimmed to 32s, filtered, looped and mixed"
+          "modification": "trimmed to 180s, filtered and mixed"
         },
         {
-          "name": "Fireplace #1",
-          "url": "https://bigsoundbank.com/fireplace-1-s0030.html",
+          "name": "Gulls on the Harbor",
+          "url": "https://bigsoundbank.com/gulls-on-the-harbor-s2573.html",
           "author": "Joseph SARDIN",
           "performer": "Joseph SARDIN",
           "recordingDate": "n.d.",
           "license": "cc0",
-          "modification": "trimmed to 32s, filtered, looped and mixed"
+          "modification": "trimmed to 90s, filtered and mixed"
         },
         {
-          "name": "Loom bed",
+          "name": "Wind bed",
           "url": null,
           "author": "The Song of the Wanderer project",
           "performer": "Synthesized for the project",
@@ -233,24 +160,21 @@
       "license": "cc0",
       "use": "shipped",
       "reviewStatus": "licensed",
-      "note": "A warp-weighted loom beat, a kiln, and a low household murmur."
+      "note": "A working market murmur with no intelligible modern speech, carried over three minutes."
     },
     {
-      "id": "audio.ambient.ugarit.night",
+      "id": "audio.ambient.ugarit.temple",
       "kind": "ambience",
-      "file": "ugarit-night.mp3",
-      "title": "Ugarit after dark",
+      "file": "ugarit-temple.mp3",
+      "title": "Ugarit temple",
+      "duration": 180,
       "loop": true,
-      "volume": 0.32,
-      "environment": "night",
-      "layers": [
-        "water",
-        "crickets",
-        "distant-dogs"
-      ],
-      "source": "Beach: Small Waves + Field Cricket",
-      "performer": "Joseph SARDIN + Joseph SARDIN",
-      "recordingDate": "n.d.",
+      "volume": 0.22,
+      "environment": "temple",
+      "layers": ["stone-room", "wind", "oil-lamp-hush"],
+      "source": "Beach: Small Waves + Temple room + Wind bed",
+      "performer": "Joseph SARDIN + Synthesized for the project + Synthesized for the project",
+      "recordingDate": "n.d. / 2026",
       "sources": [
         {
           "name": "Beach: Small Waves",
@@ -259,7 +183,110 @@
           "performer": "Joseph SARDIN",
           "recordingDate": "n.d.",
           "license": "cc0",
-          "modification": "trimmed to 34s, filtered, looped and mixed"
+          "modification": "trimmed to 180s, filtered, looped and mixed"
+        },
+        {
+          "name": "Temple room",
+          "url": null,
+          "author": "The Song of the Wanderer project",
+          "performer": "Synthesized for the project",
+          "recordingDate": "2026",
+          "license": "cc0",
+          "modification": "original procedural synthesis, generated for this project"
+        },
+        {
+          "name": "Wind bed",
+          "url": null,
+          "author": "The Song of the Wanderer project",
+          "performer": "Synthesized for the project",
+          "recordingDate": "2026",
+          "license": "cc0",
+          "modification": "original procedural synthesis, generated for this project"
+        }
+      ],
+      "license": "cc0",
+      "use": "shipped",
+      "reviewStatus": "licensed",
+      "note": "A cool stone room, a low breathing hush and rare metal; no bell, choir or modern reverb."
+    },
+    {
+      "id": "audio.ambient.ugarit.workshops",
+      "kind": "ambience",
+      "file": "ugarit-workshops.mp3",
+      "title": "Ugarit workshop quarter",
+      "duration": 160,
+      "loop": true,
+      "volume": 0.25,
+      "environment": "workshop",
+      "layers": ["loom", "kiln", "voices"],
+      "source": "Outdoor Market #1 + Fireplace #1 + Loom bed + Wind bed",
+      "performer": "Joseph SARDIN + Joseph SARDIN + Synthesized for the project + Synthesized for the project",
+      "recordingDate": "n.d. / 2026",
+      "sources": [
+        {
+          "name": "Outdoor Market #1",
+          "url": "https://bigsoundbank.com/outdoor-market-1-s2728.html",
+          "author": "Joseph SARDIN",
+          "performer": "Joseph SARDIN",
+          "recordingDate": "n.d.",
+          "license": "cc0",
+          "modification": "trimmed to 160s, filtered and mixed"
+        },
+        {
+          "name": "Fireplace #1",
+          "url": "https://bigsoundbank.com/fireplace-1-s0030.html",
+          "author": "Joseph SARDIN",
+          "performer": "Joseph SARDIN",
+          "recordingDate": "n.d.",
+          "license": "cc0",
+          "modification": "trimmed to 160s, filtered, looped and mixed"
+        },
+        {
+          "name": "Loom bed",
+          "url": null,
+          "author": "The Song of the Wanderer project",
+          "performer": "Synthesized for the project",
+          "recordingDate": "2026",
+          "license": "cc0",
+          "modification": "original procedural synthesis, generated for this project"
+        },
+        {
+          "name": "Wind bed",
+          "url": null,
+          "author": "The Song of the Wanderer project",
+          "performer": "Synthesized for the project",
+          "recordingDate": "2026",
+          "license": "cc0",
+          "modification": "original procedural synthesis, generated for this project"
+        }
+      ],
+      "license": "cc0",
+      "use": "shipped",
+      "reviewStatus": "licensed",
+      "note": "A warp-weighted loom beaten by an unsteady hand, a kiln, and a low household murmur."
+    },
+    {
+      "id": "audio.ambient.ugarit.night",
+      "kind": "ambience",
+      "file": "ugarit-night.mp3",
+      "title": "Ugarit after dark",
+      "duration": 150,
+      "loop": true,
+      "volume": 0.23,
+      "environment": "night",
+      "layers": ["water", "crickets", "distant-dogs"],
+      "source": "Beach: Small Waves + Field Cricket + Wind bed",
+      "performer": "Joseph SARDIN + Joseph SARDIN + Synthesized for the project",
+      "recordingDate": "n.d. / 2026",
+      "sources": [
+        {
+          "name": "Beach: Small Waves",
+          "url": "https://bigsoundbank.com/beach-small-waves-s0265.html",
+          "author": "Joseph SARDIN",
+          "performer": "Joseph SARDIN",
+          "recordingDate": "n.d.",
+          "license": "cc0",
+          "modification": "trimmed to 150s, filtered, looped and mixed"
         },
         {
           "name": "Field Cricket",
@@ -268,7 +295,16 @@
           "performer": "Joseph SARDIN",
           "recordingDate": "n.d.",
           "license": "cc0",
-          "modification": "trimmed to 34s, filtered, looped and mixed"
+          "modification": "trimmed to 150s, filtered, looped and mixed"
+        },
+        {
+          "name": "Wind bed",
+          "url": null,
+          "author": "The Song of the Wanderer project",
+          "performer": "Synthesized for the project",
+          "recordingDate": "2026",
+          "license": "cc0",
+          "modification": "original procedural synthesis, generated for this project"
         }
       ],
       "license": "cc0",
@@ -281,17 +317,14 @@
       "kind": "ambience",
       "file": "cyprus-yard.mp3",
       "title": "The copper yard",
+      "duration": 140,
       "loop": true,
-      "volume": 0.35,
+      "volume": 0.25,
       "environment": "harbour",
-      "layers": [
-        "gulls",
-        "water",
-        "yard-murmur"
-      ],
-      "source": "Gulls on the Harbor + Beach: Small Waves + Outdoor Market #1",
-      "performer": "Joseph SARDIN + Joseph SARDIN + Joseph SARDIN",
-      "recordingDate": "n.d.",
+      "layers": ["gulls", "water", "yard-murmur"],
+      "source": "Gulls on the Harbor + Beach: Small Waves + Outdoor Market #1 + Wind bed",
+      "performer": "Joseph SARDIN + Joseph SARDIN + Joseph SARDIN + Synthesized for the project",
+      "recordingDate": "n.d. / 2026",
       "sources": [
         {
           "name": "Gulls on the Harbor",
@@ -300,7 +333,7 @@
           "performer": "Joseph SARDIN",
           "recordingDate": "n.d.",
           "license": "cc0",
-          "modification": "trimmed to 34s, filtered, looped and mixed"
+          "modification": "trimmed to 110s, filtered and mixed"
         },
         {
           "name": "Beach: Small Waves",
@@ -309,7 +342,7 @@
           "performer": "Joseph SARDIN",
           "recordingDate": "n.d.",
           "license": "cc0",
-          "modification": "trimmed to 34s, filtered, looped and mixed"
+          "modification": "trimmed to 140s, filtered, looped and mixed"
         },
         {
           "name": "Outdoor Market #1",
@@ -318,31 +351,55 @@
           "performer": "Joseph SARDIN",
           "recordingDate": "n.d.",
           "license": "cc0",
-          "modification": "trimmed to 34s, filtered, looped and mixed"
+          "modification": "trimmed to 140s, filtered and mixed"
+        },
+        {
+          "name": "Wind bed",
+          "url": null,
+          "author": "The Song of the Wanderer project",
+          "performer": "Synthesized for the project",
+          "recordingDate": "2026",
+          "license": "cc0",
+          "modification": "original procedural synthesis, generated for this project"
         }
       ],
       "license": "cc0",
       "use": "shipped",
       "reviewStatus": "licensed",
-      "note": "A smaller, drier harbor: gulls and water, with a low yard of voices."
+      "note": "A smaller, drier harbor: gulls, water, and a low yard of voices."
     },
     {
       "id": "audio.ambient.cyprus.smithy",
       "kind": "ambience",
       "file": "cyprus-smithy.mp3",
       "title": "The smithy",
+      "duration": 150,
       "loop": true,
-      "volume": 0.36,
+      "volume": 0.24,
       "environment": "workshop",
-      "layers": [
-        "anvil",
-        "forge",
-        "bellows"
-      ],
-      "source": "Anvil #1 + Fireplace #1",
-      "performer": "Joseph SARDIN + Joseph SARDIN",
-      "recordingDate": "n.d.",
+      "layers": ["anvil", "forge", "bellows"],
+      "source": "Smithy bed + Fireplace #1 + Anvil #1 + Wind bed",
+      "performer": "Synthesized for the project + Joseph SARDIN + Joseph SARDIN + Synthesized for the project",
+      "recordingDate": "2026 / n.d.",
       "sources": [
+        {
+          "name": "Smithy bed",
+          "url": null,
+          "author": "The Song of the Wanderer project",
+          "performer": "Synthesized for the project",
+          "recordingDate": "2026",
+          "license": "cc0",
+          "modification": "original procedural synthesis, generated for this project"
+        },
+        {
+          "name": "Fireplace #1",
+          "url": "https://bigsoundbank.com/fireplace-1-s0030.html",
+          "author": "Joseph SARDIN",
+          "performer": "Joseph SARDIN",
+          "recordingDate": "n.d.",
+          "license": "cc0",
+          "modification": "trimmed to 150s, filtered, looped and mixed"
+        },
         {
           "name": "Anvil #1",
           "url": "https://bigsoundbank.com/anvil-1-s3589.html",
@@ -350,38 +407,36 @@
           "performer": "Joseph SARDIN",
           "recordingDate": "n.d.",
           "license": "cc0",
-          "modification": "trimmed to 32s, filtered, looped and mixed"
+          "modification": "trimmed to 26s, filtered and mixed"
         },
         {
-          "name": "Fireplace #1",
-          "url": "https://bigsoundbank.com/fireplace-1-s0030.html",
-          "author": "Joseph SARDIN",
-          "performer": "Joseph SARDIN",
-          "recordingDate": "n.d.",
+          "name": "Wind bed",
+          "url": null,
+          "author": "The Song of the Wanderer project",
+          "performer": "Synthesized for the project",
+          "recordingDate": "2026",
           "license": "cc0",
-          "modification": "trimmed to 32s, filtered, looped and mixed"
+          "modification": "original procedural synthesis, generated for this project"
         }
       ],
       "license": "cc0",
       "use": "shipped",
       "reviewStatus": "licensed",
-      "note": "An anvil and a working forge; the anvil is a modern recording of a hammered metal surface, used as material, not as a claim about a Bronze Age workshop."
+      "note": "Irregular hammered metal and a working forge; the anvil recording is modern material, not a claim about a Bronze Age workshop."
     },
     {
       "id": "audio.ambient.cyprus.inn",
       "kind": "ambience",
       "file": "cyprus-inn.mp3",
       "title": "The inn",
+      "duration": 140,
       "loop": true,
-      "volume": 0.3,
+      "volume": 0.22,
       "environment": "inn",
-      "layers": [
-        "hearth",
-        "low-voices"
-      ],
-      "source": "Fireplace #1 + Outdoor Market #1",
-      "performer": "Joseph SARDIN + Joseph SARDIN",
-      "recordingDate": "n.d.",
+      "layers": ["hearth", "low-voices"],
+      "source": "Fireplace #1 + Outdoor Market #1 + Wind bed",
+      "performer": "Joseph SARDIN + Joseph SARDIN + Synthesized for the project",
+      "recordingDate": "n.d. / 2026",
       "sources": [
         {
           "name": "Fireplace #1",
@@ -390,7 +445,7 @@
           "performer": "Joseph SARDIN",
           "recordingDate": "n.d.",
           "license": "cc0",
-          "modification": "trimmed to 32s, filtered, looped and mixed"
+          "modification": "trimmed to 140s, filtered, looped and mixed"
         },
         {
           "name": "Outdoor Market #1",
@@ -399,7 +454,16 @@
           "performer": "Joseph SARDIN",
           "recordingDate": "n.d.",
           "license": "cc0",
-          "modification": "trimmed to 32s, filtered, looped and mixed"
+          "modification": "trimmed to 140s, filtered and mixed"
+        },
+        {
+          "name": "Wind bed",
+          "url": null,
+          "author": "The Song of the Wanderer project",
+          "performer": "Synthesized for the project",
+          "recordingDate": "2026",
+          "license": "cc0",
+          "modification": "original procedural synthesis, generated for this project"
         }
       ],
       "license": "cc0",
@@ -412,17 +476,14 @@
       "kind": "ambience",
       "file": "cyprus-night.mp3",
       "title": "The Cypriot night",
+      "duration": 150,
       "loop": true,
-      "volume": 0.32,
+      "volume": 0.23,
       "environment": "night",
-      "layers": [
-        "sea",
-        "frogs",
-        "cistern"
-      ],
-      "source": "Beach: Small Waves + Frogs #1",
-      "performer": "Joseph SARDIN + Joseph SARDIN",
-      "recordingDate": "n.d.",
+      "layers": ["sea", "frogs", "cistern"],
+      "source": "Beach: Small Waves + Frogs #1 + Wind bed",
+      "performer": "Joseph SARDIN + Joseph SARDIN + Synthesized for the project",
+      "recordingDate": "n.d. / 2026",
       "sources": [
         {
           "name": "Beach: Small Waves",
@@ -431,7 +492,7 @@
           "performer": "Joseph SARDIN",
           "recordingDate": "n.d.",
           "license": "cc0",
-          "modification": "trimmed to 34s, filtered, looped and mixed"
+          "modification": "trimmed to 150s, filtered, looped and mixed"
         },
         {
           "name": "Frogs #1",
@@ -440,7 +501,16 @@
           "performer": "Joseph SARDIN",
           "recordingDate": "n.d.",
           "license": "cc0",
-          "modification": "trimmed to 34s, filtered, looped and mixed"
+          "modification": "trimmed to 150s, filtered, looped and mixed"
+        },
+        {
+          "name": "Wind bed",
+          "url": null,
+          "author": "The Song of the Wanderer project",
+          "performer": "Synthesized for the project",
+          "recordingDate": "2026",
+          "license": "cc0",
+          "modification": "original procedural synthesis, generated for this project"
         }
       ],
       "license": "cc0",
@@ -453,8 +523,9 @@
       "kind": "music",
       "file": "music-title.mp3",
       "title": "The traveler’s theme",
+      "duration": 168,
       "loop": true,
-      "volume": 0.22,
+      "volume": 0.16,
       "environment": null,
       "layers": [],
       "source": "The traveler’s theme",
@@ -474,15 +545,16 @@
       "license": "cc0",
       "use": "shipped",
       "reviewStatus": "licensed",
-      "note": "An original modal sketch for plucked lyre-like strings and frame drum. It is not a surviving melody and makes no reconstruction claim."
+      "note": "An original lyre melody answered by an end-blown pipe, with frame drum and a just-intonation modal drone. Period-informed atmosphere, not a surviving melody or a reconstruction."
     },
     {
       "id": "audio.music.temple",
       "kind": "music",
       "file": "music-temple.mp3",
       "title": "A hymn practiced",
+      "duration": 150,
       "loop": true,
-      "volume": 0.26,
+      "volume": 0.14,
       "environment": null,
       "layers": [],
       "source": "A hymn practiced",
@@ -502,15 +574,16 @@
       "license": "cc0",
       "use": "shipped",
       "reviewStatus": "licensed",
-      "note": "An original, wordless modal sketch: a singer’s craft without inventing a language or a known hymn."
+      "note": "An original wordless hymn shape: lyre calls, pipe answers, a low room and sparse metal. No reconstructed text, language or surviving melody."
     },
     {
       "id": "audio.sfx.balance",
       "kind": "sfx",
       "file": "sfx-balance.mp3",
       "title": "Weighed silver",
+      "duration": 1.5,
       "loop": false,
-      "volume": 0.5,
+      "volume": 0.36,
       "environment": null,
       "layers": [],
       "source": "Weighed silver",
@@ -537,8 +610,9 @@
       "kind": "sfx",
       "file": "sfx-hammer.mp3",
       "title": "Hammer on bronze",
+      "duration": 1.4,
       "loop": false,
-      "volume": 0.46,
+      "volume": 0.34,
       "environment": null,
       "layers": [],
       "source": "Hammer on bronze",
@@ -565,8 +639,9 @@
       "kind": "sfx",
       "file": "sfx-oar.mp3",
       "title": "Oar and water",
+      "duration": 2.4,
       "loop": false,
-      "volume": 0.5,
+      "volume": 0.37,
       "environment": null,
       "layers": [],
       "source": "Oar and water",
@@ -593,8 +668,9 @@
       "kind": "sfx",
       "file": "sfx-gate.mp3",
       "title": "The gate",
+      "duration": 2.6,
       "loop": false,
-      "volume": 0.5,
+      "volume": 0.38,
       "environment": null,
       "layers": [],
       "source": "The gate",

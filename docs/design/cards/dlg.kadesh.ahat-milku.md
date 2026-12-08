@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.kadesh.ahat-milku
+dialogue: { { dialogue } }
 ---
 
 # dlg.kadesh.ahat-milku — conversation card

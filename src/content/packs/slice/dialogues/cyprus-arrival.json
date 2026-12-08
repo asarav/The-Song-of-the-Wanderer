@@ -7,11 +7,7 @@
   "nodes": {
     "door": {
       "text": "The island comes up gray and long, and by afternoon the smell reaches you before the harbor does: charcoal, hot stone, and something mineral underneath. You leave the landing with salt on your hands and climb into the town.\n\nThe inn is two rooms and a courtyard, and the woman in the doorway has already decided you have come to buy and is prepared to be wrong about it.\n\n\"You came over the water, then. Everyone comes over the water.\"",
-      "beatArt": [
-        "art.cyprus.arrival",
-        "art.cyprus.inn",
-        "art.cyprus.landing"
-      ],
+      "beatArt": ["art.cyprus.arrival", "art.cyprus.inn", "art.cyprus.landing"],
       "choices": [
         {
           "text": "In a small boat, and I paid for the privilege.",
@@ -50,42 +46,20 @@
     "room": {
       "art": "art.cyprus.inn-interior",
       "text": "\"A night, and **keep your cargo where you can see it**. The yard is honest. The harbor is not.\"\n\nShe has said it many times and still means it.",
-      "beatArt": [
-        "art.cyprus.inn-interior",
-        "art.cyprus.inn-room"
-      ],
+      "beatArt": ["art.cyprus.inn-interior", "art.cyprus.inn-room"],
       "choices": [
+        {
+          "text": "Not at that price.",
+          "next": null,
+          "id": "not-at-that-price",
+          "intent": "reveal"
+        },
         {
           "text": "Take the room.",
           "conditions": {
-            "all": [
-              {
-                "moneyAtLeast": 3
-              },
-              {
-                "any": [
-                  {
-                    "factionStanding": {
-                      "faction": "faction.ugarit.merchants",
-                      "dimension": "standing",
-                      "atLeast": 1
-                    }
-                  },
-                  {
-                    "relationship": {
-                      "character": "char.cyprus.shipti",
-                      "dimension": "trust",
-                      "atLeast": 2
-                    }
-                  },
-                  {
-                    "hasKnack": "knack.reference"
-                  }
-                ]
-              }
-            ]
+            "moneyAtLeast": 3
           },
-          "unavailableNote": "Three shekels is not enough on its own: Shipti keeps the rooms for people she can name, and she cannot name you yet.",
+          "unavailableNote": "You do not have the three shekels for the room.",
           "effects": [
             {
               "money": -3
@@ -110,20 +84,12 @@
           "id": "take-the-room",
           "intent": "cost",
           "outcome": "The three shekels pass to Shipti, and the room's door shuts out the harbor."
-        },
-        {
-          "text": "Not at that price.",
-          "next": null,
-          "id": "not-at-that-price",
-          "intent": "reveal"
         }
       ]
     },
     "outside": {
       "text": "\"Then **sleep behind the smithy**. Ada will not mind, and the dogs will tell you if anyone does.\"",
-      "beatArt": [
-        "art.cyprus.smithy"
-      ],
+      "beatArt": ["art.cyprus.smithy"],
       "choices": [
         {
           "text": "Remember the smithy.",

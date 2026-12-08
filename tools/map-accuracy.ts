@@ -12,9 +12,12 @@
 import { createInitialState } from '../src/engine/state'
 import {
   deriveFogGrid,
+  deriveLocalMap,
   deriveMapScale,
   deriveWorldMap,
+  inLocalWater,
 } from '../src/engine/views/map'
+import { LOCAL_FIELDS } from '../src/ui/localMapGeometry'
 import {
   GEO_EXTENT,
   GEO_LAKES,
@@ -30,9 +33,13 @@ import {
   waterKind,
 } from '../src/engine/geo'
 import { loadContent } from './simulate'
+import { fieldProblems, footprintTouchesWater, shorelineProblems } from './local-map-audit'
 
 const problems: string[] = []
 const fail = (reason: string) => problems.push(reason)
+
+/** The three quarters the direction keeps away from any coast. */
+const INLAND_QUARTERS = new Set(['dest.hattusa', 'dest.knossos', 'dest.mycena'])
 
 const index = await loadContent()
 const state = createInitialState({
@@ -56,6 +63,7 @@ if (!LAKE_PATH.includes('M')) fail('the lake layer is not drawn')
 if (!ROAD_PATH.includes('M')) fail('the road layer is not drawn')
 
 // Every authored destination has a finite sketch point inside the same window.
+let localWaters = 0
 for (const destination of index.destinations.values()) {
   if (!destination.geo) {
     fail(`${destination.id} has no geography`)
@@ -73,7 +81,67 @@ for (const destination of index.destinations.values()) {
       fail(`${destination.id} does not sit on its authored coordinates`)
     }
   }
+  for (const place of destination.places) {
+    if (!place.mapPosition) fail(`${destination.id} ${place.id} has no authored local position`)
+  }
+
+  const water = destination.localMap?.water
+  const waterPlace = destination.places.filter(
+    (place) => place.kind === 'harbour' || /^(the )?(upper |lower )?ford$/i.test(place.name.trim()),
+  )
+  if (destination.kind === 'port' || waterPlace.length > 0) {
+    if (!water) fail(`${destination.id} has a port or landing but no local water`)
+    else if (destination.kind === 'port' && water.kind !== 'sea') {
+      fail(`${destination.id} is a port but its local water is ${water.kind}`)
+    }
+  }
+  if (water && waterPlace.length === 0) {
+    fail(`${destination.id} draws local water that no landing, harbour or ford uses`)
+  }
+  if (water && INLAND_QUARTERS.has(destination.id)) {
+    fail(`${destination.id} is an inland quarter but draws a coast or river`)
+  }
+  if (water) {
+    localWaters += 1
+    const game = createInitialState({ seed: 'map-local', location: destination.id })
+    const local = deriveLocalMap(game, index)
+    if (!local) {
+      fail(`${destination.id} has water but no local sketch`)
+      continue
+    }
+    const waterView = local.water
+    if (!waterView) {
+      fail(`${destination.id} has water but no local water view`)
+      continue
+    }
+    for (const place of destination.places) {
+      if (!place.mapPosition) {
+        fail(`${destination.id} ${place.id} has no authored local position`)
+        continue
+      }
+      // Marks are authored 0–100 and drawn 25 units right of the country layer.
+      const point = { x: place.mapPosition.x + 25, y: place.mapPosition.y }
+      const nearWater = waterPlace.some((entry) => entry.id === place.id)
+      const building = local?.buildings.find((entry) => entry.id === place.id)
+      if (!building) {
+        fail(`${destination.id} ${place.id} has no local footprint`)
+        continue
+      }
+      const touchesWater = footprintTouchesWater(building, waterView)
+      if (nearWater) {
+        if (!touchesWater) fail(`${destination.id} ${place.id} has a quay that does not meet water`)
+      } else if (inLocalWater(waterView, point) || touchesWater) {
+        fail(`${destination.id} ${place.id} has a land mark in water`)
+      }
+    }
+
+    for (const problem of shorelineProblems(destination.id, waterView)) fail(problem)
+  }
 }
+
+// The fields outside the wall are ground, not architecture. Each one is a closed cubic
+// path; a regression to a quadrilateral or a line-only outline fails here.
+for (const problem of fieldProblems(LOCAL_FIELDS)) fail(problem)
 
 // Water and ground are named from the same Natural Earth rings the sketch draws.
 const sea = project({ lon: (GEO_EXTENT.west + GEO_EXTENT.east) / 2, lat: 32 })
@@ -91,7 +159,10 @@ const lake = GEO_LAKES.find((ring) => ring.length > 3)
 if (!lake?.[0]) fail('no lake ring is drawn')
 else {
   const centre = lake.reduce(
-    (sum, point) => ({ lon: sum.lon + point[0] / lake.length, lat: sum.lat + point[1] / lake.length }),
+    (sum, point) => ({
+      lon: sum.lon + point[0] / lake.length,
+      lat: sum.lat + point[1] / lake.length,
+    }),
     { lon: 0, lat: 0 },
   )
   if (waterKind(centre) !== 'lake') fail('a drawn lake is not named as lake')
@@ -124,7 +195,8 @@ if (scale.days > scale.leagues * 2) fail('the printed days do not agree with the
 // The fog grid is a deterministic read of saved knowledge, not hidden truth.
 const fogBefore = deriveFogGrid(state, index)
 const fogAgain = deriveFogGrid(state, index)
-if (JSON.stringify(fogBefore) !== JSON.stringify(fogAgain)) fail('the fog grid is not deterministic')
+if (JSON.stringify(fogBefore) !== JSON.stringify(fogAgain))
+  fail('the fog grid is not deterministic')
 if (fogBefore.length === 0) fail('the fog grid has no unexplored cell')
 // Five-unit cells: 20 × 20 is the whole sketch, so all of them means no known ground.
 if (fogBefore.length >= 400) fail('the fog grid has no known ground')
@@ -160,7 +232,8 @@ for (const place of world.places) {
 
 for (const problem of problems) process.stdout.write(`map:accuracy ${problem}\n`)
 process.stdout.write(
-  `map:accuracy - ${index.destinations.size} places, ${TERRAIN_PATHS.length} terrain patches, ` +
+  `map:accuracy - ${index.destinations.size} places, ${localWaters} local waters, ` +
+    `${TERRAIN_PATHS.length} terrain patches, ` +
     `${fogBefore.length} fog cells, ${problems.length} problems\n`,
 )
 if (problems.length > 0) process.exitCode = 1

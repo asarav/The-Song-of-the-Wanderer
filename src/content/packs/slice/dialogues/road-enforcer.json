@@ -6,9 +6,7 @@
   "nodes": {
     "debt-men": {
       "text": "Two men are waiting where the road bends, and one of them is holding a tablet case. They name a debt and the name of the man who says you owe it. They are not shouting. The shorter one stands where he can see both ends of the road, and the taller one asks, politely, whether you will settle it here.",
-      "beatArt": [
-        "art.travel.passenger"
-      ],
+      "beatArt": ["art.travel.passenger"],
       "choices": [
         {
           "text": "Pay what they say is owed.",
@@ -44,9 +42,7 @@
     },
     "temple-men": {
       "text": "At the harbor steps a temple man in a clean linen wrap is waiting with two servants and a list. The list is of offerings promised and not brought. He reads your name from it without hurrying, then waits. The servants do not look at you; they look at the steps.",
-      "beatArt": [
-        "art.travel.words"
-      ],
+      "beatArt": ["art.travel.words"],
       "choices": [
         {
           "text": "Give what the list says was promised.",
@@ -79,9 +75,7 @@
     },
     "faction-men": {
       "text": "Three men in the same dyed cloth are standing at the landing where the boats tie up. The one in front names a house and a sum and says the house has waited long enough. He is not asking for the whole sum today. He is asking whether you are still worth the waiting.",
-      "beatArt": [
-        "art.travel.patrol-speaker"
-      ],
+      "beatArt": ["art.travel.patrol-speaker"],
       "choices": [
         {
           "text": "Pay part of the sum and keep the house's patience.",
@@ -114,9 +108,7 @@
     },
     "after": {
       "text": "The claim has been spoken aloud and cannot be taken back. The landing or the road is yours again, and whoever sent them has not forgotten.",
-      "beatArt": [
-        "art.travel.master-pays"
-      ],
+      "beatArt": ["art.travel.master-pays"],
       "choices": [
         {
           "text": "Go on.",
@@ -129,9 +121,7 @@
   },
   "provenance": {
     "confidence": "fictional",
-    "sources": [
-      "Late Bronze Age debt surety and temple offerings, general"
-    ],
+    "sources": ["Late Bronze Age debt surety and temple offerings, general"],
     "notes": "The archetype is a named claim before it acts; the men and the sums are invented."
   }
 }

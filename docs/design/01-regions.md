@@ -9,18 +9,18 @@ gated on a completed dossier set and a milestone file.
 
 ## 1. Region board
 
-| # | Region | Slice | Stage | Notes |
-|---|---|---|---|---|
-| A | Aegean and Mycenaean world | — | 3 | Palace systems, craft mobility |
-| B | Anatolia and Cyprus | **Cyprus** | **Slice** | Crossroads; copper; harbor society |
-| C | Levant and eastern Mediterranean | **Ugarit** | **Slice** | Opening; commercial and scribal world |
-| D | Egypt and the Nile | — | 3 | Multiple destinations, not one capital |
-| E | Nubia and the Middle Nile | — | 3 | Kerma legacy; Egyptian reach |
-| F | Red Sea and Punt | — | 3 | Maritime corridor; Punt unresolved |
-| G | Mesopotamia | — | 3 | Urban commerce, temples, courts |
-| H | Iranian plateau and Central Asia | — | 3 | Overland bridge; patchwork polities |
-| I | South Asia | — | 4 | Post-urban Indus; early Vedic worlds |
-| J | Ancient China | — | 4 | Late Shang Anyang; Zhou transition |
+| #   | Region                           | Slice      | Stage     | Notes                                  |
+| --- | -------------------------------- | ---------- | --------- | -------------------------------------- |
+| A   | Aegean and Mycenaean world       | —          | 3         | Palace systems, craft mobility         |
+| B   | Anatolia and Cyprus              | **Cyprus** | **Slice** | Crossroads; copper; harbor society     |
+| C   | Levant and eastern Mediterranean | **Ugarit** | **Slice** | Opening; commercial and scribal world  |
+| D   | Egypt and the Nile               | —          | 3         | Multiple destinations, not one capital |
+| E   | Nubia and the Middle Nile        | —          | 3         | Kerma legacy; Egyptian reach           |
+| F   | Red Sea and Punt                 | —          | 3         | Maritime corridor; Punt unresolved     |
+| G   | Mesopotamia                      | —          | 3         | Urban commerce, temples, courts        |
+| H   | Iranian plateau and Central Asia | —          | 3         | Overland bridge; patchwork polities    |
+| I   | South Asia                       | —          | 4         | Post-urban Indus; early Vedic worlds   |
+| J   | Ancient China                    | —          | 4         | Late Shang Anyang; Zhou transition     |
 
 Stage numbers follow spec §22.2. The slice is Stage 1 and only covers C → B.
 
@@ -77,7 +77,8 @@ Every destination must have, before content:
 - A cast spanning ordinary households, crafts, trade, performance, religion, and power.
 - Local goods and price logic.
 - Historical status at the slice's date, with phases for change.
-- Available routes with requirements.
+- Available routes with authored distance, modes, pace, decks, gates and closures;
+  no route requirement list and no required checkpoint.
 - At least one quiet scene and one scene of consequence.
 
 A destination is not complete with "a market, a palace, and a temple". It must feel

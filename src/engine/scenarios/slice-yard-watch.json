@@ -13,9 +13,7 @@
         "tier": "basic"
       }
     },
-    "knownDestinations": [
-      "dest.cyprus"
-    ],
+    "knownDestinations": ["dest.cyprus"],
     "inventory": [
       {
         "item": "good.grain",

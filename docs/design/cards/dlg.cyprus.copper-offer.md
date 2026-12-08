@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.cyprus.copper-offer
+dialogue: { { dialogue } }
 ---
 
 # dlg.cyprus.copper-offer — conversation card

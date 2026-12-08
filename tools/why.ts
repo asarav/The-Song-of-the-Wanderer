@@ -28,9 +28,9 @@ import { loadContent } from './simulate'
 interface Report {
   source: string
   ok: boolean
-  note?: string
-  explanation?: ConditionExplanation
-  reason?: string
+  note?: string | undefined
+  explanation?: ConditionExplanation | undefined
+  reason?: string | undefined
 }
 
 function option(name: string): string | undefined {
@@ -93,8 +93,7 @@ async function main(): Promise<void> {
   const name = rest.join(':')
   const reports: Report[] = []
 
-  const dialogueId =
-    prefix === 'dialogue' ? name : index.dialogues.has(raw) ? raw : undefined
+  const dialogueId = prefix === 'dialogue' ? name : index.dialogues.has(raw) ? raw : undefined
   if (dialogueId) {
     const dialogue = index.dialogues.get(dialogueId)
     if (!dialogue) {
@@ -103,7 +102,9 @@ async function main(): Promise<void> {
       return
     }
     ;(dialogue.entries ?? []).forEach((entry, position) => {
-      reports.push(report(`dialogue ${dialogue.id} entry ${position + 1} → ${entry.node}`, entry.when, ctx))
+      reports.push(
+        report(`dialogue ${dialogue.id} entry ${position + 1} → ${entry.node}`, entry.when, ctx),
+      )
     })
     for (const [nodeId, node] of Object.entries(dialogue.nodes)) {
       for (const choice of node.choices) {
@@ -127,7 +128,8 @@ async function main(): Promise<void> {
       process.exitCode = 1
       return
     }
-    if (route.closedWhen) reports.push(report(`route ${route.id} closedWhen`, route.closedWhen, ctx))
+    if (route.closedWhen)
+      reports.push(report(`route ${route.id} closedWhen`, route.closedWhen, ctx))
     for (const gate of route.gates ?? []) {
       const condition = (gate as unknown as { when?: Condition }).when
       if (condition) reports.push(report(`route ${route.id} gate ${gate.id}`, condition, ctx))
@@ -183,9 +185,7 @@ async function main(): Promise<void> {
   }
 
   if (reports.length === 0) {
-    process.stderr.write(
-      `why: "${raw}" has no conditions to explain, or no such entity\n`,
-    )
+    process.stderr.write(`why: "${raw}" has no conditions to explain, or no such entity\n`)
     process.exitCode = 1
     return
   }

@@ -107,7 +107,10 @@ export class RngCursor {
   }
 
   /** Pick one element by weight. Zero-weight entries are never chosen. */
-  weightedPick<T>(stream: RngStream, items: readonly { value: T; weight: number }[]): T | undefined {
+  weightedPick<T>(
+    stream: RngStream,
+    items: readonly { value: T; weight: number }[],
+  ): T | undefined {
     const total = items.reduce((sum, item) => sum + Math.max(0, item.weight), 0)
     if (total <= 0) return undefined
 

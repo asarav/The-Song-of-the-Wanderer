@@ -1,16 +1,9 @@
 {
   "id": "pack.slice",
   "contentVersion": 1,
-  "requires": [
-    "pack.core"
-  ],
+  "requires": ["pack.core"],
   "entities": {
-    "regions": [
-      "region.levant",
-      "region.cyprus",
-      "region.anatolia",
-      "region.aegean"
-    ],
+    "regions": ["region.levant", "region.cyprus", "region.anatolia", "region.aegean"],
     "cultures": [
       "culture.levant.coastal",
       "culture.cyprus.harbour",
@@ -96,12 +89,8 @@
       "rumor.emar.short-count",
       "rumor.cyprus.nameless-buyer"
     ],
-    "goods": [
-      "good.sibtu-cloth"
-    ],
-    "objects": [
-      "obj.ugarit.hannu-letter"
-    ],
+    "goods": ["good.sibtu-cloth"],
+    "objects": ["obj.ugarit.hannu-letter"],
     "factions": [
       "faction.aegean.palaces",
       "faction.byblos.temple",
@@ -402,12 +391,15 @@
       "dlg.kadesh.teshub-milku.resolve",
       "dlg.kadesh.teshub.refused",
       "dlg.kadesh.teshub.settled",
+      "dlg.knossos.arrival",
       "dlg.knossos.kore",
       "dlg.knossos.kore.again",
       "dlg.mycena.klymenos",
       "dlg.mycena.klymenos.again",
+      "dlg.pylos.arrival",
       "dlg.pylos.echephron",
       "dlg.pylos.echephron.again",
+      "dlg.rhodes.arrival",
       "dlg.rhodes.iason",
       "dlg.rhodes.iason.again",
       "dlg.road.ambush",
@@ -483,6 +475,10 @@
       "journal.slice.amnit-departed",
       "journal.slice.amnit-met",
       "journal.slice.archive-baskets",
+      "journal.slice.byblos-arrival",
+      "journal.slice.knossos-arrival",
+      "journal.slice.pylos-arrival",
+      "journal.slice.rhodes-arrival",
       "journal.slice.archive-lamp",
       "journal.slice.copper-deal",
       "journal.slice.cyprus-arrival",
@@ -557,11 +553,7 @@
       "contract.ugarit.letter-shipti",
       "contract.emar.feast-measure"
     ],
-    "families": [
-      "family.cyprus.smithy",
-      "family.cyprus.shipti",
-      "family.ugarit.amnit"
-    ],
+    "families": ["family.cyprus.smithy", "family.cyprus.shipti", "family.ugarit.amnit"],
     "arcs": [
       "arc.amnit.ledger",
       "arc.byblos.cedar-debt",
@@ -572,17 +564,8 @@
       "arc.ugarit.sibtu-house",
       "arc.emar.temple-count"
     ],
-    "epiloguePowers": [
-      "power.epilogue.hold-road",
-      "power.epilogue.remember-language"
-    ],
-    "crimes": [
-      "crime.ugarit.market-steal",
-      "crime.levant.road-rob",
-      "crime.levant.night-murder"
-    ],
-    "conflicts": [
-      "conflict.ugarit.guards"
-    ]
+    "epiloguePowers": ["power.epilogue.hold-road", "power.epilogue.remember-language"],
+    "crimes": ["crime.ugarit.market-steal", "crime.levant.road-rob", "crime.levant.night-murder"],
+    "conflicts": ["conflict.ugarit.guards"]
   }
 }

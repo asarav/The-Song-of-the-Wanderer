@@ -5,7 +5,23 @@
   "name": "Aegean palace society",
   "names": {
     "order": "given-first",
-    "elements": ["aga", "elek", "iph", "nest", "thras", "aria", "mino", "phaed", "kore", "klym", "dori", "ias", "melan", "karpa", "echephr"],
+    "elements": [
+      "aga",
+      "elek",
+      "iph",
+      "nest",
+      "thras",
+      "aria",
+      "mino",
+      "phaed",
+      "kore",
+      "klym",
+      "dori",
+      "ias",
+      "melan",
+      "karpa",
+      "echephr"
+    ],
     "theophoric": [],
     "pattern": "A given name, often two words joined; the palace sets the father's name beside it instead of a family name.",
     "exceptions": []
@@ -13,9 +29,7 @@
   "notes": "Palace-centered towns tied by wool, oil, wine and chariot service, with scribes counting what households owe.",
   "provenance": {
     "confidence": "documented",
-    "sources": [
-      "Linear B archives and Aegean palace archaeology, general"
-    ],
+    "sources": ["Linear B archives and Aegean palace archaeology, general"],
     "notes": "Palace administration is documented; the harbor and town customs are reconstructed."
   }
 }

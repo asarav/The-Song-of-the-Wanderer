@@ -14,12 +14,7 @@
     ],
     "notes": "The spelling e-ma-a₂ is documented in the Linear B tablets (PY Tn 316 verso line 7; KN D 411 preserves the compound e-ma-a₂-o); the signs 𐀁𐀔𐀀 (B038 e, B080 ma, B008 a) are that spelling in the syllabary. The theonym Ninshubur is documented, its usual cuneiform is dNIN.ŠUBUR. The link to later Hermes is a scholarly proposal, not a settled identification; the codex presents it as attributed and never asserts it in dialogue. Each name appears in its own script with its reading in parentheses in this codex only; the name the player answers to stays the transliteration."
   },
-  "beatArt": [
-    "art.ugarit.yada",
-    "art.ugarit.belet",
-    "art.ugarit.archive",
-    "art.good.palace-seal"
-  ],
+  "beatArt": ["art.ugarit.yada", "art.ugarit.belet", "art.ugarit.archive", "art.good.palace-seal"],
   "unlockedBy": {
     "knowsFact": "dest.ugarit.control"
   }

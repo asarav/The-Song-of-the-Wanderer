@@ -5,17 +5,11 @@
   "name": "Dorieus",
   "culture": "culture.aegean.palace",
   "pronunciation": "doh-REE-us",
-  "languages": [
-    "lang.mycenean-greek"
-  ],
+  "languages": ["lang.mycenean-greek"],
   "home": "dest.rhodes",
   "tier": "local",
-  "roles": [
-    "shrine keeper"
-  ],
-  "presence": [
-    "dest.rhodes"
-  ],
+  "roles": ["shrine keeper"],
+  "presence": ["dest.rhodes"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],

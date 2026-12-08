@@ -54,13 +54,6 @@
       "node": "settled"
     },
     {
-      "kind": "runDirector"
-    },
-    {
-      "kind": "presentArcScene",
-      "arc": "arc.kadesh.oath"
-    },
-    {
       "type": "chooseChoice",
       "choiceId": "carry-it",
       "dialogue": "dlg.kadesh.teshub.settled",

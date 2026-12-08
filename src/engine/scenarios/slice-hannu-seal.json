@@ -13,10 +13,7 @@
         "tier": "basic"
       }
     },
-    "knownDestinations": [
-      "dest.ugarit",
-      "dest.cyprus"
-    ],
+    "knownDestinations": ["dest.ugarit", "dest.cyprus"],
     "inventory": [
       {
         "item": "good.palace-seal",

@@ -2,6 +2,7 @@
   "id": "dest.synthetic.expanse",
   "name": "The salt pans (test fixture)",
   "kind": "camp",
+  "size": "large",
   "region": "region.synthetic.expanse",
   "intro": "A test fixture settlement beside shallow pans, reached by no shipped route.",
   "cultures": ["culture.synthetic.expanse"],

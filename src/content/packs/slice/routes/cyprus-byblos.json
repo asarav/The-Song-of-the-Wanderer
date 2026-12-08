@@ -31,7 +31,6 @@
       "baseCost": 7,
       "capacity": 20,
       "exertion": 2,
-      "provisions": 1,
       "hazardModifier": 0,
       "description": "Keep the coast in sight and anchor at night. Slower, cheaper, and the master knows the shallows.",
       "supplies": {
@@ -46,7 +45,6 @@
       "baseCost": 11,
       "capacity": 20,
       "exertion": 3,
-      "provisions": 1,
       "hazardModifier": 5,
       "description": "Cut across the bend. Fewer nights, more weather, and no land to run for.",
       "supplies": {
@@ -127,9 +125,7 @@
   },
   "provenance": {
     "confidence": "strongly-supported",
-    "sources": [
-      "Late Bronze Age Levantine coastal shipping, general"
-    ],
+    "sources": ["Late Bronze Age Levantine coastal shipping, general"],
     "notes": "Coastal shipping between Cyprus and Byblos is strongly supported in general terms. Times, fares and services are game abstraction."
   },
   "waypoints": [

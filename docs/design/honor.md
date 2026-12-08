@@ -12,13 +12,13 @@ band of words, not a bar.
 `player.honor` is a number from 0 to 100, starting at 50. The player never sees the
 number. They see a band:
 
-| Range | Band | How people meet you |
-|---|---|---|
-| 90–100 | A name a gate remembers | Strangers know you before you speak; an oath is believed |
-| 70–89 | A person people trust | A door is opened before you ask; a debt is extended |
-| 45–69 | An ordinary traveller | No one expects anything of you either way |
-| 25–44 | A person to count the goods after | A gate counts twice; a companion watches the purse |
-| 0–24 | A name a market keeps | Some doors are shut; a guard is called; a witness steps forward |
+| Range  | Band                              | How people meet you                                             |
+| ------ | --------------------------------- | --------------------------------------------------------------- |
+| 90–100 | A name a gate remembers           | Strangers know you before you speak; an oath is believed        |
+| 70–89  | A person people trust             | A door is opened before you ask; a debt is extended             |
+| 45–69  | An ordinary traveller             | No one expects anything of you either way                       |
+| 25–44  | A person to count the goods after | A gate counts twice; a companion watches the purse              |
+| 0–24   | A name a market keeps             | Some doors are shut; a guard is called; a witness steps forward |
 
 Faction standing is separate and unchanged: it records how the faction regards the
 traveller. Honor records how the traveller regards themself.

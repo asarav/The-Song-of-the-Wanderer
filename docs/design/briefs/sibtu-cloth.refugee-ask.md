@@ -2,11 +2,13 @@
 
 Everything a drafting pass needs, and nothing else. Write to this packet; if the packet
 is missing what you need, the brief is wrong and should be rebuilt, not supplemented.
+
 ## Story
 
 Story: `sibtu-cloth`
 
 ### Premise
+
 A weaver who came in from inland with three more pairs of hands than she has work for
 needs someone to sell a bundle of cloth at the Ugarit market, because she cannot go
 herself without becoming merchandise. The story is about the difference between a favour,
@@ -14,6 +16,7 @@ a transaction and a debt — and about whether a stranger can be trusted with a 
 of someone else's dignity. The player should feel the weight of five shekels.
 
 ### Beginning, middle, end
+
 Beginning: Sibtu asks plainly and hates asking. The player can take the bundle, lend
 silver instead, or refuse. Middle: the bundle is carried to the market and sold, or not;
 Sibtu waits without asking twice, and the well scene shows her ordinary life continuing
@@ -22,6 +25,7 @@ back into the chest — paid, kept, or refused — and the loom keeps going eith
 is the point.
 
 ### Character arcs
+
 Sibtu wants her household fed without being seen as a woman for sale; she believes that
 asking for help is the same as losing standing; the queue at the well and the loom teach
 her nothing — she does not change, and that is deliberate. What changes is the player's
@@ -103,16 +107,19 @@ Stakes: The household
 ## Three approved pages
 
 ### charcoal-yard
+
 Why it is the standard: The tightest example of stakes that are domestic rather than dramatic: a child's pride, a workshop's fuel, and a stranger who can help by not helping.
 
 > The girl comes across the yard with the basket against her chest and her chin up. Ada watches from the forge without moving. "She will drop it," Ada says, "or she will not. It is her basket."
 
 ### smithy-word
+
 Why it is the standard: Learning a word by being laughed at. The vocabulary the game teaches arrives inside a joke, never as a glossary.
 
 > She says it twice, slowly, and then laughs at your face. "You will not need it. Nobody buys a tripod twice." The girl says it again, quieter, and Ada pretends not to hear, which is as good as saying she is pleased.
 
 ### sibtu-settle
+
 Why it is the standard: The five shekels change hands in three sentences and the register does not rise. The slice's clearest proof that a resolution can be quiet.
 
 > "You sold it, then." She sets the shuttle down and holds out her hand, palm up, as if the price were a weight she could check. "Five. **The market gives five**, and I am not asking for more than the market."

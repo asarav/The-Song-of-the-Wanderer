@@ -5,9 +5,7 @@
   "kind": "storylet",
   "title": "The kiln after dark",
   "scope": {
-    "destinations": [
-      "dest.cyprus"
-    ]
+    "destinations": ["dest.cyprus"]
   },
   "conditions": {
     "all": []
@@ -16,18 +14,13 @@
   "major": false,
   "cooldownDays": 5,
   "pool": "evening",
-  "tags": [
-    "craft",
-    "night"
-  ],
+  "tags": ["craft", "night"],
   "scene": "dlg.cyprus.night-kiln",
   "place": "act.cyprus.smithy",
   "effects": [],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Late Cypriot copper working and pottery, general"
-    ],
+    "sources": ["Late Cypriot copper working and pottery, general"],
     "notes": "Night firing and a workyard kiln are plausible; Ada's conversation is invented."
   },
   "description": "One kiln is still glowing at the edge of the yard."

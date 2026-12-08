@@ -142,7 +142,9 @@ export function validateFamilies(index: ContentIndex): string[] {
       const start = generationStart(generation)
       if (start !== null) {
         if (start < previousStart) {
-          problems.push(`family "${family.id}" generation ${generation.index} starts before the one before it`)
+          problems.push(
+            `family "${family.id}" generation ${generation.index} starts before the one before it`,
+          )
         }
         previousStart = start
       }
@@ -193,7 +195,9 @@ export function validateFamilies(index: ContentIndex): string[] {
       if (rule.effects) {
         const parsed = parseEffects(rule.effects)
         if (!parsed.ok) {
-          problems.push(`family "${family.id}" inheritance "${rule.id}" effects: ${parsed.issues.join('; ')}`)
+          problems.push(
+            `family "${family.id}" inheritance "${rule.id}" effects: ${parsed.issues.join('; ')}`,
+          )
         }
       }
       if (rule.memory && !index.facts.has(rule.memory.fact)) {

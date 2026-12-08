@@ -7,11 +7,7 @@
   "description": "A temple man with two servants reads a promised offering from a list.",
   "archetype": "archetype.enforcer",
   "variant": "temple-men",
-  "ground": [
-    "road",
-    "coast",
-    "river"
-  ],
+  "ground": ["road", "coast", "river"],
   "placement": "scripted",
   "conditions": {
     "any": [
@@ -33,12 +29,7 @@
   "major": false,
   "cooldownDays": 3,
   "pool": "road",
-  "tags": [
-    "road",
-    "enforcer",
-    "thread",
-    "temple"
-  ],
+  "tags": ["road", "enforcer", "thread", "temple"],
   "scene": "dlg.road.enforcer",
   "sceneNode": "temple-men",
   "place": "anywhere",
@@ -46,9 +37,7 @@
   "effects": [],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Late Bronze Age temple offerings and administration, general"
-    ],
+    "sources": ["Late Bronze Age temple offerings and administration, general"],
     "notes": "Temple offerings are attested; this list and its keepers are invented."
   }
 }

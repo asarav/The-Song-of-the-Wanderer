@@ -100,13 +100,13 @@ and answer the spec's seven questions.
 
 ## Prose budget
 
-| Area | Budget |
-|---|---|
-| Destination scenes | ~1,200 words each |
-| Dialogue | ~2,500 words total |
-| Journal | ~800 words |
-| Codex | ~600 words |
-| UI strings | as needed, extracted |
+| Area               | Budget               |
+| ------------------ | -------------------- |
+| Destination scenes | ~1,200 words each    |
+| Dialogue           | ~2,500 words total   |
+| Journal            | ~800 words           |
+| Codex              | ~600 words           |
+| UI strings         | as needed, extracted |
 
 ## Demo script
 

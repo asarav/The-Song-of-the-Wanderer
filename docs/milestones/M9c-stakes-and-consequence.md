@@ -43,19 +43,19 @@ price.
 
 ## Tasks and acceptance
 
-| Task | Acceptance |
-|---|---|
-| M9c-T01 Honor state, band and view | Save v19 adds `player.honor`; band derivation unit-tested; the Status screen shows the band, not a number |
-| M9c-T02 Honor moves on deeds and crime | Scenario: helping raises the band; a caught theft lowers honor and faction standing |
-| M9c-T03 Honor gates are escapable | `pnpm story:check` fails a gate with no authored way around; every gate lists one |
-| M9c-T04 Points of no return | A missed authored point fails the thread; a settled one does not; failure names its way back |
-| M9c-T05 The collapse reset | Every open thread declares kept/lost/changed; a pre-collapse save round-trips into Act III |
-| M9c-T06 Authored conflict | Bribe/talk/flee/fight offered; a fight hides bribe and talk; a failed flee forces the fight; distance refuses a ranged move; seeded replay identical |
-| M9c-T07 Wild places | `pnpm wild:check` green: produce, days, exit and route; harvest feeds or sells; a tomb yields a thread |
-| M9c-T08 One epilogue power | `pnpm power:budget` catches a use before the epilogue and a second use; the use has a visible cost |
-| M9c-T09 AI authoring provenance | `pnpm content:coverage` reports 100% provenance and a named reviewer; no runtime generation |
-| M9c-T10 Acts in data | Each act carries an ending and flags; Act I→Act II scenario plays; time skip recorded |
-| M9c-T11 The UI answers one question | No place, road or market reachable from two surfaces; `pnpm ui:check` max 8 screens at 1280/768 |
+| Task                                   | Acceptance                                                                                                                                           |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| M9c-T01 Honor state, band and view     | Save v19 adds `player.honor`; band derivation unit-tested; the Status screen shows the band, not a number                                            |
+| M9c-T02 Honor moves on deeds and crime | Scenario: helping raises the band; a caught theft lowers honor and faction standing                                                                  |
+| M9c-T03 Honor gates are escapable      | `pnpm story:check` fails a gate with no authored way around; every gate lists one                                                                    |
+| M9c-T04 Points of no return            | A missed authored point fails the thread; a settled one does not; failure names its way back                                                         |
+| M9c-T05 The collapse reset             | Every open thread declares kept/lost/changed; a pre-collapse save round-trips into Act III                                                           |
+| M9c-T06 Authored conflict              | Bribe/talk/flee/fight offered; a fight hides bribe and talk; a failed flee forces the fight; distance refuses a ranged move; seeded replay identical |
+| M9c-T07 Wild places                    | `pnpm wild:check` green: produce, days, exit and route; harvest feeds or sells; a tomb yields a thread                                               |
+| M9c-T08 One epilogue power             | `pnpm power:budget` catches a use before the epilogue and a second use; the use has a visible cost                                                   |
+| M9c-T09 AI authoring provenance        | `pnpm content:coverage` reports 100% provenance and a named reviewer; no runtime generation                                                          |
+| M9c-T10 Acts in data                   | Each act carries an ending and flags; Act I→Act II scenario plays; time skip recorded                                                                |
+| M9c-T11 The UI answers one question    | No place, road or market reachable from two surfaces; `pnpm ui:check` max 8 screens at 1280/768                                                      |
 
 ## Non-goals
 

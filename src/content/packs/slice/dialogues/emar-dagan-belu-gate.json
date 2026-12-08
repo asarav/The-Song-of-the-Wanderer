@@ -5,18 +5,14 @@
   "speaker": "char.emar.dagan-belu",
   "provenance": {
     "confidence": "fictional",
-    "sources": [
-      "Emar tablet corpus, Akkadian legal and administrative texts, general"
-    ],
+    "sources": ["Emar tablet corpus, Akkadian legal and administrative texts, general"],
     "notes": "The gate list, fee and clerk are invented around documented Emar gate administration; no tablet records this conversation."
   },
   "start": "greet",
   "nodes": {
     "greet": {
       "text": "Dagan-bēlu does not look up until the reed has finished its line. The gate is a wide mouth in the mudbrick wall, and the light behind him is the color of the river at noon. \"Name,\" he says. \"And the name of the house that will answer for you. The guard can wait; the tablet cannot.\"",
-      "beatArt": [
-        "art.emar.dagan-belu"
-      ],
+      "beatArt": ["art.emar.dagan-belu"],
       "choices": [
         {
           "id": "ask-whose-names",
@@ -40,10 +36,7 @@
     },
     "list": {
       "text": "\"Everyone who enters with goods, and everyone who leaves with a debt.\" He turns the tablet so the wedges catch the light. \"The king's peace is not a mood. It is a list of who may be found if something is broken. You may be a traveler. A broken jar does not care.\"\n\nThe guard shifts his spear and waits to write whatever name the tablet receives.",
-      "beatArt": [
-        "art.emar.dagan-belu",
-        "art.emar.gate"
-      ],
+      "beatArt": ["art.emar.dagan-belu", "art.emar.gate"],
       "choices": [
         {
           "id": "give-name-and-house",
@@ -87,10 +80,7 @@
     },
     "toll": {
       "text": "\"A shekel for a loaded animal. Nothing for a person who carries only what a person can carry.\" He looks at your hands, then at the guard. \"The shekel is not the peace. The peace is that the guard does not have to decide what you are.\"\n\nThe guard has already stopped looking at you. The fee will decide whether he starts again.",
-      "beatArt": [
-        "art.emar.dagan-belu",
-        "art.emar.gate"
-      ],
+      "beatArt": ["art.emar.dagan-belu", "art.emar.gate"],
       "choices": [
         {
           "id": "pay-the-gate",
@@ -140,9 +130,7 @@
           "intent": "probe"
         }
       ],
-      "beatArt": [
-        "art.emar.dagan-belu"
-      ],
+      "beatArt": ["art.emar.dagan-belu"],
       "ending": true
     },
     "again-false": {
@@ -161,9 +149,7 @@
           "intent": "reveal"
         }
       ],
-      "beatArt": [
-        "art.emar.dagan-belu"
-      ]
+      "beatArt": ["art.emar.dagan-belu"]
     },
     "again-paid": {
       "text": "The gate dish is empty and Dagan-bēlu remembers your shekel. \"Paid,\" he says, before you ask.",
@@ -175,9 +161,7 @@
           "intent": "bargain"
         }
       ],
-      "beatArt": [
-        "art.emar.dagan-belu"
-      ]
+      "beatArt": ["art.emar.dagan-belu"]
     }
   },
   "entries": [

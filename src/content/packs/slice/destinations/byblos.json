@@ -4,16 +4,29 @@
   "contentVersion": 1,
   "name": "Byblos",
   "kind": "port",
+  "size": "large",
   "art": "art.byblos.hero",
   "region": "region.levant",
   "intro": "The harbor is older than the warehouses around it. Cedar lies in long stacks under reed matting, and the smell of cut timber follows the street up from the water. A temple terrace looks down on the roofs; below it, porters move between the mole and the yards without ever quite getting in one another's way. This is a town that has been written to by kings for longer than it has been ruled by any one of them. The Egyptian names on old jars are not history here; they are the ordinary furniture of a port that has learned to keep several accounts of itself.\n\nAt the landing a clerk asks where you have come from, writes the answer, and asks again in Akkadian, testing which answer you mean.",
-  "languages": [
-    "lang.canaanite",
-    "lang.akkadian"
-  ],
+  "languages": ["lang.canaanite", "lang.akkadian"],
   "mapPosition": {
     "x": 74.45,
     "y": 49.63
+  },
+  "localMap": {
+    "water": {
+      "kind": "sea",
+      "name": "The sea off Byblos",
+      "shape": [
+        { "x": 0, "y": 40 },
+        { "x": 16, "y": 48 },
+        { "x": 30, "y": 58 },
+        { "x": 40, "y": 70 },
+        { "x": 38, "y": 84 },
+        { "x": 32, "y": 100 },
+        { "x": 0, "y": 100 }
+      ]
+    }
   },
   "cast": [
     "char.byblos.abiram",
@@ -28,47 +41,38 @@
       "name": "The cedar landing",
       "kind": "harbour",
       "description": "Timber stacked under matting, a weighed anchor, and a passage clerk who keeps two lists.",
-      "actions": [
-        "passage"
-      ],
+      "actions": ["passage"],
+      "mapPosition": { "x": 14, "y": 70 },
       "art": "art.byblos.harbour",
-      "cast": [
-        "char.byblos.qart"
-      ]
+      "cast": ["char.byblos.qart"]
     },
     {
       "id": "act.byblos.market",
       "name": "The lower market",
       "kind": "market",
       "description": "Oil, grain, cedar and copper, with the temple steps above and the sea at the end of every street.",
-      "actions": [
-        "trade"
-      ],
+      "actions": ["trade"],
+      "mapPosition": { "x": 62, "y": 58 },
       "art": "art.byblos.market",
-      "cast": [
-        "char.byblos.sido"
-      ]
+      "cast": ["char.byblos.sido"]
     },
     {
       "id": "act.byblos.temple",
       "name": "The terrace of the Lady",
       "kind": "temple",
       "description": "A small temple above the cedar yards, its steps worn smooth by porters and sailors. The offering table is never empty and never valuable.",
+      "mapPosition": { "x": 52, "y": 30 },
       "art": "art.byblos.temple",
-      "cast": [
-        "char.byblos.nebet",
-        "char.byblos.baal-yaton"
-      ]
+      "cast": ["char.byblos.nebet", "char.byblos.baal-yaton"]
     },
     {
       "id": "act.byblos.quarter",
       "name": "The cedar quarter",
       "kind": "workshop",
       "description": "Sawpits, rope walks and sheds where the smell of resin stays in the clothes after the work is done.",
+      "mapPosition": { "x": 36, "y": 48 },
       "art": "art.byblos.quarter",
-      "cast": [
-        "char.byblos.abiram"
-      ]
+      "cast": ["char.byblos.abiram"]
     }
   ],
   "market": {
@@ -96,10 +100,7 @@
       }
     ]
   },
-  "routes": [
-    "route.cyprus-byblos",
-    "route.byblos-kadesh"
-  ],
+  "routes": ["route.cyprus-byblos", "route.byblos-kadesh"],
   "onArrival": "evt.byblos.arrival",
   "provenance": {
     "confidence": "documented",
@@ -110,14 +111,9 @@
     ],
     "notes": "The harbor, cedar trade and long-distance political contacts are documented. The clerk, prices and prose are authored for play."
   },
-  "cultures": [
-    "culture.levant.canaanite"
-  ],
+  "cultures": ["culture.levant.canaanite"],
   "currency": "currency.silver-levant",
-  "beatArt": [
-    "art.byblos.hero",
-    "art.byblos.landing-clerk"
-  ],
+  "beatArt": ["art.byblos.hero", "art.byblos.landing-clerk"],
   "day": {
     "events": [
       {
@@ -143,9 +139,7 @@
         "weight": 1
       }
     ],
-    "beatArt": [
-      "art.land.levant"
-    ]
+    "beatArt": ["art.land.levant"]
   },
   "geo": {
     "lon": 35.65,

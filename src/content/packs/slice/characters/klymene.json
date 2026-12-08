@@ -5,17 +5,11 @@
   "name": "Klymene",
   "culture": "culture.aegean.palace",
   "pronunciation": "KLIH-meh-nay",
-  "languages": [
-    "lang.mycenean-greek"
-  ],
+  "languages": ["lang.mycenean-greek"],
   "home": "dest.pylos",
   "tier": "local",
-  "roles": [
-    "olive presser"
-  ],
-  "presence": [
-    "dest.pylos"
-  ],
+  "roles": ["olive presser"],
+  "presence": ["dest.pylos"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],

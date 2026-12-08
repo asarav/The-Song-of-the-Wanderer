@@ -6,9 +6,7 @@
   "title": "The road's bargain",
   "description": "A driver offers to carry a parcel the rest of the way for two shekels. He will not open it, and he will not say who asked him to offer.",
   "scope": {
-    "routes": [
-      "route.ugarit-emar"
-    ]
+    "routes": ["route.ugarit-emar"]
   },
   "conditions": {
     "all": [
@@ -23,10 +21,7 @@
   "major": false,
   "cooldownDays": 5,
   "pool": "road",
-  "tags": [
-    "road",
-    "caravan"
-  ],
+  "tags": ["road", "caravan"],
   "effects": [
     {
       "flag": "emar.seen.road-story"

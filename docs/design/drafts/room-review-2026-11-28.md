@@ -24,11 +24,11 @@ run after the fixes: `story:check`, `card:check`, `model:check`, `clarity:audit`
 
 ### sibtu-cloth
 
-| Scene | Wants | On the page | Card asked | Ending recorded |
-| --- | --- | --- | --- | --- |
-| `refugee-ask` | Sibtu: a buyer without becoming merchandise | price, market danger and why she cannot go are all stated before the choice | yes; the bundle is an errand, not a gift | taken, lent or refused, with journal |
-| `sibtu.ask` | Sibtu: the five shekels and the household fed | the price is hers, and the endings are hers to judge | yes | paid, kept or refused |
-| `water-line` | Sibtu: a jar filled before the household wakes | queue order is shown, not explained | deliberately no story change | no change; the quarter continues |
+| Scene         | Wants                                          | On the page                                                                 | Card asked                               | Ending recorded                      |
+| ------------- | ---------------------------------------------- | --------------------------------------------------------------------------- | ---------------------------------------- | ------------------------------------ |
+| `refugee-ask` | Sibtu: a buyer without becoming merchandise    | price, market danger and why she cannot go are all stated before the choice | yes; the bundle is an errand, not a gift | taken, lent or refused, with journal |
+| `sibtu.ask`   | Sibtu: the five shekels and the household fed  | the price is hers, and the endings are hers to judge                        | yes                                      | paid, kept or refused                |
+| `water-line`  | Sibtu: a jar filled before the household wakes | queue order is shown, not explained                                         | deliberately no story change             | no change; the quarter continues     |
 
 Reader test: pass. The ask states the shekel price, the buyer problem and the shame in
 plain speech. The one legibility gap is the word "mole", fixed in the harbour scenes; the
@@ -36,11 +36,11 @@ cloth thread itself needed no gloss.
 
 ### palace-seal
 
-| Scene | Wants | On the page | Card asked | Ending recorded |
-| --- | --- | --- | --- | --- |
-| `gate-queue` | Yada: the tablet read correctly; petitioner: admission | seal, fee and Yada's procedure are on the page | yes | fee paid, waived or queue kept; no journal of its own |
-| `hannu.gate` | Hannu: a year without an incident | the two ledgers and the second hour are stated | yes | favour granted or withheld |
-| `night-watch` | Hannu: the wall walked, no company required | the watch and the fee are shown | yes | knowledge of route, fee or reason |
+| Scene         | Wants                                                  | On the page                                    | Card asked | Ending recorded                                       |
+| ------------- | ------------------------------------------------------ | ---------------------------------------------- | ---------- | ----------------------------------------------------- |
+| `gate-queue`  | Yada: the tablet read correctly; petitioner: admission | seal, fee and Yada's procedure are on the page | yes        | fee paid, waived or queue kept; no journal of its own |
+| `hannu.gate`  | Hannu: a year without an incident                      | the two ledgers and the second hour are stated | yes        | favour granted or withheld                            |
+| `night-watch` | Hannu: the wall walked, no company required            | the watch and the fee are shown                | yes        | knowledge of route, fee or reason                     |
 
 Reader test: **failed, then fixed**. `gate-queue` called Yada "she" twice while the rest
 of the slice uses "he"; corrected. The seal was named but not anchored; the scene now
@@ -51,11 +51,11 @@ Verbatim style fix only.
 
 ### ada-tin
 
-| Scene | Wants | On the page | Card asked | Ending recorded |
-| --- | --- | --- | --- | --- |
-| `ada.smithy` | Ada: tin for the season; daughter: to learn | the scale, the price on the wall and the daughter's watching are shown | yes | tin sold, or the workshop left |
-| `charcoal` | Ada: fuel that burns clean | the kiln and the count are on the page | yes | fuel bought or refused |
-| `night-kiln` | Ada: the daughter taught properly | the kiln at night and the girl's part are shown | yes | the girl is trusted with the fire |
+| Scene        | Wants                                       | On the page                                                            | Card asked | Ending recorded                   |
+| ------------ | ------------------------------------------- | ---------------------------------------------------------------------- | ---------- | --------------------------------- |
+| `ada.smithy` | Ada: tin for the season; daughter: to learn | the scale, the price on the wall and the daughter's watching are shown | yes        | tin sold, or the workshop left    |
+| `charcoal`   | Ada: fuel that burns clean                  | the kiln and the count are on the page                                 | yes        | fuel bought or refused            |
+| `night-kiln` | Ada: the daughter taught properly           | the kiln at night and the girl's part are shown                        | yes        | the girl is trusted with the fire |
 
 Reader test: pass after fixes. "Tripod" was replaced with "three-legged stand"; the
 votive was named but never seen, which was the story's known open. `the-shelf` now closes
@@ -63,11 +63,11 @@ it. The blade's weakness is stated by Ada in the smithy and paid off at the shel
 
 ### copper-trade
 
-| Scene | Wants | On the page | Card asked | Ending recorded |
-| --- | --- | --- | --- | --- |
-| `kinyras.meeting` | Kinyras: a count that stays counted | copper by weight, the yard price and the seal are shown | yes; the seal branch does extra thread work | price named, seal delivered |
-| `copper-offer` | Kinyras: a buyer who returns | the offer and its day are stated | yes | offer scheduled |
-| `enkomi-news` | Kinyras: news that does not cost him | Enkomi is named as a place he will not go | partially; Enkomi stays a rumor | news learned |
+| Scene             | Wants                                | On the page                                             | Card asked                                  | Ending recorded             |
+| ----------------- | ------------------------------------ | ------------------------------------------------------- | ------------------------------------------- | --------------------------- |
+| `kinyras.meeting` | Kinyras: a count that stays counted  | copper by weight, the yard price and the seal are shown | yes; the seal branch does extra thread work | price named, seal delivered |
+| `copper-offer`    | Kinyras: a buyer who returns         | the offer and its day are stated                        | yes                                         | offer scheduled             |
+| `enkomi-news`     | Kinyras: news that does not cost him | Enkomi is named as a place he will not go               | partially; Enkomi stays a rumor             | news learned                |
 
 Reader test: pass after the ingot anchor. The first ingots are now "the rough copper
 blocks the yard calls ingots". Enkomi remains a name and a rumor, never a place; recorded
@@ -75,12 +75,12 @@ as a structural open, not a prose defect.
 
 ### Amnit's ledger arc
 
-| Scene | Wants | On the page | Card asked | Ending recorded |
-| --- | --- | --- | --- | --- |
-| `amnit.meeting` | Amnit: a winter contract, her name kept clean | the beam, the mat and the price are shown | yes | copper sold or harbour news learned |
-| `cyprus.amnit` | Amnit: the debt collected in person | the witness request is explicit | yes | promise made |
-| `cyprus.amnit.ledger-settled` | Amnit: the name honoured | the scrap and the witness are paid off | yes | promise settled |
-| `cyprus.amnit.ledger-bad` | Amnit: the name still good | the failure is on the page | yes | no journal; the failure is only in the scene |
+| Scene                         | Wants                                         | On the page                               | Card asked | Ending recorded                              |
+| ----------------------------- | --------------------------------------------- | ----------------------------------------- | ---------- | -------------------------------------------- |
+| `amnit.meeting`               | Amnit: a winter contract, her name kept clean | the beam, the mat and the price are shown | yes        | copper sold or harbour news learned          |
+| `cyprus.amnit`                | Amnit: the debt collected in person           | the witness request is explicit           | yes        | promise made                                 |
+| `cyprus.amnit.ledger-settled` | Amnit: the name honoured                      | the scrap and the witness are paid off    | yes        | promise settled                              |
+| `cyprus.amnit.ledger-bad`     | Amnit: the name still good                    | the failure is on the page                | yes        | no journal; the failure is only in the scene |
 
 Reader test: pass in the meeting and the settled scene. "Emmer" became "grain"; "mole"
 became "harbor wall"; "stylus" became "reed". The failure scene has no journal and uses
@@ -140,15 +140,15 @@ art and the existing Cypriot yard art is already used elsewhere.
 
 ## Fixes made in this pass
 
-| File | Fix |
-| --- | --- |
-| `ugarit-gate-queue.json` | Yada "she/her" → "he/him"; seal anchored as a name in wet clay; added the tablet-without-seal consequence |
-| `amnit-meeting.json` | "emmer" → "grain"; "mole" → "harbor wall" |
-| `cyprus-ada-smithy.json` | "tripod" → "three-legged stand" (three uses) |
-| `cyprus-kinyras-meeting.json` | first ingots anchored as rough copper blocks |
-| `ugarit-sibtu-ask.json` | "sleeping on the mole" → "sleeping on the harbor wall" |
-| `ugarit-hannu-gate.json` | "mole" → "harbor wall"; "stylus" → "reed" (two uses) |
-| `ugarit-night-watch.json` | first "mole" anchored as the long stone wall that shelters the boats |
+| File                          | Fix                                                                                                       |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `ugarit-gate-queue.json`      | Yada "she/her" → "he/him"; seal anchored as a name in wet clay; added the tablet-without-seal consequence |
+| `amnit-meeting.json`          | "emmer" → "grain"; "mole" → "harbor wall"                                                                 |
+| `cyprus-ada-smithy.json`      | "tripod" → "three-legged stand" (three uses)                                                              |
+| `cyprus-kinyras-meeting.json` | first ingots anchored as rough copper blocks                                                              |
+| `ugarit-sibtu-ask.json`       | "sleeping on the mole" → "sleeping on the harbor wall"                                                    |
+| `ugarit-hannu-gate.json`      | "mole" → "harbor wall"; "stylus" → "reed" (two uses)                                                      |
+| `ugarit-night-watch.json`     | first "mole" anchored as the long stone wall that shelters the boats                                      |
 
 All fixes are prose. No mechanics, ids, choices, effects or flags changed. `content:guard`
 therefore records no mechanical drift from this pass.

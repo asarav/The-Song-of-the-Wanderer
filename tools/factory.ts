@@ -68,7 +68,7 @@ function provenance(): typeof fiction {
 export function scaffoldFor(
   kind: FactoryKind,
   id: string,
-  options: { speaker?: string } = {},
+  options: { speaker?: string | undefined } = {},
 ): Record<string, unknown> | string {
   if (kind === 'arc-brief') {
     return `# Arc brief — ${id}\n\n**Status:** brief only. Runtime \`ArcDef\` is M6 work.\n\n## Owner\n\nTODO: character, family, or institution.\n\n## Premise\n\nTODO: what the owner wants and what stands in the way.\n\n## Pressure\n\nTODO: the cost of failing, and who notices.\n\n## Beats\n\n1. TODO: opening pressure.\n2. TODO: turn.\n3. TODO: resolution or failure.\n\n## Callback\n\nTODO: the earlier scene this arc answers.\n\n## Provenance\n\nTODO: sources and invention notes.\n`
@@ -179,6 +179,7 @@ export function scaffoldFor(
         contentVersion: 1,
         name: 'TODO: a place name',
         kind: 'port',
+        size: 'large',
         region: 'region.levant',
         intro: 'TODO: what the traveller sees first.',
         cast: [],
@@ -220,10 +221,11 @@ export function scaffoldFor(
 export function scaffoldPath(
   kind: FactoryKind,
   id: string,
-  options: { pack?: string; root?: string } = {},
+  options: { pack?: string | undefined; root?: string | undefined } = {},
 ): string {
   const root = options.root ?? process.cwd()
-  if (kind === 'arc-brief') return join(root, 'docs', 'design', 'arcs', `${idSegments(id).at(-1) ?? 'arc'}.md`)
+  if (kind === 'arc-brief')
+    return join(root, 'docs', 'design', 'arcs', `${idSegments(id).at(-1) ?? 'arc'}.md`)
   const pack = options.pack ?? 'pack.slice'
   return join(root, 'src', 'content', 'packs', pack, FOLDERS[kind], fileName(id))
 }
@@ -253,7 +255,12 @@ export interface WriteResult {
 export async function writeScaffold(
   kind: FactoryKind,
   id: string,
-  options: { pack?: string; root?: string; write?: boolean; speaker?: string } = {},
+  options: {
+    pack?: string | undefined
+    root?: string | undefined
+    write?: boolean | undefined
+    speaker?: string | undefined
+  } = {},
 ): Promise<WriteResult> {
   const path = scaffoldPath(kind, id, options)
   if (!options.write) return { path, wrote: false }
@@ -312,7 +319,10 @@ function hash32(value: string): number {
  * and `tags`; the recipe defaults supply the rest. Everything else is copied, never
  * inferred.
  */
-export function variantEntity(recipe: FactoryRecipe, variant: Record<string, unknown>): Record<string, unknown> {
+export function variantEntity(
+  recipe: FactoryRecipe,
+  variant: Record<string, unknown>,
+): Record<string, unknown> {
   const { slug, culture, art, ...rest } = variant
   if (typeof slug !== 'string' || slug.length === 0) {
     throw new Error(`recipe ${recipe.id}: every variant needs a slug`)
@@ -344,7 +354,11 @@ export interface VariantResult {
 /** Deterministic selection: sort by id, then shuffle by the seed, then take count. */
 export function variantBatch(
   recipe: FactoryRecipe,
-  options: { count?: number; seed?: string; root?: string } = {},
+  options: {
+    count?: number | undefined
+    seed?: string | undefined
+    root?: string | undefined
+  } = {},
 ): VariantResult[] {
   const rows = recipe.variants
     .map((variant) => variantEntity(recipe, variant))
@@ -367,7 +381,9 @@ export function variantBatch(
     seen.add(id)
     const problems = validateScaffold(recipe.kind, entity)
     if (problems.length > 0) {
-      throw new Error(`recipe ${recipe.id} generated an invalid ${recipe.kind}:\n${problems.join('\n')}`)
+      throw new Error(
+        `recipe ${recipe.id} generated an invalid ${recipe.kind}:\n${problems.join('\n')}`,
+      )
     }
   }
 
@@ -379,7 +395,12 @@ export function variantBatch(
 
 export async function writeVariants(
   recipe: FactoryRecipe,
-  options: { count?: number; seed?: string; root?: string; write?: boolean } = {},
+  options: {
+    count?: number | undefined
+    seed?: string | undefined
+    root?: string | undefined
+    write?: boolean | undefined
+  } = {},
 ): Promise<WriteResult[]> {
   const batch = variantBatch(recipe, options)
   const results: WriteResult[] = []
@@ -443,10 +464,14 @@ export function auditContent(index: Awaited<ReturnType<typeof loadContent>>): Am
 
   const problems: string[] = []
   for (const row of destinations) {
-    if (row.day < 4) problems.push(`${row.id} (${row.culture}) has ${row.day} day observations; 4 required`)
-    if (row.night < 4) problems.push(`${row.id} (${row.culture}) has ${row.night} night observations; 4 required`)
-    if (row.dayEvents < 2) problems.push(`${row.id} has ${row.dayEvents} daytime events; 2 required`)
-    if (row.nightEvents < 1) problems.push(`${row.id} has ${row.nightEvents} night events; 1 required`)
+    if (row.day < 4)
+      problems.push(`${row.id} (${row.culture}) has ${row.day} day observations; 4 required`)
+    if (row.night < 4)
+      problems.push(`${row.id} (${row.culture}) has ${row.night} night observations; 4 required`)
+    if (row.dayEvents < 2)
+      problems.push(`${row.id} has ${row.dayEvents} daytime events; 2 required`)
+    if (row.nightEvents < 1)
+      problems.push(`${row.id} has ${row.nightEvents} night events; 1 required`)
   }
   for (const row of routes) {
     if (row.travel < 6) problems.push(`${row.id} has ${row.travel} travel observations; 6 required`)
@@ -456,7 +481,9 @@ export function auditContent(index: Awaited<ReturnType<typeof loadContent>>): Am
 }
 
 /** Recipes are checked without writing anything; stable output is part of the gate. */
-export async function checkFactory(root = process.cwd()): Promise<{ ok: boolean; problems: string[] }> {
+export async function checkFactory(
+  root = process.cwd(),
+): Promise<{ ok: boolean; problems: string[] }> {
   const problems: string[] = []
   const recipesDir = join(root, 'tools', 'factory', 'recipes')
   const files = existsSync(recipesDir)
@@ -535,7 +562,10 @@ async function main(): Promise<void> {
   if (command === 'variants') {
     const positional = args.filter((arg) => !arg.startsWith('--'))
     const name = positional[0]
-    if (!name) throw new Error('variants: usage: pnpm factory -- variants <recipe> [--count N] [--seed S] [--write]')
+    if (!name)
+      throw new Error(
+        'variants: usage: pnpm factory -- variants <recipe> [--count N] [--seed S] [--write]',
+      )
     const recipe = await readRecipe(name)
     const count = flagValue(args, '--count') ? Number(flagValue(args, '--count')) : undefined
     const seed = flagValue(args, '--seed')
@@ -562,9 +592,12 @@ async function main(): Promise<void> {
         )
       }
       for (const row of audit.routes) {
-        process.stdout.write(`factory audit ${row.id}: travel ${row.travel}, encounters ${row.encounters}\n`)
+        process.stdout.write(
+          `factory audit ${row.id}: travel ${row.travel}, encounters ${row.encounters}\n`,
+        )
       }
-      for (const problem of audit.problems) process.stdout.write(`factory audit missing ${problem}\n`)
+      for (const problem of audit.problems)
+        process.stdout.write(`factory audit missing ${problem}\n`)
       process.stdout.write(
         `factory audit - ${audit.destinations.length} destination cultures, ${audit.routes.length} routes, ${audit.problems.length} gaps\n`,
       )

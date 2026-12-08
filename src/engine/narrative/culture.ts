@@ -40,9 +40,7 @@ export function validateNaming(index: ContentIndex): string[] {
     const convention = culture.names
     if (!convention) continue
 
-    const excused = convention.exceptions.some(
-      (exception) => exception.character === character.id,
-    )
+    const excused = convention.exceptions.some((exception) => exception.character === character.id)
     if (excused) continue
 
     const stock = [...convention.elements, ...convention.theophoric]
@@ -72,7 +70,7 @@ interface NameEntry {
   family?: string
 }
 
-function splitName(name: string): { base: string; numeral?: string } {
+function splitName(name: string): { base: string; numeral?: string | undefined } {
   const trimmed = name.trim()
   const match = trimmed.match(NUMBERED)
   if (!match) return { base: normalized(trimmed) }

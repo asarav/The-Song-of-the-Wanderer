@@ -10,46 +10,69 @@ and relationship systems. No 3D, no open-world combat, no live AI-generated stor
 
 ## Status
 
-**M0 complete. The full production plan now covers M0–M19.** The repository has its
-documentation system, agent skills, toolchain, and a graybox app shell. There is no game
-yet. M1 builds the deterministic engine spine; M5–M8 build the scale layer (world
-timeline, character arcs, society/economy, tooling) before regional expansion begins.
+**Plan v12 is implemented through M9d–M9h.** The playable slice is a map cockpit with
+generated travel, an authored Act I across Ugarit, Cyprus and Emar, and a fogged-world
+unknown-travel path. **M9i — Foundation hardening** is the active milestone; M10 — Egypt
+and the Nile — is blocked until M9i exits. The remaining work is delivery and structural
+hygiene, not missing content.
 
-The roadmap is in [`docs/PLAN.md`](docs/PLAN.md); the live state is in
-[`docs/STATUS.md`](docs/STATUS.md).
+The chart is the base. It fills the window at two depths, keeps a chosen place in a
+reading over the chart, and hands the screen to a scene only for a full-stage interlude.
+Caravan, People, Journal and Settings are dedicated ledgers. There is no Port page and no
+Place page.
+
+Travel is generated from twelve authored road archetypes and thirty-six variants across
+nine route decks. Distance, mode pace and ground derive days and legs; one or two scenes
+are drawn per leg. Patrols need coast, approach or river ground plus pressure or
+contraband; ambushes, enforcers and faction boats need an open thread. The old fixed
+waypoint checkpoint and route requirements are gone. Unknown travel marks a fogged point,
+cancels rather than rerouting across uncrossable water or ground, and arrives at an
+authored landfall.
+
+Act I is authored around people, stakes and the Bronze Age rather than generated filler.
+The current health figures, open limits and exact evidence are in
+[`docs/STATUS.md`](docs/STATUS.md). `pnpm check` passes **47/47 gates**, with **2,917
+tests in 173 files**, a **246.38 kB gzip** initial JS bundle, a **244,583 B**
+`perf:budget` measurement, `ui:a11y` clean on 18 rendered surfaces, `format:check` clean, and the
+map, road, story, explore, art ownership and guardrail audits at zero problems.
+
+The music and ambience are exploratory and period-informed: ten 140–180 second layered
+beds and two 150–168 second melodic cues. They are not a reconstruction of a surviving
+Bronze Age melody. `pnpm audio:check` rejects a looping bed under 90 seconds.
 
 ## Quick start
 
 ```bash
 pnpm install
 pnpm dev          # http://localhost:5173
-pnpm check        # typecheck + lint + tests + content lint
+pnpm check        # typecheck + lint + tests + current audits
 ```
 
 Requires Node 22+ and pnpm 10+.
 
-## How this repository is organized
+## What is in the repository
 
-```
-AGENTS.md            entry point for any contributor or agent
-docs/                plan, status, architecture, content/history rules
-docs/design/         distilled world truth (read instead of the full spec)
-docs/milestones/     task lists and acceptance criteria
-src/engine/          pure deterministic simulation, no UI
-src/content/         authored JSON content
-src/ui/              React screens (greybox until the slice is proven)
-src/store/           Zustand adapters that dispatch into the engine
-tools/               content linter and (from M1) simulation harness
-```
+| Path                | Purpose                                                    |
+| ------------------- | ---------------------------------------------------------- |
+| `AGENTS.md`         | Non-negotiables, session protocol and definition of done   |
+| `docs/DIRECTION.md` | The approved map-cockpit, generated-travel direction       |
+| `docs/STATUS.md`    | Live phase, active task, health and blockers               |
+| `docs/PLAN.md`      | Roadmap M0–M19 and the milestone board                     |
+| `docs/milestones/`  | Task lists and acceptance criteria, including M9d–M9i, M10 |
+| `docs/DECISIONS/`   | ADRs, including 0067–0071 for Plan v12                     |
+| `docs/design/`      | Distilled world truth and current design                   |
+| `src/engine/`       | Pure deterministic simulation, no UI                       |
+| `src/content/`      | Authored JSON content packs                                |
+| `src/ui/`           | Map cockpit, dedicated ledgers and scenes                  |
+| `src/store/`        | Zustand adapters that dispatch into the engine             |
+| `tools/`            | Content checks, audits, simulation and playtest harnesses  |
 
-The complete design specification is
+## Read next
+
+Start with [`AGENTS.md`](AGENTS.md), then the [documentation index](docs/README.md),
+[`docs/DIRECTION.md`](docs/DIRECTION.md) and [`docs/STATUS.md`](docs/STATUS.md). The
+complete design specification is
 [`The Song of the Wanderer Spec.md`](The%20Song%20of%20the%20Wanderer%20Spec.md).
-
-## Working on the project
-
-Start with [`AGENTS.md`](AGENTS.md), then [`docs/STATUS.md`](docs/STATUS.md). The project
-is designed for short, resumable sessions and handoffs between agents: status, decisions,
-and task state live on disk, not in conversation memory.
 
 ## License
 

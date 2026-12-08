@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T14:17:56.807Z",
+  "generatedAt": "2026-12-08T04:26:20.551Z",
   "passed": 30,
   "total": 30,
   "runs": [
@@ -208,9 +208,9 @@
       "seed": "slice-001",
       "scenario": "m9-act1-road",
       "ok": true,
-      "steps": 65,
+      "steps": 82,
       "finalLocation": "dest.mycena",
-      "finalDay": 168,
+      "finalDay": 167,
       "dialogues": [
         "dlg.ugarit.arrival",
         "dlg.ugarit.amnit.meeting",
@@ -223,9 +223,13 @@
         "dlg.road.sea-help.boat-in-distress",
         "dlg.road.sea-help.leaking-hull",
         "dlg.road.weather",
+        "dlg.ugarit.market.weighing",
         "dlg.road.quiet",
         "dlg.road.people",
         "dlg.road.cargo",
+        "dlg.rhodes.arrival",
+        "dlg.knossos.arrival",
+        "dlg.pylos.arrival",
         "dlg.road.water",
         "dlg.act1.curtain"
       ],
@@ -242,7 +246,7 @@
       "ok": true,
       "steps": 2,
       "finalLocation": "dest.emar",
-      "finalDay": 103,
+      "finalDay": 102,
       "dialogues": [
         "dlg.road.people",
         "dlg.road.water",
@@ -262,7 +266,7 @@
       "ok": true,
       "steps": 2,
       "finalLocation": "dest.emar",
-      "finalDay": 103,
+      "finalDay": 102,
       "dialogues": [
         "dlg.road.cargo",
         "dlg.road.water",
@@ -283,7 +287,7 @@
       "ok": true,
       "steps": 2,
       "finalLocation": "dest.emar",
-      "finalDay": 103,
+      "finalDay": 102,
       "dialogues": [
         "dlg.road.cargo",
         "dlg.road.water",
@@ -397,9 +401,7 @@
       "steps": 2,
       "finalLocation": "route.ugarit-emar",
       "finalDay": 92,
-      "dialogues": [
-        "dlg.road.cargo"
-      ],
+      "dialogues": ["dlg.road.cargo"],
       "slots": [],
       "placements": [],
       "failures": []
@@ -414,9 +416,7 @@
       "steps": 2,
       "finalLocation": "route.ugarit-emar",
       "finalDay": 92,
-      "dialogues": [
-        "dlg.road.water"
-      ],
+      "dialogues": ["dlg.road.water"],
       "slots": [],
       "placements": [],
       "failures": []
@@ -499,9 +499,7 @@
       "steps": 4,
       "finalLocation": "dest.ugarit",
       "finalDay": 103,
-      "dialogues": [
-        "dlg.ugarit.amnit.meeting"
-      ],
+      "dialogues": ["dlg.ugarit.amnit.meeting"],
       "slots": [],
       "placements": [],
       "failures": []
@@ -516,9 +514,7 @@
       "steps": 4,
       "finalLocation": "dest.ugarit",
       "finalDay": 90,
-      "dialogues": [
-        "dlg.ugarit.amnit.meeting"
-      ],
+      "dialogues": ["dlg.ugarit.amnit.meeting"],
       "slots": [],
       "placements": [],
       "failures": []
@@ -532,18 +528,9 @@
       "steps": 2,
       "finalLocation": "dest.byblos",
       "finalDay": 64,
-      "dialogues": [
-        "dlg.road.patrol.coast-hail",
-        "dlg.road.quiet"
-      ],
-      "slots": [
-        "evt.road.patrol.coast-hail",
-        "evt.road.quiet.calm-day"
-      ],
-      "placements": [
-        "patrol",
-        "road"
-      ],
+      "dialogues": ["dlg.road.patrol.coast-hail", "dlg.road.quiet"],
+      "slots": ["evt.road.patrol.coast-hail", "evt.road.quiet.calm-day"],
+      "placements": ["patrol", "road"],
       "failures": [],
       "note": "copper pressure aboard"
     },
@@ -556,20 +543,13 @@
       "steps": 3,
       "finalLocation": "dest.byblos",
       "finalDay": 64,
-      "dialogues": [
-        "dlg.road.wreckage",
-        "dlg.road.patrol.approach-search",
-        "dlg.road.weather"
-      ],
+      "dialogues": ["dlg.road.wreckage", "dlg.road.patrol.approach-search", "dlg.road.weather"],
       "slots": [
         "evt.road.wreckage.floating-cargo",
         "evt.road.patrol.approach-search",
         "evt.road.weather.squall"
       ],
-      "placements": [
-        "road",
-        "patrol"
-      ],
+      "placements": ["road", "patrol"],
       "failures": [],
       "note": "copper pressure aboard"
     },
@@ -582,20 +562,9 @@
       "steps": 3,
       "finalLocation": "dest.byblos",
       "finalDay": 64,
-      "dialogues": [
-        "dlg.road.quiet",
-        "dlg.road.patrol.coast-hail",
-        "dlg.road.weather"
-      ],
-      "slots": [
-        "evt.road.quiet.calm-day",
-        "evt.road.patrol.coast-hail",
-        "evt.road.weather.squall"
-      ],
-      "placements": [
-        "road",
-        "patrol"
-      ],
+      "dialogues": ["dlg.road.quiet", "dlg.road.patrol.coast-hail", "dlg.road.weather"],
+      "slots": ["evt.road.quiet.calm-day", "evt.road.patrol.coast-hail", "evt.road.weather.squall"],
+      "placements": ["road", "patrol"],
       "failures": [],
       "note": "copper pressure aboard"
     },
@@ -607,7 +576,7 @@
       "ok": true,
       "steps": 4,
       "finalLocation": "dest.emar",
-      "finalDay": 73,
+      "finalDay": 72,
       "dialogues": [
         "dlg.road.people",
         "dlg.road.ambush",
@@ -620,10 +589,7 @@
         "evt.road.people.lost-child",
         "evt.road.toll.gate-clerk"
       ],
-      "placements": [
-        "road",
-        "scripted"
-      ],
+      "placements": ["road", "scripted"],
       "failures": [],
       "note": "open witness thread"
     },
@@ -635,7 +601,7 @@
       "ok": true,
       "steps": 6,
       "finalLocation": "dest.emar",
-      "finalDay": 73,
+      "finalDay": 72,
       "dialogues": [
         "dlg.road.cargo",
         "dlg.road.ambush",
@@ -651,10 +617,7 @@
         "evt.road.ambush.night-shapes",
         "evt.road.water.river-ford"
       ],
-      "placements": [
-        "road",
-        "scripted"
-      ],
+      "placements": ["road", "scripted"],
       "failures": [],
       "note": "open witness thread"
     }

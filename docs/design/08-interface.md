@@ -71,13 +71,20 @@ only persistent navigation; each ledger fills the viewport, scrolls internally w
 list is long, and never grows the document. The map is not dimmed behind a sheet and
 there is no sheet close control; the Map group is the way back.
 
+The Journal is a sectioned ledger with a real tablist: **Threads · Entries · Codex ·
+Conversation**. It opens on Threads when active work exists and on Entries otherwise.
+Threads are a master-detail index, not a folded list: the left pane holds the active
+ledger and its filters, and the selected thread appears beside it with the next step,
+giver, return place and deadline. A return place can be opened on the world chart without
+leaving the Journal through a separate search. Arrow keys move between Journal sections.
+
 ## 5. Typography and colour
 
-| Role | Face | Use |
-|---|---|---|
+| Role                | Face                       | Use                                    |
+| ------------------- | -------------------------- | -------------------------------------- |
 | Names, chart titles | Palatino / Iowan / Georgia | Place names, cartouche, reading titles |
-| Long prose | Georgia | Leads, passages, journal entries |
-| Metadata | Trebuchet MS | Date, kind, purse, keys, small labels |
+| Long prose          | Georgia                    | Leads, passages, journal entries       |
+| Metadata            | Trebuchet MS               | Date, kind, purse, keys, small labels  |
 
 - The interface has one owner per surface. The cockpit, rail and title share warm
   charcoal (`--surface-cockpit`, `--surface-title`); long reading surfaces are muted
@@ -114,13 +121,13 @@ there is no sheet close control; the Map group is the way back.
 
 ## 7. Viewport contract
 
-| Bound | Value | What happens |
-|---|---|---|
-| Minimum width | 360 px | Rail becomes a top strip; chart and reading remain usable |
-| Minimum desktop | 1280 × 720 | Full chart, rail, readout and modal; no page scroll |
-| Reference | 1920 × 1080 | Full chart and side readout |
-| Maximum | 3840 × 2160 | Chart grows; type clamps; readout widens |
-| Gameplay height | 100dvh | Only sheets scroll internally |
+| Bound           | Value       | What happens                                              |
+| --------------- | ----------- | --------------------------------------------------------- |
+| Minimum width   | 360 px      | Rail becomes a top strip; chart and reading remain usable |
+| Minimum desktop | 1280 × 720  | Full chart, rail, readout and modal; no page scroll       |
+| Reference       | 1920 × 1080 | Full chart and side readout                               |
+| Maximum         | 3840 × 2160 | Chart grows; type clamps; readout widens                  |
+| Gameplay height | 100dvh      | Only sheets scroll internally                             |
 
 The chart and its reserved reading margin use the available height (`calc(100dvh - …)`)
 rather than a fixed pixel box.

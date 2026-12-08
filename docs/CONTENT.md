@@ -7,34 +7,34 @@ Rules for anything under `src/content/`. Follow this and the linter stays quiet.
 IDs are stable, lowercase, dot-namespaced, and never reused for a different entity.
 Renaming an ID requires a save migration if it appears in existing saves.
 
-| Type | Prefix | Example |
-|---|---|---|
-| Region | `region.` | `region.levant` |
-| Destination | `dest.` | `dest.ugarit` |
-| Route | `route.` | `route.ugarit-cyprus` |
-| Good | `good.` | `good.copper` |
-| Character | `char.` | `char.ugarit.amnit` |
-| Event / encounter | `evt.` | `evt.slice.recognition` |
-| Dialogue graph | `dlg.` | `dlg.ugarit.amnit.first-meeting` |
-| Ambient observation | `ambient.` | `ambient.levant.night.stars-anchorage` |
-| Journal entry | `journal.` | `journal.slice.first-crossing` |
-| Codex entry | `codex.` | `codex.ugarit` |
-| Faction | `faction.` | `faction.ugarit.palace` |
-| Language | `lang.` | `lang.akkadian` |
-| Arc | `arc.` | `arc.slice.refugee-family` |
-| Family | `family.` | `family.ugarit.amnit` |
-| Phase | `phase.` | `phase.levant.height` |
-| Era | `era.` | `era.late-bronze-age` |
-| Calendar | `cal.` | `cal.levant` |
-| Season | `season.` | `season.late-summer` |
-| Observance | `obs.` | `obs.levant.first-fruits` |
-| Astronomical event | `astro.` | `astro.levant.reported-eclipse` |
-| Rumor | `rumor.` | `rumor.levant.grain` |
-| Fact | propositional, no prefix | `ugarit.harbor-tax` |
-| Language | `lang.` | `lang.akkadian` |
-| Faction | `faction.` | `faction.ugarit.palace` |
-| Culture | `culture.` | `culture.levant.coastal` |
-| Flag | dotted path | `helped.refugees.ugarit` |
+| Type                | Prefix                   | Example                                |
+| ------------------- | ------------------------ | -------------------------------------- |
+| Region              | `region.`                | `region.levant`                        |
+| Destination         | `dest.`                  | `dest.ugarit`                          |
+| Route               | `route.`                 | `route.ugarit-cyprus`                  |
+| Good                | `good.`                  | `good.copper`                          |
+| Character           | `char.`                  | `char.ugarit.amnit`                    |
+| Event / encounter   | `evt.`                   | `evt.slice.recognition`                |
+| Dialogue graph      | `dlg.`                   | `dlg.ugarit.amnit.first-meeting`       |
+| Ambient observation | `ambient.`               | `ambient.levant.night.stars-anchorage` |
+| Journal entry       | `journal.`               | `journal.slice.first-crossing`         |
+| Codex entry         | `codex.`                 | `codex.ugarit`                         |
+| Faction             | `faction.`               | `faction.ugarit.palace`                |
+| Language            | `lang.`                  | `lang.akkadian`                        |
+| Arc                 | `arc.`                   | `arc.slice.refugee-family`             |
+| Family              | `family.`                | `family.ugarit.amnit`                  |
+| Phase               | `phase.`                 | `phase.levant.height`                  |
+| Era                 | `era.`                   | `era.late-bronze-age`                  |
+| Calendar            | `cal.`                   | `cal.levant`                           |
+| Season              | `season.`                | `season.late-summer`                   |
+| Observance          | `obs.`                   | `obs.levant.first-fruits`              |
+| Astronomical event  | `astro.`                 | `astro.levant.reported-eclipse`        |
+| Rumor               | `rumor.`                 | `rumor.levant.grain`                   |
+| Fact                | propositional, no prefix | `ugarit.harbor-tax`                    |
+| Language            | `lang.`                  | `lang.akkadian`                        |
+| Faction             | `faction.`               | `faction.ugarit.palace`                |
+| Culture             | `culture.`               | `culture.levant.coastal`               |
+| Flag                | dotted path              | `helped.refugees.ugarit`               |
 
 Character IDs include their home destination: `char.cyprus.kinyras`. A character who
 moves keeps their original ID — the ID records origin, not current location.
@@ -53,7 +53,6 @@ src/content/packs/<pack>/
   destinations/*.json
   sites/*.json
   routes/*.json
-  waypoints/*.json
   groups/*.json
   goods/*.json
   afflictions/*.json
@@ -96,12 +95,23 @@ waypoints, not a bare edge.
 
 Modes and scheduled services are authored on the route itself. A mode belongs to its
 corridor, not to a global transport catalog: there is no universal vehicle. A service may
-only use a mode on its own route, and its hold may not exceed that mode's. T07c's priority
-berth is a second authored arrangement with its own fare, cadence and access condition, not
-a transport rank, upgrade tree or new ledger.
+only use a mode on its own route, and its hold may not exceed that mode's. A scheduled
+service is one owner's departure on a mode the route already has, with its own fare,
+cadence and access condition; it is not a transport rank, upgrade tree or new ledger.
 
 A route may author `distance`; a mode may author `pace`. Days are derived, never a second
 authored count. A route without distance or a mode without pace keeps its authored days.
+`planRoad` composes the derived days, the leg boundaries and the drawn scenes at departure;
+the land roads author a horse mode alongside caravan and own pace, and the sea roads keep
+their own posted modes. The mode never changes the road's identity. Land travel leads with
+the traveller's own pace, even when a scheduled carrier is also offered. A city or large
+port (`port` is this content's large harbor; a small landing is a `village`) may keep a
+resident caravan only when the destination authors `size: "large"`; a `small`
+settlement shows a caravan only when a service is marked `passing`, its `origin` names the
+end where the merchant is, and its `availableWhen` condition says the merchant is there.
+Size is authored on the destination, never inferred from `kind`: a port can be small. A
+booked passing place is refunded if the merchant leaves before the sailing. Ships are not
+gated by settlement size: every harbor with an authored boat offers that boat.
 A route's waypoints are map and landfall facts: a waypoint may name a scene as one of its
 authored variants, but it must not be the required stop on every crossing. The old fixed
 checkpoint/patrol event is retired; patrols are ordinary encounters with authored
@@ -110,15 +120,18 @@ conditions (near a coast, an approach or a river, plus pressure or contraband). 
 
 ## 2c. Map and terrain
 
-A region's `mapFeatures` are authored terrain, not decoration: coast, plain, hill,
-mountain, forest, marsh, road, river, lake and sea. Every feature carries provenance
-and uses the shared projection. A destination's `geo` and every waypoint's `geo` project
-to the same place as its mark; a label may move to stay legible, the place may not.
+The drawn map comes from `tools/build-geo.mjs`: Natural Earth 1:50m land, borders, rivers,
+lakes and major roads, plus eight hand-authored terrain patches. `GROUND_KINDS` names the
+whole vocabulary — plain, hill, mountain, forest, marsh, road, river, lake and sea. A
+region's optional `mapFeatures` are only schematic `river`, `mountains` or `border` lines
+for a local sketch; they are presentation, not a second geography. The shared projection
+places every destination's `geo`, every waypoint's `geo` and every mark; a label may move
+to stay legible, the place may not.
 
-Fog is knowledge, never truth. A region's terrain and its destinations stay off the
-world sketch until a destination in that region is known. Unknown travel marks a fogged
-point; it never names a bearing or a distance. A lake or sea cancels without a boat; a
-boat crosses water and never land. See [M9d](milestones/M9d-map-accuracy.md) and
+Fog is knowledge, never truth. It gates names, routes and marks, not the drawn shape of
+the coast and hills (M9d's recorded decision). Unknown travel marks a fogged point; it
+never names a bearing or a distance. A lake or sea cancels without a boat; a boat crosses
+water and never land. See [M9d](milestones/M9d-map-accuracy.md) and
 [ADR-0070](DECISIONS/ADR-0070-terrain-and-water-rule-the-map.md).
 
 ## 2d. Weather
@@ -188,8 +201,8 @@ confidence values from M1 onward and warns when a `destinations`, `routes`, `goo
 ## 4. Text and tone
 
 - Write in the protagonist's limited knowledge. The narrator does not lecture.
-- Use American spelling in all prose: *color, harbor, traveler, center, gray, defense,
-  recognize, organize*. Content ids, enum values, field names and file names keep whatever
+- Use American spelling in all prose: _color, harbor, traveler, center, gray, defense,
+  recognize, organize_. Content ids, enum values, field names and file names keep whatever
   spelling they were authored with — the stored `favour` dimension and the `harbour`
   place kind are examples — because renaming them changes saves or breaks lookups. Never
   rename an identifier to match a spelling pass. The interface follows the same dialect:
@@ -288,7 +301,7 @@ put its reading in parentheses: `𐀁𐀔𐀀 (e-ma-a₂, read Ermahas)`, `𒀭�
 `𐎜𐎂𐎗𐎚 (ugrt)`. The parentheses are not decoration — most players cannot read the signs,
 and no character in the scene explains them. Use a script form only where a cited source
 attests it; a name invented for the game stays in transliteration. Put the sign-level
-source in the entry's provenance, and keep a reconstruction such as *Ermahas* inside the
+source in the entry's provenance, and keep a reconstruction such as _Ermahas_ inside the
 codex, never in dialogue. `pnpm content:lint` warns about a script word with no reading in
 parentheses, and the prose font falls back to a historic-script family so the signs render
 rather than turning into boxes.
@@ -348,6 +361,13 @@ view needs a position:
 
 - `destinations[].mapPosition` places a place on the regional and world sketches.
 - `destinations[].places[].mapPosition` places a local mark on the quarter sketch.
+- `destinations[].localMap.water` names the water in the quarter: `sea`, `river` or
+  `lake`, with a closed outline in 0–150 × 0–100 sketch units. A `port` must show a sea;
+  a harbour, landing or ford must show the water it names. `map:accuracy` rejects a
+  landlocked port, a water mark whose footprint never reaches water, any land mark whose
+  footprint enters water, and water that no landing, harbour or ford uses. It also fails
+  a shoreline with fewer than four authored points, a straight run over 30 units, a turn
+  sharper than 60 degrees, or a field outline without a cubic curve.
 - `regions[].mapPosition` and `mapRadius` size a region on the world sketch.
 - `regions[].mapFeatures` draws schematic ridges (`mountains`), `river` lines and `border`
   lines on the regional and world sketches. They are unnamed and schematic: a border is
@@ -356,8 +376,12 @@ view needs a position:
 Fog is not authored. A region is fogged because no destination in it is known, and it
 takes its name only when one is. Do not add a field for "discovered" or draw a place the
 protagonist has not heard of; the view must be able to show the map from knowledge alone.
-Positions are schematic and need not agree with real geography — they must agree with each
-other well enough for the lines to read.
+Positions are schematic and need not be survey-accurate, but a quarter must not
+contradict its city: a port shows a coast, Emar and Kadesh show their rivers, and an
+inland city shows no invented sea. The view computes a smooth local outline and the UI
+draws that exact path, not a box with square corners the ground does not have. All ten quarters are captured at 1280
+and 768 under `docs/playtests/plan-v12/local-*.png`; `pnpm local:capture` regenerates
+them from the shipped cockpit.
 
 ## 5. Events
 
@@ -369,14 +393,14 @@ An event is authored content selected by eligibility, not a script. Shape (spec 
   "kind": "world | regional | local | character | storylet",
   "title": "The woman who knows your face",
   "description": "A merchant recognizes a name she should not know.",
-  "dateRange": { "from": "1230-03", "to": "1230-12" },   // optional; omit for any time
+  "dateRange": { "from": "1230-03", "to": "1230-12" }, // optional; omit for any time
   "scope": {
     "regions": ["region.levant"],
-    "destinations": ["dest.ugarit"]
+    "destinations": ["dest.ugarit"],
   },
   "conditions": { "all": [] },
   "priority": 100,
-  "major": true,                    // bypasses random selection
+  "major": true, // bypasses random selection
   "scene": "dlg.slice.recognition",
   "cast": ["char.ugarit.amnit"],
   "effects": [],
@@ -386,8 +410,8 @@ An event is authored content selected by eligibility, not a script. Shape (spec 
   "provenance": {
     "confidence": "fictional",
     "sources": [],
-    "notes": "Invented scene in a real place."
-  }
+    "notes": "Invented scene in a real place.",
+  },
 }
 ```
 
@@ -462,7 +486,7 @@ day, location and context.
   "tags": ["stars", "omens"],
   "text": "A sailor names the stars over the mole...",
   "beatArt": ["art.ugarit.night"],
-  "provenance": { "confidence": "plausible", "sources": [], "notes": "..." }
+  "provenance": { "confidence": "plausible", "sources": [], "notes": "..." },
 }
 ```
 
@@ -496,12 +520,12 @@ Rules:
           "conditions": { "moneyAtLeast": 5 },
           "unavailableNote": "A lesson costs five shekels. You have less than that.",
           "next": "laughs",
-          "effects": { "relationship": { "character": "char.ugarit.amnit", "delta": 1 } }
+          "effects": { "relationship": { "character": "char.ugarit.amnit", "delta": 1 } },
         },
-        { "text": "(Say nothing.)", "next": "end" }
-      ]
-    }
-  }
+        { "text": "(Say nothing.)", "next": "end" },
+      ],
+    },
+  },
 }
 ```
 
@@ -513,8 +537,8 @@ checked in order, first match wins, before `start`:
   "start": "greet",
   "entries": [
     { "when": { "flag": "yada.paid-lesson" }, "node": "practised" },
-    { "when": { "flag": "yada.free-lesson" }, "node": "return" }
-  ]
+    { "when": { "flag": "yada.free-lesson" }, "node": "return" },
+  ],
 }
 ```
 
@@ -599,7 +623,7 @@ passage.
   "title": "Silver, weighed",
   "category": "measure",
   "text": "...",
-  "provenance": { "confidence": "documented", "sources": [], "notes": "" }
+  "provenance": { "confidence": "documented", "sources": [], "notes": "" },
 }
 ```
 
@@ -631,3 +655,33 @@ carries a `beatArt` array with one `art.*` ID per beat, in reading order. The ar
 all-or-nothing, may not repeat a picture inside the passage, and must cover every language
 variant at the same beat count. A new beat without a plate fails the gate; the legacy
 ledger in `src/ui/beatArtBacklog.ts` may shrink but never grow. See `docs/ASSETS.md` §2.12.
+
+### Art ownership and the scene-type bands
+
+`content/art-scene-types.json` classifies every shipped plate as `day`, `water`,
+`interior`, `night`, `portrait` or `good`. The five scene types are the visual contract;
+`good` is a separate band for the 20 market and cargo thumbnails, which are object
+close-ups rather than scenes. A plate with no classification fails the gate.
+
+`content/art-ownership.json` is not an authored target: `pnpm art:ownership:derive`
+measures the plates currently in `public/art` and records, for each scene type, the
+accepted hue distribution, chroma, value structure, warm/cool proportion, bright-edge
+range and the named light direction already present in that type. The file pins the
+shipped image digest, the scene-type mapping and the catalog; changing any of them makes
+the bands stale until the change has been reviewed and re-derived.
+
+`pnpm art:ownership` runs in the normal gate, preflight and CI. It fails a plate outside
+its band with the measured value and accepted range, fails an extra or missing image in
+`public/art`, and fails a quarantined candidate that unexpectedly passes. If a shipped
+plate fails its own derived band, fix the classification or the measurement and re-derive;
+do not widen the gate to admit an outlier.
+
+The four rejected repaints are evidence, not assets. They live under
+`tools/fixtures/art-ownership/quarantine/` and are never copied to `public/art`. Their
+`fixtures.json` records the non-palette defects the bands cannot see: signature,
+metal hinges, chimney, lateen sail and gull on water, plus the teapot lamp, misdirected
+pour and disembodied limb. A fixture has a normalized box and a measured region; the gate
+checks the box stays in frame and the region's ink, edge, bright or white fraction clears
+the stated minimum. The annotation is the review; the measurement proves the review is on
+the picture. `art:review` still owns the prose-to-picture judgement, and a plate that
+passes the bands still needs its depiction, exclusions and prose hash reviewed.

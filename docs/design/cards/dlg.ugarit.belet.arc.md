@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.ugarit.belet.arc
+dialogue: { { dialogue } }
 ---
 
 # dlg.ugarit.belet.arc — conversation card

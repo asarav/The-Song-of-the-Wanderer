@@ -74,9 +74,7 @@
   ],
   "festivals": ["obs.cyprus.copper-pouring"],
   "sacredPlaces": ["act.cyprus.harbour"],
-  "clergy": [
-    { "role": "priestess of the shrine", "who": "char.cyprus.shipti" }
-  ],
+  "clergy": [{ "role": "priestess of the shrine", "who": "char.cyprus.shipti" }],
   "texts": ["work.cyprus.harbour-work-song"],
   "taboos": [
     {

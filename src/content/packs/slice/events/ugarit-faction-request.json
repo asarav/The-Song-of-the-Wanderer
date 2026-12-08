@@ -5,9 +5,7 @@
   "kind": "local",
   "title": "A favor asked at the gate",
   "scope": {
-    "destinations": [
-      "dest.ugarit"
-    ]
+    "destinations": ["dest.ugarit"]
   },
   "conditions": {
     "all": []

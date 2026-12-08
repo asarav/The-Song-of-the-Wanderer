@@ -38,7 +38,6 @@
       "baseCost": 7,
       "capacity": 20,
       "exertion": 2,
-      "provisions": 2,
       "hazardModifier": 0,
       "description": "Join the palace caravan on the Argolid road. Slow and scheduled by the carts.",
       "supplies": {
@@ -53,7 +52,6 @@
       "baseCost": 3,
       "capacity": 12,
       "exertion": 3,
-      "provisions": 2,
       "hazardModifier": 4,
       "description": "Walk with your own load. Cheaper, with nobody to stand watch.",
       "supplies": {
@@ -69,7 +67,7 @@
       "mode": "mode.caravan",
       "owner": {
         "kind": "faction",
-        "id": "faction.carchemish.court"
+        "id": "faction.aegean.palaces"
       },
       "capacity": 20,
       "fare": 7,
@@ -146,9 +144,7 @@
   },
   "provenance": {
     "confidence": "strongly-supported",
-    "sources": [
-      "Late Bronze Age Messenia-Argolid routes, general"
-    ],
+    "sources": ["Late Bronze Age Messenia-Argolid routes, general"],
     "notes": "The overland corridor is strongly supported in general terms; the service and fare are game abstraction."
   },
   "waypoints": [

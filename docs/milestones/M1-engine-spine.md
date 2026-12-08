@@ -130,7 +130,7 @@ CLI with the same message.
 **Acceptance:** the fixture scenario passes; changing a seed or expected value makes it
 fail with a readable diff.
 
-No golden trace fixture is required here: this task asks for a trace *on failure* and a
+No golden trace fixture is required here: this task asks for a trace _on failure_ and a
 deterministic replay, so `scenario.test.ts` asserts the replay (identical steps, state and
 trace) instead of storing one. `--json` writes the step record on demand.
 

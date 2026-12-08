@@ -6,9 +6,7 @@
   "nodes": {
     "coast-hail": {
       "text": "A low hull with too many men comes alongside without hurrying. The speaker has a stylus and a bad Akkadian, and he asks where the boat is bound, what it carries, and by whose leave, in that order.",
-      "beatArt": [
-        "art.travel.patrol-hail"
-      ],
+      "beatArt": ["art.travel.patrol-hail"],
       "choices": [
         {
           "id": "answer-plainly-and-let-them-look",
@@ -38,9 +36,7 @@
     },
     "after": {
       "text": "The patrol releases the boat. The speaker calls the next hull forward before yours is clear. The water between the hulls widens, and the men sit down.",
-      "beatArt": [
-        "art.travel.patrol-leaving"
-      ],
+      "beatArt": ["art.travel.patrol-leaving"],
       "choices": [
         {
           "id": "let-the-boat-go-on",
@@ -53,9 +49,7 @@
   },
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Late Bronze Age maritime policing, general"
-    ],
+    "sources": ["Late Bronze Age maritime policing, general"],
     "notes": "Tolls, searches and river wardens are plausible; these officers and their questions are invented."
   }
 }

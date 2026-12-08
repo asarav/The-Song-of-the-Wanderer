@@ -61,7 +61,10 @@ async function exists(path: string): Promise<boolean> {
 /** Does the dossier carry a section about what can be learned there? */
 async function dossierHasKnowledge(id: string): Promise<boolean> {
   try {
-    const text = await readFile(join(process.cwd(), 'docs', 'design', 'dossiers', `${slug(id)}.md`), 'utf8')
+    const text = await readFile(
+      join(process.cwd(), 'docs', 'design', 'dossiers', `${slug(id)}.md`),
+      'utf8',
+    )
     return /^## (?:Language and writing|Knowledge)/m.test(text)
   } catch {
     return false
@@ -83,7 +86,11 @@ async function scenarioDestinations(): Promise<Set<string>> {
   return found
 }
 
-async function readiness(index: ContentIndex, region: RegionDef, inScenario: Set<string>): Promise<Deliverable[]> {
+async function readiness(
+  index: ContentIndex,
+  region: RegionDef,
+  inScenario: Set<string>,
+): Promise<Deliverable[]> {
   const destinations = (region.destinations ?? []).filter((id) => index.destinations.has(id))
   const destinationSet = new Set(destinations)
   const phases = [...index.phases.values()].filter((phase) => phase.region === region.id)
@@ -108,9 +115,7 @@ async function readiness(index: ContentIndex, region: RegionDef, inScenario: Set
     destinations.map((id) => exists(`docs/design/dossiers/${slug(id)}.md`)),
   )
   const provincePhase = phases.some(
-    (phase) =>
-      !phase.destinations ||
-      destinations.every((id) => phase.destinations?.includes(id)),
+    (phase) => !phase.destinations || destinations.every((id) => phase.destinations?.includes(id)),
   )
   const facts = [...index.facts.values()].filter((fact) => destinationSet.has(fact.subject)).length
   const rumors = [...index.rumors.values()].filter((rumor) =>
@@ -129,7 +134,9 @@ async function readiness(index: ContentIndex, region: RegionDef, inScenario: Set
   ).length
   const dossierKnowledge = await Promise.all(destinations.map((id) => dossierHasKnowledge(id)))
   const localArcs = new Set(
-    arcs.filter((arc) => local.some((character) => character.id === arc.owner)).map((arc) => arc.id),
+    arcs
+      .filter((arc) => local.some((character) => character.id === arc.owner))
+      .map((arc) => arc.id),
   )
   const situations = [...index.dialogues.values()].filter((dialogue) => {
     const situation = dialogue.situation
@@ -137,7 +144,9 @@ async function readiness(index: ContentIndex, region: RegionDef, inScenario: Set
     if ('arc' in situation.anchor) return localArcs.has(situation.anchor.arc)
     const contract = index.contracts.get(situation.anchor.contract)
     return contract?.issuer.kind === 'character'
-      ? destinationSet.has(local.find((entry) => entry.id === (contract.issuer as { id: string }).id)?.home ?? '')
+      ? destinationSet.has(
+          local.find((entry) => entry.id === (contract.issuer as { id: string }).id)?.home ?? '',
+        )
       : false
   })
 
@@ -169,12 +178,15 @@ async function readiness(index: ContentIndex, region: RegionDef, inScenario: Set
     },
     {
       name: 'Cast',
-      ok: major.length >= 4 && major.length <= 6 && recurring.length >= 10 && recurring.length <= 15,
+      ok:
+        major.length >= 4 && major.length <= 6 && recurring.length >= 10 && recurring.length <= 15,
       note: `${major.length} major (4–6), ${recurring.length} recurring (10–15), ${local.length} local`,
     },
     {
       name: 'Arcs',
-      ok: major.length > 0 && major.every((character) => arcs.some((arc) => arc.owner === character.id)),
+      ok:
+        major.length > 0 &&
+        major.every((character) => arcs.some((arc) => arc.owner === character.id)),
       note: `${arcs.filter((arc) => local.some((character) => character.id === arc.owner)).length} arc(s) for local cast`,
     },
     {
@@ -199,7 +211,11 @@ async function readiness(index: ContentIndex, region: RegionDef, inScenario: Set
     },
     {
       name: 'Storylets',
-      ok: events.some((event) => event.kind === 'storylet' && destinations.some((id) => JSON.stringify(event.scope ?? {}).includes(id))),
+      ok: events.some(
+        (event) =>
+          event.kind === 'storylet' &&
+          destinations.some((id) => JSON.stringify(event.scope ?? {}).includes(id)),
+      ),
       note: 'arrival, market, road/harbor, temple and evening pools',
     },
     knowledgeDeliverable({
@@ -252,16 +268,14 @@ async function main(): Promise<void> {
 
   for (const row of rows) {
     const ready = row.deliverables.filter((entry) => entry.ok).length
-    process.stdout.write(`\n${row.name} (${row.region}) — ${ready}/${row.deliverables.length} deliverables\n`)
+    process.stdout.write(
+      `\n${row.name} (${row.region}) — ${ready}/${row.deliverables.length} deliverables\n`,
+    )
     for (const entry of row.deliverables) {
-      process.stdout.write(
-        `  ${entry.ok ? 'ok  ' : 'MISS'} ${entry.name}: ${entry.note}\n`,
-      )
+      process.stdout.write(`  ${entry.ok ? 'ok  ' : 'MISS'} ${entry.name}: ${entry.note}\n`)
     }
   }
-  process.stdout.write(
-    `\nregion:status - ${rows.length} regions; a readiness report, not a gate\n`,
-  )
+  process.stdout.write(`\nregion:status - ${rows.length} regions; a readiness report, not a gate\n`)
 }
 
 const invokedPath = process.argv[1] ? resolve(process.argv[1]) : ''

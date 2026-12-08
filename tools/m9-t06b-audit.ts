@@ -80,7 +80,10 @@ add({
   measured: `${destinationIds.length} destinations, ${emptyPools.length} with an empty pool`,
   status: emptyPools.length === 0 ? 'met' : 'gap',
   detail: destinationIds
-    .map((destination) => `${destination} (${POOLS.map((pool) => `${pool} ${byDestination.get(destination)?.get(pool) ?? 0}`).join(', ')})`)
+    .map(
+      (destination) =>
+        `${destination} (${POOLS.map((pool) => `${pool} ${byDestination.get(destination)?.get(pool) ?? 0}`).join(', ')})`,
+    )
     .join('; '),
 })
 
@@ -98,7 +101,8 @@ add({
   required: 'no shared road-opening storylet',
   measured: `${sharedRoad.length} shared storylets; ${storylets.filter((event) => event.pool === 'road').length} road storylets`,
   status: sharedRoad.length === 0 ? 'met' : 'gap',
-  detail: 'each destination fills every pool from `evt.act1.<dest>.*`, `evt.ugarit.*` or `evt.<dest>.*`',
+  detail:
+    'each destination fills every pool from `evt.act1.<dest>.*`, `evt.ugarit.*` or `evt.<dest>.*`',
 })
 
 // Cast counts.
@@ -111,24 +115,35 @@ add({
   required: '4-6 major / 10-15 recurring / 20-40 local',
   measured: `${majorCount} major / ${recurringCount} recurring / ${localCount} local`,
   status:
-    majorCount >= 4 && majorCount <= 6 && recurringCount >= 10 && recurringCount <= 15 && localCount >= 20 && localCount <= 40
+    majorCount >= 4 &&
+    majorCount <= 6 &&
+    recurringCount >= 10 &&
+    recurringCount <= 15 &&
+    localCount >= 20 &&
+    localCount <= 40
       ? 'met'
       : 'gap',
   detail: ids(characters.filter((character) => character.tier === 'major')).join(', '),
 })
 
 const withBrief = characters.filter((character) => Boolean(character.appearance))
-const withPresence = characters.filter((character) => Array.isArray(character.presence) && character.presence.length > 0)
+const withPresence = characters.filter(
+  (character) => Array.isArray(character.presence) && character.presence.length > 0,
+)
 add({
   source: 'Character briefs and itineraries',
   required: 'every character has an `appearance` brief and `presence`',
   measured: `${withBrief.length} briefs / ${withPresence.length} presences of ${characters.length}`,
-  status: withBrief.length === characters.length && withPresence.length === characters.length ? 'met' : 'gap',
+  status:
+    withBrief.length === characters.length && withPresence.length === characters.length
+      ? 'met'
+      : 'gap',
   detail: `voices: ${characters.filter((character) => Boolean(character.voice)).length}; with an arc: ${characters.filter((character) => Array.isArray(character.arcs) && character.arcs.length > 0).length}`,
 })
 
 const majorWithoutArc = characters.filter(
-  (character) => character.tier === 'major' && !(Array.isArray(character.arcs) && character.arcs.length > 0),
+  (character) =>
+    character.tier === 'major' && !(Array.isArray(character.arcs) && character.arcs.length > 0),
 )
 add({
   source: 'Major characters reachable endings',
@@ -154,8 +169,13 @@ add({
 // Situations: three routes each, at least one non-violent.
 const situations = dialogues.filter((dialogue) => Boolean(dialogue.situation))
 const badSituations = situations.filter((dialogue) => {
-  const routes = ((dialogue.situation as { routes?: { family?: string }[] }).routes ?? []) as { family?: string }[]
-  return routes.length < 2 || !routes.some((route) => ['speech', 'silver', 'craft'].includes(String(route.family)))
+  const routes = ((dialogue.situation as { routes?: { family?: string }[] }).routes ?? []) as {
+    family?: string
+  }[]
+  return (
+    routes.length < 2 ||
+    !routes.some((route) => ['speech', 'silver', 'craft'].includes(String(route.family)))
+  )
 })
 add({
   source: 'Situations with two or three routes and one non-violent',
@@ -163,7 +183,10 @@ add({
   measured: `${situations.length} situations, ${badSituations.length} short of routes`,
   status: badSituations.length === 0 ? 'met' : 'gap',
   detail: situations
-    .map((dialogue) => `${String(dialogue.id)} ${((dialogue.situation as { routes?: unknown[] }).routes ?? []).length}`)
+    .map(
+      (dialogue) =>
+        `${String(dialogue.id)} ${((dialogue.situation as { routes?: unknown[] }).routes ?? []).length}`,
+    )
     .join(', '),
 })
 
@@ -192,7 +215,9 @@ add({
 const interpreters = characters.filter((character) => Boolean(character.interpreter))
 const languageIds = new Set(ids(languages))
 const referencedLanguages = new Set(
-  characters.flatMap((character) => (Array.isArray(character.languages) ? character.languages.map(String) : [])),
+  characters.flatMap((character) =>
+    Array.isArray(character.languages) ? character.languages.map(String) : [],
+  ),
 )
 const missingLanguages = [...referencedLanguages].filter((language) => !languageIds.has(language))
 add({
@@ -201,7 +226,10 @@ add({
   measured: `${interpreters.length} interpreters / ${referencedLanguages.size} languages referenced`,
   status: missingLanguages.length === 0 ? 'met' : 'gap',
   detail: interpreters
-    .map((character) => `${String(character.id)} ${JSON.stringify((character.interpreter as { pairs?: unknown }).pairs)}`)
+    .map(
+      (character) =>
+        `${String(character.id)} ${JSON.stringify((character.interpreter as { pairs?: unknown }).pairs)}`,
+    )
     .join('; '),
 })
 
@@ -258,12 +286,15 @@ add({
   required: 'one per arc',
   measured: `${scenarios.length} scenarios, ${coveredArcs.length}/${arcs.length} arcs covered`,
   status: uncoveredArcs.length === 0 ? 'met' : 'gap',
-  detail: scenarioIds.filter((id) => id.startsWith('scenario.m9.arc') || id.includes('amn')).join(', '),
+  detail: scenarioIds
+    .filter((id) => id.startsWith('scenario.m9.arc') || id.includes('amn'))
+    .join(', '),
 })
 
 // Coverage baseline.
 const baselineEntries = fs.existsSync(BASELINE)
-  ? ((JSON.parse(fs.readFileSync(BASELINE, 'utf8')) as { entries?: { tool?: string }[] }).entries ?? [])
+  ? ((JSON.parse(fs.readFileSync(BASELINE, 'utf8')) as { entries?: { tool?: string }[] }).entries ??
+    [])
   : []
 const baselineChoices = baselineEntries.filter((entry) => entry.tool === 'coverage:choices')
 add({
@@ -275,7 +306,9 @@ add({
 })
 
 // M8b/M9 scenes re-read after the content pass.
-const situationScenes = dialogues.filter((dialogue) => Boolean(dialogue.situation) || Array.isArray(dialogue.entries))
+const situationScenes = dialogues.filter(
+  (dialogue) => Boolean(dialogue.situation) || Array.isArray(dialogue.entries),
+)
 add({
   source: 'M8b/M9 scenes needing a re-read',
   required: 'scenes with a situation or an entry gate',
@@ -303,7 +336,12 @@ const stories = storyFiles.map((file) => {
       newline < 0 ? '' : chunk.slice(newline + 1).trim(),
     )
   }
-  return { file, scenes, reader: sections.get('Reader') ?? '', review: sections.get('Review') ?? '' }
+  return {
+    file,
+    scenes,
+    reader: sections.get('Reader') ?? '',
+    review: sections.get('Review') ?? '',
+  }
 })
 const scopedStories = stories.filter((story) => story.scenes.length > 0)
 const readerless = scopedStories.filter(
@@ -333,7 +371,10 @@ const coverageMap = JSON.parse(
 const roomScenes = Object.entries(coverageMap)
   .filter(([, entry]) => !entry.legacy && entry.story)
   .map(([scene]) => scene)
-const ROOM_REVIEWS = ['docs/design/drafts/room-review-2026-11-28.md', 'docs/design/drafts/room-review-2026-12-03-m9.md']
+const ROOM_REVIEWS = [
+  'docs/design/drafts/room-review-2026-11-28.md',
+  'docs/design/drafts/room-review-2026-12-03-m9.md',
+]
 const roomReviewText = ROOM_REVIEWS.filter((review) => fs.existsSync(review))
   .map((review) => fs.readFileSync(review, 'utf8'))
   .join(' | ')
@@ -349,7 +390,7 @@ const m8bScenes = roomScenes.filter((scene) => !coverageMap[scene]?.story?.start
 const m9Unbriefed = m9Scenes.filter((scene) => !fs.existsSync(`docs/design/briefs/${scene}.md`))
 const m9Uncritiqued = roomMissing(m9Scenes)
 add({
-  source: 'Writer\'s room — M9 scenes with a brief and a dated critique',
+  source: "Writer's room — M9 scenes with a brief and a dated critique",
   required: 'every changed M9 scene',
   measured: `${m9Scenes.length - m9Unbriefed.length - m9Uncritiqued.length}/${m9Scenes.length} scenes`,
   status: m9Unbriefed.length === 0 && m9Uncritiqued.length === 0 ? 'met' : 'gap',
@@ -357,7 +398,7 @@ add({
 })
 const m8bMissing = roomMissing(m8bScenes)
 add({
-  source: 'Writer\'s room — M8b scenes re-read in the 2026-11-29 room review',
+  source: "Writer's room — M8b scenes re-read in the 2026-11-29 room review",
   required: 'every in-scope M8b scene',
   measured: `${m8bScenes.length - m8bMissing.length}/${m8bScenes.length} scenes`,
   status: m8bMissing.length === 0 ? 'met' : 'gap',
@@ -399,10 +440,12 @@ const changedScenes = changedDialogues.filter(
 const staleScenes = changedScenes.filter(
   (entry) =>
     !fs.existsSync(`docs/design/drafts/critique-${entry.id}.md`) ||
-    !fs.readFileSync(`docs/design/drafts/critique-${entry.id}.md`, 'utf8').includes('Date: 2026-12-03'),
+    !fs
+      .readFileSync(`docs/design/drafts/critique-${entry.id}.md`, 'utf8')
+      .includes('Date: 2026-12-03'),
 )
 add({
-  source: 'Writer\'s room — scenes the T03–T06 pass changed are re-read',
+  source: "Writer's room — scenes the T03–T06 pass changed are re-read",
   required: 'every changed scene with a scene contract',
   measured: `${changedScenes.length - staleScenes.length}/${changedScenes.length} changed scenes`,
   status: staleScenes.length === 0 ? 'met' : 'gap',
@@ -438,8 +481,13 @@ const parked: Row[] = [
 ]
 
 // Placeholder sweep over docs, content, source and tools.
-const PLACEHOLDER = new RegExp(['designed', ', T0', '\\d', '|T0', '\\d TODO|T0', '\\d TBD'].join(''), 'g')
-const placeholderFiles = walk('.', /\.(md|json|ts)$/).filter((file) => !file.endsWith('m9-t06b-audit.ts'))
+const PLACEHOLDER = new RegExp(
+  ['designed', ', T0', '\\d', '|T0', '\\d TODO|T0', '\\d TBD'].join(''),
+  'g',
+)
+const placeholderFiles = walk('.', /\.(md|json|ts)$/).filter(
+  (file) => !file.endsWith('m9-t06b-audit.ts'),
+)
 const placeholderHits = placeholderFiles.flatMap((file) => {
   const text = fs.readFileSync(file, 'utf8')
   return [...text.matchAll(PLACEHOLDER)].map((match) => `${file}: ${match[0]}`)
@@ -448,7 +496,9 @@ const placeholderHits = placeholderFiles.flatMap((file) => {
 const out: string[] = []
 out.push('# M9-T06b — content completeness checklist')
 out.push('')
-out.push('Derived mechanically by `tools/m9-t06b-audit.ts`; re-run that script instead of re-deriving.')
+out.push(
+  'Derived mechanically by `tools/m9-t06b-audit.ts`; re-run that script instead of re-deriving.',
+)
 out.push('Each row names its source, what the plan requires, what the pack actually holds, and the')
 out.push('authored ids that satisfy it or the plan line that parks it out of scope.')
 out.push('')
@@ -469,7 +519,11 @@ out.push('')
 out.push('## Gaps')
 out.push('')
 const gaps = rows.filter((row) => row.status === 'gap')
-out.push(gaps.length === 0 ? 'None: every in-scope row is met.' : gaps.map((row) => `- ${row.source}: ${row.measured}`).join('\n'))
+out.push(
+  gaps.length === 0
+    ? 'None: every in-scope row is met.'
+    : gaps.map((row) => `- ${row.source}: ${row.measured}`).join('\n'),
+)
 out.push('')
 
 process.stdout.write(`${out.join('\n')}\n`)

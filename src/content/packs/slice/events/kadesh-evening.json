@@ -6,9 +6,7 @@
   "title": "Horses in the dark",
   "description": "The chariot yard settles into the sound of horses shifting and a wheel being mended by lamplight.",
   "scope": {
-    "destinations": [
-      "dest.kadesh"
-    ]
+    "destinations": ["dest.kadesh"]
   },
   "conditions": {
     "all": []
@@ -17,11 +15,7 @@
   "major": false,
   "cooldownDays": 7,
   "pool": "evening",
-  "tags": [
-    "act1",
-    "kadesh",
-    "evening"
-  ],
+  "tags": ["act1", "kadesh", "evening"],
   "effects": [
     {
       "flag": "act1.activity.kadesh.evening"
@@ -29,9 +23,7 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 destination dossier, general"
-    ],
+    "sources": ["M9 destination dossier, general"],
     "notes": "Destination-specific evening activity for Kadesh; invented for play."
   }
 }

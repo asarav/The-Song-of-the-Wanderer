@@ -7,10 +7,7 @@ import { loadContentIndex } from '@store/content'
 const index = loadContentIndex()
 
 /** The day a day-count reaches zero, or Infinity when it lasts the crossing. */
-function firstEmpty(
-  start: number,
-  spends: { day: number; cost: number }[],
-): number {
+function firstEmpty(start: number, spends: { day: number; cost: number }[]): number {
   let left = start
   for (const spend of spends) {
     left -= spend.cost
@@ -22,15 +19,13 @@ function firstEmpty(
 describe('the road provisions water more thinly than food', () => {
   it('costs more water than food on every leg the traveller provisions', () => {
     const selfSupplied = [...index.routes.values()].flatMap((route) =>
-      route.modes
-        .filter((mode) => mode.suppliedBy !== 'carrier')
-        .map((mode) => ({ route, mode })),
+      route.modes.filter((mode) => mode.suppliedBy !== 'carrier').map((mode) => ({ route, mode })),
     )
 
     // A carrier passage spends neither: it is the master's responsibility. Every
     // other passage spends the traveller's own two day-counts, and water runs out
     // first because the traveller can carry less of it.
-        expect(selfSupplied.length).toBeGreaterThan(0)
+    expect(selfSupplied.length).toBeGreaterThan(0)
     for (const { route, mode } of selfSupplied) {
       const supplies = mode.supplies ?? { food: 0, water: 0 }
       expect(

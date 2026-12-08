@@ -7,9 +7,7 @@
   "description": "A patrol waits off the island approach with its oars shipped and a tally board.",
   "archetype": "archetype.patrol",
   "variant": "approach-search",
-  "ground": [
-    "approach"
-  ],
+  "ground": ["approach"],
   "placement": "patrol",
   "conditions": {
     "any": [
@@ -38,10 +36,7 @@
   "major": false,
   "cooldownDays": 3,
   "pool": "road",
-  "tags": [
-    "road",
-    "watch"
-  ],
+  "tags": ["road", "watch"],
   "scene": "dlg.road.patrol.approach-search",
   "sceneNode": "approach-search",
   "place": "anywhere",

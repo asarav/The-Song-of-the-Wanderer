@@ -4,10 +4,7 @@
   "contentVersion": 1,
   "title": "The canyon mouth",
   "kind": "canyon",
-  "actions": [
-    "hunt",
-    "forage"
-  ],
+  "actions": ["hunt", "forage"],
   "knowledge": "journal.slice.aim-crossing",
   "variants": [
     {
@@ -25,8 +22,6 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Spec §19 (wild places)"
-    ]
+    "sources": ["Spec §19 (wild places)"]
   }
 }

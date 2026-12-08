@@ -5,16 +5,10 @@
   "name": "Yada",
   "art": "art.ugarit.yada",
   "culture": "culture.levant.coastal",
-  "languages": [
-    "lang.ugaritic",
-    "lang.akkadian"
-  ],
+  "languages": ["lang.ugaritic", "lang.akkadian"],
   "home": "dest.ugarit",
   "tier": "recurring",
-  "roles": [
-    "scribe",
-    "teacher"
-  ],
+  "roles": ["scribe", "teacher"],
   "dialogue": "dlg.ugarit.yada.lesson",
   "wants": [
     {
@@ -30,13 +24,9 @@
       "scene": "dlg.ugarit.yada.lesson"
     }
   ],
-  "fears": [
-    "the archive being moved without him"
-  ],
+  "fears": ["the archive being moved without him"],
   "contradiction": "He teaches for money and resents being paid for it.",
-  "presence": [
-    "dest.ugarit"
-  ],
+  "presence": ["dest.ugarit"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],
@@ -44,17 +34,9 @@
   },
   "voice": {
     "register": "Precise and contemptuous; corrections are affection. Bad proverbs, never explained.",
-    "address": [
-      "you"
-    ],
-    "tics": [
-      "turning a reed between two fingers",
-      "tapping the empty corner of the board"
-    ],
-    "avoid": [
-      "praise",
-      "explaining the joke"
-    ],
+    "address": ["you"],
+    "tics": ["turning a reed between two fingers", "tapping the empty corner of the board"],
+    "avoid": ["praise", "explaining the joke"],
     "sampleLines": [
       "You write well enough. You do not love it.",
       "Four of them are the same sign being lazy.",
@@ -81,10 +63,6 @@
     "fee": 2,
     "note": "Will render the gate's Ugaritic into Akkadian, and the trade tongue into Ugaritic, for two shekels a conversation. He edits what he repeats."
   },
-  "appearances": [
-    "dlg.ugarit.yada.lesson",
-    "dlg.ugarit.yada.archive",
-    "dlg.ugarit.gate-queue"
-  ],
+  "appearances": ["dlg.ugarit.yada.lesson", "dlg.ugarit.yada.archive", "dlg.ugarit.gate-queue"],
   "appearance": "A scribe of fifty with a shaved head and a neat gray beard, a clean fringed linen tunic tied at one shoulder with a knotted cord and a plain slit at the throat, a stack of three smooth unmarked clay tablets flat on one open palm, his other hand resting on the top tablet, a low shelf of tablets behind him."
 }

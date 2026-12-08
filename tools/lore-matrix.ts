@@ -65,7 +65,9 @@ export function languageLessons(
           const xp = (effect as { languageXp?: { language?: string } }).languageXp
           if (!xp?.language) continue
           if (!lessons.has(xp.language)) lessons.set(xp.language, [])
-          lessons.get(xp.language)!.push({ effect: JSON.stringify(xp), dialogue: data.id, node: nodeId })
+          lessons
+            .get(xp.language)!
+            .push({ effect: JSON.stringify(xp), dialogue: data.id, node: nodeId })
         }
       }
     }
@@ -197,7 +199,8 @@ function economyProblems(index: ContentIndex): string[] {
   const problems: string[] = []
   for (const economy of index.economies.values()) {
     if (!index.regions.has(economy.region)) problems.push(`${economy.id}: region ${economy.region}`)
-    if (!index.currencies.has(economy.currency)) problems.push(`${economy.id}: currency ${economy.currency}`)
+    if (!index.currencies.has(economy.currency))
+      problems.push(`${economy.id}: currency ${economy.currency}`)
     for (const good of [...(economy.produces ?? []), ...(economy.consumes ?? [])]) {
       if (!index.goods.has(good)) problems.push(`${economy.id}: good ${good}`)
     }
@@ -251,8 +254,7 @@ function knowledgeProblems(index: ContentIndex, files: ContentFile[]): string[] 
       if (!value || typeof value !== 'object') return
       const record = value as Record<string, unknown>
       const knowledge = record.knowledge as
-        | { fact?: string; reliability?: number; source?: string }
-        | undefined
+        { fact?: string; reliability?: number; source?: string } | undefined
       if (knowledge?.fact) {
         if (!index.facts.has(knowledge.fact)) problems.push(`${path}: fact ${knowledge.fact}`)
         learned.add(knowledge.fact)
@@ -274,7 +276,8 @@ function knowledgeProblems(index: ContentIndex, files: ContentFile[]): string[] 
     if (!resolves) problems.push(`${fact.id}: subject ${subject}`)
   }
   for (const fact of index.facts.values()) {
-    if (!learned.has(fact.id) && !held.has(fact.id)) problems.push(`${fact.id}: no knowledge lesson`)
+    if (!learned.has(fact.id) && !held.has(fact.id))
+      problems.push(`${fact.id}: no knowledge lesson`)
   }
   if (reports === 0) problems.push('knowledge: no distorted report')
   if (index.rumors.size === 0) problems.push('knowledge: no rumor')

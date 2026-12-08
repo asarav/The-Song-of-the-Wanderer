@@ -9,7 +9,5 @@
     "sources": [],
     "notes": "The player's own note about a contract."
   },
-  "beatArt": [
-    "art.emar.market"
-  ]
+  "beatArt": ["art.emar.market"]
 }

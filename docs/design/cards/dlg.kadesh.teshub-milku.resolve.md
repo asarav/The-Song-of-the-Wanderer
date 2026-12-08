@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.kadesh.teshub-milku.resolve
+dialogue: { { dialogue } }
 ---
 
 # dlg.kadesh.teshub-milku.resolve — conversation card

@@ -14,8 +14,7 @@ export interface ValidationIssue {
 }
 
 export type ValidationResult =
-  | { ok: true; state: GameState }
-  | { ok: false; issues: ValidationIssue[] }
+  { ok: true; state: GameState } | { ok: false; issues: ValidationIssue[] }
 
 function formatPath(path: readonly (string | number | symbol)[]): string {
   if (path.length === 0) return '(root)'

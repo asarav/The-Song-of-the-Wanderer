@@ -102,7 +102,7 @@ describe('weather in the world', () => {
     const state = createInitialState({ seed: 'weather-route', location: 'dest.ugarit' })
     state.knowledge.knownRoutes.push(route.id, inland.id)
 
-    expect(routeProblem(state, route, stormIndex)).toContain('No boat will put out')
+    expect(routeProblem(state, route, stormIndex)).toContain('No boat will put in at')
     expect(routeProblem(state, inland, stormIndex)).toBeNull()
   })
 

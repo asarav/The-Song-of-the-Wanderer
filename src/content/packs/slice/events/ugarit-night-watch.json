@@ -5,9 +5,7 @@
   "kind": "storylet",
   "title": "A lamp on the mole",
   "scope": {
-    "destinations": [
-      "dest.ugarit"
-    ]
+    "destinations": ["dest.ugarit"]
   },
   "conditions": {
     "all": []
@@ -16,18 +14,13 @@
   "major": false,
   "cooldownDays": 5,
   "pool": "evening",
-  "tags": [
-    "watch",
-    "night"
-  ],
+  "tags": ["watch", "night"],
   "scene": "dlg.ugarit.night-watch",
   "place": "act.ugarit.palace-gate",
   "effects": [],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Ugarit harbor and gate administration, general"
-    ],
+    "sources": ["Ugarit harbor and gate administration, general"],
     "notes": "A night watch on the mole is plausible; Hannu's talk and the scene are invented."
   },
   "description": "After the gate shuts, a lamp moves along the harbor wall."

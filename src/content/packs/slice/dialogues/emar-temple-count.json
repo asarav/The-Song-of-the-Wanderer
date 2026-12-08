@@ -15,10 +15,7 @@
   "nodes": {
     "open": {
       "text": "The elders' court is a shaded yard with a bench along one wall and a drain in the middle. Bēlessunu sets two tablets on the bench: the temple's count and the palace's copy. The difference is eight measures of grain, and everyone in the yard has already counted it.\n\nThe palace clerk holds his copy and does not put it down. \"The temple's number is the temple's,\" he says. \"The city's number is the city's. We are here for the city's.\"",
-      "beatArt": [
-        "art.emar.elders-court",
-        "art.emar.belessunu"
-      ],
+      "beatArt": ["art.emar.elders-court", "art.emar.belessunu"],
       "choices": [
         {
           "id": "lay-the-count",
@@ -55,10 +52,7 @@
     },
     "court": {
       "text": "\"The elders hear neighbors,\" Bēlessunu says. \"The king in Carchemish hears appeals. The palace clerk has already written which one he means.\"\n\nThe clerk turns his tablet so the wedges face the bench. \"The appeal is a right, not a threat. The temple may use it.\"",
-      "beatArt": [
-        "art.emar.belessunu",
-        "art.emar.elders-court"
-      ],
+      "beatArt": ["art.emar.belessunu", "art.emar.elders-court"],
       "choices": [
         {
           "id": "back-to-the-count",
@@ -70,10 +64,7 @@
     },
     "choice": {
       "text": "The eldest man on the bench has not spoken. He looks at the two tablets, then at you, and waits. The yard is quiet enough to hear the river.\n\nBēlessunu does not prompt you. The clerk's stylus is already wet.",
-      "beatArt": [
-        "art.emar.elders-court",
-        "art.emar.belessunu"
-      ],
+      "beatArt": ["art.emar.elders-court", "art.emar.belessunu"],
       "choices": [
         {
           "id": "speak-the-count",

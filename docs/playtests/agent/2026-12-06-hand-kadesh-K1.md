@@ -9,11 +9,11 @@
 
 Same session as the Emar attempt. The one thing that mattered for Kadesh: the chart's **Roads
 you know** panel reported **"You know of no crossings yet. A master at the harbor keeps the
-passage lists"**, and the *Go down to the harbor* control on that panel did not open the harbor
+passage lists"**, and the _Go down to the harbor_ control on that panel did not open the harbor
 page. No passage could be booked, so the first leg of the Kadesh chain never began.
 
 > **Superseded by E2 (`2026-12-06-hand-emar-E2.md`).** The harbour page opens from the harbour
-> **mark** (*Speak* → Tiro), and Tiro grants `route.ugarit-cyprus` and `route.ugarit-emar`
+> **mark** (_Speak_ → Tiro), and Tiro grants `route.ugarit-cyprus` and `route.ugarit-emar`
 > (`unlockRoute`, `src/engine/dsl/effects.ts:1037-1042`). Kadesh stays `cost` because it is three
 > legs out, not because a control was broken.
 
@@ -27,13 +27,13 @@ page. No passage could be booked, so the first leg of the Kadesh chain never beg
 
 ## Row classes from this run
 
-| Branch | Class | Reason from the UI |
-| --- | --- | --- |
-| `route.byblos-kadesh` | **cost** | three legs out; the first leg could not be booked (empty Roads list) |
-| `arc.kadesh.oath/resolve` | **cost** | needs `teshub.met` at Kadesh |
-| `arc.kadesh.oath/settled`, `/refused` | **cost** | behind `/resolve` |
-| `contract.kadesh.grain-ford` | **cost** | issuer at Kadesh |
-| `route.kadesh-hattusa` | **no path this pass** | fourth leg; outside anything this run could reach |
+| Branch                                | Class                 | Reason from the UI                                                   |
+| ------------------------------------- | --------------------- | -------------------------------------------------------------------- |
+| `route.byblos-kadesh`                 | **cost**              | three legs out; the first leg could not be booked (empty Roads list) |
+| `arc.kadesh.oath/resolve`             | **cost**              | needs `teshub.met` at Kadesh                                         |
+| `arc.kadesh.oath/settled`, `/refused` | **cost**              | behind `/resolve`                                                    |
+| `contract.kadesh.grain-ford`          | **cost**              | issuer at Kadesh                                                     |
+| `route.kadesh-hattusa`                | **no path this pass** | fourth leg; outside anything this run could reach                    |
 
 ## What it would take
 

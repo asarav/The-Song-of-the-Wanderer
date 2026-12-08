@@ -7,11 +7,7 @@
   "description": "A carter tests a crossing he wants to believe is possible.",
   "archetype": "archetype.water",
   "variant": "river-ford",
-  "ground": [
-    "road",
-    "river",
-    "pass"
-  ],
+  "ground": ["road", "river", "pass"],
   "conditions": {
     "all": []
   },
@@ -19,10 +15,7 @@
   "major": false,
   "cooldownDays": 3,
   "pool": "road",
-  "tags": [
-    "water",
-    "crossing"
-  ],
+  "tags": ["water", "crossing"],
   "scene": "dlg.road.water",
   "sceneNode": "river-ford",
   "place": "anywhere",

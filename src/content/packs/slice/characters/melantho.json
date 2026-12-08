@@ -5,17 +5,11 @@
   "name": "Melantho",
   "culture": "culture.aegean.palace",
   "pronunciation": "meh-LAN-thoh",
-  "languages": [
-    "lang.mycenean-greek"
-  ],
+  "languages": ["lang.mycenean-greek"],
   "home": "dest.rhodes",
   "tier": "local",
-  "roles": [
-    "rope maker"
-  ],
-  "presence": [
-    "dest.rhodes"
-  ],
+  "roles": ["rope maker"],
+  "presence": ["dest.rhodes"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],

@@ -50,14 +50,14 @@ describe('the palace gate and the market', () => {
 
   it('admits a letter holder to an audience', () => {
     const stranger = state()
-    expect(gateViews(stranger, index, gates('dest.ugarit', 'act.ugarit.palace-gate'))[0]).toMatchObject(
-      { open: false },
-    )
+    expect(
+      gateViews(stranger, index, gates('dest.ugarit', 'act.ugarit.palace-gate'))[0],
+    ).toMatchObject({ open: false })
 
     stranger.narrative.passes.push(palaceLetter)
-    expect(gateViews(stranger, index, gates('dest.ugarit', 'act.ugarit.palace-gate'))[0]?.open).toBe(
-      true,
-    )
+    expect(
+      gateViews(stranger, index, gates('dest.ugarit', 'act.ugarit.palace-gate'))[0]?.open,
+    ).toBe(true)
   })
 
   it('shuts the market to a traveller the palace is watching', () => {
@@ -71,9 +71,9 @@ describe('the palace gate and the market', () => {
     expect(shutMarket?.gates[0]?.note).toContain('palace clerk')
 
     const open = deriveDestination(state(), 'dest.ugarit', index)
-    expect(
-      open?.places.find((place) => place.id === 'act.ugarit.market')?.actions,
-    ).toEqual(['trade'])
+    expect(open?.places.find((place) => place.id === 'act.ugarit.market')?.actions).toEqual([
+      'trade',
+    ])
   })
 
   it('refuses the trade command itself at a shut market', () => {

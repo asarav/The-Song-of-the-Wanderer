@@ -7,11 +7,7 @@
   "description": "The boat lies in a shallow bay with the crew asleep.",
   "archetype": "archetype.quiet",
   "variant": "anchorage",
-  "ground": [
-    "coast",
-    "open-water",
-    "approach"
-  ],
+  "ground": ["coast", "open-water", "approach"],
   "conditions": {
     "all": []
   },
@@ -19,11 +15,7 @@
   "major": false,
   "cooldownDays": 3,
   "pool": "road",
-  "tags": [
-    "night",
-    "sea",
-    "harbor"
-  ],
+  "tags": ["night", "sea", "harbor"],
   "scene": "dlg.road.quiet",
   "sceneNode": "anchorage",
   "place": "anywhere",

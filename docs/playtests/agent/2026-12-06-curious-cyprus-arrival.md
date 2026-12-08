@@ -14,19 +14,19 @@ Chrome 1280×800.
    inn's two rooms and courtyard, Shipti in the doorway: "You came over the water, then.
    Everyone comes over the water." (This is the landfall scene the earlier report said was
    missing at Emar; at Cyprus it plays.)
-2. *What is the price of a room?* → "A night, and keep your cargo where you can see it. The
-   yard is honest. The harbor is not." → *Take the room. Costs 3 shekels · 1 day*.
-3. *Take the room.* → **day 95 → 96, silver 85 → 82**, health 6, back to the chart.
+2. _What is the price of a room?_ → "A night, and keep your cargo where you can see it. The
+   yard is honest. The harbor is not." → _Take the room. Costs 3 shekels · 1 day_.
+3. _Take the room._ → **day 95 → 96, silver 85 → 82**, health 6, back to the chart.
 
 ## Branches
 
-| Branch | Class | Mark |
-| --- | --- | --- |
-| `evt.cyprus.arrival` / `dlg.cyprus.arrival` door | **crossed** | scene presented on load |
-| `dlg.cyprus.arrival` → *What is the price of a room?* | **crossed** | room node, price 3 shekels + 1 day |
-| *Take the room.* | **crossed** | day +1, silver −3 |
-| *In a small boat, and I paid for the privilege* / *I sleep where I land* | not taken | same node |
-| `promise.shipti.brother` / letter shelf | not reached | needs the `letters` branch |
+| Branch                                                                   | Class       | Mark                               |
+| ------------------------------------------------------------------------ | ----------- | ---------------------------------- |
+| `evt.cyprus.arrival` / `dlg.cyprus.arrival` door                         | **crossed** | scene presented on load            |
+| `dlg.cyprus.arrival` → _What is the price of a room?_                    | **crossed** | room node, price 3 shekels + 1 day |
+| _Take the room._                                                         | **crossed** | day +1, silver −3                  |
+| _In a small boat, and I paid for the privilege_ / _I sleep where I land_ | not taken   | same node                          |
+| `promise.shipti.brother` / letter shelf                                  | not reached | needs the `letters` branch         |
 
 ## Verdict
 

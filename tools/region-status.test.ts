@@ -22,8 +22,8 @@ describe('region readiness: knowledge plan', () => {
   })
 
   it('fails an empty destination', () => {
-    expect(
-      knowledgeDeliverable({ facts: 0, rumors: 0, dialogueFacts: 0, dossier: false }).ok,
-    ).toBe(false)
+    expect(knowledgeDeliverable({ facts: 0, rumors: 0, dialogueFacts: 0, dossier: false }).ok).toBe(
+      false,
+    )
   })
 })

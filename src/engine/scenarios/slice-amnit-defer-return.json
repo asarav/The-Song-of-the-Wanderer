@@ -14,12 +14,8 @@
         "tier": "basic"
       }
     },
-    "knownRoutes": [
-      "route.ugarit-cyprus"
-    ],
-    "knownDestinations": [
-      "dest.ugarit"
-    ],
+    "knownRoutes": ["route.ugarit-cyprus"],
+    "knownDestinations": ["dest.ugarit"],
     "inventory": [
       {
         "item": "good.olive-oil",
@@ -156,6 +152,12 @@
       "choiceId": "let-it-close",
       "dialogue": "dlg.cyprus.amnit.collection",
       "node": "done"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "keep-the-scrap",
+      "dialogue": "dlg.cyprus.amnit.ledger-settled",
+      "node": "yard"
     }
   ],
   "assert": [

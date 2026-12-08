@@ -17,18 +17,18 @@ beige, sand-only palette across the set is a failure of research, not a style.
 
 ## 1. Landscapes by region
 
-| Place | Landscape in 1230 BCE | What people lived on | Confidence |
-| --- | --- | --- | --- |
-| Thebes · Karnak, Egypt | Nile flood plain: a green ribbon of fields, palms, orchards and canals between desert plateaus. The Delta is marshier: papyrus, lagoons, birds. | Flood-retreat grain, orchards, temple estates, weaving, brewing, temple service | documented |
-| Giza, Egypt | Desert edge above the flood plain; cultivated green to the east, palm groves, canals; the pyramids already cased and ancient | Pyramid clergy and estates, ferrymen, guides, water-sellers, farmers | documented |
-| Hattusa, Anatolia | Central plateau: rolling hills, oak and pine woodland, grassland, streams and cultivated valleys; cold winters, not desert | Grain, sheep, cattle, chariotry, cuneiform administration | documented |
-| Chogha Zanbil, Elam | Hot Khuzestan lowland: irrigated fields, date palms, river water; the Zagros oak woodland and high pastures a few days east | Temple estates, irrigation agriculture, herds, craft | strongly-supported |
-| Mycenae, Greece | Argive plain: grain and olive, maquis and cypress on the hills, winter green and summer gold | Grain, olive oil, wool, pottery, palace estates | documented |
-| Abu Simbel, Nubia | Nile corridor cut through sandstone: palms, reeds and narrow fields along the water, desert cliffs behind | Gold, cattle, grain, garrison supply, caravan trade, archery | documented |
-| Dur-Kurigalzu, Mesopotamia | Alluvial plain: canals, barley, date-palm gardens, marshes and riverbank reeds; open steppe beyond the irrigation | Barley, dates, beer, wool, scribal and temple service | documented |
-| Enkomi, Cyprus | Coastal plain below wooded Troodos: pine and oak, olive and carob, red earth, blue sea | Copper mining and smelting, charcoal, olive oil, trade | documented |
-| Anyang, China | Yellow River plain: river valleys, millet fields, woodland, grassland and seasonal wetlands; humid summers, cold winters | Millet, bronze casting, chariotry, divination, royal service | documented |
-| Mohenjo-daro, Indus | Indus flood plain: riverine grass and scrub; the brick city already a ruin, not a desert | Herding, river travel, occasional shelter in the ruins | documented |
+| Place                      | Landscape in 1230 BCE                                                                                                                           | What people lived on                                                            | Confidence         |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------ |
+| Thebes · Karnak, Egypt     | Nile flood plain: a green ribbon of fields, palms, orchards and canals between desert plateaus. The Delta is marshier: papyrus, lagoons, birds. | Flood-retreat grain, orchards, temple estates, weaving, brewing, temple service | documented         |
+| Giza, Egypt                | Desert edge above the flood plain; cultivated green to the east, palm groves, canals; the pyramids already cased and ancient                    | Pyramid clergy and estates, ferrymen, guides, water-sellers, farmers            | documented         |
+| Hattusa, Anatolia          | Central plateau: rolling hills, oak and pine woodland, grassland, streams and cultivated valleys; cold winters, not desert                      | Grain, sheep, cattle, chariotry, cuneiform administration                       | documented         |
+| Chogha Zanbil, Elam        | Hot Khuzestan lowland: irrigated fields, date palms, river water; the Zagros oak woodland and high pastures a few days east                     | Temple estates, irrigation agriculture, herds, craft                            | strongly-supported |
+| Mycenae, Greece            | Argive plain: grain and olive, maquis and cypress on the hills, winter green and summer gold                                                    | Grain, olive oil, wool, pottery, palace estates                                 | documented         |
+| Abu Simbel, Nubia          | Nile corridor cut through sandstone: palms, reeds and narrow fields along the water, desert cliffs behind                                       | Gold, cattle, grain, garrison supply, caravan trade, archery                    | documented         |
+| Dur-Kurigalzu, Mesopotamia | Alluvial plain: canals, barley, date-palm gardens, marshes and riverbank reeds; open steppe beyond the irrigation                               | Barley, dates, beer, wool, scribal and temple service                           | documented         |
+| Enkomi, Cyprus             | Coastal plain below wooded Troodos: pine and oak, olive and carob, red earth, blue sea                                                          | Copper mining and smelting, charcoal, olive oil, trade                          | documented         |
+| Anyang, China              | Yellow River plain: river valleys, millet fields, woodland, grassland and seasonal wetlands; humid summers, cold winters                        | Millet, bronze casting, chariotry, divination, royal service                    | documented         |
+| Mohenjo-daro, Indus        | Indus flood plain: riverine grass and scrub; the brick city already a ruin, not a desert                                                        | Herding, river travel, occasional shelter in the ruins                          | documented         |
 
 ## 2. Seasons and colour
 
@@ -36,13 +36,13 @@ Mediterranean landscapes are seasonal. A place that is lush in March is golden i
 August without having become a desert. Use this as the default palette guide; Egypt,
 Mesopotamia, Anatolia and monsoon South Asia keep their own rhythms.
 
-| Season | Appearance |
-| --- | --- |
-| Winter | Green hills, running streams, rain, muddy roads, cloud |
-| Spring | Wildflowers, fresh grass, flowering trees, green fields |
+| Season       | Appearance                                                             |
+| ------------ | ---------------------------------------------------------------------- |
+| Winter       | Green hills, running streams, rain, muddy roads, cloud                 |
+| Spring       | Wildflowers, fresh grass, flowering trees, green fields                |
 | Early summer | Golden grain, green orchards, drying grass — the default for the slice |
-| Late summer | Dusty roads, dry grass, harvested fields, low streams |
-| Autumn | Harvest, first rains, returning green |
+| Late summer  | Dusty roads, dry grass, harvested fields, low streams                  |
+| Autumn       | Harvest, first rains, returning green                                  |
 
 Colours to use: emerald and olive green, wildflower red and violet, damp earth, deep
 blue and green water, reeds, silvery olive, dark pine, warm limestone, ochre and dusty
@@ -75,15 +75,15 @@ smooth, repairable surface, and paint, glazed brick, carved relief and dyed text
 part of the architecture. The same rules as the landscape apply: each region has its own
 palette and its own restraint, and wealth decides how much of it a wall carries.
 
-| Region | Surface and colour |
-| --- | --- |
-| Egypt | White limestone covered in painted reliefs and hieroglyphs; blue, green, red, yellow, black and gold; painted columns, cornices and doorways; ceilings of dark blue with stars |
-| Ugarit and the Levant | Pale lime plaster over mud brick, warm stone and timber; painted interiors, doorways and bands; dyed awnings, hangings and cushions |
-| Cyprus | Dressed stone lower walls with plastered and painted mud brick above; red and mauve pigment at Enkomi; ordinary houses simpler, and figurative murals should not be assumed |
-| Mycenaean Greece | White plaster with strong flat reds, blues, yellows and black; processions, animals, hunting and ceremony in palace rooms; painted floors and ceilings |
-| Hittite Anatolia | Stone foundations, mud brick, timber and plaster; painted plaster fragments including polychrome, but far thinner evidence for extensive figurative murals than in Egypt or Mycenae — keep decoration architectural and restrained |
-| Mesopotamia | Plastered and painted mud brick, coloured architectural elements and carved detail; the blue glazed-brick gate aesthetic of later Babylon must not appear |
-| Elam | Brick and plaster with glazed and painted detail where evidenced, as on the ziggurat terraces |
+| Region                | Surface and colour                                                                                                                                                                                                                 |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Egypt                 | White limestone covered in painted reliefs and hieroglyphs; blue, green, red, yellow, black and gold; painted columns, cornices and doorways; ceilings of dark blue with stars                                                     |
+| Ugarit and the Levant | Pale lime plaster over mud brick, warm stone and timber; painted interiors, doorways and bands; dyed awnings, hangings and cushions                                                                                                |
+| Cyprus                | Dressed stone lower walls with plastered and painted mud brick above; red and mauve pigment at Enkomi; ordinary houses simpler, and figurative murals should not be assumed                                                        |
+| Mycenaean Greece      | White plaster with strong flat reds, blues, yellows and black; processions, animals, hunting and ceremony in palace rooms; painted floors and ceilings                                                                             |
+| Hittite Anatolia      | Stone foundations, mud brick, timber and plaster; painted plaster fragments including polychrome, but far thinner evidence for extensive figurative murals than in Egypt or Mycenae — keep decoration architectural and restrained |
+| Mesopotamia           | Plastered and painted mud brick, coloured architectural elements and carved detail; the blue glazed-brick gate aesthetic of later Babylon must not appear                                                                          |
+| Elam                  | Brick and plaster with glazed and painted detail where evidenced, as on the ziggurat terraces                                                                                                                                      |
 
 **Pigments.** Red and yellow ochre and iron oxide; orpiment for yellow; Egyptian blue, a
 manufactured pigment, and azurite; malachite and copper greens; charcoal and soot black;
@@ -114,16 +114,16 @@ and tables.
 ## 5. Sources
 
 - Langgut, Finkelstein & Litt, "Climate and the Late Bronze Collapse: New Evidence from
-  the Southern Levant", *Tel Aviv* 40 (2013): the driest Bronze–Iron Age phase,
+  the Southern Levant", _Tel Aviv_ 40 (2013): the driest Bronze–Iron Age phase,
   c. 1250–1100 BCE, from the Sea of Galilee pollen core.
-- Kaniewski et al., "Environmental Roots of the Late Bronze Age Crisis", *PLOS ONE*
+- Kaniewski et al., "Environmental Roots of the Late Bronze Age Crisis", _PLOS ONE_
   (2013), and "300-year drought frames Late Bronze Age to Early Iron Age transition"
-  (*Regional Environmental Change*, 2019): Cyprus and coastal Syria.
+  (_Regional Environmental Change_, 2019): Cyprus and coastal Syria.
 - Knapp & Manning, "Crisis in Context: The End of the Late Bronze Age in the Eastern
-  Mediterranean", *AJA* 120 (2016): chronology and the limits of climate explanations.
-- Cambridge Elements, *Climate and Environment in the Southern Levant, 1300–300 BCE*
+  Mediterranean", _AJA_ 120 (2016): chronology and the limits of climate explanations.
+- Cambridge Elements, _Climate and Environment in the Southern Levant, 1300–300 BCE_
   (Langgut): regional synthesis.
-- Egyptian blue as a manufactured pigment: Metropolitan Museum of Art, *Egyptian Blue*
+- Egyptian blue as a manufactured pigment: Metropolitan Museum of Art, _Egyptian Blue_
   (Heilbrunn Timeline of Art History); purple in Aegean painting: the Pylos fresco
   publications.
 - Painted plaster and pigments: standard site publications for Karnak, Mycenae, Pylos,

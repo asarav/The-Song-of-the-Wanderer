@@ -6,17 +6,17 @@ How the single-package slice becomes a multi-region, multi-century game without 
 
 Planning estimates, used to set budgets — not commitments:
 
-| Dimension | Slice (M3) | Full game |
-|---|---|---|
-| Regions | 1 | 10 |
-| Destinations | 2 | 40–60 |
-| Routes | 2 | 120–200 |
-| Characters | 10 | 300–500 named |
-| Events and storylets | 20 | 800–1,600 |
-| Dialogue nodes | 150 | 10,000–20,000 |
-| Journal/codex entries | 30 | 1,000+ |
+| Dimension              | Slice (M3)   | Full game      |
+| ---------------------- | ------------ | -------------- |
+| Regions                | 1            | 10             |
+| Destinations           | 2            | 40–60          |
+| Routes                 | 2            | 120–200        |
+| Characters             | 10           | 300–500 named  |
+| Events and storylets   | 20           | 800–1,600      |
+| Dialogue nodes         | 150          | 10,000–20,000  |
+| Journal/codex entries  | 30           | 1,000+         |
 | Player-visible strings | ~8,000 words | 400,000+ words |
-| In-world span | 6 months | 300+ years |
+| In-world span          | 6 months     | 300+ years     |
 
 The architecture must make these numbers boring. That means indexes, packs, validation,
 and tooling — not a bigger `GameState` blob and a longer JSON file.
@@ -89,19 +89,19 @@ split for aesthetics.
 
 ## 3. Module map
 
-| Module | Responsibility | Must not |
-|---|---|---|
-| `kernel` | State shape, commands, events, reducer, IDs | Know about specific content |
-| `time` | Calendar, eras, phases, scheduling | Format dates for UI |
-| `dsl` | Condition/effect schemas and evaluation | Contain story-specific atoms |
-| `world` | Regions, destinations, routes, propagation, facts, knowledge | Own character arcs |
-| `narrative` | Scenes, dialogue, storylet selection, arc director | Mutate world facts directly |
-| `characters` | Lifecycle, itineraries, recurrence, lineages, recognition | Own markets or routes |
-| `society` | Factions, obligations, conflicts, access | Own personal relationships |
-| `culture` | Languages, scripts, customs, naming, interpreters | Own dialogue content |
-| `economy` | Goods, prices, contracts, transport | Simulate a full economy |
-| `journal` | Entries, index, codex, map read models | Read world truth instead of knowledge |
-| `save` | Serialise, migrate, validate | Contain gameplay rules |
+| Module       | Responsibility                                               | Must not                              |
+| ------------ | ------------------------------------------------------------ | ------------------------------------- |
+| `kernel`     | State shape, commands, events, reducer, IDs                  | Know about specific content           |
+| `time`       | Calendar, eras, phases, scheduling                           | Format dates for UI                   |
+| `dsl`        | Condition/effect schemas and evaluation                      | Contain story-specific atoms          |
+| `world`      | Regions, destinations, routes, propagation, facts, knowledge | Own character arcs                    |
+| `narrative`  | Scenes, dialogue, storylet selection, arc director           | Mutate world facts directly           |
+| `characters` | Lifecycle, itineraries, recurrence, lineages, recognition    | Own markets or routes                 |
+| `society`    | Factions, obligations, conflicts, access                     | Own personal relationships            |
+| `culture`    | Languages, scripts, customs, naming, interpreters            | Own dialogue content                  |
+| `economy`    | Goods, prices, contracts, transport                          | Simulate a full economy               |
+| `journal`    | Entries, index, codex, map read models                       | Read world truth instead of knowledge |
+| `save`       | Serialise, migrate, validate                                 | Contain gameplay rules                |
 
 Dependency direction is one-way:
 
@@ -151,7 +151,7 @@ ownership. Entity shapes are canonical in `DATA_MODEL.md`; this is the save part
 
 ```ts
 GameState = {
-  meta: { saveVersion, engineVersion, contentVersions, seed }
+  meta: { saveVersion, engineVersion, contentVersions, seed, difficulty, eventSequence }
   calendar: { day }
   world: WorldState            // deltas, route states, overrides, facts, pending, modifiers
   player: PlayerState          // identity, location, resources, deeds, reputation, languages
@@ -169,7 +169,7 @@ Derivation rules:
 - Fact truth is time-bounded records, not booleans: a revision closes the earlier window.
 - `DayContext` = calendar + phases + climate + observances + active events + knowledge.
 - Destination display state = region phase + destination delta + local events.
-- Route display state = route definition + route state + waypoint state + knowledge.
+- Route display state = route definition + route state + gates + knowledge; a waypoint is a map fact, not a required stop.
 - Character display state = def + runtime status + itinerary + fame + knowledge.
 - Market prices = authored band + modifiers + deterministic jitter.
 - Never persist a derived value. If a save contains one, a migration or a test removes it.
@@ -181,11 +181,10 @@ This keeps saves small and makes content patches apply to untouched regions safe
 See ADR-0005. Summary:
 
 - One envelope, versioned. `saveVersion` is global; migrations are ordered. The current
-  format is **v15** (the passage booking); v14 saves migrate by adding an empty
-  `narrative.booking`; v13 saves add an empty `narrative.contracts`; v12 saves add an
-  empty `player.languageExposure`; and the v11 chain still adds cultural knowledge and
-  the knack ledger, so the pass ledger and everything before it keep their existing
-  shape.
+  format is **v25**: v24–v25 keeps the Thread rows the player could already see and
+  starts new saves with an empty arc-known projection. The full chain from v0 remains in
+  `src/engine/save/migrations.ts`; every fixture must traverse it. No grain change adds
+  a field or a version because Food, Water and inventory already carry the rule.
 - Per-language thresholds and related-language comprehension are **content and derived
   state**, not save fields: study XP is stored, understanding is recomputed. Only the
   exposure allowance is persisted, because it bounds what waiting can teach.
@@ -205,16 +204,16 @@ See ADR-0005. Summary:
 
 ## 7. Performance budgets
 
-| Budget | Target | Measured in |
-|---|---|---|
-| Cold load, one region | < 2 s | M2, M8 |
-| Pack load | < 300 ms | M8 |
-| Save/load | < 100 ms | M2, M8 |
-| Save size, full game | < 8 MB | M16 |
-| UI interaction response | < 100 ms | M2 onward |
-| Memory, full game | < 500 MB | M18 |
-| Headless 200-year run | < 30 s | M8 |
-| Content validation | < 10 s | M8 |
+| Budget                  | Target   | Measured in |
+| ----------------------- | -------- | ----------- |
+| Cold load, one region   | < 2 s    | M2, M8      |
+| Pack load               | < 300 ms | M8          |
+| Save/load               | < 100 ms | M2, M8      |
+| Save size, full game    | < 8 MB   | M14b        |
+| UI interaction response | < 100 ms | M2 onward   |
+| Memory, full game       | < 500 MB | M14b        |
+| Headless 200-year run   | < 30 s   | M8          |
+| Content validation      | < 10 s   | M8          |
 
 Breaching a budget is a milestone bug, not a polish task.
 
@@ -266,7 +265,7 @@ Breaching a budget is a milestone bug, not a polish task.
 - Named `{{placeholders}}`, no positional interpolation.
 - No concatenated sentences for grammar; write variants.
 - Text expansion budget: +40% for German, +30% for French/Spanish, −20% for Chinese/Japanese.
-- UI must survive 200% text size from M18; test at 150% from M2.
+- UI must survive 200% text size from M14c; test at 150% from M2.
 - Color is never the only indicator; use text and shape.
 - Dialogue log and subtitles are structural, not bolt-ons.
 - Locale extraction and placeholder checks run in CI from M8.
@@ -278,7 +277,17 @@ Revisit this document at the end of each wave:
 - End of M4: confirm Stage A is still adequate; estimate content volume from slice ratios.
 - End of M8: decide whether Stage C split is triggered; record in an ADR.
 - End of each region milestone: pack size, load times, coverage, save size.
-- End of M16: full-world performance and save budget review.
+- End of M14: the M14b scale gate measures the full authored five-region world
+  before M15 adds the collapse layer.
+- End of M14c: accessibility and localisation contracts are enforced before M15–M17
+  add their screens and states.
 
 If a budget is breached, fix the architecture before adding content. Adding regions to a
 slow or incoherent core is how narrative games die.
+
+## 12. Current measurement
+
+The slice ships one `content-index.json` asset (197 kB gzip) and a 246 kB gzip entry
+bundle. That is evidence for one region only. M14b owns the full-world measurement and
+any lazy-loading or pack split the numbers require; M18 owns final presentation and
+accessibility polish, not the first time those contracts are tested.

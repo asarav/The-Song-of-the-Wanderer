@@ -98,9 +98,7 @@
   ],
   "nodes": {
     "advice": {
-      "beatArt": [
-        "art.ugarit.sibtu"
-      ],
+      "beatArt": ["art.ugarit.sibtu"],
       "text": "The shuttle stops. \"You are asking,\" she says. \"Good. Asking is cheaper than guessing, and I have been guessed at all morning.\"",
       "choices": [
         {
@@ -140,10 +138,7 @@
       ]
     },
     "advice-cloth": {
-      "beatArt": [
-        "art.ugarit.cloth-table",
-        "art.ugarit.market"
-      ],
+      "beatArt": ["art.ugarit.cloth-table", "art.ugarit.market"],
       "text": "\"The market. Not the yard, and not the harbor wall.\" She holds the shuttle still. \"A poor woman's weaving gets one price and does not get to argue for it. Sell it there, and bring me what it went for.\"\n\nShe starts the loom again. \"I will not ask twice, and I will not ask more than the market did.\"",
       "choices": [
         {
@@ -162,9 +157,7 @@
       "resolves": "promise.sibtu.cloth"
     },
     "advice-quarter": {
-      "beatArt": [
-        "art.ugarit.workshops"
-      ],
+      "beatArt": ["art.ugarit.workshops"],
       "text": "\"Flax. Hands. A roof that does the loom no harm.\" The shuttle goes through and comes back. \"Ask at the market what cloth is fetching before you promise anyone anything. And if you see Amnit at the scale, tell her the workshop quarter is still standing. She will know what it means.\"",
       "choices": [
         {
@@ -182,10 +175,7 @@
       ]
     },
     "advice-roof": {
-      "beatArt": [
-        "art.ugarit.workshops",
-        "art.ugarit.sibtu"
-      ],
+      "beatArt": ["art.ugarit.workshops", "art.ugarit.sibtu"],
       "text": "\"A morning,\" she says, and does not stop the shuttle. \"Sweep the loom room. Carry the wool to the market and bring back what it fetches. Keep the little one away from the kiln while I finish this warp. I will tell you when it is done.\"\n\nShe cuts the thread with her teeth. \"That is the whole of it. Do not make it a speech.\"",
       "choices": [
         {
@@ -205,10 +195,7 @@
     },
     "greet": {
       "text": "Sibtu is at the loom and does not stop it. \"You are the one from the harbor. Sit, if you can sit without being asked twice.\"\n\nThe loom takes up most of the room. Two children are sorting wool by color, badly, and one of them is winning. The smaller one coughs into the fleece and does not stop working. \"Three more pairs of hands and **no flax to spin**,\" Sibtu says, to the shuttle. \"That is the whole of my news.\"",
-      "beatArt": [
-        "art.ugarit.sibtu-greet-loom",
-        "art.ugarit.cloth-refused"
-      ],
+      "beatArt": ["art.ugarit.sibtu-greet-loom", "art.ugarit.cloth-refused"],
       "choices": [
         {
           "text": "You are not from the city.",
@@ -249,10 +236,7 @@
     },
     "again": {
       "text": "\"You again.\" She does not stop the loom, and one of the children has learned to sort by color since the last time.\n\n\"Sit if you are staying. The light is better on that side, and the stool does not bite.\" The shuttle goes through and comes back. \"If you have come to look at a poor woman's room, you have seen it.\"",
-      "beatArt": [
-        "art.ugarit.sibtu-again-loom",
-        "art.ugarit.sibtu-again-stool"
-      ],
+      "beatArt": ["art.ugarit.sibtu-again-loom", "art.ugarit.sibtu-again-stool"],
       "choices": [
         {
           "text": "Do you need anything?",
@@ -276,10 +260,7 @@
     },
     "after-help": {
       "text": "The table is clearer than it was, and she does not mention it.\n\n\"Sit, if you are staying. The loom does not mind an audience.\" She cuts a thread with her teeth. \"My cousin says I should not have given it to you. My cousin has never had to ask.\"",
-      "beatArt": [
-        "art.ugarit.cloth-tied",
-        "art.ugarit.sibtu-help-cord"
-      ],
+      "beatArt": ["art.ugarit.cloth-tied", "art.ugarit.sibtu-help-cord"],
       "choices": [
         {
           "text": "Ask nothing more.",
@@ -297,10 +278,7 @@
     },
     "after-refusal": {
       "text": "\"You came back.\" She does not stop the loom. The cloth on the table is folded and tied, and she works around it.\n\n\"If you have come to look at it, look. It does not need an opinion.\" The child who was winning at sorting has stopped pretending to sort, and is watching you.",
-      "beatArt": [
-        "art.ugarit.cloth-table",
-        "art.ugarit.sibtu-refusal-lap"
-      ],
+      "beatArt": ["art.ugarit.cloth-table", "art.ugarit.sibtu-refusal-lap"],
       "choices": [
         {
           "text": "I was wrong. I will take it to the market.",
@@ -348,10 +326,7 @@
     },
     "amends": {
       "text": "\"What it fetches is what I am owed,\" she says. She ties the cord tighter and does not look up.\n\n\"I will not forget it, and I will not mention it again.\" She pushes the bundle across the table with two fingers a second time.",
-      "beatArt": [
-        "art.ugarit.cloth-amends",
-        "art.ugarit.sibtu-amends-hand"
-      ],
+      "beatArt": ["art.ugarit.cloth-amends", "art.ugarit.sibtu-amends-hand"],
       "choices": [
         {
           "text": "Take the bundle.",
@@ -394,10 +369,7 @@
     },
     "bundle-missing": {
       "text": "She looks at your hands, then at the table where the bundle was.\n\n\"You did not take it,\" she says. \"**Take it now**, and do not make me ask twice. The children have already asked where it went.\"",
-      "beatArt": [
-        "art.ugarit.cloth-missing",
-        "art.ugarit.sibtu-missing-table"
-      ],
+      "beatArt": ["art.ugarit.cloth-missing", "art.ugarit.sibtu-missing-table"],
       "choices": [
         {
           "text": "Take the bundle.",
@@ -431,9 +403,7 @@
     },
     "settle": {
       "text": "\"You sold it, then.\" She sets the shuttle down and holds out her hand, palm up. \"Five. **The market gives five**, and I am not asking for more than the market.\"",
-      "beatArt": [
-        "art.ugarit.cloth-settle"
-      ],
+      "beatArt": ["art.ugarit.cloth-settle"],
       "choices": [
         {
           "text": "Give her the five shekels.",
@@ -505,10 +475,7 @@
     },
     "settled": {
       "text": "She counts the **five shekels** twice, then puts them in the chest without a word. The loom starts again.\n\n\"Three more pairs of hands,\" she says, to the cloth. \"That is all it ever was.\" Then, quieter: \"If you are in the quarter at dark, come back. I will not have you sleeping on the harbor wall. **That is not a debt. That is a dry corner.**\"",
-      "beatArt": [
-        "art.ugarit.cloth-settled",
-        "art.ugarit.sibtu-settled-silver"
-      ],
+      "beatArt": ["art.ugarit.cloth-settled", "art.ugarit.sibtu-settled-silver"],
       "choices": [
         {
           "text": "Leave her to it.",
@@ -521,10 +488,7 @@
     },
     "kept": {
       "text": "She does not ask why. \"No,\" she says, and takes up the shuttle. \"You are not the first.\"\n\nThe loom fills the room again, and the children have stopped pretending to sort wool. \"Close the door behind you,\" she says. \"The draft is bad for the little one.\"",
-      "beatArt": [
-        "art.ugarit.cloth-kept",
-        "art.ugarit.sibtu-kept-door"
-      ],
+      "beatArt": ["art.ugarit.cloth-kept", "art.ugarit.sibtu-kept-door"],
       "choices": [
         {
           "text": "Leave.",
@@ -537,10 +501,7 @@
     },
     "after-cloth": {
       "text": "The chest is shut and the loom is going. She does not mention the cloth, and neither do you.\n\n\"Sit, if you are staying,\" she says. \"The light is still better on that side. And do not look at the chest. It is not a shrine.\"",
-      "beatArt": [
-        "art.ugarit.cloth-after",
-        "art.ugarit.sibtu-after-chest"
-      ],
+      "beatArt": ["art.ugarit.cloth-after", "art.ugarit.sibtu-after-chest"],
       "choices": [
         {
           "text": "Ask whether she has heard from inland.",
@@ -559,10 +520,7 @@
     },
     "after-cloth-kept": {
       "text": "The **five shekels** sit between you and the loom, and neither of you moves them. She does not ask about the five shekels, and you do not offer them.\n\n\"You know where the door is,\" she says, and turns the shuttle. The children do not look up, which is worse than if they had.",
-      "beatArt": [
-        "art.ugarit.sibtu-after-loom",
-        "art.ugarit.sibtu-after-room"
-      ],
+      "beatArt": ["art.ugarit.sibtu-after-loom", "art.ugarit.sibtu-after-room"],
       "choices": [
         {
           "text": "(Leave her to the loom.)",
@@ -574,10 +532,7 @@
     },
     "news": {
       "text": "\"No. News comes to the harbor before it comes to the workshop quarter.\"\n\nShe turns the shuttle. \"If you hear anything, you will tell me **before you tell the market**. Not for nothing. I will owe you, and I pay what I owe.\"",
-      "beatArt": [
-        "art.ugarit.sibtu-news-shuttle",
-        "art.ugarit.sibtu-news-wall"
-      ],
+      "beatArt": ["art.ugarit.sibtu-news-shuttle", "art.ugarit.sibtu-news-wall"],
       "choices": [
         {
           "text": "Say you will.",
@@ -589,9 +544,7 @@
     },
     "story": {
       "text": "\"Inland. A bad year, then a worse one, and a cousin with a roof and a mouth.\" She does not stop working. \"My husband stayed to bring the last of it. That was two months ago.\" The shuttle goes through, comes back. \"He is not dead. I would know. I would have been told, and the person who told me would have enjoyed it.\"",
-      "beatArt": [
-        "art.ugarit.sibtu-story-warp"
-      ],
+      "beatArt": ["art.ugarit.sibtu-story-warp"],
       "choices": [
         {
           "text": "Ask nothing more.",
@@ -614,10 +567,7 @@
     },
     "need": {
       "text": "\"Tomorrow. **Ask me tomorrow**, when the children are out and I can say it without them hearing.\" She looks at the loom, not at you. \"And come in the morning, when I have not yet decided to be proud.\"\n\nShe lifts the shuttle, and the conversation is over.",
-      "beatArt": [
-        "art.ugarit.sibtu-need-loom",
-        "art.ugarit.sibtu-need-warp"
-      ],
+      "beatArt": ["art.ugarit.sibtu-need-loom", "art.ugarit.sibtu-need-warp"],
       "choices": [
         {
           "text": "Tomorrow, then.",

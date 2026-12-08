@@ -6,9 +6,7 @@
   "nodes": {
     "rockslide": {
       "text": "The slope above the road gives way with a crack, and stones rattle down across the track. Nobody is hurt. When the dust clears, three men are standing on the high side with staves, and one of them is already talking: the road is theirs to clear, and clearing costs. They have not moved toward you.",
-      "beatArt": [
-        "art.travel.wreckage"
-      ],
+      "beatArt": ["art.travel.wreckage"],
       "choices": [
         {
           "text": "Pay them to clear the stones.",
@@ -44,9 +42,7 @@
     },
     "night-shapes": {
       "text": "The fire has burned down to coals when the shapes come out of the dark: four men, spread wide, walking slowly enough to be seen. Their leader stops at the edge of the light and names a price for the night's peace. Behind him the river sounds louder than it did before.",
-      "beatArt": [
-        "art.travel.night-watch"
-      ],
+      "beatArt": ["art.travel.night-watch"],
       "choices": [
         {
           "text": "Pay for the night.",
@@ -82,9 +78,7 @@
     },
     "bridge-block": {
       "text": "Two men have pulled a cart across the bridge and left it there, wheels turned. A third sits on the parapet and explains, reasonably, that the bridge is closed to those who have not paid for its keeping. The river below is too deep to ford here. He waits with the patience of a man who has done this before.",
-      "beatArt": [
-        "art.travel.cargo-over-side"
-      ],
+      "beatArt": ["art.travel.cargo-over-side"],
       "choices": [
         {
           "text": "Pay the bridge's keeper.",
@@ -120,9 +114,7 @@
     },
     "after": {
       "text": "The road is passable again, by coin or by work. One of them watches you longer than the others, and the quiet that follows is not the same quiet as before.",
-      "beatArt": [
-        "art.travel.words"
-      ],
+      "beatArt": ["art.travel.words"],
       "choices": [
         {
           "text": "Walk on.",
@@ -135,9 +127,7 @@
   },
   "provenance": {
     "confidence": "fictional",
-    "sources": [
-      "Late Bronze Age road danger, general"
-    ],
+    "sources": ["Late Bronze Age road danger, general"],
     "notes": "The situations are invented; the ambush is scripted by an open thread, never a random road roll."
   }
 }

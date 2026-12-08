@@ -9,18 +9,14 @@
   },
   "provenance": {
     "confidence": "fictional",
-    "sources": [
-      "Emar tablet corpus, wool and textile sales, general"
-    ],
+    "sources": ["Emar tablet corpus, wool and textile sales, general"],
     "notes": "Wool and cloth sales and the elders' role are documented; the broker, prices and conversation are invented."
   },
   "start": "greet",
   "nodes": {
     "greet": {
       "text": "Šaggar-abu has the balance set before you are close enough to see the pans. \"Wool,\" he says, \"or cloth? The wool is good. The question is whether you are.\" Behind him the bales are stacked higher than the awning post, and a boy is already reaching for a measure.",
-      "beatArt": [
-        "art.emar.shaggar-abu"
-      ],
+      "beatArt": ["art.emar.shaggar-abu"],
       "choices": [
         {
           "id": "ask-the-price",
@@ -44,10 +40,7 @@
     },
     "wool": {
       "text": "\"Four shekels for a measure of the good weave. I will take your silver and give you a witness line.\" He sets one thumb on the pan. \"If you want it on credit, the price is the same and the name is not. Credit is a name the elders can read.\"\n\nHe leaves the pan where it is; the next word will be either silver or a name.",
-      "beatArt": [
-        "art.emar.shaggar-abu",
-        "art.emar.market"
-      ],
+      "beatArt": ["art.emar.shaggar-abu", "art.emar.market"],
       "choices": [
         {
           "id": "buy-the-cloth",
@@ -126,10 +119,7 @@
     },
     "errand": {
       "text": "\"The temple buys a measure for the feast and sends a boy to carry it,\" he says. \"The boy is slow. The feast is not.\"\n\nThe measure is already tied at the end of the counter. He waits to see whether you pick it up.",
-      "beatArt": [
-        "art.emar.shaggar-abu",
-        "art.emar.market"
-      ],
+      "beatArt": ["art.emar.shaggar-abu", "art.emar.market"],
       "choices": [
         {
           "id": "take-the-errand",
@@ -168,10 +158,7 @@
     },
     "elders": {
       "text": "\"The elders are not a court, whatever the Hittite clerks call them. They are the men who have to live beside both parties after the shouting.\" He lifts the balance an inch and sets it down. \"If you have a dispute, bring a witness. If you have a witness, bring a better one.\"\n\nHe lets the balance hang level.",
-      "beatArt": [
-        "art.emar.shaggar-abu",
-        "art.emar.market"
-      ],
+      "beatArt": ["art.emar.shaggar-abu", "art.emar.market"],
       "choices": [
         {
           "id": "remember-the-elders",
@@ -194,9 +181,7 @@
     },
     "advice": {
       "text": "\"You have a question about the line,\" he says, before you ask it. \"Ask it plainly. The market has already heard the rest.\"",
-      "beatArt": [
-        "art.emar.shaggar-abu"
-      ],
+      "beatArt": ["art.emar.shaggar-abu"],
       "choices": [
         {
           "id": "counsel-ask-credit",
@@ -214,10 +199,7 @@
     },
     "advice-credit": {
       "text": "The tablet comes around so the line faces you. \"Four shekels. The date is under my thumb, and the thumb does not move for a story.\"\n\nHe sets it down again. \"Bring the silver before the feast, or bring me a name the elders will accept in its place. I am not cruel. I am a broker.\"",
-      "beatArt": [
-        "art.emar.shaggar-abu",
-        "art.emar.market"
-      ],
+      "beatArt": ["art.emar.shaggar-abu", "art.emar.market"],
       "choices": [
         {
           "id": "counsel-what-if-late",
@@ -236,9 +218,7 @@
     },
     "advice-late": {
       "text": "\"Then I read the line to the elders, and they decide whether your name is worth more than the cloth.\" He does not soften it. \"Pay it before the feast and the reading never happens.\"",
-      "beatArt": [
-        "art.emar.shaggar-abu"
-      ],
+      "beatArt": ["art.emar.shaggar-abu"],
       "choices": [
         {
           "id": "counsel-late-understood",
@@ -251,6 +231,12 @@
     "again-credit": {
       "text": "Šaggar-abu has your name on the market side of the tablet now. \"The cloth is yours,\" he says. \"The line is mine. Do not make me read it aloud.\"\n\nThe line is four shekels and a date, and the date is still under his thumb.",
       "choices": [
+        {
+          "id": "ask-feast-errand-again",
+          "text": "Ask whether the temple still needs a measure carried.",
+          "intent": "probe",
+          "next": "errand"
+        },
         {
           "id": "pay-the-credit",
           "text": "Put four shekels on the scale.",
@@ -293,10 +279,7 @@
           "intent": "deflect"
         }
       ],
-      "beatArt": [
-        "art.emar.shaggar-abu",
-        "art.emar.market"
-      ]
+      "beatArt": ["art.emar.shaggar-abu", "art.emar.market"]
     }
   },
   "entries": [

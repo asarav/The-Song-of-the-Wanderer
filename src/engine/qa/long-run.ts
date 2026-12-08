@@ -23,11 +23,7 @@ export interface Persona {
   opening: (state: GameState, index: ContentIndex) => Command[]
 }
 
-function talkToFirst(
-  state: GameState,
-  index: ContentIndex,
-  speaker: string,
-): Command[] {
+function talkToFirst(state: GameState, index: ContentIndex, speaker: string): Command[] {
   if (state.narrative.pending) return []
   const character = index.characters.get(speaker)
   if (!character || character.home !== state.player.location) return []
@@ -315,7 +311,8 @@ export function runLongRun(options: LongRunOptions, index: ContentIndex): LongRu
     const resolved = resolvePending(state, persona, index)
     state = resolved.state
     scenesResolved += resolved.resolved
-    if (index.destinations.has(state.player.location)) destinationsVisited.add(state.player.location)
+    if (index.destinations.has(state.player.location))
+      destinationsVisited.add(state.player.location)
 
     if (state.calendar.day - lastCheckpoint >= checkpointYears * DAYS_PER_YEAR) {
       lastCheckpoint = state.calendar.day

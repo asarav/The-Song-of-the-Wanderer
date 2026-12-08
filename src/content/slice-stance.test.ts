@@ -24,7 +24,7 @@ function state(): GameState {
   return game
 }
 
-describe('M7b the protagonist\'s own account', () => {
+describe("M7b the protagonist's own account", () => {
   it('reaches every stance through one existing scene', () => {
     for (const stance of SELF_UNDERSTANDINGS) {
       const result = reduce(state(), { type: 'chooseChoice', choiceId: choices[stance] }, index)
@@ -39,18 +39,14 @@ describe('M7b the protagonist\'s own account', () => {
 
   it('is idempotent and emits nothing when the stance already holds', () => {
     const first = reduce(state(), { type: 'chooseChoice', choiceId: choices.embraced }, index)
-    const second = reduce(
-      first.state,
-      { type: 'chooseChoice', choiceId: choices.embraced },
-      index,
-    )
+    const second = reduce(first.state, { type: 'chooseChoice', choiceId: choices.embraced }, index)
     expect(second.state.player.identity.selfUnderstanding).toEqual(
       first.state.player.identity.selfUnderstanding,
     )
     expect(second.events.some((event) => event.event.type === 'StanceTaken')).toBe(false)
   })
 
-  it('shows one status band in the protagonist\'s voice, not a score', () => {
+  it("shows one status band in the protagonist's voice, not a score", () => {
     const first = reduce(state(), { type: 'chooseChoice', choiceId: choices.investigating }, index)
     const view = deriveSelf(first.state, index)
     expect(view.understanding.stance).toBe('investigating')

@@ -21,7 +21,8 @@ shared scale.
 - The sketch prints one distance scale, and travel uses the same units.
 - On foot a river is crossed more slowly. A lake or sea cancels without a boat.
 - A boat crosses river, lake and sea, and never land. A road is faster than open
-  ground; hill, mountain, forest and marsh are slower.
+  ground; a river or a pass is slower. Hill, mountain, forest and marsh are drawn ground;
+  a mountain blocks an unknown foot line without a known pass.
 - Fog is saved knowledge, not hidden truth.
 
 ## Consequences

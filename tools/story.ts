@@ -63,14 +63,27 @@ export function parseStory(file: string, text: string): Story | string {
   const front = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text)
   if (!front) return `${file}: no front matter`
   const fields = new Map<string, string>()
+  let current: string | undefined
   for (const line of (front[1] ?? '').split(/\r?\n/)) {
-    const match = /^([a-z]+):\s*(.*)$/.exec(line.trim())
-    const key = match?.[1]
-    if (key) fields.set(key, match?.[2] ?? '')
+    const trimmed = line.trim()
+    const match = /^([a-z]+):\s*(.*)$/.exec(trimmed)
+    if (match) {
+      const key = match[1]
+      if (!key) continue
+      current = key
+      fields.set(key, match[2] ?? '')
+      continue
+    }
+    // Prettier wraps a long front-matter array over several indented lines. Keep those
+    // lines attached to their key so the list parser sees the whole value.
+    if (current && trimmed) {
+      fields.set(current, `${fields.get(current) ?? ''} ${trimmed}`.trim())
+    }
   }
   const list = (value: string | undefined): string[] =>
     (value ?? '')
       .replace(/^\[|\]$/g, '')
+      .replace(/\s+/g, ' ')
       .split(',')
       .map((entry) => entry.trim())
       .filter(Boolean)
@@ -113,7 +126,8 @@ export function checkStories(snapshot: StorySnapshot): string[] {
       problems.push(`${file}: status is ${parsed.status || 'missing'}; expected draft or approved`)
     }
     if (parsed.status === 'approved') {
-      if (/TODO:/.test(parsed.text)) problems.push(`${file}: an approved story still has TODO markers`)
+      if (/TODO:/.test(parsed.text))
+        problems.push(`${file}: an approved story still has TODO markers`)
       for (const section of SECTIONS) {
         const body = parsed.sections.get(section)
         if (body === undefined) problems.push(`${file}: approved story is missing "${section}"`)
@@ -127,7 +141,8 @@ export function checkStories(snapshot: StorySnapshot): string[] {
       }
     }
     for (const character of parsed.characters) {
-      if (!snapshot.characters.has(character)) problems.push(`${file}: unknown character ${character}`)
+      if (!snapshot.characters.has(character))
+        problems.push(`${file}: unknown character ${character}`)
     }
     if (parsed.status === 'approved') {
       const endings = parsed.sections.get('Endings') ?? ''
@@ -160,7 +175,9 @@ export function checkStories(snapshot: StorySnapshot): string[] {
     const story = stories.get(entry.story)
     if (!story) problems.push(`${COVERAGE}: ${dialogue} points at unknown story ${entry.story}`)
     else if (!story.scenes.includes(dialogue)) {
-      problems.push(`${COVERAGE}: ${dialogue} says it belongs to ${entry.story}, which does not list it`)
+      problems.push(
+        `${COVERAGE}: ${dialogue} says it belongs to ${entry.story}, which does not list it`,
+      )
     }
   }
 
@@ -182,7 +199,10 @@ async function readPacks(): Promise<Pick<StorySnapshot, 'dialogues' | 'character
       if (!existsSync(dir)) continue
       for (const file of await readdir(dir)) {
         if (!file.endsWith('.json')) continue
-        const doc = JSON.parse(await readFile(join(dir, file), 'utf8')) as { id?: string; scene?: unknown }
+        const doc = JSON.parse(await readFile(join(dir, file), 'utf8')) as {
+          id?: string
+          scene?: unknown
+        }
         if (!doc.id) continue
         if (folder === 'dialogues') dialogues.set(doc.id, Boolean(doc.scene))
         else characters.add(doc.id)

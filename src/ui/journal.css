@@ -1,0 +1,649 @@
+/*
+ * The Journal: thread ledger, entries, codex and conversation log. These styles are
+ * owned here rather than by the application theme, so the surface can be read, measured
+ * and changed as one unit.
+ */
+
+/* Wins over `.list li`'s two-column grid: a log line is a block, not a grid. */
+.list.log li {
+  display: block;
+}
+
+.log-text {
+  margin: 0.3rem 0 0;
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+}
+
+.log-text .story p {
+  margin: 0 0 0.5rem;
+}
+
+/* The log is already narrow and single-column; it does not become a size container. */
+.log-text .story {
+  container-type: normal;
+}
+
+.log-text .story-beat {
+  grid-template-columns: 1fr;
+  gap: 0.3rem;
+}
+
+.log-text .story-beat .beat {
+  font-size: 0.95rem;
+}
+
+.log-text .story-next {
+  margin-top: 0.5rem;
+}
+
+.log li > .note {
+  display: block;
+  margin-top: 0.2rem;
+}
+
+/* The transcript's day heading: said once over the lines it belongs to. */
+.log-day {
+  margin: 1.2rem 0 0.15rem;
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.log-day:first-child {
+  margin-top: 0.5rem;
+}
+
+/* A long journal is a list before it is a text: the same two panes as the codex, with a
+   filter over the entries, so a reader can find the cloth without scrolling past it. */
+.journal-layout {
+  margin-top: 0.5rem;
+}
+
+.journal-tabs {
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin-top: -0.35rem;
+  padding: 0.35rem 0;
+  background: inherit;
+}
+
+.journal-panel {
+  background: inherit;
+}
+
+.journal-panel:focus-visible {
+  outline: 2px solid var(--bronze);
+  outline-offset: 6px;
+}
+
+/* The thread ledger is a master-detail index, not one long list. The left pane is the
+   answerable work; the right pane carries the person, the return and the next step. */
+.thread-layout {
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+  margin-top: 1rem;
+  background: inherit;
+}
+
+.thread-nav {
+  position: sticky;
+  top: 1rem;
+  border-right: 1px solid var(--line);
+  padding-right: 1rem;
+  max-height: 70vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  background: inherit;
+}
+
+.thread-controls {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-bottom: 0.25rem;
+  background: inherit;
+}
+
+.thread-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem;
+  margin: 0 0 0.75rem;
+}
+
+.thread-filters button {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: none;
+  color: var(--ink-muted);
+  padding: 0.28rem 0.45rem;
+  font: inherit;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.thread-filters button:hover {
+  color: var(--ink);
+  background: rgba(29, 26, 22, 0.04);
+}
+
+.thread-filters button[aria-pressed='true'] {
+  color: var(--bronze);
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.thread-filter-count {
+  margin-left: 0.25rem;
+  font-size: 0.65rem;
+  color: var(--ink-muted);
+}
+
+.thread-index {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.thread-index li {
+  border-bottom: 1px solid var(--line);
+}
+
+.thread-index li:last-child {
+  border-bottom: 0;
+}
+
+.thread-index button {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 0.6rem 0.55rem;
+  border: 0;
+  border-left: 2px solid transparent;
+  background: none;
+  color: var(--ink-muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.thread-index button:hover {
+  color: var(--ink);
+  background: rgba(29, 26, 22, 0.04);
+}
+
+.thread-index button[aria-current='true'] {
+  border-left-color: var(--bronze);
+  background: rgba(122, 64, 49, 0.08);
+  color: var(--ink);
+}
+
+.thread-index-line {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.thread-index-title {
+  color: var(--ink);
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+.thread-index-next {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.thread-index-meta {
+  font-size: 0.7rem;
+  line-height: 1.35;
+  color: var(--ink-muted);
+}
+
+.thread-state {
+  flex: 0 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.08rem 0.36rem;
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.thread-state.open,
+.thread-state.waiting {
+  color: var(--bronze);
+}
+
+.thread-detail {
+  min-width: 0;
+  padding-top: 0.15rem;
+}
+
+.thread-detail h3 {
+  margin: 0 0 0.35rem;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.3;
+  text-transform: none;
+}
+
+.thread-kicker {
+  margin: 0 0 0.4rem;
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+.thread-here {
+  display: inline-block;
+  margin: 0 0 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 0.18rem 0.4rem;
+  font-size: 0.72rem;
+  color: var(--bronze);
+}
+
+.thread-next {
+  margin: 1rem 0 1.15rem;
+  border-left: 3px solid var(--bronze);
+  padding: 0.65rem 0.9rem;
+  background: rgba(122, 64, 49, 0.06);
+}
+
+.thread-next h4 {
+  margin: 0 0 0.2rem;
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.thread-next p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.thread-next .thread-stakes {
+  margin-top: 0.45rem;
+  color: var(--ink-muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.thread-meta {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.thread-meta > div {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  padding: 0.55rem 0;
+}
+
+.thread-meta dt {
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.thread-meta dd {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.thread-map-link {
+  display: block;
+  margin-top: 0.35rem;
+}
+
+@container (max-width: 34rem) {
+  .thread-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .thread-nav {
+    position: static;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 0 0 0.75rem;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .thread-controls {
+    position: static;
+  }
+
+  .thread-index {
+    max-height: 38vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .thread-index li {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .thread-index li:last-child {
+    border-bottom: 0;
+  }
+
+  .thread-meta > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+  }
+}
+
+.index-filter {
+  display: block;
+  margin: 0 0 0.6rem;
+}
+
+.index-filter-label {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.index-filter input {
+  width: 100%;
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.3rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--ink);
+}
+
+.index-filter input:focus-visible {
+  outline: 2px solid var(--bronze);
+  outline-offset: 1px;
+}
+
+/* The conversation log: a transcript with its own search and day jump, not a footnote */
+.log-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin: 0.5rem 0 0.75rem;
+}
+
+.log-controls .index-filter {
+  flex: 1 1 12rem;
+  margin: 0;
+}
+
+.log-controls .note {
+  margin: 0;
+}
+
+.log-day-select {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.log-day-select select {
+  font: inherit;
+  padding: 0.2rem 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--ink);
+}
+
+.log-day-group + .log-day-group {
+  margin-top: 1.1rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.85rem;
+}
+
+.codex-layout {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+  margin-top: 1rem;
+}
+
+.codex-nav {
+  position: sticky;
+  top: 1rem;
+  border-right: 1px solid var(--line);
+  padding-right: 1rem;
+  /* The whole index scrolls as one; each shelf keeps its own height. */
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.codex-count {
+  margin: 0 0 0.5rem;
+  font:
+    0.7rem 'Trebuchet MS',
+    system-ui,
+    sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.codex-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+/* Shelves: a name over the entries that belong together. */
+.codex-group + .codex-group {
+  margin-top: 0.85rem;
+}
+
+.codex-group-title {
+  margin: 0 0 0.2rem;
+  padding: 0 0.5rem;
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+.codex-link {
+  display: block;
+  width: 100%;
+  padding: 0.45rem 0.5rem;
+  border: 0;
+  border-left: 2px solid transparent;
+  background: none;
+  color: var(--ink-muted);
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+
+.codex-link:hover {
+  color: var(--ink);
+  background: rgba(29, 26, 22, 0.04);
+}
+
+.codex-link.active {
+  border-left-color: var(--bronze);
+  background: rgba(142, 106, 58, 0.08);
+  color: var(--ink);
+}
+
+.codex-entry {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* Two panes need width, not a wide viewport. Large text can leave the stage too narrow
+   for an index beside the entry, so the index moves above it instead of clipping. */
+@container (max-width: 34rem) {
+  .codex-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .codex-nav {
+    position: static;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 0 0 0.75rem;
+    /* Stacked above the entry, the index shows every shelf at once. */
+    max-height: none;
+    overflow: visible;
+  }
+
+  .codex-nav ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .codex-link {
+    width: auto;
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+    padding: 0.35rem 0.5rem;
+  }
+
+  .codex-link.active {
+    border-bottom-color: var(--bronze);
+  }
+}
+
+/* A journal is a ledger, not a scene: the entry is present at once and carries no
+   Continue dots. */
+.journal-passage {
+  max-width: 62rem;
+}
+
+.journal-passage p:last-child {
+  margin-bottom: 0;
+}
+
+.journal-passage-art {
+  max-width: 24rem;
+}
+
+@media (max-width: 46rem) {
+  .codex-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .codex-nav {
+    position: static;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 0 0 0.75rem;
+    /* Stacked above the entry, the index shows every shelf at once. */
+    max-height: none;
+    overflow: visible;
+  }
+
+  .codex-nav ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .codex-link {
+    width: auto;
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+    padding: 0.35rem 0.5rem;
+  }
+
+  .codex-link.active {
+    border-bottom-color: var(--bronze);
+  }
+}
+
+.story p {
+  line-height: 1.75;
+  margin: 0 0 1rem;
+}
+
+.story {
+  container-type: inline-size;
+}
+
+.entry {
+  border-top: 1px solid var(--line);
+  padding: 1rem 0;
+}
+
+.entry h3 {
+  margin-top: 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-family: inherit;
+}
+
+.entry p {
+  margin: 0 0 0.75rem;
+  line-height: 1.7;
+}

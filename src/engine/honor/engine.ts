@@ -41,10 +41,7 @@ export function honorGatePasses(state: GameState, gate: HonorGateEntry): boolean
 }
 
 /** Why an authored escape is not open, or null when it is. */
-export function escapeRefusal(
-  state: GameState,
-  escape: HonorEscape,
-): string | null {
+export function escapeRefusal(state: GameState, escape: HonorEscape): string | null {
   if (escape.kind === 'restitution') {
     const cost = escape.silver ?? 0
     if (state.player.money < cost) return `Restitution costs ${cost} silver.`
@@ -59,10 +56,7 @@ export function escapeRefusal(
 }
 
 /** Pays an authored escape's price. A gate is never free, and never closed. */
-export function payHonorEscape(
-  state: GameState,
-  escape: HonorEscape,
-): void {
+export function payHonorEscape(state: GameState, escape: HonorEscape): void {
   if (escape.kind === 'restitution') state.player.money -= escape.silver ?? 0
   if (escape.kind === 'debt') state.calendar.day += escape.days ?? 0
   if (escape.kind === 'blame') {

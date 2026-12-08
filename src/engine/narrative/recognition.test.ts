@@ -23,7 +23,10 @@ const tokenRule: RecognitionRule = {
   memory: { fact: FACT, belief: 'believed' },
 }
 
-function indexWith(rules: RecognitionRule[], extra: Record<string, CharacterDef> = {}): ContentIndex {
+function indexWith(
+  rules: RecognitionRule[],
+  extra: Record<string, CharacterDef> = {},
+): ContentIndex {
   const base = testContent()
   const character = base.characters.get(AMNIT)
   if (!character) throw new Error('the test pack must keep Amnit')
@@ -40,7 +43,13 @@ function indexWith(rules: RecognitionRule[], extra: Record<string, CharacterDef>
 function context(index: ContentIndex): KernelContext {
   const state = newGame({ seed: 'recognition', location: 'dest.ugarit', day: 30 }, index).state
   state.narrative.pending = null
-  return { state, index, content: createDslContent(index), rng: new RngCursor(state.rng), events: [] }
+  return {
+    state,
+    index,
+    content: createDslContent(index),
+    rng: new RngCursor(state.rng),
+    events: [],
+  }
 }
 
 function learn(ctx: KernelContext, fact: string): void {
@@ -122,12 +131,10 @@ describe('recognition', () => {
       ctx.content,
       ctx.rng,
     )
-    expect(result.state.player.identity.localNames['region.levant']).toEqual([
+    expect(result.state.player.identity.localNames['region.levant']).toEqual(['the tablet-carrier'])
+    expect(result.state.narrative.characterStates[AMNIT]?.nameUsedByPlayer).toEqual([
       'the tablet-carrier',
     ])
-    expect(
-      result.state.narrative.characterStates[AMNIT]?.nameUsedByPlayer,
-    ).toEqual(['the tablet-carrier'])
 
     const condition = { knownAs: { region: 'region.levant', name: 'the tablet-carrier' } }
     expect(

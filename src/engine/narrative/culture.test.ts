@@ -88,10 +88,7 @@ function castIndex(
 ): ContentIndex {
   return {
     characters: new Map(
-      characters.map((character) => [
-        character.id,
-        { home: 'dest.test', ...character },
-      ]),
+      characters.map((character) => [character.id, { home: 'dest.test', ...character }]),
     ),
     cultures: new Map(cultures.map((culture) => [culture, { id: culture, names: undefined }])),
     destinations: new Map(Object.entries(destinations)),

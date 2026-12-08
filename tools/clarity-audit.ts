@@ -50,8 +50,10 @@ export interface ClarityInput {
 
 const POLARITY = /^(yes|no|aye|nay|sure|okay|ok|fine|of course|no thanks|yes please)\b[.!]?$/i
 const PRONOUN = /^(he|she|it|they|this|that|these|those|his|her|its|their)\b/i
-const NARRATOR_KNOWLEDGE = /\byou (know|knows|realise|realize|understand|remember|recognise|recognize)\b/i
-const TIME_JUMP = /^(later|afterwards|eventually|some time later|days later|hours later|by the time)\b/i
+const NARRATOR_KNOWLEDGE =
+  /\byou (know|knows|realise|realize|understand|remember|recognise|recognize)\b/i
+const TIME_JUMP =
+  /^(later|afterwards|eventually|some time later|days later|hours later|by the time)\b/i
 
 function stripQuotes(text: string): string {
   return text.replace(/[“"][\s\S]*?[”"]/g, '""')
@@ -64,7 +66,9 @@ export function auditDialogue(
 ): Finding[] {
   const findings: Finding[] = []
   const named = (text: string): boolean =>
-    names.some((name) => new RegExp(`\\b${name.replaceAll(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(text))
+    names.some((name) =>
+      new RegExp(`\\b${name.replaceAll(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(text),
+    )
   for (const [node, beat] of nodes) {
     if (PRONOUN.test(beat.text) && !named(beat.text)) {
       findings.push({
@@ -73,7 +77,8 @@ export function auditDialogue(
         rule: 'pronoun-open',
         severity: 'warning',
         message: 'the beat opens on a pronoun',
-        hint: 'name the person or thing in the first clause, or move the pronoun after its referent',      })
+        hint: 'name the person or thing in the first clause, or move the pronoun after its referent',
+      })
     }
     if (NARRATOR_KNOWLEDGE.test(stripQuotes(beat.text))) {
       findings.push({
@@ -114,14 +119,19 @@ export function auditDialogue(
 export function audit(input: ClarityInput): { findings: Finding[]; problems: string[] } {
   const problems: string[] = []
   const findings: Finding[] = []
-  for (const [dialogue, nodes] of input.dialogues) findings.push(...auditDialogue(dialogue, nodes, input.names))
+  for (const [dialogue, nodes] of input.dialogues)
+    findings.push(...auditDialogue(dialogue, nodes, input.names))
 
-  const keys = new Set(findings.map((finding) => `${finding.dialogue}|${finding.node}|${finding.rule}`))
+  const keys = new Set(
+    findings.map((finding) => `${finding.dialogue}|${finding.node}|${finding.rule}`),
+  )
   const allowed = new Set<string>()
   for (const entry of input.allowlist) {
-    if (!entry.reason || !entry.reason.trim()) problems.push(`allowlist: ${entry.dialogue}/${entry.node} has no reason`)
+    if (!entry.reason || !entry.reason.trim())
+      problems.push(`allowlist: ${entry.dialogue}/${entry.node} has no reason`)
     const key = `${entry.dialogue}|${entry.node}|${entry.rule}`
-    if (!keys.has(key)) problems.push(`allowlist: ${entry.dialogue}/${entry.node}/${entry.rule} matches nothing`)
+    if (!keys.has(key))
+      problems.push(`allowlist: ${entry.dialogue}/${entry.node}/${entry.rule} matches nothing`)
     allowed.add(key)
   }
 
@@ -174,7 +184,9 @@ async function main(): Promise<void> {
   const { dialogues, names } = await loadDialogues()
   const { findings, problems } = audit({ dialogues, names, allowlist })
   for (const finding of findings) {
-    console.log(`clarity:${finding.severity} ${finding.dialogue}/${finding.node} [${finding.rule}] ${finding.message}`)
+    console.log(
+      `clarity:${finding.severity} ${finding.dialogue}/${finding.node} [${finding.rule}] ${finding.message}`,
+    )
     console.log(`  hint: ${finding.hint}`)
   }
   for (const problem of problems) console.log(`clarity:audit ${problem}`)

@@ -5,15 +5,10 @@
   "name": "Tiro",
   "art": "art.ugarit.tiro",
   "culture": "culture.levant.coastal",
-  "languages": [
-    "lang.ugaritic",
-    "lang.akkadian"
-  ],
+  "languages": ["lang.ugaritic", "lang.akkadian"],
   "home": "dest.ugarit",
   "tier": "recurring",
-  "roles": [
-    "shipmaster"
-  ],
+  "roles": ["shipmaster"],
   "dialogue": "dlg.ugarit.tiro.passage",
   "dialogueByDestination": {
     "dest.cyprus": "dlg.cyprus.tiro"
@@ -32,14 +27,9 @@
       "scene": "dlg.ugarit.tiro.passage"
     }
   ],
-  "fears": [
-    "a winter crossing with a tired crew"
-  ],
+  "fears": ["a winter crossing with a tired crew"],
   "contradiction": "He complains about passengers and cannot afford to lose them.",
-  "presence": [
-    "dest.ugarit",
-    "dest.cyprus"
-  ],
+  "presence": ["dest.ugarit", "dest.cyprus"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],
@@ -47,17 +37,9 @@
   },
   "voice": {
     "register": "Fatalistic shipmaster. Names the sea instead of the fear; bargaining as ritual.",
-    "address": [
-      "you"
-    ],
-    "tics": [
-      "mending rope that does not need mending",
-      "spitting over the side"
-    ],
-    "avoid": [
-      "thanks",
-      "the wreck by name"
-    ],
+    "address": ["you"],
+    "tics": ["mending rope that does not need mending", "spitting over the side"],
+    "avoid": ["thanks", "the wreck by name"],
     "sampleLines": [
       "Everyone wants the island, and the island does not want any of us.",
       "A man who works is easier to take than one who does not.",
@@ -65,9 +47,6 @@
     ],
     "maxSentenceWords": 22
   },
-  "appearances": [
-    "dlg.ugarit.tiro.passage",
-    "dlg.cyprus.tiro"
-  ],
+  "appearances": ["dlg.ugarit.tiro.passage", "dlg.cyprus.tiro"],
   "appearance": "A sun-darkened shipmaster of forty, thick black hair grown to the nape under a knotted linen head-band tied at the back, a full curly beard, a sleeveless wool kilt belted with braided rope, a coil of hemp rope over one shoulder, one hand on the long steering oar."
 }

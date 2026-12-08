@@ -37,7 +37,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'scene',
     horizon: 'A',
     src: file('title-war-coast.jpg'),
-    alt: 'A ship under sail pulls away from a burning coastal town at dusk, its people wrapped in cloaks, spears and horsemen on the shore, smoke across a red sky.',
+    alt: 'A single-masted round ship under oars, its mast bare, pulls away from a burning coastal town at dusk, its people wrapped in cloaks, spears and horsemen on the shore, smoke across a red sky.',
   },
   'art.title.river-wonder': {
     id: 'art.title.river-wonder',
@@ -51,7 +51,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'scene',
     horizon: 'A',
     src: file('title-gate-arrival.jpg'),
-    alt: 'A caravan of loaded donkeys and porters enters a monumental mudbrick gate between two square towers, with reed awnings and market stalls within and dry hills beyond.',
+    alt: 'A caravan of loaded pack animals and porters enters a monumental mudbrick gate between two plain square towers, with reed awnings and market stalls, a crowded street within and dry hills beyond.',
   },
   'art.good.grain': {
     id: 'art.good.grain',
@@ -205,7 +205,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'scene',
     horizon: 'A',
     src: file('opening-oil.jpg'),
-    alt: "A scribe’s hand presses a pointed stylus into a blank clay tablet on a stone ledge, two red-banded storage jars and a cloth bag of silver pieces on the reed mat beside it.",
+    alt: 'A scribe’s hand presses a pointed stylus into a blank clay tablet on a stone ledge, two red-banded storage jars and a cloth bag of silver pieces on the reed mat beside it.',
   },
   'art.ugarit.harbour': {
     id: 'art.ugarit.harbour',
@@ -226,21 +226,21 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'place',
     horizon: 'A',
     src: file('ugarit-market.jpg'),
-    alt: 'A market lane in Ugarit: plastered mudbrick houses with deep blue and madder-red doors, reed awnings over baskets of grain, a bronze balance on a wooden table, clay jars, a dog asleep on a blue cloth and a chicken, four traders in wrapped linen, and green wooded hills and the sea at the end of the lane.'
+    alt: 'A market lane in Ugarit: plastered mudbrick houses with deep blue and madder-red doors, reed awnings over baskets of grain, a bronze balance on a wooden table, clay jars, a dog asleep on a blue cloth and a chicken, four traders in wrapped linen, and green wooded hills and the sea at the end of the lane.',
   },
   'art.ugarit.palace-gate': {
     id: 'art.ugarit.palace-gate',
     kind: 'place',
     horizon: 'A',
     src: file('ugarit-palace-gate.jpg'),
-    alt: "The palace gate of Ugarit: a plain rectangular opening through a thick mudbrick palace wall on a dressed stone base, a timber door standing open inward, a worn stone threshold, a guard in a fringed tunic with a bronze-tipped spear, a scribe's board and stool with a clay tablet, a small clay oil lamp burning on a stone shelf, two robed visitors waiting, a cat in the shade, the paved courtyard beyond."
+    alt: 'The palace gate of Ugarit: a plain opening through a thick mudbrick wall, a bare-headed guard in a linen tunic holding a bronze-tipped spear and a clay tablet, a low stool and a clay jar on a stone plinth, three visitors waiting, a cat in the shade, a palm and the sea with ships beyond.',
   },
   'art.ugarit.temple': {
     id: 'art.ugarit.temple',
     kind: 'place',
     horizon: 'A',
     src: file('ugarit-temple.jpg'),
-    alt: 'A temple court at Ugarit in the evening: a priest seen from behind in a fringed shawl pouring oil on a small stone altar, a standing stone beside it, bread and a bowl of grain on the step, sandals and a sleeping dog.'
+    alt: 'A temple court at Ugarit in the evening: a priest seen from behind in a fringed shawl pours oil from a clay jug onto a stone altar, a standing stone beside it, bread and a bowl of grain on the step, sandals and a sleeping dog, a boarded window, reeds and thyme.',
   },
   'art.ugarit.workshops': {
     id: 'art.ugarit.workshops',
@@ -255,7 +255,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'scene',
     horizon: 'A',
     src: file('cyprus-copper-board.jpg'),
-    alt: "Two sunburnt hands holding a notched wooden tally stick against three coarse clay storage jars.",
+    alt: 'Two sunburnt hands holding a notched wooden tally stick against three coarse clay storage jars.',
   },
   'art.cyprus.copper-ingots': {
     id: 'art.cyprus.copper-ingots',
@@ -291,7 +291,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'place',
     horizon: 'A',
     src: file('cyprus-landing.jpg'),
-    alt: 'The landing on Cyprus: boats drawn up on shingle, coiled rope and clay jars, and a bare-backed shipmaster looking out to sea.',
+    alt: 'The landing on Cyprus: three planked boats drawn up on a shingle shore below a whitewashed mudbrick house with a reed roof, coiled rope and baskets of fish, an olive tree and green scrub, two men standing on the shore, one bare-backed and looking out to sea.',
   },
   'art.cyprus.smithy': {
     id: 'art.cyprus.smithy',
@@ -312,7 +312,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'place',
     horizon: 'A',
     src: file('cyprus-inn.jpg'),
-    alt: 'An inn courtyard in Cyprus emptied at the dead hour: packed earth, a stone bench along the wall, straw bedding and a folded wool blanket, a fire pit of cold ash and stones, a dog asleep and a cat on the ledge, the plain opening bright beyond.'
+    alt: 'An inn courtyard in Cyprus emptied at the dead hour: packed earth, a stone bench along the wall, straw bedding and a folded wool blanket, a fire pit of cold ash and stones, a dog asleep and a cat on the ledge, the plain opening bright beyond.',
   },
 
   /*
@@ -355,7 +355,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'place',
     horizon: 'A',
     src: file('prologue-bronze.jpg'),
-    alt: 'A palace storeroom: two thick oxhide-shaped copper slabs and gray tin slabs on a stone shelf, a beam balance with clay pans, sealed jars and cedar beams, and daylight from a small high window.',
+    alt: 'A palace storeroom: two thick oxhide-shaped copper slabs and gray tin slabs on a stone shelf, a beam balance with clay pans, sealed jars, cedar beams and a wooden model boat, daylight from high shuttered windows and the sea beyond.',
   },
   'art.prologue.arrival': {
     id: 'art.prologue.arrival',
@@ -390,7 +390,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'scene',
     horizon: 'A',
     src: file('ugarit-palace-hall.jpg'),
-    alt: 'Interior of the Ugarit palace hall: dressed stone walls with faded painted bands and Egyptianising figures, timber ceiling beams, stone column bases, a patterned floor, a low dais and a few officials at the edges.',
+    alt: 'Interior of the Ugarit palace hall: dressed stone lower walls and faded painted bands of male figures, a flat timber ceiling, four plain timber posts on stone bases, a plain plaster floor, a low dais with a few officials, a high window.',
   },
   'art.ugarit.archive': {
     id: 'art.ugarit.archive',
@@ -404,7 +404,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'scene',
     horizon: 'A',
     src: file('cyprus-inn-interior.jpg'),
-    alt: 'The common room of a Cypriot inn at dusk: plastered walls with red and mauve bands, timber beams, a plank table with wine bowls and a storage jar, stools, a brazier and travelers standing near the open door.',
+    alt: 'The common room of a Cypriot inn at dusk: plastered walls with red and mauve bands, timber beams, a plank table with clay wine bowls and a storage jar, low stools, a broom and travelers standing near the open door to a mudbrick street.',
   },
   'art.mycenae.megaron': {
     id: 'art.mycenae.megaron',
@@ -425,7 +425,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'place',
     horizon: 'A',
     src: file('world-karnak.jpg'),
-    alt: 'The temple of Amun at Karnak: two tapering pylons with painted reliefs in blue, green, red and gold, gilded obelisk tips, painted columns and cornice, priests crossing the court, green Nile fields and palms beyond.',
+    alt: 'The temple of Amun at Karnak: two tapering pylons with painted reliefs in blue, green, red and gold, painted pylon caps, a painted columned hall and cornice, priests crossing the court, green Nile fields and palms beyond.',
   },
   'art.world.giza': {
     id: 'art.world.giza',
@@ -532,7 +532,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'scene',
     horizon: 'A',
     src: file('ugarit-cloth-settle.jpg'),
-    alt: "An elderly weaver in a linen head-cloth sits on a stone bench before an upright warp-weighted loom hung with clay loom weights, a basket of wool and a clay jug at her feet.",
+    alt: 'An elderly weaver in a linen head-cloth sits on a stone bench before an upright warp-weighted loom hung with clay loom weights, a basket of wool and a clay jug at her feet.',
   },
   'art.ugarit.cloth-settled': {
     id: 'art.ugarit.cloth-settled',
@@ -688,7 +688,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'portrait',
     horizon: 'A',
     src: file('cyprus-kinyras.jpg'),
-    alt: "A sun-weathered copper broker in a sleeveless pinned tunic and rope sash, one hand on a copper ingot, stacks of oxhide ingots behind him.",
+    alt: 'A sun-weathered copper broker in a sleeveless pinned tunic and rope sash, one hand on a copper ingot, stacks of oxhide ingots behind him.',
   },
   'art.cyprus.ada': {
     id: 'art.cyprus.ada',
@@ -842,7 +842,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'scene',
     horizon: 'A',
     src: file('travel-water-jar.jpg'),
-    alt: 'A woman pours water between two clay jars as two boats lie close on open water.',
+    alt: 'A woman sits in a small rowing boat and holds a sealed clay water jar against her chest with both hands, two oars shipped, a low shore and a stone house beyond, dark green water.',
   },
   'art.travel.two-boats': {
     id: 'art.travel.two-boats',
@@ -926,7 +926,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'scene',
     horizon: 'A',
     src: file('belet-offering-mat.jpg'),
-    alt: "A hand sets a small bronze figurine among a bowl of olives on a reed mat, beside flat barley loaves, dates, pomegranates, grapes and a clay jug of oil.",
+    alt: 'A hand sets a small bronze figurine among a bowl of olives on a reed mat, beside flat barley loaves, dates, pomegranates, grapes and a clay jug of oil.',
   },
   'art.ugarit.belet-incense': {
     id: 'art.ugarit.belet-incense',
@@ -1262,7 +1262,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'place',
     horizon: 'A',
     src: file('emar-gate.jpg'),
-    alt: 'The gate of Emar: a wide opening in a thick mudbrick city wall, one timber gate leaf standing open, a gate tower, a scribe on a low stool writing names on a clay tablet with a reed pen, a small ink pot, a guard leaning on a spear, a carter leading a loaded donkey through, a dog in the shade, and flat-roofed houses beyond.',
+    alt: 'The gate of Emar: a wide opening in a thick mudbrick city wall, a timber gate leaf on wooden pivots, a plain flat-topped gate tower, a scribe on a low stool holding a clay tablet and a spear, a loaded horse, a dog in the shade, flat-roofed mudbrick houses and barley fields beyond, palms.',
   },
   'art.emar.day': {
     id: 'art.emar.day',
@@ -1325,7 +1325,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'scene',
     horizon: 'A',
     src: file('byblos-landing-clerk.jpg'),
-    alt: 'Wet stone steps down to the water at Byblos at the dead hour: a clerk in a knee-length tunic and bare head stands on the lower step with a cloth satchel, coils of rope on the stone, dark green water, weed and a gull, a dog on the wall above.'
+    alt: 'Wet stone steps down to the water at Byblos at the dead hour: a clerk in a knee-length tunic and bare head stands on the lower step with a cloth satchel, coils of rope on the stone, dark green water, weed and a gull, a dog on the wall above.',
   },
   'art.byblos.harbour': {
     id: 'art.byblos.harbour',
@@ -1339,7 +1339,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'place',
     horizon: 'A',
     src: file('byblos-market.jpg'),
-    alt: 'The market ground at Byblos at the dead hour: bare packed earth between low mudbrick walls, reed awnings rolled up on poles, straw, a stone kerb, a dog asleep in shade, crows on a pole and the pale sea beyond the wall.'
+    alt: 'The market ground at Byblos at the dead hour: bare packed earth between low mudbrick walls, reed awnings rolled up on poles, straw, a stone kerb, a dog asleep in shade, crows on a pole and the pale sea beyond the wall.',
   },
   'art.byblos.temple': {
     id: 'art.byblos.temple',
@@ -1353,7 +1353,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'place',
     horizon: 'A',
     src: file('byblos-quarter.jpg'),
-    alt: 'A lane in Byblos at the dead hour: mudbrick walls and reed roofs, jars by a doorway, a stone stair, washing on a line, two cats asleep, the sea pale at the end of the lane.'
+    alt: 'A lane in Byblos at the dead hour: mudbrick walls and reed roofs, jars by a doorway, a stone stair, washing on a line, two cats asleep, the sea pale at the end of the lane.',
   },
   'art.kadesh.hero': {
     id: 'art.kadesh.hero',
@@ -1395,7 +1395,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'place',
     horizon: 'A',
     src: file('kadesh-barracks.jpg'),
-    alt: 'The barracks yard at Kadesh at the dead hour: bare packed earth, low sleeping platforms of mudbrick with straw bedding, a rack of plain timber staves, a stone trough dry and cracked, two dogs asleep and crows on the roofs.'
+    alt: 'The barracks yard at Kadesh at the dead hour: bare packed earth, low sleeping platforms of mudbrick with straw bedding, a rack of plain timber staves, a stone trough dry and cracked, two dogs asleep and crows on the roofs.',
   },
   'art.hattusa.hero': {
     id: 'art.hattusa.hero',
@@ -1409,14 +1409,14 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'scene',
     horizon: 'A',
     src: file('hattusa-court.jpg'),
-    alt: 'The court at Hattusa emptied at midday: a wide packed-earth yard between plain walls, a stone bench, a straw mat and two straw bales, one guard standing with his back to us in a knee-length tunic and bare head, a dog asleep in the shade.'
+    alt: 'The court at Hattusa emptied at midday: a wide packed-earth yard between plain walls, a stone bench, a straw mat and two straw bales, one guard standing with his back to us in a knee-length tunic and bare head, a dog asleep in the shade.',
   },
   'art.hattusa.palace': {
     id: 'art.hattusa.palace',
     kind: 'place',
     horizon: 'A',
     src: file('hattusa-palace.jpg'),
-    alt: 'The palace at Hattusa across an empty court at the dead hour: a long stone wall face lit across, a raised platform of mudbrick, plain openings cut in shadow, swept bare ground, two cats asleep, a crow on the roof and a red cloth.'
+    alt: 'The palace at Hattusa across an empty court at the dead hour: a long stone wall face lit across, a raised platform of mudbrick, plain openings cut in shadow, swept bare ground, two cats asleep, a crow on the roof and a red cloth.',
   },
   'art.hattusa.market': {
     id: 'art.hattusa.market',
@@ -1465,14 +1465,14 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'place',
     horizon: 'A',
     src: file('rhodes-market.jpg'),
-    alt: 'The market ground at Rhodes at the dead hour: bare swept earth between low stone walls, reed awnings on poles, stone benches with cats asleep, birds on the ground, a red cloth on a kerb and dry hills beyond.'
+    alt: 'The market ground at Rhodes at the dead hour: bare swept earth between low stone walls, reed awnings on poles, stone benches with cats asleep, birds on the ground, a red cloth on a kerb and dry hills beyond.',
   },
   'art.rhodes.shrine': {
     id: 'art.rhodes.shrine',
     kind: 'place',
     horizon: 'A',
     src: file('rhodes-shrine.jpg'),
-    alt: 'The shrine at Rhodes at the dead hour: a whitewashed room with no window, one stone altar block, a straw mat and dried herbs on the swept floor, a red cloth, daylight entering only from the opening and falling in one bright wedge.'
+    alt: 'The shrine at Rhodes at the dead hour: a whitewashed room with no window, one stone altar block, a straw mat and dried herbs on the swept floor, a red cloth, daylight entering only from the opening and falling in one bright wedge.',
   },
   'art.rhodes.ropewalk': {
     id: 'art.rhodes.ropewalk',
@@ -1493,7 +1493,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'scene',
     horizon: 'A',
     src: file('knossos-record.jpg'),
-    alt: 'A record room at Knossos, empty in a shaft of daylight: clay tablets stacked on shelves and benches, a basket of tablets in the foreground, a stylus, bowls and a stool, dust in the beam.'
+    alt: 'A record room at Knossos, empty in a shaft of daylight: clay tablets stacked on shelves and benches, a basket of tablets in the foreground, a stylus, bowls and a stool, dust in the beam.',
   },
   'art.knossos.palace': {
     id: 'art.knossos.palace',
@@ -1507,7 +1507,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'place',
     horizon: 'A',
     src: file('knossos-market.jpg'),
-    alt: 'The market ground at Knossos at the dead hour: bare swept earth, low stone kerbs, reed awnings furled on poles, stone benches, a cat asleep, a crow on a pole, olive trees and pale hills beyond the wall.'
+    alt: 'The market ground at Knossos at the dead hour: bare swept earth, low stone kerbs, reed awnings furled on poles, stone benches, a cat asleep, a crow on a pole, olive trees and pale hills beyond the wall.',
   },
   'art.knossos.workshop': {
     id: 'art.knossos.workshop',
@@ -1528,21 +1528,21 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'place',
     horizon: 'A',
     src: file('pylos-hero.jpg'),
-    alt: 'A flat-roofed palace of pale ashlar on a ridge above a wide bay, olive groves and dry stone terraces below.',
+    alt: 'A flat-roofed Mycenaean palace of pale rubble stone and mudbrick on a ridge above a wide bay, with a timber pergola, olive groves and dry stone terraces below, cypresses and dry scrub, the bay empty.',
   },
   'art.pylos.landing': {
     id: 'art.pylos.landing',
     kind: 'scene',
     horizon: 'A',
     src: file('pylos-landing.jpg'),
-    alt: 'The landing at Pylos at the dead hour: two men seen from behind on wet stone steps, bare heads and bare arms in sleeveless wrap-cloth pinned at the shoulder with red sashes, coils of rope, reeds and dark green water, a gull floating, bare hills and a wall beyond.'
+    alt: 'The landing at Pylos at the dead hour: two men seen from behind on wet stone steps, bare-backed in long wrapped linen kilts with cloth sashes, coils of rope, reeds and dark green water, two boats at anchor with bare masts, a gull airborne, a stone house and bare hills beyond.',
   },
   'art.pylos.palace': {
     id: 'art.pylos.palace',
     kind: 'place',
     horizon: 'A',
     src: file('pylos-palace.jpg'),
-    alt: 'The hall at Pylos at the dead hour: a wide swept floor, a stone bench with a folded blue cloth, a hearth of flat stones with cold ash and a dog beside it, a plastered wall banded in blue and red, a cat asleep and a broom on the floor.'
+    alt: 'The hall at Pylos at the dead hour: a wide swept floor, a stone bench with a folded blue cloth, a hearth of flat stones with cold ash and a dog beside it, a plastered wall banded in blue and red, a cat asleep and a broom on the floor.',
   },
   'art.pylos.harbour': {
     id: 'art.pylos.harbour',
@@ -1563,7 +1563,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'place',
     horizon: 'A',
     src: file('pylos-temple.jpg'),
-    alt: 'The shrine at Pylos at the dead hour: a plain plastered wall with one flat blue and one red painted band and nothing else painted on it, a low stone altar of a single block with cold ash, dry herbs and grass on a swept floor, a worm and a fly on the stone.'
+    alt: 'The shrine at Pylos at the dead hour: a plain plastered wall with one flat blue and one red painted band and nothing else painted on it, a low stone altar of a single block with cold ash, dry herbs and grass on a swept floor, a worm and a fly on the stone.',
   },
   'art.mycena.hero': {
     id: 'art.mycena.hero',
@@ -1577,28 +1577,28 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'scene',
     horizon: 'A',
     src: file('mycena-court.jpg'),
-    alt: 'The court at Mycenae emptied at the dead hour: a wide packed-earth yard, a stone bench with a dog asleep beneath it, rolls of straw matting stacked by the wall, a woven mat and red cloth on the ground, crows on the thatch and hills beyond.'
+    alt: 'The court at Mycenae emptied at the dead hour: a wide packed-earth yard, a stone bench with a dog asleep beneath it, rolls of straw matting stacked by the wall, a woven mat and red cloth on the ground, crows on the thatch and hills beyond.',
   },
   'art.mycena.gate': {
     id: 'art.mycena.gate',
     kind: 'place',
     horizon: 'A',
     src: file('mycena-gate.jpg'),
-    alt: 'The Lion Gate at Mycenae: two great upright stones under one massive lintel, the triangular slab above carved with two rearing lions facing each other, cyclopean rubble wall either side, a guard with a spear and a person leading a donkey through the passage, olive trees and dry hills beyond.'
+    alt: 'The Lion Gate at Mycenae: two great upright stones under one massive lintel, the triangular slab above carved with two rearing lions facing each other, cyclopean rubble wall either side, a guard with a spear and a person leading a donkey through the passage, olive trees and dry hills beyond.',
   },
   'art.mycena.market': {
     id: 'art.mycena.market',
     kind: 'place',
     horizon: 'A',
     src: file('mycena-market.jpg'),
-    alt: 'The market ground at Mycenae at the dead hour: bare packed earth on a slope, reed awnings furled on poles, solid stone benches with three cats asleep, crows on the thatch and a pole, dry grass and a red cloth, plain stone walls with one small unglazed recess, bare hills beyond.'
+    alt: 'The market ground at Mycenae at the dead hour: bare packed earth on a slope, reed awnings furled on poles, solid stone benches with three cats asleep, crows on the thatch and a pole, dry grass and a red cloth, plain stone walls with one small unglazed recess, bare hills beyond.',
   },
   'art.mycena.grave': {
     id: 'art.mycena.grave',
     kind: 'place',
     horizon: 'A',
     src: file('mycena-grave.jpg'),
-    alt: 'The grave circle at Mycenae at dusk: a low ring of upright slabs and a stela, worn paving with a dry offering, crows on the stones, dry grass and a thatched hut, the plain and hills below.'
+    alt: 'The grave circle at Mycenae at dusk: a low ring of upright slabs and a stela, worn paving with a dry offering, crows on the stones, dry grass and a thatched hut, the plain and hills below.',
   },
   'art.mycena.workshop': {
     id: 'art.mycena.workshop',
@@ -1612,56 +1612,56 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'portrait',
     horizon: 'A',
     src: file('abiram-portrait.jpg'),
-    alt: "A cedar broker in a twisted linen head-band and a fringed tunic, counting knots on a tally cord, cedar beams stacked behind him.",
+    alt: 'A cedar broker in a twisted linen head-band and a fringed tunic, counting knots on a tally cord, cedar beams stacked behind him.',
   },
   'art.byblos.nebet': {
     id: 'art.byblos.nebet',
     kind: 'portrait',
     horizon: 'A',
     src: file('nebet-portrait.jpg'),
-    alt: "A temple clerk with two braids under a linen head-band, in a fringed sheath with a red hem, one hand on a basket of clay tablets.",
+    alt: 'A temple clerk with two braids under a linen head-band, in a fringed sheath with a red hem, one hand on a basket of clay tablets.',
   },
   'art.byblos.qart': {
     id: 'art.byblos.qart',
     kind: 'portrait',
     horizon: 'A',
     src: file('qart-portrait.jpg'),
-    alt: "A young porter with a shaved head and short beard, in a fringed sleeveless tunic belted with rope, gripping a rope sling.",
+    alt: 'A young porter with a shaved head and short beard, in a fringed sleeveless tunic belted with rope, gripping a rope sling.',
   },
   'art.byblos.baal-yaton': {
     id: 'art.byblos.baal-yaton',
     kind: 'portrait',
     horizon: 'A',
     src: file('baal-yaton-portrait.jpg'),
-    alt: "An old temple doorkeeper, bald with a long white beard, a plain undyed tunic to the knee, a striped shawl over one shoulder, a wooden staff and a bronze door-ring.",
+    alt: 'An old temple doorkeeper, bald with a long white beard, a plain undyed tunic to the knee, a striped shawl over one shoulder, a wooden staff and a bronze door-ring.',
   },
   'art.byblos.sido': {
     id: 'art.byblos.sido',
     kind: 'portrait',
     horizon: 'A',
     src: file('sido-portrait.jpg'),
-    alt: "A sawyer with his hair tied back, in a fringed sleeveless tunic belted with rope, one hand on the haft of a bronze adze, sawn cedar behind him.",
+    alt: 'A sawyer with his hair tied back, in a fringed sleeveless tunic belted with rope, one hand on the haft of a bronze adze, sawn cedar behind him.',
   },
   'art.ugarit.amnit': {
     id: 'art.ugarit.amnit',
     kind: 'portrait',
     horizon: 'A',
     src: file('amnit-portrait.jpg'),
-    alt: "A merchant woman in a plain linen head-band and a red-bordered fringed shawl, a stone weight in her fingers, two clay pans hanging from a beam behind her.",
+    alt: 'A merchant woman in a plain linen head-band and a red-bordered fringed shawl, a stone weight in her fingers, two clay pans hanging from a beam behind her.',
   },
   'art.ugarit.belet': {
     id: 'art.ugarit.belet',
     kind: 'portrait',
     horizon: 'A',
     src: file('belet-portrait.jpg'),
-    alt: "A temple singer in her thirties, long dark hair loose under a fringed veil, a wide fringed mantle over a patterned sheath dress, a faience bead collar, hoop earrings and a small frame drum.",
+    alt: 'A temple singer in her thirties, long dark hair loose under a fringed veil, a wide fringed mantle over a patterned sheath dress, a faience bead collar, hoop earrings and a small frame drum.',
   },
   'art.ugarit.hannu': {
     id: 'art.ugarit.hannu',
     kind: 'portrait',
     horizon: 'A',
     src: file('hannu-portrait.jpg'),
-    alt: "A harbor official with gray hair under a linen head-band and a cream tunic with a red-edged slit neckline, holding one lump of unfired clay and a tablet resting in a shallow wooden platter.",
+    alt: 'A harbor official with gray hair under a linen head-band and a cream tunic with a red-edged slit neckline, holding one lump of unfired clay and a tablet resting in a shallow wooden platter.',
   },
   'art.ugarit.sibtu': {
     id: 'art.ugarit.sibtu',
@@ -1675,224 +1675,224 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'portrait',
     horizon: 'A',
     src: file('tiro-portrait.jpg'),
-    alt: "A shipmaster with a black beard and a knotted linen head-band, a rope-belted woollen kilt, a coil of rope on one shoulder and one hand on a steering oar.",
+    alt: 'A shipmaster with a black beard and a knotted linen head-band, a rope-belted woollen kilt, a coil of rope on one shoulder and one hand on a steering oar.',
   },
   'art.ugarit.yada': {
     id: 'art.ugarit.yada',
     kind: 'portrait',
     horizon: 'A',
     src: file('yada-portrait.jpg'),
-    alt: "A shaved, gray-bearded scribe in a fringed linen tunic, cupping a lump of wet clay pressed with wedge marks, shelves of tablets behind him.",
+    alt: 'A shaved, gray-bearded scribe in a fringed linen tunic, cupping a lump of wet clay pressed with wedge marks, shelves of tablets behind him.',
   },
   'art.ugarit.ilu-habdu': {
     id: 'art.ugarit.ilu-habdu',
     kind: 'portrait',
     horizon: 'A',
     src: file('ilu-habdu-portrait.jpg'),
-    alt: "A lean guide of about thirty-five, long dark hair under a dusty head-wrap, a short beard, a patched woollen cloak over a linen kilt, a walking staff and a waterskin across his chest.",
+    alt: 'A lean guide of about thirty-five, long dark hair under a dusty head-wrap, a short beard, a patched woollen cloak over a linen kilt, a walking staff and a waterskin across his chest.',
   },
   'art.cyprus.kinyras.portrait': {
     id: 'art.cyprus.kinyras.portrait',
     kind: 'portrait',
     horizon: 'A',
     src: file('kinyras-portrait.jpg'),
-    alt: "A copper broker in his fifties with a close-trimmed gray beard, a plain linen tunic with a bronze pin, a box balance under one arm and an oxhide copper ingot held in one hand.",
+    alt: 'A copper broker in his fifties with a close-trimmed gray beard, a plain linen tunic with a bronze pin, a box balance under one arm and an oxhide copper ingot held in one hand.',
   },
   'art.cyprus.pygmalion': {
     id: 'art.cyprus.pygmalion',
     kind: 'portrait',
     horizon: 'A',
     src: file('pygmalion-portrait.jpg'),
-    alt: "A metalworker with his hair in a short tail, soot on his brow, a hide apron tied with rope over a woollen tunic, steadying a copper ingot on a stone anvil.",
+    alt: 'A metalworker with his hair in a short tail, soot on his brow, a hide apron tied with rope over a woollen tunic, steadying a copper ingot on a stone anvil.',
   },
   'art.cyprus.ada.portrait': {
     id: 'art.cyprus.ada.portrait',
     kind: 'portrait',
     horizon: 'A',
     src: file('ada-portrait.jpg'),
-    alt: "A strong-armed smith of forty-five with soot on her brow, dark hair bound in a patterned head-cloth, a high-necked undyed wool dress under a plain leather apron, a pair of long bronze tongs in both hands at the anvil.",
+    alt: 'A strong-armed smith of forty-five with soot on her brow, dark hair bound in a patterned head-cloth, a high-necked undyed wool dress under a plain leather apron, a pair of long bronze tongs in both hands at the anvil.',
   },
   'art.cyprus.shipti': {
     id: 'art.cyprus.shipti',
     kind: 'portrait',
     horizon: 'A',
     src: file('shipti-portrait.jpg'),
-    alt: "An innkeeper in her fifties with gray-streaked hair braided and pinned, a wide striped shawl over a plain dress, a bronze armlet, a ladle and a bunch of keys at her belt.",
+    alt: 'An innkeeper in her fifties with gray-streaked hair braided and pinned, a wide striped shawl over a plain dress, a bronze armlet, a ladle and a bunch of keys at her belt.',
   },
   'art.kadesh.teshub-milku': {
     id: 'art.kadesh.teshub-milku',
     kind: 'portrait',
     horizon: 'A',
     src: file('teshub-portrait.jpg'),
-    alt: "A Hittite officer in a felt cap with a narrow brim and a bronze band, a cord-tied tunic, a bronze seal disc on a cord in his fingers.",
+    alt: 'A Hittite officer in a felt cap with a narrow brim and a bronze band, a cord-tied tunic, a bronze seal disc on a cord in his fingers.',
   },
   'art.kadesh.ahat-milku': {
     id: 'art.kadesh.ahat-milku',
     kind: 'portrait',
     horizon: 'A',
     src: file('ahat-portrait.jpg'),
-    alt: "A Canaanite woman of thirty, dark hair in two braids under a wrapped head-cloth, a long bordered wool dress with a fringed shawl, a bronze bracelet and a water jar on her hip.",
+    alt: 'A Canaanite woman of thirty, dark hair in two braids under a wrapped head-cloth, a long bordered wool dress with a fringed shawl, a bronze bracelet and a water jar on her hip.',
   },
   'art.kadesh.shapshu': {
     id: 'art.kadesh.shapshu',
     kind: 'portrait',
     horizon: 'A',
     src: file('shapshu-portrait.jpg'),
-    alt: "A young woman scribe of twenty with her hair in a tail, a high-necked fringed linen tunic belted with a cord, a heavy cloak over both shoulders fastened with a wooden toggle, bare feet, one hand on a basket of clay tablets, the road and its cliffs behind her.",
+    alt: 'A young woman scribe of twenty with her hair in a tail, a high-necked fringed linen tunic belted with a cord, a heavy cloak over both shoulders fastened with a wooden toggle, bare feet, one hand on a basket of clay tablets, the road and its cliffs behind her.',
   },
   'art.kadesh.amat': {
     id: 'art.kadesh.amat',
     kind: 'portrait',
     horizon: 'A',
     src: file('amat-portrait.jpg'),
-    alt: "An old water seller, bald with a white stubble beard, a cloth head-wrap, a bare torso under a worn leather yoke carrying two clay jars, rope sandals.",
+    alt: 'An old water seller, bald with a white stubble beard, a cloth head-wrap, a bare torso under a worn leather yoke carrying two clay jars, rope sandals.',
   },
   'art.kadesh.ili': {
     id: 'art.kadesh.ili',
     kind: 'portrait',
     horizon: 'A',
     src: file('ili-portrait.jpg'),
-    alt: "A sunburnt horse boy with his hair cropped close, in a sleeveless fringed tunic belted with cord, both hands holding a rope halter.",
+    alt: 'A sunburnt horse boy with his hair cropped close, in a sleeveless fringed tunic belted with cord, both hands holding a rope halter.',
   },
   'art.hattusa.kupanta': {
     id: 'art.hattusa.kupanta',
     kind: 'portrait',
     horizon: 'A',
     src: file('kupanta-portrait.jpg'),
-    alt: "An older scribe in a tall pointed felt cap with ear flaps, an undyed tunic, both hands resting on baskets of clay tablets.",
+    alt: 'An older scribe in a tall pointed felt cap with ear flaps, an undyed tunic, both hands resting on baskets of clay tablets.',
   },
   'art.hattusa.anna': {
     id: 'art.hattusa.anna',
     kind: 'portrait',
     horizon: 'A',
     src: file('anna-portrait.jpg'),
-    alt: "A bread seller of about thirty-five with a tight braid under a coarse head-cloth, a flour-dusted undyed woollen dress with a high round neckline and rolled sleeves, a cord at the waist and a flat basket of barley loaves on her hip.",
+    alt: 'A bread seller of about thirty-five with a tight braid under a coarse head-cloth, a flour-dusted undyed woollen dress with a high round neckline and rolled sleeves, a cord at the waist, two flat baskets at her waist, one of barley loaves and one of grain.',
   },
   'art.hattusa.huzziya': {
     id: 'art.hattusa.huzziya',
     kind: 'portrait',
     horizon: 'A',
     src: file('huzziya-portrait.jpg'),
-    alt: "A caravan hand of thirty, shaven head with a short braid at the nape, a ragged beard, a heavy felt cape over a dusty tunic, a coiled whip at his belt and a donkey stick.",
+    alt: 'A caravan hand of thirty, shaven head with a short braid at the nape, a ragged beard, a heavy felt cape over a dusty tunic, a coiled whip at his belt and a donkey stick.',
   },
   'art.hattusa.tudhaliya': {
     id: 'art.hattusa.tudhaliya',
     kind: 'portrait',
     horizon: 'A',
     src: file('tudhaliya-portrait.jpg'),
-    alt: "A young Hittite gate guard, clean-shaven with one braid, a conical bronze helmet with hide cheek flaps, a felt tunic laced at the neck, gripping an ash spear with a patinated bronze leaf head and a hide-faced wicker shield.",
+    alt: 'A young Hittite gate guard, clean-shaven with one braid, a conical bronze helmet with hide cheek flaps, a felt tunic laced at the neck, gripping an ash spear with a patinated bronze leaf head and a hide-faced wicker shield.',
   },
   'art.knossos.kore': {
     id: 'art.knossos.kore',
     kind: 'portrait',
     horizon: 'A',
     src: file('kore-portrait.jpg'),
-    alt: "A spare, weathered wool factor of forty with a square jaw, cropped dark hair under a plain blue head-cloth, a long opaque undyed woollen dress with a woven red border, a heavy fringed shawl crossed over her chest and pinned at both shoulders with bone pins, a broad woven belt, a notched wooden tally board and a folded blue cloth over one arm.",
+    alt: 'A spare, weathered wool factor of forty with a square jaw, cropped dark hair under a plain blue head-cloth, a long opaque undyed woollen dress with a woven red border, a heavy fringed shawl crossed over her chest and pinned at both shoulders with bone pins, a broad woven belt, a notched wooden tally board and a folded blue cloth over one arm.',
   },
   'art.knossos.ariadne': {
     id: 'art.knossos.ariadne',
     kind: 'portrait',
     horizon: 'A',
     src: file('ariadne-portrait.jpg'),
-    alt: "A palace runner of twenty, hair in a long braid down her back tied with a red cord, a short belted tunic that leaves the knees free, a leather message satchel across the chest.",
+    alt: 'A palace runner of twenty, hair in a long braid down her back tied with a red cord, a short belted tunic that leaves the knees free, a leather message satchel across the chest.',
   },
   'art.knossos.minos': {
     id: 'art.knossos.minos',
     kind: 'portrait',
     horizon: 'A',
     src: file('minos-portrait.jpg'),
-    alt: "A weathered shepherd of fifty with short curly gray hair and beard, a heavy wool cloak over a patched kilt, a crook and a clay water flask, a dog at his heel.",
+    alt: 'A weathered shepherd of fifty with short curly gray hair and beard, a heavy wool cloak over a patched kilt, a crook and a clay water flask, a dog at his heel.',
   },
   'art.knossos.phaedra': {
     id: 'art.knossos.phaedra',
     kind: 'portrait',
     horizon: 'A',
     src: file('phaedra-portrait.jpg'),
-    alt: "A loom worker of twenty-five, hair wrapped in a plain cloth, a coarse wool dress, warp threads tied at her waist, a shuttle in her hand and loom weights at her feet.",
+    alt: 'A loom worker of twenty-five, hair wrapped in a plain cloth, a coarse wool dress, warp threads tied at her waist, a shuttle in her hand and loom weights at her feet.',
   },
   'art.rhodes.iason': {
     id: 'art.rhodes.iason',
     kind: 'portrait',
     horizon: 'A',
     src: file('iason-portrait.jpg'),
-    alt: "A Rhodian shipmaster of fifty-five with short gray hair and a close gray beard, a dark wool cloak with a bronze shoulder pin, a coiled rope on one arm and a steering-oar handle.",
+    alt: 'A Rhodian shipmaster of fifty-five with short gray hair and a close gray beard, a dark wool cloak with a bronze shoulder pin, a coiled rope on one arm and a steering-oar handle.',
   },
   'art.rhodes.dorieus': {
     id: 'art.rhodes.dorieus',
     kind: 'portrait',
     horizon: 'A',
     src: file('dorieus-portrait.jpg'),
-    alt: "An old shrine keeper, bald with a white beard, a plain linen tunic and a fringed shawl, a clay lamp and a libation jug in his hands, a bronze key at his belt.",
+    alt: 'An old shrine keeper, bald with a white beard, a plain linen tunic and a fringed shawl, a clay lamp and a libation jug in his hands, a bronze key at his belt.',
   },
   'art.rhodes.karpathos': {
     id: 'art.rhodes.karpathos',
     kind: 'portrait',
     horizon: 'A',
     src: file('karpathos-portrait.jpg'),
-    alt: "A stevedore of thirty with cropped hair and a stubble beard, a leather shoulder pad over a bare torso, a coarse kilt, a rope sling and a cargo hook.",
+    alt: 'A stevedore of thirty with cropped hair and a stubble beard, a leather shoulder pad over a bare torso, a coarse kilt, a rope sling and a cargo hook.',
   },
   'art.rhodes.melantho': {
     id: 'art.rhodes.melantho',
     kind: 'portrait',
     horizon: 'A',
     src: file('melantho-portrait.jpg'),
-    alt: "A rope maker of thirty-five with hair bound in a knotted cloth, strong forearms, a plain dress under a leather apron and hanks of hemp fibre over one shoulder.",
+    alt: 'A rope maker of thirty-five with hair bound in a knotted cloth, strong forearms, a plain dress under a leather apron and hanks of hemp fibre over one shoulder.',
   },
   'art.pylos.echephron': {
     id: 'art.pylos.echephron',
     kind: 'portrait',
     horizon: 'A',
     src: file('echephron-portrait.jpg'),
-    alt: "A palace scribe with his hair tied back, in a heavy wool tunic pinned with bone toggles, one hand on a basket of clay tablets.",
+    alt: 'A palace scribe with his hair tied back, in a heavy wool tunic pinned with bone toggles, one hand on a basket of clay tablets.',
   },
   'art.pylos.klymene': {
     id: 'art.pylos.klymene',
     kind: 'portrait',
     horizon: 'A',
     src: file('klymene-portrait.jpg'),
-    alt: "A weathered olive presser of forty with a white head-cloth, a long opaque undyed wool dress with a high neckline and rolled sleeves, oil stains on her hands and hem, a clay flask at her belt, both hands on the stone bed of a press.",
+    alt: 'A weathered olive presser of forty with a white head-cloth, a long opaque undyed wool dress with a high neckline and rolled sleeves, oil stains on her hands and hem, a clay flask at her belt, one hand on the stone bed of a press.',
   },
   'art.pylos.nestor': {
     id: 'art.pylos.nestor',
     kind: 'portrait',
     horizon: 'A',
     src: file('nestor-portrait.jpg'),
-    alt: "An elder of seventy with white hair and a long white beard, a long robe and a fringed shawl, a seal ring, a walking staff and a young attendant behind him.",
+    alt: 'An elder of seventy with white hair and a long white beard, a long robe and a fringed shawl, a seal ring, a walking staff and a young attendant behind him.',
   },
   'art.pylos.thrasymedes': {
     id: 'art.pylos.thrasymedes',
     kind: 'portrait',
     horizon: 'A',
     src: file('thrasymedes-portrait.jpg'),
-    alt: "A watch officer in a conical bronze helmet with a narrow brim, a fringed wool tunic, gripping a hide-covered shield with a bronze boss.",
+    alt: 'A watch officer in a conical bronze helmet with a narrow brim, a fringed wool tunic, gripping a hide-covered shield with a bronze boss.',
   },
   'art.mycena.klymenos': {
     id: 'art.mycena.klymenos',
     kind: 'portrait',
     horizon: 'A',
     src: file('klymenos-portrait.jpg'),
-    alt: "A Mycenaean steward of fifty with thick gray hair and a short beard, a heavy wool tunic with a bronze pin, clay tally tags at his belt and a counting board under one arm.",
+    alt: 'A Mycenaean steward of fifty with thick gray hair and a short beard, a heavy wool tunic with a bronze pin, clay tally tags at his belt and a counting board under one arm.',
   },
   'art.mycena.agamemnon': {
     id: 'art.mycena.agamemnon',
     kind: 'portrait',
     horizon: 'A',
     src: file('agamemnon-portrait.jpg'),
-    alt: "A heavy-set citadel lord of sixty with gray hair and a full beard, a dark wool tunic with a bronze pin and a seal ring, an ashlar wall behind him.",
+    alt: 'A heavy-set citadel lord of sixty with gray hair and a full beard, a dark wool tunic with a bronze pin and a seal ring, an ashlar wall behind him.',
   },
   'art.mycena.elektra': {
     id: 'art.mycena.elektra',
     kind: 'portrait',
     horizon: 'A',
     src: file('elektra-portrait.jpg'),
-    alt: "A gate scribe of thirty with her braid coiled at the nape, a blue wool dress with a high neckline and bone pins at both shoulders, a rope belt and a clay cup held in both hands, a ship in the harbor behind her.",
+    alt: 'A gate scribe of thirty with her braid coiled at the nape, a blue wool dress with a high neckline and bone pins at both shoulders, a rope belt and a clay cup held in both hands, a ship in the harbor behind her.',
   },
   'art.mycena.iphigenia': {
     id: 'art.mycena.iphigenia',
     kind: 'portrait',
     horizon: 'A',
     src: file('iphigenia-portrait.jpg'),
-    alt: "A shrine attendant of sixteen with hair in a single braid, an undyed linen dress and a small clay figurine held carefully in both hands.",
+    alt: 'A shrine attendant of sixteen with hair in a single braid, an undyed linen dress and a small clay figurine held carefully in both hands.',
   },
   'art.travel.harbor-prayer': {
     id: 'art.travel.harbor-prayer',

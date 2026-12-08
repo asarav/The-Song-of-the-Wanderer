@@ -18,13 +18,15 @@ import { loadContent } from './simulate'
 
 interface Beat {
   key: string
-  art?: string
+  art?: string | undefined
 }
 
 async function main(): Promise<void> {
   const checkMode = process.argv.includes('--check')
   const source = await readFile('src/ui/beatArtBacklog.ts', 'utf8')
-  const backlog = new Set([...source.matchAll(/^\s*"([^"]+)",$/gm)].map((match) => match[1] ?? ''))
+  const backlog = new Set(
+    [...source.matchAll(/^\s*['"]([^'"]+)['"],$/gm)].map((match) => match[1] ?? ''),
+  )
 
   const index = await loadContent()
   const beats: Beat[] = []
@@ -73,9 +75,7 @@ async function main(): Promise<void> {
 
   let reviewProblems = 0
   if (checkMode) {
-    const catalog = JSON.parse(
-      await readFile('content/art-reviews.json', 'utf8'),
-    ) as Catalog
+    const catalog = JSON.parse(await readFile('content/art-reviews.json', 'utf8')) as Catalog
     // `--check` holds the declared boundary: every plate is either reviewed or named
     // in the bounded legacy list, and a new plate cannot enter unreviewed. `--strict`
     // fails every legacy entry still without a verdict; the backlog is empty and the

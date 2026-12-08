@@ -6,9 +6,7 @@
   "title": "Looms at rest",
   "description": "The loom weights hang still. Somewhere in the palace a drum marks the end of the work count.",
   "scope": {
-    "destinations": [
-      "dest.knossos"
-    ]
+    "destinations": ["dest.knossos"]
   },
   "conditions": {
     "all": []
@@ -17,11 +15,7 @@
   "major": false,
   "cooldownDays": 7,
   "pool": "evening",
-  "tags": [
-    "act1",
-    "knossos",
-    "evening"
-  ],
+  "tags": ["act1", "knossos", "evening"],
   "effects": [
     {
       "flag": "act1.activity.knossos.evening"
@@ -29,9 +23,7 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 destination dossier, general"
-    ],
+    "sources": ["M9 destination dossier, general"],
     "notes": "Destination-specific evening activity for Knossos; invented for play."
   }
 }

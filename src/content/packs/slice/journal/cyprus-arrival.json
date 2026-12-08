@@ -9,7 +9,5 @@
     "sources": [],
     "notes": "Landfall on Cyprus."
   },
-  "beatArt": [
-    "art.cyprus.arrival"
-  ]
+  "beatArt": ["art.cyprus.arrival"]
 }

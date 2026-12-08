@@ -6,9 +6,7 @@
   "nodes": {
     "approach-search": {
       "text": "The patrol waits off the island approach with its oars shipped. A man with a tally board wants the bales opened before the boat is allowed into the roadstead, and he does not step aboard to ask.",
-      "beatArt": [
-        "art.travel.patrol-speaker"
-      ],
+      "beatArt": ["art.travel.patrol-speaker"],
       "choices": [
         {
           "id": "open-the-bales-and-let-them-count",
@@ -38,9 +36,7 @@
     },
     "after": {
       "text": "The patrol lets the boat go on. The speaker makes one mark on his tally and does not look up. The water between the hulls widens, and the search party sits down.",
-      "beatArt": [
-        "art.travel.patrol-leaving"
-      ],
+      "beatArt": ["art.travel.patrol-leaving"],
       "choices": [
         {
           "id": "let-the-boat-go-on",
@@ -53,9 +49,7 @@
   },
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Late Bronze Age maritime policing, general"
-    ],
+    "sources": ["Late Bronze Age maritime policing, general"],
     "notes": "Tolls, searches and river wardens are plausible; these officers and their questions are invented."
   }
 }

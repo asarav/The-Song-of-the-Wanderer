@@ -31,15 +31,23 @@ export interface BalanceReport {
   counts: { ok: number; watch: number }
 }
 
-function withinBand(index: ContentIndex, destinationId: string, goodId: string, price: number): boolean {
+function withinBand(
+  index: ContentIndex,
+  destinationId: string,
+  goodId: string,
+  price: number,
+): boolean {
   const destination = index.destinations.get(destinationId)
   if (!destination) return true
-  const economy = destination.region ? index.economies.get(index.regions.get(destination.region)?.economy ?? '') : undefined
+  const economy = destination.region
+    ? index.economies.get(index.regions.get(destination.region)?.economy ?? '')
+    : undefined
   if (!economy) return true
   const good = index.goods.get(goodId)
   if (!good) return true
   const band = economy.bands.find(
-    (entry) => entry.good === goodId || (entry.category !== undefined && entry.category === good.category),
+    (entry) =>
+      entry.good === goodId || (entry.category !== undefined && entry.category === good.category),
   )
   return band ? price >= band.min && price <= band.max : true
 }

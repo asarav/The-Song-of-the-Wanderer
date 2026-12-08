@@ -14,10 +14,7 @@
   "nodes": {
     "greet": {
       "text": "The Lion Gate throws a long shadow across the ramp. Klymenos stands in it with a pair of tally tags in one hand, touching them as a caravan waits below with its mules still loaded.\n\n\"The caravan has no house name,\" he says. \"**The gate cannot write them in** without one, and the market will not let them unload. You came through this gate. Stand where I can see you while I decide.\"",
-      "beatArt": [
-        "art.mycena.gate",
-        "art.mycena.klymenos"
-      ],
+      "beatArt": ["art.mycena.gate", "art.mycena.klymenos"],
       "choices": [
         {
           "id": "ask-what-is-wrong",
@@ -118,11 +115,7 @@
           "outcome": "He tells you a name is how the gate knows whom to hold if the caravan runs."
         }
       ],
-      "beatArt": [
-        "art.mycena.klymenos",
-        "art.mycena.court",
-        "art.mycena.gate"
-      ]
+      "beatArt": ["art.mycena.klymenos", "art.mycena.court", "art.mycena.gate"]
     },
     "close": {
       "text": "Klymenos cuts a mark into the blank tag and ties it to the gate post. \"The name will hold until the market closes,\" he says. \"After that, the caravan is its own problem.\"\n\nHe touches the tags at his belt and turns to the next arrival.",
@@ -134,10 +127,7 @@
           "next": null
         }
       ],
-      "beatArt": [
-        "art.mycena.gate",
-        "art.mycena.klymenos"
-      ]
+      "beatArt": ["art.mycena.gate", "art.mycena.klymenos"]
     }
   },
   "provenance": {

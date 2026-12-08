@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.byblos.abiram.resolve
+dialogue: { { dialogue } }
 ---
 
 # dlg.byblos.abiram.resolve — conversation card

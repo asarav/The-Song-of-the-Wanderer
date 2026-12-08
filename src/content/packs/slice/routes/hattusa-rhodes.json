@@ -38,7 +38,6 @@
       "baseCost": 15,
       "capacity": 20,
       "exertion": 3,
-      "provisions": 2,
       "hazardModifier": 3,
       "description": "A caravan to the coast and a berth on a coaster. The fare covers both, and the master keeps to his own sailing day.",
       "supplies": {
@@ -53,7 +52,6 @@
       "baseCost": 7,
       "capacity": 12,
       "exertion": 4,
-      "provisions": 3,
       "hazardModifier": 7,
       "description": "Walk to the coast and bargain for a crossing. Cheaper, slower, and no one owes you a berth.",
       "supplies": {
@@ -69,13 +67,13 @@
       "mode": "mode.road-sea",
       "owner": {
         "kind": "faction",
-        "id": "faction.carchemish.court"
+        "id": "faction.hattusa.court"
       },
       "capacity": 20,
       "fare": 15,
       "every": 1,
       "offset": 0,
-      "description": "The court's carrier goes down to the coast every third day and holds a berth on the island boat. The road and the crossing in one fare."
+      "description": "The king's seaward carrier goes down to the coast every third day and holds a berth on the island boat. The road and the crossing in one fare."
     }
   ],
   "encounters": [
@@ -146,9 +144,7 @@
   },
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Hittite southern road and Aegean maritime contacts, general"
-    ],
+    "sources": ["Hittite southern road and Aegean maritime contacts, general"],
     "notes": "The road-and-sea corridor is plausible in general terms; the service, fare and toll are game abstraction."
   },
   "waypoints": [

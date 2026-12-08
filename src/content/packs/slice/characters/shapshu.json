@@ -5,17 +5,11 @@
   "name": "Shapshu",
   "culture": "culture.levant.canaanite",
   "pronunciation": "SHAHP-shoo",
-  "languages": [
-    "lang.akkadian"
-  ],
+  "languages": ["lang.akkadian"],
   "home": "dest.kadesh",
   "tier": "local",
-  "roles": [
-    "road scribe"
-  ],
-  "presence": [
-    "dest.kadesh"
-  ],
+  "roles": ["road scribe"],
+  "presence": ["dest.kadesh"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],

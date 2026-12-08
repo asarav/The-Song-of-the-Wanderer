@@ -7,10 +7,7 @@
   "nodes": {
     "hearing": {
       "text": "The jar is set on the ford stone between the two men. The merchant has brought a porter. The caravan hand has brought his brother, which is not the same as a witness. Teshub-milku stands behind the tablet and waits for the water to be quiet.\n\n\"One of you will leave this ford lighter,\" he says. \"The other will leave it named. I have not decided which.\"",
-      "beatArt": [
-        "art.cyprus.copper-board",
-        "art.cyprus.good-copper"
-      ],
+      "beatArt": ["art.cyprus.copper-board", "art.cyprus.good-copper"],
       "choices": [
         {
           "id": "read-the-list-aloud",
@@ -129,10 +126,7 @@
           "next": null
         }
       ],
-      "beatArt": [
-        "art.cyprus.copper-board",
-        "art.cyprus.good-copper"
-      ]
+      "beatArt": ["art.cyprus.copper-board", "art.cyprus.good-copper"]
     },
     "refused": {
       "text": "The silver is warm from the merchant’s hand. Teshub-milku watches you take it and does not stop you.\n\n\"A fee is not a bribe when it is written down,\" he says. \"I will write this one down.\" The porter looks at the ground. The caravan hand looks at you, which is worse.",
@@ -144,10 +138,7 @@
           "next": null
         }
       ],
-      "beatArt": [
-        "art.cyprus.copper-board",
-        "art.cyprus.good-copper"
-      ]
+      "beatArt": ["art.cyprus.copper-board", "art.cyprus.good-copper"]
     }
   },
   "scene": {

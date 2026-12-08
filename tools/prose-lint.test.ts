@@ -45,7 +45,8 @@ describe('plain prose', () => {
 
   it('fails a destination intro, which no index view reaches', () => {
     const files = {
-      'src/content/packs/slice/destinations/ugarit.json': '"intro": "The harbor is a smell, like a held breath."',
+      'src/content/packs/slice/destinations/ugarit.json':
+        '"intro": "The harbor is a smell, like a held breath."',
     }
     expect(figurativeProblems(files)[0]).toContain('slice/destinations/ugarit.json')
   })

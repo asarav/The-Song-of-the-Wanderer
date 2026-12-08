@@ -20,9 +20,7 @@
   "notes": "The Greek of the palace tablets, written in Linear B. The tablets record commodities and obligations, not conversation; a traveler who learns the speech still cannot read the archive without a scribe.",
   "provenance": {
     "confidence": "documented",
-    "sources": [
-      "Linear B tablets from Knossos, Pylos and Mycenae, general"
-    ],
+    "sources": ["Linear B tablets from Knossos, Pylos and Mycenae, general"],
     "notes": "The language and script are documented; thresholds are play balance."
   }
 }

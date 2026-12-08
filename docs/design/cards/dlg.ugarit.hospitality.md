@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.ugarit.hospitality
+dialogue: { { dialogue } }
 ---
 
 # dlg.ugarit.hospitality — conversation card

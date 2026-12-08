@@ -7,11 +7,7 @@
   "description": "A fishing hull lies broadside to the swell with its mast gone and two men bailing.",
   "archetype": "archetype.sea-help",
   "variant": "boat-in-distress",
-  "ground": [
-    "coast",
-    "open-water",
-    "approach"
-  ],
+  "ground": ["coast", "open-water", "approach"],
   "conditions": {
     "all": []
   },
@@ -19,11 +15,7 @@
   "major": false,
   "cooldownDays": 3,
   "pool": "road",
-  "tags": [
-    "road",
-    "sea",
-    "help"
-  ],
+  "tags": ["road", "sea", "help"],
   "scene": "dlg.road.sea-help.boat-in-distress",
   "sceneNode": "boat-in-distress",
   "place": "anywhere",

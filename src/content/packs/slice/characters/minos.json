@@ -5,17 +5,11 @@
   "name": "Minos",
   "culture": "culture.aegean.palace",
   "pronunciation": "MEE-nos",
-  "languages": [
-    "lang.mycenean-greek"
-  ],
+  "languages": ["lang.mycenean-greek"],
   "home": "dest.knossos",
   "tier": "local",
-  "roles": [
-    "shepherd"
-  ],
-  "presence": [
-    "dest.knossos"
-  ],
+  "roles": ["shepherd"],
+  "presence": ["dest.knossos"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],

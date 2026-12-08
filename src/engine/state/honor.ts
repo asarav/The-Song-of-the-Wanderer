@@ -9,11 +9,7 @@
  * state schema's constants.
  */
 
-import {
-  HONOR_MAX,
-  type DeedKind,
-  type HonorBand,
-} from './schema'
+import { HONOR_MAX, type DeedKind, type HonorBand } from './schema'
 
 /** A band's player-facing words. One line, no number. */
 export const HONOR_BAND_LABELS: Record<HonorBand, string> = {

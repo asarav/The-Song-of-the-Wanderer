@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.cyprus.night-kiln
+dialogue: { { dialogue } }
 ---
 
 # dlg.cyprus.night-kiln — conversation card

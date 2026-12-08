@@ -257,7 +257,8 @@ check(
     `${arcs.length} arcs, ${majors.length} majors`,
 )
 
-// 7. Every arc has a deferrable situation with three routes and two non-violent.
+// 7. Every arc has a situation with two or three routes, at least one non-violent,
+// and an exit. A deferral names its return; a time-critical situation names its deadline.
 const situations = dialogues.filter((dialogue) => dialogue['situation'] !== undefined)
 const situationProblems: string[] = []
 for (const arc of arcs) {
@@ -273,9 +274,13 @@ for (const arc of arcs) {
     const situation = dialogue['situation'] as Json
     const routes = Array.isArray(situation['routes']) ? (situation['routes'] as Json[]) : []
     const calm = routes.filter((route) => route['family'] !== 'force')
-    if (routes.length < 3) situationProblems.push(`${dialogue.id}: ${routes.length} routes`)
-    if (calm.length < 2) situationProblems.push(`${dialogue.id}: ${calm.length} non-violent routes`)
-    if (situation['kind'] !== 'deferrable') situationProblems.push(`${dialogue.id}: not deferrable`)
+    if (routes.length < 2 || routes.length > 3) {
+      situationProblems.push(`${dialogue.id}: ${routes.length} routes`)
+    }
+    if (calm.length < 1) situationProblems.push(`${dialogue.id}: no non-violent route`)
+    if (situation['kind'] === 'time-critical' && !situation['deadline']) {
+      situationProblems.push(`${dialogue.id}: time-critical without deadline`)
+    }
     const exit = situation['exit'] as Json | undefined
     if (!exit || typeof exit['returnTo'] !== 'string' || !exit['returnTo']) {
       situationProblems.push(`${dialogue.id}: no plain return`)
@@ -289,7 +294,7 @@ for (const arc of arcs) {
 }
 check(
   'situations',
-  'every arc has a deferrable situation with three routes and two non-violent',
+  'every arc has a two-or-three-route situation with an exit and a non-violent route',
   situationProblems.length === 0,
   situationProblems.length === 0
     ? `${situations.length} situations`

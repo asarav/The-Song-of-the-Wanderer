@@ -5,12 +5,8 @@
   "title": "The first winter",
   "text": "The copper road closes at the passes and the harbor road empties.",
   "region": "region.levant",
-  "closes": [
-    "route.ugarit-cyprus"
-  ],
-  "opens": [
-    "route.byblos-kadesh"
-  ],
+  "closes": ["route.ugarit-cyprus"],
+  "opens": ["route.byblos-kadesh"],
   "loses": {
     "silver": 5,
     "goods": [
@@ -20,12 +16,8 @@
       }
     ]
   },
-  "scatters": [
-    "char.ugarit.amnit"
-  ],
-  "reforms": [
-    "faction.hattusa.court"
-  ],
+  "scatters": ["char.ugarit.amnit"],
+  "reforms": ["faction.hattusa.court"],
   "threads": [
     {
       "thread": "contract.byblos.cedar-road",
@@ -85,8 +77,6 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Spec §24 (the collapse is a reset)"
-    ]
+    "sources": ["Spec §24 (the collapse is a reset)"]
   }
 }

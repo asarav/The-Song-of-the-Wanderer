@@ -4,10 +4,7 @@
   "contentVersion": 1,
   "title": "The chamber tomb",
   "kind": "tomb",
-  "actions": [
-    "mine",
-    "harvest"
-  ],
+  "actions": ["mine", "harvest"],
   "goods": "good.sibtu-cloth",
   "knowledge": "journal.act1.abiram-deferred",
   "thread": "evt.act1.wild-lion",
@@ -27,8 +24,6 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Spec §19 (wild places)"
-    ]
+    "sources": ["Spec §19 (wild places)"]
   }
 }

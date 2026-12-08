@@ -4,20 +4,10 @@
   "contentVersion": 1,
   "name": "The Aegean",
   "climate": "climate.levant-coast",
-  "cultures": [
-    "culture.aegean.palace"
-  ],
-  "languages": [
-    "lang.mycenean-greek",
-    "lang.akkadian"
-  ],
+  "cultures": ["culture.aegean.palace"],
+  "languages": ["lang.mycenean-greek", "lang.akkadian"],
   "tradeLanguage": "lang.akkadian",
-  "destinations": [
-    "dest.rhodes",
-    "dest.knossos",
-    "dest.pylos",
-    "dest.mycena"
-  ],
+  "destinations": ["dest.rhodes", "dest.knossos", "dest.pylos", "dest.mycena"],
   "routes": [
     "route.hattusa-rhodes",
     "route.rhodes-knossos",
@@ -31,9 +21,7 @@
   "mapRadius": 24,
   "provenance": {
     "confidence": "documented",
-    "sources": [
-      "Aegean palace archaeology and Linear B archives, general"
-    ],
+    "sources": ["Aegean palace archaeology and Linear B archives, general"],
     "notes": "The palaces and sea roads are documented; the map is schematic."
   },
   "geoBounds": {

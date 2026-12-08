@@ -41,11 +41,7 @@
       "text": "A gale comes off the sea and the harbor empties.",
       "kind": "storm",
       "weight": 12,
-      "regions": [
-        "region.levant",
-        "region.cyprus",
-        "region.aegean"
-      ],
+      "regions": ["region.levant", "region.cyprus", "region.aegean"],
       "marketMultiplier": 1.15,
       "riskDelta": 5,
       "blocksSea": true
@@ -55,9 +51,7 @@
       "text": "Snow lies on the plateau road and the passes are slow.",
       "kind": "cold",
       "weight": 16,
-      "regions": [
-        "region.anatolia"
-      ],
+      "regions": ["region.anatolia"],
       "marketMultiplier": 1.04,
       "riskDelta": 3
     },
@@ -66,19 +60,14 @@
       "text": "The ground moves once, briefly, and the dogs will not stop.",
       "kind": "earthquake",
       "weight": 1,
-      "regions": [
-        "region.anatolia",
-        "region.aegean"
-      ],
+      "regions": ["region.anatolia", "region.aegean"],
       "marketMultiplier": 1.1,
       "riskDelta": 8
     }
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "docs/design/05-the-world-in-1230.md §2"
-    ],
+    "sources": ["docs/design/05-the-world-in-1230.md §2"],
     "notes": "The five seasons are the design palette, not a palaeoclimate record."
   }
 }

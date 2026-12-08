@@ -55,7 +55,7 @@ interface ReviewNote {
   category: ReviewCategory
   title: string
   where: string
-  source?: string
+  source?: string | undefined
 }
 
 export interface ReviewFinding extends ReviewNote {

@@ -7,10 +7,7 @@
   "nodes": {
     "open": {
       "text": "The hymn is still in the air when the temple steward comes to the court. He has the written text in one hand and a wax board in the other. \"The name is in the hymn,\" he says. \"The name stays in the hymn.\"\n\nBelet stands very still. The singer’s lamp has been turned down, not out, and the court smells of oil and cold stone.",
-      "beatArt": [
-        "art.ugarit.temple",
-        "art.ugarit.belet-threshold"
-      ],
+      "beatArt": ["art.ugarit.temple", "art.ugarit.belet-threshold"],
       "choices": [
         {
           "id": "ask-what-is-at-stake",
@@ -129,10 +126,7 @@
           "outcome": "You leave before the choice is made."
         }
       ],
-      "beatArt": [
-        "art.ugarit.belet-wall",
-        "art.ugarit.belet-offering-mat"
-      ]
+      "beatArt": ["art.ugarit.belet-wall", "art.ugarit.belet-offering-mat"]
     },
     "settled": {
       "text": "The court hears the line in Belet’s voice, and the steward has to keep it in the hymn because there is nothing written for him to correct. She sings it that night and the choir follows her.\n\n\"The next feast will be different,\" she says. \"Different is not the same as better.\"",
@@ -144,10 +138,7 @@
           "next": null
         }
       ],
-      "beatArt": [
-        "art.ugarit.temple",
-        "art.ugarit.belet-lamp"
-      ]
+      "beatArt": ["art.ugarit.temple", "art.ugarit.belet-lamp"]
     },
     "settled-copied": {
       "text": "The steward writes the line on the wax board and has it copied into the temple text. Belet does not sing it that night. She stands with the choir and lets the others carry the name, which is how the temple keeps it.\n\n\"The next feast will be different,\" she says. \"Different is not the same as better.\"",
@@ -159,10 +150,7 @@
           "next": null
         }
       ],
-      "beatArt": [
-        "art.ugarit.belet-wall",
-        "art.ugarit.belet-offering-mat"
-      ]
+      "beatArt": ["art.ugarit.belet-wall", "art.ugarit.belet-offering-mat"]
     },
     "settled-forced": {
       "text": "The court is watching, so the steward writes the line. He will not have a scene at the evening offering. The temple gets its copy, and the copy is the version the choir will learn.\n\n\"You stood where he could see you,\" Belet says. \"He will not forget that. Neither will I.\"",
@@ -174,10 +162,7 @@
           "next": null
         }
       ],
-      "beatArt": [
-        "art.ugarit.belet-wall",
-        "art.ugarit.belet-doorway"
-      ]
+      "beatArt": ["art.ugarit.belet-wall", "art.ugarit.belet-doorway"]
     },
     "refused": {
       "text": "The steward takes the wax board away. The hymn is sung as written. Belet’s voice is steady through the line, and afterward she does not come to the court door.\n\nThe lamp is still burning when you leave.",
@@ -189,10 +174,7 @@
           "next": null
         }
       ],
-      "beatArt": [
-        "art.ugarit.belet-threshold",
-        "art.ugarit.belet-doorway"
-      ]
+      "beatArt": ["art.ugarit.belet-threshold", "art.ugarit.belet-doorway"]
     },
     "close": {
       "text": "The court returns to its business. Belet is still holding the drum, and the last line is still in the air.",
@@ -204,9 +186,7 @@
           "next": null
         }
       ],
-      "beatArt": [
-        "art.ugarit.belet-threshold"
-      ]
+      "beatArt": ["art.ugarit.belet-threshold"]
     }
   },
   "scene": {

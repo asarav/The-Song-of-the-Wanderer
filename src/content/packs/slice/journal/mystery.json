@@ -9,7 +9,5 @@
     "sources": [],
     "notes": "The mystery beat."
   },
-  "beatArt": [
-    "art.ugarit.belet"
-  ]
+  "beatArt": ["art.ugarit.belet"]
 }

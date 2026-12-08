@@ -7,5 +7,7 @@ coverage/
 .DS_Store
 .vite/
 public/playtests/
+.art-audit/
+.art-candidates/
 .idea/
 .vscode/

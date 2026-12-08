@@ -6,10 +6,7 @@
   "nodes": {
     "squall": {
       "text": "The wind turns in the afternoon and comes at the boat from the wrong side. The sailors take the sail down before you can ask why.\n\nA water jar breaks loose, rolls the length of the deck, and is caught against a rower's foot. The master shouts, and the words go past you. Everyone is waiting to see whether you will be useful.",
-      "beatArt": [
-        "art.travel.squall",
-        "art.travel.water-jar-caught"
-      ],
+      "beatArt": ["art.travel.squall", "art.travel.water-jar-caught"],
       "choices": [
         {
           "text": "Take a bucket and bail.",
@@ -48,9 +45,7 @@
     },
     "fog-bank": {
       "text": "The fog comes off the headland before dawn and takes the boat whole. The master sets a man at the bow with a rope and a weight, and the crew go quiet to hear the depth. You can hear water somewhere ahead that is not open water. Nobody looks at you, but there is room at the bow.",
-      "beatArt": [
-        "art.travel.wind-gesture"
-      ],
+      "beatArt": ["art.travel.wind-gesture"],
       "choices": [
         {
           "text": "Take the weight and sound the depth.",
@@ -83,9 +78,7 @@
     },
     "headwind": {
       "text": "The wind holds against the boat all day. The land does not move, or moves so little that the crew stop looking at it. The master keeps the steering oar himself and will not give it up. The rowers take turns and say less each time. There is a place on the bench beside them.",
-      "beatArt": [
-        "art.travel.crew-bow"
-      ],
+      "beatArt": ["art.travel.crew-bow"],
       "choices": [
         {
           "text": "Take an oar.",
@@ -118,9 +111,7 @@
     },
     "after": {
       "text": "By dark the weather has gone round and the sea is only tired. The master stops shouting your name. The boy shares a corner of bread without meeting your eye. The boat goes on toward a land you cannot yet see.",
-      "beatArt": [
-        "art.travel.bread-boy"
-      ],
+      "beatArt": ["art.travel.bread-boy"],
       "choices": [
         {
           "text": "Sleep before your turn.",

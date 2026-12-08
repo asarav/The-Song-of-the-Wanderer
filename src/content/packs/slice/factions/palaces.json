@@ -4,11 +4,7 @@
   "id": "faction.aegean.palaces",
   "name": "The Aegean palace administrations",
   "type": "court",
-  "territory": [
-    "dest.knossos",
-    "dest.pylos",
-    "dest.mycena"
-  ],
+  "territory": ["dest.knossos", "dest.pylos", "dest.mycena"],
   "interests": [
     "wool, oil and bronze counted in the palace script",
     "a harbor record that matches the bay",

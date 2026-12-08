@@ -43,11 +43,7 @@ export function shareEventKnowledge(ctx: KernelContext, event: EventDef): number
 }
 
 /** How a character holds a fact, or undefined when they have never heard of it. */
-export function beliefOf(
-  state: GameState,
-  character: string,
-  fact: string,
-): Belief | undefined {
+export function beliefOf(state: GameState, character: string, fact: string): Belief | undefined {
   return state.narrative.characterStates[character]?.memory?.believes[fact]
 }
 

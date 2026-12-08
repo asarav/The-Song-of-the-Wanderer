@@ -86,9 +86,7 @@
     },
     "joke": {
       "text": "\"Then I will sing something else, and the name will go back to being a name.\" She says it flatly. \"But not until I know which it is. I owe her that much, and she is not here to argue.\"",
-      "beatArt": [
-        "art.ugarit.temple"
-      ],
+      "beatArt": ["art.ugarit.temple"],
       "choices": [
         {
           "text": "Leave her to her hymn.",
@@ -112,9 +110,7 @@
   },
   "provenance": {
     "confidence": "fictional",
-    "sources": [
-      "Ninshubur as a divine name in Sumerian and Akkadian sources, general"
-    ],
+    "sources": ["Ninshubur as a divine name in Sumerian and Akkadian sources, general"],
     "notes": "The theonym is documented. The recognition scene is fiction: no line asserts an identity with the traveler or with any later figure."
   },
   "scene": {

@@ -6,9 +6,7 @@
   "title": "The road up from the sand",
   "description": "The bay is shallow and warm, and the palace sits above it like something set down and forgotten. Sheep are being counted in the yard below the wall; the numbers go on longer than you expect, and nobody hurries them.",
   "scope": {
-    "destinations": [
-      "dest.pylos"
-    ]
+    "destinations": ["dest.pylos"]
   },
   "conditions": {
     "all": [
@@ -23,11 +21,7 @@
   "major": false,
   "once": true,
   "pool": "arrival",
-  "tags": [
-    "act1",
-    "pylos",
-    "arrival"
-  ],
+  "tags": ["act1", "pylos", "arrival"],
   "effects": [
     {
       "flag": "act1.arrival.pylos"
@@ -35,9 +29,7 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 destination dossier, general"
-    ],
+    "sources": ["M9 destination dossier, general"],
     "notes": "Destination-specific arrival activity for Pylos; invented for play."
   }
 }

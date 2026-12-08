@@ -70,10 +70,14 @@ const FILLER: Array<[RegExp, string]> = [
   [/It goes into the journal\./i, 'a stock outcome tail'],
   [/What follows will find you in/i, 'a scheduler line leaked into prose'],
   [/Those who count such things will remember/i, 'a stock outcome tail'],
-  [/\bthe player\b|\bthe slice\b|\bthis game\b|\bthe build\b/i, 'talk about the build, not the world'],
+  [
+    /\bthe player\b|\bthe slice\b|\bthis game\b|\bthe build\b/i,
+    'talk about the build, not the world',
+  ],
 ]
 
-const BRITISH = /\b(harbour|colour|favour|honour|neighbour|centre|theatre|defence|offence|practise|travelled|travelling|traveller|travellers|realise|recognise|organise|apologise|grey|programme|cheque|draught|plough|smoulder|storey|licence)\b/i
+const BRITISH =
+  /\b(harbour|colour|favour|honour|neighbour|centre|theatre|defence|offence|practise|travelled|travelling|traveller|travellers|realise|recognise|organise|apologise|grey|programme|cheque|draught|plough|smoulder|storey|licence)\b/i
 
 const folderOf = (path: string): string => path.replace(/\\/g, '/').split('/').slice(-2)[0] ?? ''
 const words = (text: string): number => text.split(/\s+/).filter(Boolean).length
@@ -89,7 +93,8 @@ function stringsIn(node: unknown, path = ''): Array<{ path: string; value: strin
   for (const [key, value] of Object.entries(node as Record<string, unknown>)) {
     if (key === 'provenance') continue
     if (typeof value === 'string' && TEXT_KEYS.has(key)) out.push({ path: `${path}.${key}`, value })
-    else if (typeof value === 'object' && value !== null) out.push(...stringsIn(value, `${path}.${key}`))
+    else if (typeof value === 'object' && value !== null)
+      out.push(...stringsIn(value, `${path}.${key}`))
   }
   return out
 }
@@ -141,14 +146,24 @@ export function duplicateProblems(docs: StoryDoc[]): string[] {
   }
   return [...seen.entries()]
     .filter(([, holders]) => holders.size > 1)
-    .map(([text, holders]) => `duplicate prose in ${[...holders].sort().join(' and ')}: ${text.slice(0, 72)}…`)
+    .map(
+      ([text, holders]) =>
+        `duplicate prose in ${[...holders].sort().join(' and ')}: ${text.slice(0, 72)}…`,
+    )
 }
 
 interface DialogueDoc extends StoryDoc {
   doc: {
     id: string
     start: string
-    nodes: Record<string, { choices?: Array<{ id?: string; text?: string; next?: string | null }>; nextDialogue?: string; ending?: boolean }>
+    nodes: Record<
+      string,
+      {
+        choices?: Array<{ id?: string; text?: string; next?: string | null }>
+        nextDialogue?: string
+        ending?: boolean
+      }
+    >
     entries?: Array<{ node: string }>
     counsel?: { node?: string }
   }
@@ -173,11 +188,14 @@ export function dialogueProblems(docs: StoryDoc[]): string[] {
   for (const dialogue of dialogues) {
     const id = dialogue.doc.id
     const nodes = dialogue.doc.nodes ?? {}
-    if (!nodes[dialogue.doc.start]) problems.push(`${id}: start node "${dialogue.doc.start}" does not exist`)
+    if (!nodes[dialogue.doc.start])
+      problems.push(`${id}: start node "${dialogue.doc.start}" does not exist`)
     for (const [nodeId, node] of Object.entries(nodes)) {
       for (const choice of node.choices ?? []) {
         if (choice.next && !nodes[choice.next]) {
-          problems.push(`${id}:${nodeId}: choice "${choice.id ?? choice.text}" points at missing node "${choice.next}"`)
+          problems.push(
+            `${id}:${nodeId}: choice "${choice.id ?? choice.text}" points at missing node "${choice.next}"`,
+          )
         }
       }
       if (node.nextDialogue && !known.has(node.nextDialogue)) {
@@ -212,7 +230,8 @@ export function dialogueProblems(docs: StoryDoc[]): string[] {
       }
     }
     for (const nodeId of Object.keys(nodes)) {
-      if (!reached.has(nodeId)) problems.push(`${id}:${nodeId}: no start, entry or choice reaches this node`)
+      if (!reached.has(nodeId))
+        problems.push(`${id}:${nodeId}: no start, entry or choice reaches this node`)
     }
   }
   return problems
@@ -270,7 +289,8 @@ export function codexProblems(docs: StoryDoc[]): string[] {
     }
     if (Array.isArray(node)) for (const item of node) walkEffects(item, key)
     else if (node && typeof node === 'object') {
-      for (const [nextKey, value] of Object.entries(node as Record<string, unknown>)) walkEffects(value, nextKey)
+      for (const [nextKey, value] of Object.entries(node as Record<string, unknown>))
+        walkEffects(value, nextKey)
     }
   }
   for (const doc of docs) walkEffects(doc.doc)
@@ -290,12 +310,15 @@ export function codexProblems(docs: StoryDoc[]): string[] {
     const category = entry.doc.category
     const unlockedBy = entry.doc.unlockedBy
     if ((category === 'place' || category === 'people') && !unlockedBy) {
-      problems.push(`${idOf(entry)}: a ${String(category)} entry is shown before the player learns it`)
+      problems.push(
+        `${idOf(entry)}: a ${String(category)} entry is shown before the player learns it`,
+      )
       continue
     }
     for (const fact of factsIn(unlockedBy)) {
       if (!facts.has(fact)) problems.push(`${idOf(entry)}: unlocks on missing fact "${fact}"`)
-      else if (!taught.has(fact)) problems.push(`${idOf(entry)}: unlocks on "${fact}", which no scene teaches`)
+      else if (!taught.has(fact))
+        problems.push(`${idOf(entry)}: unlocks on "${fact}", which no scene teaches`)
     }
   }
   return problems
@@ -440,7 +463,10 @@ export function contractProblems(docs: StoryDoc[]): string[] {
 
   for (const contract of forFolder(docs, 'contracts')) {
     const issuer = contract.doc.issuer as { kind?: string; id?: string } | undefined
-    if (!issuer?.id || (issuer.kind === 'character' ? !characters.has(issuer.id) : !factions.has(issuer.id))) {
+    if (
+      !issuer?.id ||
+      (issuer.kind === 'character' ? !characters.has(issuer.id) : !factions.has(issuer.id))
+    ) {
       problems.push(`${idOf(contract)}: issuer "${String(issuer?.id)}" does not exist`)
     }
     if (words(String(contract.doc.summary ?? '')) < 6) {
@@ -448,7 +474,8 @@ export function contractProblems(docs: StoryDoc[]): string[] {
     }
     const goal = (contract.doc.goal ?? {}) as Record<string, unknown>
     for (const item of (goal.goods as Array<{ item?: string }> | undefined) ?? []) {
-      if (item.item && !goods.has(item.item)) problems.push(`${idOf(contract)}: goal names missing good "${item.item}"`)
+      if (item.item && !goods.has(item.item))
+        problems.push(`${idOf(contract)}: goal names missing good "${item.item}"`)
     }
     if (typeof goal.destination === 'string' && !destinations.has(goal.destination)) {
       problems.push(`${idOf(contract)}: goal names missing destination "${goal.destination}"`)
@@ -493,9 +520,11 @@ export function castProblems(docs: StoryDoc[]): string[] {
     if (typeof dialogue === 'string' && !dialogues.has(dialogue)) {
       problems.push(`${id}: dialogue "${dialogue}" does not exist`)
     }
-    const wants = (character.doc.wants as Array<{ text?: string; stake?: string }> | undefined) ?? []
+    const wants =
+      (character.doc.wants as Array<{ text?: string; stake?: string }> | undefined) ?? []
     if (wants.length === 0) problems.push(`${id}: has no want to play`)
-    else if (wants.length < 2) problems.push(`${id}: has only one want; a person needs two ways to be moved`)
+    else if (wants.length < 2)
+      problems.push(`${id}: has only one want; a person needs two ways to be moved`)
     for (const want of wants) {
       if (words(String(want.stake ?? '')) < 2) {
         problems.push(`${id}: want "${String(want.text)}" has no stake`)
@@ -505,7 +534,8 @@ export function castProblems(docs: StoryDoc[]): string[] {
       problems.push(`${id}: has no limit (fear) to press against`)
     }
     for (const appearance of (character.doc.appearances as string[] | undefined) ?? []) {
-      if (!dialogues.has(appearance)) problems.push(`${id}: appearance "${appearance}" does not exist`)
+      if (!dialogues.has(appearance))
+        problems.push(`${id}: appearance "${appearance}" does not exist`)
     }
   }
   return problems
@@ -524,26 +554,35 @@ export function budgetProblems(docs: StoryDoc[]): string[] {
     ].join(' ')
     const count = words(scene)
     if (count > SCENE_WORD_BUDGET) {
-      problems.push(`${idOf(destination)}: ${count} scene words is over the ${SCENE_WORD_BUDGET}-word budget`)
+      problems.push(
+        `${idOf(destination)}: ${count} scene words is over the ${SCENE_WORD_BUDGET}-word budget`,
+      )
     }
     const cast = (destination.doc.cast as string[] | undefined) ?? []
     if (cast.length > CAST_BUDGET) {
-      problems.push(`${idOf(destination)}: ${cast.length} named people is over the ${CAST_BUDGET}-person budget`)
+      problems.push(
+        `${idOf(destination)}: ${cast.length} named people is over the ${CAST_BUDGET}-person budget`,
+      )
     }
   }
   for (const codex of forFolder(docs, 'codex')) {
     const count = words(String(codex.doc.text ?? ''))
     if (count > CODEX_WORD_BUDGET) {
-      problems.push(`${idOf(codex)}: ${count} codex words is over the ${CODEX_WORD_BUDGET}-word budget`)
+      problems.push(
+        `${idOf(codex)}: ${count} codex words is over the ${CODEX_WORD_BUDGET}-word budget`,
+      )
     }
   }
   for (const dialogue of forFolder(docs, 'dialogues')) {
     for (const [nodeId, node] of Object.entries(
-      (dialogue.doc.nodes as Record<string, { choices?: Array<{ text?: string }> }> | undefined) ?? {},
+      (dialogue.doc.nodes as Record<string, { choices?: Array<{ text?: string }> }> | undefined) ??
+        {},
     )) {
       const choices = node.choices ?? []
       if (choices.length > CHOICE_BUDGET) {
-        problems.push(`${idOf(dialogue)}:${nodeId}: ${choices.length} choices is over the ${CHOICE_BUDGET}-choice budget`)
+        problems.push(
+          `${idOf(dialogue)}:${nodeId}: ${choices.length} choices is over the ${CHOICE_BUDGET}-choice budget`,
+        )
       }
       for (const choice of choices) {
         const label = String(choice.text ?? '')
@@ -623,9 +662,10 @@ export function coverageProblems(docs: StoryDoc[]): string[] {
     })
     if (localAmbient.length < 2) problems.push(`${place}: fewer than two ambient observations`)
 
-    const localEvents = events.filter(
-      (event) =>
-        ((event.doc.scope as { destinations?: string[] } | undefined)?.destinations ?? []).includes(place),
+    const localEvents = events.filter((event) =>
+      ((event.doc.scope as { destinations?: string[] } | undefined)?.destinations ?? []).includes(
+        place,
+      ),
     )
     if (localEvents.length === 0) problems.push(`${place}: no event happens here`)
   }
@@ -635,9 +675,11 @@ export function coverageProblems(docs: StoryDoc[]): string[] {
   else {
     const nodes = (opening.doc.nodes as Record<string, { choices?: unknown[] }> | undefined) ?? {}
     const start = nodes[String(opening.doc.start)]
-    if (!start || (start.choices ?? []).length < 2) problems.push('the opening offers fewer than two ways in')
+    if (!start || (start.choices ?? []).length < 2)
+      problems.push('the opening offers fewer than two ways in')
     const openingText = JSON.stringify(opening.doc)
-    if (!/journal\.[a-z0-9.-]+/.test(openingText)) problems.push('the opening writes no journal entry')
+    if (!/journal\.[a-z0-9.-]+/.test(openingText))
+      problems.push('the opening writes no journal entry')
   }
   const openingNotes = journals.filter((journal) => idOf(journal).startsWith('journal.slice.aim'))
   if (openingNotes.length === 0) problems.push('the opening has no aim to record')

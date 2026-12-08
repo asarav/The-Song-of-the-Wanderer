@@ -18,7 +18,7 @@ import { openConflict } from '../conflict'
 import { commitCrime } from '../crime'
 import { openWild } from '../wild'
 import { grantPass, revokePass } from '../society/passes'
-import { createInitialState } from '../state'
+import { createInitialState, markArcPresented } from '../state'
 import {
   cloneState,
   CHARACTER_STATUSES,
@@ -119,7 +119,7 @@ function ensureCharacter(ctx: EffectContext, characterId: string): CharacterRunt
  * a bale goes over the side, and the arrival report says which cargo went.
  */
 export function pickCargoItem(
-  inventory: readonly { item: string; quantity: number; protected?: boolean }[],
+  inventory: readonly { item: string; quantity: number; protected?: boolean | undefined }[],
   isFragile: (item: string) => boolean = () => false,
 ): string | undefined {
   const candidates = inventory.filter((entry) => entry.quantity > 0 && !entry.protected)
@@ -163,10 +163,9 @@ function removeCargo(ctx: EffectContext, item: string, quantity: number, effect:
     }
     entry.quantity -= removable
     if (entry.quantity <= 0) {
-      ctx.state.player.inventory = ctx.state.player.inventory.filter(
-        (cargo) => cargo.item !== item,
-      )
+      ctx.state.player.inventory = ctx.state.player.inventory.filter((cargo) => cargo.item !== item)
     }
+    if (item === GRAIN_ITEM) refreshHunger(ctx)
     ctx.events.push({
       type: 'ItemChanged',
       item,
@@ -179,6 +178,18 @@ function removeCargo(ctx: EffectContext, item: string, quantity: number, effect:
 function inventoryQuantity(state: GameState, item: string): number {
   const entry = state.player.inventory.find((cargo) => cargo.item === item)
   return entry?.quantity ?? 0
+}
+
+/** The one cargo good that keeps hunger away when prepared Food reaches zero. */
+const GRAIN_ITEM = 'good.grain'
+
+/** Hunger means no Food and no grain reserve, not merely an empty prepared-food skin. */
+function refreshHunger(ctx: EffectContext): void {
+  if (ctx.state.player.food > 0) return
+  if (inventoryQuantity(ctx.state, GRAIN_ITEM) > 0) return
+  if (ctx.state.player.afflictions.some((entry) => entry.id === 'aff.hunger')) return
+  const add = EFFECT_ATOMS.affliction
+  if (add) add.apply({ id: 'aff.hunger', source: 'no food or grain left' }, ctx)
 }
 
 function usedCapacity(state: GameState, content: DslContent): number {
@@ -235,7 +246,9 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
       ctx.state.player.health = after
       ctx.events.push({ type: 'HealthChanged', delta: after - before, health: after })
       if (after - before !== delta) {
-        ctx.events.push(clampEvent('health', delta, after - before, 'health cannot leave its range'))
+        ctx.events.push(
+          clampEvent('health', delta, after - before, 'health cannot leave its range'),
+        )
       }
       // A choice can spend the last of the traveller's strength on the road. The journey
       // reads this flag after the scene ends and returns them to the last port.
@@ -254,12 +267,20 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
     apply: (payload, ctx) => {
       const { encounter } = payload as { encounter: string }
       if (ctx.state.narrative.conflict) {
-        ctx.events.push({ type: 'EffectSkipped', effect: 'conflict', reason: 'a scene is already open' })
+        ctx.events.push({
+          type: 'EffectSkipped',
+          effect: 'conflict',
+          reason: 'a scene is already open',
+        })
         return
       }
       const def = ctx.content.conflict(encounter)
       if (!def) {
-        ctx.events.push({ type: 'EffectSkipped', effect: 'conflict', reason: `no conflict ${encounter}` })
+        ctx.events.push({
+          type: 'EffectSkipped',
+          effect: 'conflict',
+          reason: `no conflict ${encounter}`,
+        })
         return
       }
       const opened = openConflict(ctx, def, (condition) =>
@@ -279,7 +300,11 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
     apply: (payload, ctx) => {
       const { place } = payload as { place: string }
       if (ctx.state.narrative.wild) {
-        ctx.events.push({ type: 'EffectSkipped', effect: 'wild', reason: 'a wild place is already open' })
+        ctx.events.push({
+          type: 'EffectSkipped',
+          effect: 'wild',
+          reason: 'a wild place is already open',
+        })
         return
       }
       const def = ctx.content.wild(place)
@@ -381,9 +406,7 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
       const existing = ctx.state.player.afflictions.find((entry) => entry.id === id)
       if (existing) return
       if (ctx.state.player.afflictions.length >= AFFLICTION_MAX) {
-        ctx.events.push(
-          clampEvent('affliction', 1, 0, 'too many afflictions are already active'),
-        )
+        ctx.events.push(clampEvent('affliction', 1, 0, 'too many afflictions are already active'))
         return
       }
       ctx.state.player.afflictions.push({
@@ -442,8 +465,7 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
           ctx.events.push(clampEvent('items', quantity, applied, 'not enough carrying capacity'))
         }
         if (applied > 0) {
-          const costPart =
-            cost === undefined ? undefined : Math.round((cost * applied) / quantity)
+          const costPart = cost === undefined ? undefined : Math.round((cost * applied) / quantity)
           if (entry) {
             entry.quantity += applied
             if (costPart !== undefined && entry.costBasis !== null) {
@@ -474,9 +496,7 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
     schema: z.object({ quantity: z.int().min(1) }).strict(),
     apply: (payload, ctx) => {
       const { quantity } = payload as { quantity: number }
-      const item = pickCargoItem(ctx.state.player.inventory, (id) =>
-        ctx.content.goodFragile(id),
-      )
+      const item = pickCargoItem(ctx.state.player.inventory, (id) => ctx.content.goodFragile(id))
       if (!item) {
         ctx.events.push(clampEvent('loseCargo', -quantity, 0, 'nothing in the hold to lose'))
         return
@@ -532,7 +552,9 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
         })
       }
       if (after - before !== delta) {
-        ctx.events.push(clampEvent(`relationship.${key}`, delta, after - before, 'dimension capped'))
+        ctx.events.push(
+          clampEvent(`relationship.${key}`, delta, after - before, 'dimension capped'),
+        )
       }
     },
   },
@@ -583,17 +605,16 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
       })
       .strict(),
     apply: (payload, ctx) => {
-      const { id, character, kind, owedBy, text, dueDay, pointOfNoReturnDays, fate } =
-        payload as {
-          id: string
-          character: string
-          kind: 'promise' | 'debt'
-          owedBy: 'player' | 'character'
-          text: string
-          dueDay?: number
-          pointOfNoReturnDays?: number
-          fate?: 'kept' | 'lost' | 'changed'
-        }
+      const { id, character, kind, owedBy, text, dueDay, pointOfNoReturnDays, fate } = payload as {
+        id: string
+        character: string
+        kind: 'promise' | 'debt'
+        owedBy: 'player' | 'character'
+        text: string
+        dueDay?: number
+        pointOfNoReturnDays?: number
+        fate?: 'kept' | 'lost' | 'changed'
+      }
       if (ctx.state.narrative.promises.some((entry) => entry.id === id)) return
       ctx.state.narrative.promises.push({
         id,
@@ -826,9 +847,7 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
         ...(def.pointOfNoReturnDays === undefined
           ? {}
           : { pointOfNoReturnDays: def.pointOfNoReturnDays }),
-        ...(def.postCollapseFate === undefined
-          ? {}
-          : { postCollapseFate: def.postCollapseFate }),
+        ...(def.postCollapseFate === undefined ? {} : { postCollapseFate: def.postCollapseFate }),
       }
       if (!acceptContract(ctx, contract, snapshot)) return
       applyEffects(def.onAccept ?? [], ctx)
@@ -1017,9 +1036,7 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
   },
 
   characterStatus: {
-    schema: z
-      .object({ character: z.string().min(1), status: z.enum(CHARACTER_STATUSES) })
-      .strict(),
+    schema: z.object({ character: z.string().min(1), status: z.enum(CHARACTER_STATUSES) }).strict(),
     apply: (payload, ctx) => {
       const { character, status } = payload as {
         character: string
@@ -1073,7 +1090,11 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
       })
       .strict(),
     apply: (payload, ctx) => {
-      const { destination, state: name, active = true } = payload as {
+      const {
+        destination,
+        state: name,
+        active = true,
+      } = payload as {
         destination: string
         state: string
         active?: boolean
@@ -1126,11 +1147,13 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
   },
 
   arc: {
-    schema: z.object({ arc: z.string().min(1), beat: z.string().min(1), owner: z.string().min(1) }).strict(),
+    schema: z
+      .object({ arc: z.string().min(1), beat: z.string().min(1), owner: z.string().min(1) })
+      .strict(),
     apply: (payload, ctx) => {
       const { arc, beat, owner } = payload as { arc: string; beat: string; owner: string }
       const existing = ctx.state.narrative.arcStates[arc]
-      ctx.state.narrative.arcStates[arc] = {
+      const runtime = {
         arc,
         owner: existing?.owner ?? owner,
         current: beat,
@@ -1139,6 +1162,8 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
         visibility: existing?.visibility ?? 'player-present',
         stranded: false,
       }
+      if (runtime.visibility === 'player-present') markArcPresented(runtime)
+      ctx.state.narrative.arcStates[arc] = runtime
       ctx.events.push({ type: 'ArcAdvanced', arc, beat })
     },
   },
@@ -1219,7 +1244,12 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
       })
       .strict(),
     apply: (payload, ctx) => {
-      const { character, fact, reliability = 0.6, detail } = payload as {
+      const {
+        character,
+        fact,
+        reliability = 0.6,
+        detail,
+      } = payload as {
         character: string
         fact: string
         reliability?: number
@@ -1229,7 +1259,11 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
       const belief = memory?.believes[fact]
       if (!memory || !memory.knows.includes(fact) || !belief) {
         // A character who does not hold the fact cannot repeat it.
-        ctx.events.push({ type: 'EffectSkipped', effect: 'tell', reason: 'the character does not know this' })
+        ctx.events.push({
+          type: 'EffectSkipped',
+          effect: 'tell',
+          reason: 'the character does not know this',
+        })
         return
       }
       ctx.state.knowledge.entries.push({
@@ -1359,7 +1393,10 @@ const effectSchemas: z.ZodType[] = Object.entries(EFFECT_ATOMS).map(([name, atom
 )
 
 export const effectSchema: z.ZodType<Effect> = z.lazy(
-  () => z.union(effectSchemas as unknown as [z.ZodType, ...z.ZodType[]]) as unknown as z.ZodType<Effect>,
+  () =>
+    z.union(
+      effectSchemas as unknown as [z.ZodType, ...z.ZodType[]],
+    ) as unknown as z.ZodType<Effect>,
 )
 
 export interface EffectParseResult {
@@ -1420,16 +1457,15 @@ function supplyChanged(which: 'food' | 'water', delta: number, ctx: EffectContex
   const after = Math.min(SUPPLY_MAX, Math.max(0, before + delta))
   ctx.state.player[which] = after
   if (after - before !== delta) {
-    ctx.events.push(
-      clampEvent(which, delta, after - before, `${which} cannot leave its range`),
-    )
+    ctx.events.push(clampEvent(which, delta, after - before, `${which} cannot leave its range`))
   }
 
   if (after === 0 && before > 0) {
-    const id = which === 'food' ? 'aff.hunger' : 'aff.thirst'
-    const already = ctx.state.player.afflictions.some((entry) => entry.id === id)
-    const add = EFFECT_ATOMS.affliction
-    if (!already && add) add.apply({ id, source: 'the road' }, ctx)
+    if (which === 'food') refreshHunger(ctx)
+    else if (!ctx.state.player.afflictions.some((entry) => entry.id === 'aff.thirst')) {
+      const add = EFFECT_ATOMS.affliction
+      if (add) add.apply({ id: 'aff.thirst', source: 'the road' }, ctx)
+    }
   }
   // Health is lost by an authored outcome, never by this supply arithmetic. The
   // condition is the stake; it is up to a scene to say what it costs.

@@ -11,6 +11,7 @@ import {
   deriveRegionalMap,
   deriveTravelMap,
   deriveWorldMap,
+  inLocalWater,
 } from './map'
 
 const index = testContent()
@@ -49,6 +50,42 @@ describe('deriveLocalMap', () => {
 
     expect(view?.marks.find((mark) => mark.id === 'act.ugarit.market')?.art).toBe(
       'art.ugarit.market',
+    )
+  })
+
+  it('carries the authored water and keeps its outline closed', () => {
+    const view = deriveLocalMap(state(['dest.ugarit'], []), index)
+
+    expect(view?.water).toMatchObject({ kind: 'sea', name: 'The test sea' })
+    expect(view?.water?.shape).toHaveLength(5)
+    expect(view?.water?.outline).toContain('C')
+    expect(inLocalWater(view!.water!, { x: 20, y: 95 })).toBe(true)
+    expect(inLocalWater(view!.water!, { x: 20, y: 20 })).toBe(false)
+  })
+
+  it('reads the quarter plan from its water and ground', () => {
+    const game = state(['dest.ugarit'], [])
+    expect(deriveLocalMap(game, index)?.layout).toBe('coastal')
+
+    const ugarit = index.destinations.get('dest.ugarit')
+    if (!ugarit?.localMap?.water) throw new Error('the test port must have water')
+    const riverDestinations = new Map(index.destinations)
+    riverDestinations.set('dest.ugarit', {
+      ...ugarit,
+      localMap: {
+        water: { ...ugarit.localMap.water, kind: 'river' },
+      },
+    })
+    expect(deriveLocalMap(game, { ...index, destinations: riverDestinations })?.layout).toBe(
+      'river',
+    )
+
+    const highlandDestinations = new Map(index.destinations)
+    const highland = { ...ugarit }
+    delete highland.localMap
+    highlandDestinations.set('dest.ugarit', highland)
+    expect(deriveLocalMap(game, { ...index, destinations: highlandDestinations })?.layout).toBe(
+      'highland',
     )
   })
 
@@ -193,10 +230,7 @@ describe('deriveWorldMap', () => {
   })
 
   it('reads a known crossing from the end the traveller is standing on', () => {
-    const game = state(
-      ['dest.ugarit', 'dest.cyprus'],
-      ['route.ugarit-cyprus'],
-    )
+    const game = state(['dest.ugarit', 'dest.cyprus'], ['route.ugarit-cyprus'])
     game.player.location = 'dest.cyprus'
     const view = deriveWorldMap(game, index)
     const crossing = view.routes.find((route) => route.id === 'route.ugarit-cyprus')
@@ -224,9 +258,12 @@ describe('deriveWorldMap', () => {
       const crossing = view.routes.find((entry) => entry.id === route.id)
       expect(crossing?.days).toBe(13)
     } finally {
-      route.distance = previousDistance
+      if (previousDistance === undefined) delete route.distance
+      else route.distance = previousDistance
       route.modes.forEach((mode, position) => {
-        ;(mode as { pace?: number }).pace = previousPace[position]
+        const pace = previousPace[position]
+        if (pace === undefined) delete (mode as { pace?: number }).pace
+        else (mode as { pace?: number }).pace = pace
       })
     }
   })

@@ -4,15 +4,32 @@
   "contentVersion": 1,
   "name": "Pylos",
   "kind": "port",
+  "size": "large",
   "art": "art.pylos.hero",
   "region": "region.aegean",
   "intro": "The palace sits inland from a bay that is almost a lake, on a ridge above olive trees and a road that turns before it reaches the sea. From the gate you can see the whole Messenian plain; from the archive you can see only the next tablet. The kingdom is small and carefully counted. Oil, perfume, wool, bronze and barley move through storerooms that smell of clay and cedar. A scribe writes down a flock of sheep while the shepherd waits, and neither of them thinks this is strange. \n\nAt the harbor below, a ship from Knossos is unloading. The master says the crossing was easy. The man beside him does not look up.",
-  "languages": [
-    "lang.mycenean-greek"
-  ],
+  "languages": ["lang.mycenean-greek"],
   "mapPosition": {
     "x": 52.66,
     "y": 40.53
+  },
+  "localMap": {
+    "water": {
+      "kind": "sea",
+      "name": "The bay below Pylos",
+      "shape": [
+        { "x": 0, "y": 58 },
+        { "x": 18, "y": 62 },
+        { "x": 34, "y": 70 },
+        { "x": 52, "y": 80 },
+        { "x": 74, "y": 84 },
+        { "x": 100, "y": 85 },
+        { "x": 128, "y": 88 },
+        { "x": 150, "y": 86 },
+        { "x": 150, "y": 100 },
+        { "x": 0, "y": 100 }
+      ]
+    }
   },
   "cast": [
     "char.pylos.echephron",
@@ -27,41 +44,35 @@
       "kind": "palace",
       "description": "A megaron above the plain, an archive of tablets, and a road that turns down toward the bay.",
       "actions": [],
+      "mapPosition": { "x": 58, "y": 32 },
       "art": "art.pylos.palace",
-      "cast": [
-        "char.pylos.nestor"
-      ]
+      "cast": ["char.pylos.nestor"]
     },
     {
       "id": "act.pylos.harbour",
       "name": "The bay landing",
       "kind": "harbour",
       "description": "A sheltered bay, a beach for drawing up hulls, and a passage clerk with a tablet and no shade.",
-      "actions": [
-        "passage",
-        "trade"
-      ],
+      "actions": ["passage", "trade"],
+      "mapPosition": { "x": 16, "y": 71 },
       "art": "art.pylos.harbour",
-      "cast": [
-        "char.pylos.klymene",
-        "char.pylos.thrasymedes"
-      ]
+      "cast": ["char.pylos.klymene", "char.pylos.thrasymedes"]
     },
     {
       "id": "act.pylos.archive",
       "name": "The record room",
       "kind": "archive",
       "description": "Rows of clay tablets set in baskets, each basket tagged with a place and a month. A scribe reads with a stylus in one hand.",
+      "mapPosition": { "x": 28, "y": 58 },
       "art": "art.pylos.archive",
-      "cast": [
-        "char.pylos.echephron"
-      ]
+      "cast": ["char.pylos.echephron"]
     },
     {
       "id": "act.pylos.temple",
       "name": "The bay shrine",
       "kind": "temple",
       "description": "A shrine above the bay with a view of every sail. Offerings are weighed before they are left.",
+      "mapPosition": { "x": 66, "y": 56 },
       "art": "art.pylos.temple"
     }
   ],
@@ -90,10 +101,7 @@
       }
     ]
   },
-  "routes": [
-    "route.knossos-pylos",
-    "route.pylos-mycenae"
-  ],
+  "routes": ["route.knossos-pylos", "route.pylos-mycenae"],
   "onArrival": "evt.pylos.arrival",
   "provenance": {
     "confidence": "documented",
@@ -104,14 +112,9 @@
     ],
     "notes": "The palace, archive and palatial economy are documented. The harbor scene and prices are authored for play."
   },
-  "cultures": [
-    "culture.aegean.palace"
-  ],
+  "cultures": ["culture.aegean.palace"],
   "currency": "currency.silver-levant",
-  "beatArt": [
-    "art.pylos.hero",
-    "art.pylos.landing"
-  ],
+  "beatArt": ["art.pylos.hero", "art.pylos.landing"],
   "day": {
     "events": [
       {
@@ -137,9 +140,7 @@
         "weight": 1
       }
     ],
-    "beatArt": [
-      "art.land.levant"
-    ]
+    "beatArt": ["art.land.levant"]
   },
   "geo": {
     "lon": 21.7,

@@ -13,9 +13,7 @@
         "tier": "basic"
       }
     },
-    "knownDestinations": [
-      "dest.ugarit"
-    ],
+    "knownDestinations": ["dest.ugarit"],
     "knownRoutes": [],
     "inventory": [
       {

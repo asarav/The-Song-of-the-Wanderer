@@ -7,11 +7,7 @@
   "description": "The slope comes down across the track, and three men are waiting on the high side.",
   "archetype": "archetype.ambush",
   "variant": "rockslide",
-  "ground": [
-    "road",
-    "river",
-    "pass"
-  ],
+  "ground": ["road", "river", "pass"],
   "placement": "scripted",
   "conditions": {
     "any": [
@@ -33,11 +29,7 @@
   "major": false,
   "cooldownDays": 3,
   "pool": "road",
-  "tags": [
-    "road",
-    "ambush",
-    "thread"
-  ],
+  "tags": ["road", "ambush", "thread"],
   "scene": "dlg.road.ambush",
   "sceneNode": "rockslide",
   "place": "anywhere",
@@ -45,9 +37,7 @@
   "effects": [],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Late Bronze Age road danger, general"
-    ],
+    "sources": ["Late Bronze Age road danger, general"],
     "notes": "A staged rockslide is invented; only the existence of road danger is historical."
   }
 }

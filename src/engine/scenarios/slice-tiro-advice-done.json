@@ -13,13 +13,8 @@
         "tier": "basic"
       }
     },
-    "knownDestinations": [
-      "dest.ugarit",
-      "dest.cyprus"
-    ],
-    "knownRoutes": [
-      "route.ugarit-cyprus"
-    ],
+    "knownDestinations": ["dest.ugarit", "dest.cyprus"],
+    "knownRoutes": ["route.ugarit-cyprus"],
     "inventory": [
       {
         "item": "good.grain",

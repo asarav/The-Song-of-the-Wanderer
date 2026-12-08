@@ -4,23 +4,11 @@
   "contentVersion": 1,
   "name": "The Levantine coast",
   "climate": "climate.levant-coast",
-  "cultures": [
-    "culture.levant.coastal",
-    "culture.syria.emar"
-  ],
-  "languages": [
-    "lang.akkadian",
-    "lang.ugaritic",
-    "lang.canaanite"
-  ],
+  "cultures": ["culture.levant.coastal", "culture.syria.emar"],
+  "languages": ["lang.akkadian", "lang.ugaritic", "lang.canaanite"],
   "tradeLanguage": "lang.akkadian",
   "economy": "economy.levant-coast",
-  "destinations": [
-    "dest.ugarit",
-    "dest.emar",
-    "dest.byblos",
-    "dest.kadesh"
-  ],
+  "destinations": ["dest.ugarit", "dest.emar", "dest.byblos", "dest.kadesh"],
   "routes": [
     "route.ugarit-cyprus",
     "route.ugarit-emar",
@@ -35,9 +23,7 @@
   "mapRadius": 30,
   "provenance": {
     "confidence": "strongly-supported",
-    "sources": [
-      "Late Bronze Age Levantine coastal polities, general"
-    ],
+    "sources": ["Late Bronze Age Levantine coastal polities, general"],
     "notes": "A region for the slice: one harbor city and its sea road, not a political map."
   },
   "geoBounds": {

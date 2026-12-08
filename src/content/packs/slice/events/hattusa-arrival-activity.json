@@ -6,9 +6,7 @@
   "title": "Cold on the plateau",
   "description": "The wind comes off the plateau with nothing to stop it. At the gate a guard in a heavy cloak looks at your sandals, then at your hands, then lets you through without a word.",
   "scope": {
-    "destinations": [
-      "dest.hattusa"
-    ]
+    "destinations": ["dest.hattusa"]
   },
   "conditions": {
     "all": [
@@ -23,11 +21,7 @@
   "major": false,
   "once": true,
   "pool": "arrival",
-  "tags": [
-    "act1",
-    "hattusa",
-    "arrival"
-  ],
+  "tags": ["act1", "hattusa", "arrival"],
   "effects": [
     {
       "flag": "act1.arrival.hattusa"
@@ -35,9 +29,7 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 destination dossier, general"
-    ],
+    "sources": ["M9 destination dossier, general"],
     "notes": "Destination-specific arrival activity for Hattusa; invented for play."
   }
 }

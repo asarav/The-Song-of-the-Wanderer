@@ -40,7 +40,10 @@ export interface DslContent {
   hasCharacter(id: string): boolean
   characterHome(id: string): string | undefined
   /** The faction, household or person a character's authored allegiance names. */
-  characterAllegiance(id: string, kind: 'loyalty' | 'debt' | 'fear' | 'affection'): string | undefined
+  characterAllegiance(
+    id: string,
+    kind: 'loyalty' | 'debt' | 'fear' | 'affection',
+  ): string | undefined
   routeExists(id: string): boolean
   /** Both authored ends of a route, or undefined for an unknown route. */
   routeEnds(id: string): { from: string; to: string } | undefined
@@ -59,9 +62,9 @@ export interface DslContent {
   /** Related languages and their mutual intelligibility, if the content authored any. */
   languageRelated(id: string): readonly { language: string; intelligibility: number }[]
   /** XP thresholds for one language; absent when the language uses the default table. */
-  languageThresholds(id: string):
-    | { basic: number; conversational: number; fluent: number; deep: number }
-    | undefined
+  languageThresholds(
+    id: string,
+  ): { basic: number; conversational: number; fluent: number; deep: number } | undefined
   /** Exposure learning for one language; null when the language teaches by study only. */
   languageExposure(id: string): { xpPerDay: number; cap: number } | null
   /** The languages spoken at a destination; empty while on a route. */
@@ -85,20 +88,15 @@ export interface DslContent {
   /** An object's authored starting placement, before any saved override. */
   objectInitial(
     id: string,
-  ): { holder?: ObjectHolder; location?: string } | undefined
+  ): { holder?: ObjectHolder | undefined; location?: string | undefined } | undefined
 }
 
 export interface ObjectHolder {
   kind: 'player' | 'character' | 'faction' | 'place'
-  id?: string
+  id?: string | undefined
 }
 
-export type ContractKind =
-  | 'delivery'
-  | 'procurement'
-  | 'escort'
-  | 'letter'
-  | 'find-buyer'
+export type ContractKind = 'delivery' | 'procurement' | 'escort' | 'letter' | 'find-buyer'
 
 export type ContractGoal =
   | { goods: { item: string; quantity: number }[]; destination: string; recipient: string }
@@ -107,23 +105,23 @@ export type ContractGoal =
   | { goods: { item: string; quantity: number }[]; buyer: string; destination: string }
 
 export interface ContractTermRule {
-  when?: Condition
+  when?: Condition | undefined
   reward: number
   deadlineDays: number
-  penalty?: number
+  penalty?: number | undefined
 }
 
 interface ContractRuleBase {
   id: string
   issuer: { kind: 'faction' | 'character'; id: string }
   /** Days from acceptance after which an open contract fails (ADR-0054). */
-  pointOfNoReturnDays?: number
+  pointOfNoReturnDays?: number | undefined
   /** How it comes out of the collapse (ADR-0056). */
-  postCollapseFate?: 'kept' | 'lost' | 'changed'
+  postCollapseFate?: 'kept' | 'lost' | 'changed' | undefined
   terms: readonly ContractTermRule[]
-  onAccept?: readonly Effect[]
-  onComplete?: readonly Effect[]
-  onFail?: readonly Effect[]
+  onAccept?: readonly Effect[] | undefined
+  onComplete?: readonly Effect[] | undefined
+  onFail?: readonly Effect[] | undefined
 }
 
 /** The authored shape the contract ledger and the DSL are allowed to read. */
@@ -284,7 +282,7 @@ export type Effect =
         text: string
         dueDay?: number
         /** Days from opening after which the promise fails (ADR-0054). */
-        pointOfNoReturnDays?: number
+        pointOfNoReturnDays?: number | undefined
         /** How it comes out of the collapse (ADR-0056). */
         fate?: 'kept' | 'lost' | 'changed'
       }

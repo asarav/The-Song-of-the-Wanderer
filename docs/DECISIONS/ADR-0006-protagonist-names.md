@@ -28,7 +28,7 @@ The historical risk is not the spellings; it is asserting that they are the same
    `name.aegean.ema-a2`. The id is the technical key used by fixtures, tools and tests;
    the persisted field stores the display form. Every new game fixes `identity.selfName`
    to `e-ma-a₂`; no name is entered by the player (amended 2026-11-26).
-3. The reconstructed form (*Ermahas* / *Hermahas*) is a scholarly gloss for the dossier
+3. The reconstructed form (_Ermahas_ / _Hermahas_) is a scholarly gloss for the dossier
    and codex only. No character in 1230 BCE says it.
 4. The theonym in the tablets is `documented` and cited. Its identification with later
    Hermes is `strongly-supported` and must be attributed ("read as…"), never asserted in

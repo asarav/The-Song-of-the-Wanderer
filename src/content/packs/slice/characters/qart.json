@@ -5,17 +5,11 @@
   "name": "Qart",
   "culture": "culture.levant.canaanite",
   "pronunciation": "kart",
-  "languages": [
-    "lang.canaanite"
-  ],
+  "languages": ["lang.canaanite"],
   "home": "dest.byblos",
   "tier": "local",
-  "roles": [
-    "porter"
-  ],
-  "presence": [
-    "dest.byblos"
-  ],
+  "roles": ["porter"],
+  "presence": ["dest.byblos"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],

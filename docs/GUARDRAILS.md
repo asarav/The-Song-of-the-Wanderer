@@ -1,6 +1,6 @@
 # Guardrails
 
-**Status:** current · 2026-12-07
+**Status:** current · 2026-12-08
 **Direction:** [DIRECTION](DIRECTION.md)
 
 A gate earns its place only if it protects the map cockpit, generated travel or plain
@@ -18,10 +18,34 @@ is amended and what is gone.
   `pnpm model:check`, `pnpm price:check`.
 - **Canon and history.** `pnpm canon:check`; a claim carries provenance.
 - **Docs coherence.** `pnpm docs:check`.
-- **Accessibility baseline.** `pnpm ui:check`.
+- **Exact optional properties.** `tsconfig.json` sets `exactOptionalPropertyTypes`, so a
+  property declared `x?: T` cannot be handed an explicit `undefined`; a shape that really
+  carries absence declares `x?: T | undefined`. `pnpm typecheck` is the gate.
+- **Accessibility baseline.** `pnpm ui:a11y` renders the shipped title and every measured
+  gameplay screen at 1280/768 and asserts language, title, one main landmark, headings,
+  image alt text, control names, unique ids, ARIA references and hidden-focus rules.
+- **Text contrast.** The same run resolves each visible text run's colour against its
+  painted background — ancestor layers composited, gradient stops read from the computed
+  `background-image` and the worst stop deciding — and fails anything below WCAG AA (4.5:1
+  for body text, 3:1 from 24px or 18.66px bold). It reads at rest and again with `:hover`
+  and `:focus-visible` forced on each visible control (`CSS.forcePseudoState`), so a state
+  colour is measured rather than assumed; a finding names the state it was read in.
+  Disabled controls are exempt; art that cannot be resolved to a colour is counted
+  separately rather than assumed safe. Current run: 18 surfaces, 637 text pairs at rest
+  plus 462 state pairs over 197 controls, 0 unresolved, 0 findings.
+- **Formatting.** `pnpm format:check` runs Prettier over the maintained tree and fails on
+  any unformatted source, document, config or authored data; generated folders, candidate
+  art and the lockfile are excluded.
 - **Art and audio ownership.** One plate component; portraits, good thumbnails and
   map-place thumbnails share the one art-frame surface; no direct sized images or
   unowned audio.
+- **Art palette ownership.** `art:ownership` derives a hue, chroma, value, warm/cool,
+  bright-edge and light-direction band for each scene type from the 265 shipped plates
+  in `public/art`, pins the image and mapping digests, and fails a plate or candidate
+  outside its band. The scene types are day exterior, water, interior, night, portrait
+  and the separate good-thumbnail band. The four repaint candidates live only under
+  `tools/fixtures/art-ownership/quarantine/`; `public/art` must contain exactly the
+  approved catalog. See ADR-0077.
 - **One surface owner.** Every named surface token has exactly one `background`
   rule, and a named surface may not add a literal background, pseudo-element scrim or
   inset surface shadow. No `filter`, `backdrop-filter`, blend mode or overlay layer may sit
@@ -30,10 +54,12 @@ is amended and what is gone.
 
 ## 2. Amended
 
-- **UI budgets and surface ownership.** Measure seven surfaces: the map cockpit, a
-  crossing, the four dedicated ledgers (Journal, People, Caravan, Settings) and a scene.
-  The place card is read through the map's card seam, and the market is a reading inside
-  the cockpit, never a budgeted screen. The fifteen-screen fold and every old port/place
+- **UI budgets and surface ownership.** Measure eight surfaces: the map cockpit, a
+  crossing, the four dedicated ledgers (Journal, People, Caravan, Settings), a scene and
+  the Roads passage sheet in its own-pace plus scheduled state. The Roads measurement is
+  its panel's content/visible fit ratio, so a clipped or internally scrolling two-section
+  list fails at 1280 and 768. The place card is read through the map's card seam, and the
+  market is a reading inside the cockpit, never a budgeted screen. The fifteen-screen fold and every old port/place
   page ceiling are retired. `ui:check` also fails a second palette block, a retired
   `.backdrop-wash` or `.backdrop-grain`, any CSS filter or blend, a title pseudo-scrim,
   a named surface with a non-token background or pseudo overlay, the chart frame also
@@ -49,6 +75,13 @@ is amended and what is gone.
   provenance contract; travel stops are no longer required to carry a fixed event.
 - **Map check.** Keep projection and place-mark alignment; add the coast, river,
   terrain and fog assertions from M9d.
+- **Art ownership.** Keep `content/art-scene-types.json` complete for all 265 plates and
+  `content/art-ownership.json` derived from the shipped pixels. A changed image or
+  classification must be reviewed and re-derived; a shipped plate that fails its own
+  band is a derivation bug to correct, not a reason to widen the band. The reject-rule
+  fixtures carry the non-palette defects from the repaints: signature, metal hinges,
+  chimney, lateen sail, gull on water, plus the teapot lamp, misdirected pour and
+  disembodied limb supplemental cases.
 
 ## 3. Retired
 
@@ -68,7 +101,8 @@ lands; until then the gap is reported in `STATUS.md`, not counted as passed.
   sentence ceilings, probe-only nodes, comparisons and two passages that open with the
   same five words. A duplicated opening is an error and fails the gate.
 - `map:accuracy` — authored coast, terrain, river, place and mark alignment,
-  distance scale and fog grid.
+  distance scale and fog grid; a quay must meet its water, no land footprint may enter
+  water, and no authored shoreline or field may regress to a hard corner.
 - `road:audit` — distance and pace produce days; every leg draws one to two variants;
   no fixed waypoint stop; patrol only near and conditional.
 - `story:audit` — no template echo or placeholder and no British spelling in
@@ -84,10 +118,27 @@ lands; until then the gap is reported in `STATUS.md`, not counted as passed.
   no retired page gate survives. It also fails a declared screen id with no caller, a
   retired screen id in the store or the budgets, a second reading of one building, or a
   full-stage market.
+- `art:ownership` — every shipped plate is classified into one scene type and sits inside
+  that type's derived hue distribution, chroma, value structure, warm/cool, bright-edge
+  and light-direction band; the catalog and `public/art` inventory match exactly; the
+  four repaint fixtures are quarantined outside `public/art` and all fail with a named
+  measure; every documented reject rule has a fixture and a measured region. It runs in
+  `pnpm check`, preflight and CI, and `guardrail-audit` counts it.
+
+- **Save-hop evidence.** Every authored fixture in `src/engine/save/__fixtures__`
+  deserializes through the whole chain to the current format, and every version without a
+  fixture carries a recorded reason that names its own hop; both directions are asserted by
+  `src/engine/save/contract.test.ts` and tabled in `docs/save-hop-evidence.md`. A bare state
+  blob with no envelope is excluded by name, not by prose.
+- **Capture evidence index.** The three capture runners (`pnpm ui:capture`,
+  `pnpm roads:capture`, `pnpm local:capture`) write one
+  `docs/playtests/plan-v12/capture-index.{json,md}` naming the claim each image proves, so a
+  citation points at the index rather than a folder.
 
 ## 5. Run order
 
 As each audit lands, it joins `pnpm check` in this order: `guardrail-audit`,
-`map:accuracy`, `road:audit`, `explore:audit`, `story:audit`. A gate that cannot
-pass without a human review is reported as a named gap, not silently skipped.
-Preflight runs the gates that exist, never a promised one.
+`art:ownership`, `map:accuracy`, `road:audit`, `explore:audit`, `story:audit`. The full gate also
+runs `ui:a11y` and `format:check`; both run in CI and preflight. A gate that cannot pass without a
+human review is reported as a named gap, not silently skipped. Preflight runs the gates that exist,
+never a promised one.

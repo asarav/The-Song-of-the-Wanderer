@@ -5,14 +5,10 @@
   "name": "Echephron",
   "pronunciation": "eh-KEH-fron",
   "culture": "culture.aegean.palace",
-  "languages": [
-    "lang.mycenean-greek"
-  ],
+  "languages": ["lang.mycenean-greek"],
   "home": "dest.pylos",
   "tier": "recurring",
-  "roles": [
-    "palace scribe"
-  ],
+  "roles": ["palace scribe"],
   "dialogue": "dlg.pylos.echephron",
   "wants": [
     {
@@ -22,22 +18,13 @@
       "scene": "dlg.pylos.echephron"
     }
   ],
-  "fears": [
-    "the monthly reading will show his record false"
-  ],
+  "fears": ["the monthly reading will show his record false"],
   "contradiction": "He writes the bay’s record and trusts the bay more than the tablet.",
   "voice": {
     "register": "Palace scribe: quiet, precise, distrusts the summary.",
-    "address": [
-      "you"
-    ],
-    "tics": [
-      "checking a tablet already checked"
-    ],
-    "avoid": [
-      "grand statements",
-      "confession"
-    ],
+    "address": ["you"],
+    "tics": ["checking a tablet already checked"],
+    "avoid": ["grand statements", "confession"],
     "sampleLines": [
       "The bay does not write. I write the bay.",
       "Two names, one cargo, one fee.",
@@ -46,18 +33,13 @@
     "maxSentenceWords": 20
   },
   "ties": [],
-  "presence": [
-    "dest.pylos"
-  ],
+  "presence": ["dest.pylos"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],
     "notes": "Invented recurring palace scribe at dest.pylos; supports the M9 road texture."
   },
-  "appearances": [
-    "dlg.pylos.echephron",
-    "dlg.pylos.echephron.again"
-  ],
+  "appearances": ["dlg.pylos.echephron", "dlg.pylos.echephron.again"],
   "art": "art.pylos.echephron",
   "appearance": "A palace scribe of forty, dark hair tied back at the nape with a leather cord, a short beard, a coarse fringed heavy wool tunic pinned at both shoulders with bone toggles and a broad woven sash, one hand resting on a basket of clay tablets."
 }

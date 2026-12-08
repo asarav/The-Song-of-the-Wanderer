@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.cyprus.kinyras.meeting
+dialogue: { { dialogue } }
 ---
 
 # dlg.cyprus.kinyras.meeting — conversation card

@@ -7,11 +7,7 @@
   "description": "A man turns an empty cup in the shade and tells you where the next water is.",
   "archetype": "archetype.water",
   "variant": "dry-well",
-  "ground": [
-    "road",
-    "river",
-    "pass"
-  ],
+  "ground": ["road", "river", "pass"],
   "conditions": {
     "all": []
   },
@@ -19,10 +15,7 @@
   "major": false,
   "cooldownDays": 3,
   "pool": "road",
-  "tags": [
-    "water",
-    "thirst"
-  ],
+  "tags": ["water", "thirst"],
   "scene": "dlg.road.water",
   "sceneNode": "dry-well",
   "place": "anywhere",

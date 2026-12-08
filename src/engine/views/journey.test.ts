@@ -58,6 +58,7 @@ describe('deriveJourney', () => {
       healthMax: 8,
       food: 4,
       water: 4,
+      grain: 0,
       supplyMax: 12,
       legs: [
         {

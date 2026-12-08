@@ -38,14 +38,10 @@ export function readNameTone(storage?: Pick<Storage, 'getItem'> | null): boolean
 }
 
 export function normalizeTextSize(value: unknown): TextSize {
-  return TEXT_SIZES.some((size) => size.id === value)
-    ? (value as TextSize)
-    : DEFAULT_TEXT_SIZE
+  return TEXT_SIZES.some((size) => size.id === value) ? (value as TextSize) : DEFAULT_TEXT_SIZE
 }
 
-export function readTextSize(
-  storage?: Pick<Storage, 'getItem'> | null,
-): TextSize {
+export function readTextSize(storage?: Pick<Storage, 'getItem'> | null): TextSize {
   if (!storage) return DEFAULT_TEXT_SIZE
   try {
     return normalizeTextSize(storage.getItem(TEXT_SIZE_KEY))
@@ -58,9 +54,7 @@ export function normalizeAudioMuted(value: unknown): boolean {
   return value === 'true'
 }
 
-export function readAudioMuted(
-  storage?: Pick<Storage, 'getItem'> | null,
-): boolean {
+export function readAudioMuted(storage?: Pick<Storage, 'getItem'> | null): boolean {
   if (!storage) return DEFAULT_AUDIO_MUTED
   try {
     return normalizeAudioMuted(storage.getItem(AUDIO_MUTED_KEY))

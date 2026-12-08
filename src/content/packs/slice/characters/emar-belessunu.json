@@ -35,7 +35,10 @@
   "voice": {
     "register": "Low and measured, with the singer's habit of letting a phrase finish before answering.",
     "address": ["you"],
-    "tics": ["turning a lamp wick down without putting it out", "tapping two fingers on the drum frame"],
+    "tics": [
+      "turning a lamp wick down without putting it out",
+      "tapping two fingers on the drum frame"
+    ],
     "avoid": ["prophecy", "comfort"],
     "sampleLines": [
       "The smoke goes up whether or not anyone is counting.",
@@ -44,10 +47,7 @@
     ],
     "maxSentenceWords": 28
   },
-  "knowledge": [
-    { "fact": "emar.temple-keeps-its-own-count" },
-    { "fact": "emar.two-kings" }
-  ],
+  "knowledge": [{ "fact": "emar.temple-keeps-its-own-count" }, { "fact": "emar.two-kings" }],
   "appearances": ["dlg.emar.belessunu.temple"],
   "appearance": "A temple singer in her thirties, long dark hair loose under a fringed veil, a wide fringed mantle over a patterned sheath dress held by two bone pins, a faience bead collar, hoop earrings and a small frame drum held against one palm, oil lamps and offering smoke behind her."
 }

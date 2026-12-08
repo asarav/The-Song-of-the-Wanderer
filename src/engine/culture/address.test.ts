@@ -14,9 +14,19 @@ const forms = {
       'culture.test',
       {
         address: [
-          { id: 'address.test.stranger', audience: 'stranger', text: 'A stranger.', register: 'plain' },
+          {
+            id: 'address.test.stranger',
+            audience: 'stranger',
+            text: 'A stranger.',
+            register: 'plain',
+          },
           { id: 'address.test.guest', audience: 'guest', text: 'A guest.', register: 'formal' },
-          { id: 'address.test.household', audience: 'household', text: 'One of ours.', register: 'familiar' },
+          {
+            id: 'address.test.household',
+            audience: 'household',
+            text: 'One of ours.',
+            register: 'familiar',
+          },
         ],
       },
     ],

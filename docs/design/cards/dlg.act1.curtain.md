@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.act1.curtain
+dialogue: { { dialogue } }
 ---
 
 # dlg.act1.curtain — conversation card

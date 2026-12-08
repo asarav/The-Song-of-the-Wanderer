@@ -279,6 +279,7 @@ const samples: Record<EntityFolder, Record<string, unknown>> = {
     id: 'dest.test',
     name: 'A test port',
     kind: 'port',
+    size: 'large',
     region: 'region.test',
     intro: 'A harbour of merchants and scribes.',
     cast: [],

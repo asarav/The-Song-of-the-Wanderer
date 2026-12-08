@@ -7,10 +7,7 @@ const doc = buildSchemaDocument()
 function resolvePointer(pointer: string): unknown {
   const prefix = '#/$defs/'
   if (!pointer.startsWith(prefix)) return undefined
-  const key = pointer
-    .slice(prefix.length)
-    .replaceAll('~1', '/')
-    .replaceAll('~0', '~')
+  const key = pointer.slice(prefix.length).replaceAll('~1', '/').replaceAll('~0', '~')
   return doc.$defs[key]
 }
 

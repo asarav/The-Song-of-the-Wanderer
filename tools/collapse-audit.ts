@@ -137,8 +137,10 @@ for (const collapse of collapses) {
       bad(`${collapse.id} lost the record of ${thread.thread}`)
       continue
     }
-    if (thread.fate === 'kept' && contract.status === 'failed') bad(`${collapse.id} broke a kept thread`)
-    if (thread.fate === 'lost' && contract.status !== 'failed') bad(`${collapse.id} kept a lost thread`)
+    if (thread.fate === 'kept' && contract.status === 'failed')
+      bad(`${collapse.id} broke a kept thread`)
+    if (thread.fate === 'lost' && contract.status !== 'failed')
+      bad(`${collapse.id} kept a lost thread`)
     if (thread.fate === 'changed' && !after.player.flags[`collapse.changed:${thread.thread}`]) {
       bad(`${collapse.id} changed a thread without its flag`)
     }
@@ -173,9 +175,7 @@ const pinned = Object.fromEntries(
       loses: collapse.loses,
       scatters: collapse.scatters,
       reforms: collapse.reforms,
-      threads: Object.fromEntries(
-        collapse.threads.map((thread) => [thread.thread, thread.fate]),
-      ),
+      threads: Object.fromEntries(collapse.threads.map((thread) => [thread.thread, thread.fate])),
     },
   ]),
 )

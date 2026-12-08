@@ -1,7 +1,13 @@
 ---
 id: m9-inland-road
 status: draft
-scenes: [dlg.byblos.abiram.meet, dlg.byblos.abiram.resolve, dlg.kadesh.teshub-milku.meet, dlg.kadesh.teshub-milku.resolve]
+scenes:
+  [
+    dlg.byblos.abiram.meet,
+    dlg.byblos.abiram.resolve,
+    dlg.kadesh.teshub-milku.meet,
+    dlg.kadesh.teshub-milku.resolve,
+  ]
 characters: [char.byblos.abiram, char.kadesh.teshub-milku]
 ---
 

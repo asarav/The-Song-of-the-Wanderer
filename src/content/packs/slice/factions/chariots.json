@@ -4,9 +4,7 @@
   "id": "faction.kadesh.chariots",
   "name": "The chariot households of Kadesh",
   "type": "army",
-  "territory": [
-    "dest.kadesh"
-  ],
+  "territory": ["dest.kadesh"],
   "interests": [
     "horses fed before the ford closes",
     "a crossing that does not become a market",

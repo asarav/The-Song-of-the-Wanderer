@@ -25,7 +25,8 @@ import {
 import { RngCursor } from '@engine/rng'
 import { createInitialState, type GameState } from '@engine/state'
 import { useGameStore } from '@store/gameStore'
-import { App } from './App'
+import { App, Market } from './App'
+import { Journal } from './JournalScreen'
 import { findBritishSpellings, findMetaNotes } from './copyRules'
 
 /** The visible text of a rendered tree: tags, entities and attributes removed. */
@@ -56,6 +57,20 @@ function render(screen: string): string {
   store.setState({ screen: screen as never })
   Object.assign(store.getInitialState(), store.getState())
   return renderToStaticMarkup(<App />)
+}
+
+function renderJournal(initialTab: 'threads' | 'entries' | 'codex' | 'log'): string {
+  const store = useGameStore
+  store.setState({ screen: 'journal' as never })
+  Object.assign(store.getInitialState(), store.getState())
+  return renderToStaticMarkup(<Journal initialTab={initialTab} />)
+}
+
+function renderJournalDefault(): string {
+  const store = useGameStore
+  store.setState({ screen: 'journal' as never })
+  Object.assign(store.getInitialState(), store.getState())
+  return renderToStaticMarkup(<Journal />)
 }
 
 function seeded(): GameState {
@@ -155,6 +170,50 @@ function seeded(): GameState {
 }
 
 describe('the first ten minutes', () => {
+  it("renders the three authored arrival scenes' first beats", () => {
+    const state = seeded()
+    const scenes = [
+      {
+        dialogue: 'dlg.rhodes.arrival',
+        node: 'quay',
+        location: 'dest.rhodes',
+        prose: 'Rhodes comes up as two harbors.',
+      },
+      {
+        dialogue: 'dlg.knossos.arrival',
+        node: 'gate',
+        location: 'dest.knossos',
+        prose: 'The road up from the harbor ends at a gate',
+      },
+      {
+        dialogue: 'dlg.pylos.arrival',
+        node: 'landing',
+        location: 'dest.pylos',
+        prose: 'The bay is shallow and warm',
+      },
+    ]
+
+    const index = useGameStore.getState().index
+    for (const scene of scenes) {
+      state.player.location = scene.location
+      state.narrative.pending = null
+      const ctx = {
+        state,
+        index,
+        content: createDslContent(index),
+        rng: new RngCursor(state.rng),
+        events: [],
+      }
+      expect(startDialogue(ctx, scene.dialogue)).toBeNull()
+      expect(ctx.state.narrative.pending?.node).toBe(scene.node)
+      useGameStore.setState({ state: ctx.state, screen: 'scene' })
+      const text = visibleText(render('scene'))
+      expect(text).toContain(scene.prose)
+      expect(text).toContain('Continue')
+      expect(text).not.toMatch(/\bundefined\b|\bNaN\b/)
+    }
+  })
+
   it('shows the first step on a genuinely fresh save', () => {
     useGameStore.getState().start({ seed: 'fresh-onboarding' })
     for (let step = 0; step < 20 && useGameStore.getState().state?.narrative.pending; step += 1) {
@@ -168,8 +227,19 @@ describe('the first ten minutes', () => {
     // only a place reading used to write.
     expect(state?.knowledge.knownRoutes).toEqual([])
     const text = visibleText(render('map'))
-    expect(text).toContain('First step.')
+    expect(text).toContain('Next step.')
     expect(text).toContain('The quarter is your base')
+  })
+
+  it('paints the local water from the audited smooth outline', () => {
+    seeded()
+    useGameStore.setState({ mapDepth: 'local' })
+    const html = render('map')
+    const body = html.match(/<path d="([^"]+)" class="map-local-water-body"/)?.[1]
+
+    expect(body).toBeDefined()
+    expect(body).toContain('C')
+    expect(body).not.toContain('L')
   })
 })
 
@@ -211,11 +281,29 @@ describe('the rendered interface over a seeded save', () => {
     expect(people).toContain('She thinks you kept your word about the witness.')
     expect(people).not.toContain('char.ugarit.amnit')
 
-    const journal = visibleText(render('journal'))
+    const journal = visibleText(renderJournal('entries'))
     expect(journal).toContain('Journal')
     expect(journal).toContain('Amnit of the harbor')
     expect(journal).toContain('If I need a name vouched for at the harbor')
     expect(journal).not.toContain('journal.slice.amnit-met')
+  })
+
+  it('opens on the active thread index with a selected thread detail', () => {
+    seeded()
+    const html = renderJournalDefault()
+    const text = visibleText(html)
+
+    expect(html).toContain('role="tablist"')
+    expect(html).toContain('aria-controls="journal-panel"')
+    expect(html).toContain('aria-label="Threads,')
+    expect(html).toContain('aria-selected="true"')
+    expect(html).toMatch(/data-thread-detail="[^"]+"/)
+    expect(text).toContain('Threads')
+    expect(text).toContain('active')
+    expect(text).toContain('What next')
+    expect(text).toContain('Given by')
+    expect(text).toContain('Return to')
+    expect(text).not.toContain('Amnit of the harbor')
   })
 
   it('renders Yada’s temple storylet from the pool, and its cooldown is not a blank scene', () => {
@@ -353,10 +441,15 @@ describe('the rendered interface over a seeded save', () => {
     const index = useGameStore.getState().index
     state.player.location = 'dest.ugarit'
     state.narrative.pending = null
-    useGameStore.setState({ state, screen: 'map', mapDepth: 'local', mapPlace: null, placeId: null })
+    useGameStore.setState({
+      state,
+      screen: 'map',
+      mapDepth: 'local',
+      mapPlace: null,
+      placeId: null,
+    })
 
-    const link = (html: string) =>
-      html.match(/<button[^>]*class="place place-link"[^>]*>/)?.[0]
+    const link = (html: string) => html.match(/<button[^>]*class="place place-link"[^>]*>/)?.[0]
     const open = link(render('map'))
     expect(open).toBeDefined()
     expect(open).toContain('aria-label="Open Ugarit on the local map"')
@@ -408,6 +501,24 @@ describe('the rendered interface over a seeded save', () => {
     expect(booked).toContain('Give up your place')
     expect(booked).toContain('Giving up a place forfeits the fare.')
     expect(booked).toContain('You already hold a place aboard.')
+  })
+
+  it('puts own pace first on a land road and keeps the caravan as a scheduled extra', () => {
+    const state = seeded()
+    state.player.location = 'dest.byblos'
+    state.knowledge.knownRoutes = ['route.byblos-kadesh']
+    state.knowledge.knownDestinations = ['dest.byblos', 'dest.kadesh']
+    useGameStore.setState({ screen: 'map', travelRoute: 'route.byblos-kadesh' })
+
+    const text = visibleText(render('map'))
+    expect(text).toContain('Ways to go')
+    expect(text).toContain('Scheduled passages')
+    expect(text).toContain('On your own pace')
+    expect(text).toContain('Default')
+    expect(text).toContain('10 days at your own pace')
+    expect(text).toContain('The cedar caravan')
+    expect(text.indexOf('On your own pace')).toBeLessThan(text.indexOf('The cedar caravan'))
+    expect(text).toContain('fares from 3 shekels')
   })
 
   it('draws the crossing on the journey screen, with its stops and day marker', () => {
@@ -527,7 +638,7 @@ describe('the rendered interface over a seeded save', () => {
     for (const destination of index.destinations.values()) {
       state.player.location = destination.id
       for (const place of destination.places) {
-            useGameStore.setState({ placeId: place.id, screen: 'map' })
+        useGameStore.setState({ placeId: place.id, screen: 'map' })
         const text = visibleText(render('map'))
         if (!text.includes(place.name)) problems.push(`${place.id}: missing its own name`)
         for (const word of findBritishSpellings(text)) problems.push(`${place.id}: ${word}`)
@@ -544,7 +655,7 @@ describe('the rendered interface over a seeded save', () => {
     const harbour = index.destinations.get('dest.ugarit')?.places.find((p) => p.kind === 'harbour')
     expect(harbour).toBeDefined()
     state.player.location = 'dest.ugarit'
-    useGameStore.setState({ placeId: harbour?.id, screen: 'map' })
+    useGameStore.setState({ placeId: harbour?.id ?? null, screen: 'map' })
     const tag = visibleText(render('map'))
     expect(tag).toContain('The harbor')
     expect(tag).toContain('harbor')
@@ -554,12 +665,12 @@ describe('the rendered interface over a seeded save', () => {
   it('shows the closing card in the reading column, not as a lid over the screens', () => {
     const state = seeded()
     state.player.location = 'dest.ugarit'
+    state.player.flags['act1.curtain'] = true
     useGameStore.setState({
       state,
       sceneExit: {
         id: 99,
         speaker: 'Shipti',
-        line: 'A night, and keep your cargo where you can see it.',
         destination: 'The Cypriot harbor',
         night: false,
       },
@@ -568,10 +679,29 @@ describe('the rendered interface over a seeded save', () => {
     useGameStore.setState({ screen: 'map' })
     const html = render('map')
     expect(visibleText(html)).toContain('The moment closes')
-    expect(visibleText(html)).toContain('A night, and keep your cargo where you can see it.')
+    expect(visibleText(html)).toContain('Shipti')
+    expect(visibleText(html)).toContain('The Cypriot harbor')
+    expect(visibleText(html)).toContain('Act I ends here; the Nile is next.')
+    // Both owners render: the closing card and the map's own act footer.
+    expect(html.match(/Act I ends here; the Nile is next\./g)).toHaveLength(2)
+    expect(visibleText(html)).not.toContain('A night, and keep your cargo where you can see it.')
     // No modal attributes and no full-screen backdrop: the nav and the screen stay live.
     expect(html).not.toContain('aria-modal')
     expect(html).not.toContain('scene-exit-backdrop')
+  })
+
+  it('keeps carried grain as cargo and explains its last-resort use', () => {
+    const state = seeded()
+    state.player.location = 'dest.knossos'
+    state.player.food = 2
+    state.player.inventory.push({ item: 'good.grain', quantity: 2 })
+    useGameStore.setState({ state })
+    Object.assign(useGameStore.getInitialState(), useGameStore.getState())
+
+    const html = renderToStaticMarkup(<Market onClose={() => {}} />)
+    expect(html).not.toContain('Open a measure of grain')
+    expect(visibleText(html)).toContain('Grain stays cargo')
+    expect(visibleText(html)).toContain('until your Food runs out')
   })
 
   it('shows the authored crimes and their costs at the port and in a wild scene', () => {
@@ -778,8 +908,8 @@ describe('the rendered interface over a seeded save', () => {
 
     const text = visibleText(render('map'))
     expect(text).toContain('The inland road')
-    expect(text).toContain('13 days fastest')
-    expect(text).toContain('fares from 9 shekels')
+    expect(text).toContain('16 days at your own pace')
+    expect(text).toContain('fares from 4 shekels')
   })
 
   it('renders every seeded screen without a British spelling or a note about the drawing', () => {

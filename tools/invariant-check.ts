@@ -36,10 +36,7 @@ const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
 
 /** The predicate. The CLI and the broken-fixture test both run this function. */
-export function checkInvariants(
-  index: ContentIndex,
-  invariants: Invariant[],
-): InvariantFailure[] {
+export function checkInvariants(index: ContentIndex, invariants: Invariant[]): InvariantFailure[] {
   const failures: InvariantFailure[] = []
 
   for (const invariant of invariants) {

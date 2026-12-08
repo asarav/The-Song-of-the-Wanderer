@@ -7,6 +7,7 @@
   "from": "dest.byblos",
   "to": "dest.kadesh",
   "risk": "moderate",
+  "distance": 30,
   "segments": [
     {
       "id": "leg.byblos-hills",
@@ -28,10 +29,10 @@
       "id": "mode.caravan",
       "name": "Caravan",
       "days": 7,
+      "pace": 4.5,
       "baseCost": 8,
       "capacity": 20,
       "exertion": 2,
-      "provisions": 2,
       "hazardModifier": 0,
       "description": "Join a donkey caravan on the inland road. Slow, dusty and scheduled by water.",
       "supplies": {
@@ -43,12 +44,27 @@
       "id": "mode.own-pace",
       "name": "On your own pace",
       "days": 10,
+      "pace": 3.1,
       "baseCost": 3,
       "capacity": 12,
       "exertion": 3,
-      "provisions": 2,
       "hazardModifier": 5,
       "description": "Walk with your own load and buy water as you go. Cheaper, with nobody to stand watch.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
+    },
+    {
+      "id": "mode.horse",
+      "name": "Horse",
+      "days": 6,
+      "pace": 6,
+      "baseCost": 14,
+      "capacity": 8,
+      "exertion": 2,
+      "hazardModifier": 2,
+      "description": "Hire a horse at the lower market. The cedar hills pass quickly; the Orontes ford does not.",
       "supplies": {
         "food": 1,
         "water": 2
@@ -69,6 +85,20 @@
       "every": 1,
       "offset": 0,
       "description": "The harbor's caravan leaves the lower market every morning. A place and twenty minas on the Orontes road."
+    },
+    {
+      "id": "service.byblos.horse",
+      "name": "The hill horses",
+      "mode": "mode.horse",
+      "owner": {
+        "kind": "faction",
+        "id": "faction.ugarit.merchants"
+      },
+      "capacity": 8,
+      "fare": 14,
+      "every": 2,
+      "offset": 1,
+      "description": "A hired horse and a boy who knows the ford, leaving the lower market every other morning."
     }
   ],
   "encounters": [
@@ -139,9 +169,7 @@
   },
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Late Bronze Age Levantine overland transport, general"
-    ],
+    "sources": ["Late Bronze Age Levantine overland transport, general"],
     "notes": "The corridor is documented in general terms; stages, fares and durations are authored for play."
   },
   "waypoints": [

@@ -12,12 +12,8 @@
         "tier": "basic"
       }
     },
-    "knownRoutes": [
-      "route.ugarit-cyprus"
-    ],
-    "knownDestinations": [
-      "dest.ugarit"
-    ],
+    "knownRoutes": ["route.ugarit-cyprus"],
+    "knownDestinations": ["dest.ugarit"],
     "inventory": [],
     "health": 8
   },
@@ -87,6 +83,16 @@
       "kind": "resolveTravel"
     },
     {
+      "type": "provision",
+      "supply": "food",
+      "quantity": 1
+    },
+    {
+      "type": "provision",
+      "supply": "water",
+      "quantity": 1
+    },
+    {
       "type": "rest",
       "days": 1
     },
@@ -143,6 +149,12 @@
       "node": "done"
     },
     {
+      "type": "chooseChoice",
+      "choiceId": "take-the-thanks",
+      "dialogue": "dlg.cyprus.amnit.ledger-settled",
+      "node": "force-after"
+    },
+    {
       "type": "advanceTime",
       "days": 1
     },
@@ -157,16 +169,6 @@
       "choiceId": "step-back-into-the-street",
       "dialogue": "dlg.cyprus.temple-votive",
       "node": "smoke"
-    },
-    {
-      "type": "advanceTime",
-      "days": 1
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "take-the-thanks",
-      "dialogue": "dlg.cyprus.amnit.ledger-settled",
-      "node": "force-after"
     },
     {
       "type": "buy",
@@ -187,8 +189,18 @@
       "kind": "resolveTravel"
     },
     {
+      "type": "provision",
+      "supply": "food",
+      "quantity": 1
+    },
+    {
+      "type": "provision",
+      "supply": "water",
+      "quantity": 1
+    },
+    {
       "type": "rest",
-      "days": 3
+      "days": 1
     },
     {
       "type": "book",
@@ -217,6 +229,16 @@
       "kind": "resolveTravel"
     },
     {
+      "type": "provision",
+      "supply": "food",
+      "quantity": 1
+    },
+    {
+      "type": "provision",
+      "supply": "water",
+      "quantity": 1
+    },
+    {
       "type": "rest",
       "days": 1
     },
@@ -232,6 +254,16 @@
     },
     {
       "kind": "resolveTravel"
+    },
+    {
+      "type": "provision",
+      "supply": "food",
+      "quantity": 1
+    },
+    {
+      "type": "provision",
+      "supply": "water",
+      "quantity": 1
     },
     {
       "type": "rest",
@@ -256,8 +288,18 @@
       "kind": "resolveTravel"
     },
     {
+      "type": "provision",
+      "supply": "food",
+      "quantity": 2
+    },
+    {
+      "type": "provision",
+      "supply": "water",
+      "quantity": 2
+    },
+    {
       "type": "rest",
-      "days": 1
+      "days": 3
     },
     {
       "type": "buy",
@@ -278,6 +320,16 @@
       "kind": "resolveTravel"
     },
     {
+      "type": "provision",
+      "supply": "food",
+      "quantity": 1
+    },
+    {
+      "type": "provision",
+      "supply": "water",
+      "quantity": 1
+    },
+    {
       "type": "rest",
       "days": 1
     },
@@ -293,6 +345,16 @@
     },
     {
       "kind": "resolveTravel"
+    },
+    {
+      "type": "provision",
+      "supply": "food",
+      "quantity": 1
+    },
+    {
+      "type": "provision",
+      "supply": "water",
+      "quantity": 1
     },
     {
       "type": "rest",
@@ -312,6 +374,16 @@
       "kind": "resolveTravel"
     },
     {
+      "type": "provision",
+      "supply": "food",
+      "quantity": 1
+    },
+    {
+      "type": "provision",
+      "supply": "water",
+      "quantity": 1
+    },
+    {
       "type": "rest",
       "days": 1
     },
@@ -327,6 +399,16 @@
     },
     {
       "kind": "resolveTravel"
+    },
+    {
+      "type": "provision",
+      "supply": "food",
+      "quantity": 1
+    },
+    {
+      "type": "provision",
+      "supply": "water",
+      "quantity": 1
     },
     {
       "type": "rest",
@@ -415,7 +497,7 @@
       "path": "",
       "noRepeatPerDay": {
         "event": "ArcAdvanced",
-        "key": "arc"
+        "key": "beat"
       }
     },
     {
@@ -473,6 +555,22 @@
           "beat": "settled"
         }
       ]
+    },
+    {
+      "path": "knowledge.journalEntries",
+      "contains": "journal.slice.byblos-arrival"
+    },
+    {
+      "path": "knowledge.journalEntries",
+      "contains": "journal.slice.rhodes-arrival"
+    },
+    {
+      "path": "knowledge.journalEntries",
+      "contains": "journal.slice.knossos-arrival"
+    },
+    {
+      "path": "knowledge.journalEntries",
+      "contains": "journal.slice.pylos-arrival"
     },
     {
       "path": "knowledge.journalEntries",

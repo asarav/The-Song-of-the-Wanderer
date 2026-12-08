@@ -5,9 +5,7 @@
   "kind": "storylet",
   "title": "The water line",
   "scope": {
-    "destinations": [
-      "dest.ugarit"
-    ]
+    "destinations": ["dest.ugarit"]
   },
   "conditions": {
     "all": []
@@ -16,22 +14,15 @@
   "major": false,
   "cooldownDays": 5,
   "pool": "harbor",
-  "tags": [
-    "water",
-    "labor"
-  ],
+  "tags": ["water", "labor"],
   "scene": "dlg.ugarit.water-line",
   "place": "act.ugarit.harbour",
   "effects": [],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Ugaritic household and water administration, general"
-    ],
+    "sources": ["Ugaritic household and water administration, general"],
     "notes": "A crowded well and a short household are plausible; the scene is invented."
   },
   "description": "The well is crowded and a household is short a jar.",
-  "cast": [
-    "char.ugarit.sibtu"
-  ]
+  "cast": ["char.ugarit.sibtu"]
 }

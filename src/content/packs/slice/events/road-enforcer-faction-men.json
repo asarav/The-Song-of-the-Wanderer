@@ -7,11 +7,7 @@
   "description": "Three men in the same dyed cloth ask whether the house is still worth waiting for.",
   "archetype": "archetype.enforcer",
   "variant": "faction-men",
-  "ground": [
-    "road",
-    "coast",
-    "river"
-  ],
+  "ground": ["road", "coast", "river"],
   "placement": "scripted",
   "conditions": {
     "any": [
@@ -33,12 +29,7 @@
   "major": false,
   "cooldownDays": 3,
   "pool": "road",
-  "tags": [
-    "road",
-    "enforcer",
-    "thread",
-    "house"
-  ],
+  "tags": ["road", "enforcer", "thread", "house"],
   "scene": "dlg.road.enforcer",
   "sceneNode": "faction-men",
   "place": "anywhere",
@@ -46,9 +37,7 @@
   "effects": [],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Late Bronze Age merchant houses and credit, general"
-    ],
+    "sources": ["Late Bronze Age merchant houses and credit, general"],
     "notes": "Household debt collection is plausible; these men and this sum are invented."
   }
 }

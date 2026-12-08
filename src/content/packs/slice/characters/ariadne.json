@@ -5,17 +5,11 @@
   "name": "Ariadne",
   "culture": "culture.aegean.palace",
   "pronunciation": "ah-ree-AHD-nay",
-  "languages": [
-    "lang.mycenean-greek"
-  ],
+  "languages": ["lang.mycenean-greek"],
   "home": "dest.knossos",
   "tier": "local",
-  "roles": [
-    "palace runner"
-  ],
-  "presence": [
-    "dest.knossos"
-  ],
+  "roles": ["palace runner"],
+  "presence": ["dest.knossos"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],

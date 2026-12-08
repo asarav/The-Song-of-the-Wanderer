@@ -80,7 +80,9 @@ async function main(): Promise<void> {
 
   process.stdout.write(`## Tree\n${changed || '(clean)'}\n\n`)
   process.stdout.write(`## Recently changed\n${recent}\n\n`)
-  process.stdout.write(`## Last worklog entries\n${worklog.trim().split('\n').slice(-18).join('\n')}\n\n`)
+  process.stdout.write(
+    `## Last worklog entries\n${worklog.trim().split('\n').slice(-18).join('\n')}\n\n`,
+  )
 
   process.stdout.write(`## Checks\n`)
   for (const [label, command, args] of [

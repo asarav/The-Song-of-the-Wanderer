@@ -5,9 +5,7 @@
   "kind": "storylet",
   "title": "The archive is moving",
   "scope": {
-    "destinations": [
-      "dest.ugarit"
-    ]
+    "destinations": ["dest.ugarit"]
   },
   "conditions": {
     "any": [
@@ -24,10 +22,7 @@
   "once": true,
   "cooldownDays": 30,
   "pool": "temple",
-  "tags": [
-    "archive",
-    "craft"
-  ],
+  "tags": ["archive", "craft"],
   "scene": "dlg.ugarit.yada.archive",
   "place": "act.ugarit.archive",
   "effects": [],

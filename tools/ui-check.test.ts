@@ -19,10 +19,7 @@ function budgets(overrides: Partial<Budgets> = {}): Budgets {
     destinationMaxRoutes: 6,
     marketMaxGoods: 10,
     screens: Object.fromEntries(
-      SCREENS.map((screen) => [
-        screen,
-        { maxViewportHeights: { '1280': 1.05, '768': 1.2 } },
-      ]),
+      SCREENS.map((screen) => [screen, { maxViewportHeights: { '1280': 1.05, '768': 1.2 } }]),
     ),
     ...overrides,
   }
@@ -188,18 +185,18 @@ describe('surface ownership', () => {
   })
 
   it('fails a wash, a grain layer, a blend or a filter', () => {
-    expect(surfaceProblems(`${palette}\n.backdrop-wash { background: #000; }`).join('\n')).toContain(
-      'the retired overlay .backdrop-wash is still present',
-    )
+    expect(
+      surfaceProblems(`${palette}\n.backdrop-wash { background: #000; }`).join('\n'),
+    ).toContain('the retired overlay .backdrop-wash is still present')
     expect(surfaceProblems(`${palette}\n.backdrop-grain { opacity: .3; }`).join('\n')).toContain(
       'the retired overlay .backdrop-grain is still present',
     )
-    expect(surfaceProblems(`${palette}\n.art-plate { mix-blend-mode: overlay; }`).join('\n')).toContain(
-      'a mix-blend-mode shortcut is still present',
-    )
-    expect(surfaceProblems(`${palette}\n.art-plate { filter: saturate(.8); }`).join('\n')).toContain(
-      'a CSS filter or backdrop-filter is still present',
-    )
+    expect(
+      surfaceProblems(`${palette}\n.art-plate { mix-blend-mode: overlay; }`).join('\n'),
+    ).toContain('a mix-blend-mode shortcut is still present')
+    expect(
+      surfaceProblems(`${palette}\n.art-plate { filter: saturate(.8); }`).join('\n'),
+    ).toContain('a CSS filter or backdrop-filter is still present')
   })
 
   it('fails a second owner for a surface and a missing title band', () => {
@@ -207,16 +204,16 @@ describe('surface ownership', () => {
       surfaceProblems(`${palette}\n.scene { background: var(--surface-stone); }`).join('\n'),
     ).toContain('surface --surface-stone has 2 owners; expected one')
     expect(
-      surfaceProblems(palette.replace('background: var(--surface-title)', 'background: #181512')).join(
-        '\n',
-      ),
+      surfaceProblems(
+        palette.replace('background: var(--surface-title)', 'background: #181512'),
+      ).join('\n'),
     ).toContain('the title has no solid --surface-title owner')
   })
 
   it('fails a literal second owner, a portrait fill, an inset map shadow or a pseudo-scrim', () => {
-    expect(
-      surfaceProblems(`${palette}\n.art-plate { background: #b6aa92; }`).join('\n'),
-    ).toContain('surface .art-plate still has a non-token background')
+    expect(surfaceProblems(`${palette}\n.art-plate { background: #b6aa92; }`).join('\n')).toContain(
+      'surface .art-plate still has a non-token background',
+    )
     expect(
       surfaceProblems(`${palette}\n.portrait { background: var(--parchment-deep); }`).join('\n'),
     ).toContain('surface .portrait still has a non-token background')
@@ -237,9 +234,9 @@ describe('surface ownership', () => {
   })
 
   it('fails a reintroduced superseded palette block', () => {
-    expect(
-      surfaceProblems(`${palette}\n/* --- middle ground: old layer */`).join('\n'),
-    ).toContain('a superseded palette block is still present')
+    expect(surfaceProblems(`${palette}\n/* --- middle ground: old layer */`).join('\n')).toContain(
+      'a superseded palette block is still present',
+    )
   })
 })
 
@@ -278,9 +275,9 @@ describe('layout contracts', () => {
   })
 
   it('fails a full-stage market or a second place page', () => {
-    expect(layoutProblems(`${app}screen === 'market' ? <Market /> : null`, css).join('\n')).toContain(
-      'the retired market page is still routed as a top-level screen',
-    )
+    expect(
+      layoutProblems(`${app}screen === 'market' ? <Market /> : null`, css).join('\n'),
+    ).toContain('the retired market page is still routed as a top-level screen')
     expect(layoutProblems(`${app}function Place() {}`, css).join('\n')).toContain(
       'the retired Place page is still rendered',
     )

@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.knossos.kore
+dialogue: { { dialogue } }
 ---
 
 # dlg.knossos.kore — conversation card

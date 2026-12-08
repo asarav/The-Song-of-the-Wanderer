@@ -4,12 +4,11 @@
   "contentVersion": 1,
   "name": "Mycenae",
   "kind": "city",
+  "size": "large",
   "art": "art.mycena.hero",
   "region": "region.aegean",
   "intro": "The road comes up through the Argolid between olive slopes and dry stone walls, and then the citadel is above you: a wall of enormous blocks, a gate with two lions over it, and a ramp that turns before it lets you in. \n\nInside, the palace is smaller than the wall promises and busier than it looks from below. A steward counts jars; a smith argues about tin; a woman in a blue robe waits beside a doorway and does not say for whom. From the top of the citadel you can see the whole plain to the sea. This is the far end of the road you have been traveling. It is not an end.",
-  "languages": [
-    "lang.mycenean-greek"
-  ],
+  "languages": ["lang.mycenean-greek"],
   "mapPosition": {
     "x": 54.31,
     "y": 38.34
@@ -26,41 +25,36 @@
       "name": "The Lion Gate",
       "kind": "quarter",
       "description": "Cyclopean walls, a ramp that turns, and guards who have seen every kind of arrival.",
-      "actions": [],
+      "actions": ["passage"],
+      "mapPosition": { "x": 50, "y": 20 },
       "art": "art.mycena.gate",
-      "cast": [
-        "char.mycena.klymenos",
-        "char.mycena.agamemnon"
-      ]
+      "cast": ["char.mycena.klymenos", "char.mycena.agamemnon"]
     },
     {
       "id": "act.mycena.market",
       "name": "The lower town market",
       "kind": "market",
       "description": "Oil, wine, wool, pottery and bronze, under the wall and within sight of the road.",
-      "actions": [
-        "trade"
-      ],
+      "actions": ["trade"],
+      "mapPosition": { "x": 28, "y": 58 },
       "art": "art.mycena.market",
-      "cast": [
-        "char.mycena.elektra"
-      ]
+      "cast": ["char.mycena.elektra"]
     },
     {
       "id": "act.mycena.grave",
       "name": "The grave circle",
       "kind": "temple",
       "description": "A ring of upright stones inside the gate, kept swept. People pass it without turning their heads.",
+      "mapPosition": { "x": 62, "y": 34 },
       "art": "art.mycena.grave",
-      "cast": [
-        "char.mycena.iphigenia"
-      ]
+      "cast": ["char.mycena.iphigenia"]
     },
     {
       "id": "act.mycena.workshop",
       "name": "The bronze yard",
       "kind": "workshop",
       "description": "A yard of casting pits and broken moulds. The smell of hot metal stays after the fires are banked.",
+      "mapPosition": { "x": 24, "y": 40 },
       "art": "art.mycena.workshop"
     }
   ],
@@ -89,9 +83,7 @@
       }
     ]
   },
-  "routes": [
-    "route.pylos-mycenae"
-  ],
+  "routes": ["route.pylos-mycenae"],
   "onArrival": "evt.mycena.arrival",
   "provenance": {
     "confidence": "documented",
@@ -102,14 +94,9 @@
     ],
     "notes": "The citadel, Lion Gate and palatial economy are documented. The market, people and prose are invented."
   },
-  "cultures": [
-    "culture.aegean.palace"
-  ],
+  "cultures": ["culture.aegean.palace"],
   "currency": "currency.silver-levant",
-  "beatArt": [
-    "art.mycena.hero",
-    "art.mycena.court"
-  ],
+  "beatArt": ["art.mycena.hero", "art.mycena.court"],
   "day": {
     "events": [
       {
@@ -135,9 +122,7 @@
         "weight": 1
       }
     ],
-    "beatArt": [
-      "art.land.levant"
-    ]
+    "beatArt": ["art.land.levant"]
   },
   "geo": {
     "lon": 22.756,

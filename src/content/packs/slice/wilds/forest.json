@@ -4,10 +4,7 @@
   "contentVersion": 1,
   "title": "The forest above the road",
   "kind": "forest",
-  "actions": [
-    "forage",
-    "hunt"
-  ],
+  "actions": ["forage", "hunt"],
   "variants": [
     {
       "id": "variant.wild.forest.day",
@@ -27,8 +24,6 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Spec §19 (wild places)"
-    ]
+    "sources": ["Spec §19 (wild places)"]
   }
 }

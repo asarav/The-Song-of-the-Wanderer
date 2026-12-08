@@ -7,11 +7,7 @@
   "description": "A hull lies against the rocks with its side stove in.",
   "archetype": "archetype.wreckage",
   "variant": "broken-hull",
-  "ground": [
-    "coast",
-    "open-water",
-    "approach"
-  ],
+  "ground": ["coast", "open-water", "approach"],
   "conditions": {
     "all": []
   },
@@ -19,10 +15,7 @@
   "major": false,
   "cooldownDays": 3,
   "pool": "road",
-  "tags": [
-    "sea",
-    "wreck"
-  ],
+  "tags": ["sea", "wreck"],
   "scene": "dlg.road.wreckage",
   "sceneNode": "broken-hull",
   "place": "anywhere",

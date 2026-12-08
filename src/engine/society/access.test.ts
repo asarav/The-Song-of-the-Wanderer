@@ -180,9 +180,9 @@ describe('local reputation', () => {
       true,
     )
     // A place's opinion of the traveller leaves the palace's standing alone.
-    expect(holds(result.state, { factionStanding: { faction: 'faction.ugarit.palace', atLeast: 1 } })).toBe(
-      false,
-    )
+    expect(
+      holds(result.state, { factionStanding: { faction: 'faction.ugarit.palace', atLeast: 1 } }),
+    ).toBe(false)
     expect(result.state.narrative.factions).toEqual({})
   })
 })
@@ -233,9 +233,7 @@ describe('a favour opens one road and closes another', () => {
 
   it('opens the merchant road on a favour and shuts the palace road', () => {
     const ctx = context(walker())
-    expect(routeProblem(ctx.state, merchantRoad, index)).toBe(
-      'The merchant mole is closed to you.',
-    )
+    expect(routeProblem(ctx.state, merchantRoad, index)).toBe('The merchant mole is closed to you.')
     expect(routeProblem(ctx.state, palaceRoad, index)).toBeNull()
 
     // The traveller does the palace's errand for the merchant house; the palace now owes
@@ -256,8 +254,6 @@ describe('a favour opens one road and closes another', () => {
     }
 
     expect(routeProblem(ctx.state, merchantRoad, index)).toBeNull()
-    expect(routeProblem(ctx.state, palaceRoad, index)).toBe(
-      'The palace gate turns you back.',
-    )
+    expect(routeProblem(ctx.state, palaceRoad, index)).toBe('The palace gate turns you back.')
   })
 })

@@ -19,7 +19,7 @@ Rumors had the same shape of problem: a rumor about "the road inland" had nowher
 
 Three separate things, each with one owner.
 
-1. **Declaration (content).** A fact definition says what a claim is *about*: `subject`,
+1. **Declaration (content).** A fact definition says what a claim is _about_: `subject`,
    `predicate`, `value`, `certainty`, provenance. Definitions live in `facts/*` in a pack.
    The narrative fact list `docs/design/canon/facts.json` stays the canon register of which
    ids the story may teach. It is generated from content by `docs:sync` so it cannot drift,

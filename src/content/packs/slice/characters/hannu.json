@@ -5,16 +5,10 @@
   "name": "Hannu",
   "art": "art.ugarit.hannu",
   "culture": "culture.levant.coastal",
-  "languages": [
-    "lang.akkadian",
-    "lang.ugaritic"
-  ],
+  "languages": ["lang.akkadian", "lang.ugaritic"],
   "home": "dest.ugarit",
   "tier": "major",
-  "roles": [
-    "harbor official",
-    "palace servant"
-  ],
+  "roles": ["harbor official", "palace servant"],
   "dialogue": "dlg.ugarit.hannu.gate",
   "wants": [
     {
@@ -30,13 +24,9 @@
       "scene": "dlg.ugarit.night-watch"
     }
   ],
-  "fears": [
-    "being blamed for someone else's cargo"
-  ],
+  "fears": ["being blamed for someone else's cargo"],
   "contradiction": "He enforces rules he thinks are foolish.",
-  "presence": [
-    "dest.ugarit"
-  ],
+  "presence": ["dest.ugarit"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],
@@ -44,17 +34,9 @@
   },
   "voice": {
     "register": "Bureaucratic, terse, numbers before names. Dry mercy when he thinks no one is looking.",
-    "address": [
-      "you"
-    ],
-    "tics": [
-      "wetting a stylus he does not need",
-      "turning the board so it cannot be read"
-    ],
-    "avoid": [
-      "confession",
-      "compliments"
-    ],
+    "address": ["you"],
+    "tics": ["wetting a stylus he does not need", "turning the board so it cannot be read"],
+    "avoid": ["confession", "compliments"],
     "sampleLines": [
       "Name. Cargo. And whether you have been in this harbor before.",
       "The board does not forget.",
@@ -75,8 +57,6 @@
     "dlg.ugarit.hannu.settled",
     "dlg.ugarit.hannu.refused"
   ],
-  "arcs": [
-    "arc.ugarit.hannu-gate"
-  ],
+  "arcs": ["arc.ugarit.hannu-gate"],
   "appearance": "A harbor official of fifty with gray hair combed back under a narrow linen head-band tied at the back and a short trimmed gray beard, a long linen tunic with a red-dyed border, its neckline a plain slit tied with two cords, one hand holding a lump of damp clay, a shallow basket of blank clay tablets under his other arm."
 }

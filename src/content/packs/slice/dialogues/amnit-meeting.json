@@ -30,9 +30,7 @@
   ],
   "nodes": {
     "advice": {
-      "beatArt": [
-        "art.ugarit.amnit"
-      ],
+      "beatArt": ["art.ugarit.amnit"],
       "text": "She turns the scale so the beam faces you. \"That is a question with a short answer and a long one,\" she says. \"Ask it properly.\"",
       "choices": [
         {
@@ -67,10 +65,7 @@
       ]
     },
     "advice-clerk": {
-      "beatArt": [
-        "art.ugarit.market",
-        "art.ugarit.amnit"
-      ],
+      "beatArt": ["art.ugarit.market", "art.ugarit.amnit"],
       "text": "\"A clerk stands at the end of the row and writes down who buys and who sells. If the palace is watching you, the stalls shut, and I cannot open them. I am not the palace and I do not pretend to be.\"\n\nShe sets a weight down. \"Work the quay until the writing is about someone else. The harbor does not ask who is watching you, and a day of it pays.\"",
       "choices": [
         {
@@ -89,9 +84,7 @@
       "resolves": "gate.ugarit.market-watch"
     },
     "advice-carry": {
-      "beatArt": [
-        "art.ugarit.market"
-      ],
+      "beatArt": ["art.ugarit.market"],
       "text": "\"Grain, oil, cloth. Copper comes up from the ships and goes back as copper, which is the only honest thing about it.\" She tips the scale with one finger and watches it settle. \"Buy what this yard is short of and sell it where it is short. And keep a measure of grain in your hand before you talk about the sea. A man who sails hungry arrives owing.\"",
       "choices": [
         {
@@ -109,10 +102,7 @@
       ]
     },
     "advice-board": {
-      "beatArt": [
-        "art.ugarit.market",
-        "art.ugarit.amnit"
-      ],
+      "beatArt": ["art.ugarit.market", "art.ugarit.amnit"],
       "text": "\"A morning at the scale,\" she says, without turning from it. \"You stand where buyers see your hands, weigh what I name, and do not argue the beam. The clerk at the end of the row will write nothing, because you are not selling.\"\n\nShe sets a weight down. \"A morning, not a favor. A favor would make us even, and I do not want us even.\"",
       "choices": [
         {
@@ -131,10 +121,7 @@
       "resolves": "promise.law.amnit"
     },
     "board-due": {
-      "beatArt": [
-        "art.ugarit.market",
-        "art.ugarit.amnit"
-      ],
+      "beatArt": ["art.ugarit.market", "art.ugarit.amnit"],
       "text": "The board is under the scale and Amnit is already standing where the buyers can see her hands. The apron is folded on the counter, waiting.\n\n\"You said a morning,\" she says. \"The morning is here.\"",
       "choices": [
         {
@@ -250,10 +237,7 @@
       ]
     },
     "contract-grain": {
-      "beatArt": [
-        "art.ugarit.amnit",
-        "art.ugarit.market"
-      ],
+      "beatArt": ["art.ugarit.amnit", "art.ugarit.market"],
       "text": "\"The palace is buying grain and holding it,\" she says, and does not look pleased about it. \"Two measures to Hannu at the gate. He will count them and I will hear about it if they are short.\"\n\nShe turns the scale. \"Bring your own grain. I am not your warehouse and I am not the palace's.\"",
       "choices": [
         {
@@ -273,11 +257,8 @@
       ]
     },
     "grain-share": {
-      "text": "The tally is on the board and the lot is already spoken for. Amnit does not move the weight. \"I will not write a stranger into the tally for nothing. Put three shekels in, put your name where I can read it, or read the measure before you sign it.\"\n\nShe taps the board. \"The tally closes on the fifth day. If the measure is not on my scale by then, the share is mine and your name comes off.\"",
-      "beatArt": [
-        "art.ugarit.amnit",
-        "art.ugarit.market"
-      ],
+      "text": "The tally is on the board and the lot is already spoken for. Amnit does not move the weight. \"I will not write a stranger into the tally for nothing. Put three shekels in, put your name where I can read it, or read the measure before you sign it.\"\n\nShe taps the board. \"The tally closes five days after you take it up. If the measure is not on my scale by then, the share is mine and your name comes off.\"",
+      "beatArt": ["art.ugarit.amnit", "art.ugarit.market"],
       "choices": [
         {
           "text": "Put three shekels into the lot.",
@@ -363,11 +344,8 @@
       ]
     },
     "grain-share-taken": {
-      "text": "She draws a line under the measure and writes the terms in the same breath. \"One measure back before the fifth day. Not a promise, a measure. If it is late, the share is mine.\"\n\nThe board goes back under the scale. The board goes back under the scale, and the next load is already waiting.",
-      "beatArt": [
-        "art.ugarit.amnit",
-        "art.ugarit.market"
-      ],
+      "text": "She draws a line under the measure and writes the terms in the same breath. \"One measure back within five days of taking it up. Not a promise, a measure. If it is late, the share is mine.\"\n\nThe board goes back under the scale, and the next load is already waiting.",
+      "beatArt": ["art.ugarit.amnit", "art.ugarit.market"],
       "choices": [
         {
           "text": "I will bring it.",
@@ -386,10 +364,8 @@
       ]
     },
     "grain-share-deferred": {
-      "text": "She turns the board so the marks face you. \"Three shekels, a name I can write, or the Ugaritic to read the hand. The offer stands until the fifth day. After that the measure goes to my cousin and the tally closes.\"",
-      "beatArt": [
-        "art.ugarit.market"
-      ],
+      "text": "She turns the board so the marks face you. \"Three shekels, a name I can write, or the Ugaritic to read the hand. The offer stands for five days. After that the measure goes to my cousin and the tally closes.\"",
+      "beatArt": ["art.ugarit.market"],
       "choices": [
         {
           "text": "I will come back.",
@@ -401,9 +377,7 @@
     },
     "grain-share-paid": {
       "text": "She sets the measure on the scale and does not look at you until the beam settles. \"The share is yours. You brought it in time.\" She marks the board and turns it so the room can see.",
-      "beatArt": [
-        "art.ugarit.amnit"
-      ],
+      "beatArt": ["art.ugarit.amnit"],
       "choices": [
         {
           "text": "Take what the tally allows.",
@@ -747,10 +721,7 @@
           "outcome": "She looks at you a moment longer and puts the copper back on the scale."
         }
       ],
-      "beatArt": [
-        "art.ugarit.amnit",
-        "art.ugarit.market"
-      ]
+      "beatArt": ["art.ugarit.amnit", "art.ugarit.market"]
     },
     "harbour": {
       "text": "\"Grain is dear. The inland road is worse. Two households came down to the coast this month, and my cousin has taken in one of them.\" She says it without fear. Then she moves the weight on the scale a finger's width. The sentence has cost her something, and she would rather you looked at that.",
@@ -845,16 +816,11 @@
           "intent": "probe"
         }
       ],
-      "beatArt": [
-        "art.ugarit.amnit",
-        "art.ugarit.market"
-      ]
+      "beatArt": ["art.ugarit.amnit", "art.ugarit.market"]
     },
     "escort-sibtu": {
       "text": "She weighs the question before she answers it. \"The house has a crossing in eight days. She will not go alone, and I will not send a man I have not weighed. See her ashore in Cyprus and bring me her mark on a tally. Twenty shekels, and five back from you if she is not on the boat.\"",
-      "beatArt": [
-        "art.ugarit.amnit"
-      ],
+      "beatArt": ["art.ugarit.amnit"],
       "choices": [
         {
           "text": "I will see her ashore.",
@@ -887,10 +853,7 @@
     },
     "escort-sibtu-why": {
       "text": "\"Her sister went to Cyprus two years ago and stopped writing. Sibtu has not said a word about it, which is how I know she is afraid. The house is not being kind. It wants the workshop quarter to see that it can move a woman and bring her back.\"\n\nShe does not soften it. \"A woman who goes and comes back is a woman the quarter will listen to. A woman who goes and stays is a loss the house can price.\"",
-      "beatArt": [
-        "art.ugarit.amnit",
-        "art.ugarit.market"
-      ],
+      "beatArt": ["art.ugarit.amnit", "art.ugarit.market"],
       "choices": [
         {
           "text": "Then I will bring her back.",

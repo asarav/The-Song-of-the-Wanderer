@@ -6,9 +6,7 @@
   "title": "The lion gate",
   "description": "The gate closes. A lamp is set in the wall above it, and the guard stops pretending not to watch the road.",
   "scope": {
-    "destinations": [
-      "dest.mycena"
-    ]
+    "destinations": ["dest.mycena"]
   },
   "conditions": {
     "all": []
@@ -17,11 +15,7 @@
   "major": false,
   "cooldownDays": 7,
   "pool": "evening",
-  "tags": [
-    "act1",
-    "mycena",
-    "evening"
-  ],
+  "tags": ["act1", "mycena", "evening"],
   "effects": [
     {
       "flag": "act1.activity.mycena.evening"
@@ -29,9 +23,7 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 destination dossier, general"
-    ],
+    "sources": ["M9 destination dossier, general"],
     "notes": "Destination-specific evening activity for Mycenae; invented for play."
   }
 }

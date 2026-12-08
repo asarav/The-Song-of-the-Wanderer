@@ -108,9 +108,7 @@ describe('the collapse resets the world', () => {
 
     expect(JSON.stringify(second.state)).toBe(JSON.stringify(first.state))
     expect(
-      second.events.some(
-        (entry) => entry.type === 'EffectSkipped' && entry.effect === 'collapse',
-      ),
+      second.events.some((entry) => entry.type === 'EffectSkipped' && entry.effect === 'collapse'),
     ).toBe(true)
   })
 })

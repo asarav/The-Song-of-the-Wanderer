@@ -5,7 +5,12 @@ status: draft
 # Ways through — situations in arcs
 
 **Status:** implemented in the slice (M7-T13, T12a, T12b) · 2026-11-30
-**Related:** [ADR-0040](../DECISIONS/ADR-0040-situations-are-decision-points-within-arcs.md) · [ADR-0041](../DECISIONS/ADR-0041-a-situation-is-a-door-not-a-wall.md) · [Aims and means](aims-and-means.md) · [Reader rules](07-player.md)
+
+> **Plan v12 note (2026-12-07):** the crossing-checkpoint audit below is historical. M9f
+> retired the required crossing checkpoint and fixed waypoint stop; current travel is
+> generated from authored archetypes. The situation grammar in the rest of this note
+> remains current.
+> **Related:** [ADR-0040](../DECISIONS/ADR-0040-situations-are-decision-points-within-arcs.md) · [ADR-0041](../DECISIONS/ADR-0041-a-situation-is-a-door-not-a-wall.md) · [Aims and means](aims-and-means.md) · [Reader rules](07-player.md)
 
 This is working material, not canon. It defines the grammar for a situation and audits
 what the slice already offers.
@@ -28,14 +33,14 @@ No systemic stealth, hacking, physics, AI or tactical combat.
 
 ## 2. The five practical families
 
-| Family | Reads | Typical cost | What it cannot do |
-| --- | --- | --- | --- |
-| Silver | money, goods, credit, a stake | spends silver or cargo; may create an obligation | buy a person's belief or a closed gate with no seller |
-| Speech | language tier, customs, reputation, relationship, obligation | time, a favour, a promise, a lie's later cost | override a language the traveller cannot speak |
-| Knowledge | languages, culture, powers, works, routes, who owes whom | prior learning or a document | substitute for a thing the scene requires |
-| Craft | knacks, tools, goods, repair, sailing, stealth | time, a tool, a risk of damage | replace a missing relationship or a sealed pass |
-| Force | reserve, capacity, gear, fear/reputation, retinue size | injury, cargo, a retainer, a feud, law | solve a situation with no plausible threat |
-| Providence | authored divine/luck events | none the player can farm; interpretation and risk | be selected as a standard option |
+| Family     | Reads                                                        | Typical cost                                      | What it cannot do                                     |
+| ---------- | ------------------------------------------------------------ | ------------------------------------------------- | ----------------------------------------------------- |
+| Silver     | money, goods, credit, a stake                                | spends silver or cargo; may create an obligation  | buy a person's belief or a closed gate with no seller |
+| Speech     | language tier, customs, reputation, relationship, obligation | time, a favour, a promise, a lie's later cost     | override a language the traveller cannot speak        |
+| Knowledge  | languages, culture, powers, works, routes, who owes whom     | prior learning or a document                      | substitute for a thing the scene requires             |
+| Craft      | knacks, tools, goods, repair, sailing, stealth               | time, a tool, a risk of damage                    | replace a missing relationship or a sealed pass       |
+| Force      | reserve, capacity, gear, fear/reputation, retinue size       | injury, cargo, a retainer, a feud, law            | solve a situation with no plausible threat            |
+| Providence | authored divine/luck events                                  | none the player can farm; interpretation and risk | be selected as a standard option                      |
 
 ## 3. Providence
 
@@ -106,14 +111,14 @@ companion meter, delivery score, mission-select screen or combat layer behind th
 
 A situation is a door, not a wall (ADR-0041).
 
-| Missing route | Preparation the scene may point to |
-| --- | --- |
-| Silver | trade, take a contract, sell cargo, save the fare |
-| Speech | build a relationship, earn a favour, learn who owes whom |
-| Knowledge | learn the language, the custom, the route, the name |
-| Craft | buy or make the tool, learn the work, repair what is broken |
-| Force | train the reserve, hire a guard, find an ally, carry a weapon |
-| Providence | no grind; an authored encounter may change the terms |
+| Missing route | Preparation the scene may point to                            |
+| ------------- | ------------------------------------------------------------- |
+| Silver        | trade, take a contract, sell cargo, save the fare             |
+| Speech        | build a relationship, earn a favour, learn who owes whom      |
+| Knowledge     | learn the language, the custom, the route, the name           |
+| Craft         | buy or make the tool, learn the work, repair what is broken   |
+| Force         | train the reserve, hire a guard, find an ally, carry a weapon |
+| Providence    | no grind; an authored encounter may change the terms          |
 
 - No XP, levels or repetition grind. Preparation is concrete means, and training is an
   authored scene.
@@ -163,21 +168,23 @@ depth would be a separate pillar decision, not a quiet expansion of a situation.
 
 Current slice content, read from the authored JSON on 2026-11-30:
 
-| Situation | Where | Routes present | Missing | T13 treatment |
-| --- | --- | --- | --- | --- |
-| Palace gate queue | Ugarit gate | pass/standing, a name or reference, silver, Ugaritic | force, craft, Providence | **done:** `preparing` names a seal, a name, two shekels or Ugaritic; leaving closes only this visit |
-| Crossing checkpoint | `dlg.travel.checkpoint` | silver (toll, master's fee), palace seal, customs knack, Akkadian argument, labour for passage, force | craft as a distinct route, Providence | **done:** `stand-your-ground` spends two reserve, raises palace suspicion and records a refused deed |
-| Amnit's weighing | `dlg.ugarit.market.weighing` | speech (honest, shaded, refusal), silver reward | knowledge, craft, force | keep as a character scene with subsets; do not force six routes |
-| Amnit's winter grain share | `dlg.ugarit.amnit.meeting` / `contract.ugarit.grain-share` | silver stake, a name on the tally, or reading the measure | force, craft, Providence | **T12a:** five-day contract; refusal and step-back both return to the offer; one measure resolves it |
-| Ilu-habdu at the rail | `dlg.ugarit.tiro.passage` / `dlg.travel.checkpoint` | silver now, a two-shekel promise, or a favor with the customs knack | force, craft, Providence | **T12b:** named guide follows one crossing; refusal exits; the wage is due while the patrol boat is in sight, with a settled or broken promise |
-| Salt caravan | `dlg.travel.rescue-caravan` | water, shade, speech, silver, labour, walk on | force, knowledge, Providence | **done:** deadline stated; speech, silver and labour are non-violent routes; walking on sets `road.caravan-gone` and closes the scene |
-| Temple mystery | temple and shrine scenes | knowledge, speech, Providence omen | force, silver, craft | **done:** one-shot `evt.ugarit.temple-omen` scheduled by the hymn; journal once; a lamp, a stranger and a name that may be misheard |
-| Cyprus collection | `dlg.cyprus.amnit.collection` / `arc.amnit.ledger` `collection` | speech (witness promise), silver (cover the balance), force (hold the yard) | knowledge, craft, Providence | **M8b:** three beats, an exit naming the return before the tide, a journal trace, and a force route that costs reserve and starts a feud |
+| Situation                  | Where                                                           | Routes present                                                                                        | Missing                               | T13 treatment                                                                                                                                  |
+| -------------------------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Palace gate queue          | Ugarit gate                                                     | pass/standing, a name or reference, silver, Ugaritic                                                  | force, craft, Providence              | **done:** `preparing` names a seal, a name, two shekels or Ugaritic; leaving closes only this visit                                            |
+| Crossing checkpoint        | `dlg.travel.checkpoint`                                         | silver (toll, master's fee), palace seal, customs knack, Akkadian argument, labour for passage, force | craft as a distinct route, Providence | **done:** `stand-your-ground` spends two reserve, raises palace suspicion and records a refused deed                                           |
+| Amnit's weighing           | `dlg.ugarit.market.weighing`                                    | speech (honest, shaded, refusal), silver reward                                                       | knowledge, craft, force               | keep as a character scene with subsets; do not force six routes                                                                                |
+| Amnit's winter grain share | `dlg.ugarit.amnit.meeting` / `contract.ugarit.grain-share`      | silver stake, a name on the tally, or reading the measure                                             | force, craft, Providence              | **T12a:** five-day contract; refusal and step-back both return to the offer; one measure resolves it                                           |
+| Ilu-habdu at the rail      | `dlg.ugarit.tiro.passage` / `dlg.travel.checkpoint`             | silver now, a two-shekel promise, or a favor with the customs knack                                   | force, craft, Providence              | **T12b:** named guide follows one crossing; refusal exits; the wage is due while the patrol boat is in sight, with a settled or broken promise |
+| Salt caravan               | `dlg.travel.rescue-caravan`                                     | water, shade, speech, silver, labour, walk on                                                         | force, knowledge, Providence          | **done:** deadline stated; speech, silver and labour are non-violent routes; walking on sets `road.caravan-gone` and closes the scene          |
+| Temple mystery             | temple and shrine scenes                                        | knowledge, speech, Providence omen                                                                    | force, silver, craft                  | **done:** one-shot `evt.ugarit.temple-omen` scheduled by the hymn; journal once; a lamp, a stranger and a name that may be misheard            |
+| Cyprus collection          | `dlg.cyprus.amnit.collection` / `arc.amnit.ledger` `collection` | speech (witness promise), silver (cover the balance), force (hold the yard)                           | knowledge, craft, Providence          | **M8b:** three beats, an exit naming the return before the tide, a journal trace, and a force route that costs reserve and starts a feud       |
 
-The checkpoint is mid-crossing, so it is naturally time-critical. T13 used the palace gate
-queue as the deferrable teacher, where leaving and returning is legible, and used the
-checkpoint and salt caravan for the time-critical closures. Amnit's weighing stays a
-character scene unless a route can be added without turning it into a puzzle.
+The crossing checkpoint was mid-crossing and naturally time-critical. T13 used the palace
+gate queue as the deferrable teacher, where leaving and returning is legible, and used the
+checkpoint and salt caravan for the time-critical closures. Plan v12 later retired the
+required checkpoint; the situation grammar survives as ordinary authored encounters. Amnit's
+weighing stays a character scene unless a route can be added without turning it into a
+puzzle.
 
 **T13 evidence.** Checkpoint: the patrol will not wait; force is a threat with a reserve
 cost and a palace consequence, not a combat exchange. Gate queue: `leave-waiting` reaches
@@ -222,12 +229,12 @@ linear script.
 - [x] A blocked route says why and points to at least one preparation path.
 - [x] The situation has an exit and either a return path or an authored closure.
 - [x] Every deferral names who or where to return to and leaves a visible journal or
-  counsel trace.
+      counsel trace.
 - [x] Time-critical situations state the deadline and the likely change.
 - [x] Consequences use existing ledgers; no route meter.
 - [x] Providence, if present, is authored, ambiguous and not a standard option.
 - [ ] Force, if present, is a beat sequence with consequences, not a combat system.
-  The checkpoint's force answer is a single threat beat; M8b owns full confrontations.
+      The checkpoint's force answer is a single threat beat; M8b owns full confrontations.
 - [x] The arc's other scenes remain scenes; the situation is not the whole arc.
 
 ## 11. Violence tone

@@ -13,7 +13,7 @@ contract that M1–M4 must not contradict.
    contain; events change state; local events and storylets fill the days.
 3. **Consequences flow downward.** A world event propagates to regions, destinations,
    routes, factions, characters, markets, and knowledge through a closed vocabulary. A
-   local event may *suggest* a larger change only through an authored hook.
+   local event may _suggest_ a larger change only through an authored hook.
 4. **Truth and knowledge are separate.** The world knows what happened. The player knows
    what they heard, saw, inferred, or got wrong. These must never be conflated.
 5. **Distance matters.** News travels along connections and takes time. A collapse in
@@ -24,15 +24,15 @@ contract that M1–M4 must not contradict.
 
 ## 2. Time hierarchy
 
-| Tier | Unit | Lifetime | Examples | Owner |
-|---|---|---|---|---|
-| 0 | Era | centuries | Late Bronze Age, Early Iron Age | Global timeline |
-| 1 | Regional phase | years–decades | "Ugarit at its height", "Ugarit under threat", "Ugarit abandoned" | Region |
-| 2 | World event | days–years | Hittite grain crisis, Sea Peoples campaigns, Shang–Zhou war | World timeline |
-| 3 | Regional process | months–years | Drought in Anatolia, Assyrian contraction, PGW spread | Region |
-| 4 | Local event | days–months | Harbor tax riot, temple festival, workshop fire | Destination |
-| 5 | Character beat | scene | A merchant decides to move his family | Arc |
-| 6 | Ambient storylet | moment | A sailor's story at the docks | Encounter pool |
+| Tier | Unit             | Lifetime      | Examples                                                          | Owner           |
+| ---- | ---------------- | ------------- | ----------------------------------------------------------------- | --------------- |
+| 0    | Era              | centuries     | Late Bronze Age, Early Iron Age                                   | Global timeline |
+| 1    | Regional phase   | years–decades | "Ugarit at its height", "Ugarit under threat", "Ugarit abandoned" | Region          |
+| 2    | World event      | days–years    | Hittite grain crisis, Sea Peoples campaigns, Shang–Zhou war       | World timeline  |
+| 3    | Regional process | months–years  | Drought in Anatolia, Assyrian contraction, PGW spread             | Region          |
+| 4    | Local event      | days–months   | Harbor tax riot, temple festival, workshop fire                   | Destination     |
+| 5    | Character beat   | scene         | A merchant decides to move his family                             | Arc             |
+| 6    | Ambient storylet | moment        | A sailor's story at the docks                                     | Encounter pool  |
 
 Rules:
 
@@ -58,9 +58,9 @@ type DayContext = {
   date: { year: number; month: string; dayOfMonth: number; season: SeasonId }
   regionPhases: Record<RegionId, RegionPhaseId>
   climate: ClimatePhaseId[]
-  weather: WeatherView                  // deterministic sky; small authored effects
-  observances: ObservanceId[]           // festivals, fasts, market days
-  astronomical: AstronomicalEventId[]   // authored, regionally visible
+  weather: WeatherView // deterministic sky; small authored effects
+  observances: ObservanceId[] // festivals, fasts, market days
+  astronomical: AstronomicalEventId[] // authored, regionally visible
   activeEvents: EventId[]
   modifiers: { market: PriceModifier[]; routes: RouteState[]; encounters: EncounterTag[] }
   arrivals: { rumor: RumorId; destination: DestinationId }[]
@@ -94,7 +94,7 @@ type EventDef = {
   kind: 'world' | 'regional' | 'local' | 'character' | 'storylet'
   title: string
   description?: string
-  dateRange?: { from: DayString; to?: DayString }   // eligible window
+  dateRange?: { from: DayString; to?: DayString } // eligible window
   scope: {
     regions?: RegionId[]
     destinations?: DestinationId[]
@@ -149,8 +149,20 @@ type Propagation =
   | { to: 'characterStatus'; character: CharacterId; status: CharacterStatus }
   | { to: 'characterMove'; character: CharacterId; to: DestinationId; afterDays: number }
   | { to: 'characterArc'; character: CharacterId; arc: ArcId; beat: BeatId }
-  | { to: 'market'; destination: DestinationId; good: GoodId; priceMultiplier: number; availabilityDelta: number }
-  | { to: 'migration'; group: MigrationGroupId; from: DestinationId; to: DestinationId; afterDays: number }
+  | {
+      to: 'market'
+      destination: DestinationId
+      good: GoodId
+      priceMultiplier: number
+      availabilityDelta: number
+    }
+  | {
+      to: 'migration'
+      group: MigrationGroupId
+      from: DestinationId
+      to: DestinationId
+      afterDays: number
+    }
   | { to: 'schedule'; event: EventId; inDays: number }
   | { to: 'rumor'; template: RumorId; regions: RegionId[]; reliability: number }
   | { to: 'journal'; entry: JournalId; audience: 'player' | 'character'; character?: CharacterId }
@@ -173,9 +185,9 @@ Objective world state is asserted as facts:
 
 ```ts
 type Fact = {
-  id: FactId                  // "fact.ugarit.destroyed", "fact.amnit.location"
+  id: FactId // "fact.ugarit.destroyed", "fact.amnit.location"
   subject: EntityId
-  predicate: string           // "status", "controls", "locatedAt", "believes"
+  predicate: string // "status", "controls", "locatedAt", "believes"
   value: string | number | boolean
   validFrom: Day
   validTo?: Day
@@ -199,9 +211,9 @@ type KnowledgeEntry = {
   fact: FactId
   learnedAt: Day
   source: 'witnessed' | 'told' | 'document' | 'rumor' | 'inferred' | 'misremembered'
-  reliability: number          // 0..1
+  reliability: number // 0..1
   belief: 'believed' | 'doubted' | 'disbelieved'
-  detail?: string              // what they were told, which may differ from the fact
+  detail?: string // what they were told, which may differ from the fact
 }
 ```
 
@@ -219,7 +231,7 @@ type RumorDef = {
   about: EventId | FactId
   variants: { text: string; distortion: number; requires?: Condition }[]
   baseDelayDays: number
-  hops: { destination: DestinationId; delayDays: number }[]  // authored spread
+  hops: { destination: DestinationId; delayDays: number }[] // authored spread
 }
 ```
 
@@ -281,7 +293,7 @@ Local deltas on top of the phase state:
 - destroyed, occupied, flooded, festival, quarantine, siege
 - each delta adds/removes activities and modifies markets, routes, and cast availability.
 
-The UI must always be able to explain *why* an activity or route is unavailable, using
+The UI must always be able to explain _why_ an activity or route is unavailable, using
 authored reason strings.
 
 ### 7.2 Route state
@@ -299,15 +311,15 @@ harbor in its reason, and never changes a route's saved state.
 
 ## 8. Interactions with other systems
 
-| System | Reads from world model | Writes through world model |
-|---|---|---|
-| Travel | route state, requirements, destination phase | travel events, arrival knowledge |
-| Market | phase availability, price modifiers, faction control | contract outcomes, local events |
-| Dialogue | character knowledge, local state, phase | relationship and flag effects only |
-| Journal | facts the player learned, events witnessed | entries, map/character index updates |
-| Factions | control, obligations, conflict state | access, tolls, route permissions |
-| Arcs | phase, local pressure, world events | character beats, migrations, status |
-| Codex | phase-appropriate context | nothing (read-only) |
+| System   | Reads from world model                               | Writes through world model           |
+| -------- | ---------------------------------------------------- | ------------------------------------ |
+| Travel   | route state, requirements, destination phase         | travel events, arrival knowledge     |
+| Market   | phase availability, price modifiers, faction control | contract outcomes, local events      |
+| Dialogue | character knowledge, local state, phase              | relationship and flag effects only   |
+| Journal  | facts the player learned, events witnessed           | entries, map/character index updates |
+| Factions | control, obligations, conflict state                 | access, tolls, route permissions     |
+| Arcs     | phase, local pressure, world events                  | character beats, migrations, status  |
+| Codex    | phase-appropriate context                            | nothing (read-only)                  |
 
 Faction-to-faction and faction-to-character obligations live in
 `narrative.obligations`, not in the personal promise list. Authored faction conflicts name
@@ -372,4 +384,4 @@ returns the current state. A save that stores a derived value as truth is a bug.
 - No procedural history.
 - No event not present in content, ever.
 
-The model exists to make authored history *feel* systemic, not to replace the author.
+The model exists to make authored history _feel_ systemic, not to replace the author.

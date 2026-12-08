@@ -6,9 +6,7 @@
   "title": "The oath stone",
   "description": "A flat stone by the road holds three fresh scratches and one old one. A witness-for-hire waits nearby with a stylus.",
   "scope": {
-    "destinations": [
-      "dest.kadesh"
-    ]
+    "destinations": ["dest.kadesh"]
   },
   "conditions": {
     "all": []
@@ -17,11 +15,7 @@
   "major": false,
   "cooldownDays": 7,
   "pool": "temple",
-  "tags": [
-    "act1",
-    "kadesh",
-    "temple"
-  ],
+  "tags": ["act1", "kadesh", "temple"],
   "effects": [
     {
       "flag": "act1.activity.kadesh.temple"
@@ -29,9 +23,7 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 destination dossier, general"
-    ],
+    "sources": ["M9 destination dossier, general"],
     "notes": "Destination-specific temple activity for Kadesh; invented for play."
   }
 }

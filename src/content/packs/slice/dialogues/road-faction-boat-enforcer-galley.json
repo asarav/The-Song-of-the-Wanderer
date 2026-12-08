@@ -6,9 +6,7 @@
   "nodes": {
     "enforcer-galley": {
       "text": "An enforcer's galley comes up in the afternoon with its oars short and even. The man in the stern asks for a name, not cargo, and reads it off a strip of clay to be sure of it.",
-      "beatArt": [
-        "art.travel.master-pays"
-      ],
+      "beatArt": ["art.travel.master-pays"],
       "choices": [
         {
           "id": "give-them-the-name-they-ask-for",
@@ -38,9 +36,7 @@
     },
     "after": {
       "text": "The galley falls away toward its own shore. Its oars keep their beat. The master spits over the side and tells the crew to keep the sail full.",
-      "beatArt": [
-        "art.travel.empty-sea"
-      ],
+      "beatArt": ["art.travel.empty-sea"],
       "choices": [
         {
           "id": "watch-the-sail-fill",

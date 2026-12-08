@@ -15,10 +15,7 @@
         "flag": "palace.seal-shown"
       },
       "once": true,
-      "next": [
-        "settled",
-        "refused"
-      ]
+      "next": ["settled", "refused"]
     },
     {
       "id": "settled",

@@ -13,12 +13,8 @@
         "tier": "basic"
       }
     },
-    "knownRoutes": [
-      "route.ugarit-cyprus"
-    ],
-    "knownDestinations": [
-      "dest.ugarit"
-    ],
+    "knownRoutes": ["route.ugarit-cyprus"],
+    "knownDestinations": ["dest.ugarit"],
     "inventory": [
       {
         "item": "good.olive-oil",
@@ -57,7 +53,11 @@
     {
       "kind": "save"
     },
-    {"type": "book", "route": "route.ugarit-cyprus", "service": "service.ugarit.merchant-sailing"},
+    {
+      "type": "book",
+      "route": "route.ugarit-cyprus",
+      "service": "service.ugarit.merchant-sailing"
+    },
     {
       "type": "travel",
       "route": "route.ugarit-cyprus",
@@ -87,7 +87,7 @@
     },
     {
       "path": "player.inventory.1.quantity",
-      "equals": 1
+      "equals": 2
     },
     {
       "step": 5,

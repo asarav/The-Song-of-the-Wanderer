@@ -21,9 +21,7 @@
     "Silver, cut and weighed at the stall.",
     "Goods in kind, valued against the day's silver."
   ],
-  "exchange": [
-    "A mina is sixty shekels in this ledger; the stalls weigh their own pieces."
-  ],
+  "exchange": ["A mina is sixty shekels in this ledger; the stalls weigh their own pieces."],
   "note": "Silver is weighed here, not counted: the shekel is a weight before it is a price.",
   "provenance": {
     "confidence": "documented",

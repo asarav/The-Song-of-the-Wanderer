@@ -1,0 +1,134 @@
+{
+  "id": "dlg.pylos.arrival",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "start": "landing",
+  "nodes": {
+    "landing": {
+      "text": "The bay is shallow and warm. The palace sits above it, low and long, built to be looked down from rather than at. Sheep are being counted in the yard below the wall, and the numbers go on longer than you expect.\n\nAt the landing a scribe has a tablet and a wet stylus and the tired eyes of a man who has already written today's weather.",
+      "beatArt": ["art.pylos.hero", "art.pylos.harbour"],
+      "choices": [
+        {
+          "text": "Give your name and cargo.",
+          "next": "list",
+          "id": "give-your-name",
+          "intent": "reveal"
+        },
+        {
+          "text": "Ask whose list that is.",
+          "next": "record",
+          "id": "ask-whose-list",
+          "intent": "probe"
+        },
+        {
+          "text": "Look at the palace until someone speaks.",
+          "next": "silence",
+          "id": "look-at-the-palace",
+          "intent": "deflect"
+        }
+      ]
+    },
+    "list": {
+      "text": "He writes your name, reads it back wrong, and does not correct it. \"Cargo?\" He asks without looking up. When you tell him, he writes a number beside it that is not the number you gave.",
+      "beatArt": ["art.pylos.harbour"],
+      "choices": [
+        {
+          "text": "Correct the number.",
+          "next": "correct",
+          "id": "correct-the-number",
+          "intent": "probe"
+        },
+        {
+          "text": "Let the number stand.",
+          "next": null,
+          "id": "let-the-number",
+          "intent": "deflect",
+          "outcome": "The scribe closes the tablet and moves to the next hull."
+        }
+      ]
+    },
+    "correct": {
+      "text": "\"You can correct it at the palace. The bay record is read once a month.\" He says the last part slowly. It does not explain anything.\n\nYou step back from the tablet and let him finish the line he is writing.",
+      "beatArt": ["art.pylos.palace", "art.pylos.harbour"],
+      "choices": [
+        {
+          "text": "Remember the month.",
+          "next": null,
+          "id": "remember-the-month",
+          "intent": "reveal",
+          "outcome": "You keep the month in mind: the bay record is read at the palace once a month.",
+          "effects": [
+            {
+              "knowledge": {
+                "fact": "pylos.the-bay-record-is-read-monthly",
+                "source": "told",
+                "reliability": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "record": {
+      "text": "\"The bay record. Every hull, every jar, every man who came ashore.\" He lifts the tablet an inch. \"The palace hears it read once a month. If a name is on it, the name was here. If a name is missing, the name was not.\"",
+      "beatArt": ["art.pylos.harbour"],
+      "choices": [
+        {
+          "text": "Ask what happens to a missing name.",
+          "next": "missing",
+          "id": "ask-missing",
+          "intent": "probe"
+        },
+        {
+          "text": "Make sure your name is written.",
+          "next": "list",
+          "id": "make-sure",
+          "intent": "reveal"
+        }
+      ]
+    },
+    "missing": {
+      "text": "\"Nothing. That is the point.\" He goes back to the tablet. The sheep in the yard are still being counted.",
+      "beatArt": ["art.pylos.palace"],
+      "choices": [
+        {
+          "text": "Leave him to it.",
+          "next": null,
+          "id": "leave-him-to-it",
+          "intent": "deflect"
+        }
+      ]
+    },
+    "silence": {
+      "text": "The scribe lets you stand. A boy drives the sheep through the gate, then another boy with another count. Finally the scribe says, without lifting his eyes, \"You can stand there. The list will still be here.\"",
+      "beatArt": ["art.pylos.harbour"],
+      "choices": [
+        {
+          "text": "Give your name.",
+          "next": "list",
+          "id": "give-your-name-now",
+          "intent": "reveal"
+        },
+        {
+          "text": "Go up to the palace.",
+          "next": null,
+          "id": "go-up-to-the-palace",
+          "intent": "deflect"
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossier, general"],
+    "notes": "Pylos arrival scene; invented from the bay record and the palace above the sand."
+  },
+  "scene": {
+    "goal": "Come ashore as a name the palace will hear",
+    "obstacle": "A scribe who records what he decides you are",
+    "turn": "The bay record is read at the palace once a month",
+    "stakes": "Whether the landing remembers you at all",
+    "want": "a-line-in-the-bay-record",
+    "callback": "journal:journal.slice.pylos-arrival"
+  }
+}

@@ -5,9 +5,7 @@
   "speaker": "char.emar.belessunu",
   "provenance": {
     "confidence": "fictional",
-    "sources": [
-      "Emar tablet corpus, temple and offering records, general"
-    ],
+    "sources": ["Emar tablet corpus, temple and offering records, general"],
     "notes": "The elders' procedure is documented in outline; the outcome and people are invented."
   },
   "start": "refused",
@@ -43,10 +41,7 @@
           "outcome": "You leave the yard with the promise broken and the palace copy already moving."
         }
       ],
-      "beatArt": [
-        "art.emar.elders-court",
-        "art.emar.belessunu"
-      ]
+      "beatArt": ["art.emar.elders-court", "art.emar.belessunu"]
     }
   }
 }

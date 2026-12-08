@@ -70,13 +70,6 @@
       "node": "refused"
     },
     {
-      "kind": "runDirector"
-    },
-    {
-      "kind": "presentArcScene",
-      "arc": "arc.ugarit.hannu-gate"
-    },
-    {
       "type": "chooseChoice",
       "choiceId": "carry-it",
       "dialogue": "dlg.ugarit.hannu.refused",

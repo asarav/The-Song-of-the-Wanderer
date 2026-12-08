@@ -7,11 +7,7 @@
   "description": "An oar comes past the bow with a name cut into the loom.",
   "archetype": "archetype.wreckage",
   "variant": "lost-oar",
-  "ground": [
-    "coast",
-    "open-water",
-    "approach"
-  ],
+  "ground": ["coast", "open-water", "approach"],
   "conditions": {
     "all": []
   },
@@ -19,10 +15,7 @@
   "major": false,
   "cooldownDays": 3,
   "pool": "road",
-  "tags": [
-    "sea",
-    "wreck"
-  ],
+  "tags": ["sea", "wreck"],
   "scene": "dlg.road.wreckage",
   "sceneNode": "lost-oar",
   "place": "anywhere",

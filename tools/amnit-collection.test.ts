@@ -97,9 +97,7 @@ describe('Amnit collection confrontation', () => {
     choose(ctx, 'yard', 'leave-the-yard')
     ctx.state.calendar.day += 1
     expect(ctx.state.player.flags['amnit.collection-deferred']).toBe(true)
-    expect(ctx.state.knowledge.journalEntries).toContain(
-      'journal.slice.amnit-collection-deferred',
-    )
+    expect(ctx.state.knowledge.journalEntries).toContain('journal.slice.amnit-collection-deferred')
     expect(ctx.state.narrative.pending).toBeNull()
 
     startDialogue(ctx, DIALOGUE)

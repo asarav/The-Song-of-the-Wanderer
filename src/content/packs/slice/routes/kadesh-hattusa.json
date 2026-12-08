@@ -38,7 +38,6 @@
       "baseCost": 12,
       "capacity": 20,
       "exertion": 3,
-      "provisions": 3,
       "hazardModifier": 2,
       "description": "A royal road with tolls, patrols and a caravan master who knows which villages will sell water.",
       "supplies": {
@@ -53,7 +52,6 @@
       "baseCost": 5,
       "capacity": 12,
       "exertion": 4,
-      "provisions": 3,
       "hazardModifier": 8,
       "description": "Walk the road alone. The pass is not kind to travelers without a caravan.",
       "supplies": {
@@ -69,13 +67,13 @@
       "mode": "mode.caravan",
       "owner": {
         "kind": "faction",
-        "id": "faction.carchemish.court"
+        "id": "faction.hattusa.court"
       },
       "capacity": 20,
       "fare": 12,
       "every": 1,
       "offset": 0,
-      "description": "The court's carrier leaves the north gate every other day. A place, a toll receipt and twenty minas of cargo."
+      "description": "The royal road office's carrier leaves the north gate every other day. A place, a toll receipt and twenty minas of cargo."
     }
   ],
   "encounters": [

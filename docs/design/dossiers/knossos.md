@@ -13,13 +13,13 @@ M9-T03–T06 work. Where a section is thin, it says so.
 
 ## 1. People and social roles
 
-| Role | Attested? | Notes |
-|---|---|---|
-| Palace scribes | documented | Write Linear B records of sheep, wool, oil, grain and personnel. |
-| Wool factors | documented | Coordinate flocks, shearing and textile production for the palace. |
-| Shepherds | documented | Keep flocks counted in palace tablets; their own knowledge is not written down. |
-| Craft households | reconstructed | Potters, weavers, bronze workers and perfumers. |
-| Priestesses and shrine personnel | plausible | Serve local cults within and around the palace. |
+| Role                             | Attested?     | Notes                                                                           |
+| -------------------------------- | ------------- | ------------------------------------------------------------------------------- |
+| Palace scribes                   | documented    | Write Linear B records of sheep, wool, oil, grain and personnel.                |
+| Wool factors                     | documented    | Coordinate flocks, shearing and textile production for the palace.              |
+| Shepherds                        | documented    | Keep flocks counted in palace tablets; their own knowledge is not written down. |
+| Craft households                 | reconstructed | Potters, weavers, bronze workers and perfumers.                                 |
+| Priestesses and shrine personnel | plausible     | Serve local cults within and around the palace.                                 |
 
 ## 2. Food and drink
 
@@ -77,19 +77,19 @@ M9-T03–T06 work. Where a section is thin, it says so.
 - Wool and oil dominate the written economy.
 - No destruction is staged.
 
-| Phase | From | To | What changes here | Evidence |
-|---|---|---|---|---|
+| Phase                  | From       | To         | What changes here                                                                                                    | Evidence                                                     |
+| ---------------------- | ---------- | ---------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | `phase.aegean.palaces` | 1230-01-01 | 1185-01-01 | The road opening: the destination is reachable, its market and passage work, and its wider cast is not yet authored. | Phase boundary is a play convention, not a historical event. |
 
 ## 9. Recurring characters and visitors
 
 These are planned briefs, not authored runtime characters in this pass.
 
-| Name | Role | Lives/visits | Arc potential |
-|---|---|---|---|
-| Kore | Wool factor | resident | A flock count that does not match the tablets; three routes: audit, compensate, or suppress. |
-| Amphikwetes | Palace scribe | resident | Knows which tablet was rewritten and by whom. |
-| Phaidra | Priestess | resident | Can make an oath public in the palace court. |
+| Name        | Role          | Lives/visits | Arc potential                                                                                |
+| ----------- | ------------- | ------------ | -------------------------------------------------------------------------------------------- |
+| Kore        | Wool factor   | resident     | A flock count that does not match the tablets; three routes: audit, compensate, or suppress. |
+| Amphikwetes | Palace scribe | resident     | Knows which tablet was rewritten and by whom.                                                |
+| Phaidra     | Priestess     | resident     | Can make an oath public in the palace court.                                                 |
 
 ## 10. Sensory identity
 
@@ -112,12 +112,12 @@ These are planned briefs, not authored runtime characters in this pass.
 
 ## Evidence ledger
 
-| Claim | Category | Source | Notes |
-|---|---|---|---|
-| The place existed and was occupied in the Late Bronze Age | documented | Excavation and survey literature, general | The destination is not invented. |
-| The route connection is plausible for this period | strongly-supported / plausible | See the route provenance | Exact schedules, fares and services are game abstraction. |
-| Prices, crowd sizes and individual biographies | fictional | none | Authored for play; not historical claims. |
-| Local cult names and political arrangements | partly unresolved | See open questions | The dossier avoids filling gaps with false certainty. |
+| Claim                                                     | Category                       | Source                                    | Notes                                                     |
+| --------------------------------------------------------- | ------------------------------ | ----------------------------------------- | --------------------------------------------------------- |
+| The place existed and was occupied in the Late Bronze Age | documented                     | Excavation and survey literature, general | The destination is not invented.                          |
+| The route connection is plausible for this period         | strongly-supported / plausible | See the route provenance                  | Exact schedules, fares and services are game abstraction. |
+| Prices, crowd sizes and individual biographies            | fictional                      | none                                      | Authored for play; not historical claims.                 |
+| Local cult names and political arrangements               | partly unresolved              | See open questions                        | The dossier avoids filling gaps with false certainty.     |
 
 ## Open questions
 

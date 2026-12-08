@@ -7,11 +7,7 @@
   "description": "No wind at all, and the sea lies flat enough to show the sky.",
   "archetype": "archetype.quiet",
   "variant": "calm-day",
-  "ground": [
-    "coast",
-    "open-water",
-    "approach"
-  ],
+  "ground": ["coast", "open-water", "approach"],
   "conditions": {
     "all": []
   },
@@ -19,10 +15,7 @@
   "major": false,
   "cooldownDays": 3,
   "pool": "road",
-  "tags": [
-    "sea",
-    "calm"
-  ],
+  "tags": ["sea", "calm"],
   "scene": "dlg.road.quiet",
   "sceneNode": "calm-day",
   "place": "anywhere",

@@ -27,7 +27,12 @@ interface Measurement {
   ok: boolean
 }
 
-function measure(name: string, value: number, unit: Measurement['unit'], budget: number): Measurement {
+function measure(
+  name: string,
+  value: number,
+  unit: Measurement['unit'],
+  budget: number,
+): Measurement {
   return { name, value: Math.round(value), unit, budget, ok: value <= budget }
 }
 

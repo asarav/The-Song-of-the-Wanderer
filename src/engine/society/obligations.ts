@@ -22,7 +22,10 @@ export interface OpenObligationInput {
 type ObligationContext = Pick<KernelContext, 'state' | 'events'>
 
 /** Open one record. A duplicate id is left untouched, so replay is idempotent. */
-export function openObligation(ctx: ObligationContext, input: OpenObligationInput): Obligation | null {
+export function openObligation(
+  ctx: ObligationContext,
+  input: OpenObligationInput,
+): Obligation | null {
   if (ctx.state.narrative.obligations.some((entry) => entry.id === input.id)) return null
   const obligation: Obligation = {
     id: input.id,

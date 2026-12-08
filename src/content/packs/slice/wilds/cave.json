@@ -4,10 +4,7 @@
   "contentVersion": 1,
   "title": "The cave mouth",
   "kind": "cave",
-  "actions": [
-    "mine",
-    "forage"
-  ],
+  "actions": ["mine", "forage"],
   "knowledge": "journal.slice.aim-letters",
   "variants": [
     {
@@ -25,8 +22,6 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Spec §19 (wild places)"
-    ]
+    "sources": ["Spec §19 (wild places)"]
   }
 }

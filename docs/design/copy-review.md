@@ -79,29 +79,29 @@ failure shapes below. The first list is a gate; the second is a review queue.
 
 These are modern summary voice or stock phrasing, not a style choice:
 
-| Shape | Example | Repair |
-| --- | --- | --- |
-| Testament / significance announcement | "It was a testament to the harbor's patience." | Show the patience; cut the plaque. |
-| Fate announces itself | "Little did she know..." | Let the next line carry the reversal. |
-| Generic world | "In a world where..." | Name the harbor, household or road. |
-| Tapestry / dance metaphor | "a tapestry of trade", "a dance of knives" | Name the threads, the goods, the people moving. |
-| Palpable / unspoken mood | "The tension was palpable." | Name the behavior that made it noticeable. |
-| Air thicker than air | "The air was thick with meaning." | Give one sensory detail a person would actually notice. |
-| Something shifted | "Something shifted between them." | Name what changed and who noticed. |
-| Helpless discovery | "She couldn't help but...", "He found himself..." | Give the choice a reason; say what they did. |
+| Shape                                 | Example                                           | Repair                                                  |
+| ------------------------------------- | ------------------------------------------------- | ------------------------------------------------------- |
+| Testament / significance announcement | "It was a testament to the harbor's patience."    | Show the patience; cut the plaque.                      |
+| Fate announces itself                 | "Little did she know..."                          | Let the next line carry the reversal.                   |
+| Generic world                         | "In a world where..."                             | Name the harbor, household or road.                     |
+| Tapestry / dance metaphor             | "a tapestry of trade", "a dance of knives"        | Name the threads, the goods, the people moving.         |
+| Palpable / unspoken mood              | "The tension was palpable."                       | Name the behavior that made it noticeable.              |
+| Air thicker than air                  | "The air was thick with meaning."                 | Give one sensory detail a person would actually notice. |
+| Something shifted                     | "Something shifted between them."                 | Name what changed and who noticed.                      |
+| Helpless discovery                    | "She couldn't help but...", "He found himself..." | Give the choice a reason; say what they did.            |
 
 ### Review queue
 
 These can be literal or deliberate, so they warn rather than fail:
 
-- **Vague filler.** *something, things, stuff, someone, somewhere, very, really, quite,
-  simply, began to, started to, decided to, in order to.* A single use is usually fine;
+- **Vague filler.** _something, things, stuff, someone, somewhere, very, really, quite,
+  simply, began to, started to, decided to, in order to._ A single use is usually fine;
   three in one beat is a signal that the concrete thing is missing.
-- **Generic framing.** *a sense of, a kind of, the weight of, a mix of, almost as if,
-  seemed to, in that moment.* Keep "the weight of the grain" when the grain has weight;
+- **Generic framing.** _a sense of, a kind of, the weight of, a mix of, almost as if,
+  seemed to, in that moment._ Keep "the weight of the grain" when the grain has weight;
   cut "the weight of the moment".
-- **Abstract stakes.** *fate, destiny, meaning, truth, power, soul, spirit, energy,
-  connection, tension, presence.* One may be a character's belief. Two or more in one
+- **Abstract stakes.** _fate, destiny, meaning, truth, power, soul, spirit, energy,
+  connection, tension, presence._ One may be a character's belief. Two or more in one
   passage usually means the scene has not named the household, cargo, room or obligation
   that is actually at risk.
 - **Rhetorical padding.** "not just X but Y", "wasn't just X". Say the second thing
@@ -115,7 +115,7 @@ These can be literal or deliberate, so they warn rather than fail:
 
 - Use American spelling in player-facing prose (`docs/CONTENT.md`); `prose:lint` enforces
   the mechanical list.
-- Use one name for one thing. A *mina* is a weight and a unit of account; do not drift to
+- Use one name for one thing. A _mina_ is a weight and a unit of account; do not drift to
   "pound" in one scene and "mina" in the next unless a character is translating.
 - Period terms must be anchored by use, not explained in a parenthesis. If the player must
   know the word to choose, the scene says what it does.

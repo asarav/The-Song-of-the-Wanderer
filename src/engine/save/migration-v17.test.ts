@@ -12,8 +12,8 @@ describe('v16 → v17 self-understanding', () => {
     const migrated = migrateOnce(raw, 16)
     expect(migrated?.saveVersion).toBe(17)
     expect(
-      (migrated?.state as { player: { identity: { selfUnderstanding: unknown } } }).player
-        .identity.selfUnderstanding,
+      (migrated?.state as { player: { identity: { selfUnderstanding: unknown } } }).player.identity
+        .selfUnderstanding,
     ).toEqual({
       stance: 'undecided',
       sinceDay: 42,

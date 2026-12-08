@@ -22,6 +22,8 @@ export interface ThreadView {
   title: string
   /** One line of what next. */
   next: string
+  /** What the situation costs the person waiting, where the record authors it. */
+  stakes?: string
   /** Who gave it. */
   giverName: string
   /** Where the traveller answers, and that place's name. */
@@ -64,8 +66,7 @@ export function deriveThreads(state: GameState, index: ContentIndex): ThreadView
     if (!place) continue
     const record = findContract(state, contract.id)
     const pointPast =
-      record?.pointOfNoReturnDay !== undefined &&
-      state.calendar.day > record.pointOfNoReturnDay
+      record?.pointOfNoReturnDay !== undefined && state.calendar.day > record.pointOfNoReturnDay
     threads.push({
       id: contract.id,
       title: contract.name,
@@ -98,25 +99,39 @@ export function deriveThreads(state: GameState, index: ContentIndex): ThreadView
     const home = homeOf(index, promise.character)
     if (!home) continue
     const name = subjectName(index, promise.character)
+    const settled = promise.status === 'settled'
+    const broken = promise.status === 'broken'
+    const failedByTime =
+      !settled &&
+      !broken &&
+      promise.pointOfNoReturnDay !== undefined &&
+      state.calendar.day > promise.pointOfNoReturnDay
+    const closedDay = promise.closedDay ?? promise.openedDay
     threads.push({
       id: promise.id,
       title: promise.text,
-      next: promise.owedBy === 'player' ? `Settle it with ${name}.` : `Collect it from ${name}.`,
+      next: settled
+        ? 'Kept. Nothing more is owed.'
+        : broken
+          ? 'Broken. The ledger remembers.'
+          : failedByTime
+            ? 'The moment for this has passed.'
+            : promise.owedBy === 'player'
+              ? `Settle it with ${name}.`
+              : `Collect it from ${name}.`,
       giverName: name,
       returnPlace: home,
       returnName: placeName(index, home),
-      lastChange: `Opened ${formatDisplayDate(promise.openedDay)}${
-        promise.dueDay === undefined ? '' : `. Due ${formatDisplayDate(promise.dueDay)}`
-      }.`,
-      state:
-        promise.status === 'settled'
-          ? 'closed'
-          : promise.status === 'broken'
-            ? 'failed'
-            : promise.pointOfNoReturnDay !== undefined &&
-                state.calendar.day > promise.pointOfNoReturnDay
-              ? 'failed'
-              : 'open',
+      lastChange: settled
+        ? `Kept ${formatDisplayDate(closedDay)}.`
+        : broken
+          ? `Broken ${formatDisplayDate(closedDay)}.`
+          : failedByTime && promise.pointOfNoReturnDay !== undefined
+            ? `Passed ${formatDisplayDate(promise.pointOfNoReturnDay)}.`
+            : `Opened ${formatDisplayDate(promise.openedDay)}${
+                promise.dueDay === undefined ? '' : `. Due ${formatDisplayDate(promise.dueDay)}`
+              }.`,
+      state: settled ? 'closed' : broken || failedByTime ? 'failed' : 'open',
       source: 'promise',
       ...(promise.pointOfNoReturnDay === undefined
         ? {}
@@ -128,6 +143,13 @@ export function deriveThreads(state: GameState, index: ContentIndex): ThreadView
   for (const arc of index.arcs.values()) {
     const runtime = state.narrative.arcStates[arc.id]
     if (!runtime) continue
+    // The director opens every arc when the world starts, but an offscreen beat is not
+    // a quest the traveller has been told about. A row appears after a beat has actually
+    // been presented, or when an older save already knows the owner.
+    const known =
+      runtime.flags['thread.known'] === true ||
+      state.knowledge.characterIndex[arc.owner] !== undefined
+    if (!known) continue
     const home = homeOf(index, arc.owner)
     if (!home) continue
     const beat = arc.beats.find((entry) => entry.id === runtime.current)
@@ -138,6 +160,7 @@ export function deriveThreads(state: GameState, index: ContentIndex): ThreadView
       id: arc.id,
       title: arc.title,
       next: ending?.text ?? beat?.title ?? arc.title,
+      stakes: arc.stakes,
       giverName: subjectName(index, arc.owner),
       returnPlace: home,
       returnName: placeName(index, home),
@@ -149,9 +172,7 @@ export function deriveThreads(state: GameState, index: ContentIndex): ThreadView
     })
   }
 
-  return threads.sort(
-    (a, b) => ORDER[a.state] - ORDER[b.state] || a.title.localeCompare(b.title),
-  )
+  return threads.sort((a, b) => ORDER[a.state] - ORDER[b.state] || a.title.localeCompare(b.title))
 }
 
 /** The most threads one port board shows before the player has to choose. */

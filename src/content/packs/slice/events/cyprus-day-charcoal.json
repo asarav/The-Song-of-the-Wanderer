@@ -5,9 +5,7 @@
   "kind": "storylet",
   "title": "The charcoal basket",
   "scope": {
-    "destinations": [
-      "dest.cyprus"
-    ]
+    "destinations": ["dest.cyprus"]
   },
   "conditions": {
     "all": []
@@ -16,22 +14,15 @@
   "major": false,
   "cooldownDays": 5,
   "pool": "market",
-  "tags": [
-    "craft",
-    "fuel"
-  ],
+  "tags": ["craft", "fuel"],
   "scene": "dlg.cyprus.charcoal",
   "place": "act.cyprus.market",
   "effects": [],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Late Cypriot bronze working, general"
-    ],
+    "sources": ["Late Cypriot bronze working, general"],
     "notes": "Charcoal carrying at a smithy is plausible; the girl and scene are invented."
   },
   "description": "A girl is carrying more charcoal than she can see over.",
-  "cast": [
-    "char.cyprus.ada"
-  ]
+  "cast": ["char.cyprus.ada"]
 }

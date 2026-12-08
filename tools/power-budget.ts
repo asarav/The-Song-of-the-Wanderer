@@ -31,10 +31,7 @@ if (powers.length === 0) bad('no epilogue power is authored')
 
 for (const power of powers) {
   if (power.act !== POWER_ACT) bad(`${power.id} is not an epilogue act`)
-  if (
-    power.provenance.confidence !== 'fictional' &&
-    power.provenance.sources.length === 0
-  ) {
+  if (power.provenance.confidence !== 'fictional' && power.provenance.sources.length === 0) {
     bad(`${power.id} carries no source for a ${power.provenance.confidence} claim`)
   }
   if (power.review.owner.trim().length === 0) bad(`${power.id} has no named reviewer`)
@@ -82,7 +79,8 @@ for (const power of powers) {
     }
     if (key === 'flag') {
       const payload = (effect as Record<string, unknown>).flag
-      const name = typeof payload === 'string' ? payload : String((payload as { name?: string }).name)
+      const name =
+        typeof payload === 'string' ? payload : String((payload as { name?: string }).name)
       if (/mystery|divine/i.test(name)) bad(`${power.id} would settle the mystery (${name})`)
     }
   }
@@ -174,17 +172,10 @@ for (const power of powers) {
     poor.player.flags[EPILOGUE_FLAG] = true
     const held = poor.narrative.relationships[relationship.character]
     if (held) held[relationship.dimension] = -4
-    const poorResult = runEffects(
-      poor,
-      effect,
-      createDslContent(index),
-      new RngCursor(poor.rng),
-    )
+    const poorResult = runEffects(poor, effect, createDslContent(index), new RngCursor(poor.rng))
     if (poorResult.state.narrative.power !== null) bad(`${power.id} clamped an unpayable cost`)
     if (
-      !poorResult.events.some(
-        (event) => event.type === 'EffectSkipped' && event.effect === 'power',
-      )
+      !poorResult.events.some((event) => event.type === 'EffectSkipped' && event.effect === 'power')
     ) {
       bad(`${power.id} did not refuse an unpayable cost`)
     }
@@ -209,21 +200,12 @@ for (const power of powers) {
   if (JSON.stringify(second.state) !== JSON.stringify(after)) {
     bad(`${power.id} applied a second time`)
   }
-  if (
-    !second.events.some(
-      (event) => event.type === 'EffectSkipped' && event.effect === 'power',
-    )
-  ) {
+  if (!second.events.some((event) => event.type === 'EffectSkipped' && event.effect === 'power')) {
     bad(`${power.id} did not refuse the second use`)
   }
 
   // The same seed replays to the same state and events.
-  const replay = runEffects(
-    ready,
-    effect,
-    createDslContent(index),
-    new RngCursor(ready.rng),
-  )
+  const replay = runEffects(ready, effect, createDslContent(index), new RngCursor(ready.rng))
   if (JSON.stringify(replay.state) !== JSON.stringify(after)) {
     bad(`${power.id} did not replay identically (state)`)
   }

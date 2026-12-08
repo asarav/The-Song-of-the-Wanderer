@@ -91,7 +91,10 @@ describe('resolveHandoff', () => {
   })
 
   it('refuses a task with no open acceptance criteria', () => {
-    const done = MILESTONE.replace('- [ ] Define', '- [x] Define').replace('- [ ] Require', '- [x] Require')
+    const done = MILESTONE.replace('- [ ] Define', '- [x] Define').replace(
+      '- [ ] Require',
+      '- [x] Require',
+    )
     const files = new Map([['docs/milestones/M8b-situations.md', done]])
     const handoff = resolveHandoff(STATUS, files)
     expect(handoff.problems).toContain(

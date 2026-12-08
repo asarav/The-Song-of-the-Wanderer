@@ -12,22 +12,52 @@
     "exceptions": []
   },
   "address": [
-    { "id": "stranger", "audience": "stranger", "register": "plain", "text": "A direct greeting, then the business at hand." },
-    { "id": "superior", "audience": "superior", "register": "formal", "text": "The title first, then the request." },
-    { "id": "guest", "audience": "guest", "register": "familiar", "text": "Salt before food, and no question about the road until it is eaten." }
+    {
+      "id": "stranger",
+      "audience": "stranger",
+      "register": "plain",
+      "text": "A direct greeting, then the business at hand."
+    },
+    {
+      "id": "superior",
+      "audience": "superior",
+      "register": "formal",
+      "text": "The title first, then the request."
+    },
+    {
+      "id": "guest",
+      "audience": "guest",
+      "register": "familiar",
+      "text": "Salt before food, and no question about the road until it is eaten."
+    }
   ],
   "hospitality": [
-    { "id": "salt-first", "text": "A guest is given salt before food. The salt is not counted against the guest, and asking its price is a small insult." }
+    {
+      "id": "salt-first",
+      "text": "A guest is given salt before food. The salt is not counted against the guest, and asking its price is a small insult."
+    }
   ],
   "law": [
-    { "id": "elders-read-the-debt", "text": "A debt or a dispute is read before the elders, and a witness is a person who will be named, not a tablet alone." },
-    { "id": "carchemish-hears-appeals", "text": "A case may go up to the Hittite king at Carchemish. Everyone knows this; almost nobody can afford it." }
+    {
+      "id": "elders-read-the-debt",
+      "text": "A debt or a dispute is read before the elders, and a witness is a person who will be named, not a tablet alone."
+    },
+    {
+      "id": "carchemish-hears-appeals",
+      "text": "A case may go up to the Hittite king at Carchemish. Everyone knows this; almost nobody can afford it."
+    }
   ],
   "materialCulture": [
-    { "id": "mudbrick-and-river", "text": "Mudbrick, river traffic, and clay tablets stored in baskets. The city lives by the Euphrates and the road, not by the sea." }
+    {
+      "id": "mudbrick-and-river",
+      "text": "Mudbrick, river traffic, and clay tablets stored in baskets. The city lives by the Euphrates and the road, not by the sea."
+    }
   ],
   "currencyConventions": [
-    { "id": "silver-by-weight", "text": "Silver is weighed. The coast's units are understood by merchants; the local measure is not treated as a second purse." }
+    {
+      "id": "silver-by-weight",
+      "text": "Silver is weighed. The coast's units are understood by merchants; the local measure is not treated as a second purse."
+    }
   ],
   "provenance": {
     "confidence": "documented",

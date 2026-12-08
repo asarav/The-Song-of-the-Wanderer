@@ -14,12 +14,7 @@ import { createDslContent } from '../content'
 import { goodName, type ContentIndex, type DestinationDef, type MarketEntry } from '../content'
 import { evaluateCondition } from '../dsl'
 import { RngCursor } from '../rng'
-import {
-  LANGUAGE_TIERS,
-  type GameState,
-  type KnowledgeSource,
-  type LanguageTier,
-} from '../state'
+import { LANGUAGE_TIERS, type GameState, type KnowledgeSource, type LanguageTier } from '../state'
 import { activeObservancesAt, phaseAt, seasonAt, weatherFor } from '../time'
 import { cargoEntry, cargoWeight, freeCapacity, itemWeight, sellableQuantity } from './inventory'
 
@@ -60,7 +55,7 @@ export interface MarketOffer {
   affordable: boolean
   fitsCapacity: boolean
   /** This harbour's own picture for the good, when it has one. Presentation only. */
-  art?: string
+  art?: string | undefined
   /** The largest quantity the purse, the stock and the hold allow in one purchase. */
   maxBuy: number
   /** Everything the traveller can sell here in one go. */
@@ -69,7 +64,7 @@ export interface MarketOffer {
    * When this row is a carried good the stall takes as another good, the name of the good
    * it is taken for. The stall does not sell the substitute, so `unitPrice` is zero.
    */
-  substituteFor?: string
+  substituteFor?: string | undefined
 }
 
 export interface MarketView {

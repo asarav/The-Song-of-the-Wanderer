@@ -45,7 +45,13 @@ function indexWith(events: EventDef[]): ContentIndex {
 function context(index: ContentIndex): KernelContext {
   const state = newGame({ seed: 'storylets', location: 'dest.ugarit', day: 40 }, index).state
   state.narrative.pending = null
-  return { state, index, content: createDslContent(index), rng: new RngCursor(state.rng), events: [] }
+  return {
+    state,
+    index,
+    content: createDslContent(index),
+    rng: new RngCursor(state.rng),
+    events: [],
+  }
 }
 
 describe('storylets', () => {

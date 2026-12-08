@@ -66,22 +66,22 @@ may withhold an answer; it may not withhold the choice.
 
 ## 6. Terms that need an anchor when first used
 
-| Term | The plain thing it is |
-|---|---|
-| shekel | a weight of silver, not a coin; the purse is weighed |
-| mina | fifty shekels; a load, not a coin |
-| tablet | a clay sheet written on while wet and kept hard |
-| tag | a small clay label tied to a basket, saying what is inside and who may open it |
-| archive | the room where the palace keeps its written accounts |
-| steward | the official who holds the keys and decides who works in a room |
-| votive | a gift promised to a god, not goods for sale |
-| offering | oil, grain or wine poured or set out for a god; nobody drinks it |
-| beam scale | a bar with a pan at each end and a fixed stone; it is level when the pans balance |
-| measure | a standard basket of grain; about a week's food for a household |
-| mooring stake | the post a boat is tied to |
-| tide | the sea rising and falling; it will take what is left on the shore |
-| hymn | a song for a god, sung at a temple and at funerals |
-| feast | a temple day of eating and singing, not a private meal |
+| Term          | The plain thing it is                                                             |
+| ------------- | --------------------------------------------------------------------------------- |
+| shekel        | a weight of silver, not a coin; the purse is weighed                              |
+| mina          | fifty shekels; a load, not a coin                                                 |
+| tablet        | a clay sheet written on while wet and kept hard                                   |
+| tag           | a small clay label tied to a basket, saying what is inside and who may open it    |
+| archive       | the room where the palace keeps its written accounts                              |
+| steward       | the official who holds the keys and decides who works in a room                   |
+| votive        | a gift promised to a god, not goods for sale                                      |
+| offering      | oil, grain or wine poured or set out for a god; nobody drinks it                  |
+| beam scale    | a bar with a pan at each end and a fixed stone; it is level when the pans balance |
+| measure       | a standard basket of grain; about a week's food for a household                   |
+| mooring stake | the post a boat is tied to                                                        |
+| tide          | the sea rising and falling; it will take what is left on the shore                |
+| hymn          | a song for a god, sung at a temple and at funerals                                |
+| feast         | a temple day of eating and singing, not a private meal                            |
 
 ## 7. Where this is enforced
 
@@ -104,11 +104,11 @@ The reader rules are the floor, not the style. Clear prose can still read like a
 label. Every scene should sound as though it was written by someone who has an attitude
 about the world, while still letting the player make the choice.
 
-| Register | Sound | Use |
-| --- | --- | --- |
-| Narrator | dry, tactile, present; short sentences; concrete verbs | what is seen, weighed, carried, broken or waited for |
-| Character | shaped by work, status, place and need | argument, negotiation, humor, grief, counsel |
-| Archive / ritual | formal, repetitive, translated-feeling | tablets, hymns, legal phrases, remembered stories |
+| Register         | Sound                                                  | Use                                                  |
+| ---------------- | ------------------------------------------------------ | ---------------------------------------------------- |
+| Narrator         | dry, tactile, present; short sentences; concrete verbs | what is seen, weighed, carried, broken or waited for |
+| Character        | shaped by work, status, place and need                 | argument, negotiation, humor, grief, counsel         |
+| Archive / ritual | formal, repetitive, translated-feeling                 | tablets, hymns, legal phrases, remembered stories    |
 
 Rules:
 

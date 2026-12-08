@@ -46,12 +46,12 @@ player and knows them only as a story.
 
 ## Provenance
 
-| Claim | Status | Note |
-|---|---|---|
-| Cypriot copper workshops and oxhide ingots | documented | Standard Late Bronze Age picture |
-| Household-scale smithing in a harbor town | plausible | Composite of excavated workshop areas |
-| Kinyras, Ada, their yard and prices | fictional | Invented for the slice |
-| A named descendant keeping the yard c. 1135 BCE | fictional | Authored jump; no genealogical claim |
+| Claim                                           | Status     | Note                                  |
+| ----------------------------------------------- | ---------- | ------------------------------------- |
+| Cypriot copper workshops and oxhide ingots      | documented | Standard Late Bronze Age picture      |
+| Household-scale smithing in a harbor town       | plausible  | Composite of excavated workshop areas |
+| Kinyras, Ada, their yard and prices             | fictional  | Invented for the slice                |
+| A named descendant keeping the yard c. 1135 BCE | fictional  | Authored jump; no genealogical claim  |
 
 ## Writing it
 

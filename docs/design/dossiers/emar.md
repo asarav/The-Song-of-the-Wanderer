@@ -124,15 +124,15 @@ prices and disputes are invented; the institutions they work inside are document
 
 ## Sources
 
-- Arnaud, D. *Recherches au pays d'Aštata: Emar VI. Les textes sumériens et accadiens*.
+- Arnaud, D. _Recherches au pays d'Aštata: Emar VI. Les textes sumériens et accadiens_.
   Paris, 1985–1986. The primary edition of the Emar tablets.
-- Beyer, D. *Emar IV: Les sceaux*. Fribourg, 2001. Seals and the people named on them.
-- Bryce, T. *The Kingdom of the Hittites*. 2nd ed., Oxford, 2005, on Emar, Aštata and
+- Beyer, D. _Emar IV: Les sceaux_. Fribourg, 2001. Seals and the people named on them.
+- Bryce, T. _The Kingdom of the Hittites_. 2nd ed., Oxford, 2005, on Emar, Aštata and
   Carchemish.
-- Cohen, Y., and L. d'Alfonso, eds. *The City of Emar among the Late Bronze Age Empires*.
+- Cohen, Y., and L. d'Alfonso, eds. _The City of Emar among the Late Bronze Age Empires_.
   Münster, 2008. Administration, law and the regional setting.
-- Yamada, M. "The King of Carchemish and the Hittite Rule of Emar." *Orient* 55 (2020).
-- Margueron, J.-C. *Recherches sur les palais mésopotamiens de l'âge du bronze*. Paris,
+- Yamada, M. "The King of Carchemish and the Hittite Rule of Emar." _Orient_ 55 (2020).
+- Margueron, J.-C. _Recherches sur les palais mésopotamiens de l'âge du bronze_. Paris,
   1982, for the excavated palace and urban fabric.
 
 Political and scribal facts above are documented. The market stock, prices, prose,

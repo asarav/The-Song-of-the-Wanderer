@@ -64,7 +64,9 @@ describe('authored conflict in a run', () => {
           const copper = step.state.player.inventory.find((line) => line.item === 'good.copper')
           expect(copper?.quantity).toBe(2)
         }
-        expect(reduce(step.state, { type: 'leaveConflict' }, index).state.narrative.conflict).toBeNull()
+        expect(
+          reduce(step.state, { type: 'leaveConflict' }, index).state.narrative.conflict,
+        ).toBeNull()
         break
       }
     }

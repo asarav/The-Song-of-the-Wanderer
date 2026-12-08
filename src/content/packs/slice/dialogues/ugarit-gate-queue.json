@@ -13,10 +13,7 @@
   "nodes": {
     "gate": {
       "text": "The petitioner has dust on his knees and a clay tablet wrapped in cloth. Yada has not opened the gate. \"I can read it,\" he says, \"or I can read the seal. I cannot read what is not there.\"\n\nA seal is a name pressed into wet clay and left to harden. A tablet without one is a man talking to himself.",
-      "beatArt": [
-        "art.ugarit.yada",
-        "art.ugarit.palace-gate"
-      ],
+      "beatArt": ["art.ugarit.yada", "art.ugarit.palace-gate"],
       "choices": [
         {
           "id": "ask-who-holds-the-city",
@@ -146,9 +143,7 @@
     },
     "read-it": {
       "text": "The hand is a hired scribe's, cramped at the edge where the tablet dried too fast. It names a household you do not know and a debt you cannot check, and the seal is pressed by a brother, not the petitioner. Yada watches you read and says nothing, which is its own correction. \"You have the signs,\" he says at last. \"Now you need the names.\"",
-      "beatArt": [
-        "art.ugarit.palace-gate"
-      ],
+      "beatArt": ["art.ugarit.palace-gate"],
       "choices": [
         {
           "id": "leave-read-it",
@@ -160,9 +155,7 @@
     },
     "translated": {
       "text": "Yada takes the fee, counts it without looking, and turns to you. \"The man says the seal is his brother's and the debt is his father's. He says the household is known at the gate.\" He pauses exactly long enough for the pause to mean something. \"The seal is his brother's. The rest is what he would like written down.\" The petitioner waits, understanding none of it and all of it.",
-      "beatArt": [
-        "art.ugarit.yada"
-      ],
+      "beatArt": ["art.ugarit.yada"],
       "choices": [
         {
           "id": "leave-translated",
@@ -175,9 +168,7 @@
     },
     "accepted": {
       "text": "Yada turns the tablet over, reads the seal, and writes a mark on his board. \"He can wait inside,\" he says. \"That is not the same as being heard.\" The petitioner bows to him, then to you, and does not say which one he means.",
-      "beatArt": [
-        "art.ugarit.palace-gate"
-      ],
+      "beatArt": ["art.ugarit.palace-gate"],
       "choices": [
         {
           "id": "leave-accepted",
@@ -190,9 +181,7 @@
     },
     "closed": {
       "text": "Yada puts the board down. The petitioner folds his cloth more carefully than before and sits against the wall. The gate does not open. After a while he stops looking at it.",
-      "beatArt": [
-        "art.ugarit.palace-gate"
-      ],
+      "beatArt": ["art.ugarit.palace-gate"],
       "choices": [
         {
           "id": "leave-closed",
@@ -204,9 +193,7 @@
     },
     "preparing": {
       "text": "Yada does not move. The petitioner will wait until the light goes; the gate will not. **Come back with a seal, a name the gate knows, two shekels, or enough Ugaritic to read the hand.** The gate does not remember you. It remembers marks.",
-      "beatArt": [
-        "art.ugarit.palace-gate"
-      ],
+      "beatArt": ["art.ugarit.palace-gate"],
       "choices": [
         {
           "id": "go-and-prepare",
@@ -225,9 +212,7 @@
   },
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Ugaritic palace gate and scribal practice, general"
-    ],
+    "sources": ["Ugaritic palace gate and scribal practice, general"],
     "notes": "Sealed tablets and gate fees are plausible; the petitioner, Yada’s exchange, the translation fee and the omission are invented. Yada’s translation is authored, not generated: he softens the household claim, and the traveler cannot verify it. The deferral names the concrete means that would open the gate, and leaving the petitioner closes only this visit, not the gate."
   }
 }

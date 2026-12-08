@@ -23,7 +23,7 @@ export interface ModelIssue {
   entity: string
   message: string
   /** Source file from the content index, when the entity has one. */
-  source?: string
+  source?: string | undefined
 }
 
 export interface TerminalFlag {
@@ -86,22 +86,32 @@ function deadReason(
   if (typeof condition.routeOpen === 'string' && !context.index.routes.has(condition.routeOpen)) {
     return `route "${condition.routeOpen}" does not exist`
   }
-  if (isObject(condition.factionStanding) && typeof condition.factionStanding.faction === 'string') {
+  if (
+    isObject(condition.factionStanding) &&
+    typeof condition.factionStanding.faction === 'string'
+  ) {
     if (!context.index.factions.has(condition.factionStanding.faction)) {
       return `faction "${condition.factionStanding.faction}" does not exist`
     }
   }
-  if (isObject(condition.languageAtLeast) && typeof condition.languageAtLeast.language === 'string') {
+  if (
+    isObject(condition.languageAtLeast) &&
+    typeof condition.languageAtLeast.language === 'string'
+  ) {
     if (!context.index.languages.has(condition.languageAtLeast.language)) {
       return `language "${condition.languageAtLeast.language}" does not exist`
     }
   }
-  if (typeof condition.hasAffliction === 'string' && !context.index.afflictions.has(condition.hasAffliction)) {
+  if (
+    typeof condition.hasAffliction === 'string' &&
+    !context.index.afflictions.has(condition.hasAffliction)
+  ) {
     return `affliction "${condition.hasAffliction}" does not exist`
   }
   for (const key of ['characterAlive', 'characterAt', 'topicAsked', 'regardBand'] as const) {
     const value = condition[key]
-    const character = typeof value === 'string' ? value : isObject(value) ? value.character : undefined
+    const character =
+      typeof value === 'string' ? value : isObject(value) ? value.character : undefined
     if (typeof character === 'string' && !context.index.characters.has(character)) {
       return `character "${character}" does not exist`
     }
@@ -196,7 +206,10 @@ export function checkModel(index: ContentIndex, terminals: TerminalFlag[] = []):
       for (const choice of node.choices) {
         for (const effect of effectList(choice.effects)) {
           noteEffect(effect)
-          if (isObject(effect.promise) && !['player', 'character'].includes(String(effect.promise.owedBy))) {
+          if (
+            isObject(effect.promise) &&
+            !['player', 'character'].includes(String(effect.promise.owedBy))
+          ) {
             add('error', dialogue.id, `promise "${String(effect.promise.id)}" has no valid owedBy`)
           }
         }
@@ -207,7 +220,10 @@ export function checkModel(index: ContentIndex, terminals: TerminalFlag[] = []):
   for (const event of index.events.values()) {
     for (const effect of effectList(event.effects)) {
       noteEffect(effect)
-      if (isObject(effect.promise) && !['player', 'character'].includes(String(effect.promise.owedBy))) {
+      if (
+        isObject(effect.promise) &&
+        !['player', 'character'].includes(String(effect.promise.owedBy))
+      ) {
         add('error', event.id, `promise "${String(effect.promise.id)}" has no valid owedBy`)
       }
     }
@@ -265,10 +281,7 @@ export function checkModel(index: ContentIndex, terminals: TerminalFlag[] = []):
       return condition.all.some((entry) => relevantTo(entry, needles))
     }
     if (Array.isArray(condition.any)) {
-      return (
-        condition.any.length > 0 &&
-        condition.any.every((entry) => relevantTo(entry, needles))
-      )
+      return condition.any.length > 0 && condition.any.every((entry) => relevantTo(entry, needles))
     }
     if ('not' in condition) return relevantTo(condition.not, needles)
     const text = JSON.stringify(condition).toLowerCase()
@@ -365,8 +378,8 @@ export function checkModel(index: ContentIndex, terminals: TerminalFlag[] = []):
     // happens once and must not be asked for a repeat entry.
     const conversation = Boolean(
       speaker &&
-        (speaker.dialogue === dialogue.id ||
-          Object.values(speaker.dialogueByDestination ?? {}).includes(dialogue.id)),
+      (speaker.dialogue === dialogue.id ||
+        Object.values(speaker.dialogueByDestination ?? {}).includes(dialogue.id)),
     )
     const contract = dialogue.scene
 
@@ -421,10 +434,7 @@ export function checkModel(index: ContentIndex, terminals: TerminalFlag[] = []):
     // The only ways out of a probe are back toward this dialogue's hub — its start
     // or a remembered entry — or an explicit `ending`. A branch that happens to
     // close further down is not a substitute for either.
-    const hubs = new Set([
-      dialogue.start,
-      ...(dialogue.entries ?? []).map((entry) => entry.node),
-    ])
+    const hubs = new Set([dialogue.start, ...(dialogue.entries ?? []).map((entry) => entry.node)])
     const returnsToHub = (from: string): boolean => {
       const queue = (dialogue.nodes[from]?.choices ?? [])
         .map((choice) => choice.next)
@@ -563,7 +573,12 @@ export function checkModel(index: ContentIndex, terminals: TerminalFlag[] = []):
 
     const speaker = dialogue.speaker ? index.characters.get(dialogue.speaker) : undefined
     if (!speaker) {
-      add('error', dialogue.id, 'counsel has no speaker who could give it', sourceOf(index, dialogue.id))
+      add(
+        'error',
+        dialogue.id,
+        'counsel has no speaker who could give it',
+        sourceOf(index, dialogue.id),
+      )
     }
     const root = dialogue.nodes[counsel.node]
     if (!root) {
@@ -584,7 +599,11 @@ export function checkModel(index: ContentIndex, terminals: TerminalFlag[] = []):
       for (const choice of node.choices) {
         if (choice.next) queue.push(choice.next)
         if (choice.journal) {
-          add('error', dialogue.id, `counsel answer "${choice.id ?? choice.text}" writes a journal entry`)
+          add(
+            'error',
+            dialogue.id,
+            `counsel answer "${choice.id ?? choice.text}" writes a journal entry`,
+          )
         }
         for (const effect of effectList(choice.effects)) {
           const keys = Object.keys(effect)
@@ -767,9 +786,13 @@ export function checkModel(index: ContentIndex, terminals: TerminalFlag[] = []):
         const named = [...characterNeedles.entries()]
           .filter(([id]) => id !== speaker)
           .filter(([, needles]) =>
-            needles.slice(1).some((word) =>
-              new RegExp(`\\b${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(choice.text),
-            ),
+            needles
+              .slice(1)
+              .some((word) =>
+                new RegExp(`\\b${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(
+                  choice.text,
+                ),
+              ),
           )
         const ungated = named
           .filter(([, needles]) => !relevantTo(choice.conditions, needles))
@@ -784,9 +807,7 @@ export function checkModel(index: ContentIndex, terminals: TerminalFlag[] = []):
           continue
         }
         const facts = factPhrases.filter((fact) => choice.text.includes(fact.phrase))
-        const unknownFacts = facts.filter(
-          (fact) => !relevantTo(choice.conditions, [fact.id]),
-        )
+        const unknownFacts = facts.filter((fact) => !relevantTo(choice.conditions, [fact.id]))
         if (unknownFacts.length > 0) {
           add(
             'error',
@@ -807,7 +828,12 @@ export function checkModel(index: ContentIndex, terminals: TerminalFlag[] = []):
   for (const dialogue of index.dialogues.values()) {
     for (const [nodeId, node] of Object.entries(dialogue.nodes)) {
       for (const choice of node.choices) {
-        if ((choice.effects ?? []).length > 0 && !choice.outcome && !choice.next && !node.nextDialogue) {
+        if (
+          (choice.effects ?? []).length > 0 &&
+          !choice.outcome &&
+          !choice.next &&
+          !node.nextDialogue
+        ) {
           add(
             'error',
             dialogue.id,

@@ -13,13 +13,13 @@ M9-T03–T06 work. Where a section is thin, it says so.
 
 ## 1. People and social roles
 
-| Role | Attested? | Notes |
-|---|---|---|
-| Shipmasters | documented | Move cargo and passengers between islands and coasts; their knowledge of wind and harbor is the route. |
-| Harbor brokers | plausible | Arrange cargo, crews and passage; often multilingual. |
-| Potters and smiths | documented | Produce and repair goods for local and overseas exchange. |
-| Farmers and herders | reconstructed | Olive, grain, wool and goats on the island's ridges. |
-| Shrine keepers | plausible | Maintain small coastal sanctuaries used by travellers. |
+| Role                | Attested?     | Notes                                                                                                  |
+| ------------------- | ------------- | ------------------------------------------------------------------------------------------------------ |
+| Shipmasters         | documented    | Move cargo and passengers between islands and coasts; their knowledge of wind and harbor is the route. |
+| Harbor brokers      | plausible     | Arrange cargo, crews and passage; often multilingual.                                                  |
+| Potters and smiths  | documented    | Produce and repair goods for local and overseas exchange.                                              |
+| Farmers and herders | reconstructed | Olive, grain, wool and goats on the island's ridges.                                                   |
+| Shrine keepers      | plausible     | Maintain small coastal sanctuaries used by travellers.                                                 |
 
 ## 2. Food and drink
 
@@ -77,19 +77,19 @@ M9-T03–T06 work. Where a section is thin, it says so.
 - Aegean and Anatolian contacts are visible in goods and names.
 - No collapse is staged.
 
-| Phase | From | To | What changes here | Evidence |
-|---|---|---|---|---|
+| Phase                  | From       | To         | What changes here                                                                                                    | Evidence                                                     |
+| ---------------------- | ---------- | ---------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | `phase.aegean.palaces` | 1230-01-01 | 1185-01-01 | The road opening: the destination is reachable, its market and passage work, and its wider cast is not yet authored. | Phase boundary is a play convention, not a historical event. |
 
 ## 9. Recurring characters and visitors
 
 These are planned briefs, not authored runtime characters in this pass.
 
-| Name | Role | Lives/visits | Arc potential |
-|---|---|---|---|
-| Iason | Shipmaster | resident | A missing cargo that was never on his manifest; three routes: search, compensate, or swear it lost. |
-| Kleo | Harbor broker | resident | Knows which cargoes are insured twice. |
-| Pherekles | Shrine keeper | resident | Hears the oaths of sailors and remembers them. |
+| Name      | Role          | Lives/visits | Arc potential                                                                                       |
+| --------- | ------------- | ------------ | --------------------------------------------------------------------------------------------------- |
+| Iason     | Shipmaster    | resident     | A missing cargo that was never on his manifest; three routes: search, compensate, or swear it lost. |
+| Kleo      | Harbor broker | resident     | Knows which cargoes are insured twice.                                                              |
+| Pherekles | Shrine keeper | resident     | Hears the oaths of sailors and remembers them.                                                      |
 
 ## 10. Sensory identity
 
@@ -112,12 +112,12 @@ These are planned briefs, not authored runtime characters in this pass.
 
 ## Evidence ledger
 
-| Claim | Category | Source | Notes |
-|---|---|---|---|
-| The place existed and was occupied in the Late Bronze Age | documented | Excavation and survey literature, general | The destination is not invented. |
-| The route connection is plausible for this period | strongly-supported / plausible | See the route provenance | Exact schedules, fares and services are game abstraction. |
-| Prices, crowd sizes and individual biographies | fictional | none | Authored for play; not historical claims. |
-| Local cult names and political arrangements | partly unresolved | See open questions | The dossier avoids filling gaps with false certainty. |
+| Claim                                                     | Category                       | Source                                    | Notes                                                     |
+| --------------------------------------------------------- | ------------------------------ | ----------------------------------------- | --------------------------------------------------------- |
+| The place existed and was occupied in the Late Bronze Age | documented                     | Excavation and survey literature, general | The destination is not invented.                          |
+| The route connection is plausible for this period         | strongly-supported / plausible | See the route provenance                  | Exact schedules, fares and services are game abstraction. |
+| Prices, crowd sizes and individual biographies            | fictional                      | none                                      | Authored for play; not historical claims.                 |
+| Local cult names and political arrangements               | partly unresolved              | See open questions                        | The dossier avoids filling gaps with false certainty.     |
 
 ## Open questions
 

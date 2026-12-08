@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.ugarit.yada.archive
+dialogue: { { dialogue } }
 ---
 
 # dlg.ugarit.yada.archive — conversation card

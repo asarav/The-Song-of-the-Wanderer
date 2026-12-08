@@ -6,9 +6,7 @@
   "nodes": {
     "gate-clerk": {
       "text": "A low table stands across the road where it leaves the fields, and a clerk sits behind it with a cedar board and a wet brush. He does not look up until you are close enough to read the marks. The fee is one shekel for a loaded animal, he says, and half for a person walking. Behind him a boy watches to see which of you pays first.",
-      "beatArt": [
-        "art.travel.toll-silver"
-      ],
+      "beatArt": ["art.travel.toll-silver"],
       "choices": [
         {
           "text": "Pay the clerk and take the road.",
@@ -41,9 +39,7 @@
     },
     "bridge-fee": {
       "text": "The bridge is two spans of timber over a brown river, and a woman with a rope belt stands at the near end with a bowl. She names the fee before you step onto the boards: one shekel for a back, two for a load. The far bank is only thirty paces away. The water below is loud enough that she has to say it twice.",
-      "beatArt": [
-        "art.travel.master-pays"
-      ],
+      "beatArt": ["art.travel.master-pays"],
       "choices": [
         {
           "text": "Pay her and cross.",
@@ -76,9 +72,7 @@
     },
     "harbor-seal": {
       "text": "At the harbor gate a man in a stained kilt holds a clay seal up to the light and compares it with the mark on your pass, if you have one. The fee is a quarter shekel for landing and a quarter for leaving, he says, and the harbor keeps its own count. Gulls argue over the fish racks behind him.",
-      "beatArt": [
-        "art.travel.harbor-prayer"
-      ],
+      "beatArt": ["art.travel.harbor-prayer"],
       "choices": [
         {
           "text": "Pay the landing fee.",
@@ -111,9 +105,7 @@
     },
     "after": {
       "text": "The fee is marked or it is not, and the road or the water goes on either way. Someone has counted you, and the count will outlast the day.",
-      "beatArt": [
-        "art.travel.words"
-      ],
+      "beatArt": ["art.travel.words"],
       "choices": [
         {
           "text": "Go on.",
@@ -126,9 +118,7 @@
   },
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Late Bronze Age road and harbor tolls, general"
-    ],
+    "sources": ["Late Bronze Age road and harbor tolls, general"],
     "notes": "The archetype is a lawful fee named before payment; the clerks and their sums are invented."
   }
 }

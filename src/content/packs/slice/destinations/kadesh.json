@@ -4,16 +4,32 @@
   "contentVersion": 1,
   "name": "Kadesh",
   "kind": "city",
+  "size": "large",
   "art": "art.kadesh.hero",
   "region": "region.levant",
   "intro": "The tell rises above the Orontes ford in a long brown ridge, its walls following the ground rather than correcting it. Chariots are kept in the open by the north gate, wheels off, and a man is counting them aloud while a boy moves a peg for each count. Kadesh is a name that has been fought over. The treaty that ended the last war is older than most of the soldiers here, but the ford, the grain and the road north are not. Egyptian and Hittite words are both understood at the gate, and neither is spoken first. \n\nThe river is low. Everyone at the market has an opinion about what that means for the road.",
-  "languages": [
-    "lang.canaanite",
-    "lang.akkadian"
-  ],
+  "languages": ["lang.canaanite", "lang.akkadian"],
   "mapPosition": {
     "x": 75.78,
     "y": 48.22
+  },
+  "localMap": {
+    "water": {
+      "kind": "river",
+      "name": "The Orontes",
+      "shape": [
+        { "x": 0, "y": 80 },
+        { "x": 22, "y": 82 },
+        { "x": 44, "y": 79 },
+        { "x": 66, "y": 84 },
+        { "x": 88, "y": 81 },
+        { "x": 112, "y": 86 },
+        { "x": 134, "y": 83 },
+        { "x": 150, "y": 86 },
+        { "x": 150, "y": 100 },
+        { "x": 0, "y": 100 }
+      ]
+    }
   },
   "cast": [
     "char.kadesh.teshub-milku",
@@ -28,45 +44,38 @@
       "name": "The north gate",
       "kind": "quarter",
       "description": "Chariot sheds, a muster list, and a road that points north toward the Hittite country.",
-      "actions": [],
+      "actions": ["passage"],
+      "mapPosition": { "x": 50, "y": 24 },
       "art": "art.kadesh.gate",
-      "cast": [
-        "char.kadesh.shapshu"
-      ]
+      "cast": ["char.kadesh.shapshu"]
     },
     {
       "id": "act.kadesh.market",
       "name": "The ford market",
       "kind": "market",
       "description": "Grain, oil, horses and river fish, priced by people who have seen armies eat.",
-      "actions": [
-        "trade"
-      ],
+      "actions": ["trade"],
+      "mapPosition": { "x": 42, "y": 52 },
       "art": "art.kadesh.market",
-      "cast": [
-        "char.kadesh.amat"
-      ]
+      "cast": ["char.kadesh.amat"]
     },
     {
       "id": "act.kadesh.ford",
       "name": "The upper ford",
       "kind": "quarter",
       "description": "A gravel shelf where the Orontes can be crossed in summer and cannot be trusted in spring. Chariot tracks cut the bank.",
+      "mapPosition": { "x": 62, "y": 78 },
       "art": "art.kadesh.ford",
-      "cast": [
-        "char.kadesh.teshub-milku",
-        "char.kadesh.ahat-milku"
-      ]
+      "cast": ["char.kadesh.teshub-milku", "char.kadesh.ahat-milku"]
     },
     {
       "id": "act.kadesh.barracks",
       "name": "The chariot yard",
       "kind": "quarter",
       "description": "Mudbrick stalls, wheel ruts and a rack of bronze fittings kept under matting. A boy counts horses twice each morning.",
+      "mapPosition": { "x": 66, "y": 38 },
       "art": "art.kadesh.barracks",
-      "cast": [
-        "char.kadesh.ili"
-      ]
+      "cast": ["char.kadesh.ili"]
     }
   ],
   "market": {
@@ -94,10 +103,7 @@
       }
     ]
   },
-  "routes": [
-    "route.byblos-kadesh",
-    "route.kadesh-hattusa"
-  ],
+  "routes": ["route.byblos-kadesh", "route.kadesh-hattusa"],
   "onArrival": "evt.kadesh.arrival",
   "provenance": {
     "confidence": "documented",
@@ -108,15 +114,9 @@
     ],
     "notes": "Kadesh on the Orontes and its strategic importance are documented. The gate, market and prices are authored for play."
   },
-  "cultures": [
-    "culture.levant.canaanite",
-    "culture.anatolia.hittite"
-  ],
+  "cultures": ["culture.levant.canaanite", "culture.anatolia.hittite"],
   "currency": "currency.silver-levant",
-  "beatArt": [
-    "art.kadesh.hero",
-    "art.kadesh.ford-low"
-  ],
+  "beatArt": ["art.kadesh.hero", "art.kadesh.ford-low"],
   "day": {
     "events": [
       {
@@ -142,9 +142,7 @@
         "weight": 1
       }
     ],
-    "beatArt": [
-      "art.land.levant"
-    ]
+    "beatArt": ["art.land.levant"]
   },
   "geo": {
     "lon": 36.5,

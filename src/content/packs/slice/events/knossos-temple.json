@@ -6,9 +6,7 @@
   "title": "Oil for the pillar",
   "description": "A woman pours a little oil at the foot of the pillar and wipes the lip of the jar with two fingers.",
   "scope": {
-    "destinations": [
-      "dest.knossos"
-    ]
+    "destinations": ["dest.knossos"]
   },
   "conditions": {
     "all": []
@@ -17,11 +15,7 @@
   "major": false,
   "cooldownDays": 7,
   "pool": "temple",
-  "tags": [
-    "act1",
-    "knossos",
-    "temple"
-  ],
+  "tags": ["act1", "knossos", "temple"],
   "effects": [
     {
       "flag": "act1.activity.knossos.temple"
@@ -29,9 +23,7 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 destination dossier, general"
-    ],
+    "sources": ["M9 destination dossier, general"],
     "notes": "Destination-specific temple activity for Knossos; invented for play."
   }
 }

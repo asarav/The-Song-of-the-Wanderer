@@ -3,32 +3,20 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "context": "travel",
-  "cultures": [
-    "culture.syria.emar",
-    "culture.levant.coastal"
-  ],
+  "cultures": ["culture.syria.emar", "culture.levant.coastal"],
   "scope": {
-    "routes": [
-      "route.ugarit-emar"
-    ]
+    "routes": ["route.ugarit-emar"]
   },
   "conditions": {
     "all": []
   },
   "weight": 1,
-  "tags": [
-    "travel",
-    "inland"
-  ],
+  "tags": ["travel", "inland"],
   "text": "Dust gets into everything. A driver ties a cloth over his mouth and another laughs at him until the wind changes.",
-  "beatArt": [
-    "art.travel.cargo-lashing"
-  ],
+  "beatArt": ["art.travel.cargo-lashing"],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Orontes–Aleppo–Euphrates corridor, general"
-    ],
+    "sources": ["Orontes–Aleppo–Euphrates corridor, general"],
     "notes": "The corridor is documented; the drivers and incidents are invented."
   }
 }

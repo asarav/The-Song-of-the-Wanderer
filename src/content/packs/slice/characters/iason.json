@@ -5,15 +5,10 @@
   "name": "Iason",
   "pronunciation": "EE-ah-son",
   "culture": "culture.aegean.palace",
-  "languages": [
-    "lang.mycenean-greek",
-    "lang.cypriot"
-  ],
+  "languages": ["lang.mycenean-greek", "lang.cypriot"],
   "home": "dest.rhodes",
   "tier": "recurring",
-  "roles": [
-    "shipmaster"
-  ],
+  "roles": ["shipmaster"],
   "dialogue": "dlg.rhodes.iason",
   "wants": [
     {
@@ -23,22 +18,13 @@
       "scene": "dlg.rhodes.iason"
     }
   ],
-  "fears": [
-    "the wind will turn with a half-empty hold"
-  ],
+  "fears": ["the wind will turn with a half-empty hold"],
   "contradiction": "He trusts the load and not the paper.",
   "voice": {
     "register": "Shipmaster: weather first, papers second, no courtesies.",
-    "address": [
-      "you"
-    ],
-    "tics": [
-      "testing a strand of rope with his thumb"
-    ],
-    "avoid": [
-      "grand statements",
-      "confession"
-    ],
+    "address": ["you"],
+    "tics": ["testing a strand of rope with his thumb"],
+    "avoid": ["grand statements", "confession"],
     "sampleLines": [
       "The wind turns in two days. The manifest can wait.",
       "A wet bale is a hole in the hold.",
@@ -47,18 +33,13 @@
     "maxSentenceWords": 18
   },
   "ties": [],
-  "presence": [
-    "dest.rhodes"
-  ],
+  "presence": ["dest.rhodes"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],
     "notes": "Invented recurring shipmaster at dest.rhodes; supports the M9 road texture."
   },
-  "appearances": [
-    "dlg.rhodes.iason",
-    "dlg.rhodes.iason.again"
-  ],
+  "appearances": ["dlg.rhodes.iason", "dlg.rhodes.iason.again"],
   "art": "art.rhodes.iason",
   "appearance": "A Rhodian shipmaster of fifty-five with short gray hair and a close gray beard, wearing a coarse dark wool cloak fastened with a bronze shoulder pin over a fringed linen tunic tied with rope. He holds a steering oar with a broad wooden blade in one hand and a coiled hemp rope over the other arm, the harbor wall behind him."
 }

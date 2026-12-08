@@ -42,8 +42,7 @@ export const PowerCostSchema = z
   })
   .strict()
   .refine(
-    (costs) =>
-      (costs.silver ?? 0) > 0 || (costs.days ?? 0) > 0 || costs.relationship !== undefined,
+    (costs) => (costs.silver ?? 0) > 0 || (costs.days ?? 0) > 0 || costs.relationship !== undefined,
     { message: 'a power must declare a visible cost' },
   )
 

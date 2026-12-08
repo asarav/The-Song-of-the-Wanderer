@@ -97,10 +97,7 @@
     },
     "paid": {
       "text": "She takes the coins and puts them under the flour jar, not in her sleeve. The corner is hard through the blanket, and the youngest wakes once, coughs, and goes back to sleep.\n\nIn the morning there is a bowl of thin barley and no speech about it. The loom is uncovered before you have finished tying your sandals.",
-      "beatArt": [
-        "art.ugarit.sibtu-greet-loom",
-        "art.ugarit.cloth-tied"
-      ],
+      "beatArt": ["art.ugarit.sibtu-greet-loom", "art.ugarit.cloth-tied"],
       "choices": [
         {
           "id": "leave-paid",
@@ -112,10 +109,7 @@
     },
     "guest": {
       "text": "She does not thank you. She moves the children's blanket so it covers your feet as well as theirs and says, \"You eat first tomorrow. That is what a guest does in this room.\"\n\nIn the morning the bowl is set out before she takes any, and the smallest child watches you eat with open calculation. Sibtu mentions Amnit once, in passing, in the tone of a bill being entered somewhere.",
-      "beatArt": [
-        "art.ugarit.cloth-tied",
-        "art.ugarit.sibtu"
-      ],
+      "beatArt": ["art.ugarit.cloth-tied", "art.ugarit.sibtu"],
       "choices": [
         {
           "id": "work-the-morning",
@@ -149,9 +143,7 @@
   },
   "provenance": {
     "confidence": "fictional",
-    "sources": [
-      "Ugaritic household and guest practice, general"
-    ],
+    "sources": ["Ugaritic household and guest practice, general"],
     "notes": "A crowded workshop-quarter household taking in a traveler is plausible; Sibtu, her children, the amounts and the arrangement are invented."
   }
 }

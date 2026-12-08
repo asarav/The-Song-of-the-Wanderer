@@ -45,18 +45,18 @@ old entry visible as a past aim.
 
 The save already holds what the traveller can bring to a situation:
 
-| Mean | Where it lives | What it does |
-| --- | --- | --- |
-| Silver | `player.money` | pays, bribes, buys passage, invests |
-| Goods and capacity | `player.inventory`, `player.capacity` | cargo, gifts, tools, trade |
-| Reserve | `player.stamina` | physical effort, travel, force |
-| Knacks | `player.knacks` | fare, bargain, customs, reference |
-| Languages | `player.languages` | comprehension, speech, documents |
-| Knowledge | `knowledge` | culture, powers, works, routes, who owes whom |
-| Passes | `narrative.passes` | access, standing, a seal or letter |
-| Relationships | `narrative.relationships` | favours, trust, fear, obligation |
-| Reputation | `player.reputation` | local standing, not a global score |
-| Retinue | `narrative.characterStates`, `narrative.promises` | a named guide follows one crossing; his wage is a promise |
+| Mean               | Where it lives                                    | What it does                                              |
+| ------------------ | ------------------------------------------------- | --------------------------------------------------------- |
+| Silver             | `player.money`                                    | pays, bribes, buys passage, invests                       |
+| Goods and capacity | `player.inventory`, `player.capacity`             | cargo, gifts, tools, trade                                |
+| Reserve            | `player.stamina`                                  | physical effort, travel, force                            |
+| Knacks             | `player.knacks`                                   | fare, bargain, customs, reference                         |
+| Languages          | `player.languages`                                | comprehension, speech, documents                          |
+| Knowledge          | `knowledge`                                       | culture, powers, works, routes, who owes whom             |
+| Passes             | `narrative.passes`                                | access, standing, a seal or letter                        |
+| Relationships      | `narrative.relationships`                         | favours, trust, fear, obligation                          |
+| Reputation         | `player.reputation`                               | local standing, not a global score                        |
+| Retinue            | `narrative.characterStates`, `narrative.promises` | a named guide follows one crossing; his wage is a promise |
 
 There is no commitment ledger, power screen or readiness score. A stake in a cargo is a
 storylet or contract and appears where it was gained; a retainer is a person with a wage; a
@@ -70,11 +70,11 @@ A true attribute system would need its own decision and ADR.
 
 The same verbs work at every scale:
 
-| Scale | Example | What changes |
-| --- | --- | --- |
-| Personal | a fare, a small stake, a guide for one crossing | one payment, one due day |
+| Scale     | Example                                                               | What changes                                |
+| --------- | --------------------------------------------------------------------- | ------------------------------------------- |
+| Personal  | a fare, a small stake, a guide for one crossing                       | one payment, one due day                    |
 | Household | a standing share in a caravan, a retainer on wages, a warehouse claim | a named counterpart, a recurring obligation |
-| Network | a caravan company, a ship share, a coalition of households | several counterparts, authored resolutions |
+| Network   | a caravan company, a ship share, a coalition of households            | several counterparts, authored resolutions  |
 
 No daily income, no compounding, no background collection, no passive return. A commitment
 resolves once in an authored scene; a wage is an obligation the traveller must meet. The
@@ -124,14 +124,14 @@ endings remain possible.
 
 ## 7. Historical frame
 
-| Claim | Confidence | Use |
-| --- | --- | --- |
-| Late Bronze Age merchant firms kept ships, cargo and agents, and could act as creditors. | documented / strongly-supported | merchant houses are credible actors; no new institution needed |
-| Hired guards, guides and caravan hands were part of trade. | plausible | a retainer is a person with a wage, not a soldier in an army |
-| Household and craft debt to a merchant or temple was part of the economy. | plausible | debt is social and local; a scene, not a market |
-| A documented foreclosure wave at Ugarit is not attested. | unresolved | no foreclosure system, land market or title registry |
-| Banking houses, branches, paper credit and deposit interest are not attested for this place and period. | unresolved / excluded | no bank, no second purse, no interest clock |
-| Silver circulated by weight, not coinage. | documented | all amounts stay in the existing silver ledger |
+| Claim                                                                                                   | Confidence                      | Use                                                            |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------- | -------------------------------------------------------------- |
+| Late Bronze Age merchant firms kept ships, cargo and agents, and could act as creditors.                | documented / strongly-supported | merchant houses are credible actors; no new institution needed |
+| Hired guards, guides and caravan hands were part of trade.                                              | plausible                       | a retainer is a person with a wage, not a soldier in an army   |
+| Household and craft debt to a merchant or temple was part of the economy.                               | plausible                       | debt is social and local; a scene, not a market                |
+| A documented foreclosure wave at Ugarit is not attested.                                                | unresolved                      | no foreclosure system, land market or title registry           |
+| Banking houses, branches, paper credit and deposit interest are not attested for this place and period. | unresolved / excluded           | no bank, no second purse, no interest clock                    |
+| Silver circulated by weight, not coinage.                                                               | documented                      | all amounts stay in the existing silver ledger                 |
 
 Merchant firms and ships are attested; the specific people and cargoes in the slice are
 invented. The loans proposal (`loans-and-temple-depositories.md`) carries the sources and

@@ -5,16 +5,10 @@
   "name": "Teshub-milku",
   "pronunciation": "TEH-shoob MIL-koo",
   "culture": "culture.anatolia.hittite",
-  "languages": [
-    "lang.hittite",
-    "lang.akkadian"
-  ],
+  "languages": ["lang.hittite", "lang.akkadian"],
   "home": "dest.kadesh",
   "tier": "major",
-  "roles": [
-    "chariot officer",
-    "ford magistrate"
-  ],
+  "roles": ["chariot officer", "ford magistrate"],
   "dialogue": "dlg.kadesh.teshub-milku.meet",
   "wants": [
     {
@@ -30,24 +24,13 @@
       "scene": "dlg.kadesh.teshub-milku.resolve"
     }
   ],
-  "fears": [
-    "a report to Hattusa",
-    "a merchant with a royal seal"
-  ],
+  "fears": ["a report to Hattusa", "a merchant with a royal seal"],
   "contradiction": "He despises bribes and takes payments he calls fees.",
   "voice": {
     "register": "Military administrator. Formal, then suddenly plain.",
-    "address": [
-      "you"
-    ],
-    "tics": [
-      "resting a hand on the chariot rail",
-      "asking a question twice in different words"
-    ],
-    "avoid": [
-      "jokes",
-      "raised voice"
-    ],
+    "address": ["you"],
+    "tics": ["resting a hand on the chariot rail", "asking a question twice in different words"],
+    "avoid": ["jokes", "raised voice"],
     "sampleLines": [
       "The ford is open. The road beyond it is not my business until it is.",
       "I will hear the case. I will not hear it twice.",
@@ -66,21 +49,14 @@
       "fact": "kadesh.ford-keeps-a-watch-list"
     }
   ],
-  "presence": [
-    "dest.kadesh"
-  ],
+  "presence": ["dest.kadesh"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],
     "notes": "Invented major character for dest.kadesh; role and speech are plausible for the period."
   },
-  "appearances": [
-    "dlg.kadesh.teshub-milku.meet",
-    "dlg.kadesh.teshub-milku.resolve"
-  ],
-  "arcs": [
-    "arc.kadesh.oath"
-  ],
+  "appearances": ["dlg.kadesh.teshub-milku.meet", "dlg.kadesh.teshub-milku.resolve"],
+  "arcs": ["arc.kadesh.oath"],
   "art": "art.kadesh.teshub-milku",
   "appearance": "A Hittite officer of thirty-five, a short trimmed beard, his hair bound up out of sight beneath a conical cap of stiffened felt with a narrow brim and a bronze band, a woolen tunic with a cord-tied slit neck and a woven sash, twists a flat bronze seal disc on its cord in his fingers."
 }

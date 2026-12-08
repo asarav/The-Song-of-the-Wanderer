@@ -40,10 +40,7 @@
       "text": "Dust comes off the interior on a dry wind and the light goes brown.",
       "kind": "wind",
       "weight": 16,
-      "regions": [
-        "region.levant",
-        "region.anatolia"
-      ],
+      "regions": ["region.levant", "region.anatolia"],
       "marketMultiplier": 1.02,
       "riskDelta": 2
     },
@@ -52,20 +49,14 @@
       "text": "A thunderstorm walks in over the water and the harbor goes quiet.",
       "kind": "storm",
       "weight": 12,
-      "regions": [
-        "region.levant",
-        "region.cyprus",
-        "region.aegean"
-      ],
+      "regions": ["region.levant", "region.cyprus", "region.aegean"],
       "marketMultiplier": 1.08,
       "riskDelta": 4
     }
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "docs/design/05-the-world-in-1230.md §2"
-    ],
+    "sources": ["docs/design/05-the-world-in-1230.md §2"],
     "notes": "The five seasons are the design palette, not a palaeoclimate record."
   }
 }

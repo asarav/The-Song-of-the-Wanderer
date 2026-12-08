@@ -30,7 +30,7 @@ the allowlist cannot outlive the prose it excuses.
 
 ## The seven rules
 
-1. **Pronoun with a referent.** A beat that opens on *he, she, it, they, this, that* must
+1. **Pronoun with a referent.** A beat that opens on _he, she, it, they, this, that_ must
    name the person or thing somewhere in the same beat. Enforced: `pronoun-open`
    (warning).
 2. **Clear subject.** Every sentence has one. The audit cannot see this; the prose pass

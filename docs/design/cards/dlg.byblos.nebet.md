@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.byblos.nebet
+dialogue: { { dialogue } }
 ---
 
 # dlg.byblos.nebet — conversation card

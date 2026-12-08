@@ -12,8 +12,8 @@
 ## Modes
 
 | Mode | Capacity | Cost | Duration | Requirements | Risk |
-|---|---|---|---|---|---|
-| | | | | | |
+| ---- | -------- | ---- | -------- | ------------ | ---- |
+|      |          |      |          |              |      |
 
 Historically appropriate modes only. No universal vehicle.
 
@@ -39,8 +39,8 @@ Historically appropriate modes only. No universal vehicle.
 ## Encounter pools
 
 | Pool | Eligible events | Notes |
-|---|---|---|
-| | | |
+| ---- | --------------- | ----- |
+|      |                 |       |
 
 ## Historical grounding
 

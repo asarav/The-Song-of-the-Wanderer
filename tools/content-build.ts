@@ -39,7 +39,10 @@ async function main(): Promise<void> {
 
   await mkdir(CONTENT_BUILD_DIR, { recursive: true })
   await writeFile(join(CONTENT_BUILD_DIR, 'index.json'), `${JSON.stringify(manifest, null, 2)}\n`)
-  await writeFile(join(CONTENT_BUILD_DIR, 'entities.json'), `${JSON.stringify(entities, null, 2)}\n`)
+  await writeFile(
+    join(CONTENT_BUILD_DIR, 'entities.json'),
+    `${JSON.stringify(entities, null, 2)}\n`,
+  )
 
   const elapsed = Math.round(performance.now() - started)
   process.stdout.write(

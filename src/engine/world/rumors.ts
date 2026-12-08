@@ -47,7 +47,9 @@ export function deriveRumors(state: GameState, index: ContentIndex): RumorView[]
     })
   }
 
-  return views.sort((a, b) => (a.learnedAt === b.learnedAt ? a.id.localeCompare(b.id) : b.learnedAt - a.learnedAt))
+  return views.sort((a, b) =>
+    a.learnedAt === b.learnedAt ? a.id.localeCompare(b.id) : b.learnedAt - a.learnedAt,
+  )
 }
 
 /** Pick the variant a telling uses. Deterministic: the same telling always reads the same. */

@@ -9,8 +9,5 @@
     "sources": [],
     "notes": "The traveller's own note at the Act I curtain."
   },
-  "beatArt": [
-    "art.mycena.hero",
-    "art.mycena.market"
-  ]
+  "beatArt": ["art.mycena.hero", "art.mycena.market"]
 }

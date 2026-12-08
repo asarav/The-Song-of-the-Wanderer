@@ -16,6 +16,7 @@ import { readFile, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
 
 import { MEASURE_SCREENS } from '../src/ui/measureScreens'
+import { readUiCss, readUiSource } from '../src/ui/sourceText'
 import { loadContent } from './simulate'
 
 export interface Budgets {
@@ -86,7 +87,10 @@ export function pictureProblems(files: Record<string, string>, css: string): str
       if (!/<img[\s\S]*className=\{`art-plate art-plate-\$\{art\.kind\}`\}/.test(source)) {
         errors.push('ArtPlate.tsx no longer draws the one .art-plate frame')
       }
-      if (/\b(?:width|height)\s*=/.test(source) || /style=\{\{[^}]*(?:width|height|aspectRatio)/.test(source)) {
+      if (
+        /\b(?:width|height)\s*=/.test(source) ||
+        /style=\{\{[^}]*(?:width|height|aspectRatio)/.test(source)
+      ) {
         errors.push('ArtPlate.tsx sets its own size; the measure belongs in .art-plate')
       }
       continue
@@ -99,7 +103,10 @@ export function pictureProblems(files: Record<string, string>, css: string): str
       if (!isThumbnail) {
         errors.push(`${path}: a reading picture bypasses ArtPlate: ${tag.slice(0, 90)}`)
       }
-      if (/\b(?:width|height)\s*=/.test(tag) || /style=\{\{[^}]*(?:width|height|aspectRatio)/.test(tag)) {
+      if (
+        /\b(?:width|height)\s*=/.test(tag) ||
+        /style=\{\{[^}]*(?:width|height|aspectRatio)/.test(tag)
+      ) {
         errors.push(`${path}: a picture sets its own size inline: ${tag.slice(0, 90)}`)
       }
     }
@@ -181,8 +188,9 @@ export function budgetProblems(budgets: Budgets, live: LiveMeasurements): string
         errors.push(`screen ${screen} has no height budget at ${width}`)
       }
       if (typeof measured === 'number' && typeof max === 'number' && measured > max + 0.001) {
+        const unit = screen === 'roads' ? 'panel fit ratio' : 'viewport heights'
         errors.push(
-          `screen ${screen} measured ${measured} viewport heights at ${width}; the budget is ${max}`,
+          `screen ${screen} measured ${measured} ${unit} at ${width}; the budget is ${max}`,
         )
       }
     }
@@ -213,7 +221,9 @@ export function cardProblems(cards: Record<string, string>): string[] {
       errors.push('the chart reading for dest.cyprus does not name Cyprus')
     }
     if (!unvisited.includes('learned by standing in it')) {
-      errors.push("the chart reading no longer says a market's prices are learned by standing in it")
+      errors.push(
+        "the chart reading no longer says a market's prices are learned by standing in it",
+      )
     }
     if (unvisited.includes('shekels there')) {
       errors.push('the chart reading names a price at a port the traveller has not stood in')
@@ -221,7 +231,9 @@ export function cardProblems(cards: Record<string, string>): string[] {
   }
   const current = cards['dest.ugarit']
   if (!current) {
-    errors.push('the chart reading did not render for the port the traveller stands in (dest.ugarit)')
+    errors.push(
+      'the chart reading did not render for the port the traveller stands in (dest.ugarit)',
+    )
   } else if (!current.includes('You are standing here')) {
     errors.push('the chart reading does not say the traveller is standing in dest.ugarit')
   }
@@ -356,19 +368,17 @@ export function surfaceProblems(css: string): string[] {
     'art-frame',
   ]
   for (const surface of surfaces) {
-    const pattern = new RegExp(
-      `background(?:-color)?\\s*:\\s*var\\(--surface-${surface}\\)`,
-      'g',
-    )
+    const pattern = new RegExp(`background(?:-color)?\\s*:\\s*var\\(--surface-${surface}\\)`, 'g')
     const owners = flat.match(pattern)?.length ?? 0
     if (owners !== 1) {
       errors.push(`surface --surface-${surface} has ${owners} owners; expected one`)
     }
   }
 
-  const titleRule = [...flat.matchAll(/([^{}]+)\{([^{}]*)\}/g)].find((rule) =>
-    /(?:^|,\s*)\.title-shell\s*(?:,|$)/.test((rule[1] ?? '').trim()) &&
-    /background(?:-color)?\s*:\s*var\(--surface-title\)/.test(rule[2] ?? ''),
+  const titleRule = [...flat.matchAll(/([^{}]+)\{([^{}]*)\}/g)].find(
+    (rule) =>
+      /(?:^|,\s*)\.title-shell\s*(?:,|$)/.test((rule[1] ?? '').trim()) &&
+      /background(?:-color)?\s*:\s*var\(--surface-title\)/.test(rule[2] ?? ''),
   )
   if (!titleRule) errors.push('the title has no solid --surface-title owner')
 
@@ -422,7 +432,8 @@ export function surfaceProblems(css: string): string[] {
     const selector = (rule[1] ?? '').trim()
     const body = rule[2] ?? ''
     for (const part of splitSelector(selector)) {
-      const isMapFrame = /(^|[\s>])\.map-frame(?:\s|:|\.|$)/.test(part) && !part.includes('.map-frame-label')
+      const isMapFrame =
+        /(^|[\s>])\.map-frame(?:\s|:|\.|$)/.test(part) && !part.includes('.map-frame-label')
       if (!ownedSelectors.has(part) && !isMapFrame) continue
       if (/background(?:-color|-image)?\s*:/.test(body) && !/var\(--surface-/.test(body)) {
         errors.push(`surface ${part} still has a non-token background`)
@@ -452,8 +463,8 @@ async function uiFiles(root = 'src/ui'): Promise<Record<string, string>> {
 }
 
 async function main(): Promise<void> {
-  const app = await readFile('src/ui/App.tsx', 'utf8')
-  const css = await readFile('src/ui/theme.css', 'utf8')
+  const app = readUiSource()
+  const css = readUiCss()
   const budgets = JSON.parse(await readFile('content/ui-budgets.json', 'utf8')) as Budgets
   const index = await loadContent()
   const { measureUi } = await import('./ui-measure')

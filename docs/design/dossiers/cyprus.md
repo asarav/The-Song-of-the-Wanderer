@@ -96,6 +96,6 @@ the picture follows the prose: she is at the forge, her daughter sorts charcoal.
 
 ## M9 phase table
 
-| Phase | From | To | What changes here | Evidence |
-|---|---|---|---|---|
+| Phase                  | From       | To         | What changes here                                                           | Evidence                                                    |
+| ---------------------- | ---------- | ---------- | --------------------------------------------------------------------------- | ----------------------------------------------------------- |
 | `phase.cyprus.harbour` | 1230-01-01 | 1185-01-01 | The copper yard and landing remain open; arrival unlocks the Byblos packet. | Play phase boundary; Late Cypriot occupation is documented. |

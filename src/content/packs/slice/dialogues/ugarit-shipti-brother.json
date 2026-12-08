@@ -6,11 +6,7 @@
   "nodes": {
     "harbor": {
       "text": "The harbor is between boats. A man sits on an upturned trough with a net across his knees, and when you ask for the brother of the woman who keeps the loom on Cyprus, he does not look surprised.\n\n\"That would be me,\" he says. \"What has she sent?\"\n\nThe net does not move in his hands.",
-      "beatArt": [
-        "art.ugarit.harbour",
-        "art.ugarit.market",
-        "art.ugarit.mole"
-      ],
+      "beatArt": ["art.ugarit.harbour", "art.ugarit.market", "art.ugarit.mole"],
       "choices": [
         {
           "id": "tell-him-she-has-not-forgiven",

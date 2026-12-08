@@ -74,6 +74,7 @@ describe('kernel module public surface', () => {
       'honorGate',
       'leaveConflict',
       'leaveWild',
+      'provision',
       'resolveEncounter',
       'rest',
       'sell',
@@ -126,6 +127,7 @@ describe('kernel module public surface', () => {
       { type: 'MoneyChanged', delta: -4, money: 96 },
     ])
     expect(eventsOfType(first.events, 'ItemChanged')).toHaveLength(1)
+    expect(eventsOfType(first.events, 'SuppliesChanged')).toEqual([])
     expect(eventsOfType(first.events, 'TimeAdvanced')).toEqual([])
   })
 

@@ -7,11 +7,7 @@
   "description": "A light shows where no lamp should be at this hour.",
   "archetype": "archetype.quiet",
   "variant": "night-watch",
-  "ground": [
-    "coast",
-    "open-water",
-    "approach"
-  ],
+  "ground": ["coast", "open-water", "approach"],
   "conditions": {
     "all": []
   },
@@ -19,10 +15,7 @@
   "major": false,
   "cooldownDays": 3,
   "pool": "road",
-  "tags": [
-    "night",
-    "sea"
-  ],
+  "tags": ["night", "sea"],
   "scene": "dlg.road.quiet",
   "sceneNode": "night-watch",
   "place": "anywhere",

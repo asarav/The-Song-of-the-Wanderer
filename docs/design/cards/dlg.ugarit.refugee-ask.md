@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.ugarit.refugee-ask
+dialogue: { { dialogue } }
 ---
 
 # dlg.ugarit.refugee-ask — conversation card

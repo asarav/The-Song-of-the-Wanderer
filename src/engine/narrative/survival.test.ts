@@ -75,16 +75,12 @@ describe('road supplies', () => {
     const ctx = travelling('survival-ordinary-day')
     startJourney(ctx, route, 'mode.coastal', 5)
     expect([ctx.state.player.food, ctx.state.player.water, ctx.state.player.health]).toEqual([
-      4,
-      4,
-      8,
+      4, 4, 8,
     ])
 
     advanceDaysLearning(ctx, 1)
     expect([ctx.state.player.food, ctx.state.player.water, ctx.state.player.health]).toEqual([
-      4,
-      4,
-      8,
+      4, 4, 8,
     ])
   })
 

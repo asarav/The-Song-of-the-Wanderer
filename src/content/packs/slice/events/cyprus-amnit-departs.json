@@ -5,9 +5,7 @@
   "kind": "local",
   "title": "Amnit takes the morning boat",
   "scope": {
-    "destinations": [
-      "dest.cyprus"
-    ]
+    "destinations": ["dest.cyprus"]
   },
   "conditions": {
     "all": [

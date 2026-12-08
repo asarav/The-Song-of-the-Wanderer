@@ -97,16 +97,16 @@ Do not create a phase or arc inline in a destination file. Cross-reference by ID
 
 ## Common mistakes
 
-| Symptom | Fix |
-|---|---|
-| ID/file mismatch | Rename file to the ID's last segment, or vice versa |
-| Dangling `next` | Add the node or set `null` |
-| Unreachable dialogue | Wire it from an event or destination activity |
-| Missing provenance | Add confidence, sources, notes |
-| Event never eligible | Check date range, location, conditions, priority |
-| Language-only path | Add a gesture/interpreters/context fallback |
-| Scene with no consequence | Add a flag, relationship change, or journal entry |
-| Prose explaining the mystery | Cut it; let a character speculate instead |
+| Symptom                      | Fix                                                 |
+| ---------------------------- | --------------------------------------------------- |
+| ID/file mismatch             | Rename file to the ID's last segment, or vice versa |
+| Dangling `next`              | Add the node or set `null`                          |
+| Unreachable dialogue         | Wire it from an event or destination activity       |
+| Missing provenance           | Add confidence, sources, notes                      |
+| Event never eligible         | Check date range, location, conditions, priority    |
+| Language-only path           | Add a gesture/interpreters/context fallback         |
+| Scene with no consequence    | Add a flag, relationship change, or journal entry   |
+| Prose explaining the mystery | Cut it; let a character speculate instead           |
 
 ## Output discipline
 

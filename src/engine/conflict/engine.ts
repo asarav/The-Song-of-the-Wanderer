@@ -364,7 +364,9 @@ export function conflictLine(state: ConflictState, def: ConflictDef): string {
     return state.ended.peace ? 'The road opens again' : CONFLICT_END_LINES[state.ended.kind]
   }
   if (state.phase === 'fight') {
-    return state.distance > 0 ? 'There is still road between you' : 'There is no room left between you'
+    return state.distance > 0
+      ? 'There is still road between you'
+      : 'There is no room left between you'
   }
   return def.enemy.kind === 'predator' ? 'It has not decided' : 'They have not drawn yet'
 }
@@ -424,9 +426,7 @@ export function resolveConflictMove(
         : CONFLICT_ODDS.parley.intimidatePerBody * bodyOf(ctx.state) -
           CONFLICT_ODDS.parley.intimidatePerEnemyWits * def.enemy.wits
     const base =
-      move === 'persuade'
-        ? CONFLICT_ODDS.parley.persuadeBase
-        : CONFLICT_ODDS.parley.intimidateBase
+      move === 'persuade' ? CONFLICT_ODDS.parley.persuadeBase : CONFLICT_ODDS.parley.intimidateBase
     if (ctx.rng.chance('encounters', chanceBetween(base, scale))) {
       conflict.ended = { kind: 'routed', peace: true, loot: false }
       ctx.state.player.honor = honorAfterDeed(ctx.state.player.honor, 'bargained')
@@ -527,7 +527,10 @@ export function enemyAnswers(ctx: ConflictContext, def: ConflictDef, state: Conf
     return
   }
   if (behaviour === 'attacks') {
-    ctx.state.player.health = Math.max(0, ctx.state.player.health - CONFLICT_ODDS.enemy.attackDamage)
+    ctx.state.player.health = Math.max(
+      0,
+      ctx.state.player.health - CONFLICT_ODDS.enemy.attackDamage,
+    )
     return
   }
   if (behaviour === 'begs') {

@@ -81,7 +81,11 @@ function dialogueSpeaker(state: GameState, index: ContentIndex): string | null {
  * speaker somewhere the speaker is not. The second half only applies when the speaker has
  * a runtime location that is a destination.
  */
-function checkPendingScene(state: GameState, index: ContentIndex, findings: ContinuityFinding[]): void {
+function checkPendingScene(
+  state: GameState,
+  index: ContentIndex,
+  findings: ContinuityFinding[],
+): void {
   const speaker = dialogueSpeaker(state, index)
   if (!speaker) return
   const runtime = state.narrative.characterStates[speaker]
@@ -119,7 +123,14 @@ function checkJourney(state: GameState, index: ContentIndex, findings: Continuit
   if (!journey) return
   const route = index.routes.get(journey.route)
   if (!route) {
-    add(findings, 'error', 'journey-route', journey.route, state.calendar.day, 'a journey uses a missing route')
+    add(
+      findings,
+      'error',
+      'journey-route',
+      journey.route,
+      state.calendar.day,
+      'a journey uses a missing route',
+    )
     return
   }
   if (journey.origin !== route.from && journey.origin !== route.to) {
@@ -154,7 +165,11 @@ function checkJourney(state: GameState, index: ContentIndex, findings: Continuit
   }
 }
 
-function checkLanguages(state: GameState, index: ContentIndex, findings: ContinuityFinding[]): void {
+function checkLanguages(
+  state: GameState,
+  index: ContentIndex,
+  findings: ContinuityFinding[],
+): void {
   for (const [id, language] of Object.entries(state.player.languages)) {
     if (!index.languages.has(id)) continue
     const thresholds = thresholdsOrDefault(index.languages.get(id)?.thresholds)
@@ -176,7 +191,14 @@ function checkObjects(state: GameState, findings: ContinuityFinding[]): void {
   const seen = new Set<string>()
   for (const record of state.world.objects) {
     if (seen.has(record.id)) {
-      add(findings, 'error', 'object-uniqueness', record.id, state.calendar.day, 'an object has two saved placements')
+      add(
+        findings,
+        'error',
+        'object-uniqueness',
+        record.id,
+        state.calendar.day,
+        'an object has two saved placements',
+      )
     }
     seen.add(record.id)
   }
@@ -208,7 +230,14 @@ function checkArcs(state: GameState, index: ContentIndex, findings: ContinuityFi
   for (const [id, runtime] of Object.entries(state.narrative.arcStates)) {
     const arc = index.arcs.get(id)
     if (!arc) {
-      add(findings, 'error', 'arc-missing', id, state.calendar.day, 'an arc state points at a missing arc')
+      add(
+        findings,
+        'error',
+        'arc-missing',
+        id,
+        state.calendar.day,
+        'an arc state points at a missing arc',
+      )
       continue
     }
     const beat = arc.beats.find((entry) => entry.id === runtime.current)
@@ -225,7 +254,14 @@ function checkArcs(state: GameState, index: ContentIndex, findings: ContinuityFi
     }
     const endings = [...arc.resolutionStates, ...arc.failureStates]
     if (runtime.stranded && !endings.some((ending) => ending.beat === beat.id)) {
-      add(findings, 'warning', 'arc-stranded', id, state.calendar.day, `beat ${beat.id} has no successor and no ending`)
+      add(
+        findings,
+        'warning',
+        'arc-stranded',
+        id,
+        state.calendar.day,
+        `beat ${beat.id} has no successor and no ending`,
+      )
     }
   }
 }
@@ -235,14 +271,28 @@ function checkDuplicates(index: ContentIndex, findings: ContinuityFinding[]): vo
     const placeIds = new Set<string>()
     for (const place of destination.places) {
       if (placeIds.has(place.id)) {
-        add(findings, 'error', 'duplicate-place', destination.id, 0, `place ${place.id} appears twice`)
+        add(
+          findings,
+          'error',
+          'duplicate-place',
+          destination.id,
+          0,
+          `place ${place.id} appears twice`,
+        )
       }
       placeIds.add(place.id)
     }
     const goods = new Set<string>()
     for (const row of destination.market?.goods ?? []) {
       if (goods.has(row.item)) {
-        add(findings, 'error', 'duplicate-market-row', destination.id, 0, `${row.item} has two market rows`)
+        add(
+          findings,
+          'error',
+          'duplicate-market-row',
+          destination.id,
+          0,
+          `${row.item} has two market rows`,
+        )
       }
       goods.add(row.item)
     }

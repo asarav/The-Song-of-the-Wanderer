@@ -118,6 +118,10 @@ service schedule, not stored as a timetable. Routes are bidirectional in the red
 every leg has a return path. The chain uses the existing route, service, booking, gate and
 arrival-event atoms. There is no new travel subsystem.
 
+> Historical note: the checkpoint and route-requirement entries below are the retired
+> fixed-stop M9 design. Current travel has no checkpoint gate or route requirement; see
+> [M9f](M9f-generated-travel.md) and `pnpm road:audit`.
+
 | Leg              | Route                  | Mode(s)                  |    Days | Service fare | Requirement / gate                                      | Return                       |
 | ---------------- | ---------------------- | ------------------------ | ------: | -----------: | ------------------------------------------------------- | ---------------------------- |
 | Ugarit → Cyprus  | `route.ugarit-cyprus`  | coastal / open           |   5 / 3 |      8 or 14 | Akkadian basic or `met.tiro`; palace checkpoint; toll 1 | existing bidirectional route |
@@ -257,7 +261,7 @@ Implemented routes:
 | Scenario                          | What it proves                                                                                                                                                                                                                                                                                                                                              | Status       |
 | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
 | `scenario.m9.act1-road`           | Ugarit → Cyprus → Byblos → Kadesh → Hattusa → Rhodes → Knossos → Pylos → Mycenae, plus a return to Cyprus and a second arrival; the Cyprus arrival event and scene present once across both arrivals; the collection beat's effects land before `ArcAdvanced`; no arc beat advances twice in one day; every next route unlocks; no pending scene at the end | replay green |
-| `scenario.m9.act1-kadesh-arrival` | A learned Kadesh–Hattusa road is booked and travelled without a checkpoint gate, and the traveller arrives at Hattusa; the retired fixed-stop requirement no longer blocks a known road                                                                                                                                                                      | replay green |
+| `scenario.m9.act1-kadesh-arrival` | A learned Kadesh–Hattusa road is booked and travelled without a checkpoint gate, and the traveller arrives at Hattusa; the retired fixed-stop requirement no longer blocks a known road                                                                                                                                                                     | replay green |
 | `scenario.slice.amnit-collection` | Force route reaches settlement after the travel changes                                                                                                                                                                                                                                                                                                     | replay green |
 | `scenario.slice.amnit-silver`     | Silver route reaches settlement                                                                                                                                                                                                                                                                                                                             | replay green |
 | `scenario.slice.amnit-witness`    | Witness route reaches settlement and settles `promise.amnit.witness`                                                                                                                                                                                                                                                                                        | replay green |
@@ -532,16 +536,16 @@ is `docs/playtests/human/2026-12-02-m9-t08-session-script.md`.
 | Criterion                                                  | Status                                                                                                                                             |
 | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 8–10 destinations with dossiers and phase tables           | met: 9/9                                                                                                                                           |
-| Two language families with learning paths and interpreters | met: six languages, five interpreters (Ahat-milku, Kinyras, Kupanta, Nebet, Yada), destination knowledge facts                                                                                |
+| Two language families with learning paths and interpreters | met: six languages, five interpreters (Ahat-milku, Kinyras, Kupanta, Nebet, Yada), destination knowledge facts                                     |
 | One regional arc with three outcomes                       | met: six major arcs, each with resolution and failure                                                                                              |
 | Full travel chain Ugarit → Aegean                          | met and replayed                                                                                                                                   |
 | Persona run completes Act I without the main mystery       | met as agent evidence: `scenario.m9.act1-road` reaches Mycenae and asserts no `journal.slice.mystery`; the human persona read still belongs to T08 |
 | One confrontation and one deferrable situation playable    | met: Byblos road confrontation and Kadesh hearing are authored                                                                                     |
 | Every major situation has a non-violent route              | met: speech and silver routes in all six new situations                                                                                            |
 | `pnpm check` green and coverage accounted                  | met: 29/29 gates, 2,263 tests; 284 untried answers, all 284 explicitly baselined, 0 unexpected                                                     |
-| Consolidated human playtest recorded                       | **retired with M9b; not a Plan v12 requirement. Plan evidence: 30 headless + 3 UI runs; human sign-off remains unclaimed**                            |
-| Road loop: legs, authored encounters, health and supplies | **met by M9f: 12 archetypes, 36 variants, 9 route decks; `road:audit` 0 problems**                                                                     |
-| Thread ledger answers the next step                        | **met by the Journal's Threads ledger; `story:audit` covers open contracts, promises and arcs**                                                       |
+| Consolidated human playtest recorded                       | **retired with M9b; not a Plan v12 requirement. Plan evidence: 30 headless + 3 UI runs; human sign-off remains unclaimed**                         |
+| Road loop: legs, authored encounters, health and supplies  | **met by M9f: 12 archetypes, 36 variants, 9 route decks; `road:audit` 0 problems**                                                                 |
+| Thread ledger answers the next step                        | **met by the Journal's Threads ledger; `story:audit` covers open contracts, promises and arcs**                                                    |
 
 ## Demo script
 

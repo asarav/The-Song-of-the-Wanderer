@@ -37,7 +37,10 @@ export function presentAt(
 }
 
 /** The first authored rule that can fire today, in authored order. */
-export function recognitionFor(ctx: KernelContext, character: CharacterDef): RecognitionRule | null {
+export function recognitionFor(
+  ctx: KernelContext,
+  character: CharacterDef,
+): RecognitionRule | null {
   for (const rule of character.recognitionRules ?? []) {
     if (rule.minYearsSinceMeeting !== undefined) {
       const metDay = ctx.state.narrative.characterStates[character.id]?.metDay

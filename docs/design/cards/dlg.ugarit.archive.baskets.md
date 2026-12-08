@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.ugarit.archive.baskets
+dialogue: { { dialogue } }
 ---
 
 # dlg.ugarit.archive.baskets — conversation card

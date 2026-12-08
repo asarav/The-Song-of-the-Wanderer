@@ -18,12 +18,8 @@ beforeAll(async () => {
 function open(place: string, seed: string) {
   const state = createInitialState({ seed, location: 'dest.ugarit' })
   state.narrative.pending = null
-  return runEffects(
-    state,
-    [{ wild: { place } }],
-    createDslContent(index),
-    new RngCursor(state.rng),
-  ).state
+  return runEffects(state, [{ wild: { place } }], createDslContent(index), new RngCursor(state.rng))
+    .state
 }
 
 describe('authored wild places in a run', () => {

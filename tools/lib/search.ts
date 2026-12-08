@@ -35,7 +35,10 @@ export async function corpus(root = process.cwd()): Promise<{ file: string; text
   const rows: { file: string; text: string }[] = []
   for (const file of files) {
     try {
-      rows.push({ file: relative(root, file).replaceAll('\\', '/'), text: await readFile(file, 'utf8') })
+      rows.push({
+        file: relative(root, file).replaceAll('\\', '/'),
+        text: await readFile(file, 'utf8'),
+      })
     } catch {
       // A file can disappear between listing and reading; the search simply skips it.
     }

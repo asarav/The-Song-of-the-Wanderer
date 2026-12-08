@@ -170,11 +170,7 @@ export const ReligionSchema = z
     festivals: z.array(z.string().min(1)).optional(),
     sacredPlaces: z.array(z.string().min(1)).optional(),
     clergy: z
-      .array(
-        z
-          .object({ role: z.string().min(1), who: z.string().min(1).optional() })
-          .strict(),
-      )
+      .array(z.object({ role: z.string().min(1), who: z.string().min(1).optional() }).strict())
       .optional(),
     texts: z.array(z.string().min(1)).optional(),
     taboos: z.array(LabeledNoteSchema).optional(),
@@ -274,9 +270,7 @@ export const LanguageSchema = z
     /** Living among speakers; the cap is the whole lifetime allowance per language. */
     learning: z
       .object({
-        exposure: z
-          .object({ xpPerDay: z.int().min(0), cap: z.int().min(0) })
-          .strict(),
+        exposure: z.object({ xpPerDay: z.int().min(0), cap: z.int().min(0) }).strict(),
       })
       .strict()
       .optional(),
@@ -287,9 +281,7 @@ export const LanguageSchema = z
 const factionDimension = z.int().min(-5).max(5)
 
 /** A named authored statement: an ideology, a goal, a resource, a symbol or a ritual. */
-const factionStatement = z
-  .object({ id: z.string().min(1), text: z.string().min(1) })
-  .strict()
+const factionStatement = z.object({ id: z.string().min(1), text: z.string().min(1) }).strict()
 
 export const FactionRankSchema = z
   .object({
@@ -613,7 +605,9 @@ export const RumorSchema = z
  * tier; `afterDays` defers the same change instead of applying it now.
  */
 export const PropagationSchema = z.union([
-  z.object({ to: z.literal('regionPhase'), region: z.string().min(1), phase: z.string().min(1) }).strict(),
+  z
+    .object({ to: z.literal('regionPhase'), region: z.string().min(1), phase: z.string().min(1) })
+    .strict(),
   z
     .object({
       to: z.literal('destinationState'),
@@ -660,7 +654,12 @@ export const PropagationSchema = z.union([
     })
     .strict(),
   z
-    .object({ to: z.literal('characterArc'), character: z.string().min(1), arc: z.string().min(1), beat: z.string().min(1) })
+    .object({
+      to: z.literal('characterArc'),
+      character: z.string().min(1),
+      arc: z.string().min(1),
+      beat: z.string().min(1),
+    })
     .strict(),
   z
     .object({
@@ -680,7 +679,9 @@ export const PropagationSchema = z.union([
       afterDays: z.int().min(0).optional(),
     })
     .strict(),
-  z.object({ to: z.literal('schedule'), event: z.string().min(1), inDays: z.int().min(0) }).strict(),
+  z
+    .object({ to: z.literal('schedule'), event: z.string().min(1), inDays: z.int().min(0) })
+    .strict(),
   z
     .object({
       to: z.literal('rumor'),
@@ -799,6 +800,20 @@ export const EncounterEntrySchema = z
   .strict()
 
 /**
+ * Water on the local sketch. `shape` is a closed outline in sketch units, drawn smooth:
+ * a sea against the coast, a river through the quarter, or a lake. Presentation only.
+ */
+export const LocalWaterSchema = z
+  .object({
+    kind: z.enum(['sea', 'river', 'lake']),
+    name: z.string().min(1),
+    shape: z
+      .array(z.object({ x: z.number().min(0).max(150), y: z.number().min(0).max(100) }).strict())
+      .min(3),
+  })
+  .strict()
+
+/**
  * One destination's content in one region phase. A destination without phase states keeps
  * its flat fields, so existing content is not ported twice.
  */
@@ -827,11 +842,18 @@ export const DestinationPhaseStateSchema = z
   })
   .strict()
 
+export const SETTLEMENT_SIZES = ['large', 'small'] as const
+
 export const DestinationSchema = z
   .object({
     ...envelope,
     name: z.string().min(1),
     kind: z.enum(['city', 'port', 'village', 'shrine', 'camp', 'ruin', 'quarter']),
+    /**
+     * Authored settlement size. Only `large` keeps a resident caravan; this is a fact
+     * about the place, not a privilege inherited from its kind (ADR-0076).
+     */
+    size: z.enum(SETTLEMENT_SIZES),
     /** Exploratory illustration ID (`docs/ASSETS.md` §3). Presentation only. */
     art: z.string().min(1).optional(),
     region: z.string().min(1),
@@ -855,6 +877,11 @@ export const DestinationSchema = z
       .object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100) })
       .strict()
       .optional(),
+    /**
+     * The water a person standing here would name. A port needs a sea; a river landing or
+     * ford needs its river. Omitted only for a place with no water in its quarter.
+     */
+    localMap: z.object({ water: LocalWaterSchema }).strict().optional(),
     institutions: z.array(z.string()).optional(),
     cast: z.array(z.string()),
     places: z.array(PlaceSchema),
@@ -938,8 +965,6 @@ export const TravelModeSchema = z
     capacity: z.int().min(1),
     /** The health one departure costs. Omitted means a gentle mode. */
     exertion: z.int().min(0).optional(),
-    /** Grain the passage eats before it begins. Omitted means none. */
-    provisions: z.int().min(0).optional(),
     /** Days of Food and Water one leg of this mode costs, from content. */
     supplies: SupplyCostSchema.optional(),
     /**
@@ -1018,6 +1043,8 @@ export const RouteServiceSchema = z
     name: z.string().min(1),
     /** One of the route's travel modes. The service cannot invent a way to cross. */
     mode: z.string().min(1),
+    /** The end this departure leaves from. Omitted means either end of the corridor. */
+    origin: z.string().min(1).optional(),
     owner: z.object({ kind: z.enum(['faction', 'character']), id: z.string().min(1) }).strict(),
     /** Minas of cargo this departure will take. Never more than the mode's hold. */
     capacity: z.int().min(1),
@@ -1040,6 +1067,12 @@ export const RouteServiceSchema = z
       .optional(),
     /** Authored access to this arrangement; omitted means open to every traveller. */
     availableWhen: conditionSchema.optional(),
+    /**
+     * A visiting merchant's caravan. A small settlement offers it only while
+     * `availableWhen` holds; a settlement authored `size: "large"` may keep a resident
+     * caravan. Ships are not subject to this rule.
+     */
+    passing: z.boolean().optional(),
     /** Shown when the arrangement is not open to this traveller. */
     unavailableNote: z.string().min(1).optional(),
     description: z.string().min(1).optional(),
@@ -1258,18 +1291,10 @@ export const RegionalEconomySchema = z
 
 // --- contracts ------------------------------------------------------------
 
-export const CONTRACT_KINDS = [
-  'delivery',
-  'procurement',
-  'escort',
-  'letter',
-  'find-buyer',
-] as const
+export const CONTRACT_KINDS = ['delivery', 'procurement', 'escort', 'letter', 'find-buyer'] as const
 export type ContractKind = (typeof CONTRACT_KINDS)[number]
 
-const ContractGoodsSchema = z
-  .object({ item: z.string().min(1), quantity: z.int().min(1) })
-  .strict()
+const ContractGoodsSchema = z.object({ item: z.string().min(1), quantity: z.int().min(1) }).strict()
 
 export const ContractTermsSchema = z
   .object({
@@ -1374,14 +1399,7 @@ export const ConflictEntitySchema = ConflictDefSchema.extend({
 
 export type ConflictEntity = z.infer<typeof ConflictEntitySchema>
 
-export const AFFLICTION_KINDS = [
-  'thirst',
-  'hunger',
-  'wound',
-  'fever',
-  'poison',
-  'curse',
-] as const
+export const AFFLICTION_KINDS = ['thirst', 'hunger', 'wound', 'fever', 'poison', 'curse'] as const
 
 /**
  * A lasting condition on the traveller, not a meter. It is cured by an authored tag:
@@ -1467,10 +1485,7 @@ export const AllegianceSchema = z
  * What a person is known for, by region, faction and social stratum. A key is a region id,
  * a faction id, or `stratum:<name>`; the value is a coarse band, not a score to grind.
  */
-export const CharacterFameSchema = z.record(
-  z.string(),
-  z.int().min(-5).max(5),
-)
+export const CharacterFameSchema = z.record(z.string(), z.int().min(-5).max(5))
 
 /** Values, prejudices and a grievance: the part of a person that decides what is wrong. */
 export const WorldviewSchema = z
@@ -1898,7 +1913,11 @@ export const AmbientObservationSchema = z
   .superRefine((entry, ctx) => {
     const beats = splitBeats(entry.text).length
     if (beats > 2) {
-      ctx.addIssue({ code: 'custom', message: 'ambient copy may have at most two beats', path: ['text'] })
+      ctx.addIssue({
+        code: 'custom',
+        message: 'ambient copy may have at most two beats',
+        path: ['text'],
+      })
     }
     if (entry.beatArt.length !== beats) {
       ctx.addIssue({
@@ -2228,7 +2247,10 @@ export const BeatSchema = z
     title: z.string().min(1).optional(),
     scene: z.string().min(1),
     conditions: conditionSchema.optional(),
-    window: z.object({ from: z.string().min(1), to: z.string().optional() }).strict().optional(),
+    window: z
+      .object({ from: z.string().min(1), to: z.string().optional() })
+      .strict()
+      .optional(),
     priority: z.int().optional(),
     optional: z.boolean().optional(),
     once: z.boolean().optional(),

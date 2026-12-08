@@ -21,8 +21,8 @@ already seen or told, never reveal anything new.
 ## Decision
 
 1. `hearPrice` is an authored effect: `{ destination, item, price, source?,
-   reliability? }`. It records `knowledge.prices[destination][item] = { price, day,
-   source, reliability }` and emits `PriceHeard`. The prose that says the figure is the
+reliability? }`. It records `knowledge.prices[destination][item] = { price, day,
+source, reliability }` and emits `PriceHeard`. The prose that says the figure is the
    thing the traveller heard; the figure stays what was said, not what the market holds.
 2. A market the traveller has stood in always answers over a claim about it: a told
    price is used only where no stood-in market exists, and never replaces one.

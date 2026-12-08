@@ -20,7 +20,9 @@ interface CheckResult {
 }
 
 function matchesScope(
-  entry: { scope?: { destinations?: string[]; routes?: string[] } },
+  entry: {
+    scope?: { destinations?: string[] | undefined; routes?: string[] | undefined } | undefined
+  },
   kind: 'destination' | 'route',
   id: string,
 ): boolean {
@@ -71,10 +73,14 @@ export async function checkAmbient(): Promise<CheckResult> {
           matchesScope(entry, 'destination', destination.id),
       )
       if (day.length < 4) {
-        problems.push(`${destination.id} (${culture}) has ${day.length} day observations; 4 required`)
+        problems.push(
+          `${destination.id} (${culture}) has ${day.length} day observations; 4 required`,
+        )
       }
       if (night.length < 4) {
-        problems.push(`${destination.id} (${culture}) has ${night.length} night observations; 4 required`)
+        problems.push(
+          `${destination.id} (${culture}) has ${night.length} night observations; 4 required`,
+        )
       }
       if ((destination.day?.events.length ?? 0) < 2) {
         problems.push(`${destination.id} has fewer than 2 daytime events`)
@@ -94,7 +100,9 @@ export async function checkAmbient(): Promise<CheckResult> {
             break
           }
           if (!first) {
-            problems.push(`${destination.id} ${context} has no eligible observation on day ${dayNumber}`)
+            problems.push(
+              `${destination.id} ${context} has no eligible observation on day ${dayNumber}`,
+            )
             break
           }
           if (previous === first.id) {

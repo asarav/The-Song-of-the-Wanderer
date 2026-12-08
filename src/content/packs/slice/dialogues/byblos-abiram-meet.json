@@ -7,10 +7,7 @@
   "nodes": {
     "yard": {
       "text": "Abiram keeps his office in the corner of a cedar shed, where the noise of the saws does the work of a closed door. He is weighing a bronze seal in his palm when you come in.\n\n\"You are the one who came in on the grain boat,\" he says. \"Good. I have a contract that needs a stranger's name on it, and a brother in Kadesh who has stopped answering letters.\"",
-      "beatArt": [
-        "art.cyprus.night",
-        "art.cyprus.inn-interior"
-      ],
+      "beatArt": ["art.cyprus.night", "art.cyprus.inn-interior"],
       "choices": [
         {
           "id": "ask-about-the-contract",
@@ -60,10 +57,7 @@
           "outcome": "You ask what he wants from you."
         }
       ],
-      "beatArt": [
-        "art.cyprus.good-copper",
-        "art.cyprus.ada"
-      ]
+      "beatArt": ["art.cyprus.good-copper", "art.cyprus.ada"]
     },
     "brother": {
       "text": "The seal stops moving. \"My brother keeps the ford accounts at Kadesh. He has written nothing since the last caravan, and the caravan came back without his tally.\"\n\nHe puts the seal down. \"I am not asking you to find him. I am asking you to carry a letter and say you saw him alive.\"",
@@ -93,10 +87,7 @@
           "outcome": "You refuse to carry a letter you cannot read."
         }
       ],
-      "beatArt": [
-        "art.cyprus.copper-board",
-        "art.cyprus.good-copper"
-      ]
+      "beatArt": ["art.cyprus.copper-board", "art.cyprus.good-copper"]
     },
     "price": {
       "text": "He smiles without warmth. \"Everyone is a name for hire. The only question is whether the price is written down.\"\n\nHe writes a figure on the edge of the tally and turns it toward you. It is not a generous figure, but it is a real one.",
@@ -144,10 +135,7 @@
           "outcome": "You ask him the Byblos word for the cedar count."
         }
       ],
-      "beatArt": [
-        "art.cyprus.inn-interior",
-        "art.ugarit.amnit"
-      ]
+      "beatArt": ["art.cyprus.inn-interior", "art.ugarit.amnit"]
     },
     "offer": {
       "text": "He folds the second tally and puts it in your hand. \"The Kadesh caravan leaves at first light. My brother will be at the ford, or his tally will. Either way, you will know which of my lists is the lie.\"\n\nHe does not ask you to promise. He watches your hand close around the tablet.",
@@ -178,10 +166,7 @@
           "next": "close"
         }
       ],
-      "beatArt": [
-        "art.cyprus.inn-interior",
-        "art.ugarit.amnit"
-      ]
+      "beatArt": ["art.cyprus.inn-interior", "art.ugarit.amnit"]
     },
     "close": {
       "text": "The saws start again outside. Abiram turns back to his seal, and the shed becomes a place of work rather than a place of decisions.\n\nThe foreman calls a count from the far end of the yard, and Abiram lifts one hand without turning around.",
@@ -202,10 +187,7 @@
           "outcome": "You go. They take the road."
         }
       ],
-      "beatArt": [
-        "art.cyprus.inn-interior",
-        "art.cyprus.yard"
-      ]
+      "beatArt": ["art.cyprus.inn-interior", "art.cyprus.yard"]
     }
   },
   "scene": {

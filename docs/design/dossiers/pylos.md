@@ -13,13 +13,13 @@ M9-T03–T06 work. Where a section is thin, it says so.
 
 ## 1. People and social roles
 
-| Role | Attested? | Notes |
-|---|---|---|
-| Palace scribes | documented | Keep Linear B records of flocks, oil, grain, bronze and personnel. |
-| Oil and perfume workers | documented | Produce perfumed oil for palace and exchange. |
-| Shepherds | documented | Their flocks are counted; their daily knowledge is not. |
-| Harbor crews | reconstructed | Move goods between bay and palace; the road turns inland. |
-| Priests and shrine personnel | plausible | Serve Poseidon and other deities in the palace's orbit. |
+| Role                         | Attested?     | Notes                                                              |
+| ---------------------------- | ------------- | ------------------------------------------------------------------ |
+| Palace scribes               | documented    | Keep Linear B records of flocks, oil, grain, bronze and personnel. |
+| Oil and perfume workers      | documented    | Produce perfumed oil for palace and exchange.                      |
+| Shepherds                    | documented    | Their flocks are counted; their daily knowledge is not.            |
+| Harbor crews                 | reconstructed | Move goods between bay and palace; the road turns inland.          |
+| Priests and shrine personnel | plausible     | Serve Poseidon and other deities in the palace's orbit.            |
 
 ## 2. Food and drink
 
@@ -77,19 +77,19 @@ M9-T03–T06 work. Where a section is thin, it says so.
 - Coastal and inland exchange is visible in stores and records.
 - No destruction is staged; the phase ends before the palace's final fire.
 
-| Phase | From | To | What changes here | Evidence |
-|---|---|---|---|---|
+| Phase                  | From       | To         | What changes here                                                                                                    | Evidence                                                     |
+| ---------------------- | ---------- | ---------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | `phase.aegean.palaces` | 1230-01-01 | 1185-01-01 | The road opening: the destination is reachable, its market and passage work, and its wider cast is not yet authored. | Phase boundary is a play convention, not a historical event. |
 
 ## 9. Recurring characters and visitors
 
 These are planned briefs, not authored runtime characters in this pass.
 
-| Name | Role | Lives/visits | Arc potential |
-|---|---|---|---|
-| Echephron | Palace scribe | resident | A final tablet that records a debt the palace wants forgotten; three routes: preserve, bargain, or refuse. |
-| Karpathia | Oil factor | resident | Controls perfumed oil and knows which jars are short. |
-| Thrasys | Harbor clerk | resident | Keeps a second list of what actually landed. |
+| Name      | Role          | Lives/visits | Arc potential                                                                                              |
+| --------- | ------------- | ------------ | ---------------------------------------------------------------------------------------------------------- |
+| Echephron | Palace scribe | resident     | A final tablet that records a debt the palace wants forgotten; three routes: preserve, bargain, or refuse. |
+| Karpathia | Oil factor    | resident     | Controls perfumed oil and knows which jars are short.                                                      |
+| Thrasys   | Harbor clerk  | resident     | Keeps a second list of what actually landed.                                                               |
 
 ## 10. Sensory identity
 
@@ -112,12 +112,12 @@ These are planned briefs, not authored runtime characters in this pass.
 
 ## Evidence ledger
 
-| Claim | Category | Source | Notes |
-|---|---|---|---|
-| The place existed and was occupied in the Late Bronze Age | documented | Excavation and survey literature, general | The destination is not invented. |
-| The route connection is plausible for this period | strongly-supported / plausible | See the route provenance | Exact schedules, fares and services are game abstraction. |
-| Prices, crowd sizes and individual biographies | fictional | none | Authored for play; not historical claims. |
-| Local cult names and political arrangements | partly unresolved | See open questions | The dossier avoids filling gaps with false certainty. |
+| Claim                                                     | Category                       | Source                                    | Notes                                                     |
+| --------------------------------------------------------- | ------------------------------ | ----------------------------------------- | --------------------------------------------------------- |
+| The place existed and was occupied in the Late Bronze Age | documented                     | Excavation and survey literature, general | The destination is not invented.                          |
+| The route connection is plausible for this period         | strongly-supported / plausible | See the route provenance                  | Exact schedules, fares and services are game abstraction. |
+| Prices, crowd sizes and individual biographies            | fictional                      | none                                      | Authored for play; not historical claims.                 |
+| Local cult names and political arrangements               | partly unresolved              | See open questions                        | The dossier avoids filling gaps with false certainty.     |
 
 ## Open questions
 

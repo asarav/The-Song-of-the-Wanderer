@@ -6,9 +6,7 @@
   "title": "A knot for the Lady",
   "description": "A sailor ties a knot in a strip of cloth and leaves it at the terrace. He does not explain it, and the priest does not ask.",
   "scope": {
-    "destinations": [
-      "dest.byblos"
-    ]
+    "destinations": ["dest.byblos"]
   },
   "conditions": {
     "all": []
@@ -17,11 +15,7 @@
   "major": false,
   "cooldownDays": 7,
   "pool": "temple",
-  "tags": [
-    "act1",
-    "byblos",
-    "temple"
-  ],
+  "tags": ["act1", "byblos", "temple"],
   "effects": [
     {
       "flag": "act1.activity.byblos.temple"
@@ -29,9 +23,7 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 destination dossier, general"
-    ],
+    "sources": ["M9 destination dossier, general"],
     "notes": "Destination-specific temple activity for Byblos; invented for play."
   }
 }

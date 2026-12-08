@@ -1,6 +1,6 @@
 # M9–M19 — Production waves
 
-**Status:** Future — blocked by Gates B–D (Gate A passed under ADR-0017) · **Depends on:** M8
+**Status:** M9d–M9h complete; M9i active; M10–M19 future · **Depends on:** M8
 
 Directional plan for everything after Gate B (M8). These milestones are specified here
 and split into individual files at the start of each wave, so late content is planned
@@ -24,34 +24,42 @@ Every region milestone delivers its **full chronology**, not just an opening sta
    intelligibility.
 9. **Factions** — institutions, interests, obligations, conflicts, control.
 10. **Economy** — regional goods, production/consumption, price bands, contracts.
-11. **Routes** — regional network plus joints to neighboring regions; requirements.
-12. **Storylets** — arrival, market, road/harbor, temple, evening pools.
+11. **Routes** — regional network plus joints to neighboring regions; authored distance,
+    pace, decks, gates and closures. No route requirements and no required checkpoint.
+12. **Storylets** — arrival, market, route-deck and place day/night pools; no fixed road
+    script.
 13. **Knowledge plan** — what can be learned, from whom, how it distorts.
-14. **Scenarios and coverage** — one scenario per major arc; coverage report clean.
-15. **Historical review** — provenance and reviewer recorded.
-16. **Situations** — each major arc includes at least one situation with two or three
+14. **Geography** — region coast, river, terrain, lakes/seas, roads, place marks, local
+    water, distance scale and fog grid pass `map:accuracy` and render at both widths.
+15. **Scenarios and coverage** — one scenario per major arc; coverage report clean.
+16. **Historical review** — provenance and reviewer recorded.
+17. **Situations** — each major arc includes at least one situation with two or three
     routes and one non-violent route; additional situations as the story needs; no
     per-region quota. Situations support deferral or state a deadline.
-17. **Road loop** — each region's routes declare legs, authored encounter decks and
-    repeatable archetypes with location variants. Health, food and water are visible;
-    supplies are spent at leg boundaries, not every step. No tactical combat.
-18. **Thread ledger** — a derived view over contracts, arcs, promises, obligations and
+18. **Road loop** — each region's routes declare distance, modes, legs, authored
+    encounter decks and repeatable archetypes with location variants. Health, Food and
+    Water are visible; grain is last-resort cargo opened only when Food is short, with a
+    spoken transition. No tactical combat.
+19. **Thread ledger** — a derived view over contracts, arcs, promises, obligations and
     situations, with one line of what next, a giver, a return place and the last change.
     No saved quest object, objective list or marker.
-19. **City encounters** — day/night events selected by story beat and place, using the
+20. **City encounters** — day/night events selected by story beat and place, using the
     same route grammar and the place's own art.
+21. **Scale and access check** — the region adds its measured pack weight, save size and
+    route volume to the M14b gate, and its surfaces to the M14c accessibility and
+    localisation checks.
 
 ### Content budget per region
 
-| Item | Budget |
-|---|---|
-| Destinations | 4–6 |
-| Major characters | 4–6 |
-| Recurring characters | 10–15 |
-| Local characters | 20–40 |
-| Events and storylets | 80–150 |
-| Dialogue | 15,000–25,000 words |
-| Journal/codex | 4,000–8,000 words |
+| Item                 | Budget              |
+| -------------------- | ------------------- |
+| Destinations         | 4–6                 |
+| Major characters     | 4–6                 |
+| Recurring characters | 10–15               |
+| Local characters     | 20–40               |
+| Events and storylets | 80–150              |
+| Dialogue             | 15,000–25,000 words |
+| Journal/codex        | 4,000–8,000 words   |
 
 Exceeding the budget is allowed only with a written reason in the milestone file and a
 corresponding cut elsewhere.
@@ -136,9 +144,26 @@ as open M7 work.
 
 ---
 
+## M9i — Foundation hardening
+
+**Goal:** make the completed Plan v12 slice a clean foundation for the region waves.
+One supply owner, one owner per UI surface, contract documents that match the schema,
+strictness and accessibility in the gate, and tracked source.
+**Depends on:** M9d–M9h. **Feeds:** M10. **Status:** active; M10 is blocked until its
+exit criteria pass. The detailed file is
+[`M9i-foundation-hardening.md`](M9i-foundation-hardening.md).
+
+**Deliverables:** grain last-resort rule; `DATA_MODEL`/`ARCHITECTURE`/`SCALING` aligned
+to the running schema; `App.tsx` split into surface owners; `exactOptionalPropertyTypes`,
+`no-console` and contrast/axe enforcement; every save hop in a named fixture; a capture
+index; source tracked in `HEAD`.
+
+---
+
 ## M10 — Egypt and the Nile
 
 **Goal:** a major region with multiple destinations and layered access to power.
+**Depends on:** M9i. **Feeds:** M11.
 
 **Destinations:** Memphis, Thebes, a Delta capital/port, Elephantine or a southern
 frontier town, one agricultural Nile settlement.
@@ -150,16 +175,23 @@ merchant households.
 
 **Economy:** grain, gold, linen, incense, ivory, horses, chariots, craft goods.
 
-**Unique systems:** river travel with schedules and winds, using the M9b leg/event grammar;
-Nile provisioning and water stops; court audience earned through relationships, service,
-language, and political judgment; temple festival cycles; tribute and taxation as narrative
-pressure.
+**Unique systems:** river travel with schedules and winds on the M9e/M9f grammar; Nile
+provisioning and water stops; grain as last-resort cargo; court audience earned through
+relationships, service, language and political judgment; temple festival cycles; tribute
+and taxation as narrative pressure.
 
 **Arcs:** a scribe family split between court and province; a soldier returning from the
 frontier; a priestess who recognizes a name; a Nubian intermediary navigating two worlds.
 
+**Entry:** an authored route chain from the Aegean end of Act I to the Delta, with a known
+crossing or a fogged point, an authored landfall and a first Egyptian scene. The Act I
+curtain promises the Nile; M10 must deliver the bridge, not a menu choice.
+
 **Exit:** five destinations, court access without a single approval meter, Nile travel
-distinct from sea travel, and at least one Egyptian character who reappears in Nubia.
+distinct from sea travel, at least one Egyptian character who reappears in Nubia, and the
+common region deliverables (geography, decks, cast, codex, journal, provenance, art,
+audio, situations, scale and access) complete. The detailed task list is
+[`M10-egypt.md`](M10-egypt.md).
 
 ---
 
@@ -183,9 +215,9 @@ Red Sea expedition organizers.
 **Hard rules:** distinguish Kerma-period history from later Kushite states; do not
 backdate Napata or Meroe; do not fix Punt's location; do not assign modern identities.
 
-**Unique systems:** expedition logistics and provisioning through M9b supplies and authored
-resupply scenes; river cataracts; desert crossings; tribute and gift exchange; uncertainty
-in maps and rumor.
+**Unique systems:** expedition logistics and provisioning through M9e/M9f leg supplies and
+authored resupply scenes; river cataracts; desert crossings; tribute and gift exchange;
+uncertainty in maps and rumor.
 
 **Exit:** four to five destinations, Punt playable but unresolved, a migration chain from
 the Mediterranean to the Nile, and no false certainty in codex or dialogue.
@@ -270,6 +302,32 @@ China passage.
 
 ---
 
+## M14b — Scale and performance gate
+
+**Goal:** prove the five-region world against the documented load, save, memory and
+long-run budgets before M15 adds another state layer.
+**Depends on:** M10–M14. **Feeds:** M15. The detailed file is
+[`M14b-scale-and-performance.md`](M14b-scale-and-performance.md).
+
+**Exit:** every budget in `SCALING.md` §7 passes on the full authored volume; lazy-loading
+or a pack split is chosen from measurement, not aesthetics; the gate includes the scale
+measurement.
+
+---
+
+## M14c — Accessibility and localisation readiness
+
+**Goal:** make 200% text, keyboard operation, contrast, string extraction and translation
+contracts hold before M15–M17 add their screens and states.
+**Depends on:** M14b. **Feeds:** M15–M19. The detailed file is
+[`M14c-accessibility-and-localisation.md`](M14c-accessibility-and-localisation.md).
+
+**Exit:** `ui:a11y` covers every current surface at both widths and 200% text with zero
+serious findings; no player-facing string lives only in a component; M18 becomes polish,
+not a retrofit.
+
+---
+
 ## M15 — The Collapse (Act III)
 
 **Goal:** the collapse as authored, regionally varied waves that the player experiences
@@ -283,8 +341,8 @@ through people, not exposition — and the reset it works on the traveller's net
 - World-event waves per region: Mediterranean destructions, Hattusa's abandonment,
   Ugarit's fall, Mycenaean palace failure, Egypt's survival and exhaustion, Cyprus
   reorientation, Mesopotamian contraction, Nubia/Red Sea comparatively insulated.
-- Route closures and risky states with authored reasons, and M9b road decks that change
-  with the wave rather than only closing.
+- Route closures and risky states with authored reasons, and M9f generated decks that
+  change with the wave rather than only closing.
 - Destination states: destroyed, abandoned, occupied, refugee-filled, weakened.
 - Migration groups with origins, routes, temporary refuges, and later destinations.
 - Character fates for every major and recurring character: death, disappearance,
@@ -311,12 +369,12 @@ persona run reaches Act III without the main narrative blocking on luck.
 
 ---
 
-## M16 — The Reaction and the Dark Ages (Acts IV–V)
+## M16 — The Reaction (Act IV)
 
-**Goal:** rebuild under worse terms, find who is left, and make the era after the
-collapse legible as a smaller, quieter world.
+**Goal:** rebuild under worse terms, find who is left, and make the first century after
+the collapse legible through the people who remained.
 
-**Window:** c. 1175–1050 BCE, with time jumps.
+**Window:** c. 1175–1120 BCE, with visible time jumps. The longer memory is M16b.
 
 **Deliverables:**
 
@@ -336,9 +394,35 @@ collapse legible as a smaller, quieter world.
 **Unique systems:** long-jump summaries that are authored, not auto-generated; descendant
 recognition; story-variant tracking; changed-place revisits.
 
-**Exit (Gate D part 2):** a 100-year jump is legible; descendants recognize the player
-through authored bases; at least three old locations are revisited in changed form; no
-character teleports across generations.
+**Exit (Gate D part 1):** a generation after the collapse is legible; descendants
+recognize the player through authored bases; at least three old locations are revisited
+in changed form; no character teleports across generations.
+
+---
+
+## M16b — The Long Memory (Act V)
+
+**Goal:** the smaller, quieter world after the reaction, and the traveller's names
+outliving the people who first gave them.
+
+**Window:** c. 1120–1050 BCE, with longer jumps. The detailed file is
+[`M16b-the-long-memory.md`](M16b-the-long-memory.md).
+
+**Deliverables:**
+
+- Authored long jumps with visible gaps, not generated summaries.
+- Descendant generations with inherited stories, debts, objects and grudges.
+- Old locations revisited in materially changed form; some roads never reopen.
+- Regional divergence of the protagonist's names and stories.
+- Act V threads: what was preserved, who stayed, what the traveller refused to become.
+- A mystery stance that can be carried into M17 without confirmation.
+
+**Hard rules:** no teleporting across a generation; recognition needs an authored basis;
+time jumps show what changed and what was lost.
+
+**Exit (Gate D part 2):** a 100-year jump is legible in one sitting; every major family
+has an authored descendant path or a stated end; a persona run reaches Act V without the
+main narrative blocking on luck.
 
 ---
 
@@ -371,6 +455,10 @@ arcs have a resolvable or deliberately unresolved outcome recorded.
 ## M18 — Presentation, accessibility, and localisation
 
 **Goal:** make the world memorable and the interface usable by more people.
+**Depends on:** M14c (the access contract already holds); this wave is final polish and
+full audit, not the first accessibility pass.
+
+### M18a — Art and audio
 
 **Art:**
 
@@ -399,18 +487,23 @@ arcs have a resolvable or deliberately unresolved outcome recorded.
   diegetic sound and fallback silence.
 - Voice policy: subtitles mandatory if voice is used; no claims of authentic melody.
 
+### M18b — Accessibility and UX
+
 **UI/UX:**
 
-- All screens from spec §18.1; readable at 150–200% text size.
+- The current surfaces — map cockpit at both depths, the four ledgers, scene, market
+  reading, Roads and title — readable at 200% text size. Do not revive the retired
+  destination, travel-preparation or port pages from spec §18.1.
 - Explain why options are unavailable; compare prices and weight clearly.
 - Journal, index, map, and codex support a cast and chronology this large.
 - Accessibility: remapping, color independence, reduced motion, dialogue log,
   save-anywhere or frequent autosave.
 
-**Localisation:**
+### M18c — Localisation
 
-- Extraction, glossary, placeholder checks, text expansion tests.
+- Extraction, glossary, placeholder checks, text-expansion tests.
 - Cultural review of translated names and forms of address.
+- Translation memory and string ownership, including UI and historical codex.
 
 **Exit (Gate F part 1):** accessibility baseline met; all player text extracted; art and
 audio pipelines documented; visual identity distinct per region.

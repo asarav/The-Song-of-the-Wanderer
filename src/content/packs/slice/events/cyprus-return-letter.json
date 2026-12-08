@@ -5,9 +5,7 @@
   "kind": "local",
   "title": "A letter for the mainland",
   "scope": {
-    "destinations": [
-      "dest.cyprus"
-    ]
+    "destinations": ["dest.cyprus"]
   },
   "conditions": {
     "all": []

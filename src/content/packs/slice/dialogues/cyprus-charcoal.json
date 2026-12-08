@@ -13,9 +13,7 @@
   "nodes": {
     "yard": {
       "text": "The girl comes across the yard with the basket against her chest and her chin up. Ada watches from the forge without moving. \"She will drop it,\" Ada says, \"or she will not. It is her basket.\"",
-      "beatArt": [
-        "art.cyprus.smithy"
-      ],
+      "beatArt": ["art.cyprus.smithy"],
       "choices": [
         {
           "id": "steady",
@@ -56,9 +54,7 @@
     },
     "steady-result": {
       "text": "You put one hand under the basket and let her keep the weight. She reaches the forge, sets it down, and looks at Ada for approval. Ada says, \"Good. Now the next one.\" The girl goes back for it.",
-      "beatArt": [
-        "art.cyprus.ada"
-      ],
+      "beatArt": ["art.cyprus.ada"],
       "choices": [
         {
           "id": "leave-steady",
@@ -71,9 +67,7 @@
     },
     "take-result": {
       "text": "The girl lets you take it, which is worse than if she had argued. Ada does not look up from the bronze. \"She will have to carry it tomorrow,\" she says. The basket is heavier than it looked.",
-      "beatArt": [
-        "art.cyprus.yard"
-      ],
+      "beatArt": ["art.cyprus.yard"],
       "choices": [
         {
           "id": "leave-take",
@@ -85,9 +79,7 @@
     },
     "watch-result": {
       "text": "The girl reaches the forge, sets the basket down, and spills one piece. Ada picks it up and puts it back in the basket. \"One,\" she says. \"You will remember the next one.\" The girl nods.",
-      "beatArt": [
-        "art.cyprus.smithy"
-      ],
+      "beatArt": ["art.cyprus.smithy"],
       "choices": [
         {
           "id": "leave-watch",
@@ -101,9 +93,7 @@
   },
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Late Cypriot bronze working and household labor, general"
-    ],
+    "sources": ["Late Cypriot bronze working and household labor, general"],
     "notes": "A child carrying charcoal is plausible; the exchange is invented."
   }
 }

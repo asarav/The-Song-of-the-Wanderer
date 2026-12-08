@@ -13,14 +13,14 @@ for Late Bronze Age Ugarit and are marked `fictional` in the JSON.
 
 ## The six
 
-| Contract | Kind | Issuer | What is carried | Where it ends |
-| --- | --- | --- | --- | --- |
-| Two measures for the palace | delivery | Amnit | 2 grain | Hannu at the Ugarit gate |
-| A measure in the winter lot | delivery | Amnit | 1 grain | Amnit at the Ugarit market |
-| Two ingots for the smith | procurement | Ada | 2 tin | Ada's smithy in Cyprus |
-| See Sibtu to the island | escort | the merchant house | Sibtu herself | the Cypriot harbour |
-| A letter for Shipti | letter | Hannu | the palace's sealed pass | Shipti's inn in Cyprus |
-| Find the yard a buyer | find-buyer | Kinyras | 2 copper | Ada's smithy in Cyprus |
+| Contract                    | Kind        | Issuer             | What is carried          | Where it ends              |
+| --------------------------- | ----------- | ------------------ | ------------------------ | -------------------------- |
+| Two measures for the palace | delivery    | Amnit              | 2 grain                  | Hannu at the Ugarit gate   |
+| A measure in the winter lot | delivery    | Amnit              | 1 grain                  | Amnit at the Ugarit market |
+| Two ingots for the smith    | procurement | Ada                | 2 tin                    | Ada's smithy in Cyprus     |
+| See Sibtu to the island     | escort      | the merchant house | Sibtu herself            | the Cypriot harbour        |
+| A letter for Shipti         | letter      | Hannu              | the palace's sealed pass | Shipti's inn in Cyprus     |
+| Find the yard a buyer       | find-buyer  | Kinyras            | 2 copper                 | Ada's smithy in Cyprus     |
 
 ## What each kind asks
 
@@ -29,13 +29,13 @@ destination, character or pass the pack does not know. The goal checks the trave
 location and what they carry; the authored turn-in is what puts the recipient in front of
 them.
 
-| Kind | Goal fields | Handed in when | What the engine does |
-| --- | --- | --- | --- |
-| delivery | `goods[]`, `destination`, `recipient` | At the destination with the ordinary goods | Consumes the goods, pays the snapshotted reward |
-| procurement | `goods[]`, `destination`, `recipient` | At the destination with the ordinary goods | Consumes the goods, pays the snapshotted reward |
-| escort | `character`, `destination` | At the destination with the character alive | Moves the character to the destination, pays the reward |
-| letter | `pass`, `recipient`, `destination` | At the destination with the pass unrevoked | Revokes the pass, pays the reward |
-| find-buyer | `goods[]`, `buyer`, `destination` | At the destination with the ordinary goods | Consumes the goods, pays the reward; the sale is the authored scene |
+| Kind        | Goal fields                           | Handed in when                              | What the engine does                                                |
+| ----------- | ------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------- |
+| delivery    | `goods[]`, `destination`, `recipient` | At the destination with the ordinary goods  | Consumes the goods, pays the snapshotted reward                     |
+| procurement | `goods[]`, `destination`, `recipient` | At the destination with the ordinary goods  | Consumes the goods, pays the snapshotted reward                     |
+| escort      | `character`, `destination`            | At the destination with the character alive | Moves the character to the destination, pays the reward             |
+| letter      | `pass`, `recipient`, `destination`    | At the destination with the pass unrevoked  | Revokes the pass, pays the reward                                   |
+| find-buyer  | `goods[]`, `buyer`, `destination`     | At the destination with the ordinary goods  | Consumes the goods, pays the reward; the sale is the authored scene |
 
 Delivery and procurement share a goal shape because both are goods carried to a person;
 the authored contract carries the social difference. Protected cargo never counts as goods

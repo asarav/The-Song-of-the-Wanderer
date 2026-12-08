@@ -5,9 +5,7 @@
   "kind": "storylet",
   "title": "A petitioner at the gate",
   "scope": {
-    "destinations": [
-      "dest.ugarit"
-    ]
+    "destinations": ["dest.ugarit"]
   },
   "conditions": {
     "all": []
@@ -16,22 +14,15 @@
   "major": false,
   "cooldownDays": 5,
   "pool": "arrival",
-  "tags": [
-    "gate",
-    "travel"
-  ],
+  "tags": ["gate", "travel"],
   "scene": "dlg.ugarit.gate-queue",
   "place": "act.ugarit.palace-gate",
   "effects": [],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Ugaritic palace gate administration, general"
-    ],
+    "sources": ["Ugaritic palace gate administration, general"],
     "notes": "Petitioners and gate scribes are plausible; the petitioner and scene are invented."
   },
   "description": "A man has been waiting at the palace gate since before the scribes arrived.",
-  "cast": [
-    "char.ugarit.yada"
-  ]
+  "cast": ["char.ugarit.yada"]
 }

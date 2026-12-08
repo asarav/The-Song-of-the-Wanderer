@@ -12,12 +12,12 @@ must not invent a shape that the full world cannot grow into.
 
 Every entity is modeled in up to four forms:
 
-| Form | Lives in | Mutable | Saved | Example |
-|---|---|---|---|---|
-| **Definition** | content pack | no | no | A city's climate profile, a character's wants |
-| **State** | `GameState` | yes | yes | The city is occupied; the character is in Cyprus |
-| **View** | derived at read time | no | **never** | Current prices, available actions, who is present |
-| **Knowledge** | player / character memory | yes | yes | The player was told the city fell; a character believes a rumor |
+| Form           | Lives in                  | Mutable | Saved     | Example                                                         |
+| -------------- | ------------------------- | ------- | --------- | --------------------------------------------------------------- |
+| **Definition** | content pack              | no      | no        | A city's climate profile, a character's wants                   |
+| **State**      | `GameState`               | yes     | yes       | The city is occupied; the character is in Cyprus                |
+| **View**       | derived at read time      | no      | **never** | Current prices, available actions, who is present               |
+| **Knowledge**  | player / character memory | yes     | yes       | The player was told the city fell; a character believes a rumor |
 
 Not every entity has all four. A culture has no runtime state. The player has no authored
 definition beyond background and presentation. But no entity may blur the four: a
@@ -33,11 +33,11 @@ Every authored entity carries:
 
 ```ts
 type EntityEnvelope = {
-  id: EntityId            // stable, namespaced, human-readable
-  kind: EntityKind        // 'destination' | 'character' | 'route' | ...
-  pack: PackId            // content pack that owns it
+  id: EntityId // stable, namespaced, human-readable
+  kind: EntityKind // 'destination' | 'character' | 'route' | ...
+  pack: PackId // content pack that owns it
   contentVersion: number
-  provenance: Provenance  // confidence, sources, notes
+  provenance: Provenance // confidence, sources, notes
   tags?: string[]
 }
 ```
@@ -54,32 +54,32 @@ Rules:
 
 ## 3. Entity map
 
-| Domain | Authored definitions | Saved state | Derived views |
-|---|---|---|---|
-| Player | background, presentation, starting contacts | identity, location, resources, languages, deeds, reputation, knowledge | journal, map, index, status |
-| Affliction | kind, severity, prose, treatment tags | `{id, sinceDay, source?}` | Status conditions, remedy note |
-| World time | eras, phases, calendars, climate phases, observances | current day, region phases, scheduled events | `DayContext`, season, festival status |
-| Region | geography, ecology, cultures, languages, polities, resources | phase, deltas, control | regional summary, travel conditions |
-| Destination | city/port/village/shrine/camp profile, places, cast, market, routes | phase, local delta, control, damage | current market, places, cast, descriptions |
-| Route | corridor, segments, waypoints, modes, hazards, encounter pools | route state, closures, known conditions | available modes, duration, risk, encounters |
-| Waypoint | wonder, battlefield, shrine, ford, pass, camp, ruin, calm place | condition, control, known state | encounter and knowledge options |
-| Mobile group | bandits, pirates, foragers, pastoralists, pilgrims, hermits | position, strength, mood, obligations | encounter behavior, rumors |
-| Character | identity, culture, languages, position, allegiances, wants, fears, worldview, itinerary, arcs | status, location, age, fame, position, relationships, memory, arc states | present cast, dialogue eligibility, index |
-| Family | name, home, generations, inheritance | active generation, inherited debts/objects/stories | descendant eligibility |
-| Arc | premise, stakes, beats, branches, resolutions, failure, successor | current beat, flags, last advanced, stranded | available beats, arc summary |
-| Faction | type, ideology, interests, resources, hierarchy, territory, members, symbols, rituals, conflicts | standing, control, obligations, membership, phase | access, tolls, permissions, faction view |
-| Pass | none; granted by an event or scene effect | `{id, kind, issuer?, authority?, text, grantedDay, revokedDay?}` | whether a gate opens |
-| Culture | naming, address, hospitality, taboos, festivals, dress, food, art, music, literature, law, currency conventions | local variant and phase | how people speak, what is polite, what is taboo |
-| Language | family, script, related languages, registers, tiers, learning sources | player/character tiers and XP | comprehension, interpreter need |
-| Religion / cult | deities or powers, practices, festivals, sacred places, clergy, texts, secrecy | local phase, public/secret status | observance, taboo, knowledge options |
-| Cultural work | song, poem, inscription, myth, motif, design, performance | variants and knowledge | what the player can hear, read, or repeat |
-| Climate / ecology | climate bands, seasons, flora, fauna, hazards, resources | authored climate phase | weather flavour, availability, travel effects |
-| Economy | goods, currency/units, production/consumption profiles, contracts, transport | market state, contracts, cargo | prices, availability, terms |
-| Object | token, seal, letter, relic, tool, trade good | holder, location, condition, knowledge | what the player can show, use, or recognize |
-| Event | world/regional/local/character/storylet envelope | scheduled, fired, canceled | eligibility, propagation trace |
-| Fact | none; facts are asserted by events | objective assertions with validity windows | current truth for simulation |
-| Knowledge | none; learned at runtime | player entries, rumors, character beliefs | journal, map, index, dialogue conditions |
-| Meta | engine and pack versions | seed, difficulty, RNG streams, save version, command log | diagnostics, chosen road |
+| Domain            | Authored definitions                                                                                            | Saved state                                                              | Derived views                                   |
+| ----------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------- |
+| Player            | background, presentation, starting contacts                                                                     | identity, location, resources, languages, deeds, reputation, knowledge   | journal, map, index, status                     |
+| Affliction        | kind, severity, prose, treatment tags                                                                           | `{id, sinceDay, source?}`                                                | Status conditions, remedy note                  |
+| World time        | eras, phases, calendars, climate phases, observances                                                            | current day, region phases, scheduled events                             | `DayContext`, season, festival status           |
+| Region            | geography, ecology, cultures, languages, polities, resources                                                    | phase, deltas, control                                                   | regional summary, travel conditions             |
+| Destination       | city/port/village/shrine/camp profile, places, cast, market, routes                                             | phase, local delta, control, damage                                      | current market, places, cast, descriptions      |
+| Route             | corridor, segments, waypoints, modes, hazards, encounter pools                                                  | route state, closures, known conditions                                  | available modes, duration, risk, encounters     |
+| Waypoint          | wonder, battlefield, shrine, ford, pass, camp, ruin, calm place                                                 | condition, control, known state                                          | encounter and knowledge options                 |
+| Mobile group      | bandits, pirates, foragers, pastoralists, pilgrims, hermits                                                     | position, strength, mood, obligations                                    | encounter behavior, rumors                      |
+| Character         | identity, culture, languages, position, allegiances, wants, fears, worldview, itinerary, arcs                   | status, location, age, fame, position, relationships, memory, arc states | present cast, dialogue eligibility, index       |
+| Family            | name, home, generations, inheritance                                                                            | active generation, inherited debts/objects/stories                       | descendant eligibility                          |
+| Arc               | premise, stakes, beats, branches, resolutions, failure, successor                                               | current beat, flags, last advanced, stranded                             | available beats, arc summary                    |
+| Faction           | type, ideology, interests, resources, hierarchy, territory, members, symbols, rituals, conflicts                | standing, control, obligations, membership, phase                        | access, tolls, permissions, faction view        |
+| Pass              | none; granted by an event or scene effect                                                                       | `{id, kind, issuer?, authority?, text, grantedDay, revokedDay?}`         | whether a gate opens                            |
+| Culture           | naming, address, hospitality, taboos, festivals, dress, food, art, music, literature, law, currency conventions | local variant and phase                                                  | how people speak, what is polite, what is taboo |
+| Language          | family, script, related languages, registers, tiers, learning sources                                           | player/character tiers and XP                                            | comprehension, interpreter need                 |
+| Religion / cult   | deities or powers, practices, festivals, sacred places, clergy, texts, secrecy                                  | local phase, public/secret status                                        | observance, taboo, knowledge options            |
+| Cultural work     | song, poem, inscription, myth, motif, design, performance                                                       | variants and knowledge                                                   | what the player can hear, read, or repeat       |
+| Climate / ecology | climate bands, seasons, flora, fauna, hazards, resources                                                        | authored climate phase                                                   | weather flavour, availability, travel effects   |
+| Economy           | goods, currency/units, production/consumption profiles, contracts, transport                                    | market state, contracts, cargo                                           | prices, availability, terms                     |
+| Object            | token, seal, letter, relic, tool, trade good                                                                    | holder, location, condition, knowledge                                   | what the player can show, use, or recognize     |
+| Event             | world/regional/local/character/storylet envelope                                                                | scheduled, fired, canceled                                               | eligibility, propagation trace                  |
+| Fact              | none; facts are asserted by events                                                                              | objective assertions with validity windows                               | current truth for simulation                    |
+| Knowledge         | none; learned at runtime                                                                                        | player entries, rumors, character beliefs                                | journal, map, index, dialogue conditions        |
+| Meta              | engine and pack versions                                                                                        | seed, difficulty, RNG streams, save version, command log                 | diagnostics, chosen road                        |
 
 ## 4. Player
 
@@ -92,33 +92,33 @@ type PlayerState = {
     selfName: string
     presentation: Presentation
     background: BackgroundId[]
-    localNames: Record<RegionId, string[]>   // names others use, not translations
+    localNames: Record<RegionId, string[]> // names others use, not translations
   }
   location: DestinationId | RouteId
   money: number
   inventory: CargoEntry[]
   capacity: number
-  stamina: number                     // 0..8; one light-survival reserve
-  afflictions: AfflictionState[]      // lasting authored conditions, not meters
+  stamina: number // 0..8; one light-survival reserve
+  afflictions: AfflictionState[] // lasting authored conditions, not meters
   transport: TransportId
   languages: Record<LanguageId, { xp: number; tier: LanguageTier }>
   deeds: DeedRecord[]
   reputation: Record<ReputationKey, ReputationBand>
   obligations: ObligationId[]
-  flags: Record<string, boolean | number | string>   // small local state only
+  flags: Record<string, boolean | number | string> // small local state only
 }
 
 type CargoEntry = {
   item: GoodId
   quantity: number
   protected?: boolean
-  costBasis?: number | null  // total silver paid; omitted = zero, null = pre-v2 unknown
+  costBasis?: number | null // total silver paid; omitted = zero, null = pre-v2 unknown
 }
 
 type AfflictionState = {
-  id: AfflictionId                  // aff.thirst, aff.wound, aff.fever, ...
+  id: AfflictionId // aff.thirst, aff.wound, aff.fever, ...
   sinceDay: Day
-  source?: string                   // the scene or road that caused it
+  source?: string // the scene or road that caused it
 }
 ```
 
@@ -242,6 +242,8 @@ A destination is a **composition of profiles plus local truth**:
 type DestinationDef = {
   id: DestinationId
   kind: 'city' | 'port' | 'village' | 'shrine' | 'camp' | 'ruin' | 'quarter'
+  /** Authored settlement size; only `large` keeps a resident caravan (ADR-0076). */
+  size: 'large' | 'small'
   region: RegionId
   name: string
   location: { coastal?: boolean; river?: RiverId; terrain: TerrainId }
@@ -392,22 +394,31 @@ A route is not a graph edge. It is a corridor with its own places and life.
 ```ts
 type RouteDef = {
   id: RouteId
+  name: string
   kind: 'sea' | 'river' | 'road' | 'pass' | 'canyon' | 'desert' | 'steppe' | 'coastal'
-  from: DestinationId | WaypointId
-  to: DestinationId | WaypointId
-  segments: RouteSegment[]
-  waypoints: WaypointId[]
+  from: DestinationId
+  to: DestinationId
+  distance?: number // authored leagues; days derive from pace
+  segments?: RouteSegment[] // ordered ground the crossing covers
+  waypoints?: RouteWaypoint[] // map/landfall facts, not required stops
+  risk?: RouteRisk
+  seasonality?: SeasonRule[]
+  hazard?: { baseChance: number; outcomes: HazardOutcome[] }
+  closureNote?: string // authored reason shown when closedWhen is true
+  exhaustionDialogue?: DialogueId // return scene when Health reaches zero
   modes: TravelMode[]
-  // Each mode may declare exertion and provisions; see §6.4.
-  requirements: RouteRequirement[]
-  seasonality: SeasonRule[]
-  hazards: HazardId[]
-  encounterPools: EncounterPoolId[]
-  ambience: AmbientAudioProfileId
-  phaseStates: RoutePhaseState[]
+  services?: RouteService[] // scheduled passages on a mode this route owns
+  gates?: Gate[] // authored tolls and access points
+  closedWhen?: Condition // world truth evaluated when the route is read
+  encounters: EncounterEntry[] // weighted variants for the route's decks
+  encountersPerJourney: { min: number; max: number }
   provenance: Provenance
 }
 ```
+
+There is no route `requirements` list. Knowledge, capacity, gates, season and
+closure are evaluated by the reducer and route view against the authored fields
+above. A route is a corridor, not a graph edge.
 
 ### 6.1 Waypoints
 
@@ -419,8 +430,11 @@ Waypoints are first-class places along a route:
 - a camp, caravanserai, toll post, or market
 - a quiet place for rest, meditation, or conversation
 
-A waypoint can have cast, events, knowledge, art, and its own local state. This is how the
-space between cities becomes playable instead of being a loading screen.
+A waypoint is a map and landfall fact: a named spring, ford, pass, anchorage or
+caravanserai that gives the crossing a shape. It is not a required checkpoint, a
+fixed-stop scene, or a route requirement. Events are drawn from the route's authored
+decks by leg; a waypoint may name one of those scenes, but the crossing does not wait
+for it.
 
 ### 6.2 Mobile groups
 
@@ -471,19 +485,23 @@ survival meter.
 type TravelMode = {
   id: TravelModeId
   name: string
-  days: number
+  days: number // fallback when distance or pace is absent
+  pace?: number // leagues a day; with route distance it derives the days
   baseCost: number
   capacity: number
   description: string
-  exertion?: number       // reserve spent at departure; default max(1, ceil(days / 2))
-  provisions?: number     // measures of good.grain removed at departure
+  exertion?: number // Health spent at departure; default max(1, ceil(days / 2))
+  supplies?: { food: number; water: number } // spent at each self-supplied leg
+  suppliedBy?: 'self' | 'carrier'
   hazardModifier?: number // added to the route's derived hazard chance
 }
 ```
 
-Exertion and provisions are saved only through the journey that already records its mode;
-the player's reserve is persisted, the passage's price is authored. A route may name an
-`exhaustionDialogue` for the return when reserve reaches zero on the road. See ADR-0014.
+Exertion and leg supplies are saved only through the journey that already records its
+mode; the player's Health and day-counts are persisted, the passage's price is authored.
+Grain is not a mode field: it stays cargo and is opened by `spendSupplies` only when Food
+is short (ADR-0080). A route may name an `exhaustionDialogue` for the return when Health
+reaches zero on the road. See ADR-0014.
 
 A route may also author scheduled **services**. A service is not a second kind of mode: it
 is one owner's departure on a mode the route already has.
@@ -492,13 +510,13 @@ is one owner's departure on a mode the route already has.
 type RouteService = {
   id: RouteServiceId
   name: string
-  mode: TravelModeId           // must be one of this route's modes
+  mode: TravelModeId // must be one of this route's modes
   owner: { kind: 'faction' | 'character'; id: FactionId | CharacterId }
-  capacity: number             // minas of cargo; never more than the mode's hold
-  fare?: number                // shekels; omitted means the mode's baseCost
-  every: number                // one departure every N days
-  offset: number               // sails when day % every === offset
-  cancelWhen?: Condition       // read on the departure day; true means no sailing
+  capacity: number // minas of cargo; never more than the mode's hold
+  fare?: number // shekels; omitted means the mode's baseCost
+  every: number // one departure every N days
+  offset: number // sails when day % every === offset
+  cancelWhen?: Condition // read on the departure day; true means no sailing
   cancelNote?: string
   delay?: { when: Condition; days: number; note?: string }
   description?: string
@@ -528,15 +546,15 @@ without a new rule. See ADR-0015.
 
 ### 7.1 Layers
 
-| Layer | Authored? | Example |
-|---|---|---|
-| Era | yes | Late Bronze Age |
-| Regional phase | yes | Ugarit at its height |
-| Climate phase | yes | Drier decades in Anatolia |
-| Season | yes | Flood, harvest, sailing season |
-| Day | derived from calendar | The specific date |
-| Event | yes, scheduled or conditional | Grain crisis, festival, eclipse report |
-| Weather | deterministic flavour | A hot wind, a sudden squall |
+| Layer          | Authored?                     | Example                                |
+| -------------- | ----------------------------- | -------------------------------------- |
+| Era            | yes                           | Late Bronze Age                        |
+| Regional phase | yes                           | Ugarit at its height                   |
+| Climate phase  | yes                           | Drier decades in Anatolia              |
+| Season         | yes                           | Flood, harvest, sailing season         |
+| Day            | derived from calendar         | The specific date                      |
+| Event          | yes, scheduled or conditional | Grain crisis, festival, eclipse report |
+| Weather        | deterministic flavour         | A hot wind, a sudden squall            |
 
 Climate change is authored, not simulated. Weather is local color derived from climate
 and seed; it does not rewrite history. Major environmental change belongs in a phase or a
@@ -549,24 +567,31 @@ The player never reads a global "world mood." They read a derived `DayContext`:
 ```ts
 type DayContext = {
   day: Day
-  date: { year: number; month: number; dayOfMonth: number; dayOfYear: number; season: SeasonId | null }
+  date: {
+    year: number
+    month: number
+    dayOfMonth: number
+    dayOfYear: number
+    season: SeasonId | null
+  }
   era: EraId | null
   regionPhases: Record<RegionId, RegionPhaseId>
-  phase: RegionPhaseId | null          // the region the traveller is standing in
+  phase: RegionPhaseId | null // the region the traveller is standing in
   climate: ClimatePhaseId[]
   weather: {
     id: string
     text: string
-    kind: 'sun' | 'cloud' | 'rain' | 'storm' | 'wind' | 'heat' | 'cold' | 'fire' | 'earthquake' | 'fog'
+    kind:
+      'sun' | 'cloud' | 'rain' | 'storm' | 'wind' | 'heat' | 'cold' | 'fire' | 'earthquake' | 'fog'
     marketMultiplier?: number
     riskDelta?: number
     blocksSea?: boolean
-  } | null                                      // derived from seed, day, season and region
+  } | null // derived from seed, day, season and region
   observances: ObservanceId[]
   astronomical: AstronomicalEventId[]
-  activeEvents: EventId[]              // only events the traveller has learned of
+  activeEvents: EventId[] // only events the traveller has learned of
   modifiers: {
-    market: number                     // one multiplier, not a list of chips
+    market: number // one multiplier, not a list of chips
     risk: number
     routes: { route: RouteId; state: RouteState; note?: string }[]
     encounters: EncounterTag[]
@@ -606,11 +631,11 @@ type CharacterDef = {
   home: DestinationId
   tier: 'major' | 'recurring' | 'local' | 'ambient'
   household?: FamilyId
-  family?: FamilyId                   // a lineage in `families/` (M6-T06)
-  born?: GameDate                     // nobody before this day
+  family?: FamilyId // a lineage in `families/` (M6-T06)
+  born?: GameDate // nobody before this day
   position: { role: RoleId; rank?: RankId; institution?: FactionId }
   allegiances: AllegianceRef[]
-  fame: Record<FameKey, number>          // region / faction / social stratum
+  fame: Record<FameKey, number> // region / faction / social stratum
   wants: string[]
   fears: string[]
   contradiction: string
@@ -740,6 +765,12 @@ carry its own `conditions`; `nextBeat` takes the first target whose condition ho
 authored order. `visibility` returns to `offscreen` once a presented scene has finished, so
 an arc can show a second scene on a later day.
 
+`flags['thread.known']` is reserved for the Thread ledger: it is set when one of the arc's
+beats reaches the screen, including a direct dialogue handoff. It is not authored content
+and it is not a second quest record; it only keeps an offscreen opening out of the
+player-facing Journal. A character already in the knowledge index is accepted as a
+fallback for older saves.
+
 ### 9.1 Lineages
 
 ```ts
@@ -774,7 +805,7 @@ a parallel list (ADR-0044).
 type SituationDef = {
   anchor: { arc: ArcId; beat: BeatId } | { contract: ContractId }
   kind: 'deferrable' | 'time-critical'
-  deadline?: { when: GameDate; consequence: string }   // required when time-critical
+  deadline?: { when: GameDate; consequence: string } // required when time-critical
   exit: { node: string; choice: string; returnTo?: string; trace?: string }
   routes: SituationRoute[]
   preparation: { family: SituationFamily; path: string }[]
@@ -821,7 +852,7 @@ type FactionDef = {
   rituals?: { id: string; text: string }[]
   phaseStates?: { phase: PhaseId; note?: string }[]
   parent?: FactionId
-  currents?: FactionId[]          // internal tendencies, not monoliths
+  currents?: FactionId[] // internal tendencies, not monoliths
   provenance: Provenance
 }
 
@@ -869,10 +900,18 @@ type ContractDef = {
   kind: 'delivery' | 'procurement' | 'escort' | 'letter' | 'find-buyer'
   summary: string
   goal:
-    | { goods: { item: GoodId; quantity: number }[]; destination: DestinationId; recipient: CharacterId }
+    | {
+        goods: { item: GoodId; quantity: number }[]
+        destination: DestinationId
+        recipient: CharacterId
+      }
     | { character: CharacterId; destination: DestinationId }
     | { pass: PassId; recipient: CharacterId; destination: DestinationId }
-    | { goods: { item: GoodId; quantity: number }[]; buyer: CharacterId; destination: DestinationId }
+    | {
+        goods: { item: GoodId; quantity: number }[]
+        buyer: CharacterId
+        destination: DestinationId
+      }
   terms: {
     when?: Condition
     reward: number
@@ -890,8 +929,8 @@ type ContractState = {
   status: 'open' | 'completed' | 'failed' | 'abandoned'
   acceptedDay: Day
   dueDay: Day
-  reward: number              // snapshotted at acceptance
-  penalty?: number            // snapshotted at acceptance
+  reward: number // snapshotted at acceptance
+  penalty?: number // snapshotted at acceptance
   closedDay?: Day
 }
 ```
@@ -1123,18 +1162,18 @@ it, and what it changed. The journal, index, map, and dialogue read the knowledg
 
 ## 14. Ownership and storage
 
-| Data | Definition | Saved state | Derived | Notes |
-|---|---|---|---|---|
-| Region | yes | phase, control, deltas | summary, conditions | phases are authored |
-| Destination | yes | phase, delta, control, damage | current market, cast, places | display state never saved |
-| Route | yes | state, closures, known conditions | duration, risk, modes | route state is authored by events |
-| Character | yes | status, location, fame, position, memory | presence, dialogue eligibility | itinerary is definition |
-| Arc | yes | current beat, flags, stranded | available beats | off-screen resolution allowed |
-| Faction | yes | standing, control, obligations | access, permissions | internal currents exist |
-| Culture / language / religion | yes | local phase only | address, comprehension, observance | shared, referenced |
-| Player | background only | identity, resources, deeds, reputation, knowledge | journal, map, index | no `isDivine` |
-| Fact | no | asserted facts | truth queries | source event required |
-| Knowledge | no | entries, rumors, beliefs | read models | never leaks truth |
+| Data                          | Definition      | Saved state                                       | Derived                            | Notes                             |
+| ----------------------------- | --------------- | ------------------------------------------------- | ---------------------------------- | --------------------------------- |
+| Region                        | yes             | phase, control, deltas                            | summary, conditions                | phases are authored               |
+| Destination                   | yes             | phase, delta, control, damage                     | current market, cast, places       | display state never saved         |
+| Route                         | yes             | state, closures, known conditions                 | duration, risk, modes              | route state is authored by events |
+| Character                     | yes             | status, location, fame, position, memory          | presence, dialogue eligibility     | itinerary is definition           |
+| Arc                           | yes             | current beat, flags, stranded                     | available beats                    | off-screen resolution allowed     |
+| Faction                       | yes             | standing, control, obligations                    | access, permissions                | internal currents exist           |
+| Culture / language / religion | yes             | local phase only                                  | address, comprehension, observance | shared, referenced                |
+| Player                        | background only | identity, resources, deeds, reputation, knowledge | journal, map, index                | no `isDivine`                     |
+| Fact                          | no              | asserted facts                                    | truth queries                      | source event required             |
+| Knowledge                     | no              | entries, rumors, beliefs                          | read models                        | never leaks truth                 |
 
 Rules:
 
@@ -1168,20 +1207,20 @@ Rules:
 
 ## 16. Anti-patterns
 
-| Anti-pattern | Why it fails | Correct shape |
-|---|---|---|
-| City as a bag of strings | Cannot validate, translate, or evolve | Composition of referenced profiles |
-| Route as a bare edge | The journey has no places or life | Corridor with waypoints and pools |
-| One global fame score | Nobody is famous everywhere | Fame keyed by region/faction/stratum |
-| Allegiance as a team color | People have conflicting ties | Ties + obligations + fear + interest |
-| Faction as a monolith | Courts and temples have currents | Sub-factions and internal tendencies |
-| Culture as costume | Essentialist and unhistorical | Local, plural, phase-aware profile |
-| Date as world mood | Erases regional difference | Derived `DayContext` per region |
-| Character as quest dispenser | No life beyond the player | Wants, fears, position, itinerary, memory |
-| Arc as a linear script | Cannot survive absence or death | Graph with branches, failure, successor |
-| Storing derived state | Saves rot and patches fail | Derive from definition + state + date |
-| Rumor as narration | Destroys truth/knowledge split | Reported speech with source and reliability |
-| `isDivine` | Resolves the mystery | Interpretations, claims, ambiguity |
+| Anti-pattern                 | Why it fails                          | Correct shape                               |
+| ---------------------------- | ------------------------------------- | ------------------------------------------- |
+| City as a bag of strings     | Cannot validate, translate, or evolve | Composition of referenced profiles          |
+| Route as a bare edge         | The journey has no places or life     | Corridor with waypoints and pools           |
+| One global fame score        | Nobody is famous everywhere           | Fame keyed by region/faction/stratum        |
+| Allegiance as a team color   | People have conflicting ties          | Ties + obligations + fear + interest        |
+| Faction as a monolith        | Courts and temples have currents      | Sub-factions and internal tendencies        |
+| Culture as costume           | Essentialist and unhistorical         | Local, plural, phase-aware profile          |
+| Date as world mood           | Erases regional difference            | Derived `DayContext` per region             |
+| Character as quest dispenser | No life beyond the player             | Wants, fears, position, itinerary, memory   |
+| Arc as a linear script       | Cannot survive absence or death       | Graph with branches, failure, successor     |
+| Storing derived state        | Saves rot and patches fail            | Derive from definition + state + date       |
+| Rumor as narration           | Destroys truth/knowledge split        | Reported speech with source and reliability |
+| `isDivine`                   | Resolves the mystery                  | Interpretations, claims, ambiguity          |
 
 ## 17. New entity checklist
 
@@ -1200,17 +1239,17 @@ Rules:
 
 ## 18. Milestone mapping
 
-| Milestone | Data model work |
-|---|---|
-| M1 | Envelope, `GameState`, calendar, RNG, save version |
-| M2 | Player, destination, route, character, market, dialogue basics |
-| M5 | Full time model, phases, `DayContext`, facts, propagation, rumors |
-| M6 | Characters, fame, position, reaction rules, arcs, lineages, memory |
-| M7 | Culture, language, religion, cultural works, factions, economy, currency |
-| M8 | Studio inspection, coverage, continuity, data-completeness checks |
-| M9–M14 | Region packs: destinations, routes, waypoints, cast, factions, works |
-| M15–M17 | Fates, migrations, descendants, inherited objects and stories |
-| M18–M19 | Localisation, asset manifests, save compatibility |
+| Milestone | Data model work                                                          |
+| --------- | ------------------------------------------------------------------------ |
+| M1        | Envelope, `GameState`, calendar, RNG, save version                       |
+| M2        | Player, destination, route, character, market, dialogue basics           |
+| M5        | Full time model, phases, `DayContext`, facts, propagation, rumors        |
+| M6        | Characters, fame, position, reaction rules, arcs, lineages, memory       |
+| M7        | Culture, language, religion, cultural works, factions, economy, currency |
+| M8        | Studio inspection, coverage, continuity, data-completeness checks        |
+| M9–M14    | Region packs: destinations, routes, waypoints, cast, factions, works     |
+| M15–M17   | Fates, migrations, descendants, inherited objects and stories            |
+| M18–M19   | Localisation, asset manifests, save compatibility                        |
 
 The slice implements a subset. It must use the same shape, so scale work is extension,
 not replacement.
@@ -1223,12 +1262,12 @@ the implemented behavior; the documents and the code agree.
 1. **Relationship dimensions.** `relationship` and `factionStanding` atoms take an optional
    `dimension`. Defaults: `trust` for people, `standing` for factions. Dimensions are
    `trust, affection, obligation, fear, respect` and `trust, favor, obligation, standing,
-   suspicion`. Values clamp to `[-5, 5]` and a clamp emits `EffectClamped`.
+suspicion`. Values clamp to `[-5, 5]` and a clamp emits `EffectClamped`.
 2. **Deeds.** A `deed` effect records `{id, kind, subject, witnesses, consequence}` with the
    day and place. `flag` remains small local state; deeds are the record of what was seen
    and what it changed.
 3. **Knowledge write path.** A `knowledge` effect writes `{fact, source, reliability,
-   belief}` into `knowledge.entries`. Player-facing models read only knowledge, never the
+belief}` into `knowledge.entries`. Player-facing models read only knowledge, never the
    world (ADR-0004).
 4. **RNG streams.** Seven named streams: `market`, `encounters`, `travel`, `hazard`,
    `flavour`, `narrative`, `tests`. Each is seeded by hashing `${seed}:${stream}`, so adding a stream

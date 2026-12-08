@@ -6,7 +6,7 @@ import { newGame } from '../kernel'
 import type { KernelContext } from '../kernel'
 import { RngCursor } from '../rng'
 import { testContent } from '../testing'
-import { advanceBeat, dueBeats, markStranded, runDirector } from './director'
+import { advanceBeat, dueBeats, markStranded, presentChainedEnding, runDirector } from './director'
 
 const scene = 'dlg.ugarit.amnit.meeting'
 
@@ -35,7 +35,10 @@ function indexWith(entry: ArcDef): ContentIndex {
   return { ...base, arcs: new Map([...base.arcs, [entry.id, entry]]) }
 }
 
-function context(index: ContentIndex, options: { day?: number; location?: string } = {}): KernelContext {
+function context(
+  index: ContentIndex,
+  options: { day?: number; location?: string } = {},
+): KernelContext {
   const state = newGame(
     { seed: 'director', location: options.location ?? 'dest.ugarit', day: options.day ?? 90 },
     index,
@@ -51,7 +54,13 @@ function context(index: ContentIndex, options: { day?: number; location?: string
     visibility: 'offscreen',
     stranded: false,
   }
-  return { state, index, content: createDslContent(index), rng: new RngCursor(state.rng), events: [] }
+  return {
+    state,
+    index,
+    content: createDslContent(index),
+    rng: new RngCursor(state.rng),
+    events: [],
+  }
 }
 
 describe('arc director', () => {
@@ -78,6 +87,7 @@ describe('arc director', () => {
     advanceBeat(ctx, due, 90)
     expect(ctx.state.player.money).toBe(money + 5)
     expect(ctx.state.narrative.arcStates['arc.test']?.current).toBe('turn')
+    expect(ctx.state.narrative.arcStates['arc.test']?.flags['thread.known']).toBeUndefined()
     expect(ctx.events.some((event) => event.type === 'ArcAdvanced')).toBe(true)
   })
 
@@ -90,6 +100,7 @@ describe('arc director', () => {
     advanceBeat(ctx, due, 90)
     expect(ctx.state.narrative.pending).toMatchObject({ dialogue: scene })
     expect(ctx.state.narrative.arcStates['arc.test']?.visibility).toBe('player-present')
+    expect(ctx.state.narrative.arcStates['arc.test']?.flags['thread.known']).toBe(true)
   })
 
   it('never fires twice for the same owner on the same day', () => {
@@ -157,10 +168,92 @@ describe('arc director', () => {
     expect(ctx.state.narrative.arcStates['arc.test']?.visibility).toBe('offscreen')
   })
 
+  it('presents an authored ending in the room where its cause closed', () => {
+    const index = indexWith(arc())
+    const ctx = context(index)
+    const [due] = dueBeats(ctx.state, index)
+    if (!due) throw new Error('the opening beat should be due')
+    advanceBeat(ctx, due, 90)
+
+    // The opening scene closes on the same day. Its answer makes the ending due;
+    // the ending must arrive now, not after the next day pass.
+    ctx.state.narrative.pending = null
+    expect(presentChainedEnding(ctx)).toBe(true)
+    expect(ctx.state.narrative.arcStates['arc.test']).toMatchObject({
+      current: 'turn',
+      visibility: 'player-present',
+      lastAdvanced: 90,
+    })
+    expect(ctx.state.narrative.pending).toMatchObject({ dialogue: scene })
+    expect(ctx.state.calendar.day).toBe(90)
+  })
+
+  it('leaves an ending for the day pass when its owner is elsewhere', () => {
+    const index = indexWith(arc())
+    const ctx = context(index)
+    const [due] = dueBeats(ctx.state, index)
+    if (!due) throw new Error('the opening beat should be due')
+    advanceBeat(ctx, due, 90)
+
+    // The player leaves the room before the ending can be spoken to them.
+    ctx.state.narrative.pending = null
+    ctx.state.player.location = 'dest.cyprus'
+    expect(presentChainedEnding(ctx)).toBe(false)
+    expect(ctx.state.narrative.arcStates['arc.test']).toMatchObject({
+      current: 'turn',
+      visibility: 'offscreen',
+    })
+    expect(ctx.state.narrative.pending).toBeNull()
+  })
+
+  it('does not chain a mid-arc beat in the same moment', () => {
+    const index = indexWith(
+      arc({
+        beats: [
+          { id: 'opening', scene, next: 'turn' },
+          { id: 'turn', scene, next: 'close' },
+          { id: 'close', scene },
+        ],
+        resolutionStates: [{ id: 'resolved', beat: 'close', text: 'The contract holds.' }],
+        failureStates: [],
+      }),
+    )
+    const ctx = context(index)
+    const [due] = dueBeats(ctx.state, index)
+    if (!due) throw new Error('the opening beat should be due')
+    advanceBeat(ctx, due, 90)
+
+    ctx.state.narrative.pending = null
+    expect(presentChainedEnding(ctx)).toBe(false)
+    expect(ctx.state.narrative.arcStates['arc.test']).toMatchObject({
+      current: 'turn',
+      visibility: 'offscreen',
+    })
+    expect(ctx.state.narrative.pending).toBeNull()
+  })
+
+  it('never offers a once beat again after it has played', () => {
+    const index = indexWith(
+      arc({
+        beats: [
+          { id: 'opening', scene, once: true, next: 'turn' },
+          { id: 'turn', scene },
+        ],
+      }),
+    )
+    const ctx = context(index)
+    ctx.state.narrative.storyletCooldowns['arc.test:opening'] = 89
+
+    expect(dueBeats(ctx.state, index).map((entry) => entry.beat.id)).not.toContain('opening')
+  })
+
   it('honours a cooldown before the same beat can fire again', () => {
     const index = indexWith(
       arc({
-        beats: [{ id: 'opening', scene, cooldownDays: 3, next: 'turn' }, { id: 'turn', scene }],
+        beats: [
+          { id: 'opening', scene, cooldownDays: 3, next: 'turn' },
+          { id: 'turn', scene },
+        ],
       }),
     )
     const ctx = context(index)
@@ -189,7 +282,9 @@ describe('arc director', () => {
     if (!due) throw new Error('the opening beat should be due')
     advanceBeat(ctx, due, 90)
 
-    expect(ctx.state.knowledge.entries.some((entry) => entry.fact === 'ugarit.gate-count')).toBe(true)
+    expect(ctx.state.knowledge.entries.some((entry) => entry.fact === 'ugarit.gate-count')).toBe(
+      true,
+    )
     expect(ctx.state.narrative.characterStates['char.ugarit.amnit']?.memory?.knows).toContain(
       'ugarit.gate-count',
     )
@@ -232,7 +327,10 @@ describe('arc director', () => {
   it('marks an arc stranded when its beat has nowhere to go and is not an ending', () => {
     const index = indexWith(
       arc({
-        beats: [{ id: 'opening', scene }, { id: 'turn', scene }],
+        beats: [
+          { id: 'opening', scene },
+          { id: 'turn', scene },
+        ],
         resolutionStates: [{ id: 'resolved', beat: 'turn', text: 'It holds.' }],
         failureStates: [{ id: 'failed', beat: 'turn', text: 'It fails.' }],
       }),

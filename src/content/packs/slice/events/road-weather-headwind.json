@@ -7,11 +7,7 @@
   "description": "The wind holds against the boat all day and the land does not move.",
   "archetype": "archetype.weather",
   "variant": "headwind",
-  "ground": [
-    "coast",
-    "open-water",
-    "approach"
-  ],
+  "ground": ["coast", "open-water", "approach"],
   "conditions": {
     "all": []
   },
@@ -19,11 +15,7 @@
   "major": false,
   "cooldownDays": 3,
   "pool": "road",
-  "tags": [
-    "weather",
-    "sea",
-    "wind"
-  ],
+  "tags": ["weather", "sea", "wind"],
   "scene": "dlg.road.weather",
   "sceneNode": "headwind",
   "place": "anywhere",

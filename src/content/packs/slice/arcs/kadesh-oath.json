@@ -15,10 +15,7 @@
         "flag": "teshub.met"
       },
       "once": true,
-      "next": [
-        "settled",
-        "refused"
-      ]
+      "next": ["settled", "refused"]
     },
     {
       "id": "settled",

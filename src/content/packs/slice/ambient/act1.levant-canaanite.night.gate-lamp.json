@@ -3,33 +3,20 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "context": "night",
-  "cultures": [
-    "culture.levant.canaanite"
-  ],
+  "cultures": ["culture.levant.canaanite"],
   "scope": {
-    "destinations": [
-      "dest.byblos",
-      "dest.kadesh"
-    ]
+    "destinations": ["dest.byblos", "dest.kadesh"]
   },
   "conditions": {
     "all": []
   },
   "weight": 1,
-  "tags": [
-    "act1",
-    "night",
-    "gate-lamp"
-  ],
+  "tags": ["act1", "night", "gate-lamp"],
   "text": "The gate lamp is trimmed and the road beyond it is a darkness with a few stars in it.",
-  "beatArt": [
-    "art.land.levant"
-  ],
+  "beatArt": ["art.land.levant"],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 destination dossiers, general"
-    ],
+    "sources": ["M9 destination dossiers, general"],
     "notes": "Road-opening ambient detail. Specific people are invented."
   }
 }

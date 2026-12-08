@@ -6,9 +6,7 @@
   "title": "The river gate",
   "description": "For a moment the gate is a gate and nothing more: a wall, a clerk, a road behind you. Then Dagan-bēlu asks for a name, and the day begins.",
   "scope": {
-    "destinations": [
-      "dest.emar"
-    ]
+    "destinations": ["dest.emar"]
   },
   "conditions": {
     "all": [
@@ -31,9 +29,7 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Emar tablets and Late Bronze Age Euphrates trade, general"
-    ],
+    "sources": ["Emar tablets and Late Bronze Age Euphrates trade, general"],
     "notes": "The gate list and its clerk are invented around documented Emar gate administration; the setting is documented."
   }
 }

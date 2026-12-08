@@ -30,6 +30,7 @@ export interface JourneyView {
   healthMax: number
   food: number
   water: number
+  grain: number
   supplyMax: number
   legs: { id: string; name: string; endsAt: string; reached: boolean }[]
   stops: JourneyStopView[]
@@ -66,6 +67,7 @@ export function deriveJourney(state: GameState, index: ContentIndex): JourneyVie
     healthMax: HEALTH_MAX,
     food: state.player.food,
     water: state.player.water,
+    grain: state.player.inventory.find((entry) => entry.item === 'good.grain')?.quantity ?? 0,
     supplyMax: SUPPLY_MAX,
     legs: journey.legs.map((leg, index) => ({
       id: leg.id,

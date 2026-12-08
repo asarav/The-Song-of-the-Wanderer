@@ -41,7 +41,11 @@ export function addressFor(
  * Whether the speaker is here to be addressed at all. A scene with a dead or absent
  * speaker never shows an address line; the venue is not the culture.
  */
-export function speakerPresentAt(state: GameState, index: ContentIndex, speakerId: string): boolean {
+export function speakerPresentAt(
+  state: GameState,
+  index: ContentIndex,
+  speakerId: string,
+): boolean {
   const character = index.characters.get(speakerId)
   if (!character) return false
   const runtime = state.narrative.characterStates[speakerId]

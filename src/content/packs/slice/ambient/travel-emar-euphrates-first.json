@@ -3,32 +3,20 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "context": "travel",
-  "cultures": [
-    "culture.syria.emar",
-    "culture.levant.coastal"
-  ],
+  "cultures": ["culture.syria.emar", "culture.levant.coastal"],
   "scope": {
-    "routes": [
-      "route.ugarit-emar"
-    ]
+    "routes": ["route.ugarit-emar"]
   },
   "conditions": {
     "all": []
   },
   "weight": 1,
-  "tags": [
-    "travel",
-    "inland"
-  ],
+  "tags": ["travel", "inland"],
   "text": "The river appears as a line of brightness under a flat sky. The driver points at it without a word, and everyone looks.",
-  "beatArt": [
-    "art.travel.headland-light"
-  ],
+  "beatArt": ["art.travel.headland-light"],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Orontes–Aleppo–Euphrates corridor, general"
-    ],
+    "sources": ["Orontes–Aleppo–Euphrates corridor, general"],
     "notes": "The corridor is documented; the drivers and incidents are invented."
   }
 }

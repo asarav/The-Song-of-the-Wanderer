@@ -46,21 +46,21 @@ export type CopyKind =
 
 export interface CopyUnit {
   entity: string
-  node?: string
+  node?: string | undefined
   kind: CopyKind
   text: string
-  source?: string
+  source?: string | undefined
 }
 
 export interface CopyIssue {
   level: 'error' | 'warning'
   rule: string
   entity: string
-  node?: string
+  node?: string | undefined
   kind: CopyKind
   message: string
   hint: string
-  source?: string
+  source?: string | undefined
 }
 
 export interface SceneContractView {
@@ -68,8 +68,8 @@ export interface SceneContractView {
   obstacle: string
   turn: string
   stakes: string
-  want?: string
-  callback?: string
+  want?: string | undefined
+  callback?: string | undefined
 }
 
 export interface StructureEntry {
@@ -78,8 +78,8 @@ export interface StructureEntry {
   obstacle: string
   turn: string
   stakes: string
-  want?: string
-  callback?: string
+  want?: string | undefined
+  callback?: string | undefined
 }
 
 export interface CopyStats {
@@ -238,7 +238,8 @@ const ABSTRACT_STAKES = [
   'presence',
 ]
 
-const GENERIC_FIELD = /^(?:something|things?|someone|people|the (?:problem|situation|issue|scene|moment)|deal with (?:it|this|that|things|the situation|the problem)|get through (?:it|this|that)|find out (?:what happens|the truth|more)|learn (?:what happens|the truth)|talk (?:to them|about it)|help (?:them|out)|resolve (?:it|this|that)|survive)$/i
+const GENERIC_FIELD =
+  /^(?:something|things?|someone|people|the (?:problem|situation|issue|scene|moment)|deal with (?:it|this|that|things|the situation|the problem)|get through (?:it|this|that)|find out (?:what happens|the truth|more)|learn (?:what happens|the truth)|talk (?:to them|about it)|help (?:them|out)|resolve (?:it|this|that)|survive)$/i
 
 function sourceOf(index: ContentIndex, id: string): string | undefined {
   return index.byId?.get(id)?.path
@@ -275,7 +276,14 @@ export function copyIssues(unit: CopyUnit): CopyIssue[] {
 
   for (const entry of HARD_SLOP) {
     if (entry.pattern.test(text)) {
-      add(issues, unit, 'error', entry.rule, `AI-slop phrasing "${text.match(entry.pattern)?.[0] ?? entry.rule}"`, entry.hint)
+      add(
+        issues,
+        unit,
+        'error',
+        entry.rule,
+        `AI-slop phrasing "${text.match(entry.pattern)?.[0] ?? entry.rule}"`,
+        entry.hint,
+      )
     }
   }
 
@@ -292,7 +300,9 @@ export function copyIssues(unit: CopyUnit): CopyIssue[] {
     }
   }
 
-  const vague = VAGUE_WORDS.filter((word) => new RegExp(`\\b${word.replaceAll(' ', '\\s+')}\\b`, 'i').test(text))
+  const vague = VAGUE_WORDS.filter((word) =>
+    new RegExp(`\\b${word.replaceAll(' ', '\\s+')}\\b`, 'i').test(text),
+  )
   if (vague.length >= 3) {
     add(
       issues,
@@ -476,7 +486,13 @@ export function unitsFromIndex(index: ContentIndex): CopyUnit[] {
     const source = sourceOf(index, route.id)
     units.push({ entity: route.id, kind: 'route', text: route.name, source })
     if (route.closureNote) {
-      units.push({ entity: route.id, node: 'closureNote', kind: 'route', text: route.closureNote, source })
+      units.push({
+        entity: route.id,
+        node: 'closureNote',
+        kind: 'route',
+        text: route.closureNote,
+        source,
+      })
     }
     for (const segment of route.segments ?? []) {
       units.push({
@@ -546,7 +562,13 @@ export function unitsFromIndex(index: ContentIndex): CopyUnit[] {
       })
     }
     for (const service of route.services ?? []) {
-      units.push({ entity: route.id, node: service.id, kind: 'service', text: service.name, source })
+      units.push({
+        entity: route.id,
+        node: service.id,
+        kind: 'service',
+        text: service.name,
+        source,
+      })
       if (service.description) {
         units.push({
           entity: route.id,
@@ -603,7 +625,13 @@ export function unitsFromIndex(index: ContentIndex): CopyUnit[] {
       units.push({ entity: destination.id, node: state, kind: 'destination', text: note, source })
     }
     for (const place of destination.places) {
-      units.push({ entity: destination.id, node: place.id, kind: 'destination', text: place.name, source })
+      units.push({
+        entity: destination.id,
+        node: place.id,
+        kind: 'destination',
+        text: place.name,
+        source,
+      })
       units.push({
         entity: destination.id,
         node: place.id,
@@ -733,7 +761,9 @@ function main(): void {
     if (update) {
       const reason = reasonArgument(args)
       if (!reason) {
-        process.stderr.write('copy:review - --update requires --reason "why this exception is accepted"\n')
+        process.stderr.write(
+          'copy:review - --update requires --reason "why this exception is accepted"\n',
+        )
         process.exitCode = 2
         return
       }
@@ -746,7 +776,9 @@ function main(): void {
     }
 
     const accepted = applyBaseline('copy', allWarnings, baseline)
-    const warnings = check ? accepted.unexpected : issues.filter((issue) => issue.level === 'warning')
+    const warnings = check
+      ? accepted.unexpected
+      : issues.filter((issue) => issue.level === 'warning')
     const reviewDue = expiredEntries(baseline.entries.filter((entry) => entry.tool === 'copy'))
 
     if (json) {

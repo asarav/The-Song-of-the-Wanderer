@@ -5,17 +5,11 @@
   "name": "Ili",
   "culture": "culture.levant.canaanite",
   "pronunciation": "EE-lee",
-  "languages": [
-    "lang.hittite"
-  ],
+  "languages": ["lang.hittite"],
   "home": "dest.kadesh",
   "tier": "local",
-  "roles": [
-    "horse boy"
-  ],
-  "presence": [
-    "dest.kadesh"
-  ],
+  "roles": ["horse boy"],
+  "presence": ["dest.kadesh"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],

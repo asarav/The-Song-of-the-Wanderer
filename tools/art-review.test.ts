@@ -1,12 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import {
-  check,
-  hashOf,
-  type BacklogEntry,
-  type Catalog,
-  type Review,
-} from './art-review'
+import { check, hashOf, type BacklogEntry, type Catalog, type Review } from './art-review'
 
 const plates = new Set(['art.test'])
 
@@ -23,7 +17,10 @@ function review(overrides: Partial<Review> = {}): Review {
   }
 }
 
-function legacy(plate: string, backlogReason = `pre-contract fixture plate ${plate}`): BacklogEntry {
+function legacy(
+  plate: string,
+  backlogReason = `pre-contract fixture plate ${plate}`,
+): BacklogEntry {
   return { plate, backlogReason }
 }
 
@@ -68,9 +65,7 @@ describe('art review contract', () => {
     const entry = review({
       reviewedAgainst: [{ passage: 'place:dest.test', hash: '0000000000000000' }],
     })
-    expect(check(catalog(entry), plates, rows).join('\n')).toContain(
-      'prose changed since review',
-    )
+    expect(check(catalog(entry), plates, rows).join('\n')).toContain('prose changed since review')
   })
 
   it('fails a plate used by a passage outside its reviewedAgainst', () => {
@@ -121,11 +116,7 @@ describe('art review contract', () => {
   it('fails when a new plate replaces an old one in the sealed set', () => {
     const base = catalog(review(), [legacy('art.old')])
     const substituted = { ...base, backlog: [legacy('art.new')] }
-    const errors = check(
-      substituted,
-      new Set(['art.test', 'art.old', 'art.new']),
-      rows,
-    ).join('\n')
+    const errors = check(substituted, new Set(['art.test', 'art.old', 'art.new']), rows).join('\n')
     expect(errors).toContain('The declared legacy set changed')
   })
 
@@ -137,12 +128,8 @@ describe('art review contract', () => {
 
   it('names every legacy plate in strict mode', () => {
     const base = catalog(review(), [legacy('art.old')])
-    const errors = check(base, new Set(['art.test', 'art.old']), rows, { strict: true }).join(
-      '\n',
-    )
-    expect(errors).toContain(
-      'art.old: no verdict; look at this plate and record what it shows',
-    )
+    const errors = check(base, new Set(['art.test', 'art.old']), rows, { strict: true }).join('\n')
+    expect(errors).toContain('art.old: no verdict; look at this plate and record what it shows')
   })
 })
 

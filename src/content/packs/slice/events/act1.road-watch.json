@@ -29,11 +29,7 @@
   "major": false,
   "cooldownDays": 5,
   "pool": "road",
-  "tags": [
-    "act1",
-    "road",
-    "road"
-  ],
+  "tags": ["act1", "road", "road"],
   "effects": [
     {
       "flag": "act1.storylet.road"
@@ -41,9 +37,7 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 road dossiers, general"
-    ],
+    "sources": ["M9 road dossiers, general"],
     "notes": "Shared road-opening road storylet. Destination-specific pools are M9-T06 work."
   }
 }

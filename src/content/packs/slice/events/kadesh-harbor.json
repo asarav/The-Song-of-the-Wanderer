@@ -6,9 +6,7 @@
   "title": "The crossing queue",
   "description": "A line of donkeys waits at the ford while a carter argues about whose turn the water is.",
   "scope": {
-    "destinations": [
-      "dest.kadesh"
-    ]
+    "destinations": ["dest.kadesh"]
   },
   "conditions": {
     "all": []
@@ -17,11 +15,7 @@
   "major": false,
   "cooldownDays": 7,
   "pool": "harbor",
-  "tags": [
-    "act1",
-    "kadesh",
-    "harbor"
-  ],
+  "tags": ["act1", "kadesh", "harbor"],
   "effects": [
     {
       "flag": "act1.activity.kadesh.harbor"
@@ -29,9 +23,7 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 destination dossier, general"
-    ],
+    "sources": ["M9 destination dossier, general"],
     "notes": "Destination-specific harbor activity for Kadesh; invented for play."
   }
 }

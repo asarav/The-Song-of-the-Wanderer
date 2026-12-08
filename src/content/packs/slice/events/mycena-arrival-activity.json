@@ -6,9 +6,7 @@
   "title": "Above the gate",
   "description": "The road climbs between walls that were built by someone with more stone than patience. At the top a woman is winnowing grain in the wind, and the chaff goes over the edge and down toward the roofs without any ceremony at all.",
   "scope": {
-    "destinations": [
-      "dest.mycena"
-    ]
+    "destinations": ["dest.mycena"]
   },
   "conditions": {
     "all": [
@@ -23,11 +21,7 @@
   "major": false,
   "once": true,
   "pool": "arrival",
-  "tags": [
-    "act1",
-    "mycena",
-    "arrival"
-  ],
+  "tags": ["act1", "mycena", "arrival"],
   "effects": [
     {
       "flag": "act1.arrival.mycena"
@@ -35,9 +29,7 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 destination dossier, general"
-    ],
+    "sources": ["M9 destination dossier, general"],
     "notes": "Destination-specific arrival activity for Mycenae; invented for play."
   }
 }

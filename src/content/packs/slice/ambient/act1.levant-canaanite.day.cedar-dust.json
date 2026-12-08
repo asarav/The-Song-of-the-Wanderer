@@ -3,33 +3,20 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "context": "day",
-  "cultures": [
-    "culture.levant.canaanite"
-  ],
+  "cultures": ["culture.levant.canaanite"],
   "scope": {
-    "destinations": [
-      "dest.byblos",
-      "dest.kadesh"
-    ]
+    "destinations": ["dest.byblos", "dest.kadesh"]
   },
   "conditions": {
     "all": []
   },
   "weight": 1,
-  "tags": [
-    "act1",
-    "day",
-    "cedar-dust"
-  ],
+  "tags": ["act1", "day", "cedar-dust"],
   "text": "Sawdust from the cedar yard settles on the washing and on the bread.",
-  "beatArt": [
-    "art.land.levant"
-  ],
+  "beatArt": ["art.land.levant"],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 destination dossiers, general"
-    ],
+    "sources": ["M9 destination dossiers, general"],
     "notes": "Road-opening ambient detail. Specific people are invented."
   }
 }

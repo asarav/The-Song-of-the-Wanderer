@@ -7,5 +7,5 @@
  */
 export const ENGINE_VERSION = '0.1.0'
 
-/** v19 adds honor, thread points of no return, scene values and the collapse. */
-export const SAVE_FORMAT_VERSION = 24
+/** v25 backfills the Thread ledger's known flag for saves written before it. */
+export const SAVE_FORMAT_VERSION = 25

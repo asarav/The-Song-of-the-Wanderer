@@ -42,13 +42,6 @@
       "node": "choice"
     },
     {
-      "kind": "runDirector"
-    },
-    {
-      "kind": "presentArcScene",
-      "arc": "arc.emar.temple-count"
-    },
-    {
       "type": "chooseChoice",
       "choiceId": "leave",
       "dialogue": "dlg.emar.temple-count.settled",

@@ -11,12 +11,14 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
+import { readUiSource } from '../src/ui/sourceText'
+
 const read = (path: string): string => readFileSync(join(process.cwd(), path), 'utf8')
 const packageJson = JSON.parse(read('package.json')) as {
   scripts?: Record<string, string>
 }
 const scripts = packageJson.scripts ?? {}
-const app = read('src/ui/App.tsx')
+const app = readUiSource()
 const store = read('src/store/gameStore.ts')
 const mapAccuracy = read('tools/map-accuracy.ts')
 const uiCheck = read('tools/ui-check.ts')
@@ -26,6 +28,27 @@ const budgets = JSON.parse(read('content/ui-budgets.json')) as {
 }
 const check = read('tools/check.mjs')
 const workflow = read('.github/workflows/check.yml')
+const artOwnership = read('tools/art-ownership.ts')
+const PUBLIC_ART_MARKER = 'public/art'
+const artBands = JSON.parse(read('content/art-ownership.json')) as {
+  types?: Record<
+    string,
+    {
+      count?: number
+      bands?: Record<string, { min?: number; max?: number }>
+      hue?: { maxJSD?: number }
+      light?: { acceptedDirections?: string[] }
+    }
+  >
+  rejectRules?: Record<string, string>
+}
+const artSceneTypes = JSON.parse(read('content/art-scene-types.json')) as {
+  plates?: Record<string, string>
+}
+const artFixtures = JSON.parse(read('tools/fixtures/art-ownership/fixtures.json')) as {
+  quarantineDirectory?: string
+  repaints?: { id?: string; defects?: { code?: string }[] }[]
+}
 
 /**
  * A page-era screen. None of these may be declared again without the guardrail failing:
@@ -75,9 +98,7 @@ function groupLabels(source: string): string[] {
 }
 
 function taskList(source: string, start: string, end: string): string[] {
-  return [...between(source, start, end).matchAll(/'([^']+)'/g)].map(
-    (match) => match[1] ?? '',
-  )
+  return [...between(source, start, end).matchAll(/'([^']+)'/g)].map((match) => match[1] ?? '')
 }
 
 // 1. The map is the base and the only full-stage post-start screen.
@@ -119,9 +140,7 @@ checkRow(
 // exactly how the four information screens became orphans after the rail was cut to five.
 const screenList = between(store, 'export const GAME_SCREENS = [', '] as const')
 const declared = [...screenList.matchAll(/'([^']+)'/g)].map((match) => match[1] ?? '')
-const callers = new Set(
-  [...app.matchAll(/setScreen\('([^']+)'\)/g)].map((match) => match[1] ?? ''),
-)
+const callers = new Set([...app.matchAll(/setScreen\('([^']+)'\)/g)].map((match) => match[1] ?? ''))
 // The rail opens its group's first screen through `setScreen(firstOpen.id)`, so a screen
 // named in NAV_GROUPS is reachable even without a literal call.
 const navScreens = new Set(
@@ -161,10 +180,7 @@ const marketSheet = app.includes('<Market onClose=') && !/screen === 'market'\s*
 checkRow(
   'one-mark-one-reading',
   'the local depth is named for the ground, one mark opens one reading, and the market is a sheet',
-  localTabNamesTheGround &&
-    tabLabels.includes('The world') &&
-    oneReading &&
-    marketSheet,
+  localTabNamesTheGround && tabLabels.includes('The world') && oneReading && marketSheet,
   `${[...(localTabNamesTheGround ? ['the place name'] : []), ...tabLabels].join(' / ') || 'no tabs'}; ${oneReading ? 'mark and reading' : 'a second reading'}; ${marketSheet ? 'market sheet' : 'market page'}`,
 )
 const roadSheet = app.includes('roadsOpen || travelRoute')
@@ -226,6 +242,7 @@ checkRow(
 const tasks = taskList(check, 'const TASKS = [', 'const TASKS_FAST')
 const requiredGates = [
   'map:accuracy',
+  'art:ownership',
   'road:audit',
   'story:audit',
   'explore:audit',
@@ -245,6 +262,79 @@ checkRow(
     : `missing ${missingGates.join(', ')}; obsolete ${obsoleteGates.join(', ')}`,
 )
 
+// 7b. Art ownership is a counted gate with derived bands, four quarantined repaints
+// and a documented reject-rule catalog. It is not a one-off review note.
+const artWired =
+  Boolean(scripts['art:ownership']) &&
+  tasks.includes('art:ownership') &&
+  scripts['preflight:m9']?.includes('art:ownership') === true &&
+  workflow.includes('art:ownership') &&
+  artOwnership.includes('REQUIRED_REJECT_RULES') &&
+  artOwnership.includes(PUBLIC_ART_MARKER)
+checkRow(
+  'art-ownership-wired',
+  'art:ownership is counted in check, preflight and CI',
+  artWired,
+  artWired ? 'wired in all three entry points' : 'missing from a current entry point',
+)
+
+const bandTypes = Object.entries(artBands.types ?? {})
+const bandKeys = ['meanS', 'paintedS90', 'meanV', 'paper', 'warm', 'cool', 'edge']
+const artBandsOk =
+  bandTypes.length === 6 &&
+  Object.keys(artSceneTypes.plates ?? {}).length === 265 &&
+  bandTypes.every(
+    ([, type]) =>
+      (type.count ?? 0) > 0 &&
+      (type.light?.acceptedDirections?.length ?? 0) > 0 &&
+      Number.isFinite(type.hue?.maxJSD) &&
+      bandKeys.every((key) => {
+        const band = type.bands?.[key]
+        return band && Number.isFinite(band.min) && Number.isFinite(band.max)
+      }),
+  )
+checkRow(
+  'art-ownership-bands',
+  'the six scene-type bands, light directions and hue distributions cover the shipped catalog',
+  artBandsOk,
+  artBandsOk
+    ? `${bandTypes.length} types, ${Object.keys(artSceneTypes.plates ?? {}).length} classified plates`
+    : 'a scene-type band or classification is missing',
+)
+
+const requiredArtRules = ['signature', 'metal-hinges', 'chimney', 'lateen-sail', 'gull-on-water']
+const fixtureCodes = new Set(
+  (artFixtures.repaints ?? []).flatMap((repaint) =>
+    (repaint.defects ?? [])
+      .map((defect) => defect.code)
+      .filter((code): code is string => Boolean(code)),
+  ),
+)
+const artFixturesOk =
+  (artFixtures.repaints ?? []).length === 4 &&
+  !artFixtures.quarantineDirectory?.startsWith('public/art') &&
+  requiredArtRules.every((rule) => Boolean(artBands.rejectRules?.[rule])) &&
+  requiredArtRules.every((rule) => fixtureCodes.has(rule))
+checkRow(
+  'art-ownership-fixtures',
+  'four repaints are quarantined outside public/art and cover every documented reject rule',
+  artFixturesOk,
+  artFixturesOk
+    ? `${artFixtures.repaints?.length ?? 0} repaints, ${fixtureCodes.size} reject-rule fixture codes`
+    : 'a repaint, rule or quarantine boundary is missing',
+)
+
+const artDocs =
+  read('docs/GUARDRAILS.md').includes('art:ownership') &&
+  read('docs/CONTENT.md').includes('art:ownership') &&
+  read('docs/DECISIONS/ADR-0077-art-ownership-bands.md').includes('art:ownership')
+checkRow(
+  'art-ownership-docs',
+  'the guardrail, content and ADR documents name the art ownership contract',
+  artDocs,
+  artDocs ? 'documented in all three places' : 'the art ownership contract is undocumented',
+)
+
 // 8. The retired page contracts are gone from the UI audit, and the chart contracts are
 // the current ones.
 const uiContracts =
@@ -261,13 +351,24 @@ checkRow(
   'old-ui-gates-retired',
   'the UI audit no longer promises the Port/Place page contracts',
   uiContracts,
-  uiContracts ? 'chart-world and dedicated-ledger contracts only' : 'an old page contract survives in ui-check',
+  uiContracts
+    ? 'chart-world and dedicated-ledger contracts only'
+    : 'an old page contract survives in ui-check',
 )
 
 // 8b. The measured surfaces are the current ones: the cockpit, a crossing, the four
-// ledger screens and a scene.
+// ledger screens, a scene and the Roads passage sheet.
 const budgetKeys = Object.keys(budgets.screens ?? {})
-const expectedScreens = ['map', 'crossing', 'journal', 'characters', 'cargo', 'settings', 'scene']
+const expectedScreens = [
+  'map',
+  'crossing',
+  'journal',
+  'characters',
+  'cargo',
+  'settings',
+  'scene',
+  'roads',
+]
 const cleanList = RETIRED_SCREENS.every(
   (id) => !measureScreens.includes(`'${id}'`) && !budgetKeys.includes(id),
 )
@@ -276,7 +377,7 @@ const exactList =
   expectedScreens.every((id) => budgetKeys.includes(id))
 checkRow(
   'ui-surfaces',
-  'the UI budgets measure only the cockpit, the crossing, the four ledger screens and a scene',
+  'the UI budgets measure only the cockpit, the crossing, the four ledger screens, a scene and the Roads sheet',
   cleanList && exactList,
   !cleanList
     ? `a retired screen is still budgeted: ${budgetKeys.filter((id) => RETIRED_SCREENS.includes(id)).join(', ')}`

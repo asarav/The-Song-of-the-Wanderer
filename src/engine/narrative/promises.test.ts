@@ -48,7 +48,13 @@ function context(index: ContentIndex, day = 10): KernelContext {
   const state = newGame({ seed: 'promises', location: 'dest.ugarit', day }, index).state
   // The opening arrival scene has been dismissed; the day is what matters here.
   state.narrative.pending = null
-  return { state, index, content: createDslContent(index), rng: new RngCursor(state.rng), events: [] }
+  return {
+    state,
+    index,
+    content: createDslContent(index),
+    rng: new RngCursor(state.rng),
+    events: [],
+  }
 }
 
 function promise(id: string, dueDay: number | undefined) {
@@ -79,7 +85,13 @@ describe('obligation expiry', () => {
   it('leaves the band untouched when nobody authored a betrayal answer', () => {
     const index = testContent()
     const ctx = context(index)
-    ctx.state.narrative.relationships[CREDITOR] = { trust: 5, affection: 0, obligation: 0, respect: 0, fear: 0 }
+    ctx.state.narrative.relationships[CREDITOR] = {
+      trust: 5,
+      affection: 0,
+      obligation: 0,
+      respect: 0,
+      fear: 0,
+    }
     ctx.state.narrative.promises.push(promise('promise.late', 8))
     expirePromises(ctx)
     expect(regardBand(ctx.state.narrative.relationships[CREDITOR]!)).toBe('warm')
@@ -89,7 +101,13 @@ describe('obligation expiry', () => {
   it('walks a kept promise from made to broken to its aftermath', () => {
     const index = betrayingIndex()
     const ctx = context(index)
-    ctx.state.narrative.relationships[CREDITOR] = { trust: 5, affection: 0, obligation: 0, respect: 0, fear: 0 }
+    ctx.state.narrative.relationships[CREDITOR] = {
+      trust: 5,
+      affection: 0,
+      obligation: 0,
+      respect: 0,
+      fear: 0,
+    }
     ctx.state.narrative.promises.push(promise('promise.shipti.brother', 20))
 
     // Made: the promise is open and the band the player reads is warm.
@@ -118,7 +136,9 @@ describe('obligation expiry', () => {
       character: CREDITOR,
       response: 'refuse',
     })
-    expect(ctx.state.narrative.characterStates[CREDITOR]?.memory?.believes[FACT]).toBe('disbelieved')
+    expect(ctx.state.narrative.characterStates[CREDITOR]?.memory?.believes[FACT]).toBe(
+      'disbelieved',
+    )
     ctx.state.calendar.day = 22
     expect(expirePromises(ctx)).toBe(0)
     expect(relationship.trust).toBe(-1)

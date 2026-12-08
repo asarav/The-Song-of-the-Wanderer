@@ -44,29 +44,29 @@ quarter, the people and the ledgers all have to be read against that same surfac
 
 ## The reading vocabulary
 
-| Word | Means |
-|---|---|
-| **Chart** | The persistent world representation at all three depths. |
-| **Mark** | A place or building on the chart; the mark itself is the control. |
-| **Reading** | The modal page for one place, market or crossing. |
-| **Rail** | The left instrument strip with the traveller's state and five groups. |
-| **Sheet** | A ledger laid over the chart: Caravan, People, Journal, Settings, Roads, Market. |
-| **Readout** | The small hover/focus block at the chart's edge. |
-| **Cartouche** | The chart's title block, carrying depth and date. |
-| **Fog** | Ground the traveller has not learned; marked, never measured. |
+| Word          | Means                                                                            |
+| ------------- | -------------------------------------------------------------------------------- |
+| **Chart**     | The persistent world representation at all three depths.                         |
+| **Mark**      | A place or building on the chart; the mark itself is the control.                |
+| **Reading**   | The modal page for one place, market or crossing.                                |
+| **Rail**      | The left instrument strip with the traveller's state and five groups.            |
+| **Sheet**     | A ledger laid over the chart: Caravan, People, Journal, Settings, Roads, Market. |
+| **Readout**   | The small hover/focus block at the chart's edge.                                 |
+| **Cartouche** | The chart's title block, carrying depth and date.                                |
+| **Fog**       | Ground the traveller has not learned; marked, never measured.                    |
 
 Player-facing copy avoids "panel", "card", "tab" and "screen" where a chart word will do.
 Small metadata may be uppercase; names, places and section headings are not shouted.
 
 ## Viewport contract
 
-| Bound | Value | Requirement |
-|---|---|---|
-| Smallest supported width | 360 px | Rail collapses to a top strip; the chart and its reading remain usable. |
-| Smallest supported desktop | 1280 × 720 | The chart, rail, readout and modal fit without page scroll. |
-| Design reference | 1920 × 1080 | Full chart; no page scroll. |
-| Largest supported | 3840 × 2160 | The chart grows with the viewport; text measures stay readable. |
-| Height | 100dvh gameplay surfaces | Internal sheets may scroll; the page must not. |
+| Bound                      | Value                    | Requirement                                                             |
+| -------------------------- | ------------------------ | ----------------------------------------------------------------------- |
+| Smallest supported width   | 360 px                   | Rail collapses to a top strip; the chart and its reading remain usable. |
+| Smallest supported desktop | 1280 × 720               | The chart, rail, readout and modal fit without page scroll.             |
+| Design reference           | 1920 × 1080              | Full chart; no page scroll.                                             |
+| Largest supported          | 3840 × 2160              | The chart grows with the viewport; text measures stay readable.         |
+| Height                     | 100dvh gameplay surfaces | Internal sheets may scroll; the page must not.                          |
 
 The map, rail and modal use `dvh` and clamped type, not fixed pixel canvases. `ui:check`
 measures the real page at 1280 and 768 and fails a screen above its viewport ceiling.

@@ -32,8 +32,8 @@ show them that nothing else does?
 ## Choices
 
 | Choice | Conditions | Immediate effect | Delayed effect |
-|---|---|---|---|
-| | | | |
+| ------ | ---------- | ---------------- | -------------- |
+|        |            |                  |                |
 
 Every choice should be defensible from the protagonist's perspective. No obvious
 "correct" option.

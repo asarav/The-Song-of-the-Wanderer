@@ -116,20 +116,26 @@ describe('afflictions and treatment', () => {
     expect(result.state.player.afflictions).toEqual([
       { id: 'aff.fever', sinceDay: 0, source: 'the road' },
     ])
-    expect(result.events).toContainEqual({ type: 'AfflictionChanged', id: 'aff.fever', active: true })
+    expect(result.events).toContainEqual({
+      type: 'AfflictionChanged',
+      id: 'aff.fever',
+      active: true,
+    })
   })
 
   it('removes only the afflictions a treatment tag cures', () => {
-    const result = run(
-      [
-        { affliction: { id: 'aff.fever' } },
-        { affliction: { id: 'aff.thirst' } },
-        { treatment: 'rest' },
-      ],
-    )
+    const result = run([
+      { affliction: { id: 'aff.fever' } },
+      { affliction: { id: 'aff.thirst' } },
+      { treatment: 'rest' },
+    ])
 
     expect(result.state.player.afflictions.map((entry) => entry.id)).toEqual(['aff.thirst'])
-    expect(result.events).toContainEqual({ type: 'Treated', treatment: 'rest', removed: ['aff.fever'] })
+    expect(result.events).toContainEqual({
+      type: 'Treated',
+      treatment: 'rest',
+      removed: ['aff.fever'],
+    })
   })
 })
 
@@ -140,7 +146,10 @@ describe('items', () => {
   })
 
   it('stacks cargo', () => {
-    const result = run([{ items: { item: 'good.grain', quantity: 2 } }, { items: { item: 'good.grain', quantity: 1 } }])
+    const result = run([
+      { items: { item: 'good.grain', quantity: 2 } },
+      { items: { item: 'good.grain', quantity: 1 } },
+    ])
     expect(result.state.player.inventory).toEqual([{ item: 'good.grain', quantity: 3 }])
   })
 
@@ -165,7 +174,9 @@ describe('items', () => {
     const result = run([{ items: { item: 'good.grain', quantity: -1 } }], (state) => {
       state.player.inventory.push({ item: 'good.grain', quantity: 1, protected: true })
     })
-    expect(result.state.player.inventory).toEqual([{ item: 'good.grain', quantity: 1, protected: true }])
+    expect(result.state.player.inventory).toEqual([
+      { item: 'good.grain', quantity: 1, protected: true },
+    ])
     expect(result.events.some((event) => event.type === 'EffectClamped')).toBe(true)
   })
 })
@@ -200,9 +211,7 @@ describe('loseCargo', () => {
     expect(result.state.player.inventory).toEqual(
       expect.arrayContaining([{ item: 'good.grain', quantity: 5 }]),
     )
-    expect(result.state.player.inventory.some((entry) => entry.item === 'good.pottery')).toBe(
-      false,
-    )
+    expect(result.state.player.inventory.some((entry) => entry.item === 'good.pottery')).toBe(false)
   })
 
   it('is deterministic when stacks are equal', () => {
@@ -299,7 +308,10 @@ describe('flags, scheduling, journal', () => {
   })
 
   it('records a journal entry once', () => {
-    const result = run([{ journal: { entry: 'journal.slice.first-crossing' } }, { journal: { entry: 'journal.slice.first-crossing' } }])
+    const result = run([
+      { journal: { entry: 'journal.slice.first-crossing' } },
+      { journal: { entry: 'journal.slice.first-crossing' } },
+    ])
     expect(result.state.knowledge.journalEntries).toEqual(['journal.slice.first-crossing'])
   })
 })
@@ -334,7 +346,9 @@ describe('characters', () => {
       { characterStatus: { character: 'char.ugarit.amnit', status: 'displaced' } },
     ])
     expect(result.state.narrative.characterStates['char.ugarit.amnit']?.status).toBe('displaced')
-    expect(result.state.narrative.characterStates['char.ugarit.amnit']?.location).toBe('dest.cyprus')
+    expect(result.state.narrative.characterStates['char.ugarit.amnit']?.location).toBe(
+      'dest.cyprus',
+    )
   })
 })
 
@@ -342,7 +356,10 @@ describe('world state', () => {
   it('opens and closes routes', () => {
     const closed = run([{ closeRoute: 'route.ugarit-cyprus' }])
     expect(closed.state.world.routeStates['route.ugarit-cyprus']).toBe('closed')
-    const opened = run([{ closeRoute: 'route.ugarit-cyprus' }, { unlockRoute: 'route.ugarit-cyprus' }])
+    const opened = run([
+      { closeRoute: 'route.ugarit-cyprus' },
+      { unlockRoute: 'route.ugarit-cyprus' },
+    ])
     expect(opened.state.world.routeStates['route.ugarit-cyprus']).toBe('open')
     expect(opened.state.knowledge.knownRoutes).toContain('route.ugarit-cyprus')
     expect(opened.events).toContainEqual({ type: 'RouteLearned', route: 'route.ugarit-cyprus' })
@@ -351,7 +368,9 @@ describe('world state', () => {
       { unlockRoute: 'route.ugarit-cyprus' },
       { unlockRoute: 'route.ugarit-cyprus' },
     ])
-    expect(twice.state.knowledge.knownRoutes.filter((id) => id === 'route.ugarit-cyprus')).toHaveLength(1)
+    expect(
+      twice.state.knowledge.knownRoutes.filter((id) => id === 'route.ugarit-cyprus'),
+    ).toHaveLength(1)
     expect(twice.events.filter((event) => event.type === 'RouteLearned')).toHaveLength(1)
   })
 
@@ -428,6 +447,7 @@ describe('world state', () => {
       current: 'beat.two',
       owner: 'char.ugarit.amnit',
       stranded: false,
+      flags: { 'thread.known': true },
     })
   })
 })
@@ -450,14 +470,38 @@ describe('deeds and knowledge', () => {
 
   it('opens a promise once and settles it once', () => {
     const opened = run([
-      { promise: { id: 'promise.test', character: 'char.ugarit.amnit', kind: 'debt', owedBy: 'player', text: 'Five shekels' } },
-      { promise: { id: 'promise.test', character: 'char.ugarit.amnit', kind: 'debt', owedBy: 'player', text: 'Five shekels' } },
+      {
+        promise: {
+          id: 'promise.test',
+          character: 'char.ugarit.amnit',
+          kind: 'debt',
+          owedBy: 'player',
+          text: 'Five shekels',
+        },
+      },
+      {
+        promise: {
+          id: 'promise.test',
+          character: 'char.ugarit.amnit',
+          kind: 'debt',
+          owedBy: 'player',
+          text: 'Five shekels',
+        },
+      },
     ])
     expect(opened.state.narrative.promises).toHaveLength(1)
     expect(opened.state.narrative.promises[0]).toMatchObject({ id: 'promise.test', status: 'open' })
 
     const settled = run([
-      { promise: { id: 'promise.test', character: 'char.ugarit.amnit', kind: 'debt', owedBy: 'player', text: 'Five shekels' } },
+      {
+        promise: {
+          id: 'promise.test',
+          character: 'char.ugarit.amnit',
+          kind: 'debt',
+          owedBy: 'player',
+          text: 'Five shekels',
+        },
+      },
       { settlePromise: { id: 'promise.test' } },
     ])
     expect(settled.state.narrative.promises[0]).toMatchObject({ status: 'settled', closedDay: 0 })
@@ -488,7 +532,14 @@ describe('deeds and knowledge', () => {
 
   it('records knowledge with a source and belief', () => {
     const result = run([
-      { knowledge: { fact: 'fact.ugarit.grain-shortage', source: 'rumor', reliability: 0.4, belief: 'doubted' } },
+      {
+        knowledge: {
+          fact: 'fact.ugarit.grain-shortage',
+          source: 'rumor',
+          reliability: 0.4,
+          belief: 'doubted',
+        },
+      },
     ])
     expect(result.state.knowledge.entries[0]).toMatchObject({
       fact: 'fact.ugarit.grain-shortage',
@@ -508,7 +559,12 @@ describe('effect application rules', () => {
   it('never mutates the state it was given', () => {
     const state = base()
     const before = JSON.stringify(state)
-    runEffects(state, [{ money: -10 }, { advanceTime: { days: 1 } }], content, new RngCursor(state.rng))
+    runEffects(
+      state,
+      [{ money: -10 }, { advanceTime: { days: 1 } }],
+      content,
+      new RngCursor(state.rng),
+    )
     expect(JSON.stringify(state)).toBe(before)
   })
 

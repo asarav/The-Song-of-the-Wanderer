@@ -57,11 +57,11 @@
 
 ## Arc
 
-| Phase | Situation | Possible development |
-|---|---|---|
-| Prologue | | |
-| Act II | | |
-| Act IV | | |
+| Phase    | Situation | Possible development |
+| -------- | --------- | -------------------- |
+| Prologue |           |                      |
+| Act II   |           |                      |
+| Act IV   |           |                      |
 
 - **Possible fate:**
 - **Reappearance conditions** (must be plausible: travel, relocation, appointment,

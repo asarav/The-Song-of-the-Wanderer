@@ -4,9 +4,7 @@
   "id": "faction.byblos.temple",
   "name": "The temple household of Byblos",
   "type": "temple",
-  "territory": [
-    "dest.byblos"
-  ],
+  "territory": ["dest.byblos"],
   "interests": [
     "the cedar tithe",
     "the purity of the offering table",

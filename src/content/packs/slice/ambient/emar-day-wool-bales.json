@@ -3,31 +3,20 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "context": "day",
-  "cultures": [
-    "culture.syria.emar"
-  ],
+  "cultures": ["culture.syria.emar"],
   "scope": {
-    "destinations": [
-      "dest.emar"
-    ]
+    "destinations": ["dest.emar"]
   },
   "conditions": {
     "all": []
   },
   "weight": 1,
-  "tags": [
-    "day",
-    "emar"
-  ],
+  "tags": ["day", "emar"],
   "text": "Two men roll a bale of wool toward the landing. It is tied badly, and they stop every few steps to tie it again.",
-  "beatArt": [
-    "art.good.textile"
-  ],
+  "beatArt": ["art.good.textile"],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Emar tablets and Late Bronze Age Euphrates trade, general"
-    ],
+    "sources": ["Emar tablets and Late Bronze Age Euphrates trade, general"],
     "notes": "Daily detail and people are invented; the setting is documented."
   }
 }

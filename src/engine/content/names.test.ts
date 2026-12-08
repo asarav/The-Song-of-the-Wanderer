@@ -1,14 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { testContent } from '../testing'
-import {
-  characterName,
-  factionName,
-  goodName,
-  languageName,
-  placeName,
-  subjectName,
-} from './names'
+import { characterName, factionName, goodName, languageName, placeName, subjectName } from './names'
 
 const index = testContent()
 

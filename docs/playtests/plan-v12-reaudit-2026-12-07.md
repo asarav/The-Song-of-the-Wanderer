@@ -1,5 +1,8 @@
 # Plan v12 reaudit — 2026-12-07
 
+**Status:** historical; superseded for the current closeout by
+`docs/playtests/plan-v12-final-reaudit-2026-12-08.md`.
+
 **Session type:** automated and agent verification, not human evidence.
 **Scope:** the approved Plan v12 build order, M9d–M9h, the closed M9b/M9c path, the
 Act I playtest closeout, and M10's status as the next milestone.
@@ -7,6 +10,11 @@ Act I playtest closeout, and M10's status as the next milestone.
 **HEAD at closeout:** tag `plan-v12-closeout`; `git rev-parse plan-v12-closeout` names the
 final commit, and the record and regenerated evidence are the tree at that tag.
 `4817259` is the first corrected record; later commits after it are docs-only.
+**Post-closeout working tree (uncommitted, 2026-12-07):** the audio pass, `planRoad`, the
+horse modes, the river-road derived days and the final reconciliation are after that tag.
+The current tree has 2,793 tests, a 241.09 kB gzip initial JS build and a 239,311 B
+`perf:budget`; its matrix and UI evidence were regenerated uncommitted. The figures below
+describe the tagged closeout commit, not the working tree.
 **Previous checks:** `846ad96` removed the retired page-tab styles; `c6dc48d` fixed
 the thread ledger's arc endings and renamed the stale road-gate scenario; `a002403`
 refreshed the Act I evidence; `9ae81a7` added the compliant E4 Emar run. E5 ran on the
@@ -25,13 +33,13 @@ are at 0 problems.
 The five playtest findings recorded against the tree are closed at this commit, each
 with a scenario or test that holds it:
 
-| Finding | What the game now does | Fixture |
-| --- | --- | --- |
-| The Act I curtain was absent | First arrival at Mycenae presents `dlg.act1.curtain` at `act.mycena.gate`; the two authored endings set `act1.curtain` plus `act1.ending.people`/`act1.ending.road` and write their journal entry | `src/engine/scenarios/m9-act1-curtain.json`, `src/engine/scenarios/m9-act1-curtain-road.json`, `src/content/act1-closeout.test.ts`; the generated matrix's known-crossing run ends in `dlg.act1.curtain` |
-| A learned route was silent | `unlockRoute` emits `RouteLearned` once; the store confirms it as a rendered status line on the Roads sheet | `src/engine/dsl/effects.test.ts`, `src/store/gameStore.test.ts`, `src/ui/App.render.test.tsx` |
-| A booked passage could lapse silently | `PassageMissed` and `PassageCancelled` become a rendered confirmation with the route, the date and the fare amount lost or refunded | `src/store/gameStore.test.ts`, `src/ui/App.render.test.tsx` |
-| The Emar refusal was reachable only behind “tell” | The refusal is an answer at the court's opening node (`stay-silent`), not a nested branch | `src/engine/scenarios/m9-arc-emar-count-refused.json`, `src/content/act1-closeout.test.ts` |
-| “Step back and let the yard decide” looped with no effect | The no-op node and answer are removed; a refusal sets `emar.count-silent` and closes the scene | `src/content/act1-closeout.test.ts` |
+| Finding                                                   | What the game now does                                                                                                                                                                            | Fixture                                                                                                                                                                                                  |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The Act I curtain was absent                              | First arrival at Mycenae presents `dlg.act1.curtain` at `act.mycena.gate`; the two authored endings set `act1.curtain` plus `act1.ending.people`/`act1.ending.road` and write their journal entry | `src/engine/scenarios/m9-act1-curtain.json`, `src/engine/scenarios/m9-act1-curtain-road.json`, `src/content/act1-closeout.test.ts`; the generated matrix's known-crossing run ends in `dlg.act1.curtain` |
+| A learned route was silent                                | `unlockRoute` emits `RouteLearned` once; the store confirms it as a rendered status line on the Roads sheet                                                                                       | `src/engine/dsl/effects.test.ts`, `src/store/gameStore.test.ts`, `src/ui/App.render.test.tsx`                                                                                                            |
+| A booked passage could lapse silently                     | `PassageMissed` and `PassageCancelled` become a rendered confirmation with the route, the date and the fare amount lost or refunded                                                               | `src/store/gameStore.test.ts`, `src/ui/App.render.test.tsx`                                                                                                                                              |
+| The Emar refusal was reachable only behind “tell”         | The refusal is an answer at the court's opening node (`stay-silent`), not a nested branch                                                                                                         | `src/engine/scenarios/m9-arc-emar-count-refused.json`, `src/content/act1-closeout.test.ts`                                                                                                               |
+| “Step back and let the yard decide” looped with no effect | The no-op node and answer are removed; a refusal sets `emar.count-silent` and closes the scene                                                                                                    | `src/content/act1-closeout.test.ts`                                                                                                                                                                      |
 
 The five closeout findings are closed. B21's closing scene is present and closes
 `promise.emar.count`; its two-day-pass deferral remains an open limitation of
@@ -45,36 +53,36 @@ started.
 
 ## Build-order audit
 
-| Section | Deliverable | Evidence | Result |
-| --- | --- | --- | --- |
-| Docs first | DIRECTION, README, PLAN, STATUS, AGENTS, CONTENT and design docs describe the current direction | `docs/DIRECTION.md`, `README.md`, `docs/PLAN.md`, `docs/STATUS.md`, `AGENTS.md`, `docs/CONTENT.md` | Present and consistent |
-| Milestones | M9d–M9h complete; M9b/M9c closed/folded; M10 opened | `docs/milestones/M9d-map-accuracy.md`, `docs/milestones/M9e-distance-and-pace.md`, `docs/milestones/M9f-generated-travel.md`, `docs/milestones/M9g-act-one-stakes.md`, `docs/milestones/M9h-unknown-map-and-landfall.md`, `docs/milestones/M9b-road-and-quests.md`, `docs/milestones/M9c-stakes-and-consequence.md`, `docs/milestones/M10-egypt.md` | Present; M10 active and unstarted |
-| ADRs | 0067–0071 accepted | `docs/DECISIONS/ADR-0067-map-is-the-cockpit.md`, `docs/DECISIONS/ADR-0068-travel-is-generated-from-archetypes.md`, `docs/DECISIONS/ADR-0069-distance-and-pace-make-days.md`, `docs/DECISIONS/ADR-0070-terrain-and-water-rule-the-map.md`, `docs/DECISIONS/ADR-0071-unknown-travel-is-a-fogged-point.md` | Present and accepted |
-| Map | Map is the base; two depths; no Port/Place; mark opens a reading; sheets stay in the chart | `guardrail-audit` map-base, nav-five, no-page-routes, one-mark-one-reading, road-sheet | 13/13 checks pass |
-| Geography | One projection; authored terrain/water; mark alignment; distance scale; fog grid | `map:accuracy` — 10 places, 8 terrain patches, 388 fog cells, 0 problems; `map:check` | 0 problems |
-| Distance and pace | Route distance and mode pace derive days and legs; ground changes pace; authored days remain fallback | `plannedDays`/`planLegs`; `explore:audit` — 21 commands, 0 problems; M9e acceptance | Pass |
-| Generated travel | 12 archetypes, 36 variants, 9 route decks; 1–2 scenes per leg; patrol placement; scripted thread trouble | `road:audit` — 12 archetypes, 36 variants, 9 routes, 0 problems; `guardrail-audit` generated-travel | Pass |
-| Act I content | Opening, Ugarit, Cyprus, Emar, cast, arcs, contracts, promises, rumors, codex, journal, ambient, and the Act I closeout curtain | `story:audit` — 3 places, 8 arcs, 11 contracts, 103 dialogues, 19 codex, 55 journal, 3 rumors, 0 problems; `prose:lint` 0; `src/content/act1-closeout.test.ts` | Pass |
-| Unknown travel | Fogged point, no bearing/distance, cancellation without reroute, learned fog, authored landfall | `explore:audit` — 21 commands, 0 problems; `src/engine/scenarios/m9-unknown-land.json`, `src/engine/scenarios/m9-unknown-sea.json`, `src/engine/scenarios/m9-unknown-cancel.json`, `src/engine/scenarios/m9-unknown-remark.json` | Pass |
-| Guardrails | Current UI gates only; old page pages, checkpoint/road-gate and screen folds retired; CI/preflight run current gates | `guardrail-audit` 13/13; `GAME_SCREENS` has no retired page; no `screen-tabs` CSS or component remains; `tools/simulate.test.ts` fixture list matches 219 files | Pass |
-| Playthroughs | 30 headless (10 known, 10 unknown, 5 trade, 5 patrol/scripted) | `docs/playtests/plan-v12-matrix/report.md`, `docs/playtests/plan-v12-matrix/runs.json` — 30/30 PASS; run 10 (known crossing, `m9-act1-road`) now ends in `dlg.act1.curtain` | Pass |
-| UI runs | Three real app runs at 1280 and 768, screenshots and diagnostics | `docs/playtests/plan-v12/` — six PNGs + `docs/playtests/plan-v12/ui-diagnostics.json`; 3 runs × 2 widths; 0 errors/warnings, 0 page errors, 0 failed requests, 0 overflow | Pass |
+| Section           | Deliverable                                                                                                                         | Evidence                                                                                                                                                                                                                                                                                                                                            | Result                            |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| Docs first        | DIRECTION, README, PLAN, STATUS, AGENTS, CONTENT and design docs describe the current direction                                     | `docs/DIRECTION.md`, `README.md`, `docs/PLAN.md`, `docs/STATUS.md`, `AGENTS.md`, `docs/CONTENT.md`                                                                                                                                                                                                                                                  | Present and consistent            |
+| Milestones        | M9d–M9h complete; M9b/M9c closed/folded; M10 opened                                                                                 | `docs/milestones/M9d-map-accuracy.md`, `docs/milestones/M9e-distance-and-pace.md`, `docs/milestones/M9f-generated-travel.md`, `docs/milestones/M9g-act-one-stakes.md`, `docs/milestones/M9h-unknown-map-and-landfall.md`, `docs/milestones/M9b-road-and-quests.md`, `docs/milestones/M9c-stakes-and-consequence.md`, `docs/milestones/M10-egypt.md` | Present; M10 active and unstarted |
+| ADRs              | 0067–0071 accepted                                                                                                                  | `docs/DECISIONS/ADR-0067-map-is-the-cockpit.md`, `docs/DECISIONS/ADR-0068-travel-is-generated-from-archetypes.md`, `docs/DECISIONS/ADR-0069-distance-and-pace-make-days.md`, `docs/DECISIONS/ADR-0070-terrain-and-water-rule-the-map.md`, `docs/DECISIONS/ADR-0071-unknown-travel-is-a-fogged-point.md`                                             | Present and accepted              |
+| Map               | Map is the base; two depths; no Port/Place; mark opens a reading; sheets stay in the chart                                          | `guardrail-audit` map-base, nav-five, no-page-routes, one-mark-one-reading, road-sheet                                                                                                                                                                                                                                                              | 13/13 checks pass                 |
+| Geography         | One projection; authored terrain/water; mark alignment; distance scale; fog grid                                                    | `map:accuracy` — 10 places, 8 terrain patches, 388 fog cells, 0 problems; `map:check`                                                                                                                                                                                                                                                               | 0 problems                        |
+| Distance and pace | Route distance and mode pace derive days and legs; horse/caravan/boat and the pace knack change days; authored days remain fallback | `plannedDays`/`planRoad`; horse modes and services on the two land roads; Byblos–Kadesh river leg; `knacks.test.ts` pace check; `explore:audit` — 21 commands, 0 problems                                                                                                                                                                           | Pass                              |
+| Generated travel  | 12 archetypes, 36 variants, 9 route decks; 1–2 scenes per leg; patrol placement; scripted thread trouble                            | `road:audit` — 12 archetypes, 36 variants, 9 routes, 0 problems; `guardrail-audit` generated-travel                                                                                                                                                                                                                                                 | Pass                              |
+| Act I content     | Opening, Ugarit, Cyprus, Emar, cast, arcs, contracts, promises, rumors, codex, journal, ambient, and the Act I closeout curtain     | `story:audit` — 3 places, 8 arcs, 11 contracts, 103 dialogues, 19 codex, 55 journal, 3 rumors, 0 problems; `prose:lint` 0; `src/content/act1-closeout.test.ts`                                                                                                                                                                                      | Pass                              |
+| Unknown travel    | Fogged point, no bearing/distance, cancellation without reroute, learned fog, authored landfall                                     | `explore:audit` — 21 commands, 0 problems; `src/engine/scenarios/m9-unknown-land.json`, `src/engine/scenarios/m9-unknown-sea.json`, `src/engine/scenarios/m9-unknown-cancel.json`, `src/engine/scenarios/m9-unknown-remark.json`                                                                                                                    | Pass                              |
+| Guardrails        | Current UI gates only; old page pages, checkpoint/road-gate and screen folds retired; CI/preflight run current gates                | `guardrail-audit` 13/13; `GAME_SCREENS` has no retired page; no `screen-tabs` CSS or component remains; `tools/simulate.test.ts` fixture list matches 219 files                                                                                                                                                                                     | Pass                              |
+| Playthroughs      | 30 headless (10 known, 10 unknown, 5 trade, 5 patrol/scripted)                                                                      | `docs/playtests/plan-v12-matrix/report.md`, `docs/playtests/plan-v12-matrix/runs.json` — 30/30 PASS; run 10 (known crossing, `m9-act1-road`) now ends in `dlg.act1.curtain`                                                                                                                                                                         | Pass                              |
+| UI runs           | Three real app runs at 1280 and 768, screenshots and diagnostics                                                                    | `docs/playtests/plan-v12/` — six PNGs + `docs/playtests/plan-v12/ui-diagnostics.json`; 3 runs × 2 widths; 0 errors/warnings, 0 page errors, 0 failed requests, 0 overflow                                                                                                                                                                           | Pass                              |
 
 ## Named audit gates
 
-| Gate | Command | Result |
-| --- | --- | --- |
-| Map | `pnpm map:accuracy` | 10 places, 8 terrain patches, 388 fog cells, 0 problems |
-| Accuracy | `pnpm map:check` | Pass (inside `pnpm check`) |
-| Road | `pnpm road:audit` | 12 archetypes, 36 variants, 9 routes, 0 problems |
-| Story | `pnpm story:audit` | 3 places, 8 arcs, 11 contracts, 103 dialogues, 19 codex, 55 journal, 3 rumors, 0 problems |
-| Explore | `pnpm explore:audit` | 21 commands, 0 problems |
-| Guardrail | `pnpm guardrail-audit` | 13/13 checks pass |
-| Full gate | `pnpm check` | 44/44 gates passed (25.3s on this check; timing varies) |
-| Tests | `pnpm test` | 165 files, 2,789 tests passed |
-| Build | `pnpm build` | 240.66 kB gzip initial JS |
-| Performance | `pnpm perf:budget` | 5/5 budgets; 238,886 B gzip bundle |
-| Art | `pnpm art:review --check` | 265 plates, 265 reviewed, 0 legacy, 0 problems |
+| Gate        | Command                   | Result                                                                                    |
+| ----------- | ------------------------- | ----------------------------------------------------------------------------------------- |
+| Map         | `pnpm map:accuracy`       | 10 places, 8 terrain patches, 388 fog cells, 0 problems                                   |
+| Accuracy    | `pnpm map:check`          | Pass (inside `pnpm check`)                                                                |
+| Road        | `pnpm road:audit`         | 12 archetypes, 36 variants, 9 routes, 0 problems                                          |
+| Story       | `pnpm story:audit`        | 3 places, 8 arcs, 11 contracts, 103 dialogues, 19 codex, 55 journal, 3 rumors, 0 problems |
+| Explore     | `pnpm explore:audit`      | 21 commands, 0 problems                                                                   |
+| Guardrail   | `pnpm guardrail-audit`    | 13/13 checks pass                                                                         |
+| Full gate   | `pnpm check`              | 44/44 gates passed (25.3s on this check; timing varies)                                   |
+| Tests       | `pnpm test`               | 165 files, 2,789 tests passed                                                             |
+| Build       | `pnpm build`              | 240.66 kB gzip initial JS                                                                 |
+| Performance | `pnpm perf:budget`        | 5/5 budgets; 238,886 B gzip bundle                                                        |
+| Art         | `pnpm art:review --check` | 265 plates, 265 reviewed, 0 legacy, 0 problems                                            |
 
 ## Playtest evidence disposition
 
@@ -90,7 +98,7 @@ drafts:
 - `docs/playtests/agent/2026-12-07-hand-emar-E5.md` — the tell/settled half on the
   closeout content: the settled scene presented two day-passes after the choice and
   closed `promise.emar.count` as `settled` at `closedDay: 18`, with journal
-  *Eight measures*.
+  _Eight measures_.
 - `docs/playtests/agent/2026-12-07-hand-emar-E4.md` — the compliant fresh-seed Emar
   run at `9ae81a7`; it observed the refusal's deferred closing scene and closed
   `promise.emar.count` as `broken` at `closedDay: 18`.
@@ -132,7 +140,7 @@ the running app by the paths named in the content:
   director, plays the closing scene and ends with no pending dialogue;
   `src/content/act1-closeout.test.ts` holds the node shape.
 - **“Step back and let the yard decide.”** The answer and its `close` node are gone;
-  no text in the dialogue matches *step back*, and the situation's exit points at
+  no text in the dialogue matches _step back_, and the situation's exit points at
   `open`/`stay-silent`. `src/content/act1-closeout.test.ts` asserts all three.
 
 Other rechecked items keep their earlier dispositions:
@@ -143,7 +151,7 @@ Other rechecked items keep their earlier dispositions:
   as `broken` at `closedDay: 18`. E5 took the tell branch on the closeout content: the
   `settled` beat stayed `offscreen` on the pass to 17, the settled scene presented on
   the pass to 18, and the promise closed `settled` at `closedDay: 18` with journal
-  *Eight measures*. The mechanism is exact: `runDirector` transitions a
+  _Eight measures_. The mechanism is exact: `runDirector` transitions a
   `player-present` beat to its next step on the first day pass, adds the arc to
   `transitioned`, and skips that arc in the same pass
   (`src/engine/narrative/director.ts`); the transition

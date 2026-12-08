@@ -101,7 +101,8 @@ export function castProblems(index: ContentIndex, scenarios = loadScenarios()): 
 
   for (const character of cast) {
     if (!character.appearance?.trim()) problems.push(`${character.id}: no appearance brief`)
-    if (!index.destinations.has(character.home)) problems.push(`${character.id}: home ${character.home}`)
+    if (!index.destinations.has(character.home))
+      problems.push(`${character.id}: home ${character.home}`)
     const entries = character.itinerary ?? []
     if (!entries.length && !character.presence?.length) {
       problems.push(`${character.id}: no presence and no itinerary`)
@@ -112,8 +113,10 @@ export function castProblems(index: ContentIndex, scenarios = loadScenarios()): 
       }
     }
     for (const entry of entries) {
-      if (!index.destinations.has(entry.location)) problems.push(`${character.id}: itinerary ${entry.location}`)
-      if (entry.route && !index.routes.has(entry.route)) problems.push(`${character.id}: route ${entry.route}`)
+      if (!index.destinations.has(entry.location))
+        problems.push(`${character.id}: itinerary ${entry.location}`)
+      if (entry.route && !index.routes.has(entry.route))
+        problems.push(`${character.id}: route ${entry.route}`)
     }
     for (const arc of character.arcs ?? []) {
       if (!index.arcs.has(arc)) problems.push(`${character.id}: unknown arc ${arc}`)
@@ -128,10 +131,12 @@ export function castProblems(index: ContentIndex, scenarios = loadScenarios()): 
     const endings = [...arc.resolutionStates, ...arc.failureStates]
     if (!endings.length) problems.push(`${arc.id}: no endings`)
     if (owner?.tier !== 'major') continue
-    if (!(owner.arcs ?? []).includes(arc.id)) problems.push(`${arc.id}: major owner ${owner.id} does not carry the arc`)
+    if (!(owner.arcs ?? []).includes(arc.id))
+      problems.push(`${arc.id}: major owner ${owner.id} does not carry the arc`)
     const handled = reached.get(arc.id) ?? new Set<string>()
     for (const ending of endings) {
-      if (!handled.has(ending.beat)) problems.push(`${arc.id}: ending ${ending.id} is declared, not reached`)
+      if (!handled.has(ending.beat))
+        problems.push(`${arc.id}: ending ${ending.id} is declared, not reached`)
     }
     const arcsSituation = situationsOf(index).some(([, dialogue]) => {
       const anchor = dialogue.situation?.anchor
@@ -171,7 +176,8 @@ export function castProblems(index: ContentIndex, scenarios = loadScenarios()): 
   const road = scenarios.find((scenario) =>
     (scenario.assert ?? []).some(
       (check) =>
-        check.path === 'narrative.arcStates.arc.byblos.cedar-debt.stranded' && check.equals === false,
+        check.path === 'narrative.arcStates.arc.byblos.cedar-debt.stranded' &&
+        check.equals === false,
     ),
   )
   if (!byblos) problems.push('byblos: no situation on the road confrontation')
@@ -197,7 +203,9 @@ export function formatMatrix(index: ContentIndex, scenarios = loadScenarios()): 
   const lines: string[] = []
   const cast = [...index.characters.values()].filter((character) => character.tier !== 'ambient')
   for (const tier of Object.keys(TIER_BANDS)) {
-    lines.push(`cast.${tier.padEnd(9)} ${cast.filter((character) => character.tier === tier).length}`)
+    lines.push(
+      `cast.${tier.padEnd(9)} ${cast.filter((character) => character.tier === tier).length}`,
+    )
   }
   const reached = reachedEndings(scenarios)
   for (const arc of index.arcs.values()) {
@@ -210,9 +218,10 @@ export function formatMatrix(index: ContentIndex, scenarios = loadScenarios()): 
   for (const [id, dialogue] of situationsOf(index)) {
     const situation = dialogue.situation!
     const families = situation.routes.map((route) => route.family).join('/')
-    const anchor = 'arc' in situation.anchor
-      ? `${situation.anchor.arc}@${situation.anchor.beat}`
-      : situation.anchor.contract
+    const anchor =
+      'arc' in situation.anchor
+        ? `${situation.anchor.arc}@${situation.anchor.beat}`
+        : situation.anchor.contract
     lines.push(`${id.padEnd(34)} ${situation.kind.padEnd(13)} routes ${families} anchor ${anchor}`)
   }
   return lines.join('\n')

@@ -7,11 +7,7 @@
   "description": "The wind turns and the boat begins to work at the water.",
   "archetype": "archetype.weather",
   "variant": "squall",
-  "ground": [
-    "coast",
-    "open-water",
-    "approach"
-  ],
+  "ground": ["coast", "open-water", "approach"],
   "conditions": {
     "all": []
   },
@@ -19,10 +15,7 @@
   "major": false,
   "cooldownDays": 3,
   "pool": "road",
-  "tags": [
-    "weather",
-    "sea"
-  ],
+  "tags": ["weather", "sea"],
   "scene": "dlg.road.weather",
   "sceneNode": "squall",
   "place": "anywhere",

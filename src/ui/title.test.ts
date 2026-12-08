@@ -1,10 +1,9 @@
-import { readFileSync } from 'node:fs'
-
 import { describe, expect, it } from 'vitest'
 
 import { loadContentIndex } from '@store/content'
 
 import { artFor } from './art'
+import { readUiSource } from './sourceText'
 import {
   CREDITS,
   MENU,
@@ -23,7 +22,7 @@ import {
  * picture, that every land names a region the content actually has, and that no beat or
  * card addresses the build.
  */
-const app = readFileSync(new URL('./App.tsx', import.meta.url), 'utf8')
+const app = readUiSource()
 const index = loadContentIndex()
 
 const DEVELOPER_WORDS = [

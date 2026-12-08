@@ -5,16 +5,10 @@
   "name": "Ahat-milku",
   "pronunciation": "AH-hat MIL-koo",
   "culture": "culture.levant.canaanite",
-  "languages": [
-    "lang.akkadian",
-    "lang.hittite"
-  ],
+  "languages": ["lang.akkadian", "lang.hittite"],
   "home": "dest.kadesh",
   "tier": "recurring",
-  "roles": [
-    "ford keeper",
-    "water seller"
-  ],
+  "roles": ["ford keeper", "water seller"],
   "dialogue": "dlg.kadesh.ahat-milku",
   "wants": [
     {
@@ -24,22 +18,13 @@
       "scene": "dlg.kadesh.ahat-milku"
     }
   ],
-  "fears": [
-    "the officer will take the ford and her family with it"
-  ],
+  "fears": ["the officer will take the ford and her family with it"],
   "contradiction": "She sells water at the ford and rations her own.",
   "voice": {
     "register": "Ford keeper: blunt, practical, names the water and the price.",
-    "address": [
-      "you"
-    ],
-    "tics": [
-      "wiping the jar rim before she speaks"
-    ],
-    "avoid": [
-      "grand statements",
-      "confession"
-    ],
+    "address": ["you"],
+    "tics": ["wiping the jar rim before she speaks"],
+    "avoid": ["grand statements", "confession"],
     "sampleLines": [
       "The river is low. The price is not.",
       "My family kept this ford before the officer kept anything.",
@@ -53,18 +38,13 @@
       "kind": "neighbor"
     }
   ],
-  "presence": [
-    "dest.kadesh"
-  ],
+  "presence": ["dest.kadesh"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],
     "notes": "Invented recurring ford keeper at dest.kadesh; supports the M9 road texture."
   },
-  "appearances": [
-    "dlg.kadesh.ahat-milku",
-    "dlg.kadesh.ahat-milku.again"
-  ],
+  "appearances": ["dlg.kadesh.ahat-milku", "dlg.kadesh.ahat-milku.again"],
   "interpreter": {
     "pairs": [
       {

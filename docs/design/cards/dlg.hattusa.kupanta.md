@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.hattusa.kupanta
+dialogue: { { dialogue } }
 ---
 
 # dlg.hattusa.kupanta — conversation card

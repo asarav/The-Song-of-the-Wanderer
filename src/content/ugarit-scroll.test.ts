@@ -70,9 +70,7 @@ describe('the corrected Ugarit scroll-through', () => {
   it('offers “Any word of Sibtu?” only while she has not been met', () => {
     const before = open(context(['amnit.harbour']), 'dlg.ugarit.amnit.meeting')
     expect(before.node).toBe('again-harbour')
-    expect(
-      before.choices.find((choice) => choice.id === 'any-word-of-sibtu')?.available,
-    ).toBe(true)
+    expect(before.choices.find((choice) => choice.id === 'any-word-of-sibtu')?.available).toBe(true)
 
     const after = open(context(['amnit.harbour', 'sibtu.met']), 'dlg.ugarit.amnit.meeting')
     const sibtu = after.choices.find((choice) => choice.id === 'any-word-of-sibtu')
@@ -99,8 +97,7 @@ describe('the corrected Ugarit scroll-through', () => {
   it('drives every Ugarit all-probe node back to its hub or an ending', () => {
     const ugarit = [...index.dialogues.values()].filter(
       (dialogue) =>
-        dialogue.speaker?.startsWith('char.ugarit.') ||
-        dialogue.id.includes('.ugarit.'),
+        dialogue.speaker?.startsWith('char.ugarit.') || dialogue.id.includes('.ugarit.'),
     )
     expect(ugarit.length).toBeGreaterThan(0)
 
@@ -151,9 +148,7 @@ describe('the corrected Ugarit scroll-through', () => {
       if (seen.has(scene.node)) return 'loop'
       seen.add(scene.node)
 
-      const available = scene.choices.filter(
-        (entry) => entry.available && entry.id !== 'counsel',
-      )
+      const available = scene.choices.filter((entry) => entry.available && entry.id !== 'counsel')
       if (available.length === 0) return 'blocked'
 
       const choice = ending

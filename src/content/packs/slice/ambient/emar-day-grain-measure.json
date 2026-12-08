@@ -3,31 +3,20 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "context": "day",
-  "cultures": [
-    "culture.syria.emar"
-  ],
+  "cultures": ["culture.syria.emar"],
   "scope": {
-    "destinations": [
-      "dest.emar"
-    ]
+    "destinations": ["dest.emar"]
   },
   "conditions": {
     "all": []
   },
   "weight": 1,
-  "tags": [
-    "day",
-    "emar"
-  ],
+  "tags": ["day", "emar"],
   "text": "A woman levels a basket of grain with the flat of her hand. A boy watches her hands and copies the motion.",
-  "beatArt": [
-    "art.ugarit.market"
-  ],
+  "beatArt": ["art.ugarit.market"],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Emar tablets and Late Bronze Age Euphrates trade, general"
-    ],
+    "sources": ["Emar tablets and Late Bronze Age Euphrates trade, general"],
     "notes": "Daily detail and people are invented; the setting is documented."
   }
 }

@@ -7,11 +7,7 @@
   "description": "A cart is down on one axle and half unloaded into the dust.",
   "archetype": "archetype.cargo",
   "variant": "broken-axle",
-  "ground": [
-    "road",
-    "river",
-    "pass"
-  ],
+  "ground": ["road", "river", "pass"],
   "conditions": {
     "all": []
   },
@@ -19,10 +15,7 @@
   "major": false,
   "cooldownDays": 3,
   "pool": "road",
-  "tags": [
-    "cargo",
-    "breakdown"
-  ],
+  "tags": ["cargo", "breakdown"],
   "scene": "dlg.road.cargo",
   "sceneNode": "broken-axle",
   "place": "anywhere",

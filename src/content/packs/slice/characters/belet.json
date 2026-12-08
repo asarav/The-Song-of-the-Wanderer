@@ -5,16 +5,10 @@
   "name": "Belet",
   "art": "art.ugarit.belet",
   "culture": "culture.levant.coastal",
-  "languages": [
-    "lang.ugaritic",
-    "lang.akkadian"
-  ],
+  "languages": ["lang.ugaritic", "lang.akkadian"],
   "home": "dest.ugarit",
   "tier": "major",
-  "roles": [
-    "temple singer",
-    "ritual specialist"
-  ],
+  "roles": ["temple singer", "ritual specialist"],
   "dialogue": "dlg.ugarit.belet.temple",
   "wants": [
     {
@@ -30,13 +24,9 @@
       "scene": "dlg.ugarit.mystery"
     }
   ],
-  "fears": [
-    "being right about something she cannot prove"
-  ],
+  "fears": ["being right about something she cannot prove"],
   "contradiction": "She trusts her craft and distrusts her own conclusions.",
-  "presence": [
-    "dest.ugarit"
-  ],
+  "presence": ["dest.ugarit"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],
@@ -44,17 +34,9 @@
   },
   "voice": {
     "register": "Liturgical cadence in ordinary speech; sudden bluntness; grief held under work.",
-    "address": [
-      "you"
-    ],
-    "tics": [
-      "turning a lamp down without putting it out",
-      "folding cloth already folded"
-    ],
-    "avoid": [
-      "comfort",
-      "certainty"
-    ],
+    "address": ["you"],
+    "tics": ["turning a lamp down without putting it out", "folding cloth already folded"],
+    "avoid": ["comfort", "certainty"],
     "sampleLines": [
       "If you have come to look, look from the doorway.",
       "Names are not only names. If they were, I would be out of work.",
@@ -74,8 +56,6 @@
     "dlg.ugarit.belet.settled",
     "dlg.ugarit.belet.refused"
   ],
-  "arcs": [
-    "arc.ugarit.belet-votive"
-  ],
+  "arcs": ["arc.ugarit.belet-votive"],
   "appearance": "A temple singer in her thirties, long dark hair loose under a fringed veil, a wide fringed mantle over a patterned sheath dress held by two bone pins, a faience bead collar, hoop earrings and a small frame drum held against one palm."
 }

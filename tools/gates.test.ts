@@ -247,9 +247,7 @@ describe('model:check rejects broken character and scene models', () => {
       voice: undefined,
       appearances: [],
     })
-    const issues = checkModel(
-      indexOf({ characters: [character(), other], dialogues: [named] }),
-    )
+    const issues = checkModel(indexOf({ characters: [character(), other], dialogues: [named] }))
     expect(messages(issues)).toContain(
       'node "open" choice "ask" names char.sibtu with no meeting or knowledge condition',
     )
@@ -422,9 +420,7 @@ describe('model:check rejects broken character and scene models', () => {
       nodes: {
         open: {
           text: 'The clerk waits with a tally board.',
-          choices: [
-            { id: 'ask', intent: 'probe', text: 'What is the tax?', next: 'answer' },
-          ],
+          choices: [{ id: 'ask', intent: 'probe', text: 'What is the tax?', next: 'answer' }],
         },
         answer: {
           text: 'He names the sum and turns back to his board.',
@@ -443,9 +439,7 @@ describe('model:check rejects broken character and scene models', () => {
       nodes: {
         open: {
           text: 'The clerk waits with a tally board.',
-          choices: [
-            { id: 'ask', intent: 'probe', text: 'What is the tax?', next: 'answer' },
-          ],
+          choices: [{ id: 'ask', intent: 'probe', text: 'What is the tax?', next: 'answer' }],
         },
         answer: {
           text: 'He names the sum and turns back to his board.',
@@ -465,9 +459,7 @@ describe('model:check rejects broken character and scene models', () => {
       nodes: {
         open: {
           text: 'The clerk waits with a tally board.',
-          choices: [
-            { id: 'ask', intent: 'probe', text: 'What is the tax?', next: 'answer' },
-          ],
+          choices: [{ id: 'ask', intent: 'probe', text: 'What is the tax?', next: 'answer' }],
         },
         answer: {
           text: 'He names the sum and turns back to his board.',
@@ -536,9 +528,7 @@ describe('model:check rejects broken character and scene models', () => {
       },
     })
     const issues = checkModel(indexOf({ characters: [character()], dialogues: [probe] }))
-    expect(messages(issues)).toContain(
-      'every answer is a probe; the scene does nothing but ask',
-    )
+    expect(messages(issues)).toContain('every answer is a probe; the scene does nothing but ask')
   })
 
   it('rejects a gate that nobody can be asked about', () => {
@@ -601,7 +591,9 @@ describe('model:check rejects broken character and scene models', () => {
       nodes: {
         open: {
           text: 'A clerk waits with a tally board.',
-          choices: [{ id: 'pay', intent: 'bargain', text: 'Pay the tax.', effects: [{ flag: 'seen' }] }],
+          choices: [
+            { id: 'pay', intent: 'bargain', text: 'Pay the tax.', effects: [{ flag: 'seen' }] },
+          ],
         },
         advice: {
           text: 'He tells you where the hinge is.',
@@ -892,16 +884,12 @@ describe('model:check rejects broken character and scene models', () => {
       nodes: {
         open: {
           text: 'A clerk waits with a tally board.',
-          choices: [
-            { id: 'pay', intent: 'bargain', text: 'Pay.', effects: [{ flag: 'ghost' }] },
-          ],
+          choices: [{ id: 'pay', intent: 'bargain', text: 'Pay.', effects: [{ flag: 'ghost' }] }],
         },
       },
     })
     const issues = checkModel(indexOf({ characters: [character()], dialogues: [unread] }))
-    expect(messages(issues)).toContain(
-      'flag is written but never read, and not declared terminal',
-    )
+    expect(messages(issues)).toContain('flag is written but never read, and not declared terminal')
   })
 })
 
@@ -921,7 +909,7 @@ describe('copy:check rejects editorial slop', () => {
   })
 
   it('rejects a modern summary voice', () => {
-    const findings = copyIssues(unit('It was a testament to the harbor\'s patience.'))
+    const findings = copyIssues(unit("It was a testament to the harbor's patience."))
     expect(findings).toContainEqual(
       expect.objectContaining({ level: 'error', rule: 'slop-testament' }),
     )
@@ -936,7 +924,9 @@ describe('copy:check rejects editorial slop', () => {
   })
 
   it('leaves concrete prose alone', () => {
-    expect(copyIssues(unit('The clerk sets the copper on the scale. "Four minas," he says.'))).toEqual([])
+    expect(
+      copyIssues(unit('The clerk sets the copper on the scale. "Four minas," he says.')),
+    ).toEqual([])
   })
 
   it('flags a scene contract that only restates itself', () => {
@@ -967,7 +957,9 @@ describe('copy:check rejects editorial slop', () => {
 describe('prose:lint rejects broken prose', () => {
   it('rejects first person outside quotes', () => {
     const issues = lintProse(
-      indexOf({ dialogues: [dialogue({ nodes: { open: { text: 'My hands are cold.', choices: [] } } })] }),
+      indexOf({
+        dialogues: [dialogue({ nodes: { open: { text: 'My hands are cold.', choices: [] } } })],
+      }),
     )
     expect(messages(issues)).toContain('first person "My" in second-person narration')
   })
@@ -988,7 +980,9 @@ describe('prose:lint rejects broken prose', () => {
       indexOf({
         dialogues: [
           dialogue({
-            nodes: { open: { text: Array.from({ length: 141 }, () => 'word').join(' '), choices: [] } },
+            nodes: {
+              open: { text: Array.from({ length: 141 }, () => 'word').join(' '), choices: [] },
+            },
           }),
         ],
       }),
@@ -1098,9 +1092,7 @@ describe('prose:lint rejects broken prose', () => {
   it('rejects prose that states the mystery outright', () => {
     const issues = lintProse(
       indexOf({
-        dialogues: [
-          dialogue({ nodes: { open: { text: 'You are a god.', choices: [] } } }),
-        ],
+        dialogues: [dialogue({ nodes: { open: { text: 'You are a god.', choices: [] } } })],
       }),
     )
     expect(messages(issues).some((message) => message.includes('mystery is stated outright'))).toBe(
@@ -1184,9 +1176,7 @@ describe('invariant:check rejects a broken authored invariant', () => {
         },
       ],
     )
-    expect(failures).toEqual([
-      { id: 'gate-tax', message: 'expected money -5 at open:pay' },
-    ])
+    expect(failures).toEqual([{ id: 'gate-tax', message: 'expected money -5 at open:pay' }])
   })
 })
 
@@ -1235,7 +1225,9 @@ describe('docs:check rejects missing and stale docs', () => {
 describe('timeline:validate', () => {
   it('passes a region whose single phase opens the calendar', () => {
     const report = checkTimeline({
-      phases: new Map([['phase.test', { id: 'phase.test', region: 'region.test', from: '1230-01-01' }]]),
+      phases: new Map([
+        ['phase.test', { id: 'phase.test', region: 'region.test', from: '1230-01-01' }],
+      ]),
     })
 
     expect(report.ok).toBe(true)
@@ -1245,7 +1237,10 @@ describe('timeline:validate', () => {
   it('reports a gap between two phases of one region', () => {
     const report = checkTimeline({
       phases: new Map([
-        ['phase.one', { id: 'phase.one', region: 'region.test', from: '1230-01-01', to: '1220-01-01' }],
+        [
+          'phase.one',
+          { id: 'phase.one', region: 'region.test', from: '1230-01-01', to: '1220-01-01' },
+        ],
         ['phase.two', { id: 'phase.two', region: 'region.test', from: '1200-01-01' }],
       ]),
     })
@@ -1302,7 +1297,9 @@ describe('event envelope lint', () => {
 
   it('warns about an event nothing references', () => {
     const issues = findEventEnvelopeIssues(eventsIndex([base]))
-    expect(issues.some((issue) => issue.level === 'warning' && /no pool/.test(issue.message))).toBe(true)
+    expect(issues.some((issue) => issue.level === 'warning' && /no pool/.test(issue.message))).toBe(
+      true,
+    )
   })
 })
 
@@ -1314,7 +1311,9 @@ describe('canon data validation', () => {
 
   it('rejects a fact row without an id or a taughtBy list', () => {
     const problems = checkCanonData(
-      new Map([['canon/facts.json', JSON.stringify({ facts: [{ id: '', taughtBy: [] }, { id: 'a.b' }] })]]),
+      new Map([
+        ['canon/facts.json', JSON.stringify({ facts: [{ id: '', taughtBy: [] }, { id: 'a.b' }] })],
+      ]),
     )
     expect(problems.join('\n')).toMatch(/fact 0 has no id/)
     expect(problems.join('\n')).toMatch(/fact "a\.b" has no taughtBy list/)

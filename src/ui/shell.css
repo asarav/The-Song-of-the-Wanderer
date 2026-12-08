@@ -1,0 +1,1339 @@
+.survival-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  margin: 0.85rem 0;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--rule, #cabfa8);
+  background: var(--panel-sunk, rgba(70, 57, 38, 0.06));
+}
+
+.health-block {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.survival-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.health-bar {
+  display: flex;
+  gap: 2px;
+}
+
+.health-pip {
+  width: 0.5rem;
+  height: 0.8rem;
+  border: 1px solid var(--rule, #cabfa8);
+  background: transparent;
+}
+
+.health-pip.on {
+  background: var(--ink, #2f2a20);
+}
+
+.survival-number,
+.supply-pair {
+  font-size: 0.82rem;
+  margin: 0;
+}
+
+.supply-day {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.survival-condition {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0;
+  color: var(--ink, #2f2a20);
+}
+
+.survival-condition span {
+  border: 1px solid currentColor;
+  padding: 0.05rem 0.35rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.game {
+  display: grid;
+  /* Capped so a large root font size cannot let the rail starve the text column. */
+  grid-template-columns: clamp(11.5rem, 20vw, 15rem) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  border-right: 1px solid var(--line);
+  padding: 2rem 1.25rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.sidebar-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-top: 1.5rem;
+}
+
+.sidebar-tools .comfort {
+  margin-top: 0;
+}
+
+.where .place {
+  margin: 0.15rem 0;
+  font-size: 1.4rem;
+  line-height: 1.15;
+}
+
+.where .purse {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.where .flag {
+  margin: 0.6rem 0 0;
+  font-size: 0.75rem;
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+.where .flag.scene-waiting {
+  max-width: 30ch;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  text-transform: none;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  margin-top: 2rem;
+}
+
+.nav button {
+  appearance: none;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 0.4rem 0.5rem;
+  color: var(--ink-muted);
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.nav button:hover:not(:disabled) {
+  background: rgba(29, 26, 22, 0.05);
+  color: var(--ink);
+}
+
+.nav button[aria-pressed='true'] {
+  background: rgba(176, 122, 63, 0.16);
+  color: var(--ink);
+}
+
+.nav button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.stage {
+  padding: 3rem 2.5rem 5rem;
+  max-width: 70rem;
+  /* Lets the reader collapse on the width it actually has, in rem, not just on the
+     viewport, so increased text size is measured too. */
+  container-type: inline-size;
+}
+
+.stage h2 {
+  font-size: 1.15rem;
+}
+
+.stage h3 {
+  margin: 1.8rem 0 0.6rem;
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.first-step-hint {
+  margin: 0 0 1.5rem;
+  padding: 0.65rem 0.9rem;
+  border-left: 3px solid var(--bronze);
+  background: rgba(143, 79, 30, 0.08);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.first-step-hint strong {
+  color: var(--bronze);
+}
+
+.feedback {
+  position: fixed;
+  /* The reading stage is centered in the space beside the rail, not in the viewport. */
+  left: calc((100vw + clamp(10rem, 20vw, 15rem)) / 2);
+  bottom: 1.5rem;
+  transform: translateX(-50%);
+  margin: 0;
+  width: max-content;
+  max-width: min(34rem, calc(100vw - clamp(10rem, 20vw, 15rem) - 2rem));
+  padding: 0.6rem 1rem;
+  background: var(--night);
+  color: var(--parchment);
+  font-size: 0.9rem;
+  border-radius: 2px;
+}
+
+.day-note {
+  position: fixed;
+  top: 1.25rem;
+  left: 50%;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.7rem;
+  max-width: min(90vw, 30rem);
+  margin: 0;
+  padding: 0.6rem 1.1rem;
+  background: var(--night);
+  color: var(--parchment);
+  border-radius: 2px;
+  box-shadow: 0 0.35rem 1.2rem rgba(20, 17, 14, 0.22);
+  font-size: 0.92rem;
+  pointer-events: none;
+  animation: day-note 2.6s ease-out forwards;
+}
+
+.day-note-date {
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bronze-bright);
+}
+
+.day-note-report {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  width: min(90vw, 30rem);
+  padding: 0.75rem 1.1rem;
+  animation-duration: 8s;
+}
+
+.day-note-report .day-note-summary {
+  font-weight: 600;
+}
+
+.day-note-headline {
+  color: var(--bronze-bright);
+  font-style: italic;
+}
+
+.day-note-condition {
+  display: block;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.day-note-condition strong {
+  color: var(--bronze-bright);
+  font-weight: 600;
+}
+
+.day-note-more {
+  font-size: 0.8rem;
+  color: var(--parchment-deep);
+  opacity: 0.8;
+}
+
+.day-tick {
+  animation: day-tick 0.7s ease-out;
+}
+
+@media (max-width: 46rem) {
+  .game {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 46rem) {
+  .sidebar {
+    position: static;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 46rem) {
+  .stage {
+    padding: 1.75rem 1.25rem 4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day-note {
+    animation: none !important;
+  }
+}
+
+.game {
+  position: relative;
+  z-index: 1;
+}
+
+.sidebar {
+  border-right: 1px solid rgba(196, 154, 74, 0.26);
+  box-shadow: 22px 0 60px -46px rgba(0, 0, 0, 0.9);
+  color: var(--cream);
+}
+
+.sidebar .eyebrow {
+  color: var(--gold);
+}
+
+.sidebar .where .place {
+  font-size: 1.5rem;
+  color: #fbf2df;
+  /* A long harbour name wraps inside the rail instead of being cut at its edge. */
+  overflow-wrap: anywhere;
+}
+
+.sidebar .where p {
+  overflow-wrap: break-word;
+}
+
+.sidebar .where .purse {
+  color: rgba(246, 236, 215, 0.66);
+}
+
+.sidebar .where .weather {
+  margin: 0.35rem 0 0;
+  max-width: 32ch;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: rgba(246, 236, 215, 0.78);
+}
+
+.sidebar .where .weather-kind {
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.sidebar .where .vitals {
+  margin: 0.15rem 0 0;
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(246, 236, 215, 0.5);
+}
+
+.sidebar .where .flag {
+  color: var(--gold);
+}
+
+.nav {
+  gap: 0.15rem;
+}
+
+.nav button {
+  position: relative;
+  padding: 0.48rem 0.7rem;
+  border-left: 2px solid transparent;
+  border-radius: 0 3px 3px 0;
+  color: rgba(246, 236, 215, 0.7);
+  transition:
+    color 0.18s ease,
+    background 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.nav button:hover:not(:disabled) {
+  color: #fff8e8;
+  background: rgba(176, 96, 72, 0.14);
+  border-left-color: rgba(209, 164, 109, 0.6);
+  transform: translateX(2px);
+}
+
+.nav button[aria-pressed='true'] {
+  color: #fff8e8;
+  border-left-color: var(--terracotta);
+  background: linear-gradient(90deg, rgba(176, 96, 72, 0.26), rgba(176, 96, 72, 0.02));
+}
+
+.sidebar .comfort span {
+  color: rgba(246, 236, 215, 0.62);
+}
+
+.sidebar select {
+  background: rgba(10, 8, 6, 0.4);
+  border: 1px solid rgba(196, 154, 74, 0.3);
+  color: var(--cream);
+}
+
+.stage {
+  width: 100%;
+  margin: 0 auto;
+  padding: 3.25rem 2.5rem 5rem;
+}
+
+.stage > section,
+.stage > article,
+.stage > div.panel {
+  animation: screen-in 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.stage h2::after {
+  content: '';
+  display: block;
+  width: 2.6rem;
+  height: 1px;
+  margin-top: 0.65rem;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.stage h3 {
+  color: var(--lapis);
+}
+
+@media (max-width: 46rem) {
+  .stage {
+    padding: 1.9rem 1.15rem 4rem;
+  }
+}
+
+@media (max-width: 46rem) {
+  .sidebar {
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage > section,
+  .stage > article {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 46rem) {
+  .sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    border-right: 0;
+    border-bottom: 1px solid rgba(196, 154, 74, 0.26);
+  }
+}
+
+@media (max-width: 46rem) {
+  .sidebar .where {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.6rem;
+  }
+}
+
+@media (max-width: 46rem) {
+  .sidebar .where p {
+    margin: 0;
+  }
+}
+
+@media (max-width: 46rem) {
+  .sidebar .where .place {
+    font-size: 1.15rem;
+  }
+}
+
+@media (max-width: 46rem) {
+  .nav {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.1rem;
+    row-gap: 0.05rem;
+    margin: 0.35rem 0 0.1rem;
+    padding-bottom: 0.1rem;
+  }
+}
+
+@media (max-width: 46rem) {
+  .nav button {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.35rem 0.55rem;
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 3px 3px 0 0;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 46rem) {
+  @media (max-width: 26rem) {
+    .nav {
+      flex-wrap: nowrap;
+    }
+  }
+}
+
+@media (max-width: 46rem) {
+  @media (max-width: 26rem) {
+    .nav button {
+      padding: 0.3rem 0.25rem;
+      font-size: 0.75rem;
+    }
+  }
+}
+
+@media (max-width: 46rem) {
+  .nav button:hover:not(:disabled) {
+    transform: none;
+  }
+}
+
+@media (max-width: 46rem) {
+  .nav button[aria-pressed='true'] {
+    border-bottom-color: var(--gold);
+    background: transparent;
+  }
+}
+
+@media (max-width: 46rem) {
+  .stage {
+    padding-top: 1.4rem;
+  }
+}
+
+.sidebar .comfort span {
+  color: rgba(246, 236, 215, 0.8);
+}
+
+@media (max-width: 46rem) {
+  .sidebar {
+    padding: 0.55rem 0.8rem 0.45rem;
+  }
+}
+
+@media (max-width: 46rem) {
+  .sidebar .comfort {
+    display: none;
+  }
+}
+
+@media (max-width: 46rem) {
+  .game {
+    align-content: start;
+  }
+}
+
+@media (max-width: 46rem) {
+  .sidebar .where {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.1rem 0.5rem;
+  }
+}
+
+@media (max-width: 46rem) {
+  .sidebar .where .eyebrow {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 46rem) {
+  .sidebar .where .place {
+    grid-column: 1;
+    line-height: 1.2;
+  }
+}
+
+@media (max-width: 46rem) {
+  .sidebar .where .purse {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 46rem) {
+  .sidebar .where .flag,
+  .sidebar .where .vitals,
+  .sidebar .where .weather {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 46rem) {
+  .sidebar .where {
+    row-gap: 0.3rem;
+  }
+}
+
+.stage {
+  scroll-margin-top: 9rem;
+}
+
+@media (max-width: 46rem) {
+  .feedback {
+    left: 50%;
+    max-width: calc(100vw - 2rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage > div.panel {
+    animation: none !important;
+  }
+}
+
+.game-atlas {
+  display: block;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+
+.game-atlas .sidebar {
+  position: absolute;
+  z-index: 50;
+  inset: 0 auto 0 0;
+  width: var(--rail-w);
+  height: 100%;
+  overflow-y: auto;
+  padding: clamp(1rem, 2.2vh, 1.8rem) clamp(0.85rem, 1.5vw, 1.3rem);
+  border-right: 1px solid rgba(211, 170, 98, 0.28);
+  box-shadow: 24px 0 70px -52px #000;
+  scrollbar-width: thin;
+}
+
+.game-atlas .sidebar .where {
+  position: relative;
+  padding-bottom: 0.9rem;
+}
+
+.game-atlas .sidebar .where::after {
+  content: '';
+  display: block;
+  width: 2.2rem;
+  height: 1px;
+  margin-top: 0.85rem;
+  background: linear-gradient(90deg, var(--chart-gold), transparent);
+}
+
+.game-atlas .sidebar .where .place {
+  margin: 0.1rem 0 0;
+  font-size: clamp(1.55rem, 2.2vw, 2rem);
+  line-height: 1.02;
+}
+
+.game-atlas .sidebar .where .weather {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.game-atlas .sidebar .nav {
+  margin: 0.75rem 0 0;
+}
+
+.game-atlas .sidebar .nav button {
+  min-height: 2.5rem;
+  padding: 0.62rem 0.65rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+}
+
+.game-atlas .sidebar-tools {
+  margin-top: clamp(0.8rem, 2vh, 1.4rem);
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(211, 170, 98, 0.16);
+}
+
+.game-atlas .stage-map {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: auto;
+  max-width: none;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  container-type: normal;
+}
+
+.game-atlas .stage-map > section {
+  animation: none;
+}
+
+.game-atlas .scene-exit {
+  position: absolute;
+  z-index: 45;
+  top: var(--chart-gap);
+  left: calc(var(--rail-w) + (100vw - var(--rail-w)) / 2);
+  width: min(34rem, calc(100vw - var(--rail-w) - 2rem));
+  max-height: min(70dvh, 34rem);
+  margin: 0;
+  overflow-y: auto;
+  transform: translateX(-50%);
+}
+
+.game-atlas .first-step-hint {
+  position: absolute;
+  z-index: 12;
+  bottom: calc(var(--chart-gap) + 3.2rem);
+  left: calc(var(--rail-w) + (100vw - var(--rail-w)) / 2);
+  width: min(30rem, calc(100vw - var(--rail-w) - 2rem));
+  margin: 0;
+  font-size: 0.82rem;
+  padding: 0.55rem 0.8rem;
+  transform: translateX(-50%);
+  border: 1px solid rgba(90, 74, 52, 0.22);
+  background: rgba(244, 234, 213, 0.94);
+  box-shadow: 0 12px 30px -24px #000;
+}
+
+.game-atlas .feedback {
+  left: calc(var(--rail-w) + (100vw - var(--rail-w)) / 2);
+  bottom: calc(var(--chart-gap) + 3.2rem);
+  z-index: 20;
+}
+
+@media (max-width: 52rem) {
+  .game-atlas .sidebar {
+    right: 0;
+    bottom: auto;
+    width: auto;
+    height: auto;
+    max-height: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.4rem 0.8rem;
+    padding: 0.55rem 0.7rem 0.5rem;
+    overflow: visible;
+    border-right: 0;
+    border-bottom: 1px solid rgba(211, 170, 98, 0.28);
+  }
+}
+
+@media (max-width: 52rem) {
+  .game-atlas .sidebar .where {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.15rem 0.7rem;
+    padding: 0;
+  }
+}
+
+@media (max-width: 52rem) {
+  .game-atlas .sidebar .where::after,
+  .game-atlas .sidebar .where .weather,
+  .game-atlas .sidebar .where .scene-waiting {
+    display: none;
+  }
+}
+
+@media (max-width: 52rem) {
+  .game-atlas .sidebar .where .place {
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 52rem) {
+  .game-atlas .sidebar .where .purse,
+  .game-atlas .sidebar .where .vitals {
+    font-size: 0.62rem;
+  }
+}
+
+@media (max-width: 52rem) {
+  .game-atlas .sidebar .nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    flex-direction: row;
+    gap: 0.1rem;
+    margin: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
+
+@media (max-width: 52rem) {
+  .game-atlas .sidebar .nav button {
+    flex: 1 0 auto;
+    min-height: 2rem;
+    padding: 0.4rem 0.55rem;
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+    font-size: 0.62rem;
+  }
+}
+
+@media (max-width: 52rem) {
+  .game-atlas .sidebar .nav button[aria-pressed='true'] {
+    border-bottom-color: var(--gold);
+    border-left-color: transparent;
+  }
+}
+
+@media (max-width: 52rem) {
+  .game-atlas .sidebar-tools {
+    grid-column: 2;
+    grid-row: 1;
+    align-items: flex-end;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+}
+
+@media (max-width: 52rem) {
+  .game-atlas .sidebar-tools .comfort {
+    display: none;
+  }
+}
+
+@media (max-width: 52rem) {
+  .game-atlas .stage-map {
+    top: 6.15rem;
+  }
+}
+
+@media (max-width: 52rem) {
+  .game-atlas .scene-exit,
+  .game-atlas .first-step-hint,
+  .game-atlas .feedback {
+    left: 50%;
+    width: calc(100vw - 1.1rem);
+    max-width: 34rem;
+  }
+}
+
+@media (max-width: 52rem) {
+  .game-atlas .scene-exit {
+    top: 0.55rem;
+    max-height: 66dvh;
+  }
+}
+
+@media (max-width: 52rem) {
+  .game-atlas .first-step-hint {
+    bottom: 12rem;
+  }
+}
+
+@media (max-width: 52rem) {
+  .game-atlas .feedback {
+    bottom: 15.5rem;
+  }
+}
+
+@media (max-width: 36rem) {
+  .game-atlas .sidebar .where .vitals {
+    display: none;
+  }
+}
+
+.sidebar .where .place-link {
+  display: inline-block;
+  width: fit-content;
+  margin: 0.1rem 0 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  color: #fbf2df;
+  font-family: inherit;
+  font-weight: inherit;
+  line-height: 1.02;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition:
+    color 140ms ease,
+    border-color 140ms ease;
+}
+
+.sidebar .where .place-link:hover,
+.sidebar .where .place-link:focus-visible {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+.sidebar .where .place-link:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.sidebar .where .place-link:disabled,
+.sidebar .where .place-link:disabled:hover {
+  color: rgba(246, 236, 215, 0.55);
+  border-bottom-color: transparent;
+  cursor: default;
+  opacity: 0.6;
+}
+
+.game-atlas .map-world {
+  background:
+    radial-gradient(circle at 18% 8%, rgba(211, 170, 98, 0.16), transparent 30%),
+    radial-gradient(circle at 84% 74%, rgba(54, 119, 119, 0.34), transparent 46%),
+    repeating-linear-gradient(0deg, transparent 0 3.4rem, rgba(211, 170, 98, 0.035) 3.4rem 3.45rem),
+    repeating-linear-gradient(90deg, transparent 0 3.4rem, rgba(211, 170, 98, 0.03) 3.4rem 3.45rem),
+    #10262a;
+}
+
+.game-atlas .stage-ledger {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 0 var(--rail-w);
+  width: auto;
+  max-width: none;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.ledger-screen {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  padding: clamp(1rem, 3vw, 2.6rem);
+  scrollbar-width: thin;
+}
+
+.ledger-screen .panel {
+  width: min(100rem, 100%);
+  min-height: 100%;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 3vw, 3rem);
+  border: 1px solid rgba(90, 74, 52, 0.28);
+  border-radius: 5px;
+  box-shadow: 0 28px 80px -62px #000;
+}
+
+.ledger-screen .panel > h2 {
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-weight: 500;
+}
+
+.ledger-screen .panel p,
+.ledger-screen .panel li {
+  text-wrap: pretty;
+}
+
+.game-scene {
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.game-scene .stage-scene {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 0 var(--rail-w);
+  width: auto;
+  max-width: none;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* The scene stage is inset by the rail token, so the scene's rail has to be that wide.
+   Left at the base page width the stage covered its last 22px at 1280 and cut the
+   weather and date lines at the rail edge. The atlas rail is the same width, so both
+   screens now put the stage exactly where the rail ends. The narrow layouts below
+   reset this to `auto` for the stacked masthead. */
+.game-scene .sidebar {
+  width: var(--rail-w);
+}
+
+.stage-scene .scene {
+  width: min(100%, 96rem);
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  margin: 0 auto;
+  padding: clamp(1rem, 2.5vh, 2rem) clamp(1rem, 3vw, 3rem);
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  justify-content: center;
+}
+
+.stage-scene .scene > .story {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 0.35rem;
+  scrollbar-width: thin;
+}
+
+.stage-scene .scene > .choices {
+  flex: 0 0 auto;
+  max-height: 38vh;
+  overflow-y: auto;
+  margin-top: 0.8rem;
+}
+
+.stage-scene .scene > .scene-head,
+.stage-scene .scene > h2,
+.stage-scene .scene > .scene-text,
+.stage-scene .scene > .conflict-line,
+.stage-scene .scene > .conflict-state {
+  flex: 0 0 auto;
+}
+
+.stage-scene .scene.conflict,
+.stage-scene .scene.wild-scene {
+  overflow-y: auto;
+}
+
+@media (max-width: 52rem) {
+  .stage-scene .scene {
+    width: 100%;
+  }
+}
+
+@media (max-width: 52rem) {
+  .ledger-screen {
+    padding: 0.55rem;
+  }
+}
+
+@media (max-width: 52rem) {
+  .ledger-screen .panel {
+    padding: 1rem;
+  }
+}
+
+.game-scene .scene-exit {
+  position: absolute;
+  z-index: 45;
+  top: var(--chart-gap);
+  left: 50%;
+  width: min(34rem, calc(100vw - var(--rail-w) - 2rem));
+  max-height: min(70dvh, 34rem);
+  margin: 0;
+  overflow-y: auto;
+  transform: translateX(-50%);
+}
+
+.game-atlas:has(.map-world.has-reading) .first-step-hint {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stage-scene .scene > .story {
+  display: flex;
+  flex-direction: column;
+}
+
+.stage-scene .story-beat {
+  flex: 1 1 auto;
+  min-height: 100%;
+  align-items: stretch;
+}
+
+.stage-scene .beat-art {
+  display: flex;
+  min-height: 0;
+  height: 100%;
+}
+
+.stage-scene .beat-art .art-plate {
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+@media (max-width: 64rem) {
+  .stage-scene .story-beat {
+    min-height: 0;
+    align-items: start;
+  }
+}
+
+@media (max-width: 64rem) {
+  .stage-scene .beat-art {
+    height: auto;
+  }
+}
+
+@media (max-width: 64rem) {
+  .stage-scene .beat-art .art-plate {
+    height: auto;
+    object-fit: contain;
+  }
+}
+
+.stage-scene .story-beat {
+  grid-template-columns: minmax(0, 1.1fr) minmax(16rem, 0.9fr);
+}
+
+@media (max-width: 64rem) {
+  .stage-scene .story-beat {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.first-step-hint {
+  pointer-events: none;
+}
+
+.stage-scene .story-complete {
+  display: flex;
+  flex-direction: column;
+}
+
+.stage-scene .story-complete p {
+  order: 1;
+}
+
+.stage-scene .story-complete .passage-art {
+  order: 2;
+  max-height: 24vh;
+  margin: 1rem 0 0;
+  overflow: hidden;
+}
+
+.stage-scene .story-complete .passage-art .art-plate {
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 52rem) {
+  .game-atlas,
+  .game-scene {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 52rem) {
+  .game-atlas .sidebar,
+  .game-scene .sidebar {
+    position: relative;
+    inset: auto;
+    z-index: 50;
+    flex: 0 0 auto;
+    width: auto;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 52rem) {
+  .game-atlas .stage-map,
+  .game-atlas .stage-ledger,
+  .game-scene .stage-scene {
+    position: relative;
+    inset: auto;
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 52rem) {
+  .game-atlas .stage-map {
+    top: auto;
+  }
+}
+
+@media (max-width: 52rem) {
+  .game-atlas .map-canvas {
+    inset: 0;
+  }
+}
+
+@media (max-width: 52rem) {
+  .game-scene .sidebar .nav,
+  .game-scene .sidebar-tools {
+    display: none;
+  }
+}
+
+@media (max-width: 52rem) {
+  .game-scene .sidebar {
+    padding-block: 0.5rem;
+  }
+}
+
+@media (max-width: 52rem) {
+  .game-atlas .sidebar .where {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 52rem) {
+  .game-atlas .sidebar .where::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (max-width: 52rem) {
+  .game-atlas .sidebar .where .weather {
+    display: -webkit-box;
+    flex: 0 1 16rem;
+    margin: 0;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    font-size: 0.56rem;
+    line-height: 1.35;
+  }
+}
+
+.game-atlas,
+.game-scene,
+.game-atlas .sidebar,
+.game-scene .sidebar {
+  background: var(--surface-cockpit);
+}
+
+.game-atlas .sidebar,
+.game-scene .sidebar {
+  border-right-color: rgba(201, 167, 101, 0.24);
+}
+
+.nav button:hover:not(:disabled) {
+  background: rgba(189, 140, 88, 0.14);
+  border-left-color: rgba(209, 164, 109, 0.55);
+}
+
+.nav button[aria-pressed='true'] {
+  color: #fff6e8;
+  border-left-color: #cf9d68;
+  background: linear-gradient(90deg, rgba(176, 96, 72, 0.28), rgba(176, 96, 72, 0.02));
+}
+
+.game-atlas .first-step-hint {
+  border-color: rgba(201, 167, 101, 0.32);
+  border-left: 3px solid var(--bronze);
+  background: #1b1814;
+  color: var(--ink);
+}
+
+.ledger-screen {
+  background: var(--surface-ledger-back);
+}
+
+:is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) :is(p, li, dd, dt) {
+  color: var(--reading-ink);
+}
+
+:is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) :is(.note, .note p, .empty) {
+  color: var(--reading-muted);
+}
+
+:is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) :is(h2, .eyebrow) {
+  color: var(--reading-accent);
+}
+
+:is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) h3 {
+  color: #5c4c35;
+}
+
+:is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) :is(.btn, .choice) {
+  border-color: var(--reading-line);
+  background: var(--surface-chip);
+  color: var(--reading-ink);
+  box-shadow: none;
+}
+
+:is(.stage .panel, .scene, .map-journey .panel, .dialog-panel)
+  :is(.btn, .choice):hover:not(:disabled) {
+  border-color: #8b5c3d;
+  background: var(--surface-chip-hover);
+  box-shadow: 0 10px 22px -18px rgba(58, 43, 28, 0.7);
+}
+
+:is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) :is(.btn, .choice).primary {
+  background: linear-gradient(180deg, #98543f, #7c4031);
+  border-color: #683529;
+  color: #f8efe1;
+}
+
+:is(.stage .panel, .scene, .map-journey .panel, .dialog-panel)
+  :is(.btn, .choice).primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #9d5741, #844437);
+}
+
+:is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) :is(.btn, .choice):disabled {
+  color: rgba(41, 36, 29, 0.46);
+  background: rgba(255, 250, 239, 0.2);
+  border-color: rgba(74, 62, 45, 0.18);
+}
+
+:is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) .choice:hover:not(:disabled) {
+  box-shadow: -3px 0 0 0 #9b6245;
+}
+
+:is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) :is(input, select, textarea) {
+  border-color: var(--reading-line);
+  background: rgba(255, 250, 239, 0.66);
+  color: var(--reading-ink);
+}
+
+:is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) .tag {
+  border-color: rgba(122, 64, 49, 0.3);
+  background: rgba(122, 64, 49, 0.08);
+  color: var(--reading-accent);
+}
+
+:is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) :is(.art-plate, .travel-map) {
+  border-color: var(--reading-line);
+}

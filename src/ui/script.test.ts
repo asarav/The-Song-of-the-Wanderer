@@ -1,13 +1,13 @@
-import { readFileSync } from 'node:fs'
-
 import { describe, expect, it } from 'vitest'
+
+import { readUiCss } from './sourceText'
 
 /**
  * A word shown in another script depends on the prose font falling through to a font that
  * has the signs. Without these families the glyphs render as boxes on a machine that has
  * no such font installed by default.
  */
-const css = readFileSync(new URL('./theme.css', import.meta.url), 'utf8').replace(/\s+/g, ' ')
+const css = readUiCss().replace(/\s+/g, ' ')
 
 const root = css.slice(css.indexOf(':root {'), css.indexOf('}', css.indexOf(':root {')))
 const stack = /font-family: ([^;]+);/.exec(root)?.[1] ?? ''

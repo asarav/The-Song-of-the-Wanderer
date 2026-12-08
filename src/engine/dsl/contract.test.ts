@@ -94,8 +94,20 @@ describe('dsl module public surface', () => {
   it('names the additions the milestone approved', () => {
     expect(effectAtomNames()).toContain('deed')
     expect(effectAtomNames()).toContain('knowledge')
-    expect(CONDITION_ATOMS['relationship']?.schema.safeParse({ character: 'c', dimension: 'respect', atLeast: 1 }).success).toBe(true)
-    expect(CONDITION_ATOMS['factionStanding']?.schema.safeParse({ faction: 'f', dimension: 'suspicion', atLeast: 1 }).success).toBe(true)
+    expect(
+      CONDITION_ATOMS['relationship']?.schema.safeParse({
+        character: 'c',
+        dimension: 'respect',
+        atLeast: 1,
+      }).success,
+    ).toBe(true)
+    expect(
+      CONDITION_ATOMS['factionStanding']?.schema.safeParse({
+        faction: 'f',
+        dimension: 'suspicion',
+        atLeast: 1,
+      }).success,
+    ).toBe(true)
   })
 
   it('refuses unknown atoms instead of throwing', () => {
@@ -104,7 +116,9 @@ describe('dsl module public surface', () => {
 
     expect(evaluateCondition({ teleport: 'dest.cyprus' } as unknown as Condition, ctx)).toBe(false)
     applyEffects([{ teleport: 'dest.cyprus' } as unknown as Effect], ctx)
-    expect(ctx.events).toEqual([{ type: 'EffectSkipped', effect: 'teleport', reason: 'unknown effect' }])
+    expect(ctx.events).toEqual([
+      { type: 'EffectSkipped', effect: 'teleport', reason: 'unknown effect' },
+    ])
 
     expect(parseCondition({ teleport: 'dest.cyprus' }).ok).toBe(false)
     expect(parseEffects([{ teleport: 'dest.cyprus' } as unknown as Effect]).ok).toBe(false)
@@ -144,7 +158,11 @@ describe('dsl module public surface', () => {
     const before = JSON.stringify(state)
     const after = runEffects(
       state,
-      [{ money: -10 }, { advanceTime: { days: 1 } }, { deed: { id: 'deed.x', kind: 'traded', subject: 'good.olive-oil' } }],
+      [
+        { money: -10 },
+        { advanceTime: { days: 1 } },
+        { deed: { id: 'deed.x', kind: 'traded', subject: 'good.olive-oil' } },
+      ],
       content,
       new RngCursor(state.rng),
     )
@@ -164,7 +182,9 @@ describe('dsl module public surface', () => {
   })
 
   it('enforces the authored structural limits', () => {
-    expect(parseEffects(Array.from({ length: MAX_EFFECTS + 1 }, () => ({ money: 1 }))).ok).toBe(false)
+    expect(parseEffects(Array.from({ length: MAX_EFFECTS + 1 }, () => ({ money: 1 }))).ok).toBe(
+      false,
+    )
 
     let deep: Condition = { flag: 'leaf' }
     for (let i = 0; i < MAX_CONDITION_DEPTH + 2; i += 1) deep = { all: [deep] }

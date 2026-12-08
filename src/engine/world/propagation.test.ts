@@ -6,7 +6,12 @@ import type { DomainEvent } from '../kernel'
 import { RngCursor } from '../rng'
 import { createInitialState } from '../state'
 import { testContent } from '../testing'
-import { applyPropagation, applyPropagations, propagationTarget, runPendingPropagations } from './propagation'
+import {
+  applyPropagation,
+  applyPropagations,
+  propagationTarget,
+  runPendingPropagations,
+} from './propagation'
 
 const index = testContent()
 
@@ -50,14 +55,22 @@ describe('propagation kinds', () => {
     const ctx = context()
     ctx.state.world.destinationStates['dest.ugarit'] = ['busy', 'festival']
 
-    applyPropagation(ctx, { to: 'destinationState', destination: 'dest.ugarit', state: 'busy', active: false }, 'test')
+    applyPropagation(
+      ctx,
+      { to: 'destinationState', destination: 'dest.ugarit', state: 'busy', active: false },
+      'test',
+    )
 
     expect(ctx.state.world.destinationStates['dest.ugarit']).toEqual(['festival'])
   })
 
   it('clamps a target that does not exist, with a reason', () => {
     const ctx = context()
-    const reason = applyPropagation(ctx, { to: 'routeState', route: 'route.ghost', state: 'closed' }, 'test')
+    const reason = applyPropagation(
+      ctx,
+      { to: 'routeState', route: 'route.ghost', state: 'closed' },
+      'test',
+    )
 
     expect(reason).toMatch(/unknown route/)
     expect(ctx.state.world.routeStates['route.ghost']).toBeUndefined()
@@ -96,7 +109,11 @@ describe('propagation kinds', () => {
     const withArc = { ...index, arcs: new Map([...index.arcs, [definition.id, definition]]) }
     const ctx = { ...context(), index: withArc }
     expect(
-      applyPropagation(ctx, { to: 'characterArc', character: 'char.ugarit.amnit', arc: 'arc.test', beat: 'one' }, 'test'),
+      applyPropagation(
+        ctx,
+        { to: 'characterArc', character: 'char.ugarit.amnit', arc: 'arc.test', beat: 'one' },
+        'test',
+      ),
     ).toBeNull()
     expect(ctx.state.narrative.arcStates['arc.test']).toMatchObject({
       owner: 'char.ugarit.amnit',
@@ -111,7 +128,11 @@ describe('propagation kinds', () => {
     // both open declared arcs. It survives only for a beat the pack does not define.
     const ctx = context()
     expect(
-      applyPropagation(ctx, { to: 'characterArc', character: 'char.ugarit.amnit', arc: 'arc.test', beat: 'one' }, 'test'),
+      applyPropagation(
+        ctx,
+        { to: 'characterArc', character: 'char.ugarit.amnit', arc: 'arc.test', beat: 'one' },
+        'test',
+      ),
     ).toBe('arc "arc.test" has no beat "one"')
   })
 
@@ -139,7 +160,12 @@ describe('deferred propagation', () => {
     const ctx = context()
     applyPropagation(
       ctx,
-      { to: 'characterMove', character: 'char.ugarit.amnit', destination: 'dest.cyprus', afterDays: 4 },
+      {
+        to: 'characterMove',
+        character: 'char.ugarit.amnit',
+        destination: 'dest.cyprus',
+        afterDays: 4,
+      },
       'test',
     )
 
@@ -174,11 +200,16 @@ describe('propagation order and labels', () => {
   })
 
   it('names every target readably', () => {
-    expect(propagationTarget({ to: 'routeState', route: 'route.ugarit-cyprus', state: 'closed' })).toBe(
-      'route.ugarit-cyprus',
-    )
-    expect(propagationTarget({ to: 'faction', faction: 'faction.ugarit.palace', dimension: 'trust', delta: 1 })).toBe(
-      'faction.ugarit.palace',
-    )
+    expect(
+      propagationTarget({ to: 'routeState', route: 'route.ugarit-cyprus', state: 'closed' }),
+    ).toBe('route.ugarit-cyprus')
+    expect(
+      propagationTarget({
+        to: 'faction',
+        faction: 'faction.ugarit.palace',
+        dimension: 'trust',
+        delta: 1,
+      }),
+    ).toBe('faction.ugarit.palace')
   })
 })

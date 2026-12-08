@@ -4,9 +4,7 @@
   "contentVersion": 1,
   "title": "The five shekels",
   "text": "The cloth went at the Ugarit market for **five shekels**, and I kept them. She did not ask why. She knew the weight of the purse before I did, and she went back to the loom.",
-  "beatArt": [
-    "art.ugarit.cloth-kept"
-  ],
+  "beatArt": ["art.ugarit.cloth-kept"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],

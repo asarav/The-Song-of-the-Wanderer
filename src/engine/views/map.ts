@@ -12,7 +12,7 @@ import type { DestinationDef, PlaceDef, RegionDef, RouteDef } from '../content'
 import type { ContentIndex } from '../content'
 import type { GameState } from '../state'
 import { deriveRoute, plannedDays } from '../world'
-import { project, type GeoBounds } from '../geo'
+import { project, smoothClosedShape, smoothClosedPath, type GeoBounds } from '../geo'
 
 export interface MapPlaceView {
   id: string
@@ -33,7 +33,7 @@ export interface MapRouteView {
   /** The crossing, in 0–100 map units, from `from` to `to`. */
   path: { x: number; y: number }[]
   open: boolean
-  reason?: string
+  reason?: string | undefined
   /** Days by the fastest mode, with distance, ground and pace applied. */
   days: number
   /** False when the crossing is known but its far end is not yet on the sketch. */
@@ -83,10 +83,49 @@ export interface LocalMarkView {
   y: number
 }
 
+export type LocalWaterKind = 'sea' | 'river' | 'lake'
+
+/** Authored water in the quarter: coastline, river bend or lake, never a hidden truth. */
+export interface LocalWaterView {
+  kind: LocalWaterKind
+  name: string
+  /** A closed outline in 0–150 × 0–100 sketch units. */
+  shape: { x: number; y: number }[]
+  /** The authored shape drawn as a smooth closed path; the UI and audit share it. */
+  outline: string
+  /** The same smooth path sampled into a closed ring for point and footprint tests. */
+  smoothShape: { x: number; y: number }[]
+}
+
+export type LocalQuarterLayout = 'coastal' | 'river' | 'highland'
+
 export interface LocalMapView {
   destination: { id: string; name: string; kind: string }
   marks: LocalMarkView[]
   buildings: LocalBuildingView[]
+  /** The quarter's plan: a harbor shore, a river bank, or a high citadel. */
+  layout: LocalQuarterLayout
+  /** Absent where the quarter has no water. */
+  water?: LocalWaterView
+}
+
+/**
+ * Whether a point lies inside the authored local-water outline. The even-odd rule is the
+ * same one an SVG fill uses; points on the shoreline count as water.
+ */
+export function inLocalWater(water: LocalWaterView, point: { x: number; y: number }): boolean {
+  let inside = false
+  const shape = water.smoothShape
+  for (let index = 0, previous = shape.length - 1; index < shape.length; previous = index++) {
+    const a = shape[previous]
+    const b = shape[index]
+    if (!a || !b) continue
+    const crosses = a.y > point.y !== b.y > point.y
+    if (crosses && point.x < ((b.x - a.x) * (point.y - a.y)) / (b.y - a.y) + a.x) {
+      inside = !inside
+    }
+  }
+  return inside
 }
 
 export interface RegionalMapView {
@@ -199,10 +238,25 @@ export function deriveLocalMap(state: GameState, index: ContentIndex): LocalMapV
     ...FOOTPRINTS[mark.kind],
   }))
 
+  const water = destination.localMap?.water
+  const layout: LocalQuarterLayout =
+    water?.kind === 'river' ? 'river' : water?.kind === 'sea' ? 'coastal' : 'highland'
   return {
     destination: { id: destination.id, name: destination.name, kind: destination.kind },
     marks,
     buildings,
+    layout,
+    ...(water
+      ? {
+          water: {
+            kind: water.kind,
+            name: water.name,
+            shape: water.shape.map((point) => ({ x: point.x, y: point.y })),
+            outline: smoothClosedPath(water.shape),
+            smoothShape: smoothClosedShape(water.shape),
+          },
+        }
+      : {}),
   }
 }
 
@@ -433,9 +487,7 @@ export function deriveMapScale(state: GameState, index: ContentIndex): MapScaleV
     const length = pathLength(routePoints(route, index))
     if (length < 0.25) continue
     leagues.push(route.distance / length)
-    const planned = Math.min(
-      ...route.modes.map((mode) => plannedDays(state, route, mode)),
-    )
+    const planned = Math.min(...route.modes.map((mode) => plannedDays(state, route, mode)))
     days.push(planned / length)
   }
   const barUnits = 10
@@ -545,10 +597,7 @@ export interface TravelMapView {
  * The day-by-day position on the crossing, drawn over the same projected coast as
  * every other map. Progress is by authored days, not by a guessed speed.
  */
-export function deriveTravelMap(
-  state: GameState,
-  index: ContentIndex,
-): TravelMapView | null {
+export function deriveTravelMap(state: GameState, index: ContentIndex): TravelMapView | null {
   const journey = state.narrative.journey
   if (!journey) return null
   const route = index.routes.get(journey.route)
@@ -566,15 +615,11 @@ export function deriveTravelMap(
   const total = Math.max(1, journey.arrivesAt - journey.departedAt)
   const elapsed = Math.min(total, Math.max(0, state.calendar.day - journey.departedAt))
   const progress = elapsed / total
-  const waypoints = reversed
-    ? [...(route.waypoints ?? [])].reverse()
-    : (route.waypoints ?? [])
+  const waypoints = reversed ? [...(route.waypoints ?? [])].reverse() : (route.waypoints ?? [])
   const stops = waypoints.map((waypoint) => {
     const after = reversed ? total - waypoint.afterDays : waypoint.afterDays
     const day = Math.min(total, Math.max(0, after))
-    const point = waypoint.geo
-      ? project(waypoint.geo)
-      : pointAlong(points, day / total)
+    const point = waypoint.geo ? project(waypoint.geo) : pointAlong(points, day / total)
     return {
       id: waypoint.id,
       name: waypoint.name,

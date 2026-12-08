@@ -10,12 +10,7 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { buildContentIndex, type ContentIndex } from '../src/engine/content'
-import {
-  formatTrace,
-  runScenario,
-  type Scenario,
-  type ScenarioResult,
-} from '../src/engine/testing'
+import { formatTrace, runScenario, type Scenario, type ScenarioResult } from '../src/engine/testing'
 import { loadPacks } from './content-lint'
 
 export const SCENARIO_ROOT = join(process.cwd(), 'src', 'engine', 'scenarios')

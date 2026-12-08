@@ -47,17 +47,17 @@ opened full size again after it was filed.
 
 ## What changed in this pass
 
-| Plate | What was wrong | What it is now |
-| --- | --- | --- |
-| `cyprus-copper-board` | A pale board with a pen, cropped so it read as a clipboard | Two hands holding a notched wooden tally stick before three clay jars |
-| `knossos-record` | Shelves of bound books, a glazed window, T-shirts, a pen | A scribe on a low bench cutting marks into a round clay tablet with a bone stylus, basket at his knee |
-| `mycena-grave` | Modern bandeau tops and short skirts, a villa with tiled roof and windows, a signature | Two women in woven dresses and shawls with clay cups inside a low limestone enclosure |
-| `ugarit-cloth-settle` | A horizontal bench loom with a beater — an Iron Age loom | An upright warp-weighted loom with clay weights, the weaver on a stone bench |
-| `belet-offering-mat` | Polished apples, citrus and waxed fruit | Barley loaves, olives, dates, pomegranates, grapes and a votive figurine |
-| `opening-oil` | Blue-painted doors and tiled roofs, sugar-cube-like objects, a pen on a board | A stone wall, two red-banded jars, cut silver pieces and a stylus on clay |
-| `cyprus-kinyras` | Oiled torso, studded bandolier, slicked 1950s cut | A clothed broker in a bone-pinned tunic and rope sash, hand on an ingot |
-| `hannu` (portrait) | A striped collar band and clay painted as grey stones | A plain slit neckline with a red border and two cords; brief rewritten to match the paint |
-| `yada` (portrait) | Tablets scored with marks that read as letters | A stack of blank unmarked tablets; brief rewritten to match the paint |
+| Plate                 | What was wrong                                                                         | What it is now                                                                                        |
+| --------------------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `cyprus-copper-board` | A pale board with a pen, cropped so it read as a clipboard                             | Two hands holding a notched wooden tally stick before three clay jars                                 |
+| `knossos-record`      | Shelves of bound books, a glazed window, T-shirts, a pen                               | A scribe on a low bench cutting marks into a round clay tablet with a bone stylus, basket at his knee |
+| `mycena-grave`        | Modern bandeau tops and short skirts, a villa with tiled roof and windows, a signature | Two women in woven dresses and shawls with clay cups inside a low limestone enclosure                 |
+| `ugarit-cloth-settle` | A horizontal bench loom with a beater — an Iron Age loom                               | An upright warp-weighted loom with clay weights, the weaver on a stone bench                          |
+| `belet-offering-mat`  | Polished apples, citrus and waxed fruit                                                | Barley loaves, olives, dates, pomegranates, grapes and a votive figurine                              |
+| `opening-oil`         | Blue-painted doors and tiled roofs, sugar-cube-like objects, a pen on a board          | A stone wall, two red-banded jars, cut silver pieces and a stylus on clay                             |
+| `cyprus-kinyras`      | Oiled torso, studded bandolier, slicked 1950s cut                                      | A clothed broker in a bone-pinned tunic and rope sash, hand on an ingot                               |
+| `hannu` (portrait)    | A striped collar band and clay painted as grey stones                                  | A plain slit neckline with a red border and two cords; brief rewritten to match the paint             |
+| `yada` (portrait)     | Tablets scored with marks that read as letters                                         | A stack of blank unmarked tablets; brief rewritten to match the paint                                 |
 
 The broker's descendant in Cyprus was also renamed: he was the second person called
 Kinyras, so the People list showed one name twice. He is now **Pygmalion**, with his id,
@@ -123,49 +123,49 @@ not passed.
 
 ## Every portrait — per-plate verdict
 
-| Portrait | Verdict |
-| --- | --- |
-| Abiram | Pass — clothed porter, rope belt, basket of tablets at the hip |
-| Ada | Pass |
-| Agamemnon | Pass |
-| Ahat-milku | Pass |
-| Amat | Pass |
-| Amnit | Pass — regenerated: the horn-like spikes are gone, the balance is wood with clay pans |
-| Anna | Pass |
-| Ariadne | Pass |
-| Baal-yaton | Pass — regenerated through `pnpm art:prompt`: sleeveless tunic, bone toggle, striped shawl, staff, no buttons |
-| Belet | Pass |
-| Dorieus | Residual — regenerated twice: buckle and ships gone, three chest fastenings remain (route in `docs/ASSETS.md`) |
-| Echephron | Residual — the "clay tablets" are painted as grey lumps, and the collar has a piped edge |
-| Elektra | Residual — the dress has short sleeves that read as a T-shirt |
-| Hannu | Residual — the neckline is now plain, but the lump of clay reads hard-edged, like a stone |
-| Huzziya | Residual — metal eyelets on the cloak tie; corner signature |
-| Iason | Residual — background boats carry two masts each |
-| Ili | Pass — the fauxhawk is gone |
-| Ilu-habdu | Pass |
-| Iphigenia | Pass — brief corrected to the grain bowl she actually carries |
-| Karpathos | Residual — riveted shoulder pad, oiled heroic torso, corner signature |
-| Kinyras (broker) | Pass |
-| Klymene | Pass |
-| Klymenos | Residual — tally tags and tablet stack painted as wooden boards with pseudo-writing |
-| Kore | Pass — sleeveless shawl over a shift; residual: the tally reads as a wooden board |
-| Kupanta | Residual — the felt cap is a very tall cone with a narrow brim; he holds two baskets |
-| Melantho | Pass at review size — residual: the linen tunic under the apron has short set-in sleeves |
-| Minos | Pass |
-| Nebet | Residual — two braids, and the blouse reads faintly like a fringed modern top |
-| Nestor | Pass — regenerated alone in frame, plain wall, staff and seal ring; the buttoned attendant is gone |
-| Phaedra | Pass |
-| Pygmalion | Pass — renamed from the second Kinyras |
-| Qart | Pass — rope over the shoulder, both hands on it (brief corrected) |
-| Shapshu | Pass — brief corrected to the wooden toggle; residual: the tablets read as boards |
-| Shipti | Pass |
-| Sibtu | Pass |
-| Sido | Pass |
-| Teshub-milku | Residual — the conical felt cap is painted with a narrow brim |
-| Thrasymedes | Residual — brimmed helmet; the shield boss is painted shiny |
-| Tiro | Residual — two-masted background rig; hair grown to the nape under a knotted head-band |
-| Tudhaliya | Pass |
-| Yada | Pass — regenerated with blank unmarked tablets |
+| Portrait         | Verdict                                                                                                        |
+| ---------------- | -------------------------------------------------------------------------------------------------------------- |
+| Abiram           | Pass — clothed porter, rope belt, basket of tablets at the hip                                                 |
+| Ada              | Pass                                                                                                           |
+| Agamemnon        | Pass                                                                                                           |
+| Ahat-milku       | Pass                                                                                                           |
+| Amat             | Pass                                                                                                           |
+| Amnit            | Pass — regenerated: the horn-like spikes are gone, the balance is wood with clay pans                          |
+| Anna             | Pass                                                                                                           |
+| Ariadne          | Pass                                                                                                           |
+| Baal-yaton       | Pass — regenerated through `pnpm art:prompt`: sleeveless tunic, bone toggle, striped shawl, staff, no buttons  |
+| Belet            | Pass                                                                                                           |
+| Dorieus          | Residual — regenerated twice: buckle and ships gone, three chest fastenings remain (route in `docs/ASSETS.md`) |
+| Echephron        | Residual — the "clay tablets" are painted as grey lumps, and the collar has a piped edge                       |
+| Elektra          | Residual — the dress has short sleeves that read as a T-shirt                                                  |
+| Hannu            | Residual — the neckline is now plain, but the lump of clay reads hard-edged, like a stone                      |
+| Huzziya          | Residual — metal eyelets on the cloak tie; corner signature                                                    |
+| Iason            | Residual — background boats carry two masts each                                                               |
+| Ili              | Pass — the fauxhawk is gone                                                                                    |
+| Ilu-habdu        | Pass                                                                                                           |
+| Iphigenia        | Pass — brief corrected to the grain bowl she actually carries                                                  |
+| Karpathos        | Residual — riveted shoulder pad, oiled heroic torso, corner signature                                          |
+| Kinyras (broker) | Pass                                                                                                           |
+| Klymene          | Pass                                                                                                           |
+| Klymenos         | Residual — tally tags and tablet stack painted as wooden boards with pseudo-writing                            |
+| Kore             | Pass — sleeveless shawl over a shift; residual: the tally reads as a wooden board                              |
+| Kupanta          | Residual — the felt cap is a very tall cone with a narrow brim; he holds two baskets                           |
+| Melantho         | Pass at review size — residual: the linen tunic under the apron has short set-in sleeves                       |
+| Minos            | Pass                                                                                                           |
+| Nebet            | Residual — two braids, and the blouse reads faintly like a fringed modern top                                  |
+| Nestor           | Pass — regenerated alone in frame, plain wall, staff and seal ring; the buttoned attendant is gone             |
+| Phaedra          | Pass                                                                                                           |
+| Pygmalion        | Pass — renamed from the second Kinyras                                                                         |
+| Qart             | Pass — rope over the shoulder, both hands on it (brief corrected)                                              |
+| Shapshu          | Pass — brief corrected to the wooden toggle; residual: the tablets read as boards                              |
+| Shipti           | Pass                                                                                                           |
+| Sibtu            | Pass                                                                                                           |
+| Sido             | Pass                                                                                                           |
+| Teshub-milku     | Residual — the conical felt cap is painted with a narrow brim                                                  |
+| Thrasymedes      | Residual — brimmed helmet; the shield boss is painted shiny                                                    |
+| Tiro             | Residual — two-masted background rig; hair grown to the nape under a knotted head-band                         |
+| Tudhaliya        | Pass                                                                                                           |
+| Yada             | Pass — regenerated with blank unmarked tablets                                                                 |
 
 Role check: all seventeen women were matched against their role data — smith and workshop
 owner, water seller, merchant, bread seller, palace runner, temple singer, gate and temple
@@ -180,222 +180,222 @@ temples, workshops, harbours, goods, inn interiors, travel beats, world views, a
 beat art for the Belet, Shipti, Sibtu, Hannu and Yada scenes. Default verdict is "pass at
 review size"; special verdicts are named.
 
-| Plate | Verdict |
-| --- | --- |
-| `belet-altar-fire` | Pass at review size |
-| `belet-cup-pour` | Pass — tight crop; fingers merge slightly against the bowl rim |
-| `belet-doorway` | Pass at review size |
-| `belet-drum` | Pass at review size |
-| `belet-folded-cloth` | Pass at review size |
-| `belet-incense` | Pass at review size |
-| `belet-lamp-trim` | Pass at review size |
-| `belet-lamp` | Pass at review size |
-| `belet-offering-mat` | Fixed this pass — see the table above |
-| `belet-oil-jars` | Pass at review size |
-| `belet-threshold-still` | Pass at review size |
-| `belet-wall` | Pass at review size |
-| `belet-wine-jar` | Pass at review size |
-| `byblos-harbour` | Pass at review size |
-| `byblos-hero` | Pass at review size |
-| `byblos-landing-clerk` | Pass at review size |
-| `byblos-market` | Pass at review size |
-| `byblos-quarter` | Pass at review size |
-| `byblos-temple` | Pass at review size |
-| `cyprus-ada` | Pass at review size |
-| `cyprus-arrival` | Pass at review size |
-| `cyprus-copper-board` | Fixed this pass — see the table above |
-| `cyprus-copper-ingots` | Pass at review size |
-| `cyprus-good-copper` | Pass — beam balance and oxhide ingots |
-| `cyprus-good-grain` | Pass at review size |
-| `cyprus-good-incense` | Pass at review size |
-| `cyprus-good-olive-oil` | Pass at review size |
-| `cyprus-good-pottery` | Pass at review size |
-| `cyprus-good-textile` | Pass at review size |
-| `cyprus-good-tin` | Pass at review size |
-| `cyprus-inn-interior` | Pass at review size |
-| `cyprus-inn-room-detail` | Residual: the folded bedding reads as a modern duvet stack; platform, plaster dado and jug are right |
-| `cyprus-inn` | Pass at review size |
-| `cyprus-kinyras` | Fixed this pass — see the table above |
-| `cyprus-landing` | Pass at review size |
-| `cyprus-night` | Pass at review size |
-| `cyprus-shipti` | Pass at review size |
-| `cyprus-smithy` | Pass at review size |
-| `cyprus-yard` | Pass at review size |
-| `good-bronze` | Pass at review size |
-| `good-cedar` | Pass at review size |
-| `good-copper` | Pass at review size |
-| `good-grain` | Pass at review size |
-| `good-incense` | Pass at review size |
-| `good-olive-oil` | Pass at review size |
-| `good-palace-seal` | Pass at review size |
-| `good-pottery` | Pass at review size |
-| `good-sibtu-cloth` | Pass at review size |
-| `good-silver` | Pass at review size |
-| `good-textile` | Pass at review size |
-| `good-tin` | Pass at review size |
-| `good-wine` | Pass at review size |
-| `hannu-baskets` | Pass at review size |
-| `hannu-board-down` | Pass at review size |
-| `hannu-board` | Pass at review size |
-| `hannu-bread` | Pass at review size |
-| `hannu-gate` | Pass at review size |
-| `hannu-lamp` | Pass at review size |
-| `hannu-reed` | Pass at review size |
-| `hannu-seal` | Pass at review size |
-| `hannu-sealed` | Pass — sealed clay tablet, cord impression |
-| `hannu-shadow` | Pass at review size |
-| `hannu-signs` | Pass — wedge marks read as cuneiform, no Latin lettering |
-| `hannu-tablet` | Pass — wedge marks on unfired clay |
-| `hattusa-archive` | Pass at review size |
-| `hattusa-court` | Pass at review size |
-| `hattusa-hero` | Pass at review size |
-| `hattusa-market` | Pass at review size |
-| `hattusa-palace` | Pass at review size |
-| `hattusa-temple` | Pass at review size |
-| `kadesh-barracks` | Pass at review size |
-| `kadesh-ford-low` | Pass at review size |
-| `kadesh-ford` | Pass at review size |
-| `kadesh-gate` | Pass at review size |
-| `kadesh-hero` | Pass at review size |
-| `kadesh-market` | Pass at review size |
-| `knossos-hero` | Pass at review size |
-| `knossos-market` | Pass at review size |
-| `knossos-palace` | Pass at review size |
-| `knossos-record` | Fixed this pass — see the table above |
-| `knossos-shrine` | Pass at review size |
-| `knossos-workshop` | Pass at review size |
-| `land-cyprus` | Pass at review size |
-| `land-levant` | Pass at review size |
-| `mycena-court` | Pass at review size |
-| `mycena-gate` | Pass at review size |
-| `mycena-grave` | Fixed this pass — see the table above |
-| `mycena-hero` | Pass at review size |
-| `mycena-market` | Pass at review size |
-| `mycena-workshop` | Pass at review size |
-| `mycenae-megaron` | Pass at review size |
-| `opening-oil` | Fixed this pass — see the table above |
-| `opening-unloading` | Pass at review size |
-| `prologue-arrival` | Pass at review size |
-| `prologue-bronze` | Pass — beam balance with two pans |
-| `prologue-gate` | Pass at review size |
-| `prologue-purse` | Pass at review size |
-| `prologue-temple` | Pass at review size |
-| `pylos-archive` | Pass at review size |
-| `pylos-harbour` | Pass at review size |
-| `pylos-hero` | Pass at review size |
-| `pylos-landing` | Pass at review size |
-| `pylos-palace` | Pass at review size |
-| `pylos-temple` | Pass at review size |
-| `rhodes-harbour` | Pass at review size |
-| `rhodes-hero` | Pass at review size |
-| `rhodes-market` | Pass at review size |
-| `rhodes-ropewalk` | Pass at review size |
-| `rhodes-shrine` | Pass at review size |
-| `rhodes-yard` | Pass at review size |
-| `shipti-cord` | Pass at review size |
-| `shipti-door` | Pass at review size |
-| `shipti-mend-net` | Pass at review size |
-| `shipti-net-idle` | Pass at review size |
-| `shipti-net-knot` | Pass at review size |
-| `shipti-net-lap` | Pass at review size |
-| `shipti-pour` | Pass at review size |
-| `shipti-sealed` | Pass at review size |
-| `shipti-shelf-cloth` | Pass at review size |
-| `shipti-shelf-seal` | Pass — clay bulla with a cord, not a coin |
-| `shipti-shelf` | Pass at review size |
-| `shipti-stools` | Pass at review size |
-| `shipti-tablet-bench` | Pass at review size |
-| `shipti-thread` | Pass at review size |
-| `sibtu-after-chest` | Pass at review size |
-| `sibtu-after-loom` | Pass at review size |
-| `sibtu-after-room` | Pass at review size |
-| `sibtu-again-loom` | Pass at review size |
-| `sibtu-again-stool` | Pass at review size |
-| `sibtu-amends-hand` | Pass at review size |
-| `sibtu-greet-loom` | Pass at review size |
-| `sibtu-help-cord` | Pass at review size |
-| `sibtu-kept-door` | Pass at review size |
-| `sibtu-missing-table` | Pass at review size |
-| `sibtu-need-loom` | Pass at review size |
-| `sibtu-need-warp` | Pass at review size |
-| `sibtu-news-shuttle` | Pass at review size |
-| `sibtu-news-wall` | Pass at review size |
-| `sibtu-refusal-lap` | Pass at review size |
-| `sibtu-settled-silver` | Pass at review size |
-| `sibtu-story-warp` | Pass at review size |
-| `travel-bread-boy` | Pass at review size |
-| `travel-cargo-lashing` | Pass at review size |
-| `travel-cargo-over-side` | Pass at review size |
-| `travel-child-stern` | Residual: the woman’s face is painted as a modern European; the bound rods read as arrows |
-| `travel-crew-bow` | Pass at review size |
-| `travel-empty-sea` | Pass at review size |
-| `travel-fishing-hull` | Pass at review size |
-| `travel-harbor-prayer` | Pass at review size |
-| `travel-headland-light` | Pass at review size |
-| `travel-master-pays` | Pass at review size |
-| `travel-night-watch` | Pass at review size |
-| `travel-passenger` | Pass at review size |
-| `travel-patrol-hail` | Pass at review size |
-| `travel-patrol-leaving` | Pass at review size |
-| `travel-patrol-speaker` | Pass at review size |
-| `travel-seasick` | Pass at review size |
-| `travel-squall` | Pass at review size |
-| `travel-toll-silver` | Pass at review size |
-| `travel-two-boats` | Pass at review size |
-| `travel-water-jar-caught` | Pass at review size |
-| `travel-water-jar` | Pass at review size |
-| `travel-wet-rope` | Pass at review size |
-| `travel-wind-gesture` | Pass at review size |
-| `travel-words` | Pass at review size |
-| `travel-work-passage` | Pass at review size |
-| `travel-wreckage` | Pass at review size |
-| `ugarit-amnit` | Residual: modern makeup; the tablet is held like a bar of soap |
-| `ugarit-archive` | Pass at review size |
-| `ugarit-belet` | Residual: modern makeup and plucked brows on the singer |
-| `ugarit-cloth-after` | Pass at review size |
-| `ugarit-cloth-amends` | Pass at review size |
-| `ugarit-cloth-kept` | Pass at review size |
-| `ugarit-cloth-missing` | Pass at review size |
-| `ugarit-cloth-refused` | Pass at review size |
-| `ugarit-cloth-settle` | Fixed this pass; residual: the dress carries a row of small buttons and soft shoes |
-| `ugarit-cloth-settled` | Pass at review size |
-| `ugarit-cloth-table` | Pass at review size |
-| `ugarit-cloth-tied` | Pass at review size |
-| `ugarit-hannu` | Pass at review size |
-| `ugarit-harbour` | Pass at review size |
-| `ugarit-high` | Pass at review size |
-| `ugarit-market` | Pass at review size |
-| `ugarit-mole` | Pass at review size |
-| `ugarit-night` | Pass at review size |
-| `ugarit-palace-gate` | Pass at review size |
-| `ugarit-palace-hall` | Pass at review size |
-| `ugarit-sibtu` | Pass at review size |
-| `ugarit-temple` | Pass at review size |
-| `ugarit-tiro` | Pass at review size |
-| `ugarit-workshops` | Pass at review size |
-| `ugarit-yada` | Pass at review size |
-| `world-abu-simbel` | Pass at review size |
-| `world-anyang` | Pass at review size |
-| `world-chogha-zanbil` | Pass at review size |
-| `world-dur-kurigalzu` | Pass at review size |
-| `world-enkomi` | Pass at review size |
-| `world-giza` | Pass — cased pyramids and flood plain |
-| `world-hattusa` | Pass at review size |
-| `world-karnak` | Pass at review size |
-| `world-mohenjo-daro` | Pass — mud-brick wall field, no excavation equipment |
-| `world-mycenae` | Pass at review size |
-| `yada-basket` | Pass at review size |
-| `yada-board` | Pass at review size |
-| `yada-cord` | Pass at review size |
-| `yada-door` | Pass at review size |
-| `yada-face-down` | Pass — tablet and wooden roller on a bench |
-| `yada-line` | Pass — incised marks on clay |
-| `yada-reed` | Pass at review size |
-| `yada-seal` | Pass at review size |
-| `yada-shelves` | Pass — stacked tablets read as planks at thumbnail size |
-| `yada-signs` | Pass — close view of wedge marks |
-| `yada-tablet-stack` | Pass — stacked tablets read as planks at thumbnail size |
-| `yada-tablet` | Pass — flat clay tablet; reads as a board at thumbnail size only |
+| Plate                     | Verdict                                                                                              |
+| ------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `belet-altar-fire`        | Pass at review size                                                                                  |
+| `belet-cup-pour`          | Pass — tight crop; fingers merge slightly against the bowl rim                                       |
+| `belet-doorway`           | Pass at review size                                                                                  |
+| `belet-drum`              | Pass at review size                                                                                  |
+| `belet-folded-cloth`      | Pass at review size                                                                                  |
+| `belet-incense`           | Pass at review size                                                                                  |
+| `belet-lamp-trim`         | Pass at review size                                                                                  |
+| `belet-lamp`              | Pass at review size                                                                                  |
+| `belet-offering-mat`      | Fixed this pass — see the table above                                                                |
+| `belet-oil-jars`          | Pass at review size                                                                                  |
+| `belet-threshold-still`   | Pass at review size                                                                                  |
+| `belet-wall`              | Pass at review size                                                                                  |
+| `belet-wine-jar`          | Pass at review size                                                                                  |
+| `byblos-harbour`          | Pass at review size                                                                                  |
+| `byblos-hero`             | Pass at review size                                                                                  |
+| `byblos-landing-clerk`    | Pass at review size                                                                                  |
+| `byblos-market`           | Pass at review size                                                                                  |
+| `byblos-quarter`          | Pass at review size                                                                                  |
+| `byblos-temple`           | Pass at review size                                                                                  |
+| `cyprus-ada`              | Pass at review size                                                                                  |
+| `cyprus-arrival`          | Pass at review size                                                                                  |
+| `cyprus-copper-board`     | Fixed this pass — see the table above                                                                |
+| `cyprus-copper-ingots`    | Pass at review size                                                                                  |
+| `cyprus-good-copper`      | Pass — beam balance and oxhide ingots                                                                |
+| `cyprus-good-grain`       | Pass at review size                                                                                  |
+| `cyprus-good-incense`     | Pass at review size                                                                                  |
+| `cyprus-good-olive-oil`   | Pass at review size                                                                                  |
+| `cyprus-good-pottery`     | Pass at review size                                                                                  |
+| `cyprus-good-textile`     | Pass at review size                                                                                  |
+| `cyprus-good-tin`         | Pass at review size                                                                                  |
+| `cyprus-inn-interior`     | Pass at review size                                                                                  |
+| `cyprus-inn-room-detail`  | Residual: the folded bedding reads as a modern duvet stack; platform, plaster dado and jug are right |
+| `cyprus-inn`              | Pass at review size                                                                                  |
+| `cyprus-kinyras`          | Fixed this pass — see the table above                                                                |
+| `cyprus-landing`          | Pass at review size                                                                                  |
+| `cyprus-night`            | Pass at review size                                                                                  |
+| `cyprus-shipti`           | Pass at review size                                                                                  |
+| `cyprus-smithy`           | Pass at review size                                                                                  |
+| `cyprus-yard`             | Pass at review size                                                                                  |
+| `good-bronze`             | Pass at review size                                                                                  |
+| `good-cedar`              | Pass at review size                                                                                  |
+| `good-copper`             | Pass at review size                                                                                  |
+| `good-grain`              | Pass at review size                                                                                  |
+| `good-incense`            | Pass at review size                                                                                  |
+| `good-olive-oil`          | Pass at review size                                                                                  |
+| `good-palace-seal`        | Pass at review size                                                                                  |
+| `good-pottery`            | Pass at review size                                                                                  |
+| `good-sibtu-cloth`        | Pass at review size                                                                                  |
+| `good-silver`             | Pass at review size                                                                                  |
+| `good-textile`            | Pass at review size                                                                                  |
+| `good-tin`                | Pass at review size                                                                                  |
+| `good-wine`               | Pass at review size                                                                                  |
+| `hannu-baskets`           | Pass at review size                                                                                  |
+| `hannu-board-down`        | Pass at review size                                                                                  |
+| `hannu-board`             | Pass at review size                                                                                  |
+| `hannu-bread`             | Pass at review size                                                                                  |
+| `hannu-gate`              | Pass at review size                                                                                  |
+| `hannu-lamp`              | Pass at review size                                                                                  |
+| `hannu-reed`              | Pass at review size                                                                                  |
+| `hannu-seal`              | Pass at review size                                                                                  |
+| `hannu-sealed`            | Pass — sealed clay tablet, cord impression                                                           |
+| `hannu-shadow`            | Pass at review size                                                                                  |
+| `hannu-signs`             | Pass — wedge marks read as cuneiform, no Latin lettering                                             |
+| `hannu-tablet`            | Pass — wedge marks on unfired clay                                                                   |
+| `hattusa-archive`         | Pass at review size                                                                                  |
+| `hattusa-court`           | Pass at review size                                                                                  |
+| `hattusa-hero`            | Pass at review size                                                                                  |
+| `hattusa-market`          | Pass at review size                                                                                  |
+| `hattusa-palace`          | Pass at review size                                                                                  |
+| `hattusa-temple`          | Pass at review size                                                                                  |
+| `kadesh-barracks`         | Pass at review size                                                                                  |
+| `kadesh-ford-low`         | Pass at review size                                                                                  |
+| `kadesh-ford`             | Pass at review size                                                                                  |
+| `kadesh-gate`             | Pass at review size                                                                                  |
+| `kadesh-hero`             | Pass at review size                                                                                  |
+| `kadesh-market`           | Pass at review size                                                                                  |
+| `knossos-hero`            | Pass at review size                                                                                  |
+| `knossos-market`          | Pass at review size                                                                                  |
+| `knossos-palace`          | Pass at review size                                                                                  |
+| `knossos-record`          | Fixed this pass — see the table above                                                                |
+| `knossos-shrine`          | Pass at review size                                                                                  |
+| `knossos-workshop`        | Pass at review size                                                                                  |
+| `land-cyprus`             | Pass at review size                                                                                  |
+| `land-levant`             | Pass at review size                                                                                  |
+| `mycena-court`            | Pass at review size                                                                                  |
+| `mycena-gate`             | Pass at review size                                                                                  |
+| `mycena-grave`            | Fixed this pass — see the table above                                                                |
+| `mycena-hero`             | Pass at review size                                                                                  |
+| `mycena-market`           | Pass at review size                                                                                  |
+| `mycena-workshop`         | Pass at review size                                                                                  |
+| `mycenae-megaron`         | Pass at review size                                                                                  |
+| `opening-oil`             | Fixed this pass — see the table above                                                                |
+| `opening-unloading`       | Pass at review size                                                                                  |
+| `prologue-arrival`        | Pass at review size                                                                                  |
+| `prologue-bronze`         | Pass — beam balance with two pans                                                                    |
+| `prologue-gate`           | Pass at review size                                                                                  |
+| `prologue-purse`          | Pass at review size                                                                                  |
+| `prologue-temple`         | Pass at review size                                                                                  |
+| `pylos-archive`           | Pass at review size                                                                                  |
+| `pylos-harbour`           | Pass at review size                                                                                  |
+| `pylos-hero`              | Pass at review size                                                                                  |
+| `pylos-landing`           | Pass at review size                                                                                  |
+| `pylos-palace`            | Pass at review size                                                                                  |
+| `pylos-temple`            | Pass at review size                                                                                  |
+| `rhodes-harbour`          | Pass at review size                                                                                  |
+| `rhodes-hero`             | Pass at review size                                                                                  |
+| `rhodes-market`           | Pass at review size                                                                                  |
+| `rhodes-ropewalk`         | Pass at review size                                                                                  |
+| `rhodes-shrine`           | Pass at review size                                                                                  |
+| `rhodes-yard`             | Pass at review size                                                                                  |
+| `shipti-cord`             | Pass at review size                                                                                  |
+| `shipti-door`             | Pass at review size                                                                                  |
+| `shipti-mend-net`         | Pass at review size                                                                                  |
+| `shipti-net-idle`         | Pass at review size                                                                                  |
+| `shipti-net-knot`         | Pass at review size                                                                                  |
+| `shipti-net-lap`          | Pass at review size                                                                                  |
+| `shipti-pour`             | Pass at review size                                                                                  |
+| `shipti-sealed`           | Pass at review size                                                                                  |
+| `shipti-shelf-cloth`      | Pass at review size                                                                                  |
+| `shipti-shelf-seal`       | Pass — clay bulla with a cord, not a coin                                                            |
+| `shipti-shelf`            | Pass at review size                                                                                  |
+| `shipti-stools`           | Pass at review size                                                                                  |
+| `shipti-tablet-bench`     | Pass at review size                                                                                  |
+| `shipti-thread`           | Pass at review size                                                                                  |
+| `sibtu-after-chest`       | Pass at review size                                                                                  |
+| `sibtu-after-loom`        | Pass at review size                                                                                  |
+| `sibtu-after-room`        | Pass at review size                                                                                  |
+| `sibtu-again-loom`        | Pass at review size                                                                                  |
+| `sibtu-again-stool`       | Pass at review size                                                                                  |
+| `sibtu-amends-hand`       | Pass at review size                                                                                  |
+| `sibtu-greet-loom`        | Pass at review size                                                                                  |
+| `sibtu-help-cord`         | Pass at review size                                                                                  |
+| `sibtu-kept-door`         | Pass at review size                                                                                  |
+| `sibtu-missing-table`     | Pass at review size                                                                                  |
+| `sibtu-need-loom`         | Pass at review size                                                                                  |
+| `sibtu-need-warp`         | Pass at review size                                                                                  |
+| `sibtu-news-shuttle`      | Pass at review size                                                                                  |
+| `sibtu-news-wall`         | Pass at review size                                                                                  |
+| `sibtu-refusal-lap`       | Pass at review size                                                                                  |
+| `sibtu-settled-silver`    | Pass at review size                                                                                  |
+| `sibtu-story-warp`        | Pass at review size                                                                                  |
+| `travel-bread-boy`        | Pass at review size                                                                                  |
+| `travel-cargo-lashing`    | Pass at review size                                                                                  |
+| `travel-cargo-over-side`  | Pass at review size                                                                                  |
+| `travel-child-stern`      | Residual: the woman’s face is painted as a modern European; the bound rods read as arrows            |
+| `travel-crew-bow`         | Pass at review size                                                                                  |
+| `travel-empty-sea`        | Pass at review size                                                                                  |
+| `travel-fishing-hull`     | Pass at review size                                                                                  |
+| `travel-harbor-prayer`    | Pass at review size                                                                                  |
+| `travel-headland-light`   | Pass at review size                                                                                  |
+| `travel-master-pays`      | Pass at review size                                                                                  |
+| `travel-night-watch`      | Pass at review size                                                                                  |
+| `travel-passenger`        | Pass at review size                                                                                  |
+| `travel-patrol-hail`      | Pass at review size                                                                                  |
+| `travel-patrol-leaving`   | Pass at review size                                                                                  |
+| `travel-patrol-speaker`   | Pass at review size                                                                                  |
+| `travel-seasick`          | Pass at review size                                                                                  |
+| `travel-squall`           | Pass at review size                                                                                  |
+| `travel-toll-silver`      | Pass at review size                                                                                  |
+| `travel-two-boats`        | Pass at review size                                                                                  |
+| `travel-water-jar-caught` | Pass at review size                                                                                  |
+| `travel-water-jar`        | Pass at review size                                                                                  |
+| `travel-wet-rope`         | Pass at review size                                                                                  |
+| `travel-wind-gesture`     | Pass at review size                                                                                  |
+| `travel-words`            | Pass at review size                                                                                  |
+| `travel-work-passage`     | Pass at review size                                                                                  |
+| `travel-wreckage`         | Pass at review size                                                                                  |
+| `ugarit-amnit`            | Residual: modern makeup; the tablet is held like a bar of soap                                       |
+| `ugarit-archive`          | Pass at review size                                                                                  |
+| `ugarit-belet`            | Residual: modern makeup and plucked brows on the singer                                              |
+| `ugarit-cloth-after`      | Pass at review size                                                                                  |
+| `ugarit-cloth-amends`     | Pass at review size                                                                                  |
+| `ugarit-cloth-kept`       | Pass at review size                                                                                  |
+| `ugarit-cloth-missing`    | Pass at review size                                                                                  |
+| `ugarit-cloth-refused`    | Pass at review size                                                                                  |
+| `ugarit-cloth-settle`     | Fixed this pass; residual: the dress carries a row of small buttons and soft shoes                   |
+| `ugarit-cloth-settled`    | Pass at review size                                                                                  |
+| `ugarit-cloth-table`      | Pass at review size                                                                                  |
+| `ugarit-cloth-tied`       | Pass at review size                                                                                  |
+| `ugarit-hannu`            | Pass at review size                                                                                  |
+| `ugarit-harbour`          | Pass at review size                                                                                  |
+| `ugarit-high`             | Pass at review size                                                                                  |
+| `ugarit-market`           | Pass at review size                                                                                  |
+| `ugarit-mole`             | Pass at review size                                                                                  |
+| `ugarit-night`            | Pass at review size                                                                                  |
+| `ugarit-palace-gate`      | Pass at review size                                                                                  |
+| `ugarit-palace-hall`      | Pass at review size                                                                                  |
+| `ugarit-sibtu`            | Pass at review size                                                                                  |
+| `ugarit-temple`           | Pass at review size                                                                                  |
+| `ugarit-tiro`             | Pass at review size                                                                                  |
+| `ugarit-workshops`        | Pass at review size                                                                                  |
+| `ugarit-yada`             | Pass at review size                                                                                  |
+| `world-abu-simbel`        | Pass at review size                                                                                  |
+| `world-anyang`            | Pass at review size                                                                                  |
+| `world-chogha-zanbil`     | Pass at review size                                                                                  |
+| `world-dur-kurigalzu`     | Pass at review size                                                                                  |
+| `world-enkomi`            | Pass at review size                                                                                  |
+| `world-giza`              | Pass — cased pyramids and flood plain                                                                |
+| `world-hattusa`           | Pass at review size                                                                                  |
+| `world-karnak`            | Pass at review size                                                                                  |
+| `world-mohenjo-daro`      | Pass — mud-brick wall field, no excavation equipment                                                 |
+| `world-mycenae`           | Pass at review size                                                                                  |
+| `yada-basket`             | Pass at review size                                                                                  |
+| `yada-board`              | Pass at review size                                                                                  |
+| `yada-cord`               | Pass at review size                                                                                  |
+| `yada-door`               | Pass at review size                                                                                  |
+| `yada-face-down`          | Pass — tablet and wooden roller on a bench                                                           |
+| `yada-line`               | Pass — incised marks on clay                                                                         |
+| `yada-reed`               | Pass at review size                                                                                  |
+| `yada-seal`               | Pass at review size                                                                                  |
+| `yada-shelves`            | Pass — stacked tablets read as planks at thumbnail size                                              |
+| `yada-signs`              | Pass — close view of wedge marks                                                                     |
+| `yada-tablet-stack`       | Pass — stacked tablets read as planks at thumbnail size                                              |
+| `yada-tablet`             | Pass — flat clay tablet; reads as a board at thumbnail size only                                     |
 
 ## What the model will not do, and how to fix it later
 
@@ -452,4 +452,3 @@ read as planks at thumbnail size in `yada-shelves`, `yada-tablet-stack` and `yad
   plates were regenerated, two now pass, one is a named residual with a route.
 - What was not done: no crop or composite tool was installed, so the seven limitations
   stand as recorded; nothing was committed, pushed or merged.
-

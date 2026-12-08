@@ -18,11 +18,11 @@ the player never appears?
 
 ## Beats
 
-| # | Beat ID | Window | Conditions | Scene | Choices → effects | Next |
-|---|---|---|---|---|---|---|
-| 1 | `beat.intro` | | | `dlg.…` | | 2 |
-| 2 | | | | | | 3 / end |
-| 3 | | | | | | |
+| #   | Beat ID      | Window | Conditions | Scene   | Choices → effects | Next    |
+| --- | ------------ | ------ | ---------- | ------- | ----------------- | ------- |
+| 1   | `beat.intro` |        |            | `dlg.…` |                   | 2       |
+| 2   |              |        |            |         |                   | 3 / end |
+| 3   |              |        |            |         |                   |         |
 
 At least three beats. At least one beat must be reachable without the player present.
 
@@ -36,18 +36,18 @@ At least three beats. At least one beat must be reachable without the player pre
 
 ## Resolutions
 
-| State | Condition | World effect | Knowledge delivered |
-|---|---|---|---|
-| `resolved.helped` | | | |
-| `resolved.refused` | | | |
-| `resolved.offscreen` | | | |
+| State                | Condition | World effect | Knowledge delivered |
+| -------------------- | --------- | ------------ | ------------------- |
+| `resolved.helped`    |           |              |                     |
+| `resolved.refused`   |           |              |                     |
+| `resolved.offscreen` |           |              |                     |
 
 ## Failure states
 
-| State | Condition | Consequence | Successor |
-|---|---|---|---|
-| `failed.lost` | | | |
-| `failed.dead` | | | |
+| State         | Condition | Consequence | Successor |
+| ------------- | --------- | ----------- | --------- |
+| `failed.lost` |           |             |           |
+| `failed.dead` |           |             |           |
 
 ## Successor
 
@@ -79,9 +79,9 @@ how the player might learn of it later (rumor, letter, changed state).
 
 ## Test scenarios
 
-| Scenario | Path covered |
-|---|---|
-| `scenario.…` | intro → helped → resolution |
+| Scenario     | Path covered                        |
+| ------------ | ----------------------------------- |
+| `scenario.…` | intro → helped → resolution         |
 | `scenario.…` | intro → absent → off-screen failure |
 
 ## Author checklist

@@ -1,9 +1,6 @@
 {
   "version": 4,
-  "viewports": [
-    "1280",
-    "768"
-  ],
+  "viewports": ["1280", "768"],
   "destinationMaxPlaces": 7,
   "destinationMaxRoutes": 6,
   "marketMaxGoods": 10,
@@ -48,6 +45,12 @@
       "maxViewportHeights": {
         "768": 1.05,
         "1280": 1.05
+      }
+    },
+    "roads": {
+      "maxViewportHeights": {
+        "768": 1,
+        "1280": 1
       }
     }
   },

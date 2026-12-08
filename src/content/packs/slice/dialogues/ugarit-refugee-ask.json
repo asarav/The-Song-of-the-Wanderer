@@ -106,10 +106,7 @@
     "thanks": {
       "art": "art.ugarit.cloth-tied",
       "text": "\"Then I am owed,\" she says. \"What it fetches, when it is sold.\" She ties the cord tighter and does not look up. \"I will not forget it, and I will not mention it again.\"\n\nThe loom takes her back, and the street keeps its noise.",
-      "beatArt": [
-        "art.ugarit.cloth-tied",
-        "art.ugarit.sibtu-again-loom"
-      ],
+      "beatArt": ["art.ugarit.cloth-tied", "art.ugarit.sibtu-again-loom"],
       "choices": [
         {
           "text": "Take the bundle.",
@@ -152,9 +149,7 @@
     "refused": {
       "art": "art.ugarit.cloth-refused",
       "text": "\"No. Of course not.\" She cuts the cord with her thumbnail and starts folding the cloth back into the chest, and the room is very quiet.",
-      "beatArt": [
-        "art.ugarit.cloth-refused"
-      ],
+      "beatArt": ["art.ugarit.cloth-refused"],
       "choices": [
         {
           "text": "(Leave.)",

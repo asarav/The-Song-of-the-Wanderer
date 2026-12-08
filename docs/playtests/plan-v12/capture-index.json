@@ -1,0 +1,313 @@
+{
+  "generatedAt": "2026-12-08T16:03:11.100Z",
+  "entries": [
+    {
+      "file": "docs/playtests/plan-v12/live-cargo-1280.png",
+      "claim": "The cargo sheet renders the hold, weights and price hints.",
+      "surface": "cargo",
+      "width": 1280,
+      "run": "ui:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/live-cargo-768.png",
+      "claim": "The cargo sheet renders the hold, weights and price hints.",
+      "surface": "cargo",
+      "width": 768,
+      "run": "ui:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/live-characters-1280.png",
+      "claim": "The people sheet renders the roster and the character reading pane.",
+      "surface": "characters",
+      "width": 1280,
+      "run": "ui:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/live-characters-768.png",
+      "claim": "The people sheet renders the roster and the character reading pane.",
+      "surface": "characters",
+      "width": 768,
+      "run": "ui:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/live-crossing-1280.png",
+      "claim": "The crossing sheet renders its plan, chart and day choice.",
+      "surface": "crossing",
+      "width": 1280,
+      "run": "ui:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/live-crossing-768.png",
+      "claim": "The crossing sheet renders its plan, chart and day choice.",
+      "surface": "crossing",
+      "width": 768,
+      "run": "ui:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/live-journal-1280.png",
+      "claim": "The journal sheet renders its index and reading pane, with a clean console, network and page overflow.",
+      "surface": "journal",
+      "width": 1280,
+      "run": "ui:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/live-journal-768.png",
+      "claim": "The journal sheet renders its index and reading pane, with a clean console, network and page overflow.",
+      "surface": "journal",
+      "width": 768,
+      "run": "ui:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/live-map-1280.png",
+      "claim": "The map cockpit renders the quarter chart, HUD and sheet tabs from the shipped map data, with a clean console, network and page overflow.",
+      "surface": "map",
+      "width": 1280,
+      "run": "ui:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/live-map-768.png",
+      "claim": "The map cockpit renders the quarter chart, HUD and sheet tabs from the shipped map data, with a clean console, network and page overflow.",
+      "surface": "map",
+      "width": 768,
+      "run": "ui:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/live-market-1280.png",
+      "claim": "The market sheet, opened from the market building's card, renders its table and trade controls.",
+      "surface": "market",
+      "width": 1280,
+      "run": "manual-review"
+    },
+    {
+      "file": "docs/playtests/plan-v12/live-market-768.png",
+      "claim": "The market sheet renders its table and trade controls at the narrow width.",
+      "surface": "market",
+      "width": 768,
+      "run": "manual-review"
+    },
+    {
+      "file": "docs/playtests/plan-v12/live-opening-1280.png",
+      "claim": "A fresh journey from the title reaches the opening scene; the scene-exit card is closed and the console, network and page overflow are clean.",
+      "surface": "scene (opening)",
+      "width": 1280,
+      "run": "ui:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/live-opening-768.png",
+      "claim": "A fresh journey from the title reaches the opening scene; the scene-exit card is closed and the console, network and page overflow are clean.",
+      "surface": "scene (opening)",
+      "width": 768,
+      "run": "ui:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/live-placecard-1280.png",
+      "claim": "The place card, opened from the market mark, renders its reading and actions.",
+      "surface": "place card",
+      "width": 1280,
+      "run": "manual-review"
+    },
+    {
+      "file": "docs/playtests/plan-v12/live-placecard-768.png",
+      "claim": "The place card renders its reading and actions at the narrow width.",
+      "surface": "place card",
+      "width": 768,
+      "run": "manual-review"
+    },
+    {
+      "file": "docs/playtests/plan-v12/live-scene-1280.png",
+      "claim": "The scene interlude renders its art, story beats and continue control.",
+      "surface": "scene",
+      "width": 1280,
+      "run": "ui:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/live-scene-768.png",
+      "claim": "The scene interlude renders its art, story beats and continue control.",
+      "surface": "scene",
+      "width": 768,
+      "run": "ui:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/live-settings-1280.png",
+      "claim": "The settings sheet renders its rows and controls.",
+      "surface": "settings",
+      "width": 1280,
+      "run": "ui:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/live-settings-768.png",
+      "claim": "The settings sheet renders its rows and controls.",
+      "surface": "settings",
+      "width": 768,
+      "run": "ui:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/live-title-1280.png",
+      "claim": "The title screen renders its menu, new-journey form and actions.",
+      "surface": "title",
+      "width": 1280,
+      "run": "manual-review"
+    },
+    {
+      "file": "docs/playtests/plan-v12/live-title-768.png",
+      "claim": "The title screen renders its menu, new-journey form and actions at the narrow width.",
+      "surface": "title",
+      "width": 768,
+      "run": "manual-review"
+    },
+    {
+      "file": "docs/playtests/plan-v12/local-byblos-1280.png",
+      "claim": "The quarter chart, its numbered marks, labels and legend render from the shipped map data at this width.",
+      "surface": "local map (byblos)",
+      "width": 1280,
+      "run": "local:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/local-byblos-768.png",
+      "claim": "The quarter chart, its numbered marks, labels and legend render from the shipped map data at this width.",
+      "surface": "local map (byblos)",
+      "width": 768,
+      "run": "local:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/local-cyprus-1280.png",
+      "claim": "The quarter chart, its numbered marks, labels and legend render from the shipped map data at this width.",
+      "surface": "local map (cyprus)",
+      "width": 1280,
+      "run": "local:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/local-cyprus-768.png",
+      "claim": "The quarter chart, its numbered marks, labels and legend render from the shipped map data at this width.",
+      "surface": "local map (cyprus)",
+      "width": 768,
+      "run": "local:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/local-emar-1280.png",
+      "claim": "The quarter chart, its numbered marks, labels and legend render from the shipped map data at this width.",
+      "surface": "local map (emar)",
+      "width": 1280,
+      "run": "local:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/local-emar-768.png",
+      "claim": "The quarter chart, its numbered marks, labels and legend render from the shipped map data at this width.",
+      "surface": "local map (emar)",
+      "width": 768,
+      "run": "local:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/local-hattusa-1280.png",
+      "claim": "The quarter chart, its numbered marks, labels and legend render from the shipped map data at this width.",
+      "surface": "local map (hattusa)",
+      "width": 1280,
+      "run": "local:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/local-hattusa-768.png",
+      "claim": "The quarter chart, its numbered marks, labels and legend render from the shipped map data at this width.",
+      "surface": "local map (hattusa)",
+      "width": 768,
+      "run": "local:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/local-kadesh-1280.png",
+      "claim": "The quarter chart, its numbered marks, labels and legend render from the shipped map data at this width.",
+      "surface": "local map (kadesh)",
+      "width": 1280,
+      "run": "local:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/local-kadesh-768.png",
+      "claim": "The quarter chart, its numbered marks, labels and legend render from the shipped map data at this width.",
+      "surface": "local map (kadesh)",
+      "width": 768,
+      "run": "local:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/local-knossos-1280.png",
+      "claim": "The quarter chart, its numbered marks, labels and legend render from the shipped map data at this width.",
+      "surface": "local map (knossos)",
+      "width": 1280,
+      "run": "local:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/local-knossos-768.png",
+      "claim": "The quarter chart, its numbered marks, labels and legend render from the shipped map data at this width.",
+      "surface": "local map (knossos)",
+      "width": 768,
+      "run": "local:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/local-mycena-1280.png",
+      "claim": "The quarter chart, its numbered marks, labels and legend render from the shipped map data at this width.",
+      "surface": "local map (mycena)",
+      "width": 1280,
+      "run": "local:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/local-mycena-768.png",
+      "claim": "The quarter chart, its numbered marks, labels and legend render from the shipped map data at this width.",
+      "surface": "local map (mycena)",
+      "width": 768,
+      "run": "local:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/local-pylos-1280.png",
+      "claim": "The quarter chart, its numbered marks, labels and legend render from the shipped map data at this width.",
+      "surface": "local map (pylos)",
+      "width": 1280,
+      "run": "local:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/local-pylos-768.png",
+      "claim": "The quarter chart, its numbered marks, labels and legend render from the shipped map data at this width.",
+      "surface": "local map (pylos)",
+      "width": 768,
+      "run": "local:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/local-rhodes-1280.png",
+      "claim": "The quarter chart, its numbered marks, labels and legend render from the shipped map data at this width.",
+      "surface": "local map (rhodes)",
+      "width": 1280,
+      "run": "local:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/local-rhodes-768.png",
+      "claim": "The quarter chart, its numbered marks, labels and legend render from the shipped map data at this width.",
+      "surface": "local map (rhodes)",
+      "width": 768,
+      "run": "local:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/local-ugarit-1280.png",
+      "claim": "The quarter chart, its numbered marks, labels and legend render from the shipped map data at this width.",
+      "surface": "local map (ugarit)",
+      "width": 1280,
+      "run": "local:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/local-ugarit-768.png",
+      "claim": "The quarter chart, its numbered marks, labels and legend render from the shipped map data at this width.",
+      "surface": "local map (ugarit)",
+      "width": 768,
+      "run": "local:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/roads-passage-1280.png",
+      "claim": "The Byblos-Kadesh passage sheet renders the own-pace list and the cedar caravan section without clipping or scrolling at this width.",
+      "surface": "roads",
+      "width": 1280,
+      "run": "roads:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/roads-passage-768.png",
+      "claim": "The Byblos-Kadesh passage sheet renders the own-pace list and the cedar caravan section without clipping or scrolling at this width.",
+      "surface": "roads",
+      "width": 768,
+      "run": "roads:capture"
+    }
+  ]
+}

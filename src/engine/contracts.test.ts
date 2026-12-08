@@ -6,12 +6,7 @@ import { reduce } from './kernel'
 import { RngCursor } from './rng'
 import { createInitialState } from './state'
 import { testContent } from './testing'
-import {
-  abandonContract,
-  contractStatus,
-  expireContracts,
-  findContract,
-} from './contracts'
+import { abandonContract, contractStatus, expireContracts, findContract } from './contracts'
 
 const provenance = { confidence: 'fictional' as const, sources: [] }
 
@@ -57,7 +52,7 @@ const letter: ContractDef = {
   name: 'Carry the sealed letter',
   issuer: { kind: 'character', id: 'char.ugarit.hannu' },
   kind: 'letter',
-  summary: 'Put the sealed letter in the recipient\'s hand.',
+  summary: "Put the sealed letter in the recipient's hand.",
   goal: {
     pass: 'pass.test.letter',
     recipient: 'char.cyprus.shipti',
@@ -175,9 +170,7 @@ describe('contract lifecycle', () => {
   it('accepts once, pays once and consumes the goods at the destination', () => {
     const accepted = apply([{ acceptContract: { contract: delivery.id } }], state())
     expect(contractStatus(accepted.state, delivery.id, 'open')).toBe(true)
-    expect(accepted.state.player.inventory).toEqual([
-      { item: 'good.grain', quantity: 2 },
-    ])
+    expect(accepted.state.player.inventory).toEqual([{ item: 'good.grain', quantity: 2 }])
     expect(accepted.events[0]).toMatchObject({ type: 'ContractAccepted', reward: 20, dueDay: 10 })
 
     const duplicate = apply([{ acceptContract: { contract: delivery.id } }], accepted.state)
@@ -259,8 +252,7 @@ describe('contract lifecycle', () => {
   it('grants a letter on acceptance and revokes it on delivery or failure', () => {
     const accepted = apply([{ acceptContract: { contract: letter.id } }], state())
     expect(
-      accepted.state.narrative.passes.find((pass) => pass.id === 'pass.test.letter')
-        ?.revokedDay,
+      accepted.state.narrative.passes.find((pass) => pass.id === 'pass.test.letter')?.revokedDay,
     ).toBeUndefined()
 
     const delivered = apply([{ completeContract: { contract: letter.id } }], {
@@ -269,15 +261,13 @@ describe('contract lifecycle', () => {
     })
     expect(findContract(delivered.state, letter.id)?.status).toBe('completed')
     expect(
-      delivered.state.narrative.passes.find((pass) => pass.id === 'pass.test.letter')
-        ?.revokedDay,
+      delivered.state.narrative.passes.find((pass) => pass.id === 'pass.test.letter')?.revokedDay,
     ).toBe(0)
 
     const failed = apply([{ abandonContract: { contract: letter.id } }], accepted.state)
     expect(findContract(failed.state, letter.id)?.status).toBe('abandoned')
     expect(
-      failed.state.narrative.passes.find((pass) => pass.id === 'pass.test.letter')
-        ?.revokedDay,
+      failed.state.narrative.passes.find((pass) => pass.id === 'pass.test.letter')?.revokedDay,
     ).toBe(0)
   })
 
@@ -285,9 +275,7 @@ describe('contract lifecycle', () => {
     const accepted = apply([{ acceptContract: { contract: escort.id } }], state(10))
     accepted.state.calendar.day = 13
 
-    expect(expireContracts({ state: accepted.state, events: [] })).toEqual([
-      escort.id,
-    ])
+    expect(expireContracts({ state: accepted.state, events: [] })).toEqual([escort.id])
     expect(findContract(accepted.state, escort.id)).toMatchObject({
       status: 'failed',
       closedDay: 13,

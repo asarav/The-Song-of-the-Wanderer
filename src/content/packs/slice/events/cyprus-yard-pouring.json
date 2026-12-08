@@ -9,10 +9,7 @@
     "destinations": ["dest.cyprus"]
   },
   "conditions": {
-    "any": [
-      { "flag": "ada.blade-asked" },
-      { "flag": "ada.watched-blade" }
-    ]
+    "any": [{ "flag": "ada.blade-asked" }, { "flag": "ada.watched-blade" }]
   },
   "priority": 24,
   "major": false,

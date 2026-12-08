@@ -4,21 +4,12 @@
   "contentVersion": 1,
   "name": "Cyprus",
   "climate": "climate.cyprus",
-  "cultures": [
-    "culture.cyprus.harbour"
-  ],
-  "languages": [
-    "lang.cypriot",
-    "lang.akkadian"
-  ],
+  "cultures": ["culture.cyprus.harbour"],
+  "languages": ["lang.cypriot", "lang.akkadian"],
   "tradeLanguage": "lang.akkadian",
   "economy": "economy.cyprus-harbour",
-  "destinations": [
-    "dest.cyprus"
-  ],
-  "routes": [
-    "route.ugarit-cyprus"
-  ],
+  "destinations": ["dest.cyprus"],
+  "routes": ["route.ugarit-cyprus"],
   "mapPosition": {
     "x": 26,
     "y": 44
@@ -26,9 +17,7 @@
   "mapRadius": 16,
   "provenance": {
     "confidence": "strongly-supported",
-    "sources": [
-      "Late Cypriot material culture, general"
-    ],
+    "sources": ["Late Cypriot material culture, general"],
     "notes": "The island held several polities. The slice shows one harbor community, not the whole island."
   },
   "geoBounds": {

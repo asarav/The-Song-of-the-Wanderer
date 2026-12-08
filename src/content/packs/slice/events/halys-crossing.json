@@ -6,9 +6,7 @@
   "title": "The river in spring",
   "description": "The ford is deep and fast.",
   "scope": {
-    "routes": [
-      "route.cyprus-byblos"
-    ]
+    "routes": ["route.cyprus-byblos"]
   },
   "conditions": {
     "all": [
@@ -23,10 +21,7 @@
   "major": false,
   "cooldownDays": 90,
   "pool": "road",
-  "tags": [
-    "act1",
-    "road"
-  ],
+  "tags": ["act1", "road"],
   "effects": [
     {
       "flag": "act1.halys.crossed"
@@ -39,9 +34,7 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 road dossiers, general"
-    ],
+    "sources": ["M9 road dossiers, general"],
     "notes": "Authored encounter opener."
   }
 }

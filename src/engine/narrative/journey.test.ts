@@ -5,7 +5,8 @@ import type { KernelContext } from '../kernel'
 import { RngCursor } from '../rng'
 import { createInitialState } from '../state'
 import { testContent } from '../testing'
-import { continueJourney, generateSlots, startJourney } from './journey'
+import { plannedDays } from '../world'
+import { continueJourney, generateSlots, planRoad, startJourney } from './journey'
 
 const index = testContent()
 
@@ -68,6 +69,31 @@ describe('generateSlots', () => {
   })
 })
 
+describe('planRoad', () => {
+  it('plans the days, legs and scenes that departure stores', () => {
+    const mode = route.modes[0]!
+    const planned = planRoad(context('journey-plan'), route, mode)
+    const ctx = context('journey-plan')
+    const journey = startJourney(ctx, route, mode.id)
+
+    expect(planned.days).toBe(plannedDays(ctx.state, route, mode))
+    expect(journey.arrivesAt - journey.departedAt).toBe(planned.days)
+    expect(journey.legs).toEqual(planned.legs)
+    expect(journey.slots).toEqual(planned.slots)
+  })
+
+  it('keeps an exact day multiple from floating point', () => {
+    const mode = { ...route.modes[0]!, pace: 3 }
+    const exact = {
+      ...route,
+      distance: 43.2,
+      segments: [{ ...route.segments![0]!, kind: 'road' as const, days: 1 }],
+      modes: [mode],
+    }
+    expect(plannedDays(context().state, exact, mode)).toBe(12)
+  })
+})
+
 describe('leg boundaries', () => {
   it('runs the legs without a fixed waypoint stop', () => {
     const ctx = context('journey-boundary')
@@ -92,9 +118,7 @@ describe('leg boundaries', () => {
           supplies: { food: 1, water: 2 },
         },
       ],
-      modes: [
-        { ...route.modes[0]!, id: 'mode.test', days: 4, supplies: { food: 1, water: 2 } },
-      ],
+      modes: [{ ...route.modes[0]!, id: 'mode.test', days: 4, supplies: { food: 1, water: 2 } }],
       encounters: [{ event: 'evt.squall', weight: 1 }],
       encountersPerJourney: { min: 1, max: 1 },
       hazard: undefined,
@@ -135,5 +159,26 @@ describe('collapse', () => {
     expect(ctx.state.player.inventory).toEqual([{ item: 'good.copper', quantity: 1 }])
     expect(ctx.state.player.flags['road.exhausted']).toBe(false)
     expect(ctx.events.map((event) => event.type)).toContain('JourneyCollapsed')
+  })
+})
+
+describe('dry arrival', () => {
+  it('marks thirst when the waterskin is empty at the quay', () => {
+    const ctx = context('journey-dry-arrival')
+    startJourney(ctx, route, 'mode.coastal', 4)
+    const journey = ctx.state.narrative.journey
+    if (!journey) throw new Error('journey did not start')
+    journey.slots = []
+    journey.nextSlot = 0
+    ctx.state.player.water = 0
+    ctx.events = []
+
+    continueJourney(ctx)
+
+    expect(ctx.state.player.location).toBe('dest.cyprus')
+    expect(ctx.state.narrative.journey).toBeNull()
+    expect(ctx.state.player.afflictions.map((entry) => entry.id)).toContain('aff.thirst')
+    expect(ctx.events.map((event) => event.type)).toContain('JourneyArrived')
+    expect(ctx.events.map((event) => event.type)).toContain('AfflictionChanged')
   })
 })

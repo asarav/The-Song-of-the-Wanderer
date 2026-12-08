@@ -1,0 +1,135 @@
+{
+  "id": "dlg.knossos.arrival",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "start": "gate",
+  "nodes": {
+    "gate": {
+      "text": "The road up from the harbor ends at a gate with no gatehouse, only a wall and a woman with a seal box. Behind her, porters move oil jars into a storeroom and come back empty. None of them speaks.\n\n\"What do you carry, and who will speak for it?\" She has already opened the box.",
+      "beatArt": ["art.knossos.hero", "art.knossos.palace"],
+      "choices": [
+        {
+          "text": "Wool, and no one will speak for me.",
+          "next": "wool",
+          "id": "wool-and-no-one",
+          "intent": "reveal"
+        },
+        {
+          "text": "Ask what the palace counts.",
+          "next": "count",
+          "id": "ask-what-the-palace",
+          "intent": "probe"
+        },
+        {
+          "text": "Wait for the porters to pass.",
+          "next": "porters",
+          "id": "wait-for-the-porters",
+          "intent": "deflect"
+        }
+      ]
+    },
+    "wool": {
+      "text": "She writes a shorter word than wool. \"Then you will wait in the yard with the others who have no one. When the steward has time, he will decide whether your word is enough.\" The seal box closes. \"It usually is not.\"",
+      "beatArt": ["art.knossos.palace"],
+      "choices": [
+        {
+          "text": "Ask how long the yard waits.",
+          "next": "yard",
+          "id": "ask-how-long",
+          "intent": "probe"
+        },
+        {
+          "text": "Give the yard your afternoon.",
+          "next": null,
+          "id": "give-the-yard",
+          "intent": "cost",
+          "outcome": "You find a place against the wall and watch the porters count jars until the light goes."
+        }
+      ]
+    },
+    "count": {
+      "text": "\"Oil. Wool. Sheep. Men who come up the road.\" She says it as one list. \"The palace counts what it can weigh and what it can keep. A stranger is weighed once, at the gate.\"\n\nShe holds the stylus over the tablet and waits for you to become a line.",
+      "beatArt": ["art.knossos.palace", "art.knossos.hero"],
+      "choices": [
+        {
+          "text": "Say you are carrying wool.",
+          "next": "wool",
+          "id": "say-wool",
+          "intent": "reveal"
+        },
+        {
+          "text": "Ask who reads the list.",
+          "next": "reads",
+          "id": "ask-who-reads",
+          "intent": "probe"
+        }
+      ]
+    },
+    "reads": {
+      "text": "\"The steward reads it. The king hears it. The storeroom lives by it.\" She writes your name before you give it, then asks you to correct her. You do. She does not change the tablet.",
+      "beatArt": ["art.knossos.palace"],
+      "choices": [
+        {
+          "text": "Go through.",
+          "next": null,
+          "id": "go-through",
+          "intent": "reveal"
+        }
+      ]
+    },
+    "porters": {
+      "text": "The porters pass with jars on their shoulders and their eyes on the ground. The woman with the seal box waits with the patience of someone who is paid by the day. When the last porter is through, she turns to you and begins again.",
+      "beatArt": ["art.knossos.hero"],
+      "choices": [
+        {
+          "text": "State your cargo.",
+          "next": "wool",
+          "id": "state-your-cargo",
+          "intent": "reveal"
+        },
+        {
+          "text": "Follow the jars inside.",
+          "next": null,
+          "id": "follow-the-jars",
+          "intent": "deflect"
+        }
+      ]
+    },
+    "yard": {
+      "text": "\"Until the steward remembers you, or until you find someone he already remembers.\" She turns to the next arrival. The yard is full of men who have been waiting longer than you and have made friends with the wall.\n\nNo one offers you a place. You begin with the man nearest the gate and ask who the steward remembers.",
+      "beatArt": ["art.knossos.palace", "art.knossos.hero"],
+      "choices": [
+        {
+          "text": "Find someone the steward remembers.",
+          "next": null,
+          "id": "find-someone",
+          "intent": "probe",
+          "outcome": "You begin asking the yard who the steward remembers.",
+          "effects": [
+            {
+              "knowledge": {
+                "fact": "knossos.wool-is-counted-by-the-palace",
+                "source": "told",
+                "reliability": 1
+              }
+            }
+          ]
+        }
+      ],
+      "ending": true
+    }
+  },
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossier, general"],
+    "notes": "Knossos arrival scene; invented from the palace gate, seal box and counted storerooms."
+  },
+  "scene": {
+    "goal": "Get a name onto the palace list",
+    "obstacle": "A gate officer who counts strangers and finds them light",
+    "turn": "The palace keeps a yard of people whose word is not enough",
+    "stakes": "A landing and the right to trade inland",
+    "want": "one-name-the-steward-knows",
+    "callback": "journal:journal.slice.knossos-arrival"
+  }
+}

@@ -5,18 +5,11 @@
   "name": "Huzziya",
   "culture": "culture.anatolia.hittite",
   "pronunciation": "hoo-ZEE-ya",
-  "languages": [
-    "lang.hittite",
-    "lang.akkadian"
-  ],
+  "languages": ["lang.hittite", "lang.akkadian"],
   "home": "dest.hattusa",
   "tier": "local",
-  "roles": [
-    "caravan hand"
-  ],
-  "presence": [
-    "dest.hattusa"
-  ],
+  "roles": ["caravan hand"],
+  "presence": ["dest.hattusa"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],

@@ -9,8 +9,6 @@
   "faction": "faction.hattusa.court",
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Spec §20 (honor)"
-    ]
+    "sources": ["Spec §20 (honor)"]
   }
 }

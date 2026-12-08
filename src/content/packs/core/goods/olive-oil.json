@@ -9,9 +9,7 @@
   "description": "Jars sealed with clay, counted by the jar rather than the drop.",
   "provenance": {
     "confidence": "documented",
-    "sources": [
-      "Levantine commodity lists, general"
-    ],
+    "sources": ["Levantine commodity lists, general"],
     "notes": "A standard trade good; jar volumes are abstracted."
   }
 }

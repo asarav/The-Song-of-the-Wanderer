@@ -15,9 +15,7 @@
   "nodes": {
     "greet": {
       "text": "Bēlessunu is singing to the smoke, or to the space above it, and stops when your shadow crosses the threshold. The temple is small and cool and the lamps are doing their work badly. \"If you have come to look, look from the door. If you have come to give, the jar is behind me. The gods do not need either of us to pretend.\"",
-      "beatArt": [
-        "art.emar.belessunu"
-      ],
+      "beatArt": ["art.emar.belessunu"],
       "choices": [
         {
           "id": "ask-what-the-count-is",
@@ -41,10 +39,7 @@
     },
     "count": {
       "text": "\"Oil, grain, a lamb when there is one. The palace keeps a copy and sends it to Carchemish. I keep the temple's own count, because the palace's copy has been short before.\" She touches the drum frame once. \"A short count is not a theft anyone can name. That is what makes it useful.\"\n\nShe lets the drum speak last, one soft beat, and waits for the answer to settle.",
-      "beatArt": [
-        "art.emar.belessunu",
-        "art.emar.temple"
-      ],
+      "beatArt": ["art.emar.belessunu", "art.emar.temple"],
       "choices": [
         {
           "id": "offer-to-carry-the-count",
@@ -114,10 +109,7 @@
     },
     "kings": {
       "text": "\"The king in Carchemish hears appeals. The king in Emar hears neighbors.\" She lets the distinction sit. \"When a clerk says the king, ask which one he is afraid of. That will tell you what kind of trouble you are in.\"\n\nShe turns back to the lamp, the matter closed for her until it is not.",
-      "beatArt": [
-        "art.emar.belessunu",
-        "art.emar.temple"
-      ],
+      "beatArt": ["art.emar.belessunu", "art.emar.temple"],
       "choices": [
         {
           "id": "remember-the-two-kings",
@@ -140,10 +132,7 @@
     },
     "feast-measure": {
       "text": "Bēlessunu sees the measure before she sees you. She sets the drum down and comes to the jar, one hand out for the cord. \"Put it here,\" she says. \"The feast does not wait for a boy who has been sent twice.\"\n\nThe grain is heavier than it looks, and the temple is quieter than the market. She does not ask what it cost or who paid.",
-      "beatArt": [
-        "art.emar.belessunu",
-        "art.emar.temple"
-      ],
+      "beatArt": ["art.emar.belessunu", "art.emar.temple"],
       "choices": [
         {
           "id": "set-down-the-measure",
@@ -171,21 +160,18 @@
           "intent": "deflect"
         }
       ],
-      "beatArt": [
-        "art.emar.belessunu"
-      ]
+      "beatArt": ["art.emar.belessunu"]
     },
     "advice": {
       "text": "She sets the reed down and turns the tablet so the blank side faces you. \"Ask. The count is not a secret. It is a number the temple has not said aloud.\"",
-      "beatArt": [
-        "art.emar.belessunu"
-      ],
+      "beatArt": ["art.emar.belessunu"],
       "choices": [
         {
           "text": "What happens if the count is never entered?",
           "conditions": {
             "promiseOpen": "promise.emar.count"
           },
+          "unavailableNote": "You have not taken up the temple's count, so the question is not yours to ask.",
           "next": "advice-count",
           "id": "counsel-count",
           "intent": "probe"
@@ -201,9 +187,7 @@
     },
     "advice-count": {
       "text": "She looks toward the court. \"The palace copy goes upriver alone, and the temple's number becomes a thing the king's men say we never had. The elders close it on the third day. After that, nobody hears it.\"",
-      "beatArt": [
-        "art.emar.belessunu"
-      ],
+      "beatArt": ["art.emar.belessunu"],
       "choices": [
         {
           "text": "Then I will be in the court when it is heard.",

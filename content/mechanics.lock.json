@@ -17,9 +17,9 @@
       "updatedAt": "2026-12-06T23:07:54.161Z"
     },
     "dlg.cyprus.arrival": {
-      "hash": "234880632a73644c",
-      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
-      "updatedAt": "2026-12-04T03:31:09.124Z"
+      "hash": "43c6b9c805273d95",
+      "reason": "Act I round-2: the Cyprus room answer is ordered after the free refusal, and remains a three-shekel money choice.",
+      "updatedAt": "2026-12-08T02:09:36.960Z"
     },
     "dlg.cyprus.copper-offer": {
       "hash": "79022388bde61938",
@@ -97,9 +97,9 @@
       "updatedAt": "2026-11-30T01:40:15.189Z"
     },
     "dlg.ugarit.tiro.passage": {
-      "hash": "3b3e8c2b29077125",
-      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
-      "updatedAt": "2026-12-06T15:41:32.608Z"
+      "hash": "19988911a5688ac7",
+      "reason": "Act I round-2 closeout: added the Rhodes, Knossos and Pylos arrival scenes and Tiro's road-fare knack; the arrival flags record which landing the traveler chose.",
+      "updatedAt": "2026-12-08T03:17:51.552Z"
     },
     "dlg.ugarit.yada.lesson": {
       "hash": "b3716c4a4b965f71",
@@ -357,9 +357,9 @@
       "updatedAt": "2026-12-04T01:00:19.423Z"
     },
     "dlg.emar.shaggar-abu.market": {
-      "hash": "0ea7429a62a801ff",
-      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
-      "updatedAt": "2026-12-06T23:07:54.161Z"
+      "hash": "0c19b01851c8746b",
+      "reason": "Act I round-2: added order-safe errand and inland answers, branch-specific road outcomes, and provisioning-aware travel rest; no new effect kind.",
+      "updatedAt": "2026-12-08T01:39:40.840Z"
     },
     "dlg.byblos.nebet.again": {
       "hash": "2d94c1b558d0827b",
@@ -407,9 +407,9 @@
       "updatedAt": "2026-12-06T15:41:32.608Z"
     },
     "dlg.road.cargo": {
-      "hash": "2a80450b592ad840",
-      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
-      "updatedAt": "2026-12-06T15:41:32.608Z"
+      "hash": "1887cbe31530f74d",
+      "reason": "Act I round-2: added order-safe errand and inland answers, branch-specific road outcomes, and provisioning-aware travel rest; no new effect kind.",
+      "updatedAt": "2026-12-08T01:39:40.840Z"
     },
     "dlg.road.enforcer": {
       "hash": "4b9af727704d7d61",
@@ -447,14 +447,14 @@
       "updatedAt": "2026-12-06T15:41:32.608Z"
     },
     "dlg.road.people": {
-      "hash": "aa5aa60b143a3901",
-      "reason": "M9f road scenes now teach the language and lore lessons the retired scripts carried, with the new beats illustrated.",
-      "updatedAt": "2026-12-06T15:57:38.873Z"
+      "hash": "e5bbcfc0bf9bfaa6",
+      "reason": "The sealed-parcel witness choice now teaches the pace knack",
+      "updatedAt": "2026-12-07T15:26:36.063Z"
     },
     "dlg.road.quiet": {
-      "hash": "c5768cad46e46380",
-      "reason": "Act I story pass: wire the escort, palace letter and yard copper errands and their handovers, record the quiet night, gate the names codex, and correct American spelling in player copy; no new effect kind, region or currency.",
-      "updatedAt": "2026-12-06T18:00:50.294Z"
+      "hash": "08a931f60a6529f5",
+      "reason": "The quiet road share-water choice now adds one water; prose fixes and same-room arc endings otherwise leave mechanics unchanged.",
+      "updatedAt": "2026-12-07T20:47:00.026Z"
     },
     "dlg.road.sea-help.boat-in-distress": {
       "hash": "8ee2f485b1b5539c",
@@ -477,9 +477,9 @@
       "updatedAt": "2026-12-06T15:41:32.608Z"
     },
     "dlg.road.water": {
-      "hash": "418d6cb3764b8596",
-      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
-      "updatedAt": "2026-12-06T15:41:32.608Z"
+      "hash": "f8402be251f4fb70",
+      "reason": "Act I round-2: added order-safe errand and inland answers, branch-specific road outcomes, and provisioning-aware travel rest; no new effect kind.",
+      "updatedAt": "2026-12-08T01:39:40.840Z"
     },
     "dlg.road.weather": {
       "hash": "bd313d09e00ebd90",
@@ -515,6 +515,21 @@
       "hash": "0a3ef81d210e4ed0",
       "reason": "Added the Act I curtain and moved the Emar refusal to the opening choice; no new effect kind, region or currency.",
       "updatedAt": "2026-12-07T13:38:39.684Z"
+    },
+    "dlg.knossos.arrival": {
+      "hash": "dee2f778a4e0687e",
+      "reason": "Act I round-2 closeout: the arrival choices now grant their authored facts instead of terminal flags; the new closing paragraphs add no mechanics.",
+      "updatedAt": "2026-12-08T03:31:13.138Z"
+    },
+    "dlg.pylos.arrival": {
+      "hash": "811551021be21898",
+      "reason": "Act I round-2 closeout: the arrival choices now grant their authored facts instead of terminal flags; the new closing paragraphs add no mechanics.",
+      "updatedAt": "2026-12-08T03:31:13.138Z"
+    },
+    "dlg.rhodes.arrival": {
+      "hash": "a2d117c72e6b6731",
+      "reason": "Act I round-2 closeout: the arrival choices now grant their authored facts instead of terminal flags; the new closing paragraphs add no mechanics.",
+      "updatedAt": "2026-12-08T03:31:13.138Z"
     }
   }
 }

@@ -23,11 +23,7 @@ export function wildOffers(def: WildPlaceDef): WildAction[] {
 }
 
 /** One authored variant whose clamped conditions hold, by weight; always one. */
-export function pickWildVariant(
-  cursor: RngCursor,
-  def: WildPlaceDef,
-  holds: Holds,
-): string {
+export function pickWildVariant(cursor: RngCursor, def: WildPlaceDef, holds: Holds): string {
   const holding = def.variants.filter((variant) => !variant.when || holds(variant.when))
   const pool = holding.length > 0 ? holding : def.variants
   const picked = cursor.weightedPick(

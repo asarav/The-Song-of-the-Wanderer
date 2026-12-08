@@ -7,11 +7,7 @@
   "description": "A boat flies a great house's cloth and rows close enough for the oars to touch.",
   "archetype": "archetype.faction-boat",
   "variant": "tribute-hull",
-  "ground": [
-    "coast",
-    "open-water",
-    "approach"
-  ],
+  "ground": ["coast", "open-water", "approach"],
   "placement": "scripted",
   "conditions": {
     "any": [
@@ -33,11 +29,7 @@
   "major": false,
   "cooldownDays": 3,
   "pool": "road",
-  "tags": [
-    "road",
-    "sea",
-    "claim"
-  ],
+  "tags": ["road", "sea", "claim"],
   "scene": "dlg.road.faction-boat.tribute-hull",
   "sceneNode": "tribute-hull",
   "place": "anywhere",

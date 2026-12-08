@@ -7,10 +7,7 @@
   "nodes": {
     "open": {
       "text": "The copper is stacked in the store room with the seal on the top ingot. The palace clerk has brought a chisel and a witness, and Kinyras has brought neither.\n\n\"If I break it,\" Kinyras says, \"my partner is a thief. If I do not, the palace writes me down as a man who will not open his own share.\" The clerk waits with the chisel against the seal.",
-      "beatArt": [
-        "art.cyprus.night",
-        "art.cyprus.inn-interior"
-      ],
+      "beatArt": ["art.cyprus.night", "art.cyprus.inn-interior"],
       "choices": [
         {
           "id": "ask-what-is-at-stake",
@@ -130,9 +127,7 @@
           "outcome": "You leave before the choice is made."
         }
       ],
-      "beatArt": [
-        "art.cyprus.copper-board"
-      ]
+      "beatArt": ["art.cyprus.copper-board"]
     },
     "settled": {
       "text": "The seal comes open in front of the clerk. Kinyras weighs the copper twice and makes the clerk write the weight beside the partner’s lion mark rather than the partner’s name. The man from the hill press stands at the door until the count is finished. He is dusty and angry, but he is not being written down as a thief.\n\nKinyras puts the broken seal in the clerk’s hand. \"Write that down,\" he says.",
@@ -144,10 +139,7 @@
           "next": null
         }
       ],
-      "beatArt": [
-        "art.cyprus.copper-board",
-        "art.cyprus.good-copper"
-      ]
+      "beatArt": ["art.cyprus.copper-board", "art.cyprus.good-copper"]
     },
     "refused": {
       "text": "The chisel goes through the seal in one blow. The witness writes the partner’s name in the record, and the clerk does not look up when Kinyras leaves the store room.\n\nThe copper is weighed before the sun moves.",
@@ -159,10 +151,7 @@
           "next": null
         }
       ],
-      "beatArt": [
-        "art.cyprus.copper-board",
-        "art.cyprus.good-copper"
-      ]
+      "beatArt": ["art.cyprus.copper-board", "art.cyprus.good-copper"]
     },
     "close": {
       "text": "The yard goes back to the copper. Kinyras still holds the sealed share, and the partner’s lion mark is unbroken. Nobody in the room has been given a name to answer for.",
@@ -174,9 +163,7 @@
           "next": null
         }
       ],
-      "beatArt": [
-        "art.cyprus.inn-interior"
-      ]
+      "beatArt": ["art.cyprus.inn-interior"]
     }
   },
   "scene": {

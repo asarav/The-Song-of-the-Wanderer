@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.rhodes.iason
+dialogue: { { dialogue } }
 ---
 
 # dlg.rhodes.iason — conversation card

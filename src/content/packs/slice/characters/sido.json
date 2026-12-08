@@ -5,17 +5,11 @@
   "name": "Sido",
   "culture": "culture.levant.canaanite",
   "pronunciation": "SEE-doh",
-  "languages": [
-    "lang.canaanite"
-  ],
+  "languages": ["lang.canaanite"],
   "home": "dest.byblos",
   "tier": "local",
-  "roles": [
-    "sawyer"
-  ],
-  "presence": [
-    "dest.byblos"
-  ],
+  "roles": ["sawyer"],
+  "presence": ["dest.byblos"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],

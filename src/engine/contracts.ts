@@ -17,9 +17,9 @@ export interface ContractTermSnapshot {
   deadlineDays: number
   penalty?: number
   /** Days from acceptance after which an open contract fails (ADR-0054). */
-  pointOfNoReturnDays?: number
+  pointOfNoReturnDays?: number | undefined
   /** How the contract comes out of the collapse (ADR-0056). */
-  postCollapseFate?: 'kept' | 'lost' | 'changed'
+  postCollapseFate?: 'kept' | 'lost' | 'changed' | undefined
 }
 
 export type ContractGoalRule =
@@ -64,9 +64,7 @@ export function acceptContract(
     ...(terms.pointOfNoReturnDays === undefined
       ? {}
       : { pointOfNoReturnDay: ctx.state.calendar.day + terms.pointOfNoReturnDays }),
-    ...(terms.postCollapseFate === undefined
-      ? {}
-      : { fate: terms.postCollapseFate }),
+    ...(terms.postCollapseFate === undefined ? {} : { fate: terms.postCollapseFate }),
   }
   ctx.state.narrative.contracts.push(record)
   ctx.events.push({
@@ -91,9 +89,7 @@ function goalMet(ctx: ContractContext, def: ContractLifecycleRule): boolean {
   if (ctx.state.player.location !== def.goal.destination) return false
   const goal = def.goal
   if ('goods' in goal) {
-    return goal.goods.every(
-      (good) => ordinaryQuantity(ctx.state, good.item) >= good.quantity,
-    )
+    return goal.goods.every((good) => ordinaryQuantity(ctx.state, good.item) >= good.quantity)
   }
   if (def.kind === 'letter') {
     if (!('pass' in goal)) return false
