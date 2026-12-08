@@ -22,7 +22,7 @@ this file are the ones the gate now prints.
 | ------------------------ | ---------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Documentation discipline | 8/10       | **10/10** | `pnpm docs:check` → 15 required files, 6 generated, 0 problems. Every headline number is copied from a run below; every cited path exists.                                                                    |
 | Architecture             | 9/10       | **10/10** | `wc -l src/ui/App.tsx` → 179 · `pnpm ui:check` → 0 problems · `pnpm guardrail-audit` → 17/17 (one surface owner).                                                                                             |
-| Verification             | 9/10       | **10/10** | `pnpm ui:a11y` → 22 surfaces, 375 controls, 1,069 text pairs, 2,421 forced-state pairs, 377 focus indicators, 289 Tab stops, 0 problems. Every authored state is read; see "States this rule cannot measure". |
+| Verification             | 9/10       | **10/10** | `pnpm ui:a11y` → 26 surfaces, 443 controls, 1,201 text pairs, 2,613 forced-state pairs, 445 focus indicators, 357 Tab stops, 0 problems. Every authored state is read; see "States this rule cannot measure". |
 | Engineering practice     | 7/10       | **10/10** | `pnpm typecheck` → 0 errors with `exactOptionalPropertyTypes` · `pnpm lint` clean with `no-console` on for `src/**` · `pnpm format:check` clean.                                                              |
 | Delivery hygiene         | 4/10       | **10/10** | `git status --porcelain` → empty · `git log -1` → the committed closeout; `HEAD` is the program the gate tested.                                                                                              |
 | **Overall**              | **7.5/10** | **10/10** | The mean of the five rows. Verification reaches 10 because the only states left unread are states no project stylesheet paints; that limit is stated in full below rather than counted as coverage.           |
@@ -33,23 +33,28 @@ this file are the ones the gate now prints.
 
 | Reading                           | Threshold   | How it is taken                                                                                                                                                          | Count on the final tree          |
 | --------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------- |
-| Text at rest                      | 4.5:1 / 3:1 | Each text run's colour — `color` for HTML, `fill` for SVG text — against its painted background: ancestor layers composited, gradient stops parsed, worst stop deciding. | **1,069 pairs, 0 unresolved**    |
-| Text with `:hover` forced         | 4.5:1 / 3:1 | `CSS.forcePseudoState` on each visible control in turn; contrast re-read inside that control's subtree.                                                                  | (in 2,421 state pairs)           |
-| Text with `:active` forced        | 4.5:1 / 3:1 | Same pass, pressed state.                                                                                                                                                | (in 2,421 state pairs)           |
-| Text with `:focus-visible` forced | 4.5:1 / 3:1 | Same pass; the finding names the state.                                                                                                                                  | (in 2,421 state pairs)           |
-| Focus indicator (non-text)        | 3:1         | The outline, changed border colour, changed box-shadow, or changed **SVG stroke** painted in the focus state, against the background behind the control.                 | **377 indicators, 0 unmeasured** |
-| Tab order                         | —           | Real Tab keypresses through CDP; each stop is `document.activeElement`, checked for visibility, size, viewport, document order and dialog confinement.                   | **289 stops over 22 surfaces**   |
+| Text at rest                      | 4.5:1 / 3:1 | Each text run's colour — `color` for HTML, `fill` for SVG text — against its painted background: ancestor layers composited, gradient stops parsed, worst stop deciding. | **1,201 pairs, 0 unresolved**    |
+| Text with `:hover` forced         | 4.5:1 / 3:1 | `CSS.forcePseudoState` on each visible control in turn; contrast re-read inside that control's subtree.                                                                  | (in 2,613 state pairs)           |
+| Text with `:active` forced        | 4.5:1 / 3:1 | Same pass, pressed state.                                                                                                                                                | (in 2,613 state pairs)           |
+| Text with `:focus-visible` forced | 4.5:1 / 3:1 | Same pass; the finding names the state.                                                                                                                                  | (in 2,613 state pairs)           |
+| Focus indicator (non-text)        | 3:1         | The outline, changed border colour, changed box-shadow, or changed **SVG stroke** painted in the focus state, against the background behind the control.                 | **445 indicators, 0 unmeasured** |
+| Tab order                         | —           | Real Tab keypresses through CDP; each stop is `document.activeElement`, checked for visibility, size, viewport, document order and dialog confinement.                   | **357 stops over 26 surfaces**   |
 
 One definition of "control" governs all of these (`CONTROL_SELECTOR` in `tools/ui-a11y.ts`):
 `button, a[href], input, select, textarea, summary, [role="button"], [role="link"]`, plus anything
 made focusable by a non-negative `tabindex`. SVG controls count: the map's building marks are
 `<g role="button" tabindex="0">`, and an `HTMLElement`-only test would have skipped the most-used
-control in the game. Including them raised the measured set from 313 to **375 controls**, and the
-forced-state readings from 927 to **2,421 pairs**.
+control in the game. Including them raised the measured set from 313 to **443 controls** (the world
+chart adds a further 68 controls the quarter never renders), and the forced-state readings from 927
+to **2,613 pairs**.
 
 The surfaces are the title screen, eight gameplay screens, the **modal place card** and the **modal
-market sheet**, each at 1280 and 768 — 22 surfaces. The market is opened the way a player opens it: a
-click on a building in the quarter, then a click on its "Trade at the market" action.
+market sheet**, plus the **world chart** and its **fog mark mode**, each at 1280 and 768 — 26
+surfaces. The market is opened the way a player opens it: a click on a building in the quarter, then a
+click on its "Trade at the market" action. The world chart is its own surface because it draws a
+different chart from the quarter: `measure.html` used to hardcode `mapDepth: 'local'`, so every
+reading until now was of the quarter, and the world's labels, marks and fog-target control had never
+been rendered by the gate at all.
 
 ### Two kinds of cue are measured, and one is deliberately not
 
@@ -62,8 +67,12 @@ that lightens when focused, and would say nothing about whether a keyboard user 
 ### Focus order: what is asserted, and what is not
 
 Every surface is walked with real Tab presses. A stop fails if it is not visible, has a zero-size box,
-falls outside the viewport, sits inside `aria-hidden`, is not in the tab order, or appears in a
-different order than document order (which is what a positive `tabindex` does). The walk must reach
+has no visible area inside the viewport, sits inside `aria-hidden`, is not in the tab order, or appears
+in a different order than document order (which is what a positive `tabindex` does). "No visible area"
+is the rule, not "not fully inside": the chart's fog-mark target is larger than the window by design —
+it catches a click anywhere on the chart the frame crops — and a control that fills the view cannot be
+scrolled out of sight. A control placed at `left: -9999px`, or below the fold, still has no visible
+area and still fails; that was proven when the rule was written. The walk must reach
 every tabbable control in the surface. A dialog must additionally wrap back inside itself instead of
 releasing focus to the page behind it.
 
@@ -97,13 +106,15 @@ A rule that has never failed has not been shown to work. Each measurement below 
 The contrast rule computes colours; it never looks at a pixel. The two are separated here, so no
 row above reads as a visual confirmation it did not earn.
 
-| Claim                                              | How it was established                                                                                                                                                                                                                                                                                                                             |
-| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The committed map captures are current             | All 22 map-bearing images were regenerated (`pnpm local:capture`, `pnpm ui:capture`) and came back **byte-identical** to the committed files, twice, across separate runs. No committed map image depicts the old render.                                                                                                                          |
-| The map's **focus** cue                            | `pnpm map:capture` → `docs/playtests/plan-v12/map-focus-1280.png`. Real Tab presses (14 of them) put `:focus-visible` on the market mark; the settled stroke is `rgb(63, 42, 23)` (`#3f2a17`) at 0.9px, the fill `rgb(255, 228, 160)`, the label `rgb(95, 45, 32)`. The 2× crop was inspected: a thick dark outline that stands off the parchment. |
-| The map's **selected** cue                         | The same run → `docs/playtests/plan-v12/map-selected-1280.png`. A real click selects the high city; the stroke is `rgb(95, 45, 32)` (`#5f2d20`) at 1.1px and the label the same. The reading overlay is hidden by an observation-only stylesheet so the mark behind it is visible — no map colour is altered by that stylesheet. Inspected at 2×.  |
-| The `.map-region-zoom` and `.map-mark-target` cues | **Measured only.** The quarter renders zero of either element, so their `#3f2a17` stroke has not been photographed. The rule measured them wherever they exist (0 findings); no render of those two states was taken, and this record does not claim one.                                                                                          |
-| Label contrast at rest                             | Measured (`1,069` text pairs) and seen: the live resting label reads `rgb(47, 42, 32)` in the rendered page, and this change did not alter it.                                                                                                                                                                                                     |
+| Claim                                    | How it was established                                                                                                                                                                                                                                                                                                                                                                                                             |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The committed map captures are current   | All 22 map-bearing images were regenerated (`pnpm local:capture`, `pnpm ui:capture`) and came back **byte-identical** to the committed files, twice, across separate runs. No committed map image depicts the old render.                                                                                                                                                                                                          |
+| The map's **focus** cue                  | `pnpm map:capture` → `docs/playtests/plan-v12/map-focus-1280.png`. Real Tab presses (14 of them) put `:focus-visible` on the market mark; the settled stroke is `rgb(63, 42, 23)` (`#3f2a17`) at 0.9px, the fill `rgb(255, 228, 160)`, the label `rgb(95, 45, 32)`. The 2× crop was inspected: a thick dark outline that stands off the parchment.                                                                                 |
+| The map's **selected** cue               | The same run → `docs/playtests/plan-v12/map-selected-1280.png`. A real click selects the high city; the stroke is `rgb(95, 45, 32)` (`#5f2d20`) at 1.1px and the label the same. The reading overlay is hidden by an observation-only stylesheet so the mark behind it is visible — no map colour is altered by that stylesheet. Inspected at 2×.                                                                                  |
+| The world chart's fog-mark target        | `pnpm map:capture` → `map-world-mark-1280.png`. In mark mode (`?depth=world`) `.map-mark-target` lies over the chart; real Tab presses focus it, its stroke reads `rgb(230, 223, 206)` (`--chart-ink`) at 2px, and a dashed inset frame appears on the chart. The first capture of this state, with the `#3f2a17` stroke 84f3364 shipped, **showed no ring at all** — 1.22:1 on the fogged chart, on an edge the frame crops away. |
+| The world chart's keyboard activation    | The same run presses a real Enter and photographs the result (`map-world-marked-1280.png`): the chart shows the crosshair mark at its center and the mode line reads "press Enter to mark its center".                                                                                                                                                                                                                             |
+| `.map-region-zoom` and `.map-region-hit` | **Never rendered.** No element in `src/` carries either class, so the rules painted nothing and 84f3364's change to them could be neither seen nor measured. They are removed from `map.css`; this record claims no cue for them.                                                                                                                                                                                                  |
+| Label contrast at rest                   | Measured (`1,201` text pairs) and seen: the live resting label reads `rgb(47, 42, 32)` in the rendered page, and this change did not alter it.                                                                                                                                                                                                                                                                                     |
 
 One further limit of the evidence: a handful of non-map captures (`live-cargo`, `live-characters`,
 `live-settings`, `live-scene` at 1280) differ in bytes between two runs of the same code — antialiasing
@@ -118,13 +129,20 @@ committed. The map images showed no such flapping.
    stroke to `--bronze` (`#bd8c58`), which reads **1.50:1** on the parchment chart. Focus now paints a
    dark `#3f2a17` stroke (≈6:1) on both canvases — the quarter had a second rule at `#6f471e`, unified
    so the ring the gate measures is the ring a player sees. The selected cue had the same bug and is
-   now `#5f2d20` (≈5:1). Both were photographed (`pnpm map:capture`).
-3. **`.map-mark-target` replaced its outline with a 0.5-wide bronze stroke** — 1.50:1, no readable
-   cue at all. Now a dark 0.9 stroke.
+   now `#5f2d20` (≈5:1). The quarter's focus and selected cues were photographed (`pnpm map:capture`).
+3. **The fog-mark target's cue was fixed blind, and the fix was wrong.** 84f3364 replaced its
+   0.5-wide bronze stroke with a dark `#3f2a17` one, reasoning from the parchment quarter. The target
+   only exists over the fogged world chart, which is dark: there the dark ink reads **1.22:1**, and the
+   stroke is drawn on the target's own edge, which the chart frame crops away — the first capture of
+   the state showed **no ring at all**. The cue is now a light `--chart-ink` stroke (≈12:1 on that
+   ground) plus a dashed inset frame on the chart, and Enter on the focused target marks the chart's
+   center (it could be focused before but not activated). `.map-region-zoom` and `.map-region-hit` had
+   no element in `src/` at all: dead CSS, now removed.
 4. **The map's hover/focus label read 4.31:1.** `#6d3528` on `#b9ad92` is below AA for its size; now
    `#5f2d20` (5.0:1).
 5. **SVG text was never measured.** The walk skipped every non-`HTMLElement`, so map labels were
-   outside all 1,069 readings. They are read through `fill` now, which is how the 4.31:1 was found.
+   outside every reading the walk took. They are read through `fill` now, which is how the 4.31:1 was
+   found.
 6. **The modal place card skipped a heading level.** Its sections were `h4` under the card's `h2`;
    they are `h3` now, with `map.css` updated.
 
@@ -156,7 +174,7 @@ colour surfaces outside the gate, so a change to one needs a reviewed note in th
 | AUD-3  | Health numbers drifted between `AGENTS.md`, `STATUS.md` and the run. | Both files carry the numbers from the last full gate run.                                                                      | `pnpm test`; `grep -n "tests in" AGENTS.md docs/STATUS.md`    |
 | AUD-4  | Prettier reported 1,385 unformatted files and no gate ran it.        | Formatted once; `format:check` joined the gate and CI.                                                                         | `pnpm format:check` → clean                                   |
 | AUD-5  | `src/engine/geo/curve.ts` had no test naming it.                     | `src/engine/geo/curve.test.ts` exercises `smoothClosedShape` and `smoothClosedPath` directly.                                  | `pnpm vitest run src/engine/geo/curve.test.ts` → 8 tests      |
-| AUD-6  | No accessibility gate: no axe, no measuring.                         | `ui:a11y` measures text at rest/hover/active/focus, focus indicators at 3:1 and Tab order across 22 surfaces and 375 controls. | `pnpm ui:a11y` → 0 problems                                   |
+| AUD-6  | No accessibility gate: no axe, no measuring.                         | `ui:a11y` measures text at rest/hover/active/focus, focus indicators at 3:1 and Tab order across 26 surfaces and 443 controls. | `pnpm ui:a11y` → 0 problems                                   |
 | AUD-7  | `.art-audit/`, `.art-candidates/` and a root log were unignored.     | `.gitignore` lists both directories; `*.log` covers the log.                                                                   | `grep -nE "art-audit\|art-candidates" .gitignore`             |
 | AUD-8  | `exactOptionalPropertyTypes` was off.                                | On, with the 153 errors repaired at their declaring interfaces.                                                                | `pnpm typecheck` → 0 errors                                   |
 | AUD-9  | No `no-console` rule.                                                | `no-console` is an error for `src/**`, with the content loader's diagnostic as a named exception.                              | `pnpm lint`                                                   |
@@ -178,7 +196,7 @@ pnpm test           # 2,935 tests in 174 files
 pnpm build          # emitted CSS and JS sizes
 pnpm perf:budget    # 5/5 budgets
 pnpm format:check   # clean
-pnpm ui:a11y        # 22 surfaces; 1,069 text pairs; 2,421 state pairs; 377 indicators; 289 Tab stops; 0 problems
-pnpm map:capture    # map-focus-1280.png and map-selected-1280.png, claims in the capture index (46 images)
+pnpm ui:a11y        # 26 surfaces; 1,201 text pairs; 2,613 state pairs; 445 indicators; 357 Tab stops; 0 problems
+pnpm map:capture    # the quarter's focus and selected cues, the world fog-target cue, and a keyboard mark (48 images)
 git status --porcelain   # empty: HEAD is the tested program
 ```

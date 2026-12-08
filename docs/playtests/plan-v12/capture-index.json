@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T18:41:52.392Z",
+  "generatedAt": "2026-12-08T20:05:11.599Z",
   "entries": [
     {
       "file": "docs/playtests/plan-v12/live-cargo-1280.png",
@@ -306,6 +306,20 @@
       "file": "docs/playtests/plan-v12/map-selected-1280.png",
       "claim": "The map's selected mark \"The high city\" renders a rgb(95, 45, 32) 1.1px outline with the label at rgb(95, 45, 32), photographed with the reading overlay hidden by an observation-only stylesheet (no map colour changed).",
       "surface": "map (selected mark)",
+      "width": 1280,
+      "run": "map:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/map-world-mark-1280.png",
+      "claim": "The world chart's fog-mark target renders its focus cue as a rgb(230, 223, 206) 2px stroke on the SVG rect plus a dashed inset frame on the chart, reached by 17 real Tab presses (:focus-visible true).",
+      "surface": "map (world fog-mark target)",
+      "width": 1280,
+      "run": "map:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/map-world-marked-1280.png",
+      "claim": "Pressing Enter on the focused fog-mark target (17 Tab presses, then a real Enter) marks the chart's center; the chart after activation is what this shows (state changed: true).",
+      "surface": "map (world marked from the keyboard)",
       "width": 1280,
       "run": "map:capture"
     },

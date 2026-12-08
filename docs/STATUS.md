@@ -3,10 +3,10 @@
 **Updated:** 2026-12-08 · **Phase:** M10, Egypt (M9i closed)
 
 **Health:** `pnpm check` is 47/47 gates green: 2,935 tests in 174 files, `ui:check` 0
-problems on eight current surfaces at 1280 and 768, `ui:a11y` 0 problems on 22 rendered
-surfaces at both widths (1,069 text pairs at rest — HTML and SVG alike — 2,421 re-read with
-`:hover`, `:active` and `:focus-visible` forced across 377 controls, 377 focus indicators
-measured at 3:1, and 289 Tab stops walked for focus order — none below their bar),
+problems on eight current surfaces at 1280 and 768, `ui:a11y` 0 problems on 26 rendered
+surfaces at both widths (1,201 text pairs at rest — HTML and SVG alike — 2,613 re-read with
+`:hover`, `:active` and `:focus-visible` forced across 443 controls, 445 focus indicators
+measured at 3:1, and 357 Tab stops walked for focus order — none below their bar),
 `format:check` clean, and `map:accuracy`,
 `explore:audit`, `road:audit`, `story:audit`, `prose:lint`, `art:ownership` and
 `guardrail-audit` all at 0 findings. All 221 checked-in scenario fixtures pass, including the Act I curtain's
@@ -38,21 +38,26 @@ gradient stop read 4.45:1 and is now `#98543f`. The gate also measures each cont
 indicator** — outline, changed border or changed box-shadow — against the background behind it at
 3:1, the **modal place card** and the **modal market sheet** are rendered surfaces (the market opened
 by a real click on its trade action), and every surface's Tab order is walked with real keypresses,
-asserting visible, non-zero, in-viewport stops in document order. Current run: 22 surfaces, 375 controls, 1,069 text pairs at rest, 2,421 forced-state pairs, 377
-indicators, 289 Tab stops, 0 unresolvable backgrounds, 0 problems. One definition of "control" drives all of it, so inputs, selects, text areas,
+asserting visible, non-zero, in-viewport stops in document order. The world chart is measured as
+its own surface too, in mark mode as well, so its labels and fog target are read rather than assumed
+to match the quarter. Current run: 26 surfaces, 443 controls, 1,201 text pairs at rest, 2,613 forced-state pairs, 445
+indicators, 357 Tab stops, 0 unresolvable backgrounds, 0 problems. One definition of "control" drives all of it, so inputs, selects, text areas,
 disclosures and the map's `<g role="button">` buildings are measured too; widening it found and
-fixed four map defects (a 1.50:1 focus stroke, a 1.50:1 selected cue, `.map-mark-target`'s
-bronze focus stroke, and labels at 4.31:1) and brought 126 SVG text runs into the reading.
+fixed four map defects (a 1.50:1 focus stroke, a 1.50:1 selected cue, the fog target's invisible
+cue, and labels at 4.31:1) and brought 126 SVG text runs into the reading. Measuring the world chart
+then found the fog-target cue 84f3364 had shipped was invisible there (1.22:1 on the dark chart, on
+an edge the frame crops): it is now a light stroke plus a dashed inset frame, and Enter marks the
+chart's center.
 Both checks are recorded in `GUARDRAILS.md` and run inside
 `pnpm check`. Save-hop evidence is tabulated in `docs/save-hop-evidence.md`: eight authored
 fixtures (v0, v1, v3–v7 and the v7-migrated save) reach v25, and v2 and v8–v24 carry a recorded
 reason asserted in both directions by `src/engine/save/contract.test.ts`. The capture runners now
-write one index — `docs/playtests/plan-v12/capture-index.json` and `.md`, 46 images each naming
+write one index — `docs/playtests/plan-v12/capture-index.json` and `.md`, 48 images each naming
 the claim it proves — and `ui:capture` also captures the crossing, scene, people, cargo and
-settings sheets. `map:capture` photographs the map's focus and selected cues (real Tab presses
-and a real click), because the contrast rule computes those colours without ever looking at a
-pixel; all 22 map images reproduce byte-identically, so no committed map capture shows the old
-colours. Reaudited on this tree: `pnpm check` 47/47, **2,935 tests in 174 files**,
+settings sheets. `map:capture` photographs the quarter's focus and selected cues (real Tab presses
+and a real click), the world chart's fog-target cue, and a keyboard mark made with a real Enter,
+because the contrast rule computes those colours without ever looking at a pixel; all 22 map images
+reproduce byte-identically, so no committed map capture shows the old colours. Reaudited on this tree: `pnpm check` 47/47, **2,935 tests in 174 files**,
 `pnpm build` CSS 107.36 kB / 22.07 kB gzip and JS 246.61 kB gzip, `pnpm perf:budget` 5/5 at
 244,990 B, `format:check` clean, `map:accuracy` 0 problems (10 places, 7 local waters, 8 terrain
 patches, 388 fog cells), `road:audit` 0 (12 archetypes, 36 variants, 9 routes), `explore:audit` 0
@@ -77,7 +82,7 @@ sealed-module enforcement, knowledge-only UI, content as data, save version 25 w
 chain, four runtime dependencies, three-tier CI, and `pnpm build` 246.61 kB gzip with
 `perf:budget` 244,990 B. The closure record scores all five bands **10/10**, each with the command
 that demonstrates it. Verification earns the 10 because every colour a project stylesheet can paint
-is read: text at rest and in three forced states for 377 controls (Python-free, HTML and SVG), focus
+is read: text at rest and in three forced states for 443 controls (Python-free, HTML and SVG), focus
 edges at 3:1 including SVG strokes, and Tab order on every surface. The only unread states are
 `:visited`, `::selection` and the caret, and `grep` shows no authored rule paints any of them; the
 record states that adding one would create an unmeasurable state the gate cannot detect.
@@ -95,7 +100,7 @@ place card found and fixed a skipped heading level; the save-hop reasons now nam
 T06 count and the "axe" wording are corrected; the bare-state fixture is excluded by name; and the
 0.005 contrast tolerance is gone. The states that were measurable are no longer exempted: the
 market sheet opens by a driven click, `:active` is forced like the other states, and Tab order is
-walked on all 22 surfaces — each proven by breaking it and watching the gate fail. What no script
+walked on all 26 surfaces — each proven by breaking it and watching the gate fail. What no script
 can read — `:visited` colours, `::selection` and the caret, an SVG stroke play, and text over
 artwork — is enumerated with the rule's concrete limit in
 `docs/audits/2026-12-08-audit-closure.md`, and Verification is scored 9/10 for it.

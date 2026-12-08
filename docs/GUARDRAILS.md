@@ -36,9 +36,9 @@ is amended and what is gone.
   art that cannot be resolved to a colour, and a control with no outline, border or shadow
   cue, are counted separately rather than assumed safe. One control definition covers HTML and
   SVG, and SVG text is read through `fill`; a control's own fill or background is not treated as
-  an indicator, for HTML and SVG alike. Current run: 22 surfaces (the modal place card and the
-  market sheet included), 1,069 text pairs at rest plus 2,421 state pairs over 377 controls, 377
-  indicators measured at 3:1, 0 unresolved, 0 findings. Text over artwork is the one state this
+  an indicator, for HTML and SVG alike. Current run: 26 surfaces (the modal place card, the market
+  sheet, and the world chart with its fog mark mode included), 1,201 text pairs at rest plus 2,613
+  state pairs over 443 controls, 445 indicators measured at 3:1, 0 unresolved, 0 findings. Text over artwork is the one state this
   rule cannot read; `docs/audits/2026-12-08-audit-closure.md` states that limit and why
   `:visited`, `::selection` and `caret-color` are not applicable here — no project stylesheet
   paints them, and adding one would create an unmeasurable state the gate cannot detect, so it
@@ -46,15 +46,20 @@ is amended and what is gone.
 - **Map focus and selected cues are photographed.** `pnpm map:capture` renders the quarter,
   focuses a mark with real Tab presses and selects one with a real click, writing
   `map-focus-1280.png` and `map-selected-1280.png` with the observed colours named in their
-  claims. The contrast rule computes those colours and never looks at a pixel, so a change to a
+  claims. It also renders the world chart's fog mark mode, photographs the target's focus cue
+  (`map-world-mark-1280.png`) and the mark a real Enter makes (`map-world-marked-1280.png`). The
+  cue is a stroke on an element larger than the window, so a change to any of these three cues —
+  the stroke, the inset frame, the label — needs `map:capture` re-run in the same commit. The
+  contrast rule computes those colours and never looks at a pixel, so a change to a
   map focus or selected colour needs `pnpm map:capture` in the same commit; the two images are
   the only evidence of how those states look.
 - **Focus order.** The same run walks every surface with real Tab presses and reads
-  `document.activeElement` at each stop: a stop must be visible, non-zero-sized, inside the
-  viewport, in document order and inside the dialog when one is open, and the walk must reach
-  every tabbable control. A dialog must wrap inside itself. Content inside a closed `<details>`
+  `document.activeElement` at each stop: a stop must be visible, non-zero-sized, have visible area
+  inside the viewport (not merely be fully inside it — the map's fog target is larger than the
+  window by design), be in document order and inside the dialog when one is open, and the walk must
+  reach every tabbable control. A dialog must wrap inside itself. Content inside a closed `<details>`
   is excluded as hidden, exactly like `display: none`. Disabled controls are exempt under WCAG
-  1.4.3/1.4.11, which exclude inactive components. Current run: 289 stops, 0 findings.
+  1.4.3/1.4.11, which exclude inactive components. Current run: 357 stops, 0 findings.
 - **Formatting.** `pnpm format:check` runs Prettier over the maintained tree and fails on
   any unformatted source, document, config or authored data; generated folders, candidate
   art and the lockfile are excluded.

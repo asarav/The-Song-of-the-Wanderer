@@ -739,22 +739,6 @@
   margin-left: auto;
 }
 
-.map-region-zoom {
-  cursor: pointer;
-  outline: none;
-}
-
-.map-region-hit {
-  fill: transparent;
-  stroke: none;
-}
-
-.map-region-zoom:focus-visible .map-region-hit {
-  stroke: #3f2a17;
-  stroke-width: 1.2;
-  stroke-dasharray: 3 2;
-}
-
 /* A selected building is also the one the market opens from, so this cue is read while the
    control is focused: bronze on parchment (1.5:1) made both states invisible. */
 .map-building-group.selected .map-building {
@@ -863,9 +847,19 @@
 
 .map-mark-target:focus-visible {
   outline: none;
-  /* Bronze on parchment is 1.5:1, so this focus cue was invisible; the dark ink is 6:1. */
-  stroke: #3f2a17;
-  stroke-width: 0.9;
+  /* The target exists only over the fogged chart, which is dark: the dark ink that reads on
+     the parchment quarter is 1.2:1 there. The light chart ink reads on it, and the dashed
+     frame below puts the cue where the player is looking. */
+  stroke: var(--chart-ink);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+
+/* A stroke on the target's own edge is cropped away with the frame, so the cue is drawn
+   inset on the chart as well — the thing a keyboard player actually sees. */
+.map-canvas-world .map-frame:has(.map-mark-target:focus-visible) {
+  outline: 2px dashed var(--chart-ink);
+  outline-offset: -6px;
 }
 
 .map-mark-point {

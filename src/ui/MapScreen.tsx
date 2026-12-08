@@ -367,7 +367,7 @@ export function Map({ active }: { active: boolean }) {
 
       {markMode ? (
         <p className="map-mode" role="status">
-          Click the chart to mark the point.
+          Click the chart to mark the point, or press Enter to mark its center.
         </p>
       ) : null}
 

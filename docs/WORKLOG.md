@@ -5996,3 +5996,27 @@ offscreen" is outside the viewport (-9781,197–-9649,229 in 1280×900)`).
   measured only and the closure record says so rather than implying a screenshot.
 - The capture index now holds 46 images, including the two state claims with the observed values in
   the claim text. Four non-map captures differ between identical runs and are not treated as evidence.
+
+### The world chart joins the gate, and its fog cue is fixed and photographed, 2026-12-08
+
+- The map draws two charts, and `measure.html` hardcoded `mapDepth: 'local'`, so the world chart — with
+  `.map-mark-target` and `.map-region-zoom` — had never been rendered by a gate or a capture. The
+  record called those cues "measured only"; nothing had measured them.
+- `measure.tsx` now takes `depth=world` (and `__measureScreen(screen, place, depth)`), and `ui:a11y`
+  measures two more surfaces per width: `map-world`, and `map-world-mark` with the fog mark mode
+  opened by a real click. Run: 26 surfaces, 443 controls, 1,201 text pairs, 2,613 state pairs, 445
+  indicators at 3:1, 357 Tab stops, 0 problems.
+- The widened surface found the new cue wrong: `#3f2a17` reads **1.22:1** on the fogged chart, and the
+  stroke sits on an edge the chart frame crops away — the first capture showed no ring at all. The cue
+  is now `var(--chart-ink)` (≈12:1 on that ground) plus a dashed inset frame on the chart, so it is
+  drawn where the player is looking.
+- The fog target could be focused but not activated: Enter did nothing. `MapSketch` now marks the
+  chart's centre on Enter/Space, the mode text says so, and `pnpm map:capture` presses a real Enter and
+  photographs the resulting mark (`map-world-marked-1280.png`).
+- `.map-region-zoom` and `.map-region-hit` matched no element in `src/`; the rules were dead CSS and are
+  removed. The record no longer cites them as a fixed cue.
+- The focus-order rule now means "no visible area" rather than "not fully inside the window": a control
+  larger than the window (the chart catcher) is not off-screen, while a control at `left: -9999px` or
+  below the fold still fails.
+- The capture index holds 48 images, four of them `map:capture` claims with the observed values in the
+  claim text.

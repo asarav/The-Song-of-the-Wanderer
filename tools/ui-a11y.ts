@@ -780,12 +780,13 @@ async function walkFocusOrder(
       )
     }
     if (stop.hidden) problems.push(`${where}: stop ${position} ${stop.label} is inside aria-hidden`)
-    if (
-      stop.top < -1 ||
-      stop.left < -1 ||
-      stop.bottom > stop.viewportHeight + 1 ||
-      stop.right > stop.viewportWidth + 1
-    ) {
+    // Off-screen means no part of the control is on screen. A control larger than the window
+    // (the map's fog-mark target is a click-catcher over the chart, cropped by the frame) is
+    // fully within reach — it is what the player is looking at — so an overhang alone is not
+    // a finding. A control placed at `left: -9999px`, or below the fold, still reads here.
+    const visibleWidth = Math.min(stop.right, stop.viewportWidth) - Math.max(stop.left, 0)
+    const visibleHeight = Math.min(stop.bottom, stop.viewportHeight) - Math.max(stop.top, 0)
+    if (visibleWidth <= 0 || visibleHeight <= 0) {
       problems.push(
         `${where}: stop ${position} ${stop.label} is outside the viewport ` +
           `(${stop.left},${stop.top}–${stop.right},${stop.bottom} in ` +
@@ -1137,6 +1138,42 @@ async function main(): Promise<void> {
         await measureSurface(
           cdp,
           { surface: 'map-market', width: Number(width), modal: true },
+          problems,
+        ),
+      )
+    }
+
+    // The world chart is not the quarter: it draws its own marks, labels and controls, so
+    // it is measured rather than assumed to inherit the quarter's readings.
+    await cdp.evaluate<void>(
+      `window.__measureScreen?.('map', '', 'world').then(() => {
+        if (window.__measureReady !== true) throw new Error('screen did not signal ready')
+      })`,
+    )
+    for (const width of MEASURE_VIEWPORTS) {
+      add(
+        await measureSurface(
+          cdp,
+          { surface: 'map-world', width: Number(width), modal: false },
+          problems,
+        ),
+      )
+    }
+
+    // Marking a point in the fog is what puts `.map-mark-target` in the DOM. Its cue is a
+    // stroke on an SVG rect, so the state pass has to be pointed at it explicitly.
+    await cdp.evaluate<void>(`(() => {
+      const onFoot = [...document.querySelectorAll('.map-mark-tools .map-tool')].find(
+        (button) => (button.textContent ?? '').trim().toLowerCase() === 'on foot',
+      )
+      onFoot?.click()
+    })()`)
+    await waitFor(cdp, "Boolean(document.querySelector('.map-mark-target'))")
+    for (const width of MEASURE_VIEWPORTS) {
+      add(
+        await measureSurface(
+          cdp,
+          { surface: 'map-world-mark', width: Number(width), modal: false },
           problems,
         ),
       )

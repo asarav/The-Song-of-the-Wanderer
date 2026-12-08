@@ -22,7 +22,7 @@ import { MEASURE_SCREENS } from '@ui/measureScreens'
 declare global {
   interface Window {
     __measureReady?: boolean
-    __measureScreen?: (screen: string, place?: string) => Promise<void>
+    __measureScreen?: (screen: string, place?: string, depth?: 'local' | 'world') => Promise<void>
   }
 }
 
@@ -159,6 +159,7 @@ function applyMeasurement(
   screen: MeasureScreen,
   place: string | null,
   destination: string | null,
+  depth: 'local' | 'world' = 'local',
 ): void {
   useGameStore.setState({
     state: stateFor(screen, Boolean(place), destination),
@@ -173,7 +174,9 @@ function applyMeasurement(
     readPassages: [],
     travelRoute: screen === 'roads' ? 'route.byblos-kadesh' : null,
     mapPlace: screen === 'map' ? place : null,
-    mapDepth: 'local',
+    // The map has two charts, drawn from different data: the quarter and the known world.
+    // The gate and the state captures both ask for the depth they mean instead of assuming.
+    mapDepth: depth,
   })
 }
 
@@ -195,13 +198,18 @@ const query = new URLSearchParams(window.location.search)
 const requested = query.get('screen') ?? 'map'
 const screen: MeasureScreen = isMeasureScreen(requested) ? requested : 'map'
 
-applyMeasurement(screen, query.get('place'), query.get('dest'))
+applyMeasurement(
+  screen,
+  query.get('place'),
+  query.get('dest'),
+  query.get('depth') === 'world' ? 'world' : 'local',
+)
 createRoot(document.getElementById('root')!).render(<App />)
 
-window.__measureScreen = async (next, place = ''): Promise<void> => {
+window.__measureScreen = async (next, place = '', depth = 'local'): Promise<void> => {
   if (!isMeasureScreen(next)) throw new Error(`unknown measure screen ${next}`)
   window.__measureReady = false
-  applyMeasurement(next, place || null, null)
+  applyMeasurement(next, place || null, null, depth === 'world' ? 'world' : 'local')
   await afterPaint()
 }
 

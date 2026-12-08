@@ -62,7 +62,8 @@ Do not read the whole specification. It is 2,000 lines; grep the section you nee
   `guardrail-audit` and `perf:budget` (2,935 tests in 174 files; initial JS 246.61 kB gzip,
   `perf:budget` 244,990 B against the unchanged 400,000 B ceiling; the authored packs are one
   fetched `content-index.json` asset). UI layouts are measured at 1280 and 768; the accessibility
-  gate renders 22 surfaces at both widths, including the modal place card and the market sheet, and
+  gate renders 26 surfaces at both widths, including the modal place card, the market sheet and the
+  world chart with its fog mark mode, and
   reads text contrast at rest and with `:hover`, `:active` and `:focus-visible` forced, each
   control's focus indicator at 3:1 (outline, border, shadow or SVG stroke), and the Tab order of
   every surface. One control definition covers HTML and SVG, so the map's `<g role="button">`

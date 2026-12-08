@@ -106,6 +106,13 @@ export function Sketch({
   const labels = placeLabelLayout(places)
   const travelStart = travel?.points[0]
   const travelEnd = travel?.points.at(-1)
+  // A keyboard player cannot supply a pointer position, so activation marks the centre of
+  // whatever the chart is showing: the same control, an input every player has.
+  const markCentre = (): void => {
+    if (!onMark) return
+    const [x = 0, y = 0, width = 100, height = 100] = viewBox.split(/[\s,]+/).map(Number)
+    onMark({ x: x + width / 2, y: y + height / 2 })
+  }
   const markPoint = (event: ReactMouseEvent<SVGRectElement>) => {
     const svg = event.currentTarget.ownerSVGElement
     const matrix = svg?.getScreenCTM()
@@ -232,14 +239,19 @@ export function Sketch({
         ))}
         {onMark ? (
           <rect
-            width="100"
-            height="100"
+            width="100%"
+            height="100%"
             fill="transparent"
             className="map-mark-target"
             role="button"
             tabIndex={0}
             aria-label="Mark a point in the fog"
             onClick={markPoint}
+            onKeyDown={(event) => {
+              if (event.key !== 'Enter' && event.key !== ' ') return
+              event.preventDefault()
+              markCentre()
+            }}
           />
         ) : null}
         {markedPoint ? (
