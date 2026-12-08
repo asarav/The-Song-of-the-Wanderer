@@ -6069,6 +6069,10 @@ offscreen" is outside the viewport (-9781,197–-9649,229 in 1280×900)`).
   `ui:a11y` (26 surfaces, 0 problems) and 2,935 tests stayed green. A new DOM test
   (`src/ui/App.map-sheets.dom.test.tsx`) locks the sheet reset: leaving a place closes its sheet
   and coming back does not revive it, which the old effect-reset could not have promised.
+- `pnpm audit` found four advisories, all transitive under ESLint: a critical and a high in
+  `cross-spawn` 7.0.6 and a low in `minimatch` 11.0.9. `pnpm.overrides` pins `cross-spawn@>=7.0.0
+<7.1.1` to 7.1.1 and `minimatch@>=11.0.6 <=11.0.9` to 11.0.10 — same majors, patched releases —
+  and `pnpm deps:audit` now reports no known vulnerabilities. No runtime dependency is affected.
 - The four runtime dependencies stay four; both additions are dev-time. Considered and declined:
   Radix primitives (the custom dialog already passes the measured focus rules), date libraries (the
   engine calendar is deterministic and spec-bound), es-toolkit/lodash (no hand-rolled duplicates

@@ -33,6 +33,9 @@ it found three `set-state-in-effect` errors and four stale effect dependency arr
 fixed) and **`@vitest/coverage-v8`** (the Vite config already declared
 `coverage.include: ['src/engine/**']` but the provider was absent, so `--coverage` failed; it now
 reports **76.5% statements / 77.1% branches / 91.6% functions** over the engine).
+`pnpm deps:audit` reports **no known vulnerabilities**: two advisories under ESLint's tree
+(a critical and a high in `cross-spawn`, a low in `minimatch`) were pinned to their patched
+releases in `pnpm.overrides` — dev-only, and now clean.
 
 **Skills are routed (2026-12-08):** the 13 canonical skills in `.agents/skills/` are mirrored to
 `.freebuff/` as well as the other harness directories, `docs/TOOLING.md` §1.2 lists each with the

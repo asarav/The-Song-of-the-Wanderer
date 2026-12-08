@@ -148,6 +148,7 @@ pnpm test:changed   # vitest, only tests affected by the edited files
 pnpm affected --run # changed files → the checks that own them
 pnpm test           # full vitest suite
 pnpm test:coverage  # v8 coverage over src/engine (on demand; not part of the gate)
+pnpm deps:audit     # pnpm audit; on demand, needs the network (not part of the gate)
 pnpm content:lint   # validate authored content
 pnpm model:check   # wants, scene contracts, choice ids, callbacks, ties, terminal flags
 pnpm prose:lint    # POV, anachronism, beat length, voice ceilings, probe-only nodes

@@ -10,6 +10,10 @@
   },
   "description": "The Song of the Wanderer - a narrative historical travel RPG set in the Late Bronze Age.",
   "pnpm": {
+    "overrides": {
+      "cross-spawn@>=7.0.0 <7.1.1": "7.1.1",
+      "minimatch@>=11.0.6 <=11.0.9": "11.0.10"
+    },
     "onlyBuiltDependencies": [
       "esbuild"
     ]
@@ -20,6 +24,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
+    "deps:audit": "pnpm audit --audit-level low",
     "test:changed": "vitest run --changed HEAD",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",

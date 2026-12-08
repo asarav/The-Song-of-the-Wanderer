@@ -199,12 +199,13 @@ was passing without checking.
 Every direct package was checked for reachability, and the tree was read by a maintained
 unused-dependency analyser rather than by grep alone.
 
-| Check                       | Command                                      | Result                                                             |
-| --------------------------- | -------------------------------------------- | ------------------------------------------------------------------ |
-| Unused / unlisted packages  | `npx knip --include dependencies,unlisted`   | no unused; one **unlisted** provider, fixed below (now silent)     |
-| Runtime dependencies        | `node -e "…package.json"`                    | **4** — react, react-dom, zod, zustand (unchanged)                 |
-| ESLint covers React rules   | `pnpm lint` with `eslint-plugin-react-hooks` | 3 real errors + 4 warnings found, all fixed; now clean             |
-| Engine coverage is runnable | `pnpm test:coverage`                         | 76.54% statements, 77.08% branches, 91.61% functions, 78.37% lines |
+| Check                       | Command                                      | Result                                                                   |
+| --------------------------- | -------------------------------------------- | ------------------------------------------------------------------------ |
+| Unused / unlisted packages  | `npx knip --include dependencies,unlisted`   | no unused; one **unlisted** provider, fixed below (now silent)           |
+| Runtime dependencies        | `node -e "…package.json"`                    | **4** — react, react-dom, zod, zustand (unchanged)                       |
+| ESLint covers React rules   | `pnpm lint` with `eslint-plugin-react-hooks` | 3 real errors + 4 warnings found, all fixed; now clean                   |
+| Engine coverage is runnable | `pnpm test:coverage`                         | 76.54% statements, 77.08% branches, 91.61% functions, 78.37% lines       |
+| Known advisories            | `pnpm deps:audit`                            | 4 under ESLint's tree (1 critical), pinned to patched releases; now none |
 
 **Added, with justification.** `eslint-plugin-react-hooks` (React's own hook rules — the config had
 none, and the UI is ten hook-using files against a hand-written store) found that three effects set
