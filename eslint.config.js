@@ -126,6 +126,14 @@ export default tseslint.config(
     },
   },
   {
+    // A caught render fault is logged once for the bug report. The player gets the crash
+    // panel, so there is no other channel for the stack.
+    files: ['src/ui/ErrorBoundary.tsx'],
+    rules: {
+      'no-console': 'off',
+    },
+  },
+  {
     files: ['**/*.{ts,tsx}'],
     rules: {
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],

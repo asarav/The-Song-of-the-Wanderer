@@ -67,7 +67,18 @@ async function loadFetchedPacks(): Promise<RawPack[]> {
   return (await response.json()) as RawPack[]
 }
 
-const packs = import.meta.env.PROD ? await loadFetchedPacks() : loadBundledPacks()
+/**
+ * A build that cannot fetch its story must say so. A rejected fetch would otherwise end
+ * module evaluation and leave the page blank, with no message a player could act on.
+ */
+let failure: string | null = null
+
+const packs = import.meta.env.PROD
+  ? await loadFetchedPacks().catch((error: unknown) => {
+      failure = error instanceof Error ? error.message : 'The content could not be loaded.'
+      return [] as RawPack[]
+    })
+  : loadBundledPacks()
 const built = buildContentIndex(packs)
 
 if (import.meta.env.DEV && contentErrorCount(built.issues) > 0) {
@@ -80,4 +91,9 @@ const cached = built.index
 
 export function loadContentIndex(): ContentIndex {
   return cached
+}
+
+/** Why the packs did not load, or null when they did. Read once at startup. */
+export function contentFailure(): string | null {
+  return failure
 }

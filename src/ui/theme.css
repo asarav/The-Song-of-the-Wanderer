@@ -1483,3 +1483,58 @@ html {
    Its colour is the frame's own surface, not a translucent sheet over the chart. */
 
 /* World chart ground, terrain and water. These are map surfaces, not a tint. */
+
+/*
+ * The crash panel. A render error or a failed content load draws this instead of a blank
+ * page: one heading, one sentence, and the one action that helps. Ink and bronze on the
+ * parchment ground, the same pair the rest of the shell uses.
+ */
+.crash {
+  min-height: 100vh;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  display: grid;
+  align-content: center;
+  gap: 0.9rem;
+  color: var(--ink);
+  background: var(--parchment);
+}
+
+.crash h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  color: var(--cream);
+}
+
+.crash p {
+  margin: 0;
+  max-width: 40rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.crash .crash-note {
+  font-size: 0.9rem;
+}
+
+.crash-reload {
+  justify-self: start;
+  margin-top: 0.4rem;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid var(--bronze);
+  background: var(--bronze);
+  color: var(--parchment-deep);
+  font: inherit;
+  cursor: pointer;
+}
+
+.crash-reload:hover {
+  background: var(--bronze-bright);
+  border-color: var(--bronze-bright);
+}
+
+.crash-reload:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 2px;
+}

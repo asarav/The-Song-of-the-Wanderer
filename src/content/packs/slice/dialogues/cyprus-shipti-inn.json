@@ -390,6 +390,7 @@
           ],
           "next": "hannu-letter",
           "id": "deliver-hannu-letter",
+          "unavailableNote": "You are not carrying Hannu's letter to her.",
           "intent": "help",
           "outcome": "She turns the tablet over once and puts it in her lap."
         }

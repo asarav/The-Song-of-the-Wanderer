@@ -764,6 +764,7 @@
           "text": "Ask about the market instead.",
           "next": "again-harbour",
           "id": "ask-about-the-market",
+          "unavailableNote": "You have not yet asked her about the harbor.",
           "intent": "probe",
           "conditions": {
             "flag": "amnit.harbour"
@@ -794,6 +795,7 @@
           "text": "Ask about the weaver instead.",
           "next": "again-harbour",
           "id": "ask-about-the-weaver",
+          "unavailableNote": "You have not yet asked her about the harbor.",
           "intent": "probe",
           "conditions": {
             "flag": "amnit.harbour"
@@ -813,6 +815,7 @@
           },
           "next": "escort-sibtu",
           "id": "ask-about-the-crossing",
+          "unavailableNote": "You have not yet settled Sibtu's cloth with her.",
           "intent": "probe"
         }
       ],

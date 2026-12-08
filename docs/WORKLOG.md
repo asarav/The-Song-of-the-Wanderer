@@ -6174,3 +6174,31 @@ malformed`. Each exited 1, and the restored file printed `every file floored`. T
   barrel or type-only files with nothing executable; lowest module `qa/long-run.ts` at 70.73%
   statements and 46.07% branches. All figures in `AGENTS.md`, `README.md`, `docs/STATUS.md`,
   `docs/TOOLING.md` and the closure record match, and `pnpm check` is 49/49.
+
+## 2026-12-08 — final player-facing pass
+
+- Widened the audit from the gate list to what a player meets. Two silent crash paths were real.
+  A render error had no boundary, so React unmounted the tree and the page went blank; and in a
+  production build a rejected `content-index.json` fetch ended module evaluation before `main.tsx`
+  ran, with the same blank result. `src/ui/ErrorBoundary.tsx` now draws a role="alert" panel with
+  the autosave reassurance and a Reload action, `App` uses it for a recorded content-load failure,
+  and three DOM tests cover the boundary and the panel's action. The PROD fetch branch cannot run
+  under vitest, so that path is reviewed rather than exercised.
+- Ran `playtest:review -- --persona helper`: 19 warnings, eight of them locked dialogue answers
+  that showed only "You cannot follow where this would lead." Authored reasons for eleven answers
+  in six dialogue files, and `pnpm locale:extract` added the eleven keys. The same review now
+  reports 12 warnings and no unreasoned answer; the remainder is content modelling (nine closing
+  lines tagged consequential that record nothing, one missing closing beat, one abrupt handoff,
+  one repeat presentation), recorded rather than papered over.
+- Checked the width claim with a one-off CDP probe through the real measure page: all eight
+  measured screens at 360×640, 360×800, 1280×720, 1920×1080 and 3840×2160 reported page and
+  horizontal overflow of 1.00. The committed gate still measures 1280 and 768 only; the probe
+  file was removed after the run.
+- Re-read the save path rather than trusting it: autosave per accepted command, Continue only with
+  a deserializable slot, a corrupt slot skipped for the other, and a stale pending scene cleared
+  with a message. Reduced motion, `aria-live` regions and the run-over feedback are covered by
+  existing tests.
+- Final figures: `pnpm check` 49/49 in 107 s; 2,996 tests in 179 files; coverage unchanged at
+  77.99 / 78.88 / 93.27 / 79.72 with 127 files and 127 floors; `perf:budget` 5/5 at 245,712 B;
+  `story:audit`, `locale:check`, `format:check` and `docs:check` clean. README, AGENTS, STATUS and
+  the closure record carry the new counts.

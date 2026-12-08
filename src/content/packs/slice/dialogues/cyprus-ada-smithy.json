@@ -332,6 +332,7 @@
           ],
           "next": "contract-copper-paid",
           "id": "i-have-the-copper",
+          "unavailableNote": "You have no copper contract open, or fewer than two ingots to show her.",
           "intent": "help",
           "outcome": "She weighs both ingots on the same scale and marks the tally."
         }

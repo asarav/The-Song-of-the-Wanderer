@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-08 · **Phase:** M10, Egypt (M9i closed)
 
-**Health:** `pnpm check` is 49/49 gates green: 2,993 tests in 178 files, a **per-module**
+**Health:** `pnpm check` is 49/49 gates green: 2,996 tests in 179 files, a **per-module**
 coverage floor for all 127 engine modules (77.99% statements, 78.88% branches, 93.27%
 functions, 79.72% lines overall; lowest module 70.73%) enforced inside the gate, and
 `coverage:registry` fails if any engine file has no floor, the floors list a file that is gone, or
@@ -15,7 +15,12 @@ surfaces at both widths (1,201 text pairs at rest — HTML and SVG alike — 2,6
 measured at 3:1, and 357 Tab stops walked for focus order — none below their bar),
 `format:check` clean, `capture:check` 52 entries against 52 images, and `map:accuracy`,
 `explore:audit`, `road:audit`, `story:audit`, `prose:lint`, `art:ownership` and
-`guardrail-audit` all at 0 findings. All 221 checked-in scenario fixtures pass, including the Act I curtain's
+`guardrail-audit` all at 0 findings. A render error or a failed content load draws a readable
+panel with a Reload action instead of a blank page (`src/ui/ErrorBoundary.tsx`), eleven locked
+dialogue answers now say why they are locked instead of the generic fallback, and a one-off
+browser probe found no page or horizontal overflow on any of the eight measured screens at
+360×640, 360×800, 1280×720, 1920×1080 and 3840×2160 (the committed gate still measures only
+1280 and 768). All 221 checked-in scenario fixtures pass, including the Act I curtain's
 two endings and the direct Emar refusal, as well as unknown land, unknown sea, a
 cancellation, a re-marked journey and Shipti's harbor promise settlement; the suite
 proves every fixture in `src/engine/scenarios` is run. The six real-app sessions at
@@ -82,7 +87,7 @@ the claim it proves — and `ui:capture` also captures the crossing, scene, peop
 settings sheets. `map:capture` photographs the quarter's focus and selected cues (real Tab presses
 and a real click), the world chart's fog-target cue, and a keyboard mark made with a real Enter,
 because the contrast rule computes those colours without ever looking at a pixel; all 22 map images
-reproduce byte-identically, so no committed map capture shows the old colours. Reaudited on this tree: `pnpm check` 49/49, **2,993 tests in 178 files**,
+reproduce byte-identically, so no committed map capture shows the old colours. Reaudited on this tree: `pnpm check` 49/49, **2,996 tests in 179 files**,
 `pnpm build` CSS 107.37 kB / 22.07 kB gzip and JS 246.70 kB gzip, `pnpm perf:budget` 5/5 at
 245,075 B, `format:check` clean, `map:accuracy` 0 problems (10 places, 7 local waters, 8 terrain
 patches, 388 fog cells), `road:audit` 0 (12 archetypes, 36 variants, 9 routes), `explore:audit` 0

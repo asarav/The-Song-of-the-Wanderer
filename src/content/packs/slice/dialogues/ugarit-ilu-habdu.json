@@ -260,6 +260,7 @@
           ],
           "next": "unpaid",
           "id": "guide-wage-broken",
+          "unavailableNote": "You do not owe him a wage, or you have already offered to work it off.",
           "intent": "refuse",
           "outcome": "You tell him you cannot pay."
         },
@@ -307,6 +308,7 @@
           ],
           "next": null,
           "id": "guide-favor-kept",
+          "unavailableNote": "He has not offered to take the work instead of the wage.",
           "intent": "help",
           "outcome": "He takes the silver, and the patrol lets the boat go."
         },
@@ -349,6 +351,7 @@
           ],
           "next": "unpaid",
           "id": "guide-favor-broken",
+          "unavailableNote": "He has not offered to take the work instead of the wage.",
           "intent": "refuse",
           "outcome": "You tell him you cannot do it."
         },
@@ -361,6 +364,7 @@
           },
           "next": null,
           "id": "guide-thanked",
+          "unavailableNote": "He is still owed the wage.",
           "intent": "reveal"
         }
       ]

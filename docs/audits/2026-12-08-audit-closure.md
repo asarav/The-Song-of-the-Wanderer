@@ -247,11 +247,37 @@ The "153 errors across 44 files" figure is the count at the moment the flag was 
 re-derived from a tree with zero errors. What a reader can check is the durable fact: the flag is on,
 `pnpm typecheck` reports 0 errors, and turning the flag off still typechecks clean.
 
+## Final player-facing pass (2026-12-08)
+
+The criteria were widened from what the gates enforce to what a player meets in a session.
+Three real defects were found and fixed; the rest of the player face was checked and holds.
+
+| Gap                                                                                                                                             | Fix                                                                                                                                                                                                                             | Evidence                                                                                                                                                                               |
+| ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A render error unmounted the whole application and left a blank page with no words and no action.                                               | `ErrorBoundary` around `<App>` draws a role="alert" panel with a heading, one sentence, the autosave reassurance and a Reload button; the fault is logged once for a bug report.                                                | new DOM tests: children draw, a throwing child shows the alert and its button, the button calls its action; `src/ui/App.render.test.tsx` and the map sheet suite still pass (36 tests) |
+| A production content-index fetch rejection ended module evaluation in `src/store/content.ts`, so React never mounted and the page stayed blank. | The content module records the failure instead of throwing past the entry point; `App` renders the same failure panel with the fetch error and Reload.                                                                          | `pnpm build` + `perf:budget` 5/5 at 245,712 B gzip; the PROD branch cannot run under vitest, so this path is reviewed, not exercised                                                   |
+| Eleven locked dialogue answers across six files showed only the generic fallback "You cannot follow where this would lead."                     | Authored reasons for each condition (Amnit's harbor and Sibtu's cloth, Ada's copper contract, Kinyras's errand, Shipti's letter, Ilu-habdu's wage and favor); `SceneScreen` already renders the note under the disabled answer. | `playtest:review -- --persona helper` went from 19 warnings with 8 unreasoned answers to 12 warnings and 0 unreasoned answers; `locale:check` 2,583 keys, 0 problems                   |
+
+Checked and sound, from the code and the existing tests: autosave on every accepted command and a separate
+manual slot; Continue only offered when a slot deserializes; a corrupt slot skipped in favor of the
+other; a pending scene whose dialogue was renamed cleared with a message; the run-over feedback and
+the curtain path; the reduced-motion blocks and their test assertion; `aria-live` on the shell, tips,
+chart, reading and journal; and the width contract, measured one-off through the real measure page at
+360×640, 360×800, 1280×720, 1920×1080 and 3840×2160 — every measured screen reported page and
+horizontal overflow of 1.00, so the DIRECTION claim holds on this tree even though the gate still
+measures only 1280 and 768.
+
+Still short of a clean sweep, stated plainly: twelve `playtest:review` warnings remain — nine closing
+lines tagged as consequential that record nothing, one node without a closing beat, one abrupt scene
+handoff and one scene presented twice in a run; the 360 and 3840 widths are probed, not gated; the
+crash panel's styles are not among `ui:a11y`'s 26 surfaces, and it was not viewed in a browser (its
+text pair is the established ink-on-parchment token pair).
+
 ## Reproduce
 
 ```
 pnpm check          # 49/49 gates
-pnpm test           # 2,993 tests in 178 files
+pnpm test           # 2,996 tests in 179 files
 pnpm build          # emitted CSS and JS sizes
 pnpm perf:budget    # 5/5 budgets
 pnpm format:check   # clean

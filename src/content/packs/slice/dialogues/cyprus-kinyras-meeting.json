@@ -228,6 +228,7 @@
           "text": "Do you need two ingots carried to Ada?",
           "next": "ada-errand",
           "id": "ask-about-the-yard-copper",
+          "unavailableNote": "You have not yet dealt with Ada at the smithy.",
           "intent": "probe",
           "conditions": {
             "any": [
@@ -301,6 +302,7 @@
           "text": "Do you need two ingots carried to Ada?",
           "next": "ada-errand",
           "id": "ask-about-the-yard-copper",
+          "unavailableNote": "You have not yet dealt with Ada at the smithy.",
           "intent": "probe",
           "conditions": {
             "any": [

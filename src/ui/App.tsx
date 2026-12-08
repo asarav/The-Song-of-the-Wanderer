@@ -28,9 +28,11 @@ import './settings.css'
 // so it keeps the position those groups held near the end of the single stylesheet.
 import './ground.css'
 
+import { contentFailure } from '@store/content'
 import { useGameStore } from '@store/gameStore'
 import { readNameTone } from './comfort'
 import { AudioPlayer } from './audioPlayer'
+import { InterfaceFailure } from './ErrorBoundary'
 import { Backdrop, TitleBackdrop, backdropFor } from './backdrop'
 import { Cargo } from './CargoScreen'
 import { Journal } from './JournalScreen'
@@ -69,6 +71,17 @@ export function App() {
     // under the sticky phone masthead.
     document.getElementById('main')?.focus({ preventScroll: true })
   }, [screen])
+
+  // A build that could not fetch its story shows what failed instead of an empty title.
+  const storyFailure = contentFailure()
+  if (storyFailure) {
+    return (
+      <InterfaceFailure
+        title="The story could not be loaded"
+        message={`${storyFailure} Check the installation, then reload.`}
+      />
+    )
+  }
 
   if (!state) {
     const sound = <AudioPlayer screen={screen} />
