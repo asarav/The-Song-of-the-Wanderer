@@ -92,13 +92,33 @@ A rule that has never failed has not been shown to work. Each measurement below 
 | **SVG focus cue**          | the shipped map cue itself, on the first widened run         | `map-market at 1280: g focus indicator (stroke) reads at 1.50:1 … below 3:1` — the rule found a real defect the day it could see it |
 | **Exact threshold**        | `contrastProblems` at 4.49:1 and at 4.5:1                    | `tools/ui-a11y.test.ts` → 4.49 fails, the 0.005 tolerance that used to pass it is gone                                              |
 
+## What was seen, and what was only measured
+
+The contrast rule computes colours; it never looks at a pixel. The two are separated here, so no
+row above reads as a visual confirmation it did not earn.
+
+| Claim                                              | How it was established                                                                                                                                                                                                                                                                                                                             |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The committed map captures are current             | All 22 map-bearing images were regenerated (`pnpm local:capture`, `pnpm ui:capture`) and came back **byte-identical** to the committed files, twice, across separate runs. No committed map image depicts the old render.                                                                                                                          |
+| The map's **focus** cue                            | `pnpm map:capture` → `docs/playtests/plan-v12/map-focus-1280.png`. Real Tab presses (14 of them) put `:focus-visible` on the market mark; the settled stroke is `rgb(63, 42, 23)` (`#3f2a17`) at 0.9px, the fill `rgb(255, 228, 160)`, the label `rgb(95, 45, 32)`. The 2× crop was inspected: a thick dark outline that stands off the parchment. |
+| The map's **selected** cue                         | The same run → `docs/playtests/plan-v12/map-selected-1280.png`. A real click selects the high city; the stroke is `rgb(95, 45, 32)` (`#5f2d20`) at 1.1px and the label the same. The reading overlay is hidden by an observation-only stylesheet so the mark behind it is visible — no map colour is altered by that stylesheet. Inspected at 2×.  |
+| The `.map-region-zoom` and `.map-mark-target` cues | **Measured only.** The quarter renders zero of either element, so their `#3f2a17` stroke has not been photographed. The rule measured them wherever they exist (0 findings); no render of those two states was taken, and this record does not claim one.                                                                                          |
+| Label contrast at rest                             | Measured (`1,069` text pairs) and seen: the live resting label reads `rgb(47, 42, 32)` in the rendered page, and this change did not alter it.                                                                                                                                                                                                     |
+
+One further limit of the evidence: a handful of non-map captures (`live-cargo`, `live-characters`,
+`live-settings`, `live-scene` at 1280) differ in bytes between two runs of the same code — antialiasing
+and timing, not content — so those images are not treated as evidence of anything and were left as
+committed. The map images showed no such flapping.
+
 ## Defects the widened coverage found, fixed at their owners
 
 1. **The market's gain figure failed AA.** `.market-gain .gain` used `--olive` (`#8a8258`), 2.47:1 on
    limestone. The reading ground now overrides `--olive` with `--reading-olive: #565130` (5.11:1).
 2. **The map's building focus cue was invisible.** Focus lightened the outline from the dark resting
    stroke to `--bronze` (`#bd8c58`), which reads **1.50:1** on the parchment chart. Focus now paints a
-   dark `#3f2a17` stroke (≈6:1). The selected cue had the same bug and is now `#5f2d20` (≈5:1).
+   dark `#3f2a17` stroke (≈6:1) on both canvases — the quarter had a second rule at `#6f471e`, unified
+   so the ring the gate measures is the ring a player sees. The selected cue had the same bug and is
+   now `#5f2d20` (≈5:1). Both were photographed (`pnpm map:capture`).
 3. **`.map-mark-target` replaced its outline with a 0.5-wide bronze stroke** — 1.50:1, no readable
    cue at all. Now a dark 0.9 stroke.
 4. **The map's hover/focus label read 4.31:1.** `#6d3528` on `#b9ad92` is below AA for its size; now
@@ -159,5 +179,6 @@ pnpm build          # emitted CSS and JS sizes
 pnpm perf:budget    # 5/5 budgets
 pnpm format:check   # clean
 pnpm ui:a11y        # 22 surfaces; 1,069 text pairs; 2,421 state pairs; 377 indicators; 289 Tab stops; 0 problems
+pnpm map:capture    # map-focus-1280.png and map-selected-1280.png, claims in the capture index (46 images)
 git status --porcelain   # empty: HEAD is the tested program
 ```

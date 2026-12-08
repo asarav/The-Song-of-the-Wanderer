@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T16:03:11.100Z",
+  "generatedAt": "2026-12-08T18:41:52.392Z",
   "entries": [
     {
       "file": "docs/playtests/plan-v12/live-cargo-1280.png",
@@ -294,6 +294,20 @@
       "surface": "local map (ugarit)",
       "width": 768,
       "run": "local:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/map-focus-1280.png",
+      "claim": "The map's building mark \"The market\" renders its focus cue as a rgb(63, 42, 23) 0.9px outline with the label at rgb(95, 45, 32), reached by 14 real Tab presses (:focus-visible true).",
+      "surface": "map (focused mark)",
+      "width": 1280,
+      "run": "map:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/map-selected-1280.png",
+      "claim": "The map's selected mark \"The high city\" renders a rgb(95, 45, 32) 1.1px outline with the label at rgb(95, 45, 32), photographed with the reading overlay hidden by an observation-only stylesheet (no map colour changed).",
+      "surface": "map (selected mark)",
+      "width": 1280,
+      "run": "map:capture"
     },
     {
       "file": "docs/playtests/plan-v12/roads-passage-1280.png",

@@ -43,6 +43,12 @@ is amended and what is gone.
   `:visited`, `::selection` and `caret-color` are not applicable here — no project stylesheet
   paints them, and adding one would create an unmeasurable state the gate cannot detect, so it
   needs a reviewed note in the same commit.
+- **Map focus and selected cues are photographed.** `pnpm map:capture` renders the quarter,
+  focuses a mark with real Tab presses and selects one with a real click, writing
+  `map-focus-1280.png` and `map-selected-1280.png` with the observed colours named in their
+  claims. The contrast rule computes those colours and never looks at a pixel, so a change to a
+  map focus or selected colour needs `pnpm map:capture` in the same commit; the two images are
+  the only evidence of how those states look.
 - **Focus order.** The same run walks every surface with real Tab presses and reads
   `document.activeElement` at each stop: a stop must be visible, non-zero-sized, inside the
   viewport, in document order and inside the dialog when one is open, and the walk must reach

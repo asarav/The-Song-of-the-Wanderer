@@ -5975,3 +5975,24 @@ offscreen" is outside the viewport (-9781,197–-9649,229 in 1280×900)`).
   create an unmeasurable state the gate cannot detect.
 - Run: 22 surfaces, 375 controls, 1,069 text pairs, 2,421 state pairs, 377 indicators at 3:1, 289 Tab
   stops, 0 problems.
+
+### Map colour audit trail: captures regenerated and the cues photographed, 2026-12-08
+
+- `84f3364` changed the map's focus/selected stroke and label colours but left two things unproven:
+  whether the committed captures still matched, and what the new cues actually looked like. Both are
+  now closed.
+- All 22 map-bearing captures (`live-map-*`, `local-*`) were regenerated with `local:capture` and
+  `ui:capture`: every one came back byte-identical, on two separate runs. No committed image depicts
+  the old colours.
+- `tools/map-state-capture.ts` (`pnpm map:capture`) photographs the states no runner covered. A real
+  Tab walk (14 presses) reaches `:focus-visible` on the market mark — stroke `rgb(63, 42, 23)`
+  (`#3f2a17`) at 0.9px, fill `rgb(255, 228, 160)`, label `rgb(95, 45, 32)` — and a real click selects
+  the high city — stroke `rgb(95, 45, 32)` (`#5f2d20`) at 1.1px, label the same. The reading overlay is
+  hidden by an observation-only stylesheet for the selected shot; no map colour is changed by it. Both
+  2x crops were inspected: the outline is plainly dark against the parchment.
+- The quarter had a second focus rule at `#6f471e`; it and the base `#3f2a17` are now one colour, so
+  the ring the gate measures is the ring a player sees.
+- `.map-region-zoom` and `.map-mark-target` render zero elements on the quarter, so their cue is
+  measured only and the closure record says so rather than implying a screenshot.
+- The capture index now holds 46 images, including the two state claims with the observed values in
+  the claim text. Four non-map captures differ between identical runs and are not treated as evidence.

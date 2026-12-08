@@ -47,9 +47,12 @@ Both checks are recorded in `GUARDRAILS.md` and run inside
 `pnpm check`. Save-hop evidence is tabulated in `docs/save-hop-evidence.md`: eight authored
 fixtures (v0, v1, v3–v7 and the v7-migrated save) reach v25, and v2 and v8–v24 carry a recorded
 reason asserted in both directions by `src/engine/save/contract.test.ts`. The capture runners now
-write one index — `docs/playtests/plan-v12/capture-index.json` and `.md`, 44 images each naming
+write one index — `docs/playtests/plan-v12/capture-index.json` and `.md`, 46 images each naming
 the claim it proves — and `ui:capture` also captures the crossing, scene, people, cargo and
-settings sheets. Reaudited on this tree: `pnpm check` 47/47, **2,935 tests in 174 files**,
+settings sheets. `map:capture` photographs the map's focus and selected cues (real Tab presses
+and a real click), because the contrast rule computes those colours without ever looking at a
+pixel; all 22 map images reproduce byte-identically, so no committed map capture shows the old
+colours. Reaudited on this tree: `pnpm check` 47/47, **2,935 tests in 174 files**,
 `pnpm build` CSS 107.36 kB / 22.07 kB gzip and JS 246.61 kB gzip, `pnpm perf:budget` 5/5 at
 244,990 B, `format:check` clean, `map:accuracy` 0 problems (10 places, 7 local waters, 8 terrain
 patches, 388 fog cells), `road:audit` 0 (12 archetypes, 36 variants, 9 routes), `explore:audit` 0
@@ -166,7 +169,8 @@ added the single final reaudit at
 `docs/playtests/plan-v12-final-reaudit-2026-12-08.md`. At that closeout: `pnpm check` 47/47,
 2,854 tests in 170 files; `ui:a11y` 18 surfaces, 0 problems; `format:check` clean; `pnpm
 preflight:m9` 19/19 mechanical and 17/17 guardrail plus the closeout gates; `pnpm build` 244.22 kB
-gzip; `pnpm perf:budget` 242,479 B. The source remains uncommitted for the user.
+gzip; `pnpm perf:budget` 242,479 B. That paragraph described its own closeout, when the source was
+still uncommitted; M9i-T06 has since committed it, and `HEAD` is now the program the gate tests.
 
 **Completed 2026-12-07 — Journal surface extraction:** the Journal, thread index and
 thread detail now live in `src/ui/JournalScreen.tsx`; the shared toned-prose and beat

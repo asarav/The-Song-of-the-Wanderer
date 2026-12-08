@@ -140,7 +140,8 @@
     "new:scenario": "tsx tools/new.ts scenario",
     "golden:saves": "tsx tools/golden-saves.ts",
     "check:merge": "node tools/check.mjs --tier full && pnpm simulate:long -- --seeds 3 --years 200",
-    "coverage:reach": "tsx tools/coverage-reachable.ts"
+    "coverage:reach": "tsx tools/coverage-reachable.ts",
+    "map:capture": "tsx tools/map-state-capture.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

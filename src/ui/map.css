@@ -2383,10 +2383,12 @@
   fill: #abb88a;
 }
 
-.map-building-group:hover .map-building,
-.map-building-group:focus-visible .map-building {
+.map-canvas-local .map-building-group:hover .map-building,
+.map-canvas-local .map-building-group:focus-visible .map-building {
   fill: #ffe4a0;
-  stroke: #6f471e;
+  /* One focus colour across both canvases, so the ring the gate measures is the ring a
+     player sees: 6:1 on the parchment quarter, against 1.5:1 for the bronze it replaced. */
+  stroke: #3f2a17;
 }
 
 .map-building-roof {
