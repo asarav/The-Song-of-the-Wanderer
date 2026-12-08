@@ -2,12 +2,12 @@
 
 **Updated:** 2026-12-08 · **Phase:** M10, Egypt (M9i closed)
 
-**Health:** `pnpm check` is 47/47 gates green: 2,935 tests in 174 files, `ui:check` 0
+**Health:** `pnpm check` is 48/48 gates green: 2,935 tests in 174 files, `ui:check` 0
 problems on eight current surfaces at 1280 and 768, `ui:a11y` 0 problems on 26 rendered
 surfaces at both widths (1,201 text pairs at rest — HTML and SVG alike — 2,613 re-read with
 `:hover`, `:active` and `:focus-visible` forced across 443 controls, 445 focus indicators
 measured at 3:1, and 357 Tab stops walked for focus order — none below their bar),
-`format:check` clean, and `map:accuracy`,
+`format:check` clean, `capture:check` 52 entries against 52 images, and `map:accuracy`,
 `explore:audit`, `road:audit`, `story:audit`, `prose:lint`, `art:ownership` and
 `guardrail-audit` all at 0 findings. All 221 checked-in scenario fixtures pass, including the Act I curtain's
 two endings and the direct Emar refusal, as well as unknown land, unknown sea, a
@@ -15,8 +15,8 @@ cancellation, a re-marked journey and Shipti's harbor promise settlement; the su
 proves every fixture in `src/engine/scenarios` is run. The six real-app sessions at
 1280 and 768 have their console, page-error and failed-request output triaged clean,
 with no page overflow. A fresh `pnpm build` emits the authored packs as one
-`content-index.json` asset; the initial JS bundle measures 246.61 kB gzip against the
-unchanged 400,000 B `perf:budget` ceiling, and `perf:budget` measures 244,990 B. The
+`content-index.json` asset; the initial JS bundle measures 246.70 kB gzip against the
+unchanged 400,000 B `perf:budget` ceiling, and `perf:budget` measures 245,075 B. The
 UI is one shell plus surface owners: `App.tsx` is 179 lines, and title, shell, scene,
 map/sketch/place card, market, roads, people, cargo, settings, comfort and journal each
 have their own module and stylesheet, with `ground.css` owning the cross-surface ground. The map
@@ -57,14 +57,14 @@ Both checks are recorded in `GUARDRAILS.md` and run inside
 `pnpm check`. Save-hop evidence is tabulated in `docs/save-hop-evidence.md`: eight authored
 fixtures (v0, v1, v3–v7 and the v7-migrated save) reach v25, and v2 and v8–v24 carry a recorded
 reason asserted in both directions by `src/engine/save/contract.test.ts`. The capture runners now
-write one index — `docs/playtests/plan-v12/capture-index.json` and `.md`, 48 images each naming
+write one index — `docs/playtests/plan-v12/capture-index.json` and `.md`, 52 images each naming
 the claim it proves — and `ui:capture` also captures the crossing, scene, people, cargo and
 settings sheets. `map:capture` photographs the quarter's focus and selected cues (real Tab presses
 and a real click), the world chart's fog-target cue, and a keyboard mark made with a real Enter,
 because the contrast rule computes those colours without ever looking at a pixel; all 22 map images
-reproduce byte-identically, so no committed map capture shows the old colours. Reaudited on this tree: `pnpm check` 47/47, **2,935 tests in 174 files**,
-`pnpm build` CSS 107.36 kB / 22.07 kB gzip and JS 246.61 kB gzip, `pnpm perf:budget` 5/5 at
-244,990 B, `format:check` clean, `map:accuracy` 0 problems (10 places, 7 local waters, 8 terrain
+reproduce byte-identically, so no committed map capture shows the old colours. Reaudited on this tree: `pnpm check` 48/48, **2,935 tests in 174 files**,
+`pnpm build` CSS 107.37 kB / 22.07 kB gzip and JS 246.70 kB gzip, `pnpm perf:budget` 5/5 at
+245,075 B, `format:check` clean, `map:accuracy` 0 problems (10 places, 7 local waters, 8 terrain
 patches, 388 fog cells), `road:audit` 0 (12 archetypes, 36 variants, 9 routes), `explore:audit` 0
 on 22 commands, `story:audit` 0 (3 places, 8 arcs, 11 contracts, 106 dialogues, 19 codex, 59
 journal, 3 rumors) and `guardrail-audit` 17/17. Record:
@@ -84,8 +84,8 @@ ignored (AUD-7), `exactOptionalPropertyTypes` on with 0 errors (AUD-8), `no-cons
 content loader's named exception (AUD-9), `App.tsx` a 179-line shell (AUD-10), per-hop save
 evidence (AUD-11) and the capture index (AUD-12). Verified clean: engine purity and determinism,
 sealed-module enforcement, knowledge-only UI, content as data, save version 25 with its migration
-chain, four runtime dependencies, three-tier CI, and `pnpm build` 246.61 kB gzip with
-`perf:budget` 244,990 B. The closure record scores all five bands **10/10**, each with the command
+chain, four runtime dependencies, three-tier CI, and `pnpm build` 246.70 kB gzip with
+`perf:budget` 245,075 B. The closure record scores all five bands **10/10**, each with the command
 that demonstrates it. Verification earns the 10 because every colour a project stylesheet can paint
 is read: text at rest and in three forced states for 443 controls (Python-free, HTML and SVG), focus
 edges at 3:1 including SVG strokes, and Tab order on every surface. The only unread states are

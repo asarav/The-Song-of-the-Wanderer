@@ -2,7 +2,7 @@
 
 **Status:** current · 2026-12-08
 **Owns:** M9i-T04, M9i-T05, M9i-T06 · **Supersedes the verdict of:** `docs/audits/2026-12-08-repo-audit.md`
-**Gate:** `pnpm check` (47/47)
+**Gate:** `pnpm check` (48/48)
 
 The 2026-12-08 repository audit scored an earlier tree **7.5/10** and named twelve findings. It is
 kept as a historical snapshot of the tree it measured. This document closes each finding, backs every
@@ -182,6 +182,18 @@ colour surfaces outside the gate, so a change to one needs a reviewed note in th
 | AUD-11 | Only v12–v18 and v25 had named migration tests.                      | Every hop runs directly, every fixture traverses the chain, and each hop without a fixture names itself.                       | `pnpm vitest run src/engine/save/contract.test.ts` → 33 tests |
 | AUD-12 | `docs/` had no index of which capture supports which claim.          | `tools/capture-index.ts` writes 44 images with one claim each.                                                                 | `node -e "…capture-index.json"` → 44 entries                  |
 
+## Found and fixed in the final pass (2026-12-08)
+
+The last pass re-ran every area rather than trusting the rows above. It found four things the gate
+was passing without checking.
+
+| Was                                                                                                                                                                    | Closed by                                                                                                    | Show it                                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| 18 slice-pack entities were not declared in `src/content/packs/slice/manifest.json`; `content:lint` printed 18 warnings and exited 0, so a pack could grow undeclared. | Added the missing ids: 3 events, 3 conflicts, 6 wilds, 5 honors, 1 collapse.                                 | `pnpm content:lint` → 605 entities, 0 errors, **0 warnings** |
+| Four committed captures (`live-world-1280/768`, `live-roads-1280/768`) were cited as evidence by the Act I reaudit but had no entry in the capture index.              | Recorded as `manual-review` claims in `tools/capture-index.ts`; the index regenerated from 48 to 52 entries. | `pnpm capture:check` → 52 entries, 52 images, 0 problems     |
+| Nothing checked that the capture index and the images agree, so an image could ship with no claim (as four did) or an entry could name a missing file.                 | New `capture:check` gate (the 48th), reading both directions and the Markdown table.                         | `pnpm capture:check`; delete an entry and it names the image |
+| README, `AGENTS.md` and `docs/TOOLING.md` still stated 47 gates, 2,917 tests in 173 files, an 18-surface accessibility run and "44 gates" in the tooling tiers.        | Rewritten to the run below.                                                                                  | `pnpm check` → 48/48; `grep -n "48/48" AGENTS.md README.md`  |
+
 ## What this record cannot show
 
 The "153 errors across 44 files" figure is the count at the moment the flag was enabled; it cannot be
@@ -191,12 +203,13 @@ re-derived from a tree with zero errors. What a reader can check is the durable 
 ## Reproduce
 
 ```
-pnpm check          # 47/47 gates
+pnpm check          # 48/48 gates
 pnpm test           # 2,935 tests in 174 files
 pnpm build          # emitted CSS and JS sizes
 pnpm perf:budget    # 5/5 budgets
 pnpm format:check   # clean
 pnpm ui:a11y        # 26 surfaces; 1,201 text pairs; 2,613 state pairs; 445 indicators; 357 Tab stops; 0 problems
-pnpm map:capture    # the quarter's focus and selected cues, the world fog-target cue, and a keyboard mark (48 images)
+pnpm capture:check  # 52 entries against 52 images
+pnpm map:capture    # the quarter's focus and selected cues, the world fog-target cue, and a keyboard mark (52 images)
 git status --porcelain   # empty: HEAD is the tested program
 ```

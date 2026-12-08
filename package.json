@@ -141,7 +141,8 @@
     "golden:saves": "tsx tools/golden-saves.ts",
     "check:merge": "node tools/check.mjs --tier full && pnpm simulate:long -- --seeds 3 --years 200",
     "coverage:reach": "tsx tools/coverage-reachable.ts",
-    "map:capture": "tsx tools/map-state-capture.ts"
+    "map:capture": "tsx tools/map-state-capture.ts",
+    "capture:check": "tsx tools/capture-check.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

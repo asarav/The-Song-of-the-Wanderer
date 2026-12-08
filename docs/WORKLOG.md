@@ -6032,3 +6032,22 @@ offscreen" is outside the viewport (-9781,197–-9649,229 in 1280×900)`).
   area. `pnpm task:brief` prints the count and the pointer at session start (also in `--json`), so a
   fresh session cannot start blind.
 - `.freebuff/project-id` stays ignored: it is the harness's own local marker, not project data.
+
+### Final audit pass: four things the gate passed without checking, 2026-12-08
+
+- Every area was re-run, not trusted. `content:lint` printed **18 warnings** and exited 0: eighteen
+  slice-pack entities (3 events, 3 conflicts, 6 wilds, 5 honors, 1 collapse) were never declared in
+  `src/content/packs/slice/manifest.json`, against the rule that content is in a pack with a
+  manifest. Added; the run is now 605 entities, 0 errors, 0 warnings.
+- `live-world-1280/768` and `live-roads-1280/768` are cited as evidence by the Act I reaudit but had
+  no entry in the capture index. Both were inspected and are current renders (fog grid, single name;
+  the roads sheet's own-pace and scheduled sections), so they are now `manual-review` claims and the
+  index regenerated to 52 entries.
+- Nothing checked index against images, which is how four images sat outside it. New
+  `capture:check` gate (the 48th): an entry naming a missing file, a duplicate entry, a missing
+  Markdown row, or an image with no entry all fail it. Proven by deleting an entry and watching it
+  name the image.
+- Stale counts were the other finding: README said 47 gates, 2,917 tests in 173 files and 18
+  accessibility surfaces; `TOOLING.md` said 44 gates in two places; `AGENTS.md` and the closure
+  record said 47. All current-state statements now read 48/48, 2,935 tests in 174 files, 26
+  surfaces, and the closure record carries this pass as a findings table of its own.

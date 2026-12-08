@@ -49,7 +49,10 @@ is amended and what is gone.
   claims. It also renders the world chart's fog mark mode, photographs the target's focus cue
   (`map-world-mark-1280.png`) and the mark a real Enter makes (`map-world-marked-1280.png`). The
   cue is a stroke on an element larger than the window, so a change to any of these three cues —
-  the stroke, the inset frame, the label — needs `map:capture` re-run in the same commit. The
+  the stroke, the inset frame, the label — needs `map:capture` re-run in the same commit.
+  `pnpm capture:check` is in `pnpm check`: it fails when an entry names a missing image or an
+  image in `docs/playtests/plan-v12/` has no entry, so evidence cannot be added or dropped
+  without the index saying so. The
   contrast rule computes those colours and never looks at a pixel, so a change to a
   map focus or selected colour needs `pnpm map:capture` in the same commit; the two images are
   the only evidence of how those states look.

@@ -31,10 +31,10 @@ authored landfall.
 
 Act I is authored around people, stakes and the Bronze Age rather than generated filler.
 The current health figures, open limits and exact evidence are in
-[`docs/STATUS.md`](docs/STATUS.md). `pnpm check` passes **47/47 gates**, with **2,917
-tests in 173 files**, a **246.38 kB gzip** initial JS bundle, a **244,583 B**
-`perf:budget` measurement, `ui:a11y` clean on 18 rendered surfaces, `format:check` clean, and the
-map, road, story, explore, art ownership and guardrail audits at zero problems.
+[`docs/STATUS.md`](docs/STATUS.md). `pnpm check` passes **48/48 gates**, with **2,935
+tests in 174 files**, a **246.70 kB gzip** initial JS bundle, a **245,075 B**
+`perf:budget` measurement, `ui:a11y` clean on 26 rendered surfaces, `format:check` clean, and the
+map, road, story, explore, art ownership, capture-index and guardrail audits at zero problems.
 
 The music and ambience are exploratory and period-informed: ten 140–180 second layered
 beds and two 150–168 second melodic cues. They are not a reconstruction of a surviving

@@ -75,6 +75,38 @@ const REVIEWED_BY_HAND: readonly CaptureClaim[] = [
     width: 768,
     run: 'manual-review',
   },
+  {
+    file: `${root}/live-world-1280.png`,
+    claim:
+      'The world chart at rest draws unknown ground as a dotted fog grid with no region hatching, ' +
+      'and one name for the place the traveller is in.',
+    surface: 'map (world)',
+    width: 1280,
+    run: 'manual-review',
+  },
+  {
+    file: `${root}/live-world-768.png`,
+    claim: 'The world chart at rest draws its fog grid and single place name at the narrow width.',
+    surface: 'map (world)',
+    width: 768,
+    run: 'manual-review',
+  },
+  {
+    file: `${root}/live-roads-1280.png`,
+    claim:
+      'The roads sheet for the Byblos–Kadesh passage renders its own-pace run, scheduled passages ' +
+      'and their book actions.',
+    surface: 'roads',
+    width: 1280,
+    run: 'manual-review',
+  },
+  {
+    file: `${root}/live-roads-768.png`,
+    claim: 'The roads sheet renders its passage sections at the narrow width.',
+    surface: 'roads',
+    width: 768,
+    run: 'manual-review',
+  },
 ]
 
 async function exists(path: string): Promise<boolean> {
@@ -117,9 +149,10 @@ export async function recordCaptures(entries: readonly CaptureClaim[]): Promise<
     '# Capture index',
     '',
     'One entry per evidence image: what it shows and the claim it proves. Written by the',
-    'capture runners (`pnpm ui:capture`, `pnpm roads:capture`, `pnpm local:capture`); the',
-    'title, market and place card are recorded as `manual-review` because they need a driven',
-    'app session rather than the measure page.',
+    'capture runners (`pnpm ui:capture`, `pnpm roads:capture`, `pnpm local:capture`,',
+    '`pnpm map:capture`); the title, market, place card, world chart and roads sheet are',
+    'recorded as `manual-review` because they need a driven app session rather than the',
+    'measure page.',
     '',
     `Generated: ${generatedAt} · ${ordered.length} images.`,
     '',

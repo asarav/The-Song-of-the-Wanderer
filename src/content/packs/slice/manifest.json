@@ -232,6 +232,7 @@
       "evt.act1.byblos.harbor",
       "evt.act1.byblos.market",
       "evt.act1.byblos.temple",
+      "evt.act1.halys-crossing",
       "evt.act1.hattusa.arrival",
       "evt.act1.hattusa.evening",
       "evt.act1.hattusa.harbor",
@@ -262,7 +263,9 @@
       "evt.act1.rhodes.harbor",
       "evt.act1.rhodes.market",
       "evt.act1.rhodes.temple",
+      "evt.act1.road-ambush",
       "evt.act1.road-watch",
+      "evt.act1.wild-lion",
       "evt.byblos.arrival",
       "evt.cyprus.amnit-arrives",
       "evt.cyprus.amnit-departs",
@@ -566,6 +569,20 @@
     ],
     "epiloguePowers": ["power.epilogue.hold-road", "power.epilogue.remember-language"],
     "crimes": ["crime.ugarit.market-steal", "crime.levant.road-rob", "crime.levant.night-murder"],
-    "conflicts": ["conflict.ugarit.guards"]
+    "conflicts": [
+      "conflict.road.bandits",
+      "conflict.ugarit.guards",
+      "conflict.wild.lion",
+      "crossing.halys"
+    ],
+    "wilds": ["wild.canyon", "wild.cave", "wild.forest", "wild.mountain", "wild.ruin", "wild.tomb"],
+    "honors": [
+      "honor.gate.gate-watch",
+      "honor.help.stranger",
+      "honor.murder.road",
+      "honor.rob.caravan",
+      "honor.steal.market"
+    ],
+    "collapses": ["collapse.levant.first-winter"]
   }
 }

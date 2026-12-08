@@ -30,13 +30,13 @@ opens a reading.
 A declared screen with no caller, or a retired screen id in the store or the budgets,
 fails `guardrail-audit`.
 
-| Tier      | Command                      | Use                                                                                                                  |
-| --------- | ---------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| Edit      | `pnpm check:fast`            | Typecheck, lint, content lint, continuity and locale in seconds                                                      |
-| Edit      | `pnpm test:changed`          | Vitest only for tests affected by edited files (`vitest run --changed HEAD`)                                         |
-| Edit      | `pnpm affected --run`        | Map the dirty tree to the exact gates; stops on the first failure                                                    |
-| Handoff   | `pnpm check`                 | All 44 gates, including `map:accuracy`, `road:audit`, `explore:audit`, `guardrail-audit` and the live UI measurement |
-| Diagnosis | `pnpm check -- --sequential` | Same gates one at a time when parallel output is hiding a failure                                                    |
+| Tier      | Command                      | Use                                                                                                                                   |
+| --------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Edit      | `pnpm check:fast`            | Typecheck, lint, content lint, continuity and locale in seconds                                                                       |
+| Edit      | `pnpm test:changed`          | Vitest only for tests affected by edited files (`vitest run --changed HEAD`)                                                          |
+| Edit      | `pnpm affected --run`        | Map the dirty tree to the exact gates; stops on the first failure                                                                     |
+| Handoff   | `pnpm check`                 | All 48 gates, including `map:accuracy`, `road:audit`, `explore:audit`, `capture:check`, `guardrail-audit` and the live UI measurement |
+| Diagnosis | `pnpm check -- --sequential` | Same gates one at a time when parallel output is hiding a failure                                                                     |
 
 `tools/simulate.ts` caches the validated content index and parsed scenarios in one-shot
 runs, so a suite that runs many scenarios loads the packs once. Watch mode deliberately
@@ -501,13 +501,13 @@ playthrough needs neither.
 
 ## 11. CI tiers
 
-| Tier | When           | Command                                 | Contents                                                                              | Budget   |
-| ---- | -------------- | --------------------------------------- | ------------------------------------------------------------------------------------- | -------- |
-| 1    | Every edit     | `pnpm check:fast` + `pnpm test:changed` | typecheck, lint, content lint, continuity, locale; tests affected by the edit         | seconds  |
-| 2    | Before handoff | `pnpm check`                            | all 44 gates, including map/road/explore/guardrail audits and 1280/768 UI measurement | ~1 min   |
-| 3    | Merge to main  | `pnpm check:merge`                      | full gates plus three seeded 200-year runs, then build and playtest pre-passes in CI  | < 3 min  |
-| 4    | Nightly        | `pnpm check:nightly`                    | full gates, golden corpus, 200y × 10, personas; artifact uploaded                     | < 60 min |
-| 5    | Wave gate      | manual                                  | human playtests, historical review, accessibility, full save matrix                   | —        |
+| Tier | When           | Command                                 | Contents                                                                                      | Budget   |
+| ---- | -------------- | --------------------------------------- | --------------------------------------------------------------------------------------------- | -------- |
+| 1    | Every edit     | `pnpm check:fast` + `pnpm test:changed` | typecheck, lint, content lint, continuity, locale; tests affected by the edit                 | seconds  |
+| 2    | Before handoff | `pnpm check`                            | all 48 gates, including map/road/explore/capture/guardrail audits and 1280/768 UI measurement | ~1 min   |
+| 3    | Merge to main  | `pnpm check:merge`                      | full gates plus three seeded 200-year runs, then build and playtest pre-passes in CI          | < 3 min  |
+| 4    | Nightly        | `pnpm check:nightly`                    | full gates, golden corpus, 200y × 10, personas; artifact uploaded                             | < 60 min |
+| 5    | Wave gate      | manual                                  | human playtests, historical review, accessibility, full save matrix                           | —        |
 
 ## 12. Tool acceptance criteria
 

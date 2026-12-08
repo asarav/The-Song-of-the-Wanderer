@@ -62,6 +62,7 @@ const TASKS = [
   'simulate:long',
   'audio:check',
   'skills:check',
+  'capture:check',
 ]
 
 const TASKS_FAST = ['typecheck', 'lint', 'content:lint', 'continuity', 'locale:check']

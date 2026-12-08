@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T20:05:11.599Z",
+  "generatedAt": "2026-12-08T20:24:06.914Z",
   "entries": [
     {
       "file": "docs/playtests/plan-v12/live-cargo-1280.png",
@@ -114,6 +114,20 @@
       "run": "manual-review"
     },
     {
+      "file": "docs/playtests/plan-v12/live-roads-1280.png",
+      "claim": "The roads sheet for the Byblos–Kadesh passage renders its own-pace run, scheduled passages and their book actions.",
+      "surface": "roads",
+      "width": 1280,
+      "run": "manual-review"
+    },
+    {
+      "file": "docs/playtests/plan-v12/live-roads-768.png",
+      "claim": "The roads sheet renders its passage sections at the narrow width.",
+      "surface": "roads",
+      "width": 768,
+      "run": "manual-review"
+    },
+    {
       "file": "docs/playtests/plan-v12/live-scene-1280.png",
       "claim": "The scene interlude renders its art, story beats and continue control.",
       "surface": "scene",
@@ -152,6 +166,20 @@
       "file": "docs/playtests/plan-v12/live-title-768.png",
       "claim": "The title screen renders its menu, new-journey form and actions at the narrow width.",
       "surface": "title",
+      "width": 768,
+      "run": "manual-review"
+    },
+    {
+      "file": "docs/playtests/plan-v12/live-world-1280.png",
+      "claim": "The world chart at rest draws unknown ground as a dotted fog grid with no region hatching, and one name for the place the traveller is in.",
+      "surface": "map (world)",
+      "width": 1280,
+      "run": "manual-review"
+    },
+    {
+      "file": "docs/playtests/plan-v12/live-world-768.png",
+      "claim": "The world chart at rest draws its fog grid and single place name at the narrow width.",
+      "surface": "map (world)",
       "width": 768,
       "run": "manual-review"
     },
