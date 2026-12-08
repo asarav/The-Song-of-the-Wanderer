@@ -1451,6 +1451,9 @@ html {
   --reading-line: rgba(74, 62, 45, 0.28);
   --reading-accent: #7a4031;
   --reading-gold: #8a5a32;
+  /* Olive is legible on charcoal at --olive; the limestone ground needs this value
+     (5.11:1 on --surface-stone) to carry a gain or a loss as text. */
+  --reading-olive: #565130;
 }
 
 /* The title is a solid band behind the type. The picture begins where the band

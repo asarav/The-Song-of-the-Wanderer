@@ -5920,3 +5920,30 @@ reads at 1.19:1 against rgb(217, 205, 183), below 3:1`. The stylesheet was resto
   order (a behavioural gate, not a colour one).
 - Verification on the committed tree: `pnpm check` 47/47, 2,924 tests in 173 files, build, budget and
   format green, `ui:a11y` 0 problems.
+
+### Measured states: market sheet, Tab order and `:active`, 2026-12-08
+
+- The closure record had listed the market modal, focus order and `:active` as out of scope. All three
+  were reachable: the market opens by a real click (building in the quarter → "Trade at the market"),
+  Tab order is observable through real keypresses, and `:active` is forceable like the other states.
+  They are measured now, and the states stay enumerated only where no script can read them.
+- `ui:a11y` runs `:hover`, `:active` and `:focus-visible` per control. The market sheet is a 21st
+  surface, opened by driven clicks; every surface is walked with `Input.dispatchKeyEvent` Tab presses
+  and each stop is `document.activeElement`, failing if it is invisible, zero-sized, off-screen,
+  inside `aria-hidden`, out of document order (positive `tabindex`) or missing from the walk. A dialog
+  must wrap inside itself; a page-surface trap is not asserted because headless Chrome's in-page wrap
+  is indistinguishable from one — the record says so. Content in a closed `<details>` is excluded as
+  hidden, which is where three crossing road-work buttons correctly live.
+- Teeth, each broken then restored: a low-contrast `:active` (`scene at 1280: button.btn.primary on
+active reads at 1.29:1`), `--reading-olive` near stone (`map-market at 1280: strong.gain reads at
+1.10:1`), a `tabIndex={1}` probe (`Tab order is not document order … 15 of 16 tabbable controls are
+reachable (not reached: button "Probe order")`) and an off-screen probe (`stop 10 button "Probe
+offscreen" is outside the viewport (-9781,197–-9649,229 in 1280×900)`).
+- Defects fixed at their owners: the market's gain used `--olive` at 2.47:1 on limestone — the reading
+  ground now overrides it with `--reading-olive: #565130` (5.11:1); the modal place card's `h4`
+  sections under its `h2` became `h3` with `map.css` following.
+- Scores follow the measurement: Documentation, Architecture, Practice and Delivery stay 10/10 with a
+  command each; Verification is **9/10**, because `:visited` colours, `::selection`/caret and an SVG
+  stroke focus cue cannot be read through `getComputedStyle`. Overall 9.8, stated rather than rounded.
+- Run: 22 surfaces, 313 controls, 943 text pairs at rest, 927 forced-state pairs, 277 indicators at
+  3:1, 289 Tab stops, 0 problems.

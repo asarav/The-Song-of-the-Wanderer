@@ -474,7 +474,13 @@ async function collect(
 }
 
 /** The control states the gate forces on every visible control, in order. */
-const CONTROL_STATES = ['hover', 'focus-visible'] as const
+const CONTROL_STATES = ['hover', 'active', 'focus-visible'] as const
+
+const PSEUDO_CLASS: Record<(typeof CONTROL_STATES)[number], string> = {
+  hover: 'hover',
+  active: 'active',
+  'focus-visible': 'focus-visible',
+}
 
 /** Every control the gate can reach, tagged with a stable marker for re-reading. */
 const TAG_CONTROLS = `(() => {
@@ -566,6 +572,273 @@ type CdpChannel = {
   send: <T = unknown>(method: string, params?: Record<string, unknown>) => Promise<T>
 }
 
+/** Every element a Tab keypress can land on inside the walk's scope. */
+const TAB_STOPS = `(() => {
+  for (const stale of document.querySelectorAll('[data-a11y-tab]')) {
+    stale.removeAttribute('data-a11y-tab');
+  }
+  const root = document.querySelector(window.__a11yScope || 'body') || document.body;
+  const selector = 'a[href], button, input, select, textarea, summary, [tabindex]';
+  const nodes = [...root.querySelectorAll(selector)].filter((node) => {
+    if (node.hasAttribute('disabled') || node.getAttribute('aria-disabled') === 'true') return false;
+    const tabindex = node.getAttribute('tabindex');
+    if (tabindex !== null && Number(tabindex) < 0) return false;
+    if (tabindex === null && !/^(A|BUTTON|INPUT|SELECT|TEXTAREA|SUMMARY)$/.test(node.tagName)) {
+      return false;
+    }
+    if (node.closest('[aria-hidden="true"]')) return false;
+    // A closed disclosure keeps its content out of the tab order on purpose; its own
+    // summary is the control, so only the content is skipped.
+    const closed = node.closest('details:not([open])');
+    if (closed && !(node.tagName === 'SUMMARY' && node.parentElement === closed)) return false;
+    const style = getComputedStyle(node);
+    if (style.display === 'none' || style.visibility === 'hidden') return false;
+    const rect = node.getBoundingClientRect();
+    return rect.width > 0 && rect.height > 0;
+  });
+  const order = nodes
+    .map((node, index) => ({
+      node,
+      index,
+      rank: Number(node.getAttribute('tabindex')) > 0
+        ? Number(node.getAttribute('tabindex'))
+        : Number.MAX_SAFE_INTEGER,
+    }))
+    .sort((left, right) => (left.rank === right.rank ? left.index - right.index : left.rank - right.rank));
+  order.forEach((entry, position) => entry.node.setAttribute('data-a11y-tab', String(position)));
+  window.__a11yTabLabels = order.map((entry) => {
+    const text = (entry.node.getAttribute('aria-label') || entry.node.textContent || '')
+      .replace(/\\s+/g, ' ')
+      .trim();
+    return entry.node.tagName.toLowerCase() + (text ? ' "' + text.slice(0, 40) + '"' : '');
+  });
+  return nodes.length;
+})()`
+
+/** What the browser made the active element after one Tab. */
+const ACTIVE_STOP = `(() => {
+  const el = document.activeElement;
+  if (!el || el === document.body || el === document.documentElement) return null;
+  const rect = el.getBoundingClientRect();
+  const style = getComputedStyle(el);
+  const text = (el.getAttribute('aria-label') || el.textContent || '').replace(/\\s+/g, ' ').trim();
+  return {
+    tab: el.getAttribute('data-a11y-tab'),
+    label: el.tagName.toLowerCase() + (text ? ' "' + text.slice(0, 40) + '"' : ''),
+    width: Math.round(rect.width),
+    height: Math.round(rect.height),
+    top: Math.round(rect.top),
+    right: Math.round(rect.right),
+    bottom: Math.round(rect.bottom),
+    left: Math.round(rect.left),
+    viewportWidth: window.innerWidth,
+    viewportHeight: window.innerHeight,
+    visible: style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0,
+    hidden: Boolean(el.closest('[aria-hidden="true"]')),
+    inDialog: Boolean(el.closest('.dialog-panel')),
+  };
+})()`
+
+interface FocusStop {
+  tab: string | null
+  label: string
+  width: number
+  height: number
+  top: number
+  right: number
+  bottom: number
+  left: number
+  viewportWidth: number
+  viewportHeight: number
+  visible: boolean
+  hidden: boolean
+  inDialog: boolean
+}
+
+async function pressTab(cdp: CdpChannel): Promise<void> {
+  await cdp.send('Input.dispatchKeyEvent', {
+    type: 'rawKeyDown',
+    windowsVirtualKeyCode: 9,
+    nativeVirtualKeyCode: 9,
+    key: 'Tab',
+    code: 'Tab',
+  })
+  await cdp.send('Input.dispatchKeyEvent', {
+    type: 'keyUp',
+    windowsVirtualKeyCode: 9,
+    nativeVirtualKeyCode: 9,
+    key: 'Tab',
+    code: 'Tab',
+  })
+}
+
+/**
+ * Walk the real Tab order of one surface.
+ *
+ * The browser moves focus, not a synthetic event: each stop is whatever
+ * `document.activeElement` became. A stop must be visible, non-zero-sized, inside the
+ * viewport and, in a dialog, inside the dialog; the walk must reach every tabbable control
+ * in document order. A dialog must also wrap back into itself rather than releasing focus
+ * to the page behind it.
+ *
+ * A trap on a page surface cannot be told apart from Chrome's in-page wrap in a headless
+ * session — both make the last control's next Tab land on the first — so the page walk
+ * asserts reachability and order and does not claim a trap it cannot observe. Dialogs are
+ * the case where confinement is the required behaviour, and there it is asserted.
+ */
+async function walkFocusOrder(
+  cdp: CdpChannel,
+  surface: string,
+  width: number,
+  modal: boolean,
+): Promise<{ problems: string[]; stops: number }> {
+  const where = `focus order: ${surface} at ${width}`
+  const problems: string[] = []
+  await cdp.evaluate<void>(
+    `window.__a11yScope = ${JSON.stringify(modal ? '.dialog-panel' : 'body')}`,
+  )
+  // Start where a keyboard user starts: the top of the document, or the dialog's own first
+  // control. Blurring alone leaves Chrome's sequential starting point where it was.
+  await cdp.evaluate<void>(
+    modal
+      ? `(() => {
+          const panel = document.querySelector('.dialog-panel');
+          const first = panel?.querySelector('[data-autofocus]') || panel?.querySelector('a[href], button, input, select, textarea, [tabindex]');
+          if (first) first.focus();
+        })()`
+      : `(() => {
+          document.body.tabIndex = -1;
+          document.body.focus();
+        })()`,
+  )
+  const expected = await cdp.evaluate<number>(TAB_STOPS)
+  if (expected === 0) {
+    return { problems: [`${where}: the surface has no tabbable control`], stops: 0 }
+  }
+
+  const seen: FocusStop[] = []
+  let circular = false
+
+  const record = (stop: FocusStop): void => {
+    const position = seen.length + 1
+    if (!stop.visible) {
+      problems.push(
+        `${where}: stop ${position} ${stop.label} is not visible (${stop.width}×${stop.height})`,
+      )
+    }
+    if (stop.hidden) problems.push(`${where}: stop ${position} ${stop.label} is inside aria-hidden`)
+    if (
+      stop.top < -1 ||
+      stop.left < -1 ||
+      stop.bottom > stop.viewportHeight + 1 ||
+      stop.right > stop.viewportWidth + 1
+    ) {
+      problems.push(
+        `${where}: stop ${position} ${stop.label} is outside the viewport ` +
+          `(${stop.left},${stop.top}–${stop.right},${stop.bottom} in ` +
+          `${stop.viewportWidth}×${stop.viewportHeight})`,
+      )
+    }
+    if (modal && !stop.inDialog) {
+      problems.push(`${where}: stop ${position} ${stop.label} left the dialog`)
+    }
+    if (stop.tab === null) {
+      problems.push(`${where}: stop ${position} ${stop.label} is not in the tab order`)
+    }
+    seen.push(stop)
+  }
+
+  // A dialog already has its first control focused; that control is the first stop, not the
+  // one after it. A page surface starts from the top of the document, so it tabs first.
+  if (modal) {
+    const first = await cdp.evaluate<FocusStop | null>(ACTIVE_STOP)
+    if (first) record(first)
+  }
+  for (let step = seen.length; step < expected + 1; step += 1) {
+    await pressTab(cdp)
+    const stop = await cdp.evaluate<FocusStop | null>(ACTIVE_STOP)
+    if (!stop) break
+    if (stop.tab !== null && seen[0]?.tab === stop.tab) {
+      circular = true
+      break
+    }
+    record(stop)
+  }
+
+  if (modal && !circular) {
+    problems.push(`${where}: focus left the dialog after ${seen.length} stops instead of wrapping`)
+  }
+
+  const reached = new Set(seen.map((stop) => stop.tab).filter((tab) => tab !== null))
+  if (reached.size !== expected) {
+    const missing = await cdp.evaluate<string[]>(
+      `(() => {
+        const labels = window.__a11yTabLabels || [];
+        const visited = new Set(${JSON.stringify([...reached])});
+        return labels.filter((_, index) => !visited.has(String(index)));
+      })()`,
+    )
+    problems.push(
+      `${where}: ${reached.size} of ${expected} tabbable controls are reachable ` +
+        `(not reached: ${missing.join('; ')})`,
+    )
+  }
+  const sequence = seen.map((stop) => stop.tab).filter((tab): tab is string => tab !== null)
+  for (let index = 0; index < Math.min(sequence.length, expected); index += 1) {
+    if (sequence[index] === String(index)) continue
+    const stop = seen[index]
+    problems.push(
+      `${where}: Tab order is not document order — stop ${index + 1} is ` +
+        `${stop?.label ?? '(unknown)'} but tab position ${index} belongs to another control`,
+    )
+    break
+  }
+  await cdp.evaluate<void>(
+    'document.activeElement?.blur?.(); document.body.removeAttribute("tabindex")',
+  )
+  return { problems, stops: seen.length }
+}
+
+/**
+ * Open the market sheet the way a player does: choose a building in the quarter, then
+ * press its trade action. The click is a real DOM click on the rendered control.
+ */
+async function openMarketSheet(cdp: CdpChannel): Promise<void> {
+  await cdp.evaluate<void>(
+    `window.__measureScreen?.('map').then(() => {
+      if (window.__measureReady !== true) throw new Error('screen did not signal ready')
+    })`,
+  )
+  const buildings = await cdp.evaluate<number>(
+    'document.querySelectorAll(".map-building-group").length',
+  )
+  if (buildings === 0) throw new Error('a11y: the quarter has no building to open the market from')
+  for (let index = 0; index < buildings; index += 1) {
+    await cdp.evaluate<void>(
+      `document.querySelectorAll('.map-building-group')[${index}]` +
+        `.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }))`,
+    )
+    await new Promise((resolve) => setTimeout(resolve, 120))
+    const traded = await cdp.evaluate<boolean>(`(() => {
+      const trade = [...document.querySelectorAll('.dialog-panel button')]
+        .find((node) => (node.textContent || '').trim() === 'Trade at the market')
+      if (!trade) return false
+      trade.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }))
+      return true
+    })()`)
+    if (traded) {
+      await waitFor(cdp, 'Boolean(document.querySelector("#market-title"))')
+      return
+    }
+    // No market behind this door: close the card and try the next building.
+    await cdp.evaluate<void>(
+      `document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))`,
+    )
+    await new Promise((resolve) => setTimeout(resolve, 80))
+  }
+  throw new Error('a11y: no building in the quarter opens the market sheet')
+}
+
 async function collectControlStates(
   cdp: CdpChannel,
   surface: string,
@@ -610,7 +883,7 @@ async function collectControlStates(
   let indicatorUnmeasured = 0
   try {
     for (const state of CONTROL_STATES) {
-      const pseudo = state === 'hover' ? 'hover' : 'focus-visible'
+      const pseudo = PSEUDO_CLASS[state]
       for (let index = 0; index < nodeIds.length && index < count; index += 1) {
         const marker = `[data-a11y-control="${index}"]`
         await cdp.send('CSS.forcePseudoState', {
@@ -675,6 +948,7 @@ async function main(): Promise<void> {
   let interactionControls = 0
   let indicatorChecked = 0
   let indicatorUnmeasured = 0
+  let focusStops = 0
   await withBrowser(async (cdp, base) => {
     await cdp.send('Page.enable')
     await cdp.send('Runtime.enable')
@@ -688,6 +962,9 @@ async function main(): Promise<void> {
       problems.push(...accessibilityProblems(snapshot))
       const states = await collectControlStates(cdp, 'title')
       problems.push(...contrastProblems({ ...snapshot, contrast: states.findings }))
+      const focus = await walkFocusOrder(cdp, 'title', Number(width), false)
+      problems.push(...focus.problems)
+      focusStops += focus.stops
       interactionChecked += states.checked
       interactionControls += states.controls
       indicatorChecked += states.indicatorChecked
@@ -719,6 +996,9 @@ async function main(): Promise<void> {
         problems.push(...accessibilityProblems(snapshot))
         const states = await collectControlStates(cdp, screen)
         problems.push(...contrastProblems({ ...snapshot, contrast: states.findings }))
+        const focus = await walkFocusOrder(cdp, screen, Number(width), false)
+        problems.push(...focus.problems)
+        focusStops += focus.stops
         interactionChecked += states.checked
         interactionControls += states.controls
         indicatorChecked += states.indicatorChecked
@@ -745,6 +1025,30 @@ async function main(): Promise<void> {
       problems.push(...accessibilityProblems(snapshot))
       const states = await collectControlStates(cdp, 'map-place-card')
       problems.push(...contrastProblems({ ...snapshot, contrast: states.findings }))
+      const focus = await walkFocusOrder(cdp, 'map-place-card', Number(width), true)
+      problems.push(...focus.problems)
+      focusStops += focus.stops
+      interactionChecked += states.checked
+      interactionControls += states.controls
+      indicatorChecked += states.indicatorChecked
+      indicatorUnmeasured += states.indicatorUnmeasured
+      surfaces += 1
+      controls += snapshot.controls.filter((control) => !control.hidden).length
+      images += snapshot.images.filter((image) => !image.hidden).length
+      checked += snapshot.contrastChecked
+      unresolved += snapshot.contrastUnresolved
+    }
+
+    // The market sheet, opened by a real click on the trade action of a building card.
+    await openMarketSheet(cdp)
+    for (const width of MEASURE_VIEWPORTS) {
+      const snapshot = await collect(cdp, 'map-market', Number(width))
+      problems.push(...accessibilityProblems(snapshot))
+      const states = await collectControlStates(cdp, 'map-market')
+      problems.push(...contrastProblems({ ...snapshot, contrast: states.findings }))
+      const focus = await walkFocusOrder(cdp, 'map-market', Number(width), true)
+      problems.push(...focus.problems)
+      focusStops += focus.stops
       interactionChecked += states.checked
       interactionControls += states.controls
       indicatorChecked += states.indicatorChecked
@@ -761,10 +1065,10 @@ async function main(): Promise<void> {
   process.stdout.write(
     `ui:a11y - ${surfaces} surfaces at ${MEASURE_VIEWPORTS.join('/')}; ${controls} controls, ` +
       `${images} images, ${checked} text pairs checked (${unresolved} without a resolvable ` +
-      `background), ${interactionControls} controls re-read in hover and focus-visible ` +
+      `background), ${interactionControls} controls re-read in hover, active and focus-visible ` +
       `(${interactionChecked} state pairs), ${indicatorChecked} focus indicators measured ` +
       `at 3:1 (${indicatorUnmeasured} with no readable outline, border or shadow), ` +
-      `${problems.length} problems\n`,
+      `${focusStops} Tab stops walked, ${problems.length} problems\n`,
   )
   if (problems.length > 0) process.exitCode = 1
 }

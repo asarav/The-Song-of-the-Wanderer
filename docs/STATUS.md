@@ -2,11 +2,11 @@
 
 **Updated:** 2026-12-08 · **Phase:** M10, Egypt (M9i closed)
 
-**Health:** `pnpm check` is 47/47 gates green: 2,924 tests in 173 files, `ui:check` 0
-problems on eight current surfaces at 1280 and 768, `ui:a11y` 0 problems on 20 rendered
-surfaces at both widths (706 text pairs at rest, 518 re-read with `:hover` and
-`:focus-visible` forced, and 225 focus indicators measured at 3:1 — none below their bar),
-`format:check` clean, and `map:accuracy`,
+**Health:** `pnpm check` is 47/47 gates green: 2,925 tests in 173 files, `ui:check` 0
+problems on eight current surfaces at 1280 and 768, `ui:a11y` 0 problems on 22 rendered
+surfaces at both widths (943 text pairs at rest, 927 re-read with `:hover`, `:active` and
+`:focus-visible` forced, 277 focus indicators measured at 3:1, and 289 Tab stops walked for
+focus order — none below their bar), `format:check` clean, and `map:accuracy`,
 `explore:audit`, `road:audit`, `story:audit`, `prose:lint`, `art:ownership` and
 `guardrail-audit` all at 0 findings. All 221 checked-in scenario fixtures pass, including the Act I curtain's
 two endings and the direct Emar refusal, as well as unknown land, unknown sea, a
@@ -35,35 +35,43 @@ composited, gradient stops parsed from the computed `background-image`, the wors
 read 4.08:1 on the stone ground and is now `#57503f`; the panel and title primary button's light
 gradient stop read 4.45:1 and is now `#98543f`. The gate also measures each control's **focus
 indicator** — outline, changed border or changed box-shadow — against the background behind it at
-3:1, and the **modal place card** is now one of the rendered surfaces. Current run: 20 surfaces, 706
-text pairs at rest, 518 forced-state pairs, 225 indicators, 0 unresolvable backgrounds, 0 problems. Both checks are recorded in `GUARDRAILS.md` and run inside
+3:1, the **modal place card** and the **modal market sheet** are rendered surfaces (the market opened
+by a real click on its trade action), and every surface's Tab order is walked with real keypresses,
+asserting visible, non-zero, in-viewport stops in document order. Current run: 22 surfaces, 943 text
+pairs at rest, 927 forced-state pairs, 277 indicators, 289 Tab stops, 0 unresolvable backgrounds, 0
+problems. Both checks are recorded in `GUARDRAILS.md` and run inside
 `pnpm check`. Save-hop evidence is tabulated in `docs/save-hop-evidence.md`: eight authored
 fixtures (v0, v1, v3–v7 and the v7-migrated save) reach v25, and v2 and v8–v24 carry a recorded
 reason asserted in both directions by `src/engine/save/contract.test.ts`. The capture runners now
 write one index — `docs/playtests/plan-v12/capture-index.json` and `.md`, 44 images each naming
 the claim it proves — and `ui:capture` also captures the crossing, scene, people, cargo and
-settings sheets. Reaudited on this tree: `pnpm check` 47/47, **2,921 tests in 173 files**,
-`pnpm build` CSS 107.32 kB / 22.04 kB gzip and JS 246.61 kB gzip, `pnpm perf:budget` 5/5 at
+settings sheets. Reaudited on this tree: `pnpm check` 47/47, **2,925 tests in 173 files**,
+`pnpm build` CSS 107.38 kB / 22.06 kB gzip and JS 246.61 kB gzip, `pnpm perf:budget` 5/5 at
 244,990 B, `format:check` clean, `map:accuracy` 0 problems (10 places, 7 local waters, 8 terrain
 patches, 388 fog cells), `road:audit` 0 (12 archetypes, 36 variants, 9 routes), `explore:audit` 0
 on 22 commands, `story:audit` 0 (3 places, 8 arcs, 11 contracts, 106 dialogues, 19 codex, 59
 journal, 3 rumors) and `guardrail-audit` 17/17. Record:
-`docs/playtests/m9i-reaudit-2026-12-08.md`. Source remains uncommitted: 44 untracked `src/**`
-files (124 untracked paths overall), so M10 stays blocked.
+`docs/playtests/m9i-reaudit-2026-12-08.md`. Delivery hygiene is closed (M9i-T06): the closeout is
+committed and `git status --porcelain` is empty, so `HEAD` is the program the gate tested.
 
-**Audit (2026-12-08): closed at 10/10.** The dated audit `docs/audits/2026-12-08-repo-audit.md`
-scored this tree's predecessor **7.5/10** at 44/45 gates and is kept as a historical snapshot. Every
-one of its twelve findings is closed on the current tree and re-scored in
+**Audit (2026-12-08): 9.8/10, not rounded up.** The dated audit
+`docs/audits/2026-12-08-repo-audit.md` scored this tree's predecessor **7.5/10** at 44/45 gates and is
+kept as a historical snapshot. Every one of its twelve findings is closed on the current tree and
+re-scored in
 `docs/audits/2026-12-08-audit-closure.md`: art bands re-derived after review (AUD-1), the closeout
 committed so `HEAD` is the tested program (AUD-2), health numbers that now agree across `AGENTS.md`
 and this file (AUD-3), `format:check` in the gate (AUD-4), the curve module tested (AUD-5),
-`ui:a11y` measuring contrast at rest and in forced hover/focus states (AUD-6), working directories
+`ui:a11y` measuring text at rest and in forced hover/active/focus states, focus indicators at 3:1 and
+Tab order (AUD-6), working directories
 ignored (AUD-7), `exactOptionalPropertyTypes` on with 0 errors (AUD-8), `no-console` with the
 content loader's named exception (AUD-9), `App.tsx` a 179-line shell (AUD-10), per-hop save
 evidence (AUD-11) and the capture index (AUD-12). Verified clean: engine purity and determinism,
 sealed-module enforcement, knowledge-only UI, content as data, save version 25 with its migration
 chain, four runtime dependencies, three-tier CI, and `pnpm build` 246.61 kB gzip with
-`perf:budget` 244,990 B.
+`perf:budget` 244,990 B. The closure record scores Documentation, Architecture, Practice and
+Delivery **10/10** — each with the command that demonstrates it — and **Verification 9/10**, because
+`:visited`, `::selection`/caret and SVG stroke cues cannot be read by a colour rule; the overall
+figure is their mean, stated as 9.8 rather than rounded to 10.
 
 **Reaudit (2026-12-08):** this pass's independent reaudit is
 [`docs/playtests/2026-12-08-foundation-reaudit.md`](playtests/2026-12-08-foundation-reaudit.md).
@@ -76,10 +84,12 @@ every visible control; the focus indicator's own 3:1 contrast is now measured ra
 proven by breaking a ring and watching the gate fail with 24 named findings; measuring the modal
 place card found and fixed a skipped heading level; the save-hop reasons now name their own hop; the
 T06 count and the "axe" wording are corrected; the bare-state fixture is excluded by name; and the
-0.005 contrast tolerance is gone. The interaction states the rule does not measure — disabled
-controls, SVG stroke cues, the market modal, `:active`, `:visited`, selection and caret colours,
-text over artwork, and focus order — are enumerated with the rule's actual limit in
-`docs/audits/2026-12-08-audit-closure.md`.
+0.005 contrast tolerance is gone. The states that were measurable are no longer exempted: the
+market sheet opens by a driven click, `:active` is forced like the other states, and Tab order is
+walked on all 22 surfaces — each proven by breaking it and watching the gate fail. What no script
+can read — `:visited` colours, `::selection` and the caret, an SVG stroke play, and text over
+artwork — is enumerated with the rule's concrete limit in
+`docs/audits/2026-12-08-audit-closure.md`, and Verification is scored 9/10 for it.
 
 **Reaudit (2026-12-07):** Plan v12's named gates are green at `408efc3de8da0d3daf0fc4b02d7b0bc8d5564c3b`:
 44/44 gates, 2,789 tests in 165 files, 219 scenarios, 30/30 headless playthroughs,
@@ -120,7 +130,7 @@ rail: the surface review found the scene's stage covering the last 22px of its s
 ends. The structural tests and audits now
 read the owning module or the full UI source/CSS set rather than only `App.tsx` and
 `theme.css`. Verified: `pnpm check` 47/47, 2,921 tests
-in 173 files, `pnpm build` 246.61 kB gzip JS (CSS 107.32 kB / 22.04 kB gzip), `pnpm
+in 173 files, `pnpm build` 246.61 kB gzip JS (CSS 107.38 kB / 22.06 kB gzip), `pnpm
 perf:budget` 244,990 B, `pnpm
 format:check` clean, and `pnpm ui:capture` 3 runs × 2 widths with zero console errors,
 zero warnings and no overflow. Source remains uncommitted.

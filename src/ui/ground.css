@@ -31,6 +31,7 @@
   --bronze: var(--reading-accent);
   --bronze-bright: #92523e;
   --gold: var(--reading-gold);
+  --olive: var(--reading-olive);
   --cream: #f8efe1;
   --lapis: #3f6470;
   background: var(--surface-stone);

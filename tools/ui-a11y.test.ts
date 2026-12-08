@@ -104,6 +104,28 @@ describe('accessibility gate', () => {
     )
   })
 
+  it('names the forced state a failing text pair was read in', () => {
+    const problems = accessibilityProblems(
+      snapshot({
+        contrast: [
+          {
+            label: 'button.btn',
+            text: 'Continue',
+            color: 'rgb(242, 233, 216)',
+            background: 'rgb(218, 206, 184)',
+            ratio: 1.29,
+            threshold: 4.5,
+            state: 'active',
+          },
+        ],
+      }),
+    )
+    expect(problems).toContain(
+      'map at 1280: button.btn on active reads at 1.29:1, below 4.5:1 ' +
+        '(rgb(242, 233, 216) on rgb(218, 206, 184); "Continue")',
+    )
+  })
+
   it('fails a focus indicator that reads below 3:1 against its adjacent background', () => {
     const problems = accessibilityProblems(
       snapshot({

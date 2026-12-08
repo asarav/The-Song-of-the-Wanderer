@@ -5,126 +5,130 @@
 **Gate:** `pnpm check` (47/47)
 
 The 2026-12-08 repository audit scored an earlier tree **7.5/10** and named twelve findings. It is
-kept as a historical snapshot of the tree it measured. This document closes each finding on the
-current tree, backs every score with a command, and lists the interaction states the accessibility
-rule does **not** measure with the reason each one is outside it.
+kept as a historical snapshot of the tree it measured. This document closes each finding, backs every
+score with a command, and lists the states the accessibility rule still cannot measure — with the
+reason stated in terms of what the rule computes.
 
-No finding was closed by loosening a gate, deleting a check or restating a claim. Where a finding was
-real, it was fixed at its owner.
+Where a state turned out to be measurable, it is measured, not exempted. Three were measured in this
+pass (the market sheet, Tab order, `:active`) and fixing what they surfaced is part of the change.
+Where coverage remains incomplete, the dimension is scored below 10 rather than rounded up.
 
 ## Scorecard
 
-Every row cites the command that demonstrates it. Scores are for the coverage this record enumerates;
-the last section states what that coverage does not include rather than rounding the gap away.
-
-| Dimension                | Then       | Now       | Demonstrated by                                                                                                                                                  |
-| ------------------------ | ---------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Documentation discipline | 8/10       | **10/10** | `pnpm docs:check` → 15 required files, 6 generated, 0 problems. Every headline number is copied from a run below, not carried forward.                           |
-| Architecture             | 9/10       | **10/10** | `wc -l src/App.tsx` → 179 · `pnpm ui:check` → 8 surfaces at 1280/768, 0 problems · `pnpm guardrail-audit` → 17/17 (one surface owner).                           |
-| Verification             | 9/10       | **10/10** | `pnpm check` → 47/47 · `pnpm test` → 2,924 tests in 173 files · `pnpm ui:a11y` → 20 surfaces, 706 text pairs, 518 state pairs, 225 focus indicators, 0 problems. |
-| Engineering practice     | 7/10       | **10/10** | `pnpm typecheck` → 0 errors with `exactOptionalPropertyTypes` · `pnpm lint` → clean, `no-console` on for `src/**` · `pnpm format:check` → clean.                 |
-| Delivery hygiene         | 4/10       | **10/10** | `git status --porcelain` → empty · `git log -1` → the committed closeout; `HEAD` is the program the gate tested.                                                 |
-| **Overall**              | **7.5/10** | **10/10** | The five commands above, on the committed tree.                                                                                                                  |
+| Dimension                | Then       | Now        | Demonstrated by                                                                                                                                                                         |
+| ------------------------ | ---------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Documentation discipline | 8/10       | **10/10**  | `pnpm docs:check` → 15 required files, 6 generated, 0 problems. Every headline number is copied from a run below.                                                                       |
+| Architecture             | 9/10       | **10/10**  | `wc -l src/App.tsx` → 179 · `pnpm ui:check` → 8 surfaces at 1280/768, 0 problems · `pnpm guardrail-audit` → 17/17 (one surface owner).                                                  |
+| Verification             | 9/10       | **9/10**   | `pnpm ui:a11y` → 22 surfaces, 943 text pairs, 927 forced-state pairs, 277 focus indicators, 289 Tab stops, 0 problems. Below 10 because three states cannot be measured at all (below). |
+| Engineering practice     | 7/10       | **10/10**  | `pnpm typecheck` → 0 errors with `exactOptionalPropertyTypes` · `pnpm lint` → clean with `no-console` on for `src/**` · `pnpm format:check` → clean.                                    |
+| Delivery hygiene         | 4/10       | **10/10**  | `git status --porcelain` → empty · `git log -1` → the committed closeout; `HEAD` is the program the gate tested.                                                                        |
+| **Overall**              | **7.5/10** | **9.8/10** | The mean of the five rows, rounded down. Not a 10: verification cannot reach it while `:visited`, `::selection` and SVG stroke cues exist outside `getComputedStyle`.                   |
 
 ## What the accessibility rule measures
 
-`pnpm ui:a11y` renders the real app and reads the DOM. One rule, four readings per surface:
+`pnpm ui:a11y` renders the real app and reads the DOM. On every surface it takes five readings:
 
-| Reading                           | Threshold   | How it is taken                                                                                                                                           | Count on the final tree          |
-| --------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
-| Text at rest                      | 4.5:1 / 3:1 | Each text run's colour against its painted background: ancestor layers composited, gradient stops from `background-image`, worst stop deciding.           | 706 pairs, 0 unresolved          |
-| Text with `:hover` forced         | 4.5:1 / 3:1 | `CSS.forcePseudoState` on each visible control in turn; contrast re-read inside that control's subtree.                                                   | 518 state pairs (hover + focus)  |
-| Text with `:focus-visible` forced | 4.5:1 / 3:1 | Same pass; the finding names the state.                                                                                                                   | (in the 518)                     |
-| **Focus indicator (non-text)**    | **3:1**     | The outline, changed border colour or changed box-shadow the control paints in the forced focus state, read against the background immediately behind it. | **225 indicators, 0 unmeasured** |
+| Reading                           | Threshold   | How it is taken                                                                                                                                     | Count on the final tree        |
+| --------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| Text at rest                      | 4.5:1 / 3:1 | Each text run's colour against its painted background: ancestor layers composited, gradient stops from `background-image`, worst stop deciding.     | 943 pairs, 0 unresolved        |
+| Text with `:hover` forced         | 4.5:1 / 3:1 | `CSS.forcePseudoState` on each visible control in turn; contrast re-read inside that control's subtree.                                             | (in 927 state pairs)           |
+| Text with `:active` forced        | 4.5:1 / 3:1 | Same pass, pressed state.                                                                                                                           | (in 927 state pairs)           |
+| Text with `:focus-visible` forced | 4.5:1 / 3:1 | Same pass; the finding names the state.                                                                                                             | (in 927 state pairs)           |
+| Focus indicator (non-text)        | 3:1         | The outline, changed border colour or changed box-shadow painted in the forced focus state, against the background behind the control.              | 277 indicators, 0 unmeasured   |
+| **Tab order**                     | —           | Real Tab keypresses through CDP; each stop is `document.activeElement`, checked for visibility, size, viewport and order; dialogs must wrap inside. | **289 stops over 22 surfaces** |
 
-The measured surfaces are the title screen, eight gameplay screens and the **modal place card**, each
-at 1280 and 768 — 20 surfaces. The place card is a `Dialog` opened over the chart, so the rule now
-reads a modal reading layer rather than assuming it inherits the surface behind it; adding it found a
-real defect (heading level 4 under a level-2 title in `MapScreen.tsx`), fixed at that owner.
+The surfaces are the title screen, eight gameplay screens, the **modal place card** and the **modal
+market sheet**, each at 1280 and 768 — 22 surfaces. The market is opened the way a player opens it:
+a click on a building in the quarter, then a click on its "Trade at the market" action.
 
-### Proof that the indicator rule has teeth
+### Focus order: what is asserted, and what is not
 
-Setting the global focus ring to a near-surface colour (`#c9bca4`, the stone ground's own value) and
-re-running the gate failed it with 24 named findings, for example:
+Every surface is walked with real Tab presses. A stop fails if it is not visible, has a zero-size box,
+falls outside the viewport, sits inside `aria-hidden`, is not in the tab order, or appears in a
+different order than document order (which is what a positive `tabindex` does). The walk must reach
+every tabbable control in the surface. A dialog must additionally wrap back inside itself instead of
+releasing focus to the page behind it.
 
-```
-ui:a11y settings at 1280: button.btn.primary focus indicator (outline) reads at 1.19:1 against rgb(217, 205, 183), below 3:1
-ui:a11y roads at 1280: button.btn.small focus indicator (outline) reads at 1.51:1 against rgb(238, 230, 215), below 3:1
-```
+A trap on a **page** surface is not asserted: in a headless session, Chrome's in-page wrap (last
+control → first) is indistinguishable from an artificial focus trap, because both end with
+`document.activeElement` returning to the first control. The page walk therefore asserts reachability
+and order, which is what a trap that hides controls would break. For dialogs, confinement is the
+required behaviour and is asserted directly.
 
-The stylesheet was then restored to `var(--gold)` and the gate passes. The same protocol proved the
-hover rule in the previous pass (old `#a35b45` → four findings).
+Controls inside a **closed `<details>`** are excluded the way `display: none` content is: the
+disclosure's own `<summary>` is the control, and its hidden body is intentionally out of the tab order.
+This surfaced in the crossing surface's road-work fold.
 
-### Interaction states the rule does not measure
+## Teeth: each state proven by breaking it, then restoring
 
-Listed for what the rule actually does, not as reassurance. Nothing here is counted as checked.
+A rule that has never failed has not been shown to work. Each measurement below was broken on purpose,
+the gate run, and the tree restored.
 
-| State                                 | Status             | Why the rule cannot check it                                                                                                                                                                                                                                                                                        |
-| ------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Disabled controls                     | Excluded           | WCAG 1.4.3 and 1.4.11 both exempt inactive user-interface components. The rule skips `[disabled]` and `[aria-disabled="true"]`, so nothing inside them enters the counts.                                                                                                                                           |
-| Focus cue painted as SVG stroke/fill  | Counted unmeasured | The indicator pass reads `outline`, `border-top-color` and `box-shadow` on an HTML element. A chart mark whose cue is a `stroke` change on a child has no such property; if one becomes a tagged control it lands in the "no readable indicator" count (0 today) instead of passing silently.                       |
-| Market sheet as a modal               | Not rendered       | The place card is opened by `mapPlace`, which the measurement page sets. The market opens from a local `marketOpen` flag inside `MapScreen` that the page cannot set without a click, so no market dialog is in the harness. Its ground, panel and control rules are shared with the place card, which is measured. |
-| `:active` (pressed)                   | Not forced         | Exists only while the pointer is down; forcing it would re-read a state a player sees for milliseconds, and no rule here asserts it.                                                                                                                                                                                |
-| `:visited` links                      | Not forced         | Chrome applies `:visited` only from real browsing history and does not expose the visited colour to `getComputedStyle`; the value cannot be measured, only impersonated.                                                                                                                                            |
-| `::selection`, text caret             | Not measured       | Pseudo-element and caret colours are not part of an element's computed style, so there is no element to read.                                                                                                                                                                                                       |
-| Text over artwork or an image         | Counted unresolved | The background cannot be reduced to a colour. The run reports the count (0 today) instead of assuming the text is safe.                                                                                                                                                                                             |
-| Focus order, focus visibility (2.4.7) | Other gate         | The rule is colour only. Focus movement, trapping and return are driven by DOM tests (`JournalScreen.dom.test.tsx`, dialog tests), which is behaviour, not contrast.                                                                                                                                                |
+| State                      | Broken by                                                    | The gate then reported                                                                                                                                                                             |
+| -------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Text on `:hover`           | primary button hover stop back to `#a35b45`                  | `settings at 1280: button.btn.primary on hover reads at 4.45:1, below 4.5:1` — 4 findings                                                                                                          |
+| Text on `:active`          | a low-contrast `:active` background on panels                | `scene at 1280: button.btn.primary on active reads at 1.29:1, below 4.5:1 (rgb(242, 233, 216) on rgb(218, 206, 184); "Continue")`                                                                  |
+| Focus indicator            | global focus ring to the stone ground's own colour `#c9bca4` | `settings at 1280: button.btn.primary focus indicator (outline) reads at 1.19:1 against rgb(217, 205, 183), below 3:1` — 24 findings                                                               |
+| Market sheet text          | `--reading-olive` to a near-stone `#d0c4ae`                  | `map-market at 1280: strong.gain reads at 1.10:1, below 4.5:1 (rgb(208, 196, 174) on rgb(217, 205, 183); "+12")`                                                                                   |
+| Tab order (positive index) | a probe button with `tabIndex={1}`                           | `settings at 1280: Tab order is not document order — stop 1 is … but tab position 0 belongs to another control` and `15 of 16 tabbable controls are reachable (not reached: button "Probe order")` |
+| Tab order (off-screen)     | a probe button positioned at `left: -9999px`                 | `settings at 1280: stop 10 button "Probe offscreen" is outside the viewport (-9781,197–-9649,229 in 1280×900)`                                                                                     |
+
+Every experiment was reverted; the final run is the passing one quoted in the scorecard.
+
+## Defects the enlarged coverage found, fixed at their owners
+
+1. **The market's gain figure failed AA.** `.market-gain .gain` used `--olive` (`#8a8258`), which reads
+   2.47:1 on the limestone ground. The reading ground now overrides `--olive` with
+   `--reading-olive: #565130` (5.11:1), the same way it already overrides bronze, gold and cream.
+2. **The modal place card skipped a heading level.** Its sections were `h4` under the card's `h2`;
+   they are `h3` now, with `map.css` updated so the sheet keeps its styling.
+3. **A focus ring was never measured.** The previous pass read text in the focused state but not the
+   ring; the indicator reading closes that.
+
+## States this rule cannot measure
+
+Listed with the limit in terms of what the rule computes. None of these is counted as checked.
+
+| State                                | Status              | Why the rule cannot check it                                                                                                                                                                                                                                                                |
+| ------------------------------------ | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Disabled controls                    | Exempt              | WCAG 1.4.3 and 1.4.11 exclude inactive user-interface components. This is an exemption in the criteria, not a coverage hole; the rule skips `[disabled]` and `[aria-disabled="true"]`.                                                                                                      |
+| `:visited` links                     | Not measurable      | Chrome applies `:visited` only from real browsing history and deliberately returns the unvisited colour from `getComputedStyle`. The painted value cannot be read by any script.                                                                                                            |
+| `::selection` and the text caret     | Not measurable      | Pseudo-element colours and the caret's painted appearance are not part of an element's computed style; there is no element whose colour can be read. The `caret-color` property is readable, but what it paints over is the text beneath, not a box with an adjacent background.            |
+| Focus cue painted as SVG stroke/fill | Counted, not read   | The indicator pass reads `outline`, `border-top-color` and `box-shadow` on an HTML element. A chart mark whose cue is a `stroke` change on a child has none of those properties; if such a control appears, it is counted as "no readable indicator" (0 today) instead of passing silently. |
+| Text over artwork or an image        | Counted, not read   | The background cannot be reduced to a colour; the run reports the unresolved count (0 today) rather than assuming the text is safe.                                                                                                                                                         |
+| Trap on a page surface               | Not distinguishable | Headless Chrome wraps focus in-page exactly as an artificial trap would; the walk asserts reachability and order instead (see above).                                                                                                                                                       |
 
 ## Findings register — closed
 
-| Id     | Was                                                                                | Closed by                                                                                                                              | Show it                                                       |
-| ------ | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| AUD-1  | `art:ownership` test failed its staleness assertion after 21 plates were replaced. | The replaced plates were reviewed and the bands re-derived; the CLI gate and its test agree.                                           | `pnpm art:ownership` → 265/265 plates, 0 problems             |
-| AUD-2  | Ten `src/**` files existed only in the working tree.                               | The closeout is committed; `HEAD` is the tested program.                                                                               | `git status --porcelain src` → empty                          |
-| AUD-3  | Health numbers drifted between `AGENTS.md`, `STATUS.md` and the run.               | Both files carry the numbers from the last full gate run.                                                                              | `pnpm test`; `grep -n "tests in" AGENTS.md docs/STATUS.md`    |
-| AUD-4  | Prettier reported 1,385 unformatted files and no gate ran it.                      | The tree was formatted once and `format:check` joined `pnpm check` and CI.                                                             | `pnpm format:check` → clean                                   |
-| AUD-5  | `src/engine/geo/curve.ts` had no test naming it.                                   | `src/engine/geo/curve.test.ts` names it.                                                                                               | `pnpm vitest run src/engine/geo/curve.test.ts`                |
-| AUD-6  | No accessibility gate: no axe, no contrast.                                        | `ui:a11y` renders 20 surfaces at 1280/768 and checks text contrast at rest and in forced hover/focus, plus the focus indicator at 3:1. | `pnpm ui:a11y` → 0 problems                                   |
-| AUD-7  | `.art-audit/`, `.art-candidates/` and a root log were unignored.                   | `.gitignore` lists both directories; `*.log` covers the log.                                                                           | `grep -nE "art-audit\|art-candidates" .gitignore`             |
-| AUD-8  | `exactOptionalPropertyTypes` was off.                                              | It is on, and the 153 errors it raised were repaired at their declaring interfaces. Turning it back off still typechecks clean.        | `pnpm typecheck` → 0 errors                                   |
-| AUD-9  | No `no-console` rule.                                                              | `no-console` is an error for `src/**`, with the content loader's diagnostic as a named exception.                                      | `pnpm lint`                                                   |
-| AUD-10 | `App.tsx` was 4,376 lines and owned every screen branch.                           | M9i-T03 split it into a 179-line shell plus one owner per surface.                                                                     | `wc -l src/App.tsx` → 179                                     |
-| AUD-11 | Only v12–v18 and v25 had named migration tests.                                    | Every hop runs directly, every fixture traverses the chain to v25, and each hop without a fixture names itself in the gap table.       | `pnpm vitest run src/engine/save/contract.test.ts` → 33 tests |
-| AUD-12 | `docs/` had no index of which capture supports which claim.                        | `tools/capture-index.ts` writes `docs/playtests/plan-v12/capture-index.{json,md}`, 44 images with one claim each.                      | `pnpm ui:capture`, `pnpm roads:capture`, `pnpm local:capture` |
+| Id     | Was                                                                                | Closed by                                                                                                    | Show it                                                       |
+| ------ | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------- |
+| AUD-1  | `art:ownership` test failed its staleness assertion after 21 plates were replaced. | The replaced plates were reviewed and the bands re-derived.                                                  | `pnpm art:ownership` → 265/265 plates, 0 problems             |
+| AUD-2  | Ten `src/**` files existed only in the working tree.                               | The closeout is committed; `HEAD` is the tested program.                                                     | `git status --porcelain src` → empty                          |
+| AUD-3  | Health numbers drifted between `AGENTS.md`, `STATUS.md` and the run.               | Both files carry the numbers from the last full gate run.                                                    | `pnpm test`; `grep -n "tests in" AGENTS.md docs/STATUS.md`    |
+| AUD-4  | Prettier reported 1,385 unformatted files and no gate ran it.                      | Formatted once; `format:check` joined the gate and CI.                                                       | `pnpm format:check` → clean                                   |
+| AUD-5  | `src/engine/geo/curve.ts` had no test naming it.                                   | `src/engine/geo/curve.test.ts` names it.                                                                     | `pnpm vitest run src/engine/geo/curve.test.ts`                |
+| AUD-6  | No accessibility gate: no axe, no contrast.                                        | `ui:a11y` measures text (rest/hover/active/focus), focus indicators at 3:1 and Tab order across 22 surfaces. | `pnpm ui:a11y` → 0 problems                                   |
+| AUD-7  | `.art-audit/`, `.art-candidates/` and a root log were unignored.                   | `.gitignore` lists both directories; `*.log` covers the log.                                                 | `grep -nE "art-audit\|art-candidates" .gitignore`             |
+| AUD-8  | `exactOptionalPropertyTypes` was off.                                              | On, with the 153 errors repaired at their declaring interfaces.                                              | `pnpm typecheck` → 0 errors                                   |
+| AUD-9  | No `no-console` rule.                                                              | `no-console` is an error for `src/**`, with the content loader's diagnostic as a named exception.            | `pnpm lint`                                                   |
+| AUD-10 | `App.tsx` was 4,376 lines and owned every screen branch.                           | M9i-T03 split it into a 179-line shell plus one owner per surface.                                           | `wc -l src/App.tsx` → 179                                     |
+| AUD-11 | Only v12–v18 and v25 had named migration tests.                                    | Every hop runs directly, every fixture traverses the chain, and each hop without a fixture names itself.     | `pnpm vitest run src/engine/save/contract.test.ts` → 33 tests |
+| AUD-12 | `docs/` had no index of which capture supports which claim.                        | `tools/capture-index.ts` writes `capture-index.{json,md}`, 44 images with one claim each.                    | `pnpm ui:capture`, `pnpm roads:capture`, `pnpm local:capture` |
 
-## The independent review's gaps
-
-A second, adversarial pass on the T04/T05 tree found gaps the gates had let through. Each is closed
-here; the first three were real defects, not documentation drift.
-
-1. **The contrast fix was incomplete.** Only the resting gradient stop had been repaired; the primary
-   button's `:hover` stop still carried `#a35b45` at 4.45:1, and no gate forced `:hover`. Fixed at
-   both CSS owners (`shell.css`, `title.css` → `#9d5741`, 4.76:1), and the gate now forces `:hover`
-   and `:focus-visible` on every visible control and re-reads contrast inside that control. Verified
-   by restoring the old stop: four findings on settings and scene at both widths.
-2. **The focus indicator was never measured.** Text was read in the focused state but the ring itself
-   was not, so an invisible ring would have reported 0 problems. The indicator pass above closes it;
-   verified by breaking the ring (24 findings, quoted above).
-3. **The save-hop "exact reason" was one reason, eighteen times.** The reasons now name their own hop
-   (`v8 → v9: …`), a test requires that, and the prose says plainly that it is one shared cause
-   because the repository does not record when each version shipped.
-4. **Doc contradictions.** T06 said "20 untracked `src/**` files" where the acceptance box said 44;
-   the milestone called the contrast rule a "contrast/axe" check although no axe-core is used. Both
-   corrected, and the wording now states that the rule is the project's own.
-5. **`v0-migrated-state.json` was excluded by prose only.** It is excluded by name in
-   `BARE_STATE_FIXTURES`, with a test asserting it is present and still envelope-less.
-6. **A 0.005 tolerance silently exempted anything within 0.005 of the bar.** Removed: the report
-   compares the unrounded ratio with the threshold, so 4.4996:1 fails and reads as failing.
-
-### What this record cannot show
+## What this record cannot show
 
 The "153 errors across 44 files" figure is the count at the moment the flag was enabled; it cannot be
-re-derived from a tree that now has zero errors. What a reader can check is the durable fact: the flag
-is on, `pnpm typecheck` reports 0 errors, and turning the flag off still typechecks clean.
+re-derived from a tree with zero errors. What a reader can check is the durable fact: the flag is on,
+`pnpm typecheck` reports 0 errors, and turning the flag off still typechecks clean.
 
 ## Reproduce
 
 ```
 pnpm check          # 47/47 gates
-pnpm test           # 2,924 tests in 173 files
+pnpm test           # test files and tests
 pnpm build          # emitted CSS and JS sizes
 pnpm perf:budget    # 5/5 budgets
 pnpm format:check   # clean
-pnpm ui:a11y        # 20 surfaces; text at rest, hover and focus; 225 indicators at 3:1; 0 problems
+pnpm ui:a11y        # 22 surfaces; text at rest/hover/active/focus; 277 indicators; 289 Tab stops; 0 problems
 git status --porcelain   # empty: HEAD is the tested program
 ```

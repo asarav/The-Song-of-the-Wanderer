@@ -94,10 +94,16 @@ foundation milestone, not content. M10 is blocked until its exit criteria pass.
       rendered surfaces. The indicator rule is proven the same way: setting the global ring
       to the stone ground's own colour fails the gate with 24 named findings, and the
       stylesheet was restored. Measuring the modal found a real skipped heading level in
-      `MapScreen.tsx`, fixed there. Current run: 20 surfaces, 706 text pairs at rest plus 518
-      forced-state pairs over 225 controls, 225 indicators measured at 3:1, 0 unresolvable
-      backgrounds, 0 problems. The states the rule cannot check are enumerated in
-      `docs/audits/2026-12-08-audit-closure.md`.
+      `MapScreen.tsx`, fixed there. The measurable states are no longer exempted either: the
+      **market sheet** is opened by a real click on its trade action, `:active` is forced with
+      the other states, and every surface's **Tab order** is walked with real keypresses
+      (visible, non-zero, in-viewport stops in document order; dialogs wrap inside themselves).
+      Each was proven by breaking it — a low-contrast `:active`, a near-stone olive in the
+      market (fixed at the reading ground as `--reading-olive: #565130`), a `tabIndex={1}`
+      probe and an off-screen probe — and each produced a named finding before the tree was
+      restored. Current run: 22 surfaces, 943 text pairs at rest plus 927 forced-state pairs,
+      277 indicators at 3:1, 289 Tab stops, 0 unresolvable backgrounds, 0 problems. The states
+      no script can read are enumerated in `docs/audits/2026-12-08-audit-closure.md`.
 - [x] Record the checks in `GUARDRAILS.md` and the gate runner. `GUARDRAILS.md` lists
       exact optional properties and text contrast; both run inside `pnpm check` as
       `typecheck` and `ui:a11y`.
