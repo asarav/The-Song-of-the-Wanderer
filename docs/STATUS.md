@@ -26,6 +26,11 @@ the index at startup before it renders. The audio pass leaves ten 140–180 seco
 beds and two 150–168 second melodic cues; `audio:check` rejects a looping bed under 90
 seconds, and a visit enters a bed at a different point rather than replaying its opening.
 
+**Skills are routed (2026-12-08):** the 13 canonical skills in `.agents/skills/` are mirrored to
+`.freebuff/` as well as the other harness directories, `docs/TOOLING.md` §1.2 lists each with the
+trigger that says when to load it, `AGENTS.md`'s session protocol points there, and
+`pnpm task:brief` prints the count and pointer at session start.
+
 **Completed 2026-12-08 — M9i-T04 and M9i-T05:** `exactOptionalPropertyTypes` is on in
 `tsconfig.json`; its 153 errors across 44 files were repaired at the declaring interfaces
 (optional members that genuinely carry absence now read `x?: T | undefined`; the few one-offs

@@ -86,6 +86,9 @@ Do not read the whole specification. It is 2,000 lines; grep the section you nee
    - tools/QA → `docs/TOOLING.md`
    - content → `docs/CONTENT.md`; history → `docs/HISTORY.md`
    - assets/visuals → `docs/ASSETS.md`
+   - **skills** → load the matching one from `.agents/skills/` before editing: `docs/TOOLING.md`
+     §1.2 maps each area to its trigger, and the skill carries the rules and pitfalls that area
+     has already paid for. `pnpm task:brief` prints where this list is.
 4. Claim exactly one task by writing it into `STATUS.md` under _Active task_.
 
 **Work**
@@ -121,7 +124,7 @@ A new agent needs one instruction: _"Read `AGENTS.md` and continue from
 ```
 docs/                 plan, status, architecture, data model, assets, world/narrative/tooling rules
 .agents/              canonical cross-harness skills and agents
-.claude/, .cline/, ... mirrored harness skill/agent directories (synced)
+.claude/, .cline/, .freebuff/, ... mirrored harness skill/agent directories (synced)
 docs/design/          distilled design decisions (read these instead of the spec)
 docs/milestones/      one file per milestone with task IDs and acceptance criteria
 docs/templates/       dossier, region timeline, character, arc, event, route templates

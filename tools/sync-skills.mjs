@@ -10,6 +10,7 @@ const collections = [
       path.join(root, '.claude', 'skills'),
       path.join(root, '.cline', 'skills'),
       path.join(root, '.clinerules', 'skills'),
+      path.join(root, '.freebuff', 'skills'),
       path.join(root, '.codex', 'skills'),
       path.join(root, '.cursor', 'skills'),
       path.join(root, '.github', 'skills'),
@@ -23,6 +24,7 @@ const collections = [
     targets: [
       path.join(root, '.claude', 'agents'),
       path.join(root, '.cline', 'agents'),
+      path.join(root, '.freebuff', 'agents'),
       path.join(root, '.codex', 'agents'),
       path.join(root, '.cursor', 'agents'),
       path.join(root, '.github', 'agents'),

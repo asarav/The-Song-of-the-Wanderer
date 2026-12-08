@@ -42,6 +42,32 @@ fails `guardrail-audit`.
 runs, so a suite that runs many scenarios loads the packs once. Watch mode deliberately
 skips that cache so content edits are seen on the next run.
 
+### 1.2 Skills
+
+The skills are the routing layer for this repository: each one carries the rules and the
+pitfalls of one area, so an agent loads a page instead of re-deriving them. They are canonical
+in `.agents/skills/` and mirrored to every harness directory by `pnpm skills:sync`
+(`skills:check` fails if a mirror drifts or a harness-only skill exists). Load the one for the
+area you are about to touch **before** editing — the descriptions below are the trigger.
+
+| Skill                 | Load when                                                                                                |
+| --------------------- | -------------------------------------------------------------------------------------------------------- |
+| `sotw-context`        | At the start of any session here, and before ending one — bootstrap, resume, hand off.                   |
+| `sotw-milestone`      | Implementing a milestone task or moving the project to the next milestone.                               |
+| `sotw-design`         | Changing design docs, the protagonist's rules, region scope, or a decision a future agent could reverse. |
+| `sotw-history`        | Before writing anything that names a real place, date, people, event, deity or person.                   |
+| `sotw-world`          | Eras, regional phases, events, propagation, rumours, destination states, route changes.                  |
+| `sotw-character`      | A person must persist, move, change, reappear, die or be remembered across years.                        |
+| `sotw-content`        | Adding, renaming or validating anything under `src/content`.                                             |
+| `sotw-narrative-room` | One narrative pass: story, card, brief, draft, critique, revision, acceptance.                           |
+| `sotw-ui`             | `src/ui`, `src/store`, screens, player-facing views, accessibility, truth-vs-knowledge.                  |
+| `sotw-save`           | `GameState`, persistence, versioning, migrations, golden saves.                                          |
+| `sotw-scenario`       | New engine behaviour that needs a scenario, or a regression that needs one.                              |
+| `sotw-qa`             | Running or extending the checks, or when one fails and the cause is not obvious.                         |
+| `sotw-assets`         | Adding, reviewing, sourcing or wiring any image or sound.                                                |
+
+`pnpm task:brief` prints the skill count and points here, so session start cannot forget them.
+
 ## 2. Tool catalog
 
 | Command                                                                                                                                      | Purpose                                                                                                                                                | Milestone                  | Status                 |

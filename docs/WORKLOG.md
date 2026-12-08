@@ -6020,3 +6020,15 @@ offscreen" is outside the viewport (-9781,197–-9649,229 in 1280×900)`).
   below the fold still fails.
 - The capture index holds 48 images, four of them `map:capture` claims with the observed values in the
   claim text.
+
+### Skills are routed, not remembered, 2026-12-08
+
+- The 13 canonical skills in `.agents/skills/` were mirrored to `.claude`, `.cline`, `.codex` and the
+  rest, but **not** to `.freebuff/` — the harness this session ran in — so the agent doing the work
+  could not see them where it looks. `tools/sync-skills.mjs` now mirrors there too, and
+  `pnpm skills:check` compares it like the others (13 skills, 1 agent).
+- Nothing listed the skills or said when to load one: `docs/TOOLING.md` now has §1.2, one row per
+  skill with the trigger, and `AGENTS.md`'s session protocol routes an agent to it before editing an
+  area. `pnpm task:brief` prints the count and the pointer at session start (also in `--json`), so a
+  fresh session cannot start blind.
+- `.freebuff/project-id` stays ignored: it is the harness's own local marker, not project data.

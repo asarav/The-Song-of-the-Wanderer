@@ -52,6 +52,7 @@ async function main(): Promise<void> {
           changed: changed.split('\n').filter(Boolean),
           recent,
           health,
+          skills: await readdir(join(process.cwd(), '.agents', 'skills')).catch(() => []),
         },
         null,
         2,
@@ -92,6 +93,12 @@ async function main(): Promise<void> {
   ] as const) {
     process.stdout.write(`${label}: ${sh(command, args).split('\n').slice(-1)[0]}\n`)
   }
+
+  const skills = await readdir(join(process.cwd(), '.agents', 'skills')).catch(() => [])
+  process.stdout.write(
+    `\n## Skill\n${skills.length} project skills in .agents/skills/ — load the one for the area ` +
+      `you are touching before editing (catalog: docs/TOOLING.md §1.2; mirrors: pnpm skills:sync).\n`,
+  )
 
   process.stdout.write(`\n## Scenarios\n${sh('ls', ['src/engine/scenarios'])}\n`)
 }

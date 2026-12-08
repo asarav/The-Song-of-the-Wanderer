@@ -11,3 +11,5 @@ public/playtests/
 .art-candidates/
 .idea/
 .vscode/
+# Freebuff's local project marker; the mirrored skills and agents beside it are tracked.
+.freebuff/project-id
