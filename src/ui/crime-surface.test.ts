@@ -100,6 +100,26 @@ describe('the crime surface', () => {
     expect(after.player.flags['crime.rival-favour:faction.hattusa.court']).toBe(true)
   })
 
+  it('answers a witnessed murder with honor, standing, a guard scene and a sentence', () => {
+    const caught = seeded(true)
+    caught.player.location = 'dest.ugarit'
+    caught.player.reputation['faction.ugarit.palace'] = 'trusted'
+    useGameStore.setState({ state: caught })
+    const offer = derivePlace(caught, 'dest.ugarit', 'act.ugarit.high-city', index)?.crimes.find(
+      (entry) => entry.id === MURDER,
+    )
+    expect(offer).toBeDefined()
+
+    dispatch({ type: 'crime', entry: offer?.id ?? MURDER })
+    const after = state()
+    expect(after.player.honor).toBeLessThan(50)
+    expect(after.player.reputation['faction.ugarit.palace']).toBe('noted')
+    expect(after.narrative.conflict?.encounter).toBe('conflict.ugarit.guards')
+    expect(after.player.flags['crime.rival-favour:faction.hattusa.court']).toBe(true)
+    expect(useGameStore.getState().feedback).toContain('The night in the high city: 2 shekels.')
+    expect(useGameStore.getState().feedback).toContain('The guards are on you.')
+  })
+
   it('offers the rod and murder only where their authored places hold', () => {
     const port = seeded(false)
     expect(

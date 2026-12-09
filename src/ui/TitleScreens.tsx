@@ -13,7 +13,18 @@ import { ArtPlate } from './ArtPlate'
 import { playGateSfx } from './audioPlayer'
 import { TextSizeControl } from './ComfortControls'
 import { Rich } from './reading'
-import { CREDITS, MENU, MENU_LANDS, PROLOGUE_BEATS, WORLD_WONDERS, prologueBeatAt } from './title'
+import {
+  CREDITS,
+  MENU,
+  MENU_LANDS,
+  PROLOGUE_BEATS,
+  PROLOGUE_CHOICE_AT,
+  PROLOGUE_NOTICES,
+  WORLD_WONDERS,
+  prologueArrivalNote,
+  prologueBeatAt,
+  type PrologueNotice,
+} from './title'
 import { writtenFor, writtenForDisplay } from './written'
 
 // --- title and pre-game surfaces ---
@@ -189,9 +200,14 @@ export function Credits({ sound }: { sound?: ReactNode }) {
 export function Prologue() {
   const setScreen = useGameStore((s) => s.setScreen)
   const [step, setStep] = useState(0)
+  // One early choice, made before the fourth minute, so the reader acts and not only
+  // reads. It changes one line at the quay; it does not branch the prologue.
+  const [notice, setNotice] = useState<PrologueNotice | null>(null)
   const beat = prologueBeatAt(step)
   const art = artFor(beat.art)
   const last = step >= PROLOGUE_BEATS.length - 1
+  const choosing = step === PROLOGUE_CHOICE_AT
+  const noticeLine = step === 10 ? prologueArrivalNote(notice) : null
 
   return (
     <main className="shell title-shell prologue-shell">
@@ -209,14 +225,38 @@ export function Prologue() {
         <p className="prologue-beat" aria-live="polite">
           <Rich text={beat.text} />
         </p>
+        {noticeLine ? (
+          <p className="prologue-notice" aria-live="polite">
+            {noticeLine}
+          </p>
+        ) : null}
         <div className="actions prologue-actions">
-          <button
-            type="button"
-            className="btn primary"
-            onClick={() => (last ? setScreen('new') : setStep(step + 1))}
-          >
-            {last ? 'Step ashore' : 'Continue'}
-          </button>
+          {choosing ? (
+            <div className="prologue-choice" role="group" aria-label="What do you notice first?">
+              <p className="prologue-choice-prompt">What do you notice first?</p>
+              {PROLOGUE_NOTICES.map((entry) => (
+                <button
+                  key={entry.id}
+                  type="button"
+                  className="btn primary"
+                  onClick={() => {
+                    setNotice(entry.id)
+                    setStep(step + 1)
+                  }}
+                >
+                  {entry.label}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <button
+              type="button"
+              className="btn primary"
+              onClick={() => (last ? setScreen('new') : setStep(step + 1))}
+            >
+              {last ? 'Step ashore' : 'Continue'}
+            </button>
+          )}
           <span className="beat-dots" aria-hidden="true">
             {PROLOGUE_BEATS.map((entry, position) => (
               <span key={entry.art} className={position <= step ? 'dot on' : 'dot'} />

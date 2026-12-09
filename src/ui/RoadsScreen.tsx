@@ -92,8 +92,8 @@ export function Roads({ onClose }: { onClose: () => void }) {
       <section className="map-sheet" aria-label="Roads">
         <h2 id="roads-title">Roads you know</h2>
         <p className="empty">
-          You know of no crossings yet. A master at the harbor keeps the passage lists, and
-          travelers will tell you where they came from.
+          You know of no crossings yet. Ask Tiro, the shipmaster, at the harbor for the passage
+          list; travelers will also tell you where they came from.
         </p>
         <div className="actions">
           <button type="button" className="btn" onClick={onClose}>

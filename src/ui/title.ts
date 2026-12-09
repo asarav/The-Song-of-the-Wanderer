@@ -209,15 +209,15 @@ export const PROLOGUE_BEATS = [
   },
   {
     art: 'art.prologue.bronze',
-    text: '**Bronze** is what holds it together. **Copper** comes from Cyprus and **tin** from the ends of the earth, and every palace on the coast counts the ingots as carefully as it counts its people. The chariots, the scribes, the harbors and the gods rest on that one arrangement. No one alive has seen it fail.',
+    text: '**Bronze** holds it together. **Copper** comes from Cyprus and **tin** from the ends of the earth, and every palace on the coast counts the ingots as carefully as its people. The chariots, the scribes, the harbors and the gods rest on that one arrangement. No one alive has seen it fail.',
   },
   {
     art: 'art.ugarit.temple',
-    text: 'Every city keeps its gods at the center of its life. A household sets bread and oil before its own small figures; a temple feeds a god who owns the fields around it; a king asks a diviner to read the liver of a sheep or the cracks in a heated bone before he moves an army. The names change from city to city. A goddess who is a mother in one city is a warrior in the next, and a traveler is wise to learn which one is listening before he swears by her.',
+    text: 'Every city keeps its gods at the center of its life. A household sets bread and oil before small figures; a temple feeds a god who owns the fields; a king asks a diviner to read a sheep’s liver or heated bone before he moves an army. The names change from city to city: a mother in one is a warrior in the next; learn which one is listening.',
   },
   {
     art: 'art.world.karnak',
-    text: '**Egypt** is the oldest thing you know. At **Thebes** the temple of Amun grows a forest of painted columns and obelisks; downriver, the pyramids at **Giza** have stood for more than a thousand years, and farmers still time their fields to the **Nile** flood. Between the desert and the river lies a green ribbon of fields, palms and canals, and priests, scribes and grain-sellers live off the temple’s stores.',
+    text: '**Egypt** is the oldest thing you know. At **Thebes** the temple of Amun grows a forest of painted columns and obelisks; downriver, the pyramids at **Giza** have stood a thousand years, and farmers still time their fields to the **Nile** flood. Between desert and river lies a green ribbon of fields, palms and canals, and priests, scribes and grain-sellers live from the temple’s stores.',
   },
   {
     art: 'art.world.abu-simbel',
@@ -225,19 +225,19 @@ export const PROLOGUE_BEATS = [
   },
   {
     art: 'art.world.hattusa',
-    text: 'North, the **Hittite** king rules from **Hattusa** — a hillside of cyclopean walls, a Lion Gate, temples and tablet rooms, above oak and pine woodland, pasture and streams. His chariots and grain feed a court that writes in cuneiform, keeps its treaties, and treats with Egypt as an equal.',
+    text: 'North, the **Hittite** king rules from **Hattusa** — cyclopean walls, a Lion Gate, temples and tablet rooms above oak and pine woodland. His chariots and grain feed a court that writes in cuneiform, keeps its treaties, and treats with Egypt as an equal.',
   },
   {
     art: 'art.mycenae.megaron',
-    text: 'Across the Aegean, **Mycenae** is a hill of walls and gold: the Lion Gate, shaft graves, beehive tombs, above a plain of barley and olive groves. Its ships carry oil, cloth and painted pots to every coast, and its kings are lately more interested in trade than in tribute.',
+    text: 'Across the Aegean, **Mycenae** is a hill of walls and gold: the Lion Gate, shaft graves and beehive tombs above a plain of barley and olive. Its ships carry oil, cloth and painted pots to every coast, and its kings are lately more interested in trade than tribute.',
   },
   {
     art: 'art.world.chogha-zanbil',
-    text: 'East, between the rivers, **Dur-Kurigalzu** raises a Kassite ziggurat over canals and barley fields; farther east in **Elam**, a new sacred city at **Chogha Zanbil** climbs five terraces of mud brick banded with blue glaze. The plain around it is irrigated green, with date palms and barley, and the oak-covered **Zagros** rise beyond. Its stairways are for gods, and the people who feed the temple live inside the wall.',
+    text: 'East, between the rivers, **Dur-Kurigalzu** raises a Kassite ziggurat over canals and barley; farther east in **Elam**, the sacred city of **Chogha Zanbil** climbs five terraces of mud brick banded with blue glaze. Its stairways are for gods, and the people who feed the temple live inside the wall.',
   },
   {
     art: 'art.world.anyang',
-    text: 'Farther than any of these, the **Shang** king keeps his court at **Anyang**: rammed-earth platforms, bronze foundries, chariots, and diviners reading the cracks in heated bone. Millet farmers and reed-cutters work the river plain around it, and the king’s bronze vessels are like nothing on the Mediterranean.',
+    text: 'Farther than any of these, the **Shang** king keeps his court at **Anyang**: rammed-earth platforms, bronze foundries, chariots, and diviners reading cracks in heated bone. Millet farmers and reed-cutters work the river plain, and the king’s bronze vessels are like nothing on the Mediterranean.',
   },
   {
     art: 'art.world.mohenjo-daro',
@@ -245,7 +245,7 @@ export const PROLOGUE_BEATS = [
   },
   {
     art: 'art.prologue.arrival',
-    text: 'You come ashore at **Ugarit** with two jars of oil and a name that people write differently depending on which sea they learned to write beside. The plain behind the port is green with vineyards and grain, and the hills are wooded. The last winters have been poor, and the old men say the rains are moving.',
+    text: 'You come ashore at **Ugarit** with two jars of oil and a name that people write differently depending on which sea they learned to write beside. The plain behind the port is green with vineyards and grain; the hills are wooded. The last winters were poor, and the old men say the rains are moving.',
   },
   {
     art: 'art.prologue.temple',
@@ -253,9 +253,29 @@ export const PROLOGUE_BEATS = [
   },
   {
     art: 'art.prologue.purse',
-    text: 'The name on the tablet is yours, though the harbor may write it differently. You come ashore as a **trader** with two jars of oil and a little Akkadian: courier, translator, and creditor, in whatever order the day asks. Buy low, carry the goods across the water, sell them, and find out who remembers you when you come back. What you were before this shore is yours to keep or to spend.',
+    text: 'The name on the tablet is yours, though the harbor may write it differently. You come ashore as a **trader** with two jars of oil and a little Akkadian: courier, translator and creditor, in whatever order the day asks. Buy low, carry the goods across the water, sell them, and find out who remembers you when you come back. What you were before this shore is yours to keep or spend.',
   },
 ] as const satisfies readonly [PrologueBeat, ...PrologueBeat[]]
+
+/** What the traveller notices first: one early prologue choice, used by one later line. */
+export const PROLOGUE_CHOICE_AT = 4
+export type PrologueNotice = 'river' | 'road'
+
+export const PROLOGUE_NOTICES: readonly { id: PrologueNotice; label: string }[] = [
+  { id: 'river', label: 'The river and the fields it feeds' },
+  { id: 'road', label: 'The road and the people on it' },
+]
+
+/** The arrival line the early choice adds; neutral when no choice was made. */
+export function prologueArrivalNote(notice: PrologueNotice | null): string | null {
+  if (notice === 'river') {
+    return 'You notice the river first: low for the season, its canals silver in the sun, and every field measured from it.'
+  }
+  if (notice === 'road') {
+    return 'You notice the road first: carts, donkeys and a line of porters, and every conversation starting with where someone came from.'
+  }
+  return null
+}
 
 /** The beat at a position, clamped, so a stale index cannot point past the last picture. */
 export function prologueBeatAt(index: number): PrologueBeat {

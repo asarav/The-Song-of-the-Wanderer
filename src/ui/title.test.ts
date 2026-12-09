@@ -9,9 +9,12 @@ import {
   MENU,
   MENU_LANDS,
   PROLOGUE_BEATS,
+  PROLOGUE_CHOICE_AT,
+  PROLOGUE_NOTICES,
   TITLE_BACKDROPS,
   TITLE_SCENES,
   WORLD_WONDERS,
+  prologueArrivalNote,
   prologueBeatAt,
   titleBackdropAt,
 } from './title'
@@ -48,6 +51,27 @@ describe('the menu and its prologue', () => {
     const arrival = PROLOGUE_BEATS.findIndex((beat) => /You come ashore/i.test(beat.text))
     expect(arrival).toBeGreaterThan(1)
     expect(prologueBeatAt(PROLOGUE_BEATS.length - 1).text).toMatch(/trader/i)
+  })
+
+  it('keeps all thirteen beats inside the word and choice budget', () => {
+    expect(PROLOGUE_BEATS).toHaveLength(13)
+    const words = PROLOGUE_BEATS.flatMap((beat) => beat.text.trim().split(/\s+/)).length
+    expect(words).toBeGreaterThanOrEqual(650)
+    expect(words).toBeLessThanOrEqual(720)
+    expect(PROLOGUE_CHOICE_AT).toBeGreaterThan(1)
+    expect(PROLOGUE_CHOICE_AT).toBeLessThan(PROLOGUE_BEATS.length - 1)
+    expect(PROLOGUE_NOTICES).toHaveLength(2)
+    expect(new Set(PROLOGUE_NOTICES.map((notice) => notice.id)).size).toBe(2)
+    expect(PROLOGUE_NOTICES.every((notice) => notice.label.trim().length > 10)).toBe(true)
+  })
+
+  it('turns the early choice into one arrival line and nothing when unmade', () => {
+    const river = prologueArrivalNote('river')
+    const road = prologueArrivalNote('road')
+    expect(river).toMatch(/river first/)
+    expect(road).toMatch(/road first/)
+    expect(river).not.toBe(road)
+    expect(prologueArrivalNote(null)).toBeNull()
   })
 
   it('gives every beat its own picture', () => {

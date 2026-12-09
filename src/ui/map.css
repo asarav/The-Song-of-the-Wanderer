@@ -3171,3 +3171,40 @@
 .map-river-natural {
   stroke: rgba(89, 139, 145, 0.76);
 }
+
+/* The act's end is a card, not a bare line over a live map: it says what closed and
+   that the roads stay open, then steps out of the way. */
+.act-complete {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 3;
+  width: min(24rem, calc(100% - 2.5rem));
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--bronze);
+  padding: 0.85rem 1rem;
+  background: var(--paper, #f3ead7);
+  color: #1d1a16;
+  box-shadow: 0 18px 50px -30px rgba(0, 0, 0, 0.65);
+}
+
+.act-complete h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.15rem;
+}
+
+.act-complete p {
+  margin: 0 0 0.45rem;
+}
+
+.act-complete .note {
+  color: #4a4336;
+}
+
+.act-complete-kicker {
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}

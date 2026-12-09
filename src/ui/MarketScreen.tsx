@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-import { deriveMarket } from '@engine/economy'
+import { cargoWeight, deriveMarket } from '@engine/economy'
 import { SUPPLY_MAX } from '@engine/state'
 import { actionClosedNote } from '@engine/views'
 import { useGameStore } from '@store/gameStore'
@@ -55,6 +55,9 @@ export function Market({ onClose }: { onClose: () => void }) {
           Close
         </button>
       </header>
+      <p className="market-hold" aria-label="Cargo hold">
+        Hold: {cargoWeight(state, index)} of {state.player.capacity} minas used.
+      </p>
       <p className="note">
         {view.hagglingTier === 'unfamiliar'
           ? 'You have no language for this market, so you cannot bargain: you pay the buying price and take the selling price shown.'
@@ -101,8 +104,12 @@ export function Market({ onClose }: { onClose: () => void }) {
                         {offer.stock <= 0
                           ? ' · none left to buy'
                           : offer.maxBuy <= 0
-                            ? ' · nothing your purse or hold could buy'
-                            : ''}
+                            ? cargoWeight(state, index) >= state.player.capacity
+                              ? ' · hold full'
+                              : ' · purse short'
+                            : offer.maxBuy < offer.stock
+                              ? ` · your hold fits ${offer.maxBuy} more`
+                              : ''}
                       </small>
                     </div>
                   </td>

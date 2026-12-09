@@ -4,10 +4,20 @@ import { createDslContent } from '@engine/content'
 import { startJourney } from '@engine/narrative'
 import { RngCursor } from '@engine/rng'
 import { deserialize, serialize } from '@engine/save'
-import { createInitialState } from '@engine/state'
+import { createInitialState, type GameState } from '@engine/state'
 import { formatDisplayDate } from '@engine/time'
+import type { DomainEvent, SequencedEvent } from '@engine/kernel'
 import { loadContentIndex } from './content'
-import { AUTOSAVE_KEY, SAVE_KEY, hasSavedJourney, screenAfter, useGameStore } from './gameStore'
+import {
+  AUTOSAVE_KEY,
+  SAVE_KEY,
+  contractConfirmation,
+  crimeConfirmation,
+  powerConfirmation,
+  hasSavedJourney,
+  screenAfter,
+  useGameStore,
+} from './gameStore'
 
 const start = () => useGameStore.getState().start({ seed: 'store-test-001' })
 
@@ -554,5 +564,118 @@ describe('game store', () => {
 
     expect(route).toBeDefined()
     expect(index.destinations.get('dest.cyprus')).toBeDefined()
+  })
+})
+
+describe('outcome sentences', () => {
+  const sequenced = (event: DomainEvent, sequence = 1): SequencedEvent => ({ sequence, event })
+
+  it('names a contract completion and its reward', () => {
+    const index = loadContentIndex()
+    const name = index.contracts.get('contract.emar.feast-measure')?.name ?? ''
+    expect(name).not.toBe('')
+    const line = contractConfirmation(
+      [
+        sequenced({
+          type: 'ContractCompleted',
+          contract: 'contract.emar.feast-measure',
+          reward: 7,
+        }),
+      ],
+      index,
+    )
+    expect(line).toBe(`${name} is complete: 7 shekels.`)
+  })
+
+  it('names a deadline failure and the point-of-no-return failure', () => {
+    const index = loadContentIndex()
+    const name = index.contracts.get('contract.ugarit.grain-palace')?.name ?? ''
+    expect(
+      contractConfirmation(
+        [
+          sequenced({
+            type: 'ContractFailed',
+            contract: 'contract.ugarit.grain-palace',
+            reason: 'deadline',
+          }),
+        ],
+        index,
+      ),
+    ).toBe(`${name} failed: the deadline passed.`)
+    expect(
+      contractConfirmation(
+        [
+          sequenced(
+            {
+              type: 'ContractFailedAtPoint',
+              contract: 'contract.ugarit.grain-palace',
+              pointOfNoReturnDay: 7,
+            },
+            2,
+          ),
+        ],
+        index,
+      ),
+    ).toBe(`${name} failed at its point of no return, on ${formatDisplayDate(7)}.`)
+  })
+
+  it('names an unwitnessed crime and what it yielded', () => {
+    const index = loadContentIndex()
+    const crime = index.crimes.get('crime.ugarit.market-steal')
+    expect(crime).toBeDefined()
+    const state = createInitialState({ seed: 'sentence-crime', location: 'dest.ugarit' })
+    const line = crimeConfirmation(
+      [
+        sequenced({
+          type: 'CrimeCommitted',
+          crime: 'crime.ugarit.market-steal',
+          witnessed: false,
+        }),
+      ],
+      index,
+      state,
+    )
+    expect(line).toBe(`${crime?.title}: 3 shekels. No one raised a hand.`)
+  })
+
+  it('names the witness, the standing and the guard answer for a witnessed crime', () => {
+    const index = loadContentIndex()
+    const crime = index.crimes.get('crime.ugarit.market-steal')
+    const state = createInitialState({ seed: 'sentence-caught', location: 'dest.ugarit' })
+    state.player.reputation['faction.ugarit.merchants'] = 'noted'
+    state.player.flags['crime.rival-favour:faction.hattusa.court'] = true
+    state.narrative.conflict = {
+      encounter: 'conflict.ugarit.guards',
+      variant: 'variant.guard.day',
+      round: 0,
+      ended: false,
+    } as unknown as GameState['narrative']['conflict']
+    const line = crimeConfirmation(
+      [
+        sequenced({
+          type: 'CrimeCommitted',
+          crime: 'crime.ugarit.market-steal',
+          witnessed: true,
+          faction: 'faction.ugarit.merchants',
+        }),
+      ],
+      index,
+      state,
+    )
+    expect(line).toContain(`${crime?.title}: 3 shekels.`)
+    expect(line).toContain('now counts you as noted')
+    expect(line).toContain('The guards are on you.')
+  })
+})
+
+describe('power sentence', () => {
+  it('names the epilogue power the ending granted', () => {
+    const index = loadContentIndex()
+    const title = index.epiloguePowers.get('power.epilogue.hold-road')?.title ?? ''
+    const line = powerConfirmation(
+      [{ sequence: 1, event: { type: 'PowerTaken', id: 'power.epilogue.hold-road', day: 90 } }],
+      index,
+    )
+    expect(line).toBe(`Power taken — ${title}. It is in your record.`)
   })
 })

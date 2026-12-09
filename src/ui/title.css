@@ -731,3 +731,28 @@
   border-color: rgba(196, 154, 74, 0.4);
   color: var(--cream);
 }
+
+/* The one prologue choice: two doors, read before the reader is asked to walk. */
+.prologue-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.prologue-choice-prompt {
+  flex: 1 1 100%;
+  margin: 0 0 0.25rem;
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold, #c49a4a);
+}
+
+.prologue-notice {
+  margin: 0 0 0.75rem;
+  border-left: 3px solid var(--bronze, #7a4031);
+  padding-left: 0.8rem;
+  font-style: italic;
+}

@@ -44,6 +44,7 @@ export function Map({ active }: { active: boolean }) {
   const scale = useGameStore((s) => s.mapDepth)
   const setScale = useGameStore((s) => s.setMapDepth)
   const [markMode, setMarkMode] = useState<'foot' | 'boat' | null>(null)
+  const [actCardDismissed, setActCardDismissed] = useState(false)
   const [markedPoint, setMarkedPoint] = useState<{ x: number; y: number } | null>(null)
   // Each sheet remembers the place it was opened from, so opening another place closes it
   // without an effect: the sheet simply stops matching. `'map'` is the key for a passage
@@ -421,7 +422,31 @@ export function Map({ active }: { active: boolean }) {
         </p>
       </footer>
       {state.player.flags['act1.curtain'] ? (
-        <p className="map-act-close">Act I ends here; the Nile is next.</p>
+        <>
+          {actCardDismissed ? null : (
+            <aside className="act-complete" aria-label="Act I complete" role="status">
+              <p className="act-complete-kicker">The first road</p>
+              <h3>Act I is complete</h3>
+              <p>
+                Day {state.calendar.day} · {shekels(state.player.money)} ·{' '}
+                {
+                  deriveThreads(state, index).filter(
+                    (thread) => thread.state === 'closed' || thread.state === 'failed',
+                  ).length
+                }{' '}
+                threads closed or failed.
+              </p>
+              <p className="note">
+                The Nile is M10 work. The roads you know stay open, and the act does not take them
+                back.
+              </p>
+              <button type="button" className="btn small" onClick={() => setActCardDismissed(true)}>
+                Keep walking
+              </button>
+            </aside>
+          )}
+          <p className="map-act-close">Act I is complete; the roads stay open. The Nile is next.</p>
+        </>
       ) : null}
 
       {inspection ? (

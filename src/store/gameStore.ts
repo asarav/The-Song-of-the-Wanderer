@@ -368,6 +368,96 @@ function routeConfirmation(events: SequencedEvent[], index: ContentIndex): strin
 }
 
 /**
+ * A crime always answers. Before this, an unwitnessed theft moved silver and honor with
+ * no sentence at all, and a witnessed murder could open no scene and print nothing. The
+ * sentence names the act, what it yielded, and — when there was a witness — the standing,
+ * the witness and the rival whose favour the answer opened.
+ */
+export function crimeConfirmation(
+  events: SequencedEvent[],
+  index: ContentIndex,
+  after: GameState,
+): string | null {
+  const committed = eventsOfType(events, 'CrimeCommitted')[0]
+  if (!committed) return null
+  const crime = index.crimes.get(committed.crime)
+  const lines: string[] = []
+  const title = crime?.title ?? 'The act'
+  const payoff = crime?.payoff
+  const parts: string[] = []
+  if (payoff?.silver !== undefined) parts.push(`${payoff.silver} shekels`)
+  for (const good of payoff?.goods ?? []) {
+    parts.push(`${good.quantity} ${goodName(index, good.item).toLowerCase()}`)
+  }
+  lines.push(parts.length > 0 ? `${title}: ${parts.join(' and ')}.` : `${title}.`)
+
+  if (!committed.witnessed) {
+    lines.push('No one raised a hand.')
+    return lines.join(' ')
+  }
+
+  const faction = crime?.faction ?? committed.faction
+  if (faction) {
+    const band = after.player.reputation[faction]
+    lines.push(
+      band
+        ? `Witnessed: ${factionName(index, faction)} now counts you as ${band}.`
+        : `Witnessed by ${factionName(index, faction)}.`,
+    )
+  }
+  const rival = crime?.response.rival
+  if (rival && after.player.flags[`crime.rival-favour:${rival}`]) {
+    lines.push(`${factionName(index, rival)} will remember the favour.`)
+  }
+  if (after.narrative.conflict) {
+    lines.push('The guards are on you.')
+  } else {
+    lines.push('No guard answered, but the act is on your record.')
+  }
+  return lines.join(' ')
+}
+
+/** The one epilogue power a curtain ending grants; say which one, once. */
+export function powerConfirmation(events: SequencedEvent[], index: ContentIndex): string | null {
+  const taken = eventsOfType(events, 'PowerTaken')[0]
+  if (!taken) return null
+  const title = index.epiloguePowers.get(taken.id)?.title ?? taken.id
+  return `Power taken — ${title}. It is in your record.`
+}
+
+/**
+ * A contract that closes or lapses is a change the player must be able to read. The
+ * completion or failure already happened in the scene; this says which contract and what
+ * it cost, so a fee or a lost deadline is never a silent edit to the purse.
+ */
+export function contractConfirmation(events: SequencedEvent[], index: ContentIndex): string | null {
+  const lines: string[] = []
+  for (const event of eventsOfType(events, 'ContractCompleted')) {
+    const name = index.contracts.get(event.contract)?.name ?? event.contract
+    lines.push(`${name} is complete: ${event.reward} shekels.`)
+  }
+  for (const event of eventsOfType(events, 'ContractFailed')) {
+    const name = index.contracts.get(event.contract)?.name ?? event.contract
+    const reason =
+      event.reason === 'deadline'
+        ? 'the deadline passed'
+        : event.reason === 'abandoned'
+          ? 'you set it down'
+          : event.reason === 'point-of-no-return'
+            ? 'its point of no return passed'
+            : 'the collapse took it'
+    lines.push(`${name} failed: ${reason}.`)
+  }
+  for (const event of eventsOfType(events, 'ContractFailedAtPoint')) {
+    const name = index.contracts.get(event.contract)?.name ?? event.contract
+    lines.push(
+      `${name} failed at its point of no return, on ${formatDisplayDate(event.pointOfNoReturnDay)}.`,
+    )
+  }
+  return lines.length > 0 ? lines.join(' ') : null
+}
+
+/**
  * A missed sailing takes the fare. The engine already records the loss; say it before the
  * booking card disappears, or the player only sees silver gone and no reason.
  */
@@ -588,6 +678,9 @@ export const useGameStore = create<GameStore>((set, get) => ({
       regardConfirmation(result.events, index),
       factionConfirmation(result.events, index),
       promiseConfirmation(result.events, index),
+      contractConfirmation(result.events, index),
+      powerConfirmation(result.events, index),
+      crimeConfirmation(result.events, index, result.state),
       routeConfirmation(result.events, index),
       passageConfirmation(result.events, index),
     ].filter((line): line is string => Boolean(line))

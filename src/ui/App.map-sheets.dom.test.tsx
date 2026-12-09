@@ -13,7 +13,9 @@ import { act, cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeAll, describe, expect, it } from 'vitest'
 
+import { createInitialState } from '@engine/state'
 import { useGameStore } from '@store/gameStore'
+import { Roads } from './RoadsScreen'
 import { App } from './App'
 
 beforeAll(() => {
@@ -55,6 +57,8 @@ describe('the map reading sheets', () => {
 
     await user.click(screen.getByRole('button', { name: /trade at the market/i }))
     expect(marketSheet()).not.toBeNull()
+    // The hold is read where buying happens, before the cap refuses a purchase.
+    expect(marketSheet()?.textContent).toContain('Hold: 6 of 20 minas used')
 
     // Another place opens: the sheet that belonged to the market closes, whatever else appears.
     act(() => {
@@ -67,5 +71,31 @@ describe('the map reading sheets', () => {
       useGameStore.setState({ placeId: 'act.ugarit.market' })
     })
     expect(marketSheet()).toBeNull()
+  })
+})
+
+describe('the empty Roads sheet', () => {
+  it('names the person who keeps the passage list', () => {
+    const state = createInitialState({ seed: 'roads-empty', location: 'dest.ugarit' })
+    state.narrative.pending = null
+    state.knowledge.knownRoutes = []
+    useGameStore.setState({ state, screen: 'map' })
+    render(<Roads onClose={() => undefined} />)
+    expect(screen.getByText(/Ask Tiro, the shipmaster, at the harbor/)).toBeTruthy()
+  })
+})
+
+describe('the act-complete card', () => {
+  it('says the act is complete and steps out of the way', async () => {
+    const state = createInitialState({ seed: 'act-complete-card', location: 'dest.ugarit' })
+    state.narrative.pending = null
+    state.player.flags['act1.curtain'] = true
+    useGameStore.setState({ state, screen: 'map', mapDepth: 'local', placeId: null })
+    render(<App />)
+    const user = userEvent.setup()
+    expect(screen.getByRole('status', { name: 'Act I complete' })).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: 'Keep walking' }))
+    expect(screen.queryByRole('status', { name: 'Act I complete' })).toBeNull()
+    expect(screen.getByText(/Act I is complete; the roads stay open/)).toBeTruthy()
   })
 })

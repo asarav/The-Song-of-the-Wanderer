@@ -681,9 +681,9 @@ describe('the rendered interface over a seeded save', () => {
     expect(visibleText(html)).toContain('The moment closes')
     expect(visibleText(html)).toContain('Shipti')
     expect(visibleText(html)).toContain('The Cypriot harbor')
-    expect(visibleText(html)).toContain('Act I ends here; the Nile is next.')
-    // Both owners render: the closing card and the map's own act footer.
-    expect(html.match(/Act I ends here; the Nile is next\./g)).toHaveLength(2)
+    expect(visibleText(html)).toContain('Act I is complete')
+    expect(visibleText(html)).toContain('Keep walking')
+    expect(visibleText(html)).toContain('Act I is complete; the roads stay open. The Nile is next.')
     expect(visibleText(html)).not.toContain('A night, and keep your cargo where you can see it.')
     // No modal attributes and no full-screen backdrop: the nav and the screen stay live.
     expect(html).not.toContain('aria-modal')
