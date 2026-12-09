@@ -71,17 +71,21 @@ const TASKS = [
 ]
 
 const TASKS_FAST = ['typecheck', 'lint', 'content:lint', 'continuity', 'locale:check']
+// The inner loop: the fast gates plus the suite without coverage. Coverage and the UI
+// measurement stay in the full gate, so this answers "did I break anything?" in about a
+// third of the handoff time.
+const TASKS_DEV = [...TASKS_FAST, 'test']
 
 const args = process.argv.slice(2)
 const json = args.includes('--json')
 const sequential = args.includes('--sequential')
 const tierIndex = args.indexOf('--tier')
 const tier = tierIndex >= 0 ? args[tierIndex + 1] : 'full'
-if (tier !== 'fast' && tier !== 'full') {
-  process.stderr.write('check - --tier must be fast or full\n')
+if (tier !== 'fast' && tier !== 'dev' && tier !== 'full') {
+  process.stderr.write('check - --tier must be fast, dev or full\n')
   process.exit(2)
 }
-const selected = tier === 'fast' ? TASKS_FAST : TASKS
+const selected = tier === 'fast' ? TASKS_FAST : tier === 'dev' ? TASKS_DEV : TASKS
 const requested = Number(process.env.CHECK_CONCURRENCY ?? '')
 const concurrency = sequential
   ? 1
@@ -93,9 +97,16 @@ const concurrency = sequential
 // defaulted to nearly every core while typecheck and lint were running beside it, which
 // produced 15s per-test timeouts on work that took a fraction of that alone. Leave the
 // other gates their share of the machine instead of raising the timeout alone.
-const testWorkers = sequential
-  ? Math.max(1, availableParallelism() - 1)
-  : Math.max(1, Math.min(8, availableParallelism() - concurrency))
+// The cap was 8, which left cores idle on the reference machine while the suite was the
+// only gate still running. Ten measured best under the other three gates on sixteen cores;
+// twelve contended with the browser gate and was slower. CHECK_TEST_WORKERS overrides it.
+const requestedWorkers = Number(process.env.CHECK_TEST_WORKERS ?? '')
+const testWorkers =
+  Number.isInteger(requestedWorkers) && requestedWorkers > 0
+    ? Math.min(requestedWorkers, availableParallelism())
+    : sequential
+      ? Math.max(1, availableParallelism() - 1)
+      : Math.max(1, Math.min(10, availableParallelism() - concurrency))
 
 const pnpm = process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm'
 const started = Date.now()

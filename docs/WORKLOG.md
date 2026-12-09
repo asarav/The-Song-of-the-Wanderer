@@ -6251,3 +6251,30 @@ while the layout gate covers all five widths; seven reviewed re-asks are accepte
 `content/playtest-reviewed-repeats.json` with a reason each, because gating them broke
 scenarios that ask twice on purpose; and the full scenario review reports 5 informational
 notes (long opening scenes and two expected refusals), not warnings.
+
+## 2026-12-08 — faster gates without a softer gate
+
+- Measured first: the full gate was 121.3 s and `test:coverage` was its whole length;
+  the same suite without coverage was 36 s, so coverage instrumentation and Vitest's
+  threshold check were the cost, not the tests.
+- Moved the per-module floor check out of Vitest's threshold option (127 per-file globs,
+  about 16 s of every coverage run) into `tools/coverage-floors.ts --check`, which reads
+  the `coverage-summary.json` the suite just wrote in under a second and names the file and
+  metric. `test:coverage` runs it straight after the suite, so the floors still fail the
+  same gate at the same strength. A raised floor was injected and failed on
+  `src/engine/knowledge.ts`, then restored. New `tools/coverage-floors.test.ts` covers a
+  module at its floor, four slides, a missing module, a total slide and non-engine rows.
+- Raised the test worker budget from a hard 8 to 10 (12 contended with the browser gate on
+  16 cores; 8 left cores idle), with `CHECK_TEST_WORKERS` to override.
+- `format:check` now uses Prettier's cache: 20 s cold, 5 s warm. A planted formatting error
+  still failed it.
+- Added `pnpm check:dev`: the fast gates plus the suite without coverage, 31 s measured.
+  `pnpm check` remains the full handoff gate.
+- `pnpm affected` now uses `pnpm test:changed` for source edits instead of the whole suite
+  (the full suite when a new source file is untracked, because Vitest's changed-set cannot
+  see it), and adds `ui:check` for UI edits.
+- Result on this machine: full gate 121.3 s → 114.5 s (49/49); `test:coverage` alone
+  106 s → 93 s; dev loop 31 s. Test count is now 3,003 in 181 files. Coverage is unchanged
+  at 77.99 / 78.88 / 93.27 / 79.72 with 127 floors. Later runs while the machine was
+  loaded measured 151–173 s for the same gate, so treat the wall time as machine-bound;
+  the floor-check and worker changes are the parts under version control.

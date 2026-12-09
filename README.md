@@ -31,12 +31,12 @@ authored landfall.
 
 Act I is authored around people, stakes and the Bronze Age rather than generated filler.
 The current health figures, open limits and exact evidence are in
-[`docs/STATUS.md`](docs/STATUS.md). `pnpm check` passes **49/49 gates**, with **2,999
-tests in 180 files**, a **per-module coverage floor for all 127 engine modules, with a registry gate that fails if any engine file has no floor**, a **247.40 kB gzip** initial JS bundle, a **245,712 B**
+[`docs/STATUS.md`](docs/STATUS.md). `pnpm check` passes **49/49 gates**, with **3,003
+tests in 181 files**, a **per-module coverage floor for all 127 engine modules, with a registry gate that fails if any engine file has no floor**, a **247.40 kB gzip** initial JS bundle, a **245,712 B**
 `perf:budget` measurement, `ui:a11y` clean on 30 rendered surfaces, `format:check` clean, and the
 map, road, story, explore, art ownership, capture-index and guardrail audits at zero problems.
 
-**Audit at `ac4d9f7`, documented in `d3ffec6` (2026-12-08).** `pnpm check` **49/49**; **2,999 tests in 180
+**Audit at `ac4d9f7`, documented in `d3ffec6` (2026-12-08).** `pnpm check` **49/49**; **3,003 tests in 181
 files**; `perf:budget` **5/5** at **245,712 B** (build: JS 247.40 kB gzip, CSS 22.22 kB
 gzip); `format:check` clean; `ui:a11y` **0 problems on 30 surfaces** (447 controls,
 1,217 text pairs, 2,625 forced-state pairs, 449 focus indicators, 361 Tab stops);
@@ -45,7 +45,9 @@ curious and trader personas; `ui:check` 0 problems at **360, 768, 1280, 1920 and
 3840**. The crash panel and the content-failure panel are rendered in `ui:a11y` through
 the real `ErrorBoundary` and the real `App`, and both are covered by executed tests.
 
-Four items remain short of a full 10/10, each named with the reason it is not closed:
+The inner loop `pnpm check:dev` (fast gates plus the suite without coverage) takes about 31 s;
+the full gate takes about two minutes. Four items remain short of a full 10/10, each named with the
+reason it is not closed:
 
 - **The production-only `if (import.meta.env.PROD)` line is not itself executed by
   tests.** It calls the exported `fetchPacks()`, and both that function and the panel it

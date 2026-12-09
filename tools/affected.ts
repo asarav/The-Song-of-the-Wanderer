@@ -20,8 +20,12 @@ function git(args: string[]): string[] {
   }
 }
 
-function commandsFor(changed: readonly string[]): string[] {
+function commandsFor(changed: readonly string[], untracked: readonly string[]): string[] {
   const commands = new Set<string>()
+  // `vitest --changed HEAD` sees tracked edits only, so a new test file needs the full run
+  // once. After it is staged or committed the next edit uses the changed set again.
+  const newSource = untracked.some((file) => /^(src|tools)\//.test(file))
+  const test = newSource ? 'pnpm test' : 'pnpm test:changed'
   for (const file of changed) {
     if (
       file.startsWith('src/engine/') ||
@@ -29,7 +33,7 @@ function commandsFor(changed: readonly string[]): string[] {
       file.startsWith('src/ui/')
     ) {
       commands.add('pnpm typecheck')
-      commands.add('pnpm test')
+      commands.add(test)
     }
     if (file.startsWith('src/content/')) {
       commands.add('pnpm content:lint')
@@ -38,11 +42,13 @@ function commandsFor(changed: readonly string[]): string[] {
       commands.add('pnpm price:check')
       commands.add('pnpm content:guard')
       commands.add('pnpm invariant:check')
+      // Content is read at runtime, so vitest's import graph cannot name its tests.
       commands.add('pnpm test')
     }
+    if (file.startsWith('src/ui/')) commands.add('pnpm ui:check')
     if (file.startsWith('tools/')) {
       commands.add('pnpm typecheck')
-      commands.add('pnpm test')
+      commands.add(test)
     }
     if (file.startsWith('docs/')) commands.add('pnpm docs:check')
     if (file.startsWith('src/engine/scenarios/')) commands.add('pnpm test')
@@ -54,11 +60,9 @@ function main(): void {
   const args = process.argv.slice(2)
   const run = args.includes('--run')
   const json = args.includes('--json')
-  const changed = [
-    ...git(['diff', '--name-only', 'HEAD']),
-    ...git(['ls-files', '--others', '--exclude-standard']),
-  ]
-  const commands = commandsFor(changed)
+  const untracked = git(['ls-files', '--others', '--exclude-standard'])
+  const changed = [...git(['diff', '--name-only', 'HEAD']), ...untracked]
+  const commands = commandsFor(changed, untracked)
 
   if (json) {
     process.stdout.write(`${JSON.stringify({ changed, commands }, null, 2)}\n`)

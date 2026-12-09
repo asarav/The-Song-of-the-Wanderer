@@ -5,8 +5,6 @@ import { fileURLToPath, URL } from 'node:url'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vitest/config'
 
-import coverageThresholds from './tools/coverage-thresholds.json' with { type: 'json' }
-
 const CONTENT_ROOT = fileURLToPath(new URL('./src/content/packs', import.meta.url))
 
 interface ContentPackFile {
@@ -108,12 +106,11 @@ export default defineConfig({
       // would clean the file the floors generator needs.
       reporter: ['text', 'json-summary', 'html'],
       /*
-       * A floor, not a report, and per module rather than only overall: one engine module
-       * slipping fails the gate even if another is raised. The numbers are generated from a
-       * real run by `pnpm coverage:floors` (see tools/coverage-thresholds.ts). `pnpm check`
-       * runs `test:coverage`, so the floors are enforced by the normal gate.
+       * Floors are enforced per module by `coverage-floors.ts --check`, which `test:coverage`
+       * runs right after the suite. Vitest's own threshold option is off because checking 127
+       * per-file globs inside the coverage run cost about 16 s; the check reads the same
+       * summary in under a second and names the file and metric that slipped.
        */
-      thresholds: { ...coverageThresholds },
     },
   },
 })
