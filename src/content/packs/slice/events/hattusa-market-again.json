@@ -9,13 +9,7 @@
     "destinations": ["dest.hattusa"]
   },
   "conditions": {
-    "all": [
-      {
-        "not": {
-          "flag": "act1.activity.hattusa.market-again"
-        }
-      }
-    ]
+    "all": []
   },
   "priority": 9,
   "major": false,

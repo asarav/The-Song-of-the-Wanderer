@@ -6444,9 +6444,13 @@ carries these numbers per row, and the rows that were not played say why.
   Cypriot night scene a checked-in scenario reaches and broke its expectations.
 - **Honors remain open.** `honorDeed`/`honorGate` are kernel commands with no content
   effect and no screen; wiring them is a new surface, not a data edit.
-- `pnpm check` 49/49 in 114.7 s; 3,017 tests in 181 files; coverage 78.02 / 78.93 / 93.27 /
+- `pnpm check` 49/49 in 114.7 s; 3,021 tests in 181 files; coverage 78.02 / 78.93 / 93.27 /
   79.74; 127/127 floors; a11y 30 surfaces, 447 controls, 1,219 text pairs, 2,631 forced
   states, 449 indicators, 361 Tab stops, 0 problems.
+- The audit added the missing proof: a witnessed crime lands on the scene (`screen` is `scene`
+  with a guard conflict), the closing band no longer says the act ends while the map says it
+  stays open, and Keep walking is a store flag, so the card does not reopen on every map
+  remount. Coverage rose with two crime-refusal tests, not a lowered floor.
 - C7 was rechecked and is not a layout defect: the sidebar date box sits inside its
   padding; the clipped capture is the preview harness badge and the 1600×900 scaling.
   C19 is the same harness no-op: real pointer and Space did nothing on any control, while

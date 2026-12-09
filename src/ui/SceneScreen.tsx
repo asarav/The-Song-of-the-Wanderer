@@ -27,7 +27,7 @@ export function SceneExitCard() {
       <p className="eyebrow">The moment closes</p>
       <h2>{exit.speaker ?? 'The road'}</h2>
       {exit.outcome ? <p className="scene-exit-outcome">{exit.outcome}</p> : null}
-      {actClosed ? <p className="scene-exit-act">Act I ends here; the Nile is next.</p> : null}
+      {actClosed ? <p className="scene-exit-act">Act I is complete; the roads stay open.</p> : null}
       {exit.destination ? (
         <p className="note scene-exit-next">
           {onRoad ? 'Next' : 'Now'}: {exit.destination}

@@ -9,13 +9,7 @@
     "destinations": ["dest.byblos"]
   },
   "conditions": {
-    "all": [
-      {
-        "not": {
-          "flag": "act1.activity.byblos.market-again"
-        }
-      }
-    ]
+    "all": []
   },
   "priority": 9,
   "major": false,

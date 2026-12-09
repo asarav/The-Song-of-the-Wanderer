@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-09 · **Phase:** M10, Egypt (M9i closed)
 
-**Health:** `pnpm check` is 49/49 gates green in about two minutes: 3,017 tests in 181 files, a **per-module**
+**Health:** `pnpm check` is 49/49 gates green in about two minutes: 3,021 tests in 181 files, a **per-module**
 coverage floor for all 127 engine modules (78.02% statements, 78.93% branches, 93.27%
 functions, 79.74% lines overall; lowest module 70.73%) enforced inside the gate, and
 `coverage:registry` fails if any engine file has no floor, the floors list a file that is gone, or
@@ -55,7 +55,7 @@ of Ugarit's shapes. A fourth fix in data makes the Ugarit quay crime committable
 with a reach test. The sweep also repaired two stale checkpoint definitions that made
 `pnpm playtest:build` fail at HEAD, then added ten more (29 checkpoints total) so each arc ending and the
 contract paths can be resumed in one load. Measured length: one trade-and-travel loop is
-14 min 25 s; 13 prologue beats are 764 words and 4 minutes; Act I wording is 66,785 words. Eight of ten
+14 min 25 s; 13 prologue beats are 696 words, about 3 minutes 40 seconds, with the first choice at about 1 minute 30 seconds; Act I wording is 66,785 words. Eight of ten
 destinations own one beat in every storylet pool. Six wilds and two epilogue powers have no reachable
 entry point. Full findings: `11-issues.md`, verdict `12-player-verdict.md`, length
 `13-length-and-content.md`.
@@ -110,7 +110,7 @@ the claim it proves — and `ui:capture` also captures the crossing, scene, peop
 settings sheets. `map:capture` photographs the quarter's focus and selected cues (real Tab presses
 and a real click), the world chart's fog-target cue, and a keyboard mark made with a real Enter,
 because the contrast rule computes those colours without ever looking at a pixel; all 22 map images
-reproduce byte-identically, so no committed map capture shows the old colours. Reaudited on this tree: `pnpm check` 49/49, **3,017 tests in 181 files**,
+reproduce byte-identically, so no committed map capture shows the old colours. Reaudited on this tree: `pnpm check` 49/49, **3,021 tests in 181 files**,
 `pnpm build` CSS 108.09 kB / 22.22 kB gzip and JS 247.40 kB gzip, `pnpm perf:budget` 5/5 at
 245,712 B, `format:check` clean, `map:accuracy` 0 problems (10 places, 7 local waters, 8 terrain
 patches, 388 fog cells), `road:audit` 0 (12 archetypes, 36 variants, 9 routes), `explore:audit` 0
@@ -470,7 +470,7 @@ sight or conversation. Every arrival is an authored landfall.
 
 ## Audit status and remaining limits (2026-12-08)
 
-Verified against the tools at `ac4d9f7` and documented in `d3ffec6`: `pnpm check` 49/49 (3,017 tests in 181 files;
+Verified against the tools at `ac4d9f7` and documented in `d3ffec6`: `pnpm check` 49/49 (3,021 tests in 181 files;
 coverage 77.99 / 78.88 / 93.27 / 79.72); `pnpm perf:budget` 5/5 at 245,712 B against the
 400,000 B ceiling (build JS 247.40 kB gzip, CSS 22.22 kB gzip); `pnpm format:check` clean;
 `pnpm ui:a11y` 0 problems on 30 surfaces (447 controls, 1,217 text pairs, 2,625

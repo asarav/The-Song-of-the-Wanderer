@@ -118,6 +118,7 @@ describe('the crime surface', () => {
     expect(after.player.flags['crime.rival-favour:faction.hattusa.court']).toBe(true)
     expect(useGameStore.getState().feedback).toContain('The night in the high city: 2 shekels.')
     expect(useGameStore.getState().feedback).toContain('The guards are on you.')
+    expect(useGameStore.getState().screen).toBe('scene')
   })
 
   it('offers the rod and murder only where their authored places hold', () => {

@@ -6,14 +6,14 @@ This file gives the numbers that question needs. It does **not** answer it with 
 
 ## 1. What was measured
 
-| Segment                                | Wall time       | Words      | Presses / clicks                     |
-| -------------------------------------- | --------------- | ---------- | ------------------------------------ |
-| 13 prologue beats (after this pass)    | ~3 min 40 s     | 696        | 11 Continue, 1 choice, 1 Step ashore |
-| New-journey form                       | 0 min 40 s      | 90         | seed, 1 difficulty card, 1 submit    |
-| Ugarit arrival + gate                  | 4 min 30 s      | 679 + ~150 | 8 Continue, 3 choices, 3 shekels     |
-| Market, 6 grain                        | 2 min 10 s      | 260        | 6 Buy, 1 sheet                       |
-| Harbor, two road attempts, world chart | 3 min 00 s      | 210        | 4 clicks, 0 state change             |
-| **To the first failed departure**      | **14 min 20 s** | **~2,000** | 33 presses                           |
+| Segment                                | Wall time                                        | Words      | Presses / clicks                     |
+| -------------------------------------- | ------------------------------------------------ | ---------- | ------------------------------------ |
+| 13 prologue beats (after this pass)    | ~3 min 40 s to the end; first choice ~1 min 30 s | 696        | 11 Continue, 1 choice, 1 Step ashore |
+| New-journey form                       | 0 min 40 s                                       | 90         | seed, 1 difficulty card, 1 submit    |
+| Ugarit arrival + gate                  | 4 min 30 s                                       | 679 + ~150 | 8 Continue, 3 choices, 3 shekels     |
+| Market, 6 grain                        | 2 min 10 s                                       | 260        | 6 Buy, 1 sheet                       |
+| Harbor, two road attempts, world chart | 3 min 00 s                                       | 210        | 4 clicks, 0 state change             |
+| **To the first failed departure**      | **14 min 20 s**                                  | **~2,000** | 33 presses                           |
 
 ## 1b. The first loop, now that it can be played (S10)
 
@@ -35,7 +35,7 @@ read in about 30 seconds, and none of them is a loop a player would experience. 
 14 minutes for a completed loop are the same number by coincidence, not by design.
 
 Measured rate: **about 140 words a minute including clicks** (2,000 words in 14 min 20 s), and
-**about 190** for the unbroken prologue text (764 words in 4 min 00 s). The 200 wpm model and the
+**about 190** for the unbroken prologue text (696 words in 3 min 40 s). The 200 wpm model and the
 prologue clock agree within 12 seconds.
 
 ## 2. The word budget of the whole act
@@ -60,7 +60,7 @@ pass, and guessing it would be the error the user asked me to avoid.
 What can be said with the measured data:
 
 - A **fast run** that reads the prologue, the opening and the curtain and skips optional talks has
-  about 1,900 words in front of it (764 + 679 + 478), **10 to 14 minutes of reading**, plus trading
+  about 1,850 words in front of it (696 + 679 + 478), **10 to 14 minutes of reading**, plus trading
   for passage and the day passes on the road.
 - A **focused run** that follows the six arc threads and the trade contracts meets most of the 45,587
   dialogue words once, not twice, so somewhere between 20,000 and 30,000 words — **2.5 to 3.5 hours**

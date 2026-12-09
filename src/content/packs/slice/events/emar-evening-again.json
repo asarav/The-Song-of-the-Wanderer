@@ -9,13 +9,7 @@
     "destinations": ["dest.emar"]
   },
   "conditions": {
-    "all": [
-      {
-        "not": {
-          "flag": "emar.seen.evening-again"
-        }
-      }
-    ]
+    "all": []
   },
   "priority": 9,
   "major": false,

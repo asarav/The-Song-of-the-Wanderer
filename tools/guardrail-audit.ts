@@ -103,7 +103,9 @@ function taskList(source: string, start: string, end: string): string[] {
 
 // 1. The map is the base and the only full-stage post-start screen.
 const mapBase =
-  /return state\.narrative\.pending \? 'scene' : 'map'/.test(store) &&
+  // A pending dialogue or an opened conflict both belong to the scene; with neither
+  // the map is the base screen.
+  /return state\.narrative\.pending[^?]*\? 'scene' : 'map'/.test(store) &&
   /if \(current === 'scene'\) return 'map'/.test(store)
 checkRow(
   'map-base',

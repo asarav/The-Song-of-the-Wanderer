@@ -44,7 +44,8 @@ export function Map({ active }: { active: boolean }) {
   const scale = useGameStore((s) => s.mapDepth)
   const setScale = useGameStore((s) => s.setMapDepth)
   const [markMode, setMarkMode] = useState<'foot' | 'boat' | null>(null)
-  const [actCardDismissed, setActCardDismissed] = useState(false)
+  const actCardDismissed = useGameStore((s) => s.actCardDismissed)
+  const dismissActCard = useGameStore((s) => s.dismissActCard)
   const [markedPoint, setMarkedPoint] = useState<{ x: number; y: number } | null>(null)
   // Each sheet remembers the place it was opened from, so opening another place closes it
   // without an effect: the sheet simply stops matching. `'map'` is the key for a passage
@@ -440,7 +441,7 @@ export function Map({ active }: { active: boolean }) {
                 The Nile is M10 work. The roads you know stay open, and the act does not take them
                 back.
               </p>
-              <button type="button" className="btn small" onClick={() => setActCardDismissed(true)}>
+              <button type="button" className="btn small" onClick={dismissActCard}>
                 Keep walking
               </button>
             </aside>

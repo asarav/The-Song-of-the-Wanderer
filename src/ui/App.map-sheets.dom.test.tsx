@@ -59,6 +59,8 @@ describe('the map reading sheets', () => {
     expect(marketSheet()).not.toBeNull()
     // The hold is read where buying happens, before the cap refuses a purchase.
     expect(marketSheet()?.textContent).toContain('Hold: 6 of 20 minas used')
+    // Each row says whether another unit fits, before the click that would refuse it.
+    expect(marketSheet()?.textContent).toMatch(/your hold fits \d+ more|hold full/)
 
     // Another place opens: the sheet that belonged to the market closes, whatever else appears.
     act(() => {

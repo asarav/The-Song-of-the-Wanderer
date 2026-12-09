@@ -129,6 +129,8 @@ interface GameStore {
   mapPlace: string | null
   /** The chart depth the traveller was last reading. Presentation only: not saved. */
   mapDepth: MapDepth
+  /** The Act I card was read and put away; a new run or a load shows it again. */
+  actCardDismissed: boolean
   start: (options: StartOptions) => void
   noteDialogue: (entry: DialogueLogEntry) => void
   markPassageRead: (passage: string) => void
@@ -137,6 +139,7 @@ interface GameStore {
   focusTravelRoute: (routeId: string | null) => void
   setMapPlace: (placeId: string | null) => void
   setMapDepth: (depth: MapDepth) => void
+  dismissActCard: () => void
   visitPlace: (placeId: string | null) => void
   dispatch: (command: Command) => void
   save: () => void
@@ -144,8 +147,13 @@ interface GameStore {
   reset: () => void
 }
 
+/**
+ * A conflict needs the scene surface as much as a pending dialogue does. A crime
+ * opens `narrative.conflict` straight from the map, and with only `pending` checked
+ * the fight could never be shown or answered (C21, guard response).
+ */
 function screenFor(state: GameState): GameScreen {
-  return state.narrative.pending ? 'scene' : 'map'
+  return state.narrative.pending || state.narrative.conflict ? 'scene' : 'map'
 }
 
 /**
@@ -153,7 +161,7 @@ function screenFor(state: GameState): GameScreen {
  * to the map; every other command keeps the sheet it was issued from open.
  */
 export function screenAfter(state: GameState, current: GameScreen): GameScreen {
-  if (state.narrative.pending) return 'scene'
+  if (state.narrative.pending || state.narrative.conflict) return 'scene'
   if (current === 'scene') return 'map'
   return current
 }
@@ -532,6 +540,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   travelRoute: null,
   mapPlace: null,
   mapDepth: 'local',
+  actCardDismissed: false,
 
   start: ({ seed, difficulty = DEFAULT_DIFFICULTY }) => {
     const index = get().index
@@ -563,6 +572,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       placeId: null,
       travelRoute: null,
       mapPlace: null,
+      actCardDismissed: false,
       mapDepth: 'local',
     })
   },
@@ -610,6 +620,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
 
   setMapPlace: (mapPlace) => set({ mapPlace }),
   setMapDepth: (mapDepth) => set({ mapDepth }),
+
+  dismissActCard: () => set({ actCardDismissed: true }),
 
   visitPlace: (placeId) => {
     const state = get().state
@@ -736,6 +748,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       placeId: null,
       travelRoute: null,
       mapPlace: null,
+      actCardDismissed: false,
       mapDepth: 'local',
     })
   },
@@ -754,6 +767,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       placeId: null,
       travelRoute: null,
       mapPlace: null,
+      actCardDismissed: false,
       mapDepth: 'local',
     }),
 }))

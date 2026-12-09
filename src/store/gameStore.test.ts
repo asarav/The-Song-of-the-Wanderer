@@ -410,6 +410,13 @@ describe('game store', () => {
     expect(screenAfter(state, 'characters')).toBe('characters')
   })
 
+  it('shows an open conflict on the scene surface with no dialogue pending', () => {
+    const state = createInitialState({ seed: 'screen-conflict', location: 'dest.ugarit' })
+    state.narrative.conflict = { encounter: 'conflict.ugarit.guards' } as never
+
+    expect(screenAfter(state, 'map')).toBe('scene')
+  })
+
   it('returns a finished scene to the map, with its place still chosen', () => {
     const state = createInitialState({ seed: 'screen-place', location: 'dest.ugarit' })
 
@@ -677,5 +684,19 @@ describe('power sentence', () => {
       index,
     )
     expect(line).toBe(`Power taken — ${title}. It is in your record.`)
+  })
+})
+
+describe('the Act I card', () => {
+  it('stays away once kept walking, and comes back for a new run', () => {
+    const store = useGameStore.getState()
+    store.start({ seed: 'act-card-dismiss' })
+    expect(useGameStore.getState().actCardDismissed).toBe(false)
+
+    useGameStore.getState().dismissActCard()
+    expect(useGameStore.getState().actCardDismissed).toBe(true)
+
+    useGameStore.getState().start({ seed: 'act-card-again' })
+    expect(useGameStore.getState().actCardDismissed).toBe(false)
   })
 })
