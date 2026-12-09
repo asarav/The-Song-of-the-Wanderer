@@ -29,5 +29,6 @@
     "risk": "If anyone is watching, the chariots are called and the Ugarit merchants take note.",
     "payoff": "1 measure of grain."
   },
+  "destinations": ["dest.ugarit"],
   "places": ["act.ugarit.harbour"]
 }

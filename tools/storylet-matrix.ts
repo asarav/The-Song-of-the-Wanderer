@@ -11,7 +11,7 @@
  * - the five `evt.act1.road-*` pools stay gone;
  * - a settled scenario asserts the arc's resolution beat, and a defer→return→refuse
  *   scenario asserts the failure beat, the deferred flag and the refused flag;
- * - the travel chain asserts all seven destinations and no main-mystery journal entry;
+ * - the travel chain asserts all ten destinations and no main-mystery journal entry;
  * - each persona finishes a fixed run with no main-mystery journal entry.
  *
  * Usage: `pnpm storylet:matrix` prints the table; `storyletProblems` is what the

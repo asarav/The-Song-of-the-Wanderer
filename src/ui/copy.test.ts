@@ -89,7 +89,11 @@ describe('interface copy', () => {
     expect(shipped).toMatch(/Food and Water are\s+day-counts/)
     expect(shipped).toContain('Pass a day (errands, no recovery)')
     expect(shipped).toContain('Rest three days (heals 6, uses 2 Food and Water)')
-    expect(source.match(/Act I ends here; the Nile is next\./g)).toHaveLength(2)
+    expect(
+      source.match(/Act I is complete; the roads stay open\. The Nile is next\./g),
+    ).toHaveLength(1)
+    expect(shipped).toContain('Act I is complete')
+    expect(shipped).toContain('Keep walking')
     expect(shipped).toContain('Grain stays cargo')
     expect(shipped).toContain('until your Food runs out')
   })
@@ -120,7 +124,11 @@ describe('interface copy', () => {
     expect(themeSource).not.toContain('map-region-hatch')
     expect(themeSource).not.toContain('region-tone-')
     expect(shipped).not.toContain('no account')
-    expect(shipped).toContain("market: 'market canopy'")
+    // The key names the kind of place, so an Emar landing is not called a Ugarit harbor mole.
+    expect(shipped).toContain("harbour: 'landing'")
+    expect(shipped).toContain("palace: 'seat of power'")
+    expect(shipped).not.toContain('harbor mole')
+    expect(shipped).not.toContain('palace tower')
   })
 
   it('keeps fog off known labels and sizes known region labels to fit', () => {

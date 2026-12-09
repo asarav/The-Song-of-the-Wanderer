@@ -20,6 +20,20 @@ playtest numbers in that report are the 2026-12-06 session record; later palette
 raised the test and surface counts, so use the current `STATUS.md` and a fresh
 `pnpm check` for HEAD health.
 
+## Act I branch sweep — `docs/playtests/agent/2026-12-09-act1-branch-sweep/`
+
+The 2026-12-09 pass covered Act I only: three fresh openings (gentle twice, perilous once), a route
+learned, booked and sailed both ways between Ugarit and Cyprus with a failed booking, one buy–carry–sell
+cycle, the Emar feast-measure contract end to end, both endings of the temple count, and both curtain
+endings from checkpoints. An early claim that no crossing could be booked was withdrawn as a harness
+artifact; the real residue is that the Roads empty state does not point at the person who knows the
+route. The pass also records where a full branch sweep cannot yet go: the six wild places, two epilogue powers
+and five honor deeds have no reachable entry at all (no content applies `wild`, power,
+`honorDeed` or `honorGate`), and most crimes, conflicts, routes and trade contracts were not played.
+All of these are named as not covered in `01-branch-inventory.md`, not claimed. `13-length-and-content.md` holds the
+measured minutes (one loop is 14 min 25 s), the 66,785-word Act I budget and the per-destination
+storylet counts behind the one-hour question.
+
 ## Human sessions — `docs/playtests/human/`
 
 These are the sessions M4-T01 asks for: three recorded playthroughs (trader, curious

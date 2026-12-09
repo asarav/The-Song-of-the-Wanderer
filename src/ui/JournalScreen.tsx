@@ -276,12 +276,21 @@ export function Journal({ initialTab }: { initialTab?: JournalTab } = {}) {
   const [tab, setTab] = useState<JournalTab>(() => {
     if (initialTab) return initialTab
     if (!state) return 'entries'
-    return deriveThreads(state, index).some(threadIsLive) ? 'threads' : 'entries'
+    // A ledger with only settled or failed rows is still a ledger: open it rather than
+    // hiding it behind Entries, and start on the list that holds those rows.
+    return deriveThreads(state, index).length > 0 ? 'threads' : 'entries'
   })
   const [selectedEntry, setSelectedEntry] = useState<string | null>(null)
   const [selectedThread, setSelectedThread] = useState<string | null>(null)
   const [query, setQuery] = useState('')
-  const [threadFilter, setThreadFilter] = useState<ThreadFilter>('active')
+  const [threadFilter, setThreadFilter] = useState<ThreadFilter>(() => {
+    if (!state) return 'active'
+    const rows = deriveThreads(state, index)
+    if (rows.some(threadIsLive)) return 'active'
+    return rows.some((thread) => thread.state === 'closed' || thread.state === 'failed')
+      ? 'done'
+      : 'active'
+  })
   const [threadQuery, setThreadQuery] = useState('')
   const [logQuery, setLogQuery] = useState('')
   const [logDay, setLogDay] = useState('all')
@@ -314,8 +323,10 @@ export function Journal({ initialTab }: { initialTab?: JournalTab } = {}) {
     {
       id: 'threads',
       label: 'Threads',
-      ariaLabel: `Threads, ${liveThreads.length} active`,
-      count: liveThreads.length,
+      // The tab counts the ledger, the same way Entries counts every entry; the active
+      // total is printed in the pane and in the accessible name.
+      ariaLabel: `Threads, ${threads.length}, ${liveThreads.length} active`,
+      count: threads.length,
     },
     {
       id: 'entries',

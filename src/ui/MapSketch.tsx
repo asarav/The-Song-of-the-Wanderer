@@ -746,15 +746,20 @@ function LocalBuilding({
 }
 
 /** The quarter around the player: authored marks, with a map's grain around them. */
+/**
+ * The key names the kind of place a shape stands for, not a shape borrowed from Ugarit.
+ * A river landing is not a harbor mole and an elders' court is not a palace tower, so the
+ * words stay true at every port while the drawing keeps its own vocabulary.
+ */
 export const LOCAL_MARK_KEY: Record<string, string> = {
-  market: 'market canopy',
-  harbour: 'harbor mole',
-  palace: 'palace tower',
-  temple: 'temple pair',
-  archive: 'archive shelves',
-  workshop: 'workshop chimney',
+  market: 'market',
+  harbour: 'landing',
+  palace: 'seat of power',
+  temple: 'temple',
+  archive: 'archive',
+  workshop: 'workshop',
   'high-city': 'high city',
-  quarter: 'quarter cluster',
+  quarter: 'quarter',
 }
 
 interface LocalCoreShape {

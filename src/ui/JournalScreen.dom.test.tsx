@@ -246,4 +246,23 @@ describe('the Journal interactions', () => {
     expect(selectedTab()).toBe(tab(/^Threads,/))
     expect(screen.getByText('Nothing is open. Ask at the gate or in the market.')).toBeTruthy()
   })
+
+  it('opens a ledger of settled work on Threads, Done, with its row in view', () => {
+    seedJournal()
+    const state = useGameStore.getState().state
+    if (!state) throw new Error('the journal test state did not start')
+    // One finished contract and nothing live: the common shape after a delivery.
+    state.narrative.contracts = state.narrative.contracts.filter(
+      (record) => record.status === 'completed',
+    )
+    state.narrative.promises = []
+    state.narrative.arcStates = {}
+    render(<Journal />)
+
+    expect(selectedTab()).toBe(tab(/^Threads, 1/))
+    expect(threadRows()).toHaveLength(1)
+    expect(screen.getByRole('button', { name: /^Done: 1$/ }).getAttribute('aria-pressed')).toBe(
+      'true',
+    )
+  })
 })

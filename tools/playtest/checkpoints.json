@@ -1,93 +1,254 @@
 [
   {
     "id": "ugarit-arrival",
-    "title": "Ugarit \u2014 first morning",
+    "title": "Ugarit — first morning",
     "description": "Opening answered; 120 silver, two jars of oil, every Ugarit place open.",
     "scenario": "slice-ugarit-day",
     "steps": 3
   },
   {
     "id": "ugarit-market",
-    "title": "Ugarit \u2014 grain bought",
+    "title": "Ugarit — grain bought",
     "description": "After buying two grain; use this to inspect market copy and the first price lesson.",
     "scenario": "slice-ugarit-day",
     "steps": 4
   },
   {
     "id": "sibtu-offer",
-    "title": "Sibtu \u2014 at the loom",
+    "title": "Sibtu — at the loom",
     "description": "Sibtu's first conversation is open; choose the work-and-cloth branch.",
     "scenario": "slice-sibtu-paid",
     "steps": 4
   },
   {
     "id": "sibtu-paid",
-    "title": "Sibtu \u2014 cloth sold, paid in full",
+    "title": "Sibtu — cloth sold, paid in full",
     "description": "The paid ending; check the relationship, journal, and closing beat.",
     "scenario": "slice-sibtu-paid",
     "steps": 14
   },
   {
     "id": "sibtu-kept",
-    "title": "Sibtu \u2014 cloth kept",
+    "title": "Sibtu — cloth kept",
     "description": "The kept-cloth ending, for comparison with the paid branch.",
     "scenario": "slice-sibtu-kept",
     "steps": 14
   },
   {
     "id": "palace-errand",
-    "title": "Palace \u2014 errand taken",
+    "title": "Palace — errand taken",
     "description": "Hannu's errand is in hand and the palace knows the name.",
     "scenario": "slice-palace-errand",
     "steps": 9
   },
   {
     "id": "crossing-journey",
-    "title": "Crossing \u2014 first encounter",
+    "title": "Crossing — first encounter",
     "description": "Open-water passage paid; a journey scene is waiting on the boat.",
     "scenario": "slice-crossing",
     "steps": 7
   },
   {
     "id": "cyprus-arrival",
-    "title": "Cyprus \u2014 arrival",
+    "title": "Cyprus — arrival",
     "description": "Coastal passage finished with cargo intact; Shipti's inn is waiting.",
     "scenario": "slice-cargo-hold",
-    "steps": 12
+    "steps": 3
   },
   {
     "id": "cyprus-market",
-    "title": "Cyprus \u2014 the copper yard",
+    "title": "Cyprus — the copper yard",
     "description": "Arrival answered at the Cypriot harbor; market and Kinyras are available.",
     "scenario": "slice-cyprus-return",
     "steps": 2
   },
   {
     "id": "sibtu-news",
-    "title": "Cyprus \u2014 word from Ugarit",
+    "title": "Cyprus — word from Ugarit",
     "description": "Sibtu's five shekels were repaid; the delayed news has reached Cyprus and is in the journal.",
     "scenario": "slice-sibtu-news",
-    "steps": 26
+    "steps": 19
   },
   {
     "id": "cyprus-counter",
-    "title": "Cyprus \u2014 counter-offer closed",
+    "title": "Cyprus — counter-offer closed",
     "description": "Haggled Kinyras to thirty-six; the copper deal, deed and closing letter are recorded.",
     "scenario": "slice-cyprus-counter",
     "steps": 9
   },
   {
     "id": "cyprus-letter",
-    "title": "Cyprus \u2014 closing letter",
+    "title": "Cyprus — closing letter",
     "description": "The slice endpoint: copper deal agreed, Shipti's letter taken, journal complete.",
     "scenario": "slice-cyprus-return",
     "steps": 11
   },
   {
     "id": "palace-seal",
-    "title": "Cyprus \u2014 palace seal shown",
+    "title": "Cyprus — palace seal shown",
     "description": "The palace seal branch at Kinyras' yard; check faction and knowledge effects.",
     "scenario": "slice-palace-seal",
     "steps": 5
+  },
+  {
+    "id": "hattusa-arrival",
+    "title": "Hattusa — arriving by the royal road",
+    "description": "The Kadesh-to-Hattusa caravan is resolved and the traveller stands in Hattusa with 80 shekels.",
+    "scenario": "m9-act1-kadesh-arrival",
+    "steps": 3
+  },
+  {
+    "id": "emar-feast-measure",
+    "title": "Emar — the feast measure taken",
+    "description": "Shaggar Abu's errand is in hand; the temple hand-over is the next beat.",
+    "scenario": "m9-emar-feast-measure",
+    "steps": 4
+  },
+  {
+    "id": "emar-count-settled",
+    "title": "Emar — the temple count open",
+    "description": "The count scene is presented; laying it and speaking it settles the arc.",
+    "scenario": "m9-arc-emar-count-settled",
+    "steps": 4
+  },
+  {
+    "id": "emar-count-refused",
+    "title": "Emar — the temple count open, refusal available",
+    "description": "The same count scene, for the refusal branch and its journal ending.",
+    "scenario": "m9-arc-emar-count-refused",
+    "steps": 4
+  },
+  {
+    "id": "curtain-kept",
+    "title": "Mycenae — the curtain, names kept",
+    "description": "The curtain gate answered; the kept ending is open.",
+    "scenario": "m9-act1-curtain",
+    "steps": 1
+  },
+  {
+    "id": "curtain-road",
+    "title": "Mycenae — the curtain, the road taken",
+    "description": "The curtain gate answered on the road branch; the going ending is open.",
+    "scenario": "m9-act1-curtain-road",
+    "steps": 1
+  },
+  {
+    "id": "abiram-settled",
+    "title": "Byblos — Abiram’s tally settled",
+    "description": "Resumed after the cedar-debt tally is spoken; the settled beat is on the stage.",
+    "scenario": "m9-arc-abiram-settled",
+    "steps": 8
+  },
+  {
+    "id": "abiram-defer-refuse",
+    "title": "Byblos — Abiram refused after the defer",
+    "description": "Resumed after deferring the tally and then refusing it; the failure beat is on the stage.",
+    "scenario": "m9-arc-abiram-defer-refuse",
+    "steps": 10
+  },
+  {
+    "id": "belet-settled",
+    "title": "Ugarit — Belet’s hymn settled",
+    "description": "Resumed after the hymn is settled; the closing beat is on the stage.",
+    "scenario": "m9-arc-belet-settled",
+    "steps": 10
+  },
+  {
+    "id": "hannu-settled",
+    "title": "Ugarit — Hannu’s grain settled",
+    "description": "Resumed after Hannu’s grain account is settled.",
+    "scenario": "m9-arc-hannu-settled",
+    "steps": 9
+  },
+  {
+    "id": "kinyras-settled",
+    "title": "Cyprus — Kinyras’ copper settled",
+    "description": "Resumed after Kinyras’ copper account is settled.",
+    "scenario": "m9-arc-kinyras-settled",
+    "steps": 9
+  },
+  {
+    "id": "sibtu-settled",
+    "title": "Ugarit — Sibtu’s cloth settled",
+    "description": "Resumed after Sibtu’s cloth account is settled.",
+    "scenario": "m9-arc-sibtu-settled",
+    "steps": 10
+  },
+  {
+    "id": "teshub-settled",
+    "title": "Kadesh — Teshub’s ford settled",
+    "description": "Resumed after Teshub’s ford account is settled.",
+    "scenario": "m9-arc-teshub-settled",
+    "steps": 10
+  },
+  {
+    "id": "contract-grain",
+    "title": "Ugarit — palace grain fulfilled",
+    "description": "Resumed after the palace grain is delivered and the silver taken.",
+    "scenario": "slice-contract-grain",
+    "steps": 13
+  },
+  {
+    "id": "contract-breach",
+    "title": "Ugarit — palace grain lapsed",
+    "description": "Resumed after the due day passes with the grain undelivered.",
+    "scenario": "slice-contract-breach",
+    "steps": 4
+  },
+  {
+    "id": "amnit-refuse",
+    "title": "Ugarit — Amnit’s grain share refused",
+    "description": "Resumed at the moment the grain-share offer is refused.",
+    "scenario": "slice-amnit-refuse",
+    "steps": 3
+  },
+  {
+    "id": "open-contract-grain",
+    "title": "Ugarit — the palace grain contract open",
+    "description": "Resumed with the two-measure palace contract accepted and not yet delivered.",
+    "scenario": "slice-contract-grain",
+    "steps": 3
+  },
+  {
+    "id": "ada-before-tin",
+    "title": "Cyprus — Ada’s tin offer open",
+    "description": "Resumed at Ada’s offer of the tin contract, before it is taken or declined.",
+    "scenario": "slice-ada-tin",
+    "steps": 2
+  },
+  {
+    "id": "kinyras-before-offer",
+    "title": "Cyprus — Kinyras’ copper offer open",
+    "description": "Resumed at Kinyras’ offer, before the copper contract is taken or declined.",
+    "scenario": "slice-kinyras-offer",
+    "steps": 3
+  },
+  {
+    "id": "abiram-deferred",
+    "title": "Byblos — the tally deferred",
+    "description": "Resumed after deferring Abiram’s tally; the arc can still return.",
+    "scenario": "m9-arc-abiram-defer-refuse",
+    "steps": 7
+  },
+  {
+    "id": "byblos-road-present",
+    "title": "Byblos — the Kadesh road known",
+    "description": "Resumed at the moment the Kadesh road is known; route.byblos-kadesh can be booked.",
+    "scenario": "m9-abiram-road-present",
+    "steps": 0
+  },
+  {
+    "id": "kadesh-arrival",
+    "title": "Kadesh — the Hattusa road known",
+    "description": "Resumed on arrival at Kadesh knowing route.kadesh-hattusa; the northern road can be booked.",
+    "scenario": "m9-act1-kadesh-arrival",
+    "steps": 0
+  },
+  {
+    "id": "mycena-before-curtain",
+    "title": "Mycenae — before the curtain",
+    "description": "Resumed at Mycenae before the Act I curtain; the port is open to read.",
+    "scenario": "m9-act1-curtain",
+    "steps": 0
   }
 ]
