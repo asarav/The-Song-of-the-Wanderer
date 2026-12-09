@@ -1052,7 +1052,8 @@ async function measureSurface(
   }
 }
 
-async function measureWidth(width: number, problems: string[]): Promise<SurfaceTally> {
+async function measureWidth(width: number): Promise<{ tally: SurfaceTally; problems: string[] }> {
+  const problems: string[] = []
   const tally: SurfaceTally = {
     surfaces: 0,
     controls: 0,
@@ -1155,11 +1156,10 @@ async function measureWidth(width: number, problems: string[]): Promise<SurfaceT
     }
   })
 
-  return tally
+  return { tally, problems }
 }
 
 async function main(): Promise<void> {
-  const problems: string[] = []
   const totals: SurfaceTally = {
     surfaces: 0,
     controls: 0,
@@ -1174,15 +1174,27 @@ async function main(): Promise<void> {
   }
   // One browser per width, measured together. The readings are independent: each page opens
   // its own surfaces and the rules never share state, so the totals are the same as the
-  // serial walk, in about half the wall time. A problem in either run still fails the gate.
-  const tallies = await Promise.all(
-    A11Y_VIEWPORTS.map((width) => measureWidth(Number(width), problems)),
-  )
-  for (const tally of tallies) {
-    for (const key of Object.keys(tally) as (keyof SurfaceTally)[]) totals[key] += tally[key]
+  // serial walk. Each run keeps its own findings and they are printed width by width, so the
+  // output order is fixed and a finding always carries its width.
+  const runs = await Promise.all(A11Y_VIEWPORTS.map((width) => measureWidth(Number(width))))
+  const problems: string[] = []
+  const expected = 1 + MEASURE_SCREENS.length + 6
+  for (const [index, run] of runs.entries()) {
+    problems.push(...run.problems)
+    for (const key of Object.keys(run.tally) as (keyof SurfaceTally)[])
+      totals[key] += run.tally[key]
+    // A width whose walk stopped early would still exit 0 if its findings list were empty;
+    // the expected count keeps a dropped or short-circuited run from passing.
+    if (run.tally.surfaces !== expected) {
+      problems.push(
+        `at ${A11Y_VIEWPORTS[index]}: measured ${run.tally.surfaces} surfaces, expected ${expected}`,
+      )
+    }
   }
 
-  for (const problem of problems) process.stdout.write(`ui:a11y ${problem}\n`)
+  for (const problem of problems)
+    process.stdout.write(`ui:a11y ${problem}
+`)
   process.stdout.write(
     `ui:a11y - ${totals.surfaces} surfaces at ${A11Y_VIEWPORTS.join('/')}; ` +
       `${totals.controls} controls, ${totals.images} images, ${totals.checked} text pairs checked ` +
@@ -1190,7 +1202,8 @@ async function main(): Promise<void> {
       `controls re-read in hover, active and focus-visible (${totals.interactionChecked} state ` +
       `pairs), ${totals.indicatorChecked} focus indicators measured at 3:1 ` +
       `(${totals.indicatorUnmeasured} with no readable outline, border, shadow or SVG cue), ` +
-      `${totals.focusStops} Tab stops walked, ${problems.length} problems\n`,
+      `${totals.focusStops} Tab stops walked, ${problems.length} problems
+`,
   )
   if (problems.length > 0) process.exitCode = 1
 }

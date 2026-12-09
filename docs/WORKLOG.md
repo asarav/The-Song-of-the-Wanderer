@@ -6304,3 +6304,29 @@ affected` therefore names the full suite for source edits instead of implying a 
 - Dropped as result-changing or slower: `isolate: false` (121 s, and it shares module state
   between files), `--pool=threads` with coverage (did not finish in 295 s), and
   `processingConcurrency: 64` (110.7 s against 82.9 s).
+
+## 2026-12-08 — audit of the speed work: equivalence proven, then tightened
+
+- Coverage equivalence: `test:coverage` was run on this tree with
+  `processingConcurrency: 32` and again with `16` (the pre-change default). The two
+  `coverage/coverage-summary.json` files are **byte-identical** (358 rows; totals
+  77.99 / 78.88 / 93.27 / 79.72). The setting changes only the remap queue.
+- A11y equivalence: the pre-change runner was restored from `a3ed000` and run against the
+  same tree. Clean runs print the same summary line to the byte (30 surfaces, 447 controls,
+  22 images, 1,217 text pairs, 2,625 state pairs, 449 indicators, 361 Tab stops, 0
+  problems). With `--ink` changed to #2a2825, both runners exit 1 with **the same 24
+  findings** (12 at 1280, 12 at 768) as a sorted set; the new run prints them width-major.
+- The parallel walk now keeps per-width findings instead of one shared array, merges them
+  in `A11Y_VIEWPORTS` order, and fails if either width measures anything other than its 15
+  surfaces. A regression scoped to `@media (max-width: 800px)` produced only 768 findings
+  and exit 1, so one width cannot mask or substitute for the other.
+- Scope: `git diff 3a9587a..HEAD` (the speed work) touches the a11y runner, the coverage
+  runner config, the floor-check tool its new test, the affected wiring and docs. No
+  existing test file is modified or deleted; `tools/coverage-floors.test.ts` is new and
+  only adds coverage of the floor check. `tools/coverage-thresholds.json` is unchanged at
+  127 floors.
+- `pnpm affected` on an engine edit prints `pnpm test` and `pnpm typecheck`; it does not
+  claim a subset, matching the measured 181/181 result of `--changed`.
+- Idle measurement could not be taken: the machine carried a 26–33% load from Firefox and
+  the GOG client, which are the user’s apps and were not closed. The full gate was measured
+  under that load and the number is reported with it.
