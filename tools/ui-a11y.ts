@@ -1052,6 +1052,112 @@ async function measureSurface(
   }
 }
 
+async function measureWidth(width: number, problems: string[]): Promise<SurfaceTally> {
+  const tally: SurfaceTally = {
+    surfaces: 0,
+    controls: 0,
+    images: 0,
+    checked: 0,
+    unresolved: 0,
+    interactionChecked: 0,
+    interactionControls: 0,
+    indicatorChecked: 0,
+    indicatorUnmeasured: 0,
+    focusStops: 0,
+  }
+  const add = (one: SurfaceTally): void => {
+    for (const key of Object.keys(one) as (keyof SurfaceTally)[]) tally[key] += one[key]
+  }
+
+  await withBrowser(async (cdp, base) => {
+    await cdp.send('Page.enable')
+    await cdp.send('Runtime.enable')
+
+    // The title screen is part of the shipped UI, so the gate begins there before the
+    // deterministic measure page switches to each gameplay screen.
+    await cdp.send('Page.navigate', { url: `${base}/` })
+    await waitFor(cdp, 'Boolean(document.querySelector(".menu"))')
+    add(await measureSurface(cdp, { surface: 'title', width, modal: false }, problems))
+
+    await cdp.send('Page.navigate', { url: `${base}/measure.html?screen=map&a11y=1` })
+    await waitFor(cdp, 'window.__measureReady === true')
+    for (const screen of MEASURE_SCREENS) {
+      await cdp.send('Emulation.setDeviceMetricsOverride', {
+        width,
+        height: MEASURE_HEIGHT,
+        deviceScaleFactor: 1,
+        mobile: false,
+      })
+      await cdp.evaluate<void>(
+        `window.__measureScreen?.(${JSON.stringify(screen)}).then(() => {
+          if (window.__measureReady !== true) throw new Error('screen did not signal ready')
+        })`,
+      )
+      await new Promise((resolve) => setTimeout(resolve, 40))
+      add(await measureSurface(cdp, { surface: screen, width, modal: false }, problems))
+    }
+
+    // The modal reading layer. The place card opens over the chart as a dialog, so a player
+    // can be inside it when the gate runs; its text and its focus cues are read by the same
+    // two rules rather than assumed to inherit the surface behind it.
+    await cdp.evaluate<void>(
+      `window.__measureScreen?.('map', 'dest.ugarit').then(() => {
+        if (window.__measureReady !== true) throw new Error('screen did not signal ready')
+      })`,
+    )
+    await waitFor(cdp, "Boolean(document.querySelector('.dialog-panel'))")
+    add(await measureSurface(cdp, { surface: 'map-place-card', width, modal: true }, problems))
+
+    // The market sheet, opened by a real click on the trade action of a building card.
+    await openMarketSheet(cdp)
+    add(await measureSurface(cdp, { surface: 'map-market', width, modal: true }, problems))
+
+    // The world chart is not the quarter: it draws its own marks, labels and controls, so
+    // it is measured rather than assumed to inherit the quarter's readings.
+    await cdp.evaluate<void>(
+      `window.__measureScreen?.('map', '', 'world').then(() => {
+        if (window.__measureReady !== true) throw new Error('screen did not signal ready')
+      })`,
+    )
+    add(await measureSurface(cdp, { surface: 'map-world', width, modal: false }, problems))
+
+    // Marking a point in the fog is what puts `.map-mark-target` in the DOM. Its cue is a
+    // stroke on an SVG rect, so the state pass has to be pointed at it explicitly.
+    await cdp.evaluate<void>(`(() => {
+      const onFoot = [...document.querySelectorAll('.map-mark-tools .map-tool')].find(
+        (button) => (button.textContent ?? '').trim().toLowerCase() === 'on foot',
+      )
+      onFoot?.click()
+    })()`)
+    await waitFor(cdp, "Boolean(document.querySelector('.map-mark-target'))")
+    add(await measureSurface(cdp, { surface: 'map-world-mark', width, modal: false }, problems))
+
+    // The two failure panels are shipped UI. A render fault is drawn by the real boundary
+    // around a surface that throws; a content-load fault is drawn by the real App with the
+    // failure recorded. Both are measured like any other screen, so their heading, alert
+    // role, contrast and Reload focus cue are read rather than assumed.
+    for (const [mode, surface] of [
+      ['render', 'crash-render'],
+      ['content', 'crash-content'],
+    ] as const) {
+      await cdp.send('Page.navigate', {
+        url: `${base}/measure.html?failure=${mode}&a11y=1`,
+      })
+      await waitFor(cdp, 'window.__measureReady === true')
+      await cdp.send('Emulation.setDeviceMetricsOverride', {
+        width,
+        height: MEASURE_HEIGHT,
+        deviceScaleFactor: 1,
+        mobile: false,
+      })
+      await new Promise((resolve) => setTimeout(resolve, 40))
+      add(await measureSurface(cdp, { surface, width, modal: false }, problems))
+    }
+  })
+
+  return tally
+}
+
 async function main(): Promise<void> {
   const problems: string[] = []
   const totals: SurfaceTally = {
@@ -1066,144 +1172,15 @@ async function main(): Promise<void> {
     indicatorUnmeasured: 0,
     focusStops: 0,
   }
-  const add = (tally: SurfaceTally): void => {
+  // One browser per width, measured together. The readings are independent: each page opens
+  // its own surfaces and the rules never share state, so the totals are the same as the
+  // serial walk, in about half the wall time. A problem in either run still fails the gate.
+  const tallies = await Promise.all(
+    A11Y_VIEWPORTS.map((width) => measureWidth(Number(width), problems)),
+  )
+  for (const tally of tallies) {
     for (const key of Object.keys(tally) as (keyof SurfaceTally)[]) totals[key] += tally[key]
   }
-  await withBrowser(async (cdp, base) => {
-    await cdp.send('Page.enable')
-    await cdp.send('Runtime.enable')
-
-    // The title screen is part of the shipped UI, so the gate begins there before the
-    // deterministic measure page switches to each gameplay screen.
-    await cdp.send('Page.navigate', { url: `${base}/` })
-    await waitFor(cdp, 'Boolean(document.querySelector(".menu"))')
-    for (const width of A11Y_VIEWPORTS) {
-      add(
-        await measureSurface(
-          cdp,
-          { surface: 'title', width: Number(width), modal: false },
-          problems,
-        ),
-      )
-    }
-
-    await cdp.send('Page.navigate', { url: `${base}/measure.html?screen=map&a11y=1` })
-    await waitFor(cdp, 'window.__measureReady === true')
-    for (const screen of MEASURE_SCREENS) {
-      for (const width of A11Y_VIEWPORTS) {
-        await cdp.send('Emulation.setDeviceMetricsOverride', {
-          width: Number(width),
-          height: MEASURE_HEIGHT,
-          deviceScaleFactor: 1,
-          mobile: false,
-        })
-        await cdp.evaluate<void>(
-          `window.__measureScreen?.(${JSON.stringify(screen)}).then(() => {
-            if (window.__measureReady !== true) throw new Error('screen did not signal ready')
-          })`,
-        )
-        await new Promise((resolve) => setTimeout(resolve, 40))
-        add(
-          await measureSurface(
-            cdp,
-            { surface: screen, width: Number(width), modal: false },
-            problems,
-          ),
-        )
-      }
-    }
-
-    // The modal reading layer. The place card opens over the chart as a dialog, so a player
-    // can be inside it when the gate runs; its text and its focus cues are read by the same
-    // two rules rather than assumed to inherit the surface behind it.
-    await cdp.evaluate<void>(
-      `window.__measureScreen?.('map', 'dest.ugarit').then(() => {
-        if (window.__measureReady !== true) throw new Error('screen did not signal ready')
-      })`,
-    )
-    await waitFor(cdp, "Boolean(document.querySelector('.dialog-panel'))")
-    for (const width of A11Y_VIEWPORTS) {
-      add(
-        await measureSurface(
-          cdp,
-          { surface: 'map-place-card', width: Number(width), modal: true },
-          problems,
-        ),
-      )
-    }
-
-    // The market sheet, opened by a real click on the trade action of a building card.
-    await openMarketSheet(cdp)
-    for (const width of A11Y_VIEWPORTS) {
-      add(
-        await measureSurface(
-          cdp,
-          { surface: 'map-market', width: Number(width), modal: true },
-          problems,
-        ),
-      )
-    }
-
-    // The world chart is not the quarter: it draws its own marks, labels and controls, so
-    // it is measured rather than assumed to inherit the quarter's readings.
-    await cdp.evaluate<void>(
-      `window.__measureScreen?.('map', '', 'world').then(() => {
-        if (window.__measureReady !== true) throw new Error('screen did not signal ready')
-      })`,
-    )
-    for (const width of A11Y_VIEWPORTS) {
-      add(
-        await measureSurface(
-          cdp,
-          { surface: 'map-world', width: Number(width), modal: false },
-          problems,
-        ),
-      )
-    }
-
-    // Marking a point in the fog is what puts `.map-mark-target` in the DOM. Its cue is a
-    // stroke on an SVG rect, so the state pass has to be pointed at it explicitly.
-    await cdp.evaluate<void>(`(() => {
-      const onFoot = [...document.querySelectorAll('.map-mark-tools .map-tool')].find(
-        (button) => (button.textContent ?? '').trim().toLowerCase() === 'on foot',
-      )
-      onFoot?.click()
-    })()`)
-    await waitFor(cdp, "Boolean(document.querySelector('.map-mark-target'))")
-    for (const width of A11Y_VIEWPORTS) {
-      add(
-        await measureSurface(
-          cdp,
-          { surface: 'map-world-mark', width: Number(width), modal: false },
-          problems,
-        ),
-      )
-    }
-
-    // The two failure panels are shipped UI. A render fault is drawn by the real boundary
-    // around a surface that throws; a content-load fault is drawn by the real App with the
-    // failure recorded. Both are measured like any other screen, so their heading, alert
-    // role, contrast and Reload focus cue are read rather than assumed.
-    for (const [mode, surface] of [
-      ['render', 'crash-render'],
-      ['content', 'crash-content'],
-    ] as const) {
-      await cdp.send('Page.navigate', {
-        url: `${base}/measure.html?failure=${mode}&a11y=1`,
-      })
-      await waitFor(cdp, 'window.__measureReady === true')
-      for (const width of A11Y_VIEWPORTS) {
-        await cdp.send('Emulation.setDeviceMetricsOverride', {
-          width: Number(width),
-          height: MEASURE_HEIGHT,
-          deviceScaleFactor: 1,
-          mobile: false,
-        })
-        await new Promise((resolve) => setTimeout(resolve, 40))
-        add(await measureSurface(cdp, { surface, width: Number(width), modal: false }, problems))
-      }
-    }
-  })
 
   for (const problem of problems) process.stdout.write(`ui:a11y ${problem}\n`)
   process.stdout.write(

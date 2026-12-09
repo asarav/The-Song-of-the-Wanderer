@@ -20,12 +20,13 @@ function git(args: string[]): string[] {
   }
 }
 
-function commandsFor(changed: readonly string[], untracked: readonly string[]): string[] {
+function commandsFor(changed: readonly string[]): string[] {
   const commands = new Set<string>()
-  // `vitest --changed HEAD` sees tracked edits only, so a new test file needs the full run
-  // once. After it is staged or committed the next edit uses the changed set again.
-  const newSource = untracked.some((file) => /^(src|tools)\//.test(file))
-  const test = newSource ? 'pnpm test' : 'pnpm test:changed'
+  // `vitest --changed HEAD` runs all 181 files on this tree even for one leaf edit: every
+  // test imports the engine and the UI through barrels, so the import graph reaches
+  // everything. Measured with theme.css and an engine module: 181/181 both times. Running it
+  // here would look selective and save only the coverage pass, so the full suite is named.
+  const test = 'pnpm test'
   for (const file of changed) {
     if (
       file.startsWith('src/engine/') ||
@@ -62,7 +63,7 @@ function main(): void {
   const json = args.includes('--json')
   const untracked = git(['ls-files', '--others', '--exclude-standard'])
   const changed = [...git(['diff', '--name-only', 'HEAD']), ...untracked]
-  const commands = commandsFor(changed, untracked)
+  const commands = commandsFor(changed)
 
   if (json) {
     process.stdout.write(`${JSON.stringify({ changed, commands }, null, 2)}\n`)

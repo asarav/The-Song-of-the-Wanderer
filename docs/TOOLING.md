@@ -38,7 +38,7 @@ fails `guardrail-audit`.
 | Measure   | `pnpm coverage:floors`       | Regenerate `tools/coverage-thresholds.json` from the last coverage run after adding or changing an engine module                                                           |
 | Handoff   | `pnpm coverage:registry`     | Fail if any `src/engine/**` file has no floor, a floor names a file the tree no longer has, or an entry lacks its four numbers; runs inside `pnpm check`                   |
 | Measure   | `pnpm deps:audit`            | `pnpm audit`; on demand, and needs the network, so it is not a gate                                                                                                        |
-| Edit      | `pnpm test:changed`          | Vitest only for tests affected by edited files (`vitest run --changed HEAD`)                                                                                               |
+| Edit      | `pnpm test:changed`          | Vitest's changed set (`--changed HEAD`); on this tree it selects all 181 files because the barrels import everything, so it saves only the coverage pass                   |
 | Edit      | `pnpm affected --run`        | Map the dirty tree to the exact gates; stops on the first failure                                                                                                          |
 | Handoff   | `pnpm check`                 | All 49 gates, including `map:accuracy`, `road:audit`, `explore:audit`, `capture:check`, `test:coverage` (per-module floors), `guardrail-audit` and the live UI measurement |
 | Diagnosis | `pnpm check -- --sequential` | Same gates one at a time when parallel output is hiding a failure                                                                                                          |

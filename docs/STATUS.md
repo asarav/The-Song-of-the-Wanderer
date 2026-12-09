@@ -10,7 +10,7 @@ an entry lacks its four numbers, and `.gitattributes` pins LF so a fresh checkou
 `format:check` under either line-ending setting,
 `ui:check` 0
 problems on eight current surfaces at 360, 768, 1280, 1920 and 3840, `ui:a11y` 0 problems
-on 30 rendered surfaces at 1280 and 768 (1,217 text pairs at rest — HTML and SVG alike —
+on 30 rendered surfaces at 1280 and 768, each width in its own browser (1,217 text pairs at rest — HTML and SVG alike —
 2,625 re-read with `:hover`, `:active` and `:focus-visible` forced across 447 controls, 449
 focus indicators measured at 3:1, and 361 Tab stops walked for focus order — none below
 their bar),

@@ -6278,3 +6278,29 @@ notes (long opening scenes and two expected refusals), not warnings.
   at 77.99 / 78.88 / 93.27 / 79.72 with 127 floors. Later runs while the machine was
   loaded measured 151–173 s for the same gate, so treat the wall time as machine-bound;
   the floor-check and worker changes are the parts under version control.
+
+## 2026-12-08 — parallel a11y, faster remap, and the changed-set truth
+
+- `ui:a11y` now measures each width in its own browser (`Promise.all` over
+  `A11Y_VIEWPORTS`), with the same rules and the same per-surface sequence. 57 s → 33 s.
+  The totals are identical: 30 surfaces, 447 controls, 22 images, 1,217 text pairs, 2,625
+  state pairs, 449 indicators, 361 Tab stops, 0 problems.
+- The V8 remap runs at `processingConcurrency: 32`: 82.9 s best against 94.5 s at 4 and
+  110.7 s at 64. Import time was 63–66% of the run either way, so the gain is the remap
+  phase only; the coverage numbers do not move.
+- Best full check: 105.7 s against the 114.5 s baseline, 49/49. Later runs measured
+  110–130 s because Firefox and the GOG client were using the machine (42% idle load), so
+  the wall time is machine-bound; the best quiet run is the figure quoted.
+- Planted and reverted, each failing the full gate:
+  - a wrong assertion in `tools/coverage-floors.test.ts` — `test:coverage` FAIL, 47/49;
+  - `src/engine/world/unknown.ts` lines floor 86 → 100 — `coverage:floors - ... lines
+86.58% is below its floor 100%`, 47/49;
+  - `--ink` #e4dccb → #2a2825 — `ui:a11y map at 768: aside.first-step-hint reads at
+1.20:1`, 47/49.
+- `pnpm test:changed` is not selective on this tree: a probe edit to `theme.css` and to an
+  engine module each ran 181/181 files, because every test imports the barrels. `pnpm
+affected` therefore names the full suite for source edits instead of implying a subset;
+  the fast path is `check:dev` (full suite, no coverage).
+- Dropped as result-changing or slower: `isolate: false` (121 s, and it shares module state
+  between files), `--pool=threads` with coverage (did not finish in 295 s), and
+  `processingConcurrency: 64` (110.7 s against 82.9 s).

@@ -105,6 +105,9 @@ export default defineConfig({
       // `json-summary` is what `pnpm coverage:floors` reads; without it a plain coverage run
       // would clean the file the floors generator needs.
       reporter: ['text', 'json-summary', 'html'],
+      // Remapping 222 engine files is a queue of small jobs; the default (16) leaves the
+      // remap phase waiting. 32 measured fastest (82.9 s against 94.5 s at 4); 64 oversubscribes.
+      processingConcurrency: 32,
       /*
        * Floors are enforced per module by `coverage-floors.ts --check`, which `test:coverage`
        * runs right after the suite. Vitest's own threshold option is off because checking 127
