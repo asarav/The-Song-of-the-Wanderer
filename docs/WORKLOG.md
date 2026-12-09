@@ -6330,3 +6330,20 @@ affected` therefore names the full suite for source edits instead of implying a 
 - Idle measurement could not be taken: the machine carried a 26–33% load from Firefox and
   the GOG client, which are the user’s apps and were not closed. The full gate was measured
   under that load and the number is reported with it.
+
+### Audit result: what the timings actually showed
+
+- A11y alone: 57 s (old runner, serial) -> 34 s (parallel), same summary line.
+- Coverage alone: 90 s at processingConcurrency 32, 92 s at 16, byte-identical summary;
+  the earlier 82.9 s was one favourable run, not the rule.
+- Full gate, old and new configurations run back-to-back while Firefox and the GOG client
+  held 50-60% CPU: old 130.1 s, new 133.5 s (ui:a11y 61.3 s -> 46.3 s, but the coverage
+  suite stayed the wall at 130.1 vs 133.5 s). On that machine the full gate did not clearly
+  beat the 114.5 s baseline; the earlier 105.7 s was a quieter window and is not quoted as
+  the audit result.
+- A later full check at the same load: 49/49 in 122.2 s and 127.8 s. Coverage totals
+  77.99 / 78.88 / 93.27 / 79.72 and 127/127 floors held in every run.
+- This worktree also received files from another session (tools/playtest/checkpoints.json
+  edited, docs/playtests/agent/2026-12-09-act1-branch-sweep/ added) during the audit. They
+  are left untouched by request, so the final tree is not clean and format:check fails only
+  on those new notes.

@@ -46,9 +46,10 @@ curious and trader personas; `ui:check` 0 problems at **360, 768, 1280, 1920 and
 the real `ErrorBoundary` and the real `App`, and both are covered by executed tests.
 
 The inner loop `pnpm check:dev` (fast gates plus the suite without coverage) takes about 31 s;
-the full gate takes about two minutes in normal use and 105.7 s in its best measured run. The
-a11y walk runs one browser per width (about 33 s for 30 surfaces), and the coverage remap runs
-32 jobs at once. Four items remain short of a full 10/10, each named with the
+the full gate takes about two minutes. The a11y walk runs one browser per width (about 34 s for
+30 surfaces), and the coverage remap runs 32 jobs at once. Under the 50–60% load another app
+held during the last audit, the full gate measured 130.1 s on the old configuration and 133.5 s
+on the new one, so the a11y win shows in its own gate, not in the full-gate wall time there. Four items remain short of a full 10/10, each named with the
 reason it is not closed:
 
 - **The production-only `if (import.meta.env.PROD)` line is not itself executed by
