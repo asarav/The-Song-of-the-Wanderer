@@ -6347,3 +6347,108 @@ affected` therefore names the full suite for source edits instead of implying a 
   edited, docs/playtests/agent/2026-12-09-act1-branch-sweep/ added) during the audit. They
   are left untouched by request, so the final tree is not clean and format:check fails only
   on those new notes.
+
+## 2026-12-09 — Act I branch sweep: first crossing verified, four contradictions fixed
+
+The sweep's first sitting recorded a blocker: the harbor's "Choose a road on the map" "opened a
+reading of the harbor", and no crossing could be booked (C1, C2). Replayed from a cold start with
+`element.click()` on the shipped control, the action opens the Roads sheet; the earlier reading was
+the sheet's empty state plus the preview pointer doing nothing. One conversation with Tiro ("What will
+it cost?" → "I will think on it.") teaches `route.ugarit-cyprus`; the sheet then names the passages,
+and the leg books (fare 14, day 1) and sails (arrival day 4). The return leg books at 8 and sails day
+4 → 9; at 4 shekels every passage says "You cannot pay this fare yet." with its Book button disabled.
+C1, C2 and C16 are withdrawn. One cycle of buy–carry–sell was played: 3 copper for 30 at Cyprus, sold
+for 39 at Ugarit, health 8 → 1 and water 0 on the way back.
+
+Four small contradictions were fixed with their evidence:
+
+- **The Journal's settled and failed work.** The Threads tab counted only live rows, so a delivered
+  contract or a failed arc read "Threads 0" while its rows existed under Done. The tab now counts the
+  ledger, and a ledger with no live rows opens on Threads with the Done filter. Seen: Threads 1, Done,
+  "A measure for the feast / CLOSED / Completed month 5 day 1", and "The short count / FAILED". A new
+  `JournalScreen.dom.test.tsx` case covers the closed-only ledger.
+- **Bēlessunu's invitation.** "Ask. The count is not a secret. It is a number the temple has not said
+  aloud." promised an answer to a question the screen locks. It now reads "Ask, if you like. The count
+  is not a secret. It is only not yours to carry." The art review was re-stamped after viewing the
+  plate; the locale catalog was regenerated.
+- **The map key.** `LOCAL_MARK_KEY` borrowed Ugarit's shape nouns for every port: Emar's river landing
+  printed "harbor mole" and its elders' court "palace tower". The key now names the kind of place —
+  market, landing, seat of power, temple, archive, workshop, high city — so Emar reads "quarter ·
+  market · landing · temple · seat of power". `copy.test.ts` asserts the new vocabulary.
+- **The Ugarit quay crime.** `crime.levant.road-rob` was offered at the harbor card and refused by the
+  kernel ("This is not the place for it.") because it named `places` and `wilds` but no `destinations`.
+  It now names `dest.ugarit`; a new case in `src/content/wild-reach.test.ts` walks every place-offered
+  crime and fails if the engine refuses it as the wrong place.
+
+Two new findings, honestly left open: a place crime that now passes the gate gives no confirmation at
+all (C21), and all six wild places and both epilogue powers have no reachable entry because no content
+applies the `wild` or power effects (C22). The sweep files' Tier A table now says what was played with
+its seed and numbers, and what was not, with the reason.
+
+### Second sitting: the resumed families (2026-12-09)
+
+Ten checkpoint entries were added as data (29 total): six arc settled resumes, one arc defer→refuse,
+the fulfilled and the lapsed palace-grain contract, and the Amnit refusal. Loaded and read in the
+browser: Byblos (`arc.byblos.cedar-debt` CLOSED, market and temple screens, Roads empty because the
+checkpoint knows no route), the palace grain CLOSED on day 7 at 77 shekels, the same contract FAILED
+on day 14 at 6 shekels, and the Amnit refusal (Threads 0 at that instant, recorded as C25). The market
+theft paid +3 with no scene; the night murder changed nothing at all, which raised C21 to major. Honors
+join C22 as unreachable: no content calls `honorDeed` or `honorGate`. `01-branch-inventory.md` now
+carries these numbers per row, and the rows that were not played say why.
+
+- Every arc and contract checkpoint that exists was then loaded and read (not built-and-left): Belet,
+  Hannu, Sibtu, Kinyras and Teshub CLOSED; Byblos deferred→refused FAILED; Emar settled played through
+  the court to "The short count / CLOSED"; Kadesh and Hattusa maps and Hattusa's market seen. Rhodes,
+  Knossos and Pylos have no scenario that starts there and no checkpoint that knows a route, so they
+  stay out of reach and are named as such. `13-length-and-content.md` keeps the loop cost at 14 min
+  25 s and says that a checkpoint resume is not part of that number.
+
+- Five data-only checkpoints were added for this sitting: an open palace contract, Ada's tin offer,
+  Kinyras' copper offer, a held deferral, and Mycenae before the curtain. Played: the open contract
+  (Active 1, due day 13), Ada's tin contract taken, the Byblos deferral OPEN ("The Kadesh road"), and
+  the Mycenae Lion Gate arrival. Contract decline has no player control: the DSL has
+  `abandonContract`, but no content applies it and no UI offers it (C26). Destination checkpoints
+  cannot be aimed at Rhodes, Knossos or Pylos: `Checkpoint` has only scenario+steps and no scenario
+  starts there. Starting route knowledge is `STARTING_PLACES.knownRoutes` (empty) plus a scenario
+  start; two new checkpoints (`byblos-road-present`, `kadesh-arrival`) booked the Orontes and the
+  king's north road and travelled a leg on each. Mid-sitting, another session began adding `wild`
+  route events, a crime confirmation and title/map copy to this same tree; while its edits were open,
+  six gates failed on its files. Once they landed, `pnpm check` was 49/49, `docs:check` 0 problems
+  and `playtest:build` wrote 36 checkpoints. A clean HEAD worktree also ran 49/49, so no gate fails at
+  `1256a20`.
+
+## 2026-12-09 — Act I branch-sweep issues: outcomes, reach and the prologue
+
+- **A crime now answers.** `crimeConfirmation` names the act, its payoff, the witness's
+  faction band, the rival favour and the guard scene. The night murder also gained
+  `destinations: [dest.ugarit]`: with only `places` the engine refused the offer the
+  high-city card displayed. The place-reach test now reads `rejected.reason` instead of
+  stringifying the object, so that class cannot hide again.
+- **Contracts speak.** Completion, deadline failure and point-of-no-return failure print a
+  sentence with the contract's name and the money.
+- **The hold is visible where buying happens.** The market prints `Hold: X of Y minas`
+  and each row says how many more fit, or that the hold is full.
+- **The empty Roads sheet names Tiro**, so the first crossing has a next step.
+- **The act ends in words.** After the curtain the map shows an "Act I is complete" card
+  with the day, purse and closed/failed threads, and Keep walking; the map line says the
+  roads stay open.
+- **The prologue is tighter, not cut.** 13 beats and every world fact stay; 764 → 696
+  words, one early choice ("what do you notice first?") adds one arrival line, about
+  3 min 40 s to the first decision at the measured rate.
+- **Reach.** Six road events open the six wild places, and each curtain ending grants one
+  epilogue power (remember-language for people, hold-road for the road) with a
+  confirmation. `coverage:reach` now counts contract `onAccept` grants, which clears the
+  false DEAD letter pass (447/499 reachable).
+- **Distribution.** Five second beats: Byblos market and evening, Emar market and
+  evening, Hattusa market. Cyprus second beats were dropped because they changed which
+  Cypriot night scene a checked-in scenario reaches and broke its expectations.
+- **Honors remain open.** `honorDeed`/`honorGate` are kernel commands with no content
+  effect and no screen; wiring them is a new surface, not a data edit.
+- `pnpm check` 49/49 in 114.7 s; 3,017 tests in 181 files; coverage 78.02 / 78.93 / 93.27 /
+  79.74; 127/127 floors; a11y 30 surfaces, 447 controls, 1,219 text pairs, 2,631 forced
+  states, 449 indicators, 361 Tab stops, 0 problems.
+- C7 was rechecked and is not a layout defect: the sidebar date box sits inside its
+  padding; the clipped capture is the preview harness badge and the 1600×900 scaling.
+  C19 is the same harness no-op: real pointer and Space did nothing on any control, while
+  `element.click()` worked. C25 is correct: at `amnit-refuse` the arc is not yet known, so
+  no thread can exist.

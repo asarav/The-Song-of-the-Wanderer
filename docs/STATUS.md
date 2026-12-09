@@ -1,10 +1,10 @@
 # Status
 
-**Updated:** 2026-12-08 · **Phase:** M10, Egypt (M9i closed)
+**Updated:** 2026-12-09 · **Phase:** M10, Egypt (M9i closed)
 
-**Health:** `pnpm check` is 49/49 gates green in about two minutes: 3,003 tests in 181 files, a **per-module**
-coverage floor for all 127 engine modules (77.99% statements, 78.88% branches, 93.27%
-functions, 79.72% lines overall; lowest module 70.73%) enforced inside the gate, and
+**Health:** `pnpm check` is 49/49 gates green in about two minutes: 3,017 tests in 181 files, a **per-module**
+coverage floor for all 127 engine modules (78.02% statements, 78.93% branches, 93.27%
+functions, 79.74% lines overall; lowest module 70.73%) enforced inside the gate, and
 `coverage:registry` fails if any engine file has no floor, the floors list a file that is gone, or
 an entry lacks its four numbers, and `.gitattributes` pins LF so a fresh checkout passes
 `format:check` under either line-ending setting,
@@ -12,8 +12,8 @@ an entry lacks its four numbers, and `.gitattributes` pins LF so a fresh checkou
 problems on eight current surfaces at 360, 768, 1280, 1920 and 3840, `ui:a11y` 0 problems
 on 30 rendered surfaces at 1280 and 768, each width in its own browser and its findings
 printed in a fixed width order, with a width that measures other than 15 surfaces failing the
-gate (1,217 text pairs at rest — HTML and SVG alike —
-2,625 re-read with `:hover`, `:active` and `:focus-visible` forced across 447 controls, 449
+gate (1,219 text pairs at rest — HTML and SVG alike —
+2,631 re-read with `:hover`, `:active` and `:focus-visible` forced across 447 controls, 449
 focus indicators measured at 3:1, and 361 Tab stops walked for focus order — none below
 their bar),
 `format:check` clean, `capture:check` 52 entries against 52 images, and `map:accuracy`,
@@ -42,13 +42,31 @@ the index at startup before it renders. The audio pass leaves ten 140–180 seco
 beds and two 150–168 second melodic cues; `audio:check` rejects a looping bed under 90
 seconds, and a visit enters a bed at a different point rather than replaying its opening.
 
+**Playtest (2026-12-09) — Act I branch sweep:** `docs/playtests/agent/2026-12-09-act1-branch-sweep/`
+plays Act I only. Three fresh openings (gentle twice, perilous once); a route learned from Tiro, booked
+and sailed both ways between Ugarit and Cyprus (fares 14 and 8; a failed booking at 4 shekels shows the
+"You cannot pay this fare yet" gate), one buy–carry–sell cycle (+9 shekels, health 8 → 1), the Emar
+feast-measure contract delivered for +7, both endings of the temple count, and both curtain endings from
+checkpoints. A first claim that no crossing could be booked was a harness artifact and is withdrawn.
+Three small player-facing contradictions were fixed and seen in play: a settled contract or failed arc
+now leaves a Journal thread (Threads 1, Done, CLOSED/FAILED), Bēlessunu's invitation no longer promises
+a question the screen locks, and the map key now names place kinds ("landing", "seat of power") instead
+of Ugarit's shapes. A fourth fix in data makes the Ugarit quay crime committable where it is offered,
+with a reach test. The sweep also repaired two stale checkpoint definitions that made
+`pnpm playtest:build` fail at HEAD, then added ten more (29 checkpoints total) so each arc ending and the
+contract paths can be resumed in one load. Measured length: one trade-and-travel loop is
+14 min 25 s; 13 prologue beats are 764 words and 4 minutes; Act I wording is 66,785 words. Eight of ten
+destinations own one beat in every storylet pool. Six wilds and two epilogue powers have no reachable
+entry point. Full findings: `11-issues.md`, verdict `12-player-verdict.md`, length
+`13-length-and-content.md`.
+
 **Dependencies, audited (2026-12-08):** `knip` reports **no unused and no unlisted package**; the
 four runtime dependencies are unchanged (`react`, `react-dom`, `zod`, `zustand`). Two dev-time
 packages were added with their justification: **`eslint-plugin-react-hooks`** (React's own rules —
 it found three `set-state-in-effect` errors and four stale effect dependency arrays in the UI, all
 fixed) and **`@vitest/coverage-v8`** (the Vite config already declared
 `coverage.include: ['src/engine/**']` but the provider was absent, so `--coverage` failed; it now
-reports **77.99% statements / 78.88% branches / 93.27% functions** over the engine; the
+reports **78.02% statements / 78.93% branches / 93.27% functions** over the engine; the
 `test:coverage` gate enforces a floor per module — generated from a real run by
 `pnpm coverage:floors` into `tools/coverage-thresholds.json` — so neither the total nor any
 single module can slide).
@@ -75,7 +93,7 @@ indicator** — outline, changed border or changed box-shadow — against the ba
 by a real click on its trade action), and every surface's Tab order is walked with real keypresses,
 asserting visible, non-zero, in-viewport stops in document order. The world chart is measured as
 its own surface too, in mark mode as well, so its labels and fog target are read rather than assumed
-to match the quarter. Current run: 30 surfaces, 447 controls, 1,217 text pairs at rest, 2,625 forced-state pairs, 449
+to match the quarter. Current run: 30 surfaces, 447 controls, 1,219 text pairs at rest, 2,631 forced-state pairs, 449
 indicators, 361 Tab stops, 0 unresolvable backgrounds, 0 problems. One definition of "control" drives all of it, so inputs, selects, text areas,
 disclosures and the map's `<g role="button">` buildings are measured too; widening it found and
 fixed four map defects (a 1.50:1 focus stroke, a 1.50:1 selected cue, the fog target's invisible
@@ -92,7 +110,7 @@ the claim it proves — and `ui:capture` also captures the crossing, scene, peop
 settings sheets. `map:capture` photographs the quarter's focus and selected cues (real Tab presses
 and a real click), the world chart's fog-target cue, and a keyboard mark made with a real Enter,
 because the contrast rule computes those colours without ever looking at a pixel; all 22 map images
-reproduce byte-identically, so no committed map capture shows the old colours. Reaudited on this tree: `pnpm check` 49/49, **3,003 tests in 181 files**,
+reproduce byte-identically, so no committed map capture shows the old colours. Reaudited on this tree: `pnpm check` 49/49, **3,017 tests in 181 files**,
 `pnpm build` CSS 108.09 kB / 22.22 kB gzip and JS 247.40 kB gzip, `pnpm perf:budget` 5/5 at
 245,712 B, `format:check` clean, `map:accuracy` 0 problems (10 places, 7 local waters, 8 terrain
 patches, 388 fog cells), `road:audit` 0 (12 archetypes, 36 variants, 9 routes), `explore:audit` 0
@@ -452,7 +470,7 @@ sight or conversation. Every arrival is an authored landfall.
 
 ## Audit status and remaining limits (2026-12-08)
 
-Verified against the tools at `ac4d9f7` and documented in `d3ffec6`: `pnpm check` 49/49 (3,003 tests in 181 files;
+Verified against the tools at `ac4d9f7` and documented in `d3ffec6`: `pnpm check` 49/49 (3,017 tests in 181 files;
 coverage 77.99 / 78.88 / 93.27 / 79.72); `pnpm perf:budget` 5/5 at 245,712 B against the
 400,000 B ceiling (build JS 247.40 kB gzip, CSS 22.22 kB gzip); `pnpm format:check` clean;
 `pnpm ui:a11y` 0 problems on 30 surfaces (447 controls, 1,217 text pairs, 2,625

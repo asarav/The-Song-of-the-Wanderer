@@ -1,0 +1,107 @@
+# Act I branch sweep — index and method
+
+**Session type: agent session (not human evidence).** Every session here was played by an agent in
+the real browser. It is evidence about the build and about one reader's reactions, not about how
+people in general play. No `M4-T01` box may be ticked on the strength of this folder.
+
+- **Date of play:** 2026-12-09, UTC.
+- **HEAD at the start of play:** `82a027b` (_perf(gates): measure both a11y widths together and
+  raise the remap parallelism_); the tree was clean. Partway through, another sitting committed the
+  audit notes and HEAD became `1256a20`, a docs-only commit; the code baseline of every file touched
+  by the fixes here is unchanged from `82a027b`.
+- **This pass changed:** `tools/playtest/checkpoints.json` (data only, 29 checkpoints) and, in the
+  second sitting recorded here, four small player-facing fixes with their evidence: the Journal's
+  settled/failed ledger (`src/ui/JournalScreen.tsx` + a DOM test), Bēlessunu's invitation line
+  (`emar-belessunu-temple.json`, with the art review re-stamped after viewing the plate), the map key's
+  place words (`src/ui/MapSketch.tsx` + `copy.test.ts`), the stale "seven destinations" comment
+  (`tools/storylet-matrix.ts`), and the Ugarit quay crime's missing destination
+  (`road-rob.json` + a reach test in `src/content/wild-reach.test.ts`). The locale catalog was
+  regenerated. Nothing is committed.
+- **Dev server:** `pnpm exec vite --port 5178 --host 127.0.0.1 --strictPort`, real Chromium in the
+  Desktop preview panel, incognito profile, 1280×800 requested. Captures came back at 1600×900, the
+  same scaling confound the 2026-12-07 round recorded.
+- **Branch tools run:** `coverage:choices`, `coverage:reach`, `content:coverage`, `storylet:matrix`,
+  `playtest:review --persona trader|curious|helper`.
+
+## Scope
+
+Act I only: title → curtain, the ten destinations in the packs. No Egypt, no M10, no post-curtain
+content except what the game itself offers.
+
+## Seeds
+
+Grep-verified unused before the runs:
+
+```
+grep -rn "clay-and-cumin-31\|copper-and-cumin-46\|barley-and-beeswax-52\|salt-and-sesame-63\|storm-and-sheep-74\|reed-and-raisin-85\|tin-and-thyme-92\|wool-and-water-27\|fig-and-fenugreek-38" src docs tools | wc -l
+→ 0
+```
+
+| Seed                    | Difficulty | Used for                                       | Status                                         |
+| ----------------------- | ---------- | ---------------------------------------------- | ---------------------------------------------- |
+| `clay-and-cumin-31`     | gentle     | S1 cold start; S2 trader lens on the same save | played, days 1 (month 1)                       |
+| `storm-and-sheep-74`    | perilous   | S5 perilous opening against S1                 | played, opening scene only                     |
+| `copper-and-cumin-46`   | —          | S3 trader cycles                               | **not played**, budget                         |
+| `barley-and-beeswax-52` | —          | S8 repeat loop                                 | **not played**, budget                         |
+| `salt-and-sesame-63`    | —          | S6 wild places                                 | **not played**, no route reached               |
+| `reed-and-raisin-85`    | gentle     | S10 first crossing (booked and sailed)         | played, day 1 → 9                              |
+| `tin-and-thyme-92`      | —          | S7 spine travel                                | **not played**; curtain played from checkpoint |
+| `wool-and-water-27`     | —          | S4 deadline lapse                              | **not played**, budget                         |
+| `fig-and-fenugreek-38`  | —          | second-seed variance                           | **not played**, budget                         |
+
+## Sessions in this folder
+
+| File                         | Session           | What it holds                                                                                                           |
+| ---------------------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `02-s1-cold-start.md`        | S1                | Title, 13 prologue beats, the new-journey form, first scene, gate tax, market purchase, first attempt at a road         |
+| `03-s2-trader.md`            | S2 (partial)      | The trader lens on the S1 save: gain/loss column, starting-oil curiosity, capacity, no second market                    |
+| `04-s3-helper-emar.md`       | S3 (resumed)      | Emar: feast-measure contract taken and completed for +7, Journal state, duplicated-looking entries                      |
+| `05-s4-refusal.md`           | S4 (resumed)      | The same count scene, refusal branch: "It will say the temple agreed", Journal threads still 0                          |
+| `06-s5-perilous.md`          | S5 (opening)      | Perilous seed: 24 shekels, 6/8 health, the gate-closes-at-dark beat                                                     |
+| `07-s6-curiosity.md`         | S6 (partial)      | Map key, fogged world, Emar's key mismatch; six wilds and nine route decks not reached                                  |
+| `08-s7-spine-curtain.md`     | S7 (curtain only) | Both curtain endings from checkpoints; spine travel not played                                                          |
+| `09-s8-repeat-loop.md`       | S8                | **Not played.** The loop evidence is the S1/S2 pair and the counts in `13-length-and-content.md`                        |
+| `10-s9-the-hour.md`          | S9                | **Not completed.** Measured segments and the model replace the 60-minute stopwatch                                      |
+| `15-s10-first-crossing.md`   | S10               | Cold start to a booked and sailed sea leg; failed booking; one buy–carry–sell cycle; C1/C2 withdrawn                    |
+| `16-s11-resumed-emar.md`     | S11 (resumed)     | Contract close and arc refusal with the fixed Journal; fixed map key and invitation line; crime attempt                 |
+| `17-s12-resumed-families.md` | S12 (resumed)     | Byblos arc and screens, second contract fulfilled and lapsed, two crimes, seven arc endings, Kadesh and Hattusa screens |
+| `11-issues.md`               | —                 | Every issue, severity, reproduction, deduped against N1–N60 and AUD-1–AUD-12                                            |
+| `12-player-verdict.md`       | —                 | Exciting? Addicting? Friction? Contradictions? With confidence                                                          |
+| `13-length-and-content.md`   | —                 | The one-hour question: measured minutes, word budget, per-destination counts                                            |
+| `14-validity.md`             | —                 | Played vs resumed vs machine-only; confounds; what this pass cannot say                                                 |
+
+## Checkpoints
+
+`pnpm playtest:build` **failed at HEAD** before this pass: `cyprus-arrival` asked for 12 steps from a
+scenario with 3 commands, and `sibtu-news` for 26 from 19. I repaired those two numbers and added six
+Act I entries. The build then wrote **19 checkpoints**:
+
+```
+ugarit-arrival, ugarit-market, sibtu-offer, sibtu-paid, sibtu-kept, palace-errand,
+crossing-journey, cyprus-arrival, cyprus-market, sibtu-news, cyprus-counter,
+cyprus-letter, palace-seal, hattusa-arrival, emar-feast-measure, emar-count-settled,
+emar-count-refused, curtain-kept, curtain-road,
+abiram-settled, abiram-defer-refuse, belet-settled, hannu-settled, kinyras-settled,
+sibtu-settled, teshub-settled, contract-grain, contract-breach, amnit-refuse
+```
+
+Every checkpoint is a scenario prefix replayed through the normal runner; no save was hand-edited.
+A session that starts from one says **resumed authored state** at the top.
+
+## Correction after the first sitting
+
+The first sitting's headline blocker (C1/C2: "no crossing can be booked") was a **harness artefact**.
+The pointer press on "Choose a road on the map" did nothing, and the sheet it had already opened was
+read as a harbor reading with one close button. S10 pressed the shipped control with
+`element.click()`, saw the Roads sheet, learned the route from Tiro, booked and sailed the leg. C1,
+C2 and C16 are withdrawn in `11-issues.md`; the real residue is the sheet's unsignposted first step
+(C23).
+
+## The harness no-op
+
+Pointer clicks reported success but changed nothing on: title buttons, the difficulty radio cards,
+"Load checkpoint", "Step ashore" on the form, map marks and the market sheet's close. Dispatched
+`element.click()` and `form.requestSubmit()` worked. The 2026-12-07 round saw the same on titles and
+dialogue. Because the same pattern hits unrelated controls, it is recorded as a **harness artefact**
+and is excluded from the issue register, with one exception noted in `11-issues.md` (C19) because a
+human should check the difficulty cards on a normal browser.
