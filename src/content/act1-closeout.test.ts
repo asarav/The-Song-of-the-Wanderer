@@ -66,3 +66,20 @@ describe('Act I closeout content', () => {
     expect(texts.some((text) => /step back/i.test(text))).toBe(false)
   })
 })
+
+describe('epilogue powers at the curtain', () => {
+  it('grants exactly one authored power per ending', () => {
+    const gate = index.dialogues.get('dlg.act1.curtain')?.nodes['gate']
+    const people = gate?.choices.find((choice) => choice.id === 'name-what-you-carry')
+    const road = gate?.choices.find((choice) => choice.id === 'leave-the-names')
+    const powerOf = (choice: { effects?: readonly unknown[] | undefined } | undefined) =>
+      (choice?.effects ?? []).flatMap((effect) => {
+        const value = (effect as { power?: { id?: string } }).power?.id
+        return value ? [value] : []
+      })
+    expect(powerOf(people)).toEqual(['power.epilogue.remember-language'])
+    expect(powerOf(road)).toEqual(['power.epilogue.hold-road'])
+    expect(index.epiloguePowers.has('power.epilogue.remember-language')).toBe(true)
+    expect(index.epiloguePowers.has('power.epilogue.hold-road')).toBe(true)
+  })
+})

@@ -1,0 +1,40 @@
+{
+  "id": "evt.act1.wild-tomb",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The sealed door",
+  "description": "A cut stone doorway faces the road, sealed with clay that someone has scratched at.",
+  "scope": {
+    "routes": ["route.pylos-mycenae"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "act1.wild.tomb"
+        }
+      }
+    ]
+  },
+  "priority": 7,
+  "major": false,
+  "cooldownDays": 60,
+  "pool": "road",
+  "tags": ["act1", "road"],
+  "effects": [
+    {
+      "flag": "act1.wild.tomb"
+    },
+    {
+      "wild": {
+        "place": "wild.tomb"
+      }
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 road dossiers, general"],
+    "notes": "A road sighting that opens the authored tomb."
+  }
+}

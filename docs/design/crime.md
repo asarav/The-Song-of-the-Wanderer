@@ -54,7 +54,7 @@ taking the blame and leaving town are all still open.
 ```json crime-tables
 {
   "crime.levant.night-murder": {
-    "destinations": [],
+    "destinations": ["dest.ugarit"],
     "faction": "faction.ugarit.palace",
     "kind": "murder",
     "payoff": {
@@ -74,7 +74,7 @@ taking the blame and leaving town are all still open.
     }
   },
   "crime.levant.road-rob": {
-    "destinations": [],
+    "destinations": ["dest.ugarit"],
     "faction": "faction.kadesh.chariots",
     "kind": "rob",
     "payoff": {

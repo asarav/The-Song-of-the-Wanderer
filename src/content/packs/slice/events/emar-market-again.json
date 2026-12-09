@@ -1,0 +1,35 @@
+{
+  "id": "evt.act1.emar.market-again",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The second count",
+  "description": "The market is thinning, but two clerks are still counting barley into a temple basket and disagreeing about the last measure.",
+  "scope": {
+    "destinations": ["dest.emar"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "emar.seen.market-again"
+        }
+      }
+    ]
+  },
+  "priority": 9,
+  "major": false,
+  "cooldownDays": 7,
+  "pool": "market",
+  "tags": ["act1", "emar", "market"],
+  "effects": [
+    {
+      "flag": "emar.seen.market-again"
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossier, general"],
+    "notes": "A second market beat for Emar; invented for play."
+  }
+}

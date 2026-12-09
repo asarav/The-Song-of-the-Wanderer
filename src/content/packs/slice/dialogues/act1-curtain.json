@@ -24,6 +24,11 @@
             },
             {
               "flag": "act1.ending.people"
+            },
+            {
+              "power": {
+                "id": "power.epilogue.remember-language"
+              }
             }
           ],
           "journal": "journal.act1.curtain-people",
@@ -40,6 +45,11 @@
             },
             {
               "flag": "act1.ending.road"
+            },
+            {
+              "power": {
+                "id": "power.epilogue.hold-road"
+              }
             }
           ],
           "journal": "journal.act1.curtain-road",

@@ -512,9 +512,9 @@
       "updatedAt": "2026-12-06T23:07:54.161Z"
     },
     "dlg.act1.curtain": {
-      "hash": "0a3ef81d210e4ed0",
-      "reason": "Added the Act I curtain and moved the Emar refusal to the opening choice; no new effect kind, region or currency.",
-      "updatedAt": "2026-12-07T13:38:39.684Z"
+      "hash": "d248eae2fe71b0bd",
+      "reason": "The curtain now grants one authored epilogue power per ending; no new effect kind, region or currency.",
+      "updatedAt": "2026-12-09T02:22:43.468Z"
     },
     "dlg.knossos.arrival": {
       "hash": "dee2f778a4e0687e",

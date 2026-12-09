@@ -36,12 +36,20 @@
     "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
   },
   {
+    "flag": "act1.activity.byblos.evening-again",
+    "reason": "Second visit beat: it fires once per run after the first beat; the first beat covers every later visit."
+  },
+  {
     "flag": "act1.activity.byblos.harbor",
     "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
   },
   {
     "flag": "act1.activity.byblos.market",
     "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "act1.activity.byblos.market-again",
+    "reason": "Second visit beat: it fires once per run after the first beat; the first beat covers every later visit."
   },
   {
     "flag": "act1.activity.byblos.temple",
@@ -58,6 +66,10 @@
   {
     "flag": "act1.activity.hattusa.market",
     "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "act1.activity.hattusa.market-again",
+    "reason": "Second visit beat: it fires once per run after the first beat; the first beat covers every later visit."
   },
   {
     "flag": "act1.activity.hattusa.temple",
@@ -242,6 +254,30 @@
   {
     "flag": "drank.muddy-spring",
     "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "emar.count-hers",
+    "reason": "Scenario-read terminal flag: Belessunu spoke her own count; the settled journal entry is the visible trace."
+  },
+  {
+    "flag": "emar.count-refused",
+    "reason": "Scenario-read terminal flag: the temple refused the court; the refused scene and journal carry the outcome."
+  },
+  {
+    "flag": "emar.count-silent",
+    "reason": "Scenario-read terminal flag: the traveller stayed silent; the failed journal entry is the visible trace."
+  },
+  {
+    "flag": "emar.count-told",
+    "reason": "Scenario-read terminal flag: the elders heard the count; the settled journal entry is the visible trace."
+  },
+  {
+    "flag": "emar.seen.evening-again",
+    "reason": "Second visit beat: it fires once per run after the first beat; the first beat covers every later visit."
+  },
+  {
+    "flag": "emar.seen.market-again",
+    "reason": "Second visit beat: it fires once per run after the first beat; the first beat covers every later visit."
   },
   {
     "flag": "faction.boat.manifest",
@@ -702,21 +738,5 @@
   {
     "flag": "yada.archive-tag",
     "reason": "Terminal slice flag: records which version of the story the player chose; no later slice condition branches on it yet."
-  },
-  {
-    "flag": "emar.count-told",
-    "reason": "Scenario-read terminal flag: the elders heard the count; the settled journal entry is the visible trace."
-  },
-  {
-    "flag": "emar.count-hers",
-    "reason": "Scenario-read terminal flag: Belessunu spoke her own count; the settled journal entry is the visible trace."
-  },
-  {
-    "flag": "emar.count-silent",
-    "reason": "Scenario-read terminal flag: the traveller stayed silent; the failed journal entry is the visible trace."
-  },
-  {
-    "flag": "emar.count-refused",
-    "reason": "Scenario-read terminal flag: the temple refused the court; the refused scene and journal carry the outcome."
   }
 ]

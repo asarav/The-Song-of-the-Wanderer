@@ -1,0 +1,40 @@
+{
+  "id": "evt.act1.wild-mountain",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The pass above the cloud",
+  "description": "The road climbs into bare rock, and the cloud sits below the next turn.",
+  "scope": {
+    "routes": ["route.rhodes-knossos"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "act1.wild.mountain"
+        }
+      }
+    ]
+  },
+  "priority": 7,
+  "major": false,
+  "cooldownDays": 60,
+  "pool": "road",
+  "tags": ["act1", "road"],
+  "effects": [
+    {
+      "flag": "act1.wild.mountain"
+    },
+    {
+      "wild": {
+        "place": "wild.mountain"
+      }
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 road dossiers, general"],
+    "notes": "A road sighting that opens the authored mountain."
+  }
+}

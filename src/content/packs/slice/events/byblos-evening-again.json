@@ -1,0 +1,35 @@
+{
+  "id": "evt.act1.byblos.evening-again",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The sawpit fire",
+  "description": "The sawyers burn the bark and offcuts at the pit's edge. One of them is telling the others how the beam was cut for a king and how the king never came.",
+  "scope": {
+    "destinations": ["dest.byblos"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "act1.activity.byblos.evening-again"
+        }
+      }
+    ]
+  },
+  "priority": 9,
+  "major": false,
+  "cooldownDays": 7,
+  "pool": "evening",
+  "tags": ["act1", "byblos", "evening"],
+  "effects": [
+    {
+      "flag": "act1.activity.byblos.evening-again"
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossier, general"],
+    "notes": "A second evening beat for Byblos; invented for play."
+  }
+}

@@ -22,6 +22,32 @@ function open(place: string, seed: string) {
     .state
 }
 
+describe('crimes offered at a place', () => {
+  it('never offers a crime the engine refuses as the wrong place', () => {
+    const owner = new Map<string, string>()
+    for (const destination of index.destinations.values()) {
+      for (const place of destination.places) owner.set(place.id, destination.id)
+    }
+    const problems: string[] = []
+    for (const crime of index.crimes.values()) {
+      for (const place of crime.places ?? []) {
+        const destination = owner.get(place)
+        if (!destination) {
+          problems.push(`${crime.id}: place ${place} belongs to no destination`)
+          continue
+        }
+        const state = createInitialState({ seed: 'crime-place-reach', location: destination })
+        state.narrative.pending = null
+        const result = reduce(state, { type: 'crime', entry: crime.id }, index)
+        const reason = result.rejected?.reason ?? ''
+        if (reason.includes('not the place')) problems.push(`${crime.id} at ${place}: ${reason}`)
+      }
+    }
+
+    expect(problems).toEqual([])
+  })
+})
+
 describe('authored wild places in a run', () => {
   it('opens the forest through the wild effect and forces no conflict', () => {
     const state = open('wild.forest', 'wild-reach-1')
@@ -64,5 +90,19 @@ describe('authored wild places in a run', () => {
 
     expect(left.rejected).toBeUndefined()
     expect(left.state.narrative.wild).toBeNull()
+  })
+})
+
+describe('wild places with a producer', () => {
+  it('gives every authored wild place an event that enters it', () => {
+    const missing = [...index.wilds.keys()].filter(
+      (id) =>
+        ![...index.events.values()].some((event) =>
+          event.effects.some(
+            (effect) => (effect as { wild?: { place?: string } }).wild?.place === id,
+          ),
+        ),
+    )
+    expect(missing).toEqual([])
   })
 })

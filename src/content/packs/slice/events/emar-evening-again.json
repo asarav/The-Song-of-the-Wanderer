@@ -1,0 +1,35 @@
+{
+  "id": "evt.act1.emar.evening-again",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The lamp on the stair",
+  "description": "A lamp is set on the temple stair for someone who has not come back. The doorkeeper watches it instead of the street.",
+  "scope": {
+    "destinations": ["dest.emar"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "emar.seen.evening-again"
+        }
+      }
+    ]
+  },
+  "priority": 9,
+  "major": false,
+  "cooldownDays": 7,
+  "pool": "evening",
+  "tags": ["act1", "emar", "evening"],
+  "effects": [
+    {
+      "flag": "emar.seen.evening-again"
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossier, general"],
+    "notes": "A second evening beat for Emar; invented for play."
+  }
+}

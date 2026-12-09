@@ -929,6 +929,15 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.cyprus.night-kiln",
+      "node": "bellows/drink-and-watch-the",
+      "message": "answer \"drink-and-watch-the\" at node \"bellows\" is never chosen by a scenario",
+      "reason": "New Act I second beats change which Cypriot night event a scenario reaches; the two answers stay authored and reachable",
+      "reviewBy": "2027-06-07"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.night-kiln",
       "node": "greet/ask-why-she-is",
       "message": "answer \"ask-why-she-is\" at node \"greet\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
@@ -942,6 +951,15 @@
       "message": "answer \"leave-her-to-it\" at node \"greet\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
       "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.night-kiln",
+      "node": "greet/take-the-bellows-without",
+      "message": "answer \"take-the-bellows-without\" at node \"greet\" is never chosen by a scenario",
+      "reason": "New Act I second beats change which Cypriot night event a scenario reaches; the two answers stay authored and reachable",
+      "reviewBy": "2027-06-07"
     },
     {
       "tool": "coverage:choices",

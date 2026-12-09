@@ -1,0 +1,40 @@
+{
+  "id": "evt.act1.wild-ruin",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "Walls without a town",
+  "description": "Broken ashlar walls stand in the scrub, too regular for rock and too old to name.",
+  "scope": {
+    "routes": ["route.knossos-pylos"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "act1.wild.ruin"
+        }
+      }
+    ]
+  },
+  "priority": 7,
+  "major": false,
+  "cooldownDays": 60,
+  "pool": "road",
+  "tags": ["act1", "road"],
+  "effects": [
+    {
+      "flag": "act1.wild.ruin"
+    },
+    {
+      "wild": {
+        "place": "wild.ruin"
+      }
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 road dossiers, general"],
+    "notes": "A road sighting that opens the authored ruin."
+  }
+}
