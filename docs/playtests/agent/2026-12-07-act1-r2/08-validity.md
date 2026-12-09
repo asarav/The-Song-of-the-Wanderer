@@ -211,7 +211,7 @@ These are **not** player-facing and are excluded from every count above:
 9. **N7/N49** — price rest (or heal less), so health is a resource and the paid room is a choice.
 10. **N3/N4/N31/N33/N32/N13** — "Board" without the boat, the operator named from the road's own
     region, one close control, no band repeat, no pacer control outside a scene, and a one-line act
-    close ("Act I ends here; the Nile is next") on the moment-closes band.
+    close (the act-end line) on the moment-closes band.
 
 ## 7. Checked and found clean
 

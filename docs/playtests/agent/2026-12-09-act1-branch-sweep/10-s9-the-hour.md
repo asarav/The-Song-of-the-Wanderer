@@ -13,7 +13,7 @@ I measured the segments that a run does pass, at a normal reading pace, and left
 
 | Segment                                 | Wall time       | Words read       | Notes                                        |
 | --------------------------------------- | --------------- | ---------------- | -------------------------------------------- |
-| 13 prologue beats                       | 4 min 00 s      | 764              | 12 Continue presses, no choice               |
+| 13 prologue beats                       | 4 min 00 s      | full text        | 12 Continue presses, no choice               |
 | New-journey form                        | 0 min 40 s      | 90               | seed, difficulty cards, Step ashore          |
 | Ugarit arrival scene and gate           | 4 min 30 s      | 679 + gate beats | 7 Continue presses, 2 choices, 3 shekels tax |
 | Market purchase (6 grain)               | 2 min 10 s      | 260              | one sheet, 6 Buy presses, 24 shekels         |

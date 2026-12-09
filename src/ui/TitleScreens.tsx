@@ -18,6 +18,7 @@ import {
   MENU,
   MENU_LANDS,
   PROLOGUE_BEATS,
+  PROLOGUE_ARRIVAL_AT,
   PROLOGUE_CHOICE_AT,
   PROLOGUE_NOTICES,
   WORLD_WONDERS,
@@ -207,7 +208,7 @@ export function Prologue() {
   const art = artFor(beat.art)
   const last = step >= PROLOGUE_BEATS.length - 1
   const choosing = step === PROLOGUE_CHOICE_AT
-  const noticeLine = step === 10 ? prologueArrivalNote(notice) : null
+  const noticeLine = step === PROLOGUE_ARRIVAL_AT ? prologueArrivalNote(notice) : null
 
   return (
     <main className="shell title-shell prologue-shell">

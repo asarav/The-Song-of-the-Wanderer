@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-09 · **Phase:** M10, Egypt (M9i closed)
 
-**Health:** `pnpm check` is 49/49 gates green in about two minutes: 3,021 tests in 181 files, a **per-module**
+**Health:** `pnpm check` is 49/49 gates green in about two minutes: 3,026 tests in 181 files, a **per-module**
 coverage floor for all 127 engine modules (78.02% statements, 78.93% branches, 93.27%
 functions, 79.74% lines overall; lowest module 70.73%) enforced inside the gate, and
 `coverage:registry` fails if any engine file has no floor, the floors list a file that is gone, or
@@ -110,7 +110,7 @@ the claim it proves — and `ui:capture` also captures the crossing, scene, peop
 settings sheets. `map:capture` photographs the quarter's focus and selected cues (real Tab presses
 and a real click), the world chart's fog-target cue, and a keyboard mark made with a real Enter,
 because the contrast rule computes those colours without ever looking at a pixel; all 22 map images
-reproduce byte-identically, so no committed map capture shows the old colours. Reaudited on this tree: `pnpm check` 49/49, **3,021 tests in 181 files**,
+reproduce byte-identically, so no committed map capture shows the old colours. Reaudited on this tree: `pnpm check` 49/49, **3,026 tests in 181 files**,
 `pnpm build` CSS 108.09 kB / 22.22 kB gzip and JS 247.40 kB gzip, `pnpm perf:budget` 5/5 at
 245,712 B, `format:check` clean, `map:accuracy` 0 problems (10 places, 7 local waters, 8 terrain
 patches, 388 fog cells), `road:audit` 0 (12 archetypes, 36 variants, 9 routes), `explore:audit` 0
@@ -470,7 +470,7 @@ sight or conversation. Every arrival is an authored landfall.
 
 ## Audit status and remaining limits (2026-12-08)
 
-Verified against the tools at `ac4d9f7` and documented in `d3ffec6`: `pnpm check` 49/49 (3,021 tests in 181 files;
+Verified against the tools at `ac4d9f7` and documented in `d3ffec6`: `pnpm check` 49/49 (3,026 tests in 181 files;
 coverage 77.99 / 78.88 / 93.27 / 79.72); `pnpm perf:budget` 5/5 at 245,712 B against the
 400,000 B ceiling (build JS 247.40 kB gzip, CSS 22.22 kB gzip); `pnpm format:check` clean;
 `pnpm ui:a11y` 0 problems on 30 surfaces (447 controls, 1,217 text pairs, 2,625

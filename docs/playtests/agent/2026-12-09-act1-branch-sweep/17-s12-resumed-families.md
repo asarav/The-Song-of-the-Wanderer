@@ -113,3 +113,30 @@ Server: `pnpm exec vite --port 5178`, Chromium 1280×800, one incognito profile,
   (`src/store/gameStore.ts:57`); a scenario start can seed at most one route; each later road comes
   from `unlockRoute` in that port's arrival event. The chain Hattusa → Rhodes → Knossos → Pylos →
   Mycenae is therefore only learned by playing every leg in one continuous run.
+
+## Batch five — one continuous route run, and the guard conflict
+
+Browser: Chromium 1280×800, one incognito profile, `pnpm exec vite --port 5178`. Persona: none
+(resumed authored state from `kadesh-arrival`, so no persona or seed applies).
+
+| Leg              | Booking                                         | Fares and days             | Arrival                                                       |
+| ---------------- | ----------------------------------------------- | -------------------------- | ------------------------------------------------------------- |
+| Kadesh → Hattusa | "The king's caravan", booked day 1              | fare 12; 13 days scheduled | Hattusa day 14, health 3/8, food 4, water 4, 68 shekels       |
+| Hattusa → Rhodes | "The seaward carrier", booked day 17            | fare 15; 16 days           | Rhodes day 28, health 2/8, hungry and thirsty, 53 shekels     |
+| Rhodes → Knossos | "The Knossos packet", booked month 5 day 1      | fare 8; 3 days fastest     | Knossos month 5 day 5, health 5/8, 23 shekels                 |
+| Knossos → Pylos  | "The western packet", booked day 5              | fare 9; 4 days fastest     | Pylos day 10, health 1/8, water 0, 14 shekels                 |
+| Pylos → Mycenae  | "The Argolid caravan", booked at 14 → 7 shekels | fare 7; 8 days             | **not travelled**: boarding asks 3 health, the traveler had 1 |
+
+- Each road opened at the port it serves, as designed: Hattusa listed Rhodes (16 days, fares from 7),
+  Rhodes listed Knossos (3 days), Knossos listed Pylos (4 days), Pylos listed Mycenae (11 days).
+- The world map stayed fogged at every port (C27); the road had to be chosen from a place sheet's
+  "Choose a road on the map".
+- **Supplies:** the road legs drain food and water per leg. The Kadesh–Hattusa leg left the traveler
+  hungry and thirsty at day 27 of travel and arrived at health 2/8; arrival restored water to 4 days.
+- **Stranded at Pylos (C28):** Pylos has no market. Rest asks 2 Food against 1 held, so the traveler
+  could not heal, buy water, or board the booked caravan. The run ends there with the booking held.
+- **The guard conflict, after the fix:** witnessed murder at Ugarit → **THE HARBOR WATCH** →
+  Fight → two Strikes → "The enemy is driven off" (morale 0, condition 4, health 8 → 6, Step back).
+  Flee on a fresh load → "The road opens again", health 8/8. Run-end death was not reached: the fight
+  costs 2 health and ends when enemy morale hits 0.
+- **Label defect (C29):** every land leg boarded with a button reading "Board the boat".

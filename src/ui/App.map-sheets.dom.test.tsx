@@ -48,6 +48,37 @@ function standInTheMarket(): void {
 }
 
 describe('the map reading sheets', () => {
+  it('says the hold is full on every row and keeps the refusal reason', async () => {
+    useGameStore.getState().start({ seed: 'market-full' })
+    const state = useGameStore.getState().state
+    if (!state) throw new Error('the seeded run did not start')
+    state.narrative.pending = null
+    state.player.capacity = 6
+    state.player.inventory = [{ item: 'good.olive-oil', quantity: 2 }]
+    useGameStore.setState({
+      state,
+      screen: 'map',
+      mapDepth: 'local',
+      placeId: 'act.ugarit.market',
+      feedback: null,
+    })
+    render(<App />)
+    const user = userEvent.setup()
+
+    await user.click(screen.getByRole('button', { name: /trade at the market/i }))
+    const sheet = document.querySelector('[aria-labelledby="market-title"]')
+    expect(sheet?.textContent).toContain('Hold: 6 of 6 minas used')
+    expect(sheet?.textContent).toContain('hold full')
+
+    act(() => {
+      useGameStore.getState().dispatch({ type: 'buy', item: 'good.grain', quantity: 1 })
+    })
+    expect(useGameStore.getState().feedback).toContain(
+      'Your cargo cannot hold that much (6 of 6 used).',
+    )
+    expect(screen.getByText(/Your cargo cannot hold that much/).getAttribute('role')).toBe('status')
+  })
+
   it('closes the market when another place opens, and does not reopen on the way back', async () => {
     standInTheMarket()
     render(<App />)

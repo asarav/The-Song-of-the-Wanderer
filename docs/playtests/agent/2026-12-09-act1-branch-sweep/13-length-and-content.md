@@ -130,3 +130,12 @@ minutes** to "Next: Hattusa", with 1 water day and 4 health spent. Wall-clock ti
 instrumented per click; the counts are the day counters and the health, food and water rows read on
 screen. A full Act I run at this pace still lands well under an hour for the main line, and the
 reading total (66,785 words) is only reached by seeing every branch.
+
+## One continuous route run, measured (S13)
+
+Five legs in one browser session, from `kadesh-arrival` to Pylos: Kadesh → Hattusa → Rhodes →
+Knossos → Pylos, about **30 game days** (day 1 to month 5 day 10) and **around 22 minutes of clicks**
+(no wall-clock instrument; the count is five legs at four to six clicks of scene each). Health fell
+8 → 3 → 2 → 5 → 1 and water ran out twice; each arrival restored 4 days of water. The loop the player
+actually walks is therefore **well under an hour to the Aegean** even with every leg played, and the
+five-leg chain is the longest single sitting in Act I. The Pylos strand (C28) cost the last leg.

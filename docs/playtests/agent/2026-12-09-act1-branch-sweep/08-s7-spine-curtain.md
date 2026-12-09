@@ -23,7 +23,7 @@ names are still there, in the places where they were spoken, and a road is a way
 without carrying them all at once."
 
 Both then offer one choice, "Go down to the harbor." Both close with a transition card: "THE ROAD ·
-Act I ends here; the Nile is next." The map returns, fully playable, with the same line printed under
+the act is complete, the Nile is next." The map returns, fully playable, with the same line printed under
 the chart.
 
 So the two endings differ by one paragraph, then converge on the same card. The stronger of the two is
@@ -48,7 +48,7 @@ the kept branch, because "a tablet face down" points back at Emar; the road bran
 - **Emotional tone:** melancholy and earned, especially the kept branch. It is the right register for
   an act break, and too short for one.
 - **Enjoyment:** I wanted a last scene with Bēlessunu or Hannu. I got a card.
-- **Inconsistencies:** "Act I ends here" against a live Mycenae with day passes.
+- **Inconsistencies:** the act-end line against a live Mycenae with day passes.
 
 ## Bugs
 

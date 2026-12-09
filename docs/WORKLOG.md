@@ -6432,9 +6432,8 @@ carries these numbers per row, and the rows that were not played say why.
 - **The act ends in words.** After the curtain the map shows an "Act I is complete" card
   with the day, purse and closed/failed threads, and Keep walking; the map line says the
   roads stay open.
-- **The prologue is tighter, not cut.** 13 beats and every world fact stay; 764 → 696
-  words, one early choice ("what do you notice first?") adds one arrival line, about
-  3 min 40 s to the first decision at the measured rate.
+- **The prologue is tighter, not cut.** 13 beats and every world fact stay; **696 words** now, one early choice ("what do you notice first?") adds one arrival line, about
+  3 min 40 s in full, with the first choice at about 1 min 30 s.
 - **Reach.** Six road events open the six wild places, and each curtain ending grants one
   epilogue power (remember-language for people, hold-road for the road) with a
   confirmation. `coverage:reach` now counts contract `onAccept` grants, which clears the
@@ -6444,7 +6443,7 @@ carries these numbers per row, and the rows that were not played say why.
   Cypriot night scene a checked-in scenario reaches and broke its expectations.
 - **Honors remain open.** `honorDeed`/`honorGate` are kernel commands with no content
   effect and no screen; wiring them is a new surface, not a data edit.
-- `pnpm check` 49/49 in 114.7 s; 3,021 tests in 181 files; coverage 78.02 / 78.93 / 93.27 /
+- `pnpm check` 49/49 in 114.7 s; 3,026 tests in 181 files; coverage 78.02 / 78.93 / 93.27 /
   79.74; 127/127 floors; a11y 30 surfaces, 447 controls, 1,219 text pairs, 2,631 forced
   states, 449 indicators, 361 Tab stops, 0 problems.
 - The audit added the missing proof: a witnessed crime lands on the scene (`screen` is `scene`
@@ -6456,3 +6455,32 @@ carries these numbers per row, and the rows that were not played say why.
   C19 is the same harness no-op: real pointer and Space did nothing on any control, while
   `element.click()` worked. C25 is correct: at `amnit-refuse` the arc is not yet known, so
   no thread can exist.
+
+- Act I sweep, routes and conflicts: a conflict opened from the map had no surface, because
+  `screenFor`/`screenAfter` reached the scene only through `narrative.pending`. They now also treat an
+  open `narrative.conflict` as a scene (`src/store/gameStore.ts`, unit test added), and the witnessed
+  murder's guard response plays: THE HARBOR WATCH, Fight (two Strikes, health 8 → 6) and Flee
+  (health 8/8). One continuous run booked seven of nine routes and travelled six legs (Kadesh →
+  Hattusa → Rhodes → Knossos → Pylos); Pylos has no market, so the booked Argolid caravan could not be
+  boarded (C28), and land legs read "Board the boat" (C29). Docs: `01`, `11`, `13`, `17`.
+
+## 2026-12-09 — closing the verification gaps from the audit
+
+- **Contracts are read in the DOM.** `src/ui/App.contracts.dom.test.tsx` accepts a real
+  contract and reads the rendered status line for completion, deadline failure and
+  point-of-no-return failure. The expiry path now emits `ContractFailedAtPoint` as well as
+  `ContractFailed`, so the sentence can name the date of the point, not only say it passed.
+- **The market's own hints and refusal are tested.** `App.map-sheets.dom.test.tsx` opens a
+  6-of-6 hold, reads `hold full` on the rows, dispatches a buy, and reads the refusal
+  sentence from the status line. The existing test now also asserts the per-row
+  `your hold fits N more` hint.
+- **The prologue choice is driven by its own index.** `PROLOGUE_ARRIVAL_AT` comes from the
+  arrival beat in `PROLOGUE_BEATS`; `TitleScreens` no longer hard-codes step 10.
+  `App.prologue.dom.test.tsx` steps to `PROLOGUE_CHOICE_AT`, takes the choice, walks to
+  `PROLOGUE_ARRIVAL_AT`, and reads the line the choice picked.
+- **Stale copy is gone.** No file now quotes the retired act-end line; no prologue figure
+  uses the old word count; the WORKLOG no longer says 3 min 40 s is the time to the first
+  decision.
+- `pnpm check` 49/49 in 117.1 s; 3,026 tests in 184 files; every floor holds (127 modules);
+  a11y 30 surfaces, 447 controls, 1,219 pairs, 2,631 forced states, 449 indicators, 361 Tab
+  stops, 0 problems.

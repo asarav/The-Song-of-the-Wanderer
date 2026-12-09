@@ -215,6 +215,11 @@ export function expireContracts(ctx: ContractContext): string[] {
     // A point of no return closes the story before the deadline prices it (ADR-0054).
     if (record.pointOfNoReturnDay !== undefined && today > record.pointOfNoReturnDay) {
       fail(ctx, record, 'point-of-no-return')
+      ctx.events.push({
+        type: 'ContractFailedAtPoint',
+        contract: record.contract,
+        pointOfNoReturnDay: record.pointOfNoReturnDay,
+      })
       failed.push(record.contract)
       continue
     }

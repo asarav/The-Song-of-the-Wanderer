@@ -259,6 +259,10 @@ export const PROLOGUE_BEATS = [
 
 /** What the traveller notices first: one early prologue choice, used by one later line. */
 export const PROLOGUE_CHOICE_AT = 4
+/** The beat that carries the arrival line the early choice changes. */
+export const PROLOGUE_ARRIVAL_AT = PROLOGUE_BEATS.findIndex(
+  (beat) => beat.art === 'art.prologue.arrival',
+)
 export type PrologueNotice = 'river' | 'road'
 
 export const PROLOGUE_NOTICES: readonly { id: PrologueNotice; label: string }[] = [

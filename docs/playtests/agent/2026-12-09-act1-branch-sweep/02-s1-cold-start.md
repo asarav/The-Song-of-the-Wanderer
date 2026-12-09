@@ -18,7 +18,7 @@
 
 I opened the title and pressed Begin. Thirteen picture beats followed, from the inherited city to the
 bronze economy, Egypt, Nubia, Hattusa, Mycenae, the eastern courts, the Shang and Mohenjo-daro, and
-then the arrival at Ugarit. That is 764 words and four minutes before any decision. The new-journey
+then the arrival at Ugarit. That is four minutes of reading before any decision. The new-journey
 form asked for a seed and a road: gentle 60 shekels, wanderer 40, perilous 24. I chose gentle.
 
 The arrival scene spoke seven beats and then offered three answers: go up to the gate, ask the man
@@ -94,7 +94,7 @@ Ugarit and one fogged point and no way to book a passage. That is where the sess
 
 | Where                | What the player was trying to do | What cost them time or confidence                             |
 | -------------------- | -------------------------------- | ------------------------------------------------------------- |
-| Prologue, 13 screens | Start the game                   | 764 words and four minutes before the first choice; no skip   |
+| Prologue, 13 screens | Start the game                   | a full four minutes before the first choice; no skip          |
 | Market, day 1        | Know how much cargo fits         | Capacity never shown; only "carried 6" against an unseen 20   |
 | Harbor, day 1        | Sail to Cyprus                   | Two "Speak" buttons with no names; no road control that works |
 

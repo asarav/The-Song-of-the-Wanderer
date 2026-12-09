@@ -60,7 +60,7 @@ sheet, which says a master keeps the lists but not which person to ask (C23).
 high for what was played, high for the machine counts.**
 
 - **Contradictions a player will meet**
-  1. "Act I ends here" prints over a Mycenae that is still playable (C9).
+  1. The act-end line prints over a Mycenae that is still playable (C9).
   2. A place crime that is offered can complete with no confirmation at all (C21).
 - **Fixed and seen this pass**
   - A finished contract or a failed arc now leaves a thread (C3, C4).
