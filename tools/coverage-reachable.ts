@@ -65,6 +65,11 @@ for (const dialogue of index.dialogues.values()) {
 for (const event of index.events.values()) {
   effectsOf(event.effects, `event:${event.id}`, event.conditions)
 }
+// A contract's acceptance grants its pass, objects and flags; the reach tool must read
+// that producer or a pass the contract really grants reads as dead.
+for (const contract of index.contracts.values()) {
+  effectsOf(contract.onAccept, `contract:${contract.id}:accept`, undefined)
+}
 
 const files = (await readdir(SCENARIO_ROOT)).filter((file) => file.endsWith('.json'))
 const visited = new Set<string>()

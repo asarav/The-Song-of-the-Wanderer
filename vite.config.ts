@@ -84,6 +84,9 @@ export default defineConfig({
   server: {
     port: 5173,
     host: '127.0.0.1',
+    // Coverage reports are written into the tree while a playtest server is running. They
+    // are output, not source: watching them reloaded the page mid-session and lost play.
+    watch: { ignored: ['**/coverage/**'] },
   },
   test: {
     environment: 'node',
