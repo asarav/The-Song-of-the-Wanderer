@@ -28,9 +28,9 @@ just opened the repository.
 ## The direction in one page
 
 The chart is the world, not a page about it. It fills the window at two depths:
-**The world** and **Here**, whose tab carries the place underfoot. A mark is the only
+**World Map** and **Here**, whose tab carries the place underfoot. A mark is the only
 place control; hover or focus gives a short reading in the margin, and choosing a mark
-with an open road opens a reading over the chart. The world zooms instead of opening a
+with an open road opens a reading over the chart. The map zooms instead of opening a
 coast depth.
 The rail's **Caravan · People · Journal · Settings** are dedicated screens, not sheets
 over the chart. A scene is the only other full-stage interlude. There is no Port page, no

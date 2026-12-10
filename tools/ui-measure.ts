@@ -57,7 +57,7 @@ function browserPath(): string {
 
 const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms))
 
-class Cdp {
+export class Cdp {
   private readonly socket: WebSocket
   private sequence = 0
   private readonly pending = new Map<
@@ -191,6 +191,9 @@ export async function withBrowser<T>(run: (cdp: Cdp, base: string) => Promise<T>
       browserPath(),
       [
         '--headless=new',
+        // The checks render the real app, and its audio layer would otherwise be audible
+        // on the machine running them. Nothing here listens; silence is the correct output.
+        '--mute-audio',
         '--disable-gpu',
         '--no-first-run',
         '--no-default-browser-check',
@@ -739,7 +742,7 @@ export async function captureAppSessions(
         await startJourney(cdp)
         if (request.kind !== 'opening') await leaveOpening(cdp)
         if (request.kind === 'world') {
-          if (!(await appClickText(cdp, 'The world'))) {
+          if (!(await appClickText(cdp, 'World Map'))) {
             throw new Error('the map offered no World scale')
           }
           await sleep(120)
@@ -774,6 +777,10 @@ export interface ScreenshotRequest {
   path: string
   /** Optional place whose chart reading should be shown on the map. */
   place?: string
+  /** Optional region token set to force before the shot, for theme evidence. */
+  region?: string
+  /** Optional destination to stand in before the shot, so the screen names that place. */
+  destination?: string
 }
 
 export interface LocalMapCaptureRequest {
@@ -845,6 +852,22 @@ export async function captureUiScreens(requests: readonly ScreenshotRequest[]): 
       await cdp.evaluate<void>(
         `window.__measureScreen?.(${JSON.stringify(request.screen)}${place}).then(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))`,
       )
+      if (request.destination) {
+        await cdp.evaluate<void>(`(async () => {
+          const { useGameStore } = await import('/src/store/gameStore.ts')
+          const state = useGameStore.getState().state
+          if (!state) throw new Error('no game state to stand in')
+          useGameStore.setState({
+            state: { ...state, player: { ...state.player, location: ${JSON.stringify(request.destination)} } },
+          })
+          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+        })()`)
+      }
+      if (request.region) {
+        await cdp.evaluate<void>(
+          `document.documentElement.dataset.region = ${JSON.stringify(request.region)}`,
+        )
+      }
       // A modal sheet fades in over ~220ms. The measurement is taken from layout, but the
       // evidence image must be the settled sheet, not a frame of its entry animation.
       await sleep(320)

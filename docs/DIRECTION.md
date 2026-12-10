@@ -14,8 +14,8 @@ traveller stands, what is known, what can be carried, and what road or sea cross
 possible. It fills the window and persists while the traveller reads their own ledgers.
 A scene is the only full-stage interlude.
 
-- One chart at two depths: **The world** and **Here**, named in the tab for the place
-  underfoot. The world zooms around the traveller instead of opening a coast depth.
+- One chart at two depths: **World Map** and **Here**, named in the tab for the place
+  underfoot. The map zooms around the traveller instead of opening a coast depth.
 - A mark on the chart is the only place control. Hover or focus feeds a short readout;
   choosing a mark with an open road opens a modal reading over the chart. Known places
   with no open road are disabled destinations and still readable; unknown places are

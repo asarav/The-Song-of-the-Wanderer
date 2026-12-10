@@ -121,7 +121,7 @@ export function Map({ active }: { active: boolean }) {
 
   const scaleTabs: { id: 'local' | 'world'; label: string }[] = [
     { id: 'local', label: here },
-    { id: 'world', label: 'The world' },
+    { id: 'world', label: 'World Map' },
   ]
   const features = world.features
   const places = world.places
@@ -228,7 +228,7 @@ export function Map({ active }: { active: boolean }) {
       <header className="map-hud">
         <div className="map-cartouche">
           <p className="map-context">{scale === 'local' ? 'Here' : 'The known world'}</p>
-          <h2>{scale === 'local' ? here : 'The world'}</h2>
+          <h2>{scale === 'local' ? here : 'World Map'}</h2>
           <p className="map-date">{formatDisplayDate(state.calendar.day)}</p>
         </div>
 
@@ -548,6 +548,15 @@ export function Map({ active }: { active: boolean }) {
  * actually seen, and the threads that answer there. The chart stays the centre of the
  * screen; this reading is laid on it, not appended below it.
  */
+
+/** The card reads an authored intro as plain prose: no markup, one paragraph. */
+function plainIntro(text: string): string {
+  return text
+    .replace(/\*\*/g, '')
+    .replace(/\s*\n+\s*/g, ' ')
+    .trim()
+}
+
 function MapPlaceCard({
   place,
   here,
@@ -594,7 +603,9 @@ function MapPlaceCard({
         <div className="map-place-main">
           {current ? (
             <p className="place-lead">
-              You are standing here. Its roads, its market and its people are the ground under you.
+              {place.intro
+                ? `You are standing here. ${plainIntro(place.intro)}`
+                : 'You are standing here. Its roads, its market and its people are the ground under you.'}
             </p>
           ) : route ? (
             <p className="map-card-road">

@@ -182,7 +182,7 @@ const marketSheet = app.includes('<Market onClose=') && !/screen === 'market'\s*
 checkRow(
   'one-mark-one-reading',
   'the local depth is named for the ground, one mark opens one reading, and the market is a sheet',
-  localTabNamesTheGround && tabLabels.includes('The world') && oneReading && marketSheet,
+  localTabNamesTheGround && tabLabels.includes('World Map') && oneReading && marketSheet,
   `${[...(localTabNamesTheGround ? ['the place name'] : []), ...tabLabels].join(' / ') || 'no tabs'}; ${oneReading ? 'mark and reading' : 'a second reading'}; ${marketSheet ? 'market sheet' : 'market page'}`,
 )
 const roadSheet = app.includes('roadsOpen || travelRoute')
@@ -359,7 +359,7 @@ checkRow(
 )
 
 // 8b. The measured surfaces are the current ones: the cockpit, a crossing, the four
-// ledger screens, a scene and the Roads passage sheet.
+// ledger screens, a scene, the Roads passage sheet and the perilous run-end card.
 const budgetKeys = Object.keys(budgets.screens ?? {})
 const expectedScreens = [
   'map',
@@ -370,6 +370,7 @@ const expectedScreens = [
   'settings',
   'scene',
   'roads',
+  'run-over',
 ]
 const cleanList = RETIRED_SCREENS.every(
   (id) => !measureScreens.includes(`'${id}'`) && !budgetKeys.includes(id),
@@ -379,7 +380,7 @@ const exactList =
   expectedScreens.every((id) => budgetKeys.includes(id))
 checkRow(
   'ui-surfaces',
-  'the UI budgets measure only the cockpit, the crossing, the four ledger screens, a scene and the Roads sheet',
+  'the UI budgets measure only the cockpit, the crossing, the four ledger screens, a scene, the Roads sheet and the run-end card',
   cleanList && exactList,
   !cleanList
     ? `a retired screen is still budgeted: ${budgetKeys.filter((id) => RETIRED_SCREENS.includes(id)).join(', ')}`

@@ -13,19 +13,19 @@ world, and everything the traveller can read is laid on it.
 ## 1. One chart, two depths
 
 ```
-The world  ──  Here (the place's name)
+World Map  ──  Here (the place's name)
   \             /
    \   one chart
     \  one rail
      \ one reading
 ```
 
-- **The world** shows what the traveller has heard of: regions, crossings, fog.
+- **World Map** shows what the traveller has heard of: regions, crossings, fog.
 - **Here** is the quarter: named buildings around the mark where they stand. Its tab
   carries the place's own name (Ugarit, not "This place"), and the name in the rail is
   a control that returns to this depth.
 
-The depth switch sits in the chart's top-right instrument cluster. The world has its own
+The depth switch sits in the chart's top-right instrument cluster. World Map has its own
 zoom controls: the chart is cropped around the traveller instead of opening a third
 "coast" depth. The selected depth and zoom are the chart's state, not a route in the URL
 and not a saved location.
