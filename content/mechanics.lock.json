@@ -512,9 +512,9 @@
       "updatedAt": "2026-12-06T23:07:54.161Z"
     },
     "dlg.act1.curtain": {
-      "hash": "d248eae2fe71b0bd",
-      "reason": "The curtain now grants one authored epilogue power per ending; no new effect kind, region or currency.",
-      "updatedAt": "2026-12-09T02:22:43.468Z"
+      "hash": "0a3ef81d210e4ed0",
+      "reason": "The Act I curtain no longer offers the epilogue power, and a road conflict now pauses and resumes the crossing (ADR-0082, ADR-0083).",
+      "updatedAt": "2026-12-10T02:21:10.940Z"
     },
     "dlg.knossos.arrival": {
       "hash": "dee2f778a4e0687e",

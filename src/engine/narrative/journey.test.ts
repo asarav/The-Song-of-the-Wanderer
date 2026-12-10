@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { createDslContent } from '../content'
+import { reduce } from '../kernel'
 import type { KernelContext } from '../kernel'
 import { RngCursor } from '../rng'
 import { createInitialState } from '../state'
@@ -138,6 +139,40 @@ describe('leg boundaries', () => {
     if (!journey) throw new Error('journey did not start')
     expect(journey.legs).toHaveLength(2)
     expect(journey.slots.every((slot) => slot.atDay > 0 && slot.atDay <= 4)).toBe(true)
+  })
+})
+
+describe('a conflict holds the road', () => {
+  it('does not advance the crossing while a conflict is open', () => {
+    const ctx = context('journey-conflict-pause')
+    startJourney(ctx, route, 'mode.coastal', 4)
+    const journey = ctx.state.narrative.journey
+    if (!journey) throw new Error('journey did not start')
+    journey.slots = []
+    ctx.state.narrative.conflict = { encounter: 'conflict.road.bandits' } as never
+
+    continueJourney(ctx)
+
+    expect(ctx.state.calendar.day).toBe(0)
+    expect(ctx.state.narrative.journey).not.toBeNull()
+  })
+
+  it('resumes the crossing when the traveller steps back from it', () => {
+    const ctx = context('journey-conflict-resume')
+    startJourney(ctx, route, 'mode.coastal', 4)
+    const journey = ctx.state.narrative.journey
+    if (!journey) throw new Error('journey did not start')
+    journey.slots = []
+    ctx.state.narrative.conflict = {
+      encounter: 'conflict.road.bandits',
+      ended: { kind: 'routed', peace: false, loot: true },
+    } as never
+
+    const left = reduce(ctx.state, { type: 'leaveConflict' }, index)
+
+    expect(left.rejected).toBeUndefined()
+    expect(left.state.narrative.conflict).toBeNull()
+    expect(left.state.player.location).toBe('dest.cyprus')
   })
 })
 

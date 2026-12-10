@@ -68,7 +68,7 @@ describe('Act I closeout content', () => {
 })
 
 describe('epilogue powers at the curtain', () => {
-  it('grants exactly one authored power per ending', () => {
+  it('is not offered until the epilogue; the curtain only closes the act', () => {
     const gate = index.dialogues.get('dlg.act1.curtain')?.nodes['gate']
     const people = gate?.choices.find((choice) => choice.id === 'name-what-you-carry')
     const road = gate?.choices.find((choice) => choice.id === 'leave-the-names')
@@ -77,8 +77,10 @@ describe('epilogue powers at the curtain', () => {
         const value = (effect as { power?: { id?: string } }).power?.id
         return value ? [value] : []
       })
-    expect(powerOf(people)).toEqual(['power.epilogue.remember-language'])
-    expect(powerOf(road)).toEqual(['power.epilogue.hold-road'])
+    // A power is offered by the epilogue, after Act V (ADR-0059). An effect here would
+    // always be skipped, so the curtain must not carry one.
+    expect(powerOf(people)).toEqual([])
+    expect(powerOf(road)).toEqual([])
     expect(index.epiloguePowers.has('power.epilogue.remember-language')).toBe(true)
     expect(index.epiloguePowers.has('power.epilogue.hold-road')).toBe(true)
   })

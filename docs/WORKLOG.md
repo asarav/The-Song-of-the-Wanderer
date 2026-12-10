@@ -6676,3 +6676,15 @@ carries these numbers per row, and the rows that were not played say why.
   of 12" and the button/the handler both stop at the same caravan-scaled number.
 - Tests: free at a source, paid at a dry stop, next-day free again, capacity ceiling. ADR-0081
   rewritten to the availability rule; `docs/design/stakes-and-provisioning.md` follows.
+
+## 2026-12-10 — Act I — close the review warnings before a playtest
+
+- `act1-curtain` no longer carries `power` effects. A power is refused until the epilogue
+  flag is set, so both choices had been silently skipping it. The curtain keeps its act and
+  ending flags and its journal entry; the two epilogue powers stay authored for the
+  epilogue (ADR-0083). The close-out test now asserts no power at the curtain.
+- A road conflict now holds the crossing: `continueJourney` stops while a conflict is open,
+  at entry and inside the loop, so a second road event cannot have its conflict swallowed.
+  `leaveConflict` resumes the crossing, so "Step back" no longer leaves a journey that no
+  command can advance (ADR-0082). Two `journey.test.ts` cases cover the pause and the resume.
+- `playtest:review` moved from 4 warnings to 0; `docs/STATUS.md` records the same.

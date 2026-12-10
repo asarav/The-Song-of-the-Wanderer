@@ -711,6 +711,9 @@ const leaveConflict: Handler = (ctx, command) => {
   if (!conflict.ended) return 'The scene has not finished.'
   ctx.events.push({ type: 'ConflictLeft', encounter: conflict.encounter })
   ctx.state.narrative.conflict = null
+  // The crossing said it pauses for a scene and then goes on. A conflict is one of
+  // those scenes: clearing it must move the road, or the journey has no control left.
+  continueJourney(ctx)
   return null
 }
 

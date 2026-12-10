@@ -2,9 +2,9 @@
 
 **Updated:** 2026-12-10 · **Phase:** M10, Egypt (M9i closed)
 
-**Health:** `pnpm check` is 49/49 gates green in about three minutes: 3,112 tests in 194 files, a **per-module**
-coverage floor for all 127 engine modules (78.18% statements, 79.38% branches, 93.58%
-functions, 79.83% lines overall) enforced inside the gate, and
+**Health:** `pnpm check` is 49/49 gates green in about three minutes: 3,114 tests in 194 files, a **per-module**
+coverage floor for all 127 engine modules (78.17% statements, 79.37% branches, 93.58%
+functions, 79.81% lines overall) enforced inside the gate, and
 `coverage:registry` fails if any engine file has no floor, the floors list a file that is gone, or
 an entry lacks its four numbers, and `.gitattributes` pins LF so a fresh checkout passes
 `format:check` under either line-ending setting,
@@ -545,8 +545,11 @@ on this tree:
 
 No delivery blocker. The branch is ready for a human Act I playtest: `pnpm check` is
 49/49 on this tree, `pnpm playtest:build` writes 36 checkpoints to `public/playtests`, and
-`playtest:review` reports 0 errors and 4 scenario-step warnings (a curtain power outside
-the epilogue and a repeated conflict step), none player-facing. M9i is closed; the open
-work above is M10 content and the named art review, not unfinished delivery. The four
-audit limits are recorded in their own section and are exceptions with reasons, not
-blockers.
+`playtest:review` reports **0 errors and 0 warnings**; its six notes are expected refusals
+already recorded (the Perilous death gate among them). The two causes of the old review
+warnings are fixed: the Act I curtain no longer offers an epilogue power that could only
+be skipped (ADR-0083), and a road conflict now holds the crossing and stepping back
+resumes it, so no road event is swallowed and no journey is left without a control
+(ADR-0082). M9i is closed; the open work above is M10 content and the named art review,
+not unfinished delivery. The four audit limits are recorded in their own section and are
+exceptions with reasons, not blockers.

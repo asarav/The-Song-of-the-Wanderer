@@ -231,6 +231,9 @@ export function startJourney(
 export function continueJourney(ctx: KernelContext): void {
   const journey = ctx.state.narrative.journey
   if (!journey) return
+  // A fight or a parley holds the road. No later slot may fire while it is open, or an
+  // authored conflict would be swallowed by one already on the screen.
+  if (ctx.state.narrative.conflict) return
   if (ctx.state.narrative.pending) return
 
   // A choice on the road can spend the last of the traveller's strength. The road does
@@ -241,6 +244,9 @@ export function continueJourney(ctx: KernelContext): void {
   }
 
   for (let guard = 0; guard < 32; guard += 1) {
+    // A slot earlier in this pass may have opened a conflict. Stop here, not at the top
+    // of the call, or a second event that day would be swallowed by the first one.
+    if (ctx.state.narrative.conflict) return
     // Pay a boundary before the scene on the same day. The leg is a road expense,
     // not a scene cost, and the player should see the supplies already spent. A
     // leg's supplies are paid when that leg begins: the current leg's last day.

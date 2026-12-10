@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
+import { conflictMoveOrder } from '../src/engine/conflict'
 import type { ContentIndex } from '../src/engine/content'
 import { reduce, type Command } from '../src/engine/kernel'
 import { PERSONAS, runLongRun } from '../src/engine/qa'
@@ -39,7 +40,30 @@ function travelState(index: ContentIndex): GameState {
   expect(travelled.rejected).toBeUndefined()
   state = travelled.state
 
-  for (let guard = 0; guard < 40; guard += 1) {
+  // A road conflict pauses the crossing (ADR-0082), so this helper resolves it the way
+  // a player does before it answers the scenes after it.
+  for (let guard = 0; guard < 60; guard += 1) {
+    const conflict = state.narrative.conflict
+    if (conflict) {
+      if (conflict.ended) {
+        const left = reduce(state, { type: 'leaveConflict' }, index)
+        if (left.rejected) break
+        state = left.state
+        continue
+      }
+      const def = index.conflicts.get(conflict.encounter)
+      if (!def) break
+      let next: GameState | null = null
+      for (const move of conflictMoveOrder(state, def, state.narrative.wild?.place ?? null)) {
+        const attempt = reduce(state, { type: 'conflictMove', move }, index)
+        if (attempt.rejected) continue
+        next = attempt.state
+        break
+      }
+      if (!next) break
+      state = next
+      continue
+    }
     if (!state.narrative.pending) break
     const pending = state.narrative.pending
     const dialogue = index.dialogues.get(pending.dialogue)

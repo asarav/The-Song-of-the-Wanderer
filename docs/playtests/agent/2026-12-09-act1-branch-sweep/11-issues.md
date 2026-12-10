@@ -137,3 +137,18 @@ plays three work → grain → rest rounds (13 steps) to health 5 and 3 silver, 
 and `ui:a11y` **0 problems** on 126 surfaces (2,162 controls, 88 images, 6,590 text pairs,
 14,496 forced-state pairs, 2,282 indicators, 1,826 Tab stops). `docs:check` reports 0 problems and
 `playtest:build` writes 36 checkpoints.
+
+## Correction — 2026-12-10 (playtest gate)
+
+The C22 closure above over-claimed the power half. The two `power` effects in
+`dlg.act1.curtain` were removed: the power engine refuses a power until the Act V
+epilogue flag is set, so every Act I choice silently skipped its effect. The curtain now
+grants only the act and ending flags and its journal entry; both epilogue powers remain
+authored for their own act (ADR-0083). `act1-closeout.test.ts` now asserts the curtain
+carries no power.
+
+Two road defects found while clearing the review warnings are fixed (ADR-0082): a
+conflict now holds the crossing, and stepping back from it resumes the crossing. Before,
+the road could advance under an open conflict (a second road event's conflict was
+skipped) and a conflict could leave the journey with no control that advances it.
+`playtest:review` now reports 0 errors and 0 warnings.
