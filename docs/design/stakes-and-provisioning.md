@@ -49,6 +49,23 @@ the next leg. Food at zero while grain remains is a reserve state, and the inter
 so. The design's §21 exclusion on per-step meters still holds; the road's middle ground
 is one health bar and two day-counts, not a survival sim.
 
+## Where water comes from
+
+Water is not a trade good; water access is a property of the stop. Every destination
+declares `waterAccess`: a named river, well, spring or coast, or an explicit dry marker
+with a note. At a stop with a source, the first waterskin of each day is free. Every
+further skin that day is bought from a seller for 1 shekel. At a dry stop there is no
+free skin: every skin costs 1 shekel, and the market note says why. Mycenae is the Act 1
+dry stop. Food stays at 2 shekels a day.
+
+Food and Water are their own bucket. They are day-counts, not minas, and they never take
+space in the cargo hold. Their shared limit is `supplyCapacity(state)` in
+`src/engine/world/survival.ts`: six tenths of the caravan's hold, rounded, and never
+above the schema's 12-day ceiling. At the starting 20 minas that is 12 days; a smaller
+caravan carries fewer spare days. The market shows the same number it enforces (“water 5
+of 12”) and blocks the draw at it. The free skin is a daily trickle, so a long crossing
+still needs bought skins or days spent waiting.
+
 ## Why failure is a return
 
 The period gives the failure a shape: a roadside shrine, a votive bowl, a lamp kept by
@@ -62,7 +79,8 @@ the slice does not yet contain.
 - `STAMINA_MAX` in `src/engine/state/schema.ts`
 - `exertionOf` default in `src/engine/world/routes.ts`
 - per-mode `exertion` in the route content
-- `spendSupplies` and the `good.grain` reserve rule in `src/engine/world/survival.ts`
+- `spendSupplies`, `supplyCapacity` and the `good.grain` reserve rule in
+  `src/engine/world/survival.ts`
 - `rest` restores `days × 2` and spends `ceil(days / 2)` Food and Water in
   `src/engine/kernel/reduce.ts`; a three-day rest is +6 health for 2 of each supply
 - collapse restores 2 and costs 2 days in `src/engine/narrative/journey.ts`

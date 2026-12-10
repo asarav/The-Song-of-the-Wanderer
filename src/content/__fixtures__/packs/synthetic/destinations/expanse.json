@@ -4,6 +4,10 @@
   "kind": "camp",
   "size": "large",
   "region": "region.synthetic.expanse",
+  "waterAccess": {
+    "kind": "dry",
+    "note": "The salt pans have no public water; a seller fills every skin."
+  },
   "intro": "A test fixture settlement beside shallow pans, reached by no shipped route.",
   "cultures": ["culture.synthetic.expanse"],
   "languages": ["lang.synthetic.thal"],

@@ -8,6 +8,7 @@
   "art": "art.knossos.hero",
   "region": "region.aegean",
   "intro": "The palace is not one building. It is a worked hill: courts inside courts, stairs that turn back on themselves, storerooms with jars taller than a man, and a throne room that keeps the cold of the earth. \n\nThe administration is Mycenaean now, or the people who write the tablets are. They count sheep, wool, oil and chariot wheels in a script that is legible to a mainland scribe and opaque to everyone else. The old rooms do not care who is counting. In the town below, a wool factor is arguing with a shepherd in two languages and losing in both.",
+  "waterAccess": { "kind": "well", "name": "the wells of the town" },
   "languages": ["lang.mycenean-greek"],
   "mapPosition": {
     "x": 58.06,
@@ -61,6 +62,11 @@
   "market": {
     "priceModifier": 1,
     "goods": [
+      {
+        "item": "good.grain",
+        "basePrice": 4,
+        "stock": 14
+      },
       {
         "item": "good.olive-oil",
         "basePrice": 6,

@@ -8,6 +8,7 @@
   "art": "art.pylos.hero",
   "region": "region.aegean",
   "intro": "The palace sits inland from a bay that is almost a lake, on a ridge above olive trees and a road that turns before it reaches the sea. From the gate you can see the whole Messenian plain; from the archive you can see only the next tablet. The kingdom is small and carefully counted. Oil, perfume, wool, bronze and barley move through storerooms that smell of clay and cedar. A scribe writes down a flock of sheep while the shepherd waits, and neither of them thinks this is strange. \n\nAt the harbor below, a ship from Knossos is unloading. The master says the crossing was easy. The man beside him does not look up.",
+  "waterAccess": { "kind": "spring", "name": "the spring above the bay" },
   "languages": ["lang.mycenean-greek"],
   "mapPosition": {
     "x": 52.66,
@@ -62,7 +63,7 @@
       "id": "act.pylos.archive",
       "name": "The record room",
       "kind": "archive",
-      "description": "Rows of clay tablets set in baskets, each basket tagged with a place and a month. A scribe reads with a stylus in one hand.",
+      "description": "Rows of clay tablets set in baskets, each basket tagged with a place and a month. A scribe writes with a stylus in one hand.",
       "mapPosition": { "x": 28, "y": 58 },
       "art": "art.pylos.archive",
       "cast": ["char.pylos.echephron"]
@@ -79,6 +80,11 @@
   "market": {
     "priceModifier": 1,
     "goods": [
+      {
+        "item": "good.grain",
+        "basePrice": 4,
+        "stock": 16
+      },
       {
         "item": "good.olive-oil",
         "basePrice": 5,

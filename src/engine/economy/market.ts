@@ -77,6 +77,8 @@ export interface MarketView {
   hagglingDiscount: number
   /** One line from the local currency definition, for the header. Never a price. */
   currencyNote: string | null
+  /** The water a traveller can reach here, or the stop's explicit dry marker. */
+  waterAccess: DestinationDef['waterAccess']
 }
 
 export interface MarketComparisonView {
@@ -430,6 +432,7 @@ export function deriveMarket(
     currencyNote: destination.currency
       ? (index.currencies.get(destination.currency)?.note ?? null)
       : null,
+    waterAccess: destination.waterAccess,
   }
 }
 

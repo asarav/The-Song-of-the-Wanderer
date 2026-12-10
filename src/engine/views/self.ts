@@ -19,12 +19,12 @@ import {
   HONOR_BAND_LABELS,
   honorBand,
   HEALTH_MAX,
-  SUPPLY_MAX,
   type Difficulty,
   type GameState,
   type HonorBand,
   type RegardBand,
 } from '../state'
+import { supplyCapacity } from '../world'
 
 export interface SelfGoodView {
   id: string
@@ -293,7 +293,7 @@ export function deriveSelf(state: GameState, index: ContentIndex): SelfView {
     healthMax: HEALTH_MAX,
     food: state.player.food,
     water: state.player.water,
-    supplyMax: SUPPLY_MAX,
+    supplyMax: supplyCapacity(state),
     difficulty: {
       id: mode.id,
       name: mode.name,

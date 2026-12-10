@@ -8,8 +8,9 @@
   "art": "art.cyprus.arrival",
   "region": "region.cyprus",
   "beatArt": ["art.cyprus.arrival", "art.cyprus.yard", "art.cyprus.shipti", "art.cyprus.smithy"],
-  "intro": "The harbor is smaller than Ugarit's and busier in a different way. Nobody is writing anything down.\n\nCopper sits in the yard in stacks, dull where it has cooled. A woman splits ingots with a wedge and a boy carries the pieces. The houses are stone at the base and mud above, roofs of reed and earth, and the light off the white walls is a physical thing you have to turn away from.\n\nPeople speak to each other in a tongue you cannot follow. They speak to you in Akkadian, slowly, and then in gestures, and then — a clay tablet held up, a mark traced with a thumb — in a kind of writing that is not cuneiform and that nobody here will read aloud for you.\n\nThe wind is steady. Everything smells of the workshop and the sea at once.",
+  "intro": "The harbor is smaller than Ugarit's and busier in a different way. Nobody is writing down the copper.\n\nCopper sits in the yard in stacks, dull where it has cooled. A woman splits ingots with a wedge and a boy carries the pieces. The houses are stone at the base and mud above, roofs of reed and earth, and the light off the white walls is a physical thing you have to turn away from.\n\nPeople speak to each other in a tongue you cannot follow. They speak to you in Akkadian, slowly, and then in gestures, and then — a clay tablet held up, a mark traced with a thumb — in a kind of writing that is not cuneiform and that nobody here will read aloud for you.\n\nThe wind is steady. Everything smells of the workshop and the sea at once.",
   "cultures": ["culture.cyprus.harbour"],
+  "waterAccess": { "kind": "spring", "name": "the spring behind the landing" },
   "languages": ["lang.cypriot", "lang.akkadian"],
   "currency": "currency.copper-cyprus",
   "mapPosition": {

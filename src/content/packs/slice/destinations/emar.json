@@ -10,6 +10,7 @@
   "region": "region.levant",
   "intro": "The road comes down to the Euphrates through fields that have been counted for generations. Emar is a walled city on the river's bend, its mudbrick the color of the water in late afternoon. Boats work the current; carts come in from the west with wool and oil and go back with grain.\n\nAt the gate a man writes names on a tablet and another man watches him write. Neither is in a hurry. The king of Carchemish holds the Hittite peace over this province, far up the river, and Emar has a king of its own with the elders; you can hear which king a man means only by how he says it.\n\nIn the market the talk is of the river, the road and who has been called before the elders. A woman weighs silver against a stone and does not look up. The temple is close enough that the smoke of its offerings crosses the street when the wind changes.\n\nThis is not a Hattusan city. The names are local, the tablets are Akkadian, and the law is read aloud by people who have to live here afterward.",
   "cultures": ["culture.syria.emar"],
+  "waterAccess": { "kind": "river", "name": "the Euphrates" },
   "languages": ["lang.akkadian"],
   "currency": "currency.silver-levant",
   "mapPosition": {

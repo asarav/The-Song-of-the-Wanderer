@@ -8,7 +8,7 @@
 
 import { applyWildYield, resolveWildAction } from '../wild'
 import { commitCrime } from '../crime'
-import { applyHonorDeed, escapeRefusal, honorGatePasses, payHonorEscape } from '../honor'
+import { applyHonorDeed, honorDeedRecorded, recordHonorDeed, resolveHonorGate } from '../honor'
 import { lootConflict, refusalOf, resolveConflictMove, standingBand } from '@engine/conflict'
 import { characterName, createDslContent, type ContentIndex } from '../content'
 import { applyEffects } from '../dsl'
@@ -21,7 +21,7 @@ import {
   quoteSell,
   serviceOffered,
 } from '../economy'
-import { expireContracts } from '../contracts'
+import { abandonContract, expireContracts } from '../contracts'
 import { resolveChoice, startDialogue } from '../narrative'
 import { continueJourney, startJourney } from '../narrative'
 import {
@@ -35,11 +35,13 @@ import {
 } from '../narrative'
 import { RngCursor } from '../rng'
 import { blockingGate, expireObligations } from '../society'
-import { bodyOf, cloneState, runOver, SUPPLY_MAX, type GameState } from '../state'
+import { bodyOf, cloneState, runOver, type GameState } from '../state'
 import { advanceDaysLearning } from '../culture'
 import {
   exertionOf,
   foodReserve,
+  FREE_WATER_FLAG,
+  freeWaterReady,
   journeyFare,
   performSurvivalAction,
   plannedDays,
@@ -48,6 +50,7 @@ import {
   routeProblem,
   routeTolls,
   spendSupplies,
+  supplyCapacity,
 } from '../world'
 import {
   COMMAND_SCHEMAS,
@@ -243,6 +246,16 @@ const book: Handler = (ctx, command) => {
   return null
 }
 
+/** Set down an open contract and apply its authored failure consequences. */
+const abandonContractCommand: Handler = (ctx, command) => {
+  if (command.type !== 'abandonContract') return 'Wrong command.'
+  const def = ctx.content.contract(command.contract)
+  if (!def) return 'That contract is not in the content.'
+  if (!abandonContract(ctx, command.contract)) return 'That contract is not open.'
+  applyEffects(def.onFail ?? [], ctx)
+  return null
+}
+
 /** Give up a booked place on purpose. The fare is forfeited; the record is cleared. */
 const giveUpBooking: Handler = (ctx, command) => {
   if (command.type !== 'giveUpBooking') return 'Wrong command.'
@@ -259,17 +272,14 @@ const giveUpBooking: Handler = (ctx, command) => {
   return null
 }
 
-const advanceTime: Handler = (ctx, command) => {
-  if (command.type !== 'advanceTime') return 'Wrong command.'
-  if (!Number.isInteger(command.days) || command.days < 0 || command.days > MAX_JUMP_DAYS) {
-    return 'Time cannot pass that way.'
-  }
-  const blocked = guardTravel(ctx)
-  if (blocked) return blocked
-  if (command.days === 0) return null
-
-  advanceDaysLearning(ctx, command.days)
-  ctx.events.push({ type: 'TimeAdvanced', days: command.days, day: ctx.state.calendar.day })
+/**
+ * The clock and everything an ordinary day brings: learning, bookings, promises,
+ * obligations, contracts, generations, the director, and a town's shade and water.
+ * One implementation, so a day taken as a debt is the same day as any other.
+ */
+function passDays(ctx: KernelContext, days: number): void {
+  advanceDaysLearning(ctx, days)
+  ctx.events.push({ type: 'TimeAdvanced', days, day: ctx.state.calendar.day })
   settleBooking(ctx)
   expirePromises(ctx)
   expireObligations(ctx)
@@ -283,6 +293,18 @@ const advanceTime: Handler = (ctx, command) => {
   if (ctx.index.destinations.has(ctx.state.player.location)) {
     applyEffects([{ treatment: 'town' }], ctx)
   }
+}
+
+const advanceTime: Handler = (ctx, command) => {
+  if (command.type !== 'advanceTime') return 'Wrong command.'
+  if (!Number.isInteger(command.days) || command.days < 0 || command.days > MAX_JUMP_DAYS) {
+    return 'Time cannot pass that way.'
+  }
+  const blocked = guardTravel(ctx)
+  if (blocked) return blocked
+  if (command.days === 0) return null
+
+  passDays(ctx, command.days)
   return null
 }
 
@@ -294,9 +316,18 @@ const rest: Handler = (ctx, command) => {
   const blocked = guardTravel(ctx)
   if (blocked) return blocked
   const provisions = Math.max(1, Math.ceil(command.days / 2))
-  if (foodReserve(ctx.state) < provisions || ctx.state.player.water < provisions) {
+  const short = foodReserve(ctx.state) < provisions || ctx.state.player.water < provisions
+  /*
+   * A traveller who has collapsed in a settlement is taken in: with nothing to eat, one
+   * day's rest still returns one reserve, so zero health is never a dead end where the run
+   * is still alive (Perilous ends the run before this command is reached). With provisions
+   * in hand, rest works as normal.
+   */
+  const collapsed = short && ctx.state.player.health === 0
+  if (short && ctx.state.player.health > 0) {
     return 'You do not have the provisions to rest that long.'
   }
+  if (collapsed && command.days !== 1) return 'You can only lie up a day at a time.'
 
   advanceDaysLearning(ctx, command.days)
   ctx.events.push({ type: 'TimeAdvanced', days: command.days, day: ctx.state.calendar.day })
@@ -311,16 +342,22 @@ const rest: Handler = (ctx, command) => {
   // Rest is the only command that restores the one health track, and it now draws on
   // the same food and water a passage does. The healing keeps its authored pace; the
   // price is what makes a long rest a choice rather than a free reset.
-  applyEffects([{ health: command.days * 2 }], ctx)
-  spendSupplies(ctx, { food: provisions, water: provisions }, 'rest')
+  applyEffects([{ health: collapsed ? 1 : command.days * 2 }], ctx)
+  if (!collapsed) spendSupplies(ctx, { food: provisions, water: provisions }, 'rest')
   applyEffects([{ treatment: 'rest' }, { treatment: 'town' }], ctx)
   return null
 }
 
+/** The kinds of place that offer a day's paid work: a quay, a market or a workshop. */
+const WORK_PLACES = ['harbour', 'market', 'workshop']
+
 /**
- * A day's labour at the harbor. The fallback that keeps a broke traveller from being
- * stranded: three shekels, one day, one reserve. It is not a career, and it cannot be
- * done when there is no harbor or no strength left.
+ * A day's labour. The fallback that keeps a broke traveller from being stranded: three
+ * shekels, one day, one reserve. A quay, a market and a workshop all hire; every
+ * destination has at least one, so no settlement is a dead end for an empty purse.
+ *
+ * The work never takes the last reserve. A traveller at one health can still earn a
+ * meal, and a long day cannot kill the way a bad road can.
  */
 const work: Handler = (ctx, command) => {
   if (command.type !== 'work') return 'Wrong command.'
@@ -330,8 +367,8 @@ const work: Handler = (ctx, command) => {
   const blocked = guardTravel(ctx)
   if (blocked) return blocked
   const destination = ctx.index.destinations.get(ctx.state.player.location)
-  if (!destination?.places.some((place) => place.kind === 'harbour')) {
-    return 'There is no harbor work here.'
+  if (!destination?.places.some((place) => WORK_PLACES.includes(place.kind))) {
+    return 'There is no work here.'
   }
   if (ctx.state.player.health < command.days) {
     return 'You do not have the strength for that many days of work.'
@@ -347,7 +384,8 @@ const work: Handler = (ctx, command) => {
   }
   advanceGenerations(ctx)
   runDirector(ctx)
-  applyEffects([{ money: command.days * 3 }, { health: -command.days }], ctx)
+  const spent = Math.min(command.days, Math.max(0, ctx.state.player.health - 1))
+  applyEffects([{ money: command.days * 3 }, { health: -spent }], ctx)
   applyEffects([{ treatment: 'town' }], ctx)
   return null
 }
@@ -511,11 +549,24 @@ const provision: Handler = (ctx, command) => {
   if (!market) return 'There is no market here.'
   const shut = marketRefusal(ctx)
   if (shut) return shut
+  const destination = ctx.index.destinations.get(ctx.state.player.location)
+  if (!destination) return 'You are not in a market.'
 
   const current = command.supply === 'food' ? ctx.state.player.food : ctx.state.player.water
-  if (current + command.quantity > SUPPLY_MAX) return 'You cannot carry more than twelve days.'
+  const capacity = supplyCapacity(ctx.state)
+  if (current + command.quantity > capacity) {
+    return `You cannot carry more than ${capacity} days.`
+  }
+  // A stop with public water fills one skin a day for nothing. A dry stop has only a
+  // seller, so every skin costs 1 shekel there; extra skins at a watered stop cost too.
+  const free =
+    command.supply === 'water' &&
+    destination.waterAccess.kind !== 'dry' &&
+    freeWaterReady(ctx.state)
+      ? Math.min(1, command.quantity)
+      : 0
   const unit = command.supply === 'food' ? 2 : 1
-  const cost = unit * command.quantity
+  const cost = unit * (command.quantity - free)
   if (ctx.state.player.money < cost) {
     return command.supply === 'food'
       ? 'You cannot pay for that much food.'
@@ -526,6 +577,7 @@ const provision: Handler = (ctx, command) => {
     [
       { money: -cost },
       command.supply === 'food' ? { food: command.quantity } : { water: command.quantity },
+      ...(free > 0 ? [{ flag: { name: FREE_WATER_FLAG, value: ctx.state.calendar.day } }] : []),
     ],
     ctx,
   )
@@ -689,7 +741,9 @@ const honorDeed: Handler = (ctx, command) => {
   if (command.type !== 'honorDeed') return 'Wrong command.'
   const entry = ctx.content.honor(command.entry)
   if (!entry || entry.kind !== 'deed') return 'That deed is not in the content.'
+  if (honorDeedRecorded(ctx.state, entry.id)) return 'That deed has already been done.'
   const applied = applyHonorDeed(ctx.state, entry, command.caught)
+  recordHonorDeed(ctx.state, entry.id)
   ctx.events.push({ type: 'HonorDeed', entry: entry.id, honor: applied.honor })
   if (applied.witness) {
     ctx.events.push({ type: 'HonorWitnessed', entry: entry.id, faction: applied.witness.faction })
@@ -701,21 +755,16 @@ const honorGate: Handler = (ctx, command) => {
   if (command.type !== 'honorGate') return 'Wrong command.'
   const gate = ctx.content.honor(command.gate)
   if (!gate || gate.kind !== 'gate') return 'That gate is not in the content.'
-  const key = `honor.gate.${gate.id}`
-  if (ctx.state.player.flags[key]) return 'That gate is already open.'
-  if (honorGatePasses(ctx.state, gate)) {
-    ctx.state.player.flags[key] = 'honor'
-    ctx.events.push({ type: 'HonorGatePassed', gate: gate.id, via: 'honor' })
-    return null
+  const outcome = resolveHonorGate(ctx.state, gate, command.escape)
+  if (!outcome.opened) {
+    if (outcome.reason === 'that gate is already open') return 'That gate is already open.'
+    if (outcome.reason === 'honor is not enough here')
+      return 'You are not held in honor enough here.'
+    if (outcome.reason.startsWith('no escape ')) return 'That is not an authored way around.'
+    return outcome.reason
   }
-  if (!command.escape) return 'You are not held in honor enough here.'
-  const escape = gate.escapes.find((entry) => entry.id === command.escape)
-  if (!escape) return 'That is not an authored way around.'
-  const refusal = escapeRefusal(ctx.state, escape)
-  if (refusal) return refusal
-  payHonorEscape(ctx.state, escape)
-  ctx.state.player.flags[key] = escape.kind
-  ctx.events.push({ type: 'HonorGatePassed', gate: gate.id, via: escape.kind })
+  if (outcome.days > 0) passDays(ctx, outcome.days)
+  ctx.events.push({ type: 'HonorGatePassed', gate: gate.id, via: outcome.via })
   return null
 }
 
@@ -775,6 +824,7 @@ export const COMMAND_REGISTRY: Record<CommandType, CommandDefinition> = {
   explore: { schema: COMMAND_SCHEMAS.explore, run: explore },
   book: { schema: COMMAND_SCHEMAS.book, run: book },
   giveUpBooking: { schema: COMMAND_SCHEMAS.giveUpBooking, run: giveUpBooking },
+  abandonContract: { schema: COMMAND_SCHEMAS.abandonContract, run: abandonContractCommand },
   buy: { schema: COMMAND_SCHEMAS.buy, run: buy },
   sell: { schema: COMMAND_SCHEMAS.sell, run: sell },
   provision: { schema: COMMAND_SCHEMAS.provision, run: provision },

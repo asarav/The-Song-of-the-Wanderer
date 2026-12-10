@@ -11,7 +11,7 @@
 
 import { act, cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { afterEach, beforeAll, describe, expect, it } from 'vitest'
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 
 import { createInitialState } from '@engine/state'
 import { useGameStore } from '@store/gameStore'
@@ -48,6 +48,33 @@ function standInTheMarket(): void {
 }
 
 describe('the map reading sheets', () => {
+  it('uses a row to choose a quantity and never to buy', async () => {
+    standInTheMarket()
+    render(<App />)
+    const user = userEvent.setup()
+
+    await user.click(screen.getByRole('button', { name: /trade at the market/i }))
+    const sheet = document.querySelector('[aria-labelledby="market-title"]')
+    const row = sheet?.querySelector('tbody tr')
+    if (!row) throw new Error('the market rendered no row')
+    const input = row.querySelector<HTMLInputElement>('input.trade-qty')
+    if (!input) throw new Error('the row has no quantity field')
+    const before = useGameStore.getState().state?.player.money
+
+    await user.click(row.querySelector('td.goods-cell small')!)
+
+    expect(document.activeElement).toBe(input)
+    expect(useGameStore.getState().state?.player.money).toBe(before)
+    expect(row.className).toContain('selected')
+    // The explicit Buy control is still the only way to spend.
+    expect(row.querySelector('button')?.textContent).toBe('Buy')
+
+    // The explicit control is the only thing that spends.
+    const beforeBuy = useGameStore.getState().state?.player.money ?? 0
+    await user.click(row.querySelector('button')!)
+    expect(useGameStore.getState().state?.player.money).toBeLessThan(beforeBuy)
+  })
+
   it('says the hold is full on every row and keeps the refusal reason', async () => {
     useGameStore.getState().start({ seed: 'market-full' })
     const state = useGameStore.getState().state
@@ -70,6 +97,18 @@ describe('the map reading sheets', () => {
     expect(sheet?.textContent).toContain('Hold: 6 of 6 minas used')
     expect(sheet?.textContent).toContain('hold full')
 
+    // A full-hold row still selects and focuses; its Buy stays refused and no silver moves.
+    const row = sheet?.querySelector('tbody tr')
+    const input = row?.querySelector<HTMLInputElement>('input.trade-qty')
+    const buy = row?.querySelector<HTMLButtonElement>('button')
+    if (!row || !input || !buy) throw new Error('the full market rendered no row controls')
+    const purse = useGameStore.getState().state?.player.money
+    await user.click(row.querySelector('td.goods-cell small')!)
+    expect(document.activeElement).toBe(input)
+    expect(row.className).toContain('selected')
+    expect(buy.disabled).toBe(true)
+    expect(useGameStore.getState().state?.player.money).toBe(purse)
+
     act(() => {
       useGameStore.getState().dispatch({ type: 'buy', item: 'good.grain', quantity: 1 })
     })
@@ -77,6 +116,87 @@ describe('the map reading sheets', () => {
       'Your cargo cannot hold that much (6 of 6 used).',
     )
     expect(screen.getByText(/Your cargo cannot hold that much/).getAttribute('role')).toBe('status')
+  })
+
+  it('switches one price and one action between Buy and Sell', async () => {
+    standInTheMarket()
+    const state = useGameStore.getState().state
+    if (!state) throw new Error('the seeded run did not start')
+    state.player.money = 40
+    state.player.inventory = [{ item: 'good.grain', quantity: 2 }]
+    render(<App />)
+    const user = userEvent.setup()
+
+    await user.click(screen.getByRole('button', { name: /trade at the market/i }))
+    const sheet = document.querySelector('[aria-labelledby="market-title"]')
+    if (!sheet) throw new Error('the market sheet did not render')
+    const mode = sheet.querySelector('.market-mode')
+    const [buyMode, sellMode] = [...(mode?.querySelectorAll('button') ?? [])]
+    if (!buyMode || !sellMode) throw new Error('the market mode switch did not render')
+    const headers = () => [...sheet.querySelectorAll('thead th')].map((th) => th.textContent)
+
+    expect(buyMode.getAttribute('aria-pressed')).toBe('true')
+    expect(sellMode.getAttribute('aria-pressed')).toBe('false')
+    expect(headers()).toContain('Buy')
+    expect(headers()).not.toContain('Sell')
+    expect(headers()).not.toContain('Gain / loss')
+    expect(sheet.querySelector('.market-gain')).toBeNull()
+    expect(
+      [...sheet.querySelectorAll('button.market-action')].every(
+        (button) => button.textContent === 'Buy',
+      ),
+    ).toBe(true)
+    const buyRow = sheet.querySelector('tbody tr')
+    const buyMax = buyRow?.querySelector<HTMLInputElement>('input.trade-qty')?.max
+    const buyPrice = buyRow?.querySelector('.market-price')?.textContent
+    expect(buyPrice).toBe('4 shekels')
+    expect(buyRow?.querySelector('.good-weight')?.textContent).toMatch(/\d+ mina/)
+
+    // The switch, then the supply strip, then the table: the DOM order is the Tab order.
+    const food = screen.getByRole('button', { name: /Buy a day of food/ })
+    const water = screen.getByRole('button', { name: /Draw water/ })
+    expect(buyMode.tabIndex).not.toBe(-1)
+    expect(
+      buyMode.compareDocumentPosition(sellMode) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
+    expect(sellMode.compareDocumentPosition(food) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(food.compareDocumentPosition(water) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(
+      water.compareDocumentPosition(sheet.querySelector('.market-table')!) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
+
+    await user.click(sellMode)
+    expect(buyMode.getAttribute('aria-pressed')).toBe('false')
+    expect(sellMode.getAttribute('aria-pressed')).toBe('true')
+    expect(headers()).toContain('Sell')
+    expect(headers()).not.toContain('Buy')
+    expect(headers()).toContain('Gain / loss')
+    expect(sheet.querySelector('.market-gain')).toBeTruthy()
+    expect(
+      [...sheet.querySelectorAll('button.market-action')].every(
+        (button) => button.textContent === 'Sell',
+      ),
+    ).toBe(true)
+    const sellRow = sheet.querySelector('tbody tr')
+    const sellMax = sellRow?.querySelector<HTMLInputElement>('input.trade-qty')?.max
+    const sellPrice = sellRow?.querySelector('.market-price')?.textContent
+    expect(sellMax).not.toBe(buyMax)
+    expect(sellPrice).toBe('3 shekels')
+    const beforeSale = useGameStore.getState().state?.player.money ?? 0
+    await user.click(sellRow!.querySelector('button.market-action')!)
+    expect(useGameStore.getState().state?.player.money).toBe(beforeSale + 3)
+
+    const supply = sheet.querySelector('.market-supply')
+    const table = sheet.querySelector('.market-table')
+    if (!supply || !table) throw new Error('the supply strip or table did not render')
+    expect(supply.compareDocumentPosition(table) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(supply.textContent).toContain('Draw water · free')
+    expect(supply.textContent).toContain('Water is free here, one skin a day from the town wells')
+
+    await user.click(buyMode)
+    expect(headers()).not.toContain('Gain / loss')
+    expect(sheet.querySelector('.market-gain')).toBeNull()
   })
 
   it('closes the market when another place opens, and does not reopen on the way back', async () => {
@@ -115,6 +235,141 @@ describe('the empty Roads sheet', () => {
     useGameStore.setState({ state, screen: 'map' })
     render(<Roads onClose={() => undefined} />)
     expect(screen.getByText(/Ask Tiro, the shipmaster, at the harbor/)).toBeTruthy()
+  })
+})
+
+describe('the Roads comparison', () => {
+  it('marks ready and short requirements, keeps one close and one way back', async () => {
+    const state = createInitialState({ seed: 'roads-compare', location: 'dest.ugarit' })
+    state.narrative.pending = null
+    state.knowledge.knownRoutes = ['route.ugarit-cyprus']
+    state.knowledge.knownDestinations = ['dest.ugarit', 'dest.cyprus']
+    state.player.flags['met.tiro'] = true
+    state.player.capacity = 2
+    useGameStore.setState({ state, screen: 'map', travelRoute: 'route.ugarit-cyprus' })
+    const onClose = vi.fn()
+    render(<Roads onClose={onClose} />)
+    const user = userEvent.setup()
+
+    const row = document.querySelector(
+      '.service-card[data-service="service.ugarit.merchant-sailing"]',
+    )
+    if (!row) throw new Error('the merchant sailing did not render as a comparison row')
+    expect(row.textContent).toContain('Fare short 8 shekels')
+    expect(row.textContent).toContain('Hold 0 of 2')
+    expect(row.querySelectorAll('.fit-chip.is-ready').length).toBeGreaterThan(0)
+    expect(row.querySelectorAll('.fit-chip.is-short').length).toBeGreaterThan(0)
+    expect(row.querySelector<HTMLButtonElement>('.route-go')?.disabled).toBe(true)
+
+    await user.click(screen.getByRole('button', { name: 'Close roads' }))
+    expect(onClose).toHaveBeenCalledTimes(1)
+    await user.click(screen.getByRole('button', { name: /Other roads/ }))
+    expect(screen.getByRole('heading', { name: 'Roads you know' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Close roads' })).toBeTruthy()
+  })
+
+  it('names a land booking as joining the caravan, not boarding a boat', () => {
+    const state = createInitialState({ seed: 'roads-land-booking', location: 'dest.byblos' })
+    state.narrative.pending = null
+    state.knowledge.knownRoutes = ['route.byblos-kadesh']
+    state.knowledge.knownDestinations = ['dest.byblos', 'dest.kadesh']
+    state.narrative.booking = {
+      service: 'service.byblos.caravan',
+      route: 'route.byblos-kadesh',
+      mode: 'mode.caravan',
+      owner: 'faction.ugarit.merchants',
+      departureDay: 0,
+      farePaid: 8,
+    }
+    useGameStore.setState({ state, screen: 'map', travelRoute: 'route.byblos-kadesh' })
+    render(<Roads onClose={() => undefined} />)
+
+    expect(screen.getByRole('button', { name: 'Join the caravan' })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Board the boat' })).toBeNull()
+  })
+
+  it('gives every way row a distinct accessible name tied to its way and destination', () => {
+    const state = createInitialState({ seed: 'roads-names', location: 'dest.byblos' })
+    state.narrative.pending = null
+    state.knowledge.knownRoutes = ['route.byblos-kadesh']
+    state.knowledge.knownDestinations = ['dest.byblos', 'dest.kadesh']
+    useGameStore.setState({ state, screen: 'map', travelRoute: 'route.byblos-kadesh' })
+    render(<Roads onClose={() => undefined} />)
+
+    const rows = [...document.querySelectorAll('.route-choice')]
+    expect(rows).toHaveLength(5)
+    const aboutNames = rows.map((row) =>
+      row.querySelector('.route-choice-more summary')?.getAttribute('aria-label'),
+    )
+    const actionNames = rows.map((row) =>
+      row.querySelector('.route-go')?.getAttribute('aria-label'),
+    )
+    expect(new Set(aboutNames).size).toBe(rows.length)
+    expect(new Set(actionNames).size).toBe(rows.length)
+    for (const name of aboutNames) {
+      expect(name).toContain('to Kadesh')
+    }
+    for (const name of actionNames) {
+      expect(name).toContain('Kadesh')
+    }
+  })
+
+  it('keeps a seven-way road inside one comparison and reaches every hidden way', async () => {
+    const state = createInitialState({ seed: 'roads-many', location: 'dest.ugarit' })
+    state.narrative.pending = null
+    state.knowledge.knownRoutes = ['route.ugarit-cyprus']
+    state.knowledge.knownDestinations = ['dest.ugarit', 'dest.cyprus']
+    state.player.flags['met.tiro'] = true
+    useGameStore.setState({ state, screen: 'map', travelRoute: 'route.ugarit-cyprus' })
+    render(<Roads onClose={() => undefined} />)
+    const user = userEvent.setup()
+
+    expect(
+      document.querySelectorAll('.route-compare-list:not(.route-compare-more) .route-choice'),
+    ).toHaveLength(4)
+    const details = document.querySelector<HTMLDetailsElement>('.route-more-ways')
+    const summary = details?.querySelector('summary')
+    if (!details || !summary) throw new Error('the Other ways disclosure did not render')
+    expect(summary.textContent).toContain('Other ways (3)')
+    const hiddenRows = [...details.querySelectorAll('.route-choice')]
+    expect(hiddenRows).toHaveLength(3)
+    const label = summary.getAttribute('aria-label') ?? ''
+    for (const row of hiddenRows) {
+      const name = row.querySelector('strong')?.textContent ?? ''
+      expect(label).toContain(name)
+      expect(row.querySelector('.route-go')?.getAttribute('aria-label')).toContain(name)
+    }
+    expect(details.open).toBe(false)
+    await user.click(summary)
+    expect(details.open).toBe(true)
+  })
+
+  it('shows a dry stop as paid-only and takes a shekel for every skin', async () => {
+    useGameStore.getState().start({ seed: 'map-sheets-dry' })
+    const state = useGameStore.getState().state
+    if (!state) throw new Error('the seeded run did not start')
+    state.narrative.pending = null
+    state.player.location = 'dest.mycena'
+    state.player.water = 4
+    state.player.money = 10
+    useGameStore.setState({ screen: 'map', mapDepth: 'local', placeId: 'act.mycena.market' })
+    render(<App />)
+    const user = userEvent.setup()
+
+    await user.click(screen.getByRole('button', { name: /trade at the market/i }))
+    const supply = document.querySelector('.market-supply')
+    if (!supply) throw new Error('the supply strip did not render')
+    expect(supply.textContent).toContain('no public well')
+    expect(supply.textContent).toContain('Every waterskin costs 1 shekel')
+
+    const fill = screen.getByRole('button', { name: 'Fill a waterskin · 1s' })
+    await user.click(fill)
+    expect(useGameStore.getState().state?.player.money).toBe(9)
+    expect(useGameStore.getState().state?.player.water).toBe(5)
+
+    await user.click(screen.getByRole('button', { name: 'Fill a waterskin · 1s' }))
+    expect(useGameStore.getState().state?.player.money).toBe(8)
+    expect(useGameStore.getState().state?.player.water).toBe(6)
   })
 })
 

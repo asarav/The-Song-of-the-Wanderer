@@ -8,6 +8,7 @@
   "art": "art.byblos.hero",
   "region": "region.levant",
   "intro": "The harbor is older than the warehouses around it. Cedar lies in long stacks under reed matting, and the smell of cut timber follows the street up from the water. A temple terrace looks down on the roofs; below it, porters move between the mole and the yards without ever quite getting in one another's way. This is a town that has been written to by kings for longer than it has been ruled by any one of them. The Egyptian names on old jars are not history here; they are the ordinary furniture of a port that has learned to keep several accounts of itself.\n\nAt the landing a clerk asks where you have come from, writes the answer, and asks again in Akkadian, testing which answer you mean.",
+  "waterAccess": { "kind": "spring", "name": "the spring above the town" },
   "languages": ["lang.canaanite", "lang.akkadian"],
   "mapPosition": {
     "x": 74.45,

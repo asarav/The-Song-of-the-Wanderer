@@ -814,6 +814,21 @@ export const LocalWaterSchema = z
   .strict()
 
 /**
+ * The public water a traveller can reach at a stop, or an explicit dry marker.
+ *
+ * `localMap.water` is drawing, not access: a sea is not a drinking source and a river on
+ * the sketch does not say whether a stranger may fill a skin. Access is declared here, so
+ * a stop can be dry without the engine guessing from its picture.
+ */
+export const WaterAccessSchema = z.discriminatedUnion('kind', [
+  z
+    .object({ kind: z.enum(['river', 'well', 'spring', 'coast']), name: z.string().min(1) })
+    .strict(),
+  z.object({ kind: z.literal('dry'), note: z.string().min(1) }).strict(),
+])
+export type WaterAccess = z.infer<typeof WaterAccessSchema>
+
+/**
  * One destination's content in one region phase. A destination without phase states keeps
  * its flat fields, so existing content is not ported twice.
  */
@@ -882,6 +897,8 @@ export const DestinationSchema = z
      * ford needs its river. Omitted only for a place with no water in its quarter.
      */
     localMap: z.object({ water: LocalWaterSchema }).strict().optional(),
+    /** The water a traveller may actually reach here. Required: no stop is silently dry. */
+    waterAccess: WaterAccessSchema,
     institutions: z.array(z.string()).optional(),
     cast: z.array(z.string()),
     places: z.array(PlaceSchema),

@@ -181,6 +181,7 @@ export function scaffoldFor(
         kind: 'port',
         size: 'large',
         region: 'region.levant',
+        waterAccess: { kind: 'dry', note: 'TODO: name the water a traveller can reach.' },
         intro: 'TODO: what the traveller sees first.',
         cast: [],
         places: [],

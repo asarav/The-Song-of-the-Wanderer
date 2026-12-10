@@ -8,6 +8,7 @@
   "art": "art.hattusa.hero",
   "region": "region.anatolia",
   "intro": "The road climbs for a long time before the city admits that it is there. Hattusa is a wall on a ridge, then another wall above it, then a gate with lions and a guard who has been watching the road since morning. Inside, the streets are steep and the palace is a separate weather. Scribes move between courtyards with tablets held flat; a cook argues with a soldier about barley; the temple below the citadel keeps its own bread and its own silence. \n\nEverything here is written down. That does not mean it is true, only that someone with authority wanted it remembered.",
+  "waterAccess": { "kind": "spring", "name": "the spring below the lower city" },
   "languages": ["lang.hittite", "lang.akkadian"],
   "mapPosition": {
     "x": 72.84,

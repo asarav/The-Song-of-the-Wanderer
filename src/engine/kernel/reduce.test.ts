@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { deriveScene } from '../narrative'
-import { createDslContent, type ContentIndex } from '../content'
+import { ContractSchema, createDslContent, type ContentIndex } from '../content'
 import { createInitialState } from '../state'
 import { deepFreeze } from '../state'
 import { commandNames, commandTypeOf, type Command, type CommandType } from './commands'
@@ -33,6 +33,25 @@ const conflictDef: ConflictEntity = ConflictEntitySchema.parse({
   provenance: { confidence: 'fictional', sources: [] },
 })
 const index = testContent()
+index.contracts.set(
+  'contract.test',
+  ContractSchema.parse({
+    id: 'contract.test',
+    pack: 'pack.test',
+    contentVersion: 1,
+    name: 'A test contract',
+    issuer: { kind: 'faction', id: 'faction.test' },
+    kind: 'delivery',
+    summary: 'Carry one measure of grain.',
+    goal: {
+      goods: [{ item: 'good.grain', quantity: 1 }],
+      destination: 'dest.ugarit',
+      recipient: 'char.test',
+    },
+    terms: [{ reward: 1, deadlineDays: 3 }],
+    provenance: { confidence: 'fictional', sources: [] },
+  }),
+)
 index.conflicts.set('conflict.test', conflictDef)
 const crimeDef: CrimeEntity = CrimeSchema.parse({
   id: 'crime.test',
@@ -213,6 +232,7 @@ describe('provision', () => {
     expect(food.state.player.food).toBe(5)
     expect(food.state.player.money).toBe(6)
 
+    // The first water of the day is drawn free from the town's well or river.
     const water = run(start({ food: 3, water: 3, money: 10 }), {
       type: 'provision',
       supply: 'water',
@@ -220,7 +240,60 @@ describe('provision', () => {
     })
     expect(water.rejected).toBeUndefined()
     expect(water.state.player.water).toBe(5)
-    expect(water.state.player.money).toBe(8)
+    expect(water.state.player.money).toBe(9)
+  })
+
+  it('draws one free waterskin a day, then pays a seller for more', () => {
+    const first = run(start({ water: 3, money: 10 }), {
+      type: 'provision',
+      supply: 'water',
+      quantity: 1,
+    })
+    expect(first.rejected).toBeUndefined()
+    expect(first.state.player.money).toBe(10)
+
+    const second = run(first.state, { type: 'provision', supply: 'water', quantity: 1 })
+    expect(second.rejected).toBeUndefined()
+    expect(second.state.player.money).toBe(9)
+
+    const tomorrow = run(second.state, { type: 'advanceTime', days: 1 })
+    const next = run(tomorrow.state, { type: 'provision', supply: 'water', quantity: 1 })
+    expect(next.rejected).toBeUndefined()
+    expect(next.state.player.money).toBe(9)
+  })
+
+  it('charges every skin at a dry stop, even the first of the day', () => {
+    const dry = testContent()
+    const ugarit = dry.destinations.get('dest.ugarit')
+    if (!ugarit) throw new Error('the test port is missing')
+    dry.destinations.set('dest.ugarit', {
+      ...ugarit,
+      waterAccess: { kind: 'dry', note: 'The cisterns are shut to strangers.' },
+    })
+
+    const first = run(
+      start({ water: 3, money: 10 }),
+      { type: 'provision', supply: 'water', quantity: 1 },
+      dry,
+    )
+    expect(first.rejected).toBeUndefined()
+    expect(first.state.player.money).toBe(9)
+
+    const second = run(first.state, { type: 'provision', supply: 'water', quantity: 1 }, dry)
+    expect(second.rejected).toBeUndefined()
+    expect(second.state.player.money).toBe(8)
+  })
+
+  it('caps supplies by the caravan and refuses the day past the number', () => {
+    const small = start({ capacity: 10, water: 4, money: 10 })
+    const filled = run(small, { type: 'provision', supply: 'water', quantity: 2 })
+    expect(filled.rejected).toBeUndefined()
+    expect(filled.state.player.water).toBe(6)
+    expect(filled.state.player.money).toBe(9)
+
+    expect(
+      run(filled.state, { type: 'provision', supply: 'water', quantity: 1 }).rejected?.reason,
+    ).toBe('You cannot carry more than 6 days.')
   })
 
   it('opens carried grain only when a rest runs out of Food', () => {
@@ -239,7 +312,7 @@ describe('provision', () => {
   it('refuses a full skin or a purse that cannot cover it', () => {
     expect(
       run(start({ food: 12 }), { type: 'provision', supply: 'food', quantity: 1 }).rejected?.reason,
-    ).toBe('You cannot carry more than twelve days.')
+    ).toBe('You cannot carry more than 12 days.')
     expect(
       run(start({ money: 1 }), { type: 'provision', supply: 'food', quantity: 1 }).rejected?.reason,
     ).toBe('You cannot pay for that much food.')
@@ -795,6 +868,23 @@ const commandTable: {
     reason: 'There is no such crossing.',
   },
   {
+    type: 'abandonContract',
+    state: () => {
+      const state = start()
+      state.narrative.contracts.push({
+        contract: 'contract.test',
+        status: 'open',
+        acceptedDay: 0,
+        dueDay: 3,
+        reward: 1,
+      })
+      return state
+    },
+    accepted: { type: 'abandonContract', contract: 'contract.test' },
+    rejected: { type: 'abandonContract', contract: 'contract.test' },
+    reason: 'That contract is not open.',
+  },
+  {
     type: 'giveUpBooking',
     state: () => {
       const state = start()
@@ -1066,11 +1156,54 @@ describe('a day of harbor work', () => {
     expect(result.state.calendar.day).toBe(before.calendar.day + 1)
   })
 
-  it('refuses work where there is no harbor', () => {
+  it('refuses work where there is no harbour, market or workshop', () => {
     const result = run(start({ location: 'dest.nowhere' }), { type: 'work', days: 1 })
 
-    expect(result.rejected?.reason).toBe('There is no harbor work here.')
+    expect(result.rejected?.reason).toBe('There is no work here.')
     expect(result.events).toEqual([])
+  })
+
+  it('hires an inland traveller at a market, not only at a quay', () => {
+    const before = start({ location: 'dest.cyprus', money: 0, health: 1 })
+    const result = run(before, { type: 'work', days: 1 })
+
+    expect(result.rejected).toBeUndefined()
+    expect(result.state.player.money).toBe(3)
+  })
+
+  it('still spends a reserve above the last one', () => {
+    const result = run(start({ location: 'dest.cyprus', money: 0, health: 2 }), {
+      type: 'work',
+      days: 1,
+    })
+
+    expect(result.state.player.health).toBe(1)
+  })
+
+  it('never spends the last reserve of health', () => {
+    const result = run(start({ location: 'dest.cyprus', money: 0, health: 1 }), {
+      type: 'work',
+      days: 1,
+    })
+
+    expect(result.state.player.health).toBe(1)
+  })
+})
+
+describe('a traveller who has collapsed in a settlement', () => {
+  it('rests a day without provisions and comes back with one reserve', () => {
+    const before = start({ location: 'dest.cyprus', health: 0, food: 0, water: 0 })
+    const result = run(before, { type: 'rest', days: 1 })
+
+    expect(result.rejected).toBeUndefined()
+    expect(result.state.player.health).toBe(1)
+    expect(result.state.calendar.day).toBe(before.calendar.day + 1)
+  })
+
+  it('cannot lie up for several free days', () => {
+    const result = run(start({ health: 0, food: 0, water: 0 }), { type: 'rest', days: 2 })
+
+    expect(result.rejected?.reason).toBe('You can only lie up a day at a time.')
   })
 })
 
@@ -1105,6 +1238,7 @@ describe('settled time and treatment', () => {
 describe('the command registry', () => {
   it('registers every command with a schema and a handler', () => {
     expect(commandNames()).toEqual([
+      'abandonContract',
       'advanceTime',
       'book',
       'buy',

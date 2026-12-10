@@ -16,6 +16,7 @@
   ],
   "intro": "The harbor smells of **tar, fish, wet rope**, and someone's burnt porridge. Beyond the moles the city climbs a low hill in the color of bread crust — flat roofs, a few taller rooms, and a **palace wall** keeping its own weather.\n\nCarts come down to the water between **warehouses**. A clerk argues with a sailor about the weight of a jar, and both of them are right. **Scribes** sit in the shade of the gate with their boards on their knees, and a boy sells water from a jar taller than he is.\n\nNobody hurries, and everything is being counted. The sea is on three sides of the air here; gulls take what falls. In the evening the wind turns and carries a **hymn** up from the temple, thin and deliberate, practiced rather than performed.\n\nYou have been in this harbor before. Or in one so like it that the difference does not matter yet.\n\nThe boat that crosses to Cyprus is **Tiro's**, at the mole. He will not come to you; no shipmaster ever does.",
   "cultures": ["culture.levant.coastal"],
+  "waterAccess": { "kind": "well", "name": "the town wells" },
   "languages": ["lang.akkadian", "lang.ugaritic"],
   "currency": "currency.silver-levant",
   "mapPosition": {

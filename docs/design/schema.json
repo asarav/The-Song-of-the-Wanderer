@@ -1847,6 +1847,56 @@
         {
           "type": "object",
           "properties": {
+            "honorDeed": {
+              "type": "object",
+              "properties": {
+                "entry": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "caught": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "entry"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "honorDeed"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "honorGate": {
+              "type": "object",
+              "properties": {
+                "gate": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "escape": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "gate"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "honorGate"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
             "collapse": {
               "type": "object",
               "properties": {
@@ -6180,6 +6230,51 @@
           ],
           "additionalProperties": false
         },
+        "waterAccess": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "river",
+                    "well",
+                    "spring",
+                    "coast"
+                  ]
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "kind",
+                "name"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "dry"
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "kind",
+                "note"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
         "institutions": {
           "type": "array",
           "items": {
@@ -6530,6 +6625,7 @@
         "size",
         "region",
         "intro",
+        "waterAccess",
         "cast",
         "places",
         "market",

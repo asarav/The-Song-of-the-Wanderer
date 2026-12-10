@@ -7,7 +7,8 @@
   "size": "large",
   "art": "art.kadesh.hero",
   "region": "region.levant",
-  "intro": "The tell rises above the Orontes ford in a long brown ridge, its walls following the ground rather than correcting it. Chariots are kept in the open by the north gate, wheels off, and a man is counting them aloud while a boy moves a peg for each count. Kadesh is a name that has been fought over. The treaty that ended the last war is older than most of the soldiers here, but the ford, the grain and the road north are not. Egyptian and Hittite words are both understood at the gate, and neither is spoken first. \n\nThe river is low. Everyone at the market has an opinion about what that means for the road.",
+  "intro": "The tell rises above the Orontes ford in a long brown ridge, its walls following the ground rather than correcting it. Chariots are kept in the open by the north gate, wheels off, and a man is counting them aloud while a boy moves a peg for each count. Kadesh is a name that has been fought over. The treaty that ended the last war is older than most of the soldiers here, but the ford, the grain and the road north are not. Egyptian and Hittite words are both understood at the gate, and neither is spoken first. \n\nThe ford is shallow today. Everyone at the market has an opinion about what that means for the road.",
+  "waterAccess": { "kind": "river", "name": "the Orontes" },
   "languages": ["lang.canaanite", "lang.akkadian"],
   "mapPosition": {
     "x": 75.78,

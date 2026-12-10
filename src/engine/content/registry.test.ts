@@ -79,6 +79,7 @@ function baseEntities(): RawEntityFile[] {
       kind: 'port',
       size: 'large',
       region: 'region.levant',
+      waterAccess: { kind: 'well', name: 'the town wells' },
       intro: 'A harbour city of merchants and scribes.',
       cultures: ['culture.levant.coastal'],
       languages: ['lang.akkadian'],
@@ -110,6 +111,7 @@ function baseEntities(): RawEntityFile[] {
       kind: 'port',
       size: 'small',
       region: 'region.levant',
+      waterAccess: { kind: 'coast', name: 'the landing' },
       intro: 'A copper-working harbour.',
       cast: [],
       places: [

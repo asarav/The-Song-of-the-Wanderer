@@ -10,7 +10,27 @@ import { knackHeld } from '../culture'
 import { applyEffects } from '../dsl'
 import type { KernelContext } from '../kernel'
 import type { RouteDef, RouteSegmentDef, TravelModeDef } from '../content'
-import type { GameState } from '../state'
+import { SUPPLY_MAX, type GameState } from '../state'
+
+/**
+ * How many days of one supply the caravan's skins can hold. The hold is the measure of
+ * the caravan, so a smaller party carries fewer spare days. At the starting capacity of
+ * 20 minas this is the long-standing twelve days; the schema's ceiling only bounds it.
+ */
+export function supplyCapacity(state: GameState): number {
+  return Math.min(SUPPLY_MAX, Math.max(1, Math.round(state.player.capacity * 0.6)))
+}
+
+/**
+ * The day the traveller last drew a free skin from a town's well or river. Water is not
+ * a trade good: one full skin a day is there for the taking. A seller still fills extra
+ * skins, which is what the market's 1 shekel buys.
+ */
+export const FREE_WATER_FLAG = 'supply.free-water-day'
+
+export function freeWaterReady(state: GameState): boolean {
+  return state.player.flags[FREE_WATER_FLAG] !== state.calendar.day
+}
 
 export interface SupplyCost {
   food: number

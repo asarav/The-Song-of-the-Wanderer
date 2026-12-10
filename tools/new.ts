@@ -125,6 +125,7 @@ export function fixtureScaffold(kind: NewKind, id: string): Record<string, unkno
         kind: 'camp',
         size: 'small',
         region: 'region.levant',
+        waterAccess: { kind: 'dry', note: 'A fixture camp with no public water.' },
         intro: 'A fixture camp. It exists only to exercise the schema.',
         cast: [],
         places: [],

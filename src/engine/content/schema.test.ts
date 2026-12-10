@@ -281,6 +281,7 @@ const samples: Record<EntityFolder, Record<string, unknown>> = {
     kind: 'port',
     size: 'large',
     region: 'region.test',
+    waterAccess: { kind: 'river', name: 'the test river' },
     intro: 'A harbour of merchants and scribes.',
     cast: [],
     places: [],

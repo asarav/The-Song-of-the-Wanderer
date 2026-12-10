@@ -243,6 +243,7 @@ export function testPackEntities(): RawEntityFile[] {
       size: 'large',
       region: 'region.levant',
       mapPosition: { x: 74, y: 45 },
+      waterAccess: { kind: 'well', name: 'the test well' },
       localMap: {
         water: {
           kind: 'sea',
@@ -307,6 +308,7 @@ export function testPackEntities(): RawEntityFile[] {
       size: 'small',
       region: 'region.cyprus',
       mapPosition: { x: 62, y: 50 },
+      waterAccess: { kind: 'spring', name: 'the test spring' },
       intro: 'Copper in the yard, gulls on the roof.',
       cultures: ['culture.levant.coastal'],
       languages: ['lang.akkadian'],
