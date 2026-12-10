@@ -1,11 +1,10 @@
 import { join } from 'node:path'
 import { beforeAll, describe, expect, it } from 'vitest'
 
-import { buildContentIndex, createDslContent, type ContentIndex } from '../engine/content'
-import { runEffects } from '../engine/dsl'
+import { buildContentIndex, type ContentIndex } from '../engine/content'
 import { reduce } from '../engine/kernel'
-import { RngCursor } from '../engine/rng'
-import { createInitialState } from '../engine/state'
+import type { Command } from '../engine/kernel/commands'
+import { createInitialState, type GameState } from '../engine/state'
 import { loadPacks } from '../../tools/content-lint'
 
 let index: ContentIndex
@@ -15,90 +14,85 @@ beforeAll(async () => {
   index = buildContentIndex(packs).index
 })
 
-function start(seed: string) {
-  const state = createInitialState({ seed, location: 'dest.ugarit' })
-  state.narrative.pending = null
-  state.player.reputation['faction.hattusa.court'] = 'trusted'
-  state.player.money = 10
-  return runEffects(state, [{ honor: 0 }], createDslContent(index), new RngCursor(state.rng)).state
+function play(state: GameState, command: Command) {
+  const result = reduce(state, command, index)
+  expect(result.rejected).toBeUndefined()
+  return result
 }
 
-describe('authored honor in a run', () => {
-  it('helps someone and moves honor up through the real reducer', () => {
-    const helped = reduce(
-      start('honor-reach-1'),
-      { type: 'honorDeed', entry: 'honor.help.stranger', caught: false },
-      index,
-    )
+function talk(state: GameState) {
+  return play(state, { type: 'talkTo', character: 'char.kadesh.ahat-milku' })
+}
 
-    expect(helped.rejected).toBeUndefined()
-    expect(helped.events.some((entry) => entry.event.type === 'HonorDeed')).toBe(true)
-    expect(helped.state.narrative.witness).toBeNull()
+function choose(state: GameState, choiceId: string) {
+  return play(state, { type: 'chooseChoice', choiceId })
+}
+
+describe('the authored honor hook', () => {
+  it('earns a deed and passes the gate through the reducer', () => {
+    let { state } = talk(
+      createInitialState({ seed: 'honor-hook', location: 'dest.kadesh', money: 20 }),
+    )
+    expect(state.narrative.pending?.dialogue).toBe('dlg.kadesh.ahat-milku')
+    expect(state.narrative.pending?.node).toBe('greet')
+
+    ;({ state } = choose(state, 'offer-a-hand'))
+    ;({ state } = choose(state, 'take-the-count'))
+    expect(state.player.flags['kadesh.crossing-rights.met']).toBe(true)
+
+    const deed = choose(state, 'help-the-porter')
+    state = deed.state
+    expect(deed.events.some((entry) => entry.event.type === 'HonorDeed')).toBe(true)
+    expect(state.player.honor).toBeGreaterThan(0)
+    expect(state.narrative.pending).toBeNull()
+
+    const before = state.player.money
+    const opened = talk(state)
+    state = opened.state
+    expect(state.narrative.pending?.node).toBe('close')
+    const gate = choose(state, 'pay-for-the-postern')
+    state = gate.state
+    expect(gate.events).toContainEqual(
+      expect.objectContaining({
+        event: expect.objectContaining({
+          type: 'HonorGatePassed',
+          gate: 'honor.gate.gate-watch',
+          via: 'restitution',
+        }),
+      }),
+    )
+    expect(state.player.flags['honor.gate.gate-watch']).toBe('restitution')
+    expect(state.player.money).toBe(before - 6)
+
+    // Content reads the flag: the gate that opened is a thing Ahat-milku has heard.
+    const after = talk(state)
+    expect(after.state.narrative.pending?.node).toBe('postern')
   })
 
-  it('steals, gets caught, and the faction standing drops with a witness', () => {
-    const opened = start('honor-reach-2')
-    const before = opened.player.honor
-    const stolen = reduce(
-      opened,
-      { type: 'honorDeed', entry: 'honor.steal.market', caught: true },
-      index,
+  it('does not pay the same deed twice when the scene is replayed', () => {
+    let { state } = talk(
+      createInitialState({ seed: 'honor-hook-twice', location: 'dest.kadesh', money: 20 }),
     )
+    ;({ state } = choose(state, 'offer-a-hand'))
+    ;({ state } = choose(state, 'take-the-count'))
+    ;({ state } = choose(state, 'help-the-porter'))
+    expect(state.player.honor).toBe(54)
 
-    expect(stolen.rejected).toBeUndefined()
-    expect(stolen.state.player.honor).toBeLessThan(before)
-    expect(stolen.state.player.reputation['faction.hattusa.court']).toBe('noted')
-    expect(stolen.state.narrative.witness).toMatchObject({
-      deed: 'honor.steal.market',
-      faction: 'faction.hattusa.court',
-    })
-    expect(stolen.events.some((entry) => entry.event.type === 'HonorWitnessed')).toBe(true)
-
-    // Same seed, same command: the same state and events.
-    const replay = reduce(
-      start('honor-reach-2'),
-      { type: 'honorDeed', entry: 'honor.steal.market', caught: true },
-      index,
+    // Entering again re-opens the closing node through the remembered entry.
+    state.narrative.pending = null
+    ;({ state } = talk(state))
+    expect(state.narrative.pending?.node).toBe('close')
+    const again = choose(state, 'help-the-porter')
+    state = again.state
+    expect(again.events).toContainEqual(
+      expect.objectContaining({
+        event: expect.objectContaining({
+          type: 'EffectSkipped',
+          effect: 'honorDeed',
+          reason: 'that deed has already been done',
+        }),
+      }),
     )
-    expect(JSON.stringify(replay.state)).toBe(JSON.stringify(stolen.state))
-    expect(replay.events.map((entry) => entry.event)).toEqual(
-      stolen.events.map((entry) => entry.event),
-    )
-  })
-
-  it('refuses a gate below honor, then works off a debt to pass it', () => {
-    const opened = start('honor-reach-3')
-    const refused = reduce(opened, { type: 'honorGate', gate: 'honor.gate.gate-watch' }, index)
-
-    expect(refused.rejected?.reason).toBe('You are not held in honor enough here.')
-
-    const dayBefore = opened.calendar.day
-    const passed = reduce(
-      opened,
-      {
-        type: 'honorGate',
-        gate: 'honor.gate.gate-watch',
-        escape: 'honor.gate.gate-watch.debt',
-      },
-      index,
-    )
-
-    expect(passed.rejected).toBeUndefined()
-    expect(passed.state.calendar.day).toBe(dayBefore + 3)
-    expect(passed.state.player.flags['honor.gate.honor.gate.gate-watch']).toBe('debt')
-    expect(passed.events.some((entry) => entry.event.type === 'HonorGatePassed')).toBe(true)
-  })
-
-  it('pays restitution with silver and never opens the same gate twice', () => {
-    const opened = start('honor-reach-4')
-    opened.player.honor = 100
-    const passed = reduce(opened, { type: 'honorGate', gate: 'honor.gate.gate-watch' }, index)
-
-    expect(passed.rejected).toBeUndefined()
-    expect(passed.state.player.money).toBe(10)
-    expect(passed.state.player.flags['honor.gate.honor.gate.gate-watch']).toBe('honor')
-
-    const again = reduce(passed.state, { type: 'honorGate', gate: 'honor.gate.gate-watch' }, index)
-    expect(again.rejected?.reason).toBe('That gate is already open.')
+    expect(state.player.honor).toBe(54)
   })
 })

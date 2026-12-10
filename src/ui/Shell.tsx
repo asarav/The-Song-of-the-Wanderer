@@ -50,7 +50,7 @@ function navGroupFor(screen: GameScreen): NavGroup | undefined {
 
 /** Screens stay visible but unavailable while a scene forbids them. */
 function screenAvailable(state: GameState): boolean {
-  return !state.narrative.pending
+  return !state.narrative.pending && !state.narrative.conflict
 }
 
 export function SurvivalStrip({
@@ -130,7 +130,7 @@ export function Sidebar({
 }) {
   const screen = useGameStore((s) => s.screen)
   const setScreen = useGameStore((s) => s.setScreen)
-  const setMapDepth = useGameStore((s) => s.setMapDepth)
+  const openQuarter = useGameStore((s) => s.openQuarter)
   const setMapPlace = useGameStore((s) => s.setMapPlace)
   const visitPlace = useGameStore((s) => s.visitPlace)
   const state = useGameStore((s) => s.state)
@@ -161,9 +161,7 @@ export function Sidebar({
           aria-label={`Open ${place} on the local map`}
           disabled={!screenAvailable(state)}
           onClick={() => {
-            setMapDepth('local')
-            setMapPlace(null)
-            visitPlace(null)
+            openQuarter()
           }}
         >
           {place}

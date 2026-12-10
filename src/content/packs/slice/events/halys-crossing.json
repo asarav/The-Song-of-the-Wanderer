@@ -3,10 +3,10 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "kind": "storylet",
-  "title": "The river in spring",
+  "title": "The river crossing",
   "description": "The ford is deep and fast.",
   "scope": {
-    "routes": ["route.cyprus-byblos"]
+    "routes": ["route.byblos-kadesh"]
   },
   "conditions": {
     "all": [

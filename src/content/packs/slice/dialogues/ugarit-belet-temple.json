@@ -159,7 +159,7 @@
     },
     "again-hymn": {
       "beatArt": ["art.ugarit.belet-cloth"],
-      "text": "\"You again.\" She is folding a cloth that has already been folded. \"I have not found another verse, if that is what you came for. I have found three versions of the same line and none of them sing.\"",
+      "text": "\"You again.\" She is folding the same cloth along the same crease. \"I have not found another verse, if that is what you came for. I have found three versions of the same line and none of them sing.\"",
       "choices": [
         {
           "text": "It is still only a name.",

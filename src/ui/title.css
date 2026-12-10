@@ -756,3 +756,30 @@
   padding-left: 0.8rem;
   font-style: italic;
 }
+
+/* The perilous run's closing reading. It replaces the cockpit, so it has no rail. */
+.run-over {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 2rem;
+}
+
+.run-over-panel {
+  width: min(100%, 44rem);
+}
+
+/* The ending card is dark; the shared primary shadow disappears on it. */
+.run-over .btn.primary {
+  transition: none;
+}
+
+.run-over .btn.primary:focus-visible {
+  outline: 3px solid #f4e7c8;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #f4e7c8;
+}
+
+.run-over-lead {
+  font-size: 1.1rem;
+}

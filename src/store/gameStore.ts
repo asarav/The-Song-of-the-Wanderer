@@ -19,7 +19,7 @@ import { eventsOfType, type Command, type SequencedEvent } from '@engine/kernel'
 import { newGame } from '@engine/kernel'
 import { reduce } from '@engine/kernel'
 import { deserialize, SaveError, serialize } from '@engine/save'
-import { DEFAULT_DIFFICULTY, type Difficulty, type GameState } from '@engine/state'
+import { DEFAULT_DIFFICULTY, runOver, type Difficulty, type GameState } from '@engine/state'
 import { formatDisplayDate } from '@engine/time'
 import { deriveDayReport, type DayReport } from '@engine/views'
 import { loadContentIndex } from './content'
@@ -81,6 +81,8 @@ export interface SceneExit {
   /** What the answer changed, when the choice authored one. */
   outcome?: string
   destination: string | null
+  /** The destination's id, so the card can open its quarter; null when none is known. */
+  destinationId: string | null
   /** True when the scene spent a day and the night is waiting behind the card. */
   night: boolean
 }
@@ -135,6 +137,11 @@ interface GameStore {
   noteDialogue: (entry: DialogueLogEntry) => void
   markPassageRead: (passage: string) => void
   dismissSceneExit: () => void
+  /**
+   * Put the closing card away and open the quarter of the place it names. Refused while a
+   * scene must be answered, so no caller can step around a pending choice or a conflict.
+   */
+  openQuarter: () => boolean
   setScreen: (screen: GameScreen) => void
   focusTravelRoute: (routeId: string | null) => void
   setMapPlace: (placeId: string | null) => void
@@ -154,6 +161,11 @@ interface GameStore {
  */
 function screenFor(state: GameState): GameScreen {
   return state.narrative.pending || state.narrative.conflict ? 'scene' : 'map'
+}
+
+/** A choice or a conflict owns the scene until it is answered. */
+function mustStay(state: GameState): boolean {
+  return Boolean(state.narrative.pending || state.narrative.conflict)
 }
 
 /**
@@ -179,16 +191,11 @@ export function hasSavedJourney(storage?: Pick<Storage, 'getItem'>): boolean {
       return false
     }
   }
-  for (const key of [SAVE_KEY, AUTOSAVE_KEY]) {
-    try {
-      const raw = disk.getItem(key)
-      if (!raw) continue
-      if (deserialize(JSON.parse(raw) as unknown).ok) return true
-    } catch {
-      // An unreadable slot is skipped; the other may still hold a run.
-    }
+  try {
+    return 'state' in readNewest(disk)
+  } catch {
+    return false
   }
-  return false
 }
 
 /**
@@ -205,38 +212,46 @@ function clearStalePending(state: GameState, index: ContentIndex): boolean {
   return true
 }
 
-function readSave(): { state: GameState } | { error: SaveError } {
+function readNewest(disk: Pick<Storage, 'getItem'>): { state: GameState } | { error: SaveError } {
   // Continue takes the most recent save. Preferring the manual slot stranded a run whose
   // autosave had moved on, because the manual save was older but looked more official.
   const candidates = [SAVE_KEY, AUTOSAVE_KEY]
-    .map((key) => window.localStorage.getItem(key))
+    .map((key) => disk.getItem(key))
     .filter((raw): raw is string => raw !== null)
 
-  const first = candidates[0]
-  if (first === undefined) {
+  if (candidates.length === 0) {
     return { error: new SaveError('not-a-save', 'There is no save yet.') }
   }
 
-  let raw = first
-  let newest = ''
-  for (const candidate of candidates) {
-    try {
-      const envelope = JSON.parse(candidate) as { savedAt?: unknown }
-      const savedAt = typeof envelope.savedAt === 'string' ? envelope.savedAt : ''
-      if (savedAt > newest) {
-        newest = savedAt
-        raw = candidate
+  const ordered = candidates
+    .map((raw) => {
+      try {
+        const envelope = JSON.parse(raw) as { savedAt?: unknown }
+        return { raw, savedAt: typeof envelope.savedAt === 'string' ? envelope.savedAt : '' }
+      } catch {
+        return { raw, savedAt: '' }
       }
+    })
+    .sort((a, b) => b.savedAt.localeCompare(a.savedAt))
+
+  for (const candidate of ordered) {
+    let parsed: unknown
+    try {
+      parsed = JSON.parse(candidate.raw)
     } catch {
-      // An unreadable slot is skipped; another one may still load.
+      return { error: new SaveError('not-a-save', 'The save could not be read.') }
     }
+    const loaded = deserialize(parsed)
+    if (!loaded.ok) return { error: loaded.error }
+    // A save of a dead perilous run is a record of an ending, not a run to continue.
+    if (runOver(loaded.state)) continue
+    return { state: loaded.state }
   }
-  try {
-    const loaded = deserialize(JSON.parse(raw) as unknown)
-    return loaded.ok ? { state: loaded.state } : { error: loaded.error }
-  } catch {
-    return { error: new SaveError('not-a-save', 'The save could not be read.') }
-  }
+  return { error: new SaveError('not-a-save', 'That journey is over. Begin a new one.') }
+}
+
+function readSave(): { state: GameState } | { error: SaveError } {
+  return readNewest(window.localStorage)
 }
 
 /**
@@ -500,6 +515,7 @@ function sceneExitAfter(
   previousScreen: GameScreen,
   overnight: boolean,
   chosen: number | null,
+  skipped: boolean,
 ): SceneExit | null {
   if (previousScreen !== 'scene') return null
   const pending = before.narrative.pending
@@ -513,12 +529,15 @@ function sceneExitAfter(
   const speaker = dialogue.speaker ? characterName(index, dialogue.speaker) : null
   const destinationId = after.narrative.journey?.destination ?? after.player.location
   const destination = index.destinations.get(destinationId)?.name ?? null
-  const outcome = chosen === null ? undefined : node.choices[chosen]?.outcome
+  // An answer whose effect was skipped did not do what its line says. Do not print the
+  // success text over a refusal ("the postern opens" over "already open").
+  const outcome = chosen === null || skipped ? undefined : node.choices[chosen]?.outcome
   return {
     id: (exits += 1),
     speaker,
     ...(outcome ? { outcome } : {}),
     destination,
+    destinationId: destination ? destinationId : null,
     night: overnight,
   }
 }
@@ -589,10 +608,25 @@ export const useGameStore = create<GameStore>((set, get) => ({
 
   dismissSceneExit: () => set({ sceneExit: null }),
 
+  openQuarter: () => {
+    const state = get().state
+    if (!state || mustStay(state)) return false
+    set({
+      screen: 'map',
+      placeId: null,
+      mapDepth: 'local',
+      travelRoute: null,
+      feedback: null,
+      sceneExit: null,
+    })
+    return true
+  },
+
   setScreen: (screen) => {
     // A scene stays in front of you until it is answered: walking away from it used to
     // strand the run, with no control left that could resolve it.
-    if (get().state?.narrative.pending && screen !== 'scene') {
+    const state = get().state
+    if (state && mustStay(state) && screen !== 'scene') {
       set({ screen: 'scene' })
       return
     }
@@ -611,7 +645,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
 
   focusTravelRoute: (routeId) => {
     // A scene stays in front of you until it is answered, map or no map.
-    if (get().state?.narrative.pending) {
+    const state = get().state
+    if (state && mustStay(state)) {
       set({ screen: 'scene' })
       return
     }
@@ -626,7 +661,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   visitPlace: (placeId) => {
     const state = get().state
     if (!state) return
-    if (state.narrative.pending) {
+    if (mustStay(state)) {
       set({ screen: 'scene' })
       return
     }
@@ -680,6 +715,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       command.type === 'chooseDialogue' || command.type === 'resolveEncounter'
         ? command.choice
         : null,
+      result.events.some((entry) => entry.event.type === 'EffectSkipped'),
     )
     const confirmation = [
       survivalConfirmation(result.events),

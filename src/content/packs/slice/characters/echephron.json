@@ -23,7 +23,7 @@
   "voice": {
     "register": "Palace scribe: quiet, precise, distrusts the summary.",
     "address": ["you"],
-    "tics": ["checking a tablet already checked"],
+    "tics": ["reading the same line twice"],
     "avoid": ["grand statements", "confession"],
     "sampleLines": [
       "The bay does not write. I write the bay.",

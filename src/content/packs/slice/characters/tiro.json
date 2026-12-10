@@ -38,7 +38,7 @@
   "voice": {
     "register": "Fatalistic shipmaster. Names the sea instead of the fear; bargaining as ritual.",
     "address": ["you"],
-    "tics": ["mending rope that does not need mending", "spitting over the side"],
+    "tics": ["fretting a splice between his fingers", "spitting over the side"],
     "avoid": ["thanks", "the wreck by name"],
     "sampleLines": [
       "Everyone wants the island, and the island does not want any of us.",

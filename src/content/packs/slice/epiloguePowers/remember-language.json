@@ -1,7 +1,7 @@
 {
   "id": "power.epilogue.remember-language",
   "title": "Remember a language whole",
-  "text": "You hold a dead tongue whole for one reading. It costs three days and two measures of Amnit's trust, and they will want to know where it came from.",
+  "text": "You hold a dead tongue whole for one reading. It costs three days and two degrees of Amnit's trust, and they will want to know where it came from.",
   "act": "epilogue",
   "costs": {
     "days": 3,

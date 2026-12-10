@@ -187,10 +187,18 @@
   background: rgba(29, 26, 22, 0.04);
 }
 
+.thread-index button:active {
+  background: rgba(29, 26, 22, 0.09);
+}
+
 .thread-index button[aria-current='true'] {
   border-left-color: var(--bronze);
   background: rgba(122, 64, 49, 0.08);
   color: var(--ink);
+}
+
+.thread-index button[aria-current='true']:hover {
+  background: rgba(122, 64, 49, 0.16);
 }
 
 .thread-index-line {
@@ -213,12 +221,17 @@
   overflow: hidden;
   font-size: 0.78rem;
   line-height: 1.4;
+  /* Same reason as .thread-index-meta: the muted token is short of 4.5:1 on a
+     pressed row. */
+  color: #4d4634;
 }
 
 .thread-index-meta {
   font-size: 0.7rem;
   line-height: 1.35;
-  color: var(--ink-muted);
+  /* Darker than --ink-muted: at 0.7rem the muted token reads 4.39:1 on the
+     hovered row, under the 4.5:1 the accessibility gate asks. */
+  color: #4d4634;
 }
 
 .thread-state {
@@ -236,7 +249,9 @@
 
 .thread-state.open,
 .thread-state.waiting {
-  color: var(--bronze);
+  /* A darker bronze: --bronze reads 4.42:1 (768: 4.30:1) on the hovered row, under
+     the 4.5:1 the accessibility gate asks. */
+  color: #6b372a;
 }
 
 .thread-detail {

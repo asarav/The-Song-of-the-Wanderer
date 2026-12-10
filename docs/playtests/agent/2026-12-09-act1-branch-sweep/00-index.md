@@ -9,7 +9,7 @@ people in general play. No `M4-T01` box may be ticked on the strength of this fo
   raise the remap parallelism_); the tree was clean. Partway through, another sitting committed the
   audit notes and HEAD became `1256a20`, a docs-only commit; the code baseline of every file touched
   by the fixes here is unchanged from `82a027b`.
-- **This pass changed:** `tools/playtest/checkpoints.json` (data only, 29 checkpoints) and, in the
+- **This pass changed:** `tools/playtest/checkpoints.json` (data only, **36 checkpoints**) and, in the
   second sitting recorded here, four small player-facing fixes with their evidence: the Journal's
   settled/failed ledger (`src/ui/JournalScreen.tsx` + a DOM test), Bēlessunu's invitation line
   (`emar-belessunu-temple.json`, with the art review re-stamped after viewing the plate), the map key's
@@ -37,52 +37,71 @@ grep -rn "clay-and-cumin-31\|copper-and-cumin-46\|barley-and-beeswax-52\|salt-an
 → 0
 ```
 
-| Seed                    | Difficulty | Used for                                       | Status                                         |
-| ----------------------- | ---------- | ---------------------------------------------- | ---------------------------------------------- |
-| `clay-and-cumin-31`     | gentle     | S1 cold start; S2 trader lens on the same save | played, days 1 (month 1)                       |
-| `storm-and-sheep-74`    | perilous   | S5 perilous opening against S1                 | played, opening scene only                     |
-| `copper-and-cumin-46`   | —          | S3 trader cycles                               | **not played**, budget                         |
-| `barley-and-beeswax-52` | —          | S8 repeat loop                                 | **not played**, budget                         |
-| `salt-and-sesame-63`    | —          | S6 wild places                                 | **not played**, no route reached               |
-| `reed-and-raisin-85`    | gentle     | S10 first crossing (booked and sailed)         | played, day 1 → 9                              |
-| `tin-and-thyme-92`      | —          | S7 spine travel                                | **not played**; curtain played from checkpoint |
-| `wool-and-water-27`     | —          | S4 deadline lapse                              | **not played**, budget                         |
-| `fig-and-fenugreek-38`  | —          | second-seed variance                           | **not played**, budget                         |
+| Seed                      | Difficulty | Used for                                       | Status                                         |
+| ------------------------- | ---------- | ---------------------------------------------- | ---------------------------------------------- |
+| `clay-and-cumin-31`       | gentle     | S1 cold start; S2 trader lens on the same save | played, days 1 (month 1)                       |
+| `storm-and-sheep-74`      | perilous   | S5 perilous opening against S1                 | played, opening scene only                     |
+| `copper-and-cumin-46`     | —          | S3 trader cycles                               | **not played**, budget                         |
+| `barley-and-beeswax-52`   | —          | S8 repeat loop                                 | **not played**, budget                         |
+| `salt-and-sesame-63`      | —          | S6 wild places                                 | **not played**, no route reached               |
+| `reed-and-raisin-85`      | gentle     | S10 first crossing (booked and sailed)         | played, day 1 → 9                              |
+| `tin-and-thyme-92`        | —          | S7 spine travel                                | **not played**; curtain played from checkpoint |
+| `wool-and-water-27`       | —          | S4 deadline lapse                              | **not played**, budget                         |
+| `fig-and-fenugreek-38`    | —          | second-seed variance                           | **not played**, budget                         |
+| `crossing-anchor-55`      | —          | S14 inland-road and Byblos attempts            | played (grep 0 before the run)                 |
+| `bearing-tiro-9213`       | —          | S15 inland road to Emar                        | played, Ugarit → Emar day 16                   |
+| `provision-aegae-6410`    | —          | S16 Aegean chain attempt                       | played, stopped at Knossos (C31)               |
+| `seed-bearing-3117`       | —          | S17 Aegean tail paid by quay work              | played, Hattusa → Mycenae                      |
+| `seed-cedar-passage-4207` | —          | S18 Byblos crossing                            | played, Cyprus → Byblos day 14                 |
 
 ## Sessions in this folder
 
-| File                         | Session           | What it holds                                                                                                           |
-| ---------------------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `02-s1-cold-start.md`        | S1                | Title, 13 prologue beats, the new-journey form, first scene, gate tax, market purchase, first attempt at a road         |
-| `03-s2-trader.md`            | S2 (partial)      | The trader lens on the S1 save: gain/loss column, starting-oil curiosity, capacity, no second market                    |
-| `04-s3-helper-emar.md`       | S3 (resumed)      | Emar: feast-measure contract taken and completed for +7, Journal state, duplicated-looking entries                      |
-| `05-s4-refusal.md`           | S4 (resumed)      | The same count scene, refusal branch: "It will say the temple agreed", Journal threads still 0                          |
-| `06-s5-perilous.md`          | S5 (opening)      | Perilous seed: 24 shekels, 6/8 health, the gate-closes-at-dark beat                                                     |
-| `07-s6-curiosity.md`         | S6 (partial)      | Map key, fogged world, Emar's key mismatch; six wilds and nine route decks not reached                                  |
-| `08-s7-spine-curtain.md`     | S7 (curtain only) | Both curtain endings from checkpoints; spine travel not played                                                          |
-| `09-s8-repeat-loop.md`       | S8                | **Not played.** The loop evidence is the S1/S2 pair and the counts in `13-length-and-content.md`                        |
-| `10-s9-the-hour.md`          | S9                | **Not completed.** Measured segments and the model replace the 60-minute stopwatch                                      |
-| `15-s10-first-crossing.md`   | S10               | Cold start to a booked and sailed sea leg; failed booking; one buy–carry–sell cycle; C1/C2 withdrawn                    |
-| `16-s11-resumed-emar.md`     | S11 (resumed)     | Contract close and arc refusal with the fixed Journal; fixed map key and invitation line; crime attempt                 |
-| `17-s12-resumed-families.md` | S12 (resumed)     | Byblos arc and screens, second contract fulfilled and lapsed, two crimes, seven arc endings, Kadesh and Hattusa screens |
-| `11-issues.md`               | —                 | Every issue, severity, reproduction, deduped against N1–N60 and AUD-1–AUD-12                                            |
-| `12-player-verdict.md`       | —                 | Exciting? Addicting? Friction? Contradictions? With confidence                                                          |
-| `13-length-and-content.md`   | —                 | The one-hour question: measured minutes, word budget, per-destination counts                                            |
-| `14-validity.md`             | —                 | Played vs resumed vs machine-only; confounds; what this pass cannot say                                                 |
+| File                         | Session           | What it holds                                                                                                               |
+| ---------------------------- | ----------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `02-s1-cold-start.md`        | S1                | Title, 13 prologue beats, the new-journey form, first scene, gate tax, market purchase, first attempt at a road             |
+| `03-s2-trader.md`            | S2 (partial)      | The trader lens on the S1 save: gain/loss column, starting-oil curiosity, capacity, no second market                        |
+| `04-s3-helper-emar.md`       | S3 (resumed)      | Emar: feast-measure contract taken and completed for +7, Journal state, duplicated-looking entries                          |
+| `05-s4-refusal.md`           | S4 (resumed)      | The same count scene, refusal branch: "It will say the temple agreed", Journal threads still 0                              |
+| `06-s5-perilous.md`          | S5 (opening)      | Perilous seed: 24 shekels, 6/8 health, the gate-closes-at-dark beat                                                         |
+| `07-s6-curiosity.md`         | S6 (partial)      | Map key, fogged world, Emar's key mismatch; six wilds and nine route decks not reached                                      |
+| `08-s7-spine-curtain.md`     | S7 (curtain only) | Both curtain endings from checkpoints; spine travel not played                                                              |
+| `09-s8-repeat-loop.md`       | S8                | **Not played.** The loop evidence is the S1/S2 pair and the counts in `13-length-and-content.md`                            |
+| `10-s9-the-hour.md`          | S9                | **Not completed.** Measured segments and the model replace the 60-minute stopwatch                                          |
+| `15-s10-first-crossing.md`   | S10               | Cold start to a booked and sailed sea leg; failed booking; one buy–carry–sell cycle; C1/C2 withdrawn                        |
+| `16-s11-resumed-emar.md`     | S11 (resumed)     | Contract close and arc refusal with the fixed Journal; fixed map key and invitation line; crime attempt                     |
+| `17-s12-resumed-families.md` | S12 (resumed)     | Byblos arc and screens, second contract fulfilled and lapsed, two crimes, seven arc endings, Kadesh and Hattusa screens     |
+| `17-…` batches 4–10          | S13–S18           | Three more routes booked and walked, the five-leg chain, the inland road, the Aegean tail by quay work, the Byblos crossing |
+| `17-…` batch 11 (S19)        | S19               | Four `route.cyprus-byblos` crossings against the three conflict openers: no conflict screen, proof in C32                   |
+| `20-tier-b-debt.md`          | —                 | The verbatim `coverage:choices` list: 189 nodes and 499 answers no scenario takes, each accepted by id                      |
+| `11-issues.md`               | —                 | Every issue, severity, reproduction, deduped against N1–N60 and AUD-1–AUD-12                                                |
+| `12-player-verdict.md`       | —                 | Exciting? Addicting? Friction? Contradictions? With confidence                                                              |
+| `13-length-and-content.md`   | —                 | The one-hour question: measured minutes, word budget, per-destination counts                                                |
+| `14-validity.md`             | —                 | Played vs resumed vs machine-only; confounds; what this pass cannot say                                                     |
+
+The plan's nine sessions are S1–S9. **S8 (three-loop timing) was not played** and **S9 (the
+60-minute run) stopped at 14 min 20 s**; both are recorded as owned debt in `09-s8-repeat-loop.md`
+and `10-s9-the-hour.md`, and the length question is answered from measured legs in
+`13-length-and-content.md` instead of from a stopwatch. S10–S19 are the follow-up sittings that
+closed the route, contract, arc, crime and conflict families.
 
 ## Checkpoints
 
 `pnpm playtest:build` **failed at HEAD** before this pass: `cyprus-arrival` asked for 12 steps from a
-scenario with 3 commands, and `sibtu-news` for 26 from 19. I repaired those two numbers and added six
-Act I entries. The build then wrote **19 checkpoints**:
+scenario with 3 commands, and `sibtu-news` for 26 from 19. I repaired those two numbers and added the
+six the plan named, all data only: `emar-feast-measure`, `emar-count-settled` (Emar settled),
+`emar-count-refused` (Emar refused), `curtain-kept`, `curtain-road` and `hattusa-arrival` (the Kadesh
+arrival, renamed by C18 because the scenario travels on to Hattusa). Later sittings added seventeen
+more entries, data only: `abiram-settled`, `abiram-defer-refuse`, `abiram-deferred`,
+`belet-settled`, `hannu-settled`, `sibtu-settled`, `kinyras-settled`, `teshub-settled`,
+`contract-grain`, `contract-breach`, `open-contract-grain`, `ada-before-tin`, `kinyras-before-offer`,
+`amnit-refuse`, `byblos-road-present`, `kadesh-arrival`, `mycena-before-curtain`. The build now writes
+**36 checkpoints** and exits 0:
 
 ```
-ugarit-arrival, ugarit-market, sibtu-offer, sibtu-paid, sibtu-kept, palace-errand,
-crossing-journey, cyprus-arrival, cyprus-market, sibtu-news, cyprus-counter,
-cyprus-letter, palace-seal, hattusa-arrival, emar-feast-measure, emar-count-settled,
-emar-count-refused, curtain-kept, curtain-road,
-abiram-settled, abiram-defer-refuse, belet-settled, hannu-settled, kinyras-settled,
-sibtu-settled, teshub-settled, contract-grain, contract-breach, amnit-refuse
+byblos-road-present  (dest.byblos, day 120)
+kadesh-arrival       (dest.kadesh, day 90)
+mycena-before-curtain (dest.mycena, day 90)
+→ Wrote 36 checkpoints to public/playtests.
 ```
 
 Every checkpoint is a scenario prefix replayed through the normal runner; no save was hand-edited.

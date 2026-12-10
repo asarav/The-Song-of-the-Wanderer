@@ -3,8 +3,8 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "kind": "storylet",
-  "title": "The dry cut",
-  "description": "The road narrows into a canyon of red rock, and the wind carries no sound of water.",
+  "title": "The canyon cut",
+  "description": "The road narrows into a canyon of red rock, and the wind turns in it.",
   "scope": {
     "routes": ["route.kadesh-hattusa"]
   },

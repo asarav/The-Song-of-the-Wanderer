@@ -48,6 +48,14 @@ export interface BaselineResult<T> {
   stale: BaselineEntry[]
 }
 
+/**
+ * A report fails on a new finding, and on a stale entry: an exception whose finding is gone
+ * must be removed in the same change, or the baseline quietly stops describing the tree.
+ */
+export function baselineFails(result: { unexpected: unknown[]; stale: unknown[] }): boolean {
+  return result.unexpected.length > 0 || result.stale.length > 0
+}
+
 export function findingKey(
   tool: string,
   finding: Pick<FindingLike, 'rule' | 'entity' | 'node' | 'message'>,

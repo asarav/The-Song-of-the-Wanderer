@@ -5,7 +5,7 @@
   "start": "landing",
   "nodes": {
     "landing": {
-      "text": "The bay is shallow and warm. The palace sits above it, low and long, built to be looked down from rather than at. Sheep are being counted in the yard below the wall, and the numbers go on longer than you expect.\n\nAt the landing a scribe has a tablet and a wet stylus and the tired eyes of a man who has already written today's weather.",
+      "text": "The bay is shallow and warm. The palace sits above it, low and long, built to be looked down from rather than at. Sheep are being counted in the yard below the wall, and the numbers go on longer than you expect.\n\nAt the landing a scribe has a tablet and a stylus and the tired eyes of a man who has already written the morning's count.",
       "beatArt": ["art.pylos.hero", "art.pylos.harbour"],
       "choices": [
         {

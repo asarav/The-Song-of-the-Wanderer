@@ -1,3 +1,7 @@
+.market-sheet {
+  container-type: inline-size;
+}
+
 .goods-cell {
   display: flex;
   gap: 0.7rem;
@@ -8,10 +12,107 @@
   min-width: 0;
 }
 
+.good-weight {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.market-mode {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 22rem);
+  margin: 0.2rem 0 0.55rem;
+  padding: 0.18rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 250, 239, 0.5);
+}
+
+.market-mode-button {
+  appearance: none;
+  padding: 0.48rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.market-mode-button[aria-pressed='true'] {
+  background: var(--bronze);
+  color: #fff8e8;
+  box-shadow: 0 8px 18px -14px rgba(58, 43, 28, 0.9);
+}
+
+.market-mode-button[aria-pressed='false']:hover {
+  color: var(--ink);
+  background: rgba(196, 154, 74, 0.14);
+}
+
+.market-mode-button:focus-visible {
+  outline: 2px solid var(--bronze-bright);
+  outline-offset: 2px;
+}
+
+.market-hold {
+  margin: 0.3rem 0 0.45rem;
+  color: var(--ink);
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+.market-supply {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.55rem 1rem;
+  margin: 0.15rem 0 0.8rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--bronze);
+  border-radius: 3px;
+  background: rgba(238, 224, 198, 0.38);
+}
+
+.market-supply-copy {
+  min-width: 0;
+}
+
+.market-supply h4 {
+  margin: 0 0 0.2rem;
+  font-size: 0.92rem;
+}
+
+.market-supply .note {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.4;
+}
+
+.provision-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
 .row-actions {
   display: flex;
   gap: 0.3rem;
   justify-content: flex-end;
+}
+
+.market-price {
+  white-space: nowrap;
 }
 
 .market-gain {
@@ -48,193 +149,79 @@
   font-size: 0.78rem;
 }
 
-.provision-panel {
-  display: grid;
-  gap: 0.45rem;
-  margin-top: 0.9rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--line);
-}
-
-.provision-panel h4 {
-  margin: 0;
-  font-size: 0.92rem;
-}
-
-.provision-panel .note {
-  margin: 0;
-  font-size: 0.78rem;
-}
-
-.provision-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-@container (max-width: 46rem) {
-  .market-table {
-    display: block;
+@container (max-width: 40rem) {
+  .market-mode {
+    width: 100%;
   }
-}
 
-@container (max-width: 46rem) {
-  .market-table thead {
-    display: none;
+  .market-supply {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
   }
-}
 
-@container (max-width: 46rem) {
   .market-table,
   .market-table tbody {
     display: block;
     width: 100%;
   }
-}
 
-@container (max-width: 46rem) {
+  /* Keep the column names in the accessibility tree when the visual labels move into the cells. */
+  .market-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
   .market-table tr {
-    display: grid;
-    grid-template-columns: auto auto minmax(0, 1fr) auto auto;
-    grid-template-areas:
-      'good good good good good'
-      'buy sell gain stock carried'
-      'actions actions actions actions actions';
-    gap: 0.2rem 0.7rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.7rem;
     padding: 0.6rem 0;
     border-bottom: 1px solid var(--line);
   }
-}
 
-@container (max-width: 46rem) {
   .market-table td {
-    border: 0;
-    padding: 0;
-  }
-}
-
-@container (max-width: 46rem) {
-  .market-table td:nth-child(1) {
-    grid-area: good;
-  }
-}
-
-@container (max-width: 46rem) {
-  .market-table td:nth-child(2) {
-    grid-area: buy;
-  }
-}
-
-@container (max-width: 46rem) {
-  .market-table td:nth-child(3) {
-    grid-area: sell;
-  }
-}
-
-@container (max-width: 46rem) {
-  .market-table td:nth-child(4) {
-    grid-area: gain;
-  }
-}
-
-@container (max-width: 46rem) {
-  .market-table td:nth-child(5) {
-    grid-area: stock;
-  }
-}
-
-@container (max-width: 46rem) {
-  .market-table td:nth-child(6) {
-    grid-area: carried;
-  }
-}
-
-@container (max-width: 46rem) {
-  .market-table td:nth-child(7) {
-    grid-area: actions;
-    justify-self: stretch;
-  }
-}
-
-@container (max-width: 46rem) {
-  .market-table td.market-gain {
+    flex: 1 1 28%;
     min-width: 0;
-    overflow-wrap: anywhere;
+    padding: 0;
+    border: 0;
   }
-}
 
-@container (max-width: 46rem) {
-  .market-table .trade-controls {
-    justify-content: flex-end;
-    flex-wrap: wrap;
-  }
-}
-
-@container (max-width: 46rem) {
-  .market-table td:nth-child(2)::before {
-    content: 'BUY';
-  }
-}
-
-@container (max-width: 46rem) {
-  .market-table td:nth-child(3)::before {
-    content: 'SELL';
-  }
-}
-
-@container (max-width: 46rem) {
-  .market-table td:nth-child(4)::before {
-    content: 'GAIN / LOSS';
-  }
-}
-
-@container (max-width: 46rem) {
-  .market-table td:nth-child(5)::before {
-    content: 'STOCK';
-  }
-}
-
-@container (max-width: 46rem) {
-  .market-table td:nth-child(6)::before {
-    content: 'CARRIED';
-  }
-}
-
-@container (max-width: 46rem) {
-  .market-table td:nth-child(2)::before,
-  .market-table td:nth-child(3)::before,
-  .market-table td:nth-child(4)::before,
-  .market-table td:nth-child(5)::before,
-  .market-table td:nth-child(6)::before {
+  .market-table td::before {
     display: block;
+    content: attr(data-label);
+    color: var(--ink-muted);
     font-family: 'Trebuchet MS', system-ui, sans-serif;
     font-size: 0.58rem;
     letter-spacing: 0.1em;
-    color: var(--ink-muted);
+    text-transform: uppercase;
   }
-}
 
-@container (max-width: 23rem) {
-  .market-table tr {
-    grid-template-columns: auto auto minmax(0, 1fr) auto;
-    grid-template-areas:
-      'good good good good'
-      'buy sell gain stock'
-      'carried carried actions actions';
-    column-gap: 0.5rem;
+  .market-table .market-good,
+  .market-table .row-actions {
+    flex: 1 1 100%;
   }
-}
 
-@container (max-width: 23rem) {
-  .market-table td:nth-child(4)::before {
-    content: 'GAIN';
+  .market-table .market-good::before,
+  .market-table .row-actions::before {
+    display: none;
   }
-}
 
-@container (max-width: 23rem) {
-  .market-table td:nth-child(6),
-  .market-table td:nth-child(7) {
-    align-self: end;
+  .market-table .market-gain {
+    flex-basis: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .market-table .trade-controls {
+    justify-content: flex-start;
+    flex-wrap: wrap;
   }
 }
 
@@ -255,4 +242,15 @@
   border-radius: 2px;
   background: rgba(255, 255, 255, 0.72);
   font-variant-numeric: tabular-nums;
+}
+
+/* A row chooses its quantity; only the active trade control trades. */
+
+.market-table tbody tr {
+  cursor: pointer;
+}
+
+.market-table tbody tr.selected {
+  background: rgba(196, 154, 74, 0.14);
+  box-shadow: inset 2px 0 0 var(--bronze);
 }

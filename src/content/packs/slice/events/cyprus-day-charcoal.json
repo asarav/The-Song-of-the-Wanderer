@@ -17,7 +17,11 @@
   "tags": ["craft", "fuel"],
   "scene": "dlg.cyprus.charcoal",
   "place": "act.cyprus.market",
-  "effects": [],
+  "effects": [
+    {
+      "flag": "act1.activity.cyprus.market"
+    }
+  ],
   "provenance": {
     "confidence": "plausible",
     "sources": ["Late Cypriot bronze working, general"],

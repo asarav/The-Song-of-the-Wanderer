@@ -56,6 +56,14 @@
     "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
   },
   {
+    "flag": "act1.activity.cyprus.evening-again",
+    "reason": "Second visit beat: it fires once per run after the first beat; the first beat covers every later visit."
+  },
+  {
+    "flag": "act1.activity.cyprus.market-again",
+    "reason": "Second visit beat: it fires once per run after the first beat; the first beat covers every later visit."
+  },
+  {
     "flag": "act1.activity.hattusa.evening",
     "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
   },

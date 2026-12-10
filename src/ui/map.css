@@ -1,51 +1,3 @@
-.destination-head {
-  position: sticky;
-  top: 0;
-  z-index: 3;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 0.6rem 1.2rem;
-  margin: -0.4rem 0 1rem;
-  padding: 0.6rem 0;
-  background: var(--parchment-deep);
-  border-bottom: 1px solid var(--line);
-}
-
-.destination-title h2 {
-  margin: 0;
-}
-
-.place-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
-
-.place-tabs button {
-  padding: 0.28rem 0.6rem;
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  font-size: 0.82rem;
-  cursor: pointer;
-}
-
-.place-tabs button:hover,
-.place-tabs button:focus-visible {
-  border-color: var(--bronze);
-  color: var(--bronze);
-}
-
-.destination-place-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-  gap: 0.5rem;
-}
-
 .map-frame svg {
   display: block;
   width: 100%;
@@ -415,94 +367,8 @@
   font-size: 0.76rem;
 }
 
-.destination-recap {
-  margin: 0.85rem 0 0.4rem;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.destination-recap summary {
-  padding: 0.7rem 0.15rem;
-  color: var(--bronze);
-  font-family: 'Trebuchet MS', system-ui, sans-serif;
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.destination-recap summary:hover {
-  color: var(--bronze-bright);
-}
-
-.destination-recap[open] summary {
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 0.9rem;
-}
-
-.destination-recap .story {
-  padding-bottom: 0.5rem;
-}
-
-.destination-index {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  grid-template-areas: 'sketch places';
-  gap: 1rem;
-  align-items: start;
-  margin: 0.5rem 0 1rem;
-}
-
-.destination-sketch {
-  grid-area: sketch;
-}
-
-.destination-places {
-  grid-area: places;
-}
-
-.destination-sketch .map-frame {
-  margin: 0;
-}
-
-.destination-places h3 {
-  margin-top: 0;
-}
-
-.destination-places > .note {
-  margin-top: 0;
-}
-
-.destination-place-list {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.place-back {
-  margin: 0 0 0.85rem;
-}
-
-.place-description {
-  max-width: 46rem;
-  font-size: 1rem;
-  line-height: 1.65;
-}
-
 .place-actions {
   margin: 1rem 0 1.6rem;
-}
-
-@media (min-width: 62.01rem) {
-  .destination-sketch {
-    position: sticky;
-    top: 1.25rem;
-  }
-}
-
-@media (max-width: 62rem) {
-  .destination-index {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'places' 'sketch';
-  }
 }
 
 .map-building-group {
@@ -2022,6 +1888,15 @@
   transform: scale(1.035);
 }
 
+.map-place-mark.is-choice:active {
+  transform: scale(0.985);
+}
+
+.map-place-mark.is-choice:active .map-place-target {
+  fill: rgba(181, 112, 52, 0.18);
+  stroke-dasharray: none;
+}
+
 .map-place-mark.is-choice:hover .map-place-target {
   fill: rgba(181, 112, 52, 0.1);
 }
@@ -3207,4 +3082,26 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--bronze);
+}
+
+/* The local ground and sea take the region's light; the marks keep their fixed meanings. */
+
+.map-wash-light {
+  stop-color: var(--map-wash-light);
+}
+
+.map-wash-mid {
+  stop-color: var(--map-wash-mid);
+}
+
+.map-wash-deep {
+  stop-color: var(--map-wash-deep);
+}
+
+.map-sea-deep {
+  stop-color: var(--map-sea-deep);
+}
+
+.map-sea-light {
+  stop-color: var(--map-sea-light);
 }

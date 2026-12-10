@@ -39,7 +39,7 @@
       "nextDialogue": "dlg.ugarit.arrival"
     },
     "price": {
-      "text": "\"**Oil** is oil,\" he says, without looking up from the board. \"Seven the jar up the hill this week. Nine if the levies are late and the palace decides it is buying.\"\n\nHe wets the stylus, writes something that is not about you, and waits for you to move.",
+      "text": "\"**Oil** is oil,\" he says, without looking up from the board. \"Seven the jar up the hill this week. Nine if the levies are late and the palace decides it is buying.\"\n\nHe presses the stylus to the board, writes something that is not about you, and waits for you to move.",
       "beatArt": ["art.ugarit.hannu", "art.good.palace-seal"],
       "choices": [
         {

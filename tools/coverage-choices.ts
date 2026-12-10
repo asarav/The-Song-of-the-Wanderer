@@ -6,7 +6,9 @@
  *
  * An untried answer is a failure unless it is accepted in the quality baseline. The
  * baseline keeps one entry per answer, so a new untried answer cannot hide behind an
- * old blanket exception.
+ * old blanket exception. A baseline entry whose finding is gone is stale: the answer is
+ * now covered, or the answer no longer exists, so the entry must be removed with
+ * `--update --reason` in the same change. A stale entry fails this tool.
  */
 
 import { readdir, readFile } from 'node:fs/promises'
@@ -14,6 +16,7 @@ import { readdir, readFile } from 'node:fs/promises'
 import { runScenario } from '../src/engine/testing/scenario'
 import {
   applyBaseline,
+  baselineFails,
   expiredEntries,
   loadBaseline,
   nextEntries,
@@ -122,7 +125,12 @@ async function main(): Promise<void> {
   process.stdout.write(
     `coverage:choices - ${scenarios.length} scenarios, ${untouchedNodes} unvisited nodes, ${untouchedChoices} untried answers, ${accepted.length} accepted, ${unexpected.length} unexpected\n`,
   )
-  if (unexpected.length > 0) process.exit(1)
+  if (stale.length > 0) {
+    process.stderr.write(
+      'coverage:choices - remove the stale entries: run pnpm coverage:choices -- --update --reason "why the baseline shrank"\n',
+    )
+  }
+  if (baselineFails({ unexpected, stale })) process.exit(1)
 }
 
 void main()

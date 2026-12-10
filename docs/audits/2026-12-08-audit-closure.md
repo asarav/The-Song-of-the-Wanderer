@@ -1,8 +1,15 @@
 # Audit closure — every band re-scored on the final tree
 
-**Status:** current · 2026-12-08
+**Status:** historical · 2026-12-08
 **Owns:** M9i-T04, M9i-T05, M9i-T06 · **Supersedes the verdict of:** `docs/audits/2026-12-08-repo-audit.md`
 **Gate:** `pnpm check` (49/49)
+
+> **Historical record.** Every 30-surface total below belongs to the retired single-region
+> accessibility harness. On 2026-12-09 (base `e87f8bd`) the gate began reading twelve gameplay
+> surfaces in each of four region lights. The current authoritative baseline is **102 surfaces,
+> 1,746 controls, 88 images, 4,774 text pairs, 10,416 forced-state pairs, 1,754 focus indicators,
+> 1,402 Tab stops, 0 problems**, recorded in `18-ui-theme-proof.md` and `docs/STATUS.md`.
+> No figure below is a current total.
 
 The 2026-12-08 repository audit scored an earlier tree **7.5/10** and named twelve findings. It is
 kept as a historical snapshot of the tree it measured. This document closes each finding, backs every
@@ -14,24 +21,25 @@ gate read text at rest, on `:hover` and on `:focus`, measured focus indicators, 
 but it did so over a narrower control set than it claimed (buttons and links only; not inputs, selects,
 text areas, disclosures or the map's SVG controls), with a 0.005 tolerance left in the text comparison,
 and it cited a `src/App.tsx` that does not exist. Those four gaps are closed below, and the numbers in
-this file are the ones the gate now prints.
+this file are the ones the gate printed on 2026-12-08. They are not current: the single-region
+harness was retired on 2026-12-09, and the body keeps its dated totals only as history.
 
 ## Scorecard
 
-| Dimension                | Then       | Now       | Demonstrated by                                                                                                                                                                                               |
-| ------------------------ | ---------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Documentation discipline | 8/10       | **10/10** | `pnpm docs:check` → 15 required files, 6 generated, 0 problems. Every headline number is copied from a run below; every cited path exists.                                                                    |
-| Architecture             | 9/10       | **10/10** | `wc -l src/ui/App.tsx` → 179 · `pnpm ui:check` → 0 problems · `pnpm guardrail-audit` → 17/17 (one surface owner).                                                                                             |
-| Verification             | 9/10       | **10/10** | `pnpm ui:a11y` → 30 surfaces, 447 controls, 1,217 text pairs, 2,625 forced-state pairs, 449 focus indicators, 361 Tab stops, 0 problems. Every authored state is read; see "States this rule cannot measure". |
-| Engineering practice     | 7/10       | **10/10** | `pnpm typecheck` → 0 errors with `exactOptionalPropertyTypes` · `pnpm lint` clean with `no-console` on for `src/**` · `pnpm format:check` clean.                                                              |
-| Delivery hygiene         | 4/10       | **10/10** | `git status --porcelain` → empty · `git log -1` → the committed closeout; `HEAD` is the program the gate tested.                                                                                              |
-| **Overall**              | **7.5/10** | **10/10** | The mean of the five rows. Verification reaches 10 because the only states left unread are states no project stylesheet paints; that limit is stated in full below rather than counted as coverage.           |
+| Dimension                | Then       | At close (2026-12-08) | Demonstrated by                                                                                                                                                                                                                                                         |
+| ------------------------ | ---------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Documentation discipline | 8/10       | **10/10**             | `pnpm docs:check` → 15 required files, 6 generated, 0 problems. Every headline number is copied from a run below; every cited path exists.                                                                                                                              |
+| Architecture             | 9/10       | **10/10**             | `wc -l src/ui/App.tsx` → 179 · `pnpm ui:check` → 0 problems · `pnpm guardrail-audit` → 17/17 (one surface owner).                                                                                                                                                       |
+| Verification             | 9/10       | **10/10**             | `pnpm ui:a11y` (then-current single-region harness, retired 2026-12-09) → 30 surfaces, 447 controls, 1,217 text pairs, 2,625 forced-state pairs, 449 focus indicators, 361 Tab stops, 0 problems. Every authored state was read; see "States this rule cannot measure". |
+| Engineering practice     | 7/10       | **10/10**             | `pnpm typecheck` → 0 errors with `exactOptionalPropertyTypes` · `pnpm lint` clean with `no-console` on for `src/**` · `pnpm format:check` clean.                                                                                                                        |
+| Delivery hygiene         | 4/10       | **10/10**             | `git status --porcelain` → empty · `git log -1` → the committed closeout; `HEAD` is the program the gate tested.                                                                                                                                                        |
+| **Overall**              | **7.5/10** | **10/10**             | The mean of the five rows. Verification reaches 10 because the only states left unread are states no project stylesheet paints; that limit is stated in full below rather than counted as coverage.                                                                     |
 
 ## What the accessibility rule measures
 
 `pnpm ui:a11y` renders the real app and reads the DOM. On every surface it takes these readings:
 
-| Reading                           | Threshold   | How it is taken                                                                                                                                                          | Count on the final tree          |
+| Reading                           | Threshold   | How it is taken                                                                                                                                                          | Count on 2026-12-08 (retired)    |
 | --------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------- |
 | Text at rest                      | 4.5:1 / 3:1 | Each text run's colour — `color` for HTML, `fill` for SVG text — against its painted background: ancestor layers composited, gradient stops parsed, worst stop deciding. | **1,217 pairs, 0 unresolved**    |
 | Text with `:hover` forced         | 4.5:1 / 3:1 | `CSS.forcePseudoState` on each visible control in turn; contrast re-read inside that control's subtree.                                                                  | (in 2,625 state pairs)           |

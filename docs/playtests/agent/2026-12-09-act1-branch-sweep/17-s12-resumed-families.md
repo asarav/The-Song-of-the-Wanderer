@@ -140,3 +140,111 @@ Browser: Chromium 1280×800, one incognito profile, `pnpm exec vite --port 5178`
   Flee on a fresh load → "The road opens again", health 8/8. Run-end death was not reached: the fight
   costs 2 health and ends when enemy morale hits 0.
 - **Label defect (C29):** every land leg boarded with a button reading "Board the boat".
+
+## Batch six — provisioning the tail, and the two remaining hooks
+
+Browser: Chromium 1280×800, incognito, `pnpm exec vite --port 5178`; resumed authored state
+(`kadesh-arrival`, then `cyprus-arrival`, then `ugarit-arrival`). No persona on a resume.
+
+- **Kadesh, with supplies bought first:** ford market, 80 → 69 shekels, water 5 → 10, food 5 → 8.
+  Booked "The king's caravan" 12 shekels, departed day 1, arrived **Hattusa day 14** with 57 shekels,
+  health 3/8, food 7, water 8 (arrival restores four days of water).
+- **Hattusa:** rested three days (day 17, health 8/8, food 5), booked "The seaward carrier" 15 shekels
+  and boarded. The 16-day leg still outran the water: day 28, Rhodes, health 2/8, food 1, water 0.
+- **Rhodes:** the harbor market is the only resupply, and the leg into Knossos needs no more than a
+  short hop, but the session ended here.
+- **Tiro's inland road is live but was not walked:** `greet` → "What will it cost?" → `price` →
+  `again` → "What about the road inland?" → `inland` grants `route.ugarit-emar`
+  (`ugarit-tiro-passage.json:196`). Amnit has a second copy at `amnit-meeting.json:733`.
+- **Cyprus → Byblos:** `cyprus-arrival` knows `route.cyprus-byblos`, but its map has no market
+  (copper yard, landing, smithy, inn) and water stood at 0, so the leg was not boarded. The grant is
+  the arrival event's `unlockRoute` (`cyprus-arrival.json:36`), which fires only on arrival by sea.
+
+## Batch seven — the inland road, walked
+
+Resumed authored state from `ugarit-arrival` (1280×800, incognito; no persona on a resume).
+Ugarit market: water 5 → 12 and food 5 → 9 for 15 shekels (117 → 102). Tiro: "I can work aboard, if
+there is work." set `met.tiro`; the repeat visit opened at `again-booked` with "What about the road
+inland?"; the grant choice produced **"Road learned — The inland road is open."** Booked "The elders'
+caravan", **8 shekels**, departed day 4, arrived **Emar day 16**: 94 shekels, health 5/8, food 8,
+water 8, after a well scene, a shared-water scene and a stopped-cart scene on the way.
+
+## Batch eight — provisioning the Aegean chain, and the money wall
+
+Resumed authored state from `kadesh-arrival` (1280×800, incognito; no persona on a resume).
+
+| Step                      | Observed                                                                                            |
+| ------------------------- | --------------------------------------------------------------------------------------------------- |
+| Kadesh market             | water 5 → 12, food 5 → 8, 80 → 67 shekels                                                           |
+| Kadesh → Hattusa          | fare 12, arrived day 14 with 67 → 41 after the later buys; health 3/8                               |
+| Hattusa rest and market   | day 17, health **8/8**, food 8 → 10, water 10 → 12, 47 → 41                                         |
+| Hattusa → Rhodes          | fare 15, arrived month 5 day 1 with **26** shekels, health 2/8                                      |
+| Rhodes                    | rest to **8/8**; sold two oils, bought water 8 → 12 and food 6 → 8, 26 → 18                         |
+| Rhodes → Knossos          | fare 8; arrived day 5 with **10** shekels, health 5/8, food 4, water 4                              |
+| Knossos → Pylos → Mycenae | **not taken**: Pylos costs 9 and the Pylos → Mycenae way 3 (or 7), so 12 are needed against 10 held |
+
+The refusal gate is `src/engine/world/routes.ts:296`: `Math.max(0, journeyFare(state, mode) - paidFare) + tolls > state.player.money`
+→ "You cannot pay the passage." The health gate at line 299 would have passed (8/8 after a rest).
+Pylos has no market, so the shortfall cannot be recovered there. Recorded as C31. (Closed later: Pylos sells grain now, every market hires work and a collapsed traveller rests a day for nothing; see `11-issues.md` C31/C34.)
+
+## Batch nine — the Aegean tail paid for by quay work (S17)
+
+Resumed authored state from `hattusa-arrival`; helper persona; seed `seed-bearing-3117` (grep-verified unused); 1280×800, incognito.
+
+| Step                                           | Observed                                                                                                     |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Hattusa, day 14                                | 68 shekels, health 5/8, food 4, water 3                                                                      |
+| Market                                         | water 3 → 12, food 4 → 10, 68 → 47                                                                           |
+| Rest three days                                | day 17, health **8/8**, food 8, water 9; top-up for 7 → 41                                                   |
+| Hattusa → Rhodes, "The seaward road", own pace | 16 days, fare 7 → 34; boarding spent 3 health (8 → 4)                                                        |
+| Rhodes, month 5 day 3                          | health **1/8**, food 6, water 6, 34 shekels                                                                  |
+| Rest + market                                  | day 6, health 7/8; water 12, food 7 for 18 → 20                                                              |
+| Quay work ×3                                   | days 7–9, **+9** → 29, health 4                                                                              |
+| Rest                                           | day 14, health **8/8**, food 5, water 10                                                                     |
+| "The Knossos packet"                           | fare 8 → 27, 4 days, arrival Knossos day 18: health 6/8, food 3, water 6                                     |
+| "The western packet"                           | fare 9 → 18, 5 days, arrival Pylos day 27: health 6/8, **food 0, water 0**                                   |
+| Pylos bay landing                              | "Correct the number." at the count scene; quay work ×2 **+6** → 24, health 4; water 10 and food 4 for 18 → 6 |
+| Pylos → Mycenae, "The Argolid road", own pace  | 11 days, fare 3, health 3 asked and 4 held; the caravan (7 shekels, 8 days) said "You cannot pay this fare"  |
+| Mycenae, month 6 day 10                        | health **1/8**, food 3, water 7, **3 shekels**                                                               |
+
+Knossos has no paid work: the wool rooms offer only "Speak", and the roads sit on the palace court.
+
+## Batch ten — the Byblos crossing (S18)
+
+Resumed authored state from `cyprus-market`; trader persona; seed `seed-cedar-passage-4207` (grep-verified unused).
+
+| Step                       | Observed                                 |
+| -------------------------- | ---------------------------------------- |
+| The Cypriot harbor, day 10 | 100 shekels, health 8/8, food 5, water 5 |
+| "The Byblos packet"        | fare 7 → 93, 4 days, departed day 10     |
+| The cedar coast, day 12    | health 6/8, food 3, water 1              |
+| Byblos, day 14             | health 6/8, food 3, water 1, 93 shekels  |
+
+No conflict scene opened on this sea leg, and none on the two long Pylos-side road legs of S17.
+
+## Batch eleven — the three conflict openers (S19)
+
+Browser: Chromium 1280×800, incognito, `pnpm exec vite --port 5178`. Helper persona; **resumed
+authored state** from `cyprus-market` (save seed `slice-cyprus-001`) and `cyprus-arrival` (save seed
+`cargo-8`), so no new seed was drawn.
+
+All three openers (`evt.act1.road-ambush`, `evt.act1.wild-lion`, `evt.act1.halys-crossing`) list
+`route.cyprus-byblos` in `scope.routes`, and each is gated on a flag that starts unset. Four crossings
+were walked, each from a fresh load so the one-shot flags began unset; `localStorage` was read before
+every departure and showed the three flags absent and `storyletCooldowns` holding only
+`evt.cyprus.arrival`.
+
+| Crossing                 | Fare and days | Arrival                                                |
+| ------------------------ | ------------- | ------------------------------------------------------ |
+| `cyprus-market`, packet  | 7, 4 days     | Byblos day 14: 93 shekels, health 6/8, food 3, water 1 |
+| same save, open water    | 11, 3 days    | Byblos day 13: 89 shekels, health 5/8, food 3, water 0 |
+| `cyprus-arrival`, packet | 7, 4 days     | Byblos day 10: 84 shekels, health 4/8, food 0, water 0 |
+| Byblos → Cyprus, packet  | 7, 4 days     | Cyprus day 14: 77 shekels, health 2/8, food 0, water 0 |
+
+Nine route-deck scenes were drawn ("Hold the rope the boy cannot hold", "Sleep before your turn",
+"Take a bale aboard", "Share the passenger's water", "Take the place and keep it", "Watch how the
+master holds the tiller", "Call out across the water", "Go back to your place", "Take the oar").
+**No conflict screen opened.** The three conflicts are dead content, and C32 in `11-issues.md` names
+the mechanism: travel draws only `route.encounters` (`journey.ts:42`, deck at 76–82), and the day and
+night draws read only destination pools (`storylets.ts:28`, `scheduler.ts:330,366`); no deck and no
+`schedule` names the three ids.

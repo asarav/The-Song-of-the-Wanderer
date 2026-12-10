@@ -17,6 +17,7 @@
 
 import type { ContentIndex } from '../content'
 import { createDslContent } from '../content'
+import { conflictMoveOrder } from '../conflict'
 import { continueJourney } from '../narrative'
 import type { Command, DomainEvent, KernelContext } from '../kernel'
 import { newGame, reduce } from '../kernel'
@@ -208,6 +209,37 @@ export const SCENARIO_ACTIONS: Record<ScenarioActionKind, StepRuntime> = {
     // Travel through every generated scene until the crossing arrives: a journey is
     // no longer a single instant command now that each leg draws its own scene.
     for (let guard = 0; guard < 64; guard += 1) {
+      const conflict = ctx.state.narrative.conflict
+      if (conflict) {
+        if (conflict.ended) {
+          const left = reduce(ctx.state, { type: 'leaveConflict' }, index)
+          if (left.rejected) return { state: ctx.state, events, rejected: left.rejected.reason }
+          ctx.state = left.state
+          ctx.rng = new RngCursor(ctx.state.rng)
+          events.push(...left.events.map((sequenced) => sequenced.event))
+          continue
+        }
+        const def = index.conflicts.get(conflict.encounter)
+        if (!def) return { state: ctx.state, events, rejected: 'A travel conflict is missing.' }
+        const wild = ctx.state.narrative.wild?.place ?? null
+        const candidates = conflictMoveOrder(ctx.state, def, wild)
+        let result: ReturnType<typeof reduce> | null = null
+        let refusal = 'A travel conflict offers no move.'
+        for (const move of candidates) {
+          const attempted = reduce(ctx.state, { type: 'conflictMove', move }, index)
+          if (attempted.rejected) {
+            refusal = attempted.rejected.reason
+            continue
+          }
+          result = attempted
+          break
+        }
+        if (!result) return { state: ctx.state, events, rejected: refusal }
+        ctx.state = result.state
+        ctx.rng = new RngCursor(ctx.state.rng)
+        events.push(...result.events.map((sequenced) => sequenced.event))
+        continue
+      }
       const pending = ctx.state.narrative.pending
       if (!pending) {
         if (!ctx.state.narrative.journey) break
@@ -529,6 +561,22 @@ function openingOf(
     }
     start.day = parseDate(start.date)
     delete start.date
+  }
+
+  /*
+   * A road cannot be known without its far end: `unlockRoute` adds both ends in play, so a
+   * scenario that seeds only `knownRoutes` must get the same map. Without this the known
+   * crossing is drawn as fog and cannot be booked from the map (C27).
+   */
+  if ((start.knownRoutes?.length ?? 0) > 0) {
+    const ends = new Set(start.knownDestinations ?? [])
+    for (const id of start.knownRoutes ?? []) {
+      const route = index.routes.get(id)
+      if (!route) continue
+      ends.add(route.from)
+      ends.add(route.to)
+    }
+    start.knownDestinations = [...ends]
   }
 
   try {

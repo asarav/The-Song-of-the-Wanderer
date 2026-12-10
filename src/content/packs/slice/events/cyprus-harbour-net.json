@@ -20,7 +20,11 @@
   "cast": ["char.cyprus.shipti"],
   "scene": "dlg.cyprus.harbour.net",
   "place": "act.cyprus.harbour",
-  "effects": [],
+  "effects": [
+    {
+      "flag": "act1.activity.cyprus.harbour"
+    }
+  ],
   "provenance": {
     "confidence": "plausible",
     "sources": ["Late Cypriot fishing and harbor work, general"],

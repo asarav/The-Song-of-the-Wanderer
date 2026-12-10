@@ -10,13 +10,13 @@
     {
       "id": "variant.wild.cave.cool",
       "weight": 2,
-      "title": "The cave in summer",
+      "title": "The cool cave",
       "text": "Cold air comes out of the rock like breath."
     },
     {
       "id": "variant.wild.cave.dark",
       "weight": 1,
-      "title": "The cave at night",
+      "title": "The dark cave",
       "text": "You work by touch."
     }
   ],

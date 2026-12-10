@@ -12,7 +12,7 @@
   },
   "nodes": {
     "board": {
-      "text": "Hannu has the board turned so the marks face him. A porter stands beside the scale with his cap in his hands and his eyes on the ground. Amnit is at the next stall, close enough to hear and pretending to weigh something.\n\n\"A mark was moved after the tally,\" Hannu says. \"The porter says it was you. I do not know that it was you. The board does not care what I know.\"\n\nHe wets the stylus he does not need. \"Three shekels closes it. Or your witness speaks, and I write that down instead. Or you refuse, and the board writes that down.\"",
+      "text": "Hannu has the board turned so the marks face him. A porter stands beside the scale with his cap in his hands and his eyes on the ground. Amnit is at the next stall, close enough to hear and pretending to weigh something.\n\n\"A mark was moved after the tally,\" Hannu says. \"The porter says it was you. I do not know that it was you. The board does not care what I know.\"\n\nHe turns the stylus between his fingers. \"Three shekels closes it. Or your witness speaks, and I write that down instead. Or you refuse, and the board writes that down.\"",
       "beatArt": ["art.ugarit.hannu", "art.ugarit.market", "art.ugarit.workshops"],
       "choices": [
         {
@@ -92,7 +92,7 @@
       ]
     },
     "receipt": {
-      "text": "Hannu writes the amount, turns the board, and makes a mark beside your name that is not a word. The porter is still holding his cap.\n\n\"Paid,\" Hannu says, to the board and not to you. \"Next.\" The stylus goes back into the water. Amnit has already turned away.",
+      "text": "Hannu writes the amount, turns the board, and makes a mark beside your name that is not a word. The porter is still holding his cap.\n\n\"Paid,\" Hannu says, to the board and not to you. \"Next.\" The stylus goes back into the reed box. Amnit has already turned away.",
       "beatArt": ["art.ugarit.hannu", "art.ugarit.market"],
       "choices": [
         {

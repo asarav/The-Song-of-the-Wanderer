@@ -2,7 +2,7 @@
   "id": "crossing.halys",
   "pack": "pack.slice",
   "contentVersion": 1,
-  "title": "The river in spring",
+  "title": "The river crossing",
   "enemy": {
     "id": "enemy.crossing.halys",
     "name": "The river",
@@ -19,10 +19,16 @@
   },
   "variants": [
     {
-      "id": "variant.crossing.halys.spring",
+      "id": "variant.crossing.halys.ford",
       "weight": 1,
-      "title": "The river in spring",
-      "text": "The ford is deep and fast; the far bank is far.",
+      "title": "The river crossing",
+      "text": "The ford is deep and fast; the far bank is far."
+    },
+    {
+      "id": "variant.crossing.halys.spate",
+      "weight": 1,
+      "title": "The river in spate",
+      "text": "The ford runs high and fast; the far bank is far.",
       "when": {
         "season": "season.spring"
       }

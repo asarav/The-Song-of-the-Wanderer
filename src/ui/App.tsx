@@ -28,6 +28,7 @@ import './settings.css'
 // so it keeps the position those groups held near the end of the single stylesheet.
 import './ground.css'
 
+import { runOver } from '@engine/state'
 import { contentFailure } from '@store/content'
 import { useGameStore } from '@store/gameStore'
 import { readNameTone } from './comfort'
@@ -38,6 +39,7 @@ import { Cargo } from './CargoScreen'
 import { Journal } from './JournalScreen'
 import { Map } from './MapScreen'
 import { People } from './PeopleScreen'
+import { RunOverScreen } from './RunOverScreen'
 import { Scene, SceneExitCard } from './SceneScreen'
 import { Settings } from './SettingsScreen'
 import { DayNote, DedicatedScreen, Feedback, FirstSteps, Sidebar } from './Shell'
@@ -61,6 +63,21 @@ export function App({ failure = contentFailure() }: { failure?: string | null } 
   useEffect(() => {
     document.documentElement.dataset.nameTone = readNameTone(window.localStorage) ? 'on' : 'off'
   }, [])
+
+  // The place you stand in sets the room's light: one token set per region, never a sheet
+  // over the picture. The title has no region, so it keeps the default Levant light.
+  const region = state ? (index.destinations.get(state.player.location)?.region ?? null) : null
+  useEffect(() => {
+    const root = document.documentElement
+    if (!region) {
+      delete root.dataset.region
+      return
+    }
+    root.dataset.region = region
+    return () => {
+      delete root.dataset.region
+    }
+  }, [region])
 
   // A new screen starts at its heading, not wherever the last one was left.
   useEffect(() => {
@@ -111,6 +128,10 @@ export function App({ failure = contentFailure() }: { failure?: string | null } 
       </div>
     )
   }
+
+  // A perilous run at zero health accepts no commands. Replace the cockpit with the
+  // closing card instead of leaving the player on a screen whose controls only refuse.
+  if (runOver(state)) return <RunOverScreen />
 
   const pending = state.narrative.pending
   const pendingDialogue = pending ? index.dialogues.get(pending.dialogue) : undefined

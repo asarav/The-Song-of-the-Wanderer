@@ -45,11 +45,18 @@ export function isOnCooldown(state: GameState, event: EventDef): boolean {
 }
 
 /** Where the player is: a destination ID, or a route ID while travelling. */
-function playerScopeMatches(state: GameState, event: EventDef, index: ContentIndex): boolean {
+function playerScopeMatches(
+  state: GameState,
+  event: EventDef,
+  index: ContentIndex,
+  routeId?: string,
+): boolean {
   const scope = event.scope
   if (!scope) return true
 
-  const location = state.player.location
+  // A route deck is planned before departure, while `player.location` is still the
+  // origin. Read the route being planned, or every route-scoped event is refused.
+  const location = routeId ?? state.player.location
   const inDestinations = scope.destinations?.includes(location) ?? false
   const onRoute = scope.routes?.includes(location) ?? false
   const waypoint =
@@ -84,6 +91,7 @@ export function isEligible(
   content: DslContent,
   rng: RngCursor,
   index?: ContentIndex,
+  routeId?: string,
 ): boolean {
   if (isOnCooldown(state, event)) return false
   if (event.dateRange) {
@@ -92,7 +100,7 @@ export function isEligible(
     if (from === null || (to !== null && state.calendar.day < from)) return false
     if (to !== Infinity && to !== null && state.calendar.day > to) return false
   }
-  if (index && !playerScopeMatches(state, event, index)) return false
+  if (index && !playerScopeMatches(state, event, index, routeId)) return false
   return evaluateCondition(event.conditions, { state, content, rng })
 }
 
@@ -287,6 +295,7 @@ export function lastStorylet(state: GameState, index: ContentIndex): EventDef | 
 export function selectEncounter(
   ctx: SchedulerContext,
   candidates: readonly { event: string; weight: number }[],
+  routeId?: string,
 ): EventDef | null {
   const eligible = candidates
     .map((candidate) => ({
@@ -296,7 +305,7 @@ export function selectEncounter(
     .filter((entry): entry is { event: EventDef; weight: number } => Boolean(entry.event))
     .filter((entry) => !entry.event.major)
     .filter((entry) => entry.weight > 0)
-    .filter((entry) => isEligible(ctx.state, entry.event, ctx.content, ctx.rng, ctx.index))
+    .filter((entry) => isEligible(ctx.state, entry.event, ctx.content, ctx.rng, ctx.index, routeId))
 
   if (eligible.length === 0) return null
 

@@ -112,6 +112,14 @@ h1 {
   background: rgba(255, 255, 255, 0.45);
 }
 
+/* In the reading ground a tab's edge marks the selected view, not focus: focusing the
+ * other tab swaps which edge is drawn, so a focus reading would report a selected-state
+ * colour. A focused tab states its own edge in the reading ink instead, and the cue is
+ * the same whichever tab is selected. */
+.stage .panel .tabs button:focus-visible {
+  border-color: var(--ink);
+}
+
 .panel {
   padding: 2rem;
   border: 1px solid var(--line);
@@ -985,6 +993,11 @@ h2 {
   background: linear-gradient(180deg, #c78543, #9c5a24);
 }
 
+.btn.primary:active:not(:disabled) {
+  background: linear-gradient(180deg, #9c5a24, #7c4418);
+  box-shadow: none;
+}
+
 input,
 select {
   border: 1px solid var(--line);
@@ -1123,6 +1136,28 @@ html {
   font-family: 'Palatino Linotype', 'Iowan Old Style', Georgia, serif;
   font-size: 1.02rem;
   line-height: 1.55;
+}
+
+/* A destination on the closing card is a door to the quarter you are in. */
+
+.scene-exit-jump {
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+}
+
+.scene-exit-jump:hover {
+  color: #4a3521;
+}
+
+.scene-exit-jump:active {
+  color: var(--reading-ink);
+  transform: translateY(1px);
 }
 
 /* Passage prices are read as a list of terms, not a run-on sentence. */
@@ -1439,6 +1474,11 @@ html {
   --surface-cockpit: #1b1814;
   --surface-chart: #1c1a17;
   --surface-chart-frame: #211e19;
+  --map-wash-light: #c7b99e;
+  --map-wash-mid: #b9ac90;
+  --map-wash-deep: #a99b7f;
+  --map-sea-deep: #2d5c6b;
+  --map-sea-light: #4e8592;
   --surface-stone: #d9cdb7;
   --surface-ledger-back: #14120f;
   --surface-local-map: #b9ad92;
@@ -1541,4 +1581,193 @@ html {
 .crash-reload:focus-visible {
   outline: 2px solid var(--cream);
   outline-offset: 2px;
+}
+
+/* --- the room's light: one token set per region -----------------------------
+   Where the traveller stands sets the accent and the dark ground, not a sheet over the
+   picture. Levant is the default (terracotta and bronze); Cyprus leans copper and olive,
+   Anatolia iron-red, the Aegean wine and lapis. Reading accents stay dark enough for the
+   limestone ground (at least 4.5:1); the chrome accents stay light enough for charcoal. */
+
+html[data-region='region.cyprus'] {
+  --bronze: #c2a166;
+  --bronze-bright: #dcc184;
+  --gold: #c9ad72;
+  --lapis: #7fa3a0;
+  --parchment: #191a15;
+  --parchment-deep: #23241c;
+  --surface-cockpit: #1a1b15;
+  --surface-chart: #1b1c16;
+  --surface-chart-frame: #20211a;
+  --reading-accent: #4e5026;
+  --reading-gold: #565128;
+  --map-wash-light: #c4bf9a;
+  --map-wash-mid: #b3ad86;
+  --map-wash-deep: #a19b74;
+  --map-sea-deep: #28626a;
+  --map-sea-light: #4a8b8a;
+}
+
+html[data-region='region.anatolia'] {
+  --bronze: #c58f62;
+  --bronze-bright: #ddaa7b;
+  --gold: #c79a69;
+  --lapis: #8696a6;
+  --parchment: #1b1814;
+  --parchment-deep: #24201a;
+  --surface-cockpit: #1c1914;
+  --surface-chart: #1d1a15;
+  --surface-chart-frame: #221e18;
+  --reading-accent: #7b3f2a;
+  --reading-gold: #6b4a28;
+  --map-wash-light: #cbb49b;
+  --map-wash-mid: #bda68c;
+  --map-wash-deep: #ab947a;
+  --map-sea-deep: #2e5568;
+  --map-sea-light: #507f92;
+}
+
+html[data-region='region.aegean'] {
+  --bronze: #c2957a;
+  --bronze-bright: #dab095;
+  --gold: #c6a17c;
+  --lapis: #86a7bd;
+  --parchment: #17181a;
+  --parchment-deep: #202226;
+  --surface-cockpit: #191a1c;
+  --surface-chart: #1a1b1d;
+  --surface-chart-frame: #1f2124;
+  --reading-accent: #3d4a5d;
+  --reading-gold: #544639;
+  --map-wash-light: #c6b9a9;
+  --map-wash-mid: #b6a999;
+  --map-wash-deep: #a5988a;
+  --map-sea-deep: #2c4f6d;
+  --map-sea-light: #4a7897;
+}
+
+/* The change between regions is a slow settling of colour, not a cut. */
+
+.game,
+.sidebar,
+.map-world,
+.stage {
+  transition:
+    background-color 0.8s ease,
+    border-color 0.8s ease,
+    color 0.8s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game,
+  .sidebar,
+  .map-world,
+  .stage {
+    transition: none;
+  }
+}
+
+/* --- interaction states -----------------------------------------------------
+   Every control answers a pointer and a press, not only a tab stop. The press is a
+   small settle: enough to feel the click landed, never enough to move the target. */
+
+button:not(:disabled),
+[role='button'],
+a {
+  cursor: pointer;
+}
+
+a {
+  color: var(--bronze-bright);
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--gold);
+}
+
+a:active {
+  color: var(--bronze);
+}
+
+summary {
+  cursor: pointer;
+}
+
+summary:hover {
+  color: var(--bronze-bright);
+}
+
+.nav button,
+.tabs button,
+.thread-index button,
+.map-tab,
+.map-tool,
+.map-day-action,
+.dialog-close,
+.sound-toggle,
+.info-tip-trigger {
+  transition:
+    background-color 0.14s ease,
+    border-color 0.14s ease,
+    color 0.14s ease,
+    transform 0.14s ease;
+}
+
+.nav button:active:not(:disabled),
+.nav button:active:not(:disabled):hover,
+.tabs button:active:not(:disabled),
+.tabs button:active:not(:disabled):hover,
+.thread-index button:active,
+.thread-index button:active:hover,
+.map-tab:active:not(:disabled),
+.map-tab:active:not(:disabled):hover,
+.map-tool:active:not(:disabled),
+.map-tool:active:not(:disabled):hover,
+.map-day-action:active:not(:disabled),
+.map-day-action:active:not(:disabled):hover,
+.dialog-close:active:not(:disabled),
+.dialog-close:active:not(:disabled):hover,
+.info-tip-trigger:active,
+.info-tip-trigger:active:hover {
+  transform: translateY(1px);
+}
+
+.nav button:active:not(:disabled),
+.nav button:active:not(:disabled):hover,
+.tabs button:active:not(:disabled),
+.tabs button:active:not(:disabled):hover {
+  background-color: rgba(196, 154, 74, 0.22);
+}
+
+.map-tab:active:not(:disabled),
+.map-tab:active:not(:disabled):hover,
+.map-tool:active:not(:disabled),
+.map-tool:active:not(:disabled):hover,
+.map-day-action:active:not(:disabled),
+.map-day-action:active:not(:disabled):hover {
+  border-color: var(--bronze-bright);
+}
+
+.dialog-close:active:not(:disabled) {
+  background: rgba(196, 154, 74, 0.2);
+}
+
+/* A row whose control is focused reads as the same row under the pointer. */
+
+.table tbody tr:focus-within,
+.list li:focus-within {
+  background: rgba(196, 154, 74, 0.1);
+}
+
+.sidebar .where .place-link:active {
+  color: var(--bronze);
+  border-bottom-color: var(--bronze);
+}
+
+/* The dialog panel is a dark reading room, so its focus ring uses the chart light, not
+   the darker gold the stone body uses. */
+
+.dialog-panel:focus-visible {
+  outline-color: var(--chart-gold);
 }

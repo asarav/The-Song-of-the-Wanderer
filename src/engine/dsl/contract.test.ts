@@ -79,7 +79,7 @@ describe('dsl module public surface', () => {
     expect(conditionAtomNames()).toEqual(Object.keys(CONDITION_ATOMS).sort())
     expect(effectAtomNames()).toEqual(Object.keys(EFFECT_ATOMS).sort())
     expect(conditionAtomNames()).toHaveLength(41)
-    expect(effectAtomNames()).toHaveLength(52)
+    expect(effectAtomNames()).toHaveLength(54)
 
     for (const atom of Object.values(CONDITION_ATOMS)) {
       expect(typeof atom.schema.safeParse).toBe('function')

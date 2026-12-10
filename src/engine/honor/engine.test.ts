@@ -57,6 +57,29 @@ describe('honor deeds', () => {
     expect(state.narrative.witness).toBeNull()
   })
 
+  it('moves honor without a witness when a caught deed names no faction', () => {
+    const state = start()
+    const before = state.player.honor
+
+    const applied = applyHonorDeed(state, deed(), true)
+
+    expect(applied.honor).toBeGreaterThan(before)
+    expect(applied.witness).toBeNull()
+    expect(applied.standing).toBeNull()
+  })
+
+  it('keeps honor but leaves no witness when the faction has no standing yet', () => {
+    const state = start()
+    const before = state.player.honor
+
+    const applied = applyHonorDeed(state, deed('faction.hattusa.court'), true)
+
+    expect(applied.honor).toBeLessThan(before)
+    expect(applied.witness).toBeNull()
+    expect(applied.standing).toBeNull()
+    expect(state.player.reputation['faction.hattusa.court']).toBeUndefined()
+  })
+
   it('drops faction standing one band and leaves a witness when caught', () => {
     const state = start()
     state.player.reputation['faction.hattusa.court'] = 'trusted'
@@ -93,6 +116,20 @@ describe('honor gates', () => {
     if (!restitution || !blame) throw new Error('test escapes missing')
     expect(escapeRefusal(low, restitution)).toBeNull()
     expect(escapeRefusal(low, blame)).toBe('No companion will take the blame.')
+
+    const poor = start()
+    poor.player.money = 1
+    expect(escapeRefusal(poor, restitution)).toBe('Restitution costs 4 silver.')
+
+    const partnered = start()
+    partnered.narrative.relationships['char.ugarit.amnit'] = {
+      trust: 1,
+      affection: 0,
+      obligation: 0,
+      fear: 0,
+      respect: 0,
+    }
+    expect(escapeRefusal(partnered, blame)).toBeNull()
   })
 
   it('pays an authored restitution or lets an ally answer, and never resets the gate', () => {
@@ -116,5 +153,34 @@ describe('honor gates', () => {
     if (!blame) throw new Error('test blame missing')
     payHonorEscape(blamed, blame)
     expect(blamed.narrative.relationships['char.ugarit.amnit']?.trust).toBe(1)
+
+    // A debt comes back as days for the caller to move on its own clock; blame with no
+    // companion already paid nothing and moves nothing.
+    const debt = HonorGateEntrySchema.parse({
+      id: 'honor.test.debt-gate',
+      kind: 'gate',
+      title: 'A debt gate',
+      text: 'A debt gate.',
+      requires: 90,
+      escapes: [
+        {
+          id: 'honor.test.debt',
+          kind: 'debt',
+          title: 'Work it off',
+          text: 'Work it off.',
+          days: 3,
+        },
+      ],
+      provenance: { confidence: 'fictional', sources: [] },
+    })
+    const worker = start()
+    const owed = debt.escapes[0]
+    if (!owed) throw new Error('test debt missing')
+    expect(payHonorEscape(worker, owed)).toBe(3)
+    expect(worker.calendar.day).toBe(0)
+
+    const lonely = start()
+    payHonorEscape(lonely, blame)
+    expect(lonely.narrative.relationships).toEqual({})
   })
 })

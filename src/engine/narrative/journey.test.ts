@@ -162,6 +162,24 @@ describe('collapse', () => {
   })
 })
 
+describe('arriving somewhere unheard of', () => {
+  it('learns the port on landing when only the road was known', () => {
+    const ctx = context('journey-unknown-port')
+    ctx.state.knowledge.knownDestinations = ['dest.ugarit']
+    startJourney(ctx, route, 'mode.coastal', 4)
+    const journey = ctx.state.narrative.journey
+    if (!journey) throw new Error('journey did not start')
+    journey.slots = []
+    journey.nextSlot = 0
+    ctx.events = []
+
+    continueJourney(ctx)
+
+    expect(ctx.state.player.location).toBe('dest.cyprus')
+    expect(ctx.state.knowledge.knownDestinations).toContain('dest.cyprus')
+  })
+})
+
 describe('dry arrival', () => {
   it('marks thirst when the waterskin is empty at the quay', () => {
     const ctx = context('journey-dry-arrival')

@@ -8,7 +8,8 @@
     "money": 60,
     "capacity": 40,
     "health": 8,
-    "knownRoutes": ["route.byblos-kadesh"]
+    "knownRoutes": ["route.byblos-kadesh"],
+    "knownDestinations": ["dest.byblos", "dest.kadesh"]
   },
   "commands": [
     {

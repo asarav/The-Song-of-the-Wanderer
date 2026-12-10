@@ -1,5 +1,6 @@
 # Playtest report — S9 the hour, 2026-12-09
 
+- **Persona:** curious traveler, timed from Step ashore
 - **Seed:** `reed-and-raisin-85` (grep 0)
 - **Build:** `82a027b`
 - **Session type:** agent session (not human evidence)
@@ -7,9 +8,11 @@
 
 ## What was measured instead
 
-The 60-minute run needs a bookable route and a working hour of play; the first is missing (S1 B1/B2).
-I measured the segments that a run does pass, at a normal reading pace, and left the projection in
-`13-length-and-content.md` clearly labelled as a projection.
+The 60-minute run needs a bookable route and a working hour of play. S10 later booked and sailed the
+first crossing, so the route is not the blocker it looked like in S1 (C1/C2 are withdrawn); the
+working hour was still not played. I measured the segments that a run does pass, at a normal reading
+pace, and left the conclusion in `13-length-and-content.md` labelled by what is measured and what is
+estimated.
 
 | Segment                                 | Wall time       | Words read       | Notes                                        |
 | --------------------------------------- | --------------- | ---------------- | -------------------------------------------- |

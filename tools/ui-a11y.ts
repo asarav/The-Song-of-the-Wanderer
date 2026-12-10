@@ -23,6 +23,7 @@
  */
 
 import { A11Y_VIEWPORTS, MEASURE_HEIGHT, MEASURE_SCREENS } from '../src/ui/measureScreens'
+import { REGION_THEMES } from '../src/ui/regions'
 import { withBrowser } from './ui-measure'
 
 /**
@@ -548,7 +549,8 @@ const INDICATOR = `(() => {
   const node = document.querySelector(window.__a11yControl || '');
   if (!palette || !node) return { checked: 0, unmeasured: 0, findings: [] };
   const style = getComputedStyle(node);
-  const rest = (window.__a11yRest || [])[window.__a11yControlIndex] || {};
+  const rest =
+    (window.__a11yRest || {})[node.getAttribute('data-a11y-control') || ''] || {};
   const behind = palette.backgroundOf(node.parentElement || node);
   const read = [];
   const outlineWidth = Number.parseFloat(style.outlineWidth) || 0;
@@ -916,28 +918,44 @@ async function collectControlStates(
   if (count === 0) {
     return { findings: [], checked: 0, controls: 0, indicatorChecked: 0, indicatorUnmeasured: 0 }
   }
-  // Resting signature per control, so the indicator pass reads only what focus changed.
+  // Resting signature per control, keyed by its own marker, so the indicator pass reads
+  // only what focus changed and cannot read a neighbour's resting colour by position.
   await cdp.evaluate<void>(
-    `window.__a11yRest = [...document.querySelectorAll('[data-a11y-control]')].map((node) => {
-      const style = getComputedStyle(node);
-      return {
-        outlineColor: style.outlineColor,
-        outlineWidth: style.outlineWidth,
-        boxShadow: style.boxShadow,
-        borderTopColor: style.borderTopColor,
-        svg:
-          node instanceof SVGElement
-            ? [node, ...node.querySelectorAll('*')].map((part) => {
-                const child = getComputedStyle(part);
-                return { fill: child.fill, stroke: child.stroke, strokeWidth: child.strokeWidth };
-              })
-            : null,
-      };
-    })`,
+    `window.__a11yRest = Object.fromEntries(
+      [...document.querySelectorAll('[data-a11y-control]')].map((node) => {
+        const style = getComputedStyle(node);
+        return [
+          node.getAttribute('data-a11y-control'),
+          {
+            outlineColor: style.outlineColor,
+            outlineWidth: style.outlineWidth,
+            boxShadow: style.boxShadow,
+            borderTopColor: style.borderTopColor,
+            svg:
+              node instanceof SVGElement
+                ? [node, ...node.querySelectorAll('*')].map((part) => {
+                    const child = getComputedStyle(part);
+                    return { fill: child.fill, stroke: child.stroke, strokeWidth: child.strokeWidth };
+                  })
+                : null,
+          },
+        ];
+      }),
+    )`,
   )
 
   await cdp.send('DOM.enable')
   await cdp.send('CSS.enable')
+  // A forced state must be read once it has settled. A 0.14 s border or colour
+  // transition is motion, not a colour; reading it mid-flight reports a value the player
+  // never sees. Transitions are frozen for the sweep and removed with the markers.
+  await cdp.evaluate<void>(`(() => {
+    const style = document.createElement('style')
+    style.id = 'a11y-settled'
+    style.textContent =
+      '[data-a11y-control], [data-a11y-control] * { transition: none !important; animation: none !important; }'
+    document.head.appendChild(style)
+  })()`)
   const { root } = await cdp.send<{ root: { nodeId: number } }>('DOM.getDocument', {
     depth: -1,
     pierce: true,
@@ -988,6 +1006,7 @@ async function collectControlStates(
     await cdp.evaluate<void>(`
       window.__a11yState = 'rest';
       window.__a11yControl = null;
+      document.getElementById('a11y-settled')?.remove();
       for (const node of document.querySelectorAll('[data-a11y-control]')) {
         node.removeAttribute('data-a11y-control');
       }
@@ -1027,6 +1046,156 @@ interface SurfaceTally {
  * in how they are opened and whether focus is confined, so they run through one function: a
  * rule added here cannot reach three surfaces and silently miss the fourth.
  */
+async function forceRegion(cdp: CdpChannel, region: string): Promise<void> {
+  await cdp.evaluate<void>(`document.documentElement.dataset.region = ${JSON.stringify(region)}`)
+}
+
+/** The tokens that must differ between regions; a copy-paste palette would show here. */
+async function themeSignature(cdp: CdpChannel): Promise<string> {
+  return cdp.evaluate<string>(`(() => {
+    const style = getComputedStyle(document.documentElement)
+    return ['--bronze', '--bronze-bright', '--gold', '--lapis', '--reading-accent', '--surface-chart']
+      .map((name) => style.getPropertyValue(name).trim())
+      .join('|')
+  })()`)
+}
+
+/** Every gameplay surface in one region's light, on a fresh deterministic page. */
+async function measureRegion(
+  cdp: CdpChannel,
+  base: string,
+  width: number,
+  region: string,
+  add: (one: SurfaceTally) => void,
+  problems: string[],
+): Promise<string> {
+  await cdp.send('Page.navigate', { url: `${base}/measure.html?screen=map&a11y=1` })
+  await waitFor(cdp, 'window.__measureReady === true')
+  await cdp.send('Emulation.setDeviceMetricsOverride', {
+    width,
+    height: MEASURE_HEIGHT,
+    deviceScaleFactor: 1,
+    mobile: false,
+  })
+  await forceRegion(cdp, region)
+  const signature = await themeSignature(cdp)
+
+  for (const screen of MEASURE_SCREENS) {
+    await cdp.evaluate<void>(
+      `window.__measureScreen?.(${JSON.stringify(screen)}).then(() => {
+        if (window.__measureReady !== true) throw new Error('screen did not signal ready')
+      })`,
+    )
+    await forceRegion(cdp, region)
+    await new Promise((resolve) => setTimeout(resolve, 40))
+    add(
+      await measureSurface(cdp, { surface: `${screen}@${region}`, width, modal: false }, problems),
+    )
+  }
+
+  // The modal reading layer. The place card opens over the chart as a dialog, so a player
+  // can be inside it when the gate runs; its text and its focus cues are read by the same
+  // two rules rather than assumed to inherit the surface behind it.
+  await cdp.evaluate<void>(
+    `window.__measureScreen?.('map', 'dest.ugarit').then(() => {
+      if (window.__measureReady !== true) throw new Error('screen did not signal ready')
+    })`,
+  )
+  await waitFor(cdp, "Boolean(document.querySelector('.dialog-panel'))")
+  await forceRegion(cdp, region)
+  add(
+    await measureSurface(
+      cdp,
+      { surface: `map-place-card@${region}`, width, modal: true },
+      problems,
+    ),
+  )
+
+  // The market sheet, opened by a real click on the trade action of a building card.
+  await openMarketSheet(cdp)
+  await forceRegion(cdp, region)
+  add(await measureSurface(cdp, { surface: `map-market@${region}`, width, modal: true }, problems))
+
+  // The world chart is not the quarter: it draws its own marks, labels and controls, so
+  // it is measured rather than assumed to inherit the quarter's readings.
+  await cdp.evaluate<void>(
+    `window.__measureScreen?.('map', '', 'world').then(() => {
+      if (window.__measureReady !== true) throw new Error('screen did not signal ready')
+    })`,
+  )
+  await forceRegion(cdp, region)
+  add(await measureSurface(cdp, { surface: `map-world@${region}`, width, modal: false }, problems))
+
+  // Marking a point in the fog is what puts `.map-mark-target` in the DOM. Its cue is a
+  // stroke on an SVG rect, so the state pass has to be pointed at it explicitly.
+  await cdp.evaluate<void>(`(() => {
+    const onFoot = [...document.querySelectorAll('.map-mark-tools .map-tool')].find(
+      (button) => (button.textContent ?? '').trim().toLowerCase() === 'on foot',
+    )
+    onFoot?.click()
+  })()`)
+  await waitFor(cdp, "Boolean(document.querySelector('.map-mark-target'))")
+  await forceRegion(cdp, region)
+  add(
+    await measureSurface(
+      cdp,
+      { surface: `map-world-mark@${region}`, width, modal: false },
+      problems,
+    ),
+  )
+
+  // The People Record tab is the same screen's other view, opened by pressing its real
+  // tab, so the contract control it carries ("Set it down") is measured like any other.
+  await cdp.evaluate<void>(
+    `window.__measureExtra?.('people-record').then(() => {
+      if (window.__measureReady !== true) throw new Error('screen did not signal ready')
+    })`,
+  )
+  await cdp.evaluate<void>(`(() => {
+    const tab = [...document.querySelectorAll('.tabs button')].find(
+      (button) => (button.textContent ?? '').trim() === 'Record',
+    )
+    if (!tab) throw new Error('a11y: the People screen has no Record tab')
+    tab.click()
+  })()`)
+  await forceRegion(cdp, region)
+  // The tab must carry the control the playtest named, or the measurement proves nothing.
+  const recordControls = await cdp.evaluate<string[]>(
+    `[...document.querySelectorAll('button')].map((node) => (node.textContent ?? '').trim())`,
+  )
+  if (!recordControls.includes('Set it down')) {
+    problems.push(`people-record@${region}: the contract control is missing`)
+  }
+  add(
+    await measureSurface(
+      cdp,
+      { surface: `people-record@${region}`, width, modal: false },
+      problems,
+    ),
+  )
+
+  // The Roads booking panel with a place held for today, so its boarding control
+  // ("Join the caravan" / "Board the boat") is read rather than assumed.
+  await cdp.evaluate<void>(
+    `window.__measureExtra?.('roads-booked').then(() => {
+      if (window.__measureReady !== true) throw new Error('screen did not signal ready')
+    })`,
+  )
+  await forceRegion(cdp, region)
+  // The panel must carry the boarding control itself, not only a held-place note.
+  const boardControls = await cdp.evaluate<string[]>(
+    `[...document.querySelectorAll('button')].map((node) => (node.textContent ?? '').trim())`,
+  )
+  if (!boardControls.includes('Join the caravan') && !boardControls.includes('Board the boat')) {
+    problems.push(`roads-booked@${region}: the boarding control is missing`)
+  }
+  add(
+    await measureSurface(cdp, { surface: `roads-booked@${region}`, width, modal: false }, problems),
+  )
+
+  return signature
+}
+
 async function measureSurface(
   cdp: CdpChannel,
   where: { surface: string; width: number; modal: boolean },
@@ -1080,58 +1249,19 @@ async function measureWidth(width: number): Promise<{ tally: SurfaceTally; probl
     await waitFor(cdp, 'Boolean(document.querySelector(".menu"))')
     add(await measureSurface(cdp, { surface: 'title', width, modal: false }, problems))
 
-    await cdp.send('Page.navigate', { url: `${base}/measure.html?screen=map&a11y=1` })
-    await waitFor(cdp, 'window.__measureReady === true')
-    for (const screen of MEASURE_SCREENS) {
-      await cdp.send('Emulation.setDeviceMetricsOverride', {
-        width,
-        height: MEASURE_HEIGHT,
-        deviceScaleFactor: 1,
-        mobile: false,
-      })
-      await cdp.evaluate<void>(
-        `window.__measureScreen?.(${JSON.stringify(screen)}).then(() => {
-          if (window.__measureReady !== true) throw new Error('screen did not signal ready')
-        })`,
-      )
-      await new Promise((resolve) => setTimeout(resolve, 40))
-      add(await measureSurface(cdp, { surface: screen, width, modal: false }, problems))
+    // Every gameplay surface is read in each region's light. The title and the two failure
+    // panels carry no region, so they stay single reads.
+    const signatures = new Map<string, string>()
+    for (const theme of REGION_THEMES) {
+      signatures.set(theme.id, await measureRegion(cdp, base, width, theme.id, add, problems))
     }
-
-    // The modal reading layer. The place card opens over the chart as a dialog, so a player
-    // can be inside it when the gate runs; its text and its focus cues are read by the same
-    // two rules rather than assumed to inherit the surface behind it.
-    await cdp.evaluate<void>(
-      `window.__measureScreen?.('map', 'dest.ugarit').then(() => {
-        if (window.__measureReady !== true) throw new Error('screen did not signal ready')
-      })`,
-    )
-    await waitFor(cdp, "Boolean(document.querySelector('.dialog-panel'))")
-    add(await measureSurface(cdp, { surface: 'map-place-card', width, modal: true }, problems))
-
-    // The market sheet, opened by a real click on the trade action of a building card.
-    await openMarketSheet(cdp)
-    add(await measureSurface(cdp, { surface: 'map-market', width, modal: true }, problems))
-
-    // The world chart is not the quarter: it draws its own marks, labels and controls, so
-    // it is measured rather than assumed to inherit the quarter's readings.
-    await cdp.evaluate<void>(
-      `window.__measureScreen?.('map', '', 'world').then(() => {
-        if (window.__measureReady !== true) throw new Error('screen did not signal ready')
-      })`,
-    )
-    add(await measureSurface(cdp, { surface: 'map-world', width, modal: false }, problems))
-
-    // Marking a point in the fog is what puts `.map-mark-target` in the DOM. Its cue is a
-    // stroke on an SVG rect, so the state pass has to be pointed at it explicitly.
-    await cdp.evaluate<void>(`(() => {
-      const onFoot = [...document.querySelectorAll('.map-mark-tools .map-tool')].find(
-        (button) => (button.textContent ?? '').trim().toLowerCase() === 'on foot',
+    if (new Set(signatures.values()).size !== REGION_THEMES.length) {
+      problems.push(
+        `at ${width}: the four region themes do not all differ (` +
+          REGION_THEMES.map((theme) => `${theme.id}=${signatures.get(theme.id)}`).join('; ') +
+          ')',
       )
-      onFoot?.click()
-    })()`)
-    await waitFor(cdp, "Boolean(document.querySelector('.map-mark-target'))")
-    add(await measureSurface(cdp, { surface: 'map-world-mark', width, modal: false }, problems))
+    }
 
     // The two failure panels are shipped UI. A render fault is drawn by the real boundary
     // around a surface that throws; a content-load fault is drawn by the real App with the
@@ -1178,7 +1308,7 @@ async function main(): Promise<void> {
   // output order is fixed and a finding always carries its width.
   const runs = await Promise.all(A11Y_VIEWPORTS.map((width) => measureWidth(Number(width))))
   const problems: string[] = []
-  const expected = 1 + MEASURE_SCREENS.length + 6
+  const expected = 1 + REGION_THEMES.length * (MEASURE_SCREENS.length + 6) + 2
   for (const [index, run] of runs.entries()) {
     problems.push(...run.problems)
     for (const key of Object.keys(run.tally) as (keyof SurfaceTally)[])

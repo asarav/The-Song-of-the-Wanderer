@@ -21,6 +21,7 @@ export type Command =
   | { type: 'explore'; x: number; y: number; mode: 'foot' | 'boat' }
   | { type: 'book'; route: string; service: string }
   | { type: 'giveUpBooking' }
+  | { type: 'abandonContract'; contract: string }
   | { type: 'buy'; item: string; quantity: number }
   | { type: 'sell'; item: string; quantity: number }
   | { type: 'provision'; supply: 'food' | 'water'; quantity: number }
@@ -90,6 +91,9 @@ export const COMMAND_SCHEMAS: Record<CommandType, ZodType<Command>> = {
     .object({ type: z.literal('book'), route: z.string().min(1), service: z.string().min(1) })
     .strict(),
   giveUpBooking: z.object({ type: z.literal('giveUpBooking') }).strict(),
+  abandonContract: z
+    .object({ type: z.literal('abandonContract'), contract: z.string().min(1) })
+    .strict(),
   buy: z.object({ type: z.literal('buy'), item: z.string().min(1), quantity: z.int() }).strict(),
   sell: z.object({ type: z.literal('sell'), item: z.string().min(1), quantity: z.int() }).strict(),
   provision: z

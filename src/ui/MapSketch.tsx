@@ -853,13 +853,13 @@ export function LocalSketch({
             <path d="M -5 10 Q -1 7.6 3 10 T 11 10" className="map-local-wave" />
           </pattern>
           <linearGradient id="map-local-sea" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#2d5c6b" />
-            <stop offset="1" stopColor="#4e8592" />
+            <stop offset="0" className="map-sea-deep" />
+            <stop offset="1" className="map-sea-light" />
           </linearGradient>
           <radialGradient id="map-local-wash" cx="42%" cy="36%" r="74%">
-            <stop offset="0" stopColor="#c7b99e" />
-            <stop offset="0.62" stopColor="#b9ac90" />
-            <stop offset="1" stopColor="#a99b7f" />
+            <stop offset="0" className="map-wash-light" />
+            <stop offset="0.62" className="map-wash-mid" />
+            <stop offset="1" className="map-wash-deep" />
           </radialGradient>
         </defs>
         <rect width="150" height="100" className="map-ground" />

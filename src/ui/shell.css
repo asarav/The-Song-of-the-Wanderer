@@ -661,6 +661,16 @@
   line-height: 1.02;
 }
 
+/* The rail date is one label, not a wrapping sentence: at 1280 it holds on one line
+   without moving the rail below it, so `MONTH` stays with its number. */
+@media (min-width: 64rem) {
+  .game-atlas .sidebar .where .eyebrow {
+    font-size: 0.56rem;
+    letter-spacing: 0.05em;
+    line-height: 26px;
+  }
+}
+
 .game-atlas .sidebar .where .weather {
   display: -webkit-box;
   overflow: hidden;

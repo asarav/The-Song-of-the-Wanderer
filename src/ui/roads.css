@@ -125,80 +125,11 @@
   color: #8a5a2b;
 }
 
-.route-summary {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.2rem 0.6rem;
-  margin: 0 0 1rem;
-  font-family: 'Trebuchet MS', system-ui, sans-serif;
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-}
-
-.route-summary.is-shut {
-  color: #8a5a2b;
-  text-transform: none;
-  letter-spacing: 0.02em;
-  font-size: 0.82rem;
-}
-
-.route-options {
-  margin-top: 0.4rem;
-}
-
-.route-options > h3,
-.route-options .route-options-subhead {
-  margin: 0 0 0.55rem;
-  font-family: 'Trebuchet MS', system-ui, sans-serif;
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-}
-
-.route-options .route-options-subhead {
-  margin-top: 0.8rem;
-}
-
-.route-option-list {
-  display: grid;
-  gap: 0.55rem;
-}
-
 .option-line {
   margin: 0;
   font-size: 0.84rem;
   line-height: 1.45;
   color: var(--ink-muted);
-}
-
-.option-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.15rem 0.9rem;
-  margin: 0.15rem 0 0.1rem;
-}
-
-.option-facts div {
-  display: flex;
-  align-items: baseline;
-  gap: 0.3rem;
-}
-
-.option-facts dt {
-  font-family: 'Trebuchet MS', system-ui, sans-serif;
-  font-size: 0.58rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-}
-
-.option-facts dd {
-  margin: 0;
-  font-size: 0.84rem;
-  color: var(--ink);
 }
 
 .option-more summary {
@@ -225,25 +156,6 @@
   list-style: none;
 }
 
-.route-mode {
-  padding: 0.7rem 0;
-  border-top: 1px solid var(--line);
-}
-
-.route-mode:first-child {
-  border-top: 0;
-  padding-top: 0;
-}
-
-.route-mode-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.35rem 1rem;
-  margin-bottom: 0.25rem;
-}
-
 .route-mode-tag {
   margin-left: 0.45rem;
   padding: 0.08rem 0.34rem;
@@ -258,20 +170,14 @@
 }
 
 .route-way,
-.route-legend,
-.route-alternatives {
+.route-legend {
   margin-top: 0.8rem;
   padding-top: 0.55rem;
   border-top: 1px solid var(--line);
 }
 
-.route-alternatives .route-option-list {
-  margin-top: 0.55rem;
-}
-
 .route-way summary,
-.route-legend summary,
-.route-alternatives summary {
+.route-legend summary {
   font-family: 'Trebuchet MS', system-ui, sans-serif;
   font-size: 0.64rem;
   letter-spacing: 0.1em;
@@ -301,152 +207,6 @@
   }
 }
 
-.travel-direct {
-  margin: 0.9rem 0 0.2rem;
-}
-
-.travel-direct .eyebrow {
-  margin: 0 0 0.4rem;
-  color: var(--bronze);
-}
-
-.travel-direct ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.travel-direct-choice {
-  display: flex;
-  min-width: 10.5rem;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.12rem;
-  padding: 0.55rem 0.75rem;
-  text-align: left;
-  color: var(--ink);
-  background: rgba(255, 251, 241, 0.62);
-  border: 1px solid rgba(90, 74, 52, 0.34);
-  border-radius: 3px;
-  cursor: pointer;
-  transition:
-    background 140ms ease,
-    border-color 140ms ease,
-    transform 140ms ease;
-}
-
-.travel-direct-choice strong {
-  font-size: 0.96rem;
-}
-
-.travel-direct-choice span {
-  color: var(--ink-muted);
-  font-size: 0.72rem;
-  line-height: 1.3;
-}
-
-.travel-direct-choice:hover {
-  background: rgba(255, 248, 229, 0.95);
-  border-color: rgba(138, 90, 43, 0.6);
-  transform: translateY(-1px);
-}
-
-.passage-card .passage-facts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.45rem 0.9rem;
-  margin: 0.65rem 0;
-}
-
-.passage-facts div {
-  display: flex;
-  flex-direction: column;
-  gap: 0.05rem;
-}
-
-.passage-facts dt {
-  font-family: 'Trebuchet MS', system-ui, sans-serif;
-  font-size: 0.62rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-}
-
-.passage-facts dd {
-  margin: 0;
-  font-size: 0.92rem;
-  color: var(--ink);
-}
-
-.passages {
-  display: grid;
-  gap: 0.6rem;
-  margin-top: 0.9rem;
-}
-
-.passages h4 {
-  margin: 0;
-  font-family: 'Trebuchet MS', system-ui, sans-serif;
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-}
-
-.service-card {
-  display: grid;
-  gap: 0.3rem;
-  padding: 0.8rem 0.9rem;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: rgba(252, 247, 236, 0.6);
-}
-
-.service-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.2rem 0.9rem;
-}
-
-.service-head strong {
-  font-size: 1rem;
-}
-
-.service-owner {
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-}
-
-.service-card .passage-facts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.3rem 0.9rem;
-  margin: 0.3rem 0 0.1rem;
-}
-
-.service-description {
-  margin: 0;
-}
-
-.service-card > .note {
-  display: block;
-  margin: 0.1rem 0 0;
-  font-size: 0.84rem !important;
-  line-height: 1.45;
-}
-
-.service-card > .btn {
-  justify-self: start;
-  margin-top: 0.45rem;
-}
-
 .passage-booking {
   display: grid;
   gap: 0.4rem;
@@ -462,35 +222,9 @@
   margin: 0;
 }
 
-.passage-booking .passage-facts {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.3rem 0.9rem;
-  margin: 0;
-}
-
 .passage-booking > .note {
   margin: 0;
   font-size: 0.84rem !important;
-}
-
-@media (max-width: 480px) {
-  .service-card .passage-facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 46rem) {
-  .passage-card > .btn {
-    align-self: flex-start;
-    margin-top: 0.35rem;
-  }
-}
-
-@media (max-width: 46rem) {
-  .passage-card .passage-facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 .journey-head {
@@ -620,5 +354,481 @@
 @media (max-width: 620px) {
   .journey-overview {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- the Roads sheet: one comparison, read across -------------------------
+   The road is one reading. Its ways are rows with the same columns, so a player
+   compares fare, days, hold and condition without opening three cards. On a narrow
+   screen the same rows stack into cards, and no field moves into a second column
+   that has no label. */
+
+.route-panel {
+  --route-cols: minmax(12rem, 1.35fr) minmax(4.8rem, 0.55fr) minmax(3.4rem, 0.4fr)
+    minmax(4.6rem, 0.5fr) minmax(4.4rem, 0.48fr) minmax(6.8rem, 0.82fr) minmax(8rem, 0.8fr);
+  padding: clamp(1.05rem, 2.5vw, 2rem);
+}
+
+.route-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.route-head-main {
+  min-width: 0;
+}
+
+.route-head .eyebrow {
+  margin: 0 0 0.35rem;
+}
+
+.route-head .empty {
+  max-width: 70ch;
+  margin: 0.45rem 0 0;
+}
+
+.route-head h2 {
+  margin: 0;
+}
+
+.route-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 0 0 auto;
+}
+
+.route-back {
+  color: var(--reading-accent);
+  background: transparent;
+  border-color: var(--reading-line);
+}
+
+.route-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.65rem;
+  margin: 0.6rem 0 0.15rem;
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--reading-muted);
+  text-transform: none;
+}
+
+.route-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1px solid;
+  border-radius: 999px;
+  padding: 0.1rem 0.45rem;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.route-state.is-open {
+  color: #3f5a32;
+  background: #edf0e0;
+  border-color: #b9c7a8;
+}
+
+.route-state.is-closed {
+  color: #8c2f22;
+  background: #f7e6df;
+  border-color: #d9b1a5;
+}
+
+.route-shut-reason {
+  color: #8c2f22;
+}
+
+.route-terms {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--reading-muted);
+}
+
+.route-options {
+  margin-top: 1rem;
+}
+
+.route-options-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+}
+
+.route-options-head h3 {
+  margin: 0;
+  color: var(--reading-accent);
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.route-options-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.45rem;
+  margin: 0;
+  color: var(--reading-muted);
+  font-size: 0.72rem;
+}
+
+.route-compare-head {
+  display: grid;
+  grid-template-columns: var(--route-cols);
+  gap: 0.75rem;
+  margin-top: 0.55rem;
+  padding: 0.35rem 0.8rem;
+  border-bottom: 1px solid var(--reading-line);
+  color: var(--reading-muted);
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.route-compare-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route-panel .route-choice {
+  display: grid;
+  grid-template-columns: var(--route-cols);
+  gap: 0.75rem;
+  align-items: start;
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  border: 0;
+  border-bottom: 1px solid var(--reading-line);
+  border-radius: 0;
+  background: transparent;
+  transition:
+    background-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.route-panel .route-choice:hover,
+.route-panel .route-choice:focus-within {
+  background: rgba(255, 248, 229, 0.55);
+}
+
+.route-panel .route-choice.is-blocked {
+  background: rgba(140, 47, 34, 0.035);
+}
+
+.route-choice-way {
+  min-width: 0;
+}
+
+.route-choice-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.route-choice-title strong {
+  color: var(--reading-ink);
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.route-choice-owner {
+  display: block;
+  margin-top: 0.1rem;
+  color: var(--reading-muted);
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.route-choice-fit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.4rem;
+}
+
+.fit-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border: 1px solid;
+  border-radius: 999px;
+  padding: 0.1rem 0.4rem;
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.62rem;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.fit-chip.is-ready {
+  color: #3f5a32;
+  background: #edf0e0;
+  border-color: #b9c7a8;
+}
+
+.fit-chip.is-short {
+  color: #8c2f22;
+  background: #f7e6df;
+  border-color: #d9b1a5;
+}
+
+.fit-chip-mark {
+  font-weight: 700;
+}
+
+.route-choice-facts {
+  display: contents;
+  margin: 0;
+}
+
+.route-choice-facts div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.route-choice-facts dt {
+  color: var(--reading-muted);
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.route-choice-facts dd {
+  margin: 0;
+  color: var(--reading-ink);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.route-choice-condition dd {
+  font-size: 0.75rem;
+}
+
+.route-choice-go {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.route-choice-go .route-go {
+  width: 100%;
+  min-height: 2.4rem;
+  white-space: normal;
+  transition:
+    transform 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.route-choice-go .route-go:not(:disabled) {
+  border-color: #5f2f24;
+  background: var(--reading-accent);
+  color: #fff8e8;
+  box-shadow: 0 8px 18px -14px rgba(58, 32, 22, 0.9);
+}
+
+.route-panel .route-choice-go .route-go:not(:disabled):hover {
+  border-color: #4a2119;
+  background: #7a3f2f;
+  color: #fff8e8;
+  transform: translateY(-1px);
+}
+
+.route-choice-go .route-go:disabled {
+  color: rgba(41, 36, 29, 0.56);
+  background: rgba(255, 250, 239, 0.35);
+  border-color: rgba(74, 62, 45, 0.26);
+}
+
+.route-choice-note {
+  margin: 0.4rem 0 0;
+  color: #8c2f22;
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+
+.route-choice-mobile-line {
+  display: none;
+  margin: 0.35rem 0 0;
+  color: var(--reading-muted);
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.64rem;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+.route-more-ways {
+  margin-top: 0.8rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--line);
+}
+
+.route-more-ways summary {
+  color: var(--reading-accent);
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.route-compare-more {
+  margin-top: 0.4rem;
+}
+
+.route-choice-more {
+  margin: 0;
+}
+
+.route-choice-more summary {
+  color: var(--reading-accent);
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 64.01rem) {
+  .route-choice-facts dt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+@media (max-width: 64rem) {
+  .route-compare-head {
+    display: none;
+  }
+
+  .route-compare-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.55rem;
+    margin-top: 0.65rem;
+  }
+
+  .route-panel .route-choice {
+    grid-template-columns: minmax(0, 1fr) 6rem;
+    gap: 0.25rem 0.55rem;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid var(--reading-line);
+    border-radius: 4px;
+    background: rgba(252, 247, 236, 0.5);
+  }
+
+  .route-choice-way {
+    grid-column: 1;
+  }
+
+  .route-choice-facts {
+    display: none;
+  }
+
+  .route-choice-mobile-line {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.6rem;
+    line-height: 1.3;
+  }
+
+  .route-choice-owner {
+    display: none;
+  }
+
+  .route-choice-go {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+  }
+
+  .route-choice-go .route-go {
+    width: 100%;
+    min-height: 2.2rem;
+    padding-inline: 0.45rem;
+    font-size: 0.68rem;
+  }
+
+  .route-choice-title strong {
+    font-size: 0.92rem;
+  }
+
+  .route-choice-fit {
+    gap: 0.18rem;
+    margin-top: 0.25rem;
+  }
+
+  .fit-chip {
+    gap: 0.15rem;
+    padding: 0.05rem 0.25rem;
+    font-size: 0.6rem;
+  }
+
+  .route-head {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .route-head h2 {
+    font-size: 1.55rem;
+  }
+
+  .route-head-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .route-head-actions .route-back {
+    order: 1;
+  }
+
+  .route-head-actions .dialog-close {
+    order: 2;
+  }
+
+  .route-options {
+    margin-top: 0.5rem;
+  }
+
+  .route-options-head {
+    gap: 0.2rem 0.5rem;
+  }
+
+  .route-options-note {
+    gap: 0.25rem 0.35rem;
+  }
+
+  .route-options-note > span:last-child {
+    display: none;
+  }
+
+  .route-summary {
+    margin-top: 0.4rem;
   }
 }

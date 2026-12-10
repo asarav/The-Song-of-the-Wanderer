@@ -124,9 +124,103 @@
       ],
       "beatArt": ["art.kadesh.ahat-milku", "art.kadesh.ford", "art.kadesh.market"]
     },
+    "postern": {
+      "text": "Ahat-milku has already heard. \"The postern opened,\" she says, and sets the jar down so both hands are free. \"The porter told the yard, and the yard told the ford.\"\n\nShe looks at the tally where it sits on the stone, then at you. \"So the officer's mark is the newer one, and the gate knows it now. That is all I asked for.\"",
+      "choices": [
+        {
+          "id": "say-the-ford-is-named",
+          "intent": "reveal",
+          "text": "Tell her the ford is named at the gate.",
+          "effects": [
+            {
+              "relationship": {
+                "character": "char.kadesh.ahat-milku",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "next": null,
+          "outcome": "She nods once, the way she weights the tally, and goes back to the shallows."
+        },
+        {
+          "id": "go-on",
+          "intent": "reveal",
+          "text": "Go on.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.kadesh.ford-low", "art.kadesh.ahat-milku"]
+    },
     "close": {
       "text": "Ahat-milku lifts the jar to her shoulder. \"The ford was here before the officer,\" she says. \"It will be here after. Tell the gate what you saw.\"\n\nShe turns back to the shallows and the next buyer.",
       "choices": [
+        {
+          "id": "help-the-porter",
+          "intent": "help",
+          "text": "Take the porter’s load while the watch looks elsewhere.",
+          "effects": [
+            {
+              "honorDeed": {
+                "entry": "honor.help.stranger"
+              }
+            }
+          ],
+          "next": null,
+          "outcome": "The porter gets the strap over the load and the postern stays open a moment longer. The watch saw the hand you lent."
+        },
+        {
+          "id": "ask-the-postern",
+          "intent": "probe",
+          "text": "Ask the watch to open the postern on your name.",
+          "conditions": {
+            "honorAtLeast": 70
+          },
+          "unavailableNote": "The watch has not heard your name often enough.",
+          "effects": [
+            {
+              "honorGate": {
+                "gate": "honor.gate.gate-watch"
+              }
+            }
+          ],
+          "next": null,
+          "outcome": "The watch lifts the bar without a word. The postern opens on your name."
+        },
+        {
+          "id": "pay-for-the-postern",
+          "intent": "cost",
+          "text": "Pay six shekels for the postern.",
+          "conditions": {
+            "moneyAtLeast": 6
+          },
+          "unavailableNote": "The watch wants six shekels, not a promise.",
+          "effects": [
+            {
+              "honorGate": {
+                "gate": "honor.gate.gate-watch",
+                "escape": "honor.gate.gate-watch.restitution"
+              }
+            }
+          ],
+          "next": null,
+          "outcome": "You count six shekels into the watch’s hand. The postern opens, and the wall keeps its price."
+        },
+        {
+          "id": "stand-the-watch",
+          "intent": "cost",
+          "text": "Stand three nights on the wall instead.",
+          "effects": [
+            {
+              "honorGate": {
+                "gate": "honor.gate.gate-watch",
+                "escape": "honor.gate.gate-watch.debt"
+              }
+            }
+          ],
+          "next": null,
+          "outcome": "Three nights on the wall. On the fourth morning the watch opens the postern without being asked."
+        },
         {
           "id": "go-on",
           "intent": "reveal",
@@ -143,6 +237,12 @@
     "notes": "Invented recurring Ahat-milku at kadesh; supports a destination-specific first meeting."
   },
   "entries": [
+    {
+      "when": {
+        "flag": "honor.gate.gate-watch"
+      },
+      "node": "postern"
+    },
     {
       "when": {
         "flag": "kadesh.crossing-rights.met"

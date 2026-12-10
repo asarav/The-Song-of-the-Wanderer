@@ -63,7 +63,7 @@
       ]
     },
     "choice": {
-      "text": "The eldest man on the bench has not spoken. He looks at the two tablets, then at you, and waits. The yard is quiet enough to hear the river.\n\nBēlessunu does not prompt you. The clerk's stylus is already wet.",
+      "text": "The eldest man on the bench has not spoken. He looks at the two tablets, then at you, and waits. The yard is quiet enough to hear the river.\n\nBēlessunu does not prompt you. The clerk's stylus is already moving.",
       "beatArt": ["art.emar.elders-court", "art.emar.belessunu"],
       "choices": [
         {

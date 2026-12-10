@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T20:24:06.914Z",
+  "generatedAt": "2026-12-10T00:04:25.381Z",
   "entries": [
     {
       "file": "docs/playtests/plan-v12/live-cargo-1280.png",
@@ -364,6 +364,20 @@
       "surface": "roads",
       "width": 768,
       "run": "roads:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/run-over-1280.png",
+      "claim": "The perilous run-over card draws the curtain, the day and purse, the closed and failed threads and its one way on without clipping or scrolling at this width.",
+      "surface": "run-over",
+      "width": 1280,
+      "run": "run-over:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/run-over-768.png",
+      "claim": "The perilous run-over card draws the curtain, the day and purse, the closed and failed threads and its one way on without clipping or scrolling at this width.",
+      "surface": "run-over",
+      "width": 768,
+      "run": "run-over:capture"
     }
   ]
 }

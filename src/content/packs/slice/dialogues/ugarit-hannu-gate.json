@@ -313,7 +313,7 @@
     },
     "tablet-refused": {
       "beatArt": ["art.ugarit.hannu-sealed"],
-      "text": "He does not ask again. \"A man who will not say what he carries is either honest or careful,\" he says, \"and both are expensive.\" He wets the reed and draws a line under something already written. \"Come back when the carrier has decided, or do not.\"",
+      "text": "He does not ask again. \"A man who will not say what he carries is either honest or careful,\" he says, \"and both are expensive.\" He turns the reed and draws a line under something already written. \"Come back when the carrier has decided, or do not.\"",
       "choices": [
         {
           "text": "Leave him to his board.",
@@ -325,7 +325,7 @@
     },
     "after-burned": {
       "beatArt": ["art.ugarit.hannu-board-down", "art.ugarit.hannu-signs"],
-      "text": "The tablet goes unmentioned. He looks at your hands, then at the gate, and writes nothing.\n\n\"You smell of smoke. The gate keeps its own accounts.\" He wets the reed, then puts it down. \"My son asked me once why the gate keeps **two ledgers**. I told him one is for the palace. He is at the harbor school now, learning to keep the other.\"",
+      "text": "The tablet goes unmentioned. He looks at your hands, then at the gate, and writes nothing.\n\n\"You smell of smoke. The gate keeps its own accounts.\" He takes up the reed, then puts it down. \"My son asked me once why the gate keeps **two ledgers**. I told him one is for the palace. He is at the harbor school now, learning to keep the other.\"",
       "choices": [
         {
           "text": "Leave him to his board.",
@@ -337,7 +337,7 @@
     },
     "wants": {
       "beatArt": ["art.ugarit.hannu-seal", "art.ugarit.hannu-reed"],
-      "text": "\"A man who can carry a thing from one gate to another **without opening it**.\"\n\nHe wets the reed at last. \"That is all I will say at this gate. If you repeat it I will say I said nothing. The wall has ears and the wall does not pay for them.\"",
+      "text": "\"A man who can carry a thing from one gate to another **without opening it**.\"\n\nHe sets the reed down at last. \"That is all I will say at this gate. If you repeat it I will say I said nothing. The wall has ears and the wall does not pay for them.\"",
       "choices": [
         {
           "text": "Remember it.",

@@ -37,7 +37,7 @@
       ]
     },
     "account": {
-      "text": "He sets the tablet on a wooden frame and turns it toward the lamp. The first correction gave the garrison’s barley to a town on the border; the second gives it back to the crown.\n\n\"I can copy the second line,\" he says. \"I cannot make the first line disappear. If you read it aloud before the court, the room will hear which version the tablet house sent.\"\n\nThe stylus in his hand has gone dry. He wets it on the sponge and does not write.",
+      "text": "He sets the tablet on a wooden frame and turns it toward the lamp. The first correction gave the garrison’s barley to a town on the border; the second gives it back to the crown.\n\n\"I can copy the second line,\" he says. \"I cannot make the first line disappear. If you read it aloud before the court, the room will hear which version the tablet house sent.\"\n\nHis hand has gone still on the tablet. He turns it once and does not write.",
       "choices": [
         {
           "id": "name-a-price",
@@ -125,7 +125,7 @@
       "beatArt": ["art.hattusa.kupanta", "art.hattusa.court", "art.hattusa.archive"]
     },
     "close": {
-      "text": "Kupanta rolls the tablet in a cloth and ties the cord twice. \"The court will ask who read it,\" he says. \"Give them your own name. Mine is already on the first copy.\"\n\nHe picks up the dry stylus and turns back to the board.",
+      "text": "Kupanta rolls the tablet in a cloth and ties the cord twice. \"The court will ask who read it,\" he says. \"Give them your own name. Mine is already on the first copy.\"\n\nHe picks up the tablet and turns back to the board.",
       "choices": [
         {
           "id": "go-on",

@@ -46,5 +46,9 @@
   {
     "place": "dlg.emar.shaggar-abu.market:advice-credit",
     "reason": "The broker repeats the four-shekel line already opened in the market; payment happens on the again-credit choice."
+  },
+  {
+    "place": "dlg.kadesh.ahat-milku:close",
+    "reason": "The six shekels are the authored restitution escape; payHonorEscape moves the silver when the honorGate effect runs, so no money atom is written on the node."
   }
 ]

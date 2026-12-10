@@ -200,6 +200,30 @@ describe('runScenario', () => {
  * kernel fires the destination's arrival scene, and the runner asserts the opening a
  * player actually gets. This is the M1-T01 mechanic end to end.
  */
+describe('a known road', () => {
+  it('brings its far end onto the map even when the start seeds only routes', () => {
+    const result = runScenario(
+      {
+        id: 'scenario.test.known-road-only',
+        seed: 'scenario-road-001',
+        start: {
+          location: 'dest.ugarit',
+          knownDestinations: [],
+          knownRoutes: ['route.ugarit-cyprus'],
+        },
+        commands: [],
+        assert: [
+          { path: 'knowledge.knownDestinations', contains: 'dest.ugarit' },
+          { path: 'knowledge.knownDestinations', contains: 'dest.cyprus' },
+        ],
+      },
+      index,
+    )
+
+    expect(result.failures).toEqual([])
+  })
+})
+
 describe('a new run', () => {
   const newRun: Scenario = {
     id: 'scenario.test.new-run',

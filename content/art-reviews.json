@@ -359,7 +359,7 @@
         },
         {
           "passage": "dialogue:dlg.cyprus.arrival:door",
-          "hash": "740afa1089acf5aa"
+          "hash": "17dee259bcbd90e9"
         },
         {
           "passage": "dialogue:dlg.cyprus.kinyras.meeting:offer",
@@ -371,11 +371,11 @@
         },
         {
           "passage": "journal:journal.slice.cyprus-arrival",
-          "hash": "c472756da5233d40"
+          "hash": "c6d3cc9a3458f845"
         },
         {
           "passage": "place:dest.cyprus",
-          "hash": "0176b4b038c9d5f8"
+          "hash": "7075b3d9bb89d66e"
         },
         {
           "passage": "plate:art.cyprus.arrival",
@@ -387,7 +387,7 @@
         "the baskets' copper reads like reddish loaves at this angle, not oxhide ingots",
         "the ship's strakes and rig read closer to a later square-sailed trader than to a Bronze Age round ship"
       ],
-      "date": "2026-12-05"
+      "date": "2026-12-09"
     },
     "art.cyprus.copper-board": {
       "depicts": "Two pale hands hold a notched wooden tally stick before three coarse clay storage jars on red-stained ground, the tally grooves cut shallow and plain.",
@@ -733,7 +733,7 @@
         },
         {
           "passage": "dialogue:dlg.cyprus.arrival:door",
-          "hash": "740afa1089acf5aa"
+          "hash": "17dee259bcbd90e9"
         },
         {
           "passage": "dialogue:dlg.cyprus.hospitality:bench",
@@ -764,7 +764,7 @@
       "residuals": [
         "the fire pit is still smoking, where the alt calls the dead hour and cold ash"
       ],
-      "date": "2026-12-05"
+      "date": "2026-12-09"
     },
     "art.cyprus.inn-interior": {
       "depicts": "The Cypriot inn common room at dusk: plaster walls with red bands, timber roof, plank table with clay bowls and storage jar, low stools and a broom, travelers in linen tunics at the open door to a mudbrick street; no glass, sea or modern furniture.",
@@ -1036,7 +1036,7 @@
         },
         {
           "passage": "dialogue:dlg.cyprus.arrival:door",
-          "hash": "740afa1089acf5aa"
+          "hash": "17dee259bcbd90e9"
         },
         {
           "passage": "dialogue:dlg.cyprus.harbour.net:shore",
@@ -1052,7 +1052,7 @@
         },
         {
           "passage": "journal:journal.slice.first-crossing",
-          "hash": "3c6586131bfb2c78"
+          "hash": "c018b2ae2754339b"
         },
         {
           "passage": "plate:art.cyprus.landing",
@@ -1061,7 +1061,7 @@
       ],
       "verdict": "pass",
       "residuals": [],
-      "date": "2026-12-08"
+      "date": "2026-12-09"
     },
     "art.cyprus.night": {
       "depicts": "A workyard at night: a domed clay kiln glowing red, thatched mudbrick houses, a bench with a fire burning in a bowl on a wooden table, a robed man, a stone-lined cistern, a full moon and stars.",
@@ -1201,7 +1201,7 @@
         },
         {
           "passage": "place:dest.cyprus",
-          "hash": "0176b4b038c9d5f8"
+          "hash": "7075b3d9bb89d66e"
         },
         {
           "passage": "plate:art.cyprus.shipti",
@@ -1214,7 +1214,7 @@
         "the hair is braided and hanging, not pinned up",
         "the key's bit reads closer to a later iron key form than a Bronze Age one"
       ],
-      "date": "2026-12-05"
+      "date": "2026-12-09"
     },
     "art.cyprus.shipti-cord": {
       "depicts": "A close view of a knotted hand-twisted cord with a frayed end lying on clay.",
@@ -1360,7 +1360,7 @@
         },
         {
           "passage": "dialogue:dlg.cyprus.shipti.inn:again-left",
-          "hash": "c9c909df7aeb6cb0"
+          "hash": "57c4bc70435557ab"
         },
         {
           "passage": "plate:art.cyprus.shipti-net-lap",
@@ -1369,7 +1369,7 @@
       ],
       "verdict": "pass",
       "residuals": [],
-      "date": "2026-12-05"
+      "date": "2026-12-09"
     },
     "art.cyprus.shipti-pour": {
       "depicts": "A big red-banded storage jar with a banded rim and a tap hole beside a wooden stool with a reed seat, a painted wall band and a reed mat on the floor.",
@@ -1382,7 +1382,7 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.cyprus.shipti.inn:advice-brother",
-          "hash": "0781dfe16ae16126"
+          "hash": "0b2e144869672f23"
         },
         {
           "passage": "dialogue:dlg.cyprus.shipti.inn:quiet",
@@ -1395,7 +1395,7 @@
       ],
       "verdict": "pass",
       "residuals": [],
-      "date": "2026-12-05"
+      "date": "2026-12-09"
     },
     "art.cyprus.shipti-sealed": {
       "depicts": "A clay tablet packed with rows of cut wedge marks beside a wooden cylinder seal and a length of knotted cord.",
@@ -1497,7 +1497,7 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.cyprus.shipti.inn:advice-brother",
-          "hash": "0781dfe16ae16126"
+          "hash": "0b2e144869672f23"
         },
         {
           "passage": "dialogue:dlg.cyprus.shipti.inn:letters",
@@ -1513,7 +1513,7 @@
         "the impression is turned away, so the mark the beat calls Ugarit's is not legible",
         "the tablet's wedge marks read as faint texture rather than writing"
       ],
-      "date": "2026-12-05"
+      "date": "2026-12-09"
     },
     "art.cyprus.shipti-stools": {
       "depicts": "An empty round-topped three-legged wooden stool stands on a worn reed mat beside the legs of a plank table, in low warm light.",
@@ -1675,7 +1675,7 @@
         },
         {
           "passage": "place:dest.cyprus",
-          "hash": "0176b4b038c9d5f8"
+          "hash": "7075b3d9bb89d66e"
         },
         {
           "passage": "plate:art.cyprus.smithy",
@@ -1684,7 +1684,7 @@
       ],
       "verdict": "pass",
       "residuals": [],
-      "date": "2026-12-06"
+      "date": "2026-12-09"
     },
     "art.cyprus.yard": {
       "depicts": "A sunlit yard where men in fringed kilts stack flat copper slabs beside a two-pan beam balance, one man writing on a tablet on his knee and others in talk before whitewashed houses.",
@@ -1696,7 +1696,7 @@
       "reviewedAgainst": [
         {
           "passage": "ambient:ambient.cyprus.day.copper-stack",
-          "hash": "1177f5f7a1247dc3"
+          "hash": "5769659cb2bbced6"
         },
         {
           "passage": "codex:codex.cyprus",
@@ -1848,7 +1848,7 @@
         },
         {
           "passage": "place:dest.cyprus",
-          "hash": "0176b4b038c9d5f8"
+          "hash": "7075b3d9bb89d66e"
         },
         {
           "passage": "plate:art.cyprus.yard",
@@ -1857,7 +1857,7 @@
       ],
       "verdict": "pass",
       "residuals": [],
-      "date": "2026-12-05"
+      "date": "2026-12-09"
     },
     "art.emar.belessunu": {
       "depicts": "Bēlessunu, a Syrian temple singer in a fringed hooded shawl and patterned dress with a blue-green bead collar, holding a frame drum before a dark stone temple doorway; tall metal lamp stands with flames and smoke stand on either side.",
@@ -1902,7 +1902,7 @@
         },
         {
           "passage": "dialogue:dlg.emar.temple-count:choice",
-          "hash": "e8c7c1d42410eb97"
+          "hash": "92afe8183194224c"
         },
         {
           "passage": "dialogue:dlg.emar.temple-count:court",
@@ -1914,7 +1914,7 @@
         },
         {
           "passage": "dialogue:dlg.emar.temple-count.refused:refused",
-          "hash": "de0e1c5194c61817"
+          "hash": "9c28c48546afb87a"
         },
         {
           "passage": "dialogue:dlg.emar.temple-count.settled:settled",
@@ -1970,7 +1970,7 @@
         },
         {
           "passage": "dialogue:dlg.emar.dagan-belu.gate:list",
-          "hash": "5feb35bb898ab946"
+          "hash": "c1dac27d3049ca24"
         },
         {
           "passage": "dialogue:dlg.emar.dagan-belu.gate:toll",
@@ -1987,7 +1987,7 @@
         "a modern-looking tunic pocket",
         "the guard’s helmet is generic rather than a recovered type"
       ],
-      "date": "2026-12-04"
+      "date": "2026-12-09"
     },
     "art.emar.day": {
       "depicts": "Emar in daylight from the Euphrates, with the walled city, fields, reeds and loaded boats",
@@ -2015,7 +2015,7 @@
         },
         {
           "passage": "dialogue:dlg.emar.temple-count:choice",
-          "hash": "e8c7c1d42410eb97"
+          "hash": "92afe8183194224c"
         },
         {
           "passage": "dialogue:dlg.emar.temple-count:court",
@@ -2027,7 +2027,7 @@
         },
         {
           "passage": "dialogue:dlg.emar.temple-count.refused:refused",
-          "hash": "de0e1c5194c61817"
+          "hash": "9c28c48546afb87a"
         },
         {
           "passage": "dialogue:dlg.emar.temple-count.settled:settled",
@@ -2047,7 +2047,7 @@
         "the elders read with European faces rather than a Syrian cast",
         "the scribe holds a folded sheet rather than a clay tablet"
       ],
-      "date": "2026-12-04"
+      "date": "2026-12-09"
     },
     "art.emar.gate": {
       "depicts": "The mudbrick gate of Emar: a timber leaf on wooden pivots, a flat-topped tower, a scribe with a clay tablet and spear, a loaded horse, a dog, flat-roofed houses and barley beyond, palms; no crenellations, metal latch, paper or ship.",
@@ -2059,7 +2059,7 @@
         },
         {
           "passage": "dialogue:dlg.emar.dagan-belu.gate:list",
-          "hash": "5feb35bb898ab946"
+          "hash": "c1dac27d3049ca24"
         },
         {
           "passage": "dialogue:dlg.emar.dagan-belu.gate:toll",
@@ -2076,7 +2076,7 @@
       ],
       "verdict": "pass",
       "residuals": [],
-      "date": "2026-12-08"
+      "date": "2026-12-09"
     },
     "art.emar.hero": {
       "depicts": "The road down to Emar through barley and lentil fields toward a plain-walled mudbrick city on the empty Euphrates bend; flat-topped gate tower, poplars and willows, ox cart, walkers, sheep, dust; no crenellations, tiles or boat.",
@@ -2429,7 +2429,7 @@
         },
         {
           "passage": "dialogue:dlg.slice.opening:price",
-          "hash": "81ec6d73a11217ba"
+          "hash": "28f83f0971a159e0"
         },
         {
           "passage": "dialogue:dlg.ugarit.faction-request:ask",
@@ -2457,7 +2457,7 @@
         "the tablet's marks read as repeated chevrons rather than cuneiform wedges",
         "the seal's carved face is turned away and cannot be read"
       ],
-      "date": "2026-12-05"
+      "date": "2026-12-09"
     },
     "art.good.pottery": {
       "depicts": "Two red-banded bowls sit stacked beside a small burnished jug with a single loop handle.",
@@ -2608,11 +2608,11 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.hattusa.kupanta:account",
-          "hash": "441c5c2344de76a7"
+          "hash": "437feee803e1a483"
         },
         {
           "passage": "dialogue:dlg.hattusa.kupanta:close",
-          "hash": "bac0b3830c52146d"
+          "hash": "22c810f083d32d8d"
         },
         {
           "passage": "dialogue:dlg.hattusa.kupanta:greet",
@@ -2627,7 +2627,7 @@
       "residuals": [
         "the scribe writes with a pen on a wooden board instead of pressing a stylus into clay"
       ],
-      "date": "2026-12-05"
+      "date": "2026-12-09"
     },
     "art.hattusa.court": {
       "depicts": "A swept earth court lies empty at midday between stone-footed mudbrick walls with thatched roofs, a stone bench and straw bales at the wall and a dog asleep in the shade.",
@@ -2639,7 +2639,7 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.hattusa.kupanta:account",
-          "hash": "441c5c2344de76a7"
+          "hash": "437feee803e1a483"
         },
         {
           "passage": "place:dest.hattusa",
@@ -2652,7 +2652,7 @@
       ],
       "verdict": "pass",
       "residuals": [],
-      "date": "2026-12-05"
+      "date": "2026-12-09"
     },
     "art.hattusa.hero": {
       "depicts": "A massive ashlar wall with a lion-flanked gate stands above flat-roofed mudbrick houses, with an ox cart, goats and dry hills behind.",
@@ -2702,11 +2702,11 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.hattusa.kupanta:account",
-          "hash": "441c5c2344de76a7"
+          "hash": "437feee803e1a483"
         },
         {
           "passage": "dialogue:dlg.hattusa.kupanta:close",
-          "hash": "bac0b3830c52146d"
+          "hash": "22c810f083d32d8d"
         },
         {
           "passage": "dialogue:dlg.hattusa.kupanta:greet",
@@ -2723,7 +2723,7 @@
       ],
       "verdict": "pass",
       "residuals": [],
-      "date": "2026-12-04"
+      "date": "2026-12-09"
     },
     "art.hattusa.market": {
       "depicts": "A market lane between stone-walled shops with thatched awnings holds open grain sacks, wool baskets, a two-wheeled handcart under a beam balance, a broom and a dog asleep on a red cloth.",
@@ -2810,6 +2810,10 @@
           "hash": "4456da1303c2ce99"
         },
         {
+          "passage": "dialogue:dlg.kadesh.ahat-milku:postern",
+          "hash": "92d969e3097e2191"
+        },
+        {
           "passage": "dialogue:dlg.kadesh.ahat-milku.again:return",
           "hash": "64f9807548bac560"
         },
@@ -2820,7 +2824,7 @@
       ],
       "verdict": "pass",
       "residuals": [],
-      "date": "2026-12-04"
+      "date": "2026-12-09"
     },
     "art.kadesh.amat": {
       "depicts": "An old, bald water seller with a white stubble beard and head-wrap stands bare-chested in a white fringed loincloth and rope sandals, one clay jar in each hand and straps crossing his chest.",
@@ -2921,8 +2925,12 @@
           "hash": "4456da1303c2ce99"
         },
         {
+          "passage": "dialogue:dlg.kadesh.ahat-milku:postern",
+          "hash": "92d969e3097e2191"
+        },
+        {
           "passage": "place:dest.kadesh",
-          "hash": "2010b2b6133aa7d8"
+          "hash": "80ecb9437beea684"
         },
         {
           "passage": "plate:art.kadesh.ford-low",
@@ -2931,7 +2939,7 @@
       ],
       "verdict": "pass",
       "residuals": [],
-      "date": "2026-12-05"
+      "date": "2026-12-09"
     },
     "art.kadesh.gate": {
       "depicts": "A plain timber-lintelled gate pierces a thick mudbrick wall, with a four-spoked wheeled vehicle standing with a wheel off while a boy leans over a peg board and a guard watches.",
@@ -2972,7 +2980,7 @@
       "reviewedAgainst": [
         {
           "passage": "place:dest.kadesh",
-          "hash": "2010b2b6133aa7d8"
+          "hash": "80ecb9437beea684"
         },
         {
           "passage": "plate:art.kadesh.hero",
@@ -2981,7 +2989,7 @@
       ],
       "verdict": "pass",
       "residuals": [],
-      "date": "2026-12-07"
+      "date": "2026-12-09"
     },
     "art.kadesh.ili": {
       "depicts": "A cropped-haired, sunburnt boy in a plain sleeveless undyed tunic and rope belt holds a coiled rope halter in both hands, a wooden grooming brush tucked at his waist and a horse's head beside him.",
@@ -3534,27 +3542,27 @@
         },
         {
           "passage": "journal:journal.act1.abiram-deferred",
-          "hash": "6b42ed0b7e40d7a3"
+          "hash": "8772cab46e6057c6"
         },
         {
           "passage": "journal:journal.act1.belet-deferred",
-          "hash": "84a6b12bbb7d95c1"
+          "hash": "1c7508d8b9bbe4fe"
         },
         {
           "passage": "journal:journal.act1.hannu-deferred",
-          "hash": "b21320851a859c6b"
+          "hash": "fb721fba8d8ff40e"
         },
         {
           "passage": "journal:journal.act1.kinyras-deferred",
-          "hash": "1e550a181039a2e6"
+          "hash": "254f7d881f6df7c5"
         },
         {
           "passage": "journal:journal.act1.sibtu-deferred",
-          "hash": "6f75a328e07d3c1e"
+          "hash": "4c6086f0ecd223bd"
         },
         {
           "passage": "journal:journal.act1.teshub-deferred",
-          "hash": "dbc91d22da7bb1df"
+          "hash": "08562deda5ea2258"
         },
         {
           "passage": "night:dest.byblos",
@@ -3587,7 +3595,7 @@
       ],
       "verdict": "residual",
       "residuals": ["prose rewritten under the v12 pivot; the picture was not reopened"],
-      "date": "2026-12-05"
+      "date": "2026-12-09"
     },
     "art.land.reeds": {
       "depicts": "Two bare-chested fishermen in wrapped kilts stand in a reed bank with a pole and a hand net, a reed nest of pale eggs and a coiled rope on the sand, a square-sailed boat and a reed-roofed mudbrick house beyond.",
@@ -4100,7 +4108,7 @@
         },
         {
           "passage": "dialogue:dlg.pylos.echephron:greet",
-          "hash": "89c6c983314807ba"
+          "hash": "747adee84f5f2641"
         },
         {
           "passage": "plate:art.pylos.archive",
@@ -4111,7 +4119,7 @@
       "residuals": [
         "the tablets read as soft sheets with cursive signs rather than stiff clay with incised signs"
       ],
-      "date": "2026-12-05"
+      "date": "2026-12-09"
     },
     "art.pylos.echephron": {
       "depicts": "Echephron at a stone doorway, holding a ring of keys and a stack of tablets, with white hair and beard.",
@@ -4127,7 +4135,7 @@
         },
         {
           "passage": "dialogue:dlg.pylos.echephron:greet",
-          "hash": "89c6c983314807ba"
+          "hash": "747adee84f5f2641"
         },
         {
           "passage": "dialogue:dlg.pylos.echephron.again:return",
@@ -4140,7 +4148,7 @@
       ],
       "verdict": "pass",
       "residuals": [],
-      "date": "2026-12-04"
+      "date": "2026-12-09"
     },
     "art.pylos.harbour": {
       "depicts": "A calm bay with a square-sailed ship at a stone quay, a second hull carrying a thatched shelter, stacked jars and coiled rope on the quay, fishermen mending nets on the shingle, stone houses with red tiled roofs and wooded hills.",
@@ -4157,7 +4165,7 @@
         },
         {
           "passage": "dialogue:dlg.pylos.arrival:landing",
-          "hash": "e96f437ca6c809f1"
+          "hash": "3bc0867f76bbab49"
         },
         {
           "passage": "dialogue:dlg.pylos.arrival:list",
@@ -4185,7 +4193,7 @@
         "the houses have red tiled roofs and whitewashed walls that read as a later Greek village",
         "the second hull's thatched cabin is not in the alt"
       ],
-      "date": "2026-12-08"
+      "date": "2026-12-09"
     },
     "art.pylos.hero": {
       "depicts": "A flat-roofed Mycenaean palace of pale rubble stone and mudbrick above a wide empty bay, timber pergola, olive terraces, cypress and dry scrub; no classical temple or columns.",
@@ -4206,7 +4214,7 @@
         },
         {
           "passage": "dialogue:dlg.pylos.arrival:landing",
-          "hash": "e96f437ca6c809f1"
+          "hash": "3bc0867f76bbab49"
         },
         {
           "passage": "journal:journal.slice.pylos-arrival",
@@ -4215,7 +4223,7 @@
       ],
       "verdict": "pass",
       "residuals": [],
-      "date": "2026-12-08"
+      "date": "2026-12-09"
     },
     "art.pylos.klymene": {
       "depicts": "An olive presser in a white head-cloth and long wool dress, oil stains on her hem, one hand on the stone press bed; one round-hulled ship with a single set square sail at anchor behind; no lateen or second mast.",
@@ -4398,7 +4406,7 @@
         },
         {
           "passage": "journal:journal.slice.rhodes-arrival",
-          "hash": "f3b94b1e84c1266b"
+          "hash": "205300cc5b3071f0"
         }
       ],
       "verdict": "residual",
@@ -4406,7 +4414,7 @@
         "a couple of roofs read as laid tile rather than reed thatch",
         "the hulls' very tall masts and long yards read as larger ships than the boats the alt names"
       ],
-      "date": "2026-12-08"
+      "date": "2026-12-09"
     },
     "art.rhodes.hero": {
       "depicts": "Two sheltered inlets divided by a low stone neck, round-hulled boats moored on both sides under reed awnings, cedar bales on the quay, flat-roofed stone houses and a road winding up between dry hills.",
@@ -4443,12 +4451,12 @@
         },
         {
           "passage": "journal:journal.slice.rhodes-arrival",
-          "hash": "f3b94b1e84c1266b"
+          "hash": "205300cc5b3071f0"
         }
       ],
       "verdict": "pass",
       "residuals": [],
-      "date": "2026-12-08"
+      "date": "2026-12-09"
     },
     "art.rhodes.iason": {
       "depicts": "Iason on a stone quay, holding a ship's rope, with two masted hulls and their sails behind him.",
@@ -4872,7 +4880,7 @@
         },
         {
           "passage": "dialogue:dlg.road.sea-help.boat-in-distress:after",
-          "hash": "528c6ffea4e8c809"
+          "hash": "b1d06c68a722b422"
         },
         {
           "passage": "dialogue:dlg.road.sea-help.leaking-hull:after",
@@ -4900,7 +4908,7 @@
         "the listener is dressed exactly like the crew, so the traveller is not legible as the outsider the beat needs",
         "the deck carries ropes and a mooring post but no cargo, so the trader under sail reads as a posed group rather than a working watch"
       ],
-      "date": "2026-12-08"
+      "date": "2026-12-09"
     },
     "art.travel.empty-sea": {
       "depicts": "Open water at first light: a broken spar and trailing weed ride a green swell in the foreground, gulls wheel above, and a low sun lays a bright path under grey cloud with no land or boat in sight.",
@@ -5441,7 +5449,7 @@
         },
         {
           "passage": "dialogue:dlg.road.water:dry-well",
-          "hash": "337d721c262ae25f"
+          "hash": "c72a022f19f7f52f"
         },
         {
           "passage": "dialogue:dlg.road.water:muddy-spring",
@@ -5470,7 +5478,7 @@
       ],
       "verdict": "pass",
       "residuals": [],
-      "date": "2026-12-08"
+      "date": "2026-12-09"
     },
     "art.travel.water-jar-caught": {
       "depicts": "Two hands clamp a round-bodied clay jar that has slid against a coil of thick rope on a wet planked deck, a bare foot braced beside it and a dark squall over the sea beyond.",
@@ -5519,7 +5527,7 @@
         },
         {
           "passage": "dialogue:dlg.road.water:dry-well",
-          "hash": "337d721c262ae25f"
+          "hash": "c72a022f19f7f52f"
         },
         {
           "passage": "dialogue:dlg.road.water:ford-crossed",
@@ -5540,7 +5548,7 @@
       ],
       "verdict": "pass",
       "residuals": [],
-      "date": "2026-12-08"
+      "date": "2026-12-09"
     },
     "art.travel.wind-gesture": {
       "depicts": "A barefoot bearded sailor in a loose tunic and head-wrap stands with both arms spread and hands open beneath a large sail, two other crew behind him and coiled rope on the deck.",
@@ -5981,7 +5989,7 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.ugarit.belet.temple:again-hymn",
-          "hash": "8ad172ca99711c40"
+          "hash": "ba76993c21da649a"
         },
         {
           "passage": "dialogue:dlg.ugarit.temple.hymn-short:choice",
@@ -5998,7 +6006,7 @@
         "the crop is so tight that the step and the storage jars the alt sets the cloth beside are almost out of frame",
         "the cloth is soft-edged and blurred, so its weave cannot be read at this size"
       ],
-      "date": "2026-12-05"
+      "date": "2026-12-09"
     },
     "art.ugarit.belet-cup-pour": {
       "depicts": "Two hands tip a small round bronze bowl to pour a thin stream into the wide mouth of a larger two-handled bronze vessel, a pale sleeve and sunlit paving behind them, a piece of fruit at the bottom edge.",
@@ -6577,15 +6585,15 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.slice.opening:price",
-          "hash": "81ec6d73a11217ba"
+          "hash": "28f83f0971a159e0"
         },
         {
           "passage": "dialogue:dlg.ugarit.law:board",
-          "hash": "6dc170d746a2b4de"
+          "hash": "d2f3d1b6dc4cb8a3"
         },
         {
           "passage": "dialogue:dlg.ugarit.law:receipt",
-          "hash": "3919e84c2fc07b9d"
+          "hash": "8f6b02dcacddbf4a"
         },
         {
           "passage": "dialogue:dlg.ugarit.law:refused",
@@ -6610,7 +6618,7 @@
       ],
       "verdict": "pass",
       "residuals": [],
-      "date": "2026-12-07"
+      "date": "2026-12-09"
     },
     "art.ugarit.hannu-baskets": {
       "depicts": "three coarse woven baskets with loop handles standing in a row on a timber shelf, the corner of a fourth basket below at the left.",
@@ -6665,7 +6673,7 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.ugarit.hannu.gate:after-burned",
-          "hash": "c9685f40f01650e2"
+          "hash": "74efb0a79ab00737"
         },
         {
           "passage": "plate:art.ugarit.hannu-board-down",
@@ -6674,7 +6682,7 @@
       ],
       "verdict": "pass",
       "residuals": [],
-      "date": "2026-12-05"
+      "date": "2026-12-09"
     },
     "art.ugarit.hannu-bread": {
       "depicts": "two flat round loaves with dimpled tops resting on a folded gray cloth on a packed ledge, a plastered wall behind.",
@@ -6758,7 +6766,7 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.ugarit.hannu.gate:wants",
-          "hash": "a16500177dd9abee"
+          "hash": "635f1b5fc43eac7d"
         },
         {
           "passage": "plate:art.ugarit.hannu-reed",
@@ -6770,7 +6778,7 @@
         "the 'reed' is a turned wooden dowel with no cut nib and no split end",
         "the bench holds one rod and no tablet under the hand that wets it"
       ],
-      "date": "2026-12-05"
+      "date": "2026-12-09"
     },
     "art.ugarit.hannu-seal": {
       "depicts": "a rounded clay lump with a cord run through it lying on packed earth before a stone bench foot, the base of a clay jar cropped at the upper left and a woven mat at the right.",
@@ -6778,7 +6786,7 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.ugarit.hannu.gate:wants",
-          "hash": "a16500177dd9abee"
+          "hash": "635f1b5fc43eac7d"
         },
         {
           "passage": "plate:art.ugarit.hannu-seal",
@@ -6790,7 +6798,7 @@
         "the lump reads as a perforated clay weight with a cord rather than a bulla pressed over a knot",
         "no seal impression is legible on its face"
       ],
-      "date": "2026-12-05"
+      "date": "2026-12-09"
     },
     "art.ugarit.hannu-sealed": {
       "depicts": "a thick clay tablet pressed with rows of V-shaped marks lying between two knotted rope ends, a barrel-shaped cylinder seal cropped at the lower right.",
@@ -6814,7 +6822,7 @@
         },
         {
           "passage": "dialogue:dlg.ugarit.hannu.gate:tablet-refused",
-          "hash": "9c7efdb70df345fc"
+          "hash": "1aa96e5f8899b07e"
         },
         {
           "passage": "plate:art.ugarit.hannu-sealed",
@@ -6826,7 +6834,7 @@
         "the pressed marks read as rows of bird or arrow shapes rather than wedges",
         "the cylinder seal is cropped at the frame edge, so the sealing cannot be read"
       ],
-      "date": "2026-12-05"
+      "date": "2026-12-09"
     },
     "art.ugarit.hannu-shadow": {
       "depicts": "dressed stone blocks with weathered faces filling the left of the frame beside the edge of a timber gate leaf, deep unlit shadow holding the space between them.",
@@ -6851,7 +6859,7 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.ugarit.hannu.gate:after-burned",
-          "hash": "c9685f40f01650e2"
+          "hash": "74efb0a79ab00737"
         },
         {
           "passage": "plate:art.ugarit.hannu-signs",
@@ -6864,7 +6872,7 @@
         "the tablets' marks are too faint to read as either ledger",
         "the brass long-spouted lamp is the Iron Age form the temple plates use"
       ],
-      "date": "2026-12-05"
+      "date": "2026-12-09"
     },
     "art.ugarit.hannu-tablet": {
       "depicts": "flat clay tablets stacked on two shelves beside upright tablets with faint marks, a lit long-spouted lamp at the lower right, a cup and a basket at the left.",
@@ -7101,11 +7109,11 @@
         },
         {
           "passage": "dialogue:dlg.ugarit.law:board",
-          "hash": "6dc170d746a2b4de"
+          "hash": "d2f3d1b6dc4cb8a3"
         },
         {
           "passage": "dialogue:dlg.ugarit.law:receipt",
-          "hash": "3919e84c2fc07b9d"
+          "hash": "8f6b02dcacddbf4a"
         },
         {
           "passage": "dialogue:dlg.ugarit.law:refused",
@@ -7159,7 +7167,7 @@
         "no clerk stands at the end of the row, though the weighing beats begin with one",
         "no woman levels a basket and no boy copies her, though the ambient beat has both"
       ],
-      "date": "2026-12-08"
+      "date": "2026-12-09"
     },
     "art.ugarit.mole": {
       "depicts": "The stone mole at Ugarit: porters with jars and baskets, one round-hulled ship with a furled square sail on a bare mast, warehouses, reed awnings and the plain-walled city above.",
@@ -7983,7 +7991,7 @@
         },
         {
           "passage": "dialogue:dlg.ugarit.law:board",
-          "hash": "6dc170d746a2b4de"
+          "hash": "d2f3d1b6dc4cb8a3"
         },
         {
           "passage": "dialogue:dlg.ugarit.law:refused",
@@ -8032,7 +8040,7 @@
         "the potter's wheel is a low hand-turned disc; at this size its bearings cannot be judged period",
         "prose rewritten under the v12 pivot; the picture was not reopened"
       ],
-      "date": "2026-12-05"
+      "date": "2026-12-09"
     },
     "art.ugarit.yada": {
       "depicts": "A shaved, grey-bearded scribe in a pale fringed tunic holding two unfired clay tablets on a board, woven baskets of tablets stacked at both sides.",
@@ -8258,7 +8266,7 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.ugarit.yada.lesson:lesson",
-          "hash": "f89edc5e0cc0d531"
+          "hash": "31656eec1c259656"
         },
         {
           "passage": "plate:art.ugarit.yada-line",
@@ -8267,7 +8275,7 @@
       ],
       "verdict": "pass",
       "residuals": [],
-      "date": "2026-12-05"
+      "date": "2026-12-09"
     },
     "art.ugarit.yada-reed": {
       "depicts": "A clay tablet seen edge-on on a stone ledge with a short wooden stylus lying beside it at the right, the wall dark behind.",
@@ -8283,7 +8291,7 @@
         },
         {
           "passage": "dialogue:dlg.ugarit.yada.lesson:lesson",
-          "hash": "f89edc5e0cc0d531"
+          "hash": "31656eec1c259656"
         },
         {
           "passage": "plate:art.ugarit.yada-reed",
@@ -8292,7 +8300,7 @@
       ],
       "verdict": "pass",
       "residuals": [],
-      "date": "2026-12-05"
+      "date": "2026-12-09"
     },
     "art.ugarit.yada-seal": {
       "depicts": "A barrel-shaped wooden cylinder seal with raised bands at each end, lying on its side beside a clay tablet cut by a shallow line, a twisted cord at the lower right.",

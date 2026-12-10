@@ -3,6 +3,7 @@
  */
 
 import type { Condition, DslContent } from '../dsl'
+import type { HonorDeedEntry, HonorGateEntry } from '../honor'
 import type { CharacterStatus, GameState } from '../state'
 
 export interface StubContentOptions {
@@ -22,6 +23,7 @@ export interface StubContentOptions {
   weights?: Record<string, number>
   fragile?: string[]
   afflictions?: Record<string, { treatments: string[] }>
+  honors?: Record<string, HonorDeedEntry | HonorGateEntry>
   objects?: Record<
     string,
     {
@@ -66,7 +68,7 @@ export function stubContent(options: StubContentOptions = {}): DslContent {
     contract: () => undefined,
     conflict: () => undefined,
     wild: () => undefined,
-    honor: () => undefined,
+    honor: (id) => options.honors?.[id],
     collapse: () => undefined,
     power: () => undefined,
     crime: () => undefined,

@@ -7,13 +7,10 @@
   "description": "Two men stand where the road narrows.",
   "scope": {
     "routes": [
-      "route.cyprus-byblos",
       "route.byblos-kadesh",
       "route.kadesh-hattusa",
-      "route.hattusa-rhodes",
-      "route.rhodes-knossos",
-      "route.knossos-pylos",
-      "route.pylos-mycenae"
+      "route.pylos-mycenae",
+      "route.ugarit-emar"
     ]
   },
   "conditions": {

@@ -23,7 +23,7 @@
   "voice": {
     "register": "Tablet-house scribe: dry, exact, gives the copy before the claim.",
     "address": ["you"],
-    "tics": ["wetting a dry stylus before he writes"],
+    "tics": ["checking the same line twice before he writes"],
     "avoid": ["grand statements", "confession"],
     "sampleLines": [
       "The first copy is in the archive. This one is not.",

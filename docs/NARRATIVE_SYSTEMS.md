@@ -179,17 +179,11 @@ type BeatDef = {
   next?: BeatId | BeatId[]
   cooldownDays?: number
 }
-
-type ArcState = {
-  arc: ArcId
-  owner: EntityId
-  current: BeatId
-  flags: Record<string, boolean | number | string>
-  lastAdvanced: Day
-  visibility: 'player-present' | 'offscreen' | 'reported'
-  stranded: boolean
-}
 ```
+
+The state shape (`ArcState`: arc, owner, current beat, flags, last advanced, visibility,
+stranded) is defined once in [`docs/DATA_MODEL.md`](DATA_MODEL.md) §9, which owns the
+entity shapes. This file does not repeat it.
 
 The definition says what can happen next; the state says where the arc is, who owns it, and
 whether it has stalled. A beat can resolve off-screen and arrive later as a letter, rumor,

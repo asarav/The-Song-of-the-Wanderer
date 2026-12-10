@@ -1,5 +1,6 @@
 import { readdir, readFile } from 'node:fs/promises'
 import { runScenario } from '../src/engine/testing/scenario'
+import { dialogueOpenings } from './lib/reach-openings'
 import { loadContent, SCENARIO_ROOT } from './simulate'
 
 interface Producer {
@@ -217,11 +218,10 @@ const rows: {
   choices: string[]
 }[] = []
 for (const dialogue of index.dialogues.values()) {
+  // The same opening rule the registry uses, so a variant node a player can meet is not
+  // reported as dead content.
   const nodeReachable = new Set<string>()
-  const stack = [dialogue.start, dialogue.counsel?.node].filter(
-    (node): node is string => typeof node === 'string',
-  )
-  for (const entry of dialogue.entries ?? []) stack.push(entry.node)
+  const stack = dialogueOpenings(dialogue, index.events.values())
   while (stack.length > 0) {
     const nodeId = stack.pop()
     if (!nodeId || nodeReachable.has(nodeId)) continue

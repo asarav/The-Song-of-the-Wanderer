@@ -37,6 +37,12 @@ export function Roads({ onClose }: { onClose: () => void }) {
   const bookedService = booking
     ? bookedRoute?.services.find((service) => service.id === booking.service)
     : undefined
+  // The last leg decides the verb. A crossing that ends on open water is boarded, not
+  // joined, even when its route begins on a road; both facts come from the derived route
+  // view. A river leg is a ford crossed on foot or by wagon, so it joins a caravan.
+  const lastLeg = focused?.segments.at(-1)?.kind
+  const onWater = lastLeg === 'coast' || lastLeg === 'open-water'
+  const boardLabel = focused?.kind === 'sea' || onWater ? 'Board the boat' : 'Join the caravan'
 
   const cheapestFare = (route: (typeof routes)[number]) => {
     const offered = route.services.filter((service) => service.available && !service.cancelled)
@@ -53,15 +59,6 @@ export function Roads({ onClose }: { onClose: () => void }) {
       ...services.filter((service) => fits(service.mode)).map((service) => service.fare),
     ]
     return fares.length > 0 ? Math.min(...fares) : null
-  }
-  const travelLabel = (route: (typeof routes)[number], mode: { id: string }) => {
-    if (mode.id === 'mode.road-sea') return 'Take the road and boat to'
-    if (mode.id === 'mode.caravan') return 'Join the caravan to'
-    if (mode.id === 'mode.horse') return 'Ride to'
-    if (route.kind === 'sea' || route.kind === 'river') {
-      return 'Board the boat to'
-    }
-    return 'Set out for'
   }
   const quickestDays = (route: (typeof routes)[number]) => {
     const offered = route.services.filter((service) => service.available && !service.cancelled)
@@ -89,12 +86,25 @@ export function Roads({ onClose }: { onClose: () => void }) {
 
   if (routes.length === 0) {
     return (
-      <section className="map-sheet" aria-label="Roads">
-        <h2 id="roads-title">Roads you know</h2>
-        <p className="empty">
-          You know of no crossings yet. Ask Tiro, the shipmaster, at the harbor for the passage
-          list; travelers will also tell you where they came from.
-        </p>
+      <section className="map-sheet route-panel" aria-label="Roads">
+        <header className="route-head">
+          <div className="route-head-main">
+            <h2 id="roads-title">Roads you know</h2>
+            <p className="empty">
+              You know of no crossings yet. Ask Tiro, the shipmaster, at the harbor for the passage
+              list; travelers will also tell you where they came from.
+            </p>
+          </div>
+          <button
+            type="button"
+            className="dialog-close"
+            aria-label="Close roads"
+            title="Close"
+            onClick={onClose}
+          >
+            ×
+          </button>
+        </header>
         <div className="actions">
           <button type="button" className="btn" onClick={onClose}>
             Close and read the harbor
@@ -106,14 +116,22 @@ export function Roads({ onClose }: { onClose: () => void }) {
 
   if (!focused) {
     return (
-      <section className="map-sheet" aria-label="Roads">
-        <h2 id="roads-title">Roads you know</h2>
-        <p className="note">Choose a road from {here}. It opens that crossing’s ways to go.</p>
-        <div className="actions">
-          <button type="button" className="btn small" onClick={onClose}>
-            Close
+      <section className="map-sheet route-panel" aria-label="Roads">
+        <header className="route-head">
+          <div className="route-head-main">
+            <h2 id="roads-title">Roads you know</h2>
+            <p className="note">Choose a road from {here}. It opens that crossing’s ways to go.</p>
+          </div>
+          <button
+            type="button"
+            className="dialog-close"
+            aria-label="Close roads"
+            title="Close"
+            onClick={onClose}
+          >
+            ×
           </button>
-        </div>
+        </header>
         {hereRoutes.length > 0 ? (
           <ul className="road-board" aria-label={`Roads from ${here}`}>
             {hereRoutes.map((route) => {
@@ -158,16 +176,122 @@ export function Roads({ onClose }: { onClose: () => void }) {
   const focusedHeadline = headlineFor(focused)
   const focusedDays = focusedHeadline.days
   const focusedFare = focusedHeadline.fare
-  const ownModes = focused.ownModes
-  const hasModes = ownModes.length > 0
-  const hasServices = focused.services.length > 0
-  const serviceEntries = focused.services.map((service) => {
+  const weight = cargoWeight(state, index)
+  const routeDef = index.routes.get(focused.id)
+  const riskText = (hazard: { chance: number; band: string } | undefined) =>
+    hazard ? `${hazard.chance}% ${hazard.band}` : 'none known'
+  type FitChip = { ok: boolean; label: string }
+  // One rule for every way: the fare, the hold and the health are checked, and the
+  // shortfall says what is missing. Green is a fit; red is a shortfall, with a word too.
+  const fitChips = (
+    fare: number,
+    capacity: number,
+    exertion: number | null,
+    extra: FitChip | null = null,
+  ): FitChip[] => {
+    const shortFare = fare - state.player.money
+    const overWeight = weight - capacity
+    const healthOk = exertion === null || state.player.health >= exertion
+    const chips: FitChip[] = [
+      {
+        ok: shortFare <= 0,
+        label: shortFare <= 0 ? `Fare ${shekels(fare)}` : `Fare short ${shekels(shortFare)}`,
+      },
+      {
+        ok: overWeight <= 0,
+        label: overWeight <= 0 ? `Hold ${weight} of ${capacity}` : `Hold over ${overWeight}`,
+      },
+      {
+        ok: healthOk,
+        label:
+          exertion === null
+            ? 'Health —'
+            : healthOk
+              ? `Health ${exertion}`
+              : `Health ${state.player.health} of ${exertion}`,
+      },
+    ]
+    return extra ? [...chips, extra] : chips
+  }
+  type ChoiceRow = {
+    id: string
+    className: string
+    serviceId?: string
+    name: string
+    owner: string
+    tag?: string | undefined
+    note?: string | null
+    chips: FitChip[]
+    departs: string
+    days: string
+    fare: string
+    hold: string
+    condition: string
+    risk: string
+    supplies: string
+    description?: string | undefined
+    disabled: boolean
+    actionLabel: string
+    action: () => void
+  }
+  const rows: ChoiceRow[] = []
+
+  for (const mode of focused.modes) {
+    const days = routeDef ? plannedDays(state, routeDef, mode) : mode.days
+    const exertion = exertionOf(mode)
+    const fare = journeyFare(state, mode)
+    const supplies = legCost(state, mode)
+    const hazard = focused.hazards[mode.id]
+    rows.push({
+      id: mode.id,
+      className: 'route-mode',
+      name: mode.name,
+      owner: 'You set the pace',
+      tag: mode.id === 'mode.own-pace' ? 'Default' : undefined,
+      note: focused.usable ? null : (focused.reason ?? 'This crossing is not open.'),
+      chips: fitChips(
+        fare,
+        mode.capacity,
+        exertion,
+        focused.usable ? null : { ok: false, label: 'Road closed' },
+      ),
+      departs: 'When you choose',
+      days: String(days),
+      fare: shekels(fare),
+      hold: `${mode.capacity} minas`,
+      condition: `Health ${exertion} · Food/Water ${supplies.food}/${supplies.water} · risk ${riskText(hazard)}`,
+      risk: riskText(hazard),
+      supplies: `${supplies.food}/${supplies.water} each leg`,
+      description: mode.description,
+      disabled:
+        !focused.usable ||
+        state.player.money < fare ||
+        weight > mode.capacity ||
+        state.player.health < exertion,
+      actionLabel: 'Set out',
+      action: () => dispatch({ type: 'travel', route: focused.id, mode: mode.id }),
+    })
+  }
+
+  for (const service of focused.services) {
     const bookedHere = booking?.service === service.id
-    const tooHeavy = cargoWeight(state, index) > service.capacity
-    const shortFare = state.player.money < service.fare
+    const serviceMode = routeDef?.modes.find((mode) => mode.id === service.mode)
+    const days = routeDef && serviceMode ? plannedDays(state, routeDef, serviceMode) : '—'
+    const exertion = serviceMode ? exertionOf(serviceMode) : null
+    const supplies = serviceMode ? legCost(state, serviceMode) : null
+    const hazard = focused.hazards[service.mode]
     const inDays = service.nextDeparture - state.calendar.day
     const sails = inDays <= 0 ? 'today' : inDays === 1 ? 'tomorrow' : `in ${inDays} days`
-    const blocked = !focused.usable
+    const special = !focused.usable
+      ? { ok: false, label: 'Road closed' }
+      : booking
+        ? { ok: bookedHere, label: bookedHere ? 'Booked here' : 'Place held elsewhere' }
+        : service.cancelled
+          ? { ok: false, label: 'Cancelled' }
+          : !service.available
+            ? { ok: false, label: 'Not open' }
+            : null
+    const note = !focused.usable
       ? (focused.reason ?? 'This crossing is not open.')
       : booking && !bookedHere
         ? 'You already hold a place aboard. Give it up before booking another.'
@@ -175,185 +299,171 @@ export function Roads({ onClose }: { onClose: () => void }) {
           ? (service.cancelNote ?? 'The carrier has cancelled this sailing.')
           : !service.available
             ? (service.unavailableNote ?? 'This passage is not open to you yet.')
-            : shortFare
-              ? 'You cannot pay this fare yet.'
-              : tooHeavy
-                ? `Your cargo is too heavy; it takes ${service.capacity} minas.`
-                : null
-    return {
-      service,
-      bookedHere,
-      sails,
-      blocked,
+            : service.delayDays > 0
+              ? (service.delayNote ?? `This sailing is ${service.delayDays} day late.`)
+              : null
+    rows.push({
+      id: service.id,
+      className: 'service-card',
+      serviceId: service.id,
+      name: service.name,
+      owner: service.ownerName,
+      note,
+      chips: fitChips(service.fare, service.capacity, exertion, special),
+      departs: sails,
+      days: String(days),
+      fare: shekels(service.fare),
+      hold: `${service.capacity} minas`,
+      condition: `Health ${exertion ?? '—'} · Food/Water ${supplies ? `${supplies.food}/${supplies.water}` : '—'} · risk ${riskText(hazard)}`,
+      risk: riskText(hazard),
+      supplies: supplies ? `${supplies.food}/${supplies.water} each leg` : '—',
+      description: service.description,
       disabled: Boolean(
         booking ||
         !focused.usable ||
         service.cancelled ||
         !service.available ||
-        shortFare ||
-        tooHeavy,
+        state.player.money < service.fare ||
+        weight > service.capacity ||
+        (exertion !== null && state.player.health < exertion),
       ),
-    }
-  })
-  const firstServices = serviceEntries.filter((entry) => entry.blocked === null)
-  const otherServices = firstServices.length > 0 ? serviceEntries.filter((e) => e.blocked) : []
-  const shownServices = firstServices.length > 0 ? firstServices : serviceEntries
-  const serviceCard = (entry: (typeof serviceEntries)[number]) => {
-    const { service, bookedHere, sails, blocked, disabled } = entry
-    return (
-      <article key={service.id} className="service-card" data-service={service.id}>
-        <header className="service-head">
-          <strong>{service.name}</strong>
-          <span className="service-owner">{service.ownerName}</span>
-        </header>
-        <dl className="option-facts">
-          <div>
-            <dt>Departs</dt>
-            <dd>{sails}</dd>
-          </div>
-          <div>
-            <dt>Fare</dt>
-            <dd>{shekels(service.fare)}</dd>
-          </div>
-          <div>
-            <dt>Days</dt>
-            <dd>
-              {(() => {
-                const authored = index.routes.get(focused.id)
-                const serviceMode = authored?.modes.find((mode) => mode.id === service.mode)
-                return authored && serviceMode ? plannedDays(state, authored, serviceMode) : '—'
-              })()}
-            </dd>
-          </div>
-          <div>
-            <dt>Cargo</dt>
-            <dd>{service.capacity} minas</dd>
-          </div>
-        </dl>
-        {service.delayDays > 0 ? (
-          <p className="note">
-            {service.delayNote ?? `This sailing is ${service.delayDays} day late.`}
-          </p>
-        ) : null}
-        {blocked ? <p className="note">{blocked}</p> : null}
-        {service.description ? (
-          <details className="option-more">
-            <summary>About this passage</summary>
-            <p>{service.description}</p>
-          </details>
-        ) : null}
+      actionLabel: bookedHere ? 'Booked' : 'Book a place',
+      action: () => dispatch({ type: 'book', route: focused.id, service: service.id }),
+    })
+  }
+
+  const choiceRow = (row: ChoiceRow) => (
+    <li
+      key={row.id}
+      className={`route-choice ${row.className}${row.disabled ? ' is-blocked' : ''}`}
+      data-service={row.serviceId}
+    >
+      <div className="route-choice-way">
+        <div className="route-choice-title">
+          <strong>{row.name}</strong>
+          {row.tag ? <span className="route-mode-tag">{row.tag}</span> : null}
+          {row.description ? (
+            <details className="option-more route-choice-more">
+              <summary aria-label={`About ${row.name} to ${focused.toName}`}>About</summary>
+              <p>{row.description}</p>
+              <p>Food / Water each leg: {row.supplies}</p>
+            </details>
+          ) : null}
+        </div>
+        <span className="route-choice-owner">{row.owner}</span>
+        <div className="route-choice-fit">
+          {row.chips.map((chip) => (
+            <span key={chip.label} className={chip.ok ? 'fit-chip is-ready' : 'fit-chip is-short'}>
+              <span className="fit-chip-mark" aria-hidden="true">
+                {chip.ok ? '✓' : '!'}
+              </span>
+              {chip.label}
+            </span>
+          ))}
+        </div>
+        {row.note ? <p className="route-choice-note note">{row.note}</p> : null}
+        <p className="route-choice-mobile-line">
+          {row.departs === 'When you choose' ? 'Any day' : row.departs} · {row.days} days ·{' '}
+          {row.risk}
+        </p>
+      </div>
+      <dl className="route-choice-facts">
+        <div>
+          <dt>Departs</dt>
+          <dd>{row.departs}</dd>
+        </div>
+        <div>
+          <dt>Days</dt>
+          <dd>{row.days}</dd>
+        </div>
+        <div>
+          <dt>Fare</dt>
+          <dd>{row.fare}</dd>
+        </div>
+        <div>
+          <dt>Hold</dt>
+          <dd>{row.hold}</dd>
+        </div>
+        <div className="route-choice-condition">
+          <dt>Condition</dt>
+          <dd>{row.condition}</dd>
+        </div>
+      </dl>
+      <div className="route-choice-go">
         <button
           type="button"
-          className="btn small"
-          disabled={disabled}
-          onClick={() => dispatch({ type: 'book', route: focused.id, service: service.id })}
+          className="btn small route-go"
+          aria-label={
+            row.className === 'service-card'
+              ? row.actionLabel === 'Booked'
+                ? `Booked on ${row.name} to ${focused.toName}`
+                : `Book a place to ${focused.toName} on ${row.name}`
+              : `Set out for ${focused.toName} on ${row.name}`
+          }
+          disabled={row.disabled}
+          onClick={row.action}
         >
-          {bookedHere ? 'Your place is booked' : 'Book a place'}
+          {row.actionLabel}
         </button>
-      </article>
-    )
-  }
-  const modeCard = (mode: (typeof focused.modes)[number]) => {
-    const route = index.routes.get(focused.id)
-    const days = route ? plannedDays(state, route, mode) : mode.days
-    const exertion = exertionOf(mode)
-    const supplies = legCost(state, mode)
-    const tooWeary = state.player.health < exertion
-    const tooHeavy = cargoWeight(state, index) > mode.capacity
-    const fare = journeyFare(state, mode)
-    const shortFare = state.player.money < fare
-    const hazard = focused.hazards[mode.id]
-    const blocked = !focused.usable
-      ? null
-      : tooWeary
-        ? `This way asks ${exertion} health; you have ${state.player.health}.`
-        : tooHeavy
-          ? `This way takes ${mode.capacity} minas of cargo.`
-          : shortFare
-            ? 'You cannot pay this fare yet.'
-            : null
-    return (
-      <li key={mode.id} className="route-mode">
-        <div className="route-mode-head">
-          <strong>
-            {mode.name}
-            {mode.id === 'mode.own-pace' ? <span className="route-mode-tag">Default</span> : null}
-          </strong>
-          <button
-            type="button"
-            className="btn small"
-            disabled={!focused.usable || shortFare || tooWeary || tooHeavy}
-            onClick={() => dispatch({ type: 'travel', route: focused.id, mode: mode.id })}
-          >
-            {travelLabel(focused, mode)} {focused.toName}
-          </button>
-        </div>
-        <dl className="option-facts">
-          <div>
-            <dt>Days</dt>
-            <dd>{days}</dd>
-          </div>
-          <div>
-            <dt>Fare</dt>
-            <dd>{shekels(fare)}</dd>
-          </div>
-          <div>
-            <dt>Cargo</dt>
-            <dd>{mode.capacity} minas</dd>
-          </div>
-          <div>
-            <dt>Health</dt>
-            <dd>{exertion}</dd>
-          </div>
-          <div>
-            <dt>Food / Water each leg</dt>
-            <dd>
-              {supplies.food} / {supplies.water} days
-            </dd>
-          </div>
-          <div>
-            <dt>Risk</dt>
-            <dd>{hazard ? `${hazard.chance}% ${hazard.band}` : 'none known'}</dd>
-          </div>
-        </dl>
-        {blocked ? <p className="note">{blocked}</p> : null}
-        {mode.description ? (
-          <details className="option-more">
-            <summary>About this way</summary>
-            <p>{mode.description}</p>
-          </details>
-        ) : null}
-      </li>
-    )
-  }
+      </div>
+    </li>
+  )
+  // A short screen cannot compare seven ways at once. Keep the first own way and every
+  // scheduled passage in the main comparison; put the remaining own ways behind one
+  // disclosure. A five-row road keeps every way in the open.
+  const primaryRows =
+    rows.length > 5
+      ? rows.filter((row, index) => index === 0 || (row.className === 'service-card' && !row.note))
+      : rows
+  const secondaryRows = rows.length > 5 ? rows.filter((row) => !primaryRows.includes(row)) : []
 
   return (
     <section className="map-sheet route-panel" aria-label="Roads">
-      <h2 id="roads-title">{focused.toName}</h2>
-      <p className="eyebrow">
-        From {focused.fromName} · {focused.name}
-      </p>
-      <div className="actions">
-        <button type="button" className="btn small" onClick={onClose}>
-          Close
-        </button>
-        <button type="button" className="btn small" onClick={() => focusTravelRoute(null)}>
-          Other roads
-        </button>
-      </div>
-      <p className={focused.usable ? 'route-summary' : 'route-summary is-shut'}>
-        {routeKindLabel(focused.kind)}
-        {focused.risk ? ` · ${focused.risk} risk` : ''}
-        {focused.usable ? '' : ` · ${focused.reason ?? 'Not open'}`}
-      </p>
-      <p className="route-terms">
-        {focusedDays !== null
-          ? `${focusedDays} ${focusedDays === 1 ? 'day' : 'days'} ${
-              focusedHeadline.ownPace ? 'at your own pace' : 'fastest'
-            }`
-          : 'Scheduled'}
-        {focusedFare !== null ? ` · fares from ${shekels(focusedFare)}` : ''}
-      </p>
+      <header className="route-head">
+        <div className="route-head-main">
+          <p className="eyebrow">
+            From {focused.fromName} · {focused.name}
+          </p>
+          <h2 id="roads-title">{focused.toName}</h2>
+          <p className="route-summary">
+            <span className={focused.usable ? 'route-state is-open' : 'route-state is-closed'}>
+              {focused.usable ? 'Open' : 'Closed'}
+            </span>
+            <span>{routeKindLabel(focused.kind)}</span>
+            {focused.risk ? <span>{focused.risk} risk</span> : null}
+            {!focused.usable ? (
+              <span className="route-shut-reason">{focused.reason ?? 'Not open'}</span>
+            ) : null}
+          </p>
+          <p className="route-terms">
+            {focusedDays !== null
+              ? `${focusedDays} ${focusedDays === 1 ? 'day' : 'days'} ${
+                  focusedHeadline.ownPace ? 'at your own pace' : 'fastest'
+                }`
+              : 'Scheduled'}
+            {focusedFare !== null ? ` · fares from ${shekels(focusedFare)}` : ''}
+          </p>
+        </div>
+        <div className="route-head-actions">
+          <button
+            type="button"
+            className="btn small route-back"
+            onClick={() => focusTravelRoute(null)}
+          >
+            ← Other roads
+          </button>
+          <button
+            type="button"
+            className="dialog-close"
+            aria-label="Close roads"
+            title="Close"
+            data-autofocus
+            onClick={onClose}
+          >
+            ×
+          </button>
+        </div>
+      </header>
 
       {booking && booking.route === focused.id ? (
         <aside className="passage-booking" aria-label="Booked passage">
@@ -382,7 +492,7 @@ export function Roads({ onClose }: { onClose: () => void }) {
                   dispatch({ type: 'travel', route: booking.route, mode: booking.mode })
                 }
               >
-                Board the boat
+                {boardLabel}
               </button>
             )}
             <button
@@ -416,19 +526,54 @@ export function Roads({ onClose }: { onClose: () => void }) {
       ) : null}
 
       <section className="route-options">
-        <h3>{hasModes ? 'Ways to go' : 'Scheduled passages'}</h3>
-        {hasModes ? <ul className="route-mode-list">{ownModes.map(modeCard)}</ul> : null}
-        {hasServices ? (
-          <div className="route-service-block">
-            {hasModes ? <h3 className="route-options-subhead">Scheduled passages</h3> : null}
-            <div className="route-option-list">{shownServices.map(serviceCard)}</div>
-            {otherServices.length > 0 ? (
-              <details className="route-alternatives">
-                <summary>Other passages ({otherServices.length})</summary>
-                <div className="route-option-list">{otherServices.map(serviceCard)}</div>
-              </details>
-            ) : null}
-          </div>
+        <div className="route-options-head">
+          <h3>Ways to go</h3>
+          <p className="route-options-note">
+            <span className="fit-chip is-ready">
+              <span className="fit-chip-mark" aria-hidden="true">
+                ✓
+              </span>
+              Ready
+            </span>
+            <span className="fit-chip is-short">
+              <span className="fit-chip-mark" aria-hidden="true">
+                !
+              </span>
+              Short
+            </span>
+            <span>
+              Scheduled passages and own pace, compared against your purse, hold and health.
+            </span>
+          </p>
+        </div>
+        <div className="route-compare-head" aria-hidden="true">
+          <span>Way</span>
+          <span>Departs</span>
+          <span>Days</span>
+          <span>Fare</span>
+          <span>Hold</span>
+          <span>Condition</span>
+          <span>Go</span>
+        </div>
+        <ul className="route-mode-list route-compare-list" aria-label="Ways to go">
+          {primaryRows.map(choiceRow)}
+        </ul>
+        {secondaryRows.length > 0 ? (
+          <details className="route-more-ways">
+            <summary
+              aria-label={`Other ways (${secondaryRows.length}): ${secondaryRows
+                .map((row) => row.name)
+                .join(', ')}`}
+            >
+              Other ways ({secondaryRows.length})
+            </summary>
+            <ul
+              className="route-mode-list route-compare-list route-compare-more"
+              aria-label="Other ways"
+            >
+              {secondaryRows.map(choiceRow)}
+            </ul>
+          </details>
         ) : null}
       </section>
 

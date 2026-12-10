@@ -266,6 +266,33 @@ export function conflictOffers(
   })
 }
 
+/**
+ * The order to try a scene's moves when nobody is choosing: leave by words or distance
+ * first, then the ground's fight, then whatever else the scene still offers. The scenario
+ * runner and the reach test share this one policy so a scene cannot be resolved by one
+ * order in a test and another in a replay.
+ */
+export function conflictMoveOrder(
+  state: GameState,
+  def: ConflictDef,
+  wild?: string | null,
+): ConflictMove[] {
+  const scene = state.narrative.conflict
+  if (!scene) return []
+  const offers = conflictOffers(scene, def, bodyOf(state), wild)
+  const quiet = ['flee', 'across', 'around', 'persuade', 'intimidate'] as const
+  return [
+    ...new Set<ConflictMove>([
+      ...quiet.filter((move) => offers.includes(move)),
+      ...(offers.includes('fight') ? (['fight'] as const) : []),
+      ...fightOptions({ state }, def, wild)
+        .filter((entry) => entry.available)
+        .map((entry) => entry.move),
+      ...offers,
+    ]),
+  ]
+}
+
 /** The current standing band at the port, read from the existing reputation record. */
 export function standingBand(state: GameState): number {
   const band = state.player.reputation[state.player.location]

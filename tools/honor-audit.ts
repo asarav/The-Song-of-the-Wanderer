@@ -113,7 +113,7 @@ for (const gate of gates) {
   if (escape) {
     const passed = reduce(low, { type: 'honorGate', gate: gate.id, escape: escape.id }, index)
     if (passed.rejected) bad(`${gate.id} refused its authored escape: ${passed.rejected.reason}`)
-    if (!passed.state.player.flags[`honor.gate.${gate.id}`]) {
+    if (!passed.state.player.flags[gate.id]) {
       bad(`${gate.id} did not record its authored way around`)
     }
   }

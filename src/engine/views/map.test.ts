@@ -215,6 +215,18 @@ describe('deriveWorldMap', () => {
     expect(view.routes).toEqual([])
   })
 
+  it('carries the current place’s authored intro to its card, and no other place’s', () => {
+    const view = deriveWorldMap(
+      state(['dest.ugarit', 'dest.cyprus'], ['route.ugarit-cyprus']),
+      index,
+    )
+    const current = view.places.find((place) => place.id === 'dest.ugarit')
+    const other = view.places.find((place) => place.id === 'dest.cyprus')
+
+    expect(current?.intro).toBe(index.destinations.get('dest.ugarit')?.intro)
+    expect(other?.intro).toBeUndefined()
+  })
+
   it('adds a known destination and the crossing between them', () => {
     const view = deriveWorldMap(
       state(['dest.ugarit', 'dest.cyprus'], ['route.ugarit-cyprus']),

@@ -178,6 +178,7 @@ describe('game store', () => {
         id: 77,
         speaker: 'Shipti',
         destination: 'The Cypriot harbor',
+        destinationId: null,
         night: false,
       },
     })
@@ -412,9 +413,45 @@ describe('game store', () => {
 
   it('shows an open conflict on the scene surface with no dialogue pending', () => {
     const state = createInitialState({ seed: 'screen-conflict', location: 'dest.ugarit' })
-    state.narrative.conflict = { encounter: 'conflict.ugarit.guards' } as never
+    state.narrative.conflict = {
+      encounter: 'conflict.ugarit.guards',
+      variant: 'variant.ugarit-guards.harbour',
+      phase: 'parley',
+      round: 0,
+      distance: 3,
+      morale: 6,
+      condition: 6,
+      fledFailed: false,
+      ended: null,
+      log: [],
+    }
 
     expect(screenAfter(state, 'map')).toBe('scene')
+  })
+
+  it('keeps a conflict on the scene when a screen or a place is requested', () => {
+    const state = createInitialState({ seed: 'screen-conflict-lock', location: 'dest.ugarit' })
+    state.narrative.pending = null
+    state.narrative.conflict = {
+      encounter: 'conflict.ugarit.guards',
+      variant: 'variant.ugarit-guards.harbour',
+      phase: 'parley',
+      round: 0,
+      distance: 3,
+      morale: 6,
+      condition: 6,
+      fledFailed: false,
+      ended: null,
+      log: [],
+    }
+    useGameStore.setState({ state, screen: 'scene', placeId: null })
+
+    useGameStore.getState().setScreen('map')
+    expect(useGameStore.getState().screen).toBe('scene')
+
+    useGameStore.getState().visitPlace('act.ugarit.market')
+    expect(useGameStore.getState().screen).toBe('scene')
+    expect(useGameStore.getState().placeId).toBeNull()
   })
 
   it('returns a finished scene to the map, with its place still chosen', () => {
@@ -562,6 +599,57 @@ describe('game store', () => {
       JSON.stringify(serialize(state, { savedAt: '2026-01-02T00:00:00.000Z' })),
     )
     expect(hasSavedJourney(disk)).toBe(true)
+  })
+
+  it('does not offer or load a dead perilous run', () => {
+    const storage = new Map<string, string>()
+    vi.stubGlobal('window', {
+      localStorage: {
+        getItem: (key: string) => storage.get(key) ?? null,
+        setItem: (key: string, value: string) => storage.set(key, value),
+        removeItem: (key: string) => storage.delete(key),
+      },
+    })
+
+    try {
+      const dead = createInitialState({ seed: 'dead-run', location: 'dest.ugarit' })
+      dead.meta.difficulty = 'perilous'
+      dead.player.health = 0
+      storage.set(
+        SAVE_KEY,
+        JSON.stringify(serialize(dead, { savedAt: '2026-01-02T00:00:00.000Z' })),
+      )
+
+      expect(hasSavedJourney({ getItem: (key: string) => storage.get(key) ?? null })).toBe(false)
+
+      useGameStore.setState({ state: null, screen: 'title', feedback: null })
+      useGameStore.getState().load()
+      expect(useGameStore.getState().state).toBeNull()
+      expect(useGameStore.getState().feedback).toContain('journey is over')
+
+      // A live older save behind a dead newest one still loads.
+      const live = createInitialState({ seed: 'live-run', location: 'dest.ugarit', money: 9 })
+      storage.set(
+        AUTOSAVE_KEY,
+        JSON.stringify(serialize(live, { savedAt: '2026-01-01T00:00:00.000Z' })),
+      )
+      useGameStore.getState().load()
+      expect(useGameStore.getState().state?.player.money).toBe(9)
+
+      // A newer save is an error, not a reason to load the older run behind it.
+      const future = JSON.parse(
+        JSON.stringify(serialize(live, { savedAt: '2030-01-01T00:00:00.000Z' })),
+      ) as { saveVersion: number }
+      future.saveVersion = 999
+      storage.set(SAVE_KEY, JSON.stringify(future))
+      expect(hasSavedJourney({ getItem: (key: string) => storage.get(key) ?? null })).toBe(false)
+      useGameStore.setState({ state: null, screen: 'title', feedback: null })
+      useGameStore.getState().load()
+      expect(useGameStore.getState().state).toBeNull()
+      expect(useGameStore.getState().feedback).toContain('newer build')
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 
   it('starts a run that can reach a second destination', () => {

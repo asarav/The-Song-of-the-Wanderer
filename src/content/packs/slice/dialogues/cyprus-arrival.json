@@ -6,7 +6,7 @@
   "start": "door",
   "nodes": {
     "door": {
-      "text": "The island comes up gray and long, and by afternoon the smell reaches you before the harbor does: charcoal, hot stone, and something mineral underneath. You leave the landing with salt on your hands and climb into the town.\n\nThe inn is two rooms and a courtyard, and the woman in the doorway has already decided you have come to buy and is prepared to be wrong about it.\n\n\"You came over the water, then. Everyone comes over the water.\"",
+      "text": "The island comes up gray and long, and by afternoon the smell reaches you before the harbor does: charcoal, hot metal, and something mineral underneath. You leave the landing with salt on your hands and climb into the town.\n\nThe inn is two rooms and a courtyard, and the woman in the doorway has already decided you have come to buy and is prepared to be wrong about it.\n\n\"You came over the water, then. Everyone comes over the water.\"",
       "beatArt": ["art.cyprus.arrival", "art.cyprus.inn", "art.cyprus.landing"],
       "choices": [
         {

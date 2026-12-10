@@ -302,11 +302,6 @@
       "days": 3
     },
     {
-      "type": "buy",
-      "item": "good.grain",
-      "quantity": 6
-    },
-    {
       "type": "book",
       "route": "route.hattusa-rhodes",
       "service": "service.hattusa.seaward"

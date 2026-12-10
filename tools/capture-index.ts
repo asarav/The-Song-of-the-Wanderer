@@ -14,6 +14,8 @@
 
 import { access, mkdir, readFile, writeFile } from 'node:fs/promises'
 
+import { format, resolveConfig } from 'prettier'
+
 export interface CaptureClaim {
   /** Path relative to the repository root, as the runner writes it. */
   file: string
@@ -164,6 +166,14 @@ export async function recordCaptures(entries: readonly CaptureClaim[]): Promise<
     ),
     '',
   ]
-  await writeFile(markdownPath, `${lines.join('\n')}\n`, 'utf8')
+  // The table is generated, and the repository formats its Markdown. Format it here so a
+  // capture run leaves the tree `format:check` clean instead of dirtying the index.
+  const markdown = `${lines.join('\n')}\n`
+  const options = (await resolveConfig(markdownPath)) ?? {}
+  await writeFile(
+    markdownPath,
+    await format(markdown, { ...options, filepath: markdownPath }),
+    'utf8',
+  )
   return indexPath
 }

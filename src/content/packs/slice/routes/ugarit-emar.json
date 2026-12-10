@@ -192,6 +192,14 @@
     {
       "event": "evt.road.ambush.bridge-block",
       "weight": 2
+    },
+    {
+      "event": "evt.act1.road-ambush",
+      "weight": 3
+    },
+    {
+      "event": "evt.act1.wild-lion",
+      "weight": 1
     }
   ],
   "encountersPerJourney": {

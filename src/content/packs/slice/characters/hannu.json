@@ -35,7 +35,7 @@
   "voice": {
     "register": "Bureaucratic, terse, numbers before names. Dry mercy when he thinks no one is looking.",
     "address": ["you"],
-    "tics": ["wetting a stylus he does not need", "turning the board so it cannot be read"],
+    "tics": ["turning a reed stylus between his fingers", "turning the board so it cannot be read"],
     "avoid": ["confession", "compliments"],
     "sampleLines": [
       "Name. Cargo. And whether you have been in this harbor before.",

@@ -17,6 +17,8 @@ import { shekels } from './units'
 // --- people and record surface ---
 
 function ConditionsPanel({ view }: { view: ReturnType<typeof deriveSelf> }) {
+  const dispatch = useGameStore((s) => s.dispatch)
+
   return (
     <div className="record-panel">
       <h3>Your own account</h3>
@@ -137,6 +139,16 @@ function ConditionsPanel({ view }: { view: ReturnType<typeof deriveSelf> }) {
                 <span className="note">
                   A penalty clause is written here in a hand you cannot read.
                 </span>
+              ) : null}
+              {contract.status === 'open' ? (
+                <button
+                  type="button"
+                  className="btn small"
+                  title="Set this contract down and accept its failure consequences."
+                  onClick={() => dispatch({ type: 'abandonContract', contract: contract.id })}
+                >
+                  Set it down
+                </button>
               ) : null}
             </li>
           ))}

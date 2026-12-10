@@ -672,6 +672,7 @@ describe('the rendered interface over a seeded save', () => {
         id: 99,
         speaker: 'Shipti',
         destination: 'The Cypriot harbor',
+        destinationId: null,
         night: false,
       },
     })

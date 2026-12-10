@@ -35,7 +35,7 @@
   "voice": {
     "register": "Dry, procedural, with a scribe's habit of finishing a sentence before he looks up.",
     "address": ["you"],
-    "tics": ["wetting the reed between two fingers", "turning the tablet edge toward the light"],
+    "tics": ["turning the reed between two fingers", "turning the tablet edge toward the light"],
     "avoid": ["welcome", "threats"],
     "sampleLines": [
       "The list is not a wall. It is a list.",

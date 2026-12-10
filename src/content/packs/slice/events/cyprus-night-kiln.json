@@ -17,7 +17,11 @@
   "tags": ["craft", "night"],
   "scene": "dlg.cyprus.night-kiln",
   "place": "act.cyprus.smithy",
-  "effects": [],
+  "effects": [
+    {
+      "flag": "act1.activity.cyprus.night-kiln"
+    }
+  ],
   "provenance": {
     "confidence": "plausible",
     "sources": ["Late Cypriot copper working and pottery, general"],

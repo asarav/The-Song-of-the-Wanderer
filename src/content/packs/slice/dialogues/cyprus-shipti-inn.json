@@ -91,7 +91,7 @@
     },
     "advice-brother": {
       "beatArt": ["art.cyprus.shipti-shelf-seal", "art.cyprus.shipti-pour"],
-      "text": "\"My brother is in Ugarit. Three years of a debt, and one letter short of being a stranger.\" She does not stop mending. \"He works the harbor. Tell him I have not forgiven him, and that I have not sold the loom. He will know which of those to answer.\"\n\nShe holds the net up, decides it is finished, and puts it down unfinished.",
+      "text": "\"My brother is in Ugarit. Three years of a debt, and one letter short of being a stranger.\" She does not stop mending. \"He works the harbor. Tell him I have not forgiven him, and that I have not sold the loom. He will know which of those to answer.\"\n\nShe holds the net up, looks at it a moment longer than it needs, and puts it down.",
       "choices": [
         {
           "id": "counsel-again-brother",
@@ -243,7 +243,7 @@
     },
     "again-left": {
       "beatArt": ["art.cyprus.shipti-net-lap"],
-      "text": "\"The letter is still on the shelf, face down, where you left it.\" She does not look up from the net. \"I am not its keeper, and I am not yours.\" The net comes through her hands, and she finds a tear she has already mended. \"But if you leave it another month, someone will decide it is mine.\"",
+      "text": "\"The letter is still on the shelf, face down, where you left it.\" She does not look up from the net. \"I am not its keeper, and I am not yours.\" The net comes through her hands, and she finds a seam she has already mended. \"But if you leave it another month, someone will decide it is mine.\"",
       "choices": [
         {
           "text": "I have changed my mind about the letter.",

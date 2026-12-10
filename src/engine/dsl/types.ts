@@ -232,6 +232,10 @@ export type Effect =
   | { water: number }
   /** Moves the one honor axis, clamped at both ends (ADR-0055). */
   | { honor: number }
+  /** Applies an authored honor deed, optionally caught, through the one honor engine. */
+  | { honorDeed: { entry: string; caught?: boolean } }
+  /** Passes an authored honor gate by honor or by one of its authored escapes. */
+  | { honorGate: { gate: string; escape?: string } }
   | { conflict: { encounter: string } }
   /** Enters an authored wild place; never opens a conflict (ADR-0061). */
   | { wild: { place: string } }

@@ -19,7 +19,11 @@ export function SceneExitCard() {
   const exit = useGameStore((s) => s.sceneExit)
   const onRoad = useGameStore((s) => Boolean(s.state?.narrative.journey))
   const actClosed = useGameStore((s) => Boolean(s.state?.player.flags['act1.curtain']))
+  // A conflict is staged on the scene screen. The card must not be able to step around it.
+  const conflict = useGameStore((s) => Boolean(s.state?.narrative.conflict))
+  const pending = useGameStore((s) => Boolean(s.state?.narrative.pending))
   const dismiss = useGameStore((s) => s.dismissSceneExit)
+  const openQuarter = useGameStore((s) => s.openQuarter)
   if (!exit) return null
 
   return (
@@ -28,7 +32,18 @@ export function SceneExitCard() {
       <h2>{exit.speaker ?? 'The road'}</h2>
       {exit.outcome ? <p className="scene-exit-outcome">{exit.outcome}</p> : null}
       {actClosed ? <p className="scene-exit-act">Act I is complete; the roads stay open.</p> : null}
-      {exit.destination ? (
+      {exit.destination && exit.destinationId && !onRoad && !conflict && !pending ? (
+        <button
+          type="button"
+          className="note scene-exit-next scene-exit-jump"
+          title={`Open the quarter of ${exit.destination} on the map`}
+          onClick={() => {
+            openQuarter()
+          }}
+        >
+          Now: {exit.destination} · open the quarter
+        </button>
+      ) : exit.destination ? (
         <p className="note scene-exit-next">
           {onRoad ? 'Next' : 'Now'}: {exit.destination}
         </p>

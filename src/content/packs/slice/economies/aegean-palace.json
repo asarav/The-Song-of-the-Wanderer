@@ -6,6 +6,7 @@
   "region": "region.aegean",
   "currency": "currency.silver-levant",
   "produces": [
+    "good.grain",
     "good.olive-oil",
     "good.wine",
     "good.textile",
@@ -15,6 +16,11 @@
   ],
   "consumes": [],
   "bands": [
+    {
+      "good": "good.grain",
+      "min": 3,
+      "max": 5
+    },
     {
       "good": "good.bronze",
       "min": 8,

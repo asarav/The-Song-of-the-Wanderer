@@ -929,15 +929,6 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.cyprus.night-kiln",
-      "node": "bellows/drink-and-watch-the",
-      "message": "answer \"drink-and-watch-the\" at node \"bellows\" is never chosen by a scenario",
-      "reason": "New Act I second beats change which Cypriot night event a scenario reaches; the two answers stay authored and reachable",
-      "reviewBy": "2027-06-07"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.cyprus.night-kiln",
       "node": "greet/ask-why-she-is",
       "message": "answer \"ask-why-she-is\" at node \"greet\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
@@ -951,15 +942,6 @@
       "message": "answer \"leave-her-to-it\" at node \"greet\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
       "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.cyprus.night-kiln",
-      "node": "greet/take-the-bellows-without",
-      "message": "answer \"take-the-bellows-without\" at node \"greet\" is never chosen by a scenario",
-      "reason": "New Act I second beats change which Cypriot night event a scenario reaches; the two answers stay authored and reachable",
-      "reviewBy": "2027-06-07"
     },
     {
       "tool": "coverage:choices",
@@ -1604,10 +1586,10 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.kadesh.ahat-milku",
-      "node": "account/take-the-count",
-      "message": "answer \"take-the-count\" at node \"account\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
+      "node": "close/ask-the-postern",
+      "message": "answer \"ask-the-postern\" at node \"close\" is never chosen by a scenario",
+      "reason": "The honor gate adds four answers at Ahat-milku's close node; the new m9-act1-honor-gate scenario chooses help-the-porter, pay-for-the-postern and stand-the-watch, while ask-the-postern needs honor 70 that five helped deeds reach later in a run. The two Cyprus night-kiln entries went stale because the second beats changed which night event the scenario reaches, and the scenario chooses both answers again.",
+      "reviewBy": "2027-06-07"
     },
     {
       "tool": "coverage:choices",
@@ -1624,24 +1606,6 @@
       "entity": "dlg.kadesh.ahat-milku",
       "node": "greet/ask-what-is-wrong",
       "message": "answer \"ask-what-is-wrong\" at node \"greet\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.kadesh.ahat-milku",
-      "node": "greet/offer-a-hand",
-      "message": "answer \"offer-a-hand\" at node \"greet\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.kadesh.ahat-milku",
-      "node": "greet/say-you-are-passing",
-      "message": "answer \"say-you-are-passing\" at node \"greet\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
       "reviewBy": "2027-05-31"
     },

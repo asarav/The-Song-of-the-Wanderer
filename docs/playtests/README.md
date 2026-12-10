@@ -27,11 +27,12 @@ learned, booked and sailed both ways between Ugarit and Cyprus with a failed boo
 cycle, the Emar feast-measure contract end to end, both endings of the temple count, and both curtain
 endings from checkpoints. An early claim that no crossing could be booked was withdrawn as a harness
 artifact; the real residue is that the Roads empty state does not point at the person who knows the
-route. The pass also records where a full branch sweep cannot yet go: the six wild places, two epilogue powers
-and five honor deeds have no reachable entry at all (no content applies `wild`, power,
-`honorDeed` or `honorGate`), and most crimes, conflicts, routes and trade contracts were not played.
+route. The pass also records where a full branch sweep cannot yet go: the six wild places and two epilogue
+powers have content added during the sitting but were never entered in play, and the five honor deeds
+and their gate have a caller (Ahat-milku's closing node) that was played through `reduce`, not the
+browser. Most crimes, conflicts, routes and trade contracts were not played.
 All of these are named as not covered in `01-branch-inventory.md`, not claimed. `13-length-and-content.md` holds the
-measured minutes (one loop is 14 min 25 s), the 66,785-word Act I budget and the per-destination
+measured minutes (one loop is 14 min 25 s), the 66,875-word Act I budget and the per-destination
 storylet counts behind the one-hour question.
 
 ## Human sessions — `docs/playtests/human/`

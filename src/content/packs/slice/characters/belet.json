@@ -35,7 +35,10 @@
   "voice": {
     "register": "Liturgical cadence in ordinary speech; sudden bluntness; grief held under work.",
     "address": ["you"],
-    "tics": ["turning a lamp down without putting it out", "folding cloth already folded"],
+    "tics": [
+      "turning a lamp down without putting it out",
+      "folding the same cloth along the same crease"
+    ],
     "avoid": ["comfort", "certainty"],
     "sampleLines": [
       "If you have come to look, look from the doorway.",

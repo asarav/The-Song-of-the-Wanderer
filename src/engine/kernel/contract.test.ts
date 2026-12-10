@@ -41,6 +41,7 @@ const intents: Command[] = [
   { type: 'advanceTime', days: 1 },
   { type: 'book', route: 'route.ugarit-cyprus', service: 'service.none' },
   { type: 'giveUpBooking' },
+  { type: 'abandonContract', contract: 'contract.none' },
   { type: 'rest', days: 1 },
   { type: 'travel', route: 'route.ugarit-cyprus', mode: 'mode.coastal' },
   { type: 'buy', item: 'good.grain', quantity: 1 },
@@ -61,6 +62,7 @@ const intents: Command[] = [
 describe('kernel module public surface', () => {
   it('publishes the command vocabulary as a registry', () => {
     expect(commandNames()).toEqual([
+      'abandonContract',
       'advanceTime',
       'book',
       'buy',

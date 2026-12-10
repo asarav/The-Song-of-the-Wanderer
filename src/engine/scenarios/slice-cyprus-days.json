@@ -133,6 +133,36 @@
     {
       "path": "player.location",
       "equals": "dest.cyprus"
+    },
+    {
+      "target": "events",
+      "path": "events",
+      "count": {
+        "match": {
+          "type": "EventFired",
+          "event": "evt.act1.cyprus.market-again"
+        },
+        "equals": 1
+      }
+    },
+    {
+      "path": "player.flags.act1.activity.cyprus.market-again",
+      "equals": true
+    },
+    {
+      "target": "events",
+      "path": "events",
+      "count": {
+        "match": {
+          "type": "EventFired",
+          "event": "evt.act1.cyprus.evening-again"
+        },
+        "equals": 1
+      }
+    },
+    {
+      "path": "player.flags.act1.activity.cyprus.evening-again",
+      "equals": true
     }
   ]
 }

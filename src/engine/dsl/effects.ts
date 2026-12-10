@@ -18,6 +18,7 @@ import { openConflict } from '../conflict'
 import { commitCrime } from '../crime'
 import { openWild } from '../wild'
 import { grantPass, revokePass } from '../society/passes'
+import { applyHonorDeed, honorDeedRecorded, recordHonorDeed, resolveHonorGate } from '../honor'
 import { createInitialState, markArcPresented } from '../state'
 import {
   cloneState,
@@ -336,6 +337,67 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
       if (after - before !== delta) {
         ctx.events.push(clampEvent('honor', delta, after - before, 'honor cannot leave its range'))
       }
+    },
+  },
+
+  /** An authored deed calls the one honor engine; it never invents a second scoreboard. */
+  honorDeed: {
+    schema: z.object({ entry: z.string().min(1), caught: z.boolean().optional() }).strict(),
+    apply: (payload, ctx) => {
+      const { entry, caught } = payload as { entry: string; caught?: boolean }
+      const def = ctx.content.honor(entry)
+      if (!def || def.kind !== 'deed') {
+        ctx.events.push({ type: 'EffectSkipped', effect: 'honorDeed', reason: `no deed ${entry}` })
+        return
+      }
+      // A deed is something the traveller did once. The same answer taken again is
+      // reported, not paid again, so a returning conversation cannot farm honor.
+      if (honorDeedRecorded(ctx.state, def.id)) {
+        ctx.events.push({
+          type: 'EffectSkipped',
+          effect: 'honorDeed',
+          reason: 'that deed has already been done',
+        })
+        return
+      }
+      const applied = applyHonorDeed(ctx.state, def, caught ?? false)
+      recordHonorDeed(ctx.state, def.id)
+      ctx.events.push({ type: 'HonorDeed', entry: def.id, honor: applied.honor })
+      if (applied.witness) {
+        ctx.events.push({
+          type: 'HonorWitnessed',
+          entry: def.id,
+          faction: applied.witness.faction,
+        })
+      }
+    },
+  },
+
+  /** The authored gate uses the same pass-or-escape rules as the kernel command. */
+  honorGate: {
+    schema: z.object({ gate: z.string().min(1), escape: z.string().optional() }).strict(),
+    apply: (payload, ctx) => {
+      const { gate, escape } = payload as { gate: string; escape?: string }
+      const def = ctx.content.honor(gate)
+      if (!def || def.kind !== 'gate') {
+        ctx.events.push({ type: 'EffectSkipped', effect: 'honorGate', reason: `no gate ${gate}` })
+        return
+      }
+      const outcome = resolveHonorGate(ctx.state, def, escape)
+      if (!outcome.opened) {
+        ctx.events.push({ type: 'EffectSkipped', effect: 'honorGate', reason: outcome.reason })
+        return
+      }
+      // A debt is days, and days are the same clock an authored `advanceTime` moves.
+      if (outcome.days > 0) {
+        advanceDaysLearning(ctx, outcome.days)
+        ctx.events.push({
+          type: 'TimeAdvanced',
+          days: outcome.days,
+          day: ctx.state.calendar.day,
+        })
+      }
+      ctx.events.push({ type: 'HonorGatePassed', gate: def.id, via: outcome.via })
     },
   },
 

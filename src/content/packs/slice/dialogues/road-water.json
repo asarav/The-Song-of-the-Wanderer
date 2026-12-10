@@ -5,7 +5,7 @@
   "start": "dry-well",
   "nodes": {
     "dry-well": {
-      "text": "The well is dry, or the rope is gone, or both. A man sits in its shade with a cup in his hand, turning it over and over, and tells you the next water is a day and a half east unless there has been rain in the hills.\n\nThere has been no rain in the hills.",
+      "text": "The well is dry, or the rope is gone, or both. A man sits in its shade with a cup in his hand, turning it over and over, and tells you the next water is a day and a half east unless there has been rain in the hills.\n\nThere has been little rain in the hills.",
       "beatArt": ["art.travel.water-jar", "art.travel.wet-rope"],
       "choices": [
         {

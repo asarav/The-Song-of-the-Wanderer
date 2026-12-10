@@ -81,7 +81,9 @@ export function generateSlots(
       .filter(({ entry }) => entry.weight > 0)
       .filter(({ event }) => !event.ground || event.ground.includes(ground))
       .filter(({ event }) => event.placement !== 'patrol' || PATROL_GROUNDS.includes(ground))
-      .filter(({ event }) => isEligible(ctx.state, event, ctx.content, ctx.rng, ctx.index))
+      .filter(({ event }) =>
+        isEligible(ctx.state, event, ctx.content, ctx.rng, ctx.index, route.id),
+      )
       .filter(({ event }) => !scheduled.has(event.id))
     if (deck.length === 0) continue
 
@@ -394,5 +396,5 @@ export function peekJourney(state: { narrative: { journey: Journey | null } }): 
 
 export function routeEncounterCandidates(ctx: KernelContext, routeId: string) {
   const route = ctx.index.routes.get(routeId)
-  return route ? selectEncounter(ctx, route.encounters) : null
+  return route ? selectEncounter(ctx, route.encounters, routeId) : null
 }

@@ -6484,3 +6484,195 @@ carries these numbers per row, and the rows that were not played say why.
 - `pnpm check` 49/49 in 117.1 s; 3,026 tests in 184 files; every floor holds (127 modules);
   a11y 30 surfaces, 447 controls, 1,219 pairs, 2,631 forced states, 449 indicators, 361 Tab
   stops, 0 problems.
+
+## 2026-12-09 — Act I sweep residue — run end, route conflicts, contracts
+
+- **A perilous run ends on a screen.** `RunOverScreen` is returned by `App` when `runOver(state)`;
+  it names the day and place, and a dead save is neither offered nor loaded. DOM and store tests.
+- **The three Act I conflicts can fire.** Route-scoped events now receive the route id during
+  planning; the ambush, lion and Halys crossing sit in every land deck they name, and the sea
+  scopes are gone. The scenario runner resolves a travel conflict, so the long road still reaches
+  Mycenae. `conflict-reach.test.ts` proves decks, selection, slot draw, moves, a bribe and loot.
+- **Land bookings say "Join the caravan";** sea bookings keep "Board the boat".
+- **An open contract can be set down.** `abandonContract` is a kernel command; People → Record
+  offers "Set it down", applies the authored failure effects and says what it cost.
+- `pnpm check` 49/49; 3,050 tests in 189 files; 127/127 floors; a11y 110 surfaces,
+  1,794 controls, 4,986 text pairs, 11,028 forced states, 1,810 indicators, 1,450 Tab stops,
+  0 problems. Honors remain deferred to a design decision.
+
+## 2026-12-09 — Act I sweep residue — honors, Cyprus beats, a11y surfaces, run-over
+
+- **Honors are wired.** `honorDeed` and `honorGate` are DSL effects that call the existing honor
+  engine; Ahat-milku's `close` node offers four answers that use them. No new mechanic.
+  `honor-effects.test.ts`, `honor-commands.test.ts`, `honor-reach.test.ts` and the
+  `m9-act1-honor-gate` scenario prove the path through `reduce`.
+- **Cyprus has second beats.** `evt.act1.cyprus.market-again` and `...evening-again`;
+  `storylet:matrix` reads market 2, evening 3. `slice-cyprus-days` gains a day and asserts both.
+- **Two a11y surfaces.** The People Record tab ("Set it down") and the Roads booking panel
+  (boarding control) are measured at 1280 and 768. They found a tab focus border at 1.00:1,
+  fixed in `theme.css`.
+- **Run-over card captured** at 1280 and 768 (`tools/run-over-capture.ts`).
+- **One conflict move policy** (`conflictMoveOrder`); Roads boarding label from the last leg.
+- **Honor defects closed.** One `resolveHonorGate` rule now serves both the command and the DSL
+  effect; the gate flag is stored under the gate id (`honor.gate.gate-watch`), not a doubled
+  `honor.gate.honor.gate.*`; a deed is recorded once (`honor.deed.<id>`) so a returning conversation
+  cannot farm honor; the debt escape returns its days to the caller, which moves the clock through
+  `TimeAdvanced` and the full day pass instead of writing `calendar.day`; and a skipped answer no
+  longer prints its success line (`sceneExitAfter` reads `EffectSkipped`). Ahat-milku's next meeting
+  after a pass opens on a new `postern` node, so the gate flag is read by content. New
+  `m9-act1-honor-debt` scenario covers the debt clock and the postern line.
+- **Docs corrected to the tree.** Cyprus 1/2/2/2/3 and five one-beat destinations, 115 storylets,
+  223 scenarios, 187 unvisited nodes, 497 untried answers (445 reachable), 66,875 Act I words, and
+  the run-over capture claim now names what the card draws.
+- **The choice baseline now fails when it goes stale.** `coverage:choices` exits 1 on a stale
+  baseline entry as well as on a new finding (`baselineFails` in `tools/lib/quality-baseline.ts`,
+  with a test), so an exception whose answer is covered must be removed in the same change. The
+  four stale entries (the two Cyprus night-kiln answers and two Kadesh answers) are pruned; the
+  report reads 223 scenarios, 187 unvisited nodes, 497 untried, 497 accepted, 0 unexpected.
+- **Measure fixtures left the entry file.** `src/measureFixture.ts` builds the opening, the
+  chart-reading seed, the journal threads, the Roads passage state, the people-record contract
+  and the booked place; `src/measure.tsx` now only wires the store and renders. `ui:a11y` and the
+  run-over captures are byte-identical before and after the move. The capture index now formats its
+  own Markdown, so a capture run no longer leaves `format:check` dirty.
+- `pnpm check` 49/49 in 170.2 s; 3,087 tests in 192 files; 127/127 floors; a11y 126 surfaces,
+  2,162 controls, 6,590 text pairs, 14,496 forced states, 2,282 indicators, 1,826 Tab stops, 0 problems.
+
+## 2026-12-10 — the 52 unreachable answers did not exist; the Aegean gains its food
+
+- **C11 was a tool blind spot, not content debt.** `coverage:reach` opened a conversation only at
+  `start`, its entries and the counsel node. Every generated road variant opens its scene at the
+  node its event names (`sceneNode`, `src/engine/narrative/scheduler.ts:175`; the registry counts it
+  too), so 52 variant answers looked dead. The tool now uses the registry's opening rule
+  (`tools/lib/reach-openings.ts`, with `reach-openings.test.ts`) and reports **497/497 reachable,
+  0 DEAD**. The 187 unvisited nodes and 497 untried answers stay as scenario coverage: every answer
+  is playable; no checked-in scenario scripts it.
+- **The Aegean side sold no food.** Rhodes, Knossos, Pylos and Mycenae sold oil, wine, wool, pottery
+  and bronze, but no grain, so the S17 end state (1 health, 3 shekels, no food) could not buy food
+  to rest. All four now sell grain (5/4/4/3 silver) and `economy.aegean-palace` carries the 3–5 band
+  and lists grain as produced. `m9-mycena-margin` starts in that exact state, buys one measure,
+  rests a day and reaches 3 health.
+- **Still open (C31):** with 0 silver and no cargo at Mycenae there is no way to earn, because
+  `work` needs a harbour and Mycenae has none. That is a design call about work outside harbours,
+  not a missing line of content.
+- `pnpm check` 49/49 in 171.9 s; 3,092 tests in 193 files; 127/127 floors; a11y 126 surfaces,
+  2,162 controls, 0 problems; `coverage:choices` 0 stale; `coverage:reach` 497/497.
+
+## 2026-12-10 — M9 — Act I has no reachable dead end
+
+- **The Mycenae case was a wall, not a margin.** With 0 silver, no cargo and 1 health, rest
+  wanted provisions, the road wanted 3 health and a fare, and work existed only at a quay.
+  `work` now hires at a market or a workshop as well as a harbour (every destination has
+  one), never spends the last reserve of health, and a traveller at 0 health with no food
+  rests one day for nothing where the run is still alive. Refusal: "There is no work here."
+- **The audit.** `pnpm stranded:audit` (`tools/lib/stranded.ts`, `tools/stranded.test.ts`)
+  plays the real reducer over 5,400 destination × health 0–8 × purse 0–10 × food, water and
+  grain states. The first run found 30 stranded (all 0 health, empty purse); it now finds 0.
+- **The proof.** `m9-mycena-empty-purse` starts in the exact stranded state and reaches
+  health 3 with 3 silver (work → grain → rest, twice, then work), which pays the own-pace
+  fare home. C31 and C34 are closed; C27 is closed by `openingOf` adding the far ends of a
+  seeded `knownRoutes` to `knownDestinations`. Every C status now names its outcome; C12 and
+  C14 are kept with the player experience and why it is acceptable, not filed as debt.
+- `pnpm check` 49/49 in 176.2 s; 3,100 tests in 194 files; `coverage:reach` 497/497;
+  `coverage:choices` 225 scenarios, 497 accepted, 0 unexpected, 0 stale; `content:lint` 0
+  errors; `economy:audit` no row over its ceiling.
+
+## 2026-12-10 — M9 — the dead-end audit widens to the hold and the clock
+
+- **The enumeration now covers what the player can actually arrive with.** `tools/lib/stranded.ts`
+  sweeps ten destinations × health 0–8 × money 0–10 × food and water 0–2 × the empty hold and
+  one measure of every good the packs define, at the start day; then a narrower sweep on one
+  day for every distinct (season, region phase) pair, because the market multiplier, route
+  closure, observances and weather key off `calendar.day`. Day and night are not reducer
+  state, so they cannot change a command. **96,480 states, 0 stranded.**
+- **The audit stays on the real reducer.** It plays `reduce` with work, rest, buy, sell,
+  provision and every route and mode; a day passed alone is not counted as progress. A state
+  where `runOver` is true is an ending, not a dead end. `tools/stranded.test.ts` asserts each
+  dimension (goods + empty hold, days, seasons/phases, body, purse, supplies) and a Perilous
+  0-health state is still run over with every command refused.
+- **Proofs.** `m9-mycena-empty-purse` starts at Mycenae with 0 silver, no cargo, health 1 and
+  works and rests to health 5 with 3 silver, then pays the own-pace fare and starts the road at
+  health 2; `m9-perilous-end` starts a Perilous run at 0 health with money and a known route and
+  its one command is refused with "The run is over."
+- `pnpm check` 49/49; 3,107 tests in 194 files; `coverage:reach` 497/497; `coverage:choices`
+  226 scenarios, 0 unexpected, 0 stale; `content:lint` 0 errors; `economy:audit` no row over
+  its ceiling.
+
+## 2026-12-10 — M9 — the audit weighs the whole hold
+
+- **The hold was still one measure of one good.** `holdsOf` now builds **33 holds** from the
+  engine's own `itemWeight` at `DEFAULT_CAPACITY` (20): the empty hold, one measure of each of
+  the 13 goods, a heavy single-good load (copper ×5, cedar ×3, grain ×10, cloth ×20), five
+  full-capacity loads and two mixed loads (grain + wine; grain + oil + wine). The purse range
+  runs to **120**, past the old cap of 10, because contract payouts and opening stakes reach it.
+- `pnpm stranded:audit`: **224,080 states, 33 holds, 0 stranded.** Every loaded hold plays on
+  the full health/purse/supplies grid. `tools/stranded.test.ts` weighs each enumerated hold
+  with `cargoWeight` against the real capacity and fails if any good, day, phase or grid value
+  drops out of the enumeration.
+- **Guardrails replayed, not reasoned:** `m9-mycena-empty-purse` ok (0 silver, no cargo,
+  health 1 → work, grain, rest → own-pace fare → road at health 2), `m9-perilous-end` ok
+  (Perilous at 0 health with money and a route: "The run is over."), work at a market and rest
+  at 0 health covered in `reduce.test.ts`.
+- Re-run on this tree: `pnpm check` 49/49; **3,108 tests in 194 files**; `content:lint` 0
+  errors; `economy:audit` clean; `coverage:reach` 497/497; `coverage:choices` 226 scenarios,
+  497 accepted, 0 unexpected, 0 stale.
+
+## 2026-12-10 — Tooling — the browser checks are silent
+
+- **The checks played sound.** Every UI check opens the real app in headless Chrome through
+  `withBrowser` (`tools/ui-measure.ts`), and the app's audio layer starts ambience, so
+  `ui:check`, `ui:a11y`, the captures and the journal and pointer checks were audible on the
+  machine running them.
+- **Fix.** `withBrowser` now starts the browser with `--mute-audio`. No check listens, so
+  silence is the correct output; the player's own browser keeps its sound.
+- Verified: `ui:check` 0 problems; `ui:a11y` 126 surfaces, 2,162 controls, 0 problems, with
+  the running Chrome command line carrying `--mute-audio`; `pnpm check` 49/49.
+
+## 2026-12-10 — Docs — one source for the numbers, the arc shape and the dossier scope
+
+- **Three docs quoted the same gate numbers.** `README.md` carried a stale copy (3,082 tests)
+  and `AGENTS.md` a full paragraph of test counts, coverage, bundle size and a11y totals.
+  Both now give the short health line and point to `docs/STATUS.md`, which owns the numbers.
+  A count can now be wrong in only one file.
+- **`NARRATIVE_SYSTEMS.md` repeated the `ArcState` shape** that `DATA_MODEL.md` §9 owns. It
+  keeps the prose about what the state means and links to the shape.
+- **Seven destination dossiers repeated the same M9-T01 scope paragraph.** It now lives once
+  in `docs/design/dossiers/README.md`, and each dossier links to it.
+- Not changed: the house-style and card boilerplate in `docs/design/briefs/` and
+  `docs/design/cards/` is generated from one source (`STYLE` in `tools/room-brief.ts` and
+  `docs/templates/scene-card.md`), so it is not hand-maintained duplication. Briefs stay
+  self-contained packets on purpose.
+- Verification: `pnpm docs:check`, `canon:check`, `format:check` and `pnpm check` 49/49.
+
+## 2026-12-10 — UI — the world depth is named World Map
+
+- The chart's world-depth tab and heading said "The world". They now say "World Map", so the
+  depth has a name rather than a description. The local depth still carries the place's own
+  name.
+- Updated the checks that click or assert the label: `tools/ui-measure.ts`,
+  `tools/ui-pointer.ts` and `guardrail-audit.ts`. The direction docs (`docs/DIRECTION.md`,
+  `docs/design/08-interface.md`, `docs/README.md`, `docs/STATUS.md`) use the new name.
+- `guardrail-audit` reads the live tab labels and passed with "World Map"; `pnpm check` 49/49.
+
+## 2026-12-10 — Economy — water is drawn, not sold, once a day
+
+- The market charged 1 shekel for every waterskin, which made a river or a town well into a
+  private good. A traveller can now draw one skin a day free where there is water; a seller
+  fills extra skins at 1 shekel, and the button and note say which one it is.
+- Food and Water stay outside cargo, capped by the caravan's hold: `supplyCapacity` is six
+  tenths of `player.capacity`, at most 12 days. At the starting 20 minas the cap is still 12.
+- The day of the last free draw is `player.flags['supply.free-water-day']`; no save field or
+  migration. ADR-0081 and `docs/design/stakes-and-provisioning.md` record the rule.
+- Updated `reduce.test.ts` and the market DOM test; `pnpm check` 49/49 after the change.
+
+## 2026-12-10 — Economy — water follows the stop, not the market
+
+- Water access is now content: each destination declares `waterAccess` as a named river,
+  well, spring or coast, or an explicit dry marker with a reason. The drawing never decides
+  it; a sea is not a well.
+- A source stop gives the first skin of each day free and sells the rest at 1 shekel. A dry
+  stop sells every skin. Mycenae is the Act 1 dry stop: the citadel keeps its cisterns and
+  the lower town has no public well.
+- The market shows the two states in words and charges them; the supply note shows "water 5
+  of 12" and the button/the handler both stop at the same caravan-scaled number.
+- Tests: free at a source, paid at a dry stop, next-day free again, capacity ceiling. ADR-0081
+  rewritten to the availability rule; `docs/design/stakes-and-provisioning.md` follows.

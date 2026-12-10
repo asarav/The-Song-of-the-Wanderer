@@ -13,7 +13,7 @@
   },
   "nodes": {
     "greet": {
-      "text": "The record room is cool and smells of cedar boxes. Echephron has three tablets open on the table and a fourth propped against a jar; he checks a line already checked, then looks at the door.\n\n\"A ship came in from Knossos this morning,\" he says. \"It is written twice: once under her master’s name, once under the name of a man who did not sail. **The bay record will show two ships** unless I find which name is real. You were at the landing. Tell me what you saw.\"",
+      "text": "The record room is cool and smells of cedar boxes. Echephron has three tablets open on the table and a fourth propped against a jar; he reads the same line twice, then looks at the door.\n\n\"A ship came in from Knossos this morning,\" he says. \"It is written twice: once under her master’s name, once under the name of a man who did not sail. **The bay record will show two ships** unless I find which name is real. You were at the landing. Tell me what you saw.\"",
       "beatArt": ["art.pylos.archive", "art.pylos.echephron"],
       "choices": [
         {

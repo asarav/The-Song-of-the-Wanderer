@@ -18,6 +18,8 @@ export interface MapPlaceView {
   id: string
   name: string
   kind: string
+  /** The destination's authored introduction, shown when its card is read in place. */
+  intro?: string
   /** 0–100, from the authored `mapPosition` or a fallback grid. */
   x: number
   y: number
@@ -274,6 +276,7 @@ function placeViews(
         id: destination.id,
         name: destination.name,
         kind: destination.kind,
+        ...(destination.id === state.player.location ? { intro: destination.intro } : {}),
         x,
         y,
         current: destination.id === state.player.location,

@@ -7,9 +7,7 @@ status: draft
 **ID:** `dest.byblos` · **Region:** `region.levant` · **Game phase:** Act I road opening
 **Dates covered:** c. 1230–1185 BCE · **Author:** M9-T01 research pass · **Reviewer:** not yet assigned (M9-T07 gate open)
 
-A dossier written before the destination's wider content. This pass authors the route node,
-market, passage and arrival bookkeeping; the full cast, activities and regional arc remain
-M9-T03–T06 work. Where a section is thin, it says so.
+Scope of this pass: [`README.md`](README.md) in this folder.
 
 ## 1. People and social roles
 

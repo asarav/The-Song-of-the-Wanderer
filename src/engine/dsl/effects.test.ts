@@ -615,6 +615,8 @@ describe('effect application rules', () => {
         'food',
         'grantKnack',
         'grantPass',
+        'honorDeed',
+        'honorGate',
         'items',
         'journal',
         'loseCargo',
@@ -724,6 +726,8 @@ function sampleEffect(name: string): unknown {
     object: { id: 'obj.test.letter', holder: { kind: 'player' }, learn: true },
     takeStance: { stance: 'investigating', reason: 'A test declaration' },
     honor: -1,
+    honorDeed: { entry: 'honor.help.stranger' },
+    honorGate: { gate: 'honor.gate.gate-watch' },
     var: { name: 'morale', set: 0 },
     collapse: { region: 'region.levant' },
     conflict: { encounter: 'conflict.road.bandits' },
@@ -845,6 +849,8 @@ const invalidPayloads: Record<string, unknown> = {
   grantKnack: { id: 'knack.none', reason: '' },
   object: { id: 'obj.test.letter', holder: { kind: 'character' } },
   takeStance: { stance: 'certain', reason: '' },
+  honorDeed: {},
+  honorGate: {},
   crime: {},
 }
 

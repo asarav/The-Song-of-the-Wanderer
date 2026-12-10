@@ -33,6 +33,12 @@ for one cycle, low for a second.**
 - The Journal now keeps settled and failed work (C3/C4 fixed), so the memory that makes a second
   cycle matter exists.
 
+Length, measured: one full trade-and-travel loop costs **14 min 25 s** (S10), and the longest sitting
+this sweep walked — the first crossing, the Levant legs and the whole Aegean tail — costs about
+**40 minutes** of clicking and reading its scene cards (S15–S18). A run that also follows every arc and
+trade contract is **estimated** at 2.5–3.5 hours. That estimate is arithmetic on the word count, not a
+measured run. See `13-length-and-content.md`.
+
 ## 3. Is there minimal friction?
 
 **Verdict: yes inside the market and the booking sheet; one unsignposted step at the harbor.
@@ -56,23 +62,44 @@ sheet, which says a master keeps the lists but not which person to ask (C23).
 
 ## 4. Issues, contradictions and gaps
 
-**Verdict: two real contradictions remain, one new reach gap, and a large untested tail. Confidence:
+**Verdict: three real contradictions remain, one reach gap, and a large untested tail. Confidence:
 high for what was played, high for the machine counts.**
 
 - **Contradictions a player will meet**
-  1. The act-end line prints over a Mycenae that is still playable (C9).
-  2. A place crime that is offered can complete with no confirmation at all (C21).
+  1. Three of the four conflicts can never fire: the road-bandit, wild-lion and Halys openers are
+     never drawn on any road (C32).
+  2. A land leg boards with a button that says "Board the boat" (C29).
+  3. The Aegean tail can end at Mycenae on **1 health and 3 shekels**, with no margin for a bad scene
+     roll (C31). All four Aegean ports sold no food, so that state had no way to rest; they now sell
+     grain, and the state buys a measure, rests and reaches 3 health (`m9-mycena-margin`). A traveller
+     with no silver and no cargo at Mycenae still has no way to earn.
 - **Fixed and seen this pass**
   - A finished contract or a failed arc now leaves a thread (C3, C4).
   - Bēlessunu's invitation and the locked question now agree (C5).
   - The map key names the kind of place, so Emar prints "landing" and "seat of power" (C6).
   - The harbor road action opens the chart, and a route can be booked and sailed (C1, C2 withdrawn).
+  - The act-end line now comes with an "Act I is complete" card, and the roads stay open (C9).
+  - A crime prints its outcome, and the guard conflict opens its scene (C21).
+  - The market prints the hold and says what each row still fits (C15).
 - **Gaps**
-  - Six wild places and two epilogue powers cannot be reached at all (C22).
-  - One answer can never be produced: the Hannu letter delivery (C10).
-  - 189 unvisited nodes and 499 untried answers (C11); 53 answers unreachable.
-  - Eight of ten destinations own a single beat in every pool (C12).
-  - Cargo capacity is still not shown before the cap refuses a purchase (C15).
+  - Six wild places and two epilogue powers now have content (commit `42e1aac`), but none was entered
+    or taken in play. The honor deeds and their gate do have a caller now (Ahat-milku's closing node,
+    and her `postern` answer after the gate opens), but that path was played through `reduce`, not the
+    browser (C22).
+  - No reachable dead end: `stranded:audit` plays 224,080 states across destination, health,
+    purse (0–120), supplies, 33 holds — the empty hold, every good alone, heavy, full-capacity
+    and mixed loads — and one day per (season, phase) pair, and finds none where every command
+    is refused; the S17 wall at Mycenae (0 silver, no cargo, 1
+    health) now escapes by work, grain and rest, then pays the own-pace fare and starts the road
+    (`m9-mycena-empty-purse`). The empty-purse case was C31/C34.
+  - 187 unvisited nodes and 497 untried answers (C11). No answer is unreachable: the "52" was the
+    reach tool ignoring the `sceneNode` opening of generated road variants, fixed in the tool. The
+    Hannu letter delivery has a producer again after `coverage:reach` learned to read a contract's
+    grants (C10, fixed in the tool).
+  - Five of ten destinations — Kadesh, Knossos, Mycenae, Pylos and Rhodes — own a single beat in
+    every pool, so a second night there repeats the market or the evening line. All five are
+    single-night calls on the homeward legs and no rule asks for a longer stay; the other five stops
+    now carry two or more beats (C12, kept).
 
 ## What a human must still test
 

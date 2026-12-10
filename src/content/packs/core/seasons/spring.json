@@ -23,7 +23,7 @@
     },
     {
       "id": "showers",
-      "text": "Brief showers pass and the stones steam afterwards.",
+      "text": "Brief showers pass and the gutters run brown.",
       "kind": "rain",
       "weight": 120,
       "marketMultiplier": 1.01,

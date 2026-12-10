@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
   applyBaseline,
+  baselineFails,
   emptyBaseline,
   expiredEntries,
   findingKey,
@@ -65,6 +66,25 @@ describe('quality baseline', () => {
     const result = applyBaseline('coverage', [], baselineOf([entry()]))
     expect(result.stale).toEqual([entry()])
     expect(result.unexpected).toEqual([])
+  })
+
+  it('fails a report that has a stale entry or a new finding, and passes a clean one', () => {
+    const choicesEntry = entry({ tool: 'coverage:choices' })
+    expect(baselineFails(applyBaseline('coverage:choices', [], baselineOf([choicesEntry])))).toBe(
+      true,
+    )
+    expect(
+      baselineFails(
+        applyBaseline(
+          'coverage:choices',
+          [{ ...accepted, entity: 'char.new' }],
+          baselineOf([choicesEntry]),
+        ),
+      ),
+    ).toBe(true)
+    expect(
+      baselineFails(applyBaseline('coverage:choices', [accepted], baselineOf([choicesEntry]))),
+    ).toBe(false)
   })
 
   it('keeps an existing reason and date, and dates a new entry', () => {

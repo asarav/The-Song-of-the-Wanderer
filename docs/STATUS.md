@@ -1,38 +1,40 @@
 # Status
 
-**Updated:** 2026-12-09 · **Phase:** M10, Egypt (M9i closed)
+**Updated:** 2026-12-10 · **Phase:** M10, Egypt (M9i closed)
 
-**Health:** `pnpm check` is 49/49 gates green in about two minutes: 3,026 tests in 181 files, a **per-module**
-coverage floor for all 127 engine modules (78.02% statements, 78.93% branches, 93.27%
-functions, 79.74% lines overall; lowest module 70.73%) enforced inside the gate, and
+**Health:** `pnpm check` is 49/49 gates green in about three minutes: 3,112 tests in 194 files, a **per-module**
+coverage floor for all 127 engine modules (78.18% statements, 79.38% branches, 93.58%
+functions, 79.83% lines overall) enforced inside the gate, and
 `coverage:registry` fails if any engine file has no floor, the floors list a file that is gone, or
 an entry lacks its four numbers, and `.gitattributes` pins LF so a fresh checkout passes
 `format:check` under either line-ending setting,
 `ui:check` 0
-problems on eight current surfaces at 360, 768, 1280, 1920 and 3840, `ui:a11y` 0 problems
-on 30 rendered surfaces at 1280 and 768, each width in its own browser and its findings
-printed in a fixed width order, with a width that measures other than 15 surfaces failing the
-gate (1,219 text pairs at rest — HTML and SVG alike —
-2,631 re-read with `:hover`, `:active` and `:focus-visible` forced across 447 controls, 449
-focus indicators measured at 3:1, and 361 Tab stops walked for focus order — none below
-their bar),
-`format:check` clean, `capture:check` 52 entries against 52 images, and `map:accuracy`,
+problems on nine current surfaces at 360, 768, 1280, 1920 and 3840, `ui:a11y` 0 problems
+on 126 rendered surfaces at 1280 and 768 — per width, one title, fifteen gameplay surfaces in
+each of four region lights (the People Record tab and the Roads booking panel included), and
+the two failure panels — each width in its own browser and
+its findings printed in a fixed width order, with a width that measures other than 63
+surfaces failing the gate (2,162 controls; 88 images; 6,590 text pairs at rest — HTML and SVG
+alike; 14,496 re-read with `:hover`, `:active` and `:focus-visible` forced; 2,282 focus
+indicators at 3:1; and 1,826 Tab stops walked for focus order — none below their bar),
+`format:check` clean, `capture:check` 54 entries against 54 images (the run-over card
+included), and `map:accuracy`,
 `explore:audit`, `road:audit`, `story:audit`, `prose:lint`, `art:ownership` and
 `guardrail-audit` all at 0 findings. A render error or a failed content load draws a readable
 panel with a Reload action instead of a blank page (`src/ui/ErrorBoundary.tsx`), eleven locked
 dialogue answers now say why they are locked instead of the generic fallback, and the layout gate
-measures all eight screens at 360, 768, 1280, 1920 and 3840, and the accessibility gate
+measures all nine screens at 360, 768, 1280, 1920 and 3840, and the accessibility gate
 reads both failure panels through the real error boundary and the real App. The content
 fetch failure is driven through an injected fetcher in a test, and the panel is rendered in
 the suite; `playtest:review` reports 0 errors and 0 warnings on the full scenario set and on
-all three personas. All 221 checked-in scenario fixtures pass, including the Act I curtain's
+all three personas. All 222 checked-in scenario fixtures pass, including the Act I curtain's
 two endings and the direct Emar refusal, as well as unknown land, unknown sea, a
 cancellation, a re-marked journey and Shipti's harbor promise settlement; the suite
 proves every fixture in `src/engine/scenarios` is run. The six real-app sessions at
 1280 and 768 have their console, page-error and failed-request output triaged clean,
 with no page overflow. A fresh `pnpm build` emits the authored packs as one
-`content-index.json` asset; the initial JS bundle measures 247.40 kB gzip against the
-unchanged 400,000 B `perf:budget` ceiling, and `perf:budget` measures 245,712 B. The
+`content-index.json` asset; the initial JS bundle measures 246,826 B gzip against the
+unchanged 400,000 B `perf:budget` ceiling, and `perf:budget` measures 246,826 B. The
 UI is one shell plus surface owners: `App.tsx` is 179 lines, and title, shell, scene,
 map/sketch/place card, market, roads, people, cargo, settings, comfort and journal each
 have their own module and stylesheet, with `ground.css` owning the cross-surface ground. The map
@@ -55,10 +57,24 @@ of Ugarit's shapes. A fourth fix in data makes the Ugarit quay crime committable
 with a reach test. The sweep also repaired two stale checkpoint definitions that made
 `pnpm playtest:build` fail at HEAD, then added ten more (29 checkpoints total) so each arc ending and the
 contract paths can be resumed in one load. Measured length: one trade-and-travel loop is
-14 min 25 s; 13 prologue beats are 696 words, about 3 minutes 40 seconds, with the first choice at about 1 minute 30 seconds; Act I wording is 66,785 words. Eight of ten
-destinations own one beat in every storylet pool. Six wilds and two epilogue powers have no reachable
-entry point. Full findings: `11-issues.md`, verdict `12-player-verdict.md`, length
-`13-length-and-content.md`.
+14 min 25 s; 13 prologue beats are 696 words, about 3 minutes 40 seconds, with the first choice at about 1 minute 30 seconds; Act I wording is 66,875 words. Kadesh, Knossos, Mycenae, Pylos and Rhodes — the single-night calls on the homeward
+legs — own one beat in every storylet pool, so a second night there repeats the market or
+evening line; the other five stops carry two or more beats. Six wilds and two epilogue powers now have
+reachable entry points. The five honor deeds and their gate now have a caller: Ahat-milku's
+closing node in Kadesh offers four answers that call `honorDeed` and `honorGate` through the
+DSL, so the honor engine runs in play (`m9-act1-honor-gate` scenario, `honor-reach.test.ts`).
+Cyprus gained a second market and a second evening beat, so a two-day stay there no longer
+repeats a line (`cyprus-distribution.test.ts`, `slice-cyprus-days`). The follow-up sitting also closed the two major gaps: a perilous run at 0
+health now ends on a real screen, and the three Act I conflicts are in the route decks and eligible
+at planning, with a reach test that plays each to an ending. Land bookings say "Join the caravan",
+and People → Record can set an open contract down. No reachable dead end: `pnpm stranded:audit` plays 224,080 states — destination, health,
+purse 0–120, food and water, 33 holds (empty, every good alone, heavy, full-capacity and mixed),
+and one day per (season, phase) pair — with the real reducer and finds none where every
+command is refused; the
+Mycenae case (0 silver, no cargo, 1 health) now earns by work at the market, buys grain and
+rests, and pays the own-pace fare to Pylos in `m9-mycena-empty-purse`, while a perilous run
+at 0 health still ends (`m9-perilous-end`). Full findings: `11-issues.md`, verdict
+`12-player-verdict.md`, length `13-length-and-content.md`.
 
 **Dependencies, audited (2026-12-08):** `knip` reports **no unused and no unlisted package**; the
 four runtime dependencies are unchanged (`react`, `react-dom`, `zod`, `zustand`). Two dev-time
@@ -66,7 +82,7 @@ packages were added with their justification: **`eslint-plugin-react-hooks`** (R
 it found three `set-state-in-effect` errors and four stale effect dependency arrays in the UI, all
 fixed) and **`@vitest/coverage-v8`** (the Vite config already declared
 `coverage.include: ['src/engine/**']` but the provider was absent, so `--coverage` failed; it now
-reports **78.02% statements / 78.93% branches / 93.27% functions** over the engine; the
+reports **78.04% statements / 78.97% branches / 93.27% functions** over the engine; the
 `test:coverage` gate enforces a floor per module — generated from a real run by
 `pnpm coverage:floors` into `tools/coverage-thresholds.json` — so neither the total nor any
 single module can slide).
@@ -93,8 +109,15 @@ indicator** — outline, changed border or changed box-shadow — against the ba
 by a real click on its trade action), and every surface's Tab order is walked with real keypresses,
 asserting visible, non-zero, in-viewport stops in document order. The world chart is measured as
 its own surface too, in mark mode as well, so its labels and fog target are read rather than assumed
-to match the quarter. Current run: 30 surfaces, 447 controls, 1,219 text pairs at rest, 2,631 forced-state pairs, 449
-indicators, 361 Tab stops, 0 unresolvable backgrounds, 0 problems. One definition of "control" drives all of it, so inputs, selects, text areas,
+to match the quarter. Current run: 126 surfaces, 2,162 controls, 88 images, 6,590 text pairs at rest, 14,496
+forced-state pairs, 2,282 indicators, 1,826 Tab stops, 0 unresolvable backgrounds, 0 problems. The
+People Record tab is opened by pressing its own tab, so the "Set it down" contract control is
+measured, and the Roads booking panel holds a place for today so its boarding control is
+measured; both sweeps found and fixed a tab focus cue whose border read 1.00:1 and 1.54:1, now
+stated in the reading ink. The former
+30-surface, 447-control run was the single-region harness; it was retired on 2026-12-09 (base `e87f8bd`)
+when the gate began measuring every gameplay surface in each of the four region lights, so its totals are
+historical only. One definition of "control" drives all of it, so inputs, selects, text areas,
 disclosures and the map's `<g role="button">` buildings are measured too; widening it found and
 fixed four map defects (a 1.50:1 focus stroke, a 1.50:1 selected cue, the fog target's invisible
 cue, and labels at 4.31:1) and brought 126 SVG text runs into the reading. Measuring the world chart
@@ -110,7 +133,7 @@ the claim it proves — and `ui:capture` also captures the crossing, scene, peop
 settings sheets. `map:capture` photographs the quarter's focus and selected cues (real Tab presses
 and a real click), the world chart's fog-target cue, and a keyboard mark made with a real Enter,
 because the contrast rule computes those colours without ever looking at a pixel; all 22 map images
-reproduce byte-identically, so no committed map capture shows the old colours. Reaudited on this tree: `pnpm check` 49/49, **3,026 tests in 181 files**,
+reproduce byte-identically, so no committed map capture shows the old colours. Reaudited on the 2026-12-08 tree: `pnpm check` 49/49, **3,026 tests in 181 files**,
 `pnpm build` CSS 108.09 kB / 22.22 kB gzip and JS 247.40 kB gzip, `pnpm perf:budget` 5/5 at
 245,712 B, `format:check` clean, `map:accuracy` 0 problems (10 places, 7 local waters, 8 terrain
 patches, 388 fog cells), `road:audit` 0 (12 archetypes, 36 variants, 9 routes), `explore:audit` 0
@@ -135,7 +158,8 @@ sealed-module enforcement, knowledge-only UI, content as data, save version 25 w
 chain, four runtime dependencies, three-tier CI, and `pnpm build` 247.40 kB gzip with
 `perf:budget` 245,712 B. The closure record scores all five bands **10/10**, each with the command
 that demonstrates it. Verification earns the 10 because every colour a project stylesheet can paint
-is read: text at rest and in three forced states for 447 controls (Python-free, HTML and SVG), focus
+is read: text at rest and in three forced states for 447 controls in the then-current single-region
+harness (Python-free, HTML and SVG), focus
 edges at 3:1 including SVG strokes, and Tab order on every surface. The only unread states are
 `:visited`, `::selection` and the caret, and `grep` shows no authored rule paints any of them; the
 record states that adding one would create an unmeasurable state the gate cannot detect.
@@ -153,7 +177,8 @@ place card found and fixed a skipped heading level; the save-hop reasons now nam
 T06 count and the "axe" wording are corrected; the bare-state fixture is excluded by name; and the
 0.005 contrast tolerance is gone. The states that were measurable are no longer exempted: the
 market sheet opens by a driven click, `:active` is forced like the other states, and Tab order is
-walked on all 30 surfaces — each proven by breaking it and watching the gate fail. What no script
+walked on all 30 surfaces of the single-region harness then in use — each proven by breaking it and
+watching the gate fail. What no script
 can read — `:visited` colours, `::selection` and the caret, an SVG stroke play, and text over
 artwork — is enumerated with the rule's concrete limit in
 `docs/audits/2026-12-08-audit-closure.md`, and Verification is scored 9/10 for it.
@@ -349,7 +374,7 @@ reinstated title pseudo-scrim, or a reintroduced `.backdrop-wash`/`.backdrop-gra
 Kadesh camp and the title road remain the mixed-ground v4 takes recorded by ADR-0075.
 
 The chart is the world surface, not a page about it. It fills the window at two
-depths: The world and Here, whose tab carries the place underfoot. A mark is the only
+depths: World Map and Here, whose tab carries the place underfoot. A mark is the only
 place control; hover and focus feed a short reading in the margin, and choosing a mark
 with an open road opens a modal reading over the chart. The world zooms in place; the
 coast depth is retired.
@@ -372,7 +397,7 @@ sight or conversation. Every arrival is an authored landfall.
 - **Chart world.** `screenFor` and `screenAfter` return the map; `visitPlace` keeps
   the chart and sets the chosen place; a scene returns to the chart with its place still
   chosen. Caravan, People, Journal and Settings are dedicated screens, not sheets over
-  the chart. The depth switch is The world and the place's own name; the rail's place
+  the chart. The depth switch is World Map and the place's own name; the rail's place
   name returns to that local chart, and the world has zoom controls. Hover and focus
   float a reading with the place's picture; the chart itself never reflows. The chart is
   painted in lapis, saffron and terracotta rather than left as a tinted sheet. Fog covers
@@ -473,8 +498,9 @@ sight or conversation. Every arrival is an authored landfall.
 Verified against the tools at `ac4d9f7` and documented in `d3ffec6`: `pnpm check` 49/49 (3,026 tests in 181 files;
 coverage 77.99 / 78.88 / 93.27 / 79.72); `pnpm perf:budget` 5/5 at 245,712 B against the
 400,000 B ceiling (build JS 247.40 kB gzip, CSS 22.22 kB gzip); `pnpm format:check` clean;
-`pnpm ui:a11y` 0 problems on 30 surfaces (447 controls, 1,217 text pairs, 2,625
-forced-state pairs, 449 focus indicators, 361 Tab stops); `pnpm playtest:review` 0 errors
+`pnpm ui:a11y` 0 problems on the then-current 30-surface single-region harness (447 controls, 1,217
+text pairs, 2,625 forced-state pairs, 449 focus indicators, 361 Tab stops; retired 2026-12-09, base
+`e87f8bd`); `pnpm playtest:review` 0 errors
 and 0 warnings on the full set and on the helper, curious and trader personas; `ui:check`
 0 problems at 360, 768, 1280, 1920 and 3840. The crash panel (real `ErrorBoundary` around
 a throwing screen) and the content-failure panel (real `App` with an injected failed fetch)
@@ -517,7 +543,10 @@ on this tree:
 
 ## Blockers
 
-No delivery blocker. The working tree is clean on `act-one-redesign` at the audit
-commit `ac4d9f7`, with nothing pushed. M9i is closed; the open work above is M10 content
-and the named art review, not unfinished delivery. The four audit limits are recorded in
-their own section and are exceptions with reasons, not blockers.
+No delivery blocker. The branch is ready for a human Act I playtest: `pnpm check` is
+49/49 on this tree, `pnpm playtest:build` writes 36 checkpoints to `public/playtests`, and
+`playtest:review` reports 0 errors and 4 scenario-step warnings (a curtain power outside
+the epilogue and a repeated conflict step), none player-facing. M9i is closed; the open
+work above is M10 content and the named art review, not unfinished delivery. The four
+audit limits are recorded in their own section and are exceptions with reasons, not
+blockers.

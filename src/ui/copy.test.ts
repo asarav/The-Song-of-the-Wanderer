@@ -105,10 +105,13 @@ describe('interface copy', () => {
   })
 
   it('labels the passage terms instead of hiding them in a sentence', () => {
-    for (const term of ['Fare', 'Days', 'Cargo', 'Health', 'Food / Water each leg', 'Risk']) {
+    for (const term of ['Departs', 'Days', 'Fare', 'Hold', 'Condition']) {
       expect(shipped).toContain(`<dt>${term}</dt>`)
     }
-    expect(shipped).toContain('{travelLabel(focused, mode)} {focused.toName}')
+    expect(shipped).toContain('Fare short ${shekels(shortFare)}')
+    expect(shipped).toContain('Hold over ${overWeight}')
+    expect(shipped).toContain('Health ${exertion}')
+    expect(shipped).toContain('Food / Water each leg: {row.supplies}')
   })
 
   it('draws fog as a dotted surface and names the local shapes', () => {
