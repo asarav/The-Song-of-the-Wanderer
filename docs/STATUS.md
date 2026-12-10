@@ -26,8 +26,8 @@ dialogue answers now say why they are locked instead of the generic fallback, an
 measures all nine screens at 360, 768, 1280, 1920 and 3840, and the accessibility gate
 reads both failure panels through the real error boundary and the real App. The content
 fetch failure is driven through an injected fetcher in a test, and the panel is rendered in
-the suite; `playtest:review` reports 0 errors and 0 warnings on the full scenario set and on
-all three personas. All 222 checked-in scenario fixtures pass, including the Act I curtain's
+the suite; `playtest:review` reports 0 errors and 0 warnings on the full scenario set. All
+226 checked-in scenario fixtures pass, including the Act I curtain's
 two endings and the direct Emar refusal, as well as unknown land, unknown sea, a
 cancellation, a re-marked journey and Shipti's harbor promise settlement; the suite
 proves every fixture in `src/engine/scenarios` is run. The six real-app sessions at
@@ -225,7 +225,7 @@ read the owning module or the full UI source/CSS set rather than only `App.tsx` 
 in 173 files, `pnpm build` 246.61 kB gzip JS (CSS 107.36 kB / 22.07 kB gzip), `pnpm
 perf:budget` 244,990 B, `pnpm
 format:check` clean, and `pnpm ui:capture` 3 runs × 2 widths with zero console errors,
-zero warnings and no overflow. Source remains uncommitted.
+zero warnings and no overflow. The split is committed on `act-one-redesign`.
 
 **Completed 2026-12-08 — Act I round-2 remediation:** the validity pass's top ten are closed: order-safe
 Emar and Tiro answers; the unavailable-control and booking-path fixes; inland `passage` actions; a
@@ -240,7 +240,8 @@ empty. The record is in `docs/playtests/act1-r2-remediation-reaudit-2026-12-08.m
 Verification: `pnpm check` 47/47;
 **2,917 tests in 173 files**; `pnpm build` 246.38 kB gzip; `pnpm perf:budget` 5/5 at 244,583 B;
 `pnpm preflight:m9` 19/19 mechanical and 17/17 guardrail; `pnpm ui:capture` 3 runs × 2 widths with
-no console errors or overflow; `pnpm playtest:plan-v12` 30/30. Source remains uncommitted.
+no console errors or overflow; `pnpm playtest:plan-v12` 30/30. That work is committed on
+`act-one-redesign`.
 
 **Completed 2026-12-08 — final closeout:** added the accessibility gate (`ui:a11y`), which renders
 the shipped title and every measured gameplay screen at 1280/768 and checks language, title, main
@@ -495,8 +496,8 @@ sight or conversation. Every arrival is an authored landfall.
 
 ## Audit status and remaining limits (2026-12-08)
 
-Verified against the tools at `ac4d9f7` and documented in `d3ffec6`: `pnpm check` 49/49 (3,026 tests in 181 files;
-coverage 77.99 / 78.88 / 93.27 / 79.72); `pnpm perf:budget` 5/5 at 245,712 B against the
+Re-verified at `dca0549` on 2026-12-10: `pnpm check` 49/49 (3,114 tests in 194 files;
+coverage 78.17 / 79.37 / 93.58 / 79.81); `pnpm perf:budget` 5/5 at 245,712 B against the
 400,000 B ceiling (build JS 247.40 kB gzip, CSS 22.22 kB gzip); `pnpm format:check` clean;
 `pnpm ui:a11y` 0 problems on the then-current 30-surface single-region harness (447 controls, 1,217
 text pairs, 2,625 forced-state pairs, 449 focus indicators, 361 Tab stops; retired 2026-12-09, base
@@ -523,9 +524,9 @@ on this tree:
    Gating them at the source broke checked-in scenarios that ask twice on purpose, so the
    review reports a listed repeat as an accepted observation and fails when an entry
    becomes stale.
-4. **The full scenario review reports 5 informational notes.** They are long opening
-   scenes before the next decision and two expected refusals; none names a defect, and
-   none is a warning.
+4. **The full scenario review reports 6 informational notes.** They are long opening
+   scenes, below-band regard moves, one declared repeat entry and water costs already
+   clamped at zero; none names a defect, and none is a warning.
 
 ## Open work
 
@@ -545,11 +546,17 @@ on this tree:
 
 No delivery blocker. The branch is ready for a human Act I playtest: `pnpm check` is
 49/49 on this tree, `pnpm playtest:build` writes 36 checkpoints to `public/playtests`, and
-`playtest:review` reports **0 errors and 0 warnings**; its six notes are expected refusals
-already recorded (the Perilous death gate among them). The two causes of the old review
+`playtest:review` reports **0 errors and 0 warnings**; its six notes are accepted
+observations (long scenes, quiet regard moves, a declared repeat, clamped water costs and
+expected refusals), none of them a defect. The two causes of the old review
 warnings are fixed: the Act I curtain no longer offers an epilogue power that could only
 be skipped (ADR-0083), and a road conflict now holds the crossing and stepping back
 resumes it, so no road event is swallowed and no journey is left without a control
-(ADR-0082). M9i is closed; the open work above is M10 content and the named art review,
-not unfinished delivery. The four audit limits are recorded in their own section and are
-exceptions with reasons, not blockers.
+(ADR-0082).
+
+The remaining risk is plain: **no human has playtested Act I yet.** The road-fight
+pause/resume flow is covered by engine tests and the `m9-act1-road` scenario, not by a
+manual browser pass, so the first human sitting should look at a road fight, its
+"Step back" and the crossing that follows. M9i is closed; the open work above is M10
+content and the named art review, not unfinished delivery. The four audit limits are
+recorded in their own section and are exceptions with reasons, not blockers.
