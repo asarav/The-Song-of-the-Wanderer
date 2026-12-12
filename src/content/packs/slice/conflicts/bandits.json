@@ -7,11 +7,13 @@
     "id": "enemy.road.watch",
     "name": "A road watch",
     "kind": "person",
+    "disposition": "outlaw",
     "body": 3,
     "wits": 2,
     "presence": 3,
     "morale": 4,
-    "condition": 4
+    "condition": 4,
+    "portrait": "art.conflict.bandits.portrait"
   },
   "bribe": {
     "silver": 5,
@@ -39,12 +41,15 @@
   "guard": {
     "line": "You cover and let him spend himself."
   },
+  "fightArt": "art.conflict.bandits.fight",
+  "aftermathArt": "art.conflict.bandits.aftermath",
   "variants": [
     {
       "id": "variant.road.watch.day",
       "weight": 2,
       "title": "The road watch",
-      "text": "Two armed men share bread where the road narrows."
+      "text": "Two armed men share bread where the road narrows.",
+      "art": "art.conflict.bandits.parley"
     },
     {
       "id": "variant.road.watch.collapse",
@@ -53,7 +58,10 @@
         "collapsed": true
       },
       "title": "The road watch after the collapse",
-      "text": "Two men hold the narrows for no one they can name."
+      "text": "Two men hold the narrows for no one they can name.",
+      "art": "art.conflict.bandits.collapse",
+      "fightArt": "art.conflict.bandits.collapse.fight",
+      "aftermathArt": "art.conflict.bandits.collapse.aftermath"
     }
   ],
   "loot": [

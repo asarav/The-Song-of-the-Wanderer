@@ -36,10 +36,11 @@ export type Command =
     }
   | { type: 'rest'; days: number }
   | { type: 'work'; days: number }
-  | { type: 'survivalAction'; action: 'hunt' | 'gather' | 'camp' | 'cook' }
+  | { type: 'survivalAction'; action: 'hunt' | 'fish' | 'gather' | 'camp' | 'cook' }
   | { type: 'conflictMove'; move: string }
   | { type: 'leaveConflict' }
   | { type: 'wildAction'; action: string }
+  | { type: 'enterWild'; place: string }
   | { type: 'leaveWild' }
   | { type: 'honorDeed'; entry: string; caught: boolean }
   | { type: 'honorGate'; gate: string; escape?: string | undefined }
@@ -58,6 +59,7 @@ export const COMMAND_SCHEMAS: Record<CommandType, ZodType<Command>> = {
   conflictMove: z.object({ type: z.literal('conflictMove'), move: z.string().min(1) }).strict(),
   leaveConflict: z.object({ type: z.literal('leaveConflict') }).strict(),
   wildAction: z.object({ type: z.literal('wildAction'), action: z.string().min(1) }).strict(),
+  enterWild: z.object({ type: z.literal('enterWild'), place: z.string().min(1) }).strict(),
   leaveWild: z.object({ type: z.literal('leaveWild') }).strict(),
   honorDeed: z
     .object({ type: z.literal('honorDeed'), entry: z.string().min(1), caught: z.boolean() })
@@ -73,7 +75,7 @@ export const COMMAND_SCHEMAS: Record<CommandType, ZodType<Command>> = {
   survivalAction: z
     .object({
       type: z.literal('survivalAction'),
-      action: z.enum(['hunt', 'gather', 'camp', 'cook']),
+      action: z.enum(['hunt', 'fish', 'gather', 'camp', 'cook']),
     })
     .strict(),
   travel: z

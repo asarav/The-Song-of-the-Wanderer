@@ -49,6 +49,13 @@
     "steps": 7
   },
   {
+    "id": "road-conflict",
+    "title": "Road — the Argolid pass",
+    "description": "Resumed on the land road from Pylos to Mycenae; the first road scene is open and the bandit fight lies ahead.",
+    "scenario": "m9-act1-road",
+    "steps": 77
+  },
+  {
     "id": "cyprus-arrival",
     "title": "Cyprus — arrival",
     "description": "Coastal passage finished with cargo intact; Shipti's inn is waiting.",
@@ -245,10 +252,38 @@
     "steps": 0
   },
   {
+    "id": "honor-debt",
+    "title": "Kadesh — the ford tally, the postern ahead",
+    "description": "Resumed at Ahat-milku's close with the tally refused; the wall debt and the postern are the next beat.",
+    "scenario": "m9-act1-honor-debt",
+    "steps": 2
+  },
+  {
+    "id": "honor-gate",
+    "title": "Kadesh — the porter helped, the postern ahead",
+    "description": "Resumed after carrying the porter's load (one honor deed taken); the paid postern is the next beat.",
+    "scenario": "m9-act1-honor-gate",
+    "steps": 5
+  },
+  {
     "id": "mycena-before-curtain",
     "title": "Mycenae — before the curtain",
     "description": "Resumed at Mycenae before the Act I curtain; the port is open to read.",
     "scenario": "m9-act1-curtain",
     "steps": 0
+  },
+  {
+    "id": "rhodes-arrival",
+    "title": "Rhodes — the seaward road ended",
+    "description": "Resumed on the land-and-sea road from Hattusa; Rhodes is a day old and its places are open.",
+    "scenario": "m9-act1-road",
+    "steps": 64
+  },
+  {
+    "id": "knossos-arrival",
+    "title": "Knossos — the Cretan landing",
+    "description": "Resumed on the sea road from Rhodes; Knossos is a day old and its places are open.",
+    "scenario": "m9-act1-road",
+    "steps": 70
   }
 ]

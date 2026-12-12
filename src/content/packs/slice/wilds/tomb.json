@@ -3,6 +3,16 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "title": "The chamber tomb",
+  "name": "The bench tomb",
+  "geo": {
+    "lon": 33.9,
+    "lat": 35.2
+  },
+  "at": "dest.cyprus",
+  "localPosition": {
+    "x": 92,
+    "y": 66
+  },
   "kind": "tomb",
   "actions": ["mine", "harvest"],
   "goods": "good.sibtu-cloth",
@@ -13,17 +23,21 @@
       "id": "variant.wild.tomb.sealed",
       "weight": 2,
       "title": "The sealed tomb",
-      "text": "The dromos has not been opened since the burial."
+      "text": "The passage into the tomb has not been opened since the burial. A folded cloth on the bench carries a trader's mark from Ugarit."
     },
     {
       "id": "variant.wild.tomb.robbed",
       "weight": 1,
       "title": "The robbed tomb",
-      "text": "The grave goods are gone; the cloth remains."
+      "text": "Someone opened this tomb before you. The grave goods are gone, but a folded cloth was missed and loose coins have slipped behind the bench."
     }
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": ["Spec §19 (wild places)"]
+    "sources": [
+      "Spec §19 (wild places)",
+      "Late Cypriot chamber tombs cut into the rock with benches along the walls, general"
+    ],
+    "notes": "The tomb stands on the Cypriot harbor's own ground, so it is walked to from the landing as well as met from the road. The burial, its goods and its state are invented for play."
   }
 }

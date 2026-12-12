@@ -106,3 +106,42 @@ describe('wild places with a producer', () => {
     expect(missing).toEqual([])
   })
 })
+
+describe('a wild place on a town’s ground', () => {
+  it('walks into the bench tomb from the Cypriot harbor and gathers there', () => {
+    const state = createInitialState({ seed: 'tomb-harbor', location: 'dest.cyprus' })
+    state.narrative.pending = null
+
+    const entered = reduce(state, { type: 'enterWild', place: 'wild.tomb' }, index)
+
+    expect(entered.rejected).toBeUndefined()
+    expect(entered.state.narrative.wild).toMatchObject({ place: 'wild.tomb' })
+    expect(entered.state.knowledge.knownDestinations).toContain('wild.tomb')
+    expect(entered.events.some((entry) => entry.event.type === 'WildEntered')).toBe(true)
+
+    const gathered = reduce(entered.state, { type: 'wildAction', action: 'mine' }, index)
+    expect(gathered.rejected).toBeUndefined()
+    const event = gathered.events.find((entry) => entry.event.type === 'WildGathered')?.event
+    expect(event).toMatchObject({ place: 'wild.tomb', action: 'mine' })
+    expect((event as { silver?: number }).silver ?? 0).toBeGreaterThan(0)
+
+    const left = reduce(gathered.state, { type: 'leaveWild' }, index)
+    expect(left.state.narrative.wild).toBeNull()
+    expect(left.state.player.location).toBe('dest.cyprus')
+  })
+
+  it('refuses the tomb from another town, and refuses a second place at once', () => {
+    const elsewhere = createInitialState({ seed: 'tomb-elsewhere', location: 'dest.ugarit' })
+    elsewhere.narrative.pending = null
+    expect(
+      reduce(elsewhere, { type: 'enterWild', place: 'wild.tomb' }, index).rejected?.reason,
+    ).toBe('That place is not here.')
+
+    const atCyprus = createInitialState({ seed: 'tomb-twice', location: 'dest.cyprus' })
+    atCyprus.narrative.pending = null
+    const once = reduce(atCyprus, { type: 'enterWild', place: 'wild.tomb' }, index)
+    expect(
+      reduce(once.state, { type: 'enterWild', place: 'wild.tomb' }, index).rejected?.reason,
+    ).toBe('You are already out in the wild.')
+  })
+})

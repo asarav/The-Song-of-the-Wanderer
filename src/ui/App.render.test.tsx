@@ -300,7 +300,7 @@ describe('the rendered interface over a seeded save', () => {
     expect(html).toMatch(/data-thread-detail="[^"]+"/)
     expect(text).toContain('Threads')
     expect(text).toContain('active')
-    expect(text).toContain('What next')
+    expect(text).toContain('Stage')
     expect(text).toContain('Given by')
     expect(text).toContain('Return to')
     expect(text).not.toContain('Amnit of the harbor')
@@ -549,6 +549,21 @@ describe('the rendered interface over a seeded save', () => {
     expect(markup).toContain('class="map-travel-next-ring"')
     expect(markup).toContain('class="map-travel-destination-ring"')
     expect(markup).toContain('aria-label="Progress: 40% of the crossing"')
+    // The day's choices are on the screen, not behind a fold, and going on is one of them.
+    expect(text).toContain('A day on the water')
+    expect(text).toContain('Sail on')
+    // On water the day's first choice is a fishing line, not a hunt (ADR-0089).
+    for (const choice of [
+      'Fish from the deck',
+      'Gather water and food',
+      'Make camp and a fire',
+      'Cook the catch',
+    ]) {
+      expect(text, `${choice} is missing from the crossing`).toContain(choice)
+    }
+    expect(text).toContain('Stops and water (')
+    expect(text).not.toContain('road work')
+    expect(text).not.toContain('Hunt for game')
   })
 
   it("lets the map choose one road and opens only that road's options", () => {
@@ -733,7 +748,7 @@ describe('the rendered interface over a seeded save', () => {
       taken: 0,
     }
     const wild = visibleText(render('scene'))
-    expect(wild).toContain('The forest above the road')
+    expect(wild).toContain('The cedar wood')
     expect(wild).toContain('Take the grain from the quay')
     expect(wild).toContain('Risk: If anyone is watching')
     expect(wild).toContain('Payoff: 1 measure of grain.')
@@ -768,13 +783,62 @@ describe('the rendered interface over a seeded save', () => {
 
     const html = render('scene')
     const text = visibleText(html)
+    expect(text).toContain('Fighting')
+    expect(text).toContain('They will not hear you now.')
+    expect(text).toContain('At arm’s length')
+    expect(text).toContain('At any distance')
+    expect(text).toContain('Leave the fight')
     expect(text).toContain('Trip it')
     expect(text).toContain('Grapple')
     expect(text).toContain('Use the ground')
-    expect(text).toContain('What the ground offers')
     expect(text).toContain('You hook a low branch and pull it off balance.')
-    expect(text).toContain('too close for a ranged move')
-    expect(text).toContain('no room to drive it back')
+    expect(text).not.toContain('Before violence')
+    expect(text).not.toContain('Offer silver')
+    expect(text).not.toContain('Persuade')
+    expect(text).not.toContain('too close for a ranged move')
+    expect(text).not.toContain('no room to drive it back')
+    expect(html).not.toMatch(/conflict-action[^>]*disabled/)
+    expect(html).toContain('conflict-bandits-fight.jpg')
+    expect(html).toContain('conflict-bandits-portrait.jpg')
+    expect(html).not.toContain('conflict-bandits-parley.jpg')
+  })
+
+  it('shows the road watch before violence with stance, groups and a parley plate', () => {
+    const state = seeded()
+    const index = useGameStore.getState().index
+    const def = index.conflicts.get('conflict.road.bandits')
+    if (!def) throw new Error('the bandit encounter is missing')
+    const variant = def.variants[0]
+    if (!variant) throw new Error('the bandit encounter has no variant')
+    state.narrative.conflict = {
+      encounter: def.id,
+      variant: variant.id,
+      phase: 'parley',
+      round: 0,
+      distance: 2,
+      morale: 4,
+      condition: 4,
+      fledFailed: false,
+      ended: null,
+      log: [],
+    }
+    useGameStore.setState({ state, screen: 'scene' })
+
+    const html = render('scene')
+    const text = visibleText(html)
+    expect(text).toContain('Wary')
+    expect(text).toContain('They can still be reasoned with.')
+    expect(text).toContain('Talk and pay')
+    expect(text).toContain('Leave the road')
+    expect(text).toContain('Draw on them')
+    expect(text).toContain('Talk and pay end here.')
+    expect(text).toContain('Offer silver')
+    expect(text).toContain('Persuade')
+    expect(text).toContain('Flee')
+    expect(text).not.toContain('Before violence')
+    expect(html).not.toMatch(/conflict-action[^>]*disabled/)
+    expect(html).toContain('conflict-bandits-parley.jpg')
+    expect(html).toContain('conflict-bandits-portrait.jpg')
   })
 
   it('renders the Cypriot temple storylet from its pool, with its scene prose', () => {

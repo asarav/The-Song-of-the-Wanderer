@@ -10,28 +10,61 @@
   "region": "region.levant",
   "intro": "The road comes down to the Euphrates through fields that have been counted for generations. Emar is a walled city on the river's bend, its mudbrick the color of the water in late afternoon. Boats work the current; carts come in from the west with wool and oil and go back with grain.\n\nAt the gate a man writes names on a tablet and another man watches him write. Neither is in a hurry. The king of Carchemish holds the Hittite peace over this province, far up the river, and Emar has a king of its own with the elders; you can hear which king a man means only by how he says it.\n\nIn the market the talk is of the river, the road and who has been called before the elders. A woman weighs silver against a stone and does not look up. The temple is close enough that the smoke of its offerings crosses the street when the wind changes.\n\nThis is not a Hattusan city. The names are local, the tablets are Akkadian, and the law is read aloud by people who have to live here afterward.",
   "cultures": ["culture.syria.emar"],
-  "waterAccess": { "kind": "river", "name": "the Euphrates" },
+  "waterAccess": {
+    "kind": "river",
+    "name": "the Euphrates"
+  },
   "languages": ["lang.akkadian"],
   "currency": "currency.silver-levant",
   "mapPosition": {
-    "x": 78.13,
-    "y": 43.91
+    "x": 35,
+    "y": 35.77
   },
   "localMap": {
     "water": {
       "kind": "river",
       "name": "The Euphrates",
       "shape": [
-        { "x": 0, "y": 78 },
-        { "x": 18, "y": 80 },
-        { "x": 38, "y": 83 },
-        { "x": 60, "y": 81 },
-        { "x": 82, "y": 85 },
-        { "x": 104, "y": 82 },
-        { "x": 126, "y": 86 },
-        { "x": 150, "y": 83 },
-        { "x": 150, "y": 100 },
-        { "x": 0, "y": 100 }
+        {
+          "x": 0,
+          "y": 78
+        },
+        {
+          "x": 18,
+          "y": 80
+        },
+        {
+          "x": 38,
+          "y": 83
+        },
+        {
+          "x": 60,
+          "y": 81
+        },
+        {
+          "x": 82,
+          "y": 85
+        },
+        {
+          "x": 104,
+          "y": 82
+        },
+        {
+          "x": 126,
+          "y": 86
+        },
+        {
+          "x": 150,
+          "y": 83
+        },
+        {
+          "x": 150,
+          "y": 100
+        },
+        {
+          "x": 0,
+          "y": 100
+        }
       ]
     }
   },
@@ -181,5 +214,157 @@
   "geo": {
     "lon": 38,
     "lat": 35.95
+  },
+  "localPlan": {
+    "note": "The town on the river bend, its quay below and its temple on the terrace.",
+    "wall": [
+      {
+        "x": 14,
+        "y": 60
+      },
+      {
+        "x": 16,
+        "y": 40
+      },
+      {
+        "x": 28,
+        "y": 22
+      },
+      {
+        "x": 46,
+        "y": 14
+      },
+      {
+        "x": 64,
+        "y": 18
+      },
+      {
+        "x": 78,
+        "y": 30
+      },
+      {
+        "x": 84,
+        "y": 48
+      },
+      {
+        "x": 78,
+        "y": 66
+      },
+      {
+        "x": 62,
+        "y": 74
+      },
+      {
+        "x": 42,
+        "y": 76
+      },
+      {
+        "x": 24,
+        "y": 70
+      }
+    ],
+    "citadel": [
+      {
+        "x": 28,
+        "y": 28
+      },
+      {
+        "x": 44,
+        "y": 24
+      },
+      {
+        "x": 60,
+        "y": 28
+      },
+      {
+        "x": 66,
+        "y": 38
+      },
+      {
+        "x": 56,
+        "y": 46
+      },
+      {
+        "x": 38,
+        "y": 44
+      },
+      {
+        "x": 28,
+        "y": 36
+      }
+    ],
+    "mole": [
+      {
+        "x": 56,
+        "y": 86
+      },
+      {
+        "x": 72,
+        "y": 82
+      },
+      {
+        "x": 88,
+        "y": 86
+      }
+    ],
+    "streets": [
+      [
+        {
+          "x": 46,
+          "y": 70
+        },
+        {
+          "x": 38,
+          "y": 62
+        },
+        {
+          "x": 30,
+          "y": 56
+        }
+      ],
+      [
+        {
+          "x": 30,
+          "y": 56
+        },
+        {
+          "x": 46,
+          "y": 68
+        },
+        {
+          "x": 64,
+          "y": 80
+        }
+      ],
+      [
+        {
+          "x": 36,
+          "y": 52
+        },
+        {
+          "x": 46,
+          "y": 44
+        },
+        {
+          "x": 56,
+          "y": 40
+        }
+      ],
+      [
+        {
+          "x": 58,
+          "y": 52
+        },
+        {
+          "x": 66,
+          "y": 60
+        },
+        {
+          "x": 76,
+          "y": 68
+        }
+      ]
+    ],
+    "towers": 13
   }
 }

@@ -17,10 +17,10 @@
     "route.kadesh-hattusa"
   ],
   "mapPosition": {
-    "x": 70,
-    "y": 58
+    "x": 34.06,
+    "y": 37.8
   },
-  "mapRadius": 30,
+  "mapRadius": 4,
   "provenance": {
     "confidence": "strongly-supported",
     "sources": ["Late Bronze Age Levantine coastal polities, general"],

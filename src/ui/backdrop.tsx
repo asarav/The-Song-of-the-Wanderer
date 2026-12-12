@@ -5,15 +5,17 @@
  * the place behind the speaker, a place takes its hero, a journey takes the harbor it is
  * making for. The title is the exception: with no place of its own, it cycles the journey
  * in four stills, then the two shores the journey reaches. Two layers cross-fade so the
- * picture changes without a flash of empty parchment, and the image drifts slowly. The
- * title's text sits on its own solid surface band; the artwork itself is never tinted.
+ * picture changes without a flash of empty parchment. The title fits each painting
+ * inside the window, over a dimmed copy that fills the rest, so no edge is cropped. The
+ * title's text sits on a dark scrim that fades into the artwork, so the picture stays
+ * whole behind it.
  *
  * One picture appears once. Anything the stage is already showing is passed in `avoid`
  * and skipped here, and with no distinct picture left the backdrop stays plain rather
  * than repeating the panel or borrowing another coast's harbor.
  */
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 
 import { ART, artFor, type ArtAsset } from './art'
 import { titleBackdropAt } from './title'
@@ -84,10 +86,16 @@ export function TitleBackdrop() {
     return () => window.clearInterval(timer)
   }, [])
 
-  return <Backdrop art={artFor(titleBackdropAt(step)) ?? fallbackArt()} />
+  return <Backdrop art={artFor(titleBackdropAt(step)) ?? fallbackArt()} fit="contain" />
 }
 
-export function Backdrop({ art }: { art: ArtAsset | null }) {
+interface BackdropProps {
+  art: ArtAsset | null
+  /** The title shows each painting whole; other screens fill their frame. */
+  fit?: 'cover' | 'contain'
+}
+
+export function Backdrop({ art, fit = 'cover' }: BackdropProps) {
   const [layers, setLayers] = useState<Layer[]>(art ? [{ id: 0, src: art.src }] : [])
   const sequence = useRef(0)
   const src = art?.src ?? null
@@ -113,7 +121,7 @@ export function Backdrop({ art }: { art: ArtAsset | null }) {
     <div
       className={`backdrop tone-${art ? toneFor(art) : 'ugarit'}${
         art?.kind === 'portrait' ? ' is-portrait' : ''
-      }`}
+      }${fit === 'contain' ? ' is-contain' : ''}`}
       aria-hidden="true"
     >
       {layers.map((layer, position) => (
@@ -122,7 +130,7 @@ export function Backdrop({ art }: { art: ArtAsset | null }) {
           className={
             position === layers.length - 1 ? 'backdrop-layer is-current' : 'backdrop-layer'
           }
-          style={layer.src ? { backgroundImage: `url("${layer.src}")` } : undefined}
+          style={layer.src ? ({ '--art-src': `url("${layer.src}")` } as CSSProperties) : undefined}
         />
       ))}
     </div>

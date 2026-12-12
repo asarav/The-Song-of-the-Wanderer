@@ -244,13 +244,22 @@ for (const routeId of ['route.ugarit-cyprus', 'route.ugarit-emar'] as const) {
     if (events.length !== new Set(events).size) fail(`${routeId} repeated a scene on one crossing`)
     const perLeg = new Map<number, number>()
     for (const slot of journey.slots) {
-      const leg = legOf(journey, slot.atDay)
-      perLeg.set(leg, (perLeg.get(leg) ?? 0) + 1)
       const event = index.events.get(slot.event)
       if (!event) {
         fail(`${routeId} drew unknown event ${slot.event}`)
         continue
       }
+      // The setting-out beat comes from the authored pool, not from a route's deck: it
+      // opens the crossing on its first day and is not a leg scene, so neither the deck
+      // rule nor the per-leg scene count applies to it.
+      if (event.archetype === 'archetype.departure') {
+        if (slot.atDay !== journey.departedAt) {
+          fail(`${routeId} drew a setting-out beat on day ${slot.atDay}`)
+        }
+        continue
+      }
+      const leg = legOf(journey, slot.atDay)
+      perLeg.set(leg, (perLeg.get(leg) ?? 0) + 1)
       if (!deck.has(event.id)) fail(`${routeId} drew ${event.id} outside its deck`)
       const kind = route.segments?.[leg]?.kind
       if (kind && event.ground && !event.ground.includes(kind)) {
@@ -265,7 +274,17 @@ for (const routeId of ['route.ugarit-cyprus', 'route.ugarit-emar'] as const) {
     }
     for (let leg = 0; leg < journey.legs.length; leg += 1) {
       const count = perLeg.get(leg) ?? 0
-      if (count < 1 || count > 2) fail(`${routeId} leg ${leg} drew ${count} scenes, not one to two`)
+      // The leg's days set the budget: one beat for every two days, at least one and at
+      // most four (src/engine/narrative/journey.ts). A short deck may draw fewer.
+      const previous = leg === 0 ? journey.departedAt : journey.legs[leg - 1]!.endsAt
+      const days = Math.max(1, (journey.legs[leg]?.endsAt ?? journey.arrivesAt) - previous)
+      const budget = Math.min(4, Math.max(1, Math.ceil(days / 2)))
+      if (count < 1) fail(`${routeId} leg ${leg} drew no scenes on a ${days}-day leg`)
+      if (count > budget) {
+        fail(
+          `${routeId} leg ${leg} drew ${count} scenes on ${days} days, over its budget of ${budget}`,
+        )
+      }
     }
   }
   if (shapes.size < 2) fail(`${routeId} produced only one deck order across 24 seeds`)
@@ -359,7 +378,10 @@ if (scriptedRoute) {
       if (knownDeck !== unknownDeck) fail('the unknown crossing draws a different deck')
       const journey = startJourney(ctx, resolved.route, resolved.mode.id)
       const deck = new Set(resolved.route.encounters.map((entry) => entry.event))
-      if (!journey.slots.every((slot) => deck.has(slot.event))) {
+      const drawn = journey.slots.filter(
+        (slot) => index.events.get(slot.event)?.archetype !== 'archetype.departure',
+      )
+      if (!drawn.every((slot) => deck.has(slot.event))) {
         fail('the unknown crossing drew outside the authored deck')
       }
     }

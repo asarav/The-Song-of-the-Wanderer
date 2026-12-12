@@ -68,10 +68,25 @@ const crimeDef: CrimeEntity = CrimeSchema.parse({
 index.crimes.set('crime.test', crimeDef)
 const wildDef: WildPlaceEntity = WildPlaceEntitySchema.parse({
   id: 'wild.test',
+  name: 'The test place',
+  geo: { lon: 35.6, lat: 35.6 },
+  at: 'dest.ugarit',
+  localPosition: { x: 40, y: 40 },
   title: 'A test wood',
   kind: 'forest',
   actions: ['forage'],
-  variants: [{ id: 'variant.test', weight: 1, title: 'Under the pines', text: 'Quiet.' }],
+  variants: [
+    { id: 'variant.test', weight: 1, title: 'Under the pines', text: 'Quiet.' },
+    // A gate that never holds: the picker must read it and skip it, so the command's
+    // condition reader is exercised without changing which variant is chosen.
+    {
+      id: 'variant.gated',
+      weight: 1,
+      when: { flag: 'test.never.set' },
+      title: 'Behind the pines',
+      text: 'Not here.',
+    },
+  ],
   provenance: { confidence: 'fictional', sources: [] },
 })
 index.wilds.set('wild.test', wildDef)
@@ -676,7 +691,7 @@ describe('time', () => {
     expect(result.knowledge.journalEntries).not.toContain('journal.test.letter')
   })
 
-  it('rejects impossible time jumps and travel-time meddling', () => {
+  it('rejects impossible time jumps and a montage on the road', () => {
     expect(run(start(), { type: 'advanceTime', days: -1 }).rejected?.reason).toBe(
       'Time cannot pass that way.',
     )
@@ -688,7 +703,13 @@ describe('time', () => {
       route: 'route.ugarit-cyprus',
       mode: 'mode.open',
     })
-    expect(run(departed, { type: 'advanceTime', days: 1 }).rejected?.reason).toBe(
+    // One day on the crossing is the crossing's own control (ADR-0088). A jump over the
+    // day an authored beat belongs to is not, and neither is a rest off the road.
+    expect(run(departed, { type: 'advanceTime', days: 1 }).rejected).toBeUndefined()
+    expect(run(departed, { type: 'advanceTime', days: 2 }).rejected?.reason).toBe(
+      'One day at a time on the crossing.',
+    )
+    expect(run(departed, { type: 'rest', days: 3 }).rejected?.reason).toBe(
       'You are already on the road.',
     )
   })
@@ -952,7 +973,9 @@ const commandTable: {
       ...project({ lon: 45, lat: 25 }),
       mode: 'foot',
     },
-    reason: 'No authored landfall lies near that mark. Mark another point.',
+    // A mark deep in Arabia has no landfall on its side of the ground: the leg cannot even
+    // start toward it. The reason names the direction rather than refusing all far marks.
+    reason: 'No landfall lies between Ugarit and that mark. Mark another point.',
   },
   {
     type: 'buy',
@@ -1052,6 +1075,13 @@ const commandTable: {
     accepted: { type: 'wildAction', action: 'forage' },
     rejected: { type: 'wildAction', action: 'forage' },
     reason: 'You are not out in the wild.',
+  },
+  {
+    type: 'enterWild',
+    state: () => start(),
+    accepted: { type: 'enterWild', place: 'wild.test' },
+    rejected: { type: 'enterWild', place: 'wild.missing' },
+    reason: 'That place is not in the content.',
   },
   {
     type: 'honorDeed',
@@ -1246,6 +1276,7 @@ describe('the command registry', () => {
       'chooseDialogue',
       'conflictMove',
       'crime',
+      'enterWild',
       'explore',
       'giveUpBooking',
       'honorDeed',

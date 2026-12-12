@@ -19,7 +19,6 @@ import {
 } from '../src/engine/views/map'
 import { LOCAL_FIELDS } from '../src/ui/localMapGeometry'
 import {
-  GEO_EXTENT,
   GEO_LAKES,
   GEO_TERRAIN,
   GROUND_KINDS,
@@ -37,6 +36,26 @@ import { fieldProblems, footprintTouchesWater, shorelineProblems } from './local
 
 const problems: string[] = []
 const fail = (reason: string) => problems.push(reason)
+
+/** Even-odd point in polygon, the same rule an SVG fill uses. */
+function insidePolygon(
+  point: { x: number; y: number },
+  polygon: readonly { x: number; y: number }[],
+): boolean {
+  let inside = false
+  for (let index = 0, previous = polygon.length - 1; index < polygon.length; previous = index++) {
+    const a = polygon[previous]
+    const b = polygon[index]
+    if (!a || !b) continue
+    if (
+      a.y > point.y !== b.y > point.y &&
+      point.x < ((b.x - a.x) * (point.y - a.y)) / (b.y - a.y) + a.x
+    ) {
+      inside = !inside
+    }
+  }
+  return inside
+}
 
 /** The three quarters the direction keeps away from any coast. */
 const INLAND_QUARTERS = new Set(['dest.hattusa', 'dest.knossos', 'dest.mycena'])
@@ -83,6 +102,23 @@ for (const destination of index.destinations.values()) {
   }
   for (const place of destination.places) {
     if (!place.mapPosition) fail(`${destination.id} ${place.id} has no authored local position`)
+  }
+
+  // A town's plan is content: its wall and the places inside it must agree, or the
+  // quarter draws a building outside the town it belongs to.
+  const plan = destination.localPlan
+  if (!plan) {
+    fail(`${destination.id} has no local plan`)
+  } else {
+    if (plan.wall.length < 4) fail(`${destination.id} plans a wall with too few corners`)
+    for (const place of destination.places) {
+      // A harbor, landing or ford stands at the water, often past the wall on purpose.
+      if (place.kind === 'harbour' || /ford|landing/i.test(place.id)) continue
+      const point = place.mapPosition
+      if (point && !insidePolygon(point, plan.wall)) {
+        fail(`${destination.id} draws ${place.id} outside its own wall`)
+      }
+    }
   }
 
   const water = destination.localMap?.water
@@ -144,7 +180,8 @@ for (const destination of index.destinations.values()) {
 for (const problem of fieldProblems(LOCAL_FIELDS)) fail(problem)
 
 // Water and ground are named from the same Natural Earth rings the sketch draws.
-const sea = project({ lon: (GEO_EXTENT.west + GEO_EXTENT.east) / 2, lat: 32 })
+// Open water well away from any coast on the whole-world sheet: the Indian Ocean.
+const sea = project({ lon: 70, lat: 0 })
 if (waterKind(unproject(sea)) !== 'sea') fail('open sea is not named as sea')
 const ugarit = index.destinations.get('dest.ugarit')
 if (!ugarit?.geo) fail('Ugarit has no geography')
@@ -198,8 +235,17 @@ const fogAgain = deriveFogGrid(state, index)
 if (JSON.stringify(fogBefore) !== JSON.stringify(fogAgain))
   fail('the fog grid is not deterministic')
 if (fogBefore.length === 0) fail('the fog grid has no unexplored cell')
-// Five-unit cells: 20 × 20 is the whole sketch, so all of them means no known ground.
-if (fogBefore.length >= 400) fail('the fog grid has no known ground')
+// The grid is read off the view, so the tool learns its tile size from the view: every
+// cell of the whole sketch fogged means no known ground at all.
+const fogCell = fogBefore[0]?.size ?? 5
+const fogTiles = Math.ceil(100 / fogCell) ** 2
+if (fogBefore.length >= fogTiles) fail('the fog grid has no known ground')
+if (fogCell > 2.5) fail('the fog grid is coarser than two and a half units a tile')
+for (const cell of fogBefore) {
+  if (cell.opacity > 0.98 || cell.opacity < 0.3) {
+    fail('a fog cell is outside the haze range: fog is solid or see-through')
+  }
+}
 for (const cell of fogBefore) {
   if (cell.x < 0 || cell.y < 0 || cell.x + cell.size > 100 || cell.y + cell.size > 100) {
     fail('a fog cell falls outside the sketch')

@@ -1,14 +1,44 @@
-.road-actions {
-  margin-top: 1rem;
-  padding-top: 0.9rem;
+/* The day the crossing is on. It sits in the brief beside the chart, so the crossing keeps
+   one viewport: the choices are on the screen, none of them behind a fold, and going on is
+   the first of them. */
+.road-day {
+  margin-top: 0.9rem;
+  padding-top: 0.7rem;
   border-top: 1px solid var(--line);
+}
+
+.road-day h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+}
+
+/* The one control the crossing always has: a day passes and the boat goes on. It is a
+   full row above the day's work, so it cannot be mistaken for one of the four. */
+.road-day-on {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.road-day-on small {
+  font-size: 0.7rem;
+  font-weight: 400;
+  opacity: 0.9;
 }
 
 .road-action-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.6rem;
-  margin-top: 0.7rem;
+  gap: 0.5rem;
+  margin-top: 0.55rem;
+}
+
+.road-day .note {
+  margin: 0.45rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
 }
 
 .road-action-grid .btn {
@@ -243,12 +273,31 @@
   color: var(--ink-muted);
 }
 
+/* The chart, the state of the body and the day's choices. The day sits under the brief in
+   the same column, and takes the full width below 860px, so the four choices never squeeze
+   into a column too narrow to read and the crossing stays one screen high. */
 .journey-overview {
   display: grid;
+  grid-template-areas:
+    'map brief'
+    'map day';
   grid-template-columns: minmax(0, 1.15fr) minmax(12rem, 0.85fr);
   gap: 0.9rem 1rem;
   align-items: start;
   margin-top: 0.9rem;
+}
+
+.journey-overview > .travel-map {
+  grid-area: map;
+}
+
+.journey-overview > .journey-brief {
+  grid-area: brief;
+}
+
+.journey-overview > .road-day {
+  grid-area: day;
+  margin-top: 0;
 }
 
 .journey-brief > .survival-strip {
@@ -273,6 +322,24 @@
 
 .travel-map-head .eyebrow {
   margin: 0;
+}
+
+/* The crossing is read close up as well as at Fit: the same controls as the world chart,
+   in the panel's own row. */
+.travel-map-zoom {
+  flex: 0 0 auto;
+  align-self: center;
+}
+
+.travel-map-zoom .map-tool {
+  min-height: 1.9rem;
+}
+
+/* The chart's own focus colour is read on a dark sheet; on this panel the browser ring
+   came out at 2.5:1. The panel's ink reads at better than 8:1. */
+.travel-map-zoom .map-tool:focus-visible {
+  outline: 2px solid #2f2618;
+  outline-offset: 2px;
 }
 
 .travel-map-ends {
@@ -335,7 +402,172 @@
 
 @media (max-width: 860px) {
   .journey-overview {
-    grid-template-columns: minmax(0, 1.4fr) minmax(10rem, 0.8fr);
+    grid-template-areas:
+      'map brief'
+      'map day';
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 0.6rem 0.7rem;
+  }
+}
+
+/* A short window is still one screen. The chart is the one block with slack in it, so it
+   gives way first; the heading, the strip and the day's controls then tighten in type and
+   padding rather than lose a word. Nothing on the crossing is hidden or removed. */
+@media (max-height: 760px) {
+  .map-journey {
+    padding: 0.4rem 0.5rem;
+  }
+
+  .journey-head .eyebrow {
+    font-size: 0.58rem;
+  }
+
+  .journey-head h2 {
+    margin: 0.05rem 0 0.1rem;
+    font-size: 1.05rem;
+  }
+
+  .journey-route {
+    font-size: 0.76rem;
+    line-height: 1.35;
+  }
+
+  .journey-overview {
+    gap: 0.4rem 0.6rem;
+    margin-top: 0.4rem;
+  }
+
+  .travel-map {
+    padding: 0.3rem 0.4rem 0.35rem;
+  }
+
+  .travel-map svg {
+    width: auto;
+    max-width: 100%;
+    max-height: 20vh;
+    margin: 0 auto;
+  }
+
+  .travel-map-head {
+    margin-bottom: 0.15rem;
+  }
+
+  .travel-map-note {
+    font-size: 0.62rem;
+  }
+
+  .journey-brief > .survival-strip {
+    margin: 0;
+    padding: 0.3rem 0.45rem;
+    gap: 0.2rem 0.8rem;
+    font-size: 0.72rem;
+  }
+
+  .journey-brief .note {
+    margin: 0.25rem 0 0;
+    font-size: 0.78rem;
+    line-height: 1.35;
+  }
+
+  .road-day {
+    margin-top: 0.35rem;
+    padding-top: 0.3rem;
+  }
+
+  .road-day h3 {
+    margin: 0 0 0.25rem;
+    font-size: 0.78rem;
+  }
+
+  .road-day-on {
+    padding: 0.24rem 0.45rem;
+    font-size: 0.8rem;
+  }
+
+  .road-action-grid {
+    gap: 0.3rem;
+    margin-top: 0.3rem;
+  }
+
+  .road-action-grid .btn {
+    gap: 0.08rem;
+    padding: 0.24rem 0.4rem;
+    font-size: 0.78rem;
+  }
+
+  .road-action-grid small {
+    font-size: 0.6rem;
+    line-height: 1.2;
+  }
+
+  .road-day .note {
+    margin: 0.22rem 0 0;
+    font-size: 0.66rem;
+    line-height: 1.35;
+  }
+
+  .journey-panel .status-fold {
+    margin-top: 0.25rem;
+    font-size: 0.78rem;
+  }
+}
+
+/* The phone: the chart is a small locator beside the body's state, and the day's choices
+   stay two across, so the whole crossing still fits one screen without a scroll. */
+@media (max-width: 620px) {
+  .journey-overview {
+    grid-template-areas:
+      'map brief'
+      'day day';
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 0.35rem 0.5rem;
+  }
+
+  .travel-map svg {
+    max-height: 15vh;
+  }
+
+  .travel-map-head .map-zoom-value,
+  .travel-map-head .map-zoom-fit {
+    display: none;
+  }
+
+  .journey-brief > .survival-strip {
+    display: block;
+    font-size: 0.66rem;
+    line-height: 1.5;
+    padding: 0.25rem 0.4rem;
+  }
+
+  .journey-brief .note {
+    font-size: 0.7rem;
+    line-height: 1.3;
+  }
+
+  .road-action-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The crossing is one screen. On a narrow one the heading, the gap under the fold and the
+   room beneath the sheet give back the few rows the day's choices add. */
+@media (max-width: 860px) {
+  .journey-head h2 {
+    font-size: 1.3rem;
+    margin: 0.05rem 0 0.15rem;
+  }
+
+  .journey-route {
+    font-size: 0.86rem;
+    line-height: 1.45;
+  }
+
+  .journey-panel .status-fold {
+    margin-top: 0.4rem;
+  }
+
+  .map-journey {
+    padding-bottom: 1rem;
   }
 }
 
@@ -353,6 +585,10 @@
 
 @media (max-width: 620px) {
   .journey-overview {
+    grid-template-areas:
+      'map'
+      'brief'
+      'day';
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -830,5 +1066,160 @@
 
   .route-summary {
     margin-top: 0.4rem;
+  }
+}
+
+/* --- the crossing on a short or narrow window -------------------------------
+   The crossing is one screen at every size a player uses. The rules above are the
+   comfortable layout; these are the last word when the window is short or narrow, and
+   they restyle the same content: the chart gives up height first, the panel and its
+   heading tighten, and the day's five controls stay visible without opening anything.
+   No copy is removed and no control is hidden except the crossing's zoom, which only
+   repeats what a locator chart of 200 pixels already shows on a phone. */
+
+@media (max-height: 760px) {
+  .journey-panel {
+    padding: 0.65rem 0.75rem;
+  }
+
+  .journey-panel .journey-overview {
+    grid-template-areas:
+      'map brief'
+      'map day';
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 0.4rem 0.6rem;
+  }
+
+  .journey-panel .journey-head .eyebrow {
+    font-size: 0.56rem;
+  }
+
+  .journey-panel .journey-head h2 {
+    margin: 0.02rem 0 0.08rem;
+    font-size: 0.98rem;
+    line-height: 1.15;
+  }
+
+  .journey-panel .journey-route {
+    font-size: 0.72rem;
+    line-height: 1.3;
+  }
+
+  .journey-panel .travel-map svg {
+    max-height: 17vh;
+  }
+
+  .journey-panel .travel-map-note {
+    font-size: 0.6rem;
+  }
+
+  .journey-panel .road-day {
+    margin-top: 0.3rem;
+    padding-top: 0.28rem;
+  }
+
+  .journey-panel .road-day h3 {
+    margin-bottom: 0.22rem;
+    font-size: 0.74rem;
+  }
+
+  .journey-panel .road-day-on {
+    padding: 0.2rem 0.4rem;
+    font-size: 0.78rem;
+  }
+
+  .journey-panel .road-action-grid {
+    margin-top: 0.25rem;
+    gap: 0.25rem;
+  }
+
+  .journey-panel .road-action-grid .btn {
+    padding: 0.2rem 0.35rem;
+    font-size: 0.74rem;
+    gap: 0.05rem;
+  }
+
+  .journey-panel .road-action-grid small {
+    font-size: 0.58rem;
+    line-height: 1.2;
+  }
+
+  .journey-panel .road-day .note {
+    margin-top: 0.2rem;
+    font-size: 0.64rem;
+    line-height: 1.3;
+  }
+
+  .journey-panel .status-fold {
+    margin-top: 0.2rem;
+    font-size: 0.74rem;
+  }
+}
+
+@media (max-width: 620px) {
+  .journey-panel {
+    padding: 0.5rem 0.55rem;
+  }
+
+  .journey-panel .journey-overview {
+    grid-template-areas:
+      'map brief'
+      'day day';
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 0.3rem 0.45rem;
+  }
+
+  .journey-panel .travel-map svg {
+    max-height: 11vh;
+  }
+
+  /* The chart's own header repeats the route the screen's heading already names, and the
+     zoom only magnifies a 170-pixel locator. On a phone both give their rows to the day. */
+  .journey-panel .travel-map-head {
+    display: none;
+  }
+
+  .journey-panel .journey-brief > .survival-strip {
+    display: block;
+    margin: 0;
+    padding: 0.18rem 0.32rem;
+    font-size: 0.62rem;
+    line-height: 1.35;
+  }
+
+  .journey-panel .journey-brief .note {
+    margin-top: 0.15rem;
+    font-size: 0.64rem;
+    line-height: 1.25;
+  }
+
+  /* The pips are a second reading of the number beside them. Narrower, they stay one line
+     and the strip spends its rows on the numbers a reader needs. */
+  .journey-panel .health-block {
+    gap: 0.3rem;
+  }
+
+  .journey-panel .health-pip {
+    width: 0.32rem;
+    height: 0.64rem;
+  }
+
+  .journey-panel .health-bar {
+    gap: 1px;
+  }
+
+  .journey-panel .survival-label,
+  .journey-panel .survival-number,
+  .journey-panel .supply-pair {
+    font-size: 0.6rem;
+  }
+
+  .journey-panel .road-action-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .journey-panel .road-day .note {
+    margin-top: 0.15rem;
+    font-size: 0.62rem;
   }
 }

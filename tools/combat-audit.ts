@@ -275,11 +275,11 @@ else if (
   bad('the pinned fight menu in docs/design/conflict.md drifted from the engine')
 }
 const sceneScreen = readFileSync('src/ui/SceneScreen.tsx', 'utf8')
-if (!sceneScreen.includes('What the ground offers'))
-  bad('the scene screen never names the ground it offers')
+if (!sceneScreen.includes('conflictGroups('))
+  bad('the scene screen never groups the fight menu by reach')
 if (!sceneScreen.includes('fightOptions('))
   bad('the scene screen never asks the engine for the fight menu')
-if (!sceneScreen.includes('enemyStatuses(')) bad('the scene screen never shows the enemy status')
+if (!sceneScreen.includes('conflictFacts(')) bad('the scene screen never shows the enemy status')
 
 if (problems.length > 0) {
   for (const line of problems) process.stdout.write(`combat:audit - ${line}\n`)

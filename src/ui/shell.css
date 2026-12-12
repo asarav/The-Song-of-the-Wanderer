@@ -877,6 +877,17 @@
   }
 }
 
+/* The crossing puts the day, its four choices and its note at the bottom of the panel, so
+   the status band docked 15.5rem up landed squarely on Sail on. Over the crossing it docks
+   under the heading instead: what it reports is read, and the day's five controls stay
+   clear of it at every narrow size. */
+@media (max-width: 52rem) {
+  .game-atlas:has(.journey-panel) .feedback {
+    top: 7rem;
+    bottom: auto;
+  }
+}
+
 @media (max-width: 36rem) {
   .game-atlas .sidebar .where .vitals {
     display: none;
@@ -1038,6 +1049,14 @@
 .stage-scene .scene.conflict,
 .stage-scene .scene.wild-scene {
   overflow-y: auto;
+}
+
+/* A wild place on a town's ground has a drawn plate, not an empty frame (ADR-0090). */
+.stage-scene .scene.wild-scene > .wild-plate-figure {
+  flex: 0 0 auto;
+  width: min(100%, 22rem);
+  height: 9rem;
+  margin: 0.2rem 0 0.9rem;
 }
 
 @media (max-width: 52rem) {

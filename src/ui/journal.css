@@ -77,11 +77,6 @@
   background: inherit;
 }
 
-.journal-panel:focus-visible {
-  outline: 2px solid var(--bronze);
-  outline-offset: 6px;
-}
-
 /* The thread ledger is a master-detail index, not one long list. The left pane is the
    answerable work; the right pane carries the person, the return and the next step. */
 .thread-layout {

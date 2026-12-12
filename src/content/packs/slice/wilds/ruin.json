@@ -3,6 +3,11 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "title": "The ruin by the road",
+  "name": "The ashlar ruin",
+  "geo": {
+    "lon": 36.3,
+    "lat": 34.9
+  },
   "kind": "ruin",
   "actions": ["harvest", "forage"],
   "goods": "good.sibtu-cloth",

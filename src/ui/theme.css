@@ -51,6 +51,29 @@ body {
   color: var(--ink);
 }
 
+/*
+ * The game is not a document (ADR-0091). Prose, headings, labels and the chart do not take
+ * a text selection and do not show an I-beam: a drag across the screen is a drag, not a
+ * highlight, and the pointer stays the arrow the game draws. Only a field a player types in,
+ * and the one thing they may want to copy, keep the text cursor.
+ */
+html,
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}
+
+input,
+textarea,
+select,
+[contenteditable='true'],
+.selectable {
+  -webkit-user-select: text;
+  user-select: text;
+  cursor: auto;
+}
+
 body {
   background-image:
     radial-gradient(circle at 14% 0%, rgba(155, 112, 69, 0.2), transparent 58%),
@@ -877,6 +900,7 @@ body {
 .backdrop-layer {
   position: absolute;
   inset: -5%;
+  background-image: var(--art-src);
   background-position: center;
   background-size: cover;
   opacity: 0;
@@ -886,6 +910,37 @@ body {
 
 .backdrop-layer.is-current {
   opacity: 1;
+}
+
+/* The title shows each painting whole. A blurred copy fills the window behind it,
+   and the painting is contained on top, so no edge is cropped and no strip is left. */
+.backdrop.is-contain .backdrop-layer {
+  inset: 0;
+  background-image: none;
+  animation: none;
+  transform: none;
+}
+
+.backdrop.is-contain .backdrop-layer::before,
+.backdrop.is-contain .backdrop-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.backdrop.is-contain .backdrop-layer::before {
+  /* A dimmed cover copy fills the window without a CSS filter. */
+  background-image: var(--art-src);
+  background-size: cover;
+  opacity: 0.35;
+  transform: scale(1.08);
+}
+
+.backdrop.is-contain .backdrop-layer::after {
+  background-image: var(--art-src);
+  background-size: contain;
 }
 
 @keyframes backdrop-drift {
@@ -1141,7 +1196,10 @@ html {
 /* A destination on the closing card is a door to the quarter you are in. */
 
 .scene-exit-jump {
-  display: inline-block;
+  /* Its own line: beside Continue the dotted label ran into the button, and at 360 px
+     the button's border cut the last word. A block keeps the two controls apart. */
+  display: block;
+  width: fit-content;
   padding: 0;
   border: 0;
   background: none;

@@ -1,0 +1,82 @@
+{
+  "id": "conflict.road.mule-train",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The mule train",
+  "enemy": {
+    "id": "enemy.road.drivers",
+    "name": "Two drivers",
+    "kind": "person",
+    "disposition": "travelers",
+    "body": 2,
+    "wits": 3,
+    "presence": 3,
+    "morale": 3,
+    "condition": 4,
+    "portrait": "art.conflict.traders.portrait"
+  },
+  "bribe": {
+    "silver": 4,
+    "standing": 0,
+    "line": "You put silver on the donkey's pack and step back; they let the matter lie."
+  },
+  "persuade": {
+    "line": "You say the load was never yours to take, and they hear you."
+  },
+  "intimidate": {
+    "line": "You set your feet in the road; the younger man looks at the older one."
+  },
+  "feint": {
+    "line": "You shift toward the donkey; the staff swings at empty air."
+  },
+  "strike": {
+    "line": "You close and drive your shoulder into him."
+  },
+  "sand": {
+    "line": "You kick grit into his eyes."
+  },
+  "ranged": {
+    "line": "You throw a stone from across the road."
+  },
+  "guard": {
+    "line": "You cover and let the staff break against your arm."
+  },
+  "fightArt": "art.conflict.traders.fight",
+  "aftermathArt": "art.conflict.traders.aftermath",
+  "variants": [
+    {
+      "id": "variant.road.mule-train.day",
+      "weight": 1,
+      "title": "The mule train",
+      "text": "Two drivers drop the lead ropes and put themselves between you and the donkeys.",
+      "art": "art.conflict.traders.meet"
+    },
+    {
+      "id": "variant.road.mule-train.spring",
+      "weight": 1,
+      "when": {
+        "season": "season.spring"
+      },
+      "title": "The mule train in spring",
+      "text": "The drivers have lambs on the donkeys and no time to lose them.",
+      "art": "art.conflict.traders.spring",
+      "fightArt": "art.conflict.traders.spring.fight",
+      "aftermathArt": "art.conflict.traders.spring.aftermath"
+    }
+  ],
+  "loot": [
+    {
+      "item": "good.copper",
+      "quantity": 1
+    },
+    {
+      "item": "good.grain",
+      "quantity": 1
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["Ugarit–Emar caravan traffic, general"],
+    "notes": "The drivers are invented. A robbery on the road is a crime against travellers, so drawing on them costs honor."
+  }
+}

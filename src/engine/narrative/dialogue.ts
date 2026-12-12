@@ -7,9 +7,10 @@
  * the scene resumes it.
  */
 
-import { evaluateCondition, pickCargoItem } from '../dsl'
+import { contractTerms, evaluateCondition, pickCargoItem } from '../dsl'
 import { applyEffects } from '../dsl'
 import type { DslContent, Effect } from '../dsl'
+import { clauseReadable, forfeitLine } from '../forfeit'
 import { RngCursor } from '../rng'
 import {
   characterName,
@@ -48,6 +49,34 @@ export interface SceneChoiceView {
   available: boolean
   reason?: string | undefined
   cost?: SceneChoiceCost | undefined
+  /**
+   * What declining the contract this answer takes would forfeit, in the same words the
+   * Record uses. Present only on an answer that offers a contract with a forfeit (C38).
+   */
+  forfeit?: string | undefined
+}
+
+/**
+ * The forfeit an answer would carry, read from the very terms acceptance will use, and from
+ * the one readability rule the Record reads. An answer to a contract already taken prices
+ * nothing, because taking it again changes nothing.
+ */
+function offerForfeit(
+  state: GameState,
+  index: ContentIndex,
+  content: DslContent,
+  effects: readonly Effect[] | undefined,
+): string | undefined {
+  for (const effect of effects ?? []) {
+    if (!('acceptContract' in effect)) continue
+    const id = effect.acceptContract.contract
+    if (state.narrative.contracts.some((record) => record.contract === id)) return undefined
+    const def = index.contracts.get(id)
+    if (!def) return undefined
+    const terms = contractTerms(def, { state, content, rng: new RngCursor(state.rng), events: [] })
+    return forfeitLine(terms?.penalty, clauseReadable(state, index, def.goal.destination))
+  }
+  return undefined
 }
 
 /**
@@ -183,6 +212,7 @@ export function deriveScene(
           ? undefined
           : (choice.unavailableNote ?? 'You cannot follow where this would lead.'),
         cost: choiceCost(choice.effects, index),
+        forfeit: offerForfeit(state, index, content, choice.effects),
       },
     ]
   })

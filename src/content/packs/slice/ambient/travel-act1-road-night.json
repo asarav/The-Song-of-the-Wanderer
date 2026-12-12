@@ -12,7 +12,9 @@
       "route.hattusa-rhodes",
       "route.rhodes-knossos",
       "route.knossos-pylos",
-      "route.pylos-mycenae"
+      "route.pylos-mycenae",
+      "route.ugarit-byblos",
+      "route.ugarit-byblos-sea"
     ]
   },
   "conditions": {

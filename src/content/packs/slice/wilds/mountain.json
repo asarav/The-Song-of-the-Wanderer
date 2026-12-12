@@ -3,6 +3,11 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "title": "The mountain shoulder",
+  "name": "The high pass",
+  "geo": {
+    "lon": 36.6,
+    "lat": 33.9
+  },
   "kind": "mountain",
   "actions": ["mine", "forage"],
   "variants": [

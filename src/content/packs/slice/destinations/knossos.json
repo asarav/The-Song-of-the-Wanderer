@@ -8,11 +8,14 @@
   "art": "art.knossos.hero",
   "region": "region.aegean",
   "intro": "The palace is not one building. It is a worked hill: courts inside courts, stairs that turn back on themselves, storerooms with jars taller than a man, and a throne room that keeps the cold of the earth. \n\nThe administration is Mycenaean now, or the people who write the tablets are. They count sheep, wool, oil and chariot wheels in a script that is legible to a mainland scribe and opaque to everyone else. The old rooms do not care who is counting. In the town below, a wool factor is arguing with a shepherd in two languages and losing in both.",
-  "waterAccess": { "kind": "well", "name": "the wells of the town" },
+  "waterAccess": {
+    "kind": "well",
+    "name": "the wells of the town"
+  },
   "languages": ["lang.mycenean-greek"],
   "mapPosition": {
-    "x": 58.06,
-    "y": 45.94
+    "x": 26.98,
+    "y": 36.55
   },
   "cast": [
     "char.knossos.kore",
@@ -27,7 +30,10 @@
       "kind": "palace",
       "description": "A court with a sacred stone, storerooms behind it, and scribes counting wool by the flock.",
       "actions": ["passage"],
-      "mapPosition": { "x": 50, "y": 34 },
+      "mapPosition": {
+        "x": 50,
+        "y": 34
+      },
       "art": "art.knossos.palace",
       "cast": ["char.knossos.ariadne"]
     },
@@ -37,7 +43,10 @@
       "kind": "market",
       "description": "Wool, oil, wine and pottery, with the palace wall above and the road to the harbor below.",
       "actions": ["trade"],
-      "mapPosition": { "x": 30, "y": 52 },
+      "mapPosition": {
+        "x": 30,
+        "y": 52
+      },
       "art": "art.knossos.market",
       "cast": ["char.knossos.minos"]
     },
@@ -46,7 +55,10 @@
       "name": "The wool rooms",
       "kind": "workshop",
       "description": "Long rooms of loom weights, dyed skeins and counted fleeces. The palace keeps the count and the women keep the work.",
-      "mapPosition": { "x": 66, "y": 48 },
+      "mapPosition": {
+        "x": 66,
+        "y": 48
+      },
       "art": "art.knossos.workshop",
       "cast": ["char.knossos.kore", "char.knossos.phaedra"]
     },
@@ -55,7 +67,10 @@
       "name": "The pillar shrine",
       "kind": "temple",
       "description": "A low room with a painted pillar and a stone bench. The air is cool and smells of oil.",
-      "mapPosition": { "x": 64, "y": 24 },
+      "mapPosition": {
+        "x": 64,
+        "y": 24
+      },
       "art": "art.knossos.shrine"
     }
   ],
@@ -133,5 +148,143 @@
   "geo": {
     "lon": 25.16,
     "lat": 35.3
+  },
+  "localPlan": {
+    "note": "The palace as a worked hill, its central court at the middle of the town.",
+    "wall": [
+      {
+        "x": 16,
+        "y": 66
+      },
+      {
+        "x": 12,
+        "y": 42
+      },
+      {
+        "x": 22,
+        "y": 20
+      },
+      {
+        "x": 44,
+        "y": 10
+      },
+      {
+        "x": 66,
+        "y": 12
+      },
+      {
+        "x": 84,
+        "y": 22
+      },
+      {
+        "x": 90,
+        "y": 44
+      },
+      {
+        "x": 84,
+        "y": 64
+      },
+      {
+        "x": 66,
+        "y": 76
+      },
+      {
+        "x": 40,
+        "y": 78
+      },
+      {
+        "x": 24,
+        "y": 72
+      }
+    ],
+    "citadel": [
+      {
+        "x": 34,
+        "y": 26
+      },
+      {
+        "x": 50,
+        "y": 20
+      },
+      {
+        "x": 66,
+        "y": 24
+      },
+      {
+        "x": 74,
+        "y": 34
+      },
+      {
+        "x": 66,
+        "y": 44
+      },
+      {
+        "x": 48,
+        "y": 46
+      },
+      {
+        "x": 34,
+        "y": 40
+      }
+    ],
+    "streets": [
+      [
+        {
+          "x": 50,
+          "y": 36
+        },
+        {
+          "x": 38,
+          "y": 44
+        },
+        {
+          "x": 30,
+          "y": 52
+        }
+      ],
+      [
+        {
+          "x": 52,
+          "y": 36
+        },
+        {
+          "x": 60,
+          "y": 42
+        },
+        {
+          "x": 66,
+          "y": 48
+        }
+      ],
+      [
+        {
+          "x": 52,
+          "y": 32
+        },
+        {
+          "x": 58,
+          "y": 28
+        },
+        {
+          "x": 64,
+          "y": 24
+        }
+      ],
+      [
+        {
+          "x": 48,
+          "y": 40
+        },
+        {
+          "x": 46,
+          "y": 56
+        },
+        {
+          "x": 44,
+          "y": 70
+        }
+      ]
+    ],
+    "towers": 14
   }
 }

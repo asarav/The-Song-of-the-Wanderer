@@ -237,7 +237,10 @@ const scenarios = [
   'slice-yard-watch',
 ]
 
-describe('authored scenarios', () => {
+// Every generated case replays a scenario against the whole pack. Under the coverage gate
+// this file runs beside three other gates and a cold replay passed the 30 s limit now and
+// then; the work is real and a slow replay is not a failing one.
+describe('authored scenarios', { timeout: 90_000 }, () => {
   it('runs every checked-in scenario fixture exactly once', () => {
     const fixtures = readdirSync(new URL('../src/engine/scenarios/', import.meta.url))
       .filter((name) => name.endsWith('.json'))

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 import { findBritishSpellings, findMetaNotes } from './copyRules'
-import { deedKindLabel, placeKindLabel } from './labels'
+import { deedKindLabel, exploreQuoteLine, placeKindLabel } from './labels'
 import { readUiCss, readUiSource } from './sourceText'
 
 /**
@@ -141,10 +141,9 @@ describe('interface copy', () => {
     )
     expect(unknownBranch).toContain('map-region fog')
     expect(unknownBranch).not.toContain('map-fog-hatch')
-    expect(shipped).toMatch(
-      /if \(region\.id === places\.find\(\(place\) => place\.current\)\?\.regionId\) return null/,
-    )
-    expect(shipped).toContain('fontSize={regionLabelSize(name, region.radius)}')
+    expect(shipped).toMatch(/if \(region\.id === currentPlace\?\.regionId\) return null/)
+    expect(shipped).toContain('const size = regionLabelSize(name, region.radius)')
+    expect(shipped).toContain('fontSize={size}')
   })
 
   it('never prints a raw content id', () => {
@@ -177,5 +176,44 @@ describe('interface copy', () => {
 
   it('catches a note about the drawing when one is present', () => {
     expect(findMetaNotes('Footprints are a sketch of a quarter.')).toEqual(['"sketch of"'])
+  })
+})
+
+describe('the plan a mark shows', () => {
+  const plan = {
+    days: 5,
+    landfall: 'Byblos',
+    food: 2,
+    water: 4,
+    grain: 0,
+    shortFood: 0,
+    shortWater: 0,
+    fare: 0,
+  }
+
+  it('names the days, the food and the water of a passage', () => {
+    expect(exploreQuoteLine(plan)).toBe('5 days to Byblos · 2 food, 4 water')
+  })
+
+  it('names the fare the crossing takes at the rail', () => {
+    expect(exploreQuoteLine({ ...plan, fare: 8 })).toBe(
+      '5 days to Byblos · 2 food, 4 water, 8 shekels',
+    )
+  })
+
+  it('names what is short before the traveller leaves', () => {
+    expect(exploreQuoteLine({ ...plan, shortFood: 1, shortWater: 2 })).toBe(
+      '5 days to Byblos · 2 food, 4 water · short 1 food and 2 water',
+    )
+  })
+
+  it('says where the food comes from when grain is opened', () => {
+    expect(exploreQuoteLine({ ...plan, grain: 1 })).toBe(
+      '5 days to Byblos · 2 food (1 from grain), 4 water',
+    )
+  })
+
+  it('says plainly when a way is closed', () => {
+    expect(exploreQuoteLine({ ...plan, days: null, landfall: null })).toBe('no way')
   })
 })

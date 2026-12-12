@@ -66,6 +66,8 @@ export const DEED_KINDS = [
   'refused',
   'learned',
   'preserved',
+  'assaulted',
+  'defended',
   'betrayed',
   'stole',
   'robbed',

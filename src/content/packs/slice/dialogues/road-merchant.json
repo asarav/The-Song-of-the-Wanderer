@@ -1,0 +1,186 @@
+{
+  "id": "dlg.road.merchant",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "start": "meet",
+  "nodes": {
+    "meet": {
+      "text": "A mule train has stopped where the road widens: four donkeys, red wool bales, a jar of grain and a copper ingot slung on a carrying pole. The two drivers watch you come and do not move out of the way.\n\n\"You are going the other way,\" the older one says. \"Or you would be behind us.\"",
+      "beatArt": ["art.conflict.traders.meet", "art.good.copper"],
+      "choices": [
+        {
+          "text": "Buy the copper by weight. Seven shekels.",
+          "conditions": {
+            "moneyAtLeast": 7
+          },
+          "unavailableNote": "You do not have seven shekels on you.",
+          "effects": [
+            {
+              "money": -7
+            },
+            {
+              "items": {
+                "item": "good.copper",
+                "quantity": 1
+              }
+            },
+            {
+              "deed": {
+                "id": "deed.mule-train-copper",
+                "kind": "traded",
+                "subject": "good.copper",
+                "witnesses": []
+              }
+            },
+            {
+              "faction": {
+                "faction": "faction.ugarit.merchants",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "next": "bought",
+          "id": "merchant-buy-copper",
+          "intent": "cost",
+          "outcome": "Seven shekels change hands. The ingot goes into your load, and the older driver gives you a short nod."
+        },
+        {
+          "text": "Ask which road runs north to the Hittite country.",
+          "effects": [
+            {
+              "unlockRoute": "route.kadesh-hattusa"
+            }
+          ],
+          "next": "told",
+          "id": "merchant-ask-hattusa-road",
+          "intent": "probe",
+          "outcome": "He draws the road in the dust with the butt of his staff: Kadesh first, then the long climb."
+        },
+        {
+          "text": "Ask what they have heard on the road.",
+          "effects": [
+            {
+              "knowledge": {
+                "fact": "coast.lights-are-farmsteads",
+                "source": "told",
+                "reliability": 0.7
+              }
+            },
+            {
+              "journal": {
+                "entry": "journal.slice.rumour"
+              }
+            }
+          ],
+          "next": "news",
+          "id": "merchant-ask-news",
+          "intent": "reveal",
+          "outcome": "They talk over each other about the coast, the tolls and a boat that came in without its cargo."
+        },
+        {
+          "text": "Carry their copper to the Emar market.",
+          "conditions": {
+            "not": {
+              "contractStatus": {
+                "contract": "contract.road.mule-train-copper"
+              }
+            }
+          },
+          "unavailableNote": "You are already carrying their copper, or you have carried it.",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.road.mule-train-copper"
+              }
+            }
+          ],
+          "next": "errand",
+          "id": "merchant-take-copper-errand",
+          "intent": "help",
+          "outcome": "The measure of copper goes into your load. The older driver names Šaggar-abu twice, so you will not forget it."
+        },
+        {
+          "text": "Take the load.",
+          "effects": [
+            {
+              "conflict": {
+                "encounter": "conflict.road.mule-train"
+              }
+            }
+          ],
+          "next": null,
+          "id": "merchant-rob",
+          "intent": "refuse",
+          "outcome": "You put your hand on the nearest pack. The older driver drops the lead rope and steps between you and the donkeys."
+        },
+        {
+          "text": "Walk on.",
+          "next": null,
+          "id": "merchant-leave",
+          "intent": "deflect"
+        }
+      ]
+    },
+    "errand": {
+      "text": "The copper is wrapped in a strip of the same red wool and tied with a knot the older driver does not let you watch him tie. \"Šaggar-abu, in the market at Emar,\" he says. \"He will weigh it and he will pay you. If he asks whose it is, say it came off the Aleppo road and let him work out the rest.\"\n\nThe younger one has already turned the donkeys. The road is going the other way.",
+      "beatArt": ["art.conflict.traders.meet", "art.good.copper"],
+      "choices": [
+        {
+          "text": "Go on.",
+          "next": null,
+          "id": "merchant-errand-on",
+          "intent": "reveal"
+        }
+      ]
+    },
+    "bought": {
+      "text": "The ingot is heavier than it looks. The older driver weighs it once more in his hand before he lets it go.\n\n\"If the yard asks, you paid what I asked,\" he says. \"And I will say the same.\"",
+      "beatArt": ["art.good.copper", "art.travel.passenger"],
+      "choices": [
+        {
+          "text": "Go on.",
+          "next": null,
+          "id": "merchant-bought-on",
+          "intent": "reveal"
+        }
+      ]
+    },
+    "told": {
+      "text": "He draws it in the dust: a line for the Orontes, a longer one for the climb, and a cross where the Hittite road turns north from Kadesh. \"Water at the second fort,\" he says. \"Not at the first. The first one is for soldiers.\"\n\nThe younger driver says nothing. He looks at the second fort on the drawing and then at the road.",
+      "beatArt": ["art.travel.passenger", "art.travel.words"],
+      "choices": [
+        {
+          "text": "Go on.",
+          "next": null,
+          "id": "merchant-told-on",
+          "intent": "reveal"
+        }
+      ]
+    },
+    "news": {
+      "text": "\"The coast road is watched,\" the younger one says. \"A boat came in empty and the harbor wants to know where the cargo went.\" The older one tells him to be quiet, then tells you the same thing more slowly, because it is worth hearing twice.\n\n\"Lamps on the shore are farmsteads,\" he says. \"Not a town. People see a light and think it is a town.\"",
+      "beatArt": ["art.travel.passenger", "art.travel.words"],
+      "choices": [
+        {
+          "text": "Go on.",
+          "next": null,
+          "id": "merchant-news-on",
+          "intent": "reveal"
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["Ugarit–Emar and Ugarit–Kadesh caravan traffic, general"],
+    "notes": "A road meeting with a mule train, written for the slice. The drivers, the copper price and the news are invented; the corridor and the goods are documented in general terms."
+  },
+  "scene": {
+    "goal": "Sell copper, water and word on the road",
+    "obstacle": "Two drivers who must decide what kind of traveller you are",
+    "turn": "The meeting can become a purchase, a lesson, a rumour or a robbery",
+    "stakes": "Your purse, your honor, and the road ahead",
+    "want": "silver"
+  }
+}

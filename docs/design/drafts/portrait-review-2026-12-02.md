@@ -91,7 +91,8 @@ Iphigenia carries a bowl of barley, not a clay figurine, and wears two braids un
 head-band; Shapshu's cloak sits on her shoulders rather than over her head; Baal-yaton's
 bronze ring hangs from his belt, not his hand; Melantho wears a linen tunic under her hide
 apron; Ili and Sido wear sleeveless tunics of fringed linen (the word order had hidden the
-garment form); Agamemnon wears a heavy wool tunic under a chest wrap; Klymene has a
+garment form); the Mycenae gate guard, then called Agamemnon and now Thrason, wears a heavy
+wool tunic under a chest wrap (the name Agamemnon is reserved for a later general); Klymene has a
 head-cloth over her hair; Dorieus carries two keys at the belt.
 
 **One style, one builder.** Style v2 is locked in `tools/art-style.ts` and every prompt is
@@ -127,7 +128,7 @@ not passed.
 | ---------------- | -------------------------------------------------------------------------------------------------------------- |
 | Abiram           | Pass — clothed porter, rope belt, basket of tablets at the hip                                                 |
 | Ada              | Pass                                                                                                           |
-| Agamemnon        | Pass                                                                                                           |
+| Thrason          | Pass                                                                                                           |
 | Ahat-milku       | Pass                                                                                                           |
 | Amat             | Pass                                                                                                           |
 | Amnit            | Pass — regenerated: the horn-like spikes are gone, the balance is wood with clay pans                          |

@@ -8,7 +8,15 @@
  */
 
 import type { RngCursor } from '../rng'
-import { REPUTATION_BANDS, bodyOf, honorAfterDeed, presenceOf, witsOf } from '../state'
+import {
+  REPUTATION_BANDS,
+  bodyOf,
+  honorAfterDeed,
+  presenceOf,
+  sceneFloor,
+  spendHealth,
+  witsOf,
+} from '../state'
 import type { GameState } from '../state'
 import { WILD_KINDS, type WildKind } from '../wild/schema'
 import {
@@ -198,6 +206,9 @@ export function fightRefusal(
   if ((move === 'trip' || move === 'grapple' || move === 'disarm') && state.distance > 0) {
     return 'too far to reach it'
   }
+  // A beast carries nothing to take. The offer is a refusal, so the menu never suggests
+  // a weapon move against a lion.
+  if (move === 'disarm' && def.enemy.disposition === 'animal') return 'it carries no weapon'
   if (move === 'shove' && state.distance === 0) return 'no room to drive it back'
   const setting = fightSetting(def, wild)
   if (move === 'terrain' && !WILD_KINDS.includes(setting as WildKind)) {
@@ -231,7 +242,13 @@ export function fightOptions(
 ): FightOption[] {
   const conflict = ctx.state.narrative.conflict
   if (!conflict) return []
-  return FIGHT_MOVES.map((move) => {
+  // A beast is offered no weapon move at all: the menu is what the traveller can try,
+  // and taking a lion's sword is not one of them.
+  const moves =
+    def.enemy.disposition === 'animal'
+      ? FIGHT_MOVES.filter((move) => move !== 'disarm')
+      : FIGHT_MOVES
+  return moves.map((move) => {
     const reason = fightRefusal(conflict, def, move, bodyOf(ctx.state), wild)
     return {
       move,
@@ -341,6 +358,49 @@ export function bribeCost(def: ConflictDef): { silver: number; standing: number 
   return { silver: def.bribe.silver, standing: def.bribe.standing }
 }
 
+/**
+ * The chance a parley answer works now. A bribe is high but never certain; Presence
+ * and the enemy's wits move it. Persuade uses Presence, Intimidate uses Body.
+ */
+export function parleyChance(
+  ctx: { state: GameState },
+  def: ConflictDef,
+  move: 'bribe' | 'persuade' | 'intimidate',
+): number | null {
+  if (move === 'bribe') {
+    if (!def.bribe) return null
+    return chanceBetween(
+      CONFLICT_ODDS.parley.bribeBase,
+      CONFLICT_ODDS.parley.bribePerPresence * presenceOf(ctx.state) +
+        CONFLICT_ODDS.parley.bribePerEnemyWits * def.enemy.wits,
+    )
+  }
+  if (move === 'persuade') {
+    if (!def.persuade) return null
+    return chanceBetween(
+      CONFLICT_ODDS.parley.persuadeBase,
+      CONFLICT_ODDS.parley.persuadePerPresence * presenceOf(ctx.state) +
+        CONFLICT_ODDS.parley.persuadePerWits * def.enemy.wits,
+    )
+  }
+  if (!def.intimidate) return null
+  return chanceBetween(
+    CONFLICT_ODDS.parley.intimidateBase,
+    CONFLICT_ODDS.parley.intimidatePerBody * bodyOf(ctx.state) +
+      CONFLICT_ODDS.parley.intimidatePerEnemyWits * def.enemy.wits,
+  )
+}
+
+/** The honor deed that drawing on this enemy records, if any. */
+export function conflictHonorDeed(def: ConflictDef): 'assaulted' | 'defended' | null {
+  const disposition =
+    def.enemy.disposition ?? (def.enemy.kind === 'predator' ? 'animal' : 'neutral')
+  // Travelers are under the road's peace: drawing on them is an assault like any other.
+  if (disposition === 'lawful' || disposition === 'travelers') return 'assaulted'
+  if (disposition === 'outlaw') return 'defended'
+  return null
+}
+
 function chanceBetween(base: number, bonus: number): number {
   return Math.min(0.95, Math.max(0.05, base + bonus))
 }
@@ -409,7 +469,12 @@ export function resolveConflictMove(
 ): boolean {
   const conflict = ctx.state.narrative.conflict
   if (!conflict || conflict.ended) return false
-  if (refusalOf(conflict, def, move, standingBand(ctx.state))) return false
+  // The offered list and the resolver must refuse the same things: the body the move
+  // spends its wind on, and the wild ground a terrain move needs, come from the same
+  // context here as in `conflictOffers`.
+  if (refusalOf(conflict, def, move, standingBand(ctx.state), bodyOf(ctx.state), ctx.wild)) {
+    return false
+  }
   if (move === 'bribe' && def.bribe && ctx.state.player.money < def.bribe.silver) return false
 
   conflict.round += 1
@@ -421,10 +486,15 @@ export function resolveConflictMove(
       conflict.ended = { kind: 'routed', peace: true, loot: false }
       return true
     }
+    // A ford that refused once is a ford the traveller has learned: every failed try raises
+    // the odds it gives way next time, so the press can never be a health sink with no end
+    // (C36). `conflict.log` records the tries, so the same save replays the same odds.
+    const tries = conflict.log.filter((move) => move === 'across').length - 1
     const chance = chanceBetween(
       CONFLICT_ODDS.crossing.acrossBase,
       CONFLICT_ODDS.crossing.acrossPerWits * witsOf(ctx.state) -
-        CONFLICT_ODDS.crossing.acrossDanger * def.enemy.body,
+        CONFLICT_ODDS.crossing.acrossDanger * def.enemy.body +
+        Math.max(0, tries) * CONFLICT_ODDS.crossing.acrossRetry,
     )
     if (ctx.state.player.money < def.crossing.acrossCost) return false
     ctx.state.player.money -= def.crossing.acrossCost
@@ -432,29 +502,31 @@ export function resolveConflictMove(
       conflict.ended = { kind: 'routed', peace: true, loot: false }
       return true
     }
-    conflict.fledFailed = true
-    conflict.phase = 'fight'
-    enemyAnswers(ctx, def, conflict)
+    // A river does not pursue. A failed ford costs one health and the scene stays a crossing,
+    // so the next try has the better odds and "Go around" is always open. Before this, a
+    // failed ford opened a fight and the water answered as an enemy, which could spend the
+    // whole health track on one leg (C36).
+    spendHealth(ctx.state, -CONFLICT_ODDS.crossing.acrossFailHealth, sceneFloor(ctx.state))
     return true
   }
 
   if (move === 'bribe' && def.bribe) {
-    ctx.state.player.money -= def.bribe.silver
-    ctx.state.player.honor = honorAfterDeed(ctx.state.player.honor, 'bargained')
-    conflict.ended = { kind: 'routed', peace: true, loot: false }
+    const chance = parleyChance(ctx, def, 'bribe') ?? 0
+    if (ctx.rng.chance('encounters', chance)) {
+      ctx.state.player.money -= def.bribe.silver
+      ctx.state.player.honor = honorAfterDeed(ctx.state.player.honor, 'bargained')
+      conflict.ended = { kind: 'routed', peace: true, loot: false }
+      return true
+    }
+    // A refused purse is not taken. The offer itself ends the talking.
+    beginViolence(ctx)
+    enemyAnswers(ctx, def, conflict)
     return true
   }
 
   if (move === 'persuade' || move === 'intimidate') {
-    const scale =
-      move === 'persuade'
-        ? CONFLICT_ODDS.parley.persuadePerPresence * presenceOf(ctx.state) -
-          CONFLICT_ODDS.parley.persuadePerWits * def.enemy.wits
-        : CONFLICT_ODDS.parley.intimidatePerBody * bodyOf(ctx.state) -
-          CONFLICT_ODDS.parley.intimidatePerEnemyWits * def.enemy.wits
-    const base =
-      move === 'persuade' ? CONFLICT_ODDS.parley.persuadeBase : CONFLICT_ODDS.parley.intimidateBase
-    if (ctx.rng.chance('encounters', chanceBetween(base, scale))) {
+    const chance = parleyChance(ctx, def, move) ?? 0
+    if (ctx.rng.chance('encounters', chance)) {
       conflict.ended = { kind: 'routed', peace: true, loot: false }
       ctx.state.player.honor = honorAfterDeed(ctx.state.player.honor, 'bargained')
       return true
@@ -481,6 +553,8 @@ export function resolveConflictMove(
   }
 
   if (move === 'fight') {
+    const deed = conflictHonorDeed(def)
+    if (deed) ctx.state.player.honor = honorAfterDeed(ctx.state.player.honor, deed)
     beginViolence(ctx)
     enemyAnswers(ctx, def, conflict)
     return true
@@ -497,7 +571,7 @@ export function resolveConflictMove(
     const status = move === 'terrain' ? terrainStatus(def, ctx.wild) : entry.status
     if (status) conflict.log.push(`status:${status}:${conflict.round}`)
   } else if (entry.failHealth > 0) {
-    ctx.state.player.health = Math.max(0, ctx.state.player.health - entry.failHealth)
+    spendHealth(ctx.state, -entry.failHealth, sceneFloor(ctx.state))
   }
   if (entry.cooldown > 0) conflict.log.push(`fight:${move}:${conflict.round}`)
   if (conflict.morale === 0 || conflict.condition === 0) {
@@ -554,10 +628,9 @@ export function enemyAnswers(ctx: ConflictContext, def: ConflictDef, state: Conf
     return
   }
   if (behaviour === 'attacks') {
-    ctx.state.player.health = Math.max(
-      0,
-      ctx.state.player.health - CONFLICT_ODDS.enemy.attackDamage,
-    )
+    // A fight leaves the traveller at 1 health on Gentle and Wanderer: beaten, not dead, and
+    // never walking on at nothing (C35). Perilous keeps its zero (ADR-0016).
+    spendHealth(ctx.state, -CONFLICT_ODDS.enemy.attackDamage, sceneFloor(ctx.state))
     return
   }
   if (behaviour === 'begs') {

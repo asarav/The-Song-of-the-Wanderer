@@ -489,11 +489,15 @@ async function resetApp(cdp: Cdp, base: string): Promise<void> {
 async function startJourney(cdp: Cdp): Promise<void> {
   if (!(await appClickText(cdp, 'Begin a journey')))
     throw new Error('the title offered no Begin button')
-  for (let guard = 0; guard < 40; guard += 1) {
+  for (let guard = 0; guard < 60; guard += 1) {
     // The prologue and its art mount together. Let a mounted image finish before
     // clicking through, or the navigation aborts an in-flight request.
     await appSettleImages(cdp)
     if (await appExists(cdp, 'form')) break
+    // One beat of the prologue asks an early question and will not advance until it is
+    // answered. Either answer walks the same beats, so the run takes the first and never
+    // depends on the wording.
+    if (await appClick(cdp, '.prologue-choice .btn')) continue
     if (await appClickText(cdp, 'Continue')) continue
     if (await appClickText(cdp, 'Step ashore')) continue
     await sleep(50)

@@ -11,10 +11,10 @@
   "destinations": ["dest.cyprus"],
   "routes": ["route.ugarit-cyprus"],
   "mapPosition": {
-    "x": 26,
-    "y": 44
+    "x": 32.19,
+    "y": 36.67
   },
-  "mapRadius": 16,
+  "mapRadius": 4,
   "provenance": {
     "confidence": "strongly-supported",
     "sources": ["Late Cypriot material culture, general"],

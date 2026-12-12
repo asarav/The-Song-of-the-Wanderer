@@ -9,6 +9,12 @@ status: draft
 
 Scope of this pass: [`README.md`](README.md) in this folder.
 
+> **Dating caveat (2026-12-12, M9l).** The palace and its Linear B archive belong to the
+> century before Act I. The final destruction is dated c. 1370–1350 BCE, though the date is
+> debated. By c. 1230 BCE Knossos is a town around a ruin with a local lord, not a working
+> palace. Any palace scene must be a memory, a ruin or a place of old clay; no scene may show a
+> living palace archive. The claim carries `unresolved` where the sources disagree.
+
 ## 1. People and social roles
 
 | Role                             | Attested?     | Notes                                                                           |

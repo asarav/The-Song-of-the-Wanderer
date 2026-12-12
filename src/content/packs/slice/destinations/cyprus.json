@@ -10,28 +10,61 @@
   "beatArt": ["art.cyprus.arrival", "art.cyprus.yard", "art.cyprus.shipti", "art.cyprus.smithy"],
   "intro": "The harbor is smaller than Ugarit's and busier in a different way. Nobody is writing down the copper.\n\nCopper sits in the yard in stacks, dull where it has cooled. A woman splits ingots with a wedge and a boy carries the pieces. The houses are stone at the base and mud above, roofs of reed and earth, and the light off the white walls is a physical thing you have to turn away from.\n\nPeople speak to each other in a tongue you cannot follow. They speak to you in Akkadian, slowly, and then in gestures, and then — a clay tablet held up, a mark traced with a thumb — in a kind of writing that is not cuneiform and that nobody here will read aloud for you.\n\nThe wind is steady. Everything smells of the workshop and the sea at once.",
   "cultures": ["culture.cyprus.harbour"],
-  "waterAccess": { "kind": "spring", "name": "the spring behind the landing" },
+  "waterAccess": {
+    "kind": "spring",
+    "name": "the spring behind the landing"
+  },
   "languages": ["lang.cypriot", "lang.akkadian"],
   "currency": "currency.copper-cyprus",
   "mapPosition": {
-    "x": 71.67,
-    "y": 46.38
+    "x": 32.42,
+    "y": 36.71
   },
   "localMap": {
     "water": {
       "kind": "sea",
       "name": "The sea below the Cypriot landing",
       "shape": [
-        { "x": 0, "y": 82 },
-        { "x": 20, "y": 80 },
-        { "x": 42, "y": 84 },
-        { "x": 64, "y": 82 },
-        { "x": 86, "y": 86 },
-        { "x": 108, "y": 83 },
-        { "x": 130, "y": 87 },
-        { "x": 150, "y": 84 },
-        { "x": 150, "y": 100 },
-        { "x": 0, "y": 100 }
+        {
+          "x": 0,
+          "y": 82
+        },
+        {
+          "x": 20,
+          "y": 80
+        },
+        {
+          "x": 42,
+          "y": 84
+        },
+        {
+          "x": 64,
+          "y": 82
+        },
+        {
+          "x": 86,
+          "y": 86
+        },
+        {
+          "x": 108,
+          "y": 83
+        },
+        {
+          "x": 130,
+          "y": 87
+        },
+        {
+          "x": 150,
+          "y": 84
+        },
+        {
+          "x": 150,
+          "y": 100
+        },
+        {
+          "x": 0,
+          "y": 100
+        }
       ]
     }
   },
@@ -225,5 +258,113 @@
   "geo": {
     "lon": 33.87,
     "lat": 35.16
+  },
+  "localPlan": {
+    "note": "A harbor town on its bay, the smithy uphill and the inn by the north gate.",
+    "wall": [
+      {
+        "x": 16,
+        "y": 66
+      },
+      {
+        "x": 18,
+        "y": 40
+      },
+      {
+        "x": 28,
+        "y": 20
+      },
+      {
+        "x": 48,
+        "y": 10
+      },
+      {
+        "x": 70,
+        "y": 12
+      },
+      {
+        "x": 84,
+        "y": 24
+      },
+      {
+        "x": 86,
+        "y": 46
+      },
+      {
+        "x": 80,
+        "y": 62
+      },
+      {
+        "x": 64,
+        "y": 72
+      },
+      {
+        "x": 42,
+        "y": 74
+      },
+      {
+        "x": 26,
+        "y": 72
+      }
+    ],
+    "mole": [
+      {
+        "x": 6,
+        "y": 88
+      },
+      {
+        "x": 24,
+        "y": 84
+      },
+      {
+        "x": 44,
+        "y": 88
+      }
+    ],
+    "streets": [
+      [
+        {
+          "x": 54,
+          "y": 42
+        },
+        {
+          "x": 42,
+          "y": 60
+        },
+        {
+          "x": 30,
+          "y": 80
+        }
+      ],
+      [
+        {
+          "x": 54,
+          "y": 40
+        },
+        {
+          "x": 58,
+          "y": 28
+        },
+        {
+          "x": 62,
+          "y": 16
+        }
+      ],
+      [
+        {
+          "x": 56,
+          "y": 42
+        },
+        {
+          "x": 66,
+          "y": 46
+        },
+        {
+          "x": 76,
+          "y": 50
+        }
+      ]
+    ],
+    "towers": 12
   }
 }

@@ -24,6 +24,8 @@ confused in the same breath.
 - `07-player.md` — the reader every scene is written for: what they know, what they do not, and the reader test.
 - `02-protagonist.md` — the traveler, the mystery ladder, and what is never explained.
 - `03-acts.md` — the act structure, the thematic spine, and the intended emotional arc.
+- `threads-and-climaxes.md` — the five thread sizes, the eleven rules an act obeys, the main
+  thread of each act, and the fixed history each one sits in.
 - `stakes-and-provisioning.md` — what the player is risking, and what it costs to go on.
 
 ## Cast and places
@@ -31,7 +33,8 @@ confused in the same breath.
 - `cast-threads.md` — each recurring character's want, pressure and through-line.
 - `characters/` — one brief per authored character, from the character template.
 - `dossiers/` — one dossier per destination, from the destination template.
-- `act-one-dossier.md` — the Act I wants, costs, unknowns and where each is surfaced.
+- `act-one-dossier.md` — the Act I wants, costs, unknowns and where each is surfaced; and
+  the rulers, past wars and noble claims its copy may name.
 - `cast.json` — the cast summary the generated design tables are built from.
 - `canon/facts.json` — the machine-checked facts the timeline, content and docs agree on.
 

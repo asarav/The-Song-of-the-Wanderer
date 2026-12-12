@@ -44,6 +44,10 @@ describe('the authored honor hook', () => {
     state = deed.state
     expect(deed.events.some((entry) => entry.event.type === 'HonorDeed')).toBe(true)
     expect(state.player.honor).toBeGreaterThan(0)
+    // The good turn is a record a player can read, not only a score (C34).
+    expect(state.player.deeds).toContainEqual(
+      expect.objectContaining({ id: 'deed.honor.help.stranger', kind: 'helped' }),
+    )
     expect(state.narrative.pending).toBeNull()
 
     const before = state.player.money

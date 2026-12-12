@@ -284,7 +284,7 @@ const bandTypes = Object.entries(artBands.types ?? {})
 const bandKeys = ['meanS', 'paintedS90', 'meanV', 'paper', 'warm', 'cool', 'edge']
 const artBandsOk =
   bandTypes.length === 6 &&
-  Object.keys(artSceneTypes.plates ?? {}).length === 265 &&
+  Object.keys(artSceneTypes.plates ?? {}).length === 293 &&
   bandTypes.every(
     ([, type]) =>
       (type.count ?? 0) > 0 &&

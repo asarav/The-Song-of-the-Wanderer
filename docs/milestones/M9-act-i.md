@@ -5,6 +5,11 @@ current evidence are M9d–M9h; M10 is the next milestone. The task table and Ga
 below are a historical record. The paused fixed-stop M9-T08 session was retired with
 M9b and is not open work; Plan v12 evidence is `docs/playtests/plan-v12-verification.md`.
 
+**Reopened 2026-12-12 (ADR-0094):** the act has no main thread and ends on an invented
+question at the Lion Gate. `M9j` (`docs/milestones/M9j-act-one-main-thread.md`) reworks the
+climax around the grain reckoning. Nothing in the closed record below is changed, and the
+shipped curtain still ends the act until M9j is built.
+
 **Wave 2 (historical) · follows M8b · Depends on:** M8b (automated pass complete; human
 sign-off deferred) and the M8c foundation pass
 **Architecture:** `docs/design/ways-through.md`, ADR-0040, ADR-0041, ADR-0044,

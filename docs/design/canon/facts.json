@@ -26,6 +26,7 @@
     {
       "id": "coast.lights-are-farmsteads",
       "taughtBy": [
+        "dlg.road.merchant:meet",
         "dlg.road.quiet:night-watch"
       ]
     },

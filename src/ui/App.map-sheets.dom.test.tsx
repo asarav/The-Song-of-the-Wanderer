@@ -234,7 +234,7 @@ describe('the empty Roads sheet', () => {
     state.knowledge.knownRoutes = []
     useGameStore.setState({ state, screen: 'map' })
     render(<Roads onClose={() => undefined} />)
-    expect(screen.getByText(/Ask Tiro, the shipmaster, at the harbor/)).toBeTruthy()
+    expect(screen.getByText(/Ask a shipmaster, a gate clerk or a traveler/)).toBeTruthy()
   })
 })
 

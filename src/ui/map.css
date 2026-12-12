@@ -110,6 +110,9 @@
   stroke: var(--bronze);
   stroke-width: 0.55;
   stroke-dasharray: 1.4 1.1;
+  /* A ring is a drawing, not a handle: a hand reaching for the port next door lands on the
+     small disc below, not on a circle three units wide. */
+  pointer-events: none;
 }
 
 .map-place-target.selected {
@@ -700,9 +703,17 @@
   stroke-linejoin: round;
 }
 
+/* The fog layer is blurred as a whole (`map-fog-soft`), so its edge is a haze and the
+   speckles stay a texture rather than a row of tiles. */
 .map-fog-cell {
   fill: url(#map-fog);
-  opacity: 0.24;
+  /* Each cell sits beside its neighbour with a shared edge. Antialiasing paints that edge
+     a shade lighter than either cell, so a fine grid reads as graph paper over the whole
+     chart. Crisp edges tile the cells seamlessly and leave the haze smooth. */
+  shape-rendering: crispEdges;
+  /* Opaque: unlearned ground is fog, not a dimmed map. A player must not read India or
+     China off the chart before travelling there. */
+  opacity: 1;
   pointer-events: none;
 }
 
@@ -713,11 +724,13 @@
 
 .map-mark-target:focus-visible {
   outline: none;
-  /* The target exists only over the fogged chart, which is dark: the dark ink that reads on
-     the parchment quarter is 1.2:1 there. The light chart ink reads on it, and the dashed
-     frame below puts the cue where the player is looking. */
+  /* The dashed frame below is the cue a player sees. The target itself gains the same ink as
+     a non-scaling stroke, so the gate can read the cue on the stop rather than on an ancestor:
+     a stroke in chart units would paint a forty-pixel band at 300%, and `non-scaling-stroke`
+     keeps it a few pixels at every zoom (ADR-0091). */
   stroke: var(--chart-ink);
-  stroke-width: 2px;
+  stroke-width: 6;
+  stroke-dasharray: 4 3;
   vector-effect: non-scaling-stroke;
 }
 
@@ -845,12 +858,16 @@
 }
 
 .map-route-casing {
+  /* A polyline fills its own closing edge when no fill is named, and a three-point
+     route closes into a black wedge over the sea. */
+  fill: none;
   stroke: rgba(247, 241, 226, 0.9);
   stroke-width: 2.5;
   stroke-linecap: round;
 }
 
 .map-route {
+  fill: none;
   stroke: var(--bronze);
   stroke-width: 1.1;
   stroke-linecap: round;
@@ -878,6 +895,7 @@
   stroke: rgba(138, 90, 43, 0.6);
   stroke-width: 0.55;
   stroke-dasharray: 0.9 1.3;
+  pointer-events: none;
 }
 
 .map-place-shadow,
@@ -1227,7 +1245,7 @@
 .map-travel-route-casing {
   fill: none;
   stroke: rgba(81, 65, 42, 0.4);
-  stroke-width: 5;
+  stroke-width: 2.6px;
   stroke-linecap: round;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
@@ -1236,8 +1254,8 @@
 .map-travel-route {
   fill: none;
   stroke: var(--gold);
-  stroke-width: 3;
-  stroke-dasharray: 7 5;
+  stroke-width: 1.5px;
+  stroke-dasharray: 3.5px 2.5px;
   stroke-linecap: round;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
@@ -1246,7 +1264,7 @@
 .map-travel-stop circle {
   fill: var(--parchment);
   stroke: var(--bronze);
-  stroke-width: 1.5;
+  stroke-width: 1.5px;
   vector-effect: non-scaling-stroke;
 }
 
@@ -1257,35 +1275,35 @@
 .map-travel-stop.next circle {
   fill: var(--gold);
   stroke: var(--ink);
-  stroke-width: 2;
+  stroke-width: 2px;
 }
 
 .map-travel-stop.next .map-travel-next-ring {
   fill: none;
   stroke: var(--ink);
-  stroke-width: 1.5;
-  stroke-dasharray: 2 1.6;
+  stroke-width: 1.5px;
+  stroke-dasharray: 2px 1.6px;
   vector-effect: non-scaling-stroke;
 }
 
 .map-travel-origin {
   fill: var(--parchment);
   stroke: var(--ink);
-  stroke-width: 2;
+  stroke-width: 2px;
   vector-effect: non-scaling-stroke;
 }
 
 .map-travel-destination-ring {
   fill: var(--parchment);
   stroke: var(--ink);
-  stroke-width: 2;
+  stroke-width: 2px;
   vector-effect: non-scaling-stroke;
 }
 
 .map-travel-destination {
   fill: var(--gold);
   stroke: var(--ink);
-  stroke-width: 1;
+  stroke-width: 1px;
   vector-effect: non-scaling-stroke;
 }
 
@@ -1295,8 +1313,10 @@
 
 .map-travel-marker {
   fill: var(--ink);
-  stroke: var(--parchment);
-  stroke-width: 2;
+  /* The sheet's cream, not `--parchment`: on this surface that name is the panel's
+     near-black, and the ring round the traveller disappeared into his own dot. */
+  stroke: #f7f1e2;
+  stroke-width: 2px;
   vector-effect: non-scaling-stroke;
 }
 
@@ -1502,6 +1522,57 @@
     system-ui,
     sans-serif;
   letter-spacing: 0.08em;
+}
+
+/* The two presses of a passage: mark the point, read the plan, then leave. The panel
+   stacks the reading and its buttons so neither covers the other. */
+.map-mode-wrap {
+  position: absolute;
+  z-index: 8;
+  top: 5.3rem;
+  right: var(--chart-gap);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+}
+
+.map-mode-wrap .map-mode {
+  position: static;
+  max-width: 32rem;
+}
+
+/* Each way is its own row, so a shortfall never breaks in the middle of its numbers. */
+.map-mode-way {
+  display: block;
+}
+
+.map-mode-way + .map-mode-way {
+  margin-top: 0.15rem;
+}
+
+.map-mode-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.map-mode-actions .map-tool {
+  padding: 0 0.55rem;
+  min-height: 1.9rem;
+  background: var(--chart-panel);
+  color: var(--chart-gold);
+  border: 1px solid rgba(214, 190, 141, 0.4);
+  font:
+    0.6rem 'Trebuchet MS',
+    system-ui,
+    sans-serif;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.map-mode-actions .map-go:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 
 .map-footer {
@@ -2404,8 +2475,21 @@
 @media (max-width: 52rem) {
   .map-inspector-figure {
     grid-area: figure;
+    /* A square plate, not a plate at its natural height: unconstrained, a picture draws
+       at 460 px, blows the card open and pushes the reading out of its clipped box. */
     align-self: start;
     margin: 0;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 52rem) {
+  .map-inspector-figure .art-plate,
+  .map-inspector-figure svg,
+  .map-inspector-figure .map-inspector-fallback {
+    width: 4.6rem;
+    height: 4.6rem;
+    object-fit: cover;
   }
 }
 
@@ -2419,7 +2503,7 @@
   .map-inspector-text {
     grid-area: text;
     font-size: 0.72rem;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 3;
   }
 }
 
@@ -2443,6 +2527,15 @@
 
 .map-world.has-reading .map-inspector {
   display: flex;
+}
+
+/* The world chart's reading is a column on every width, but the quarter's is the compact
+   card below 52rem. The section carries both scales, so the card has to win back its grid
+   from the world rule above, which is more specific than a bare media rule. */
+@media (max-width: 52rem) {
+  .map-world.has-reading:has(.map-canvas-local) .map-inspector {
+    display: grid;
+  }
 }
 
 .map-canvas-local .map-frame {
@@ -2498,15 +2591,11 @@
 }
 
 .map-fog-ground {
-  fill: rgba(30, 42, 36, 0.45);
+  fill: #1a231f;
 }
 
 .map-fog-speck {
-  fill: rgba(239, 229, 204, 0.24);
-}
-
-.map-fog-cell {
-  opacity: 0.66;
+  fill: rgba(232, 222, 198, 0.18);
 }
 
 .map-region.fog {
@@ -2669,12 +2758,263 @@
   font-size: calc(1.3px * var(--world-label-inverse, 1));
 }
 
+/* --- line work keeps its weight on screen at every zoom --------------------
+   A chart stroke is written in chart units, and a chart unit is a hundred pixels at
+   1280%. The weight of a stroke at Fit is therefore multiplied by the zoom: the road
+   casing becomes a cream band wider than the strait it crosses, the coast a black band
+   that covers the shore it describes, and the hills, the water and the shore under them
+   are gone. A player cannot read a gap between two places, or judge a road.
+
+   Every line here is a sign, not ground. `non-scaling-stroke` paints it in the space of
+   the frame instead of the chart, so one stroke is the same width at Fit, at 300% and at
+   1300%. The numbers are the width each line has at Fit, in pixels (chart units × about
+   4.2, the scale of the sheet at Fit), so the sheet looks the same at Fit as it always
+   did. Dashes are listed in the same space. */
+/* The world chart's tiles stay in chart units, as they always were, so their strokes are
+   px in the frame's space like every other line here. */
+.map-canvas-world .map-grid-line {
+  stroke-width: 1.7px;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-canvas-world .map-sea-line {
+  stroke-width: 1.3px;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-canvas-world .map-land {
+  stroke-width: 1.3px;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-canvas-world .map-terrain {
+  stroke-width: 0.8px;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-canvas-world .map-lake-natural {
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-canvas-world .map-road-natural {
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-canvas-world .map-border-natural {
+  stroke-width: 1.1px;
+  stroke-dasharray: 5.9px 4.6px;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-canvas-world .map-river-natural {
+  stroke-width: 1.3px;
+  vector-effect: non-scaling-stroke;
+}
+
+/* The bank is the wide pale halo under a river: written in chart units it is a white
+   road of its own at 1300%, and it hides the water it runs beside. */
+.map-canvas-world .map-river-bank {
+  stroke-width: 8.8px;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-canvas-world .map-mountains-back {
+  stroke-width: 6.1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-canvas-world .map-mountains {
+  stroke-width: 2.3px;
+  vector-effect: non-scaling-stroke;
+}
+
+/* A region edge marks where knowledge stops, so it stays a dotted line and not a rope
+   of dashes across the sheet. */
+.map-canvas-world .map-region.fog {
+  stroke-width: 2.5px;
+  stroke-dasharray: 6.7px 8.4px;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-canvas-world .map-route-casing {
+  stroke-width: 5.2px;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-canvas-world .map-route {
+  stroke-width: 2.3px;
+  stroke-dasharray: 5px 3px;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-canvas-world .map-route.closed {
+  stroke-width: 1.9px;
+  stroke-dasharray: 2.1px 4.2px;
+  vector-effect: non-scaling-stroke;
+}
+
+/* The crossing's own chart is a small sheet, and the same rule holds there: a coast, a
+   river and a road keep one weight whether the panel is wide or narrow. Its tiles stay in
+   chart units, as they always were, so their strokes are px in the frame's space too. */
+.travel-map .map-grid-line {
+  stroke-width: 1.4px;
+  vector-effect: non-scaling-stroke;
+}
+
+.travel-map .map-sea-line {
+  stroke-width: 1.2px;
+  vector-effect: non-scaling-stroke;
+}
+
+/* A road journey is read close up, so its tiles take the inverse zoom and keep the size
+   they have at Fit. A tile stroke is then written in tile units: a px stroke inside a
+   scaled tile paints a tenth of a pixel, and the sea loses its waves. */
+.travel-map .map-tiles-fit .map-grid-line {
+  stroke-width: 0.4;
+}
+
+.travel-map .map-tiles-fit .map-sea-line {
+  stroke-width: 0.3;
+}
+
+.travel-map .map-land {
+  stroke-width: 1.2px;
+  vector-effect: non-scaling-stroke;
+}
+
+.travel-map .map-terrain {
+  stroke-width: 0.8px;
+  vector-effect: non-scaling-stroke;
+}
+
+.travel-map .map-lake-natural {
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.travel-map .map-road-natural {
+  stroke-width: 1.4px;
+  vector-effect: non-scaling-stroke;
+}
+
+.travel-map .map-border-natural {
+  stroke-width: 1px;
+  stroke-dasharray: 5px 4px;
+  vector-effect: non-scaling-stroke;
+}
+
+.travel-map .map-river-natural {
+  stroke-width: 1.2px;
+  vector-effect: non-scaling-stroke;
+}
+
+.travel-map .map-river-bank {
+  stroke-width: 8px;
+  vector-effect: non-scaling-stroke;
+}
+
+.travel-map .map-mountains-back {
+  stroke-width: 5.8px;
+  vector-effect: non-scaling-stroke;
+}
+
+.travel-map .map-mountains {
+  stroke-width: 2.2px;
+  vector-effect: non-scaling-stroke;
+}
+
+/* The crossing's dots stand on a chart, not on the panel. `--parchment` on this surface
+   is the panel's own near-black (#1a1917), so a dot filled with it is a black disc forty
+   pixels across that covers the coast and the water it marks. The cream of the sheet is
+   written here, and the two states that carry a colour keep it. */
+.travel-map .map-travel-stop circle {
+  fill: #f7f1e2;
+}
+
+.travel-map .map-travel-origin {
+  fill: #f7f1e2;
+}
+
+.travel-map .map-travel-destination-ring {
+  fill: #f7f1e2;
+}
+
+.travel-map .map-travel-stop.passed circle {
+  fill: var(--bronze);
+}
+
+.travel-map .map-travel-stop.next circle {
+  fill: var(--gold);
+}
+
+/* The quarter's own plan. A street is a sign too: drawn in town units it is a white band
+   a whole block wide once the frame is wide and short, and the lanes, yards and buildings
+   it runs between are gone. These are the weights the plan has at its usual frame. */
+.map-canvas-local .map-local-boundary {
+  stroke-width: 3px;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-canvas-local .map-local-wall {
+  stroke-width: 6px;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-canvas-local .map-local-inner-wall {
+  stroke-width: 4.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-canvas-local .map-local-road-edge {
+  stroke-width: 14px;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-canvas-local .map-local-road {
+  stroke-width: 8px;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-canvas-local .map-street {
+  stroke-width: 12px;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-canvas-local .map-street-line {
+  stroke-width: 1.4px;
+  stroke-dasharray: 3px 7px;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-canvas-local .map-local-water-body {
+  stroke-width: 3px;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-canvas-local .map-local-water-shore {
+  stroke-width: 4px;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-canvas-local .map-local-mole-edge {
+  stroke-width: 4px;
+  vector-effect: non-scaling-stroke;
+}
+
+/* The type keeps its size on screen, so its halo and letter spacing must be written in
+   the same inverse units. A fixed stroke would swell into a pale block at 200% and up. */
 .map-canvas-world .map-label,
 .map-canvas-world .map-kind,
 .map-canvas-world .map-you,
 .map-canvas-world .map-region-label,
 .map-canvas-world .map-route-label {
-  stroke-width: 0.38;
+  stroke-width: calc(0.38px * var(--world-label-inverse, 1));
+}
+
+.map-canvas-world .map-you {
+  letter-spacing: calc(0.2px * var(--world-label-inverse, 1));
 }
 
 .map-canvas-local .map-frame-label,
@@ -2712,6 +3052,69 @@
     left: 0.55rem;
     max-height: 10rem;
     overflow: hidden;
+  }
+}
+
+/* In the bottom bar the reading is the same card as the quarter's: a square picture on the
+   left, head, title, reading and hint on the right. As a flex column the picture took a row
+   of its own and a reading of more than two lines ran past the bottom of the 10rem bar. */
+@media (max-width: 64rem) {
+  .map-world:has(.map-canvas-world) .map-inspector,
+  .map-world:has(.map-canvas-world) .map-inspector.side-left {
+    display: grid;
+    grid-template-areas:
+      'figure head'
+      'figure title'
+      'figure text'
+      'figure trade'
+      'figure hint';
+    grid-template-columns: 4.6rem minmax(0, 1fr);
+    gap: 0.15rem 0.7rem;
+    align-content: start;
+  }
+
+  .map-world:has(.map-canvas-world) .map-inspector-head {
+    grid-area: head;
+  }
+
+  .map-world:has(.map-canvas-world) .map-inspector h3 {
+    grid-area: title;
+    margin: 0.08rem 0;
+  }
+
+  .map-world:has(.map-canvas-world) .map-inspector-figure {
+    grid-area: figure;
+    align-self: start;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .map-world:has(.map-canvas-world) .map-inspector-figure figcaption {
+    display: none;
+  }
+
+  .map-world:has(.map-canvas-world) .map-inspector-figure .art-plate,
+  .map-world:has(.map-canvas-world) .map-inspector-figure svg,
+  .map-world:has(.map-canvas-world) .map-inspector-fallback {
+    width: 4.6rem;
+    height: 4.6rem;
+    object-fit: cover;
+  }
+
+  .map-world:has(.map-canvas-world) .map-inspector-text {
+    grid-area: text;
+    font-size: 0.72rem;
+    -webkit-line-clamp: 3;
+  }
+
+  .map-world:has(.map-canvas-world) .map-inspector-trade {
+    grid-area: trade;
+  }
+
+  .map-world:has(.map-canvas-world) .map-inspector-hint {
+    grid-area: hint;
+    margin-top: 0.15rem;
+    padding-top: 0.4rem;
   }
 }
 
@@ -3104,4 +3507,907 @@
 
 .map-sea-light {
   stop-color: var(--map-sea-light);
+}
+
+/* --- the quarter's light (2026-12-10) ---------------------------------------
+   A local map is not a diagram of flat fills. The ground takes one soft highlight
+   and a darker rim, the water a sheen, and every roof, field, canopy and block
+   takes a gradient from the same light falling from the upper left. */
+
+.map-local-light {
+  fill: url(#map-local-light);
+  pointer-events: none;
+}
+
+.map-light-face {
+  stop-color: rgba(255, 250, 236, 0.3);
+}
+
+.map-light-mid {
+  stop-color: rgba(255, 246, 226, 0.08);
+}
+
+.map-light-rim {
+  stop-color: rgba(72, 56, 36, 0.24);
+}
+
+.map-local-water-sheen {
+  fill: url(#map-local-sheen);
+  pointer-events: none;
+}
+
+.map-sheen-high {
+  stop-color: rgba(238, 250, 244, 0.2);
+}
+
+.map-sheen-none {
+  stop-color: rgba(238, 250, 244, 0);
+}
+
+.map-sheen-low {
+  stop-color: rgba(10, 38, 44, 0.24);
+}
+
+.map-canvas-local .map-building {
+  fill: url(#map-local-fill-quarter);
+}
+
+.map-canvas-local .map-building.market {
+  fill: url(#map-local-fill-market);
+}
+
+.map-canvas-local .map-building.harbour {
+  fill: url(#map-local-fill-harbour);
+}
+
+.map-canvas-local .map-building.palace {
+  fill: url(#map-local-fill-palace);
+}
+
+.map-canvas-local .map-building.temple {
+  fill: url(#map-local-fill-temple);
+}
+
+.map-canvas-local .map-building.quarter {
+  fill: url(#map-local-fill-quarter);
+}
+
+.map-canvas-local .map-building.workshop {
+  fill: url(#map-local-fill-workshop);
+}
+
+.map-canvas-local .map-building.archive {
+  fill: url(#map-local-fill-archive);
+}
+
+.map-canvas-local .map-local-field-a {
+  fill: url(#map-local-fill-field-a);
+}
+
+.map-canvas-local .map-local-field-b {
+  fill: url(#map-local-fill-field-b);
+}
+
+.map-canvas-local .map-local-field-c {
+  fill: url(#map-local-fill-field-c);
+}
+
+.map-canvas-local .map-local-tree circle {
+  fill: url(#map-local-fill-tree);
+}
+
+.map-canvas-local .map-local-block {
+  fill: url(#map-local-fill-block);
+}
+
+.map-fill-market-light {
+  stop-color: #f2c383;
+}
+
+.map-fill-market-deep {
+  stop-color: #c8873f;
+}
+
+.map-fill-harbour-light {
+  stop-color: #a9d3cc;
+}
+
+.map-fill-harbour-deep {
+  stop-color: #5b9693;
+}
+
+.map-fill-palace-light {
+  stop-color: #efd08a;
+}
+
+.map-fill-palace-deep {
+  stop-color: #b5893b;
+}
+
+.map-fill-temple-light {
+  stop-color: #f0ad8c;
+}
+
+.map-fill-temple-deep {
+  stop-color: #b96a48;
+}
+
+.map-fill-quarter-light {
+  stop-color: #e9cba2;
+}
+
+.map-fill-quarter-deep {
+  stop-color: #b28a61;
+}
+
+.map-fill-workshop-light {
+  stop-color: #e2a982;
+}
+
+.map-fill-workshop-deep {
+  stop-color: #a66944;
+}
+
+.map-fill-archive-light {
+  stop-color: #c6d2a2;
+}
+
+.map-fill-archive-deep {
+  stop-color: #89976a;
+}
+
+.map-fill-block-light {
+  stop-color: #c09a78;
+}
+
+.map-fill-block-deep {
+  stop-color: #865e46;
+}
+
+.map-fill-field-a-light {
+  stop-color: #819662;
+}
+
+.map-fill-field-a-deep {
+  stop-color: #556941;
+}
+
+.map-fill-field-b-light {
+  stop-color: #bba068;
+}
+
+.map-fill-field-b-deep {
+  stop-color: #8a7140;
+}
+
+.map-fill-field-c-light {
+  stop-color: #66856e;
+}
+
+.map-fill-field-c-deep {
+  stop-color: #3e5945;
+}
+
+.map-fill-tree-light {
+  stop-color: #7a9563;
+}
+
+.map-fill-tree-deep {
+  stop-color: #3b5334;
+}
+
+.map-canvas-local .map-ground {
+  fill: url(#map-local-ground);
+}
+
+.map-ground-warm {
+  stop-color: #e7dabd;
+}
+
+.map-ground-mid {
+  stop-color: #d9c8a6;
+}
+
+.map-ground-cool {
+  stop-color: #bdac8c;
+}
+
+.map-local-tint {
+  fill: url(#map-local-tint);
+  pointer-events: none;
+}
+
+.map-tint-warm {
+  stop-color: rgba(214, 168, 104, 0.22);
+}
+
+.map-tint-none {
+  stop-color: rgba(214, 168, 104, 0);
+}
+
+.map-tint-cool {
+  stop-color: rgba(96, 116, 92, 0.14);
+}
+
+/* The zoom is a control a reader has to find: heavier marks than the tabs, and a
+   readout that names the current crop. Scrolling the chart writes the same state. */
+
+.map-zoom .map-tool {
+  min-width: 2.5rem;
+  padding: 0.3rem 0.55rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.map-zoom .map-zoom-fit {
+  min-width: 2.6rem;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.map-zoom .map-zoom-value {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--chart-ink);
+}
+
+.map-canvas-world {
+  cursor: zoom-in;
+}
+
+/* A zoomed chart is dragged as well as rolled, so the hand says so. */
+.map-canvas-world[data-zoomed] {
+  cursor: grab;
+  touch-action: none;
+}
+
+.map-canvas-world:active,
+.map-canvas-world.is-dragging {
+  cursor: grabbing;
+}
+
+/* --- wild places: a diamond with its own glyph, never a city gate ---------- */
+/* A landmark on the world chart is read by hovering it, not by pressing it: the arrow
+   stays the arrow, or the chart promises a door it does not have. On a town's quarter the
+   same mark is a door, and only there does it take the pointer (ADR-0090, ADR-0091). */
+.map-landmark-ring {
+  fill: rgba(246, 237, 218, 0.5);
+  stroke: rgba(74, 60, 40, 0.92);
+  stroke-width: 0.42;
+  stroke-linejoin: round;
+}
+
+.map-landmark-glyph {
+  fill: none;
+  stroke: rgba(74, 60, 40, 0.92);
+  stroke-width: 0.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.map-landmark-group {
+  cursor: pointer;
+  outline: none;
+}
+
+/* A wild place on a town's ground is a door, so it takes the same focus cue as a building:
+   the ring and glyph darken to the one focus ink the gate measures (ADR-0091). */
+.map-landmark-group:hover .map-landmark-ring,
+.map-landmark-group:focus-visible .map-landmark-ring {
+  stroke: #3f2a17;
+  stroke-width: 0.62;
+}
+
+.map-landmark-group:hover .map-landmark-glyph,
+.map-landmark-group:focus-visible .map-landmark-glyph {
+  stroke: #3f2a17;
+}
+
+.map-landmark:hover .map-landmark-ring {
+  stroke: rgba(138, 90, 43, 1);
+}
+
+.map-canvas-world .map-landmark-label {
+  font-size: calc(1.3px * var(--world-label-inverse, 1));
+  stroke-width: calc(0.38px * var(--world-label-inverse, 1));
+}
+
+/* A place only heard of reads hollow and quieter than one the traveller stood in. */
+.map-place-mark.is-known-only .map-city,
+.map-place-mark.is-known-only .map-place {
+  fill: none;
+  stroke-dasharray: 1.1 0.85;
+}
+
+.map-place-mark.is-known-only .map-label,
+.map-place-mark.is-known-only .map-kind {
+  opacity: 0.66;
+}
+
+/* --- four controls, four jobs ------------------------------------------------
+   A walk and a crossing are not the same act, and a day spent waiting is not a day
+   spent resting. Each control carries its own colour so the eye can tell them apart
+   before it reads them: road ochre for the walk, sea teal for the boat, stone for the
+   day that passes, and a recovering green for the three days that heal. */
+.map-tool-foot {
+  box-shadow: inset 0 -2px 0 rgba(196, 146, 74, 0.55);
+  color: #d9c096;
+}
+
+.map-tool-boat {
+  box-shadow: inset 0 -2px 0 rgba(104, 168, 176, 0.55);
+  color: #a9c9cc;
+}
+
+.map-tool-foot:hover {
+  background: #3a2e1d;
+  color: #f3e2bd;
+}
+
+.map-tool-boat:hover {
+  background: #17383f;
+  color: #cfe9ec;
+}
+
+.map-tool-foot.active {
+  background: #4a3620;
+  color: #f6e7c6;
+  box-shadow: inset 0 -2px 0 #d8a55a;
+}
+
+.map-tool-boat.active {
+  background: #16383f;
+  color: #d8eef0;
+  box-shadow: inset 0 -2px 0 #7fbcc4;
+}
+
+.map-day-pass {
+  color: var(--chart-muted);
+}
+
+.map-day-rest {
+  box-shadow: inset 0 -2px 0 rgba(122, 158, 112, 0.5);
+  color: #bdd0b4;
+}
+
+.map-day-rest:hover:not(:disabled) {
+  background: #22382a;
+  color: #e2f0dd;
+}
+
+.map-day-rest:disabled {
+  box-shadow: none;
+}
+
+.map-mode-foot {
+  color: #e7c98f;
+}
+
+.map-mode-boat {
+  color: #a9d3d8;
+}
+
+.map-mode strong {
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* --- a wild place has no photograph; it has the shape its kind is known by --- */
+.wild-plate {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+}
+
+.wild-plate-sky-a {
+  stop-color: #cdc7ae;
+}
+
+.wild-plate-sky-b {
+  stop-color: #97967f;
+}
+
+.wild-plate-ground-a {
+  stop-color: #8d8b6c;
+}
+
+.wild-plate-ground-b {
+  stop-color: #5a5d45;
+}
+
+.wild-plate-ink {
+  fill: rgba(52, 44, 31, 0.88);
+}
+
+.wild-plate-line {
+  fill: none;
+  stroke: rgba(52, 44, 31, 0.88);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.wild-plate-dark {
+  fill: #221d16;
+}
+
+.wild-plate-snow {
+  fill: #ece6d2;
+}
+
+/* --- a town's own plan: the mole at the water, the streets from the centre -------- */
+.map-local-mole path {
+  fill: none;
+  stroke: rgba(96, 78, 52, 0.75);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.map-local-mole-edge {
+  stroke: rgba(246, 238, 220, 0.9);
+  stroke-width: 0.55;
+  transform: translate(0 0.7);
+}
+
+.map-mode-foot-label {
+  color: #e7c98f;
+}
+
+.map-mode-boat-label {
+  color: #a9d3d8;
+}
+
+/* The compass is a badge of the legend: it stays on screen at every zoom and pan. */
+.map-compass-badge {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+  overflow: visible;
+}
+
+/* --- the trip card: one click on the chart asks what the crossing costs, both ways --- */
+
+.dialog-panel .map-trip {
+  display: grid;
+  gap: 0.95rem;
+  padding: clamp(1.1rem, 2.4vw, 1.9rem);
+}
+
+.map-trip h2 {
+  margin: 0.1rem 0 0;
+}
+
+.map-trip .place-context {
+  margin: 0;
+  color: var(--bronze);
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+}
+
+.map-trip-ways {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.map-trip-way {
+  display: grid;
+  grid-template-columns: 5.6rem 1fr;
+  gap: 0.8rem;
+  align-items: baseline;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid transparent;
+  border-radius: 3px;
+}
+
+.map-trip-way strong {
+  color: var(--ink);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+
+.map-trip-way span {
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.map-trip-way.is-planned {
+  border-left-color: var(--bronze);
+  background: rgba(181, 112, 52, 0.09);
+}
+
+.map-trip-way.is-planned span {
+  color: var(--ink);
+}
+
+.map-trip-load {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.map-trip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.dialog-panel .map-trip .map-trip-actions .map-trip-go {
+  border-color: var(--bronze);
+  background: var(--bronze);
+  color: #fdf6e8;
+}
+
+.dialog-panel .map-trip .map-trip-actions .map-trip-go:hover {
+  background: #8a4a22;
+  color: #fff7e8;
+}
+
+/* A mark answers the pointer and the keyboard with its own weight, not with a ring: the
+   chosen mark keeps one small cue, and the rest of the chart stays quiet. */
+.map-place-mark.is-choice:hover .map-city,
+.map-place-mark.is-choice:hover .map-place,
+.map-place-mark.is-choice:focus-visible .map-city,
+.map-place-mark.is-choice:focus-visible .map-place {
+  stroke-width: 1.6;
+  stroke: #f6e6c4;
+}
+
+/* On the dark world chart a name is pale type with a dark halo. The old pale halo was
+   written for parchment and left every name over the olive land and the wild-place labels
+   (which took the default black) unreadable. */
+.map-canvas-world .map-label,
+.map-canvas-world .map-kind,
+.map-canvas-world .map-you,
+.map-canvas-world .map-landmark-label,
+.map-canvas-world .map-region-label {
+  paint-order: stroke;
+  stroke: rgba(16, 20, 18, 0.8);
+  stroke-linejoin: round;
+}
+
+.map-canvas-world .map-label {
+  fill: #ece4d2;
+  opacity: 0.94;
+}
+
+.map-canvas-world .map-kind {
+  fill: rgba(236, 228, 210, 0.7);
+  opacity: 1;
+}
+
+.map-canvas-world .map-landmark-label {
+  fill: rgba(226, 216, 194, 0.86);
+  opacity: 1;
+}
+
+.map-canvas-world .map-you {
+  fill: #f0c98a;
+  opacity: 1;
+}
+
+/* A mark is a group, so the browser draws its default focus ring round the whole glyph and
+   name — a white rounded box over the chart, measured in chart units, so it covers a third
+   of the sheet at 300%. No outline anywhere on the chart: the cue is the painted ring
+   below, drawn with the glyph and so the size of the mark at any zoom. */
+.map-canvas-world svg :focus,
+.map-canvas-world svg :focus-visible {
+  outline: none;
+}
+
+.map-place-focus {
+  fill: none;
+  stroke: #e8b978;
+  stroke-width: 0.3;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.map-place-mark:focus-visible .map-place-focus {
+  opacity: 1;
+}
+
+/* A leg that stops at a shore says so under its own quote, in the reading's tone rather
+   than a footnote: it is the next thing the player has to do. */
+.map-trip-note {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--ink);
+  font-style: normal;
+  font-size: 0.84rem;
+}
+
+/* The boats on the crossing: each mode with its days and fare, then the passages the
+   harbour runs. A sea leg is a choice of boats, not one price. */
+.map-trip-boats {
+  margin: 0.6rem 0 0;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(138, 90, 50, 0.25);
+}
+
+.map-trip-boats-head {
+  margin: 0 0 0.3rem;
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.map-trip-boats ul {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.map-trip-boats li {
+  display: grid;
+  gap: 0.1rem;
+  font-size: 0.84rem;
+}
+
+.map-trip-boats li span {
+  color: var(--ink-soft);
+}
+
+/* A crossing that clears fog says what it found. The notice sits over the chart's top
+   edge, where the eye lands after the journey ends. */
+.map-reveal {
+  position: absolute;
+  top: 0.6rem;
+  left: 50%;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid rgba(138, 90, 50, 0.5);
+  border-radius: 3px;
+  background: rgba(24, 20, 15, 0.92);
+  color: var(--parchment);
+  font-size: 0.84rem;
+  transform: translateX(-50%);
+}
+
+.map-reveal strong {
+  color: var(--bronze-bright);
+  font-weight: 600;
+}
+
+.map-inspector-trade {
+  margin: 0.4rem 0 0;
+  color: var(--bronze-bright);
+  font:
+    0.8rem/1.4 Georgia,
+    serif;
+}
+
+/* --- The Bronze Age quarter ------------------------------------------------------------
+   A town of this period is packed mudbrick and stone: a rampart of earth and stone with
+   gates where the roads leave, flat roofs with parapets, courtyards, a clay kiln, a mole
+   of stones. It is not a curtain wall with an even chain of towers, a radial plan of white
+   roads, gabled roofs or a beach of whitecaps. The words on the plan are the same; these
+   are the weights and the earth colours that make the drawing say the period. */
+
+.map-canvas-local .map-local-field {
+  stroke: rgba(88, 78, 48, 0.45);
+}
+
+.map-canvas-local .map-local-field-a {
+  fill: #c6b98b;
+}
+
+.map-canvas-local .map-local-field-b {
+  fill: #b3a97c;
+}
+
+.map-canvas-local .map-local-field-c {
+  fill: #cbbf95;
+}
+
+.map-canvas-local .map-local-field-furrows {
+  opacity: 0.8;
+}
+
+.map-canvas-local .map-local-furrow-line {
+  stroke: rgba(84, 72, 44, 0.5);
+}
+
+.map-canvas-local .map-local-tree ellipse {
+  fill: rgba(93, 107, 69, 0.9);
+  stroke: rgba(52, 61, 38, 0.55);
+  stroke-width: 0.22;
+}
+
+.map-canvas-local .map-local-tree circle {
+  fill: rgba(105, 119, 76, 0.92);
+  stroke: rgba(52, 61, 38, 0.5);
+  stroke-width: 0.2;
+}
+
+.map-canvas-local .map-local-block {
+  fill: #c3a67c;
+  stroke: rgba(62, 44, 28, 0.6);
+  stroke-width: 0.3;
+}
+
+.map-canvas-local .map-local-block-court {
+  fill: none;
+  stroke: rgba(122, 100, 68, 0.55);
+  stroke-width: 0.22;
+}
+
+/* The wall: a bank with a dark face and a hatched core, and gates at the roads. */
+.map-canvas-local .map-local-rampart {
+  fill: none;
+  stroke: #b09468;
+  stroke-width: 10px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-canvas-local .map-local-wall {
+  fill: none;
+  stroke: rgba(52, 37, 23, 0.9);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-canvas-local .map-local-wall-core {
+  fill: none;
+  stroke: rgba(88, 68, 44, 0.7);
+  stroke-width: 1.6px;
+  stroke-dasharray: 2px 3px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-canvas-local .map-local-gate rect {
+  fill: #c2a175;
+  stroke: rgba(48, 34, 21, 0.9);
+  stroke-width: 0.38;
+}
+
+.map-canvas-local .map-local-gate .map-local-gate-slot {
+  fill: rgba(38, 27, 17, 0.8);
+  stroke: none;
+}
+
+/* The citadel is a walled shelf on the tell, not a second thin outline. */
+.map-canvas-local .map-local-inner-wall {
+  fill: rgba(203, 182, 143, 0.16);
+  stroke: rgba(62, 44, 28, 0.6);
+  stroke-width: 1.6px;
+  stroke-dasharray: none;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Lanes, not highways: a dust band with a soft edge and no white casing. */
+.map-canvas-local .map-local-road-edge {
+  stroke: rgba(140, 116, 82, 0.75);
+  stroke-width: 9px;
+}
+
+.map-canvas-local .map-local-road {
+  stroke: rgba(214, 199, 166, 0.92);
+  stroke-width: 5px;
+}
+
+.map-canvas-local .map-street {
+  stroke: rgba(163, 139, 103, 0.6);
+  stroke-width: 5px;
+}
+
+.map-canvas-local .map-street-line {
+  stroke: rgba(66, 49, 32, 0.5);
+  stroke-width: 1px;
+  stroke-dasharray: 2px 5px;
+}
+
+.map-canvas-local .map-local-plaza {
+  fill: rgba(205, 180, 140, 0.95);
+  stroke: rgba(62, 44, 28, 0.65);
+  stroke-width: 0.6;
+}
+
+/* Water: a flat two-tone sea with fine ripples, and an ink shoreline. */
+.map-canvas-local .map-local-water-body {
+  fill: #2f5457;
+  stroke: rgba(36, 52, 48, 0.8);
+  stroke-width: 1.6px;
+}
+
+.map-canvas-local .map-local-water-sheen {
+  opacity: 0.25;
+}
+
+.map-canvas-local .map-local-water-waves {
+  opacity: 0.5;
+}
+
+.map-canvas-local .map-local-wave {
+  stroke: rgba(214, 229, 214, 0.4);
+  stroke-width: 0.24;
+}
+
+.map-canvas-local .map-local-water-shore {
+  stroke: rgba(30, 45, 42, 0.55);
+  stroke-width: 1.4px;
+}
+
+/* Buildings: mudbrick and lime, flat and low, with an ink edge. */
+.map-canvas-local .map-building {
+  fill: #cdb18a;
+  stroke: rgba(58, 41, 26, 0.72);
+  stroke-width: 0.5;
+}
+
+.map-canvas-local .map-building.market {
+  fill: #c9a878;
+}
+
+.map-canvas-local .map-building.harbour {
+  fill: #b3ac8e;
+}
+
+.map-canvas-local .map-building.palace {
+  fill: #c49b6c;
+}
+
+.map-canvas-local .map-building.temple {
+  fill: #d6c8a6;
+}
+
+.map-canvas-local .map-building.quarter {
+  fill: #c8ad84;
+}
+
+.map-canvas-local .map-building.workshop {
+  fill: #bda07a;
+}
+
+.map-canvas-local .map-building.archive {
+  fill: #c0b48f;
+}
+
+.map-canvas-local .map-building.high-city {
+  fill: #c9a878;
+  stroke: rgba(58, 41, 26, 0.78);
+}
+
+.map-canvas-local .map-building-court {
+  fill: rgba(232, 217, 188, 0.55);
+  stroke: rgba(96, 76, 50, 0.55);
+  stroke-width: 0.3;
+}
+
+.map-canvas-local .map-building-line {
+  stroke: rgba(58, 41, 26, 0.55);
+  stroke-width: 0.34;
+}
+
+.map-canvas-local .map-building-roof-line {
+  stroke: rgba(58, 41, 26, 0.7);
+  stroke-width: 0.42;
+}
+
+.map-canvas-local .map-building-dot {
+  fill: rgba(58, 41, 26, 0.6);
+  stroke: none;
+}
+
+.map-canvas-local .map-building-door-shape {
+  fill: rgba(52, 37, 23, 0.75);
 }

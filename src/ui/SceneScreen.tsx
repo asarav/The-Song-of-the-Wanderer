@@ -2,13 +2,30 @@ import { useEffect, useRef } from 'react'
 
 import { addressFor, knackHeld } from '@engine/culture'
 import { createDslContent } from '@engine/content'
-import { conflictLine, conflictOffers, enemyStatuses, fightOptions } from '@engine/conflict'
+import { conflictLine, fightOptions, parleyChance, refusalOf, standingBand } from '@engine/conflict'
 import { deriveScene, type SceneChoiceCost } from '@engine/narrative'
 import { bodyOf } from '@engine/state'
 import { formatDisplayDate } from '@engine/time'
 import { wildCrimeOffers, type CrimeOfferView } from '@engine/views'
+import { wildOffers } from '@engine/wild'
 import { useGameStore } from '@store/gameStore'
 import { artFor } from './art'
+import { ArtPlate } from './ArtPlate'
+import {
+  CONFLICT_LABELS,
+  DISPOSITION_LABELS,
+  conflictCue,
+  conflictFacts,
+  conflictGroups,
+  conflictPlate,
+  conflictPortrait,
+  dispositionOf,
+  parleyCost,
+  parleyLine,
+  stanceOf,
+} from './conflict-view'
+import { wildActionLabel } from './labels'
+import { WildPlate } from './WildPlate'
 import { Story, useBeats } from './reading'
 import { passageKey } from './story'
 import { shekels } from './units'
@@ -76,26 +93,7 @@ function choiceCostLabel(cost: SceneChoiceCost): string {
   return `Costs ${parts.join(' · ')}`
 }
 
-const CONFLICT_LABELS: Record<string, string> = {
-  bribe: 'Offer silver',
-  persuade: 'Persuade',
-  intimidate: 'Intimidate',
-  flee: 'Flee',
-  fight: 'Fight',
-  feint: 'Feint',
-  strike: 'Strike',
-  sand: 'Throw sand',
-  ranged: 'Throw from a distance',
-  guard: 'Guard',
-  trip: 'Trip it',
-  grapple: 'Grapple',
-  disarm: 'Disarm it',
-  distract: 'Distract it',
-  shove: 'Drive it back',
-  terrain: 'Use the ground',
-  around: 'Go around (days)',
-  across: 'Cross the ford',
-}
+const FORCE_MOVES = new Set(['strike', 'shove', 'trip', 'grapple', 'disarm', 'terrain'])
 
 /** One conflict, one screen, one decision (ADR-0057). */
 function ConflictPanel() {
@@ -111,51 +109,158 @@ function ConflictPanel() {
   const wild = state.narrative.wild?.place ?? null
   const body = bodyOf(state)
   const options = fightOptions({ state }, def, wild)
-  const statuses = enemyStatuses(conflict)
+  const stance = stanceOf(conflict)
+  const cue = conflictCue(conflict, def)
+  const plate = conflictPlate(conflict, def, variant, wild)
+  const portrait = conflictPortrait(def)
+  const groups = conflictGroups(conflict, def)
+  const disposition = dispositionOf(def)
+
+  // A parley's refusal is the engine's, plus the one price the engine checks only
+  // when the move resolves. The fight's refusals come from its own options.
+  const reasons = new Map<string, string>()
+  for (const move of [
+    'bribe',
+    'persuade',
+    'intimidate',
+    'flee',
+    'fight',
+    'around',
+    'across',
+  ] as const) {
+    const reason = refusalOf(conflict, def, move, standingBand(state), body, wild)
+    if (reason) reasons.set(move, reason)
+  }
+  if (def.bribe && state.player.money < def.bribe.silver) {
+    reasons.set('bribe', `You need ${def.bribe.silver} silver.`)
+  }
+  if (def.crossing && state.player.money < def.crossing.acrossCost) {
+    reasons.set('across', `You need ${def.crossing.acrossCost} silver.`)
+  }
+
+  // Only an answer that can be used now is a button. A refused move is not a dead
+  // control; the stance, distance and the authored line say what is open.
+  const visibleGroups = groups
+    .map((group) => ({
+      ...group,
+      moves: group.moves.filter((move) => {
+        const option = options.find((entry) => entry.move === move)
+        return option ? option.available : !reasons.get(move)
+      }),
+    }))
+    .filter((group) => group.moves.length > 0)
+
   return (
-    <section className="scene conflict" tabIndex={-1} aria-label="A conflict">
-      <h2 className="scene-title">{variant?.title ?? def.title}</h2>
-      <p className="scene-text">{variant?.text ?? ''}</p>
-      <p className="conflict-line">{conflictLine(conflict, def)}</p>
-      <p className="conflict-state">
-        {conflict.phase === 'fight' ? 'A fight' : 'Before violence'} · distance {conflict.distance}{' '}
-        · enemy morale {conflict.morale} · its condition {conflict.condition}
-        {statuses.length > 0 ? ` · it is ${statuses.join(', ')}` : ''}
-      </p>
-      {conflict.ended ? (
-        <button className="choice" onClick={() => dispatch({ type: 'leaveConflict' })}>
-          Step back
-        </button>
-      ) : (
-        <div className="scene-choices">
-          {conflictOffers(conflict, def, body, wild).map((move) => {
-            const option = options.find((entry) => entry.move === move)
-            return (
+    <section
+      className={`scene conflict conflict-${conflict.phase}`}
+      tabIndex={-1}
+      aria-label="A conflict"
+    >
+      <div className="conflict-layout">
+        <div className="conflict-main">
+          <figure className="conflict-art">
+            <ArtPlate art={plate} />
+          </figure>
+          <h2 className="scene-title">{variant?.title ?? def.title}</h2>
+          <div className="scene-head conflict-head">
+            {portrait ? (
+              <img className="portrait conflict-portrait" src={portrait.src} alt={portrait.alt} />
+            ) : null}
+            <div>
+              <p className="speaker">{def.enemy.name}</p>
+              <p className="conflict-stance" data-stance={stance}>
+                {def.crossing ? null : (
+                  <>
+                    <span className={`conflict-disposition is-${disposition}`}>
+                      {DISPOSITION_LABELS[disposition]}
+                    </span>
+                    <strong>{stance}</strong>
+                    <span className="conflict-sep" aria-hidden="true">
+                      ·
+                    </span>
+                  </>
+                )}
+                <span className="conflict-facts">{conflictFacts(conflict)}</span>
+              </p>
+            </div>
+          </div>
+          <p className="scene-text">{variant?.text ?? ''}</p>
+          {conflict.ended ? (
+            <p className="conflict-line">{conflictLine(conflict, def)}</p>
+          ) : cue ? (
+            <p className="conflict-cue">{cue}</p>
+          ) : null}
+          {conflict.ended ? (
+            <div className="conflict-actions">
               <button
-                key={move}
-                className="choice"
-                title={option ? `${option.line} ${Math.round(option.chance * 100)}%` : undefined}
-                onClick={() => dispatch({ type: 'conflictMove', move })}
+                type="button"
+                className="choice conflict-action is-leave"
+                onClick={() => dispatch({ type: 'leaveConflict' })}
               >
-                {CONFLICT_LABELS[move] ?? move}
+                Step back
               </button>
-            )
-          })}
+            </div>
+          ) : (
+            visibleGroups.map((group) => (
+              <section
+                key={group.id}
+                className={`conflict-group conflict-group-${group.id}`}
+                aria-labelledby={`conflict-group-${group.id}`}
+              >
+                <h3 id={`conflict-group-${group.id}`} className="conflict-group-title">
+                  {group.title}
+                </h3>
+                {group.note ? <p className="conflict-group-note">{group.note}</p> : null}
+                <div className="conflict-actions">
+                  {group.moves.map((move) => {
+                    const option = options.find((entry) => entry.move === move)
+                    const parley =
+                      move === 'bribe' || move === 'persuade' || move === 'intimidate'
+                        ? parleyChance({ state }, def, move)
+                        : null
+                    const chance =
+                      option?.available && option.chance > 0
+                        ? Math.round(option.chance * 100)
+                        : parley !== null
+                          ? Math.round(parley * 100)
+                          : null
+                    const line = option ? option.line : parleyLine(move, def)
+                    const cost = parleyCost(move, def)
+                    const meta =
+                      chance !== null ? (cost ? `${cost} · ${chance}%` : `${chance}%`) : cost
+                    const tone =
+                      move === 'fight'
+                        ? 'hostile'
+                        : move === 'flee'
+                          ? 'leave'
+                          : option
+                            ? FORCE_MOVES.has(move)
+                              ? 'force'
+                              : 'guile'
+                            : move === 'around' || move === 'across'
+                              ? 'crossing'
+                              : 'social'
+                    return (
+                      <button
+                        key={move}
+                        type="button"
+                        className={`choice conflict-action is-${tone}`}
+                        onClick={() => dispatch({ type: 'conflictMove', move })}
+                      >
+                        <span className="conflict-action-head">
+                          <span>{CONFLICT_LABELS[move] ?? move}</span>
+                          {meta ? <span className="conflict-action-meta">{meta}</span> : null}
+                        </span>
+                        {line ? <small className="conflict-action-line">{line}</small> : null}
+                      </button>
+                    )
+                  })}
+                </div>
+              </section>
+            ))
+          )}
         </div>
-      )}
-      {conflict.phase === 'fight' && !conflict.ended ? (
-        <details className="conflict-ground">
-          <summary>What the ground offers</summary>
-          <ul>
-            {options.map((option) => (
-              <li key={option.move}>
-                <strong>{option.label}</strong> {option.line}{' '}
-                {option.available ? `${Math.round(option.chance * 100)}%` : option.reason}
-              </li>
-            ))}
-          </ul>
-        </details>
-      ) : null}
+      </div>
     </section>
   )
 }
@@ -176,12 +281,41 @@ function WildPanel() {
   const place = index.wilds.get(wild.place)
   const variant = place?.variants.find((entry) => entry.id === wild.variant)
   const offers = wildCrimeOffers(state, index)
+  // The authored gathers are the place's own actions, never a runtime guess. A place that
+  // stands on a town's ground is left back into the town, not onto a road (ADR-0090).
+  const gathers = place ? wildOffers(place) : []
 
   return (
     <section className="scene wild-scene">
-      <p className="eyebrow">Out in the wild</p>
-      <h2>{place?.title ?? 'The wild'}</h2>
-      {variant?.text ? <p className="beat">{variant.text}</p> : null}
+      <p className="eyebrow">{place?.at ? 'Outside the town' : 'Out in the wild'}</p>
+      <h2>{place?.name ?? 'The wild'}</h2>
+      {place ? (
+        <figure className="wild-plate-figure" aria-hidden="true">
+          <WildPlate kind={place.kind} />
+        </figure>
+      ) : null}
+      {variant?.text ? (
+        <p className="beat">
+          <strong>{variant.title}.</strong> {variant.text}
+        </p>
+      ) : null}
+      {gathers.length > 0 ? (
+        <>
+          <h3>What you can do here</h3>
+          <div className="actions wild-gathers">
+            {gathers.map((action) => (
+              <button
+                key={action}
+                type="button"
+                className="btn"
+                onClick={() => dispatch({ type: 'wildAction', action })}
+              >
+                {wildActionLabel(action)}
+              </button>
+            ))}
+          </div>
+        </>
+      ) : null}
       {offers.length > 0 ? (
         <>
           <h3>Crimes here</h3>
@@ -190,7 +324,7 @@ function WildPanel() {
       ) : null}
       <div className="actions">
         <button type="button" className="btn" onClick={() => dispatch({ type: 'leaveWild' })}>
-          Back to the road
+          {place?.at ? 'Back to the town' : 'Back to the road'}
         </button>
       </div>
     </section>
@@ -328,6 +462,9 @@ export function Scene() {
                   {choice.text}
                   {choice.cost ? (
                     <small className="choice-cost">{choiceCostLabel(choice.cost)}</small>
+                  ) : null}
+                  {choice.forfeit ? (
+                    <small className="choice-forfeit">{choice.forfeit}</small>
                   ) : null}
                 </button>
                 {note ? (

@@ -130,3 +130,27 @@ export function cityPath(x: number, y: number, scale = 1): string {
     'Z',
   ].join(' ')
 }
+
+/** The ring every wild-place mark shares: a small diamond, not a city gate. */
+export function landmarkRing(x: number, y: number, size = 2.4): string {
+  return `M ${round(x)} ${round(y - size)} L ${round(x + size)} ${round(y)} L ${round(x)} ${round(y + size)} L ${round(x - size)} ${round(y)} Z`
+}
+
+/** The glyph for one wild kind, drawn inside the diamond. Presentation only. */
+export function landmarkGlyph(x: number, y: number, kind: string): string {
+  const r = (value: number): number => round(value)
+  switch (kind) {
+    case 'ruin':
+      return `M ${r(x - 1)} ${r(y + 0.7)} L ${r(x - 1)} ${r(y - 0.5)} L ${r(x - 0.1)} ${r(y - 0.5)} M ${r(x + 0.3)} ${r(y + 0.7)} L ${r(x + 0.3)} ${r(y - 1)} L ${r(x + 1)} ${r(y - 1)}`
+    case 'cave':
+      return `M ${r(x - 0.9)} ${r(y + 0.6)} L ${r(x - 0.9)} ${r(y + 0.1)} Q ${r(x)} ${r(y - 0.9)} ${r(x + 0.9)} ${r(y + 0.1)} L ${r(x + 0.9)} ${r(y + 0.6)}`
+    case 'tomb':
+      return `M ${r(x - 0.9)} ${r(y + 0.6)} L ${r(x - 0.9)} ${r(y - 0.1)} Q ${r(x)} ${r(y - 1)} ${r(x + 0.9)} ${r(y - 0.1)} L ${r(x + 0.9)} ${r(y + 0.6)}`
+    case 'mountain':
+      return `M ${r(x - 1)} ${r(y + 0.6)} L ${r(x)} ${r(y - 1)} L ${r(x + 1)} ${r(y + 0.6)}`
+    case 'forest':
+      return `M ${r(x)} ${r(y + 0.7)} L ${r(x)} ${r(y - 0.4)} M ${r(x - 0.8)} ${r(y + 0.1)} L ${r(x)} ${r(y - 0.9)} L ${r(x + 0.8)} ${r(y + 0.1)}`
+    default:
+      return `M ${r(x - 0.8)} ${r(y - 0.9)} L ${r(x - 0.2)} ${r(y + 0.9)} M ${r(x + 0.8)} ${r(y - 0.9)} L ${r(x + 0.2)} ${r(y + 0.9)}`
+  }
+}

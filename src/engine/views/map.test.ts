@@ -7,6 +7,7 @@ import { RngCursor } from '../rng'
 import { createInitialState } from '../state'
 import { testContent } from '../testing'
 import {
+  deriveExploreQuotes,
   deriveLocalMap,
   deriveRegionalMap,
   deriveTravelMap,
@@ -366,5 +367,113 @@ describe('map buildings and terrain', () => {
     expect(deriveLocalMap(game, index)).toEqual(deriveLocalMap(game, index))
     expect(deriveRegionalMap(game, index)).toEqual(deriveRegionalMap(game, index))
     expect(deriveWorldMap(game, index)).toEqual(deriveWorldMap(game, index))
+  })
+})
+
+describe('wild places on the world chart', () => {
+  const withWild = testContent()
+  withWild.wilds.set('wild.test', {
+    id: 'wild.test',
+    title: 'A test ruin',
+    name: 'The test ruin',
+    kind: 'ruin',
+    geo: { lon: 36, lat: 35 },
+    actions: ['forage'],
+    variants: [{ id: 'variant.test', weight: 1, title: 'Stones', text: 'Stones stand.' }],
+    provenance: { confidence: 'plausible', sources: ['Spec §19 (wild places)'] },
+  })
+
+  it('draws a wild place only once it is known, and never as a port', () => {
+    const unknown = deriveWorldMap(state(['dest.ugarit'], []), withWild)
+    expect(unknown.landmarks).toEqual([])
+
+    const known = deriveWorldMap(state(['dest.ugarit', 'wild.test'], []), withWild)
+    expect(known.landmarks.map((mark) => mark.id)).toEqual(['wild.test'])
+    expect(known.landmarks[0]?.name).toBe('The test ruin')
+    expect(known.landmarks[0]?.kind).toBe('ruin')
+    expect(known.landmarks[0]?.x).toBeGreaterThanOrEqual(0)
+    expect(known.landmarks[0]?.y).toBeLessThanOrEqual(100)
+    expect(known.places.map((place) => place.id)).toEqual(['dest.ugarit'])
+  })
+
+  it('draws a wild place on the quarter of the town it stands on', () => {
+    const atTown = testContent()
+    atTown.wilds.set('wild.test', {
+      id: 'wild.test',
+      title: 'A test tomb',
+      name: 'The test tomb',
+      kind: 'tomb',
+      geo: { lon: 36, lat: 35 },
+      at: 'dest.cyprus',
+      localPosition: { x: 92, y: 66 },
+      actions: ['mine'],
+      variants: [{ id: 'variant.test', weight: 1, title: 'Sealed', text: 'The door is sealed.' }],
+      provenance: { confidence: 'plausible', sources: ['Spec §19 (wild places)'] },
+    })
+
+    const here = state(['dest.ugarit', 'dest.cyprus'], [])
+    here.player.location = 'dest.cyprus'
+    const quarter = deriveLocalMap(here, atTown)
+    expect(quarter?.wilds.map((wild) => wild.id)).toEqual(['wild.test'])
+    expect(quarter?.wilds[0]).toMatchObject({
+      name: 'The test tomb',
+      kind: 'tomb',
+      text: 'The door is sealed.',
+      x: 92,
+      y: 66,
+    })
+
+    // The same place is not drawn on another town's quarter.
+    const elsewhere = state(['dest.ugarit', 'dest.cyprus'], [])
+    expect(deriveLocalMap(elsewhere, atTown)?.wilds).toEqual([])
+  })
+
+  it('tells a place stood in from one only heard of', () => {
+    const heard = deriveWorldMap(state(['dest.ugarit', 'dest.cyprus'], []), index)
+    expect(heard.places.find((place) => place.id === 'dest.cyprus')?.visited).toBe(false)
+    expect(heard.places.find((place) => place.id === 'dest.ugarit')?.visited).toBe(true)
+
+    const stood = state(['dest.ugarit', 'dest.cyprus'], [])
+    stood.player.deeds.push({
+      id: 'deed.travelled.test',
+      kind: 'travelled',
+      day: 1,
+      place: 'dest.cyprus',
+      subject: 'route.test',
+      witnesses: [],
+      knowledge: [],
+    })
+    const after = deriveWorldMap(stood, index)
+    expect(after.places.find((place) => place.id === 'dest.cyprus')?.visited).toBe(true)
+  })
+})
+
+describe('the fogged mark quoted both ways', () => {
+  it('never sends one way to the other where both ways refuse', () => {
+    const at = state(['dest.ugarit', 'dest.cyprus', 'dest.emar'], [])
+    // Where both ways refuse, advice to sail or to walk is advice the other way has already
+    // turned down. Each way must name its own obstacle, and the two must stay apart.
+    let blocked = 0
+    for (let x = 2; x <= 98; x += 8) {
+      for (let y = 2; y <= 98; y += 8) {
+        const quotes = deriveExploreQuotes(at, index, { x, y })
+        if (quotes.foot.days !== null || quotes.boat.days !== null) continue
+        blocked += 1
+        expect(quotes.foot.reason ?? '').not.toMatch(/Sail from a port/)
+        expect(quotes.boat.reason ?? '').not.toMatch(/travel on foot/)
+      }
+    }
+    expect(blocked).toBeGreaterThan(0)
+  })
+
+  it('answers each mode with its own reading, never one shared number', () => {
+    const at = state(['dest.ugarit', 'dest.cyprus', 'dest.emar'], [])
+    const quotes = deriveExploreQuotes(at, index, { x: 40, y: 40 })
+    expect(quotes.foot.mode).toBe('foot')
+    expect(quotes.boat.mode).toBe('boat')
+    for (const quote of [quotes.foot, quotes.boat]) {
+      if (quote.days === null) expect(quote.reason?.length ?? 0).toBeGreaterThan(0)
+      else expect(quote.days).toBeGreaterThan(0)
+    }
   })
 })

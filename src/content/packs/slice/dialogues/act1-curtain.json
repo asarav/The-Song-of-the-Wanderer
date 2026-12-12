@@ -11,7 +11,7 @@
   },
   "nodes": {
     "gate": {
-      "text": "The road comes up through the Argolid between olive slopes and dry stone walls, and then the citadel is above you: a wall of enormous blocks, a gate with two lions over it, and a ramp that turns before it lets you in. From the top you can see the whole plain to the sea.\n\nThis is the far end of the road you were given. Behind you are the harbors and gates that let you through, and every road you chose or refused between them. The world has not stopped for any of it. A steward is counting jars in the yard. A smith is arguing about tin. Below the wall, a gate is being argued shut.\n\nYou have carried names and promises over water, through gates and past men who wanted a price. Some of what you carried was kept. Some was broken. Some is still open, and will keep until you come back. That is what an act is: not a clean account, but a road you can look back along.",
+      "text": "The road comes up through the Argolid between olive slopes and dry stone walls, and then the citadel is above you: a wall of enormous blocks, a gate with two lions over it, and a ramp that turns before it lets you in. From the top you can see the whole plain to the sea.\n\nThis is the far end of the road you were given. Behind you are the harbors and gates that let you through, and every road you chose or refused between them. The world has not stopped for any of it. A steward is counting jars in the yard. A smith is arguing about tin. Below the wall, a gate is being argued shut.\n\nYou have carried names and promises over water, through gates and past men who wanted a price. Some of what you carried was kept. Some was broken. Some is still open, and will keep until you come back.",
       "beatArt": ["art.mycena.hero", "art.mycena.court", "art.mycena.gate"],
       "choices": [
         {
@@ -49,7 +49,7 @@
       ]
     },
     "kept": {
-      "text": "You name them to yourself without turning it into a tally: whoever trusted you with a letter or a load, whoever is still owed a share, whoever set a tablet face down where you could see it. There may be one name. There may be none. Each thing asked of you was small and exact.\n\nThe road south can wait a day. The people cannot be counted from a distance, and that is the difference between a journey and a ledger.",
+      "text": "You name them to yourself without turning it into a tally: whoever trusted you with a letter or a load, whoever is still owed a share, whoever set a tablet face down where you could see it. There may be one name. There may be none. Each thing asked of you was small and exact.\n\nThe road south can wait a day. The people cannot be counted from a distance.",
       "beatArt": ["art.mycena.court", "art.ugarit.harbour"],
       "ending": true,
       "choices": [

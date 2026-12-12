@@ -22,6 +22,8 @@ import { deserialize, SaveError, serialize } from '@engine/save'
 import { DEFAULT_DIFFICULTY, runOver, type Difficulty, type GameState } from '@engine/state'
 import { formatDisplayDate } from '@engine/time'
 import { deriveDayReport, type DayReport } from '@engine/views'
+import { project } from '@engine/geo'
+import { wildsAlong } from '@engine/wild'
 import { loadContentIndex } from './content'
 import { appendDialogueLog, type DialogueLogEntry } from './dialogueLog'
 
@@ -174,6 +176,9 @@ function mustStay(state: GameState): boolean {
  */
 export function screenAfter(state: GameState, current: GameScreen): GameScreen {
   if (state.narrative.pending || state.narrative.conflict) return 'scene'
+  // A wild place is a scene too: walking into the tomb from the quarter opens the place
+  // where the traveller stands, and leaving it returns to the map (ADR-0090).
+  if (state.narrative.wild) return 'scene'
   if (current === 'scene') return 'map'
   return current
 }
@@ -341,6 +346,24 @@ function factionConfirmation(events: SequencedEvent[], index: ContentIndex): str
 function survivalConfirmation(events: SequencedEvent[]): string | null {
   const action = eventsOfType(events, 'SurvivalAction').at(-1)
   return action?.outcome ?? null
+}
+
+/**
+ * A gather is the whole point of a wild place, so say what it gave rather than leaving the
+ * player to compare two numbers. The yield travels on the event (ADR-0090).
+ */
+function wildConfirmation(events: SequencedEvent[], index: ContentIndex): string | null {
+  const gather = eventsOfType(events, 'WildGathered').at(-1)
+  if (!gather) return null
+  const parts: string[] = []
+  if (gather.food) parts.push(`${gather.food} Food`)
+  if (gather.water) parts.push(`${gather.water} Water`)
+  if (gather.silver) parts.push(`${gather.silver} ${gather.silver === 1 ? 'shekel' : 'shekels'}`)
+  for (const entry of gather.goods ?? []) {
+    const name = index.goods.get(entry.item)?.name ?? entry.item
+    parts.push(`${entry.quantity} ${entry.quantity === 1 ? 'measure' : 'measures'} of ${name}`)
+  }
+  return parts.length > 0 ? `You take ${parts.join(', ')}.` : null
 }
 
 /**
@@ -520,8 +543,11 @@ function sceneExitAfter(
   if (previousScreen !== 'scene') return null
   const pending = before.narrative.pending
   if (!pending) return null
+  // A card belongs to a scene that has closed. If the answer opened another scene, that
+  // scene owns the screen: an outcome from an earlier scene must never print over it, and
+  // this is where the "full skins" line would have leaked into a road scene.
   const next = after.narrative.pending
-  if (next && next.dialogue === pending.dialogue) return null
+  if (next) return null
 
   const dialogue = index.dialogues.get(pending.dialogue)
   const node = dialogue?.nodes[pending.node]
@@ -531,7 +557,10 @@ function sceneExitAfter(
   const destination = index.destinations.get(destinationId)?.name ?? null
   // An answer whose effect was skipped did not do what its line says. Do not print the
   // success text over a refusal ("the postern opens" over "already open").
-  const outcome = chosen === null || skipped ? undefined : node.choices[chosen]?.outcome
+  const picked = chosen === null || skipped ? undefined : node.choices[chosen]?.outcome
+  // The line printed is the line the answered choice carries, and nothing else: an
+  // outcome with no choice behind it is not the traveller's own.
+  const outcome = picked
   return {
     id: (exits += 1),
     speaker,
@@ -719,6 +748,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     )
     const confirmation = [
       survivalConfirmation(result.events),
+      wildConfirmation(result.events, index),
       grainConfirmation(result.events),
       arrivalThirstConfirmation(result.events, result.state.player.water),
       tradeConfirmation(command, result.events, index),
@@ -737,7 +767,9 @@ export const useGameStore = create<GameStore>((set, get) => ({
       state: result.state,
       screen,
       placeId,
-      sceneExit: sceneExit ?? get().sceneExit,
+      // A scene opening clears any card left from an earlier one; otherwise the card
+      // stays until the reader dismisses it or moves screen.
+      sceneExit: sceneExit ?? (result.state.narrative.pending ? null : get().sceneExit),
       nightPending,
       feedback: confirmation.length > 0 ? confirmation.join(' ') : null,
       sfx: { id: (soundCues += 1), command: command.type },
@@ -807,3 +839,145 @@ export const useGameStore = create<GameStore>((set, get) => ({
       mapDepth: 'local',
     }),
 }))
+
+/**
+ * Dev-only chart staging, read from the query string: `?devmap=1`.
+ *
+ * A chart mark for a wild place is hard to reach by hand — a ruin needs a road that
+ * passes it, and a port counted as visited needs days of travel — so a reviewer stages
+ * what the chart must show and then looks at it. The stage writes only what play writes:
+ * `knownDestinations` (through the corridor test `startJourney` runs, and through the same
+ * push the `wild` effect makes) and a `travelled` deed. It is off in a build, and inert
+ * without the parameter, so a normal session cannot see it.
+ *
+ *   ?devmap=1&route=dest.ugarit>dest.emar   wild places the corridor reveals
+ *   &wild=wild.ruin                          a wild place granted the way a scene grants it
+ *   &visit=dest.cyprus                       a port stood in (a `travelled` deed)
+ *   &know=dest.hattusa                       a port only heard of
+ *   &food=0&water=0                          a load too small for the plan it quotes
+ */
+function devMapStage(): URLSearchParams | null {
+  if (!import.meta.env.DEV) return null
+  const search = globalThis.location?.search ?? ''
+  const params = new URLSearchParams(search)
+  return params.has('devmap') ? params : null
+}
+
+let staging = false
+/** The stage lands on the world chart once; after that the reader navigates as they like. */
+let stagedWorld = false
+
+function stageDevMap(params: URLSearchParams): void {
+  if (staging) return
+  staging = true
+  try {
+    const store = useGameStore
+    // The stage runs again on every store change, so it must answer only the opening
+    // scene, and only when it has just made the state. Answering whatever is pending
+    // answered every road scene the player opened, and a crossing that should pause on a
+    // beat ran to its destination in one step.
+    const opening = !store.getState().state
+    if (opening) store.getState().start({ seed: 'dev-map-0001' })
+    if (opening) {
+      // The opening scene owns the stage until it is answered. Answer it as a player would,
+      // so the chart is the screen and every command below runs on a settled state.
+      for (let step = 0; step < 12; step += 1) {
+        const state = store.getState().state
+        if (!state || !state.narrative.pending) break
+        store.getState().dispatch({ type: 'chooseDialogue', choice: 0 })
+      }
+    }
+    const state = store.getState().state
+    if (!state) return
+    const index = store.getState().index
+
+    const granted: string[] = []
+    const route = params.get('route')
+    const ends = route ? route.split('>') : []
+    const origin = ends[0] ? index.destinations.get(ends[0])?.geo : undefined
+    const destination = ends[1] ? index.destinations.get(ends[1])?.geo : undefined
+    if (origin && destination) {
+      const points = []
+      for (let step = 0; step <= 12; step += 1) {
+        const t = step / 12
+        points.push(
+          project({
+            lon: origin.lon + (destination.lon - origin.lon) * t,
+            lat: origin.lat + (destination.lat - origin.lat) * t,
+          }),
+        )
+      }
+      granted.push(...wildsAlong(index, points))
+    }
+    granted.push(...params.getAll('wild').filter((id) => index.wilds.has(id)))
+    const visited = params.getAll('visit').filter((id) => index.destinations.has(id))
+    const heard = params.getAll('know').filter((id) => index.destinations.has(id))
+    // `here` starts the traveller in a named town, so a reviewer can look at its quarter
+    // without walking there first. It is the one thing the stage writes that a day of
+    // road would write, and it is off in a build like the rest.
+    const here = params.get('here')
+    const stands = here && index.destinations.has(here) ? here : null
+    // A shortfall is a reading of the jar, and no command writes a jar this small, so a
+    // reviewer sets the load directly. Only the first staging applies it, so a passage
+    // taken from the staged chart spends as play does.
+    const load = (name: string): number | null => {
+      const raw = params.get(name)
+      if (raw === null) return null
+      const value = Number(raw)
+      return Number.isFinite(value) && value >= 0 ? Math.floor(value) : null
+    }
+    const food = load('food')
+    const water = load('water')
+
+    const addKnown = [...granted, ...visited, ...heard].filter(
+      (id) => !state.knowledge.knownDestinations.includes(id),
+    )
+    const addDeeds = visited
+      .filter(
+        (place) =>
+          !state.player.deeds.some((deed) => deed.kind === 'travelled' && deed.place === place),
+      )
+      .map((place) => ({
+        id: `deed.travelled.dev.${place}`,
+        kind: 'travelled' as const,
+        day: state.calendar.day,
+        place,
+        subject: 'route.dev',
+        witnesses: [],
+        knowledge: [],
+      }))
+    const first = !stagedWorld
+    if (addKnown.length === 0 && addDeeds.length === 0 && !first) return
+    stagedWorld = true
+    // The stage lands on the world chart, which is the screen the review reads.
+    store.setState({
+      state: {
+        ...state,
+        knowledge: {
+          ...state.knowledge,
+          knownDestinations: [...state.knowledge.knownDestinations, ...addKnown],
+        },
+        player: {
+          ...state.player,
+          ...(stands ? { location: stands } : {}),
+          ...(food !== null ? { food } : {}),
+          ...(water !== null ? { water } : {}),
+          deeds: [...state.player.deeds, ...addDeeds],
+        },
+      },
+      // Only the first landing forces the screen: a reader who opens the quarter, or the
+      // journal, must not be pulled back to the chart by the next store change.
+      ...(first ? { screen: 'map' as const, sceneExit: null, mapDepth: 'world' as const } : {}),
+    })
+  } finally {
+    staging = false
+  }
+}
+
+const staged = devMapStage()
+if (staged) {
+  // A reload or a hot replacement builds a fresh store; staging it again is what keeps a
+  // staged chart on screen instead of dropping the reviewer back on the title.
+  stageDevMap(staged)
+  useGameStore.subscribe(() => stageDevMap(staged))
+}

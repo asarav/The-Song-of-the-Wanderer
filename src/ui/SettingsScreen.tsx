@@ -90,6 +90,13 @@ function JourneyControls() {
           <dt>Autosave</dt>
           <dd>after every action</dd>
         </div>
+        {/* The seed is the one string a player may want to copy: it is how a run is
+            shared. The page takes no text selection, so this line opts back in
+            (ADR-0091). */}
+        <div>
+          <dt>Seed</dt>
+          <dd className="selectable">{state.meta.seed}</dd>
+        </div>
       </dl>
       <div className="actions">
         <button type="button" className="btn primary" onClick={save}>

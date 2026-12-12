@@ -80,6 +80,17 @@ export const WildPlaceSchema = z
     knowledge: z.string().min(1).optional(),
     /** A quest line the place hands on, the first gather only. */
     thread: z.string().min(1).optional(),
+    /** The short name the chart writes beside the mark once the place is known. */
+    name: z.string().min(1),
+    /** Where the place sits; projected by the one map projection, like every mark. */
+    geo: z.object({ lon: z.number(), lat: z.number() }).strict(),
+    /**
+     * The town whose ground it stands on, when it can be walked to from a harbor. A place
+     * with `at` draws on that town's quarter and is entered from there (ADR-0090).
+     */
+    at: z.string().min(1).optional(),
+    /** Where it draws on that town's quarter, in 0–150 × 0–100 sketch units. */
+    localPosition: z.object({ x: z.number(), y: z.number() }).strict().optional(),
     variants: z.array(WildVariantSchema).min(1),
   })
   .strict()

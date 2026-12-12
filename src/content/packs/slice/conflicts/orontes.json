@@ -1,0 +1,45 @@
+{
+  "id": "crossing.orontes",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The Orontes crossing",
+  "enemy": {
+    "id": "enemy.crossing.orontes",
+    "name": "The river",
+    "kind": "person",
+    "disposition": "neutral",
+    "body": 4,
+    "wits": 2,
+    "presence": 2,
+    "morale": 5,
+    "condition": 5
+  },
+  "crossing": {
+    "aroundDays": 2,
+    "acrossCost": 3
+  },
+  "variants": [
+    {
+      "id": "variant.crossing.orontes.ford",
+      "weight": 1,
+      "title": "The Orontes crossing",
+      "text": "The Orontes runs deep at the ford; the far bank is far.",
+      "art": "art.conflict.halys-ford"
+    },
+    {
+      "id": "variant.crossing.orontes.spate",
+      "weight": 1,
+      "title": "The Orontes in spate",
+      "text": "The Orontes runs high and fast; the far bank is far.",
+      "art": "art.conflict.halys-spate",
+      "when": {
+        "season": "season.spring"
+      }
+    }
+  ],
+  "loot": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 road dossiers, general"]
+  }
+}

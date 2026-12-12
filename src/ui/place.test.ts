@@ -10,7 +10,7 @@ describe('place actions', () => {
     })
     expect(placeActionFor('passage')).toEqual({
       kind: 'road',
-      label: 'Choose a road on the map',
+      label: 'See the roads you know',
     })
   })
 })

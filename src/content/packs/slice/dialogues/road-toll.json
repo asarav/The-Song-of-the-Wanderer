@@ -5,7 +5,7 @@
   "start": "gate-clerk",
   "nodes": {
     "gate-clerk": {
-      "text": "A low table stands across the road where it leaves the fields, and a clerk sits behind it with a cedar board and a wet brush. He does not look up until you are close enough to read the marks. The fee is one shekel for a loaded animal, he says, and half for a person walking. Behind him a boy watches to see which of you pays first.",
+      "text": "A low table stands across the road where it leaves the fields, and a clerk sits behind it with a cedar board and a wet brush. He does not look up until you are close enough to read the marks. The fee is one shekel for a loaded animal, he says, and the same for a person walking. Behind him a boy watches to see which of you pays first.",
       "beatArt": ["art.travel.toll-silver"],
       "choices": [
         {
@@ -30,10 +30,38 @@
               "flag": "asked.toll.gate"
             }
           ],
-          "next": "after",
+          "next": "answer-gate",
           "id": "ask-what-the-fee",
           "intent": "probe",
-          "outcome": "You ask what the fee buys. The answer is a name and a road kept clear."
+          "outcome": "You ask what the fee buys. He tells you, and holds out his hand."
+        }
+      ]
+    },
+    "answer-gate": {
+      "text": "\"The road is kept clear,\" he says. \"That is what it buys. The count belongs to the palace, and the boy behind me writes down who came through.\" He holds out his hand.",
+      "beatArt": ["art.travel.words"],
+      "choices": [
+        {
+          "text": "Pay the shekel and go on.",
+          "effects": [
+            {
+              "money": -1
+            },
+            {
+              "flag": "paid.toll.gate"
+            }
+          ],
+          "next": null,
+          "id": "pay-after-asking",
+          "intent": "cost",
+          "outcome": "The shekel goes onto the board, and he marks the road open with one wet stroke."
+        },
+        {
+          "text": "Ask nothing more and step back.",
+          "next": null,
+          "id": "step-back-from-gate",
+          "intent": "refuse",
+          "outcome": "You keep the shekel and walk on. The clerk does not look up; the boy writes nothing."
         }
       ]
     },
@@ -104,7 +132,7 @@
       ]
     },
     "after": {
-      "text": "The fee is marked or it is not, and the road or the water goes on either way. Someone has counted you, and the count will outlast the day.",
+      "text": "The road goes on.",
       "beatArt": ["art.travel.words"],
       "choices": [
         {

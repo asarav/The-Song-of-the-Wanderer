@@ -32,7 +32,10 @@ function initial(index: Awaited<ReturnType<typeof loadContent>>) {
   })
 }
 
-describe('studio state inspector', () => {
+// Loading every pack and rendering the whole inspector takes a while under coverage, where
+// every worker pays for its own module graph: the default 30 s is a load limit, not a slow
+// assertion.
+describe('studio state inspector', { timeout: 90_000 }, () => {
   it('renders saved, derived, truth and holder knowledge from one real state', async () => {
     const index = await loadContent()
     const state = initial(index)

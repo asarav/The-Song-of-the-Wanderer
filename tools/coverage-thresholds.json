@@ -1,8 +1,8 @@
 {
-  "statements": 77,
-  "branches": 78,
-  "functions": 93,
-  "lines": 79,
+  "statements": 78,
+  "branches": 79,
+  "functions": 94,
+  "lines": 80,
   "src/engine/collapse/index.ts": {
     "statements": 0,
     "branches": 0,
@@ -16,10 +16,10 @@
     "lines": 100
   },
   "src/engine/conflict/engine.ts": {
-    "statements": 84,
-    "branches": 76,
-    "functions": 91,
-    "lines": 92
+    "statements": 91,
+    "branches": 86,
+    "functions": 100,
+    "lines": 96
   },
   "src/engine/conflict/index.ts": {
     "statements": 0,
@@ -58,16 +58,16 @@
     "lines": 94
   },
   "src/engine/contracts.ts": {
-    "statements": 85,
-    "branches": 77,
+    "statements": 86,
+    "branches": 78,
     "functions": 94,
     "lines": 91
   },
   "src/engine/crime/engine.ts": {
-    "statements": 91,
-    "branches": 80,
+    "statements": 96,
+    "branches": 88,
     "functions": 85,
-    "lines": 98
+    "lines": 100
   },
   "src/engine/crime/index.ts": {
     "statements": 0,
@@ -118,10 +118,10 @@
     "lines": 97
   },
   "src/engine/dsl/effects.ts": {
-    "statements": 93,
-    "branches": 82,
+    "statements": 94,
+    "branches": 84,
     "functions": 98,
-    "lines": 95
+    "lines": 96
   },
   "src/engine/dsl/index.ts": {
     "statements": 0,
@@ -143,7 +143,7 @@
   },
   "src/engine/economy/audit.ts": {
     "statements": 92,
-    "branches": 82,
+    "branches": 86,
     "functions": 100,
     "lines": 100
   },
@@ -177,6 +177,12 @@
     "functions": 100,
     "lines": 100
   },
+  "src/engine/forfeit.ts": {
+    "statements": 100,
+    "branches": 100,
+    "functions": 100,
+    "lines": 100
+  },
   "src/engine/geo/curve.ts": {
     "statements": 95,
     "branches": 83,
@@ -196,10 +202,10 @@
     "lines": 90
   },
   "src/engine/honor/engine.ts": {
-    "statements": 90,
-    "branches": 73,
-    "functions": 80,
-    "lines": 96
+    "statements": 100,
+    "branches": 85,
+    "functions": 100,
+    "lines": 100
   },
   "src/engine/honor/index.ts": {
     "statements": 0,
@@ -262,10 +268,10 @@
     "lines": 100
   },
   "src/engine/kernel/reduce.ts": {
-    "statements": 87,
-    "branches": 77,
+    "statements": 88,
+    "branches": 80,
     "functions": 100,
-    "lines": 96
+    "lines": 97
   },
   "src/engine/narrative/arcs.ts": {
     "statements": 93,
@@ -322,14 +328,14 @@
     "lines": 91
   },
   "src/engine/narrative/journey.ts": {
-    "statements": 92,
-    "branches": 77,
-    "functions": 93,
-    "lines": 96
+    "statements": 94,
+    "branches": 82,
+    "functions": 94,
+    "lines": 97
   },
   "src/engine/narrative/memory.ts": {
     "statements": 92,
-    "branches": 77,
+    "branches": 83,
     "functions": 66,
     "lines": 95
   },
@@ -353,7 +359,7 @@
   },
   "src/engine/narrative/scheduler.ts": {
     "statements": 83,
-    "branches": 72,
+    "branches": 73,
     "functions": 87,
     "lines": 85
   },
@@ -539,7 +545,7 @@
   },
   "src/engine/state/stats.ts": {
     "statements": 100,
-    "branches": 87,
+    "branches": 100,
     "functions": 100,
     "lines": 100
   },
@@ -556,10 +562,10 @@
     "lines": 87
   },
   "src/engine/testing/fixtures.ts": {
-    "statements": 82,
+    "statements": 85,
     "branches": 76,
-    "functions": 78,
-    "lines": 84
+    "functions": 82,
+    "lines": 87
   },
   "src/engine/testing/index.ts": {
     "statements": 0,
@@ -568,8 +574,8 @@
     "lines": 0
   },
   "src/engine/testing/scenario.ts": {
-    "statements": 89,
-    "branches": 76,
+    "statements": 88,
+    "branches": 75,
     "functions": 95,
     "lines": 93
   },
@@ -629,7 +635,7 @@
   },
   "src/engine/views/contracts.ts": {
     "statements": 95,
-    "branches": 75,
+    "branches": 80,
     "functions": 100,
     "lines": 95
   },
@@ -664,10 +670,10 @@
     "lines": 100
   },
   "src/engine/views/map.ts": {
-    "statements": 90,
-    "branches": 67,
+    "statements": 91,
+    "branches": 68,
     "functions": 96,
-    "lines": 96
+    "lines": 97
   },
   "src/engine/views/objects.ts": {
     "statements": 100,
@@ -688,10 +694,10 @@
     "lines": 100
   },
   "src/engine/wild/engine.ts": {
-    "statements": 78,
-    "branches": 78,
-    "functions": 77,
-    "lines": 82
+    "statements": 98,
+    "branches": 85,
+    "functions": 100,
+    "lines": 100
   },
   "src/engine/wild/index.ts": {
     "statements": 0,
@@ -754,15 +760,15 @@
     "lines": 93
   },
   "src/engine/world/survival.ts": {
-    "statements": 90,
-    "branches": 77,
+    "statements": 91,
+    "branches": 83,
     "functions": 100,
     "lines": 95
   },
   "src/engine/world/unknown.ts": {
-    "statements": 79,
-    "branches": 67,
-    "functions": 80,
-    "lines": 86
+    "statements": 82,
+    "branches": 68,
+    "functions": 96,
+    "lines": 88
   }
 }

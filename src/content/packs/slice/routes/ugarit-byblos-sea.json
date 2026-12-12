@@ -1,0 +1,135 @@
+{
+  "id": "route.ugarit-byblos-sea",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "The coast by water",
+  "kind": "sea",
+  "from": "dest.ugarit",
+  "to": "dest.byblos",
+  "risk": "low",
+  "distance": 20,
+  "segments": [
+    {
+      "id": "leg.ugarit-mole-out",
+      "name": "Out past the moles",
+      "kind": "coast",
+      "days": 1,
+      "notes": "Out between the two moles with the rowers finding their stroke."
+    },
+    {
+      "id": "leg.byblos-roadstead",
+      "name": "The Byblos roadstead",
+      "kind": "approach",
+      "days": 1,
+      "notes": "The land comes up in long brown folds and the anchorage opens under the tell."
+    }
+  ],
+  "modes": [
+    {
+      "id": "mode.coastal",
+      "name": "Coastal",
+      "days": 3,
+      "pace": 7.5,
+      "baseCost": 5,
+      "capacity": 20,
+      "exertion": 1,
+      "hazardModifier": 0,
+      "description": "Keep the shore in sight and beach at night. Fewer nights than the road, and the master knows the shallows.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
+    },
+    {
+      "id": "mode.open",
+      "name": "Open water",
+      "days": 2,
+      "pace": 9.5,
+      "baseCost": 8,
+      "capacity": 20,
+      "exertion": 2,
+      "hazardModifier": 5,
+      "description": "Cut across the bay. Quicker still, with more weather and no land to run for.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
+    }
+  ],
+  "services": [
+    {
+      "id": "service.ugarit.byblos-packet",
+      "name": "The Byblos packet",
+      "mode": "mode.coastal",
+      "owner": {
+        "kind": "faction",
+        "id": "faction.ugarit.merchants"
+      },
+      "capacity": 20,
+      "fare": 5,
+      "every": 1,
+      "offset": 0,
+      "description": "A small coastal packet works the short run south with a cargo of oil and a bench for a passenger."
+    }
+  ],
+  "encounters": [
+    {
+      "event": "evt.road.quiet.calm-day",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.quiet.anchorage",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.weather.squall",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.weather.headwind",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.patrol.coast-hail",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.departure.sea-short",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.departure.sea-long",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.departure.road-short",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.departure.road-long",
+      "weight": 1
+    }
+  ],
+  "encountersPerJourney": {
+    "min": 1,
+    "max": 2
+  },
+  "provenance": {
+    "confidence": "strongly-supported",
+    "sources": ["Late Bronze Age Levantine coastal shipping, general"],
+    "notes": "Coastal shipping between Ugarit and Byblos is strongly supported in general terms; times and fares are game abstraction."
+  },
+  "waypoints": [
+    {
+      "id": "way.ugarit-byblos-sea.roadstead",
+      "name": "The roadstead",
+      "kind": "calm",
+      "afterDays": 1,
+      "geo": {
+        "lon": 35.7,
+        "lat": 34.7
+      },
+      "description": "A shelving beach under the hills where the packet waits for the morning wind."
+    }
+  ]
+}

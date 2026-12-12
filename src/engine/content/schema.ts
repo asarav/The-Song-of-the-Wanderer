@@ -799,6 +799,37 @@ export const EncounterEntrySchema = z
   })
   .strict()
 
+const PlanPointSchema = z
+  .object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100) })
+  .strict()
+
+/**
+ * A town's own plan, authored rather than generated: the features that identify it from
+ * the air. The wall, the citadel inside it, the streets from the centre, the mole that
+ * makes it a harbor. The quarter sketch draws the plan; a seeded hand may vary the
+ * country around it, never the backbone (`docs/design/local-plans.md`).
+ *
+ * Coordinates are the same 0–100 quarter space as a place's `mapPosition`, so a plan and
+ * its buildings sit where the author put them.
+ */
+export const LocalPlanSchema = z
+  .object({
+    /** One line naming what makes this town this town; it stands in the map's caption. */
+    note: z.string().min(1),
+    /** The wall line, closed by the drawing. */
+    wall: z.array(PlanPointSchema).min(3),
+    /** The citadel, upper town or palace enclosure inside the wall. */
+    citadel: z.array(PlanPointSchema).min(3).optional(),
+    /** A mole, quay or breakwater at the water. */
+    mole: z.array(PlanPointSchema).min(2).optional(),
+    /** Main streets out from the centre; each is a line, not a road net. */
+    streets: z.array(z.array(PlanPointSchema).min(2)).optional(),
+    /** Wall towers to draw; the drawing spaces them along the wall. */
+    towers: z.int().min(4).max(20).optional(),
+  })
+  .strict()
+export type LocalPlan = z.infer<typeof LocalPlanSchema>
+
 /**
  * Water on the local sketch. `shape` is a closed outline in sketch units, drawn smooth:
  * a sea against the coast, a river through the quarter, or a lake. Presentation only.
@@ -897,6 +928,11 @@ export const DestinationSchema = z
      * ford needs its river. Omitted only for a place with no water in its quarter.
      */
     localMap: z.object({ water: LocalWaterSchema }).strict().optional(),
+    /**
+     * The town's plan, drawn by the quarter sketch whether or not it has water: walls,
+     * citadel, streets and mole in the same 0–100 space as its places.
+     */
+    localPlan: LocalPlanSchema.optional(),
     /** The water a traveller may actually reach here. Required: no stop is silently dry. */
     waterAccess: WaterAccessSchema,
     institutions: z.array(z.string()).optional(),

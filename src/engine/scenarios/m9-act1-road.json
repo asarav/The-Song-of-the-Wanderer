@@ -275,6 +275,24 @@
       "quantity": 4
     },
     {
+      "type": "provision",
+      "supply": "food",
+      "quantity": 2
+    },
+    {
+      "type": "provision",
+      "supply": "water",
+      "quantity": 2
+    },
+    {
+      "type": "rest",
+      "days": 1
+    },
+    {
+      "type": "rest",
+      "days": 1
+    },
+    {
       "type": "book",
       "route": "route.kadesh-hattusa",
       "service": "service.kadesh.royal-road"

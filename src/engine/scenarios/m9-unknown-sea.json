@@ -19,8 +19,8 @@
   "commands": [
     {
       "type": "explore",
-      "x": 70.47,
-      "y": 48.75,
+      "x": 31.94,
+      "y": 37.64,
       "mode": "boat"
     },
     {
@@ -28,6 +28,26 @@
     }
   ],
   "assert": [
+    {
+      "step": 0,
+      "path": "eventTypes",
+      "contains": "JourneyStarted"
+    },
+    {
+      "step": 0,
+      "path": "eventTypes",
+      "contains": "DialoguePresented"
+    },
+    {
+      "step": 0,
+      "path": "eventTypes",
+      "notContains": "JourneyArrived"
+    },
+    {
+      "step": 1,
+      "path": "eventTypes",
+      "contains": "JourneyArrived"
+    },
     {
       "path": "player.location",
       "equals": "dest.cyprus"

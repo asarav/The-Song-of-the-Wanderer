@@ -3,6 +3,11 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "title": "The forest above the road",
+  "name": "The cedar wood",
+  "geo": {
+    "lon": 36.2,
+    "lat": 36.8
+  },
   "kind": "forest",
   "actions": ["forage", "hunt"],
   "variants": [

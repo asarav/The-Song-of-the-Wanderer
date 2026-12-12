@@ -43,9 +43,36 @@ describe('the People ledger', () => {
     render(<App />)
     const user = userEvent.setup()
     await user.click(screen.getByRole('button', { name: 'Record' }))
+    // The cost is on the screen before the press, in the offer's own words (C38).
+    expect(screen.getByText('The forfeit is written in a hand you cannot read.')).toBeTruthy()
     await user.click(screen.getByRole('button', { name: 'Set it down' }))
 
     expect(useGameStore.getState().state?.narrative.contracts[0]?.status).toBe('abandoned')
     expect(screen.getByText(/you set it down/)).toBeTruthy()
+  })
+
+  it('shows the honor band and a recorded deed (C34)', async () => {
+    const state = createInitialState({ seed: 'people-deed', location: 'dest.kadesh' })
+    state.narrative.pending = null
+    state.player.honor = 54
+    state.player.deeds.push({
+      id: 'deed.honor.help.stranger',
+      kind: 'helped',
+      day: 0,
+      place: 'dest.kadesh',
+      subject: 'dest.kadesh',
+      witnesses: [],
+      knowledge: [],
+      consequence: 'A hand with the load',
+    })
+    useGameStore.setState({ state, screen: 'characters', placeId: null })
+
+    render(<App />)
+    const user = userEvent.setup()
+    await user.click(screen.getByRole('button', { name: 'Record' }))
+
+    expect(screen.getByText(/^Honor: /)).toBeTruthy()
+    expect(screen.getByText('A hand with the load')).toBeTruthy()
+    expect(screen.queryByText('Nothing yet that anyone would remember.')).toBeNull()
   })
 })

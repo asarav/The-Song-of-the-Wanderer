@@ -4,6 +4,7 @@ import { createDslContent } from '@engine/content'
 import { startJourney } from '@engine/narrative'
 import { RngCursor } from '@engine/rng'
 import { deserialize, serialize } from '@engine/save'
+import { project } from '@engine/geo'
 import { createInitialState, type GameState } from '@engine/state'
 import { formatDisplayDate } from '@engine/time'
 import type { DomainEvent, SequencedEvent } from '@engine/kernel'
@@ -20,6 +21,9 @@ import {
 } from './gameStore'
 
 const start = () => useGameStore.getState().start({ seed: 'store-test-001' })
+
+/** A point on Byblos, marked the way the chart marks it: by lon/lat on the sheet. */
+const BYBLOS_MARK = project({ lon: 36, lat: 34 })
 
 describe('game store', () => {
   beforeEach(() => {
@@ -147,23 +151,139 @@ describe('game store', () => {
     expect(useGameStore.getState().placeId).toBe('act.ugarit.market')
   })
 
-  it('keeps a closing card between a finished scene and the next screen', () => {
+  /** Put one node of the road-water scene in front of the player, as the road does. */
+  const openWaterScene = (node: string): void => {
+    const state = useGameStore.getState().state
+    if (!state) throw new Error('no state')
+    useGameStore.setState({
+      screen: 'scene',
+      sceneExit: null,
+      state: {
+        ...state,
+        narrative: {
+          ...state.narrative,
+          pending: { kind: 'dialogue', dialogue: 'dlg.road.water', node },
+        },
+      },
+    })
+  }
+
+  it('prints a closing card only when the scene has actually closed', () => {
     start()
-    useGameStore.getState().visitPlace('act.ugarit.market')
-    useGameStore.getState().dispatch({ type: 'talkTo', character: 'char.ugarit.amnit' })
-    for (let step = 0; step < 10 && useGameStore.getState().state?.narrative.pending; step += 1) {
+    // Answer the opening scenes. Each answer that hands over to a new scene leaves the
+    // screen to that scene, so no card may show while a scene is still in front.
+    for (let step = 0; step < 8 && useGameStore.getState().state?.narrative.pending; step += 1) {
       const pending = useGameStore.getState().state?.narrative.pending
       const node = pending
         ? useGameStore.getState().index.dialogues.get(pending.dialogue)?.nodes[pending.node]
         : undefined
       if (!node || node.choices.length === 0) break
-      useGameStore.getState().dispatch({ type: 'chooseDialogue', choice: node.choices.length - 1 })
+      useGameStore.getState().dispatch({ type: 'chooseDialogue', choice: 0 })
+      if (useGameStore.getState().state?.narrative.pending) {
+        expect(useGameStore.getState().sceneExit).toBeNull()
+      }
     }
 
+    // One scene that ends with nothing behind it: the man at the market closes the scene.
+    useGameStore.getState().visitPlace('act.ugarit.market')
+    useGameStore.getState().dispatch({ type: 'talkTo', character: 'char.ugarit.amnit' })
+    const pending = useGameStore.getState().state?.narrative.pending
+    const node = pending
+      ? useGameStore.getState().index.dialogues.get(pending.dialogue)?.nodes[pending.node]
+      : undefined
+    expect(node?.choices.length).toBeGreaterThan(0)
+    const answer = (node?.choices.length ?? 1) - 1
+    useGameStore.getState().dispatch({ type: 'chooseDialogue', choice: answer })
+
     const exit = useGameStore.getState().sceneExit
+    expect(useGameStore.getState().state?.narrative.pending).toBeFalsy()
     expect(exit).not.toBeNull()
     expect(exit?.id).toBeGreaterThan(0)
+    expect(exit?.outcome).toBe(node?.choices[answer]?.outcome)
     useGameStore.getState().dismissSceneExit()
+    expect(useGameStore.getState().sceneExit).toBeNull()
+  })
+
+  it('prints the full-skins line only from the full-skins choice', () => {
+    start()
+    openWaterScene('spring-filled')
+    useGameStore.getState().dispatch({ type: 'chooseDialogue', choice: 0 })
+
+    expect(useGameStore.getState().state?.narrative.pending).toBeFalsy()
+    expect(useGameStore.getState().sceneExit?.outcome).toBe(
+      'You go on with full skins. The girl stays at the spring, waiting for the next one to ask.',
+    )
+  })
+
+  it('does not print the spring line while the scene is still at the spring', () => {
+    start()
+    openWaterScene('muddy-spring')
+    // Waiting your turn moves to the spring node inside the same scene, so the scene owes
+    // no closing card yet, and the line about leaving belongs to the next node's answer.
+    useGameStore.getState().dispatch({ type: 'chooseDialogue', choice: 0 })
+
+    expect(useGameStore.getState().state?.narrative.pending?.node).toBe('spring-filled')
+    expect(useGameStore.getState().sceneExit).toBeNull()
+  })
+
+  it('leaves the spring line behind when the traveller walks on from a mark', () => {
+    start()
+    openWaterScene('spring-filled')
+    useGameStore.getState().dispatch({ type: 'chooseDialogue', choice: 0 })
+    const springLine = useGameStore.getState().sceneExit?.outcome ?? ''
+    expect(springLine).not.toBe('')
+
+    // Answer the opening scenes, then take a passage on foot from a marked point.
+    useGameStore.getState().dismissSceneExit()
+    useGameStore.getState().visitPlace('act.ugarit.market')
+    for (let step = 0; step < 8 && useGameStore.getState().state?.narrative.pending; step += 1) {
+      const pending = useGameStore.getState().state?.narrative.pending
+      const node = pending
+        ? useGameStore.getState().index.dialogues.get(pending.dialogue)?.nodes[pending.node]
+        : undefined
+      if (!node || node.choices.length === 0) break
+      useGameStore.getState().dispatch({ type: 'chooseDialogue', choice: 0 })
+    }
+    // A card left over from an earlier scene must not survive into the passage.
+    useGameStore.setState({
+      sceneExit: {
+        id: 9_001,
+        speaker: null,
+        outcome: springLine,
+        destination: 'The gate',
+        destinationId: null,
+        night: false,
+      },
+    })
+
+    useGameStore.getState().dispatch({ type: 'explore', ...BYBLOS_MARK, mode: 'foot' })
+    for (let step = 0; step < 30 && useGameStore.getState().state?.narrative.journey; step += 1) {
+      const pending = useGameStore.getState().state?.narrative.pending
+      const command = pending
+        ? ({ type: 'resolveEncounter', choice: 0 } as const)
+        : ({ type: 'advanceTime', days: 1 } as const)
+      useGameStore.getState().dispatch(command)
+      if (useGameStore.getState().state?.narrative.pending) {
+        // A road scene owns the screen, so no earlier card may sit over it.
+        expect(useGameStore.getState().sceneExit).toBeNull()
+      }
+    }
+
+    expect(useGameStore.getState().state?.narrative.journey).toBeNull()
+    expect(useGameStore.getState().state?.player.location).toBe('dest.byblos')
+    expect(useGameStore.getState().sceneExit?.outcome).not.toBe(springLine)
+  })
+
+  it('clears an earlier card when a new scene opens', () => {
+    start()
+    openWaterScene('spring-filled')
+    useGameStore.getState().dispatch({ type: 'chooseDialogue', choice: 0 })
+    expect(useGameStore.getState().sceneExit).not.toBeNull()
+
+    useGameStore.getState().visitPlace('act.ugarit.market')
+    useGameStore.getState().dispatch({ type: 'talkTo', character: 'char.ugarit.amnit' })
+
+    expect(useGameStore.getState().screen).toBe('scene')
     expect(useGameStore.getState().sceneExit).toBeNull()
   })
 

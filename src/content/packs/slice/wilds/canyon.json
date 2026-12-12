@@ -3,6 +3,11 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "title": "The canyon mouth",
+  "name": "The dry canyon",
+  "geo": {
+    "lon": 35.4,
+    "lat": 33.6
+  },
   "kind": "canyon",
   "actions": ["hunt", "forage"],
   "knowledge": "journal.slice.aim-crossing",

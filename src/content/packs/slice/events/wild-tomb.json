@@ -4,9 +4,9 @@
   "contentVersion": 1,
   "kind": "storylet",
   "title": "The sealed door",
-  "description": "A cut stone doorway faces the road, sealed with clay that someone has scratched at.",
+  "description": "A cut stone doorway in the low cliff above the landing, sealed with clay that someone has scratched at.",
   "scope": {
-    "routes": ["route.pylos-mycenae"]
+    "routes": ["route.ugarit-cyprus"]
   },
   "conditions": {
     "all": [

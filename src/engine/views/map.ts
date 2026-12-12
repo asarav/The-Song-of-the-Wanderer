@@ -8,11 +8,12 @@
  * of knowledge, not a hidden truth the interface glimpses.
  */
 
-import type { DestinationDef, PlaceDef, RegionDef, RouteDef } from '../content'
+import type { DestinationDef, LocalPlan, PlaceDef, RegionDef, RouteDef } from '../content'
 import type { ContentIndex } from '../content'
 import type { GameState } from '../state'
-import { deriveRoute, plannedDays } from '../world'
+import { deriveRoute, plannedDays, quoteExplore } from '../world'
 import { project, smoothClosedShape, smoothClosedPath, type GeoBounds } from '../geo'
+import type { WildKind } from '../wild'
 
 export interface MapPlaceView {
   id: string
@@ -24,6 +25,8 @@ export interface MapPlaceView {
   x: number
   y: number
   current: boolean
+  /** True when the traveller has stood in the place, from the travel deeds. */
+  visited: boolean
   regionId: string
 }
 
@@ -101,12 +104,43 @@ export interface LocalWaterView {
 
 export type LocalQuarterLayout = 'coastal' | 'river' | 'highland'
 
+/**
+ * The chart's reading of a marked point: what the walk and the crossing would each cost.
+ * One rule with the command, so the number quoted is the number spent.
+ */
+export function deriveExploreQuotes(
+  state: GameState,
+  index: ContentIndex,
+  mark: { x: number; y: number },
+) {
+  return quoteExplore(state, index, mark)
+}
+
+/**
+ * A wild place that stands on the town's own ground: a tomb cut into the slope above the
+ * landing, a cave in the cliff. It draws on the quarter and is entered from there, so the
+ * place the chart names is a place the traveller can walk to (ADR-0090).
+ */
+export interface LocalWildView {
+  id: string
+  name: string
+  kind: WildKind
+  /** The authored line the place opens with. */
+  text: string
+  x: number
+  y: number
+}
+
 export interface LocalMapView {
   destination: { id: string; name: string; kind: string }
   marks: LocalMarkView[]
+  /** Wild places authored at this town, drawn beside its own marks. */
+  wilds: LocalWildView[]
   buildings: LocalBuildingView[]
   /** The quarter's plan: a harbor shore, a river bank, or a high citadel. */
   layout: LocalQuarterLayout
+  /** The town's authored plan: its wall, citadel, streets and mole. */
+  plan?: LocalPlan
   /** Absent where the quarter has no water. */
   water?: LocalWaterView
 }
@@ -143,8 +177,22 @@ export interface RegionalMapView {
 export interface WorldMapView {
   regions: MapRegionView[]
   places: MapPlaceView[]
+  /** Wild places the traveller knows: ruins, caves, tombs, passes, woods, canyons. */
+  landmarks: MapLandmarkView[]
   routes: MapRouteView[]
   features: MapFeatureView[]
+}
+
+/**
+ * A wild place on the chart. It reads `knownDestinations` like every other mark, so a
+ * ruin enters the map by the same knowledge a port does, never by a second list.
+ */
+export interface MapLandmarkView {
+  id: string
+  name: string
+  kind: WildKind
+  x: number
+  y: number
 }
 
 /**
@@ -165,6 +213,12 @@ export interface MapFogCellView {
   x: number
   y: number
   size: number
+  /**
+   * How much of the ground under this cell is hidden, 0–1. Thin near ground the traveller
+   * has walked and thick far from it: the chart reads as haze that thickens with distance
+   * rather than as one flat sheet, and a coast one road away can be half guessed at.
+   */
+  opacity: number
 }
 
 /**
@@ -240,14 +294,29 @@ export function deriveLocalMap(state: GameState, index: ContentIndex): LocalMapV
     ...FOOTPRINTS[mark.kind],
   }))
 
+  // A wild place authored at this town stands on its ground. It is drawn from the same
+  // content the chart reads, so the quarter and the chart never disagree about it.
+  const wilds: LocalWildView[] = [...index.wilds.values()]
+    .filter((def) => def.at === destination.id)
+    .map((def) => ({
+      id: def.id,
+      name: def.name,
+      kind: def.kind,
+      text: def.variants[0]?.text ?? '',
+      x: def.localPosition?.x ?? 30,
+      y: def.localPosition?.y ?? 30,
+    }))
+
   const water = destination.localMap?.water
   const layout: LocalQuarterLayout =
     water?.kind === 'river' ? 'river' : water?.kind === 'sea' ? 'coastal' : 'highland'
   return {
     destination: { id: destination.id, name: destination.name, kind: destination.kind },
     marks,
+    wilds,
     buildings,
     layout,
+    ...(destination.localPlan ? { plan: destination.localPlan } : {}),
     ...(water
       ? {
           water: {
@@ -280,6 +349,12 @@ function placeViews(
         x,
         y,
         current: destination.id === state.player.location,
+        // A place stood in, not merely heard of: the deed the market already keeps.
+        visited:
+          destination.id === state.player.location ||
+          state.player.deeds.some(
+            (deed) => deed.kind === 'travelled' && deed.place === destination.id,
+          ),
         regionId: destination.region,
       }
     })
@@ -363,8 +438,12 @@ function routeViews(
  * handful of huge blocks while still being cheap to draw.
  */
 export function deriveFogGrid(state: GameState, index: ContentIndex): MapFogCellView[] {
-  const cell = 5
-  const sight = 9
+  // Fine cells, so the edge of what is known follows the coast instead of stepping across
+  // the sea in five-unit blocks: about eight times the tiles of the old grid.
+  const cell = 1.75
+  // The ground that opens around a known place is unchanged — a little under two old cells —
+  // so a finer grid gives a truer edge, not a smaller one.
+  const sight = 6
   const known = [...new Set([state.player.location, ...state.knowledge.knownDestinations])]
     .map((id) => index.destinations.get(id))
     .filter((destination): destination is DestinationDef => Boolean(destination))
@@ -372,17 +451,39 @@ export function deriveFogGrid(state: GameState, index: ContentIndex): MapFogCell
   const cells: MapFogCellView[] = []
   for (let y = 0; y < 100; y += cell) {
     for (let x = 0; x < 100; x += cell) {
+      const size = Math.min(cell, 100 - x, 100 - y)
+      const centre = { x: x + size / 2, y: y + size / 2 }
+      const nearest = Math.min(
+        ...known.map((point) => Math.hypot(point.x - centre.x, point.y - centre.y)),
+      )
       const seen = known.some(
         (point) =>
           // A known place is never left inside a fog cell, even when it sits near the
           // edge of its cell and the cell's centre is outside the sight radius.
-          (point.x >= x && point.x < x + cell && point.y >= y && point.y < y + cell) ||
-          Math.hypot(point.x - (x + cell / 2), point.y - (y + cell / 2)) <= sight,
+          (point.x >= x && point.x < x + size && point.y >= y && point.y < y + size) ||
+          Math.hypot(point.x - centre.x, point.y - centre.y) <= sight,
       )
-      if (!seen) cells.push({ x, y, size: cell })
+      if (!seen) cells.push({ x, y, size, opacity: fogOpacity(nearest) })
     }
   }
   return cells
+}
+
+/**
+ * How thick the fog is this far from the nearest ground the traveller knows. It starts at
+ * a haze just past sight, where a coast can still be made out, and reaches near-solid
+ * over the far world, so a name and a shoreline have to be walked to rather than read.
+ */
+function fogOpacity(distance: number): number {
+  // A short ramp. A wide one let the reader make out the coast of India from the Levant:
+  // the haze was still thin twenty units from any ground the traveller had walked. Now the
+  // map fades from a readable edge to near-solid within a few days' walk, and only a
+  // deliberate walk opens it.
+  const near = 0.38
+  const far = 0.97
+  const span = 5.5
+  const eased = Math.min(1, Math.max(0, (distance - 6) / span))
+  return Math.round((near + (far - near) * eased) * 100) / 100
 }
 
 /** Known destinations in authored order; the current place is always included. */
@@ -673,5 +774,15 @@ export function deriveWorldMap(state: GameState, index: ContentIndex): WorldMapV
   // Terrain is knowledge too: a fogged region's ridges and rivers stay off the sketch.
   const features = featureViews(listed.filter((region) => knownRegions.has(region.id)))
 
-  return { regions, places, routes, features }
+  const landmarks = state.knowledge.knownDestinations
+    .filter((id) => index.wilds.has(id))
+    .map((id) => {
+      const def = index.wilds.get(id)
+      if (!def) return null
+      const at = project(def.geo)
+      return { id: def.id, name: def.name, kind: def.kind, x: at.x, y: at.y }
+    })
+    .filter((mark): mark is MapLandmarkView => Boolean(mark))
+
+  return { regions, places, landmarks, routes, features }
 }

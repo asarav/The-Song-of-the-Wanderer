@@ -1,10 +1,10 @@
 {
-  "id": "evt.act1.halys-crossing",
+  "id": "evt.act1.orontes-crossing",
   "pack": "pack.slice",
   "contentVersion": 1,
   "kind": "storylet",
-  "title": "The river crossing",
-  "description": "The ford is deep and fast.",
+  "title": "The Orontes ford",
+  "description": "The ford is deep and fast on the Orontes.",
   "scope": {
     "routes": ["route.byblos-kadesh"]
   },
@@ -12,7 +12,7 @@
     "all": [
       {
         "not": {
-          "flag": "act1.halys.crossed"
+          "flag": "act1.orontes.crossed"
         }
       }
     ]
@@ -24,11 +24,11 @@
   "tags": ["act1", "road"],
   "effects": [
     {
-      "flag": "act1.halys.crossed"
+      "flag": "act1.orontes.crossed"
     },
     {
       "conflict": {
-        "encounter": "crossing.halys"
+        "encounter": "crossing.orontes"
       }
     }
   ],

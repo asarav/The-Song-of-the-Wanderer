@@ -20,7 +20,7 @@
 
 import { REGION_PROFILES, regionContractLine, regionFor, type ArtSceneType } from './art-regions'
 
-export const STYLE_VERSION = 6
+export const STYLE_VERSION = 7
 
 /** Verbatim for every plate. Do not paraphrase per subject or per region. */
 export const STYLE_BLOCK = [
@@ -41,6 +41,10 @@ export const STYLE_BLOCK = [
   'sail on a horizontal yard and a high stern; no lateen rig, no second mast. No text, no',
   'lettering, no signature, no modern elements, no fantasy glow, no cinematic lens',
   'effects, no photographic realism, no 3D render, no watermark.',
+  'A place is painted as it stood in 1230 BCE and not as its ruin: fresh plaster and lime wash,',
+  'pigment on every painted face, a pyramid still wearing its smooth casing with its capstone',
+  'gilded, painted temple pylons, a newly built ziggurat. The Sphinx is the one exception:',
+  'it keeps its early erosion, its lost pigment and the masonry restoration between its paws.',
   "The ground and plants are the place's own: olive, fig, vine, cypress, pine, oak, cedar,",
   'tamarisk, poplar, reed or palm only where that region grows them; no open desert or',
   'dune field outside Egypt and the desert edge, no tropical jungle, no eucalyptus or',

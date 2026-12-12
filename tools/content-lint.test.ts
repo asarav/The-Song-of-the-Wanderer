@@ -24,6 +24,12 @@ import {
 } from './content-lint'
 
 const root = join(process.cwd(), 'src', 'content')
+
+// One read of the pack for the whole file. The suite runs this file under coverage and
+// in parallel with the rest of the gate, where six separate reads are six slow waits.
+let loadedPacks: Awaited<ReturnType<typeof loadPacks>> | undefined
+const loadOnce = async (): Promise<Awaited<ReturnType<typeof loadPacks>>> =>
+  (loadedPacks ??= await loadPacks(root))
 const fixtures = join(root, '__fixtures__')
 
 async function brokenPack(): Promise<RawPack> {
@@ -142,7 +148,7 @@ describe('cargo claims', () => {
 
 describe('authored content', () => {
   it('has no errors through the same validator the game uses', async () => {
-    const loaded = await loadPacks(root)
+    const loaded = await loadOnce()
     const built = buildContentIndex(loaded.packs)
 
     expect(loaded.issues.filter((issue) => issue.level === 'error')).toEqual([])
@@ -177,13 +183,13 @@ describe('authored content', () => {
   })
 
   it('gives every authored word in another script its reading', async () => {
-    const loaded = await loadPacks(root)
+    const loaded = await loadOnce()
 
     expect(findScriptReadingIssues(loaded.packs)).toEqual([])
   })
 
   it('writes every player-facing word for the player', async () => {
-    const loaded = await loadPacks(root)
+    const loaded = await loadOnce()
 
     expect(findDeveloperProseIssues(loaded.packs)).toEqual([])
   })
@@ -242,7 +248,7 @@ describe('player-facing prose', () => {
 
 describe('unplaced cast', () => {
   it('accepts the shipped content: every dialogue has a place to stand in', async () => {
-    const loaded = await loadPacks(root)
+    const loaded = await loadOnce()
     const { index } = buildContentIndex(loaded.packs)
 
     expect(findUnplacedCastIssues(index)).toEqual([])
@@ -368,7 +374,7 @@ describe('quoted fares', () => {
   }
 
   it('accepts the shipped passages: the fare row is the only place a fare is stated', async () => {
-    const loaded = await loadPacks(root)
+    const loaded = await loadOnce()
 
     expect(findQuotedFareIssues(loaded.packs)).toEqual([])
   })
@@ -409,7 +415,7 @@ describe('literal escapes', () => {
   })
 
   it('still accepts the shipped content', async () => {
-    const loaded = await loadPacks(root)
+    const loaded = await loadOnce()
 
     expect(findLiteralEscapeIssues(loaded.packs)).toEqual([])
   })

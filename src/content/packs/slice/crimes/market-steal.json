@@ -1,7 +1,7 @@
 {
   "id": "crime.ugarit.market-steal",
   "title": "Take from the stall",
-  "text": "Lift a folded cloth from the market stall while the broker is counting. Three shekels if the crowd is thick; if the market is empty, only the act is left.",
+  "text": "Lift a folded cloth from the market stall while the broker is counting. Three shekels if the crowd is thick; if the market is empty, you still take it and get nothing.",
   "kind": "steal",
   "faction": "faction.ugarit.merchants",
   "destinations": ["dest.ugarit"],

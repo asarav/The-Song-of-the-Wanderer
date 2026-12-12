@@ -40,6 +40,106 @@ const CONTROL_SELECTOR =
  */
 const FOCUSABLE_SELECTOR = `${CONTROL_SELECTOR}, [tabindex]`
 
+/**
+ * The pointer and focus policy (ADR-0091). The game is not a document: prose and labels do
+ * not take a text selection and do not show an I-beam, and a Tab stop is something a player
+ * can operate. A scrollable reading panel is the one exception, because the keyboard needs
+ * it to scroll. Read on every surface, so a decorative `tabindex` or a selectable paragraph
+ * fails here instead of shipping.
+ */
+export const POINTER_POLICY = `(() => {
+  const problems = [];
+  const body = getComputedStyle(document.body);
+  if (body.userSelect !== 'none') {
+    problems.push('the page still takes a text selection (body user-select: ' + body.userSelect + ')');
+  }
+  if (body.cursor !== 'default') {
+    problems.push('the page still shows a text cursor (body cursor: ' + body.cursor + ')');
+  }
+  const hiddenByAncestor = (node) => {
+    let current = node;
+    while (current && current !== document.documentElement) {
+      if (current.getAttribute && current.getAttribute('aria-hidden') === 'true') return true;
+      current = current.parentElement;
+    }
+    return false;
+  };
+  const visible = (node) => {
+    if (!(node instanceof Element)) return false;
+    if (hiddenByAncestor(node)) return false;
+    const style = getComputedStyle(node);
+    if (style.display === 'none' || style.visibility === 'hidden') return false;
+    const rect = node.getBoundingClientRect();
+    return rect.width > 0 && rect.height > 0;
+  };
+  const FIELD = 'input, textarea, select, [contenteditable="true"], .selectable';
+  const prose = [
+    ...document.querySelectorAll(
+      'p, li, dd, dt, h1, h2, h3, h4, blockquote, .story, .beat, .note, text',
+    ),
+  ];
+  const selectable = prose.filter(
+    (node) =>
+      visible(node) &&
+      !node.closest(FIELD) &&
+      getComputedStyle(node).userSelect !== 'none',
+  );
+  if (selectable.length > 0) {
+    const first = selectable[0];
+    const text = (first.textContent || '').replace(/\\s+/g, ' ').trim().slice(0, 40);
+    problems.push(
+      selectable.length + ' pieces of prose still take a text selection, e.g. "' + text + '"',
+    );
+  }
+  // A field a player types in, and a string the game expects them to copy, must still take a
+  // selection: the page-wide rule must not swallow them.
+  const copyable = [
+    ...document.querySelectorAll(
+      'input, textarea, [contenteditable="true"], .selectable, [data-copy]',
+    ),
+  ].filter((node) => visible(node));
+  const swallowed = copyable.filter(
+    (node) => getComputedStyle(node).userSelect !== 'text',
+  );
+  if (swallowed.length > 0) {
+    const first = swallowed[0];
+    problems.push(
+      swallowed.length +
+        ' fields or copyable strings cannot be selected, e.g. <' +
+        first.tagName.toLowerCase() +
+        ' class="' +
+        (first.getAttribute('class') || '') +
+        '">',
+    );
+  }
+  const OPERABLE =
+    'button, a[href], input, select, textarea, summary, [role="button"], [role="link"], ' +
+    '[role="tab"], [role="checkbox"], [role="radio"], [role="switch"], [role="slider"], ' +
+    '[role="combobox"], [role="spinbutton"]';
+  const scrolls = (node) =>
+    node.scrollHeight > node.clientHeight + 1 || node.scrollWidth > node.clientWidth + 1;
+  const stops = [...document.querySelectorAll('[tabindex]')].filter(
+    (node) => node.tabIndex >= 0 && visible(node),
+  );
+  const stray = stops.filter(
+    (node) =>
+      !node.matches(OPERABLE) &&
+      !(node.matches('[role="tabpanel"]') && scrolls(node)),
+  );
+  if (stray.length > 0) {
+    const first = stray[0];
+    problems.push(
+      stray.length +
+        ' tab stops are not controls, e.g. <' +
+        first.tagName.toLowerCase() +
+        ' class="' +
+        (first.getAttribute('class') || '') +
+        '">',
+    );
+  }
+  return problems;
+})()`
+
 export interface A11yImage {
   src: string
   alt: string | null
@@ -68,8 +168,9 @@ export interface ContrastFinding {
   threshold: number
   /** The control state the run was read in: `rest`, `hover` or `focus`. */
   state?: string
-  /** `text` for a text run, `indicator` for a control's focus cue. */
-  kind?: 'text' | 'indicator'
+  /** `text` for a text run, `indicator` for a control's focus cue, `unread-indicator` for a
+   * focus cue the gate cannot measure. */
+  kind?: 'text' | 'indicator' | 'unread-indicator'
 }
 
 export interface A11ySnapshot {
@@ -143,6 +244,13 @@ export function contrastProblems(snapshot: A11ySnapshot): string[] {
   const problems: string[] = []
   const where = `${snapshot.surface} at ${snapshot.width}`
   for (const finding of snapshot.contrast) {
+    if (finding.kind === 'unread-indicator') {
+      problems.push(
+        `${where}: the focus cue on ${finding.label} is not one the gate can read ` +
+          `(${finding.text}); give it an outline, border, shadow or stroke`,
+      )
+      continue
+    }
     if (finding.ratio >= finding.threshold) continue
     if (finding.kind === 'indicator') {
       problems.push(
@@ -326,14 +434,23 @@ const COLLECT = `(() => {
     'rgb(' + Math.round(color.r) + ', ' + Math.round(color.g) + ', ' + Math.round(color.b) + ')';
   const labelOf = (node) => {
     const id = node.getAttribute('id');
-    const className =
-      typeof node.className === 'string'
-        ? normalize(node.className).split(' ').filter(Boolean).join('.')
-        : '';
+    // An SVG element's className is an animated object, so the attribute is read
+    // instead: otherwise every chart mark is reported as a bare rect and names nothing.
+    const raw =
+      node.getAttribute('class') || (typeof node.className === 'string' ? node.className : '');
+    const className = normalize(raw)
+      .split(' ')
+      .filter(Boolean)
+      .join('.');
+    const name =
+      node.getAttribute('aria-label') ||
+      node.getAttribute('title') ||
+      normalize(node.textContent || '').slice(0, 40);
     return (
       node.tagName.toLowerCase() +
       (id ? '#' + id : '') +
-      (className ? '.' + className : '')
+      (className ? '.' + className : '') +
+      (name ? ' "' + normalize(name).slice(0, 40) + '"' : '')
     );
   };
   const colorsIn = (value) => {
@@ -596,6 +713,16 @@ const INDICATOR = `(() => {
   for (const entry of entries) {
     if (!entry.colour || !behind || behind.length === 0) {
       unmeasured += 1;
+      findings.push({
+        label: palette.labelOf(node),
+        text: 'no painted background behind the cue',
+        color: entry.colour ? palette.format(entry.colour) : 'none',
+        background: 'none',
+        ratio: 0,
+        threshold: 0,
+        state: 'focus-indicator',
+        kind: 'unread-indicator',
+      });
       continue;
     }
     let worst = null;
@@ -619,7 +746,19 @@ const INDICATOR = `(() => {
       kind: 'indicator',
     });
   }
-  if (entries.length === 0) unmeasured += 1;
+  if (entries.length === 0) {
+    unmeasured += 1;
+    findings.push({
+      label: palette.labelOf(node),
+      text: 'no outline, border, shadow or stroke changes on focus',
+      color: 'none',
+      background: 'none',
+      ratio: 0,
+      threshold: 0,
+      state: 'focus-indicator',
+      kind: 'unread-indicator',
+    });
+  }
   return { checked, unmeasured, findings };
 })()`
 
@@ -709,6 +848,139 @@ interface FocusStop {
   visible: boolean
   hidden: boolean
   inDialog: boolean
+}
+
+/** One Tab stop, as the activation walk reads it. */
+interface StopInfo {
+  tag: string
+  name: string
+  kind: 'select' | 'toggle' | 'text' | 'other'
+  /** Already in the state it sets: a pressed toggle, the current tab, the chosen row. */
+  on: boolean
+}
+
+const STOP_INFO = `(() => {
+  const el = document.activeElement
+  if (!el || el === document.body) return null
+  const name =
+    el.getAttribute('aria-label') ||
+    (el.textContent || '').replace(/\\s+/g, ' ').trim().slice(0, 40)
+  return {
+    tag: el.tagName.toLowerCase(),
+    name,
+    kind: el.matches('select')
+      ? 'select'
+      : el.matches('input[type="checkbox"], input[type="radio"]')
+        ? 'toggle'
+        : el.matches('input, textarea')
+          ? 'text'
+          : 'other',
+    on:
+      el.getAttribute('aria-pressed') === 'true' ||
+      el.getAttribute('aria-selected') === 'true' ||
+      el.hasAttribute('aria-current'),
+  }
+})()`
+
+/**
+ * What a press could change: the DOM, the pressed/selected/current state, the dialogs, the
+ * storage a save writes, and where the focus went. A stop that changes none of these did
+ * nothing a player could see.
+ */
+const ACTIVATION_SIGNATURE = `(() => {
+  const el = document.activeElement
+  return [
+    document.body.innerHTML.length,
+    document.querySelectorAll(
+      '[role="dialog"], .dialog-panel, .place-card, .map-place-card, .sheet, .wild-card',
+    ).length,
+    [...document.querySelectorAll('[aria-pressed], [aria-selected], [aria-current]')]
+      .map((node) =>
+        ['aria-pressed', 'aria-selected', 'aria-current']
+          .map((name) => name + '=' + (node.getAttribute(name) || ''))
+          .join(';'),
+      )
+      .join('|'),
+    localStorage.length,
+    el ? (el.getAttribute('aria-label') || el.textContent || '').slice(0, 24) : '',
+  ].join('|')
+})()`
+
+async function pressKey(
+  cdp: CdpChannel,
+  key: string,
+  code: string,
+  virtualKeyCode: number,
+): Promise<void> {
+  await cdp.send('Input.dispatchKeyEvent', {
+    type: 'rawKeyDown',
+    windowsVirtualKeyCode: virtualKeyCode,
+    nativeVirtualKeyCode: virtualKeyCode,
+    key,
+    code,
+  })
+  await cdp.send('Input.dispatchKeyEvent', {
+    type: 'keyUp',
+    windowsVirtualKeyCode: virtualKeyCode,
+    nativeVirtualKeyCode: virtualKeyCode,
+    key,
+    code,
+  })
+}
+
+/**
+ * Every Tab stop must do something when it is activated.
+ *
+ * The walk presses Tab, then Enter, then Space, and compares what the page shows before and
+ * after. A field is typed into and a select is stepped instead, because that is how a player
+ * uses them. A stop that is already in the state it sets — a pressed toggle, the current tab,
+ * the chosen row — is not asked to change anything. The surface is put back after each press,
+ * so one stop cannot spoil the reading of the next.
+ */
+async function activationProblems(
+  cdp: CdpChannel,
+  surface: string,
+  width: number,
+  stage: () => Promise<void>,
+): Promise<{ problems: string[]; stops: number }> {
+  const problems: string[] = []
+  const seen = new Set<string>()
+  let stops = 0
+  let skipped = 0
+  await stage()
+  await cdp.evaluate<void>('document.body.focus()')
+  for (let step = 0; step < 60; step += 1) {
+    await pressTab(cdp)
+    const info = await cdp.evaluate<StopInfo | null>(STOP_INFO)
+    if (!info) break
+    const id = `${info.tag}:${info.name}`
+    if (seen.has(id)) {
+      skipped += 1
+      if (skipped > seen.size) break
+      continue
+    }
+    skipped = 0
+    seen.add(id)
+    stops += 1
+    if (info.kind !== 'other' || info.on) continue
+    const before = await cdp.evaluate<string>(ACTIVATION_SIGNATURE)
+    await pressKey(cdp, 'Enter', 'Enter', 13)
+    await new Promise((resolve) => setTimeout(resolve, 120))
+    let after = await cdp.evaluate<string>(ACTIVATION_SIGNATURE)
+    if (after === before) {
+      await pressKey(cdp, ' ', 'Space', 32)
+      await new Promise((resolve) => setTimeout(resolve, 120))
+      after = await cdp.evaluate<string>(ACTIVATION_SIGNATURE)
+    }
+    if (after === before) {
+      problems.push(
+        `${surface} at ${width}: the Tab stop "${info.name}" does nothing when it is activated`,
+      )
+    }
+    await stage()
+    await cdp.evaluate<void>('document.body.focus()')
+  }
+  return { problems, stops }
 }
 
 async function pressTab(cdp: CdpChannel): Promise<void> {
@@ -1037,6 +1309,8 @@ interface SurfaceTally {
   indicatorChecked: number
   indicatorUnmeasured: number
   focusStops: number
+  /** Tab stops whose activation was pressed and read. */
+  activationStops: number
 }
 
 /**
@@ -1203,6 +1477,8 @@ async function measureSurface(
 ): Promise<SurfaceTally> {
   const snapshot = await collect(cdp, where.surface, where.width)
   problems.push(...accessibilityProblems(snapshot))
+  const pointer = await cdp.evaluate<string[]>(POINTER_POLICY)
+  for (const problem of pointer) problems.push(`${where.surface} at ${where.width}: ${problem}`)
   const states = await collectControlStates(cdp, where.surface)
   problems.push(...contrastProblems({ ...snapshot, contrast: states.findings }))
   const focus = await walkFocusOrder(cdp, where.surface, where.width, where.modal)
@@ -1218,6 +1494,7 @@ async function measureSurface(
     indicatorChecked: states.indicatorChecked,
     indicatorUnmeasured: states.indicatorUnmeasured,
     focusStops: focus.stops,
+    activationStops: 0,
   }
 }
 
@@ -1234,6 +1511,7 @@ async function measureWidth(width: number): Promise<{ tally: SurfaceTally; probl
     indicatorChecked: 0,
     indicatorUnmeasured: 0,
     focusStops: 0,
+    activationStops: 0,
   }
   const add = (one: SurfaceTally): void => {
     for (const key of Object.keys(one) as (keyof SurfaceTally)[]) tally[key] += one[key]
@@ -1284,6 +1562,35 @@ async function measureWidth(width: number): Promise<{ tally: SurfaceTally; probl
       await new Promise((resolve) => setTimeout(resolve, 40))
       add(await measureSurface(cdp, { surface, width, modal: false }, problems))
     }
+
+    // Activation is read once, at 1280: what a press does does not change with width. A Tab
+    // stop that does nothing is a dead end for a keyboard player, and no colour or focus
+    // reading can see it.
+    if (width === 1280) {
+      const titleStage = async (): Promise<void> => {
+        await cdp.send('Page.navigate', { url: `${base}/` })
+        await waitFor(cdp, 'Boolean(document.querySelector(".menu"))')
+      }
+      const title = await activationProblems(cdp, 'title', width, titleStage)
+      tally.activationStops += title.stops
+      problems.push(...title.problems)
+
+      await cdp.send('Page.navigate', { url: `${base}/measure.html?screen=map&a11y=1` })
+      await waitFor(cdp, 'window.__measureReady === true')
+      for (const screen of MEASURE_SCREENS) {
+        const stage = async (): Promise<void> => {
+          await cdp.evaluate<void>(
+            `window.__measureScreen?.(${JSON.stringify(screen)}).then(() => {
+              if (window.__measureReady !== true) throw new Error('screen did not signal ready')
+            })`,
+          )
+          await new Promise((resolve) => setTimeout(resolve, 40))
+        }
+        const result = await activationProblems(cdp, screen, width, stage)
+        tally.activationStops += result.stops
+        problems.push(...result.problems)
+      }
+    }
   })
 
   return { tally, problems }
@@ -1301,6 +1608,7 @@ async function main(): Promise<void> {
     indicatorChecked: 0,
     indicatorUnmeasured: 0,
     focusStops: 0,
+    activationStops: 0,
   }
   // One browser per width, measured together. The readings are independent: each page opens
   // its own surfaces and the rules never share state, so the totals are the same as the
@@ -1332,7 +1640,8 @@ async function main(): Promise<void> {
       `controls re-read in hover, active and focus-visible (${totals.interactionChecked} state ` +
       `pairs), ${totals.indicatorChecked} focus indicators measured at 3:1 ` +
       `(${totals.indicatorUnmeasured} with no readable outline, border, shadow or SVG cue), ` +
-      `${totals.focusStops} Tab stops walked, ${problems.length} problems
+      `${totals.focusStops} Tab stops walked, ${totals.activationStops} activated, ` +
+      `${problems.length} problems
 `,
   )
   if (problems.length > 0) process.exitCode = 1

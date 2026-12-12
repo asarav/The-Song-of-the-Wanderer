@@ -8,14 +8,32 @@ Source: [ADR-0057](../DECISIONS/ADR-0057-conflict-is-an-authored-scene.md) and
 [ADR-0066](../DECISIONS/ADR-0066-the-fight-menu-is-the-ground-and-the-traveller.md).
 Conflict is an authored choose-your-own-adventure scene, not a tactical grid.
 
+See also: [Encounter presentation](encounter-presentation.md) for the proposed screen
+(the current conflict surface is not the finished presentation), and
+[Rare captures and rewards](rare-captures.md) for the proposed named-target mechanic.
+
 ## 1. The scene
 
 A conflict is an authored encounter in the existing scene machinery. It runs on the
 Scene screen; there is no combat screen, no initiative and no combat HP pool.
 
+Each variant authors its own meeting plate, and each variant authors its own `fightArt` and
+`aftermathArt`: the picture changes when the words stop, and again once a fight has ended, so
+no two screens of one encounter show the same file. An encounter-level `fightArt` and
+`aftermathArt` remain the fallback for a variant that authors neither. A crossing such as the Halys has the meeting plate only, because it never enters a fight.
+
+## 1.1 Who the enemy is in the eyes of the road
+
+`disposition` says what drawing on this enemy does to honor. `lawful` (the watch) and
+`travelers` (a mule train, a driver, anyone under the road's peace) record an assault and
+cost honor; `outlaw` records a defence and can raise it; `animal` and `neutral` keep no
+account. A meeting with travelers is not a fight until the player makes it one: the road
+storylet `evt.road.people.mule-train` offers trade, the way north and the news, and only
+the last answer opens `conflict.road.mule-train`.
+
 ```
 meet a bandit
-  ├─ bribe      silver + standing
+  ├─ bribe      silver + standing, a high check
   ├─ talk       Presence: persuade or intimidate
   ├─ flee       a check, and failure forces the fight
   └─ fight      violence begins; bribe and talk are gone
@@ -33,6 +51,14 @@ Stats are **derived**, never saved, and equipment and knacks move them.
 
 The encounter's numbers live in `docs/design/conflict.md` §4 and in the content's
 own tables; the engine only reads them through the DSL.
+
+## Who the enemy is
+
+Every enemy declares a disposition: `lawful`, `outlaw`, `animal` or `neutral`. The
+screen names it beside the stance. Drawing on a lawful enemy records `assaulted`
+(-6 honor); drawing on an outlaw records `defended` (+4). An animal or a neutral
+crossing records no honor deed. The hostile group says the effect before the player
+draws, so the choice is legible.
 
 ## 3. Inside a fight
 
@@ -72,15 +98,9 @@ kills.
 
 Distance and morale are authored scene values (`pending.vars`), set by the encounter
 and changed by its choices. A choice gated on distance is refused at close range; a
-choice gated on morale is refused while the enemy still stands firm. Every value is
-visible: the screen says what the traveller can and cannot do.
-
-## 4. Distance, morale and the scene
-
-Distance and morale are authored scene values (`pending.vars`), set by the encounter
-and changed by its choices. A choice gated on distance is refused at close range; a
-choice gated on morale is refused while the enemy still stands firm. Every value is
-visible: the screen says what the traveller can and cannot do.
+choice gated on morale is refused while the enemy still stands firm. The screen shows
+only the answers that can be used now; the stance, distance and condition explain the
+rest. A closed door is not a button.
 
 ## 5. Randomness
 
@@ -158,7 +178,9 @@ compares them and fails a drift.
     "intimidateBase": 0.45,
     "intimidatePerBody": 0.04,
     "intimidatePerEnemyWits": -0.03,
-    "bribeChance": 1,
+    "bribeBase": 0.85,
+    "bribePerPresence": 0.02,
+    "bribePerEnemyWits": -0.02,
     "failedParleysBeforeViolence": 2
   },
   "flee": {
@@ -320,7 +342,9 @@ compares them and fails a drift.
   "crossing": {
     "acrossBase": 0.5,
     "acrossPerWits": 0.04,
-    "acrossDanger": 0.2
+    "acrossDanger": 0.2,
+    "acrossRetry": 0.15,
+    "acrossFailHealth": 1
   },
   "enemy": {
     "closes": 0.3,

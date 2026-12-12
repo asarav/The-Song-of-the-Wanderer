@@ -28,6 +28,8 @@ function ConditionsPanel({ view }: { view: ReturnType<typeof deriveSelf> }) {
       <p className="note">
         {view.understanding.reason} · since {view.understanding.since}
       </p>
+      {/* Honor is a band of words, never a number (ADR-0055); until C34 it had no readout at all. */}
+      <p className="note">Honor: {view.honor.label}.</p>
       <p className="note">
         Road: {view.difficulty.name}
         {view.difficulty.hazardShift === 0
@@ -141,14 +143,18 @@ function ConditionsPanel({ view }: { view: ReturnType<typeof deriveSelf> }) {
                 </span>
               ) : null}
               {contract.status === 'open' ? (
-                <button
-                  type="button"
-                  className="btn small"
-                  title="Set this contract down and accept its failure consequences."
-                  onClick={() => dispatch({ type: 'abandonContract', contract: contract.id })}
-                >
-                  Set it down
-                </button>
+                <>
+                  {/* The price is named before the press, in the offer's own words (C38). */}
+                  {contract.forfeit ? <span className="note">{contract.forfeit}</span> : null}
+                  <button
+                    type="button"
+                    className="btn small"
+                    title="Decline this contract and accept its failure consequences."
+                    onClick={() => dispatch({ type: 'abandonContract', contract: contract.id })}
+                  >
+                    Set it down
+                  </button>
+                </>
               ) : null}
             </li>
           ))}

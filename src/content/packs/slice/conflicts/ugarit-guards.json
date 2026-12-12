@@ -7,6 +7,7 @@
     "id": "enemy.ugarit.watch",
     "name": "The harbor watch",
     "kind": "person",
+    "disposition": "lawful",
     "body": 5,
     "wits": 3,
     "presence": 4,
@@ -39,18 +40,24 @@
   "guard": {
     "line": "You put the fish crates between you and the watch."
   },
+  "fightArt": "art.conflict.guards.fight",
+  "aftermathArt": "art.conflict.guards.aftermath",
   "variants": [
     {
       "id": "variant.ugarit-guards.harbour",
       "weight": 1,
       "title": "The harbor watch",
-      "text": "Four of the harbor watch, and a captain who has done this before."
+      "text": "The captain of the harbor watch, and the quay he holds.",
+      "art": "art.conflict.guards.harbour"
     },
     {
       "id": "variant.ugarit-guards.gate",
       "weight": 1,
       "title": "The palace watch",
-      "text": "The palace watch, better armed and worse amused.",
+      "text": "The captain of the palace watch, and the gate he holds.",
+      "art": "art.conflict.guards.gate",
+      "fightArt": "art.conflict.guards.gate.fight",
+      "aftermathArt": "art.conflict.guards.gate.aftermath",
       "when": {
         "flag": "market.busy"
       }

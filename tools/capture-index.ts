@@ -152,7 +152,7 @@ export async function recordCaptures(entries: readonly CaptureClaim[]): Promise<
     '',
     'One entry per evidence image: what it shows and the claim it proves. Written by the',
     'capture runners (`pnpm ui:capture`, `pnpm roads:capture`, `pnpm local:capture`,',
-    '`pnpm map:capture`); the title, market, place card, world chart and roads sheet are',
+    '`pnpm map:capture`); the title, market and place card are',
     'recorded as `manual-review` because they need a driven app session rather than the',
     'measure page.',
     '',

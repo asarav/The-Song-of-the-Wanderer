@@ -1,3 +1,5 @@
+import { useState } from 'react'
+
 import { cargoWeight } from '@engine/economy'
 import { HEALTH_MAX } from '@engine/state'
 import { formatDisplayDate } from '@engine/time'
@@ -17,6 +19,11 @@ import { SurvivalStrip } from './Shell'
 import { shekels } from './units'
 
 // --- roads and crossing surface ---
+
+/** The fare line on a card; a road with a free way says so instead of "from 0 shekels". */
+function fareWords(fare: number | null): string {
+  return fare === null ? '' : fare === 0 ? ' · a free way' : ` · fares from ${shekels(fare)}`
+}
 
 export function Roads({ onClose }: { onClose: () => void }) {
   const state = useGameStore((s) => s.state)
@@ -91,8 +98,8 @@ export function Roads({ onClose }: { onClose: () => void }) {
           <div className="route-head-main">
             <h2 id="roads-title">Roads you know</h2>
             <p className="empty">
-              You know of no crossings yet. Ask Tiro, the shipmaster, at the harbor for the passage
-              list; travelers will also tell you where they came from.
+              You know of no crossings yet. Ask a shipmaster, a gate clerk or a traveler where the
+              roads go.
             </p>
           </div>
           <button
@@ -153,7 +160,7 @@ export function Roads({ onClose }: { onClose: () => void }) {
                                 ownPace ? 'at your own pace' : 'fastest'
                               }`
                             : 'Scheduled'}
-                          {fare !== null ? ` · fares from ${shekels(fare)}` : ''}
+                          {fareWords(fare)}
                         </>
                       ) : (
                         'Closed'
@@ -176,6 +183,11 @@ export function Roads({ onClose }: { onClose: () => void }) {
   const focusedHeadline = headlineFor(focused)
   const focusedDays = focusedHeadline.days
   const focusedFare = focusedHeadline.fare
+  // A toll is charged at boarding, on top of the fare, so the card must say so or the
+  // purse contradicts the price the player was quoted (C43).
+  const openToll = focused.gates
+    .filter((gate) => gate.open && gate.kind === 'toll' && typeof gate.fee === 'number')
+    .reduce((sum, gate) => sum + (gate.fee ?? 0), 0)
   const weight = cargoWeight(state, index)
   const routeDef = index.routes.get(focused.id)
   const riskText = (hazard: { chance: number; band: string } | undefined) =>
@@ -441,7 +453,10 @@ export function Roads({ onClose }: { onClose: () => void }) {
                   focusedHeadline.ownPace ? 'at your own pace' : 'fastest'
                 }`
               : 'Scheduled'}
-            {focusedFare !== null ? ` · fares from ${shekels(focusedFare)}` : ''}
+            {fareWords(focusedFare)}
+            {openToll > 0
+              ? ` · plus ${shekels(openToll)} toll at the gate, paid when you board`
+              : ''}
           </p>
         </div>
         <div className="route-head-actions">
@@ -474,6 +489,7 @@ export function Roads({ onClose }: { onClose: () => void }) {
           <p className="option-line">
             Departs {formatDisplayDate(booking.departureDay)} · fare paid{' '}
             {shekels(booking.farePaid)}
+            {openToll > 0 ? ` · plus ${shekels(openToll)} at the mole` : ''}
           </p>
           <div className="actions">
             {state.calendar.day < booking.departureDay ? (
@@ -594,9 +610,10 @@ export function Roads({ onClose }: { onClose: () => void }) {
         <summary>What a passage asks</summary>
         <p>
           A passage spends its fare and the health the departure asks. Food and Water are spent at
-          each leg boundary; they are day-counts, not cargo for sale. <strong>Health</strong> is
-          sleep and nerve in one number; your health is {state.player.health} of {HEALTH_MAX} now,
-          and Rest restores 6 over three days while spending 2 Food and 2 Water.
+          each leg of the journey ends; they are day-counts, not cargo for sale.{' '}
+          <strong>Health</strong> is sleep and nerve in one number; your health is{' '}
+          {state.player.health} of {HEALTH_MAX} now, and Rest restores 6 over three days while
+          spending 2 Food and 2 Water.
         </p>
       </details>
     </section>
@@ -625,10 +642,36 @@ function routeKindLabel(kind: string): string {
       return kind
   }
 }
+/** The closest the crossing may be read, as on the world chart. */
+const MAX_CROSSING_ZOOM = 20
+
+/**
+ * The crossing's own sheet, cut around the traveller. The shore a leg runs past is the
+ * thing a reader wants at 300%, not the whole sea road; the cut never leaves the authored
+ * sheet, so a zoomed chart cannot show water the route never touches.
+ */
+function crossingViewBox(box: string, focus: { x: number; y: number }, zoom: number): string {
+  const [x = 0, y = 0, width = 100, height = 100] = box.split(/[\s,]+/).map(Number)
+  if (zoom <= 1) return box
+  const cutWidth = width / zoom
+  const cutHeight = height / zoom
+  const centreX = Math.min(Math.max(focus.x, x + cutWidth / 2), x + width - cutWidth / 2)
+  const centreY = Math.min(Math.max(focus.y, y + cutHeight / 2), y + height - cutHeight / 2)
+  return `${centreX - cutWidth / 2} ${centreY - cutHeight / 2} ${cutWidth} ${cutHeight}`
+}
+
 function TravelMap({ view }: { view: TravelMapView }) {
   const percent = Math.round(view.progress * 100)
   const stopsLeft = view.stops.filter((stop) => !stop.reached).length
   const next = view.nextStop ? `Next: ${view.nextStop}` : 'The destination is in sight.'
+  // The crossing is read at its own zoom: the same sheet, the same marks, and the same
+  // one weight for every line at every closeness.
+  const [zoom, setZoom] = useState(1)
+  // A road journey is read close up, so its ground keeps the size it has at Fit. A sea
+  // crossing is read whole, and its tiles stay in chart units, as they always were.
+  const routeKind = useGameStore((s) => s.index.routes.get(view.routeId)?.kind)
+  const closeUp = (step: number): void =>
+    setZoom((current) => Math.min(MAX_CROSSING_ZOOM, Math.max(1, current + step)))
 
   return (
     <figure
@@ -636,10 +679,47 @@ function TravelMap({ view }: { view: TravelMapView }) {
       aria-label={`The crossing from ${view.origin.name} to ${view.destination.name}`}
     >
       <div className="travel-map-head">
-        <p className="eyebrow">The crossing</p>
-        <p className="travel-map-ends">
-          {view.origin.name} to {view.destination.name}
-        </p>
+        <div>
+          <p className="eyebrow">The crossing</p>
+          <p className="travel-map-ends">
+            {view.origin.name} to {view.destination.name}
+          </p>
+        </div>
+        <div className="map-zoom travel-map-zoom" role="group" aria-label="Crossing zoom">
+          <button
+            type="button"
+            className="map-tool"
+            aria-label="Zoom out"
+            title="Zoom out"
+            disabled={zoom <= 1}
+            onClick={() => closeUp(-0.5)}
+          >
+            −
+          </button>
+          <span className="map-zoom-value" aria-live="polite">
+            {Math.round(zoom * 100)}%
+          </span>
+          <button
+            type="button"
+            className="map-tool"
+            aria-label="Zoom in"
+            title="Zoom in"
+            disabled={zoom >= MAX_CROSSING_ZOOM}
+            onClick={() => closeUp(0.5)}
+          >
+            +
+          </button>
+          <button
+            type="button"
+            className="map-tool map-zoom-fit"
+            aria-label="Fit the whole crossing"
+            title="Fit the whole crossing"
+            disabled={zoom === 1}
+            onClick={() => setZoom(1)}
+          >
+            Fit
+          </button>
+        </div>
       </div>
       <Sketch
         regions={[]}
@@ -647,8 +727,13 @@ function TravelMap({ view }: { view: TravelMapView }) {
         routes={[]}
         features={[]}
         label={`The crossing from ${view.origin.name} to ${view.destination.name}, day ${view.day.current} of ${view.day.total}`}
-        viewBox={view.viewBox}
+        viewBox={crossingViewBox(view.viewBox, view.marker, zoom)}
+        // Type and marks keep their size on screen, so a coast is not written over by a
+        // name four times its size.
+        labelScale={1 / zoom}
+        markScale={1 / zoom}
         travel={view}
+        tileScale={routeKind === 'road'}
       />
       <figcaption className="travel-map-note">
         <span>
@@ -680,6 +765,7 @@ export function Journey() {
   const view = deriveJourney(state, index)
   if (!view) return <p className="empty">You are not traveling.</p>
   const map = deriveTravelMap(state, index)
+  const atSea = index.routes.get(view.route)?.kind === 'sea'
 
   return (
     <section className="panel journey-panel">
@@ -707,11 +793,12 @@ export function Journey() {
             The crossing pauses when something happens. Answer the scene and the boat goes on.
           </p>
         </div>
+        <RoadDay atSea={atSea} />
       </div>
 
       <details className="status-fold">
         <summary>
-          <h3>Stops, water and road work ({view.stops.length})</h3>
+          <h3>Stops and water ({view.stops.length})</h3>
         </summary>
         <AmbientPassage
           entry={deriveAmbient(state, index, 'travel')}
@@ -731,28 +818,44 @@ export function Journey() {
             ))}
           </ul>
         ) : null}
-        <RoadActions />
       </details>
     </section>
   )
 }
 
 /**
- * The road's authored work, kept behind the one fold so the default crossing stays
- * within its layout budget. Each button states its day cost and its visible risk.
+ * The day the crossing is on, as a choice, and none of it behind a fold: a player who
+ * cannot see the choices cannot take the road. Going on is the first choice and the
+ * plainest — one day, and the crossing moves — so the screen always has a way forward
+ * whether or not a scene is open. Each of the others states its day cost and its risk.
  */
-function RoadActions() {
+function RoadDay({ atSea }: { atSea: boolean }) {
   const state = useGameStore((s) => s.state)
   const dispatch = useGameStore((s) => s.dispatch)
   if (!state) return null
-  const options = roadActionOptions(state)
+  const options = roadActionOptions(state, atSea)
+  const on = atSea ? 'Sail on' : 'Walk on'
+  // The screen reads the same list the buttons come from, so it cannot claim a catch the
+  // engine would refuse to cook, or stay silent about one it would accept.
+  const cook = options.find((option) => option.id === 'cook')
+  const waiting =
+    cook?.available === true
+      ? options.some((option) => option.id === 'fish')
+        ? 'A fish is waiting on the deck. Cook it for three Food.'
+        : 'Game is waiting to be cooked. Cook it for three Food.'
+      : null
 
   return (
-    <div className="road-actions">
-      <p className="note">
-        A day of road work is a choice, not a turn. A failed hunt or a dry well makes the next leg
-        dearer; it does not end the run.
-      </p>
+    <section className="road-day" aria-label={atSea ? 'A day on the water' : 'A day on the road'}>
+      <h3>{atSea ? 'A day on the water' : 'A day on the road'}</h3>
+      <button
+        type="button"
+        className="btn primary road-day-on"
+        onClick={() => dispatch({ type: 'advanceTime', days: 1 })}
+      >
+        {on}
+        <small>On to the next stop</small>
+      </button>
       <div className="road-action-grid">
         {options.map((option) => (
           <button
@@ -770,7 +873,15 @@ function RoadActions() {
           </button>
         ))}
       </div>
-    </div>
+      {/* One note, and the catch takes it while a catch waits: the words a player needs
+          next, rather than a second line that would push the day off a short screen. */}
+      <p className="note">
+        {waiting ??
+          (atSea
+            ? 'A day spent here is a choice, not a turn. A dry well makes the next leg dearer; it does not end the run.'
+            : 'A day spent here is a choice, not a turn. A failed hunt or a dry well makes the next leg dearer; it does not end the run.')}
+      </p>
+    </section>
   )
 }
 

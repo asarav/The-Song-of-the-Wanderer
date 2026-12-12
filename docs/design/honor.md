@@ -16,7 +16,7 @@ number. They see a band:
 | ------ | --------------------------------- | --------------------------------------------------------------- |
 | 90–100 | A name a gate remembers           | Strangers know you before you speak; an oath is believed        |
 | 70–89  | A person people trust             | A door is opened before you ask; a debt is extended             |
-| 45–69  | An ordinary traveller             | No one expects anything of you either way                       |
+| 45–69  | An ordinary traveler              | No one expects anything of you either way                       |
 | 25–44  | A person to count the goods after | A gate counts twice; a companion watches the purse              |
 | 0–24   | A name a market keeps             | Some doors are shut; a guard is called; a witness steps forward |
 
@@ -27,6 +27,8 @@ traveller. Honor records how the traveller regards themself.
 
 - **Deeds, authored.** Helping on the road, keeping a promise, restoring what was
   taken, or refusing a cruel order raises it. Stealing, robbing or murdering lowers it.
+- **Drawing on someone.** Drawing on a lawful watch records `assaulted` (-6). Drawing
+  on outlaws records `defended` (+4). An animal or a neutral crossing records nothing.
 - **Being caught.** A caught crime lowers honor and the faction's standing, and names a
   witness or an authority. Being caught is not the only cost of a crime; the act itself
   already moves honor.
@@ -81,6 +83,8 @@ taken and who knows. There is no separate crime screen and no legal simulation.
     "refused": -2,
     "learned": 1,
     "preserved": 3,
+    "assaulted": -6,
+    "defended": 4,
     "betrayed": -8,
     "stole": -6,
     "robbed": -10,

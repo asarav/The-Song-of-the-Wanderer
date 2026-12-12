@@ -66,7 +66,7 @@
     },
     "advice-clerk": {
       "beatArt": ["art.ugarit.market", "art.ugarit.amnit"],
-      "text": "\"A clerk stands at the end of the row and writes down who buys and who sells. If the palace is watching you, the stalls shut, and I cannot open them. I am not the palace and I do not pretend to be.\"\n\nShe sets a weight down. \"Work the quay until the writing is about someone else. The harbor does not ask who is watching you, and a day of it pays.\"",
+      "text": "\"A clerk stands at the end of the row and writes down who buys and who sells. If the palace is watching you, the stalls shut, and I cannot open them. I am not the palace and I do not pretend to be.\"\n\nShe sets a weight down. \"Work the quay until the writing is about someone else. The harbor does not ask who is watching you, and a day of work there pays.\"",
       "choices": [
         {
           "id": "counsel-again-clerk",
@@ -77,7 +77,7 @@
         {
           "id": "counsel-leave-clerk",
           "intent": "deflect",
-          "text": "Take the weight off her mat.",
+          "text": "Step back from the mat.",
           "next": null
         }
       ],
@@ -96,7 +96,7 @@
         {
           "id": "counsel-leave-carry",
           "intent": "deflect",
-          "text": "Take the weight off her mat.",
+          "text": "Step back from the mat.",
           "next": null
         }
       ]
@@ -605,7 +605,7 @@
       ]
     },
     "laughs": {
-      "text": "She moves a jar off the mat with her foot and does not invite you to sit, which is its own kind of invitation. \"Then sit,\" she says. \"The good end of the table is for people who pay, but you can have the end where the wind is not.\"",
+      "text": "She moves a jar off the mat with her foot and does not invite you to sit. \"Then sit,\" she says. \"The good end of the table is for people who pay, but you can have the end where the wind is not.\"",
       "textByLanguage": {
         "lang.akkadian": {
           "basic": "Then sit where the light is. The good end of the table is for people who pay; the end by the wall is for people who are still deciding.",

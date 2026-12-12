@@ -152,7 +152,7 @@
       ]
     },
     "bluff": {
-      "text": "You say it quietly, which is the only way it works. The servants stop looking at the harbor. One of them takes a step back toward the gate, and the man who owes her hears the step.\n\n\"You are a stranger here,\" he says, and it is not quite a question. The harbor watch has turned its head. Amnit has not moved, and the tally board is still waiting.",
+      "text": "You say it quietly. The servants stop looking at the harbor. One of them takes a step back toward the gate, and the man who owes her hears the step.\n\n\"You are a stranger here,\" he says, and it is not quite a question. The harbor watch has turned its head. Amnit has not moved, and the tally board is still waiting.",
       "beatArt": ["art.cyprus.yard", "art.cyprus.night"],
       "choices": [
         {
@@ -247,7 +247,7 @@
       ]
     },
     "return": {
-      "text": "You come back before the evening tide. The debtor is still in the yard, which means Amnit is still patient, which means the morning has not gone well for him.\n\nShe does not ask where you went. She moves the tally board half an inch toward you and says, \"You are here now.\"",
+      "text": "You come back before the evening tide. The debtor is still in the yard. Amnit has not called him in, and the morning has not gone well for him.\n\nShe does not ask where you went. She moves the tally board half an inch toward you and says, \"You are here now.\"",
       "beatArt": ["art.cyprus.copper-board", "art.ugarit.amnit"],
       "choices": [
         {

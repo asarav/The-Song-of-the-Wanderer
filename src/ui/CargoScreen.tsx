@@ -82,7 +82,9 @@ export function Cargo() {
                   Best known sale: {entry.bestMarket} at {entry.bestSale}
                   {entry.difference === null
                     ? ''
-                    : ` · ${entry.difference > 0 ? '+' : ''}${entry.difference} a unit against the local price`}
+                    : entry.difference === 0
+                      ? ' · level with the local price'
+                      : ` · ${entry.difference > 0 ? '+' : ''}${entry.difference} a unit against the local price`}
                 </span>
               )}
             </li>

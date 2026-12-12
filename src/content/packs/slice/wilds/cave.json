@@ -3,6 +3,11 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "title": "The cave mouth",
+  "name": "The cave mouth",
+  "geo": {
+    "lon": 35.9,
+    "lat": 36.4
+  },
   "kind": "cave",
   "actions": ["mine", "forage"],
   "knowledge": "journal.slice.aim-letters",

@@ -10,6 +10,9 @@
  */
 
 import { advanceDaysLearning } from '../culture'
+import { hash32 } from '../text/hash'
+import { project } from '../geo'
+import { wildsAlong } from '../wild'
 import { applyEffects } from '../dsl'
 import type { TravelGround } from '../content'
 import type { EventDef, RouteDef, TravelModeDef } from '../content'
@@ -23,6 +26,18 @@ import type { JourneyLegPlan } from '../world'
 
 /** The grounds on which a patrol may be offered (M9f-T04). */
 const PATROL_GROUNDS: readonly TravelGround[] = ['coast', 'approach', 'river']
+
+/** The archetype whose variants are written for the moment of setting out. */
+const DEPARTURE_ARCHETYPE = 'archetype.departure'
+
+/** A crossing of this many days or fewer is a short hop; beyond it, a long haul. */
+const SHORT_TRIP_DAYS = 3
+
+/** Days of travel one drawn beat covers: a leg of four days carries two beats. */
+const DAYS_PER_BEAT = 2
+
+/** The most beats one leg carries, however far it runs. */
+const MAX_BEATS_PER_LEG = 4
 
 /** The ground each leg of a crossing covers, by its authored segment kind. */
 function legGrounds(route: RouteDef, legs: number): TravelGround[] {
@@ -60,9 +75,9 @@ export function generateSlots(
     passed += weight
     return index === weights.length - 1 ? days : Math.round((passed / total) * days)
   })
-  const { min, max } = route.encountersPerJourney
-  const low = Math.max(0, Math.min(min, max))
-  const high = Math.max(low, max)
+  // The floor an author sets for a leg. The ceiling is the leg's own length, not the
+  // authored `max`: distance, not content, decides how many beats a long leg carries.
+  const low = Math.max(0, route.encountersPerJourney.min)
   const slots: JourneySlot[] = []
   const scheduled = new Set<string>()
   const add = (atDay: number, event: string): void => {
@@ -70,29 +85,55 @@ export function generateSlots(
     scheduled.add(event)
     slots.push({ atDay, event })
   }
-
-  for (let leg = 0; leg < legs; leg += 1) {
-    const ground = grounds[leg] ?? 'road'
-    const deck = route.encounters
+  const deckFor = (ground: TravelGround) =>
+    route.encounters
       .map((entry) => ({ entry, event: ctx.index.events.get(entry.event) }))
       .filter((candidate): candidate is { entry: typeof candidate.entry; event: EventDef } =>
         Boolean(candidate.event),
       )
       .filter(({ entry }) => entry.weight > 0)
       .filter(({ event }) => !event.ground || event.ground.includes(ground))
-      .filter(({ event }) => event.placement !== 'patrol' || PATROL_GROUNDS.includes(ground))
       .filter(({ event }) =>
         isEligible(ctx.state, event, ctx.content, ctx.rng, ctx.index, route.id),
       )
       .filter(({ event }) => !scheduled.has(event.id))
+
+  // The setting-out beat. Every crossing opens with one scene written for the ground it
+  // leaves from and for how long it runs: a short hop or a long haul. It is drawn once,
+  // at the first day, and the leg decks never draw it again, so a departure cannot
+  // arrive halfway along the road.
+  const band = days <= SHORT_TRIP_DAYS ? 'short' : 'long'
+  // The pool is every authored setting-out beat, not a route deck: a deck holds three to
+  // five archetypes, and the departure is not one of them.
+  const departureDeck = [...ctx.index.events.values()]
+    .filter((event) => event.archetype === DEPARTURE_ARCHETYPE)
+    .filter((event) => event.tags?.includes(band) ?? false)
+    .filter((event) => !event.ground || event.ground.some((kind) => grounds.includes(kind)))
+    .filter((event) => isEligible(ctx.state, event, ctx.content, ctx.rng, ctx.index, route.id))
+    .sort((a, b) => a.id.localeCompare(b.id))
+  if (departureDeck.length > 0) {
+    // The beat is chosen by the route, the day and the band, never by the random streams:
+    // the crossing's own draws stay exactly as they were, and a reload still replays this.
+    const choice = hash32(`${route.id}:${departDay}:${band}`) % departureDeck.length
+    const picked = departureDeck[choice]
+    if (picked) add(departDay, picked.id)
+  }
+
+  for (let leg = 0; leg < legs; leg += 1) {
+    const ground = grounds[leg] ?? 'road'
+    const deck = deckFor(ground)
+      .filter(({ event }) => event.placement !== 'patrol' || PATROL_GROUNDS.includes(ground))
+      .filter(({ event }) => event.archetype !== DEPARTURE_ARCHETYPE)
     if (deck.length === 0) continue
 
-    const count = ctx.rng.nextInt('encounters', low, high)
-    if (count === 0) continue
-    // The leg's own window, so a later leg does not draw the first leg's scene on
-    // the same day; the seeded draw still makes two identical crossings differ.
+    // The days the leg takes set how many beats it carries, not a die: one beat for every
+    // two days, never below the route's authored floor and never above the cap. A two-day
+    // leg carries one beat, a six-day leg three.
     const from = (leg === 0 ? 0 : (ends[leg - 1] ?? 0)) + 1
     const to = Math.max(from, ends[leg] ?? days)
+    const legDays = Math.max(1, to - from + 1)
+    const count = Math.min(MAX_BEATS_PER_LEG, Math.max(low, Math.ceil(legDays / DAYS_PER_BEAT)))
+    if (count === 0) continue
     for (let draw = 0; draw < count; draw += 1) {
       const offset = ctx.rng.nextInt('travel', from, to)
       const remaining = deck.filter(({ event }) => !scheduled.has(event.id))
@@ -146,6 +187,29 @@ export function startJourney(
 ): Journey {
   const mode = route.modes.find((candidate) => candidate.id === modeId)
   if (!mode) throw new RangeError(`Unknown travel mode "${modeId}".`)
+
+  // The line the traveller takes is seeable ground. A wild place near it becomes
+  // knowledge at departure, in the same list the chart reads, so a ruin passed on the
+  // road is drawn from then on and an unpassed one stays off the chart.
+  const from = ctx.index.destinations.get(ctx.state.player.location)?.geo
+  const to = ctx.index.destinations.get(destination)?.geo
+  if (from && to) {
+    const line: { x: number; y: number }[] = []
+    for (let step = 0; step <= 12; step += 1) {
+      const t = step / 12
+      line.push(
+        project({
+          lon: from.lon + (to.lon - from.lon) * t,
+          lat: from.lat + (to.lat - from.lat) * t,
+        }),
+      )
+    }
+    for (const id of wildsAlong(ctx.index, line)) {
+      if (!ctx.state.knowledge.knownDestinations.includes(id)) {
+        ctx.state.knowledge.knownDestinations.push(id)
+      }
+    }
+  }
 
   const departDay = ctx.state.calendar.day
   const plan = planRoad(ctx, route, mode, days, departDay)

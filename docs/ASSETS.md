@@ -7,20 +7,21 @@ promoted. It complements `TOOLING.md` §10 and `DATA_MODEL.md`.
 
 ## 1. Current state
 
-- The slice shows **265 exploratory plates**: 75 places, 46 portraits, 124 scene/beat
+- The slice shows **293 exploratory plates**: 75 places, 47 portraits, 151 scene/beat
   plates and 20 goods. They are horizon A, c. 1250–1230 BCE, generated on demand and
   reviewed for period detail. They are not final art and they are not in the M18
   manifest.
 - Content references `art.*` and `audio.*` IDs, never file paths. The slice's art IDs
-  resolve through `src/ui/art.ts`; `public/art/` contains exactly the 265 files the
+  resolve through `src/ui/art.ts`; `public/art/` contains exactly the 293 files the
   catalog serves. `assets/exploratory/` keeps the generation record and superseded
   takes, not a duplicate of every served plate.
-- Every `ArtAsset` carries its ADR-0010 horizon (`A`, `B` or `C`). All 265 current
+- Every `ArtAsset` carries its ADR-0010 horizon (`A`, `B` or `C`). All 293 current
   exploratory records are horizon A; `art.test.ts` rejects a missing or invalid horizon,
   a missing file, and an unreferenced file in `public/art/`.
-- `content/art-reviews.json` records all 265 verdicts: **77 pass, 188 residual, 362 named
-  residual notes** after the 2026-12-07 audit. A residual is not a pass; the ledger names
-  what still needs M18 regeneration or human sign-off.
+- `content/art-reviews.json` records all 293 verdicts: **200 pass, 93 residual, 163 named
+  residual notes** (the 2026-12-07 audit, the nineteen conflict and traveller plates of
+  2026-12-10 and the 149 plates replaced on 2026-12-12). A residual is not a pass; the
+  ledger names what still needs M18 regeneration or human sign-off.
 - Exploratory audio ships in `public/audio/`: ten 140–180 second ambience beds, two
   original period-informed melodic cues (168 seconds and 150 seconds) and four one-shot
   effects. `src/ui/audio.ts` resolves `audio.*` IDs and chooses a bed by screen, place and
@@ -58,6 +59,128 @@ The catalog, file set and ledger were then crossed against each other:
   tailored collars, modern hats and shoes), and the remaining 3D-leaning plates. They are
   recorded rather than hidden; promotion still needs a new plate and a human look.
 
+### 1.2 Audit — 2026-12-12
+
+All 293 served plates were opened in contact sheets and every suspicious plate reopened.
+The mechanical pass reports **0 exact duplicates and 0 near-duplicate pairs at dHash ≤ 4**
+across the set; the eye pass found what the hash cannot (a drawn figure on open water,
+another rendering language, one room painted many times) and **149 plates were repainted
+and replaced** — eighteen in the first pass, ninety-seven in the second, six in the third, and
+twenty-eight against the older named defects in the last three passes. Superseded takes
+are archived under `assets/exploratory/superseded/2026-12-12-art-audit/`. Every take a later
+round replaced sits in the same folder — the third round's in `round-3/` — so no superseded
+file lives only on the build machine, and nothing in `src/`, `content/` or `public/` refers to
+a superseded file.
+
+- **Figures on water.** A figure or animal with no ground under it is the defect the plates
+  kept returning to: the Orontes ford, the Kadesh ford, the Levantine landing, the water-jar
+  boat, the Ugarit palace gate, the Pylos landing and harbour. All are repainted so every
+  foot and hoof rests on paving, bank, ford stone or freeboard, and each review excludes a
+  figure on open water.
+- **One rendering language.** The world gallery was a smooth aerial 3D render; the conflict
+  plates were photographic; four portraits were mannequins on a white void. All are now
+  painted gouache-and-oil plates with brushwork, and the first conflict re-rolls came back
+  as medieval European soldiers — metal helmets, chainmail, boots, a portcullis — so eight
+  were rolled again until the guards were bare-headed and barefoot in fringed linen with
+  bronze-tipped spears.
+- **Monuments younger than their ruins.** Style v7 paints a place in its own year: the Giza
+  pyramids still cased with a gilded capstone, Karnak's pylons painted, the colossi painted,
+  and the Sphinx the one exception with its early erosion, lost pigment and Thutmose IV
+  masonry and stela. Dur-Kurigalzu's ziggurat is finished and plastered: one squat battered
+  mass in fresh pale lime plaster with narrow blue-glazed brick bands and a gilded capstone
+  on the summit shrine. The eroded plate and two rejected rolls (a gilded dome over an
+  arched arcade, then a classical summit temple) are archived.
+- **Reuse.** Four prop clusters were one room photographed many times. Each beat now has its
+  own picture, composed for it: a different viewpoint, subject, light and colour key.
+  - **Weaving, 26 plates** (`ugarit.cloth-*`, `ugarit.sibtu-*`): from above the table, from
+    the floor between two looms, over the weaver's shoulder onto her hands, from the doorway
+    at dusk with a lamp, from behind the empty loom in storm light, from the beam looking
+    down, and the same room at noon, in cold north light and in lamplight.
+  - **Shrine, 13 plates** (`ugarit.belet-*`): the doorway seen out to the court, a steep
+    look down at folded cloth, a close pour, a drummer at three-quarter length, an altar fire
+    low against the sky, incense in hard side sun, a ledge at eye level by firelight, a mat
+    seen from above, jars in row from the side, two open doors in morning cross light, a
+    sunlit wall and the amphora at dusk.
+  - **Net and shelf, 14 plates** (`cyprus.shipti-*`): hands knotting, two men over one net at
+    dawn, an old woman with the net on her lap, a net hung drying with nobody in frame, a
+    shelf from below, seal clay under a lamp, a pour against a bright door, spinning thread,
+    a bench from the doorway, cord coiled on a peg, a sealed jar, stools in striped light.
+  - **Tablets, 24 plates** (`ugarit.hannu-*`, `ugarit.yada-*`): the scribe at the gate at
+    night, a lamp from above, the stylus in wet clay from the side, a shadow thrown large on
+    plaster, a board face down, signs held to the light, a seal rolled at macro, reeds
+    trimmed with a knife, a corridor from behind, a sealed envelope, bread and a cup, a store
+    room down the aisle, then Yada's board, finger on a line, a single drawn line, an empty
+    shelf, a tied bundle, a shelf wall, a fist on a seal and a basket carried at the hip.
+    Each beat's text supported its own plate: all 26, 13, 14 and 24 plates in these clusters
+    now ship as pictures of their own, and no beat had to be merged or declared duplicate.
+- **Twenty-one plates needed more than one roll.** A plate was accepted only after a full-size
+  read for period and for whether it still read as its cluster's own scene. The repeated
+  failures were the generator's later-period priors, and each was answered by naming the
+  object in the prompt: a glazed window and modern stools behind `cyprus.shipti-stools`;
+  planed furniture and a glass bowl in `cyprus.shipti-tablet-bench`; a smock dress on
+  `cyprus.shipti-thread`; a glass-chimney lamp in `ugarit.hannu`; a paintbrush, a penknife
+  and a modern picture frame across `ugarit.hannu-tablet`/`reed`/`board-down`; bound books,
+  bookshelves, cupboard doors with a brass latch, a concrete shelf and cartons across the
+  four `ugarit.yada` plates; brass corner plates and iron hinge straps on two chests; a
+  modern onesie on `ugarit.sibtu-refusal-lap`; a T-shirt and clipboard on `hattusa.kupanta`;
+  a sun hat and poncho on `kadesh.teshub-milku`; a tropical stilt village for
+  `world.anyang`, a Classical Greek village for `world.enkomi` and a Maya-like pyramid with
+  a classical or domed summit for `world.dur-kurigalzu`. Every one of those plates now ships a
+  picture composed for its own beat, built from the style block's material, architecture and
+  pristineness rules with the full exclusion list — glass and glazing, paper and printed
+  boards, metal fittings and hasps, dovetails, planed or laminated furniture, bookshelves and
+  bound books, cartons, Classical orders, the meander, modern textiles, footwear and headwear,
+  and any photographic, mannequin or 3D-render look.
+- **Where the pen slips.** The generator signs a fair share of compositions. It was caught in
+  time on six rolls and the plate was rolled again with the lower frame given to shadow or
+  plain floor; `ugarit.hannu-bread` is the case where the signature won twice, so its shipped
+  plate is the unsigned earlier take. This is the one defect a prompt cannot reliably stop,
+  which is why every candidate is read at the bottom edge, not only at the centre.
+- **The last six defects are gone.** Six plates had carried a named later-period defect. Each
+  was repainted from the style block with its own composition, and each was read at full size
+  before it shipped: `conflict.guards.gate` now frames the guard and the lamped doorway with
+  no roof in shot, so no sheet metal can appear; `cyprus.shipti-door` hangs its leaf on a
+  wooden pivot with a peg and cord and shows a plain yard wall, no ironwork; the trader off
+  `conflict.guards.harbour` shows a bare mast and an empty yard, so no gaff sail exists;
+  `conflict.bandits.portrait` is chest-up with a plaited rope belt and no strap across the
+  body; `kadesh.teshub-milku` wears a wrapped tunic belted at the waist with a plain folded
+  neckline and no lacing at the throat; and `world.dur-kurigalzu` carries a flat-roofed
+  mudbrick shrine with a horizontal parapet beside a gilded capstone. No shipped plate from
+  this pass now carries a later-period residual. The ledger reads **177 pass, 116 residual,
+  207 named residual notes**.
+- **Read from the images, not the notes.** The ledger names a possible defect on 53 plates; those
+  notes are kept. Reopening each plate at its shipped crop showed the defect on 26 and nothing on
+  the other 27, where the note was precautionary (the anchor on `byblos.harbour` is not in frame;
+  `mycena.grave` shows no pitched roof or chimney). Three passes then rebuilt plates from
+  recomposed frames instead of asking the model to leave an object out. Twenty-three were accepted
+  after a full-size read at the shipped crop: the six travel plates (`travel.fishing-hull`,
+  `travel.wreckage`, `travel.night-watch`, `travel.passenger`, `travel.seasick`,
+  `travel.two-boats`), `ugarit.harbour`, `emar.belessunu`, `ugarit.ilu-habdu`, `pylos.nestor`,
+  `mycena.thrason`, `knossos.minos`, `pylos.thrasymedes`, `kadesh.gate`, `hattusa.huzziya`,
+  `opening.unloading`, `rhodes.karpathos`, `cyprus.ada.portrait`, `cyprus.shipti`,
+  `cyprus.girl-blade`, `cyprus.arrival`, `good.bronze` and `good.textile`.
+- **No shipped plate now carries a visible period or style defect.** The last six were fixed by
+  recomposition: `cyprus.ada.portrait` is framed at the collarbone so the button row is outside
+  the plate and the apron hangs on cord, not a buckle; `cyprus.shipti` is framed above the belt so
+  no key is in shot, with her hair pinned up; `cyprus.girl-blade` carries the blade wrapped in
+  linen and bound with cord, so no steel edge or bare grip shows; `cyprus.arrival` sits on the
+  shingle with the boats hauled up and their masts bare of sail; `good.bronze` is a Levantine flat
+  axe head with a round shaft hole, not a socketed crescent; and `good.textile` shows a pierced
+  clay loom weight and a whorl on the fold in place of the buckle-like fitting.
+- **Three plates remain named limitations, not image claims.** Each entry stands until an attempt
+  again reads clean at full size:
+  - `rhodes.yard` — three rolls. Two gave a tall rig with a set sail and a chimneyed house; the
+    third kept the rig and added a bowsprit. The beat needs a yard, and the generator renders a
+    "yard" as a sailing yardarm under a square sail.
+  - `rhodes.harbour` — two rolls. Both returned triangular headsails and chimneys on the skyline;
+    a waterline framing removes the harbor the beat needs.
+  - `mycena.workshop` — two rolls. The last cleared the flat cap, the stovepipe flue and the
+    boots, but put glazed panes in the forge window; the anvil also stays European in pattern.
+- **What this does and does not prove.** The hash sweep proves no two shipped plates are the
+  same picture. It does not prove period truth: twenty-one takes passed the hash and failed
+  the eye at full size, and were rolled again until they held up at their own size. The eye
+  pass decides; the sweep only confirms it.
+
 ## 2. Art direction: one unified visual language
 
 All images, exploratory or final, must belong to one visual language. A mixed set of
@@ -92,6 +215,11 @@ Every prompt should begin from the same anchors, then add only subject-specific 
 > for scale; one hard directional source; dust, smoke or spray; tactile worn surfaces.
 > It is painted staging, not a film still: no letterbox, lens flare, photographic realism
 > or 3D render.
+>
+> A place is painted as it stood in 1230 BCE, not as its ruin: fresh plaster and lime wash,
+> pigment on every painted face, a pyramid still wearing its smooth casing with its capstone
+> gilded, painted temple pylons, a newly built ziggurat. The Sphinx is the one exception:
+> it keeps its early erosion, its lost pigment and the masonry restoration between its paws.
 
 Do not substitute "photorealistic", "cartoon", "anime", "3D render", "concept art
 splash", or "cinematic" unless an ADR changes the art direction. Here **cinematic means
@@ -470,7 +598,7 @@ until they pass historical review and are wired through the manifest.
 
 ### One style, one builder
 
-The rendering style is **style v6**, locked in `tools/art-style.ts` as `STYLE_BLOCK`. Every
+The rendering style is **style v7**, locked in `tools/art-style.ts` as `STYLE_BLOCK`. Every
 new plate starts from that block and changes only the subject:
 
 ```
@@ -488,8 +616,10 @@ do not paraphrase the block by region or subject. Style v1 was the §2.2 anchors
 and ship exclusions from the Byblos pass; v3 added the wardrobe rule in ADR-0045; v4
 replaced the old saturated earthy register with deep mineral colour, restrained chroma and
 a regionally varied palette (ADR-0075); v5 added the regional ground, foliage and materials
-contract (ADR-0078); v6 added epic painted staging and the story-beat field (ADR-0079).
-Every version was reviewed as one rendering language; v6 is now mandatory for new plates,
+contract (ADR-0078); v6 added epic painted staging and the story-beat field (ADR-0079);
+v7 makes a place stand in its own year rather than in its ruin, with the Sphinx's erosion
+and late-18th-Dynasty restoration as the one named exception (ADR-0093).
+Every version was reviewed as one rendering language; v7 is now mandatory for new plates,
 and changing it again needs an ADR, not a prompt. The first v4 replacements were four
 desert-dominant environment plates — the Ugarit market, Hattusa, Mycenae and the Kadesh
 camp — repainted with green woodland, river, sea or mixed ground rather than one dry

@@ -199,7 +199,7 @@ export function App({ failure = contentFailure() }: { failure?: string | null } 
           </DedicatedScreen>
         ) : null}
         {screen === 'cargo' ? (
-          <DedicatedScreen label="Caravan">
+          <DedicatedScreen label="Cargo">
             <Cargo />
           </DedicatedScreen>
         ) : null}

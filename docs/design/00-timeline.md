@@ -70,13 +70,14 @@ They feed a derived `DayContext`; they are not a global mood. See `DATA_MODEL.md
 
 ### Mesopotamia and the Iranian plateau
 
-| Approx.       | Event                                   | Confidence         | Notes                         |
-| ------------- | --------------------------------------- | ------------------ | ----------------------------- |
-| c. 1230       | Middle Assyrian and Kassite Babylon     | documented         | Rivals, not one empire        |
-| c. 1207       | Tukulti-Ninurta I's reign ends          | documented         | Assyrian retrenchment follows |
-| c. 1155       | Kassite dynasty falls to Elam           | strongly-supported | Regional realignment          |
-| c. 1110–1050  | Aramean movements, Assyrian contraction | strongly-supported | Movement, not one invasion    |
-| c. 911 onward | Neo-Assyrian expansion begins           | documented         | Outside early Acts            |
+| Approx.       | Event                                                                | Confidence         | Notes                                    |
+| ------------- | -------------------------------------------------------------------- | ------------------ | ---------------------------------------- |
+| c. 1230       | Middle Assyrian and Kassite Babylon                                  | documented         | Rivals, not one empire                   |
+| c. 1207       | Tukulti-Ninurta I's reign ends                                       | documented         | Assyrian retrenchment follows            |
+| c. 1210–1200  | Adad-šuma-uṣur of Babylon makes war on Assyria and recovers the city | documented         | Act II's war; Egypt is not a belligerent |
+| c. 1155       | Kassite dynasty falls to Elam                                        | strongly-supported | Regional realignment                     |
+| c. 1110–1050  | Aramean movements, Assyrian contraction                              | strongly-supported | Movement, not one invasion               |
+| c. 911 onward | Neo-Assyrian expansion begins                                        | documented         | Outside early Acts                       |
 
 ### South Asia
 

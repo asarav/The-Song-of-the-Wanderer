@@ -8,24 +8,48 @@
   "art": "art.rhodes.hero",
   "region": "region.aegean",
   "intro": "The island comes up as three ridges and a harbor that faces both ways. Boats from the Anatolian coast are drawn up beside boats from the south, and the yard between them is full of cargo waiting for a wind that will suit somebody. People here speak a Greek that is not the Greek of the mainland courts, and a trade Akkadian that is nobody's home tongue. A Rhodian master will take a passenger to Knossos and ask, before the fare, whether you have been to Mycenae. \n\nThe sea road bends here. Nothing about the harbor says so; the harbor is simply busy.",
-  "waterAccess": { "kind": "well", "name": "the wells below the town" },
+  "waterAccess": {
+    "kind": "well",
+    "name": "the wells below the town"
+  },
   "languages": ["lang.mycenean-greek", "lang.akkadian"],
   "mapPosition": {
-    "x": 62.84,
-    "y": 42.41
+    "x": 28.89,
+    "y": 35.2
   },
   "localMap": {
     "water": {
       "kind": "sea",
       "name": "The sea around Rhodes",
       "shape": [
-        { "x": 150, "y": 38 },
-        { "x": 138, "y": 48 },
-        { "x": 126, "y": 58 },
-        { "x": 118, "y": 70 },
-        { "x": 114, "y": 84 },
-        { "x": 114, "y": 100 },
-        { "x": 150, "y": 100 }
+        {
+          "x": 150,
+          "y": 38
+        },
+        {
+          "x": 138,
+          "y": 48
+        },
+        {
+          "x": 126,
+          "y": 58
+        },
+        {
+          "x": 118,
+          "y": 70
+        },
+        {
+          "x": 114,
+          "y": 84
+        },
+        {
+          "x": 114,
+          "y": 100
+        },
+        {
+          "x": 150,
+          "y": 100
+        }
       ]
     }
   },
@@ -42,7 +66,10 @@
       "kind": "harbour",
       "description": "Coastal ships, a repair beach, and a master who knows every shallow between the islands.",
       "actions": ["passage"],
-      "mapPosition": { "x": 86, "y": 71 },
+      "mapPosition": {
+        "x": 86,
+        "y": 71
+      },
       "art": "art.rhodes.harbour",
       "cast": ["char.rhodes.iason", "char.rhodes.karpathos"]
     },
@@ -52,7 +79,10 @@
       "kind": "market",
       "description": "Oil, wine, wool and Anatolian copper, sold under awnings that move with the wind.",
       "actions": ["trade"],
-      "mapPosition": { "x": 54, "y": 46 },
+      "mapPosition": {
+        "x": 54,
+        "y": 46
+      },
       "art": "art.rhodes.market"
     },
     {
@@ -60,7 +90,10 @@
       "name": "The harbor shrine",
       "kind": "temple",
       "description": "A small shrine facing the water, its floor packed hard by bare feet. Sailors leave pinch pots and broken oars.",
-      "mapPosition": { "x": 66, "y": 24 },
+      "mapPosition": {
+        "x": 66,
+        "y": 24
+      },
       "art": "art.rhodes.shrine",
       "cast": ["char.rhodes.dorieus"]
     },
@@ -69,7 +102,10 @@
       "name": "The ropewalk",
       "kind": "workshop",
       "description": "A long shed open at both ends, where flax is twisted into cord and the smell of tar follows you out.",
-      "mapPosition": { "x": 36, "y": 54 },
+      "mapPosition": {
+        "x": 36,
+        "y": 54
+      },
       "art": "art.rhodes.ropewalk",
       "cast": ["char.rhodes.melantho"]
     }
@@ -147,5 +183,109 @@
   "geo": {
     "lon": 28.22,
     "lat": 36.43
+  },
+  "localPlan": {
+    "note": "A harbor town on its headland, the mole and the shrine above the anchorage.",
+    "wall": [
+      {
+        "x": 12,
+        "y": 58
+      },
+      {
+        "x": 14,
+        "y": 34
+      },
+      {
+        "x": 28,
+        "y": 16
+      },
+      {
+        "x": 50,
+        "y": 10
+      },
+      {
+        "x": 72,
+        "y": 16
+      },
+      {
+        "x": 84,
+        "y": 30
+      },
+      {
+        "x": 82,
+        "y": 50
+      },
+      {
+        "x": 70,
+        "y": 60
+      },
+      {
+        "x": 48,
+        "y": 66
+      },
+      {
+        "x": 26,
+        "y": 64
+      }
+    ],
+    "mole": [
+      {
+        "x": 74,
+        "y": 80
+      },
+      {
+        "x": 86,
+        "y": 74
+      },
+      {
+        "x": 96,
+        "y": 80
+      }
+    ],
+    "streets": [
+      [
+        {
+          "x": 54,
+          "y": 48
+        },
+        {
+          "x": 68,
+          "y": 58
+        },
+        {
+          "x": 84,
+          "y": 70
+        }
+      ],
+      [
+        {
+          "x": 54,
+          "y": 46
+        },
+        {
+          "x": 60,
+          "y": 36
+        },
+        {
+          "x": 66,
+          "y": 26
+        }
+      ],
+      [
+        {
+          "x": 52,
+          "y": 48
+        },
+        {
+          "x": 44,
+          "y": 52
+        },
+        {
+          "x": 36,
+          "y": 54
+        }
+      ]
+    ],
+    "towers": 12
   }
 }

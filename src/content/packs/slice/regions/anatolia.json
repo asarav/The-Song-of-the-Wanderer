@@ -10,10 +10,10 @@
   "destinations": ["dest.hattusa"],
   "routes": ["route.kadesh-hattusa", "route.hattusa-rhodes"],
   "mapPosition": {
-    "x": 58,
-    "y": 20
+    "x": 32.5,
+    "y": 31.55
   },
-  "mapRadius": 22,
+  "mapRadius": 5,
   "provenance": {
     "confidence": "documented",
     "sources": ["Hittite archives and Anatolian archaeology, general"],

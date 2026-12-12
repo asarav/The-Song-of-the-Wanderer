@@ -15,10 +15,10 @@
     "route.pylos-mycenae"
   ],
   "mapPosition": {
-    "x": 27,
-    "y": 43
+    "x": 26.56,
+    "y": 34.52
   },
-  "mapRadius": 24,
+  "mapRadius": 4,
   "provenance": {
     "confidence": "documented",
     "sources": ["Aegean palace archaeology and Linear B archives, general"],

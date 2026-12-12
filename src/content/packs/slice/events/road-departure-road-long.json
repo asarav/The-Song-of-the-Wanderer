@@ -1,0 +1,29 @@
+{
+  "id": "evt.road.departure.road-long",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "Road-long",
+  "description": "You buy bread for more days than you can hold in one hand.",
+  "archetype": "archetype.departure",
+  "variant": "road-long",
+  "ground": ["road", "river", "pass"],
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 1,
+  "pool": "road",
+  "tags": ["departure", "long"],
+  "scene": "dlg.road.departure",
+  "sceneNode": "road-long",
+  "place": "anywhere",
+  "placeReason": "The moment of setting out belongs to every road and every harbor.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "A long road is provisioned and written down at the gate before it starts; invented."
+  }
+}

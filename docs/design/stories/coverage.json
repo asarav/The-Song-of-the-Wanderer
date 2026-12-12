@@ -173,5 +173,9 @@
   "dlg.pylos.arrival": {
     "legacy": true,
     "reason": "Arrival framing, not a story: one landing, one gatekeeper and one decision about how the traveler is recorded, with no arc to plan."
+  },
+  "dlg.road.merchant": {
+    "legacy": true,
+    "reason": "A repeatable road meeting, not a questline: it trades, teaches a road and can become a robbery, and it has no story of its own."
   }
 }

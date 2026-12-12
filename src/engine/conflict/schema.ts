@@ -69,8 +69,19 @@ export const ConflictVariantSchema = z
     when: condition.optional(),
     title: z.string().min(1),
     text: z.string().min(1),
+    /** The plate for this meeting, before any blow. */
+    art: z.string().min(1).optional(),
+    /** A variant's own fight plate; falls back to the encounter's fight plate. */
+    fightArt: z.string().min(1).optional(),
+    /** A variant's own aftermath plate; falls back to the encounter's aftermath plate. */
+    aftermathArt: z.string().min(1).optional(),
   })
   .strict()
+
+export const ENEMY_DISPOSITIONS = ['lawful', 'outlaw', 'travelers', 'animal', 'neutral'] as const
+export type EnemyDisposition = (typeof ENEMY_DISPOSITIONS)[number]
+
+export type ConflictVariant = z.infer<typeof ConflictVariantSchema>
 
 export const ConflictEnemySchema = z
   .object({
@@ -78,11 +89,15 @@ export const ConflictEnemySchema = z
     name: z.string().min(1),
     /** A predator never parleys, begs or takes a bribe. */
     kind: z.enum(['person', 'predator']),
+    /** Who the enemy is in the eyes of the road: a watch, outlaws, an animal, or no side. */
+    disposition: z.enum(ENEMY_DISPOSITIONS).optional(),
     body: z.int().min(1).max(10),
     wits: z.int().min(1).max(10),
     presence: z.int().min(1).max(10),
     morale: z.int().min(1).max(10),
     condition: z.int().min(1).max(10),
+    /** A person's face; a predator has none. */
+    portrait: z.string().min(1).optional(),
   })
   .strict()
 
@@ -138,6 +153,10 @@ export const ConflictDefSchema = z
       .object({ aroundDays: z.int().min(1), acrossCost: z.int().min(1) })
       .strict()
       .optional(),
+    /** The plate once violence begins; falls back to the variant's plate. */
+    fightArt: z.string().min(1).optional(),
+    /** The plate after a fight; falls back to the fight plate, then the variant. */
+    aftermathArt: z.string().min(1).optional(),
     variants: z.array(ConflictVariantSchema).min(1),
     loot: z.array(ConflictLootSchema),
   })
@@ -194,8 +213,10 @@ export const CONFLICT_ODDS = {
     intimidateBase: 0.45,
     intimidatePerBody: 0.04,
     intimidatePerEnemyWits: -0.03,
-    /** A bribe is paid, never rolled; standing is the price and silver the coin. */
-    bribeChance: 1,
+    /** A bribe is nearly always taken; Presence and the enemy's wits move the odds. */
+    bribeBase: 0.85,
+    bribePerPresence: 0.02,
+    bribePerEnemyWits: -0.02,
     /** A failed parley closes the distance and invites the enemy's answer. */
     failedParleysBeforeViolence: 2,
   },
@@ -363,6 +384,10 @@ export const CONFLICT_ODDS = {
     acrossBase: 0.5,
     acrossPerWits: 0.04,
     acrossDanger: 0.2,
+    /** Each failed try at the same ford raises the odds it gives way (C36). */
+    acrossRetry: 0.15,
+    /** What one failed ford costs. The water does not fight back (C36). */
+    acrossFailHealth: 1,
   },
   enemy: {
     closes: 0.3,

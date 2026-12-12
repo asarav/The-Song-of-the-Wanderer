@@ -179,11 +179,11 @@
       "beatArt": ["art.travel.wet-rope", "art.travel.words"],
       "choices": [
         {
-          "text": "Go on dry-shod.",
+          "text": "Go on.",
           "next": null,
           "id": "water-after-ford-shallows",
           "intent": "reveal",
-          "outcome": "You go on dry-shod. The ford is behind you."
+          "outcome": "You go on. The ford is behind you."
         }
       ]
     }

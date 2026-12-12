@@ -151,13 +151,15 @@ describe('M9-T08b playtest content', () => {
     expect(after?.text).toContain('Cyprus crossing')
   })
 
-  it('describes Dur-Kurigalzu as a battered mudbrick ziggurat', () => {
+  it('describes Dur-Kurigalzu as a ziggurat new in its own year', () => {
     const alt = ART['art.world.dur-kurigalzu']?.alt ?? ''
 
     expect(alt).toContain('squat')
     expect(alt).toContain('battered')
-    expect(alt).toContain('eroded mudbrick')
-    expect(alt).toContain('temple cella')
+    expect(alt).toContain('fresh pale lime plaster')
+    expect(alt).toContain('blue-glazed brick')
+    expect(alt).toContain('gilded capstone')
+    expect(alt).not.toContain('eroded')
   })
 
   it('describes Mohenjo-daro at city scale, not as one courtyard', () => {

@@ -72,7 +72,7 @@
     },
     "advice-roof": {
       "beatArt": ["art.cyprus.inn-room", "art.cyprus.shipti"],
-      "text": "\"A name I can check. That is the whole of it, and I am not being difficult.\" She pulls a knot tight. \"The copper yard deals with everyone and remembers most of them. Kinyras says a name once, and only when he means it. Do him an honest turn and he will say yours to me without being asked.\"\n\nShe looks at you over the net. \"The merchant houses keep a ledger of who is owed and who pays. Be in it, and my door opens by itself.\"",
+      "text": "\"A name I can check. I am not being difficult.\" She pulls a knot tight. \"The copper yard deals with everyone and remembers most of them. Kinyras says a name once, and only when he means it. Do him an honest turn and he will say yours to me without being asked.\"\n\nShe looks at you over the net. \"The merchant houses keep a ledger of who is owed and who pays. Be in it, and my door opens by itself.\"",
       "choices": [
         {
           "id": "counsel-again-roof",

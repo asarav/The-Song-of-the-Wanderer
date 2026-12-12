@@ -1264,5 +1264,30 @@
     "understand": "Being recorded is not the same as being remembered, but it is the beginning.",
     "voice": "Scribe: tired, exact, reads names back wrong. Yard: numbers and sheep.",
     "forbidden": "A scribe who becomes a friend; a record that solves the scene by itself."
+  },
+  "dlg.road.merchant": {
+    "who": "Two travelling drivers with a mule train, an older man and a younger one",
+    "nodes": ["meet", "errand", "bought", "told", "news"],
+    "wants": "The older driver: silver before the toll, and no trouble on the road",
+    "knows": "the price of copper, the road north to Kadesh and Hattusa, and what the coast is saying",
+    "conceals": "that the younger driver wants to be rid of the load before the lambs sicken",
+    "wontSay": "a price he will not take, or a road he has not walked",
+    "changes": [
+      {
+        "effect": "items",
+        "text": "copper bought for silver"
+      },
+      {
+        "effect": "unlockRoute",
+        "text": "the Hittite road learned"
+      },
+      {
+        "effect": "conflict",
+        "text": "a robbery opens the fight"
+      }
+    ],
+    "understand": "the meeting is a choice of what kind of traveler you are: a buyer, a listener, or a thief",
+    "voice": "the older man counts and decides; the younger one talks and is told to stop",
+    "forbidden": "a merchant who only sells; a robbery with no honor cost; a road lesson that is only a map pin"
   }
 }

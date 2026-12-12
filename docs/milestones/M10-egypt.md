@@ -15,6 +15,25 @@ or a fogged point, an authored landfall and a first Egyptian scene.
       resolve into a crossing, not a menu choice.
 - [ ] The first scene names a person, a stake and one thing that can only be learned in
       Egypt.
+- [ ] If the name was taken in Act I, the traveller sails under the dead son's name. An early
+      scene in Act II unmasks them in front of witnesses, removes the name from
+      `player.identity.localNames`, and returns them to being a wanderer; the household hears
+      of it by letter.
+- [ ] The crossing may run through Canaan before the Delta; Canaan's Egyptian garrisons are
+      the first sight of an empire taking what it wants, and calling it order.
+- [ ] The act opens Act II's main thread, _The Cargo_
+      (`docs/design/threads-and-climaxes.md` §4c): the tin is in the traveller's hands, the
+      carter is on the road with it, and Egypt's court is reachable but not yet open. The
+      audience is the act's last scene, not Egypt's first.
+- [ ] Egypt is the neutral court: it has no border with Assyria and is not at war. Its path
+      through Act II is favour earned at home while the war is fought in Mesopotamia, and the
+      Egyptian ending keeps Egypt out of it.
+- [ ] The cargo gates carry standing only. Each ending applies faction regard for the court it
+      names, and no branch changes, shortens or prevents the war. Act III reads that regard.
+- [ ] The crossing reads the Act I gate (`main.act1.name-taken`, `-name-refused` or
+      `-name-silent`, `docs/design/threads-and-climaxes.md` §4) and opens on its consequence:
+      which doors open
+      to the traveller, which are shut, and who is waiting for them because of the answer.
 
 ### M10-T01 — Geography
 
@@ -79,6 +98,10 @@ Nubia and the Red Sea are first a fogged point or a told name, not a menu.
 The region carries the common deliverables, not only five places.
 
 - [ ] Codex, journal, rumors, ambient, contests and place events with provenance.
+- [ ] Earlier wars appear in copy and dialogue, each from a speaker with a reason
+      (`docs/design/threads-and-climaxes.md` §4c, "Earlier wars, in people's mouths"): Kadesh
+      for the old, the treaty for scribes, Nihriya for officers, the taking of Babylon for
+      priests and divided families.
 - [ ] Contracts, promises, situations and the Thread ledger; every major situation has a
       non-violent route and deferral or a stated deadline.
 - [ ] Art, beat art, portraits, local water and audio ownership recorded.
@@ -107,6 +130,8 @@ the rest.
 - [ ] Egypt has **five** destinations with different institutions and prices.
 - [ ] A river crossing cannot be made overland where the map requires a boat.
 - [ ] Every destination has a dossier, cast, hero, intro, night and provenance.
+- [ ] The region opens on the Act I gate flag, and no scene summarises the act the player
+      played.
 - [ ] The region adds its geography, decks, cast, codex, journal, provenance, art, audio,
       situations, scale and access to the common deliverables.
 - [ ] At least one Egyptian character reappears in Nubia.

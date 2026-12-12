@@ -81,6 +81,15 @@
   color: var(--bronze);
 }
 
+/* What declining the contract this answer offers would cost (C38, ADR-0092). */
+.choice-forfeit {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--bronze);
+}
+
 @media (max-width: 480px) {
   .locked {
     margin-left: 0.6rem;
@@ -225,4 +234,567 @@
 
 .scene .story-next {
   background: linear-gradient(90deg, rgba(217, 205, 183, 0), var(--surface-stone) 18%);
+}
+
+/* --- a conflict ----------------------------------------------------------
+ * The scene's own surface, with the enemy's face and a plate that follows the
+ * phase. The picture is a reading plate, not a card: one border, one measure,
+ * and the same paper the prose sits on.
+ */
+
+.scene.conflict {
+  display: block;
+  padding-block: clamp(0.75rem, 1.5vh, 1.25rem);
+}
+
+.conflict-layout {
+  display: block;
+}
+
+/*
+ * The plate is the reading column's own picture, so it lives inside it. Wide, the
+ * column is a two-track grid: the plate holds the first track over every row and the
+ * title, stance and answers hold the second. On a phone the tracks merge and the plate
+ * sits above the words, or, in a fight, beside the stance row where the height is
+ * already spoken for.
+ */
+.conflict-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(20rem, 0.95fr);
+  column-gap: clamp(1.2rem, 2.4vw, 2.4rem);
+  row-gap: 0;
+  align-items: start;
+  min-width: 0;
+}
+
+.conflict-main > :not(.conflict-art) {
+  grid-column: 2;
+}
+
+.conflict-art {
+  grid-column: 1;
+  grid-row: 1 / span 20;
+  margin: 0;
+}
+
+.conflict-art .art-plate {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.conflict-head {
+  align-items: flex-start;
+  margin: 0.2rem 0 0.55rem;
+}
+
+.conflict-portrait {
+  width: 4.8rem;
+  height: 4.8rem;
+  flex: 0 0 auto;
+  object-position: 50% 22%;
+  border-radius: 50%;
+}
+
+.conflict-head .speaker {
+  margin-bottom: 0.35rem;
+}
+
+.conflict-stance {
+  margin: 0;
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
+.conflict-stance strong {
+  font-size: 0.94rem;
+  letter-spacing: 0.08em;
+  color: var(--bronze);
+}
+
+.conflict-disposition {
+  display: inline-block;
+  margin-right: 0.4rem;
+  padding: 0.02rem 0.38rem;
+  border: 1px solid;
+  border-radius: 999px;
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  vertical-align: 0.08em;
+}
+
+.conflict-disposition.is-lawful {
+  color: #2f5d6b;
+  border-color: #8fb0b8;
+  background: #e8f0f1;
+}
+
+.conflict-disposition.is-outlaw {
+  color: #7d3f2a;
+  border-color: #c08a76;
+  background: #f6e9e3;
+}
+
+.conflict-disposition.is-animal {
+  color: #6f521c;
+  border-color: #c2a46a;
+  background: #f5eedc;
+}
+
+.conflict-disposition.is-neutral {
+  color: #4f4a42;
+  border-color: #b3aa9b;
+  background: #f0ece4;
+}
+
+.conflict-sep {
+  margin: 0 0.35rem;
+  color: rgba(93, 66, 38, 0.45);
+}
+
+.conflict-facts {
+  color: var(--ink-muted);
+}
+
+.conflict-line {
+  margin-bottom: 0.3rem;
+  font-style: italic;
+}
+
+.conflict-cue {
+  margin-bottom: 0.65rem;
+  color: #5b452d;
+  font-size: 0.92rem;
+}
+
+.conflict-group {
+  margin-top: 0.9rem;
+}
+
+.conflict-group + .conflict-group {
+  margin-top: 0.8rem;
+}
+
+.scene.conflict .conflict-group-title {
+  margin: 0 0 0.4rem;
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: none;
+  color: var(--bronze);
+}
+
+.scene.conflict .conflict-group-title::before {
+  content: '';
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  vertical-align: 0.02em;
+  background: #8a7a63;
+}
+
+.scene.conflict .conflict-group-social .conflict-group-title::before {
+  background: #4f7a5a;
+}
+
+.scene.conflict .conflict-group-leave .conflict-group-title::before {
+  background: #8a7a63;
+}
+
+.scene.conflict .conflict-group-hostile .conflict-group-title::before {
+  background: #8f4f1e;
+}
+
+.scene.conflict .conflict-group-crossing .conflict-group-title::before {
+  background: #4f6f8a;
+}
+
+/* Inside a fight every reach group holds fight answers, so it carries the fight tone. */
+.scene.conflict .conflict-group-close .conflict-group-title::before,
+.scene.conflict .conflict-group-any .conflict-group-title::before,
+.scene.conflict .conflict-group-far .conflict-group-title::before {
+  background: #8f4f1e;
+}
+
+.scene.conflict .conflict-group-close .conflict-group-title,
+.scene.conflict .conflict-group-any .conflict-group-title,
+.scene.conflict .conflict-group-far .conflict-group-title {
+  color: #7d3f2a;
+}
+
+.conflict-group-note {
+  margin: -0.15rem 0 0.45rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.conflict-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.conflict-action {
+  width: 100%;
+  min-height: 2.4rem;
+  padding: 0.5rem 0.7rem;
+}
+
+.conflict-action-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+
+.conflict-action-meta {
+  flex: 0 0 auto;
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  color: var(--bronze);
+}
+
+.conflict-action-line {
+  display: block;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: #5d4c38;
+}
+
+/* The scene shell gives every `.choice` a panel surface at a higher specificity, so
+ * each tone repeats the scene's own prefix to keep its colour. */
+.scene.conflict .conflict-action.is-hostile {
+  border-left: 3px solid #8f4f1e;
+  background: rgba(150, 78, 52, 0.09);
+}
+
+.scene.conflict .conflict-action.is-hostile:hover:not(:disabled) {
+  border-color: #8f4f1e;
+  background: rgba(150, 78, 52, 0.14);
+}
+
+.scene.conflict .conflict-action.is-social {
+  border-left: 3px solid #4f7a5a;
+  background: rgba(79, 122, 90, 0.06);
+}
+
+.scene.conflict .conflict-action.is-social:hover:not(:disabled) {
+  border-color: #4f7a5a;
+  background: rgba(79, 122, 90, 0.11);
+}
+
+.scene.conflict .conflict-action.is-leave {
+  border-left: 3px solid #8a7a63;
+  background: rgba(138, 122, 99, 0.06);
+}
+
+.scene.conflict .conflict-action.is-leave:hover:not(:disabled) {
+  border-color: #8a7a63;
+  background: rgba(138, 122, 99, 0.11);
+}
+
+.scene.conflict .conflict-action.is-force {
+  border-left: 3px solid #9a4f2f;
+  background: rgba(154, 79, 47, 0.07);
+}
+
+.scene.conflict .conflict-action.is-force:hover:not(:disabled) {
+  border-color: #9a4f2f;
+  background: rgba(154, 79, 47, 0.12);
+}
+
+.scene.conflict .conflict-action.is-guile {
+  border-left: 3px solid #9a7428;
+  background: rgba(154, 116, 40, 0.07);
+}
+
+.scene.conflict .conflict-action.is-guile:hover:not(:disabled) {
+  border-color: #9a7428;
+  background: rgba(154, 116, 40, 0.12);
+}
+
+.scene.conflict .conflict-action.is-crossing {
+  border-left: 3px solid #4f6f8a;
+  background: rgba(79, 111, 138, 0.07);
+}
+
+.scene.conflict .conflict-action.is-crossing:hover:not(:disabled) {
+  border-color: #4f6f8a;
+  background: rgba(79, 111, 138, 0.12);
+}
+
+.conflict-group-hostile {
+  margin-top: 1.2rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(93, 66, 38, 0.24);
+}
+
+.scene.conflict .conflict-group-social .conflict-group-title {
+  color: #3f6a4a;
+}
+
+.scene.conflict .conflict-group-leave .conflict-group-title {
+  color: #6b5f4d;
+}
+
+.scene.conflict .conflict-group-crossing .conflict-group-title {
+  color: #42607a;
+}
+
+.scene.conflict .conflict-group-hostile .conflict-group-title {
+  color: #7d3f2a;
+}
+
+.scene.conflict .conflict-group-leave .conflict-action {
+  background: rgba(255, 252, 244, 0.42);
+}
+
+@media (max-width: 64rem) and (min-width: 47.9rem) {
+  .conflict-main {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  }
+
+  .conflict-group {
+    margin-top: 0.7rem;
+  }
+
+  .conflict-group + .conflict-group {
+    margin-top: 0.5rem;
+  }
+
+  .conflict-group-hostile {
+    margin-top: 0.75rem;
+    padding-top: 0.5rem;
+  }
+
+  .scene.conflict.conflict-fight .conflict-actions {
+    gap: 0.35rem;
+  }
+
+  .scene.conflict.conflict-fight .conflict-group-title {
+    margin-bottom: 0.25rem;
+  }
+
+  .scene.conflict.conflict-fight {
+    padding-block: 0.4rem;
+  }
+
+  .scene.conflict.conflict-fight .conflict-group {
+    margin-top: 0.55rem;
+  }
+
+  .scene.conflict.conflict-fight .conflict-group + .conflict-group {
+    margin-top: 0.35rem;
+  }
+
+  .scene.conflict.conflict-fight .conflict-group-hostile {
+    margin-top: 0.55rem;
+    padding-top: 0.35rem;
+  }
+}
+
+@media (max-width: 47.9rem) {
+  .conflict-main {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+  }
+
+  .conflict-main > :not(.conflict-art) {
+    grid-column: 1;
+  }
+
+  .conflict-art {
+    grid-column: 1;
+    grid-row: auto;
+    margin-bottom: 0.6rem;
+  }
+
+  .conflict-art .art-plate {
+    max-height: 12vh;
+  }
+
+  .scene.conflict {
+    padding-block: 0.35rem;
+  }
+
+  .conflict-group {
+    margin-top: 0.55rem;
+  }
+
+  .conflict-group + .conflict-group {
+    margin-top: 0.45rem;
+  }
+
+  .conflict-group-hostile {
+    margin-top: 0.6rem;
+    padding-top: 0.45rem;
+  }
+
+  .conflict-head {
+    margin-bottom: 0.35rem;
+  }
+
+  .conflict-cue {
+    margin-bottom: 0.3rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .conflict-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .scene.conflict {
+    padding-block: 0.35rem;
+  }
+
+  .scene.conflict .scene-title {
+    margin-bottom: 0.35rem;
+  }
+
+  .conflict-portrait {
+    width: 3.2rem;
+    height: 3.2rem;
+  }
+
+  .conflict-head {
+    margin-bottom: 0.4rem;
+  }
+
+  .conflict-head .speaker {
+    display: none;
+  }
+
+  .conflict-art .art-plate {
+    max-height: 10vh;
+  }
+
+  .conflict-action {
+    min-height: 2.1rem;
+    padding: 0.3rem 0.55rem;
+  }
+
+  .conflict-group + .conflict-group {
+    margin-top: 0.35rem;
+  }
+
+  .conflict-cue {
+    margin-bottom: 0.3rem;
+  }
+}
+
+/*
+ * A fight carries more answers than a parley, so the phone keeps the same one-screen
+ * rule and pairs the reach answers two to a row. The words stay at their reading size;
+ * only the row count and the spacing change.
+ */
+@media (max-width: 40rem) {
+  .scene.conflict.conflict-fight .conflict-main {
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+    column-gap: 0.5rem;
+  }
+
+  .scene.conflict.conflict-fight .conflict-portrait {
+    width: 2.2rem;
+    height: 2.2rem;
+  }
+
+  .scene.conflict.conflict-fight .scene-title {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .scene.conflict.conflict-fight .conflict-art {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0;
+  }
+
+  .scene.conflict.conflict-fight .conflict-head {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .scene.conflict.conflict-fight .scene-text,
+  .scene.conflict.conflict-fight .conflict-cue,
+  .scene.conflict.conflict-fight .conflict-group,
+  .scene.conflict.conflict-fight .conflict-actions {
+    grid-column: 1 / -1;
+  }
+
+  /* The one answer after a fight is a full-width control, not a half-row cell. */
+  .scene.conflict.conflict-fight .conflict-main > .conflict-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .scene.conflict.conflict-fight .conflict-art .art-plate {
+    width: 100%;
+    height: auto;
+    max-height: none;
+  }
+
+  .scene.conflict.conflict-fight .conflict-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.2rem;
+  }
+
+  .scene.conflict.conflict-fight .conflict-group {
+    margin-top: 0.35rem;
+  }
+
+  .scene.conflict.conflict-fight .conflict-group + .conflict-group {
+    margin-top: 0.15rem;
+  }
+
+  .scene.conflict.conflict-fight .conflict-action {
+    padding: 0.2rem 0.45rem;
+  }
+
+  .scene.conflict.conflict-fight .conflict-action-line {
+    line-height: 1.25;
+  }
+
+  .scene.conflict.conflict-fight .conflict-group-title {
+    margin-bottom: 0.2rem;
+    line-height: 1.2;
+  }
+
+  .scene.conflict.conflict-fight .conflict-head {
+    margin: 0 0 0.1rem;
+  }
+
+  .scene.conflict.conflict-fight .scene-text {
+    margin-bottom: 0.2rem;
+  }
+
+  .scene.conflict.conflict-fight .conflict-cue {
+    margin-bottom: 0.05rem;
+  }
+
+  .scene.conflict.conflict-fight {
+    padding-block: 0.2rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .conflict-art .art-plate {
+    max-height: 6vh;
+  }
 }

@@ -58,7 +58,16 @@ export type DomainEvent =
   | { type: 'ConflictOpened'; encounter: string; variant: string }
   | { type: 'ConflictLeft'; encounter: string }
   | { type: 'WildEntered'; place: string; variant: string }
-  | { type: 'WildGathered'; place: string; action: string }
+  | {
+      type: 'WildGathered'
+      place: string
+      action: string
+      /** What the gather gave, so the screen can name it. */
+      food?: number
+      water?: number
+      silver?: number
+      goods?: { item: string; quantity: number }[]
+    }
   | { type: 'WildLeft'; place: string }
   | { type: 'HonorDeed'; entry: string; honor: number }
   | { type: 'HonorWitnessed'; entry: string; faction: string }

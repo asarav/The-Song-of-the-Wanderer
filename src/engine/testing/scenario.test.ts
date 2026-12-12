@@ -350,7 +350,7 @@ describe('seeded draws across a crossing', () => {
     }
   })
 
-  it('replays one seed identically and draws a different run from another', () => {
+  it('replays one seed identically and draws the count the days set, not the die', () => {
     const firstRun = runScenario(seeded, index)
     const again = runScenario(seeded, index)
     const otherRun = runScenario({ ...seeded, seed: 'scenario-seed-b' }, index)
@@ -361,9 +361,13 @@ describe('seeded draws across a crossing', () => {
     expect(other.rng).not.toEqual(first.rng)
     expect(other.player.location).toBe(first.player.location)
     expect(other.calendar).toEqual(first.calendar)
-    // The fixed squall grants the same language xp on every seeding; the second seed
-    // changes which random encounter is drawn, and so the shape of the crossing.
-    expect(otherRun.steps).not.toEqual(firstRun.steps)
+    // The count of scenes follows the days, not the die (src/engine/narrative/journey.ts).
+    // This crossing is short enough that its deck is drawn out in full, so two seeds walk
+    // the same shape: that is the rule working. What still differs is the stream state.
+    const shape = (run: typeof firstRun): string =>
+      run.steps.map((step) => `${step.index}:${step.day}`).join(',')
+    expect(shape(firstRun)).toBe(shape(again))
+    expect(shape(otherRun)).toBe(shape(firstRun))
   })
 })
 

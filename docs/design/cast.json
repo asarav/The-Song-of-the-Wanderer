@@ -734,17 +734,6 @@
       "appearances": []
     },
     {
-      "id": "char.mycena.agamemnon",
-      "name": "Agamemnon",
-      "tier": "local",
-      "dialogue": null,
-      "wants": [],
-      "voice": null,
-      "ties": [],
-      "knowledge": [],
-      "appearances": []
-    },
-    {
       "id": "char.mycena.elektra",
       "name": "Elektra",
       "tier": "local",
@@ -804,6 +793,17 @@
         "dlg.mycena.klymenos",
         "dlg.mycena.klymenos.again"
       ]
+    },
+    {
+      "id": "char.mycena.thrason",
+      "name": "Thrason",
+      "tier": "local",
+      "dialogue": null,
+      "wants": [],
+      "voice": null,
+      "ties": [],
+      "knowledge": [],
+      "appearances": []
     },
     {
       "id": "char.pylos.echephron",

@@ -10,7 +10,7 @@
 
 import { writeFileSync } from 'node:fs'
 
-const EXTENT = { west: -12, south: 18, east: 52, north: 50 }
+const EXTENT = { west: -18, south: -18, east: 142, north: 66 }
 const TOLERANCE = 0.05 // degrees; about 5 km at this latitude
 const SOURCES = {
   land: 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_land.geojson',
@@ -214,7 +214,26 @@ for (const [name, url] of Object.entries(SOURCES)) {
   console.log(`${name}: ${loaded[name].features.length} features`)
 }
 
-const land = reduceFeatures(loaded.land.features, ringsOf)
+/**
+ * Land the game's world does not reach. The sheet already stops west of the Levant and
+ * east of the Indian Ocean, so the Americas are outside it; Australia and Iceland fall
+ * inside it and are cut here. A ring is judged by its own centre, so a sliver of coast
+ * cannot smuggle a continent onto the chart.
+ */
+const EXCLUDED = [
+  { name: 'Australia', west: 112, south: -45, east: 155, north: -11 },
+  { name: 'Iceland', west: -25, south: 62, east: -13, north: 67 },
+]
+
+function excluded(ring) {
+  const lon = ring.reduce((sum, point) => sum + point[0], 0) / ring.length
+  const lat = ring.reduce((sum, point) => sum + point[1], 0) / ring.length
+  return EXCLUDED.some(
+    (box) => lon >= box.west && lon <= box.east && lat >= box.south && lat <= box.north,
+  )
+}
+
+const land = reduceFeatures(loaded.land.features, ringsOf).filter((ring) => !excluded(ring))
 const borders = reduceFeatures(loaded.borders.features, linesOf)
 const rivers = reduceFeatures(loaded.rivers.features, linesOf)
 const lakes = reduceFeatures(loaded.lakes.features, ringsOf)

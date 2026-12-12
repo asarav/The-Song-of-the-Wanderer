@@ -45,8 +45,36 @@ cheaper and safer; the open-water route is faster and exposes different variants
 leg draws one or two scenes from the route's authored deck. Neither is a fixed
 checkpoint script or a loading screen.
 
-The chart is the world surface. Its two depths are the world and this place; a place is
-a reading over the chart, and the world zooms instead of opening a coast scale. The
+### Act I destinations
+
+The act's road holds fifteen places. Ten were built for the slice; five join it because the
+world had them and a player on this road would meet them (M9l, 2026-12-12).
+
+| Destination    | Region            | Road role                                              | Status                  |
+| -------------- | ----------------- | ------------------------------------------------------ | ----------------------- |
+| Ugarit         | Levant            | Home port and departure                                | built                   |
+| Cyprus         | Cyprus            | Eastern crossing and copper anchor                     | built                   |
+| Byblos         | Levant            | Cedar coast and southbound landing                     | built                   |
+| Kadesh         | Levant            | Orontes ford and north-road gate                       | built                   |
+| Hattusa        | Anatolia          | Hittite court and Anatolian hinge                      | built                   |
+| **Carchemish** | Levant / Anatolia | Hittite viceroyalty, the Euphrates crossing            | new in M9l              |
+| **Aleppo**     | Levant            | Great inland city, vassal king, the storm god's temple | new in M9l              |
+| **Tarsus**     | Anatolia          | Cilician plain and the Kizzuwatna road                 | new in M9l              |
+| **Miletus**    | Aegean            | Mycenaean town on the Anatolian coast                  | new in M9l              |
+| **Wilusa**     | Anatolia / Aegean | Troy: a Hittite vassal in the northwest                | new in M9l              |
+| Rhodes         | Aegean            | Sea-road hinge between Anatolia and Crete              | built                   |
+| Knossos        | Aegean            | Cretan town, post-palace, wool and oil stop            | built; corrected by M9l |
+| Pylos          | Aegean            | Messenian palace and bay                               | built                   |
+| Mycenae        | Aegean            | Argolid court and far end of the chain                 | built                   |
+
+Carchemish is not an extra: the Kadesh→Hattusa road already requires standing with the
+Carchemish court, and before M9l there was no Carchemish to stand in. Wilusa is attested as a
+Hittite vassal in the Alaksandu treaty (c. 1280 BCE); the Trojan War is legend, a later
+decade, and is not staged here. Tarsus and Aleppo are the two cities a road from Ugarit to
+Hattusa passes and could not skip.
+
+The chart is the world surface. Its two depths are the world and this place; a place is a
+reading over the chart, and the world zooms instead of opening a coast scale. The
 unknown sea is a fogged point, not a bearing and a distance;
 Punt, Nubia and the far east are told before they are travel choices. A river is
 crossed more slowly on foot; a lake or sea cancels without a boat; a boat crosses

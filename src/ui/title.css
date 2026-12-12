@@ -652,17 +652,22 @@
   color: var(--cream);
 }
 
+/* The picture is the page. A left-to-right scrim keeps the menu readable without
+   turning the title into a solid column that hides most of the art. */
 .title-menu {
-  width: min(50rem, 100%);
+  width: 100%;
+  max-width: 74rem;
   min-height: 100vh;
-  margin: 0;
+  margin: 0 auto;
   padding: 4.5rem 2rem 4rem;
-}
-
-@media (min-width: 40rem) and (max-width: 52rem) {
-  .title-menu {
-    width: calc(100% - 9rem);
-  }
+  background: linear-gradient(
+    90deg,
+    rgba(24, 21, 18, 0.94) 0%,
+    rgba(24, 21, 18, 0.84) 42%,
+    rgba(24, 21, 18, 0.56) 68%,
+    rgba(24, 21, 18, 0.18) 88%,
+    rgba(24, 21, 18, 0) 100%
+  );
 }
 
 .title-shell {

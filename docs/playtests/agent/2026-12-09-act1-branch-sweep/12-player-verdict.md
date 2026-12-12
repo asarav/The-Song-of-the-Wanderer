@@ -101,9 +101,74 @@ high for what was played, high for the machine counts.**
     single-night calls on the homeward legs and no rule asks for a longer stay; the other five stops
     now carry two or more beats (C12, kept).
 
+## 5. The branches added after the first sweep (S20–S24)
+
+The honors, the decline control and the three road conflicts are real now, and each pays something
+visible except the honor deed. Four impressions, in order of strength:
+
+- **The road conflicts carry the road.** THE ROAD WATCH is the best thing on the Argolid road: two
+  men sharing bread, five ways through (silver, persuade, intimidate, flee, fight), and a persuade
+  that costs a health when it fails. A LION AT DUSK reads as a second obstacle rather than a second
+  fight, and "Drive it back" is the right verb for it. The Halys crossing is the weakest of the
+  three because "Cross the ford" does not move anything (C36): it reads as a button that charges
+  health, not as a river that has to be beaten.
+- **Zero health is a hole in the fiction.** Walking into a lion fight at 0/8 with no card and no
+  change in the road's voice broke the sense that the body matters (C35). On Perilous the run ends;
+  on the other two the number is decoration.
+- **The honor deed is invisible.** Carrying the porter's load is a good little scene — a hand lent
+  while the watch looks elsewhere — and then the Record still says "Nothing yet that anyone would
+  remember." The gate's three prices (70 honor, 6 shekels, 3 days) are legible; what the deed earned
+  is not (C34).
+- **"Set it down" is the right idea with the wrong word.** Declining the palace grain is one
+  unlabelled click that costs 4 shekels. The Journal then says FAILED, which is honest; the screen
+  where the money leaves says nothing (C38).
+
+## 6. First day, no prior knowledge (S25)
+
+S25 was played cold: no checkpoint, a new seed, and the opening read in order for the first time
+(`22-s25-newcomer.md`). The verdicts above were written by a reader who had read the packs; this one
+was written by the same agent pretending not to have.
+
+- **The pull is the gate, not the prologue.** Thirteen beats of world before a decision is a long
+  wait, and the payoff is a clerk who says "Name. Cargo. And whether you have been in this harbor
+  before." That is the first time the game asks the player to be someone, and it is the strongest
+  writing in the run.
+- **The economy is legible in one screen.** "Seven the jar up the hill" at the tally board and 7 on
+  the market row is the whole lesson: a price you were told, a price you can check. It made me want to
+  buy low and carry, which is exactly the loop the tagline promises.
+- **The game keeps one promise and breaks one in the first hour.** Tiro's "a shekel off the fare"
+  becomes 13 instead of 14, seen on the card and paid at the booking. The mole's clerk then takes a
+  fourteenth shekel that no screen mentions (C43). The first hour teaches that the game's numbers are
+  true; the toll teaches the opposite.
+- **The one thing I wanted and could not do was earn.** Hannu says work is the harbor, the market or
+  the loom, and the harbor card does offer a day on the quay, but nothing on the first two screens
+  says where to stand to earn. I sailed instead, which cost a third of my purse.
+- **The interface's nouns cost me more than its rules.** _Caravan_ is a hold. _Record_ is a ledger.
+  The Journal's "WHAT NEXT: The choice before the room" is an instruction to a room I had never seen
+  (C46), and the bench tomb's "dromos" is a word I had to look up (C41). I understood the systems; I
+  stumbled on the labels.
+- **The tomb is where the fiction thinned.** A sealed tomb on the town's own map, two verbs with no
+  object, and a silent payout of "Sibtu's cloth" — a name I had never met — turned a promising place
+  into a button (C40). It is the only screen in five days where I stopped believing the world.
+- **On the evidence of one cold run, Act I is a good first hour and a confusing first ten minutes.**
+  The confusion is vocabulary, not rules. Fix the six labels in `24-copy-and-nonsense.md` and the
+  opening would read clean.
+
+**Dating note.** Sections 4 and 5 call C35 (zero health) and C38 ("Set it down") defects; ADR-0092 has
+since closed both, and C36 and C37 with them. The verdicts stand as the reaction to the build that was
+played, not as the status of the tree. C42 and C44 are the residues the fixes left behind.
+
 ## What a human must still test
 
 1. The difficulty cards with a real mouse, on a normal browser (C19 is harness-suspect).
 2. A second full loop: is there a reason to sail again after the copper is sold?
 3. Whether the Emar refusal lands as strongly on a reader who has not read this report.
 4. A 60-minute run with no knowledge of the content (see `13-length-and-content.md`).
+5. A perilous death in play, to see the run-over card where a player meets it (C30 is closed on code
+   and capture evidence only; a dead save cannot be resumed, so S24 could not load one).
+6. Whether 0 health on wanderer should read as a warning or as an ending (C35) — a design call, not a
+   bug fix.
+7. Whether the new coastal road was meant to be learnable in Act I (C39) — an author's intent, not a
+   tester's call. If it was, one answer in Tiro's dialogue is enough.
+8. Whether a wild place is meant to be this thin (C40). One player entering one tomb cannot judge the
+   family; five more entries would.

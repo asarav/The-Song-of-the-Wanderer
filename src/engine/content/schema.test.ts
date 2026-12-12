@@ -85,6 +85,8 @@ describe('RouteSchema', () => {
 const samples: Record<EntityFolder, Record<string, unknown>> = {
   wilds: {
     id: 'wild.test',
+    name: 'The test place',
+    geo: { lon: 35.6, lat: 35.6 },
     title: 'A test wood',
     kind: 'forest',
     actions: ['forage'],

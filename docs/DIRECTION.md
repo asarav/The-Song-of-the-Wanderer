@@ -33,10 +33,15 @@ A scene is the only full-stage interlude.
 ## 2. Travel is generated, not a script
 
 A route is a corridor with a stated distance and a mode of travel. The crossing's days
-and legs are derived from distance, the mode's pace and the ground. One to two authored
-variants are drawn for each leg from a deck of twelve to sixteen archetypes; every leg
-has three to five authored variants to draw from.
+and legs are derived from distance, the mode's pace and the ground. A leg carries one
+drawn scene for every two days it takes, at least one and at most four (ADR-0087), so a
+long road is busier than a short one; a scene is drawn from a deck of twelve to sixteen
+archetypes for the ground underfoot, and every leg has three to five authored variants to
+draw from.
 
+- Every crossing opens with one setting-out beat on its first day: the load, the gate,
+  the crew, the bow turning to open water. It is written for the ground the crossing
+  leaves from and for a short hop or a long haul, and it never appears on a leg.
 - Horse, boat, caravan or the pace knack changes the days, never the road's identity.
 - Patrols appear near a coast, an approach or a river, and only with pressure or
   contraband. They are not a fixed stop on every road.

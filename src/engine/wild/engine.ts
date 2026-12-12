@@ -4,6 +4,8 @@
  * conflict is ever forced and no runtime content is generated.
  */
 
+import { project } from '../geo'
+import type { ContentIndex } from '../content'
 import type { GameState } from '../state'
 import { SUPPLY_MAX } from '../state'
 import type { RngCursor } from '../rng'
@@ -16,6 +18,26 @@ import {
 } from './schema'
 
 export type Holds = (condition: unknown) => boolean
+
+/**
+ * The wild places a travelled line passes close enough to see. It reads the authored
+ * position through the one map projection, so the chart and the reveal agree on where a
+ * ruin is (ADR-0061). Knowledge of them is written by the caller into `knownDestinations`.
+ */
+export function wildsAlong(
+  index: ContentIndex,
+  points: readonly { x: number; y: number }[],
+  radius = 2.5,
+): string[] {
+  const found: string[] = []
+  for (const def of index.wilds.values()) {
+    const at = project(def.geo)
+    if (points.some((point) => Math.hypot(point.x - at.x, point.y - at.y) <= radius)) {
+      found.push(def.id)
+    }
+  }
+  return found
+}
 
 /** The actions this place offers; nothing beyond the authored list. */
 export function wildOffers(def: WildPlaceDef): WildAction[] {
@@ -41,6 +63,25 @@ export function openWild(
 ): { variant: string; state: WildScene } {
   const variant = pickWildVariant(cursor, def, holds)
   return { variant, state: { place: def.id, variant, taken: 0 } }
+}
+
+/**
+ * Entering a place is knowing it: the chart draws it from the same list it reads for every
+ * other mark. The `wild` effect and the harbor's own door share this one step, so a place
+ * opens the same way whichever way the traveller came to it (ADR-0090).
+ */
+export function enterWildPlace(
+  state: GameState,
+  cursor: RngCursor,
+  def: WildPlaceDef,
+  holds: Holds,
+): string {
+  const opened = openWild(cursor, def, holds)
+  state.narrative.wild = opened.state
+  if (!state.knowledge.knownDestinations.includes(def.id)) {
+    state.knowledge.knownDestinations.push(def.id)
+  }
+  return opened.variant
 }
 
 /** One gather: the authored base plus a seeded spread, never a fresh global roll. */

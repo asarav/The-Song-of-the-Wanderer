@@ -86,13 +86,28 @@ silver, pottery, aromatics.
 
 **Routes:** Aegean sea lanes, Anatolian overland, Levantine coast, Cyprus crossroads.
 
-**Act I threads:** reputation across courts; a merchant network that spans three ports; a
-craft family displaced by palace demand; first rumors of routes east and south; the
-protagonist's local names begin to diverge.
+**Act I main thread:** _A Borrowed Name_ — a dying man asks a stranger to take his bag home,
+and his household asks the stranger to be him. It ends with the son's name read aloud in the
+Mycenae yard and three answers: take the name, say he is dead, or say nothing
+(`ADR-0094`, `docs/design/threads-and-climaxes.md` §4). Scoped as **M9j**. The act advances
+only through its gate flags, `main.act1.name-taken`, `-name-refused` and `-name-silent`, and
+each gives something and takes something.
 
-**Exit (Gate C):** 8–10 destinations, two language families, one regional arc with three
+**Act I side threads:** reputation across courts; a merchant network that spans three ports;
+a craft family displaced by palace demand; first rumors of routes east and south; the
+protagonist's local names begin to diverge. Each may change what the gate asks of the
+traveller; none may stand in for it.
+
+**Act I world references:** each region names the world it lives in — a ruler, a past war, a
+noble's claim, or the reason a toll or border exists — in one or two lines from a speaker who
+cares (`docs/design/act-one-dossier.md` §"Who rules, and what people remember"). Scoped as
+**M9k**. No narrator, no lecture, no hindsight.
+
+**Exit (Gate C):** fifteen destinations (raised 2026-12-12 by M9l: Carchemish, Aleppo,
+Tarsus, Miletus and Wilusa join the ten), two language families, one regional arc with three
 outcomes, a full travel chain from Ugarit to the Aegean, and a persona run that completes
-Act I without the main mystery. At least one confrontation and one deferrable situation
+Act I **through its main thread** (revised 2026-12-12 by ADR-0094; the earlier exit asked
+for a run without the main mystery, which left the act with nothing to end on). At least one confrontation and one deferrable situation
 are playable; each major situation has a non-violent route. The road has authored legs,
 repeatable location variants, visible health/food/water and at least one resupply choice;
 the Thread ledger answers what is open and where to return.
@@ -184,7 +199,18 @@ and taxation as narrative pressure.
 frontier; a priestess who recognizes a name; a Nubian intermediary navigating two worlds.
 
 **Entry:** an authored route chain from the Aegean end of Act I to the Delta, with a known
-crossing or a fogged point, an authored landfall and a first Egyptian scene. The Act I
+crossing or a fogged point, an authored landfall and a first Egyptian scene. A taken name in
+Act I is borrowed: it is worn into Act II and comes off in an early scene when someone who
+knew the son says so out loud.
+
+**Act II main thread:** _The Cargo_ (`docs/design/threads-and-climaxes.md` §4c). A load of tin
+is in the traveller's hands and three courts want it. Work done for a court raises regard,
+regard earns the audience, and the delivery decides which king is armed. The choice is where
+the tin goes: `main.act2.cargo-egypt`, `-cargo-assyria` or `-cargo-babylon`. The war is real:
+the Babylonian war of Adad-šuma-uṣur against Assyria, c. 1210–1200 BCE (`docs/design/00-timeline.md`).
+Egypt is not a belligerent, so its ending keeps Egypt out. The war's result is fixed: the cargo
+gates carry faction standing into Act III, not a different history. Egypt is M10; Assyria and
+Babylonia are M12. The Act I
 curtain promises the Nile; M10 must deliver the bridge, not a menu choice.
 
 **Exit:** five destinations, court access without a single approval meter, Nile travel

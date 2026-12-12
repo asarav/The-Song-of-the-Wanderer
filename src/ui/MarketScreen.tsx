@@ -95,7 +95,7 @@ export function Market({ onClose }: { onClose: () => void }) {
             Your skins hold {capacity} days each: you have food {state.player.food} and water{' '}
             {state.player.water} of {capacity}.{' '}
             {
-              'Grain stays cargo until your Food runs out, then one measure is one day. The crossing tells you.'
+              'Grain stays cargo until your Food runs out; then a crossing spends one measure a day and says so when it does.'
             }
           </p>
         </div>

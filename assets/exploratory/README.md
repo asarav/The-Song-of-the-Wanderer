@@ -7,8 +7,8 @@ superseded takes, and content references the plates by `art.*` ID through `src/u
 
 - **Generated:** 2026-11-26 onward; the 2026-12-07 audit replaced six plates and
   archived the superseded takes under `superseded/`.
-- **Style:** the 265 shipped takes were generated under style v3; style v4
-  (`tools/art-style.ts`, ADR-0075) governs new and replaced plates. Built with
+- **Style:** the 265 shipped takes were generated under style v3; style v7
+  (`tools/art-style.ts`, ADR-0075, ADR-0093) governs new and replaced plates. Built with
   `pnpm art:prompt`, never hand-written — Late Bronze Age historical illustration,
   c. 1230 BCE, hand-painted gouache and oil sketch feel, textured brushwork, warm local
   light, deep mineral color with restrained saturation, strong value contrast, regionally
@@ -22,16 +22,24 @@ superseded takes, and content references the plates by `art.*` ID through `src/u
 - **Regional dress and objects:** dress, hair, beards, ornaments, pottery wares and
   furniture must follow the region in `docs/ASSETS.md` §2.11, not a generic Mediterranean
   or classical default. Occupation and class change the clothing within the same place.
-- **Files:** 265 served plates in `public/art/` (75 places, 46 portraits, 124 scene/beat
+- **Files:** 293 served plates in `public/art/` (75 places, 47 portraits, 151 scene/beat
   plates and 20 goods). This folder holds 165 generation copies plus 24 superseded takes;
   it is not a second copy of every served plate.
 - **Where used:** Place screen hero, activity cards, speaker portraits, People list, a
   scene's beat card and the finished passage it settles into, the main menu's land cards,
   the prologue's beats, every travel dialogue beat, and the journal and codex entries.
-- **Review status:** 265 reviewed, 0 legacy entries, **77 pass / 188 residual / 362 named
-  residual notes**. A residual is not a pass; current verdicts live in
+- **Review status:** 293 reviewed, 0 legacy entries, **200 pass / 93 residual / 163 named
+  residual notes** (21 of those residuals are visible at the shipped crop; the rest are precautionary notes). A residual is not a pass; current verdicts live in
   `content/art-reviews.json`, and promotion still needs the M18 manifest and human
   historical sign-off.
+- **2026-12-12 audit:** all 293 plates were viewed in contact sheets and 149 were
+  repainted under style v7 (`docs/ASSETS.md` §1.2, ADR-0093). Their superseded takes are in
+  `superseded/2026-12-12-art-audit/`: `world-giza`, `world-karnak`, `world-hattusa`,
+  `world-chogha-zanbil`, `world-mycenae`, `world-abu-simbel`, `world-mohenjo-daro`,
+  `conflict-halys-ford`, `kadesh-ford`, `land-levant`, `travel-water-jar`, `opening-oil`,
+  `qart-portrait`, `cyprus-ada`, `title-gate-arrival`, `ugarit-palace-gate`, `pylos-landing`
+  and `pylos-harbour`. A monument is
+  now painted as it stood in 1230 BCE, and the Sphinx keeps its erosion and its restored paws.
 
 The sections below are the dated generation record. Where a row conflicts with the
 current ledger, the ledger and the 2026-12-07 audit note win.
@@ -242,6 +250,43 @@ A third review pass (2026-11-26) replaced the Ugarit harbor image: the earlier k
 take had clear pitched ceramic roof tiles, and a replacement attempt introduced a
 lateen-style sail. The final image has a square sail on a horizontal yard, flat
 mud-brick roofs and reed awnings. The superseded harbor takes were discarded.
+
+## Conflict plates — 2026-12-10
+
+Fifteen plates gave the conflict scenes their own pictures, so no two screens of one encounter
+show the same file: a meeting plate for the three variants that had shared one, a fight plate and
+an aftermath plate for each fighting encounter, and then a fight plate and an aftermath plate for
+the alternate variant of each fighting encounter. Each was built from `pnpm art:prompt` (style v6
+wording, typed as `day`/`water`) and looked at before it was wired. The Halys is a crossing, so it
+has no fight plate. All fifteen carry a residual verdict with its note in
+`content/art-reviews.json`; the models were re-rolled where a take carried a signature, a severed
+head, battlements, a ship on a land road, or a light direction that widened the `day` band enough
+to admit a quarantine fixture.
+
+| File                                      | Art ID                                    | Subject                                                                       | Status                                                                                            |
+| ----------------------------------------- | ----------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `conflict-bandits-collapse.jpg`           | `art.conflict.bandits.collapse`           | The narrows held behind a heap of fallen limestone after a rockfall           | residual — sewn hems and belt buckles; evenly dotted far scrub                                    |
+| `conflict-bandits-fight.jpg`              | `art.conflict.bandits.fight`              | Two road-watch men advancing on the track in low sun                          | residual — they advance at a walk; grey spearheads; laced shoes                                   |
+| `conflict-bandits-aftermath.jpg`          | `art.conflict.bandits.aftermath`          | The empty track: dropped spear, torn head wrap, trodden bread                 | residual — dark spearhead; regular cut paving slabs                                               |
+| `conflict-bandits-collapse-fight.jpg`     | `art.conflict.bandits.collapse.fight`     | Two road-watch men walking round the fallen limestone toward the viewer       | residual — they walk rather than charge; spears carried low; belt buckles and woven sandal straps |
+| `conflict-bandits-collapse-aftermath.jpg` | `art.conflict.bandits.collapse.aftermath` | The empty pass: spear against the rubble, linen strip, heel mark              | residual — grey spearhead; quarry blocks cut regular                                              |
+| `conflict-guards-gate-fight.jpg`          | `art.conflict.guards.gate.fight`          | The palace watch running out of the plain gate, spears lowered                | residual — painted timber frame above the jambs; grey spearheads                                  |
+| `conflict-guards-gate-aftermath.jpg`      | `art.conflict.guards.gate.aftermath`      | The empty gate: spear on the paving, jar spilling barley grain                | residual — the basket reads as a glazed jar; the grain spills in one heap; grey spearhead         |
+| `conflict-lion-spring-fight.jpg`          | `art.conflict.lion.spring.fight`          | The spring lion on the green scrub track, low sun behind it                   | residual — the lion reads well fed; the flowering plants read as lavender                         |
+| `conflict-lion-spring-aftermath.jpg`      | `art.conflict.lion.spring.aftermath`      | The empty spring track: paw marks, drag marks, a broken staff                 | residual — the staff reads as a clean cut log; the paw marks are large and even                   |
+| `conflict-traders-meet.jpg`               | `art.conflict.traders.meet`               | Two drivers with four loaded donkeys on the inland road, one raising a hand   | residual — fitted halters with metal rings; the sky glow reads late afternoon                     |
+| `conflict-traders-fight.jpg`              | `art.conflict.traders.fight`              | The two drivers turned on the viewer, one shouting, staffs low                | residual — a placket that could read as buttons; later-period harness                             |
+| `conflict-traders-aftermath.jpg`          | `art.conflict.traders.aftermath`          | The empty road: dropped pole and ingot, split wool bale, spilled jar          | residual — a painted jar band the slice wares do not have; a low sun                              |
+| `conflict-traders-portrait.jpg`           | `art.conflict.traders.portrait`           | The older driver, head wrap, linen sash, rope belt, staff                     | residual — bare-chested under the sash; a heavy braided belt                                      |
+| `conflict-traders-spring.jpg`             | `art.conflict.traders.spring`             | The spring train: two drivers, a lamb on a donkey, red wool bales, green road | residual — the lamb rides like a pack; sewn tunics                                                |
+| `conflict-traders-spring-fight.jpg`       | `art.conflict.traders.spring.fight`       | The spring drivers turned on the viewer, staff and tether, donkeys shying     | residual — a placket that could read as buttons; a forked staff                                   |
+| `conflict-traders-spring-aftermath.jpg`   | `art.conflict.traders.spring.aftermath`   | The empty spring road: dropped staff, cut tether, burst wool, jar             | residual — the tether reads as a ribbon; the road is very green                                   |
+| `conflict-guards-fight.jpg`               | `art.conflict.guards.fight`               | Three port watchmen with spears, a spilled fish basket, a cracked wall        | residual — steel-grey spearheads, one barbed head; a dark opening                                 |
+| `conflict-guards-aftermath.jpg`           | `art.conflict.guards.aftermath`           | The empty yard: dropped spear, overturned basket, a gull on a bench           | residual — two wall openings read as windows; grey spearhead                                      |
+| `conflict-lion-spring.jpg`                | `art.conflict.lion.spring`                | A thin spring lion on a green scrub track                                     | residual — the lion is well fed; flowering spikes read as lavender                                |
+| `conflict-lion-fight.jpg`                 | `art.conflict.lion.fight`                 | The lion coming along the track toward the viewer                             | residual — it walks rather than charges; tall regular cypress                                     |
+| `conflict-lion-aftermath.jpg`             | `art.conflict.lion.aftermath`             | Paw and drag marks, a broken staff, trampled thyme                            | residual — the staff reads as a clean cut log; lavender-like flowers                              |
+| `conflict-halys-spate.jpg`                | `art.conflict.halys-spate`                | The Halys ford in spate: brown water, spray, willows, driftwood               | residual — the flood hides the ford stones; flat near bank                                        |
 
 ## Notes for the M18 brief
 

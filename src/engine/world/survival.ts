@@ -201,7 +201,7 @@ export function planLegs(
 }
 
 /** The authored road actions. Each is a choice, not a turn of combat. */
-export const ROAD_ACTIONS = ['hunt', 'gather', 'camp', 'cook'] as const
+export const ROAD_ACTIONS = ['hunt', 'fish', 'gather', 'camp', 'cook'] as const
 export type RoadActionId = (typeof ROAD_ACTIONS)[number]
 
 export interface RoadActionOption {
@@ -242,13 +242,37 @@ export function performSurvivalAction(ctx: KernelContext, action: RoadActionId):
   const route = ctx.index.routes.get(journey.route)
   const mode = route?.modes.find((candidate) => candidate.id === journey.mode)
   if (!route || !mode) return 'That road is no longer here.'
+  // The sea's own way to get food. A crossing has no ground to hunt on, so the first
+  // choice on water is a line over the side (ADR-0089).
+  const atSea = route.kind === 'sea'
 
   // A day of road work, spent before its consequence, like a leg boundary.
   const spendDay = (): void => {
     applyEffects([{ advanceTime: { days: 1 } }], ctx)
   }
 
+  if (action === 'fish') {
+    if (!atSea) return 'There is no water here to fish.'
+    if (flagNumber(ctx.state, 'road.game') > 0) {
+      return 'You already have a catch to cook.'
+    }
+    spendDay()
+    // A line over the side is a good bet: it lands a catch without the Foraging knack
+    // that a hunt on land asks for. The catch still has to be cooked.
+    applyEffects([{ flag: { name: 'road.game', value: 1 } }], ctx)
+    ctx.events.push({
+      type: 'SurvivalAction',
+      action,
+      food: ctx.state.player.food,
+      water: ctx.state.player.water,
+      health: ctx.state.player.health,
+      outcome: 'You trail a line over the side and pull up a fat fish. It must still be cooked.',
+    })
+    return null
+  }
+
   if (action === 'hunt') {
+    if (atSea) return 'A boat gives no ground to hunt on. Fish instead.'
     if (flagNumber(ctx.state, 'road.game') > 0) {
       return 'You already have game to cook.'
     }
@@ -311,7 +335,9 @@ export function performSurvivalAction(ctx: KernelContext, action: RoadActionId):
   }
 
   if (action === 'cook') {
-    if (flagNumber(ctx.state, 'road.game') < 1) return 'There is no game to cook.'
+    if (flagNumber(ctx.state, 'road.game') < 1) {
+      return atSea ? 'You have no catch to cook.' : 'There is no game to cook.'
+    }
     spendDay()
     applyEffects([{ food: 3 }, { flag: { name: 'road.game', value: 0 } }], ctx)
     ctx.events.push({
@@ -320,8 +346,9 @@ export function performSurvivalAction(ctx: KernelContext, action: RoadActionId):
       food: ctx.state.player.food,
       water: ctx.state.player.water,
       health: ctx.state.player.health,
-      outcome:
-        'The boar is cooked over the fire. There is enough for the boat and a little left over.',
+      outcome: atSea
+        ? 'The fish is cooked over the galley fire. There is enough for the boat and a little left over.'
+        : 'The boar is cooked over the fire. There is enough for the boat and a little left over.',
     })
     return null
   }
@@ -348,10 +375,49 @@ export function performSurvivalAction(ctx: KernelContext, action: RoadActionId):
   return null
 }
 
-/** What the Journey screen can offer, with the visible cost and risk. */
-export function roadActionOptions(state: GameState): RoadActionOption[] {
+/**
+ * What the Journey screen can offer, with the visible cost and risk. On water the day's
+ * first choice is a fishing line rather than a hunt: a boat has no ground to hunt on,
+ * and the sea gives a catch without asking for the Foraging knack (ADR-0089).
+ */
+export function roadActionOptions(state: GameState, atSea = false): RoadActionOption[] {
   const hasGame = flagNumber(state, 'road.game') > 0
   const camped = flagNumber(state, 'road.camped') > 0
+  if (atSea) {
+    return [
+      {
+        id: 'fish',
+        label: 'Fish from the deck',
+        cost: '1 day',
+        risk: hasGame ? 'catch already in hand' : 'A line over the side · always a catch',
+        available: !hasGame && state.player.health > 0,
+        reason: hasGame ? 'Cook what you have first.' : undefined,
+      },
+      {
+        id: 'gather',
+        label: 'Gather water and food',
+        cost: '1 day',
+        risk: 'Wayfinding: a seep · otherwise a dry well',
+        available: state.player.health > 0,
+      },
+      {
+        id: 'camp',
+        label: 'Make camp and a fire',
+        cost: '1 day, once',
+        risk: 'A traveller may share the fire',
+        available: !camped && state.player.health > 0,
+        reason: camped ? 'You have already made camp.' : undefined,
+      },
+      {
+        id: 'cook',
+        label: 'Cook the catch',
+        cost: '1 day',
+        risk: 'Turns the catch into food',
+        available: hasGame && state.player.health > 0,
+        reason: hasGame ? undefined : 'Fish first.',
+      },
+    ]
+  }
   return [
     {
       id: 'hunt',

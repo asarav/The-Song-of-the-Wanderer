@@ -16,10 +16,10 @@ import { collapseCame } from '../state'
 import { takePower } from '../power'
 import { openConflict } from '../conflict'
 import { commitCrime } from '../crime'
-import { openWild } from '../wild'
+import { enterWildPlace } from '../wild'
 import { grantPass, revokePass } from '../society/passes'
 import { applyHonorDeed, honorDeedRecorded, recordHonorDeed, resolveHonorGate } from '../honor'
-import { createInitialState, markArcPresented } from '../state'
+import { createInitialState, markArcPresented, spendHealth } from '../state'
 import {
   cloneState,
   CHARACTER_STATUSES,
@@ -33,7 +33,6 @@ import {
   BELIEFS,
   RELATIONSHIP_DIMENSIONS,
   REPUTATION_BANDS,
-  HEALTH_MAX,
   SUPPLY_MAX,
   clampHonor,
   honorBand,
@@ -50,8 +49,12 @@ import { MAX_EFFECTS } from './limits'
 import { evaluateCondition } from './conditions'
 import type { Effect, EffectAtom, EffectContext, DslContent, ContractRule } from './types'
 
-/** The first authored term whose condition holds; the registry guarantees a default. */
-function contractTerms(
+/**
+ * The first authored term whose condition holds; the registry guarantees a default. The scene
+ * reads an offer's forfeit through this same function, so an offer and its acceptance price
+ * the same term (C38).
+ */
+export function contractTerms(
   def: ContractRule,
   ctx: EffectContext,
 ): { reward: number; deadlineDays: number; penalty?: number } | null {
@@ -243,18 +246,14 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
     apply: (payload, ctx) => {
       const delta = payload as number
       const before = ctx.state.player.health
-      const after = Math.min(HEALTH_MAX, Math.max(0, before + delta))
-      ctx.state.player.health = after
+      // The one spend walks the same rule a conflict's damage does: the last of the strength
+      // on a leg marks the road spent, and the journey hands the traveller back (ADR-0092).
+      const after = spendHealth(ctx.state, delta)
       ctx.events.push({ type: 'HealthChanged', delta: after - before, health: after })
       if (after - before !== delta) {
         ctx.events.push(
           clampEvent('health', delta, after - before, 'health cannot leave its range'),
         )
-      }
-      // A choice can spend the last of the traveller's strength on the road. The journey
-      // reads this flag after the scene ends and returns them to the last port.
-      if (after === 0 && ctx.state.narrative.journey) {
-        ctx.state.player.flags['road.exhausted'] = true
       }
     },
   },
@@ -313,11 +312,10 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
         ctx.events.push({ type: 'EffectSkipped', effect: 'wild', reason: `no wild place ${place}` })
         return
       }
-      const opened = openWild(ctx.rng, def, (condition) =>
+      const variant = enterWildPlace(ctx.state, ctx.rng, def, (condition) =>
         evaluateCondition(condition as never, ctx),
       )
-      ctx.state.narrative.wild = opened.state
-      ctx.events.push({ type: 'WildEntered', place: def.id, variant: opened.variant })
+      ctx.events.push({ type: 'WildEntered', place: def.id, variant })
     },
   },
 
@@ -342,9 +340,20 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
 
   /** An authored deed calls the one honor engine; it never invents a second scoreboard. */
   honorDeed: {
-    schema: z.object({ entry: z.string().min(1), caught: z.boolean().optional() }).strict(),
+    schema: z
+      .object({
+        entry: z.string().min(1),
+        caught: z.boolean().optional(),
+        /** Who or what the deed was done for, as a content id; the place by default. */
+        subject: z.string().min(1).optional(),
+      })
+      .strict(),
     apply: (payload, ctx) => {
-      const { entry, caught } = payload as { entry: string; caught?: boolean }
+      const {
+        entry,
+        caught,
+        subject: forSubject,
+      } = payload as { entry: string; caught?: boolean; subject?: string }
       const def = ctx.content.honor(entry)
       if (!def || def.kind !== 'deed') {
         ctx.events.push({ type: 'EffectSkipped', effect: 'honorDeed', reason: `no deed ${entry}` })
@@ -362,6 +371,23 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
       }
       const applied = applyHonorDeed(ctx.state, def, caught ?? false)
       recordHonorDeed(ctx.state, def.id)
+      // The deed is also a record a player can read (C34). Honor alone is a band of words; the
+      // Record's Deeds list is where a good turn is named, with the place and the day.
+      const deedId = `deed.${def.id}`
+      if (!ctx.state.player.deeds.some((record) => record.id === deedId)) {
+        const subject = forSubject ?? def.faction ?? ctx.state.player.location
+        ctx.state.player.deeds.push({
+          id: deedId,
+          kind: def.deed,
+          day: ctx.state.calendar.day,
+          place: ctx.state.player.location,
+          subject,
+          witnesses: applied.witness ? [applied.witness.faction] : [],
+          knowledge: [],
+          consequence: def.title,
+        })
+        ctx.events.push({ type: 'DeedRecorded', deed: deedId, kind: def.deed, subject })
+      }
       ctx.events.push({ type: 'HonorDeed', entry: def.id, honor: applied.honor })
       if (applied.witness) {
         ctx.events.push({

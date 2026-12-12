@@ -332,7 +332,7 @@ export function NewGame() {
           The name is already written. You come ashore at Ugarit with two jars of oil and a past
           that people will read for themselves. <strong>Health</strong> is your one bar: sleep and
           nerve in one number. A passage spends it, and rest restores it. Food and Water are
-          day-counts spent at each leg boundary, not meters.
+          day-counts spent as each leg of the journey ends, not meters.
         </p>
 
         <label>

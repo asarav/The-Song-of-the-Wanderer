@@ -14,7 +14,7 @@ export interface PlaceActionView {
  */
 export function placeActionFor(action: PlaceAction): PlaceActionView {
   if (action === 'trade') return { kind: 'trade', label: 'Trade at the market' }
-  return { kind: 'road', label: 'Choose a road on the map' }
+  return { kind: 'road', label: 'See the roads you know' }
 }
 
 export interface ShutGateNote {

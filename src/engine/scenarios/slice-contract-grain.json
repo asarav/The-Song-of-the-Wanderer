@@ -113,7 +113,7 @@
     },
     {
       "path": "player.inventory.0.quantity",
-      "equals": 1
+      "equals": 2
     },
     {
       "path": "narrative.relationships.char.ugarit.amnit.trust",

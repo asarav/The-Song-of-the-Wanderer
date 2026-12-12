@@ -6,12 +6,12 @@
  * event sequence numbers. Expected failure returns the original state and a reason.
  */
 
-import { applyWildYield, resolveWildAction } from '../wild'
+import { applyWildYield, enterWildPlace, resolveWildAction } from '../wild'
 import { commitCrime } from '../crime'
 import { applyHonorDeed, honorDeedRecorded, recordHonorDeed, resolveHonorGate } from '../honor'
 import { lootConflict, refusalOf, resolveConflictMove, standingBand } from '@engine/conflict'
 import { characterName, createDslContent, type ContentIndex } from '../content'
-import { applyEffects } from '../dsl'
+import { applyEffects, evaluateCondition } from '../dsl'
 import {
   CARAVAN_MODE,
   cargoWeight,
@@ -46,7 +46,7 @@ import {
   performSurvivalAction,
   plannedDays,
   quoteTravel,
-  resolveUnknown,
+  resolveExploreLeg,
   routeProblem,
   routeTolls,
   spendSupplies,
@@ -142,7 +142,7 @@ const explore: Handler = (ctx, command) => {
   if (ctx.state.narrative.pending) return 'Finish what is in front of you first.'
   if (ctx.state.narrative.journey) return 'You are already on the road.'
 
-  const resolution = resolveUnknown(ctx.state, ctx.index, command, command.mode)
+  const resolution = resolveExploreLeg(ctx.state, ctx.index, command, command.mode)
   if ('reason' in resolution) return resolution.reason
 
   // A fogged point is not a discount. It is quoted before its route is knowledge, and it
@@ -170,12 +170,16 @@ const explore: Handler = (ctx, command) => {
   delete ctx.state.player.flags['road.exhausted']
 
   // Knowledge is written only after the crossing is paid for: a refused mark teaches
-  // nothing, and a point seen along the line clears the fog as saved knowledge.
+  // nothing, and a point seen along the line clears the fog as saved knowledge. The
+  // names that were new are kept for the chart, which says what the fog gave up.
+  const fresh: string[] = []
   for (const id of resolution.revealed) {
     if (!ctx.state.knowledge.knownDestinations.includes(id)) {
       ctx.state.knowledge.knownDestinations.push(id)
+      fresh.push(id)
     }
   }
+  if (fresh.length > 0) ctx.state.player.flags['map.fresh'] = fresh.join(',')
   for (const id of resolution.learnedRoutes) {
     if (!ctx.state.knowledge.knownRoutes.includes(id)) {
       ctx.state.knowledge.knownRoutes.push(id)
@@ -300,11 +304,20 @@ const advanceTime: Handler = (ctx, command) => {
   if (!Number.isInteger(command.days) || command.days < 0 || command.days > MAX_JUMP_DAYS) {
     return 'Time cannot pass that way.'
   }
+  /*
+   * A day on the crossing is the crossing's own control: the boat goes on. A journey still
+   * refuses a montage, so an authored beat cannot be skipped by jumping over its day, and
+   * it refuses to be left at all except one day at a time. Before this, the crossing screen
+   * had nothing to press when no scene was open (ADR-0088).
+   */
+  const onTheRoad = Boolean(ctx.state.narrative.journey)
+  if (onTheRoad && command.days > 1) return 'One day at a time on the crossing.'
   const blocked = guardTravel(ctx)
-  if (blocked) return blocked
+  if (blocked && !onTheRoad) return blocked
   if (command.days === 0) return null
 
   passDays(ctx, command.days)
+  if (onTheRoad) continueJourney(ctx)
   return null
 }
 
@@ -727,7 +740,36 @@ const wildAction: Handler = (ctx, command) => {
   const gathered = resolveWildAction(def, command.action as never, ctx.rng)
   applyWildYield(ctx.state, def, wild, gathered)
   wild.taken += 1
-  ctx.events.push({ type: 'WildGathered', place: def.id, action: command.action })
+  // The yield travels with the event so the screen can say what the gather gave, rather
+  // than leaving the player to compare two numbers.
+  ctx.events.push({
+    type: 'WildGathered',
+    place: def.id,
+    action: command.action,
+    ...(gathered.food !== undefined ? { food: gathered.food } : {}),
+    ...(gathered.water !== undefined ? { water: gathered.water } : {}),
+    ...(gathered.silver !== undefined ? { silver: gathered.silver } : {}),
+    ...(gathered.goods !== undefined ? { goods: gathered.goods } : {}),
+  })
+  return null
+}
+
+/**
+ * Walking into a place that stands on a town's own ground (ADR-0090). The engine owns the
+ * rule: the place must be authored at the town the traveller is standing in, and nothing
+ * else may be open in front of them.
+ */
+const enterWild: Handler = (ctx, command) => {
+  if (command.type !== 'enterWild') return 'Wrong command.'
+  if (ctx.state.narrative.wild) return 'You are already out in the wild.'
+  if (ctx.state.narrative.pending) return 'Answer what is in front of you first.'
+  const def = ctx.content.wild(command.place)
+  if (!def) return 'That place is not in the content.'
+  if (!def.at || def.at !== ctx.state.player.location) return 'That place is not here.'
+  const variant = enterWildPlace(ctx.state, ctx.rng, def, (condition) =>
+    evaluateCondition(condition as never, ctx),
+  )
+  ctx.events.push({ type: 'WildEntered', place: def.id, variant })
   return null
 }
 
@@ -835,6 +877,7 @@ export const COMMAND_REGISTRY: Record<CommandType, CommandDefinition> = {
   conflictMove: { schema: COMMAND_SCHEMAS.conflictMove, run: conflictMove },
   leaveConflict: { schema: COMMAND_SCHEMAS.leaveConflict, run: leaveConflict },
   wildAction: { schema: COMMAND_SCHEMAS.wildAction, run: wildAction },
+  enterWild: { schema: COMMAND_SCHEMAS.enterWild, run: enterWild },
   leaveWild: { schema: COMMAND_SCHEMAS.leaveWild, run: leaveWild },
   honorDeed: { schema: COMMAND_SCHEMAS.honorDeed, run: honorDeed },
   honorGate: { schema: COMMAND_SCHEMAS.honorGate, run: honorGate },

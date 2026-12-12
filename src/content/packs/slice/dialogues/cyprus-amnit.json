@@ -63,7 +63,7 @@
     },
     "advice-witness": {
       "beatArt": ["art.cyprus.copper-board", "art.cyprus.yard"],
-      "text": "\"Stand where he can see you and say nothing. That is the whole of it.\" She counts something off on her fingers. \"A man pays a witness the way he pays a god: because someone is watching. If he asks your name, give it. If he asks what you are owed, say nothing. You are not owed. You are standing.\"\n\nShe takes the board back. \"When it is done, I will tell you it is done.\"",
+      "text": "\"Stand where he can see you and say nothing.\" She counts something off on her fingers. \"A man pays a witness the way he pays a god: because someone is watching. If he asks your name, give it. If he asks what you are owed, say nothing. You are not owed. You are standing.\"\n\nShe takes the board back. \"When it is done, I will tell you it is done.\"",
       "choices": [
         {
           "id": "counsel-again-witness",

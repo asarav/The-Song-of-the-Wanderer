@@ -1,13 +1,14 @@
 /**
  * Plan v12 UI evidence.
  *
- * Three real app runs — opening scene, map and journal — each at 1280 and 768.
- * Every run begins a fresh journey through the title, prologue and new-journey
- * form, then screenshots the named surface from the running app.
+ * Four real app runs — the opening scene, the quarter chart, the world chart and the
+ * journal — each at 1280 and 768. Every run begins a fresh journey through the title,
+ * prologue and new-journey form, then screenshots the named surface from the running app.
  *
- * The measure page's remaining screens (the crossing, scene, people, cargo and settings
- * sheets) are captured in the same run, so one command refreshes the whole evidence set
- * and records every claim in `docs/playtests/plan-v12/capture-index.json`.
+ * The measure page's remaining screens (the crossing, scene, people, cargo, settings and
+ * road sheets) are captured in the same run, and the twenty quarter plates follow from
+ * `local-map-targets.ts`, so one command refreshes the whole evidence set and records every
+ * claim in `docs/playtests/plan-v12/capture-index.json`.
  *
  * Usage: `pnpm ui:capture`
  */
@@ -15,26 +16,32 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 
 import { recordCaptures, type CaptureClaim } from './capture-index'
+import { LOCAL_MAP_CLAIM, localMapSurface, localMapTargets } from './local-map-targets'
 import {
   captureAppSessions,
+  captureLocalMaps,
   captureUiScreens,
   type AppCaptureRequest,
+  type AppCaptureKind,
   type ScreenshotRequest,
 } from './ui-measure'
 
 const root = 'docs/playtests/plan-v12'
-const runs: readonly { kind: 'opening' | 'map' | 'journal' }[] = [
+const runs: readonly { kind: AppCaptureKind }[] = [
   { kind: 'opening' },
   { kind: 'map' },
+  { kind: 'world' },
   { kind: 'journal' },
 ]
 const widths = ['1280', '768'] as const
-const measureScreens = ['crossing', 'scene', 'characters', 'cargo', 'settings'] as const
+const measureScreens = ['crossing', 'scene', 'characters', 'cargo', 'settings', 'roads'] as const
 
 const claims: Record<string, string> = {
   opening:
     'A fresh journey from the title reaches the opening scene; the scene-exit card is closed and the console, network and page overflow are clean.',
   map: 'The map cockpit renders the quarter chart, HUD and sheet tabs from the shipped map data, with a clean console, network and page overflow.',
+  world:
+    'The map cockpit renders the world chart at its regional scale — regions, known marks, roads and fog — with a clean console, network and page overflow.',
   journal:
     'The journal sheet renders its index and reading pane, with a clean console, network and page overflow.',
   crossing: 'The crossing sheet renders its plan, chart and day choice.',
@@ -42,6 +49,7 @@ const claims: Record<string, string> = {
   characters: 'The people sheet renders the roster and the character reading pane.',
   cargo: 'The cargo sheet renders the hold, weights and price hints.',
   settings: 'The settings sheet renders its rows and controls.',
+  roads: 'The road sheet opens over the chart with its plan, day choice and fares.',
 }
 
 const requests: AppCaptureRequest[] = runs.flatMap((run) =>
@@ -94,14 +102,15 @@ const screenRequests: ScreenshotRequest[] = measureScreens.flatMap((screen) =>
   })),
 )
 const screenPaths = await captureUiScreens(screenRequests)
+const localTargets = localMapTargets()
+const localPaths = await captureLocalMaps(localTargets.map((target) => target.request))
 
 const entries: CaptureClaim[] = [
   ...results.map((result) => {
-    const kind = result.path.includes('-opening-')
-      ? 'opening'
-      : result.path.includes('-journal-')
-        ? 'journal'
-        : 'map'
+    const kind =
+      (['opening', 'map', 'world', 'journal'] as const).find((name) =>
+        result.path.includes(`-${name}-`),
+      ) ?? 'map'
     return {
       file: result.path,
       claim: claims[kind] ?? `The ${kind} surface renders.`,
@@ -110,6 +119,13 @@ const entries: CaptureClaim[] = [
       run: 'ui:capture',
     }
   }),
+  ...localTargets.map((target) => ({
+    file: target.request.path,
+    claim: LOCAL_MAP_CLAIM,
+    surface: localMapSurface(target.slug),
+    width: target.width,
+    run: 'ui:capture',
+  })),
   ...screenPaths.map((path) => {
     const surface = path.slice(path.lastIndexOf('live-') + 5, path.lastIndexOf('-'))
     return {
@@ -129,6 +145,7 @@ if (issues.length > 0) {
   process.exitCode = 1
 }
 process.stdout.write(
-  `plan-v12 UI capture - ${runs.length} app runs + ${measureScreens.length} measure screens x 2 widths; ` +
+  `plan-v12 UI capture - ${runs.length} app runs + ${measureScreens.length} measure screens ` +
+    `x 2 widths + ${localPaths.length} quarter plates; ` +
     `diagnostics in ${root}/ui-diagnostics.json; claims in ${indexPath}\n`,
 )

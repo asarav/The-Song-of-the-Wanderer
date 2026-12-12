@@ -13,7 +13,7 @@ ADR-0053: an act ends, and the next act begins from how it ended.
 | -------------------------------------- | --------------------------------------------------- | ---------------------------------------------------------------------------- | ------- |
 | Prologue — The Merchant                | Learn the loop; one unexplained moment              | Ugarit, market, first cast, first recognition                                | **Yes** |
 | Act I — The Connected World            | The world works; reputation and language open doors | One region; trade, factions, a language learned, the first rumor of distance | Yes     |
-| Act II — The World Before the Collapse | The world is full and worth keeping                 | Every authored region, its people and networks, its quarrels                 | No      |
+| Act II — The World Before the Collapse | The world is full and worth keeping                 | Every region, its people and its quarrels; one load of tin and one real war  | No      |
 | Act III — The Collapse                 | Familiar places change or vanish                    | Destructions, rescue, record preservation, loss, the reset                   | No      |
 | Act IV — The Reaction                  | People rebuild; the map redraws                     | Refugee networks, new communities, broken routes, old debts                  | No      |
 | Act V — The Long Memory                | Emergence: the world is smaller and quieter         | Inherited stories, descendants, the old names half-forgotten                 | No      |
@@ -22,6 +22,10 @@ ADR-0053: an act ends, and the next act begins from how it ended.
 Act I is the shortest. It ends **well before the collapse**; Act II is the long
 exploration of the world that is about to break. Act III runs through the break itself,
 Act IV through the reaction, and Act V through the emergence that follows it.
+
+Act II's spine is one load of tin and three courts (`threads-and-climaxes.md` §4c). The war
+it sits in is real — Babylon's recovery from Assyria, c. 1210–1200 BCE — and its ending is
+fixed. The player changes which court remembers them, never what happened.
 
 ## 2. Prologue and slice content
 

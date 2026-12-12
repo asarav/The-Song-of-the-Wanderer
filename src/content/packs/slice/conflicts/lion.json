@@ -7,6 +7,7 @@
     "id": "enemy.wild.lion",
     "name": "A lion",
     "kind": "predator",
+    "disposition": "animal",
     "body": 5,
     "wits": 3,
     "presence": 4,
@@ -28,12 +29,15 @@
   "guard": {
     "line": "You hold the staff across and wait."
   },
+  "fightArt": "art.conflict.lion.fight",
+  "aftermathArt": "art.conflict.lion.aftermath",
   "variants": [
     {
       "id": "variant.wild.lion.dusk",
       "weight": 2,
       "title": "A lion at dusk",
-      "text": "It stands in the road and does not move."
+      "text": "It stands in the road and does not move.",
+      "art": "art.conflict.lion.parley"
     },
     {
       "id": "variant.wild.lion.spring",
@@ -42,7 +46,10 @@
         "season": "season.spring"
       },
       "title": "A lion in spring",
-      "text": "It is thin from winter and close to the road."
+      "text": "It is thin from winter and close to the road.",
+      "art": "art.conflict.lion.spring",
+      "fightArt": "art.conflict.lion.spring.fight",
+      "aftermathArt": "art.conflict.lion.spring.aftermath"
     }
   ],
   "loot": [],

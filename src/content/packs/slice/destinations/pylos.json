@@ -8,27 +8,60 @@
   "art": "art.pylos.hero",
   "region": "region.aegean",
   "intro": "The palace sits inland from a bay that is almost a lake, on a ridge above olive trees and a road that turns before it reaches the sea. From the gate you can see the whole Messenian plain; from the archive you can see only the next tablet. The kingdom is small and carefully counted. Oil, perfume, wool, bronze and barley move through storerooms that smell of clay and cedar. A scribe writes down a flock of sheep while the shepherd waits, and neither of them thinks this is strange. \n\nAt the harbor below, a ship from Knossos is unloading. The master says the crossing was easy. The man beside him does not look up.",
-  "waterAccess": { "kind": "spring", "name": "the spring above the bay" },
+  "waterAccess": {
+    "kind": "spring",
+    "name": "the spring above the bay"
+  },
   "languages": ["lang.mycenean-greek"],
   "mapPosition": {
-    "x": 52.66,
-    "y": 40.53
+    "x": 24.81,
+    "y": 34.49
   },
   "localMap": {
     "water": {
       "kind": "sea",
       "name": "The bay below Pylos",
       "shape": [
-        { "x": 0, "y": 58 },
-        { "x": 18, "y": 62 },
-        { "x": 34, "y": 70 },
-        { "x": 52, "y": 80 },
-        { "x": 74, "y": 84 },
-        { "x": 100, "y": 85 },
-        { "x": 128, "y": 88 },
-        { "x": 150, "y": 86 },
-        { "x": 150, "y": 100 },
-        { "x": 0, "y": 100 }
+        {
+          "x": 0,
+          "y": 58
+        },
+        {
+          "x": 18,
+          "y": 62
+        },
+        {
+          "x": 34,
+          "y": 70
+        },
+        {
+          "x": 52,
+          "y": 80
+        },
+        {
+          "x": 74,
+          "y": 84
+        },
+        {
+          "x": 100,
+          "y": 85
+        },
+        {
+          "x": 128,
+          "y": 88
+        },
+        {
+          "x": 150,
+          "y": 86
+        },
+        {
+          "x": 150,
+          "y": 100
+        },
+        {
+          "x": 0,
+          "y": 100
+        }
       ]
     }
   },
@@ -45,7 +78,10 @@
       "kind": "palace",
       "description": "A megaron above the plain, an archive of tablets, and a road that turns down toward the bay.",
       "actions": [],
-      "mapPosition": { "x": 58, "y": 32 },
+      "mapPosition": {
+        "x": 58,
+        "y": 32
+      },
       "art": "art.pylos.palace",
       "cast": ["char.pylos.nestor"]
     },
@@ -55,7 +91,10 @@
       "kind": "harbour",
       "description": "A sheltered bay, a beach for drawing up hulls, and a passage clerk with a tablet and no shade.",
       "actions": ["passage", "trade"],
-      "mapPosition": { "x": 16, "y": 71 },
+      "mapPosition": {
+        "x": 16,
+        "y": 71
+      },
       "art": "art.pylos.harbour",
       "cast": ["char.pylos.klymene", "char.pylos.thrasymedes"]
     },
@@ -64,7 +103,10 @@
       "name": "The record room",
       "kind": "archive",
       "description": "Rows of clay tablets set in baskets, each basket tagged with a place and a month. A scribe writes with a stylus in one hand.",
-      "mapPosition": { "x": 28, "y": 58 },
+      "mapPosition": {
+        "x": 28,
+        "y": 58
+      },
       "art": "art.pylos.archive",
       "cast": ["char.pylos.echephron"]
     },
@@ -73,7 +115,10 @@
       "name": "The bay shrine",
       "kind": "temple",
       "description": "A shrine above the bay with a view of every sail. Offerings are weighed before they are left.",
-      "mapPosition": { "x": 66, "y": 56 },
+      "mapPosition": {
+        "x": 66,
+        "y": 56
+      },
       "art": "art.pylos.temple"
     }
   ],
@@ -151,5 +196,139 @@
   "geo": {
     "lon": 21.7,
     "lat": 37.03
+  },
+  "localPlan": {
+    "note": "The palace on its hill above the bay, the harbor below the town.",
+    "wall": [
+      {
+        "x": 14,
+        "y": 64
+      },
+      {
+        "x": 14,
+        "y": 38
+      },
+      {
+        "x": 26,
+        "y": 18
+      },
+      {
+        "x": 48,
+        "y": 10
+      },
+      {
+        "x": 70,
+        "y": 14
+      },
+      {
+        "x": 82,
+        "y": 28
+      },
+      {
+        "x": 84,
+        "y": 50
+      },
+      {
+        "x": 76,
+        "y": 64
+      },
+      {
+        "x": 58,
+        "y": 72
+      },
+      {
+        "x": 36,
+        "y": 72
+      },
+      {
+        "x": 22,
+        "y": 70
+      }
+    ],
+    "citadel": [
+      {
+        "x": 46,
+        "y": 22
+      },
+      {
+        "x": 64,
+        "y": 20
+      },
+      {
+        "x": 74,
+        "y": 30
+      },
+      {
+        "x": 70,
+        "y": 42
+      },
+      {
+        "x": 54,
+        "y": 44
+      },
+      {
+        "x": 44,
+        "y": 36
+      }
+    ],
+    "mole": [
+      {
+        "x": 4,
+        "y": 86
+      },
+      {
+        "x": 22,
+        "y": 84
+      },
+      {
+        "x": 42,
+        "y": 88
+      }
+    ],
+    "streets": [
+      [
+        {
+          "x": 58,
+          "y": 34
+        },
+        {
+          "x": 40,
+          "y": 52
+        },
+        {
+          "x": 18,
+          "y": 70
+        }
+      ],
+      [
+        {
+          "x": 58,
+          "y": 34
+        },
+        {
+          "x": 42,
+          "y": 46
+        },
+        {
+          "x": 30,
+          "y": 56
+        }
+      ],
+      [
+        {
+          "x": 60,
+          "y": 34
+        },
+        {
+          "x": 64,
+          "y": 44
+        },
+        {
+          "x": 66,
+          "y": 54
+        }
+      ]
+    ],
+    "towers": 13
   }
 }

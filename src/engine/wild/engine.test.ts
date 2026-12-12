@@ -7,6 +7,8 @@ import { applyWildYield, openWild, resolveWildAction } from './engine'
 
 const def = WildPlaceSchema.parse({
   id: 'wild.test',
+  name: 'The test place',
+  geo: { lon: 35.6, lat: 35.6 },
   title: 'A test wood',
   kind: 'forest',
   actions: ['forage', 'hunt'],

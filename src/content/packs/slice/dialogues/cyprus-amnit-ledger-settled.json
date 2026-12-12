@@ -125,7 +125,7 @@
       "beatArt": ["art.ugarit.amnit", "art.cyprus.copper-board"]
     },
     "answer": {
-      "text": "\"Nothing,\" she says, and means it. \"A witness is not a creditor. That is the whole use of one.\"\n\nShe goes back to the tally board and does not look up again.",
+      "text": "\"Nothing,\" she says, and means it. \"A witness is not a creditor.\"\n\nShe goes back to the tally board and does not look up again.",
       "choices": [
         {
           "id": "leave-her-to-it",

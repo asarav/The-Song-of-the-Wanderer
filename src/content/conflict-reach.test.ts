@@ -24,7 +24,11 @@ const CASES = [
     conflict: 'conflict.road.bandits',
   },
   { event: 'evt.act1.wild-lion', route: 'route.byblos-kadesh', conflict: 'conflict.wild.lion' },
-  { event: 'evt.act1.halys-crossing', route: 'route.byblos-kadesh', conflict: 'crossing.halys' },
+  {
+    event: 'evt.act1.orontes-crossing',
+    route: 'route.byblos-kadesh',
+    conflict: 'crossing.orontes',
+  },
 ] as const
 
 describe('Act I conflicts on the road', () => {
@@ -90,7 +94,7 @@ describe('Act I conflicts on the road', () => {
   })
 
   it('keeps every route-scoped Act I event in every land deck it names', () => {
-    const events = ['evt.act1.road-ambush', 'evt.act1.wild-lion', 'evt.act1.halys-crossing']
+    const events = ['evt.act1.road-ambush', 'evt.act1.wild-lion', 'evt.act1.orontes-crossing']
     for (const id of events) {
       const event = index.events.get(id)
       if (!event) throw new Error(`missing event ${id}`)

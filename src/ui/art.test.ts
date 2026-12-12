@@ -96,6 +96,16 @@ const authoredBeatArt = [
   ...[...index.ambient.values()].flatMap((entry) => entry.beatArt ?? []),
 ]
 
+/** A conflict may name a plate per variant and per phase, and a person's portrait. */
+const conflictArt = [...index.conflicts.values()].flatMap((definition) =>
+  [
+    definition.fightArt,
+    definition.aftermathArt,
+    definition.enemy.portrait,
+    ...definition.variants.flatMap((entry) => [entry.art, entry.fightArt, entry.aftermathArt]),
+  ].filter((id): id is string => Boolean(id)),
+)
+
 describe('art catalog', () => {
   it('covers every place, person and beat the slice shows', () => {
     expect(referenced.length).toBe(134)
@@ -147,9 +157,19 @@ describe('art catalog', () => {
       ...menuArt,
       ...TITLE_SCENES,
       ...authoredBeatArt,
+      ...conflictArt,
     ])
     const orphans = Object.keys(ART).filter((id) => !used.has(id))
     expect(orphans).toEqual([])
+  })
+
+  it('resolves every conflict plate and portrait', () => {
+    for (const id of conflictArt) expect(artFor(id), `${id} has no picture`).not.toBeNull()
+    for (const definition of index.conflicts.values()) {
+      if (definition.enemy.portrait) {
+        expect(ART[definition.enemy.portrait]?.kind, `${definition.id} portrait`).toBe('portrait')
+      }
+    }
   })
 
   it('gives every illustrated beat its own picture', () => {

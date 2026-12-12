@@ -163,7 +163,7 @@ function ThreadDetail({
         <p className="thread-here">You can answer this here.</p>
       ) : null}
       <section className="thread-next">
-        <h4>{live ? 'What next' : 'Where it stands'}</h4>
+        <h4>{live ? 'Stage' : 'Where it stands'}</h4>
         <p>{thread.next}</p>
         {thread.stakes ? <p className="thread-stakes">{thread.stakes}</p> : null}
       </section>
@@ -399,12 +399,13 @@ export function Journal({ initialTab }: { initialTab?: JournalTab } = {}) {
         ))}
       </div>
 
+      {/* The panel does not scroll on its own, so it is not a Tab stop: the page scrolls,
+          and every control inside it is already reachable (ADR-0091). */}
       <div
         id="journal-panel"
         className="journal-panel"
         role="tabpanel"
         aria-labelledby={`journal-tab-${tab}`}
-        tabIndex={0}
       >
         {tab === 'threads' ? (
           threads.length === 0 ? (

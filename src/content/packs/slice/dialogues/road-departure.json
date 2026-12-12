@@ -1,0 +1,157 @@
+{
+  "id": "dlg.road.departure",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "start": "sea-short",
+  "nodes": {
+    "sea-short": {
+      "text": "The master is still finding room for the last baskets when you come aboard. A boy shows you the bench and the rope you will hold, and the crew push the boat off the mole before your bag is stowed. The harbor wall is still close enough to touch.",
+      "beatArt": ["art.travel.crew-bow"],
+      "choices": [
+        {
+          "text": "Ask the boy what he does on the boat.",
+          "effects": [],
+          "next": "sea-short-after",
+          "id": "departure-sea-short-ask-boy",
+          "intent": "probe",
+          "outcome": "He tells you his work in a list, in order, and then asks what yours is."
+        },
+        {
+          "text": "Sit where the crew put you and watch the mole.",
+          "effects": [],
+          "next": "sea-short-after",
+          "id": "departure-sea-short-watch-mole",
+          "intent": "deflect",
+          "outcome": "You watch the harbor wall go small, and the crew leave you to it."
+        }
+      ]
+    },
+    "sea-short-after": {
+      "text": "The boat clears the mole in the first light and turns north with the land still in sight. The boy brings you a rope end to hold, and the crossing is under way.",
+      "beatArt": ["art.travel.fishing-hull"],
+      "choices": [
+        {
+          "text": "Hold the rope and watch the coast.",
+          "effects": [],
+          "next": null,
+          "id": "departure-sea-short-hold-rope",
+          "intent": "reveal",
+          "outcome": "The coast passes slowly enough to name the beaches, and you name them."
+        }
+      ]
+    },
+    "sea-long": {
+      "text": "The boat is loaded for more than one night, and the crew work in pairs. A man with a tally stick counts the jars twice and writes nothing down. The master calls the rowing order, and the bow turns to open water while the harbor is still awake.",
+      "beatArt": ["art.travel.harbor-prayer"],
+      "choices": [
+        {
+          "text": "Take the place the master points to.",
+          "effects": [],
+          "next": "sea-long-after",
+          "id": "departure-sea-long-take-place",
+          "intent": "help",
+          "outcome": "You take the place, and the man beside you moves his gear to give you room."
+        },
+        {
+          "text": "Watch the tally until the count is done.",
+          "effects": [],
+          "next": "sea-long-after",
+          "id": "departure-sea-long-watch-tally",
+          "intent": "probe",
+          "outcome": "The count ends at a number he keeps in his head, and he puts the stick away."
+        }
+      ]
+    },
+    "sea-long-after": {
+      "text": "By the second day the coast is gone and the crew keep to the same seats. The master sets the course by the sun and by a star he points out before the dark comes.",
+      "beatArt": ["art.travel.empty-sea"],
+      "choices": [
+        {
+          "text": "Learn the star the master points to.",
+          "effects": [],
+          "next": null,
+          "id": "departure-sea-long-learn-star",
+          "intent": "reveal",
+          "outcome": "You find the star again the next night without being shown."
+        }
+      ]
+    },
+    "road-short": {
+      "text": "The gate is still open, and the guard knows the road is short. He waves you through without looking at your load. Beyond the wall the road runs between fields, and the next village is in sight from the gate.",
+      "beatArt": ["art.travel.cargo-lashing"],
+      "choices": [
+        {
+          "text": "Ask the guard which road is quickest.",
+          "effects": [],
+          "next": "road-short-after",
+          "id": "departure-road-short-ask-guard",
+          "intent": "probe",
+          "outcome": "He points with his chin and says the straight one, and that everyone knows it."
+        },
+        {
+          "text": "Walk out without a word.",
+          "effects": [],
+          "next": "road-short-after",
+          "id": "departure-road-short-walk-out",
+          "intent": "deflect",
+          "outcome": "You pass the gate, and the guard turns to the next traveler behind you."
+        }
+      ]
+    },
+    "road-short-after": {
+      "text": "The road stays level and the fields give way to a walled yard where a woman sells water to people walking the other way. You buy none, because the day is short.",
+      "beatArt": ["art.travel.water-jar"],
+      "choices": [
+        {
+          "text": "Walk on and keep the light.",
+          "effects": [],
+          "next": null,
+          "id": "departure-road-short-walk-on",
+          "intent": "deflect",
+          "outcome": "You reach the village before the light goes, with the road still under your feet."
+        }
+      ]
+    },
+    "road-long": {
+      "text": "You buy bread for more days than you can carry in one hand and stow it in the pack. The gate guard asks where the road ends and writes the answer down. Outside, the road runs straight for a while, then bends out of sight behind a hill.",
+      "beatArt": ["art.travel.master-pays"],
+      "choices": [
+        {
+          "text": "Tell the guard the true road.",
+          "effects": [],
+          "next": "road-long-after",
+          "id": "departure-road-long-tell-truth",
+          "intent": "reveal",
+          "outcome": "He writes the name of the far town, and the gate is open before he finishes."
+        },
+        {
+          "text": "Name a nearer town than the one you walk to.",
+          "effects": [],
+          "next": "road-long-after",
+          "id": "departure-road-long-name-nearer",
+          "intent": "deflect",
+          "outcome": "He writes the nearer name and lets you through, and you keep the rest of the road to yourself."
+        }
+      ]
+    },
+    "road-long-after": {
+      "text": "The first night comes with the road still ahead and the pack lighter than it was at the gate. A carter going the same way offers you a place on the cart for the morning.",
+      "beatArt": ["art.travel.bread-boy"],
+      "choices": [
+        {
+          "text": "Take the place on the cart.",
+          "effects": [],
+          "next": null,
+          "id": "departure-road-long-take-cart",
+          "intent": "help",
+          "outcome": "You ride with the carter until the road turns, and walk the rest."
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "Four ways of setting out, one for a short hop and one for a long haul by sea and by road; invented, with the harbor, gate and market shapes the slice already uses."
+  }
+}

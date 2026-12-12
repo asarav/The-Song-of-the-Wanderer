@@ -5,7 +5,7 @@
   "context": "travel",
   "cultures": ["culture.syria.emar", "culture.levant.coastal"],
   "scope": {
-    "routes": ["route.ugarit-emar"]
+    "routes": ["route.ugarit-emar", "route.ugarit-byblos", "route.ugarit-byblos-sea"]
   },
   "conditions": {
     "all": []

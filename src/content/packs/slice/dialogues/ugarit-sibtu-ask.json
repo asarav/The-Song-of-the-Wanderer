@@ -176,7 +176,7 @@
     },
     "advice-roof": {
       "beatArt": ["art.ugarit.workshops", "art.ugarit.sibtu"],
-      "text": "\"A morning,\" she says, and does not stop the shuttle. \"Sweep the loom room. Carry the wool to the market and bring back what it fetches. Keep the little one away from the kiln while I finish this warp. I will tell you when it is done.\"\n\nShe cuts the thread with her teeth. \"That is the whole of it. Do not make it a speech.\"",
+      "text": "\"A morning,\" she says, and does not stop the shuttle. \"Sweep the loom room. Carry the wool to the market and bring back what it fetches. Keep the little one away from the kiln while I finish this warp. I will tell you when it is done.\"\n\nShe cuts the thread with her teeth. \"That is the work. Do not make it a speech.\"",
       "choices": [
         {
           "id": "counsel-again-roof",
@@ -582,7 +582,7 @@
           "next": null,
           "id": "tomorrow-then",
           "intent": "reveal",
-          "outcome": "She writes nothing down, and the next day is a thing you both now have to keep."
+          "outcome": "You agree to come back in the morning."
         }
       ]
     }

@@ -307,14 +307,14 @@ export function FirstSteps() {
   if (screen === 'map' && !placeId) {
     hint =
       mapDepth === 'world'
-        ? 'Hover a known mark to read it. An open road is a door; a known place with no road is a reading; the rest is fog.'
+        ? 'Hover a known mark to read it. An open road is a door; a known place with no road is a reading; the rest is fog. Arrow keys or W A S D move the chart.'
         : 'The quarter is your base. Choose a building to read it; switch to the World tab to plan a crossing. Days pass only when you spend them.'
   } else if (screen === 'map' && place?.kind === 'market') {
     hint =
       'Buy here, sell there. Gain compares the sale with what you paid; language changes the bargain, not whether you can trade.'
   } else if (screen === 'map' && place?.kind === 'harbour') {
     hint = state.knowledge.knownRoutes.length
-      ? 'Choose a crossing from the harbor card. The fare and the first leg’s health are spent when you sail; food and water are spent at each leg boundary.'
+      ? 'Choose a crossing from the harbor card. The fare and the first leg’s health are spent when you sail; food and water are spent as each leg of the journey ends.'
       : 'Ask the harbor master about a crossing. You need to know a route before the map offers it.'
   } else if (screen === 'map' && place) {
     hint =

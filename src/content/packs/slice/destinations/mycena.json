@@ -14,13 +14,13 @@
   },
   "languages": ["lang.mycenean-greek"],
   "mapPosition": {
-    "x": 54.31,
-    "y": 38.34
+    "x": 25.47,
+    "y": 33.65
   },
   "cast": [
     "char.mycena.klymenos",
     "char.mycena.elektra",
-    "char.mycena.agamemnon",
+    "char.mycena.thrason",
     "char.mycena.iphigenia"
   ],
   "places": [
@@ -30,9 +30,12 @@
       "kind": "quarter",
       "description": "Cyclopean walls, a ramp that turns, and guards who have seen every kind of arrival.",
       "actions": ["passage"],
-      "mapPosition": { "x": 50, "y": 20 },
+      "mapPosition": {
+        "x": 50,
+        "y": 20
+      },
       "art": "art.mycena.gate",
-      "cast": ["char.mycena.klymenos", "char.mycena.agamemnon"]
+      "cast": ["char.mycena.klymenos", "char.mycena.thrason"]
     },
     {
       "id": "act.mycena.market",
@@ -40,7 +43,10 @@
       "kind": "market",
       "description": "Oil, wine, wool, pottery and bronze, under the wall and within sight of the road.",
       "actions": ["trade"],
-      "mapPosition": { "x": 28, "y": 58 },
+      "mapPosition": {
+        "x": 28,
+        "y": 58
+      },
       "art": "art.mycena.market",
       "cast": ["char.mycena.elektra"]
     },
@@ -49,7 +55,10 @@
       "name": "The grave circle",
       "kind": "temple",
       "description": "A ring of upright stones inside the gate, kept swept. People pass it without turning their heads.",
-      "mapPosition": { "x": 62, "y": 34 },
+      "mapPosition": {
+        "x": 62,
+        "y": 34
+      },
       "art": "art.mycena.grave",
       "cast": ["char.mycena.iphigenia"]
     },
@@ -58,7 +67,10 @@
       "name": "The bronze yard",
       "kind": "workshop",
       "description": "A yard of casting pits and broken moulds. The smell of hot metal stays after the fires are banked.",
-      "mapPosition": { "x": 24, "y": 40 },
+      "mapPosition": {
+        "x": 24,
+        "y": 40
+      },
       "art": "art.mycena.workshop"
     }
   ],
@@ -136,5 +148,125 @@
   "geo": {
     "lon": 22.756,
     "lat": 37.73
+  },
+  "localPlan": {
+    "note": "The citadel wall with the Lion Gate, the lower town below it.",
+    "wall": [
+      {
+        "x": 22,
+        "y": 70
+      },
+      {
+        "x": 16,
+        "y": 48
+      },
+      {
+        "x": 24,
+        "y": 26
+      },
+      {
+        "x": 42,
+        "y": 14
+      },
+      {
+        "x": 62,
+        "y": 16
+      },
+      {
+        "x": 76,
+        "y": 26
+      },
+      {
+        "x": 80,
+        "y": 46
+      },
+      {
+        "x": 70,
+        "y": 62
+      },
+      {
+        "x": 52,
+        "y": 72
+      },
+      {
+        "x": 34,
+        "y": 74
+      }
+    ],
+    "citadel": [
+      {
+        "x": 34,
+        "y": 26
+      },
+      {
+        "x": 50,
+        "y": 18
+      },
+      {
+        "x": 66,
+        "y": 24
+      },
+      {
+        "x": 72,
+        "y": 36
+      },
+      {
+        "x": 60,
+        "y": 44
+      },
+      {
+        "x": 44,
+        "y": 42
+      },
+      {
+        "x": 34,
+        "y": 36
+      }
+    ],
+    "streets": [
+      [
+        {
+          "x": 50,
+          "y": 22
+        },
+        {
+          "x": 40,
+          "y": 40
+        },
+        {
+          "x": 30,
+          "y": 56
+        }
+      ],
+      [
+        {
+          "x": 52,
+          "y": 22
+        },
+        {
+          "x": 58,
+          "y": 28
+        },
+        {
+          "x": 62,
+          "y": 32
+        }
+      ],
+      [
+        {
+          "x": 34,
+          "y": 46
+        },
+        {
+          "x": 30,
+          "y": 56
+        },
+        {
+          "x": 28,
+          "y": 66
+        }
+      ]
+    ],
+    "towers": 12
   }
 }

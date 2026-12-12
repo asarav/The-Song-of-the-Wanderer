@@ -51,7 +51,7 @@
       ]
     },
     "court": {
-      "text": "\"The elders hear neighbors,\" Bēlessunu says. \"The king in Carchemish hears appeals. The palace clerk has already written which one he means.\"\n\nThe clerk turns his tablet so the wedges face the bench. \"The appeal is a right, not a threat. The temple may use it.\"",
+      "text": "\"The elders hear disputes between neighbors,\" Bēlessunu says. \"The king in Carchemish hears appeals. The palace clerk has already written which one he means.\"\n\nThe clerk turns his tablet so the wedges face the bench. \"The appeal is a right, not a threat. The temple may use it.\"",
       "beatArt": ["art.emar.belessunu", "art.emar.elders-court"],
       "choices": [
         {

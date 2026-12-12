@@ -1,0 +1,29 @@
+{
+  "id": "evt.road.departure.sea-long",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "Sea-long",
+  "description": "The boat is loaded for more than one night.",
+  "archetype": "archetype.departure",
+  "variant": "sea-long",
+  "ground": ["open-water", "coast"],
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 1,
+  "pool": "road",
+  "tags": ["departure", "long"],
+  "scene": "dlg.road.departure",
+  "sceneNode": "sea-long",
+  "place": "anywhere",
+  "placeReason": "The moment of setting out belongs to every road and every harbor.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "A long crossing is loaded, counted and rowed out past the harbor wall; invented."
+  }
+}

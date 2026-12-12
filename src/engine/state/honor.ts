@@ -15,7 +15,7 @@ import { HONOR_MAX, type DeedKind, type HonorBand } from './schema'
 export const HONOR_BAND_LABELS: Record<HonorBand, string> = {
   remembered: 'A name a gate remembers',
   trusted: 'A person people trust',
-  ordinary: 'An ordinary traveller',
+  ordinary: 'An ordinary traveler',
   watched: 'A person to count the goods after',
   kept: 'A name a market keeps',
 }
@@ -48,6 +48,8 @@ export const DEED_HONOR: Record<DeedKind, number> = {
   refused: -2,
   learned: 1,
   preserved: 3,
+  assaulted: -6,
+  defended: 4,
   betrayed: -8,
   stole: -6,
   robbed: -10,

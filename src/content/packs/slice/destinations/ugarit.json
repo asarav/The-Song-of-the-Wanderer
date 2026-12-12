@@ -16,29 +16,65 @@
   ],
   "intro": "The harbor smells of **tar, fish, wet rope**, and someone's burnt porridge. Beyond the moles the city climbs a low hill in the color of bread crust — flat roofs, a few taller rooms, and a **palace wall** keeping its own weather.\n\nCarts come down to the water between **warehouses**. A clerk argues with a sailor about the weight of a jar, and both of them are right. **Scribes** sit in the shade of the gate with their boards on their knees, and a boy sells water from a jar taller than he is.\n\nNobody hurries, and everything is being counted. The sea is on three sides of the air here; gulls take what falls. In the evening the wind turns and carries a **hymn** up from the temple, thin and deliberate, practiced rather than performed.\n\nYou have been in this harbor before. Or in one so like it that the difference does not matter yet.\n\nThe boat that crosses to Cyprus is **Tiro's**, at the mole. He will not come to you; no shipmaster ever does.",
   "cultures": ["culture.levant.coastal"],
-  "waterAccess": { "kind": "well", "name": "the town wells" },
+  "waterAccess": {
+    "kind": "well",
+    "name": "the town wells"
+  },
   "languages": ["lang.akkadian", "lang.ugaritic"],
   "currency": "currency.silver-levant",
   "mapPosition": {
-    "x": 74.66,
-    "y": 45
+    "x": 33.61,
+    "y": 36.19
   },
   "localMap": {
     "water": {
       "kind": "sea",
       "name": "The sea below Ugarit",
       "shape": [
-        { "x": 0, "y": 72 },
-        { "x": 18, "y": 75 },
-        { "x": 34, "y": 76 },
-        { "x": 52, "y": 78 },
-        { "x": 70, "y": 80 },
-        { "x": 92, "y": 79 },
-        { "x": 110, "y": 82 },
-        { "x": 130, "y": 80 },
-        { "x": 150, "y": 84 },
-        { "x": 150, "y": 100 },
-        { "x": 0, "y": 100 }
+        {
+          "x": 0,
+          "y": 72
+        },
+        {
+          "x": 18,
+          "y": 75
+        },
+        {
+          "x": 34,
+          "y": 76
+        },
+        {
+          "x": 52,
+          "y": 78
+        },
+        {
+          "x": 70,
+          "y": 80
+        },
+        {
+          "x": 92,
+          "y": 79
+        },
+        {
+          "x": 110,
+          "y": 82
+        },
+        {
+          "x": 130,
+          "y": 80
+        },
+        {
+          "x": 150,
+          "y": 84
+        },
+        {
+          "x": 150,
+          "y": 100
+        },
+        {
+          "x": 0,
+          "y": 100
+        }
       ]
     }
   },
@@ -321,5 +357,161 @@
   "geo": {
     "lon": 35.78,
     "lat": 35.6
+  },
+  "localPlan": {
+    "note": "The tell above two harbors, its palace wall and temple on the crown.",
+    "wall": [
+      {
+        "x": 14,
+        "y": 44
+      },
+      {
+        "x": 20,
+        "y": 26
+      },
+      {
+        "x": 34,
+        "y": 12
+      },
+      {
+        "x": 52,
+        "y": 8
+      },
+      {
+        "x": 72,
+        "y": 12
+      },
+      {
+        "x": 86,
+        "y": 22
+      },
+      {
+        "x": 90,
+        "y": 38
+      },
+      {
+        "x": 84,
+        "y": 52
+      },
+      {
+        "x": 70,
+        "y": 62
+      },
+      {
+        "x": 52,
+        "y": 66
+      },
+      {
+        "x": 34,
+        "y": 62
+      },
+      {
+        "x": 20,
+        "y": 54
+      }
+    ],
+    "citadel": [
+      {
+        "x": 30,
+        "y": 20
+      },
+      {
+        "x": 46,
+        "y": 12
+      },
+      {
+        "x": 64,
+        "y": 14
+      },
+      {
+        "x": 74,
+        "y": 22
+      },
+      {
+        "x": 70,
+        "y": 32
+      },
+      {
+        "x": 52,
+        "y": 36
+      },
+      {
+        "x": 34,
+        "y": 32
+      }
+    ],
+    "mole": [
+      {
+        "x": 4,
+        "y": 84
+      },
+      {
+        "x": 22,
+        "y": 80
+      },
+      {
+        "x": 40,
+        "y": 85
+      }
+    ],
+    "streets": [
+      [
+        {
+          "x": 56,
+          "y": 48
+        },
+        {
+          "x": 40,
+          "y": 64
+        },
+        {
+          "x": 28,
+          "y": 78
+        }
+      ],
+      [
+        {
+          "x": 56,
+          "y": 48
+        },
+        {
+          "x": 66,
+          "y": 34
+        },
+        {
+          "x": 72,
+          "y": 24
+        }
+      ],
+      [
+        {
+          "x": 56,
+          "y": 48
+        },
+        {
+          "x": 50,
+          "y": 30
+        },
+        {
+          "x": 48,
+          "y": 18
+        }
+      ],
+      [
+        {
+          "x": 56,
+          "y": 48
+        },
+        {
+          "x": 70,
+          "y": 46
+        },
+        {
+          "x": 84,
+          "y": 42
+        }
+      ]
+    ],
+    "towers": 14
   }
 }

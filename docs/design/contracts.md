@@ -79,7 +79,10 @@ wrong place.
 The Status screen lists active contracts before closed ones, marks an active contract
 overdue once its due day has passed, and shows completed and failed rows with their closed
 day. A penalty is only legible when the destination's speech is at least conversational;
-otherwise the clause says it cannot be read.
+otherwise the clause says it cannot be read. The same sentence (`forfeitLine` in
+`src/engine/views/contracts.ts`) sits on the answer that offers the contract and on the
+Record, so the offer names the forfeit before the player decides and the two cannot
+disagree.
 
 Save v14 added `narrative.contracts`. A v13 save has no contract history and opens with an
 empty ledger; the migration claims nothing more.

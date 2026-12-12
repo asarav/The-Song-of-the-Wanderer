@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T00:04:25.381Z",
+  "generatedAt": "2026-12-12T05:10:41.675Z",
   "entries": [
     {
       "file": "docs/playtests/plan-v12/live-cargo-1280.png",
@@ -115,17 +115,17 @@
     },
     {
       "file": "docs/playtests/plan-v12/live-roads-1280.png",
-      "claim": "The roads sheet for the Byblos–Kadesh passage renders its own-pace run, scheduled passages and their book actions.",
+      "claim": "The road sheet opens over the chart with its plan, day choice and fares.",
       "surface": "roads",
       "width": 1280,
-      "run": "manual-review"
+      "run": "ui:capture"
     },
     {
       "file": "docs/playtests/plan-v12/live-roads-768.png",
-      "claim": "The roads sheet renders its passage sections at the narrow width.",
+      "claim": "The road sheet opens over the chart with its plan, day choice and fares.",
       "surface": "roads",
       "width": 768,
-      "run": "manual-review"
+      "run": "ui:capture"
     },
     {
       "file": "docs/playtests/plan-v12/live-scene-1280.png",
@@ -171,17 +171,17 @@
     },
     {
       "file": "docs/playtests/plan-v12/live-world-1280.png",
-      "claim": "The world chart at rest draws unknown ground as a dotted fog grid with no region hatching, and one name for the place the traveller is in.",
-      "surface": "map (world)",
+      "claim": "The map cockpit renders the world chart at its regional scale — regions, known marks, roads and fog — with a clean console, network and page overflow.",
+      "surface": "world",
       "width": 1280,
-      "run": "manual-review"
+      "run": "ui:capture"
     },
     {
       "file": "docs/playtests/plan-v12/live-world-768.png",
-      "claim": "The world chart at rest draws its fog grid and single place name at the narrow width.",
-      "surface": "map (world)",
+      "claim": "The map cockpit renders the world chart at its regional scale — regions, known marks, roads and fog — with a clean console, network and page overflow.",
+      "surface": "world",
       "width": 768,
-      "run": "manual-review"
+      "run": "ui:capture"
     },
     {
       "file": "docs/playtests/plan-v12/local-byblos-1280.png",
@@ -324,11 +324,95 @@
       "run": "local:capture"
     },
     {
+      "file": "docs/playtests/plan-v12/map-crossing-catch-390x664.png",
+      "claim": "At 390x664, a fish taken from the deck leaves the crossing with no scroll, the note reading \"A fish is waiting on the deck\" and Cook the catch live while Fish from the deck is disabled (ADR-0089).",
+      "surface": "map (crossing catch)",
+      "width": 390,
+      "run": "manual capture, devmap"
+    },
+    {
+      "file": "docs/playtests/plan-v12/map-crossing-fit-1024x600.png",
+      "claim": "The staged Cyprus crossing at 1024 by 600: the chart, the body's state, Sail on and the four day choices sit inside the panel and the scroller's scrollHeight equals its clientHeight (nothing to scroll).",
+      "surface": "map (crossing fit)",
+      "width": 1024,
+      "run": "manual capture, devmap"
+    },
+    {
+      "file": "docs/playtests/plan-v12/map-crossing-fit-1280x700.png",
+      "claim": "The staged Cyprus crossing at 1280 by 700: the chart, the body's state, Sail on and the four day choices sit inside the panel and the scroller's scrollHeight equals its clientHeight (nothing to scroll).",
+      "surface": "map (crossing fit)",
+      "width": 1280,
+      "run": "manual capture, devmap"
+    },
+    {
+      "file": "docs/playtests/plan-v12/map-crossing-fit-1280x800.png",
+      "claim": "The staged Cyprus crossing at 1280 by 800: the chart, the body's state, Sail on and the four day choices sit inside the panel and the scroller's scrollHeight equals its clientHeight (nothing to scroll).",
+      "surface": "map (crossing fit)",
+      "width": 1280,
+      "run": "manual capture, devmap"
+    },
+    {
+      "file": "docs/playtests/plan-v12/map-crossing-fit-390x664.png",
+      "claim": "The staged Cyprus crossing at 390 by 664: the chart, the body's state, Sail on and the four day choices sit inside the panel and the scroller's scrollHeight equals its clientHeight (nothing to scroll).",
+      "surface": "map (crossing fit)",
+      "width": 390,
+      "run": "manual capture, devmap"
+    },
+    {
+      "file": "docs/playtests/plan-v12/map-crossing-fit-768x600.png",
+      "claim": "The staged Cyprus crossing at 768 by 600: the chart, the body's state, Sail on and the four day choices sit inside the panel and the scroller's scrollHeight equals its clientHeight (nothing to scroll).",
+      "surface": "map (crossing fit)",
+      "width": 768,
+      "run": "manual capture, devmap"
+    },
+    {
       "file": "docs/playtests/plan-v12/map-focus-1280.png",
       "claim": "The map's building mark \"The market\" renders its focus cue as a rgb(63, 42, 23) 0.9px outline with the label at rgb(95, 45, 32), reached by 14 real Tab presses (:focus-visible true).",
       "surface": "map (focused mark)",
       "width": 1280,
       "run": "map:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/map-quarter-tomb-1280.png",
+      "claim": "The Cypriot quarter draws the bench tomb as one of its own marks, labelled and in the key beside the copper yard, the landing, the smithy and the inn (ADR-0090).",
+      "surface": "map (quarter tomb)",
+      "width": 1280,
+      "run": "manual capture, devmap"
+    },
+    {
+      "file": "docs/playtests/plan-v12/map-quarter-tomb-390.png",
+      "claim": "At 390 by 664 the bench tomb mark and its full label stay inside the quarter frame.",
+      "surface": "map (quarter tomb)",
+      "width": 390,
+      "run": "manual capture, devmap"
+    },
+    {
+      "file": "docs/playtests/plan-v12/map-quarter-tomb-768.png",
+      "claim": "At 768 by 600 the bench tomb mark and its full label stay inside the quarter frame.",
+      "surface": "map (quarter tomb)",
+      "width": 768,
+      "run": "manual capture, devmap"
+    },
+    {
+      "file": "docs/playtests/plan-v12/map-quarter-tomb-card-1280.png",
+      "claim": "The tomb's card calls it a tomb, gives the dromos line, says \"There you can mine and harvest\", and offers Go in and Stay outside.",
+      "surface": "map (quarter tomb card)",
+      "width": 1280,
+      "run": "manual capture, devmap"
+    },
+    {
+      "file": "docs/playtests/plan-v12/map-quarter-tomb-focus-1280.png",
+      "claim": "The bench tomb mark on the Cypriot quarter shows its focus cue: reached with Tab, its ring darkens to #3f2a17 like a building mark (ADR-0091).",
+      "surface": "map (quarter tomb focus)",
+      "width": 1280,
+      "run": "manual capture, devmap"
+    },
+    {
+      "file": "docs/playtests/plan-v12/map-reading-world-768.png",
+      "claim": "The world chart's hover reading draws its picture, kind, title and text inside its border without clipping or scrolling at this width.",
+      "surface": "map (world chart reading)",
+      "width": 768,
+      "run": "manual capture, devmap"
     },
     {
       "file": "docs/playtests/plan-v12/map-selected-1280.png",
@@ -343,6 +427,13 @@
       "surface": "map (world fog-mark target)",
       "width": 1280,
       "run": "map:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/map-world-mark-target-focus-1280.png",
+      "claim": "The chart's mark-a-point target, reached with Tab, paints a dashed ink stroke of its own on the sheet edge, so the cue is read on the stop and not only on an ancestor frame (ADR-0091).",
+      "surface": "map (mark target focus)",
+      "width": 1280,
+      "run": "manual capture, devmap"
     },
     {
       "file": "docs/playtests/plan-v12/map-world-marked-1280.png",
@@ -378,6 +469,20 @@
       "surface": "run-over",
       "width": 768,
       "run": "run-over:capture"
+    },
+    {
+      "file": "docs/playtests/plan-v12/scene-tomb-1280.png",
+      "claim": "Go in opens the Scene screen: \"Outside the town\", The bench tomb, its drawn plate, \"The sealed tomb.\" and Mine and Harvest with Back to the town.",
+      "surface": "scene (tomb)",
+      "width": 1280,
+      "run": "manual capture, devmap"
+    },
+    {
+      "file": "docs/playtests/plan-v12/scene-tomb-gathered-1280.png",
+      "claim": "Mine pays 3 shekels and a measure of cloth (37 to 40 shekels in the rail) and the feedback reads \"You take 3 shekels, 1 measure of Sibtu's cloth.\"",
+      "surface": "scene (tomb gathered)",
+      "width": 1280,
+      "run": "manual capture, devmap"
     }
   ]
 }
