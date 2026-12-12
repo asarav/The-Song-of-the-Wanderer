@@ -31,9 +31,80 @@
           "next": "elders"
         },
         {
+          "id": "drivers-copper",
+          "intent": "help",
+          "text": "Set the drivers' copper on the scale.",
+          "conditions": {
+            "all": [
+              {
+                "contractStatus": {
+                  "contract": "contract.road.mule-train-copper",
+                  "status": "open"
+                }
+              },
+              {
+                "itemAtLeast": {
+                  "item": "good.copper",
+                  "quantity": 1
+                }
+              }
+            ]
+          },
+          "unavailableNote": "You have no copper from the road, or no errand to settle.",
+          "effects": [
+            {
+              "completeContract": {
+                "contract": "contract.road.mule-train-copper"
+              }
+            }
+          ],
+          "next": "drivers-copper-paid",
+          "outcome": "Šaggar-abu weighs the measure, marks a line on his tablet and counts out the drivers' silver."
+        },
+        {
+          "id": "courier-tablet",
+          "intent": "help",
+          "text": "Set the dead courier's tablet on his table.",
+          "conditions": {
+            "all": [
+              {
+                "contractStatus": {
+                  "contract": "contract.road.courier-tablet",
+                  "status": "open"
+                }
+              },
+              {
+                "hasPass": "pass.road.courier-tablet"
+              }
+            ]
+          },
+          "unavailableNote": "You are not carrying a tablet for anyone here.",
+          "effects": [
+            {
+              "completeContract": {
+                "contract": "contract.road.courier-tablet"
+              }
+            }
+          ],
+          "next": "courier-tablet",
+          "outcome": "Šaggar-abu breaks the seal with his thumb, reads the marks once and calls a boy to take the tablet to the elders."
+        },
+        {
           "id": "step-away",
           "intent": "deflect",
           "text": "Step away from the scale.",
+          "next": null
+        }
+      ]
+    },
+    "drivers-copper-paid": {
+      "text": "He sets the copper beside the scale rather than on it, and writes before he speaks. \"The Aleppo road,\" he says, not asking. \"They are late this year. Tell them the price held.\"\n\nThe silver is counted twice, once by him and once by the boy, and then it is yours.",
+      "beatArt": ["art.emar.shaggar-abu", "art.good.silver"],
+      "choices": [
+        {
+          "id": "drivers-copper-on",
+          "intent": "reveal",
+          "text": "Take the silver.",
           "next": null
         }
       ]
@@ -280,6 +351,19 @@
         }
       ],
       "beatArt": ["art.emar.shaggar-abu", "art.emar.market"]
+    },
+    "courier-tablet": {
+      "text": "He does not ask how you came by it. He counts the courier's fee out of a bowl under the table, sets the tablet face down where the boy can reach it, and says: \"The merchants pay for a word to arrive. They do not pay for the man who carries it.\"",
+      "beatArt": ["art.travel.master-pays"],
+      "choices": [
+        {
+          "text": "Take the fee and go.",
+          "next": null,
+          "id": "courier-tablet-on",
+          "intent": "reveal",
+          "outcome": "The silver is warm from the bowl. He is already looking past you at the next person in the row."
+        }
+      ]
     }
   },
   "entries": [

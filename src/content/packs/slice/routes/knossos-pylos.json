@@ -129,6 +129,14 @@
     {
       "event": "evt.road.faction-boat.enforcer-galley",
       "weight": 2
+    },
+    {
+      "event": "evt.road.wreckage.dying-courier",
+      "weight": 0.06
+    },
+    {
+      "event": "evt.road.wreckage.dead-merchant",
+      "weight": 0.06
     }
   ],
   "encountersPerJourney": {

@@ -1,0 +1,29 @@
+{
+  "id": "evt.road.wreckage.dead-merchant",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "What the water left",
+  "description": "A drowned merchant, four bales of cloth and a whole jar, left in a cove by the tide.",
+  "archetype": "archetype.wreckage",
+  "variant": "dead-merchant",
+  "ground": ["coast", "approach"],
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 12,
+  "pool": "road",
+  "tags": ["sea", "cargo", "dead"],
+  "scene": "dlg.road.wreckage",
+  "sceneNode": "dead-merchant",
+  "place": "anywhere",
+  "placeReason": "A drowned load can be left in any cove a coast leg passes.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "Cloth and oil jars in a coastal wreck are documented in general terms; the merchant, the cove and the bales are invented."
+  }
+}

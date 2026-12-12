@@ -82,6 +82,8 @@ collapse with no fate is a content bug.
       "contract.kadesh.grain-ford": "kept",
       "contract.pylos.oil-mycenae": "changed",
       "contract.rhodes.copper-knossos": "changed",
+      "contract.road.courier-tablet": "lost",
+      "contract.road.mule-train-copper": "lost",
       "contract.ugarit.escort-sibtu": "kept",
       "contract.ugarit.grain-palace": "kept",
       "contract.ugarit.grain-share": "kept",

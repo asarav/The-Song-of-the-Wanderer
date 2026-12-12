@@ -357,9 +357,9 @@
       "updatedAt": "2026-12-08T23:00:49.083Z"
     },
     "dlg.emar.shaggar-abu.market": {
-      "hash": "0c19b01851c8746b",
-      "reason": "Act I round-2: added order-safe errand and inland answers, branch-specific road outcomes, and provisioning-aware travel rest; no new effect kind.",
-      "updatedAt": "2026-12-08T01:39:40.840Z"
+      "hash": "f6bc6929bdc50e19",
+      "reason": "The road gains three rare encounters (a courier passing on the road, a dying courier whose tablet becomes a contract, a drowned merchant's load that can be looted), and the tablet is delivered to the Emar market; no new effect kind.",
+      "updatedAt": "2026-12-12T05:30:34.066Z"
     },
     "dlg.byblos.nebet.again": {
       "hash": "4ecda22d18ee0c34",
@@ -447,9 +447,9 @@
       "updatedAt": "2026-12-06T15:41:32.608Z"
     },
     "dlg.road.people": {
-      "hash": "c3f94b0827ba4ce2",
-      "reason": "Split the shared wreckage, weather and people closings one per variant, and added a reviewed-repeat list for re-asked answers; no new effect kind.",
-      "updatedAt": "2026-12-08T23:14:07.510Z"
+      "hash": "56c02721f00a0380",
+      "reason": "The road gains three rare encounters (a courier passing on the road, a dying courier whose tablet becomes a contract, a drowned merchant's load that can be looted), and the tablet is delivered to the Emar market; no new effect kind.",
+      "updatedAt": "2026-12-12T05:30:34.066Z"
     },
     "dlg.road.quiet": {
       "hash": "1e6c3801d78b1591",
@@ -472,9 +472,9 @@
       "updatedAt": "2026-12-06T15:41:32.608Z"
     },
     "dlg.road.toll": {
-      "hash": "ab54b49f0346429b",
-      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
-      "updatedAt": "2026-12-06T15:41:32.608Z"
+      "hash": "529ba792463c6961",
+      "reason": "dlg.road.toll gained an answer-gate node so the clerk's answer to the fee question is its own beat (authored 2026-12-12); the fee, the boy and the clerk still read the same.",
+      "updatedAt": "2026-12-12T04:44:54.777Z"
     },
     "dlg.road.water": {
       "hash": "f8402be251f4fb70",
@@ -487,9 +487,9 @@
       "updatedAt": "2026-12-08T23:14:07.510Z"
     },
     "dlg.road.wreckage": {
-      "hash": "5d3cb71f9b09b25f",
-      "reason": "Split the shared wreckage, weather and people closings one per variant, and added a reviewed-repeat list for re-asked answers; no new effect kind.",
-      "updatedAt": "2026-12-08T23:14:07.510Z"
+      "hash": "38615bbd0e11b974",
+      "reason": "The road gains three rare encounters (a courier passing on the road, a dying courier whose tablet becomes a contract, a drowned merchant's load that can be looted), and the tablet is delivered to the Emar market; no new effect kind.",
+      "updatedAt": "2026-12-12T05:30:34.066Z"
     },
     "dlg.emar.temple-count.refused": {
       "hash": "e914495b529353e8",
@@ -530,6 +530,16 @@
       "hash": "a2d117c72e6b6731",
       "reason": "Act I round-2 closeout: the arrival choices now grant their authored facts instead of terminal flags; the new closing paragraphs add no mechanics.",
       "updatedAt": "2026-12-08T03:31:13.138Z"
+    },
+    "dlg.road.merchant": {
+      "hash": "b159749a2dccc147",
+      "reason": "the mule train now offers a copper errand and Emar settles it",
+      "updatedAt": "2026-12-10T19:17:13.037Z"
+    },
+    "dlg.road.departure": {
+      "hash": "6b8f8d69d3a1a45d",
+      "reason": "the setting-out beat adds one authored dialogue graph with four scenes and no mechanics",
+      "updatedAt": "2026-12-11T18:48:22.358Z"
     }
   }
 }

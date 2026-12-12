@@ -73,6 +73,16 @@
       "thread": "contract.emar.feast-measure",
       "fate": "changed",
       "note": "The feast is still held, but the measure comes from Emar's own granary."
+    },
+    {
+      "thread": "contract.road.mule-train-copper",
+      "fate": "lost",
+      "note": "The mule trains stop running and the copper is never asked for."
+    },
+    {
+      "thread": "contract.road.courier-tablet",
+      "fate": "lost",
+      "note": "No raft comes in off the closed coast with a tablet to carry."
     }
   ],
   "provenance": {

@@ -1,8 +1,124 @@
 # Status
 
-**Updated:** 2026-12-10 · **Phase:** M10, Egypt (M9i closed)
+**Updated:** 2026-12-12 · **Phase:** M10, Egypt (M9i closed)
 
-**Health:** `pnpm check` is 49/49 gates green in about three minutes: 3,114 tests in 194 files, a **per-module**
+**A messenger may pass, and one may die, and now it has been played (2026-12-12):** the road gains three rare beats at the
+A courier goes by the other way with one sentence about the ford and the bridge. All three sit at weight 0.06 against the 1–3 of the beats beside them, and a headless soak of 200 real crossings each measures 6.5%, 1.5% and 0.5%. The tablet's letter allows 34 days, because the raft lands in Cyprus and the inland road to Emar is long; a run takes the tablet on day 5 and puts it in Šaggar-abu's hand on day 30 for the fee.
+A courier comes ashore on a raft, dying, with a sealed tablet under his belt: take it and you carry
+`contract.road.courier-tablet` to Šaggar-abu in the Emar market, sit with him and the tablet goes
+into the water, or leave him. In a cove the tide leaves a drowned merchant, four bales and a jar:
+the bales are one measure of cloth and a `stole` deed, covering him is a `preserved` deed, and
+walking on is free. The delivery is a market choice that shows only while the tablet is carried.
+`road:audit` reads 13 archetypes and 44 variants, `honor:audit` 0 problems, the ledger holds the
+four passages these beats add. See `docs/design/road-and-quests.md` §3.1.
+
+**The quarter is drawn in period vocabulary (2026-12-12):** the local charts were accurate in
+plan and wrong in feel. Every town drew the same rounded wall with towers at even spacing, the
+same white radial roads, gabled houses and whitecaps, so a Levantine tell, a river port and an
+Aegean palace town read as one later walled town. The wall is now a rampart with gates where the
+roads leave it (at most four), a lane stops at the wall it crosses, roofs are flat with parapets
+and courts, a market is a walled yard, a temple a broad room with two porch pillars, a workshop a
+shed beside a clay kiln dome, and the country outside is field strips, low olive crowns and small
+flat outbuildings over a flat two-tone sea. The appended weight block is scoped to `.map-canvas-local`, and an A/B capture proves the world
+chart is pixel-identical with and without it while the quarter changes at both widths. Twenty
+captures were re-taken at 1280 and 768. See
+ADR-0095 and `docs/design/local-plans.md`.
+
+**Every plate looked at, 149 repainted (2026-12-12):** all 293 served plates were opened in
+contact sheets. No file is served twice and no two files are near-duplicates, but the eye found
+what the hash cannot: figures standing on open water, a monument gallery painted in a smooth 3D
+render, pale portraits on a white void, and four prop clusters that are one room painted many
+times. Sixteen plates were regenerated from `pnpm art:prompt` and replaced — the eight monument
+plates (Giza, Karnak, Hattusa, Chogha Zanbil, Mycenae, Abu Simbel, Mohenjo-daro, the title gate),
+the five water and ford plates (the Orontes ford, the Kadesh ford, the Levantine landing, the
+water-jar boat, the Ugarit palace gate, the Pylos landing and harbour), the opening tablet, the
+Byblos porter and Ada. Every figure now stands on paving, bank, ford stone or freeboard. Style v7 paints a place in its own
+year rather than in its ruin — pyramids still cased with a gilded capstone, painted pylons, a new
+ziggurat — with the Sphinx's early erosion and Thutmose IV restoration masonry as the one named
+exception (ADR-0093). Alts and ledger verdicts were rewritten for all 149. The second pass
+repainted the four reuse clusters — 26 weaving, 13 shrine, 14 net-and-shelf and 24 tablet plates —
+so each beat has a picture of its own, plus the eight photographic conflict plates, the nine pale
+portraits, `world.dur-kurigalzu`/`enkomi`/`anyang` and the three fight plates that showed no
+fighters. The first conflict re-rolls came back as medieval soldiers and were rolled again. Twenty-one takes drifted
+out of period at full size (glass, paper, metal fittings, dovetails, a meander, a dome) and were
+rolled again from the full style block until each passed a full-size read; all 21 now ship, and
+`docs/ASSETS.md` §1.2 keeps no open plate list. The mechanical sweep proves 0 exact and 0
+near-duplicate pairs across 293 plates; the ledger reads 200 pass, 93 residual, 163 named notes. Five older plates with a named later-period defect (the prologue gate, the Mycenae citadel, Ugarit's temple terrace, the Knossos workshop and the Rhodes ropewalk) were repainted and read at full size, and twenty-three of the audited plates were rebuilt by recomposition. No shipped plate now carries a visible defect; only the three named limitations stand (Rhodes yard, Rhodes harbour and the Mycenae smithy), in `docs/ASSETS.md` §1.2.
+
+**A spent traveller comes back (2026-12-11):** the five defects the S20–S24 sitting found are
+closed. The rule that returns a traveller who spends the last of their strength on a leg already
+existed, but only the authored `health` effect raised its flag; conflict damage wrote the track
+directly, so a lion could open at 0/8 and the walk went on. `spendHealth` is now the one writer, and
+a fight or a ford cannot take the last point: on Gentle and Wanderer a lost fight leaves the
+traveller beaten at 1 health and the road goes on, while thirst, a hazard or an authored effect can
+still take the last point, and then the journey hands the traveller back to the port they left. A
+ford that refused raises its odds on every later try (`acrossRetry`, +0.15) and a failed ford keeps
+the scene a crossing instead of opening a fight, so "Cross the ford" is a cost and never a sink. The Halys
+crossing is now the Orontes, matching the road it is on: `crossing.orontes`,
+`evt.act1.orontes-crossing`, flag `act1.orontes.crossed`. An honor deed writes a `deeds` row and the
+Record shows the honor band in words, so a good turn is no longer invisible. The answer that offers
+a contract names its forfeit before the press, and the Record repeats the same sentence; a clause
+that cannot be read says so in both places. See ADR-0092; `health.test.ts`, `engine.test.ts` and
+`honor-reach.test.ts` prove each rule.
+
+**The game is not a document (2026-12-11):** the page no longer takes a text selection. A drag
+across the chart, a heading or a line of prose is a drag, and the pointer stays the arrow the
+game draws; only a field a player types in keeps the text cursor, so the seed can still be
+copied. A Tab stop must be something a player can operate: the journal's reading panel lost its
+`tabindex` because it does not scroll on its own, and the world chart's wild landmarks lost a
+pointer cursor that promised a press they never had. `ui:a11y` now reads the policy on all 126
+measured surfaces and fails on selectable prose, a decorative Tab stop, or a field and copyable
+string the rule has swallowed. A second reading presses Enter and Space on every Tab stop of the
+title screen and the nine measured screens (72 stops) and fails on a stop that changes nothing;
+a pressed toggle, the current tab and the chosen row are not asked to change. The Settings screen
+shows the run's seed as a selectable line, so a player can copy it, and the wild mark on a town's
+quarter now darkens its ring on focus like a building mark. A focus cue the gate cannot read is
+now a failure that names the stop: all 24 readings it used to count were the chart's mark-a-point
+target, whose cue lived on an ancestor frame; the target now paints its own dashed non-scaling ink
+stroke, so the unread count is zero and 2,330 indicators are measured at 3:1 (ADR-0091).
+
+**A wild place can stand on a town's ground (2026-12-11):** the bench tomb above the Cypriot
+landing is now a place in the harbor, not only a mark on the chart. `WildPlaceDef` gains `at`
+and `localPosition`, the quarter draws every place whose `at` is the town you stand in with the
+chart's own ring and glyph, and choosing the mark opens a card with **Go in** and **Stay
+outside**. Entering is the engine command `enterWild`, which refuses a place that is not here;
+the Scene screen then reads "Outside the town", shows the place's drawn plate, and offers
+**Back to the town**. A gather now says what it paid ("You take 3 shekels, 1 measure of Sibtu's
+cloth."). `wild-reach.test.ts` proves the door and its refusals, `map.test.ts` proves the
+quarter lists the place and no other town does, and `App.wild-tomb.dom.test.tsx` drives the
+mark, the card, the door, the gather and the way back through the real store (ADR-0090).
+
+**Every crossing opens with a setting-out beat (2026-12-11):** a journey places one
+authored scene on its first day — the load, the gate, the crew, the bow turning out — chosen
+by route, day and length band from a pool of four variants, never by a random stream (ADR-0086). `road:audit` exempts
+the beat from the deck rule and fails if it lands on any other day; `journey.test.ts` proves
+the day, the band and the stability of the pick. A leg then carries one drawn scene for every
+two days it takes, at least one and at most four, with no random count (ADR-0087), so a long
+road is busier than a short one; `road:audit` holds each leg to that budget and a test proves
+a four-day leg draws more than a one-day leg on the same route and seed.
+
+**The crossing has a control (2026-12-11):** a day on the crossing is a command. `advanceTime`
+is allowed on the road one day at a time and then runs `continueJourney`, so "Sail on" or
+"Walk on" passes a day and reads the crossing to its next stop or scene; a montage is still
+refused. The crossing screen shows that control and the four day choices without a fold, the
+fold holds only stops and water, and "road work" is gone from visible copy (ADR-0088). The
+crossing measures one viewport at every size a player uses: at 1280x800, 1280x700, 1024x600,
+768x600 and 390x664 the `.map-journey` scrollHeight equals its clientHeight (800, 700, 600, 500
+and 562 px), with Sail on, its note and all four choices inside the panel, and Sail on still
+advances the day and opens the next scene's copy at 390x664.
+
+**The sea offers a line, not a hunt (2026-12-11):** on a sea route the crossing's first day
+choice is "Fish from the deck", not "Hunt for game". A fishing day always lands a catch,
+without the Foraging knack a hunt on land needs, and the fourth choice reads "Cook the catch";
+the catch cooks like game, into the same three Food. On a road the first choice is still the
+hunt. Each ground refuses the other's choice inside the engine ("A boat gives no ground to hunt
+on. Fish instead."), and the sea's note no longer mentions a failed hunt (ADR-0089).
+`survival.test.ts` proves the catch, the cook and both refusals, and `App.journey-day.dom.test.tsx`
+drives the same loop through the rendered crossing (Fish, then Cook, Food +3, the galley-fire
+line). The crossing's day note states the catch while one waits, and the status band docks under
+the heading on a narrow screen so it never covers Sail on.
+
+**Health:** `pnpm check` is 49/49 gates green in about three minutes: 3,235 tests in 200 files, a **per-module**
 coverage floor for all 127 engine modules (78.17% statements, 79.37% branches, 93.58%
 functions, 79.81% lines overall) enforced inside the gate, and
 `coverage:registry` fails if any engine file has no floor, the floors list a file that is gone, or
@@ -14,10 +130,10 @@ on 126 rendered surfaces at 1280 and 768 — per width, one title, fifteen gamep
 each of four region lights (the People Record tab and the Roads booking panel included), and
 the two failure panels — each width in its own browser and
 its findings printed in a fixed width order, with a width that measures other than 63
-surfaces failing the gate (2,162 controls; 88 images; 6,590 text pairs at rest — HTML and SVG
-alike; 14,496 re-read with `:hover`, `:active` and `:focus-visible` forced; 2,282 focus
-indicators at 3:1; and 1,826 Tab stops walked for focus order — none below their bar),
-`format:check` clean, `capture:check` 54 entries against 54 images (the run-over card
+surfaces failing the gate (2,194 controls; 88 images; 6,666 text pairs at rest — HTML and SVG
+alike; 13,920 re-read with `:hover`, `:active` and `:focus-visible` forced; 2,330 focus
+indicators at 3:1 (none unread); 1,874 Tab stops walked and 72 activated for focus order — none below their bar),
+`format:check` clean, `capture:check` 69 entries against 69 images (the run-over card
 included), and `map:accuracy`,
 `explore:audit`, `road:audit`, `story:audit`, `prose:lint`, `art:ownership` and
 `guardrail-audit` all at 0 findings. A render error or a failed content load draws a readable
@@ -33,8 +149,8 @@ cancellation, a re-marked journey and Shipti's harbor promise settlement; the su
 proves every fixture in `src/engine/scenarios` is run. The six real-app sessions at
 1280 and 768 have their console, page-error and failed-request output triaged clean,
 with no page overflow. A fresh `pnpm build` emits the authored packs as one
-`content-index.json` asset; the initial JS bundle measures 246,826 B gzip against the
-unchanged 400,000 B `perf:budget` ceiling, and `perf:budget` measures 246,826 B. The
+`content-index.json` asset; the initial JS bundle measures 348,133 B gzip against the
+unchanged 400,000 B `perf:budget` ceiling, and `perf:budget` measures 348,133 B. The
 UI is one shell plus surface owners: `App.tsx` is 179 lines, and title, shell, scene,
 map/sketch/place card, market, roads, people, cargo, settings, comfort and journal each
 have their own module and stylesheet, with `ground.css` owning the cross-surface ground. The map
@@ -43,6 +159,35 @@ ceiling; the build does not inline the pack JSON files into the entry, and the a
 the index at startup before it renders. The audio pass leaves ten 140–180 second layered
 beds and two 150–168 second melodic cues; `audio:check` rejects a looping bed under 90
 seconds, and a visit enters a bed at a different point rather than replaying its opening.
+
+**The journey chart's marks (2026-12-11):** every mark the route-over-terrain view can draw is
+painted in the frame's space and was measured on a live render at Fit, 750% and 1300%: route
+casing 2.6 px, route 1.5 px with 3.5/2.5 px dashes, stop edge 1.5 px, stop and origin dots 13 px,
+next-stop ring 1.5 px over 13 px, destination ring 2 px over 21 px, halo 22 px, traveller 9 px,
+coast 1.2 px, terrain edge 0.8 px, river 1.2 px, border 1 px — the same at all three zooms, on
+caravan and horse on the coastal road, own pace on the same road, and coastal and open water on
+the Ugarit–Byblos crossing. The view draws no direction arrow (`marker-end`, `<marker`, `arrow`
+and `triangle` are absent from `src/ui`), no legend or mode marker inside the chart (no
+`.map-travel-*` key rule exists; the mode is named in the panel), no selection ring
+(`map-place-focus` belongs to the world chart, and the journey passes `places={[]}`) and no
+per-mode style (`TravelMapView` in `src/engine/views/map.ts` carries no mode; `Sketch` in
+`src/ui/MapSketch.tsx` draws one route for all of them). `src/ui/layout.test.ts` enumerates those
+marks and fails if one returns to chart-unit sizing. The tile scaling is per view: only the
+journey chart's sea, grid and fog tiles take the inverse zoom, so the world chart and the quarter
+plan keep their tiles in chart units and their px tile strokes and render as they did before
+(world at Fit/750%/1300%: grid 1.7 px, sea 1.3 px, land 1.3 px, border 1.1 px, no tile
+transform; quarter plan: wall 6 px, street 12 px, boundary 3 px). The crossing chart keeps
+chart-unit tiles: `TravelMap` passes `tileScale={routeKind === 'road'}` to `Sketch`, so a sea
+route paints grid 1.4 px and sea 1.2 px with no tile transform, while a road journey scales its
+tiles (grid 0.4, sea 0.3 in tile units). The crossing chart's recorded stroke weights are
+unchanged: coast 1.2 px, casing 2.6 px, route 1.5 px, dashes 3.5/2.5 px, stop edge 1.5 px, destination
+ring 21 px, halo 22 px. `mode.road-sea` (Hattusa–Rhodes) was rendered from a
+crafted save and measured at Fit, 750% and 1300%: casing 2.6 px, route 1.5 px, dashes 3.5/2.5 px, stop
+edge 1.5 px, stop and origin dots 8 px, next-stop ring 1.5 px over 8 px, destination ring 2 px
+over 13 px, halo 14 px, traveller 5 px, coast 1.2 px, terrain 0.8 px, river 1.2 px, border 1 px —
+identical at all three zooms, with the river and the terrain edges visible between the marks. The
+quarter plan has no zoom control (`MapScreen.tsx` keeps `zoom` on `WorldView` only), so Fit is its
+only state.
 
 **Playtest (2026-12-09) — Act I branch sweep:** `docs/playtests/agent/2026-12-09-act1-branch-sweep/`
 plays Act I only. Three fresh openings (gentle twice, perilous once); a route learned from Tiro, booked
@@ -128,9 +273,10 @@ Both checks are recorded in `GUARDRAILS.md` and run inside
 `pnpm check`. Save-hop evidence is tabulated in `docs/save-hop-evidence.md`: eight authored
 fixtures (v0, v1, v3–v7 and the v7-migrated save) reach v25, and v2 and v8–v24 carry a recorded
 reason asserted in both directions by `src/engine/save/contract.test.ts`. The capture runners now
-write one index — `docs/playtests/plan-v12/capture-index.json` and `.md`, 52 images each naming
-the claim it proves — and `ui:capture` also captures the crossing, scene, people, cargo and
-settings sheets. `map:capture` photographs the quarter's focus and selected cues (real Tab presses
+write one index — `docs/playtests/plan-v12/capture-index.json` and `.md`, 69 images each naming
+the claim it proves — and `ui:capture` now refreshes the whole set in one run: the opening scene,
+the quarter chart, the world chart at its regional scale, the journal, the crossing, scene,
+people, cargo, settings and road sheets, and the twenty quarter plates, at 1280 and 768. `map:capture` photographs the quarter's focus and selected cues (real Tab presses
 and a real click), the world chart's fog-target cue, and a keyboard mark made with a real Enter,
 because the contrast rule computes those colours without ever looking at a pixel; all 22 map images
 reproduce byte-identically, so no committed map capture shows the old colours. Reaudited on the 2026-12-08 tree: `pnpm check` 49/49, **3,026 tests in 181 files**,

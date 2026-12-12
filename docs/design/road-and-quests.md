@@ -74,6 +74,35 @@ An encounter is an authored scene with a situation, not a random fight. The scen
 This is the same grammar as `ways-through.md`, applied to the road. It is not a combat
 system. `Force` is a cost family, not a damage roll.
 
+### 3.1 Rare passersby, and the courier's thread
+
+Three quiet beats sit in the road's decks at weight 0.06, against the 1–3 of the beats beside
+them, so most crossings pass without them. Played headless for 200 real crossings each, the courier
+going the other way comes up in 6.5% of inland crossings, the raft in 1.5% of the Cyprus sea
+crossing and the cove in 0.5%:
+
+- **A word passing** (`evt.road.people.passing-messenger`, `archetype.people`): a courier going the
+  other way gives you one sentence about the road ahead and keeps his pace. Nothing is gained; the
+  road is shown to be busy with other people's business.
+- **The tablet on the raft** (`evt.road.wreckage.dying-courier`, `archetype.wreckage`): a man who
+  was carrying a sealed tablet comes ashore dying. Take the tablet and you accept
+  `contract.road.courier-tablet`: put it in Šaggar-abu's hand in the Emar market inside thirty-four days,
+  and the merchants pay the courier's fee. The term is that long on purpose: the raft lands in
+  Cyprus, so the carrier must cross back and take the inland road, which is thirty days of travel
+  from the wreck. Sit with him instead and the tablet goes into the water
+  with him, and the crew lose the day. The beat is not offered again while the contract is open or
+  after it is kept, and its cooldown is longer than the deadline.
+- **What the water left** (`evt.road.wreckage.dead-merchant`, `archetype.wreckage`): a drowned
+  merchant, four bales and a jar. Cutting the bales loose gives one measure of cloth and writes a
+  `stole` deed, so the honor band shows it; covering him with a bale writes a `preserved` deed;
+  leaving the cove costs nothing and gains nothing.
+
+The deck cap is why none of these is a new archetype: a deck carries three to five archetypes and
+the road decks are already full. Both wreckage beats stand beside the existing wreck variants; the
+courier beat stands beside the starving family, the lost child and the sealed parcel. The contract
+and its tablet exist only for this thread, and the tablet is delivered by a choice in the market
+that is visible only while the contract is open and the pass is carried.
+
 ## 4. Survival with one bar and two supplies
 
 The journey shows **Health** (one body bar) and **Food** and **Water** (each measured in
@@ -103,12 +132,25 @@ second body meter. The road should make the player ask “can I afford the detou
 “which bar is lowest?”. Food and water are shown as days remaining, not as a simulation of
 every mouthful.
 
-The first road-work implementation is four choices in the Journey screen, each spending a
-day: **Hunt**, **Gather**, **Make camp** and **Cook the game**. Foraging turns a hunt into
-meat; Wayfinding turns a gather into a seep. A failed hunt or a dry well still changes the
+The crossing screen carries five visible choices, and none of them sits behind a fold. The
+first is the crossing's own control: **Sail on** (on water) or **Walk on** (on a road)
+passes a day and reads the crossing to its next stop or scene, so a crossing between beats
+is never a screen with nothing to press. The other four each spend a day, and on water the
+first of them is **Fish from the deck**: a boat has no ground to hunt on, and a line over
+the side lands a catch without asking for the Foraging knack, so the sea's own way to get
+food is always open (ADR-0089). On land the first is **Hunt**, and **Gather**, **Make camp**
+and **Cook** follow on both. Foraging turns a hunt into meat; Wayfinding turns a gather into
+a seep. The catch is cooked like game, so on water the fourth choice reads **Cook the
+catch**; on land it is **Cook the game**. A failed hunt or a dry well still changes the
 situation: it adds one day-count to the _next_ leg instead of ending the run. Camp can be
 made once per crossing and sometimes draws other travellers to the fire. Cooking turns
 road game into three Food; there is no separate hunger meter and no parallel inventory.
+The choices are called a day on the road, not "road work" (ADR-0088). The same five
+controls fit one window at every size a player uses: 1280x700, 1024x600, 768x600 and
+390x664 all measured with no scroll on the crossing's own scroller. The screen gives up
+height before it gives up a choice — the chart is capped in `vh`, the heading and the
+body's strip tighten, and on a phone the four choices stay two across — never by moving
+a control behind a fold.
 
 ### Who provisions the passage
 
@@ -139,7 +181,8 @@ find the shallows” is a different offer from a hidden dice roll.
 ## 5. Repeatable encounters without a treadmill
 
 Marauders, pirates or buccaneers, a patrol or a creditor's enforcers, abandoned cargo, a
-person who needs help, a damaged caravan and a stranded animal can recur. They are
+person who needs help, a damaged caravan, a mule train that will trade, be robbed, or
+hand over a measure to carry to the next market for a price, and a stranded animal can recur. They are
 **authored archetypes**, not generated events:
 
 - each archetype has two or three location variants (coast, river, dry road, city gate,

@@ -33,7 +33,9 @@
       "route.hattusa-rhodes",
       "route.rhodes-knossos",
       "route.knossos-pylos",
-      "route.pylos-mycenae"
+      "route.pylos-mycenae",
+      "route.ugarit-byblos",
+      "route.ugarit-byblos-sea"
     ],
     "economies": [
       "economy.aegean-palace",
@@ -90,7 +92,7 @@
       "rumor.cyprus.nameless-buyer"
     ],
     "goods": ["good.sibtu-cloth"],
-    "objects": ["obj.ugarit.hannu-letter"],
+    "objects": ["obj.ugarit.hannu-letter", "obj.road.courier-tablet"],
     "factions": [
       "faction.aegean.palaces",
       "faction.byblos.temple",
@@ -127,7 +129,7 @@
       "char.knossos.kore",
       "char.knossos.minos",
       "char.knossos.phaedra",
-      "char.mycena.agamemnon",
+      "char.mycena.thrason",
       "char.mycena.elektra",
       "char.mycena.iphigenia",
       "char.mycena.klymenos",
@@ -234,9 +236,11 @@
       "evt.act1.byblos.market",
       "evt.act1.byblos.market-again",
       "evt.act1.byblos.temple",
+      "evt.act1.cyprus.evening-again",
+      "evt.act1.cyprus.market-again",
       "evt.act1.emar.evening-again",
       "evt.act1.emar.market-again",
-      "evt.act1.halys-crossing",
+      "evt.act1.orontes-crossing",
       "evt.act1.hattusa.arrival",
       "evt.act1.hattusa.evening",
       "evt.act1.hattusa.harbor",
@@ -284,8 +288,6 @@
       "evt.cyprus.arrival-news",
       "evt.cyprus.copper-offer",
       "evt.cyprus.day-charcoal",
-      "evt.act1.cyprus.evening-again",
-      "evt.act1.cyprus.market-again",
       "evt.cyprus.day-enkomi-news",
       "evt.cyprus.harbour-net",
       "evt.cyprus.night-kiln",
@@ -315,6 +317,10 @@
       "evt.road.cargo.broken-axle",
       "evt.road.cargo.shifted-load",
       "evt.road.cargo.spilled-grain",
+      "evt.road.departure.road-long",
+      "evt.road.departure.road-short",
+      "evt.road.departure.sea-long",
+      "evt.road.departure.sea-short",
       "evt.road.enforcer.debt-men",
       "evt.road.enforcer.faction-men",
       "evt.road.enforcer.temple-men",
@@ -326,6 +332,7 @@
       "evt.road.patrol.river-warden",
       "evt.road.people.driver-parcel",
       "evt.road.people.lost-child",
+      "evt.road.people.mule-train",
       "evt.road.people.starving-family",
       "evt.road.quiet.anchorage",
       "evt.road.quiet.calm-day",
@@ -364,7 +371,10 @@
       "evt.ugarit.temple-hymn-short",
       "evt.ugarit.temple-omen",
       "evt.ugarit.two-houses",
-      "evt.ugarit.yada-archive"
+      "evt.ugarit.yada-archive",
+      "evt.road.people.passing-messenger",
+      "evt.road.wreckage.dying-courier",
+      "evt.road.wreckage.dead-merchant"
     ],
     "dialogues": [
       "dlg.act1.curtain",
@@ -398,6 +408,9 @@
       "dlg.emar.belessunu.temple",
       "dlg.emar.dagan-belu.gate",
       "dlg.emar.shaggar-abu.market",
+      "dlg.emar.temple-count",
+      "dlg.emar.temple-count.refused",
+      "dlg.emar.temple-count.settled",
       "dlg.hattusa.kupanta",
       "dlg.hattusa.kupanta.again",
       "dlg.journey.exhaustion",
@@ -420,10 +433,12 @@
       "dlg.rhodes.iason.again",
       "dlg.road.ambush",
       "dlg.road.cargo",
+      "dlg.road.departure",
       "dlg.road.enforcer",
       "dlg.road.faction-boat.enforcer-galley",
       "dlg.road.faction-boat.tribute-hull",
       "dlg.road.faction-boat.war-boat",
+      "dlg.road.merchant",
       "dlg.road.patrol.approach-search",
       "dlg.road.patrol.coast-hail",
       "dlg.road.patrol.river-warden",
@@ -459,20 +474,17 @@
       "dlg.ugarit.mystery",
       "dlg.ugarit.night-watch",
       "dlg.ugarit.refugee-ask",
+      "dlg.ugarit.shipti-brother",
       "dlg.ugarit.sibtu.arc",
       "dlg.ugarit.sibtu.ask",
       "dlg.ugarit.sibtu.refused",
-      "dlg.ugarit.shipti-brother",
       "dlg.ugarit.sibtu.settled",
       "dlg.ugarit.temple.hymn-short",
       "dlg.ugarit.temple.omen",
       "dlg.ugarit.tiro.passage",
       "dlg.ugarit.water-line",
       "dlg.ugarit.yada.archive",
-      "dlg.ugarit.yada.lesson",
-      "dlg.emar.temple-count",
-      "dlg.emar.temple-count.settled",
-      "dlg.emar.temple-count.refused"
+      "dlg.ugarit.yada.lesson"
     ],
     "journal": [
       "journal.act1.curtain-people",
@@ -557,6 +569,7 @@
       "codex.emar"
     ],
     "contracts": [
+      "contract.road.mule-train-copper",
       "contract.byblos.cedar-road",
       "contract.cyprus.copper-buyer",
       "contract.cyprus.tin-ada",
@@ -567,7 +580,8 @@
       "contract.ugarit.grain-palace",
       "contract.ugarit.grain-share",
       "contract.ugarit.letter-shipti",
-      "contract.emar.feast-measure"
+      "contract.emar.feast-measure",
+      "contract.road.courier-tablet"
     ],
     "families": ["family.cyprus.smithy", "family.cyprus.shipti", "family.ugarit.amnit"],
     "arcs": [
@@ -584,9 +598,10 @@
     "crimes": ["crime.ugarit.market-steal", "crime.levant.road-rob", "crime.levant.night-murder"],
     "conflicts": [
       "conflict.road.bandits",
+      "conflict.road.mule-train",
       "conflict.ugarit.guards",
       "conflict.wild.lion",
-      "crossing.halys"
+      "crossing.orontes"
     ],
     "wilds": ["wild.canyon", "wild.cave", "wild.forest", "wild.mountain", "wild.ruin", "wild.tomb"],
     "honors": [

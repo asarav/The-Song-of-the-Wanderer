@@ -136,6 +136,10 @@
     {
       "event": "evt.road.faction-boat.enforcer-galley",
       "weight": 2
+    },
+    {
+      "event": "evt.road.people.passing-messenger",
+      "weight": 0.06
     }
   ],
   "encountersPerJourney": {

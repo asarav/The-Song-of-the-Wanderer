@@ -38,7 +38,7 @@
       ]
     },
     "floating-cargo": {
-      "text": "Bales of goods float ahead of the boat, still lashed two by two. The ropes are good and the knots are someone's work. There is no ship in sight. The master watches them and waits for you to say something, which is its own kind of question.",
+      "text": "Bales of goods float ahead of the boat, still lashed two by two. The ropes are good and the knots are someone's work. There is no ship in sight. The master watches them and waits for you to say something.",
       "beatArt": ["art.travel.two-boats"],
       "choices": [
         {
@@ -137,6 +137,116 @@
           "next": null,
           "id": "wreckage-back-place-oar",
           "intent": "reveal"
+        }
+      ]
+    },
+    "dying-courier": {
+      "text": "A raft has come in against the rocks, and a man is lying on it with one arm over the side. He is still breathing. There is a sealed tablet under his belt with the cord still on it, and a paddle he did not have the strength to use lying across his legs.\n\nWhen you come close he opens his eyes and says the name of the man the tablet is for, twice, in case you are the kind of person who forgets.",
+      "beatArt": ["art.travel.wreckage", "art.travel.passenger"],
+      "choices": [
+        {
+          "text": "Take the tablet and swear to carry it.",
+          "next": null,
+          "id": "dying-courier-take-tablet",
+          "intent": "help",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.road.courier-tablet"
+              }
+            },
+            {
+              "deed": {
+                "id": "deed.courier-promise",
+                "kind": "helped",
+                "subject": "the tablet on the raft",
+                "witnesses": []
+              }
+            }
+          ],
+          "outcome": "He lets go of the cord and closes his eyes. The tablet is heavier in your hand than it was under his belt."
+        },
+        {
+          "text": "Sit with him until he stops.",
+          "next": null,
+          "id": "dying-courier-sit",
+          "intent": "cost",
+          "effects": [
+            {
+              "advanceTime": {
+                "days": 1
+              }
+            },
+            {
+              "deed": {
+                "id": "deed.courier-watched",
+                "kind": "preserved",
+                "subject": "the courier on the raft",
+                "witnesses": []
+              }
+            }
+          ],
+          "outcome": "The crew wait and say nothing about the day it costs them. By evening the raft is only a raft, and the tablet goes into the water with him."
+        },
+        {
+          "text": "Leave him and keep the boat on its course.",
+          "next": null,
+          "id": "dying-courier-leave",
+          "intent": "refuse",
+          "outcome": "You tell the master to keep the boat off the rocks. The man on the raft does not call after you."
+        }
+      ]
+    },
+    "dead-merchant": {
+      "text": "The tide has gone out of the cove and left what it was carrying: four bales of cloth, one jar still whole, and a rope running from the bales into the shallows.\n\nThe rope ends at a man face down in the water with his hand still on it. The gulls have been at him. Nobody has been here before you, or the bales would be gone.",
+      "beatArt": ["art.travel.cargo-lashing", "art.travel.wet-rope"],
+      "choices": [
+        {
+          "text": "Cut the bales loose and take them.",
+          "next": null,
+          "id": "dead-merchant-take-bales",
+          "intent": "bargain",
+          "effects": [
+            {
+              "items": {
+                "item": "good.textile",
+                "quantity": 1
+              }
+            },
+            {
+              "deed": {
+                "id": "deed.looted-drowned-merchant",
+                "kind": "stole",
+                "subject": "good.textile",
+                "witnesses": []
+              }
+            }
+          ],
+          "outcome": "The cloth comes away wet and heavy. You do not look at his face while you do it, and you are aware of not looking."
+        },
+        {
+          "text": "Cover him with a bale and leave the load.",
+          "next": null,
+          "id": "dead-merchant-cover-him",
+          "intent": "help",
+          "effects": [
+            {
+              "deed": {
+                "id": "deed.covered-the-drowned",
+                "kind": "preserved",
+                "subject": "the drowned merchant",
+                "witnesses": []
+              }
+            }
+          ],
+          "outcome": "You roll one bale over him and weight it with stones. The rest stays where the water put it."
+        },
+        {
+          "text": "Leave the cove as you found it.",
+          "next": null,
+          "id": "dead-merchant-leave",
+          "intent": "deflect",
+          "outcome": "You go back to the boat and say nothing about the cove. The crew do not ask."
         }
       ]
     }

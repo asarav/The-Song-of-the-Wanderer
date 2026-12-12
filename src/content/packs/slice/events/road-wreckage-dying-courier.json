@@ -1,0 +1,46 @@
+{
+  "id": "evt.road.wreckage.dying-courier",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The tablet on the raft",
+  "description": "A courier lies on a raft against the rocks with a sealed tablet under his belt.",
+  "archetype": "archetype.wreckage",
+  "variant": "dying-courier",
+  "ground": ["coast", "open-water", "approach"],
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "contractStatus": {
+            "contract": "contract.road.courier-tablet",
+            "status": "open"
+          }
+        }
+      },
+      {
+        "not": {
+          "contractStatus": {
+            "contract": "contract.road.courier-tablet",
+            "status": "completed"
+          }
+        }
+      }
+    ]
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 45,
+  "pool": "road",
+  "tags": ["sea", "word", "hurt"],
+  "scene": "dlg.road.wreckage",
+  "sceneNode": "dying-courier",
+  "place": "anywhere",
+  "placeReason": "A raft can come ashore on any sea leg of a crossing.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "A wreck survivor with a sealed tablet is invented; sea courier traffic and sealed messages are documented in general terms."
+  }
+}

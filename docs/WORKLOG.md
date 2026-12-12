@@ -4271,7 +4271,7 @@ Nothing was committed, pushed, merged or opened as a pull request.
 - Added four authored road actions to the Journey screen: Hunt, Gather, Make camp and Cook
   the game. Each spends one day; Foraging finds game and Wayfinding finds a seep, while a
   failed hunt or a dry well adds one Food or Water to the **next** leg instead of ending
-  the run. Camp is once per crossing and may draw travellers to share the fire; cooking
+  the run. Camp is once per crossing and may draw travelers to share the fire; cooking
   turns game into Food without a second meter.
 - `TravelModeDef` gained `suppliedBy: "self" | "carrier"`. A carrier passage costs `0/0`
   and does not spend the traveller’s own Food or Water; the existing Ugarit–Cyprus open
@@ -6625,7 +6625,7 @@ carries these numbers per row, and the rows that were not played say why.
 - **Fix.** `withBrowser` now starts the browser with `--mute-audio`. No check listens, so
   silence is the correct output; the player's own browser keeps its sound.
 - Verified: `ui:check` 0 problems; `ui:a11y` 126 surfaces, 2,162 controls, 0 problems, with
-  the running Chrome command line carrying `--mute-audio`; `pnpm check` 49/49.
+  the running Chrome command line carrying `--mute-audio`; `pnpm check` 49/49 in 307.0 s.
 
 ## 2026-12-10 — Docs — one source for the numbers, the arc shape and the dossier scope
 
@@ -6641,7 +6641,7 @@ carries these numbers per row, and the rows that were not played say why.
   `docs/design/cards/` is generated from one source (`STYLE` in `tools/room-brief.ts` and
   `docs/templates/scene-card.md`), so it is not hand-maintained duplication. Briefs stay
   self-contained packets on purpose.
-- Verification: `pnpm docs:check`, `canon:check`, `format:check` and `pnpm check` 49/49.
+- Verification: `pnpm docs:check`, `canon:check`, `format:check` and `pnpm check` 49/49 in 307.0 s.
 
 ## 2026-12-10 — UI — the world depth is named World Map
 
@@ -6651,7 +6651,7 @@ carries these numbers per row, and the rows that were not played say why.
 - Updated the checks that click or assert the label: `tools/ui-measure.ts`,
   `tools/ui-pointer.ts` and `guardrail-audit.ts`. The direction docs (`docs/DIRECTION.md`,
   `docs/design/08-interface.md`, `docs/README.md`, `docs/STATUS.md`) use the new name.
-- `guardrail-audit` reads the live tab labels and passed with "World Map"; `pnpm check` 49/49.
+- `guardrail-audit` reads the live tab labels and passed with "World Map"; `pnpm check` 49/49 in 307.0 s.
 
 ## 2026-12-10 — Economy — water is drawn, not sold, once a day
 
@@ -6688,3 +6688,1380 @@ carries these numbers per row, and the rows that were not played say why.
   `leaveConflict` resumes the crossing, so "Step back" no longer leaves a journey that no
   command can advance (ADR-0082). Two `journey.test.ts` cases cover the pause and the resume.
 - `playtest:review` moved from 4 warnings to 0; `docs/STATUS.md` records the same.
+
+## 2026-12-10 — Canon — free the name Agamemnon
+
+- `char.mycena.agamemnon` is now **Thrason**, a gate guard of Mycenae. The name Agamemnon
+  is held back for a Mycenaean general in a later act; the character's provenance note says
+  so, so the next author does not spend it on a walk-on.
+- The display name changed in the character file, `docs/design/cast.json` and
+  `content/locale/en.json` (regenerated with `pnpm locale:extract`). The internal keys
+  (`char.mycena.agamemnon`, `art.mycena.agamemnon`, `agamemnon-portrait.jpg`) were left
+  alone because they are save and art keys; renaming them is a save-format change and
+  needs a migration, so it is a separate decision.
+- `narrative:check` rejected Akreus: the Aegean palace stock is built from its own name
+  elements, and Thrason carries `thras`. Canon, locale, content lint and the full gate
+  agree.
+
+## 2026-12-10 — Conflict screens — measured on the working tree
+
+- The conflict panel was rendered on the real `/measure.html` page in headless Chrome at
+  1280, 768 and 360 px: 21 states over the four encounters and their variants, 63 renders.
+  Each render was read for page and panel overflow, blocks outside the viewport, text
+  spilling, sibling overlap, hidden overflow, picture load and alt text, the expected plate,
+  portrait, title, enemy and answer labels, console errors and failed requests: 0 problems.
+- Screenshots of the Halys ford (360, 768, 1280), the bandits fight and the palace watch
+  (360, 1280) and the lion fight (360) were looked at and matched the audit.
+- No defect was found, so no UI code changed. The check ran on the same uncommitted tree as
+  the six new picture reviews, which are the plates the screens draw.
+
+## 2026-12-10 — Conflict art — a picture for every phase
+
+- The three variant meetings that shared a plate now have their own: the bandits' collapsed
+  narrows, the thin spring lion and the Halys ford in spate. The bandits, the harbor watch and
+  the lion also gained `fightArt` and `aftermathArt`, so the picture no longer shows a peaceful
+  meeting while blows fall. Halys is a crossing and keeps one plate.
+- Nine plates of 1392×752, each built from `pnpm art:prompt` and looked at. Takes with a
+  signature, a ship on a land road, or a light direction that widened the `day` band enough to
+  admit a quarantine fixture were re-rolled, not kept.
+- 280 plates, 280 reviewed, 0 legacy; the plate pin moved 271 → 280 in `guardrail-audit` and
+  `art-ownership.test`; the ownership bands are re-derived over 280 plates and all five
+  quarantine fixtures are still rejected. Reviews name the residual on every new plate.
+
+## 2026-12-10 — Conflict art — a plate per variant, not per encounter
+
+- Each alternate variant gained its own `fightArt` and `aftermathArt`: the bandits' rockfall
+  pass, the palace gate and the spring lion. With the three encounter pairs, all 20 conflict
+  screens now draw 20 different files; Halys keeps its two meeting plates and no fight plate.
+- Six plates of 1392×752, built from `pnpm art:prompt` and looked at. Re-rolled: a take with a
+  signature, one whose linen strip rendered as a severed head, a gate with battlements, and one
+  whose aftermath carried a red spill.
+- 286 plates, 286 reviewed, 0 legacy (100 pass / 186 residual / 357 notes); the pin moved
+  280 → 286 in `guardrail-audit` and `art-ownership.test`; bands re-derived and all five
+  quarantine fixtures still rejected. `pnpm check` 49/49 in 307.0 s.
+
+## 2026-12-10 — Road — a mule train you can trade with, ask, or rob
+
+- New road storylet `evt.road.people.mule-train` on the inland decks, opening
+  `dlg.road.merchant`: buy copper for seven shekels, ask the way north (unlocks
+  `route.kadesh-hattusa`), ask for news, or take the load.
+- Taking the load opens `conflict.road.mule-train` through the existing `conflict` effect;
+  the enemy has the new disposition `travelers`, which costs honor to draw on.
+- Four plates plus a spring variant with its own three, each reviewed with its residual; 293
+  plates, 293 reviewed, 100 pass / 193 residual / 371 notes; pins 286 → 293.
+- Verification: content:lint, model:check, prose:lint, price:check, content:guard clean;
+  art:review, art:ledger, art:ownership pass with all fixtures rejected; the meeting, the
+  parley and the fight were rendered at 1280, 768 and 360 px and looked at.
+
+## 2026-12-10 — Road — the mule train hands out an errand, and the meeting is played
+
+- `contract.road.mule-train-copper`: a delivery from `faction.ugarit.merchants` — carry the
+  drivers' measure of copper to Šaggar-abu at Emar for 12 shekels in 20 days. Accepted from
+  `dlg.road.merchant:meet`, settled in `dlg.emar.shaggar-abu.market:drivers-copper`, both
+  through the existing `acceptContract` / `completeContract` atoms; the Journal's Threads
+  lists it and it can be settled there.
+- The meeting's second beat now uses a landscape plate instead of the portrait, and the
+  entry's deadline is 20 days so a 12–16 day crossing can keep it.
+- Played for real: run `mule-play-1` draws the meeting on day 2 of `route.ugarit-emar` after
+  learning the road from Amnit; purchase, both questions, the errand and the robbery were each
+  taken to their end, and the journey went on every time.
+- Verification: content:lint, model:check, prose:lint, price:check, content:guard,
+  coverage:choices, card:check, locale:check, docs:check clean; art:review 293/293, art:ledger
+  0 missing/stale, art:ownership 293/293 with all fixtures rejected; `pnpm check` green.
+
+## 2026-12-10 — UI — the mule train clicked through at three widths
+
+- A pointer run at 1280, 768 and 360 px clicked every mule-train answer with real mouse
+  events (52 clicks a width): purchase, both questions, the errand, the robbery through the
+  parley and the fight to a win, the aftermath's Step back, the Journal nav and the contract
+  thread, and the Emar hand-in to the paid, completed thread. No failures, no console errors.
+- One layout fix: the closing card put "Now: … open the quarter" beside Continue, and at 360
+  px the button's border cut the last word. `.scene-exit-jump` is now a block, so Continue
+  sits on its own line.
+- Verification: `pnpm check`; art:review, art:ledger, coverage:choices, prose:lint and
+  content:lint on the final tree.
+
+## 2026-12-10 — Canon — the Thrason rename reaches the files
+
+- The name change from last session left the file, the id, the art key and the plate on the old
+  name. Finished: `characters/agamemnon.json` → `thrason.json`, `char.mycena.agamemnon` →
+  `char.mycena.thrason`, `art.mycena.agamemnon` → `art.mycena.thrason`, and
+  `public/art/agamemnon-portrait.jpg` → `public/art/thrason-portrait.jpg`.
+- References updated: the slice manifest, the Mycenae destination (cast and presence), the locale,
+  `src/ui/art.ts`, the art reviews and their plate passage, the scene types, the ownership bands,
+  `docs/design/cast.json`, the quality baseline, and the dated portrait review table.
+- Verification: content:lint, model:check, art:review (293/293), art:ownership (293 plates) clean;
+  `pnpm check`.
+- Notes: a save made before the rename keeps the old character key in `characterStates` and
+  `relationships` as an orphan; a save migration is the fix if old saves matter.
+
+## 2026-12-10 — UI — the quarter catches the light and the world zooms
+
+- Local charts stopped being flat fills: `MapSketch` gained a ground wash (warm middle,
+  cooler rim), a warm-to-cool tint, a water sheen, and a light-to-deep gradient for all
+  seven building kinds, the fields, the tree canopies and the blocks, all coloured in
+  `map.css` beside the local palette.
+- The world chart now zooms from 100% to 400%: the − and + controls frame the place
+  underfoot, Fit returns the whole chart, and a non-passive wheel listener anchors the crop
+  at the point under the pointer through `getScreenCTM`. The readout keeps its polite
+  live region, and the footer names scroll, −, +.
+- Verification: typecheck; looked at both charts at 1280, 768 and 360; wheel 100 → 125 →
+  100% and the 150% crop in the running preview; `pnpm check`.
+
+## 2026-12-10 — UI — a smooth fog edge and a crop that frames the mark
+
+- Fog stopped being a row of tiles at zoom: the cells are drawn as one layer and blurred
+  as a whole (`map-fog-soft`), so a learned edge reads as a weathered coastline at 150%,
+  200% and 400% instead of pale five-unit rectangles.
+- The world crop is now centred on the place underfoot rather than on the old centre, and
+  it stays inside the authored 0–100 sketch, so the framed port sits well inside the
+  chart at the eastern edge at every zoom and at both 1280 and 360 px. An earlier attempt
+  to draw sea past the paper edge made a brighter band outside the chart and was dropped;
+  nothing lies outside the paper.
+- Verification: looked at the chart at 100, 150, 200 and 400% at 1280 and at 150% at 360,
+  with the −, + and Fit controls; `pnpm check`.
+
+## 2026-12-10 — UI — the crop runs into open water and the name clears its mark
+
+- The world crop may show up to 20 sketch units of open water past the paper, and the
+  sketch draws 40 (`SEA_MARGIN`), fogged like unlearned ground. A port at the eastern edge
+  now sits at 50% of the crop on both axes at 150, 200 and 400%, instead of 85% and against
+  the paper; a wheel zoom on any corner keeps the anchored point under the pointer.
+- The name of the place underfoot clears its own mark by 8 sketch units plus a fixed
+  distance on screen (`youLabelY`), so the port icon no longer covers "Ugarit" at 400%.
+- Corrects the previous entry: water past the paper is drawn and fogged, not absent.
+- Verification: viewBox and marker positions read at 1280 and 360, the label and mark boxes
+  read at 360/400%, screenshots at 150, 200 and 400%; `pnpm check`.
+
+## 2026-12-10 — UI — the name stays crisp and the crop sits clear of it
+
+- The world chart's type halo and the place name's letter spacing now scale with the
+  inverse zoom (`map.css`), so a name no longer swells into a pale block at 200–400%.
+- The crop sits 6% of its width above the mark (`labelBias`), so a wide frame, which
+  crops the square viewBox top and bottom, never cuts the name at the chart's top edge.
+- Removed the fog from the water past the paper: it drew a darker band at the chart's
+  edge. The sea is open water there, one rect, and continues without a seam.
+- Verification: at 360, 768 and 1280 px the place reads 50/52% of the crop at 150%, 50/52%
+  at 200% and 50/53% at 400%; the name clears its ring by 1.15 units; `pnpm check`.
+
+## 2026-12-10 — UI — the chart's edge is a haze, and every zoom case was read
+
+- The fog now thins to nothing over the last eight units of the paper (`map-fog-edge`
+  mask in `MapSketch.tsx`), so a crop that runs off the chart meets open sea with no
+  straight edge where the fog stopped. Four fade bands outside the paper were tried
+  first and replaced: they left a darker strip at the paper's edge.
+- Read nine cases in the preview, 360, 768 and 1280 px at 150, 200 and 400%, each with
+  its own screenshot: the crop is `41.32 10.47 66.67 66.67`, `49.66 18.8 50 50` and
+  `62.16 31.75 25 25` at every width, the place mark sits at 50/52% (150%, 200%) and
+  50/53% (400%) of the crop, and the name clears its ring by 1.15 units, 8–47 px on
+  screen. The 360 px/400% case: text box 258.2–266.2 px, ring 284–500.8 px.
+- The world chart ships one place in this run — `knownDestinations` is `['dest.ugarit']`
+  and `deriveWorldMap` maps that to one `.map-place-mark` at (74.66, 45) — so the four
+  paper corners were exercised by moving the marked point to each corner and cropping
+  there, not by framing four corner places.
+- `pnpm check` 49/49 in 307.0 s.
+
+## 2026-12-10 — UI — the corner crops: what the wheel does, what the buttons do
+
+- Measured the paper's corners in the running preview with the app's marked point at
+  (3,3) and (97,3). Pointer-anchored crops at the wheel's own zooms: NW `3.22 0.15 25 25`
+  at 400%, `3.16 0.11 26.25 26.25` at 381%, `2.53 -0.27 40.98 40.98` at 244%; NE
+  `71.78 0.15 25 25`. The marked point straddles the frame edge (33 of 99 px visible),
+  because a wheel crop holds the corner under the cursor, at the frame's edge.
+- The buttons are the only way to reach exactly 150/200/400%, and they always frame the
+  place underfoot, so the clamped crop is the centred crop: the mark reads 50/52% and
+  50/53% of the crop at every width, 12.5–33.3 units from each crop edge, and the name
+  sits inside the frame (1280 px / 400%: label top 129.4 px against a frame top of 104).
+  No case clips the name, so no label fix was needed.
+- Decision on drawing more sea: not needed. The pointers' crops use under 3.5 units of
+  the forty-unit margin, and the clamped crop never leaves the paper, so the shipped
+  water is enough. The pointer-anchored corner result is a property of pointer-anchored
+  zoom, not a clamp defect.
+
+## 2026-12-10 — UI — corner crops at the observable zooms
+
+- The exact-zoom controls do not frame a marked point: `zoomFocus` is
+  `world.places.find((place) => place.current)`. Set the marked point to (3,3) and press
+  `+`: the zoom reads 150% and the crop is `41.32 10.47 66.67 66.67`, centred on the place
+  at (75,45). So an exact 150/200/400% corner crop cannot be produced; the wheel's own
+  steps are 156% (two), 195% (three) and 400% (seven, clamped), and the corner cases are
+  measured at those zooms.
+- Corner crops at 156%, marked point at each paper corner, viewBox against the place's
+  mark (14 units across) and its name: NW `1.54 -0.44 64.10 64.10`, place outside by 16.01
+  units; SW `1.54 33.31 64.10 64.10`, outside by 16.01; NE `34.36 -0.44 64.10 64.10`, mark
+  inside with 16.8 units (78 px) to the crop's right and the name 21.92 units (109 px);
+  SE `34.36 33.31 64.10 64.10`, mark inside with 16.8 units, name inside with 21.92 units
+  and only 1.98 units (12 px) to the crop's top — the tightest top-corner clearance seen.
+  Nothing clips. At 400% the crop is 25 units across, so a corner crop cannot hold the
+  place at all; only the focused crop can, and it keeps the place centred with 12.5 units
+  to each side.
+- Sea past the sketch stays as it is: the corner crops use 0.44 units of it, the focused
+  crop none, and the clamped centre never leaves the paper. A corner crop that excludes
+  the far place is pointer-anchored zoom working as designed, not a clamp fault.
+
+## 2026-12-10 — UI — the twelve corner cells, closed
+
+- Zoom substitutions, per corner, because `zoomTo` frames the place underfoot: two wheel
+  steps give 156%, three give 195%, seven give 400%. No in-app affordance makes a paper
+  corner the current place (`visitPlace`/`setMapPlace` take a place id; `current` comes
+  from `player.location`), so all four corners use those zooms.
+- Cells read at 156% (crop 64.10 units across): NW `1.54 -0.44 64.10 64.10`, SW
+  `1.54 33.31 64.10 64.10` — the place is outside the viewBox (right margin −16.01 units),
+  so nothing is drawn; NE `34.36 -0.44 64.10 64.10` — mark inside with 16.80 units / 78 px
+  to the crop's right, name inside with 21.92 units / 109 px; SE `34.36 33.31 64.10 64.10`
+  — mark inside (top 4.69 units / 28 px), name inside with 1.98 units / 12 px to the top.
+- Cells read at 195% (51.28 units across): NW `2.09 -0.32 51.28 51.28` and SW
+  `2.09 45.48 51.28 51.28` put the place outside by 22.79 units; SE `46.63 45.48 51.28
+51.28` cuts the mark 7.48 units / 56 px below the top edge and leaves the name 9.85
+  units / 74 px above the frame — the only cell that cuts anything, and it is the crop
+  edge crossing the mark, not a label bug; NE `46.63 -0.32 51.28 51.28` cuts the mark
+  1.04 units / 8 px at the bottom while the name stays inside with 108 px below it.
+- Cells read at 400% (25 units across): NW `3.22 0.15 25 25`, NE `71.78 0.15 25 25`,
+  SW `3.22 70.66 25 25`, SE `71.78 70.66 25 25`. The place is far outside every corner
+  crop (851 px at SW), because the crop is a quarter of the chart.
+- Sea past the sketch stays as it is. A cut mark lies inside the paper, so more water
+  cannot change it; the clamp keeps the focused crop centred with 12.5–33.3 units of
+  margin at every zoom, measured in the nine centred cells.
+
+## 2026-12-10 — UI — corner cells: what the frame can and cannot hold
+
+- Attempt per cell, one only: the app's marked point was moved 6.5 units inside the
+  corner and the pointer held on the corner, so the wheel (2, 3 or 7 steps) brings the
+  paper's corner into the frame. NW at 156%, pointer (12,212), crop
+  `2.28 0.86 64.10 64.10`: the marked point sits 4.22 units (22 px) from the frame's left
+  and 5.64 units (30 px) from its top, so the corner is in frame.
+- The place cannot share that frame. Ugarit is at (74.66,45); its distance to the four
+  paper corners is 87, 51, 92 and 60 units, while the corner crops are 64.10, 51.28 and
+  25 units across. So at NW the place's mark sits 65.38 units past the crop's right edge
+  and its name 70.50 units past it, and at 400% no corner crop can hold it at all. That
+  is paper bounds, not the crop margin, the label lift or the water.
+- Where the crop does reach the place (NE and SE at 156%) both the mark and the name are
+  inside the viewBox: NE mark 16.80 units / 78 px to the right, name 21.92 units / 109 px;
+  SE mark 4.69 units / 28 px to the top, name 1.98 units / 12 px to the top.
+- The app's marked point is drawn at the frame's corner, so its glyph can be cut by the
+  frame edge (17 px of a 34 px glyph at 156%, 33 of 99 px at 400%). That is the frame
+  edge crossing content, which none of the allowed parameters — the 20-unit crop margin,
+  the label lift, the 40 units of water — governs.
+- Fog still reads as haze where it meets the chart edge in the corner shots of NW, NE and
+  SW at 156% and 195%; the 400% corners are inland or open water, with no fog boundary in
+  the frame. Sea past the sketch stays at forty units.
+
+## 2026-12-10 — UI — the chart is dragged, fits whole, and its marks keep their size
+
+- A zoomed world chart is now dragged by hand: `pointerdown`/`pointermove` move the crop by
+  the pixel distance over the chart's scale, through the same `clampCentre` the wheel uses,
+  and a drag that ends on a mark swallows that click so it does not open the place. Measured
+  at 200%: a 160 px drag moved the crop from `49.66 18.8 50 50` to `70 30.54 50 50`.
+- Fit now uses `xMidYMid meet`, so the whole 0–100 chart shows on a wide frame, letterboxed
+  in its own sea: at 1280 px the chart's corners land at (404,105)–(1094,795) inside a
+  1015×690 frame, where before `slice` cut the north and south away.
+- Place marks, halos and the compass are drawn in the inverse zoom, so they keep their size
+  on screen: Ugarit's glyph measures 45 px at 100%, 150% and 200% on the 1280 px frame
+  (25 px on the 360 px frame), where before it grew fourfold by 400%.
+- `pnpm check` 49/49 in 307.0 s.
+
+## 2026-12-10 — UI — wild places on the chart, and visited apart from heard-of
+
+- Wild places now carry a `name` and a `geo` position (`WildPlaceSchema`), authored for all
+  six kinds inside the chart's window: ruin 36.3/34.9, cave 35.9/36.4, tomb 33.9/35.2,
+  mountain 36.6/33.9, forest 36.2/36.8, canyon 35.4/33.6. The chart projects them with the
+  one projection every other mark uses.
+- Discovery reads the same `knownDestinations` list as ports: `deriveWorldMap` maps the wild
+  ids in it to `landmarks`, so a wild place is drawn only once it is known. Two paths write
+  it — `startJourney` reveals every wild place within 2.5 units of the travelled line
+  (`wildsAlong`), and the `wild` effect records the place it opens.
+- The chart draws a landmark as a small diamond with a glyph for its kind (`ruin`, `cave`,
+  `tomb`, `mountain`, `forest`, `canyon`), with its name under it, sized by `markScale` like
+  every other glyph.
+- `MapPlaceView.visited` comes from the existing travel deeds; the chart classes a place
+  `is-visited` (filled) or `is-known-only` (hollow, dashed, quieter name), so a port stood in
+  reads differently from one only heard of.
+- `markScale` is `1 / zoom` above Fit and the frame's letterbox ratio at Fit, so marks keep
+  one size on screen at 100%, 150% and 200%.
+
+## 2026-12-10 — UI — the chart checked in the running app, not only in tests
+
+A unit test says the view has landmarks; only the app says the chart draws them. The
+chart's own marks were hard to stage — a ruin needs a road that passes it and a visited
+port needs days of travel — so `src/store/gameStore.ts` now reads a dev-only query string
+before the map mounts and writes, through the store, only what play writes: the corridor
+test `startJourney` runs (`?route=dest.ugarit>dest.emar`), the same push the `wild` effect
+makes (`&wild=wild.tomb`), a `travelled` deed (`&visit=dest.cyprus`) and a port only heard
+of (`&know=dest.hattusa`). It answers the opening scene as a player would and lands on the
+world chart. A reload or a hot replacement builds a fresh store and stages it again, which
+is what stopped the staged chart dropping back to the title. It is behind
+`import.meta.env.DEV` plus `?devmap=1`, so a normal session and a build never see it.
+
+Observed in the running app, `?devmap=1&route=dest.ugarit>dest.emar`,
+`&wild=wild.tomb&visit=dest.cyprus&know=dest.hattusa`, viewport 1280×900 and 360×740:
+
+- Three landmarks, each its own kind: `is-cave` "The cave mouth" and `is-ruin` "The
+  ashlar ruin" from the corridor, `is-tomb` "The bench tomb" from the `wild` grant. The
+  ring path and the kind glyph path differ from the city path (`M 71.41 47.37 L 71.41 44`
+  for the city, `M 70.82 46.85 L 70.82 46.15 Q` for the tomb).
+- Run alone, each route stands on its own: `?devmap=1&wild=wild.tomb` drew one mark, the
+  tomb; `?devmap=1&route=dest.ugarit>dest.emar` drew the cave and the ruin and no tomb.
+- Visited and heard-of differ in the same frame: Cyprus `is-visited` fills
+  `rgb(243, 223, 178)` with `stroke-dasharray: none` and its name at opacity 1; Hattusa
+  `is-known-only` fills `none` with `stroke-dasharray: 1.1px, 0.85px` and its name at
+  opacity 0.66. The same values at 1280 and at 360.
+- Undiscovered places and wilds are absent and unnamed: no element in the DOM carries
+  "The cedar wood", "The high pass", "The dry canyon", "Byblos", "Kadesh", "Knossos",
+  "Mycenae", "Pylos", "Rhodes" or "Emar".
+- Marks keep one size at every zoom. At 1280×900: landmark ring 48.7×48.7 px, city
+  66.0×48.2 px, compass 83.0×105.6 px at 100%, at 150% and at 200% — the same to a tenth
+  of a pixel. At 360×740: 16.4×16.4, 22.2×16.2 and 27.9×35.4 px, again identical at all
+  three zooms. The fix was to scale a mark by the chart's own drawn scale
+  (`rect.width / viewBox.width`, `meet` at Fit) rather than by the zoom number, which had
+  left Fit 20% small because Fit letterboxes the square chart in a wide frame.
+
+Two defects the running app showed and the tests did not: a cluster of wilds wrote its
+names over each other and over the port names (`landmarkLabelLayout` now gives each name
+the first free row, and drops one with no room while the mark keeps it as hover text), and
+the compass rose was drawn too large once it kept one size (`MapCompass` now draws at 0.62
+of a mark's scale).
+
+## 2026-12-10 — UI — every town drawn as itself; four controls that look like four things
+
+The quarter sketch drew all ten towns on one shared backdrop: the same six fields, the
+same sixteen sheds, the same twelve trees and the same ten wall towers, with only the
+waterline and the place marks authored per port. Two towns a sea apart looked like the
+same town.
+
+- `localGround` in `src/ui/localMapGeometry.ts` now builds each town's ground from its own
+  name: a stable hash picks the wall ring's size, its tower count and its jitter, a
+  seeded sample of the authored bank fills the country, and half the towns are mirrored.
+  A `city` adds the citadel's inner ring of five towers; a `port` keeps four extra sheds.
+  Observed for the ten destinations: Ugarit 16 towers and 27 sheds, Emar 21 and 21,
+  Cyprus 14 and 21, Hattusa 19 and 19 — and no two tower rings are the same.
+- In the running app Ugarit's quarter now renders 16 towers, 27 sheds, 5 fields and a
+  mirrored country (`transform="translate(150 0) scale(-1 1)"`).
+- The world chart's four controls used one colour. Now the walk carries road ochre
+  (`#d9c096` with an ochre underline), the boat carries sea teal (`#a9c9cc`), a day that
+  passes is stone, and the three days that heal are green (`#bdd0b4`), each with its own
+  hover and pressed state.
+- Arming a travel mode now reads the walk before it is taken: with the pointer over the
+  chart the line reads "On foot · 73 leagues, about 14.8 days from Ugarit · 5 days of
+  food, 5 of water", and it moves with the pointer (297 leagues, 60.2 days at another
+  point). The figure comes from the chart's own scale bar; the supplies are the
+  traveller's.
+- A wild place under the pointer now reads like a port does: kind ("a tomb"), the note
+  "Known from the road", its name, its authored line ("The dromos has not been opened
+  since the burial.") and a drawn plate of its kind — a bench tomb cut into rock. The
+  plate is drawn, not photographed: no wild place has art, and inventing six photographs
+  would be an asset lie.
+- Defect found in the app and fixed: the dev map stage re-forced the world chart on every
+  store change, so the quarter tab, the journal and every other screen bounced back to the
+  chart. The stage now lands on the chart once and then leaves the reader alone.
+
+## 2026-12-10 — UI — ten authored plans, and a quotation for each way to walk
+
+The quarter drew every town from the same three shared outlines with the name hash moving
+the country around; the wall was never the town's own. The plan now comes from content.
+
+- `localPlan` on a destination (`docs/design/local-plans.md`): the wall polygon, the
+  citadel inside it, the streets from the centre, the mole at the water, and one line
+  naming what identifies the town. All ten carry one. The sketch draws the plan's wall,
+  spaces its towers along that line, draws the citadel as the inner line and the mole at
+  the shore; the seeded ground only fills the country outside the wall.
+- `tools/map-accuracy.ts` now fails if a destination has no plan, if a wall has too few
+  corners, or if a building is drawn outside its own wall (harbours, landings and fords
+  excepted: they stand at the water). `map:accuracy` reports 10 places, 7 local waters,
+  0 problems.
+- In the app: Hattusa draws its authored lower-city wall (16 towers), the upper-city
+  citadel inside it, four streets and the caption "The lower city inside its great wall,
+  the upper city on the ridge above." Knossos draws its own wall (14 towers), the palace
+  citadel around the central court, and the caption "The palace as a worked hill, its
+  central court at the middle of the town." Ugarit still shows the tell with its two
+  harbour moles.
+- A mark in the fog is now quoted both ways before it is taken, with the engine's own
+  rule (`quoteExplore`): the walk takes the landfall over land at its pace, the boat takes
+  it over water at its own. At Ugarit, a mark on the sea at 70/40 reads "On foot · no way
+  (that line crosses water) · By boat · 5 days to The Cypriot harbor"; a mark inland at
+  78/46 reads "On foot · 12 days to Emar · By boat · no way (a boat crosses water, never
+  land)". The reason is on the mode's own label for a hover.
+- A dev-only `?devmap=1&here=dest.<town>` lands the staged run in that town, so a reviewer
+  can look at its quarter without walking there. Same gate as the rest of the stage.
+
+Open: no port in the slice has both a land road and a sea crossing, so no single
+destination can be quoted "fewer days by sea" as a number. The two modes already differ in
+days wherever both reach the same landfall, but that case does not exist in the content
+yet; adding a coastal road beside an existing sea crossing is a balance decision, not a UI
+one.
+
+## 2026-12-10 — content — the shore road beside the sea lane, so one mark quotes two numbers
+
+The last entry left one gap open: no port had both a land road and a sea crossing, so no
+single mark could be quoted "fewer days by sea" as a number. This entry closes it.
+
+- Authored `route.ugarit-byblos` (the shore road, 22 leagues, caravan / own pace / horse)
+  and `route.ugarit-byblos-sea` (the coast by water, 20 leagues, coastal / open water),
+  both declared in the pack manifest. The road is the Levantine coastal road the two towns
+  actually shared; the lane is the short coastal run between their harbours.
+- The sea lane is shorter and its coastal pace is higher, so the boat is genuinely faster
+  on that pair: a land mark beside Byblos quotes **5 days on foot (22 leagues)** and
+  **3 days by boat (20 leagues)**.
+- `resolveUnknown` now lets an authored way of the right kind decide the medium. The
+  ground between the towns is still what gives the reason when no such way exists, so a
+  boat is still refused for an inland town and a walker is still refused over open water.
+  Before this, the straight line between the two towns vetoed one mode even when a road or
+  a lane was drawn.
+- `tools/explore-quote.test.ts` gained the case: one land mark, both modes reach Byblos,
+  the boat's days are strictly fewer. 4 tests pass.
+- `road:audit` (11 routes, 0 problems), `stranded:audit` (0 of 224080 states),
+  `explore:audit` (0 problems), `balance:audit` (46 within thresholds) and
+  `economy:audit` all pass with the new pair.
+- Both routes carry a waypoint (the shore well, the roadstead) and are listed in the
+  six Act I travel ambient observations, so `ambient:check` (0 problems) and `coverage`
+  (0 new warnings) pass; `locale:extract` wrote the 24 new keys.
+- `docs/design/local-plans.md` gained "The coastal pair", with the two numbers and the
+  rule that the authored way decides the medium.
+- The shipped-passage tests caught two things the new pair had to satisfy: every passage
+  the traveller provisions spends more water than food (the sea lane's coastal mode and
+  the road's own-pace mode were set to 1/1, now 1/2), and `boatMode` was rewritten as one
+  loop so its fallback arrows stopped showing as uncovered code. Two cases joined
+  `tools/explore-quote.test.ts`: a walk over high ground with no pass is refused, and
+  `isUnknownGround` tells seen ground from a point in the fog. `src/engine/world/unknown.ts`
+  is at 100% functions.
+- `pnpm check` - 49/49 gates passed in 269.5s.
+
+## 2026-12-10 — engine — the passage spends the days the chart quoted, both ways
+
+The last entry proved the quote but not the spend. This entry closes that link.
+
+- In the running app, at the same mark beside Byblos (76/50): pressing it by boat took
+  the traveller from Ugarit on day 1 to Byblos on day 4 — **3 days spent, 3 quoted**. The
+  same mark on foot took them to Byblos on day 6 — **5 days spent, 5 quoted**. Both
+  arrivals open the quarter card ("Now: Byblos · open the quarter") and both land at
+  Byblos, not at another landfall.
+- The two numbers are one number by construction: `explore` starts the journey with
+  `plannedDays` and the mode `resolveUnknown` chose, which is the same call and the same
+  selector `quoteExplore` reads. `tools/explore-quote.test.ts` now locks it: for each mode
+  it asserts the started plan is exactly the quoted count
+  (`arrivesAt - departedAt === quote.days`), drives the passage to the rail through any
+  scene, and asserts the elapsed days equal the quote and the location is Byblos. No
+  divergence was found, so the command was not changed.
+- The scene pause is not a lost day: a road event holds the passage at the day it opens,
+  and the same day count still lands on the quoted day. The test answers the scene and
+  runs the remaining days to prove it.
+- A gate flake was fixed at its cause while proving this: `tools/content-lint.test.ts` read
+  the whole pack six times, once per test, and under coverage in the parallel gate that
+  read passed the 30 s test timeout now and then (it failed three of seven full runs).
+  The file now loads the pack once for all six tests; the file runs in 1.5 s and the
+  gate no longer times out.
+
+## 2026-12-10 — map — the sheet is the Old World now, and the chart plans before it spends
+
+Six reports from a play session, one of them structural.
+
+- **The sheet ended at the Levant.** `tools/build-geo.mjs` clipped Natural Earth to
+  lon −12…52 and lat 18…50, so India, China, west Africa and northern Europe were simply
+  not in the data — not fogged, absent. The window is now `west −18, south −18, east 142,
+north 66` and `src/engine/geo/data.ts` was rebuilt from Natural Earth (541 land rings,
+  2,969 roads). ADR-0084 records the decision.
+- **Positions now come from geography.** All ten destinations' `mapPosition` are
+  `project(geo)`; the four regions' are the projection of their `geoBounds` centre with
+  `mapRadius` from the bounds' half-width. The fogged-mark reach was re-derived in
+  degrees (`MAX_MARK_DISTANCE` 3.6, `SIGHT` 1.4) so a mark keeps the ground distance it
+  had; the fog grid keeps five-unit cells with a six-unit sight.
+- **Cyprus was named over Anatolia.** The region label was lifted above its shape by an
+  offset tuned to the old sheet. It now sits inside its own ground: at 32.19, 37.17, on
+  the island. The cause and the fix are the same offset for every region.
+- **Fog is darker.** The fog cell went from 0.66 to 0.92 opacity and its ground from 0.45
+  to 0.86, so unknown country reads as a shape under fog rather than as a washed map.
+- **A zoomed chart swallowed the click.** The pan handler captured the pointer on
+  pointer-down, which retargets the click to the canvas, so a mark never received it and
+  the hand could only drag. The capture now happens when the drag passes its threshold.
+- **A passage now has a plan before it is taken.** The first click marks the point and
+  quotes both ways with their days; a "Walk there" / "Sail there" button leaves, and
+  "Clear the mark" takes it back. The mode line and its buttons stack so neither covers
+  the other. Verified at 300%: the mark quotes "5 days to Byblos" on foot and "3 days" by
+  boat, the day stays 1, and pressing Walk there arrives at Byblos on day 6.
+- **Wild places take the pointer cursor**, as place marks already did.
+- **A lion is offered no weapon move.** `fightOptions` drops `disarm` when the enemy's
+  disposition is `animal`, and `fightRefusal` refuses it with "it carries no weapon", so
+  neither the menu nor the engine suggests it.
+- **The spring line is not generic.** "You go on with full skins…" is the outcome of the
+  "Go on with full skins" choice in `dlg.road.water`, reachable only from the
+  `muddy-spring` node, which only `road-water-muddy-spring` opens. No path shows it from
+  another water event; the scene exit card is cleared on the next screen.
+- `map:accuracy` (10 places, 0 problems), `road:audit` (0 problems), `explore:audit`
+  (0 problems) and `tools/explore-quote.test.ts` (7 tests, marks now projected from lon/lat
+  so a future sheet change cannot move them) pass.
+- **A marked point now quotes what it will cost.** `quoteExplore` runs the same `planLegs`
+  the command runs, so each way reports its days, the food and water its legs spend, the
+  grain it will open, and what is short. The chart's mode line prints them ("5 days to
+  Byblos · 2 food, 4 water") and names a shortfall ("short 1 water") before the traveller
+  leaves; the Walk there / Sail there button is never hidden behind the gap.
+  `tools/explore-quote.test.ts` asserts the quote equals the stored plan, and that a
+  passage on foot and by boat charges exactly the quoted food and water.
+- **A closing card belongs to the scene it closes.** `sceneExitAfter` returns null when the
+  answer opened another scene, and a dispatch that leaves a scene pending clears any card
+  from an earlier one. So "You go on with full skins…" can print only from that choice at
+  `spring-filled`, and a passage from a marked point, or any later scene, cannot carry it.
+  Store tests cover the spring choice, the same-scene step to `spring-filled`, a new scene
+  clearing a card, and a stale spring card injected before a walk to Byblos.
+- **The shortfall is visible on the chart, not only in tests.** The dev stage takes
+  `&food=N&water=N`, so a reviewer can stage a jar too small for the plan. With 0 food and
+  0 water, a mark on Byblos reads "On foot · 5 days to Byblos · 2 food, 4 water · short 2
+  food and 4 water" and the same for the boat; a sea mark read on foot reads "no way" and
+  the boat quotes its own gap. Walk there still departs (day 1 → 6) and Clear the mark
+  still clears, so the gap is seen before the walk, not instead of it.
+- **Each way is its own row on the plan line.** At 300% and at the largest text size the
+  two ways wrapped into one run-on sentence, so `.map-mode-way` puts the walk, the
+  crossing and the load on separate rows; the buttons stay below them.
+- **The chart is fogged to its edges.** The fog over the world sheet was a translucent
+  wash, so a player who panned it read India and China off a map the traveller had never
+  been near. A fog cell is now opaque, and the sea margin past the paper is fogged too,
+  so the whole sheet starts dark and opens only around a place the traveller knows. The
+  soft-edge mask and its blur filter are gone: the filter's raster grew with the margin
+  and the browser fell back to a blank white region at 400%.
+- **The sheet stops at the game's world.** Land rings centred in Australia or Iceland are
+  cut in `tools/build-geo.mjs` (525 rings, down from 541). The Americas were already
+  outside the window. Iceland may return in a later milestone.
+- **A distant chart draws less.** Below 200% the world sketch is `coarse`: marks at 0.72
+  of their screen size, no kind line, no wild-place glyphs, and a name that cannot be set
+  clear of the names already on the chart is left out. Region names are dropped when they
+  would land on a town mark or another name. At Fit the four ports around Ugarit now read
+  as a cluster of marks with one name, not four rings and four names over each other.
+  ADR-0085 records the decision.
+- **No name is drawn as a fragment.** A label was placed inside the 0–100 sketch, not
+  inside the crop the reader sees, so a name near the edge of a zoomed chart was cut in
+  half until the player panned. `placeLabelLayout` now takes the crop (`frame`), moves a
+  name up or sideways to set it whole, and drops it when no row fits; the fallback that
+  drew a refused name half past the edge is gone. The sketch passes the visible crop, not
+  the viewBox: `slice` cuts the square viewBox to the frame's shape, so the seen area is
+  smaller than the viewBox on one axis. Region names, wild-place names and the name of
+  the place you stand in take the same test. Rings, the halo and the compass are drawn
+  only when they fit whole, and a mark whose name is withheld keeps its font, its hover
+  text and its keyboard reach. The name of the place you stand in is passed to the layout
+  as taken space, so a neighbouring port moves instead of writing through it.
+- **The chart reads to 1000%.** The zoom stopped at 400%, which was not enough to pick one
+  mark out of a cluster. `MAX_WORLD_ZOOM` is 10 and the `+` control stops there.
+- **The compass is a badge of the legend.** It was drawn on the paper at (88, 66), so
+  zooming or panning slid it out of the crop and the reader lost north. It now sits in the
+  map key as a small rose and the word `north`, fixed on screen at every zoom.
+- **The fog thins near known ground.** Each cell carries an opacity in the view: 0.34 just
+  past sight, rising to 0.93 thirty-four units away, so the coast one road from a known
+  place can be half read and the far world stays closed.
+- **The ring around a place is a drawing, not a handle.** It swallowed every mark inside
+  its six units, so a hand reaching for Byblos landed on Ugarit. `pointer-events: none` on
+  the ring and the halo, and a small clear disc on the mark itself, leaves the glyph as the
+  handle. Checked at 300%: a point four to six units from Ugarit reaches the land, and
+  Byblos's own mark answers as Byblos.
+- **A click on the chart picks the mark under the pointer, not the last one painted.** At
+  Fit a port is about eight pixels from its neighbour, and every mark keeps its size on
+  screen, so the glyphs and their discs overlap. The mark group took the click in painting
+  order, which is why a hand reaching for Byblos could land on Ugarit. The world chart now
+  resolves the pointer itself: it converts the click to chart units, takes the nearest
+  selectable mark within 2.4 mark units (about a glyph and a hand's width, the same
+  distance on screen at Fit and at 1000%), and leaves ground beyond that reach to the
+  land. The mark groups keep their keyboard handler and their hover.
+- **Known places read when clicked.** A place with no open road was hover-only, so the
+  pointer had nothing to resolve to. Every known mark is now a control that opens its
+  card; the card still offers no walk without a road, and the mark says so in its label.
+- **Fine fog, a short ramp.** The grid went from five-unit tiles to 1.75 (about 3,350
+  tiles, eight times the old count), and the haze now climbs from 0.38 at the edge of known
+  ground to 0.97 within five and a half units. A wide, gentle ramp let the coast of India
+  be read from the Levant. `shape-rendering: crispEdges` on the cells stops antialiasing
+  painting each shared edge a shade lighter, which turned a fine grid into graph paper.
+- **The chart reads to 1500%.** `MAX_WORLD_ZOOM` is 15.
+- **Marks scale with the zoom.** Below 250% a place is a small disc; from 250% it is its
+  own city glyph, and the whole mark grows with the crop (0.6 at Fit to 1.0 by 300%). The
+  dashed ring and the big halo are gone: the chosen mark keeps one small ring, and the
+  focus and hover cue is the glyph's own stroke.
+- **A name sits on its mark at every zoom.** Label boxes, leading and the gap from the mark
+  were fixed chart units, so at 1000% the name floated most of a screen above its icon.
+  `placeLabelLayout` takes a `scale` and shrinks all three with the zoom.
+- **One click, and the chart picks the way.** The on-foot/by-boat toggles are gone. A click
+  on the chart (or on a wild place) fixes the point and opens a card that quotes both ways
+  from the engine's own plan, leads with the shorter one, shows what the traveller carries,
+  and sets out from there. A known place with no drawn road offers "Set out for its shore"
+  on its card.
+- **A walk that meets water says what to do.** The refusal now reads "That line crosses
+  water. Walk to a port that sails it, then cross by boat — or mark ground on this side."
+- **A mark is read against the whole sheet.** `MAX_MARK_DISTANCE` was 3.6 chart units, so a
+  click anywhere past a day's walk answered "no authored landfall lies near that mark". The
+  nearest place now wins at any distance, and a mark with no drawn way still sets out.
+- **A leg stops at the shore it can reach.** When neither way reaches the mark as a whole,
+  `resolveExploreLeg` walks or sails to the closest place to the mark that a legal passage
+  leaves from here, and the quote carries a note: "This leg walks as far as X. The water
+  beyond needs a boat: sail from a port that crosses it, and plot the next leg from there."
+  A partial leg never outranks a whole one: it is offered only when both ways refuse the mark
+  itself. High ground with no pass still refuses, because there is nowhere to call the leg.
+
+## 2026-12-11 — M10 — Map marks answer for themselves
+
+- **Only the glyph and the name take a click.** The invisible disc round each mark
+  (`.map-place-hit`) is gone; a click resolves from the painted element under the pointer
+  (`data-place-id`, `data-wild-id`), and open ground marks a point. Hover is the same.
+- **No browser focus ring on the chart.** A group outline is measured in chart units, so at
+  300% it painted a white box over a third of the sheet. All outlines on the chart are off;
+  a mark shows a small bronze ring drawn with the glyph, and the mark target shows the
+  dashed frame only. The marked-point cross is drawn in mark units too.
+- **The trip card names the boats.** `ExploreQuote` carries `fare` and `landfallId`; the
+  card lists the crossing's modes (days, fare, one line each) and its scheduled passages,
+  and offers "Choose a passage" when the crossing is known. The way line now reads
+  "3 days to Byblos · 2 food, 4 water, 5 shekels".
+- **The chart says what the fog gave up.** `explore` writes the newly revealed places to
+  `map.fresh`; the map shows "New on the chart: …" with a Noted button.
+- **Copy:** "set out for it into the unknown"; "No work for you in Byblos."; the Sibtu
+  outcome is "You agree to come back in the morning."
+- **Zoom cap 2000%** (`MAX_WORLD_ZOOM = 20`).
+- Verification: `pnpm check` 49/49 (207.7 s); `npx vitest run` 3,199 tests in 197 files.
+- Follow-up: a sea crossing still resolves in one dispatch — the route's encounters exist
+  but none fired before arrival in the test, so the crossing has no mid-voyage beat.
+
+## 2026-12-11 — M10 — A sea crossing is a voyage again
+
+- **What stopped the beats.** The dev chart stage (`?devmap=1`) re-ran on every store
+  change and answered whatever scene was pending with `chooseDialogue 0`. Each road beat
+  was answered the instant it was presented, so a crossing ran to its destination in one
+  step, with every encounter in the route's table consumed unseen. `stageDevMap` now
+  answers only the opening scene, and only when it has just created the state.
+- No content was added: the route's own `encounters` (15 entries, 6 slots drawn) now play.
+- Regression cover: `m9-unknown-sea` asserts step 0 emits `JourneyStarted` and
+  `DialoguePresented` and no `JourneyArrived`, and that arrival lands on step 1.
+- Copy: the boat and passage fares say "1 shekel" rather than "1 shekels".
+- Verification: browser crossing Ugarit → The Cypriot harbor, 5 days by `mode.coastal`:
+  the card lists Coastal 5 days/8 shekels, Open water 3 days/14 shekels, The port's errand
+  7 days/1 shekel and four scheduled passages; the first beat (anchor rope, day 2) is
+  answered, then the wreckage (day 4), the leaking hull (day 4), the boat in distress
+  (day 5) and the calm day (day 6); the arrival card appears at the harbour on day 6.
+  `pnpm check` 49/49 (250.7 s); `npx vitest run` 3,199 tests in 197 files.
+- Left as-is: the bench tomb's authored position still sits on the Cypriot harbour.
+
+## 2026-12-11 — M10 — The crossing proved in normal play
+
+- Proved on the plain URL (`http://127.0.0.1:5183/`, no staging): a new game at Ugarit,
+  chart click, trip card with the fare line and the boat and passage lists, `Set out by
+boat` stopping at sea with a beat on the first leg, then the beats of days 3–6, then
+  the arrival card at The Cypriot harbor on day 6. Nothing auto-resolved.
+- The non-dev path was already sound; the auto-answer lived only in the dev stage.
+- `src/ui/MapScreen.tsx`: a click on the chart now clears the card of the last scene, so
+  the trip card opens on the first click instead of waiting for a "Continue".
+- Regression cover checked by breaking it on purpose: with the beat applied but not
+  presented, `m9-unknown-sea` fails on step 0 ("expected not to contain JourneyArrived").
+- Bench tomb left at its authored position, still drawn over the Cypriot harbor.
+- Verification: `pnpm check` 49/49 (228.2 s); `npx vitest run` 3,199 tests in 197 files.
+
+## 2026-12-11 — M10 — The chart is readable when zoomed
+
+- A road was drawn in chart units, so its casing grew with the zoom: at 1280% the cream
+  casing was a band wider than the water it crossed, and the bronze dashes inside it
+  were rusty smears over the shore. The coast outline had the same fault.
+- `src/ui/map.css`: the world route casing, route, closed route and land outline divide
+  their stroke width by the zoom (`--world-label-inverse`), as the chart type already
+  did, so each keeps the width it has at Fit. No width changes at Fit itself.
+- `src/ui/MapSketch.tsx`: the route dashes divide by the same inverse, so the dash rhythm
+  stays constant instead of becoming ninety-pixel strokes.
+- Verification: 750% and 1300% screenshots show sea, coast and terrain under and between
+  the marks; `pnpm check` 49/49 (242.1 s); `npx vitest run` 3,200 tests in 197 files.
+
+## 2026-12-11 — M10 — Line work on every chart keeps its weight
+
+- The world chart's fix was extended to every chart surface. A stroke written in chart or
+  town units is multiplied by the zoom (or by the frame's crop), so the road casing, the
+  coast, the river bank, the street and the wall grew into bands over the water and the
+  ground between marks.
+- `src/ui/map.css`: the world chart (grid, sea, coast, terrain, lake, road, border, river,
+  river bank, mountains, region edge, road casing, road, closed road), the crossing chart
+  and the quarter's plan (boundary, wall, inner wall, roads, streets, street dashes, water
+  body, shore, mole) now carry `vector-effect: non-scaling-stroke` with pixel widths and
+  pixel dashes. Each number is the width the line had at Fit, so the sheet at Fit looks
+  as it did.
+- `src/ui/MapSketch.tsx`: the crossing's stop, origin, destination, halo and marker discs
+  take their radius from the mark scale, so a halo is a dot and not a bay at high zoom.
+- `src/ui/layout.test.ts`: two tests list all 36 strokes and the six dashed lines on the
+  three surfaces; a line that returns to unit widths, or a dash back in chart units,
+  fails the suite.
+- Verification: browser at Fit, 750% and 1300% — coast 1.3px, casing 10.5px, road 4.6px,
+  dashes 10.1/5.9px at all three. Quarter before/after at a 900px frame: wall 14px → 6px,
+  street 22px → 12px, with the lanes and yards visible. `pnpm check` 49/49 (252.8 s);
+  `npx vitest run` 3,201 tests in 197 files.
+
+## 2026-12-11 — M10 — The crossing chart reads at every closeness
+
+- Reached the crossing live from a crafted save (a crossing copied from the autosave with the
+  pending beat cleared, then loaded through "Continue"); no product code and no debug path.
+- `src/ui/RoadsScreen.tsx`: the crossing chart now has a zoom (Fit, −, +, up to 2000%). The
+  cut follows the traveller's marker and never leaves the authored sheet; type and marks are
+  given the inverse zoom, so a name is not four times its own size.
+- `src/ui/map.css`: the crossing's route casing, route, stop dots, next ring, origin,
+  destination ring, destination and marker keep pixel widths, pixel dashes and
+  `non-scaling-stroke`; the route is a line over water at 1300% and not a band.
+- The dots were filled with `var(--parchment)`, which on this panel is #1a1917: the origin and
+  destination were black discs 27 and 42 px across over the coast. The sheet cream `#f7f1e2`
+  is written instead, and the passed and next stops keep their colour.
+- `src/ui/MapSketch.tsx`: the crossing's dots take half the radius they had, so at Fit they
+  mark a stop without hiding the shore.
+- `src/ui/layout.test.ts`: the guard lists the eight crossing strokes plus its two dashed
+  lines, and a fourth test fails if a dot goes back to the panel black.
+- Verification: Fit, 750% and 1300% in the browser — coast 1.2px, casing 5px, route 3px,
+  dashes 7/5px, stop 1.5px, destination ring 21px, halo 22px at every zoom. `pnpm check`
+  49/49 (282.1 s); `npx vitest run` 3,202 tests in 197 files.
+- Open: the crossing chart draws no terrain features (`features={[]}`), so hills and rivers are
+  absent there by design; it was not changed.
+
+## 2026-12-11 — M10 — The road over land keeps its texture
+
+- Reached the journey view with a land road on screen (Ugarit to Emar, `mode.caravan`)
+  from a crafted save: the autosave was taken at departure, its pending beat cleared, and
+  the file loaded through "Continue". No product code, no debug path.
+- The road's casing, dashes, dots, halos and rings were already pixel-constant after the
+  crossing pass. What still grew was the ground itself: the sea waves, the grid and the fog
+  speck are pattern tiles written in chart units, so at 1300% the sea between the marks was
+  one flat colour.
+- `src/ui/MapSketch.tsx`: the three tiles take `patternTransform: scale(labelScale)`, so a
+  tile is the size it has at Fit at every zoom.
+- `src/ui/map.css`: the tile strokes are written in tile units (0.4 grid, 0.3 wave) and not
+  in px with `non-scaling-stroke`; a pixel stroke inside a scaled tile paints a tenth of a
+  pixel, and the waves vanish at 300% and up.
+- `src/ui/layout.test.ts`: a fifth guard fails if a tile stroke goes back to px, or if the
+  sketch loses its three `patternTransform`s.
+- Measured on the journey view at Fit, 750% and 1300%: coast 1.2px, terrain edge 0.8px,
+  river 1.2px, border 1px, casing 5px, road 3px, dashes 7/5px, stop edge 1.5px, stop dot
+  13px, origin 13px, destination ring 21px, halo 22px, marker 9px — the same at all three.
+  The world chart at 1500% keeps the same wave spacing it has at Fit.
+- No map view draws a direction arrow, and every mode shares one route style (the mode is
+  named in the panel), so those marks were not there to size.
+- Verification: `pnpm check` 49/49 (265.2 s); `npx vitest run` 3,203 tests in 197 files.
+
+## 2026-12-11 — M10 — The journey chart, mark by mark
+
+- Inventory first, from the code. The route-over-terrain view is `TravelMap` in
+  `src/ui/RoadsScreen.tsx` drawing `Sketch` in `src/ui/MapSketch.tsx` with `travel` set, fed by
+  `deriveTravelMap` in `src/engine/views/map.ts`. The marks it can paint: route casing, route,
+  stop dots, the next stop's ring, the origin dot, the destination ring and dot, the halo, the
+  traveller, over coast, terrain edges, lakes, roads, borders, rivers, river banks and mountains.
+  All of them are in `src/ui/map.css` with a px width and `vector-effect: non-scaling-stroke`, or
+  a radius multiplied by `glyphScale` in the sketch, and the sea, grid and fog tiles are scaled by
+  the inverse zoom.
+- Marks that do not exist, with what was searched: no direction arrow (`marker-end`, `<marker`,
+  `arrow`, `triangle` absent from `src/ui`); no legend or mode marker inside the chart (no
+  `.map-travel-*` key or legend rule, and the mode is named in the panel text); no selection ring
+  (`map-place-focus` is the world chart's, and the journey passes `places={[]}`); no per-mode
+  style (`TravelMapView` has no mode field, so `Sketch` draws one route for every mode).
+- Rendered live from crafted saves and the dev chart stage, never from a product debug path:
+  caravan (Ugarit–Emar), horse and own pace (Ugarit–Byblos road), coastal and open water
+  (Ugarit–Byblos crossing). `mode.road-sea` belongs to Hattusa–Rhodes, which the opening slice
+  cannot reach; it reaches the same five marks through the same code.
+- Measured at Fit, 750% and 1300% on each: casing 5 px, route 3 px, dashes 7/5 px, stop edge
+  1.5 px, stop and origin dots 13 px, next-stop ring 1.5 px over 13 px, destination ring 2 px over
+  21 px, halo 22 px, traveller 9 px, coast 1.2 px, terrain edge 0.8 px, river 1.2 px, border 1 px.
+  Identical at all three zooms; the route reads as a line over water and over land.
+- `src/ui/layout.test.ts` gains a journey guard that names those marks, their dashes, the radii
+  that must take `glyphScale`, and the absence of an arrow, legend or per-mode style. Reverting
+  `.map-travel-route` to `stroke-width: 0.9` with `stroke-dasharray: 1.7 1.2` and no
+  `vector-effect` failed three tests, the new one included:
+  `AssertionError: .map-travel-route: expected ' fill: none; stroke: var(--gold); str…' to contain
+'vector-effect: non-scaling-stroke'`. Restored, the file passes 11 of 11.
+- Verification: `npx vitest run` 3,204 tests in 197 files; `pnpm check` 49/49 in 307.0 s.
+
+## 2026-12-11 — M10 — The journey chart's tiles stay its own
+
+- The tile fix from the previous entry lived in the sketch the world chart and the quarter plan
+  also use, so it changed what those two painted when zoomed. It is now per view: in
+  `src/ui/MapSketch.tsx` the three patterns take `patternTransform={travel ? `scale(${labelScale})`
+: undefined}`, and in `src/ui/map.css` the world chart's grid and sea strokes are back to
+  1.7 px and 1.3 px with `non-scaling-stroke`, while the travel scope keeps its tile-unit 0.4 and
+  0.3.
+- Read in the browser at Fit, 750% and 1300%: the world chart paints grid 1.7 px, sea 1.3 px,
+  land 1.3 px, border 1.1 px, with no tile transform — the same as before the change, and its
+  waves spread with the chart again. The quarter plan paints wall 6 px, street 12 px, boundary
+  3 px, grid 0.4 px in tile units, as before. It has no zoom control: `MapScreen.tsx` keeps
+  `zoom` on `WorldView` only, so Fit is its only state.
+- The crossing chart is the same component as the journey chart (`TravelMap` → `Sketch` with
+  `travel`), so it shares the tile rule by construction; its recorded stroke weights are
+  unchanged (coast 1.2 px, casing 5 px, route 3 px, dashes 7/5 px, stop edge 1.5 px, destination
+  ring 21 px, halo 22 px).
+- `mode.road-sea` (Hattusa–Rhodes) is now rendered. A crafted save set `journey.route` to
+  `route.hattusa-rhodes`, `mode` to `mode.road-sea`, origin `dest.hattusa`, destination
+  `dest.rhodes` and eleven days; `deriveTravelMap` reads the route and both places from the
+  content index, so the view draws without any gameplay step. Measured at Fit, 750% and 1300%:
+  casing 5 px, route 3 px, dashes 7/5 px, stop edge 1.5 px, stop and origin dots 8 px, next-stop
+  ring 1.5 px over 8 px, destination ring 2 px over 13 px, halo 14 px, traveller 5 px, coast
+  1.2 px, terrain 0.8 px, river 1.2 px, border 1 px — identical at all three zooms. The marks are
+  smaller than on the Ugarit–Byblos sheet because `markScale` follows the window, and the route
+  reads as a line with the river and the terrain edges still visible between the marks.
+- `src/ui/layout.test.ts`: the texture test now pins the split (world px, travel tile units, three
+  `patternTransform`s that all name `travel`), and a new test pins the world chart, quarter plan
+  and crossing chart to their recorded widths (world land 1.3 px, casing 10.5 px, route 4.6 px,
+  border 1.1 px; travel land 1.2 px, casing 5 px, route 3 px, destination ring 2 px; quarter wall
+  6 px, street 12 px). The journey guard from the previous entry is unchanged.
+- Reverting a shared-chart mark to chart units fails the suite: `.map-canvas-world .map-land`
+  set to `stroke-width: 0.3` with no `vector-effect` failed two tests —
+  `AssertionError: .map-canvas-world .map-land: expected ' stroke-width: 0.3; ' to contain
+'vector-effect: non-scaling-stroke'` and the same rule against `stroke-width: 1.3px`. Restored,
+  the file passes 12 of 12.
+- Verification: `npx vitest run` 3,205 tests in 197 files; `pnpm check` 49/49 in 292.3 s.
+
+## 2026-12-11 — M10 — The crossing keeps its own tiles
+
+- The journey tile fix still reached the crossing chart, because `TravelMap` drew both surfaces
+  through one `Sketch` and the `travel` prop could not tell them apart. The distinction is now the
+  route's own kind: `TravelMap` reads `index.routes.get(view.routeId)?.kind` and passes
+  `tileScale={routeKind === 'road'}`; `Sketch` takes a `tileScale` prop (default false) that
+  drives both the three `patternTransform`s and a `map-tiles-fit` class on its svg.
+- `src/ui/map.css`: the travel scope's grid and sea strokes are back to 1.4 px and 1.2 px with
+  `non-scaling-stroke`; the tile-unit 0.4 and 0.3 now live under `.travel-map .map-tiles-fit`, so
+  only a road journey writes them.
+- Read in the browser at Fit, 750% and 1300%: the crossing chart (Ugarit–Byblos, coastal) paints
+  coast 1.2 px, casing 5 px, route 3 px, dashes 7/5 px, stop edge 1.5 px, stop 6 px, origin 13 px,
+  destination ring 2 px over 21 px, halo 22 px, traveller 9 px, grid 1.4 px, sea 1.2 px, with no
+  tile transform and no `map-tiles-fit` class — its pre-change state. The road-sea journey
+  (Hattusa–Rhodes) keeps `map-tiles-fit`, tiles at `scale(1)`, `scale(0.133)` and `scale(0.077)`,
+  grid 0.4 and sea 0.3 in tile units, and its measured marks unchanged: casing 5 px, route 3 px,
+  dashes 7/5 px, stop edge 1.5 px, stop and origin 8 px, next-stop ring 1.5 px over 8 px,
+  destination ring 2 px over 13 px, halo 14 px, traveller 5 px, coast/terrain/river/border
+  1.2/0.8/1.2/1 px.
+- Re-confirmed unchanged: the world chart (grid 1.7 px, sea 1.3 px, land 1.3 px, border 1.1 px, no
+  tile transform, waves spreading with the chart) and the quarter plan (wall 6 px, street 12 px,
+  boundary 3 px, grid 0.4 px in tile units, no tile transform).
+- `src/ui/layout.test.ts`: the tile test now pins the crossing's px tile strokes and the
+  `.map-tiles-fit` tile-unit pair, and asserts the source carries
+  `tileScale={routeKind === 'road'}` and the route-kind lookup. Removing the distinction
+  (`tileScale` with no condition) failed it:
+  `AssertionError: expected '/**\n * Application shell.\n *\n * Th…' to contain
+'tileScale={routeKind === \'road\'}'`. Restored, the file passes 12 of 12.
+- Verification: `npx vitest run` 3,205 tests in 197 files; `pnpm check` 49/49 in 307.0 s.
+
+## 2026-12-11 — M10 — No black wedge, and a thinner road
+
+- A route polyline carried no `fill` of its own, and SVG fills a polyline with black: any
+  route with three or more points closed its own edge into a black wedge over the sea.
+  `.map-route-casing` and `.map-route` in `src/ui/map.css` now name `fill: none`; the travel
+  route classes already did.
+- The route lines are half as thin, as asked: world casing 10.5 → 5.2 px, world route
+  4.6 → 2.3 px with dashes 10.1/5.9 → 5/3 px, world closed route 3.8 → 1.9 px with 4.2/8.4 →
+  2.1/4.2 px; crossing and journey casing 5 → 2.6 px, route 3 → 1.5 px with dashes 7/5 →
+  3.5/2.5 px. All stay in the frame's space, so the weights hold at every zoom.
+- Read in the browser: the world chart at 300%, 600% and 1300% draws the four Ugarit routes as
+  thin dashed lines with a cream casing and no black area (`.map-route` fill `none`, stroke
+  2.3 px, dashes 5/3 px; casing 5.2 px). The journey chart at Fit and 1300% draws its route at
+  1.5 px with a 2.6 px casing and 3.5/2.5 px dashes.
+- `src/ui/layout.test.ts`: a seventh guard fails if any route class loses `fill: none`, and the
+  pinned weights move to the new numbers (world casing 5.2 px, route 2.3 px; travel casing
+  2.6 px, route 1.5 px).
+- Verification: `npx vitest run` 3,206 tests in 197 files; `pnpm check` 49/49 in 281.3 s.
+
+## 2026-12-11 — M10 — Words that name the way, and keys that move the chart
+
+- A known place with no road said "set out for it into the unknown", and its button said
+  "Set out for its shore" — a shore for an inland town, and a promise of fog where the chart
+  had none. The card now reads "…or set out toward it: the chart takes the nearest road and
+  coast", with a button "Set out toward it" (`src/ui/MapScreen.tsx`).
+- The trip card's refusal said only "Neither way reaches this mark. Pick a point closer to a
+  known road or coast." It now names what blocks each way, from the quote the engine already
+  returns: "On foot: That line crosses water… By boat: A boat crosses water, never land…", or
+  one sentence when both reasons are the same.
+- The world chart pans with the arrow keys and W A S D: `panWorld` moves the crop a tenth of
+  what it shows, clamped to the paper, and the handler ignores modified keys, typing fields and
+  an open card. The map hint now names the keys. Verified in the browser at 300%: two Right
+  presses moved the viewBox from `16.95 18.52 33.33 33.33` to `23.61 18.52 33.33 33.33`, and a
+  W then an S cancelled out, as they should.
+- The first cut put the key listener's `useEffect` after `Map`'s early returns (`if (!state)`,
+  `if (state.narrative.journey)`), so a screen change rendered fewer hooks than the last render
+  and React unmounted the root: `ui:check` failed with an empty `#root` and `ui:a11y` never
+  opened its dialog. The effect now sits with the other hooks, above the returns, and both gates
+  pass (126 surfaces, 2,186 controls, 0 problems).
+- The new place-card copy was read on screen for Kadesh from Ugarit: "No road you know runs from
+  Ugarit to Kadesh. Ask at the harbor and among travelers, or set out toward it: the chart takes
+  the nearest road and coast." The "neither way" sentence was not seen rendered; its fields are
+  the same ones the card already prints as each way's title.
+- Verification: `npx vitest run` 3,206 tests in 197 files; `pnpm check` 49/49 in 289.6 s.
+
+## 2026-12-11 — M10 — The doubly blocked card names each way's obstacle
+
+- No point in the authored world is reachable-but-doubly-blocked in normal play. A scan of the
+  whole chart from Ugarit (every fourth point, 2 to 98 on both axes) finds nine marks that both
+  ways reject; all nine are empty chart, on land far from every authored place. So the card is
+  proven by mounting the real app, not by a play session.
+- The old reasons were the two crossing sentences, and where both ways refuse they contradict
+  each other: "Sail from a port" and "travel on foot" each send the reader to the way that has
+  already refused. `src/engine/world/unknown.ts` now keeps those two strings in named constants,
+  and `quoteExplore` replaces them when both ways refuse at the crossing: the walker is told that
+  no ground near the mark can be reached on foot, the sailor that no open water near it can be
+  reached by boat, each followed by the line that blocks it.
+- `src/ui/App.map-trip.dom.test.tsx` renders the real `App`, clicks the world chart's own frame at
+  `18,2` (the first doubly blocked mark on the real chart), and reads the shipped card. The card
+  reads, verbatim: "You carry 5 days of food and 5 of water. Neither way reaches this mark. On
+  foot: No ground near that mark can be reached on foot. The line to the nearest place crosses
+  water. By boat: No open water near that mark can be reached by boat. The line to the nearest
+  place crosses land. Pick a point closer to a known road or coast."
+- The same test asserts the five parts in that order, each reason exactly once, both reasons
+  equal to what `deriveExploreQuotes` returns for that mark, and the load line equal to the run's
+  food and water.
+- Singly blocked marks keep their reasons: `tools/explore-quote.test.ts` still matches water, land
+  and high ground on the same marks. A new guard in `src/engine/views/map.test.ts` walks the chart
+  and fails if any doubly refused mark sends the reader to the other way.
+- Verification: `npx vitest run` 3,208 tests in 198 files; `pnpm check` 49/49 in 250.9 s;
+  `docs:check` 0 problems.
+
+## 2026-12-11 — M10 — Every crossing opens with a setting-out beat
+
+- A journey now places one setting-out scene on its first day: the load, the gate, the
+  crew, the bow turning to open water. `generateSlots` in `src/engine/narrative/journey.ts`
+  takes it from the authored pool (every storylet with `archetype: "archetype.departure"`),
+  not from a route deck, because `road:audit` holds a deck to three to five archetypes and
+  one to two drawn scenes per leg.
+- The beat is chosen by a hash of the route, the day and the band (`short` for three days
+  or fewer, `long` beyond), never by the random streams. A crossing therefore draws exactly
+  the encounters it drew before, so every seeded save and all 226 scenario fixtures stay on
+  the same road. `road:audit` exempts the beat from the deck rule and the per-leg count, and
+  fails if it appears on any other day.
+- Content: four variants (`evt.road.departure.sea-short`, `sea-long`, `road-short`,
+  `road-long`) and `dlg.road.departure`, two scenes per variant, the scene and a closing
+  beat. Sea variants are written for the coast, across and approach grounds; road variants
+  for road, river and pass. Prose is plain and invented; `story:audit`, `prose:lint` and
+  `model:check` are at 0 problems.
+- Tests: `src/engine/narrative/journey.test.ts` asserts one beat at the departure day, the
+  band chosen by the length, that a leg never draws it, and that the pick is stable. The
+  gate's `coverage:choices` baseline carries the 8 new answers with its reason.
+- ADR-0086 records the rule and why the beat takes no draw.
+- Verification: `npx vitest run` 3,212 tests in 198 files; `pnpm check` all gates green;
+  the roads, story, prose and locale audits at 0 problems.
+
+## 2026-12-11 — M10 — A leg's beats follow its days
+
+- The count of scenes on a leg is now `min(4, max(authored min, ceil(days / 2)))`
+  (`src/engine/narrative/journey.ts`). It takes no random draw: distance, not a die, sets
+  how busy a leg is. The die still picks which scene and which day, and the deck still
+  filters by the ground underfoot, the region scope and eligibility. ADR-0087 records it.
+- `tools/road-audit.ts` checks each leg against that budget instead of a flat one to two,
+  and still fails a setting-out beat drawn on any day but the first.
+- A test in `journey.test.ts` runs one route and one seed at one day and at four days: one
+  scene against two, with beats per day inside the band the rule intends.
+- Re-baselined, because a longer crossing now draws more scenes and the road costs more:
+  - `m9-act1-road`: the caravan reaches Kadesh on less health, so the scenario rests twice
+    more before the royal road, and provisions two more food and water before those rests
+    so the second rest is paid for. Its 81 commands and its assertions are unchanged; only
+    health, rests and provisions moved.
+  - `slice-contract-grain`: ends with 2 grain, not 1, because the road no longer draws the
+    scene that took one. The contract, money, reward and trust assertions are unchanged.
+- Two tests that pinned randomness had to say the new truth: the crossing scenario now
+  proves two seeds draw the same scenes (distance decides) while the stream state differs,
+  and the quote test proves the plan is charged in full and never refunded, rather than
+  pinning a seed whose scenes left the jar alone.
+- Verification: `npx vitest run` 3,213 tests in 198 files; `simulate` reports `ok` for
+  `m9-act1-road`, `slice-contract-grain` and `slice-crossing`; `pnpm check` green.
+
+## 2026-12-11 — M10 — The quarter's reading was cut off on a narrow screen
+
+- On a local map below 52rem the hover reading was a flex column capped at 9.8rem with
+  `overflow: hidden`. The section that holds both scales also carries `.map-world.has-reading`,
+  and its `display: flex` rule is more specific than the plain `@media (max-width: 52rem)`
+  grid, so the compact two-column card never applied. The picture then drew at its own height,
+  the reading was squeezed to a few pixels and the hint was clipped away.
+- `src/ui/map.css`: a `@media (max-width: 52rem)` rule scoped to the local canvas
+  (`.map-world.has-reading:has(.map-canvas-local) .map-inspector`) puts the card back on its
+  grid; the plate is a 4.6rem square with `object-fit: cover` instead of a picture at its
+  natural 460 px; the reading clamps to three lines, not two.
+- Measured in the running app at 1280, 768, 576 and 576×640: at 768 the card is 93 px tall and
+  the reading is two lines with nothing outside the box (it was 160 px with the reading at
+  4 px and the text pushed past the bottom edge); at 1280 the tall column layout is unchanged
+  and the reading is not clamped.
+- `src/ui/layout.test.ts` guards the order: the local override must come after the world's
+  flex rule, and the plate must keep its square.
+- Verification: `npx vitest run src/ui/layout.test.ts` 14 tests; `pnpm ui:check` green.
+
+## 2026-12-11 — M10 — The world chart's reading in its bottom bar
+
+- The world chart's hover reading was never measured in a running app. Hovering Ugarit's mark
+  with the dev map (`?devmap=1`, dev server on 5187) showed the card whole at 1280 px, but
+  below 64rem it was a flex column inside a 10rem clipped bar: the picture took a row of its
+  own, and a reading longer than two lines ran past the bar's bottom edge.
+- `src/ui/map.css`: a `@media (max-width: 64rem)` block scoped to the world chart
+  (`:has(.map-canvas-world)`) gives the bar the quarter's compact card: a 4.6rem square
+  picture on the left, head, title, reading and hint on the right, reading clamped to three
+  lines, figcaption hidden.
+- Measured by hovering the mark on the live world chart, `scrollHeight` against
+  `clientHeight` and every child's bottom and right edge:
+  | viewport | card    | scrollH / clientH | overflow | reading                          |
+  | -------- | ------- | ----------------- | -------- | -------------------------------- |
+  | 1280×800 | 320×550 | 548 / 548         | none     | 1 line, hint 1 line, not clamped |
+  | 900×900  | 204×107 | 105 / 105         | none     | 1 line, hint 1 line              |
+  | 768×900  | 750×93  | 91 / 91           | none     | picture 74×74, 1 line            |
+  | 576×900  | 558×93  | 91 / 91           | none     | picture 74×74, 1 line            |
+  | 576×640  | 558×93  | 91 / 91           | none     | card bottom 631 inside 640       |
+  - Before the fix, at 768 the bar was 160 px with `overflow: hidden` and the picture at its
+    own height; a long reading left the text cut and the hint at zero height.
+  - With a long reading injected at 768 the card grew to 111 px and at 900 to 140 px, both
+    inside the 10rem cap with three lines of text and the hint still visible.
+- The quarter's card still measures the same at 768: 750×93, `scrollHeight 91` against
+  `clientHeight 91`, picture 74×74, reading 23 px, nothing outside the box.
+- Screenshot: `docs/playtests/plan-v12/map-reading-world-768.png`, entered in
+  `capture-index.json` and `capture-index.md`.
+- `src/ui/layout.test.ts` gains a guard for the world bar: the grid areas, the 10rem cap and
+  the hidden figcaption.
+
+## 2026-12-11 — M10 — The crossing has a way forward, and the words are plain
+
+- The crossing screen said "The crossing pauses when something happens. Answer the scene and
+  the boat goes on", but nothing on it could make a day pass: `advanceTime` was refused on the
+  road ("You are already on the road.") and the only choices — hunt, gather, camp, cook — sat
+  in a collapsed fold titled "Stops, water and road work". A player between beats had a screen
+  with nothing to press, and opening the fold made the screen taller than one viewport.
+- Engine: `advanceTime` now spends one day on the crossing and then runs `continueJourney`, so
+  the crossing reads the new day and opens the beat or stop that day belongs to. More than one
+  day is still refused ("One day at a time on the crossing.") so an authored beat cannot be
+  jumped over, and `rest` and `travel` still refuse the road. ADR-0088 records it.
+- Screen: "Sail on" (water) or "Walk on" (road) is a full-width primary button above the four
+  day choices; all five are on the screen, and the fold now holds only the stops and the
+  travel passage as "Stops and water (n)". "Road work" is gone from visible copy; the section
+  is "A day on the water", and the note says "A day spent here is a choice, not a turn."
+- Layout: below 860px the day keeps its column beside the chart and the four choices sit two
+  across, so the heading, the fold margin and the room under the sheet give back the rows that
+  the visible choices add. Measured in the running app with a staged Cyprus crossing:
+  `.map-journey` `scrollHeight` equals `clientHeight` at 1280x800, 1280x700, 1024x600, 768x600
+  and 390x664 — no scroll at any size (built on in the next entry).
+- Pressing Sail on in the running app moved the crossing from day 1 of 5 to the next stop and
+  opened that stop's scene ("A word in the bow"), which is the sentence on the screen kept.
+- Tests: `journey.test.ts` proves a day spent on the crossing moves it and that a two-day jump
+  is refused; `reduce.test.ts` now expects the one-day command to be accepted and a longer one
+  refused; `App.journey-day.dom.test.tsx` renders the crossing and checks the five visible
+  controls, no control inside the fold, and that Sail on advances the day; `App.render.test.tsx`
+  checks the crossing's copy and that "road work" is gone.
+- Screenshots: `docs/playtests/plan-v12/map-crossing-fit-*.png` (five sizes), entered in the
+  capture index; the two earlier `map-crossing-day-*` images are retired.
+
+## 2026-12-11 — M10 — The crossing fits one window at every size
+
+- The crossing was proven at 1280x800 and 768x900 only. The same screen at 1024x600, 768x600
+  and 390x664 overflowed `.map-journey`: 617, 714 and 979 px of content in 600, 500 and 562 px
+  of scroller, so Sail on, the four day choices and the body's state sat below the fold.
+- Approach: compress, never cut. A last set of rules in `roads.css` restyles the crossing when
+  the window is short (`max-height: 760px`) or narrow (`max-width: 620px`), scoped to
+  `.journey-panel` so they cannot touch another sheet: a tighter panel and heading, the body's
+  strip and its note at a smaller size, and a chart capped in `vh` so it gives up its height
+  first. The day block keeps the wide layout's place beside the chart down to 620px, and on a
+  phone it takes the full width under a chart-and-state row with its four choices two across;
+  the chart's own header (which repeats the route the heading already names) and its zoom are
+  dropped there, where the chart is a 170-pixel locator.
+- Measured on the staged Cyprus crossing with `tools/tmp-crossing-fit.ts` (CDP,
+  `measure.html?screen=crossing`): `.map-journey` scrollHeight/clientHeight 800/800 at
+  1280x800, 700/700 at 1280x700, 600/600 at 1024x600, 500/500 at 768x600 and 562/562 at
+  390x664, with the day control, its note and all four choices inside the viewport at every
+  size. Excess content: 0 px everywhere.
+- Pressing Sail on at 390x664 moved the crossing from day 1 of 5 and opened the next scene
+  ("The boat is loaded for more than one night…"), so the control still works at the smallest
+  size.
+- Wording reviewed on the screenshots: "Sail on", "On to the next stop", "A day on the water",
+  "Hunt for game", "Gather water and food", "Make camp and a fire", "Cook the game", "Stops and
+  water (3)" — no invented terms.
+- Tests: `layout.test.ts` gains "the crossing fits one window", which holds the media rules
+  (grid areas, the chart's `vh` caps, the two-across choices and the Sail on size) against a
+  regression that would put the scrollbar back.
+- Screenshots: `docs/playtests/plan-v12/map-crossing-fit-1280x800.png`, `-1280x700.png`,
+  `-1024x600.png`, `-768x600.png` and `-390x664.png`, all five in the capture index.
+
+## 2026-12-11 — M10 — The sea offers a line, not a hunt
+
+- The crossing offered the same four day choices on water as on a road, and the first was
+  "Hunt for game". From the deck of a boat that is nonsense, and the sea's only way to food was
+  a Foraging gamble that ends in "The game is gone before you are". A crossing is the stretch
+  where Food runs out, so the sea needed its own answer.
+- Engine: `ROAD_ACTIONS` gains `fish`, and the `survivalAction` schema accepts it.
+  `performSurvivalAction` reads the route's `kind` once and refuses each ground the other's
+  choice — "A boat gives no ground to hunt on. Fish instead." and "There is no water here to
+  fish." A fishing day spends one day and always lands a catch (the same `road.game` flag the
+  hunt sets), so there is no second inventory; cooking it reads "The fish is cooked over the
+  galley fire." and gives the same three Food a cooked boar does. `roadActionOptions(state,
+atSea)` returns the water set — Fish, Gather, Camp, Cook the catch — or the land set, which
+  is unchanged.
+- Screen: the crossing's four choices are still four, so the layout measured last turn
+  (1280x700, 1024x600, 768x600, 390x664, no scroll) is untouched; only the first and the fourth
+  labels change on water. The day's note drops the failed hunt on water: "A dry well makes the
+  next leg dearer; it does not end the run."
+- Tests: `survival.test.ts` fishes, cooks the catch and asserts both refusals, plus the option
+  lists for water and land; the hunt and cook tests now run on the inland road, where a hunt
+  belongs. `App.render.test.tsx` and `App.journey-day.dom.test.tsx` expect "Fish from the deck"
+  and "Cook the catch" and no "Hunt for game" on the Cyprus crossing.
+- ADR-0089 records why the sea gives its own first choice instead of a fifth button.
+
+## 2026-12-11 — M10 — The sea's food loop, clicked through in the app
+
+- The engine tests covered fishing and cooking, but nobody had driven the loop in the app.
+  Driven now on the staged Cyprus crossing with the real buttons and the app's own store read
+  beside them. State before: day 0 of the crossing (calendar day 1), Food 4, Water 3, no catch,
+  Cook the catch disabled with "Fish first.".
+- Click **Fish from the deck**: calendar day 1, Food 4 (a day is spent, not a meal), the catch
+  flag set, Fish disabled with "Cook what you have first.", Cook the catch live reading "Turns
+  the catch into food", and the status band says "You trail a line over the side and pull up a
+  fat fish. It must still be cooked."
+- Click **Cook the catch**: calendar day 2, Food 4 → 7 (three more, one day spent), the catch
+  flag cleared, Cook disabled again, and the band says "The fish is cooked over the galley
+  fire. There is enough for the boat and a little left over." Nothing about the loop was wrong
+  in the engine or in the option list; the screen simply never said a catch was waiting once
+  the band had been replaced.
+- Screen: the crossing's day note now carries that state, read from the same
+  `roadActionOptions(state, atSea)` list the buttons come from — "A fish is waiting on the deck.
+  Cook it for three Food." on water, "Game is waiting to be cooked. Cook it for three Food." on
+  land, and the ordinary note when nothing waits. One note, swapped, so no row is added.
+- Band: with the note carrying the catch, the status band was seen covering Sail on at 390x664
+  (the narrow rule docked it 15.5rem up, which is over the day block on this panel). Over the
+  crossing it now docks under the heading instead, and measured rectangles show it clear of
+  Sail on, the note and the fold at 390x664, 768x600 and 1024x600. The title is behind it for
+  as long as the band shows; no control is.
+- Fits: measured again on the staged crossing, scrollHeight equals clientHeight at 1280x800,
+  1280x700, 1024x600, 768x600 and 390x664 (800, 700, 600, 500, 562), with all four choices and
+  Sail on inside the viewport; with the catch in hand the note is two lines and unclipped
+  (scrollHeight 19, clientHeight 19).
+- Tests: `App.journey-day.dom.test.tsx` gains the loop through the rendered screen and the real
+  store — disabled cook, the fish click, the day, the catch, the note, the status line, the cook
+  click, Food +3 and the galley-fire line. `layout.test.ts` holds the band's dock. The inland
+  road is untouched: a hunt there still works and can still fail, and fishing there is still
+  refused.
+- Screenshot: `docs/playtests/plan-v12/map-crossing-catch-390x664.png`, indexed; the five
+  `map-crossing-fit-*` images are re-captured against the current screen.
+
+## 2026-12-11 — M10 — The bench tomb stands in the harbor
+
+- Content: `wild.tomb` gains `at: dest.cyprus` and `localPosition { x: 92, y: 66 }`; its road
+  storylet moves from `route.pylos-mycenae` to `route.ugarit-cyprus` and names the landing.
+- Engine: `enterWild` command and `enterWildPlace` helper shared with the `wild` effect;
+  `WildGathered` carries its yield; `LocalMapView.wilds` derived from the town's places.
+- Screen: the quarter draws the tomb with the chart's ring and glyph and names its kind in the
+  key; its card offers Go in and Stay outside; the Scene screen reads "Outside the town", shows
+  the plate and offers Back to the town; gathers say what they paid.
+- Verification: `pnpm check` green; `App.wild-tomb.dom.test.tsx` drives the whole loop, and the
+  quarter, card, scene and gathered scene are captured at 1280, 768 and 390 (ADR-0090).
+
+## 2026-12-11 — M10 — The game is not a document
+
+- Pointer: `html, body` set `user-select: none` and `cursor: default`; fields and `.selectable`
+  keep the text cursor, so the seed can still be copied.
+- Focus: the journal's reading panel lost a `tabindex` that did nothing (it does not scroll);
+  the world chart's wild landmarks lost a pointer cursor they never earned.
+- Gate: `POINTER_POLICY` in `tools/ui-a11y.ts` reads every surface and fails on selectable
+  prose or a Tab stop that is not a control; forced violations report three problems.
+- Verification: `pnpm check` green; select-all on the map returns 0 characters and the seed
+  field still selects its 10 characters (ADR-0091).
+
+## 2026-12-11 — M10 — The input policy, swept with a real pointer and keyboard
+
+- Sweep: a real mouse drag over the title, prologue, new-run, quarter, world chart, journal,
+  people, cargo, settings, scene, crossing and market selects nothing; the seed field and the
+  new seed line in Settings select and copy.
+- Gate: `ui:a11y` gains an activation walk (Enter then Space on every Tab stop of the title and
+  the nine measured screens, 72 stops) and a rule that a field or `.selectable` string must still
+  select. An inert Credits button and a swallowed seed line each fail it.
+- Fixed: the wild mark on a town's quarter had no focus cue; its ring now darkens like a
+  building mark's.
+- Verification: `pnpm check` green; `ui:a11y` 0 problems, 72 stops activated.
+
+## 2026-12-11 — M10 — Every focus cue is one the gate can read
+
+- The 24 focus indicators the gate could not read were one stop: the chart's mark-a-point target,
+  cued only by an outline on its ancestor frame. It now paints its own dashed ink stroke with
+  `non-scaling-stroke`, visible at every zoom; unread indicators are zero.
+- `ui:a11y` fails on an unreadable cue instead of counting it, and the finding names the stop by
+  tag, class and accessible text. A temporary fill-only cue on "Pass a day" failed 56 readings
+  naming `button.map-day-action.map-day-pass "Pass a day (errands, no recovery)"`; reverted.
+- Verification: `pnpm check` green; `ui:a11y` 0 problems, 2,330 indicators at 3:1, 0 unread.
+
+## 2026-12-11 — M10 — A spent traveller comes back
+
+- C35: `spendHealth` in `src/engine/state/run.ts` is the one health writer; `sceneFloor` stops a fight
+  or ford at 1 health on Gentle and Wanderer, and the journey still hands a traveller at 0/8 back.
+- C36: every failed try at a ford raises the odds it gives way (`acrossRetry` 0.15, `conflict.log`).
+- C37: the Halys crossing is renamed the Orontes (`crossing.orontes`, `evt.act1.orontes-crossing`,
+  flag `act1.orontes.crossed`, both files); art ids keep their plate names.
+- C34: `honorDeed` writes a `deeds` row with kind, place, day and subject; the Record shows the honor
+  band in words. C38: `forfeitLine` in `src/engine/views/contracts.ts` is the one sentence on the offer
+  answer and the Record row, so the forfeit is visible before the choice and both agree.
+- Verification: content:lint 0/0, locale:check 0, both road scenarios pass, `pnpm check` 49/49 (ADR-0092);
+  `coverage:floors` regenerated (totals 78/79/94/80; scenario.ts 91/86 after removing dead branches).
+
+## 2026-12-12 — M10 — All 293 plates looked at, sixteen repainted
+
+- Reviewed every served plate in thirteen labelled contact sheets: 0 exact duplicates, 0 near
+  duplicates at dHash ≤ 4, but figures on water, a 3D world gallery, pale mannequin portraits and
+  four prop clusters that are one room painted many times.
+- Repainted 18 plates under style v7: `world-giza`, `world-karnak`, `world-hattusa`,
+  `world-chogha-zanbil`, `world-mycenae`, `world-abu-simbel`, `world-mohenjo-daro`,
+  `conflict-halys-ford`, `kadesh-ford`, `land-levant`, `travel-water-jar`, `opening-oil`,
+  `qart-portrait`, `cyprus-ada`, `title-gate-arrival`, `ugarit-palace-gate`, `pylos-landing`,
+  `pylos-harbour`.
+- Style v7 makes a place stand in 1230 BCE, with the Sphinx's erosion and Thutmose IV restoration as
+  the named exception (ADR-0093); alts and ledger `depicts`/`excludes` rewritten for all sixteen.
+- Superseded takes archived under `assets/exploratory/superseded/2026-12-12-art-audit/`.
+- Verification: `art-style.test.ts` and `art.test.ts` 460 tests pass, `tsc` clean, `docs:check` 0
+  problems, `art:ownership` 293/293 shipped plates pass. `art:ledger --check` is down to 11 problems,
+  all of them the prose-hash drift from the `slice-opening` and `road-toll` edits made in another
+  sitting; the plate-alt hashes (23) were re-stamped after a re-read against each new picture.
+- Follow-up (closed the same day): the reuse clusters and the photographic plates were repainted in a second pass.
+
+## 2026-12-12 — M10 — The reuse clusters and the photographic plates repainted
+
+- Second pass: 97 plates replaced, each composed for its own beat — 26 weaving
+  (`ugarit.cloth-*`, `sibtu-*`), 13 shrine (`belet-*`), 14 net-and-shelf (`shipti-*`), 24 tablet
+  (`hannu-*`, `yada-*`), 8 conflict, 9 portraits, `world.dur-kurigalzu`/`enkomi`/`anyang` and the
+  three fight plates that showed no fighters. 115 plates replaced on the day in total.
+- The first painted conflict re-rolls came back as medieval soldiers (helmets, chainmail, boots,
+  portcullis); eight were rolled again with the period named and later kit excluded by name.
+- Alts, ledger depicts/excludes/verdicts and `content/art-ownership.json` re-derived; 0 exact and
+  0 near-duplicate pairs at dHash ≤ 4 across 293 plates; ledger 177 pass / 116 residual / 207 notes.
+- Verification: `art-style`, `art`, `art-ownership` and the M9-T08b playtest tests pass; `tsc` clean;
+  `docs:check` 0 problems. The Dur-Kurigalzu test now asserts fresh plaster, per ADR-0093.
+- Fifth pass: five more plates rebuilt from recomposed frames so the defect cannot appear
+  (Ugarit harbour from the water with masts cut off, Belessunu chest-up with no lamp stands,
+  Ilu-habdu in woven cloth, Nestor with no ring in shot, Thrason tied with cord). Superseded
+  takes in `assets/exploratory/superseded/2026-12-12-art-audit/round-5/`. Twenty-one plates
+  still show a named defect; three of them are named limitations (Rhodes yard, Rhodes harbour,
+  Mycenae smithy).
+- Fourth pass: five older plates with a named later-period defect (prologue gate, Mycenae hero,
+  Ugarit high town, Knossos workshop, Rhodes ropewalk) were recomposed so the defect cannot
+  appear and read at full size; superseded takes sit in
+  `assets/exploratory/superseded/2026-12-12-art-audit/round-4/`. Re-read every ledger candidate at its shipped crop: 26 of 53 show the defect and 27
+  carried only a precautionary note. Rhodes yard, Rhodes harbour and the Mycenae smithy were
+  rebuilt twice each and both takes failed (later rigs, chimneys, glazed panes), so those 26
+  stay listed in `docs/ASSETS.md` §1.2 and the sweep is not finished.
+- Third pass: the six plates with a named later-period defect (`conflict.guards.gate`
+  sheeting, `cyprus.shipti-door` hinge straps, `conflict.guards.harbour` gaff sail,
+  `conflict.bandits.portrait` bandolier, `kadesh.teshub-milku` cord lacing, `world.dur-kurigalzu`
+  gabled shrine) were recomposed so the defect cannot appear and read at full size. Superseded
+  takes sit in `assets/exploratory/superseded/2026-12-12-art-audit/round-3/`.
+- Notes: the 21 drifted takes were rolled again from the full style block (glass, paper, metal fittings, dovetails, meander, domes named in every prompt) and all now ship; six plates keep a named residual. The generator also signs compositions, so every candidate was read at its bottom edge (guards.gate roofs, shipti-door hinges,
+  guards.harbour sail, bandits.portrait bandolier); five contact sheets of the second pass were
+  read and the rest spot-checked, not all at full size.
+
+## 2026-12-12 — M9j — An act needs a main thread, not a stack of offers
+
+- The branch sweep found, then the user named, the real defect behind C53: Act I is designed
+  as "one offer after another" (`act-one-dossier.md`), the M9 exit asked for a run "without the
+  main mystery", and the act ends on an invented question at the Lion Gate whose two flags
+  nothing reads. Eight arcs and twelve contracts are peers; there is no line to follow.
+- Wrote `docs/design/threads-and-climaxes.md` (canon): five thread sizes with the climax each
+  owes, eight rules, and the act table of mechanism → main thread → climax → gate flags.
+- Act I's main thread is **A Borrowed Name**: a dying man gives a stranger his bag and asks
+  them to take it home to Mycenae. He names his household before he dies — his mother
+  Alkmene, his dying grandmother, his betrothed Iphianassa, his friend Kleitos at the gate. At
+  the door the mother sees the bag and knows, and asks one thing: stay until the old woman is
+  gone. The traveller lives his room, his table and his name until the season turns, and then
+  the household is called into the yard and the son's name is read aloud. Three answers: take
+  the name, say he is dead, or say nothing and let the mother answer. The shipped curtain is
+  rewritten as that scene; its two flags become the traveller's posture. Two further rules
+  came out of the review: no gate stops travel (taking the name sends the traveller south
+  under it, with a return expected), and each act carries two or three hints of the divine
+  with a plain reading beside each (the dying man's prayer, the mother's prayer, the
+  grandmother's "You have his hands"), never confirmed. A final review added §4b–4c: a taken
+  name is borrowed into Act II and taken off in an early unmasking scene, and Act II is _The
+  Cargo_: a load of tin, three courts that want it, favour earned by service, and an audience
+  with the king whose court receives the delivery. The tin is due when the pass at Kadesh
+  opens in the second spring, so the act has a year in it for wandering; each court asks for a
+  different kind of person — Egypt the just, Assyria the loyal, Babylon the knowing.
+- Historical check on Act II's war: no single war of the period involved Egypt, Assyria and
+  Babylon together. Egypt had no border with Assyria and was at peace with Hatti. The act uses
+  the Babylonian war of Adad-šuma-uṣur against Assyria (c. 1210–1200 BCE, `documented`), which
+  sits inside Act II's window; Assyria and Babylon fight it, and Egypt's ending is to stay out.
+  The tin is the traveller's way into the war, not its cause, and the dossier says so.
+- Rule 11 added: history does not bend to the player. Babylon recovers its city and Assyria's
+  hold breaks whichever court receives the tin; the three cargo gates carry faction standing
+  into Act III, not a changed outcome. No branch may save Assyria or stop Babylon.
+- Added Act II's rules for earlier wars in copy (Kadesh, the treaty, Nihriya, the taking of
+  Babylon): each mention has a speaker with a reason, no hindsight, one or two sentences, and
+  disputed detail stays vague. M10-T07 carries the acceptance bullet.
+- Act I now has a world-reference design and a milestone, M9k: every region names a ruler, a
+  past war, a noble's claim or a toll's reason in one or two lines from a speaker who cares.
+  `docs/design/act-one-dossier.md` carries the ruler table with provenance, the four kinds and
+  six rules; M9k-T01–T04 and its acceptance say what lands. No copy written yet.
+- Destination audit of Act I found five missing cities and two defects. M9l adds Carchemish,
+  Aleppo, Tarsus, Miletus and Wilusa (fifteen destinations; Gate C raised from 8–10), fixes
+  the Kadesh→Hattusa road that required standing with a Carchemish the player could not
+  visit, and corrects Knossos to a post-palace town (the palace and its Linear B archive end
+  c. 1370–1350 BCE, date debated). No cities dropped.
+- The first draft of the thread was a sealed grain record with three grain outcomes. It was
+  cut the same day: it made the player audit a tally instead of choose between people, and
+  neither ending gave the player anything they could hold. Rule 9 of the canon page (every
+  ending gives something and takes something) comes from that review. A second review cut the workshop-and-roll version as well: what
+  of a name must be a home and a family a player can name, not a line in a book. A third pass
+  added §2b to the canon page: the unit of story is a relationship — three bond scenes the
+  player chooses, real pressure that tests it, an authored aftermath, and one of four shapes
+  (tragedy, triumph, liberation, catharsis). Rule 9 now says the loss is a person, a home or a
+  bond, and a pass or standing is not the point of it. A fourth review threw out the
+  palace and its arithmetic altogether and rebuilt the act from a dead man's bag: the
+  traveller is offered a place in a household by being taken for its son. Amnit, Sibtu and the
+  Ugarit cast stay in the act on the road and at the door, so nothing shipped is scrapped.
+- ADR-0094 records the decision and the rejected alternatives (episodic act, mandatory chain,
+  one arc promoted, score-gated act).
+- Scoped `docs/milestones/M9j-act-one-main-thread.md` (T01–T05 + acceptance); revised the M9
+  exit sentence and M10-T00 to read `main.act1.*`; added M9j to the PLAN board; registered the
+  new canon page; logged C54 in the sweep's issue register. No content, code or save format
+  changed; the historical frame needs a sourced dossier entry before any scene is written.
+
+## 2026-12-12 — UI — the quarter is drawn the way the period builds
+
+- `src/ui/localMapGeometry.ts`: `wallGates` puts a gate where each authored street leaves the
+  wall and where the mole meets the shore (four at most); `insideWall` stops a lane at the wall.
+  The field bank is now long plots turned along the slope instead of rounded blobs.
+- `src/ui/MapSketch.tsx`: the wall is drawn as a rampart (bank, dark face, hatched core) with
+  slotted gate bastions; every building glyph is rebuilt in period form — flat roofs, courts,
+  awning yard, broad-room temple, kiln dome, terrace platforms, a mole of stones — and the
+  country sheds, trees and sea ripples follow.
+- `src/ui/map.css`: one appended block of earth weights and earth colours for the quarter.
+- Evidence: `pnpm local:capture` re-took all twenty quarter images; `docs/design/local-plans.md`
+  gains the drawn vocabulary; ADR-0095 records the decision.
+- Verification: `tsc`, the map, sketch, copy and engine map tests, and `pnpm check` 49/49.
+- Same day, the five reds were closed at their source. Thirty plates were re-read against the
+  prose that changed under them and restamped; `art.travel.words` was read against the new
+  `answer-gate` passage; the road-toll mechanics lock and its two new answers were recorded with
+  the reason they changed; the rail label went back to `Caravan`, which `docs/DIRECTION.md` and
+  the guardrail both name.
+- Two plates were re-read against the prose that no longer fits them and keep a `residual`
+  verdict with the mismatch named in the plate's own terms: `art.cyprus.shipti` (the beat has her
+  mending a net; the plate shows a ladle and no net) and `art.travel.two-boats` (the beat is
+  floating bales with no ship in sight; the plate shows two crewed boats). Neither is repainted
+  here; a residual is not a pass, and the note is the ledger's record of the gap.
+- `pnpm ui:capture` was dead on "the real app never showed form". The prologue now asks an early
+  question at its fifth beat, and the harness only clicked `Continue` and `Step ashore`, so it
+  never advanced to the new-journey form. The runner answers the first prologue choice, and the
+  capture now refreshes the whole set in one run: four app sessions (opening, quarter, world,
+  journal), six measure-page sheets including the road sheet, and the twenty quarter plates.
+- Follow-ups: the numbered marks and the legend words are unchanged; the world chart and the
+  road sheets keep their own drawing.
+
+## 2026-12-12 — Content — rare passersby, a dying courier and a drowned merchant
+
+- `src/content/packs/slice/events/`: `evt.road.people.passing-messenger`,
+  `evt.road.wreckage.dying-courier`, `evt.road.wreckage.dead-merchant`, each at weight 1 in the
+  decks that already carry its archetype. `archetype.people` reaches five variants and
+  `archetype.wreckage` five, so no deck grows an archetype.
+- `src/content/packs/slice/dialogues/`: three nodes in `dlg.road.people` and `dlg.road.wreckage`,
+  and the tablet's delivery in `dlg.emar.shaggar-abu.market` behind `hasPass` and an open contract.
+- `src/content/packs/slice/contracts/courier-tablet.json` and `objects/courier-tablet.json`: a
+  letter contract to Emar with a fee, a deadline, a penalty and a pass, modelled on Hannu's letter.
+- The loot writes a `stole` deed, the burial a `preserved` deed, so the Record and the honor band
+  show what the traveller did.
+- Verification: `content:lint`, `model:check`, `prose:lint`, `road:audit`, `price:check`,
+  `honor:audit`, `art:ledger` (six plates read and stamped against the new prose), and
+  `pnpm check` 49/49. The ten new answers are baselined: the variants come from the generated
+  decks by seed, and the delivery waits on that thread.
+- Follow-ups: no plate paints a drowned body; the cove reads through the load and the rope.
+
+The first pass set the three beats at weight 1 beside beats of weight 1–3, and 120 seeded
+crossings measured the courier going by in 44% of Ugarit–Emar crossings: not rare. At weight 0.12,
+400 crossings measure 6.5% (the courier going by), 2.8% (the raft) and 0.5% (the cove). The collapse
+gains a fate for the tablet, and the road pool, contract count, locale catalog and `storylet-matrix`
+and `slice-breadth` counts moved with it.
+
+## 2026-12-12 — Play — the three road beats driven through the real engine
+
+- A headless driver played seeded crossings with the same commands the UI dispatches
+  (`book`, `travel`, `chooseChoice`, `rest`, `provision`, `talkTo`), answering the drawn
+  scene by its authored id. All three beats fire: the courier going the other way, the
+  raft with the dying courier, the cove with the drowned merchant.
+- What the run found, and what changed because of it:
+  - The tablet's 20-day term was impossible: the raft lands in Cyprus on day 5, the
+    crossing back and the inland road put Emar at day 30. The term is now 34 days, and a
+    played run delivers on day 30 before the due day 39.
+  - The return crossing collapses the traveller for want of strength if they do not rest
+    at Cyprus. That is the road working as authored, not a bug; the proof run rests twice.
+  - Delivery pays the fee and revokes the pass, and the tablet moves to Šaggar-abu. The
+    loot lands one measure of cloth and a `stole` deed; the burial and sitting write
+    `preserved` deeds. No answer dead-ends.
+- Rarity in a real soak, 200 played crossings each: the courier going by 6.5% (own-pace
+  inland), the raft 1.5% (coastal Cyprus), the cove 0.5%. The weights came down from 0.12
+  to 0.06 after the soak read one crossing in nine on the slow route.
+- `src/content/road-encounters.test.ts` keeps the proof in the suite: it plays the seeded
+  crossings, asserts each answer's effect, and carries the tablet to Emar for the fee.

@@ -1,0 +1,17 @@
+{
+  "id": "obj.road.courier-tablet",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "A dead courier's tablet",
+  "description": "A clay tablet the length of your hand, sealed under a lump of clay pressed over its cord and stamped with the Ugarit merchants' mark. The writing is small and hurried. It was not written to be read twice.",
+  "kind": "writing",
+  "holder": {
+    "kind": "player"
+  },
+  "condition": "sound",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented for the courier thread. The object and the right to deliver it are separate records, as with Hannu's letter."
+  }
+}

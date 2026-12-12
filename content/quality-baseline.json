@@ -1325,6 +1325,24 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.emar.shaggar-abu.market",
+      "node": "courier-tablet/courier-tablet-on",
+      "message": "answer \"courier-tablet-on\" at node \"courier-tablet\" is never chosen by a scenario",
+      "reason": "The three new road variants are drawn from the generated decks by seed, and the courier's delivery waits on that thread; no checked-in scenario reaches them yet.",
+      "reviewBy": "2027-06-10"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.shaggar-abu.market",
+      "node": "drivers-copper-paid/drivers-copper-on",
+      "message": "answer \"drivers-copper-on\" at node \"drivers-copper-paid\" is never chosen by a scenario",
+      "reason": "the mule-train errand and its Emar hand-in are new answers",
+      "reviewBy": "2027-06-08"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.shaggar-abu.market",
       "node": "elders/remember-the-elders",
       "message": "answer \"remember-the-elders\" at node \"elders\" is never chosen by a scenario",
       "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
@@ -1347,6 +1365,24 @@
       "message": "answer \"ask-who-the-elders-are\" at node \"greet\" is never chosen by a scenario",
       "reason": "M9-T08b adds three Emar local conversations and answer routes; their untried answers are baselined for the next coverage pass",
       "reviewBy": "2027-06-02"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.shaggar-abu.market",
+      "node": "greet/courier-tablet",
+      "message": "answer \"courier-tablet\" at node \"greet\" is never chosen by a scenario",
+      "reason": "The three new road variants are drawn from the generated decks by seed, and the courier's delivery waits on that thread; no checked-in scenario reaches them yet.",
+      "reviewBy": "2027-06-10"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.emar.shaggar-abu.market",
+      "node": "greet/drivers-copper",
+      "message": "answer \"drivers-copper\" at node \"greet\" is never chosen by a scenario",
+      "reason": "the mule-train errand and its Emar hand-in are new answers",
+      "reviewBy": "2027-06-08"
     },
     {
       "tool": "coverage:choices",
@@ -2539,6 +2575,114 @@
     {
       "tool": "coverage:choices",
       "rule": "untried-answer",
+      "entity": "dlg.road.departure",
+      "node": "road-long-after/departure-road-long-take-cart",
+      "message": "answer \"departure-road-long-take-cart\" at node \"road-long-after\" is never chosen by a scenario",
+      "reason": "the setting-out beat opens every crossing: its four scenes are new and no checked-in scenario answers them yet",
+      "reviewBy": "2027-06-09"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.departure",
+      "node": "road-long/departure-road-long-name-nearer",
+      "message": "answer \"departure-road-long-name-nearer\" at node \"road-long\" is never chosen by a scenario",
+      "reason": "the setting-out beat opens every crossing: its four scenes are new and no checked-in scenario answers them yet",
+      "reviewBy": "2027-06-09"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.departure",
+      "node": "road-long/departure-road-long-tell-truth",
+      "message": "answer \"departure-road-long-tell-truth\" at node \"road-long\" is never chosen by a scenario",
+      "reason": "the setting-out beat opens every crossing: its four scenes are new and no checked-in scenario answers them yet",
+      "reviewBy": "2027-06-09"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.departure",
+      "node": "road-short-after/departure-road-short-walk-on",
+      "message": "answer \"departure-road-short-walk-on\" at node \"road-short-after\" is never chosen by a scenario",
+      "reason": "the setting-out beat opens every crossing: its four scenes are new and no checked-in scenario answers them yet",
+      "reviewBy": "2027-06-09"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.departure",
+      "node": "road-short/departure-road-short-ask-guard",
+      "message": "answer \"departure-road-short-ask-guard\" at node \"road-short\" is never chosen by a scenario",
+      "reason": "the setting-out beat opens every crossing: its four scenes are new and no checked-in scenario answers them yet",
+      "reviewBy": "2027-06-09"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.departure",
+      "node": "road-short/departure-road-short-walk-out",
+      "message": "answer \"departure-road-short-walk-out\" at node \"road-short\" is never chosen by a scenario",
+      "reason": "the setting-out beat opens every crossing: its four scenes are new and no checked-in scenario answers them yet",
+      "reviewBy": "2027-06-09"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.departure",
+      "node": "sea-long-after/departure-sea-long-learn-star",
+      "message": "answer \"departure-sea-long-learn-star\" at node \"sea-long-after\" is never chosen by a scenario",
+      "reason": "the setting-out beat opens every crossing: its four scenes are new and no checked-in scenario answers them yet",
+      "reviewBy": "2027-06-09"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.departure",
+      "node": "sea-long/departure-sea-long-take-place",
+      "message": "answer \"departure-sea-long-take-place\" at node \"sea-long\" is never chosen by a scenario",
+      "reason": "the setting-out beat opens every crossing: its four scenes are new and no checked-in scenario answers them yet",
+      "reviewBy": "2027-06-09"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.departure",
+      "node": "sea-long/departure-sea-long-watch-tally",
+      "message": "answer \"departure-sea-long-watch-tally\" at node \"sea-long\" is never chosen by a scenario",
+      "reason": "the setting-out beat opens every crossing: its four scenes are new and no checked-in scenario answers them yet",
+      "reviewBy": "2027-06-09"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.departure",
+      "node": "sea-short-after/departure-sea-short-hold-rope",
+      "message": "answer \"departure-sea-short-hold-rope\" at node \"sea-short-after\" is never chosen by a scenario",
+      "reason": "the setting-out beat opens every crossing: its four scenes are new and no checked-in scenario answers them yet",
+      "reviewBy": "2027-06-09"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.departure",
+      "node": "sea-short/departure-sea-short-ask-boy",
+      "message": "answer \"departure-sea-short-ask-boy\" at node \"sea-short\" is never chosen by a scenario",
+      "reason": "the setting-out beat opens every crossing: its four scenes are new and no checked-in scenario answers them yet",
+      "reviewBy": "2027-06-09"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.departure",
+      "node": "sea-short/departure-sea-short-watch-mole",
+      "message": "answer \"departure-sea-short-watch-mole\" at node \"sea-short\" is never chosen by a scenario",
+      "reason": "the setting-out beat opens every crossing: its four scenes are new and no checked-in scenario answers them yet",
+      "reviewBy": "2027-06-09"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
       "entity": "dlg.road.enforcer",
       "node": "after/go-on-from-the-claim",
       "message": "answer \"go-on-from-the-claim\" at node \"after\" is never chosen by a scenario",
@@ -2683,6 +2827,96 @@
     {
       "tool": "coverage:choices",
       "rule": "untried-answer",
+      "entity": "dlg.road.merchant",
+      "node": "bought/merchant-bought-on",
+      "message": "answer \"merchant-bought-on\" at node \"bought\" is never chosen by a scenario",
+      "reason": "the mule train is drawn by a journey, so its answers are not reached by a talkTo scenario yet",
+      "reviewBy": "2027-06-08"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.merchant",
+      "node": "errand/merchant-errand-on",
+      "message": "answer \"merchant-errand-on\" at node \"errand\" is never chosen by a scenario",
+      "reason": "the mule-train errand and its Emar hand-in are new answers",
+      "reviewBy": "2027-06-08"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.merchant",
+      "node": "meet/merchant-ask-hattusa-road",
+      "message": "answer \"merchant-ask-hattusa-road\" at node \"meet\" is never chosen by a scenario",
+      "reason": "the mule train is drawn by a journey, so its answers are not reached by a talkTo scenario yet",
+      "reviewBy": "2027-06-08"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.merchant",
+      "node": "meet/merchant-ask-news",
+      "message": "answer \"merchant-ask-news\" at node \"meet\" is never chosen by a scenario",
+      "reason": "the mule train is drawn by a journey, so its answers are not reached by a talkTo scenario yet",
+      "reviewBy": "2027-06-08"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.merchant",
+      "node": "meet/merchant-buy-copper",
+      "message": "answer \"merchant-buy-copper\" at node \"meet\" is never chosen by a scenario",
+      "reason": "the mule train is drawn by a journey, so its answers are not reached by a talkTo scenario yet",
+      "reviewBy": "2027-06-08"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.merchant",
+      "node": "meet/merchant-leave",
+      "message": "answer \"merchant-leave\" at node \"meet\" is never chosen by a scenario",
+      "reason": "the mule train is drawn by a journey, so its answers are not reached by a talkTo scenario yet",
+      "reviewBy": "2027-06-08"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.merchant",
+      "node": "meet/merchant-rob",
+      "message": "answer \"merchant-rob\" at node \"meet\" is never chosen by a scenario",
+      "reason": "the mule train is drawn by a journey, so its answers are not reached by a talkTo scenario yet",
+      "reviewBy": "2027-06-08"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.merchant",
+      "node": "meet/merchant-take-copper-errand",
+      "message": "answer \"merchant-take-copper-errand\" at node \"meet\" is never chosen by a scenario",
+      "reason": "the mule-train errand and its Emar hand-in are new answers",
+      "reviewBy": "2027-06-08"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.merchant",
+      "node": "news/merchant-news-on",
+      "message": "answer \"merchant-news-on\" at node \"news\" is never chosen by a scenario",
+      "reason": "the mule train is drawn by a journey, so its answers are not reached by a talkTo scenario yet",
+      "reviewBy": "2027-06-08"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.merchant",
+      "node": "told/merchant-told-on",
+      "message": "answer \"merchant-told-on\" at node \"told\" is never chosen by a scenario",
+      "reason": "the mule train is drawn by a journey, so its answers are not reached by a talkTo scenario yet",
+      "reviewBy": "2027-06-08"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
       "entity": "dlg.road.patrol.approach-search",
       "node": "after/let-the-boat-go-on",
       "message": "answer \"let-the-boat-go-on\" at node \"after\" is never chosen by a scenario",
@@ -2823,6 +3057,24 @@
       "message": "answer \"people-child-walk-to-cart\" at node \"lost-child\" is never chosen by a scenario",
       "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
       "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.people",
+      "node": "passing-messenger/passing-messenger-ask",
+      "message": "answer \"passing-messenger-ask\" at node \"passing-messenger\" is never chosen by a scenario",
+      "reason": "The three new road variants are drawn from the generated decks by seed, and the courier's delivery waits on that thread; no checked-in scenario reaches them yet.",
+      "reviewBy": "2027-06-10"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.people",
+      "node": "passing-messenger/passing-messenger-step-aside",
+      "message": "answer \"passing-messenger-step-aside\" at node \"passing-messenger\" is never chosen by a scenario",
+      "reason": "The three new road variants are drawn from the generated decks by seed, and the courier's delivery waits on that thread; no checked-in scenario reaches them yet.",
+      "reviewBy": "2027-06-10"
     },
     {
       "tool": "coverage:choices",
@@ -3012,6 +3264,24 @@
       "message": "answer \"go-on-past-the-fee\" at node \"after\" is never chosen by a scenario",
       "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
       "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.toll",
+      "node": "answer-gate/pay-after-asking",
+      "message": "answer \"pay-after-asking\" at node \"answer-gate\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-10"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.toll",
+      "node": "answer-gate/step-back-from-gate",
+      "message": "answer \"step-back-from-gate\" at node \"answer-gate\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-10"
     },
     {
       "tool": "coverage:choices",
@@ -3300,6 +3570,60 @@
       "message": "answer \"broken-hull-go-aboard\" at node \"broken-hull\" is never chosen by a scenario",
       "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
       "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.wreckage",
+      "node": "dead-merchant/dead-merchant-cover-him",
+      "message": "answer \"dead-merchant-cover-him\" at node \"dead-merchant\" is never chosen by a scenario",
+      "reason": "The three new road variants are drawn from the generated decks by seed, and the courier's delivery waits on that thread; no checked-in scenario reaches them yet.",
+      "reviewBy": "2027-06-10"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.wreckage",
+      "node": "dead-merchant/dead-merchant-leave",
+      "message": "answer \"dead-merchant-leave\" at node \"dead-merchant\" is never chosen by a scenario",
+      "reason": "The three new road variants are drawn from the generated decks by seed, and the courier's delivery waits on that thread; no checked-in scenario reaches them yet.",
+      "reviewBy": "2027-06-10"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.wreckage",
+      "node": "dead-merchant/dead-merchant-take-bales",
+      "message": "answer \"dead-merchant-take-bales\" at node \"dead-merchant\" is never chosen by a scenario",
+      "reason": "The three new road variants are drawn from the generated decks by seed, and the courier's delivery waits on that thread; no checked-in scenario reaches them yet.",
+      "reviewBy": "2027-06-10"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.wreckage",
+      "node": "dying-courier/dying-courier-leave",
+      "message": "answer \"dying-courier-leave\" at node \"dying-courier\" is never chosen by a scenario",
+      "reason": "The three new road variants are drawn from the generated decks by seed, and the courier's delivery waits on that thread; no checked-in scenario reaches them yet.",
+      "reviewBy": "2027-06-10"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.wreckage",
+      "node": "dying-courier/dying-courier-sit",
+      "message": "answer \"dying-courier-sit\" at node \"dying-courier\" is never chosen by a scenario",
+      "reason": "The three new road variants are drawn from the generated decks by seed, and the courier's delivery waits on that thread; no checked-in scenario reaches them yet.",
+      "reviewBy": "2027-06-10"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.wreckage",
+      "node": "dying-courier/dying-courier-take-tablet",
+      "message": "answer \"dying-courier-take-tablet\" at node \"dying-courier\" is never chosen by a scenario",
+      "reason": "The three new road variants are drawn from the generated decks by seed, and the courier's delivery waits on that thread; no checked-in scenario reaches them yet.",
+      "reviewBy": "2027-06-10"
     },
     {
       "tool": "coverage:choices",
@@ -4814,30 +5138,6 @@
     {
       "tool": "coverage",
       "rule": "character",
-      "entity": "char.mycena.agamemnon",
-      "message": "has no dialogue",
-      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
-      "reviewBy": "2027-05-30"
-    },
-    {
-      "tool": "coverage",
-      "rule": "character",
-      "entity": "char.mycena.agamemnon",
-      "message": "has no fears",
-      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
-      "reviewBy": "2027-05-30"
-    },
-    {
-      "tool": "coverage",
-      "rule": "character",
-      "entity": "char.mycena.agamemnon",
-      "message": "has no wants",
-      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
-      "reviewBy": "2027-05-30"
-    },
-    {
-      "tool": "coverage",
-      "rule": "character",
       "entity": "char.mycena.elektra",
       "message": "has no dialogue",
       "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
@@ -4879,6 +5179,30 @@
       "tool": "coverage",
       "rule": "character",
       "entity": "char.mycena.iphigenia",
+      "message": "has no wants",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.mycena.thrason",
+      "message": "has no dialogue",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.mycena.thrason",
+      "message": "has no fears",
+      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
+      "reviewBy": "2027-05-30"
+    },
+    {
+      "tool": "coverage",
+      "rule": "character",
+      "entity": "char.mycena.thrason",
       "message": "has no wants",
       "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
       "reviewBy": "2027-05-30"

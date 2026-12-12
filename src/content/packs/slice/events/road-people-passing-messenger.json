@@ -1,0 +1,29 @@
+{
+  "id": "evt.road.people.passing-messenger",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "A word passing",
+  "description": "A courier comes up the road at a trot, going the other way, and has time for one sentence.",
+  "archetype": "archetype.people",
+  "variant": "passing-messenger",
+  "ground": ["road", "river", "pass"],
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 9,
+  "pool": "road",
+  "tags": ["word", "travel"],
+  "scene": "dlg.road.people",
+  "sceneNode": "passing-messenger",
+  "place": "anywhere",
+  "placeReason": "A courier can be met on any road leg, going the other way.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "Road couriers and sealed tablets are attested in general terms for the Late Bronze Age Levant; this man and his news are invented."
+  }
+}

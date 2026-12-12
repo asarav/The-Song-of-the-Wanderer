@@ -152,6 +152,26 @@
           "intent": "reveal"
         }
       ]
+    },
+    "passing-messenger": {
+      "text": "A man comes up the road at a trot, a satchel of tablets across his chest and a stick in his hand, and slows only enough to see that you are not a patrol. He is going the other way and he is late. \"The ford is open,\" he says, before you ask. \"The bridge under Aleppo is not.\" Then he is past you, and the dust he raises is the only thing still in the road.",
+      "beatArt": ["art.conflict.traders.meet"],
+      "choices": [
+        {
+          "text": "Ask him what he carries.",
+          "next": null,
+          "id": "passing-messenger-ask",
+          "intent": "probe",
+          "outcome": "He taps the satchel and does not stop. The count is not his to give, and he is three steps past you already."
+        },
+        {
+          "text": "Step off the road and let him pass.",
+          "next": null,
+          "id": "passing-messenger-step-aside",
+          "intent": "deflect",
+          "outcome": "You stand in the weeds until he is by. He lifts the stick in thanks and keeps his pace."
+        }
+      ]
     }
   },
   "provenance": {

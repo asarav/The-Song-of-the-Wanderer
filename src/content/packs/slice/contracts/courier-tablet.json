@@ -1,0 +1,76 @@
+{
+  "id": "contract.road.courier-tablet",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "A dead courier's tablet",
+  "issuer": {
+    "kind": "faction",
+    "id": "faction.ugarit.merchants"
+  },
+  "kind": "letter",
+  "summary": "Carry a drowned courier's sealed tablet to Šaggar-abu in the Emar market. The raft comes ashore at Cyprus and the inland road is long, so the merchants give you more than a month.",
+  "postCollapseFate": "lost",
+  "goal": {
+    "pass": "pass.road.courier-tablet",
+    "recipient": "char.emar.shaggar-abu",
+    "destination": "dest.emar"
+  },
+  "terms": [
+    {
+      "reward": 9,
+      "deadlineDays": 34,
+      "penalty": 3
+    }
+  ],
+  "onAccept": [
+    {
+      "object": {
+        "id": "obj.road.courier-tablet",
+        "holder": {
+          "kind": "player"
+        },
+        "learn": true
+      }
+    },
+    {
+      "grantPass": {
+        "id": "pass.road.courier-tablet",
+        "kind": "letter",
+        "text": "A sealed clay tablet in a cord, addressed to the Emar market and stamped with the Ugarit merchants' mark.",
+        "issuer": {
+          "kind": "faction",
+          "id": "faction.ugarit.merchants"
+        },
+        "authority": "faction.ugarit.merchants"
+      }
+    }
+  ],
+  "onComplete": [
+    {
+      "object": {
+        "id": "obj.road.courier-tablet",
+        "holder": {
+          "kind": "character",
+          "id": "char.emar.shaggar-abu"
+        }
+      }
+    },
+    {
+      "faction": {
+        "faction": "faction.ugarit.merchants",
+        "dimension": "trust",
+        "delta": 1
+      }
+    }
+  ],
+  "onFail": [
+    {
+      "revokePass": "pass.road.courier-tablet"
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The courier, his raft and the tablet are invented. The contract pays for the message arriving, not for the man; the merchants' mark and the Emar market broker are the authored ones already in the slice."
+  }
+}
