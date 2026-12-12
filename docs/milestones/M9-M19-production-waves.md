@@ -203,14 +203,19 @@ crossing or a fogged point, an authored landfall and a first Egyptian scene. A t
 Act I is borrowed: it is worn into Act II and comes off in an early scene when someone who
 knew the son says so out loud.
 
+**Levant ports:** Tyre and Sidon are Act II destinations on the southbound coast, scoped as
+**M10b**. They carry their own favour tracks, markets, dye works and ship owners, and they see
+the tin pass on its way to a court. Act I's slate stays at fifteen.
+
 **Act II main thread:** _The Cargo_ (`docs/design/threads-and-climaxes.md` §4c). A load of tin
 is in the traveller's hands and three courts want it. Work done for a court raises regard,
-regard earns the audience, and the delivery decides which king is armed. The choice is where
-the tin goes: `main.act2.cargo-egypt`, `-cargo-assyria` or `-cargo-babylon`. The war is real:
+regard earns the audience, and the delivery decides which court calls the traveller a friend.
+The choice is where the tin goes: `main.act2.cargo-egypt`, `-cargo-assyria` or `-cargo-babylon`. The war is real:
 the Babylonian war of Adad-šuma-uṣur against Assyria, c. 1210–1200 BCE (`docs/design/00-timeline.md`).
 Egypt is not a belligerent, so its ending keeps Egypt out. The war's result is fixed: the cargo
-gates carry faction standing into Act III, not a different history. Egypt is M10; Assyria and
-Babylonia are M12. The Act I
+gates carry faction standing into Act III, not a different history. The systems and cast — the
+tin entity, regard, the dated deadline, the audience contract, the carter and the old trader —
+are **M10c**. Egypt is M10; Assyria and Babylonia are M12. The Act I
 curtain promises the Nile; M10 must deliver the bridge, not a menu choice.
 
 **Exit:** five destinations, court access without a single approval meter, Nile travel
@@ -375,7 +380,9 @@ through people, not exposition — and the reset it works on the traveller's net
   displacement, survival, or transformation.
 - Record-preservation threads: archives, letters, objects, songs.
 - Knowledge latency: rumors before effects; contradictory reports.
-- Act II build-up and Act III breaking-point scenes.
+- Act II build-up and Act III breaking-point scenes, opening on the cargo record: which court
+  the traveller stood with (`M10c-T06`), and a carter whose town is on a known side.
+- No Act III scene may reverse the war's result to reward a cargo flag.
 - The reset: routes close, caravans and crew scatter or are lost, factions re-form,
   relationships must be rebuilt. Stats carry; goods, silver and some relationships
   may be lost.

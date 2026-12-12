@@ -274,9 +274,9 @@ to all of them and trusted fully by none.
 2. **The cargo.** A load of tin — the metal that makes bronze — is in the traveller's hands.
    It can be carried, hidden, delayed and argued over. It can be delivered once.
 3. **The year.** The tin is due before the army musters in the second spring. That gives the
-   traveller a full year: autumn, winter, spring, summer, autumn, winter, then the muster. Time
-   enough to wander, work for three courts and come back. The world gives its warnings in
-   people, not numbers: a muster, a levy, fords repaired, a herald reading a king's name.
+   traveller a full year. The dates and the four warnings are `act-clock.md` §3; how the game
+   stores the tin, the regard and the deadline is M10c's job, and this page states only what
+   the player feels.
 
 **The war.** One war is coming, and it is a real one: the Babylonian war of Adad-šuma-uṣur
 against Assyria, c. 1210–1200 BCE, fought over the lands Tukulti-Ninurta I had taken before

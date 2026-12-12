@@ -61,6 +61,8 @@ Four movements, each with a hard gate:
 | M9k  | Act I world references                   | Rulers, past wars, nobles and tolls, in short lines from a speaker   | Next — after M9j              |
 | M9l  | Act I's missing cities                   | Carchemish, Aleppo, Tarsus, Miletus, Wilusa; Knossos corrected       | Next — after M9k              |
 | M10  | Egypt and the Nile                       | Court, temple, army, river, Delta, and the first road into the Cargo | Active — M10-T01              |
+| M10b | The Levant's other ports                 | Tyre and Sidon: dye, glass, harbour rivalry and the tin passing      | Planned — after M10-T01       |
+| M10c | The Cargo: systems and cast              | Tin entity, regard, the dated deadline, the audience, the carter     | Planned — with M10            |
 | M11  | Nubia, Red Sea, Punt                     | Southern river and maritime networks                                 | Planned                       |
 | M12  | Mesopotamia and Iran                     | Urban commerce, temple economies, caravan corridors                  | Planned                       |
 | M13  | South Asia                               | Post-urban Indus worlds and regional polities                        | Planned                       |

@@ -7971,6 +7971,21 @@ atSea)` returns the water set — Fish, Gather, Camp, Cook the catch — or the 
   the Kadesh→Hattusa road that required standing with a Carchemish the player could not
   visit, and corrects Knossos to a post-palace town (the palace and its Linear B archive end
   c. 1370–1350 BCE, date debated). No cities dropped.
+- M9l now carries the full content per new city, not only the place: dossier, road decks and
+  landfalls, market goods and cargo, two to three recurring people, one side thread tied to
+  _A Borrowed Name_, dialogue cards, contracts, hero plate or recorded refusal, place art,
+  portraits, beat art, water, audio owner, codex, journal, rumors and ambient. Tin appears in
+  Carchemish and Tarsus as a mention that seeds Act II without writing a flag.
+- Tyre and Sidon are scoped as **M10b**, an Act II Levant milestone: two ports with their own
+  favour tracks, dye works, ship owners and the tin passing. Act I stays at fifteen.
+- Closed two documentation gaps. `docs/design/act-clock.md` is the new single source for act
+  dates, story time and skips: Act I ends c. 1216 BCE, Act II opens within a year, the tin is
+  due at the second spring's muster, Act III follows a visible skip. `M10c-cargo-systems.md`
+  scopes the cargo as an entity, regard as the shipped faction reputation, the deadline as a
+  dated situation, one audience scene contract, and the cast (carter, old trader, three
+  gatekeepers) with Act III fates.
+- Added a "Where each fact lives" table to the canon register, and cut the repeated detail from
+  `00-timeline.md` and `threads-and-climaxes.md` §4c to pointers, so a fact is written once.
 - The first draft of the thread was a sealed grain record with three grain outcomes. It was
   cut the same day: it made the player audit a tally instead of choose between people, and
   neither ending gave the player anything they could hold. Rule 9 of the canon page (every

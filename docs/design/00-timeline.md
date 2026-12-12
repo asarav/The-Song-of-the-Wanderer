@@ -31,7 +31,8 @@ simulate causes.
 | Prologue and epilogue are bookends, not acts. | Act I ends well before the collapse; every act ends with a time skip and sets the next act's flags ([ADR-0053](../DECISIONS/ADR-0053-an-act-ends-and-the-next-begins.md)). |
 
 Dates are a planning horizon, not a claim that every region changed on cue. Regional
-storylines carry their own clocks.
+storylines carry their own clocks. The windows here are regional; how long an act takes in
+story time, and what a skip shows, lives in `act-clock.md`.
 
 Climate phases, seasons, observances, and astronomical events are regional and authored.
 They feed a derived `DayContext`; they are not a global mood. See `DATA_MODEL.md` §7 and

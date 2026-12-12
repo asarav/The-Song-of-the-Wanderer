@@ -73,6 +73,9 @@ Hittite vassal in the Alaksandu treaty (c. 1280 BCE); the Trojan War is legend, 
 decade, and is not staged here. Tarsus and Aleppo are the two cities a road from Ugarit to
 Hattusa passes and could not skip.
 
+Two more Levant ports — **Tyre and Sidon** — belong to Act II's southbound coast, not to this
+slate (M10b). The act's fifteen stay as they are.
+
 The chart is the world surface. Its two depths are the world and this place; a place is a
 reading over the chart, and the world zooms instead of opening a coast scale. The
 unknown sea is a fogged point, not a bearing and a distance;

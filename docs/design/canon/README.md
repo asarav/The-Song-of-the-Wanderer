@@ -10,6 +10,25 @@ The distinction is the one the narrative-room pass was built on: approved facts 
 changed casually, working material is expected to churn, and the two must never be
 confused in the same breath.
 
+## Where each fact lives
+
+A fact is written once and pointed at from elsewhere. When two pages disagree, the first one
+in this list wins.
+
+| Fact                                                | Owner                            |
+| --------------------------------------------------- | -------------------------------- |
+| Act windows and regional anchors                    | `00-timeline.md`                 |
+| Act dates, story time and skips                     | `act-clock.md`                   |
+| Act promises, shapes and the thematic spine         | `03-acts.md`                     |
+| Rules an act obeys, main threads, war outcomes      | `threads-and-climaxes.md`        |
+| Act I wants, costs, unknowns, rulers and references | `act-one-dossier.md`             |
+| Places, landscapes and what people live on          | `05-the-world-in-1230.md`        |
+| Cast wants, pressures and through-lines             | `cast-threads.md`, `characters/` |
+| What a destination is like for a day                | `dossiers/`                      |
+| What gets built, and in what order                  | `docs/milestones/`               |
+| Why a choice was made                               | `docs/DECISIONS/`                |
+| What happened when                                  | `docs/WORKLOG.md`                |
+
 ## World and history
 
 - `00-timeline.md` — the long chronology the game runs through.
@@ -24,6 +43,8 @@ confused in the same breath.
 - `07-player.md` — the reader every scene is written for: what they know, what they do not, and the reader test.
 - `02-protagonist.md` — the traveler, the mystery ladder, and what is never explained.
 - `03-acts.md` — the act structure, the thematic spine, and the intended emotional arc.
+- `act-clock.md` — when each act starts, how much story time passes inside it, and what the
+  player sees of the skips. The single source for act dates.
 - `threads-and-climaxes.md` — the five thread sizes, the eleven rules an act obeys, the main
   thread of each act, and the fixed history each one sits in.
 - `stakes-and-provisioning.md` — what the player is risking, and what it costs to go on.
