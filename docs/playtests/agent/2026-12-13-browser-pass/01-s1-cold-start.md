@@ -45,7 +45,7 @@ and came ashore at Cyprus on day 6 with no water.
 
 **After this file.** The arrival side was taken again from the `cyprus-arrival` checkpoint in the
 second sitting — the inn card, Shipti's letter and the bench tomb — and ran clean; the detail is
-in `06-s7-checkpoint-sweep.md`, not here.
+in `06-s5-checkpoint-sweep.md`, not here.
 
 ## What did not
 

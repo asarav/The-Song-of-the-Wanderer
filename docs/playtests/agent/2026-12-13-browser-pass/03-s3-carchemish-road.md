@@ -41,7 +41,7 @@ house that would answer for me.
 
 **After this file.** The register arc was finished from the `carchemish-register` checkpoint in
 the second sitting, and the Emar count was settled from `emar-count-settled`; both ran clean and
-both are written up in `06-s7-checkpoint-sweep.md` so that this file keeps only what it reached.
+both are written up in `06-s5-checkpoint-sweep.md` so that this file keeps only what it reached.
 
 ## What did not
 

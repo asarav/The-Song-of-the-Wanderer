@@ -47,7 +47,7 @@ with no fight, at day 18 in the first run and day 18 in the second. The ambush i
 roads including this one, one-time and weighted; the scenario this checkpoint replays
 (`m9-act1-road`) has no conflict step at all. The checkpoint's name and description promise a
 fight the build does not guarantee. The fight itself was reached and played twice on the
-Kadesh road; `06-s7-checkpoint-sweep.md` has both runs.
+Kadesh road; `06-s5-checkpoint-sweep.md` has both runs.
 
 ## What did not
 

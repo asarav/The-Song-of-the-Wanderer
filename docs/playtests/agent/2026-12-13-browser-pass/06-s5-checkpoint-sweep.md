@@ -1,4 +1,4 @@
-# S7 — checkpoint sweep, second sitting
+# S5 — checkpoint sweep, second sitting
 
 **Session type: agent session (not human evidence).**
 **Date:** 2026-12-13 (second sitting). **Build:** HEAD `8e31260`, dirty tree.

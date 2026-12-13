@@ -81,7 +81,7 @@ time or confidence, `cosmetic` is a wording or format wart.
 - **Contrast:** the Carchemish register arc does enter the ledger. After Zida writes the name,
   the Journal reads "Threads 1" with "The name in the register" already CLOSED, and the map
   card counts it. The mechanism is not broken; the main thread is the one that never becomes a
-  promise record. `06-s7-checkpoint-sweep.md` has the quotes.
+  promise record. `06-s5-checkpoint-sweep.md` has the quotes.
 - **Cause, from outside:** the thread is recorded as flags and journal entries, not as a
   promise record; the card counts promise threads (`src/ui/MapScreen.tsx:991`).
 - **Fix direction:** either record the main thread as a promise, or change the card's line so
