@@ -7984,6 +7984,19 @@ atSea)` returns the water set — Fish, Gather, Camp, Cook the catch — or the 
   scopes the cargo as an entity, regard as the shipped faction reputation, the deadline as a
   dated situation, one audience scene contract, and the cast (carter, old trader, three
   gatekeepers) with Act III fates.
+- Added `docs/design/writing-guardrails.md`: the rules our design added, in one place, each with
+  the gate that checks it.
+- Built the guardrails as gates in `tools/prose-guard.ts`, wired into `pnpm check` as
+  `prose:ledger`, `prose:hindsight`, `prose:actone` and `history:claims`. Each walks the content
+  packs and prints `file:line`; `content/prose-allowlist.json` carries a reason per exception and
+  fails a stale one. Planted faults (a debt that drives a scene, a speaker saying a city will
+  fall, a six-sentence Act I beat, a documented claim with no source) each failed the matching
+  gate; all four pass again after the plants were reverted.
+- The card proof lines are held by gates that already existed: `card:check` for what the player
+  must understand and what changes, `history:claims` for the claim, `prose:hindsight` for the
+  future. No parallel script was added for them.
+- `docs/design/dossiers/mycena.md` is canon again: the nine content files that cite it needed a
+  canon source, and its §11 claim table and evidence ledger carry statuses and sources.
 - Added a "Where each fact lives" table to the canon register, and cut the repeated detail from
   `00-timeline.md` and `threads-and-climaxes.md` §4c to pointers, so a fact is written once.
 - The first draft of the thread was a sealed grain record with three grain outcomes. It was
@@ -8080,3 +8093,406 @@ and `slice-breadth` counts moved with it.
   to 0.06 after the soak read one crossing in nine on the slow route.
 - `src/content/road-encounters.test.ts` keeps the proof in the suite: it plays the seeded
   crossings, asserts each answer's effect, and carries the tablet to Emar for the fee.
+
+## 2026-12-12 — Act I — the three playtest audits addressed
+
+- Prose (`26-prose-and-language-review.md`):
+  - `dlg.byblos.nebet`, `dlg.hattusa.kupanta`, `dlg.knossos.kore` and `dlg.pylos.echephron` now
+    open before the meeting's argument rather than after it: the broker is still mid-word, the room
+    has not emptied, the scribe has not written the number. Node and choice ids and their effects
+    are unchanged, so the locked mechanics did not move; `scene.turn` moved with the opening beat in
+    Kore and Echephron.
+  - `dlg.amnit.meeting` lost a doubled gesture ("does not look up … does not look away").
+  - `ambient/act1.aegean-palace.night.bay-water` gained its full stop.
+  - `tools/prose-lint.ts` gained `joinedSentences()`, which fails a lowercase word run into a
+    sentence-opening word and another lowercase word outside quoted speech; `prose-lint.test.ts`
+    covers ten cases and the sweep found no other instance.
+- Arcs (`27-character-arcs.md`):
+  - All twelve ending dialogues (`*-settled` and `*-refused`) open on the consequence, give that
+    ending its own action label, and move the summary to the closing node. `carry-it` ids survive.
+  - `arc.byblos.cedar-debt` and `arc.kadesh.oath` no longer share text between settlement and
+    refusal.
+  - `journal.act1.curtain-people` describes the kinds of people the curtain leaves behind instead
+    of naming Bēlessunu, Hannu's letter and the copper share; `JournalSchema` has no condition
+    field, so kinds are the honest shape.
+  - Hannu (`1230-04-08`), Bēlessunu (`1230-04-22`) and Abiram (`1230-05-01`) gained a `from`
+    window. No window has a closing date, so an arc cannot end unresolved.
+  - `dlg.kadesh.teshub.settled` offers `close-after-byblos` while `abiram.settled` is set, and
+    `abiram.settled` left `content/terminals.json`: the two arcs meet instead of running past each
+    other.
+  - The twelve endings had all shared `art.cyprus.inn-interior` and `art.land.levant`; each now
+    carries its own place's plates, which also removed 24 stale ledger entries and added 25.
+- Interface (`25-ui-ux-review.md`, the review's own five):
+  - 768 cockpit header: the non-wrapping strip that pushed the vitals to x=774 became a two-column
+    grid; the strip's later rule was also re-showing the weather the earlier rule hid. Seen at
+    768×900: date, then place with the purse at its right, then health, none overlapping.
+  - Roads sheet: "Book a place, then join it. Ready or short compares purse, hold and health."
+    replaces the sentence that left the order to a toast, and names the booked state separately.
+    Seen at 1280.
+  - Roads column heads raised from 0.58rem (9.28px) to 0.68rem; seen at 1280.
+  - One measure for prose: a one-column scene's paragraphs take the same 34rem as the beat beside
+    them; seen at 1280 (the prose column reads 24rem, the plate keeps its own width).
+  - Scene hierarchy: the speaker's name is 0.95rem bold at 0.1em instead of 0.75rem, and **Speak**
+    uses the full button size. The drop cap is floated with a 4.05em letter in a two-line box.
+- Verification: `pnpm check` 49/49; `art:ledger --check` 293 reviewed and 0 problems; the plate
+  re-stamp updated 11 hashes, added 25 passages and dropped 24; `content:guard --update` locked 3
+  changed entries with their reason; `docs:sync` regenerated `flags.md` and `scenes.md`;
+  `coverage:choices` baselined the one `close-after-byblos` answer, because it needs both arcs
+  settled and no scenario walks both.
+- Follow-ups: M9j (32 open) and M9l (42 open) are the rest of the Act I scope. The UI review's U4
+  (grey letterbox behind a portrait), U5 (a two-column scene leaves the screen empty), U8–U10
+  (empty half-sheets, chrome under 10px, mixed quotation marks) and U12–U15 (world-map seams, tabs
+  dressed as actions, two text-size controls, the map named three times) stay open.
+
+### M9j closed: Act I's main thread, played and captured (2026-12-12)
+
+- Content (ADR-0094, `docs/design/threads-and-climaxes.md` §4):
+  - The thread is one chain, not seven errands: `evt.act1.dying-man` (scheduled by the Ugarit
+    arrival, `inDays: 1`, priority 95) → `dlg.act1.bag` two days later, scheduled by the dying
+    man's closing choice so the promise, not a timer, starts it → `evt.act1.door` on the Mycenae
+    arrival when the bag is carried, or `evt.mycena.road-end` → shipped `dlg.act1.curtain` when
+    it is not, so no arrival dead-ends → `dlg.act1.borrowed-life` → `dlg.act1.season` →
+    `evt.mycena.naming`. Each closing choice advances the day and schedules the next, so a scope
+    can never drop a scene while the traveller is away.
+  - Names: Alkmene (mother), Theano (grandmother), Kleitos (gate friend), Alkimos (the dead son),
+    Perimos (his father), all `fictional`; the betrothed is the shipped shrine attendant
+    Iphigenia upgraded rather than a new Iphianassa, so the household has one girl and not two
+    near-names. `culture.aegean.palace` keeps Alkmene, Alkimos, Kleitos and Theano as naming
+    exceptions with the reason, because the shipped stem stock is for generated names.
+  - The three answers: `main.act1.name-taken` (adds "Alkimos" to `identity.localNames` and grants
+    `pass.mycena.ships-list`), `-refused` (the house falls, Kleitos promises to repeat the truth),
+    `-silent` with `-silent-lie` / `-silent-truth` (the mother answers alone). All five are
+    terminal in `content/terminals.json` for M10-T00. The shipped posture answers and journals
+    are the tails of the three, and nothing gates on `act1.ending.*`.
+  - The journey, the household, the grave's older cutting and the mother's `claims-divine`
+    recognition rule were authored to the milestone's beats; Amnit's "she knew a man of that
+    name" is a bag-gated answer in her shipped Cyprus yard rather than a new scene.
+- Interface: no layout change was needed for M9j. The drop cap was the open question from the
+  last pass; it is now seen: `docs/playtests/m9j/drop-cap-1280.png` and `-768.png`, taken through
+  a new `__measureExtra('place-card')` state and the screenshot tool's `extra` field, show the
+  4.05em initial and the first word reading as one word at both widths.
+- Art: the four people the thread introduced have plates and briefs. `alkemene-portrait.jpg`,
+  `kleitos-portrait.jpg`, `theano-portrait.jpg` and `alkimos-portrait.jpg` are in `public/art/`,
+  catalogued as `art.mycena.*` portraits with authored alts, and each has a review entry in
+  `content/art-reviews.json` with a `residual` verdict and its named residuals (the mother's
+  shoulder toggles, the gate runner's stubble and lettered tally, the old woman's cushion, the
+  dead son's riveted strap). `art:ledger --check` reads 297 reviewed and 0 problems after the
+  re-stamp, and `art:ownership:derive` classifies all 297 plates across the six bands.
+- Story and cards: `docs/design/stories/a-borrowed-name.md` (approved) plans the six scenes with
+  premise, reader, arc, causal chain, scene outline, audit, review and an ending line for each of
+  the five characters; `coverage.json` points all six dialogues at it. Six cards in
+  `docs/design/cards/cards.json` name who wants what, what each conceals, the effect kinds the
+  answers actually carry, and the voice and forbidden moves; `pnpm card:sync` rendered them.
+- Fixtures: the dying man fires on any day the traveller spends, so the fixtures that predate the
+  thread (`m9-act1-road`, `m9-shipti-brother`, `slice-refugee`, `slice-day-save`, the
+  road-encounter crossing helper and the store's night test) start with `act1.seen.dying-man` set
+  and keep testing what they were written to test. `m9-act1-curtain` and `.curtain-road` open with
+  a day so the arrival hand-off presents the curtain; `m9-act1-road` ends on the curtain it now
+  meets at Mycenae. `slice-refugee` no longer plays the dying man's chain, so its own refugee
+  answer is the pending scene again.
+- Verification: `pnpm check` **53/53 gates green** (the suite with coverage and per-module floors,
+  format, docs, locale, guardrail audit, art ownership, perf budget, `simulate:long`);
+  `art:ledger --check` 297
+  reviewed, 0 problems; `content:lint` 0 errors/0 warnings; `model:check` 0 errors; `prose:lint` 0
+  findings; `story:check` and `card:check` 0 problems; `coverage` 0 new findings; `coverage:choices`
+  0 unexpected with the thread's unwalked answers baselined and the stale shipti entry removed;
+  `playtest:review` 0 errors. Six new scenarios replay the promise, its refusal and the four gate
+  outcomes; `src/content/act1-closeout.test.ts` asserts the arrival hand-off and the three answers.
+  One harness change: `tools/check.mjs` now runs `perf:budget` alone after the parallel phase,
+  because the content load reads 0.25–0.35 s on an idle machine and 3.6–5.0 s when four gates and
+  ten vitest workers share it, and the 3,000 ms ceiling cannot tell those apart. The ceilings are
+  unchanged and the gate still fails on a slow content load; `docs/TOOLING.md` §2.1 states why.
+- Open: nothing in M9j. The Act II consequences of the three answers (the name coming off, the
+  mother's door, Kleitos needing a secret kept) are M10-T00's scenes; the father, Perimos, is
+  named in the letter and the pass but has no scene of his own, which belongs to M9l.
+
+## 2026-12-12 — Writing guardrails re-proved on the finished tree
+
+- The four guardrail gates (`prose:ledger`, `prose:hindsight`, `prose:actone`, `history:claims`)
+  were re-run after the Act I main thread and its integration landed, and each was proved again
+  by a planted fault: a debt that drives a scene in `act1-door.json` line 15, a speaker saying a
+  city will fall on the same line, a six-sentence beat at `act1-door.json` line 38, and a
+  `documented` claim with no source at `codex/alashiya.json` line 12. Each gate exited 1 and named
+  the file and line; each passed again after the file was restored byte-identical (`diff -q`).
+- Tree state after restoring: `pnpm check` 53/53 gates, `docs:check` 0 problems, `canon:check`
+  0 problems (25 canon documents), `format:check` clean.
+- `docs/design/dossiers/mycena.md` is canon: the nine content files that cite it need a canon
+  source, and its §11 claim table and evidence ledger carry a status and a source per claim.
+
+## 2026-12-12 — Guardrails generalised, and stories required to be human
+
+- `prose:ledger` now holds two scopes: the content packs for a scene shaped as a debt, a
+  repayment or a purchase, and every page under `docs/design/` for a story or an arc planned
+  as a market — return on investment, cost-benefit, the economy of favours, transactional,
+  leverage, currency of trust, a story's ledger. The design pages are read as text, so a plan,
+  a card and a premise are held to the same rule as a line.
+- `prose:actone` became `prose:beats`: every main-thread dialogue matching `dlg.act<N>.` is
+  read, so Act II and later acts carry the same five-sentence limit as Act I. Proved with a
+  temporary `dlg.act2.*` fixture, which failed at its own file and line.
+- A story is now required to name one human want, the value it will not trade, and the cost of
+  keeping it: `## Human want and values` is a required section of an approved story in
+  `tools/story.ts`, in `docs/templates/story.md`, and in all ten approved stories. Removing it
+  fails `pnpm story:check` by name.
+- `docs/design/writing-guardrails.md` states each rule once with the one gate that holds it;
+  `docs/TOOLING.md` lists the renamed gate; `M9n` records what shipped and leaves three tasks
+  open (the eight long beats, the recorded review pass, the Thread ledger rename).
+- Planted faults: a ledger line and a market-shaped story plan each failed `prose:ledger`; a
+  speaker foreseeing a city's fall failed `prose:hindsight`; a six-sentence Act I beat and a
+  six-sentence Act II beat each failed `prose:beats`; a documented claim with no source failed
+  `history:claims`; a missing human-want section failed `story:check`. All files restored
+  byte-identical afterwards (`diff -q`).
+
+## 2026-12-12 — Documentation coherence sweep
+
+- `docs/PLAN.md`: M9 is closed, M9j is done, M9n moved beside M9j–M9l with its real scope and
+  status (T05, T06 and T07 open), and M9k/M9l now follow M9n.
+- `M9-M19-production-waves.md` names M9n and its gates in the Act I section, so the wave file,
+  the plan and the milestone point at each other.
+- Every milestone row in the plan resolves: to its own file, or to a heading in the wave file
+  (M18a–M18c are `###` sections under M18). No row is dangling and no wave mention lacks a row.
+- `prose:actone` survives only in the worklog as history; the code header, the tool table, the
+  guardrails page and M9n all say `prose:beats`.
+
+## 2026-12-12 — Tooling — Four tiers, one measured bottleneck
+
+- Measured the gate instead of guessing: 53 gates, 298 s on a quiet machine, 714 s of work
+  at four workers. `ui:a11y` (228 s alone) and `test:coverage` (195 s) are most of it; 41 of
+  the 53 gates finish under 5 s. A one-file edit paid minutes for two handoff measurements.
+- Built the tiers: `check:fast` (6 gates, 4–6 s), `check:dev` (fast plus the suite, 55 s),
+  `check:stage` (every gate except `test:coverage`, `ui:a11y` and `ui:check`, plus the
+  suite), and the unchanged `pnpm check` with all 53 gates. `stage` prints that it is not a
+  handoff. No gate was removed, skipped or loosened; the coverage floors stay in the handoff.
+- Built the router: `pnpm affected --tier` answers docs → 0, `content/` → 2, engine, store
+  and UI → 3, from `tools/check-tiers.json`, the same file `check.mjs` builds `stage` from.
+  `tools/check-tiers.test.ts` fails if the gate list, the map, the budgets or the recorded
+  durations drift.
+- Built longest-first scheduling from `tools/check-timings.json` (`--record` writes it).
+  The last full run: `ui:a11y` 273.9 s, whole run **275.5 s** — the schedule wastes about
+  1.6 s instead of about 100 s.
+- Two attempts to cut the a11y sweep were measured and dropped. Two width gates passed and
+  covered the same 126 surfaces (63 + 63, every count added up) but made the run **405 s**:
+  a second Vite server and browser beside the suite cost more than the split saved. Lanes
+  inside one process took one width to 110 s but moved Tab activations from 72 to 75, so the
+  walk no longer measured the same thing; reverted.
+- Budgets in `content/check-budgets.json` come from the measurements (fast 10, dev 70,
+  stage 150, full 340). The a11y sweep is the binding gate, and the 298 s baseline was taken
+  on a quiet machine: with another process holding 30% of the CPU the same run took 326.7 s.
+  Every run prints its wall time, its five slowest gates and a warning when over budget.
+
+## 2026-12-12 — M9n — The long beats are short and the ledger is a map
+
+- Rewrote the eight Act I main-thread beats that sat above the five-sentence limit
+  (`act1-dying-man` two, `act1-curtain` three, `act1-door`, `act1-borrowed-life`,
+  `act1-naming`). Every fact stays: the scar, Alkmene's name, the grandmother who must not be
+  told, the six houses, the herald reading louder, the kept, broken and open promises.
+- Emptied the allowlist of beat entries, so `prose:beats` reads 45 main-thread beats at 0
+  problems. `clarity:audit` reads 0 errors and its one warning, the pronoun that opens
+  `dlg.ugarit.temple.hymn-short/choice`.
+- Renamed the derived view from "Thread ledger" to "Thread map" in `docs/DATA_MODEL.md`, five
+  design pages and four source comments. ADRs and milestone files keep the old name as
+  history; the UI label was already "Threads". The four allowlist entries are removed and
+  `prose:ledger` reads 659 files with one entry left (a stall selling a jar on credit).
+- M9n-T06, the review pass, stays open: a reviewed scene must record the four answers in its
+  `## Review`, covering a main thread and one destination per court.
+
+- The prose change has two owners to satisfy: `locale:check` records every dialogue string
+  (regenerated, 2,897 keys) and `art:ledger --check` holds a hash of the passage each plate
+  was approved against. Ten plates were read again at full size — the court yard, the lion
+  gate, the hero wall, the market, the megaron, the Ugarit harbour, Klymenos with his tally
+  tablets, the prayer on deck, the passenger with his bag and the talkers — and all still
+  show what the shortened beat names. The 17 passage hashes were re-stamped and the ledger
+  reads 297 reviewed, 0 problems.
+
+## 2026-12-12 — Carchemish gets its own art
+
+- Nine plates were generated for the city and eight installed: `art.carchemish.hero` for the
+  destination, five place plates (gate, landing, market, citadel, temple) and two portraits
+  (Zida, Tiwata). Each candidate was measured with `art:ownership --candidate` against the
+  shipped bands before it was installed; the market, temple, hero and Tiwata plates needed
+  a second generation or a pass through `ffmpeg` (desaturation, sharpening, a warm/cool shift)
+  to come inside the band.
+- Every plate was opened at full size beside its copy. Three copy claims were wrong and were
+  fixed: the clerk holds a wooden writing board, not a clay tablet; the market scale is a wooden
+  balance with hanging pans, not a bronze beam with stone weights; the hero street shows logs
+  and two horses, not squared planks and donkeys. The portraits were regenerated so Zida wears
+  the cloak and Tiwata carries the rope coil that their briefs name.
+- The generated night plate could not meet the night band (hue distribution and light
+  direction), so the city uses `art.emar.night`. This is the one cross-city reuse and it keeps
+  M9l-T05's last box open.
+- Beats were repointed to the plate that matches their place, so the gate beats show the gate,
+  the river beats the landing and the night beats a night plate. 27 passage hashes plus 8
+  standalone alt hashes were stamped; `art:ledger --check` reads 305 reviewed, 0 problems.
+- Three stale literals followed the catalog: `art.test` (139 → 148 referenced entities),
+  `art-ownership.test` (297 → 305 plates) and `guardrail-audit` (297 → 305 classified plates).
+  `portraitBriefs` needed the culture and signature detail in both briefs.
+- `pnpm check` runs 53/53 gates green in 274.6 s. M9l keeps six Carchemish boxes ticked; the
+  remaining ones are listed as user-blocked or open work in the milestone file.
+
+## 2026-12-12 — Carchemish side thread, cast through-line, and a drawn night plate
+
+- Cast through-line: `docs/design/cast-threads.md` gains Zida and Tiwata in the cast table, with
+  each one's Act I job in "Threads the slice can pay off". Zida's is the road that delays the
+  bag; Tiwata's is the river's own count. M9l-T04 box 1 is ticked on that page.
+- Side thread: `arc.carchemish.register` ("The name in the register"). A man crossed south a
+  year ago with a sealed bag and never came back; at dusk the court's clerk seals the page, so a
+  name must be written against the bag or the court holds it. Three scenes —
+  `dlg.carchemish.register.stop` (time-critical situation, two non-violent routes, one
+  preparation step) and `dlg.carchemish.register.end` (one closing scene whose entries pick the
+  `settled` or `stayed` node from the flags the register left) — two checked-in scenarios
+  (`m9-arc-carchemish-register-settled`, `-answered`) that both pass, a new engine test
+  (`src/content/carchemish-register.test.ts`) for the wiring the scenarios cannot show, four
+  terminal flags declared in `content/terminals.json`, and a manifest entry for each id.
+  M9l-T04 box 2 is ticked.
+- Night plate: six attempts, all measured with `art:ownership --candidate` and none installed.
+  The last was drawn from primitives (`tools/plate-carchemish-night.ts`) with palette and
+  composition decided together. One run met every night band — `meanS` 0.458, `paintedS10` 0.160,
+  `meanV` 0.244, `vStd` 0.130, `highlight` 0.006, `warm` 0.360, `cool` 0.433, `edge` 0.061,
+  light `SW`, `hueJSD` inside range — and was rejected at full size: a flat elevation, a comb of
+  black merlons, a floating palm, no depth. Re-dressing it to look like a plate broke the band
+  (`edge` 0.052, `hueJSD` 0.2426). The script and the candidates were removed. The city still
+  uses `art.emar.night`, so M9l-T05's reuse box stays unticked and the milestone records the
+  numbers. Next unit: contracts, promises and situations for Carchemish (M9l-T04, box 4).
+
+## 2026-12-12 — the register closes in one scene, and the gate stops starving itself
+
+- The Carchemish register's two ending files became one. `dlg.carchemish.register.end` holds
+  the `settled` and `stayed` nodes, and its `entries` pick between them from the flags the
+  register left (`carchemish.name-entered`, `carchemish.seal-withheld`), so both ending beats
+  present the same scene and the traveller sees the one he earned. The hub keeps one authored
+  way back to the tablet, so the probe node is not a dead end (`model:check` 0 errors).
+- `src/content/carchemish-register.test.ts` (13 tests) pins the wiring and now imports both
+  checked-in scenarios and runs them through `runScenario`, so the scenario fixtures are read
+  by a test and not only by the tool. `tools/long-run.test.ts` moved out of `src/engine`,
+  which may not import the app store. Coverage reads **6539 of 8164 engine lines, 80.09%**,
+  128 modules at or above floor.
+- `pnpm check` failed twice on `tools/stranded.test.ts` timing out at its 180 s ceiling, with
+  52/53 gates. The cause was contention, not content: `test:coverage` alone takes 194 s and
+  `ui:a11y` alone 348 s, but beside each other they took 484–523 s and 481–545 s, and the
+  audit starved. `tools/check.mjs` now runs the browser sweep in the solo phase, before the
+  parallel one, so the two never share cores. Nothing was relaxed: no timeout, ceiling, floor
+  or gate moved.
+- Measured after the change, four clean runs, every one **53/53 gates, exit 0**: 412.3 s,
+  332.7 s, 369.3 s, and 332.7 s on the final tree. `ui:a11y` fell from 481–545 s to
+  186–287 s and `test:coverage` from 484–523 s to 125–161 s, so the fix is the scheduling,
+  not the number: the sweep and the suite no longer fight for the same cores. The budget line
+  follows the sweep: the 332.7 s run printed `tier "full" inside its 340s budget`, the 369.3 s
+  run printed `29.3s over`. It does not set the exit code; the sweep is the long pole and the
+  wall time moves with machine load.
+- M9l-T05 stays unticked and is parked on the user, with the one-line reason in the milestone:
+  `edge 0.061` against a `0.0593` floor and `highlight 0.006` against a `0.0050` floor met the
+  band on a plate that shows a flat wall, not a river city.
+
+## 2026-12-12 — the score is written in motifs, and it has two volume channels
+
+- The two old cues became eight named pieces: _The Wanderer's Road_, _Salt and Cedar_, _The
+  Copper Yard_, _The River Gate_, _A Hymn Practiced_, _Night Water_, _The Name in the Clay_,
+  _The Loom and the Lamp_ (156–184 s each, all longer than the old 150–168 s cues). A new
+  authoring module `tools/audio-score.mjs` holds the instruments (lyre, long-necked lute,
+  single and double pipe, frame and hand drum, sistrum, cymbal, horn, struck box, wordless
+  voice), six leitmotifs and the phrase player; `pnpm audio:build` renders them, and the
+  catalog entry for each piece carries its purpose, form, motifs and instruments.
+- The score was first chosen by one broad table (pregame, road, night, place, city). It is
+  now three tables — one per place, one per city, one per arc — with one order: pregame, road,
+  night, arc, place, city. Every one of the fifty authored places names its piece by the work
+  it does (water and gates the road, trade the market, worship the hymn, writing and the court
+  the register, work the yard, a house, an inn, a quarter and Knossos's disused palace the
+  hearth), every one of the eleven cities carries a piece on the map, and every one of the nine
+  arcs lands where its name says: `arc.carchemish.register` is _The Name in the Clay_,
+  `arc.kadesh.oath` is _The River Gate_, `arc.ugarit.sibtu-house` is _The Loom and the Lamp_.
+  `liveArcFor` picks the live arc — the arc whose beat is the open scene, else the one that
+  advanced most recently in this city — and the player passes it to the selector.
+- `src/ui/audio.routing.test.ts` enumerates that routing against the content index: it walks
+  every place and fails on a wrong piece or a missing one, walks every city and every arc and
+  fails on a gap, and proves the three flagged landings (Carchemish the register, night
+  everywhere _Night Water_, the road _The River Gate_) and the arc-over-place order.
+- Music and ambience now have separate volume sliders in Settings (`comfort.ts` keys, a
+  range control, one event so the running player changes level at once). `audio:check` reads
+  22 assets with 0 errors; `audio.test.ts` rejects a piece with no name or no motif;
+  `comfort.test.ts` and `App.render.test.tsx` cover the two channels.
+- The first render came out silent: `piece.build(buffer)` passed the buffer where a piece
+  expects its length, so every file was a valid, sized, empty track and `audio:check` had no
+  reason to object. The builder now calls `piece.build(piece.duration).build(buffer)` and
+  throws if the rendered peak is under 0.05, so a silent piece cannot ship again. Measured
+  after the fix: −24.8 to −29.5 LUFS integrated and −6.3 to −11.7 dBFS true peak per piece,
+  with no clipping and the headroom the low mix volumes need.
+- Carchemish has four beds of its own, built from cached CC0 field recordings plus the
+  generated wind and room tone: the Orontes gate, the market above it, the stone room and the
+  night bank with crickets and frogs and no gulls, because the city is inland. Measured
+  −24.4 to −25.1 LUFS, true peak −3.3 to −8.6 dBFS, in the same band as the Ugarit and Cyprus
+  beds at −24.7 LUFS, each mixed with a 160 ms fade at both ends. `audio:check` reads 26
+  assets, 0 errors.
+- The silence guard now covers beds as well as pieces: every mix is measured and refused below
+  −50 dBFS, and `node tools/build-audio.mjs --audible <file>` runs the same function on any
+  file. Proved both ways on the shipped build: a silent file exits 1 with "rendered silent
+  (max volume -91.0 dB)", and `carchemish-gate.mp3` exits 0.
+
+### 2026-12-13 — the tier budget reads work at reference speed; prose:lint is clean
+
+- The gate-budget line was wall clock from `started` to the last gate, and it swung from 12.5 s
+  inside to 106.7 s over on this host in one day. Five full runs of the same 53 gates on the
+  same commit (`8e31260`) read 332.7, 352.5, 403.9, 446.7 and 478.0 s, and every gate inflated
+  together: `ui:a11y` 195 → 260 s, `test:coverage` 136 → 215 s, `format:check` 32 → 111 s,
+  `ui:check` 18 → 77 s. That is the host, not the code.
+- The line now prints two figures: the tier's **work** (solo gates once, the rest over
+  `concurrency`) and that work divided by the run's own inflation, `sum(gate seconds) /
+sum(recorded seconds)` against `tools/check-timings.json`. `--record` keeps the fastest record
+  per gate, so a slow run never overwrites a fast one, and the ratio is floored at 1. The
+  budget is compared with that figure; the exit code still does not depend on it. ADR-0097.
+- A standalone speed probe was tried first and rejected on measurement: it read 1.06x while
+  `ui:a11y` ran 1.33x slower than its own best (258.7 s against 195.4 s) and the tier came in
+  13.5 s over. The probe is still printed as evidence; the factor comes from the gates.
+- Two consecutive runs after the change read **391.4 s wall / 347.7 s work / 1.07x / 324.9 s at
+  reference speed** and **376.4 s wall / 321.4 s work / 1.09x / 294.9 s**, both inside 340 s,
+  both exit 0 with 53/53. An earlier run in the same session failed only because a coverage
+  directory was still held by an orphaned vitest process from the interrupted turn; the orphan
+  was cleared, not worked around.
+- The binding gate was examined again rather than assumed. `--timing` on `ui:a11y` gives the
+  breakdown: title 4.8 s, four regions at 48.3–50.8 s each, two failure panels at 0.9 s, the
+  activation pass 27.4 s, 229 s in total at 1280. Four region lanes across browsers measured
+  293 s against 260 s here and moved activations from 70 to 73 with one "does nothing" finding,
+  which is the lane result TOOLING §14.3 already records; the serial walk stays the gate and
+  `A11Y_LANES` is documented as the rejected option.
+- `prose:lint` warning `dlg.carchemish.register.stop:register`: the node's second choice ("Look
+  at the bag again before you answer") was tagged `probe`, so both choices were questions. It is
+  a `deflect` — it avoids the question and returns to the earlier node — and `content:guard` was
+  updated with that reason. `prose:lint` now reads 0 findings, 0 errors.
+
+### 2026-12-13 — hostile encounters follow the danger of the road
+
+- The request: the number and the sort of hostile encounters should depend on how dangerous a
+  road is, differ by place (law enforcement in some, wildlife in others) and change with the
+  era, the collapse being worse. Authoring thirteen tables would drift; the model is derived.
+- `src/engine/world/danger.ts` reads the route's `risk`, the region's new
+  `danger: { law, wild }`, the ground (`pass`, `canyon`, `desert`, `steppe`), the pressures on
+  the port of departure and the era (`palaces`, `strained`, `collapse`), and returns a band
+  (`quiet`, `watched`, `lawless`), the three readings and the factors that moved them.
+  `dangerWeight` prices `violence` by hostility, `wildlife` by wild and `authority` by law;
+  `hardship`, `people` and `quiet` keep their authored weight.
+- `generateSlots` and `routeEncounterCandidates` apply that weight, and a lawless road carries
+  one more beat per leg than its length alone would give.
+- Content: the four regions declare order and wildness with provenance (Anatolia 0.75/0.70,
+  Levant 0.70/0.50, Cyprus 0.60/0.30, Aegean 0.55/0.50); seven route decks name the kind where
+  the event has no archetype (the lion is `wildlife`, the act-one ambush is `violence`, the
+  faction boats are `authority` or `violence`).
+- Measured on the inland road: the expected violence share rises and the authority share falls
+  after the collapse, and twenty twelve-day crossings carry 440 beats against 320 in the palace
+  century. `src/engine/world/danger.test.ts` covers the arithmetic, `src/content/road-danger.test.ts`
+  the shipped content. ADR-0098.
+
+### 2026-12-13 — the browser pass finishes its branch sweep
+
+- Second sitting of the 2026-12-13 pass, test-and-record only: no game file changed. The
+  Argolid road was replayed from `road-conflict` to the Mycenae curtain twice and the bandit
+  conflict did not draw on either run, because `m9-act1-road` scripts no conflict while the
+  ambush is a weighted storylet; that is now in the notes as a reason and as R11, not as a
+  claim the checkpoint holds the fight.
+- The fight itself was reached from `kadesh-arrival` and played both ways: silver (5, clean)
+  and steel (health 5 -> 2, "The enemy is driven off"). Seven more checkpoints were opened —
+  the Cyprus arrival side, the Carchemish register arc, the Emar count, both curtain endings
+  and the honour gate — and all ran clean; R13 files the lion that Fight calls "them".
+- The register arc closes as a Journal thread and the main thread still does not (R4), which is
+  the sharpest form of that question and stays the user's call.
+- Write-up: `docs/playtests/agent/2026-12-13-browser-pass/06-s7-checkpoint-sweep.md`, with the
+  coverage table and the withdrawn claims in `00-index.md` and R11/R4 extended in
+  `05-issues.md`. `pnpm playtest:build` 44 checkpoints, `pnpm docs:check` 0 problems,
+  `pnpm format:check` clean.
