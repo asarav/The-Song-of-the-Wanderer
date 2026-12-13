@@ -273,6 +273,27 @@
     "steps": 0
   },
   {
+    "id": "mycena-door",
+    "title": "Mycenae — the door, the borrowed life",
+    "description": "Resumed at Mycenae with Alkimos' bag and the borrowed house; the door scene is open.",
+    "scenario": "m9j-name-taken",
+    "steps": 1
+  },
+  {
+    "id": "carchemish-arrival",
+    "title": "Carchemish — at the ford gate",
+    "description": "Resumed at Carchemish knowing the Emar and Hattusa roads; the gate and the landing are open.",
+    "scenario": "m9-carchemish-crossing",
+    "steps": 0
+  },
+  {
+    "id": "carchemish-register",
+    "title": "Carchemish — the register open",
+    "description": "Resumed with the register arc scene presented; the name and the seal are the next beat.",
+    "scenario": "m9-arc-carchemish-register-answered",
+    "steps": 1
+  },
+  {
     "id": "rhodes-arrival",
     "title": "Rhodes — the seaward road ended",
     "description": "Resumed on the land-and-sea road from Hattusa; Rhodes is a day old and its places are open.",

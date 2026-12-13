@@ -35,6 +35,23 @@ All of these are named as not covered in `01-branch-inventory.md`, not claimed. 
 measured minutes (one loop is 14 min 25 s), the 66,875-word Act I budget and the per-destination
 storylet counts behind the one-hour question.
 
+## Browser pass — `docs/playtests/agent/2026-12-13-browser-pass/`
+
+The 2026-12-13 pass played four sessions at HEAD `8e31260` on a 265-path dirty tree: a cold
+start on a fresh seed through the sea crossing to Cyprus, the new Mycenae main thread from the
+`mycena-door` checkpoint to the curtain, the new Carchemish destination and its river road to
+Emar, and a partial old-branch run on the Argolid road. It found two major defects that change
+a decision — the Act I inciting scene staging on a sea crossing because `evt.act1.dying-man` is
+`place: anywhere`, and every mode row's "Set out" being refused on a route that offers services
+— plus the borrowed-life jobs giving no answer and the main thread not appearing in the
+Journal. A second sitting finished the Argolid road to the curtain, played both bandit-fight
+outcomes from the Kadesh checkpoint, and opened seven more checkpoints: the Cyprus arrival
+side, the Carchemish register arc, the Emar count, both curtain endings and the honour gate. It also
+records what it still could not reach — the Argolid conflict (it does not draw on that road),
+the other destinations, the crimes and contracts, and a visual pass at any width — and marks
+the unopened checkpoint families as unvisited with reasons in `00-index.md`. The pass added
+three data-only checkpoints: `mycena-door`, `carchemish-arrival` and `carchemish-register`.
+
 ## Human sessions — `docs/playtests/human/`
 
 These are the sessions M4-T01 asks for: three recorded playthroughs (trader, curious
