@@ -8816,3 +8816,24 @@ sum(recorded seconds)` against `tools/check-timings.json`. `--record` keeps the 
 - Verified: `pnpm prose:lint` 0 errors, `art:ledger --check` 331 reviewed and 0 problems, `pnpm check`
   green, `docs:check` and `format:check` clean. Open: the changed plates were matched to their
   depiction lines, not re-read at size, so a full plate read is still owed. Nothing committed.
+
+## 2026-12-13 — tinted text is drawn a little heavier
+
+- A tinted word read thin at play size, so every tinted run now carries one hairline of its own
+  colour: the bronze place name and the ink-blue person name in prose, the answer line under a
+  scene, the line an exit card carries, and a market gain or loss. The reading faces ship regular
+  and bold only, so a weight step would jump to bold; the hairline thickens the glyph instead and
+  changes no layout. The "Colour names" switch turns it off with the colour.
+- `src/ui/theme.css`, `src/ui/scene.css`, `src/ui/market.css`; `docs/CONTENT.md` §"Names in the
+  prose" states the rule.
+- Verified in the running game: the journal entry "The seal on the board" sets Kinyras a step
+  heavier than the body, the computed shadow is `0.6px 0 0` in the run's colour, and the switch
+  returns it to `none`. `pnpm check` green. Nothing committed.
+
+## 2026-12-13 — Act I played as six people
+
+- Six stated personas played the act in the running app at 1280 × 800: Mira (opening, gate, Emar's count, kept curtain), Deniz (Cyprus and Ugarit markets, Kinyras, Yada's alphabet, road curtain), Ruth (Sibtu, the night watch, the Cyprus inn, the borrowed life), Kai (first hour and the letter), Nadia (booking and a next-evening resume) and Tomas, added for coverage, over Byblos, Kadesh, Hattusa, Rhodes, Knossos, Pylos and Carchemish. Reports: `docs/playtests/agent/2026-12-13-act1-whole-act/`.
+- The pass files 24 findings once in `07-issues.md` (13 new, 10 already owned elsewhere, one unconfirmed). The four that change a player's reading: the Journal lists an errand nobody offered and the Act I card reports "0 threads closed or failed" (G1, the open R4 family, now seen on arc promises too); a scene's outcome can be replaced before it is read (G4); the end card leaks "M10" and overlaps its own text (G2); the market tells a merchant he cannot judge a price (G8).
+- Six plates were judged against their scenes as well as their seals: a portrait stretched into the scene band, an oar beat illustrated by a boat, a temple woman's portrait in a 1,224 px field, and two "pass" plates that read as farmyards. `09-image-log.md` cites the ledger for each; two seals disagree with what a player saw.
+- Coverage: every act-1 leg entered at least once, both curtain endings, six of nine arcs to an ending. `belet`, `byblos` and `amnit` are named as not reached with reasons in `00-index.md`. `08-validity.md` records the jumps (P1 is not a continuous anchor), the reloads, the synthetic-click uncertainty and the `playtest:build` failure on `sibtu-settled`.
+- No content, code or art changed; nothing committed. `pnpm check` is not run for this pass because it writes only docs; `docs:check` and `format:check` are green.

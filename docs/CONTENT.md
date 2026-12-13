@@ -294,6 +294,12 @@ and Hannu do not, and a name inside a bold phrase stays bold. Settings offers a 
 names" switch, on by default, stored per device beside the text size; with it off the
 prose returns to one colour. Tone is never content: an author writes plain names.
 
+A tinted run is drawn a little heavier than the words around it, because a second colour at
+play size reads thin. The reading faces have only regular and bold, so a weight step would jump
+to bold; the extra stroke is drawn instead, as one hairline of the run's own colour. The same
+hairline sets the answer line under a scene and a gain or loss in the market. The "Colour names"
+switch takes the run back to plain body text, hairline included.
+
 **Speech is quoted.** Anything a character says sits inside double quotes, with a speech tag: "\"The twelfth went somewhere,\" she says." A line that only reports the act of speaking gives no words, so it stays narration: "He asks for water.", "She says nothing.", "He tells you, and the number is small." A reported question ("She asks whose bag it is") names no words and stays narration as well. Written matter is read, not said: a letter, a tally or a board is described, and only what a person says aloud takes quotes. A character who quotes another keeps the inner words in the same marks with a tag before them. The traveller is "you" inside a quote, the same as on the page. `pnpm prose:lint` fails a line that reports the content of speech in the third person (ADR-0101).
 
 ### Words in their own script

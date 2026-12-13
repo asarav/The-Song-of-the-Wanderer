@@ -179,6 +179,9 @@
   padding: 0.55rem 0 0.55rem 0.9rem;
   border-left: 2px solid rgba(196, 154, 74, 0.55);
   color: #4a3521;
+  /* Tinted reading text is drawn a little heavier, with the same hairline the name tone
+     uses: the faces ship 400 and 700 only, so a weight step would jump to bold. */
+  text-shadow: 0.6px 0 0 currentColor;
   line-height: 1.6;
 }
 

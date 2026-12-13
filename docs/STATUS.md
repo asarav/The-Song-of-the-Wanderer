@@ -1,5 +1,12 @@
 # Status
 
+**A tinted word is drawn a little heavier (2026-12-13):** a place in bronze and a person in
+ink-blue read thin at play size, so every tinted run now carries one hairline of its own colour: the
+names in prose, the answer line under a scene, the line an exit card carries, and a gain or a loss in
+the market. The reading faces have only regular and bold, so a weight step would jump to bold; the
+hairline thickens the glyph instead. The "Colour names" switch returns a run to plain body text,
+hairline included. `docs/CONTENT.md` §"Names in the prose" states the rule.
+
 **A character's words are in quotes (2026-12-13):** a reader could not tell dialogue from description,
 so every line that reported what a person said now puts the words in quotes with a speech tag, in 61
 passages across the packs: 28 dialogue nodes, 21 journal entries, 12 ambient observations and the

@@ -133,10 +133,12 @@
 
 .market-gain .gain {
   color: var(--olive);
+  text-shadow: 0.6px 0 0 currentColor;
 }
 
 .market-gain .loss {
   color: var(--terracotta);
+  text-shadow: 0.6px 0 0 currentColor;
 }
 
 .market-gain .unknown {

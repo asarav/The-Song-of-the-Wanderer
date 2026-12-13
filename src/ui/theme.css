@@ -714,19 +714,28 @@ html[data-text-size='larger'] {
 
 /* Names in the prose (M4b). A place reads in the bronze of the maps, a person in the
    cool of the ink; both are colour only, so an authored bold name still reads as
-   emphasis, and the preference turns the whole thing back to one colour. */
+   emphasis, and the preference turns the whole thing back to one colour.
+
+   A tinted word is also drawn a little heavier (2026-12-13), because a thin serif at
+   play size is hard to read in a second colour. The reading faces ship 400 and 700 only,
+   so a weight step would jump to bold; the extra stroke is drawn as one hairline shadow
+   instead, which thickens the glyph without changing its shape. Turn the tint off and the
+   run returns to plain body text, shadow included. */
 
 .name-place {
   color: var(--bronze);
+  text-shadow: 0.6px 0 0 currentColor;
 }
 
 .name-person {
   color: var(--lapis);
+  text-shadow: 0.6px 0 0 currentColor;
 }
 
 html[data-name-tone='off'] .name-place,
 html[data-name-tone='off'] .name-person {
   color: inherit;
+  text-shadow: none;
 }
 
 /* A small explanation control used beside jargon, not a hover-only tooltip: it works
