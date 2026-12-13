@@ -8830,6 +8830,24 @@ sum(recorded seconds)` against `tools/check-timings.json`. `--record` keeps the 
   heavier than the body, the computed shadow is `0.6px 0 0` in the run's colour, and the switch
   returns it to `none`. `pnpm check` green. Nothing committed.
 
+## 2026-12-13 — the plates with marks, read at 1:1
+
+- The re-seal left one doubt: the plates were matched to their depiction lines, not re-read at size.
+  Read the four plates whose paint carries marks at their own pixels in the running game, with the
+  image forced to `naturalWidth` so the browser did not shrink it to fit (measured: `clientWidth`
+  1024 = `naturalWidth` 1024, `devicePixelRatio` 1).
+- `art.good.palace-seal`: the tablet's marks are crisp at 1:1 and read as repeated chevrons, not as
+  Latin letters; the cord and the seal are sharp to the edge. The recorded residual stands and no
+  repaint is owed for legibility.
+- `art.byblos.nebet`: the tablets in the basket carry small incised marks; at 1:1 they read as marks,
+  not as words, and the basket, bowl and shoreline are sharp.
+- `art.emar.gate`: the scribe's tablet is blank, as its `depicts` says; the gate, horse and dog are
+  sharp and nothing is clipped at the frame edge.
+- `art.mycena.klymenos`: the tablets in his hand are blank; the tags on their cords carry small marks
+  that read as marks, not as words. Sharp at 1:1.
+- Outcome: no legibility defect at 1:1 and no change made. The other 45 plates on the changed list
+  carry no marks in the paint and were read on a contact sheet and in the running game.
+
 ## 2026-12-13 — the tinted surfaces read the same everywhere
 
 - Read the three surfaces the first pass declared but never looked at. The answer line under
@@ -8848,7 +8866,7 @@ sum(recorded seconds)` against `tools/check-timings.json`. `--record` keeps the 
 ## 2026-12-13 — Act I played as six people
 
 - The plan's five people played the act in the running app at 1280 × 800: Mira (opening, gate, Emar's count, kept curtain), Deniz (Cyprus and Ugarit markets, Kinyras, Yada's alphabet, road curtain), Ruth (Sibtu, the night watch, the Cyprus inn, the borrowed life), Kai (first hour and the letter), Nadia (booking and a next-evening resume) and one supplementary walk, labelled as such and not counted as a persona, over Byblos, Kadesh, Hattusa, Rhodes, Knossos, Pylos and Carchemish. Reports: `docs/playtests/agent/2026-12-13-act1-whole-act/`.
-- The pass routes 31 findings in `07-issues.md`: one line each, one owner each, no finding written twice. The repairs are written once in `docs/milestones/M9q-act-one-playtest-repairs.md` (T01–T18), which also takes the seven findings of a later unbroken run — the archive that answers no aim, the empty waterskin beside five days of water, the repeated sea leg, the inn with no bed, the landfall's only exit, and Amnit refusing the goods in hand. G1 stays with the browser pass's R4 decision; G5 stays in M9o.
+- The pass routes 34 findings in `07-issues.md`: one line each, one owner each, no finding written twice. The repairs are written once in `docs/milestones/M9q-act-one-playtest-repairs.md` (T01–T18), which also takes the seven findings of a later unbroken run — the archive that answers no aim, the empty waterskin beside five days of water, the repeated sea leg, the inn with no bed, the landfall's only exit, and Amnit refusing the goods in hand. G1 stays with the browser pass's R4 decision; G5 stays in M9o.
 - The four findings that change a reading: the Journal lists an errand nobody offered and the Act I card reports "0 threads closed or failed" (G1); a chosen action can resolve as its other branch, and an outcome can be replaced before it is read (G4); the end card leaks "M10" and overlaps its own text (G2); the market tells a merchant he cannot judge a price (G8).
 - Six plates were judged against their scenes as well as their seals: a portrait stretched into the scene band, an oar beat illustrated by a boat, a temple woman's portrait in a 1,224 px field, and two "pass" plates that read as farmyards. `09-image-log.md` cites the ledger for each; two seals disagree with what a player saw.
 - Coverage: every act-1 leg entered at least once, both curtain endings, eight of eleven arc rows to an ending. `belet` and `byblos` are named as not reached with reasons in `00-index.md`; `amnit` closed in the later unbroken run. `08-validity.md` records the jumps (P1 is not a continuous anchor), the reloads, the synthetic-click uncertainty and the `playtest:build` failure on `sibtu-settled`.

@@ -202,6 +202,12 @@ records.
   signs that read as alphabetic letters rather than cuneiform wedges. §1.2 had recorded the
   smithy's cap as cleared on the last roll; this look saw it on the shipped plate, so the
   residual stands by name and the §1.2 entry is read as that roll's claim, not the plate's.
+- **The plates that carry marks were read at 1:1.** `art.good.palace-seal`, `art.byblos.nebet`,
+  `art.emar.gate` and `art.mycena.klymenos` were opened at their own pixels in the running game, not
+  scaled to fit, because a mark is the one thing a contact sheet can hide. None is blurred, clipped or
+  too small at that size. The seal's marks are repeated chevrons rather than wedges, so its residual
+  stands by name; the small marks on Nebet's tablets and Klymenos's tags read as marks, not as words,
+  so neither plate's `excludes` is broken and no plate was repainted.
 - **Twenty-six beats got their first plate.** They are four for Act I (the carried bag, the
   guard at the gate with the bag, the empty-handed road, the road that never found its man),
   nine for Abiram in Byblos, nine for Amnit and Kinyras in Cyprus, and four for Kadesh (the

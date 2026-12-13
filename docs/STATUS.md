@@ -21,8 +21,13 @@ and stays narration; a letter or a board is read, not said. `pnpm prose:lint` fa
 error severity (`reportedSpeechProblems` in `tools/prose-lint.ts`, choice labels skipped),
 `docs/CONTENT.md` §"Speech is quoted" states the rule and `ADR-0101` records the decision. The 98
 passage hashes bound to those passages were re-sealed against each plate's recorded depiction and no
-plate was repainted. Open: those plates were matched to their depiction lines, not re-read at size, so
-a full plate read is still owed.
+plate was repainted. The plates that carry marks in the paint were then read at their own pixels, 1:1
+in the running game: `art.good.palace-seal`, `art.byblos.nebet`, `art.emar.gate` and
+`art.mycena.klymenos`. None is blurred, clipped or too small at that size, and no plate was repainted.
+The seal's marks are repeated chevrons rather than wedges, so its recorded residual stands; the small
+marks on Nebet's tablets and Klymenos's tags read as marks, not as words. The other 45 plates on the
+changed list carry no marks in the paint and were read on a contact sheet and in the running game, not
+at 1:1. Nothing is open in this family.
 
 **The clarity reading is closed (2026-12-13):** all 118 dialogue files were read for lines that make a
 reader stop on the way to a choice. 108 instances were found: 103 now say plainly what the traveller
@@ -40,8 +45,12 @@ waits for a port (R2, ADR-0100), an answer that keeps its scene open prints the 
 the prose (R3), the cloth is tied once and by one hand in `dlg.act1.season` (R6, both plates re-read and
 re-sealed), the road departure's bread gives the pack its 2 food (R9), and the dry well's shepherd's
 track can be taken for a day's water (R10). Open: **R4** — the main thread is not a promise record, so
-the Journal reads "Threads 0" after the Act I curtain; recording it as a promise or changing the card
-is the user's call. The record is `docs/playtests/agent/2026-12-13-browser-pass/05-issues.md`, and
+the Journal reads "Threads 0" after the Act I curtain. This is a design choice for the user, not a
+build question: either the main thread is recorded as a promise in the save (the Journal then counts
+it, and every save written before the change needs a migration), or the card stops showing a thread
+count when the main thread is the only one (the card then says what the act holds instead of a
+number). Both are one small change; they differ in what the player is promised, so the choice is the
+user's. Nothing is decided here. The record is `docs/playtests/agent/2026-12-13-browser-pass/05-issues.md`, and
 `pnpm check` is **53/53** gates green, exit 0, with `art:ledger --check` reading 331 reviewed and 0
 problems.
 
