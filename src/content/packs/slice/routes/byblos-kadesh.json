@@ -164,15 +164,28 @@
     },
     {
       "event": "evt.act1.orontes-crossing",
-      "weight": 4
+      "weight": 4,
+      "kind": "hardship"
     },
     {
       "event": "evt.act1.road-ambush",
-      "weight": 2
+      "weight": 2,
+      "kind": "violence"
+    },
+    {
+      "event": "evt.road.ambush.watched-road",
+      "weight": 2,
+      "kind": "violence"
+    },
+    {
+      "event": "evt.road.ambush.held-ford",
+      "weight": 2,
+      "kind": "violence"
     },
     {
       "event": "evt.act1.wild-lion",
-      "weight": 1
+      "weight": 1,
+      "kind": "wildlife"
     },
     {
       "event": "evt.road.people.passing-messenger",

@@ -6,7 +6,7 @@
   "start": "lamps",
   "nodes": {
     "lamps": {
-      "text": "The temple is empty except for the lamps and Belet. She stands where the singer stands, with her hands loose at her sides, and she does not begin until you are inside. \"The feast is close,\" she says. \"The palace sent its version. Four lines shorter. I am to sing that one.\"",
+      "text": "The temple is empty except for the lamps and Belet. She stands where the singer stands, with her hands loose at her sides, and she waits until you are inside. \"The feast is close,\" she says. \"The palace sent its version. Four lines shorter. I am to sing that one.\"",
       "beatArt": ["art.ugarit.belet-doorway"],
       "choices": [
         {
@@ -30,7 +30,7 @@
       ]
     },
     "wants": {
-      "text": "\"The short one is easier,\" she says. \"The long one is my sister's. I do not know which of those is a reason.\" She looks at the lamps. \"Ask me again after you have heard them.\"",
+      "text": "\"The short one is easier,\" she says. \"The long one is my sister's. I do not know whether that is a reason to sing it or a reason to leave it.\" She looks at the lamps. \"Ask me again after you have heard them.\"",
       "beatArt": ["art.ugarit.belet-lamp"],
       "choices": [
         {
@@ -138,7 +138,7 @@
       ]
     },
     "keep": {
-      "text": "She nods once. \"The long one, then. If the temple asks, I will say the name would not leave the hymn.\" She does not thank you.",
+      "text": "She nods once. \"The long one, then. If the temple asks, I will say the name would not leave the hymn.\" She turns back to the kettle.",
       "beatArt": ["art.ugarit.belet-threshold"],
       "choices": [
         {
@@ -162,7 +162,7 @@
       ]
     },
     "refuse": {
-      "text": "\"Then I will sing the short one,\" she says. \"It is what the temple asked for, and I am tired of arguing with a word.\" She does not sound relieved.",
+      "text": "\"Then I will sing the short one,\" she says. \"It is what the temple asked for, and I am tired of arguing with a word.\" Her voice stays flat.",
       "beatArt": ["art.ugarit.belet-offering-mat"],
       "choices": [
         {
@@ -174,7 +174,7 @@
       ]
     },
     "done": {
-      "text": "Behind you, she begins the short version again, or the long one; the door takes the difference. The feast will happen either way.",
+      "text": "Behind you, she begins the short version again, or the long one; the closing door hides which version she chose. The feast will happen either way.",
       "beatArt": ["art.ugarit.temple"],
       "choices": [
         {

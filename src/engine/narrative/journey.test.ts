@@ -7,7 +7,13 @@ import { RngCursor } from '../rng'
 import { createInitialState } from '../state'
 import { testContent } from '../testing'
 import { plannedDays } from '../world'
-import { continueJourney, generateSlots, planRoad, startJourney } from './journey'
+import {
+  continueJourney,
+  generateSlots,
+  planRoad,
+  routeEncounterCandidates,
+  startJourney,
+} from './journey'
 
 const index = testContent()
 
@@ -353,5 +359,15 @@ describe('dry arrival', () => {
     expect(ctx.state.player.afflictions.map((entry) => entry.id)).toContain('aff.thirst')
     expect(ctx.events.map((event) => event.type)).toContain('JourneyArrived')
     expect(ctx.events.map((event) => event.type)).toContain('AfflictionChanged')
+  })
+})
+
+describe('danger on the road', () => {
+  it('draws a weighted encounter for a route outside a planned crossing', () => {
+    const ctx = context('journey-candidates')
+    const picked = routeEncounterCandidates(ctx, route.id)
+    expect(picked).not.toBeNull()
+    expect(route.encounters.some((entry) => entry.event === picked?.id)).toBe(true)
+    expect(routeEncounterCandidates(ctx, 'route.missing')).toBeNull()
   })
 })

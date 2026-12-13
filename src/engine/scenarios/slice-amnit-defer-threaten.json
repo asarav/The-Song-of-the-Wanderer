@@ -99,19 +99,9 @@
     },
     {
       "type": "chooseChoice",
-      "choiceId": "let-her-go",
+      "choiceId": "ask-about-the-debt-then",
       "dialogue": "dlg.cyprus.amnit",
-      "node": "answer"
-    },
-    {
-      "type": "talkTo",
-      "character": "char.ugarit.amnit"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "does-the-debt-get",
-      "dialogue": "dlg.cyprus.amnit",
-      "node": "again"
+      "node": "said-crossing"
     },
     {
       "type": "chooseChoice",

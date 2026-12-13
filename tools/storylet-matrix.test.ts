@@ -17,9 +17,10 @@ describe('storylet matrix', () => {
       (event) => event.kind === 'storylet' && (event as { pool?: string }).pool === 'road',
     )
     // Three authored conflict openers join the generated road deck, six wild sightings
-    // open the authored wild places, four setting-out beats open a crossing, and three
-    // rare passersby and wrecks sit beside the generated variants.
-    expect(road.length).toBe(55)
+    // open the authored wild places, four setting-out beats open a crossing, two ambient
+    // ambushes carry the road's danger (ADR-0099), and three rare passersby and wrecks
+    // sit beside the generated variants.
+    expect(road.length).toBe(57)
     expect(storyletProblems(index, loadScenarios())).toEqual([])
   })
 })

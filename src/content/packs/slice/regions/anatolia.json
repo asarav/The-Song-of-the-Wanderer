@@ -17,12 +17,16 @@
   "provenance": {
     "confidence": "documented",
     "sources": ["Hittite archives and Anatolian archaeology, general"],
-    "notes": "The Hittite core and its roads are documented; the map is schematic."
+    "notes": "The Hittite core and its roads are documented; the map is schematic. Danger reads law 0.75 and wild 0.7: The Hittite plateau: garrisoned roads between the capital and its frontier, with bear, wolf and lion in the hills either side."
   },
   "geoBounds": {
     "west": 26,
     "south": 36,
     "east": 42,
     "north": 43
+  },
+  "danger": {
+    "law": 0.75,
+    "wild": 0.7
   }
 }

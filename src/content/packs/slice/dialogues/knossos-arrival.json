@@ -29,7 +29,7 @@
       ]
     },
     "wool": {
-      "text": "She writes a shorter word than wool. \"Then you will wait in the yard with the others who have no one. When the steward has time, he will decide whether your word is enough.\" The seal box closes. \"It usually is not.\"",
+      "text": "She writes one word where the cargo goes, and it is not wool. \"Then you will wait in the yard with the others who have no one. When the steward has time, he will decide whether your word is enough.\" The seal box closes. \"It usually is not.\"",
       "beatArt": ["art.knossos.palace"],
       "choices": [
         {
@@ -66,7 +66,7 @@
       ]
     },
     "reads": {
-      "text": "\"The steward reads it. The king hears it. The storeroom lives by it.\" She writes your name before you give it, then asks you to correct her. You do. She does not change the tablet.",
+      "text": "\"The steward reads it. The king hears it. The storeroom lives by it.\" She writes your name before you give it, then asks you to correct her. You do. The name she wrote first was the one you gave.",
       "beatArt": ["art.knossos.palace"],
       "choices": [
         {

@@ -121,7 +121,7 @@
         {
           "id": "counsel-roof",
           "intent": "probe",
-          "text": "What morning do you want for the corner?",
+          "text": "What work do you want done in the morning?",
           "conditions": {
             "promiseOpen": "promise.sibtu.roof"
           },
@@ -176,7 +176,7 @@
     },
     "advice-roof": {
       "beatArt": ["art.ugarit.workshops", "art.ugarit.sibtu"],
-      "text": "\"A morning,\" she says, and does not stop the shuttle. \"Sweep the loom room. Carry the wool to the market and bring back what it fetches. Keep the little one away from the kiln while I finish this warp. I will tell you when it is done.\"\n\nShe cuts the thread with her teeth. \"That is the work. Do not make it a speech.\"",
+      "text": "\"A morning,\" she says, and the shuttle goes through. \"Sweep the loom room. Carry the wool to the market and bring back what it fetches. Keep the little one away from the kiln while I finish this warp. I will tell you when it is done.\"\n\nShe cuts the thread with her teeth. \"That is the work. Do not make it a speech.\"",
       "choices": [
         {
           "id": "counsel-again-roof",
@@ -194,7 +194,7 @@
       "resolves": "promise.sibtu.roof"
     },
     "greet": {
-      "text": "Sibtu is at the loom and does not stop it. \"You are the one from the harbor. Sit, if you can sit without being asked twice.\"\n\nThe loom takes up most of the room. Two children are sorting wool by color, badly, and one of them is winning. The smaller one coughs into the fleece and does not stop working. \"Three more pairs of hands and **no flax to spin**,\" Sibtu says, to the shuttle. \"That is the whole of my news.\"",
+      "text": "Sibtu is at the loom with the shuttle in her hand. \"You are the one from the harbor. Sit, if you can sit without being asked twice.\"\n\nThe loom takes up most of the room. Two children are sorting wool by color, badly, and one of them is winning the sorting. The smaller one coughs into the fleece and keeps sorting. \"Three more pairs of hands and **no flax to spin**,\" Sibtu says, to the shuttle. \"That is the whole of my news.\"",
       "beatArt": ["art.ugarit.sibtu-greet-loom", "art.ugarit.cloth-refused"],
       "choices": [
         {
@@ -235,7 +235,7 @@
       ]
     },
     "again": {
-      "text": "\"You again.\" She does not stop the loom, and one of the children has learned to sort by color since the last time.\n\n\"Sit if you are staying. The light is better on that side, and the stool does not bite.\" The shuttle goes through and comes back. \"If you have come to look at a poor woman's room, you have seen it.\"",
+      "text": "\"You again.\" The loom keeps going, and one of the children has learned to sort by color since the last time.\n\n\"Sit if you are staying. The light is better on that side, and the stool does not bite.\" The shuttle goes through and comes back. \"If you have come to look at a poor woman's room, you have seen it.\"",
       "beatArt": ["art.ugarit.sibtu-again-loom", "art.ugarit.sibtu-again-stool"],
       "choices": [
         {
@@ -259,7 +259,7 @@
       ]
     },
     "after-help": {
-      "text": "The table is clearer than it was, and she does not mention it.\n\n\"Sit, if you are staying. The loom does not mind an audience.\" She cuts a thread with her teeth. \"My cousin says I should not have given it to you. My cousin has never had to ask.\"",
+      "text": "The table is clearer than it was, and she says nothing about it.\n\n\"Sit, if you are staying. The loom takes an audience well.\" She cuts a thread with her teeth. \"My cousin says I should not have given it to you. My cousin has never had to ask.\"",
       "beatArt": ["art.ugarit.cloth-tied", "art.ugarit.sibtu-help-cord"],
       "choices": [
         {
@@ -277,7 +277,7 @@
       ]
     },
     "after-refusal": {
-      "text": "\"You came back.\" She does not stop the loom. The cloth on the table is folded and tied, and she works around it.\n\n\"If you have come to look at it, look. It does not need an opinion.\" The child who was winning at sorting has stopped pretending to sort, and is watching you.",
+      "text": "\"You came back.\" The loom keeps going. The cloth on the table is folded and tied, and she works around it.\n\n\"If you have come to look at it, look. It does not need an opinion.\" The child who was winning at sorting sets the wool down and watches you.",
       "beatArt": ["art.ugarit.cloth-table", "art.ugarit.sibtu-refusal-lap"],
       "choices": [
         {
@@ -325,7 +325,7 @@
       ]
     },
     "amends": {
-      "text": "\"What it fetches is what I am owed,\" she says. She ties the cord tighter and does not look up.\n\n\"I will not forget it, and I will not mention it again.\" She pushes the bundle across the table with two fingers a second time.",
+      "text": "\"What it fetches is what I am owed,\" she says. She ties the cord tighter and keeps her eyes on the knot.\n\n\"I will not forget it, and I will not mention it again.\" She pushes the bundle across the table with two fingers a second time.",
       "beatArt": ["art.ugarit.cloth-amends", "art.ugarit.sibtu-amends-hand"],
       "choices": [
         {
@@ -487,7 +487,7 @@
       "art": "art.ugarit.cloth-settled"
     },
     "kept": {
-      "text": "She does not ask why. \"No,\" she says, and takes up the shuttle. \"You are not the first.\"\n\nThe loom fills the room again, and the children have stopped pretending to sort wool. \"Close the door behind you,\" she says. \"The draft is bad for the little one.\"",
+      "text": "She sets the shuttle down and waits. \"No,\" she says, and takes up the shuttle. \"You are not the first.\"\n\nThe loom fills the room again, and the children have stopped pretending to sort wool. \"Close the door behind you,\" she says. \"The draft is bad for the little one.\"",
       "beatArt": ["art.ugarit.cloth-kept", "art.ugarit.sibtu-kept-door"],
       "choices": [
         {
@@ -500,7 +500,7 @@
       "art": "art.ugarit.cloth-kept"
     },
     "after-cloth": {
-      "text": "The chest is shut and the loom is going. She does not mention the cloth, and neither do you.\n\n\"Sit, if you are staying,\" she says. \"The light is still better on that side. And do not look at the chest. It is not a shrine.\"",
+      "text": "The chest is shut and the loom is going.\n\n\"Sit, if you are staying,\" she says. \"The light is still better on that side. And do not look at the chest. It is not a shrine.\"",
       "beatArt": ["art.ugarit.cloth-after", "art.ugarit.sibtu-after-chest"],
       "choices": [
         {
@@ -519,7 +519,7 @@
       "art": "art.ugarit.cloth-after"
     },
     "after-cloth-kept": {
-      "text": "The **five shekels** sit between you and the loom, and neither of you moves them. She does not ask about the five shekels, and you do not offer them.\n\n\"You know where the door is,\" she says, and turns the shuttle. The children do not look up, which is worse than if they had.",
+      "text": "The **five shekels** sit between you and the loom, and neither of you moves them. She asks nothing about the five shekels, and you say nothing about them.\n\n\"You know where the door is,\" she says, and turns the shuttle. The children keep their heads down, which is worse than if they had looked.",
       "beatArt": ["art.ugarit.sibtu-after-loom", "art.ugarit.sibtu-after-room"],
       "choices": [
         {
@@ -543,7 +543,7 @@
       ]
     },
     "story": {
-      "text": "\"Inland. A bad year, then a worse one, and a cousin with a roof and a mouth.\" She does not stop working. \"My husband stayed to bring the last of it. That was two months ago.\" The shuttle goes through, comes back. \"He is not dead. I would know. I would have been told, and the person who told me would have enjoyed it.\"",
+      "text": "\"Inland. A bad year, then a worse one, and a cousin with a roof and a mouth.\" She works on. \"My husband stayed to bring the last of it. That was two months ago.\" The shuttle goes through, comes back. \"He is not dead. I would know. I would have been told, and the person who told me would have enjoyed it.\"",
       "beatArt": ["art.ugarit.sibtu-story-warp"],
       "choices": [
         {

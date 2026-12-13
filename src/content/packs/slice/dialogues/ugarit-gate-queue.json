@@ -142,7 +142,7 @@
       ]
     },
     "read-it": {
-      "text": "The hand is a hired scribe's, cramped at the edge where the tablet dried too fast. It names a household you do not know and a debt you cannot check, and the seal is pressed by a brother, not the petitioner. Yada watches you read and says nothing, which is its own correction. \"You have the signs,\" he says at last. \"Now you need the names.\"",
+      "text": "The hand is a hired scribe's, cramped at the edge where the tablet dried too fast. It names a strange household and an unchecked debt, and the seal is pressed by a brother, not the petitioner. Yada watches you read and says nothing. His silence tells you what you missed. \"You have the signs,\" he says at last. \"Now you need the names.\"",
       "beatArt": ["art.ugarit.palace-gate"],
       "choices": [
         {
@@ -154,7 +154,7 @@
       ]
     },
     "translated": {
-      "text": "Yada takes the fee, counts it without looking, and turns to you. \"The man says the seal is his brother's and the debt is his father's. He says the household is known at the gate.\" He pauses exactly long enough for the pause to mean something. \"The seal is his brother's. The rest is what he would like written down.\" The petitioner waits, understanding none of it and all of it.",
+      "text": "Yada takes the fee, counts it without looking, and turns to you. \"The man says the seal is his brother's and the debt is his father's. He says the household is known at the gate.\" He holds the silence exactly long enough for it to mean something. \"The seal is his brother's. The rest is what he would like written down.\" The petitioner waits, understanding none of it and all of it.",
       "beatArt": ["art.ugarit.yada"],
       "choices": [
         {
@@ -167,7 +167,7 @@
       "ending": true
     },
     "accepted": {
-      "text": "Yada turns the tablet over, reads the seal, and writes a mark on his board. \"He can wait inside,\" he says. \"That is not the same as being heard.\" The petitioner bows to him, then to you, and does not say which one he means.",
+      "text": "Yada turns the tablet over, reads the seal, and writes a mark on his board. \"He can wait inside,\" he says. \"That is not the same as being heard.\" The petitioner bows to him, then to you, and lets the bow speak.",
       "beatArt": ["art.ugarit.palace-gate"],
       "choices": [
         {
@@ -180,7 +180,7 @@
       "ending": true
     },
     "closed": {
-      "text": "Yada puts the board down. The petitioner folds his cloth more carefully than before and sits against the wall. The gate does not open. After a while he stops looking at it.",
+      "text": "Yada puts the board down. The petitioner folds his cloth more carefully than before and sits against the wall. The gate stays shut. After a while he stops looking at it.",
       "beatArt": ["art.ugarit.palace-gate"],
       "choices": [
         {
@@ -192,7 +192,7 @@
       ]
     },
     "preparing": {
-      "text": "Yada does not move. The petitioner will wait until the light goes; the gate will not. **Come back with a seal, a name the gate knows, two shekels, or enough Ugaritic to read the hand.** The gate does not remember you. It remembers marks.",
+      "text": "Yada stands his ground. The petitioner will wait until the light goes; the gate will not. **Come back with a seal, a name the gate knows, two shekels, or enough Ugaritic to read the hand.** The gate keeps its own accounts. It remembers marks.",
       "beatArt": ["art.ugarit.palace-gate"],
       "choices": [
         {

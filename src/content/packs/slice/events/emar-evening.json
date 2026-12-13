@@ -4,7 +4,7 @@
   "contentVersion": 1,
   "kind": "storylet",
   "title": "Evening",
-  "description": "The evening meal is bread, onions and a little fish. Someone says the river is low this year, and the table agrees without any of them having measured it.",
+  "description": "The evening meal is bread, onions and a little fish. Someone says, \"The river is low this year.\" The table agrees without any of them having measured it.",
   "scope": {
     "destinations": ["dest.emar"]
   },

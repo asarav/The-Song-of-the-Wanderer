@@ -1,0 +1,22 @@
+{
+  "id": "ambient.carchemish.day.market-weights",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "day",
+  "cultures": ["culture.anatolia.hittite"],
+  "scope": {
+    "destinations": ["dest.carchemish"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["day", "carchemish"],
+  "text": "A man weighs a sack of grain twice on the same balance and gets two answers, and the buyer watches both times.",
+  "beatArt": ["art.carchemish.market"],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Euphrates crossing at Carchemish, general"],
+    "notes": "Daily detail is invented; the setting is documented."
+  }
+}

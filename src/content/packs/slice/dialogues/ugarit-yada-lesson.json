@@ -44,7 +44,7 @@
   "nodes": {
     "advice": {
       "beatArt": ["art.ugarit.yada-board"],
-      "text": "He does not put the reed down. \"The gate is not a door,\" he says. \"It is a question about who answers for you. Ask.\"",
+      "text": "He keeps the reed in his hand. \"The gate is not a door,\" he says. \"It is a question about who answers for you. Ask.\"",
       "choices": [
         {
           "id": "counsel-audience",
@@ -125,7 +125,7 @@
     },
     "greet": {
       "beatArt": ["art.ugarit.yada-board", "art.ugarit.yada-signs"],
-      "text": "He does not look up when you stop at his board. \"Copy your name,\" he says. \"If you can.\" You copy it. He turns the tablet around, looks at it longer than a name needs, and sets it down. \"You write well enough. You do not love it.\"\n\nThen he turns the board around. The signs are wedges, and then not wedges: a small alphabet, thirty-odd shapes, each one a sound and not a word. \"**Thirty signs**. Four of them are the same sign being lazy. The palace pays me to teach the sons of men who will never use it. None of them can hold a reed until the light moves without complaining. You have held one without complaint. Sit down.\"",
+      "text": "He finishes the line before he looks at you. \"Copy your name,\" he says. \"If you can.\" You copy it. He turns the tablet around, looks at it longer than a name needs, and sets it down. \"You write well enough. You do not love the writing.\"\n\nThen he turns the board around. The signs are wedges, and then not wedges: a small alphabet, thirty-odd shapes, each one a sound and not a word. \"**Thirty signs**. Four of them are the same sign being lazy. The palace pays me to teach the sons of men who will never use it. None of them can hold a reed until the light moves without complaining. You have held one without complaint. Sit down.\"",
       "choices": [
         {
           "text": "Teach me the alphabet.",
@@ -273,7 +273,7 @@
     },
     "return": {
       "beatArt": ["art.ugarit.yada-door", "art.ugarit.yada-tablet-stack", "art.ugarit.yada-basket"],
-      "text": "He knows your step now, and does not look up.\n\n\"The line I read you. Say it.\" You say it. He grunts, which is neither praise nor complaint, and turns the board back around.\n\n\"**The archive is being moved**,\" he says, and continues a conversation you were not part of. \"They are putting the tablets in baskets and carrying them somewhere with a better roof. I have asked to go with them. They have not answered.\" He taps the empty corner of the board. \"Ask me something else.\"",
+      "text": "He knows your step now and stays with his board.\n\n\"The line I read you. Say it.\" You say it. He grunts, which is neither praise nor complaint, and turns the board back around.\n\n\"**The archive is being moved**,\" he says, and continues a conversation you were not part of. \"They are putting the tablets in baskets and carrying them somewhere with a better roof. I have asked to go with them. They have not answered.\" He taps the empty corner of the board. \"Ask me something else.\"",
       "choices": [
         {
           "text": "Ask him to teach the rest of the signs.",
@@ -315,7 +315,7 @@
       ]
     },
     "practised": {
-      "text": "\"You again.\" He pushes the board across without being asked. \"Copy the line you know. Then copy it smaller. A tablet is expensive and your hand is not.\" He watches your hand, and when it shakes he does not mention it.\n\nThe reed is already in your hand. The board waits.",
+      "text": "\"You again.\" He pushes the board across without being asked. \"Copy the line you know. Then copy it smaller. A tablet is expensive and your hand is not.\" He watches your hand, and when it shakes he says nothing about it.\n\nThe reed is already in your hand. The board waits.",
       "choices": [
         {
           "text": "Copy until the signs are small and even.",

@@ -21,7 +21,15 @@ import type { KernelContext } from '../kernel'
 import { advanceGenerations } from './families'
 import { recognise } from './recognition'
 import { applyEvent, isEligible, selectEncounter } from './scheduler'
-import { assessHazard, planLegs, plannedDays, spendSupplies } from '../world'
+import {
+  assessHazard,
+  dangerWeight,
+  isOutlawKind,
+  planLegs,
+  plannedDays,
+  roadDanger,
+  spendSupplies,
+} from '../world'
 import type { JourneyLegPlan } from '../world'
 
 /** The grounds on which a patrol may be offered (M9f-T04). */
@@ -52,8 +60,9 @@ function legGrounds(route: RouteDef, legs: number): TravelGround[] {
  * Draw the crossing's encounter slots.
  *
  * Each leg has a deck: the route's authored archetype variants that were written for
- * the ground underfoot. One or two are drawn, by authored weight only — a scene has no
- * draw priority. A variant is drawn at most once per crossing, so a later leg never
+ * the ground underfoot. One or two are drawn, by authored weight — a scene has no draw
+ * priority — and the road's danger decides how much weight violence, authority and wildlife
+ * carry, and whether a leg carries one more beat than its length alone would. A variant is drawn at most once per crossing, so a later leg never
  * repeats the first leg's scene. Patrols are offered only near a coast, an approach or
  * a river; a scripted encounter is only eligible while its reading of the world (the
  * open thread it names) is true.
@@ -78,6 +87,12 @@ export function generateSlots(
   // The floor an author sets for a leg. The ceiling is the leg's own length, not the
   // authored `max`: distance, not content, decides how many beats a long leg carries.
   const low = Math.max(0, route.encountersPerJourney.min)
+  // The danger is derived once per crossing: a road cannot be safe on one leg and lawless on
+  // the next, and the drawn scenes stay replayable because nothing here is stored.
+  const danger = roadDanger(ctx.state, route, ctx.index)
+  // A lawless road carries one more beat per leg than its length alone would give: travellers
+  // are stopped more often, not merely stopped harder.
+  const dangerBeats = danger.band === 'lawless' ? 1 : 0
   const slots: JourneySlot[] = []
   const scheduled = new Set<string>()
   const add = (atDay: number, event: string): void => {
@@ -132,15 +147,24 @@ export function generateSlots(
     const from = (leg === 0 ? 0 : (ends[leg - 1] ?? 0)) + 1
     const to = Math.max(from, ends[leg] ?? days)
     const legDays = Math.max(1, to - from + 1)
-    const count = Math.min(MAX_BEATS_PER_LEG, Math.max(low, Math.ceil(legDays / DAYS_PER_BEAT)))
+    // The beats a leg's length alone earns. A lawless leg adds one more, and that one is
+    // trouble: the road that stops a traveller more often stops them with a patrol, a
+    // toll, an animal or men in the way, not with a dry well.
+    const earned = Math.max(low, Math.ceil(legDays / DAYS_PER_BEAT))
+    const count = Math.min(MAX_BEATS_PER_LEG, earned + dangerBeats)
     if (count === 0) continue
+    const outlaw = deck.filter(({ entry, event }) => isOutlawKind(entry.kind ?? event.archetype))
     for (let draw = 0; draw < count; draw += 1) {
       const offset = ctx.rng.nextInt('travel', from, to)
-      const remaining = deck.filter(({ event }) => !scheduled.has(event.id))
+      const pool = draw >= earned && outlaw.length > 0 ? outlaw : deck
+      const remaining = pool.filter(({ event }) => !scheduled.has(event.id))
       if (remaining.length === 0) break
       const picked = ctx.rng.weightedPick(
         'encounters',
-        remaining.map(({ entry, event }) => ({ value: event.id, weight: entry.weight })),
+        remaining.map(({ entry, event }) => ({
+          value: event.id,
+          weight: entry.weight * dangerWeight(entry.kind ?? event.archetype, danger),
+        })),
       )
       if (picked) add(departDay + offset, picked)
     }
@@ -466,5 +490,13 @@ export function peekJourney(state: { narrative: { journey: Journey | null } }): 
 
 export function routeEncounterCandidates(ctx: KernelContext, routeId: string) {
   const route = ctx.index.routes.get(routeId)
-  return route ? selectEncounter(ctx, route.encounters, routeId) : null
+  if (!route) return null
+  const danger = roadDanger(ctx.state, route, ctx.index)
+  const weighted = route.encounters.map((entry) => ({
+    event: entry.event,
+    weight:
+      entry.weight *
+      dangerWeight(entry.kind ?? ctx.index.events.get(entry.event)?.archetype, danger),
+  }))
+  return selectEncounter(ctx, weighted, routeId)
 }

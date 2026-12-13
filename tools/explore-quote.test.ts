@@ -128,6 +128,19 @@ describe('a marked point, quoted both ways', () => {
   })
 
   it('quotes the food and water the passage spends, and spends exactly that', () => {
+    // The bread the departure buys: the one authored food grant a crossing opens with.
+    const departure = index.dialogues.get('dlg.road.departure')
+    const bread = Math.max(
+      0,
+      ...Object.values(departure?.nodes ?? {}).flatMap((node) =>
+        node.choices.map((choice) =>
+          (choice.effects ?? []).reduce(
+            (sum, effect) => sum + ('food' in effect ? (effect.food ?? 0) : 0),
+            0,
+          ),
+        ),
+      ),
+    )
     for (const mode of ['boat', 'foot'] as const) {
       // These seeds draw only road scenes that leave the jar alone, so the difference
       // between departure and arrival is the passage itself.
@@ -183,16 +196,18 @@ describe('a marked point, quoted both ways', () => {
       }
       expect(current.narrative.journey).toBeNull()
       // The plan is paid in full over the crossing, and the road's own scenes may spend
-      // more; none of them puts anything back into the jar.
+      // more. One authored scene puts food back: the setting-out beat buys bread (R9), so
+      // the jar may finish that much above the plan the quote priced, and no higher.
       expect(
         start.player.food - current.player.food,
         `${mode} food charged`,
-      ).toBeGreaterThanOrEqual(quote.food)
+      ).toBeGreaterThanOrEqual(quote.food - bread)
       expect(
         start.player.water - current.player.water,
         `${mode} water charged`,
       ).toBeGreaterThanOrEqual(quote.water)
-      expect(current.player.food).toBeLessThanOrEqual(result.state.player.food)
+      // No later scene puts food in the jar either, except the same bread the first one bought.
+      expect(current.player.food).toBeLessThanOrEqual(result.state.player.food + bread)
       expect(current.player.water).toBeLessThanOrEqual(result.state.player.water)
     }
   })

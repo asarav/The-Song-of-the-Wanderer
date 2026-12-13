@@ -37,6 +37,114 @@
     {
       "tool": "coverage:choices",
       "rule": "untried-answer",
+      "entity": "dlg.act1.bag",
+      "node": "gift/break-the-wax",
+      "message": "answer \"break-the-wax\" at node \"gift\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.act1.bag",
+      "node": "letter/read-the-rest",
+      "message": "answer \"read-the-rest\" at node \"letter\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.act1.bag",
+      "node": "porter/let-the-porter-go",
+      "message": "answer \"let-the-porter-go\" at node \"porter\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.act1.bag",
+      "node": "road/tie-the-bag-shut",
+      "message": "answer \"tie-the-bag-shut\" at node \"road\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.act1.bag",
+      "node": "road/turn-the-wrapping",
+      "message": "answer \"turn-the-wrapping\" at node \"road\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.act1.borrowed-life",
+      "node": "work/walk-to-the-tomb",
+      "message": "answer \"walk-to-the-tomb\" at node \"work\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.act1.door",
+      "node": "knock/say-his-name",
+      "message": "answer \"say-his-name\" at node \"knock\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.act1.dying-man",
+      "node": "carried-refused/ask-the-guard-to-send-water",
+      "message": "answer \"ask-the-guard-to-send-water\" at node \"carried-refused\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.act1.dying-man",
+      "node": "carried-refused/go-on-to-the-house",
+      "message": "answer \"go-on-to-the-house\" at node \"carried-refused\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.act1.dying-man",
+      "node": "left/go-back-and-look",
+      "message": "answer \"go-back-and-look\" at node \"left\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.act1.dying-man",
+      "node": "meet/take-the-bag",
+      "message": "answer \"take-the-bag\" at node \"meet\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.act1.dying-man",
+      "node": "refused/take-the-bag-without-the-promise",
+      "message": "answer \"take-the-bag-without-the-promise\" at node \"refused\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
       "entity": "dlg.byblos.abiram.meet",
       "node": "brother/ask-why-you",
       "message": "answer \"ask-why-you\" at node \"brother\" is never chosen by a scenario",
@@ -56,10 +164,55 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.byblos.abiram.meet",
+      "node": "close/ask-where-the-ford-is",
+      "message": "answer \"ask-where-the-ford-is\" at node \"close\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.meet",
       "node": "contract/ask-what-he-wants",
       "message": "answer \"ask-what-he-wants\" at node \"contract\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
       "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.meet",
+      "node": "left-tally/say-you-do-not-carry-lies",
+      "message": "answer \"say-you-do-not-carry-lies\" at node \"left-tally\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.meet",
+      "node": "left-tally/walk-out",
+      "message": "answer \"walk-out\" at node \"left-tally\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.meet",
+      "node": "letter/say-you-will-read-it",
+      "message": "answer \"say-you-will-read-it\" at node \"letter\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.meet",
+      "node": "letter/swear-not-to-read-it",
+      "message": "answer \"swear-not-to-read-it\" at node \"letter\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
     },
     {
       "tool": "coverage:choices",
@@ -101,6 +254,42 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.byblos.abiram.meet",
+      "node": "read-it/carry-it-anyway",
+      "message": "answer \"carry-it-anyway\" at node \"read-it\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.meet",
+      "node": "read-it/give-it-back-to-him",
+      "message": "answer \"give-it-back-to-him\" at node \"read-it\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.meet",
+      "node": "refused-errand/ask-what-the-letter-says",
+      "message": "answer \"ask-what-the-letter-says\" at node \"refused-errand\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.meet",
+      "node": "refused-errand/take-it-after-all",
+      "message": "answer \"take-it-after-all\" at node \"refused-errand\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.meet",
       "node": "yard/ask-about-the-brother",
       "message": "answer \"ask-about-the-brother\" at node \"yard\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
@@ -132,6 +321,42 @@
       "message": "answer \"hold-the-road\" at node \"road\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
       "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.settled",
+      "node": "after/walk-to-the-harbour",
+      "message": "answer \"walk-to-the-harbour\" at node \"after\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.settled",
+      "node": "close/give-the-tally-back",
+      "message": "answer \"give-the-tally-back\" at node \"close\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.settled",
+      "node": "returned/ask-about-the-brother",
+      "message": "answer \"ask-about-the-brother\" at node \"returned\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.settled",
+      "node": "returned/go-north",
+      "message": "answer \"go-north\" at node \"returned\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
     },
     {
       "tool": "coverage:choices",
@@ -231,6 +456,222 @@
       "message": "answer \"say-you-are-passing\" at node \"greet\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
       "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.tiwata.landing",
+      "node": "far-bank/leave-the-bank",
+      "message": "answer \"leave-the-bank\" at node \"far-bank\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.tiwata.landing",
+      "node": "helping/ask-about-the-queue",
+      "message": "answer \"ask-about-the-queue\" at node \"helping\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.tiwata.landing",
+      "node": "helping/leave-the-bank",
+      "message": "answer \"leave-the-bank\" at node \"helping\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.tiwata.landing",
+      "node": "landing/offer-to-help-with-the-line",
+      "message": "answer \"offer-to-help-with-the-line\" at node \"landing\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.tiwata.landing",
+      "node": "landing/pay-the-ferry",
+      "message": "answer \"pay-the-ferry\" at node \"landing\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.tiwata.landing",
+      "node": "paid/ask-about-the-far-bank",
+      "message": "answer \"ask-about-the-far-bank\" at node \"paid\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.tiwata.landing",
+      "node": "paid/leave-the-bank",
+      "message": "answer \"leave-the-bank\" at node \"paid\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.tiwata.landing",
+      "node": "queue/leave-the-bank",
+      "message": "answer \"leave-the-bank\" at node \"queue\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.tiwata.landing",
+      "node": "toll/cross-and-see",
+      "message": "answer \"cross-and-see\" at node \"toll\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.zida.gate",
+      "node": "decides/leave-the-gate",
+      "message": "answer \"leave-the-gate\" at node \"decides\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.zida.gate",
+      "node": "gate/ask-who-reads-it",
+      "message": "answer \"ask-who-reads-it\" at node \"gate\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.zida.gate",
+      "node": "gate/pay-the-toll",
+      "message": "answer \"pay-the-toll\" at node \"gate\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.zida.gate",
+      "node": "given/name-the-trade",
+      "message": "answer \"name-the-trade\" at node \"given\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.zida.gate",
+      "node": "given/take-it-back",
+      "message": "answer \"take-it-back\" at node \"given\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.zida.gate",
+      "node": "paid/ask-what-the-register-is-for",
+      "message": "answer \"ask-what-the-register-is-for\" at node \"paid\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.zida.gate",
+      "node": "paid/go-through",
+      "message": "answer \"go-through\" at node \"paid\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.zida.gate",
+      "node": "plain/go-through",
+      "message": "answer \"go-through\" at node \"plain\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.zida.gate",
+      "node": "readers/ask-him-to-write-it-plainly",
+      "message": "answer \"ask-him-to-write-it-plainly\" at node \"readers\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.zida.gate",
+      "node": "readers/leave-the-gate",
+      "message": "answer \"leave-the-gate\" at node \"readers\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.zida.gate",
+      "node": "register/give-a-name",
+      "message": "answer \"give-a-name\" at node \"register\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.zida.gate",
+      "node": "register/leave-the-gate",
+      "message": "answer \"leave-the-gate\" at node \"register\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.zida.gate",
+      "node": "taken-back/go-through",
+      "message": "answer \"go-through\" at node \"taken-back\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.zida.gate",
+      "node": "trade/go-through",
+      "message": "answer \"go-through\" at node \"trade\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.zida.gate",
+      "node": "wanted/ask-who-decides",
+      "message": "answer \"ask-who-decides\" at node \"wanted\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
     },
     {
       "tool": "coverage:choices",
@@ -380,6 +821,24 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.cyprus.amnit",
+      "node": "a-man-from-mycenae/i-will-tell-them",
+      "message": "answer \"i-will-tell-them\" at node \"a-man-from-mycenae\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.amnit",
+      "node": "a-man-from-mycenae/say-nothing-about-the-bag",
+      "message": "answer \"say-nothing-about-the-bag\" at node \"a-man-from-mycenae\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.amnit",
       "node": "advice-debt/counsel-again-debt",
       "message": "answer \"counsel-again-debt\" at node \"advice-debt\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
@@ -461,10 +920,73 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.cyprus.amnit",
+      "node": "answer-wedding/let-her-count",
+      "message": "answer \"let-her-count\" at node \"answer-wedding\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.amnit",
+      "node": "answer-wedding/say-the-boat-is-not-a-marriage",
+      "message": "answer \"say-the-boat-is-not-a-marriage\" at node \"answer-wedding\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.amnit",
+      "node": "answer/ask-about-the-wedding",
+      "message": "answer \"ask-about-the-wedding\" at node \"answer\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.amnit",
       "node": "back-to-the-yard/go-back-to-the-yard",
       "message": "answer \"go-back-to-the-yard\" at node \"back-to-the-yard\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
       "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.amnit",
+      "node": "debt-cost/decline-the-witness",
+      "message": "answer \"decline-the-witness\" at node \"debt-cost\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.amnit",
+      "node": "debt-cost/stand-after-all",
+      "message": "answer \"stand-after-all\" at node \"debt-cost\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.amnit",
+      "node": "debt/ask-what-standing-costs",
+      "message": "answer \"ask-what-standing-costs\" at node \"debt\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.amnit",
+      "node": "said-crossing/let-her-get-back-to-the-yard",
+      "message": "answer \"let-her-get-back-to-the-yard\" at node \"said-crossing\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
     },
     {
       "tool": "coverage:choices",
@@ -492,6 +1014,24 @@
       "message": "answer \"let-sibtu-speak\" at node \"sibtu-ashore\" is never chosen by a scenario",
       "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
       "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.amnit",
+      "node": "to-the-yard/ask-what-he-did",
+      "message": "answer \"ask-what-he-did\" at node \"to-the-yard\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.amnit",
+      "node": "yard/ask-about-the-bag",
+      "message": "answer \"ask-about-the-bag\" at node \"yard\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
     },
     {
       "tool": "coverage:choices",
@@ -902,10 +1442,55 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.cyprus.kinyras.meeting",
+      "node": "share-done/ask-when-the-cargo-sails",
+      "message": "answer \"ask-when-the-cargo-sails\" at node \"share-done\" is never chosen by a scenario",
+      "reason": "The Kinyras answer arrived with the meeting rewrite; no scenario answers it yet, and it is reachable from share-done.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.kinyras.meeting",
       "node": "share/i-will-think-about-it",
       "message": "answer \"i-will-think-about-it\" at node \"share\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
       "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.kinyras.settled",
+      "node": "after/ask-the-boy-his-name",
+      "message": "answer \"ask-the-boy-his-name\" at node \"after\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.kinyras.settled",
+      "node": "close/ask-what-he-tells-the-yard",
+      "message": "answer \"ask-what-he-tells-the-yard\" at node \"close\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.kinyras.settled",
+      "node": "told/leave-without-answering",
+      "message": "answer \"leave-without-answering\" at node \"told\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.kinyras.settled",
+      "node": "told/say-it-is-a-fair-price",
+      "message": "answer \"say-it-is-a-fair-price\" at node \"told\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
     },
     {
       "tool": "coverage:choices",
@@ -1676,6 +2261,69 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.kadesh.teshub-milku.meet",
+      "node": "close/ask-what-the-tablet-costs",
+      "message": "answer \"ask-what-the-tablet-costs\" at node \"close\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.teshub-milku.meet",
+      "node": "declined-write/say-it-is-not-enough",
+      "message": "answer \"say-it-is-not-enough\" at node \"declined-write\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.teshub-milku.meet",
+      "node": "declined-write/thank-him-for-it",
+      "message": "answer \"thank-him-for-it\" at node \"declined-write\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.teshub-milku.meet",
+      "node": "declined/ask-what-he-will-write",
+      "message": "answer \"ask-what-he-will-write\" at node \"declined\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.teshub-milku.meet",
+      "node": "declined/leave-the-ford",
+      "message": "answer \"leave-the-ford\" at node \"declined\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.teshub-milku.meet",
+      "node": "fee/ask-who-pays-for-the-ford",
+      "message": "answer \"ask-who-pays-for-the-ford\" at node \"fee\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.teshub-milku.meet",
+      "node": "fee/offer-your-morning",
+      "message": "answer \"offer-your-morning\" at node \"fee\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.teshub-milku.meet",
       "node": "ford/ask-who-is-lying",
       "message": "answer \"ask-who-is-lying\" at node \"ford\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
@@ -1720,6 +2368,42 @@
     {
       "tool": "coverage:choices",
       "rule": "untried-answer",
+      "entity": "dlg.kadesh.teshub-milku.meet",
+      "node": "saw/say-you-do-not-remember",
+      "message": "answer \"say-you-do-not-remember\" at node \"saw\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.teshub-milku.meet",
+      "node": "saw/say-you-will-say-it-the-same",
+      "message": "answer \"say-you-will-say-it-the-same\" at node \"saw\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.teshub-milku.meet",
+      "node": "sworn/ask-what-you-saw",
+      "message": "answer \"ask-what-you-saw\" at node \"sworn\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.teshub-milku.meet",
+      "node": "sworn/go-to-the-jar",
+      "message": "answer \"go-to-the-jar\" at node \"sworn\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
       "entity": "dlg.kadesh.teshub-milku.resolve",
       "node": "hearing/hold-the-ford",
       "message": "answer \"hold-the-ford\" at node \"hearing\" is never chosen by a scenario",
@@ -1734,6 +2418,42 @@
       "message": "answer \"pay-the-difference\" at node \"hearing\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
       "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.teshub.settled",
+      "node": "after/ask-the-porter-what-he-saw",
+      "message": "answer \"ask-the-porter-what-he-saw\" at node \"after\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.teshub.settled",
+      "node": "close-after-byblos/ask-what-the-merchant-keeps",
+      "message": "answer \"ask-what-the-merchant-keeps\" at node \"close-after-byblos\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.teshub.settled",
+      "node": "close-after-byblos/carry-it",
+      "message": "answer \"carry-it\" at node \"close-after-byblos\" is never chosen by a scenario",
+      "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.teshub.settled",
+      "node": "close/ask-what-the-merchant-keeps",
+      "message": "answer \"ask-what-the-merchant-keeps\" at node \"close\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
     },
     {
       "tool": "coverage:choices",
@@ -2407,7 +3127,7 @@
       "entity": "dlg.road.ambush",
       "node": "after/walk-on-from-the-ambush",
       "message": "answer \"walk-on-from-the-ambush\" at node \"after\" is never chosen by a scenario",
-      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reason": "The ambient ambushes are drawn by the road's danger, not by a scripted scenario; their second answers are road variants, as the thread ambushes' answers are (ADR-0099)",
       "reviewBy": "2027-06-04"
     },
     {
@@ -2416,7 +3136,7 @@
       "entity": "dlg.road.ambush",
       "node": "bridge-block/help-move-the-cart",
       "message": "answer \"help-move-the-cart\" at node \"bridge-block\" is never chosen by a scenario",
-      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reason": "The ambient ambushes are drawn by the road's danger, not by a scripted scenario; their second answers are road variants, as the thread ambushes' answers are (ADR-0099)",
       "reviewBy": "2027-06-04"
     },
     {
@@ -2425,8 +3145,44 @@
       "entity": "dlg.road.ambush",
       "node": "bridge-block/pay-the-blocked-bridge",
       "message": "answer \"pay-the-blocked-bridge\" at node \"bridge-block\" is never chosen by a scenario",
-      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reason": "The ambient ambushes are drawn by the road's danger, not by a scripted scenario; their second answers are road variants, as the thread ambushes' answers are (ADR-0099)",
       "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.ambush",
+      "node": "held-ford/pay-the-ford",
+      "message": "answer \"pay-the-ford\" at node \"held-ford\" is never chosen by a scenario",
+      "reason": "The ambient ambushes are drawn by the road's danger, not by a scripted scenario; their second answers are road variants, as the thread ambushes' answers are (ADR-0099)",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.ambush",
+      "node": "held-ford/wade-past-the-ford",
+      "message": "answer \"wade-past-the-ford\" at node \"held-ford\" is never chosen by a scenario",
+      "reason": "The ambient ambushes are drawn by the road's danger, not by a scripted scenario; their second answers are road variants, as the thread ambushes' answers are (ADR-0099)",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.ambush",
+      "node": "narrows/pay-for-the-watching",
+      "message": "answer \"pay-for-the-watching\" at node \"narrows\" is never chosen by a scenario",
+      "reason": "The ambient ambushes are drawn by the road's danger, not by a scripted scenario; their second answers are road variants, as the thread ambushes' answers are (ADR-0099)",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.ambush",
+      "node": "narrows/walk-through-the-narrows",
+      "message": "answer \"walk-through-the-narrows\" at node \"narrows\" is never chosen by a scenario",
+      "reason": "The ambient ambushes are drawn by the road's danger, not by a scripted scenario; their second answers are road variants, as the thread ambushes' answers are (ADR-0099)",
+      "reviewBy": "2027-06-11"
     },
     {
       "tool": "coverage:choices",
@@ -2434,7 +3190,7 @@
       "entity": "dlg.road.ambush",
       "node": "night-shapes/kick-the-coals",
       "message": "answer \"kick-the-coals\" at node \"night-shapes\" is never chosen by a scenario",
-      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reason": "The ambient ambushes are drawn by the road's danger, not by a scripted scenario; their second answers are road variants, as the thread ambushes' answers are (ADR-0099)",
       "reviewBy": "2027-06-04"
     },
     {
@@ -2443,7 +3199,7 @@
       "entity": "dlg.road.ambush",
       "node": "night-shapes/pay-for-the-night",
       "message": "answer \"pay-for-the-night\" at node \"night-shapes\" is never chosen by a scenario",
-      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reason": "The ambient ambushes are drawn by the road's danger, not by a scripted scenario; their second answers are road variants, as the thread ambushes' answers are (ADR-0099)",
       "reviewBy": "2027-06-04"
     },
     {
@@ -2452,7 +3208,7 @@
       "entity": "dlg.road.ambush",
       "node": "rockslide/pay-for-the-stones",
       "message": "answer \"pay-for-the-stones\" at node \"rockslide\" is never chosen by a scenario",
-      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reason": "The ambient ambushes are drawn by the road's danger, not by a scripted scenario; their second answers are road variants, as the thread ambushes' answers are (ADR-0099)",
       "reviewBy": "2027-06-04"
     },
     {
@@ -2461,7 +3217,7 @@
       "entity": "dlg.road.ambush",
       "node": "rockslide/stand-under-the-slope",
       "message": "answer \"stand-under-the-slope\" at node \"rockslide\" is never chosen by a scenario",
-      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reason": "The ambient ambushes are drawn by the road's danger, not by a scripted scenario; their second answers are road variants, as the thread ambushes' answers are (ADR-0099)",
       "reviewBy": "2027-06-04"
     },
     {
@@ -3440,6 +4196,15 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.road.water",
+      "node": "well-shared/water-after-well-shared-find-stones",
+      "message": "answer \"water-after-well-shared-find-stones\" at node \"well-shared\" is never chosen by a scenario",
+      "reason": "The dry well's 'Look for the stones' answer is drawn from the road storylet deck, so no checked-in scenario can walk it to a fixed step; baselined with the untried-answer backlog",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.water",
       "node": "well-shared/water-after-well-shared",
       "message": "answer \"water-after-well-shared\" at node \"well-shared\" is never chosen by a scenario",
       "reason": "Act I round-2 adds alternate answers in generated travel decks and order-safe Emar/Tiro nodes; checked-in scenarios sample one path.",
@@ -4002,6 +4767,33 @@
       "message": "answer \"do-you-need-oil\" at node \"again-hymn\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
       "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.belet.temple",
+      "node": "heard/ask-what-the-cup-was",
+      "message": "answer \"ask-what-the-cup-was\" at node \"heard\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.belet.temple",
+      "node": "oil/ask-why-the-goddess-will-not-notice",
+      "message": "answer \"ask-why-the-goddess-will-not-notice\" at node \"oil\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.belet.temple",
+      "node": "only/ask-about-the-sister",
+      "message": "answer \"ask-about-the-sister\" at node \"only\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
     },
     {
       "tool": "coverage:choices",
@@ -4691,46 +5483,208 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.ugarit.sibtu.arc",
-      "node": "choice/block-the-door",
-      "message": "answer \"block-the-door\" at node \"choice\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
+      "node": "close/stay-within-sight",
+      "message": "answer \"stay-within-sight\" at node \"close\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
     },
     {
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.ugarit.sibtu.arc",
-      "node": "choice/buy-the-cloth",
-      "message": "answer \"buy-the-cloth\" at node \"choice\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
+      "node": "door/stand-with-her",
+      "message": "answer \"stand-with-her\" at node \"door\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
     },
     {
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.ugarit.sibtu.arc",
-      "node": "close/go",
-      "message": "answer \"go\" at node \"close\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
+      "node": "door/take-her-side-aloud",
+      "message": "answer \"take-her-side-aloud\" at node \"door\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
     },
     {
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.ugarit.sibtu.arc",
-      "node": "open/ask-what-is-at-stake",
-      "message": "answer \"ask-what-is-at-stake\" at node \"open\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
+      "node": "folded/say-you-will-come-back",
+      "message": "answer \"say-you-will-come-back\" at node \"folded\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
     },
     {
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.ugarit.sibtu.arc",
-      "node": "open/step-back",
-      "message": "answer \"step-back\" at node \"open\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
+      "node": "folded/take-the-corner",
+      "message": "answer \"take-the-corner\" at node \"folded\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.sibtu.arc",
+      "node": "paid-given/go-back-to-the-harbor",
+      "message": "answer \"go-back-to-the-harbor\" at node \"paid-given\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.sibtu.arc",
+      "node": "paid-given/watch-the-first-pick",
+      "message": "answer \"watch-the-first-pick\" at node \"paid-given\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.sibtu.arc",
+      "node": "paid-kept/leave-with-the-cloth",
+      "message": "answer \"leave-with-the-cloth\" at node \"paid-kept\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.sibtu.arc",
+      "node": "paid-kept/put-it-back",
+      "message": "answer \"put-it-back\" at node \"paid-kept\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.sibtu.arc",
+      "node": "paid/give-her-the-bolt",
+      "message": "answer \"give-her-the-bolt\" at node \"paid\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.sibtu.arc",
+      "node": "paid/keep-the-bolt",
+      "message": "answer \"keep-the-bolt\" at node \"paid\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.sibtu.arc",
+      "node": "refused/offer-to-buy-the-wool",
+      "message": "answer \"offer-to-buy-the-wool\" at node \"refused\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.sibtu.arc",
+      "node": "shown/leave-her-to-the-loom",
+      "message": "answer \"leave-her-to-the-loom\" at node \"shown\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.sibtu.arc",
+      "node": "spoken/say-nothing-and-leave",
+      "message": "answer \"say-nothing-and-leave\" at node \"spoken\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.sibtu.arc",
+      "node": "spoken/say-you-will-tell-it-right",
+      "message": "answer \"say-you-will-tell-it-right\" at node \"spoken\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.sibtu.arc",
+      "node": "stake/block-the-door",
+      "message": "answer \"block-the-door\" at node \"stake\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.sibtu.arc",
+      "node": "stake/buy-the-cloth",
+      "message": "answer \"buy-the-cloth\" at node \"stake\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.sibtu.arc",
+      "node": "stood/leave-her-the-lane",
+      "message": "answer \"leave-her-the-lane\" at node \"stood\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.sibtu.arc",
+      "node": "stood/wind-the-wool",
+      "message": "answer \"wind-the-wool\" at node \"stood\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.sibtu.arc",
+      "node": "watched/step-in-then",
+      "message": "answer \"step-in-then\" at node \"watched\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.sibtu.arc",
+      "node": "watched/walk-away",
+      "message": "answer \"walk-away\" at node \"watched\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.sibtu.arc",
+      "node": "wool-bought/hold-the-warp",
+      "message": "answer \"hold-the-warp\" at node \"wool-bought\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.sibtu.arc",
+      "node": "wool-bought/leave-them-to-it",
+      "message": "answer \"leave-them-to-it\" at node \"wool-bought\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
     },
     {
       "tool": "coverage:choices",
@@ -4740,6 +5694,24 @@
       "message": "answer \"take-the-bundle\" at node \"bundle-missing\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
       "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.sibtu.settled",
+      "node": "after/ask-what-the-neighbour-is-owed",
+      "message": "answer \"ask-what-the-neighbour-is-owed\" at node \"after\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.sibtu.settled",
+      "node": "close/say-the-count-is-right",
+      "message": "answer \"say-the-count-is-right\" at node \"close\" is never chosen by a scenario",
+      "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
+      "reviewBy": "2027-06-11"
     },
     {
       "tool": "coverage:choices",

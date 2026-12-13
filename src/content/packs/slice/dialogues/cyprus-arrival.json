@@ -45,7 +45,7 @@
     },
     "room": {
       "art": "art.cyprus.inn-interior",
-      "text": "\"A night, and **keep your cargo where you can see it**. The yard is honest. The harbor is not.\"\n\nShe has said it many times and still means it.",
+      "text": "\"A night is **three shekels**, and **keep your cargo where you can see it**. The yard is honest. The harbor is not.\"\n\nShe has said it many times and still means it.",
       "beatArt": ["art.cyprus.inn-interior", "art.cyprus.inn-room"],
       "choices": [
         {

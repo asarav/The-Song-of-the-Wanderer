@@ -29,6 +29,7 @@ const TEMPLATE = 'docs/templates/story.md'
 
 export const SECTIONS = [
   'Premise',
+  'Human want and values',
   'Reader',
   'Beginning, middle, end',
   'Character arcs',

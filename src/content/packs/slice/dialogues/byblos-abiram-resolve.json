@@ -6,7 +6,7 @@
   "start": "road",
   "nodes": {
     "road": {
-      "text": "The Kadesh road narrows where the cedar carts have cut the bank. Abiram is waiting under a terebinth with two porters and a mule, and the mule is carrying the temple tally.\n\n\"You have my brother's tablet,\" he says. \"I will take it now, and you will forget which list you carried.\" The porters do not move. One of them is holding a goad.",
+      "text": "The Kadesh road narrows where the cedar carts have cut the bank. Abiram is waiting under a terebinth with two porters and a mule, and the mule is carrying the temple tally.\n\n\"You have my brother's tablet,\" he says. \"I will take it now, and you will forget which list you carried.\" The porters stand where they are, hands loose. One of them is holding a goad.",
       "beatArt": ["art.cyprus.night", "art.cyprus.inn-interior"],
       "choices": [
         {

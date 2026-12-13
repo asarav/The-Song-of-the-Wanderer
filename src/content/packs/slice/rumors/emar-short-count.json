@@ -6,11 +6,11 @@
   "about": "emar.temple-count-short",
   "variants": [
     {
-      "text": "A wool broker at Emar says the temple's offering count is short this year, and the palace copy has already gone upriver.",
+      "text": "A wool broker at Emar says, \"The temple's offering count is short this year, and the palace copy has already gone upriver.\"",
       "distortion": 0.1
     },
     {
-      "text": "A wool broker at Emar says the temple has been selling its own offerings and the elders are hiding the tally.",
+      "text": "A wool broker at Emar says, \"The temple has been selling its own offerings, and the elders are hiding the tally.\"",
       "distortion": 0.6
     }
   ],

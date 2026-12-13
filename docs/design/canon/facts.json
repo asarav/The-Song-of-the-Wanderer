@@ -24,6 +24,16 @@
       ]
     },
     {
+      "id": "carchemish.ford-toll",
+      "taughtBy": [
+        "dlg.carchemish.register.stop:naming"
+      ]
+    },
+    {
+      "id": "carchemish.viceroyalty",
+      "taughtBy": []
+    },
+    {
       "id": "coast.lights-are-farmsteads",
       "taughtBy": [
         "dlg.road.merchant:meet",

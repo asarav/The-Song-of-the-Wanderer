@@ -5,7 +5,7 @@
   "start": "squall",
   "nodes": {
     "squall": {
-      "text": "The wind turns in the afternoon and comes at the boat from the wrong side. The sailors take the sail down before you can ask why.\n\nA water jar breaks loose, rolls the length of the deck, and is caught against a rower's foot. The master shouts, and the words go past you. Everyone is waiting to see whether you will be useful.",
+      "text": "The wind turns in the afternoon and comes at the boat from the wrong side. The sailors take the sail down before you can ask why.\n\nA water jar breaks loose, rolls the length of the deck, and is caught against a rower's foot. The master shouts, and none of it is meant for you. Everyone is waiting to see whether you will be useful.",
       "beatArt": ["art.travel.squall", "art.travel.water-jar-caught"],
       "choices": [
         {
@@ -77,7 +77,7 @@
       ]
     },
     "headwind": {
-      "text": "The wind holds against the boat all day. The land does not move, or moves so little that the crew stop looking at it. The master keeps the steering oar himself and will not give it up. The rowers take turns and say less each time. There is a place on the bench beside them.",
+      "text": "The wind holds against the boat all day. The land holds its place, or moves so little that the crew give up watching it. The master keeps the steering oar himself and will not give it up. The rowers take turns and say less each time. There is a place on the bench beside them.",
       "beatArt": ["art.travel.crew-bow"],
       "choices": [
         {

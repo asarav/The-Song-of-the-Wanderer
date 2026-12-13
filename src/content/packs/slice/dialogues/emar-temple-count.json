@@ -14,7 +14,7 @@
   "start": "open",
   "nodes": {
     "open": {
-      "text": "The elders' court is a shaded yard with a bench along one wall and a drain in the middle. Bēlessunu sets two tablets on the bench: the temple's count and the palace's copy. The difference is eight measures of grain, and everyone in the yard has already counted it.\n\nThe palace clerk holds his copy and does not put it down. \"The temple's number is the temple's,\" he says. \"The city's number is the city's. We are here for the city's.\"",
+      "text": "The elders' court is a shaded yard with a bench along one wall and a drain in the middle. Bēlessunu sets two tablets on the bench: the temple's count and the palace's copy. The difference is eight measures of grain, and everyone in the yard has already counted it.\n\nThe palace clerk keeps his copy on the desk. \"The temple's number is the temple's,\" he says. \"The city's number is the city's. We are here for the city's.\"",
       "beatArt": ["art.emar.elders-court", "art.emar.belessunu"],
       "choices": [
         {
@@ -63,7 +63,7 @@
       ]
     },
     "choice": {
-      "text": "The eldest man on the bench has not spoken. He looks at the two tablets, then at you, and waits. The yard is quiet enough to hear the river.\n\nBēlessunu does not prompt you. The clerk's stylus is already moving.",
+      "text": "The eldest man on the bench has not spoken. He looks at the two tablets, then at you, and waits. The yard is quiet enough to hear the river.\n\nBēlessunu waits. The clerk's stylus is already moving.",
       "beatArt": ["art.emar.elders-court", "art.emar.belessunu"],
       "choices": [
         {

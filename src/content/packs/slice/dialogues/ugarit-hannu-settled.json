@@ -6,25 +6,25 @@
   "start": "close",
   "nodes": {
     "close": {
-      "text": "The letter was answered in public and the gate kept its name.",
+      "text": "The gate stays open. Hannu writes the answer where the envoy can read it, and the name on the step is the one the quarter uses.",
       "choices": [
         {
           "id": "carry-it",
           "intent": "reveal",
-          "text": "Carry the day with you.",
+          "text": "Leave the answer where the envoy can read it.",
           "effects": [
             {
               "flag": "hannu.arc-closed"
             }
           ],
           "next": "after",
-          "outcome": "You carry the day with you."
+          "outcome": "The envoy reads it twice and goes back down to the water."
         }
       ],
-      "beatArt": ["art.cyprus.inn-interior"]
+      "beatArt": ["art.ugarit.hannu-sealed"]
     },
     "after": {
-      "text": "The gate stays open. Hannu writes the answer where the envoy can read it, and the name on the step is the one the quarter uses.",
+      "text": "The letter is answered in public, and the gate keeps its name.",
       "choices": [
         {
           "id": "let-the-day-close",
@@ -33,7 +33,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.land.levant"]
+      "beatArt": ["art.ugarit.hannu-gate"]
     }
   },
   "provenance": {

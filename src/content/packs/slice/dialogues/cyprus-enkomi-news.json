@@ -56,13 +56,13 @@
         {
           "id": "refuse-news",
           "intent": "refuse",
-          "text": "Say you do not trade in rumors.",
+          "text": "Say you trade in goods, not rumors.",
           "next": "refuse-result"
         }
       ]
     },
     "trade-result": {
-      "text": "Kinyras listens, then names a price **half a shekel above** Enkomi’s. \"That is not the market,\" he says. \"That is what I will pay before the market knows.\" He does not ask whether you are telling the truth. He has already decided.",
+      "text": "Kinyras listens, then names a price **half a shekel above** Enkomi’s. \"That is not the market,\" he says. \"That is what I will pay before the market knows.\" He takes the answer as given. He has already decided.",
       "beatArt": ["art.cyprus.yard"],
       "choices": [
         {

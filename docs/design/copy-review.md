@@ -75,6 +75,10 @@ scenes and `pnpm copy:check` warns when a field is too thin to direct one.
 Read a scene aloud, beat by beat. Each beat should pass the economy test. Then check the
 failure shapes below. The first list is a gate; the second is a review queue.
 
+Four further questions come from `writing-guardrails.md`: the removal test (is this a ledger
+entry?), the war question (does the choice change a documented outcome?), the sentence count,
+and the service that earns the audience. They are written there once; do not restate them here.
+
 ### Hard failures
 
 These are modern summary voice or stock phrasing, not a style choice:

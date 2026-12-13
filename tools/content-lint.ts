@@ -565,6 +565,46 @@ export function findCargoClaimIssues(packs: RawPack[]): ContentIssue[] {
 }
 
 /**
+ * An item effect must name a good the packs define.
+ *
+ * The Act I bag was granted as `good.alkimos-bag` with no definition anywhere, so it reached
+ * the Cargo screen as a raw id and an "unknown" category. The schema checked the effect's
+ * shape and the run carried whatever string it was given, so nothing asked whether the good
+ * existed. This is that question, asked at build time.
+ */
+export function findUndefinedItemIssues(index: ContentIndex): ContentIssue[] {
+  const issues: ContentIssue[] = []
+
+  const check = (value: unknown, path: string): void => {
+    if (Array.isArray(value)) {
+      for (const entry of value) check(entry, path)
+      return
+    }
+    if (!isRecord(value)) return
+    const item = value['item']
+    if (typeof item === 'string' && item.startsWith('good.') && !index.goods.has(item)) {
+      issues.push({
+        level: 'error',
+        path,
+        message: `item "${item}" is not a defined good`,
+      })
+    }
+    for (const entry of Object.values(value)) check(entry, path)
+  }
+
+  for (const dialogue of index.dialogues.values()) {
+    for (const [nodeId, node] of Object.entries(dialogue.nodes)) {
+      for (const choice of node.choices ?? []) {
+        check(choice.effects, `dialogues/${dialogue.id}:${nodeId}`)
+      }
+    }
+  }
+  for (const event of index.events.values()) check(event.effects, `events/${event.id}`)
+
+  return issues
+}
+
+/**
  * The event envelope, where a mistake is invisible until the scene never fires.
  *
  * A follow-up to an event that does not exist is an error. An event with no scene, no
@@ -744,6 +784,7 @@ export async function lintContentDirectory(
       ...findQuotedFareIssues(loaded.packs),
       ...findDeveloperProseIssues(loaded.packs),
       ...findCargoClaimIssues(loaded.packs),
+      ...findUndefinedItemIssues(built.index),
       ...findEventEnvelopeIssues(built.index),
       ...(await findDialogueDodIssues(built.index)),
     ],

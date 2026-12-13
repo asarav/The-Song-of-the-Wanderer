@@ -79,7 +79,7 @@
   "taboos": [
     {
       "id": "taboo.levant.threshold",
-      "text": "A guest does not cross a threshold backwards, and does not step on it while speaking of the dead."
+      "text": "A guest crosses a threshold facing forward, and steps past it while speaking of the dead."
     },
     {
       "id": "taboo.levant.oath",

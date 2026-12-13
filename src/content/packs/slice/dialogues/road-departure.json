@@ -86,7 +86,7 @@
           "next": "road-short-after",
           "id": "departure-road-short-ask-guard",
           "intent": "probe",
-          "outcome": "He points with his chin and says the straight one, and that everyone knows it."
+          "outcome": "He points with his chin. \"The straight one,\" he says. \"Everyone knows it.\""
         },
         {
           "text": "Walk out without a word.",
@@ -118,7 +118,11 @@
       "choices": [
         {
           "text": "Tell the guard the true road.",
-          "effects": [],
+          "effects": [
+            {
+              "food": 2
+            }
+          ],
           "next": "road-long-after",
           "id": "departure-road-long-tell-truth",
           "intent": "reveal",
@@ -126,7 +130,11 @@
         },
         {
           "text": "Name a nearer town than the one you walk to.",
-          "effects": [],
+          "effects": [
+            {
+              "food": 2
+            }
+          ],
           "next": "road-long-after",
           "id": "departure-road-long-name-nearer",
           "intent": "deflect",

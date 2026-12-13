@@ -91,7 +91,7 @@
     },
     "advice-work": {
       "beatArt": ["art.ugarit.harbour", "art.ugarit.mole"],
-      "text": "\"Work the quay. A day of your back is a day you are not spending, and the harbor does not ask who is watching you.\"\n\nHe jerks his chin at the water. \"Or carry for a merchant. Amnit pays on the mat and does not call it charity. Either way, get a measure of grain in your hand before you think about the sea. A boat will not carry a hungry man's promises.\"",
+      "text": "\"Work the quay. A day of your back is a day you are not spending, and the harbor does not ask who is watching you.\"\n\nHe jerks his chin at the water. \"Or carry for a merchant. Amnit pays on the mat and names it wages. Either way, get a measure of grain in your hand before you think about the sea. A boat will not carry a hungry man's promises.\"",
       "choices": [
         {
           "id": "counsel-again-work",
@@ -108,7 +108,7 @@
       ]
     },
     "greet": {
-      "text": "He is fretting a splice between his fingers. He does not look up. The boat behind him is hauled up and leaking at a seam he has not caulked. \"You want the island. Everyone wants the island, and the island does not want any of us.\"",
+      "text": "He is working a splice between his fingers. He works it as he talks. The boat behind him is hauled up and leaking at a seam he has not caulked. \"You want the island. Everyone wants the island, and the island does not want any of us.\"",
       "choices": [
         {
           "text": "What will it cost?",
@@ -201,7 +201,7 @@
       "beatArt": ["art.ugarit.mole", "art.land.levant"]
     },
     "again": {
-      "text": "\"The mole is still there. So is the price.\" He does not look up from the rope. The splice in his hands is neat and old, and he is undoing it. \"Say what you came to say before the wind turns.\"",
+      "text": "\"The mole is still there. So is the price.\" His hands stay on the rope. The splice is neat and old, and he is undoing it. \"Say what you came to say before the wind turns.\"",
       "choices": [
         {
           "text": "What about the road inland?",
@@ -325,7 +325,7 @@
       ]
     },
     "guide-offer": {
-      "text": "Tiro does not look up from the rope. \"Ilu-habdu is in the bow. He knows the patrol's officer on the Cyprus crossing, and the officer knows him. The patrol will not take your word. It will take his.\"\n\nHe pulls the splice tight. \"Two shekels when the patrol is past, or a favor if you know the harbor's forms. If you cannot settle it at the rail, tell him then. He will remember which one you chose.\"",
+      "text": "Tiro's hands stay on the rope. \"Ilu-habdu is in the bow. He knows the patrol's officer on the Cyprus crossing, and the officer knows him. The patrol will not take your word. It will take his.\"\n\nHe pulls the splice tight. \"Two shekels when the patrol is past, or a favor if you know the harbor's forms. If you cannot settle it at the rail, tell him then. He will remember which one you chose.\"",
       "beatArt": ["art.ugarit.tiro", "art.ugarit.mole"],
       "choices": [
         {

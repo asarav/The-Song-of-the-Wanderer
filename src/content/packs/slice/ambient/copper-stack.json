@@ -4,11 +4,15 @@
   "contentVersion": 1,
   "context": "day",
   "cultures": ["culture.cyprus.harbour"],
-  "scope": { "destinations": ["dest.cyprus"] },
-  "conditions": { "all": [] },
+  "scope": {
+    "destinations": ["dest.cyprus"]
+  },
+  "conditions": {
+    "all": []
+  },
   "weight": 1,
   "tags": ["copper", "work"],
-  "text": "A boy turns an ingot to find its stamp, then turns it again because the stamp is on the other face. The woman weighing it does not look up. The copper ticks against the scale like something patient.",
+  "text": "A boy turns an ingot to find its stamp, then turns it again because the stamp is on the other face. The woman weighing it keeps her eyes on the beam. The copper ticks against the scale like something patient.",
   "beatArt": ["art.cyprus.yard"],
   "provenance": {
     "confidence": "plausible",

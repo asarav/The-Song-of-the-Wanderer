@@ -10,8 +10,19 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { useGameStore } from '@store/gameStore'
-import { audioAsset, entrySfxFor, gameAudioFor, sfxForCommand } from './audio'
-import { AUDIO_MUTED_KEY, DEFAULT_AUDIO_MUTED, readAudioMuted } from './comfort'
+import { audioAsset, entrySfxFor, gameAudioFor, liveArcFor, sfxForCommand } from './audio'
+import {
+  AMBIENCE_VOLUME_KEY,
+  AUDIO_LEVELS_EVENT,
+  AUDIO_MUTED_KEY,
+  DEFAULT_AUDIO_MUTED,
+  DEFAULT_AMBIENCE_VOLUME,
+  DEFAULT_MUSIC_VOLUME,
+  MUSIC_VOLUME_KEY,
+  readAudioLevels,
+  readAudioMuted,
+  type AudioLevels,
+} from './comfort'
 
 const FADE_MS = 900
 const MUTE_FADE_MS = 450
@@ -25,9 +36,20 @@ export function playSfx(id: string): void {
   if (!asset) return
   const audio = new Audio(asset.src)
   audio.volume = Math.min(1, asset.volume)
-  void audio.play().catch(() => {
-    // A blocked one-shot is not worth interrupting the screen or logging.
-  })
+  start(audio)
+}
+
+/**
+ * Start a sound and swallow a refusal. A media element in some environments (a test DOM, an
+ * older browser) returns nothing from `play()`, and a refusal must never reach the game.
+ */
+function start(audio: HTMLAudioElement): void {
+  try {
+    const started = audio.play() as Promise<void> | undefined
+    if (started && typeof started.catch === 'function') started.catch(() => {})
+  } catch {
+    // A blocked or unsupported play is not worth interrupting the screen for.
+  }
 }
 
 function fade(audio: HTMLAudioElement, target: number, duration: number): void {
@@ -76,6 +98,13 @@ export function AudioPlayer({
   travelling?: boolean
 }) {
   const cue = useGameStore((s) => s.sfx)
+  // The arc decides the piece before the place does: the thread is the more specific event.
+  const gameState = useGameStore((s) => s.state)
+  const contentIndex = useGameStore((s) => s.index)
+  const arcId = useMemo(
+    () => (gameState ? liveArcFor(gameState, contentIndex) : null),
+    [gameState, contentIndex],
+  )
   const [muted, setMuted] = useState(() => {
     try {
       return readAudioMuted(typeof window === 'undefined' ? null : window.localStorage)
@@ -83,11 +112,20 @@ export function AudioPlayer({
       return DEFAULT_AUDIO_MUTED
     }
   })
+  // The two channels carry the same weight in the mix and separate controls in the settings:
+  // a player can lower the score and keep the room, or the reverse.
+  const [levels, setLevels] = useState<AudioLevels>(() => {
+    try {
+      return readAudioLevels(typeof window === 'undefined' ? null : window.localStorage)
+    } catch {
+      return { music: DEFAULT_MUSIC_VOLUME, ambience: DEFAULT_AMBIENCE_VOLUME }
+    }
+  })
   // `gameAudioFor` is a pure lookup; memoising keeps the selection's identity stable so the
   // effects below can depend on the chosen assets rather than just their ids.
   const selection = useMemo(
-    () => gameAudioFor({ screen, destinationId, placeId, atNight, travelling }),
-    [screen, destinationId, placeId, atNight, travelling],
+    () => gameAudioFor({ screen, destinationId, placeId, arcId, atNight, travelling }),
+    [screen, destinationId, placeId, arcId, atNight, travelling],
   )
   const channels = useRef<{
     ambience: HTMLAudioElement | null
@@ -95,6 +133,28 @@ export function AudioPlayer({
   }>({ ambience: null, music: null })
   const timers = useRef<number[]>([])
   const previousAmbience = useRef<string | null>(null)
+
+  // A level change must be heard at once, not on the next visit to a place.
+  useEffect(() => {
+    const update = () => {
+      try {
+        setLevels(readAudioLevels(window.localStorage))
+      } catch {
+        setLevels({ music: DEFAULT_MUSIC_VOLUME, ambience: DEFAULT_AMBIENCE_VOLUME })
+      }
+    }
+    const onStorage = (event: StorageEvent) => {
+      if (!event.key || event.key === MUSIC_VOLUME_KEY || event.key === AMBIENCE_VOLUME_KEY) {
+        update()
+      }
+    }
+    window.addEventListener(AUDIO_LEVELS_EVENT, update)
+    window.addEventListener('storage', onStorage)
+    return () => {
+      window.removeEventListener(AUDIO_LEVELS_EVENT, update)
+      window.removeEventListener('storage', onStorage)
+    }
+  }, [])
 
   useEffect(() => {
     try {
@@ -116,6 +176,7 @@ export function AudioPlayer({
     const channel = 'ambience' as const
     const asset = selection.ambience
     const current = channels.current[channel]
+    const target = asset ? Math.min(1, asset.volume * levels.ambience) : 0
 
     if (!asset || muted) {
       if (current) {
@@ -127,11 +188,9 @@ export function AudioPlayer({
     }
 
     if (current?.dataset.assetId === asset.id) {
-      current.volume = asset.volume
+      current.volume = target
       if (current.paused) {
-        void current.play().catch(() => {
-          // Autoplay is waiting for the gesture listener below.
-        })
+        start(current)
       }
       return
     }
@@ -143,21 +202,20 @@ export function AudioPlayer({
     next.dataset.assetId = asset.id
     channels.current[channel] = next
     startAmbienceAtRandomPoint(next)
-    void next.play().catch(() => {
-      // Autoplay is waiting for the gesture listener below.
-    })
-    fade(next, asset.volume, FADE_MS)
+    start(next)
+    fade(next, target, FADE_MS)
 
     if (current) {
       fade(current, 0, FADE_MS)
       timers.current.push(pauseAfter(current, FADE_MS + 30))
     }
-  }, [selection.ambience, muted])
+  }, [selection.ambience, muted, levels.ambience])
 
   useEffect(() => {
     const channel = 'music' as const
     const asset = selection.music
     const current = channels.current[channel]
+    const target = asset ? Math.min(1, asset.volume * levels.music) : 0
 
     if (!asset || muted) {
       if (current) {
@@ -169,11 +227,9 @@ export function AudioPlayer({
     }
 
     if (current?.dataset.assetId === asset.id) {
-      current.volume = asset.volume
+      current.volume = target
       if (current.paused) {
-        void current.play().catch(() => {
-          // Autoplay is waiting for the gesture listener below.
-        })
+        start(current)
       }
       return
     }
@@ -184,16 +240,14 @@ export function AudioPlayer({
     next.volume = 0
     next.dataset.assetId = asset.id
     channels.current[channel] = next
-    void next.play().catch(() => {
-      // Autoplay is waiting for the gesture listener below.
-    })
-    fade(next, asset.volume, FADE_MS)
+    start(next)
+    fade(next, target, FADE_MS)
 
     if (current) {
       fade(current, 0, FADE_MS)
       timers.current.push(pauseAfter(current, FADE_MS + 30))
     }
-  }, [selection.music, muted])
+  }, [selection.music, muted, levels.music])
 
   // One gesture is enough to let the already-created elements play. Keeping the listener
   // installed means a tab that was suspended can recover without a reload.
@@ -201,9 +255,7 @@ export function AudioPlayer({
     const unlock = () => {
       for (const audio of [channels.current.ambience, channels.current.music]) {
         if (audio?.paused) {
-          void audio.play().catch(() => {
-            // Still blocked; the next gesture will try again.
-          })
+          start(audio)
         }
       }
     }

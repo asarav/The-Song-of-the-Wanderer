@@ -6,25 +6,25 @@
   "start": "close",
   "nodes": {
     "close": {
-      "text": "The cloth was taken and the workshop kept the woman but lost the work.",
+      "text": "The workshop is quiet. Sibtu works the loom with her back to the door, and the bolt of cloth is not on the shelf.",
       "choices": [
         {
           "id": "carry-it",
           "intent": "reveal",
-          "text": "Carry the day with you.",
+          "text": "Leave the yard to its quiet.",
           "effects": [
             {
               "flag": "sibtu.arc-closed"
             }
           ],
           "next": "after",
-          "outcome": "You carry the day with you."
+          "outcome": "The shuttle stops when the door closes."
         }
       ],
-      "beatArt": ["art.cyprus.inn-interior"]
+      "beatArt": ["art.ugarit.sibtu-refusal-lap"]
     },
     "after": {
-      "text": "The workshop is quiet. Sibtu works the loom with her back to the door, and the bolt of cloth is not on the shelf.",
+      "text": "The cloth was taken, and the workshop kept the woman but lost the work.",
       "choices": [
         {
           "id": "let-the-day-close",
@@ -33,7 +33,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.land.levant"]
+      "beatArt": ["art.ugarit.sibtu-missing-table"]
     }
   },
   "provenance": {

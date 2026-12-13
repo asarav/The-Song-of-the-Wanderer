@@ -6,7 +6,7 @@
   "start": "yard",
   "nodes": {
     "yard": {
-      "text": "Abiram keeps his office in the corner of a cedar shed, where the noise of the saws does the work of a closed door. He is weighing a bronze seal in his palm when you come in.\n\n\"You are the one who came in on the grain boat,\" he says. \"Good. I have a contract that needs a stranger's name on it, and a brother in Kadesh who has stopped answering letters.\"",
+      "text": "Abiram keeps his office in the corner of a cedar shed, where the saws are loud enough that no one outside can hear a word. He is weighing a bronze seal in his palm when you come in.\n\n\"You are the one who came in on the grain boat,\" he says. \"Good. I have a contract that needs a stranger's name on it, and a brother in Kadesh who has stopped answering letters.\"",
       "beatArt": ["art.cyprus.night", "art.cyprus.inn-interior"],
       "choices": [
         {
@@ -30,7 +30,7 @@
       ]
     },
     "contract": {
-      "text": "He lays out two tallies. Both say cedar. One says forty logs for the temple. The other says forty logs for the harbor, and the harbor has already paid.\n\n\"The temple will count the logs,\" he says. \"The harbor will count the silver. Nobody counts the road between them. That is where a man like me makes his living.\"",
+      "text": "He lays out two tallies. Both say cedar. One says forty logs for the temple. The other says forty logs for the harbor, and the harbor has already paid.\n\n\"The temple will count the logs,\" he says. \"The harbor will count the silver. Nobody counts what happens between the two counts. That is where a man like me makes his living.\"",
       "choices": [
         {
           "id": "say-the-count-is-wrong",
@@ -53,8 +53,8 @@
               "flag": "abiram.met"
             }
           ],
-          "next": "offer",
-          "outcome": "You ask what he wants from you."
+          "next": "price",
+          "outcome": "You ask what he wants from you, and he names a figure before the sentence ends."
         }
       ],
       "beatArt": ["art.cyprus.good-copper", "art.cyprus.ada"]
@@ -72,7 +72,7 @@
             }
           ],
           "next": "offer",
-          "outcome": "You ask why a stranger must carry it."
+          "outcome": "You ask why a stranger must carry it, and he tells you."
         },
         {
           "id": "refuse-the-errand",
@@ -83,7 +83,7 @@
               "flag": "abiram.met"
             }
           ],
-          "next": "offer",
+          "next": "refused-errand",
           "outcome": "You refuse to carry a letter you cannot read."
         }
       ],
@@ -116,7 +116,7 @@
               "flag": "abiram.met"
             }
           ],
-          "next": "offer",
+          "next": null,
           "outcome": "You leave the figure where it is."
         },
         {
@@ -138,7 +138,7 @@
       "beatArt": ["art.cyprus.inn-interior", "art.ugarit.amnit"]
     },
     "offer": {
-      "text": "He folds the second tally and puts it in your hand. \"The Kadesh caravan leaves at first light. My brother will be at the ford, or his tally will. Either way, you will know which of my lists is the lie.\"\n\nHe does not ask you to promise. He watches your hand close around the tablet.",
+      "text": "He folds the second tally and puts it in your hand. \"The Kadesh caravan leaves at first light. My brother will be at the ford, or his tally will. Either way, you will know which of my lists is the lie.\"\n\nHe watches your hand close around the tablet and says nothing more about promises.",
       "choices": [
         {
           "id": "take-the-tally",
@@ -163,7 +163,7 @@
           "id": "leave-the-tally",
           "intent": "refuse",
           "text": "Leave the tally on the shed floor.",
-          "next": "close"
+          "next": "left-tally"
         }
       ],
       "beatArt": ["art.cyprus.inn-interior", "art.ugarit.amnit"]
@@ -185,9 +185,109 @@
           ],
           "next": null,
           "outcome": "You go. They take the road."
+        },
+        {
+          "id": "ask-where-the-ford-is",
+          "intent": "probe",
+          "text": "Ask where the ford is.",
+          "next": null,
+          "outcome": "He tells you, eyes on the seal."
         }
       ],
       "beatArt": ["art.cyprus.inn-interior", "art.cyprus.yard"]
+    },
+    "refused-errand": {
+      "beatArt": ["art.cyprus.inn-interior", "art.cyprus.copper-board"],
+      "text": "\"Then you will not carry it.\" He takes the letter back and sets it under the seal. \"I will find someone who does not read.\"\n\nThe letter stays on the desk between you, folded twice, and the saws go on outside.",
+      "choices": [
+        {
+          "id": "ask-what-the-letter-says",
+          "intent": "probe",
+          "text": "Ask what the letter says that a reader cannot carry.",
+          "next": "letter",
+          "outcome": "You ask what is written in it."
+        },
+        {
+          "id": "take-it-after-all",
+          "intent": "help",
+          "text": "Take the letter after all.",
+          "effects": [
+            {
+              "flag": "abiram.errand"
+            }
+          ],
+          "next": "close",
+          "outcome": "You hold out your hand, and he puts the letter in it without a word."
+        }
+      ]
+    },
+    "letter": {
+      "text": "\"Four lines. That his brother is alive, that the ford is quiet, that the tally is short by one measure.\" He puts one finger on the seal. \"A man who reads it can change it. That is why I wanted a stranger who would not.\"\n\nHe leaves his finger there.",
+      "choices": [
+        {
+          "id": "swear-not-to-read-it",
+          "intent": "help",
+          "text": "Say you will carry it sealed and not read it.",
+          "effects": [
+            {
+              "flag": "abiram.errand"
+            }
+          ],
+          "next": "close",
+          "outcome": "He gives you the letter sealed, and watches your hand close round it."
+        },
+        {
+          "id": "say-you-will-read-it",
+          "intent": "reveal",
+          "text": "Say you will read it before you carry it.",
+          "next": "read-it",
+          "outcome": "He takes the letter back, and then, slowly, gives it to you anyway."
+        }
+      ],
+      "beatArt": ["art.byblos.abiram-letter", "art.byblos.abiram-finger"]
+    },
+    "left-tally": {
+      "text": "You set the tally back on the desk. Abiram looks at it, then at you, and puts one finger on the corner so it cannot slide.\n\n\"A man who leaves a thing where he found it is telling me something,\" he says. \"I have not decided what.\"",
+      "choices": [
+        {
+          "id": "say-you-do-not-carry-lies",
+          "intent": "reveal",
+          "text": "Say you will not carry another man’s lie north.",
+          "next": null
+        },
+        {
+          "id": "walk-out",
+          "intent": "deflect",
+          "text": "Walk out of the shed.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.byblos.abiram-tally-returned", "art.byblos.abiram-tally-corner"]
+    },
+    "read-it": {
+      "text": "\"Then read it now,\" he says, \"and tell me whether it is still worth carrying.\" He turns the tablet so the four lines face you and waits with his hand flat on the desk.\n\nThe lines say what he said they say.",
+      "choices": [
+        {
+          "id": "carry-it-anyway",
+          "intent": "help",
+          "text": "Close the tablet and carry it.",
+          "effects": [
+            {
+              "flag": "abiram.errand"
+            }
+          ],
+          "next": "close",
+          "outcome": "You close the tablet and put it under your arm."
+        },
+        {
+          "id": "give-it-back-to-him",
+          "intent": "deflect",
+          "text": "Give it back to him.",
+          "next": null,
+          "outcome": "He takes it and sets it under the seal."
+        }
+      ],
+      "beatArt": ["art.byblos.abiram-tablet-lines", "art.byblos.abiram-tablet-read"]
     }
   },
   "scene": {

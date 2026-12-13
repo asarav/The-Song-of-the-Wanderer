@@ -249,6 +249,11 @@ export function Roads({ onClose }: { onClose: () => void }) {
   const rows: ChoiceRow[] = []
 
   for (const mode of focused.modes) {
+    // A mode the route runs as a scheduled service is booked, not walked: the reducer refuses
+    // "Set out" for it (`reduce.ts`, the booking branch). Offering the button anyway gave the
+    // player an enabled control whose only outcome was a refusal, so the service row below is
+    // the only way to take that mode.
+    if ((focused.services ?? []).some((service) => service.mode === mode.id)) continue
     const days = routeDef ? plannedDays(state, routeDef, mode) : mode.days
     const exertion = exertionOf(mode)
     const fare = journeyFare(state, mode)
@@ -557,8 +562,11 @@ export function Roads({ onClose }: { onClose: () => void }) {
               </span>
               Short
             </span>
+            {/* The order is two steps, and the sheet used to leave it to a toast. */}
             <span>
-              Scheduled passages and own pace, compared against your purse, hold and health.
+              {booking
+                ? 'Your place is booked: join the crossing when you are ready.'
+                : 'Book a place, then join it. Ready or short compares purse, hold and health.'}
             </span>
           </p>
         </div>

@@ -19,16 +19,32 @@
   "priority": 100,
   "major": true,
   "once": true,
-  "scene": "dlg.act1.curtain",
-  "place": "act.mycena.gate",
   "effects": [
     {
       "flag": "act1.seen.mycena"
     }
   ],
+  "followUps": [
+    {
+      "event": "evt.act1.door",
+      "inDays": 0,
+      "conditions": {
+        "flag": "carries.alkimos-bag"
+      }
+    },
+    {
+      "event": "evt.mycena.road-end",
+      "inDays": 0,
+      "conditions": {
+        "not": {
+          "flag": "carries.alkimos-bag"
+        }
+      }
+    }
+  ],
   "provenance": {
     "confidence": "plausible",
     "sources": ["M9 road-opening research pass; destination dossier is draft"],
-    "notes": "Arrival bookkeeping is authored for play; the place is documented in its dossier."
+    "notes": "Arrival bookkeeping is authored for play; the place is documented in its dossier. The arrival now hands off to the Act I main thread's house, or to the road-end curtain for a traveller who carries no bag (M9j-T03)."
   }
 }

@@ -18,7 +18,7 @@
         {
           "id": "offer-to-act",
           "intent": "help",
-          "text": "Offer to act before the tide or the clerk.",
+          "text": "Offer to help before the tide turns.",
           "next": "choice"
         },
         {
@@ -30,7 +30,7 @@
       ]
     },
     "choice": {
-      "text": "Hannu turns the letter so the seal faces the lamp. The envoy’s ship is already at the mole, and the tide is moving against the pilings. The gate watch has found reasons to stand closer. Hannu holds out the letter, not the knife.",
+      "text": "Hannu turns the letter so the seal faces the lamp. The envoy’s ship is already at the mole, and the tide is moving against the pilings. The gate watch has found reasons to stand closer. Hannu holds out the letter and waits for you to take it.",
       "choices": [
         {
           "id": "carry-it-open",
@@ -71,7 +71,7 @@
             }
           ],
           "next": "settled",
-          "outcome": "You count four shekels into the envoy’s hand. He does not bow; he looks at Hannu and waits for the tide anyway."
+          "outcome": "You count four shekels into the envoy’s hand. He bows to nobody; he looks at Hannu and waits for the tide anyway."
         },
         {
           "id": "bar-the-gate",
@@ -142,7 +142,7 @@
       "beatArt": ["art.ugarit.hannu-sealed", "art.ugarit.hannu-tablet"]
     },
     "refused": {
-      "text": "The letter goes back to the palace unopened. The envoy sails on the tide, and the palace sends a clerk to the gate before the next watch.\n\nHannu keeps his post. He does not keep the seal.",
+      "text": "The letter goes back to the palace unopened. The envoy sails on the tide, and the palace sends a clerk to the gate before the next watch.\n\nHannu keeps his post. He gives the seal back.",
       "choices": [
         {
           "id": "leave-anyway",

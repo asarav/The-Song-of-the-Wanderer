@@ -785,6 +785,11 @@ export interface ScreenshotRequest {
   region?: string
   /** Optional destination to stand in before the shot, so the screen names that place. */
   destination?: string
+  /**
+   * Optional `__measureExtra` state instead of a layout screen, for a surface that lives
+   * inside a screen (the place card over the map) rather than on its own.
+   */
+  extra?: string
 }
 
 export interface LocalMapCaptureRequest {
@@ -853,9 +858,15 @@ export async function captureUiScreens(requests: readonly ScreenshotRequest[]): 
     for (const request of requests) {
       await setViewport(cdp, request.width)
       const place = request.place === undefined ? '' : `, ${JSON.stringify(request.place)}`
-      await cdp.evaluate<void>(
-        `window.__measureScreen?.(${JSON.stringify(request.screen)}${place}).then(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))`,
-      )
+      if (request.extra === undefined) {
+        await cdp.evaluate<void>(
+          `window.__measureScreen?.(${JSON.stringify(request.screen)}${place}).then(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))`,
+        )
+      } else {
+        await cdp.evaluate<void>(
+          `window.__measureExtra?.(${JSON.stringify(request.extra)}).then(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))`,
+        )
+      }
       if (request.destination) {
         await cdp.evaluate<void>(`(async () => {
           const { useGameStore } = await import('/src/store/gameStore.ts')

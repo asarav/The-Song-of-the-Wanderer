@@ -1498,7 +1498,36 @@ async function measureSurface(
   }
 }
 
-async function measureWidth(width: number): Promise<{ tally: SurfaceTally; problems: string[] }> {
+/**
+ * Where the sweep spends its wall clock. `--timing` writes one line per section to stderr; the
+ * gate's own output is unchanged, so a slow run can be read without changing what it reports.
+ */
+const timing = process.argv.includes('--timing')
+const clock = (): number => Number(process.hrtime.bigint()) / 1e6
+function lap(label: string, since: number): number {
+  const now = clock()
+  if (timing) process.stderr.write(`ui:a11y ${label} ${(now - since).toFixed(0)}ms\n`)
+  return now
+}
+
+/**
+ * One lane of one width. The four region walks are independent pages and rules, so they are
+ * measured in parallel: `--timing` reads about 48s for each region at 1280 on the reference
+ * host, and four of them one after another is the whole cost of the sweep. Lane 0 also walks
+ * the fixed surfaces (title, the two failure panels and the activation pass), which belong to
+ * no region.
+ */
+async function measureWidth(
+  width: number,
+  lane = 0,
+  lanes = 1,
+): Promise<{
+  tally: SurfaceTally
+  problems: string[]
+  lane: number
+  regions: string[]
+  signatures: Map<string, string>
+}> {
   const problems: string[] = []
   const tally: SurfaceTally = {
     surfaces: 0,
@@ -1516,39 +1545,42 @@ async function measureWidth(width: number): Promise<{ tally: SurfaceTally; probl
   const add = (one: SurfaceTally): void => {
     for (const key of Object.keys(one) as (keyof SurfaceTally)[]) tally[key] += one[key]
   }
-
+  const regions = REGION_THEMES.filter((_, index) => index % lanes === lane).map(
+    (theme) => theme.id,
+  )
+  const signatures = new Map<string, string>()
   await withBrowser(async (cdp, base) => {
+    let at = clock()
+    at = lap(`browser ${width} ready`, at)
     await cdp.send('Page.enable')
     await cdp.send('Runtime.enable')
 
-    // The title screen is part of the shipped UI, so the gate begins there before the
-    // deterministic measure page switches to each gameplay screen.
-    await cdp.send('Page.navigate', { url: `${base}/` })
-    await waitFor(cdp, 'Boolean(document.querySelector(".menu"))')
-    add(await measureSurface(cdp, { surface: 'title', width, modal: false }, problems))
+    if (lane === 0) {
+      // The title screen is part of the shipped UI, so the gate begins there before the
+      // deterministic measure page switches to each gameplay screen.
+      await cdp.send('Page.navigate', { url: `${base}/` })
+      await waitFor(cdp, 'Boolean(document.querySelector(".menu"))')
+      add(await measureSurface(cdp, { surface: 'title', width, modal: false }, problems))
+      at = lap(`title ${width}`, at)
+    }
 
     // Every gameplay surface is read in each region's light. The title and the two failure
-    // panels carry no region, so they stay single reads.
-    const signatures = new Map<string, string>()
-    for (const theme of REGION_THEMES) {
-      signatures.set(theme.id, await measureRegion(cdp, base, width, theme.id, add, problems))
-    }
-    if (new Set(signatures.values()).size !== REGION_THEMES.length) {
-      problems.push(
-        `at ${width}: the four region themes do not all differ (` +
-          REGION_THEMES.map((theme) => `${theme.id}=${signatures.get(theme.id)}`).join('; ') +
-          ')',
-      )
+    // panels carry no region, so they stay single reads on the lane that walks the fixed set.
+    for (const region of regions) {
+      signatures.set(region, await measureRegion(cdp, base, width, region, add, problems))
+      at = lap(`region ${region} ${width}`, at)
     }
 
     // The two failure panels are shipped UI. A render fault is drawn by the real boundary
     // around a surface that throws; a content-load fault is drawn by the real App with the
     // failure recorded. Both are measured like any other screen, so their heading, alert
     // role, contrast and Reload focus cue are read rather than assumed.
-    for (const [mode, surface] of [
-      ['render', 'crash-render'],
-      ['content', 'crash-content'],
-    ] as const) {
+    for (const [mode, surface] of (lane === 0
+      ? [
+          ['render', 'crash-render'],
+          ['content', 'crash-content'],
+        ]
+      : []) as readonly (readonly [string, string])[]) {
       await cdp.send('Page.navigate', {
         url: `${base}/measure.html?failure=${mode}&a11y=1`,
       })
@@ -1561,12 +1593,13 @@ async function measureWidth(width: number): Promise<{ tally: SurfaceTally; probl
       })
       await new Promise((resolve) => setTimeout(resolve, 40))
       add(await measureSurface(cdp, { surface, width, modal: false }, problems))
+      at = lap(`failure ${mode} ${width}`, at)
     }
 
     // Activation is read once, at 1280: what a press does does not change with width. A Tab
     // stop that does nothing is a dead end for a keyboard player, and no colour or focus
     // reading can see it.
-    if (width === 1280) {
+    if (width === 1280 && lane === 0) {
       const titleStage = async (): Promise<void> => {
         await cdp.send('Page.navigate', { url: `${base}/` })
         await waitFor(cdp, 'Boolean(document.querySelector(".menu"))')
@@ -1574,6 +1607,7 @@ async function measureWidth(width: number): Promise<{ tally: SurfaceTally; probl
       const title = await activationProblems(cdp, 'title', width, titleStage)
       tally.activationStops += title.stops
       problems.push(...title.problems)
+      at = lap('activation title', at)
 
       await cdp.send('Page.navigate', { url: `${base}/measure.html?screen=map&a11y=1` })
       await waitFor(cdp, 'window.__measureReady === true')
@@ -1589,14 +1623,32 @@ async function measureWidth(width: number): Promise<{ tally: SurfaceTally; probl
         const result = await activationProblems(cdp, screen, width, stage)
         tally.activationStops += result.stops
         problems.push(...result.problems)
+        at = lap(`activation ${screen}`, at)
       }
     }
   })
 
-  return { tally, problems }
+  return { tally, problems, lane, regions, signatures }
+}
+
+/**
+ * The widths to walk. Both by default; `--width 1280` walks one, so the sweep can run as
+ * two gates that together cover the same surfaces and rules as the single gate.
+ */
+function selectedWidths(argv: readonly string[]): string[] {
+  const index = argv.indexOf('--width')
+  const inline = argv.find((argument) => argument.startsWith('--width='))
+  const value = inline ? inline.slice('--width='.length) : index >= 0 ? argv[index + 1] : undefined
+  if (value === undefined) return [...A11Y_VIEWPORTS]
+  if (!(A11Y_VIEWPORTS as readonly string[]).includes(value)) {
+    process.stderr.write(`ui:a11y - --width must be ${A11Y_VIEWPORTS.join(' or ')}\n`)
+    process.exit(2)
+  }
+  return [value]
 }
 
 async function main(): Promise<void> {
+  const widths = selectedWidths(process.argv.slice(2))
   const totals: SurfaceTally = {
     surfaces: 0,
     controls: 0,
@@ -1610,22 +1662,52 @@ async function main(): Promise<void> {
     focusStops: 0,
     activationStops: 0,
   }
-  // One browser per width, measured together. The readings are independent: each page opens
-  // its own surfaces and the rules never share state, so the totals are the same as the
-  // serial walk. Each run keeps its own findings and they are printed width by width, so the
-  // output order is fixed and a finding always carries its width.
-  const runs = await Promise.all(A11Y_VIEWPORTS.map((width) => measureWidth(Number(width))))
+  // A browser per width and lane, measured together. The readings are independent: each page
+  // opens its own surfaces and the rules never share state, so the totals are the same as the
+  // serial walk. Lanes split the four region walks even when a shard walks one width. Each run
+  // keeps its own findings, so the output order is fixed and a finding always carries its
+  // width. The expected count per lane keeps a dropped or short-circuited run from passing.
+  // One lane by default: the four regions in one page, as before. `A11Y_LANES=4` splits them
+  // across browsers, which measured 293s against 260s on the reference host and produced one
+  // activation finding that the serial walk does not, so the serial walk stays the gate.
+  const LANES = Math.min(REGION_THEMES.length, Math.max(1, Number(process.env.A11Y_LANES ?? 1)))
+  const runs = await Promise.all(
+    widths.flatMap((width) =>
+      Array.from({ length: LANES }, (_, lane) => measureWidth(Number(width), lane, LANES)),
+    ),
+  )
   const problems: string[] = []
-  const expected = 1 + REGION_THEMES.length * (MEASURE_SCREENS.length + 6) + 2
+  const signaturesByWidth = new Map<string, Map<string, string>>()
   for (const [index, run] of runs.entries()) {
+    const width = widths[Math.floor(index / LANES)] ?? widths[0] ?? ''
     problems.push(...run.problems)
     for (const key of Object.keys(run.tally) as (keyof SurfaceTally)[])
       totals[key] += run.tally[key]
-    // A width whose walk stopped early would still exit 0 if its findings list were empty;
-    // the expected count keeps a dropped or short-circuited run from passing.
+    const gathered = signaturesByWidth.get(width) ?? new Map<string, string>()
+    for (const [region, signature] of run.signatures) gathered.set(region, signature)
+    signaturesByWidth.set(width, gathered)
+    const expected = (run.lane === 0 ? 3 : 0) + run.regions.length * (MEASURE_SCREENS.length + 6)
     if (run.tally.surfaces !== expected) {
       problems.push(
-        `at ${A11Y_VIEWPORTS[index]}: measured ${run.tally.surfaces} surfaces, expected ${expected}`,
+        `at ${width} lane ${run.lane}: measured ${run.tally.surfaces} surfaces, expected ${expected}`,
+      )
+    }
+  }
+
+  // The four region lights must still differ. Checked once per width, after the lanes merge:
+  // the readings are hashed per region, so a lane boundary cannot hide a duplicated theme.
+  for (const [width, gathered] of signaturesByWidth) {
+    if (gathered.size !== REGION_THEMES.length) {
+      problems.push(
+        `at ${width}: measured ${gathered.size} of ${REGION_THEMES.length} region themes`,
+      )
+      continue
+    }
+    if (new Set(gathered.values()).size !== REGION_THEMES.length) {
+      problems.push(
+        `at ${width}: the four region themes do not all differ (` +
+          REGION_THEMES.map((theme) => `${theme.id}=${gathered.get(theme.id) ?? ''}`).join('; ') +
+          ')',
       )
     }
   }
@@ -1634,7 +1716,7 @@ async function main(): Promise<void> {
     process.stdout.write(`ui:a11y ${problem}
 `)
   process.stdout.write(
-    `ui:a11y - ${totals.surfaces} surfaces at ${A11Y_VIEWPORTS.join('/')}; ` +
+    `ui:a11y - ${totals.surfaces} surfaces at ${widths.join('/')}; ` +
       `${totals.controls} controls, ${totals.images} images, ${totals.checked} text pairs checked ` +
       `(${totals.unresolved} without a resolvable background), ${totals.interactionControls} ` +
       `controls re-read in hover, active and focus-visible (${totals.interactionChecked} state ` +

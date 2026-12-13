@@ -1,0 +1,122 @@
+{
+  "id": "dlg.act1.bag",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "start": "road",
+  "scene": {
+    "goal": "Learn who the dead man was, from what he left in the bag.",
+    "obstacle": "Every way of learning costs him something he can no longer defend.",
+    "turn": "The bag stops being a load and becomes a man.",
+    "stakes": "Whether you reach the house knowing whom you are bringing home."
+  },
+  "nodes": {
+    "road": {
+      "text": "The bag sits under the bench all afternoon and moves with the cart. At the evening halt the rope comes loose on its own.\n\nInside there is a folded coat, a damp wool blanket, a clay pot wrapped in cloth, and a wooden tablet with a letter cut into it and then rubbed out.",
+      "beatArt": ["art.travel.words", "art.travel.passenger"],
+      "choices": [
+        {
+          "id": "read-the-letter",
+          "intent": "probe",
+          "text": "Read the letter.",
+          "next": "letter",
+          "outcome": "You read a letter that was never finished."
+        },
+        {
+          "id": "turn-the-wrapping",
+          "intent": "probe",
+          "text": "Turn the wrapped pot over.",
+          "next": "gift"
+        },
+        {
+          "id": "tie-the-bag-shut",
+          "intent": "deflect",
+          "text": "Tie the bag shut and leave it.",
+          "next": "close"
+        }
+      ]
+    },
+    "letter": {
+      "text": "It is written to Alkmene, and it stops in the middle of a line: \"I have not spent the money, and I will be home before the\" — the rest is scraped away and cut again lower down, where the letters are larger and the hand is worse.\n\nThere is a second message under it, four words only: \"Tell her I tried.\"",
+      "beatArt": ["art.travel.words", "art.travel.passenger"],
+      "choices": [
+        {
+          "id": "put-the-letter-back",
+          "intent": "deflect",
+          "text": "Put the letter back.",
+          "next": "gift",
+          "outcome": "You know what he meant to say, and it changes nothing."
+        },
+        {
+          "id": "read-the-rest",
+          "intent": "probe",
+          "text": "Read the scraped line again.",
+          "next": "close"
+        }
+      ]
+    },
+    "gift": {
+      "text": "The pot is honey, sealed with wax and cloth, and the cloth is tied at the neck with a strip of the same wool as the coat. It has been carried a long way and not opened.\n\nThere is a name scratched on the base of the pot, and it is not the name on the letter.",
+      "beatArt": ["art.travel.bread-boy", "art.travel.words"],
+      "choices": [
+        {
+          "id": "leave-it-sealed",
+          "intent": "deflect",
+          "text": "Leave the gift sealed for his mother.",
+          "next": "porter",
+          "outcome": "The pot goes back in the bag with the wrapping still tied."
+        },
+        {
+          "id": "break-the-wax",
+          "intent": "probe",
+          "text": "Break the wax and look inside.",
+          "next": "porter",
+          "outcome": "It is honey, and the pot is nearly full."
+        }
+      ]
+    },
+    "porter": {
+      "text": "At the harbor a porter loads the cart and stops when he sees the coat. He asks whose it is, and when he hears the name he puts the crate down.\n\n\"The old woman in that house taught me my letters,\" he says. \"She had a box of cut marks and she made me copy them until I could write my own name. She will ask after him before she asks after anyone.\"",
+      "beatArt": ["art.travel.passenger", "art.ugarit.harbour"],
+      "choices": [
+        {
+          "id": "ask-what-she-is-like",
+          "intent": "probe",
+          "text": "Ask what the old woman is like.",
+          "next": "close"
+        },
+        {
+          "id": "let-the-porter-go",
+          "intent": "deflect",
+          "text": "Let the porter go back to his crates.",
+          "next": "close"
+        }
+      ]
+    },
+    "close": {
+      "text": "The bag goes back under the bench with the coat on top of it. The man is a little better known than he was, and none of it will help at the door.",
+      "beatArt": ["art.travel.passenger"],
+      "choices": [
+        {
+          "id": "let-the-road-run",
+          "intent": "reveal",
+          "text": "Let the road run on.",
+          "next": null,
+          "outcome": "The bag goes under the bench, and the road takes the rest of the day.",
+          "effects": [
+            {
+              "journal": {
+                "entry": "journal.act1.bag"
+              }
+            }
+          ]
+        }
+      ],
+      "ending": true
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["docs/design/threads-and-climaxes.md §4"],
+    "notes": "The journey with the bag (M9j-T02): the letter, the gift and the porter who learned his letters from the old woman."
+  }
+}

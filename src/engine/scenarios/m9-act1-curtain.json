@@ -11,6 +11,10 @@
   },
   "commands": [
     {
+      "type": "advanceTime",
+      "days": 1
+    },
+    {
       "type": "chooseChoice",
       "choiceId": "name-what-you-carry",
       "dialogue": "dlg.act1.curtain",

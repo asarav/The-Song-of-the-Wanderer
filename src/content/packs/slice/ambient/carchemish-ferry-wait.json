@@ -1,0 +1,22 @@
+{
+  "id": "ambient.travel.carchemish-ferry-wait",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "travel",
+  "cultures": ["culture.anatolia.hittite"],
+  "scope": {
+    "routes": ["route.carchemish-emar", "route.carchemish-hattusa"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["road", "road-camp"],
+  "text": "A raft waits at a landing for the current to ease, and the men on it have already told each other everything they know.",
+  "beatArt": ["art.travel.passenger"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 travel dossiers, general"],
+    "notes": "Roadside detail is authored for play; no specific event is claimed."
+  }
+}

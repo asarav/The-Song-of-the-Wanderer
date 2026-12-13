@@ -296,15 +296,20 @@ describe('the Roads comparison', () => {
     useGameStore.setState({ state, screen: 'map', travelRoute: 'route.byblos-kadesh' })
     render(<Roads onClose={() => undefined} />)
 
+    // The caravan and the horse are sold as scheduled passages, so only the walk keeps a
+    // "Set out" row; the two services stand beside it as bookings. Three ways, no duplicates.
     const rows = [...document.querySelectorAll('.route-choice')]
-    expect(rows).toHaveLength(5)
-    const aboutNames = rows.map((row) =>
-      row.querySelector('.route-choice-more summary')?.getAttribute('aria-label'),
-    )
-    const actionNames = rows.map((row) =>
-      row.querySelector('.route-go')?.getAttribute('aria-label'),
-    )
-    expect(new Set(aboutNames).size).toBe(rows.length)
+    expect(rows).toHaveLength(3)
+    expect(document.querySelectorAll('.route-mode')).toHaveLength(1)
+    expect(document.querySelectorAll('.service-card')).toHaveLength(2)
+    const aboutNames = rows
+      .map((row) => row.querySelector('.route-choice-more summary')?.getAttribute('aria-label'))
+      .filter((name): name is string => Boolean(name))
+    const actionNames = rows
+      .map((row) => row.querySelector('.route-go')?.getAttribute('aria-label'))
+      .filter((name): name is string => Boolean(name))
+    expect(actionNames).toHaveLength(rows.length)
+    expect(new Set(aboutNames).size).toBe(aboutNames.length)
     expect(new Set(actionNames).size).toBe(rows.length)
     for (const name of aboutNames) {
       expect(name).toContain('to Kadesh')
@@ -314,7 +319,7 @@ describe('the Roads comparison', () => {
     }
   })
 
-  it('keeps a seven-way road inside one comparison and reaches every hidden way', async () => {
+  it('books every way a scheduled road runs and offers no Set out the reducer would refuse', () => {
     const state = createInitialState({ seed: 'roads-many', location: 'dest.ugarit' })
     state.narrative.pending = null
     state.knowledge.knownRoutes = ['route.ugarit-cyprus']
@@ -322,26 +327,27 @@ describe('the Roads comparison', () => {
     state.player.flags['met.tiro'] = true
     useGameStore.setState({ state, screen: 'map', travelRoute: 'route.ugarit-cyprus' })
     render(<Roads onClose={() => undefined} />)
-    const user = userEvent.setup()
 
-    expect(
-      document.querySelectorAll('.route-compare-list:not(.route-compare-more) .route-choice'),
-    ).toHaveLength(4)
-    const details = document.querySelector<HTMLDetailsElement>('.route-more-ways')
-    const summary = details?.querySelector('summary')
-    if (!details || !summary) throw new Error('the Other ways disclosure did not render')
-    expect(summary.textContent).toContain('Other ways (3)')
-    const hiddenRows = [...details.querySelectorAll('.route-choice')]
-    expect(hiddenRows).toHaveLength(3)
-    const label = summary.getAttribute('aria-label') ?? ''
-    for (const row of hiddenRows) {
-      const name = row.querySelector('strong')?.textContent ?? ''
-      expect(label).toContain(name)
-      expect(row.querySelector('.route-go')?.getAttribute('aria-label')).toContain(name)
+    // All three modes of the crossing are sold as services, so every way is a booking and
+    // the mode rows are not offered beside them: four ways, four distinct bookings, no
+    // control whose only outcome is the reducer's "Take a place aboard" refusal.
+    const rows = [...document.querySelectorAll('.route-choice')]
+    expect(rows).toHaveLength(4)
+    expect(document.querySelectorAll('.service-card')).toHaveLength(4)
+    expect(document.querySelectorAll('.route-mode')).toHaveLength(0)
+    const actionNames = rows.map(
+      (row) => row.querySelector('.route-go')?.getAttribute('aria-label') ?? '',
+    )
+    expect(new Set(actionNames).size).toBe(4)
+    for (const name of actionNames) {
+      expect(name).toMatch(/Cypriot|Cyprus/)
     }
-    expect(details.open).toBe(false)
-    await user.click(summary)
-    expect(details.open).toBe(true)
+    expect(
+      [...document.querySelectorAll('.route-go')].some((button) =>
+        /set out/i.test(button.textContent ?? ''),
+      ),
+    ).toBe(false)
+    expect(document.querySelector('.route-more-ways')).toBeNull()
   })
 
   it('shows a dry stop as paid-only and takes a shekel for every skin', async () => {

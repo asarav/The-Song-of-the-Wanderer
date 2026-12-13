@@ -1,0 +1,66 @@
+{
+  "id": "scenario.m9.carchemish.crossing",
+  "seed": "m9-carchemish-crossing",
+  "newGame": true,
+  "start": {
+    "date": "1230-05-04",
+    "location": "dest.carchemish",
+    "money": 40,
+    "capacity": 40,
+    "health": 8,
+    "knownRoutes": ["route.carchemish-emar", "route.carchemish-hattusa"],
+    "knownDestinations": ["dest.carchemish", "dest.emar", "dest.hattusa"]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.carchemish.zida"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-the-register-is-for",
+      "dialogue": "dlg.carchemish.zida.gate",
+      "node": "gate"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-about-the-wanted",
+      "dialogue": "dlg.carchemish.zida.gate",
+      "node": "register"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-the-gate",
+      "dialogue": "dlg.carchemish.zida.gate",
+      "node": "wanted"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.carchemish.tiwata"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-about-the-toll",
+      "dialogue": "dlg.carchemish.tiwata.landing",
+      "node": "landing"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-who-keeps-the-count",
+      "dialogue": "dlg.carchemish.tiwata.landing",
+      "node": "toll"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "remember-the-toll",
+      "dialogue": "dlg.carchemish.tiwata.landing",
+      "node": "count"
+    }
+  ],
+  "assert": [
+    {
+      "path": "player.location",
+      "equals": "dest.carchemish"
+    }
+  ]
+}

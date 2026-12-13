@@ -1,0 +1,33 @@
+{
+  "id": "rumor.carchemish.court-hears",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "aboutKind": "fact",
+  "about": "carchemish.viceroyalty",
+  "variants": [
+    {
+      "text": "A driver at Emar says, \"The king's son at Carchemish hears appeals himself, and a man who goes up with a tablet comes back with an answer.\"",
+      "distortion": 0.1
+    },
+    {
+      "text": "A driver at Emar says, \"The king's son at Carchemish decides everything from the crossing toll to who may marry, and the king in Hattusa does what he is told.\"",
+      "distortion": 0.5
+    }
+  ],
+  "baseDelayDays": 2,
+  "hops": [
+    {
+      "destination": "dest.emar",
+      "delayDays": 2
+    },
+    {
+      "destination": "dest.ugarit",
+      "delayDays": 6
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Euphrates crossing at Carchemish, general"],
+    "notes": "Daily detail and people are invented; the setting is documented."
+  }
+}

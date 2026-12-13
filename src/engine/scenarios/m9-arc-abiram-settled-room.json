@@ -27,7 +27,7 @@
     },
     {
       "type": "chooseChoice",
-      "choiceId": "carry-it",
+      "choiceId": "put-the-tally-in-your-sleeve",
       "dialogue": "dlg.byblos.abiram.settled",
       "node": "close"
     },

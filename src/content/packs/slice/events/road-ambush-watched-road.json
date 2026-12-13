@@ -1,0 +1,29 @@
+{
+  "id": "evt.road.ambush.watched-road",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "Men on the road",
+  "description": "Four men stand in the road where it bends between two banks of earth.",
+  "archetype": "archetype.ambush",
+  "variant": "watched-road",
+  "ground": ["road", "river", "pass"],
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 3,
+  "pool": "road",
+  "tags": ["road", "ambush"],
+  "scene": "dlg.road.ambush",
+  "sceneNode": "narrows",
+  "place": "anywhere",
+  "placeReason": "An ambush comes to the road the traveller is on, wherever the road is narrow enough to hold one.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["Late Bronze Age road danger, general"],
+    "notes": "An ambient ambush, drawn by the road's danger rather than by an open thread. The men, the price and the words are invented; only the existence of road danger is historical."
+  }
+}

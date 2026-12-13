@@ -22,6 +22,25 @@ import {
 
 const start = () => useGameStore.getState().start({ seed: 'store-test-001' })
 
+/**
+ * The Act I road thread opens on any day the traveller spends, and it would take the
+ * scene slot a test is looking at. Mark its first beat seen so the day brings the scene
+ * the test is about.
+ */
+const skipActOneRoad = () => {
+  const state = useGameStore.getState().state
+  if (!state) return
+  useGameStore.setState({
+    state: {
+      ...state,
+      player: {
+        ...state.player,
+        flags: { ...state.player.flags, 'act1.seen.dying-man': true },
+      },
+    },
+  })
+}
+
 /** A point on Byblos, marked the way the chart marks it: by lon/lat on the sheet. */
 const BYBLOS_MARK = project({ lon: 36, lat: 34 })
 
@@ -313,15 +332,18 @@ describe('game store', () => {
 
   it('shows the night after a day and returns to day on waking', () => {
     start()
+    skipActOneRoad()
 
     // Answer the opening scene, then spend a day: the first night may bring a scene.
-    for (let step = 0; step < 5 && useGameStore.getState().state?.narrative.pending; step += 1) {
-      useGameStore.getState().dispatch({ type: 'chooseDialogue', choice: 0 })
+    // Play every open scene to its end, including one that runs to a deeper node.
+    const playOut = (): void => {
+      for (let step = 0; step < 40 && useGameStore.getState().state?.narrative.pending; step += 1) {
+        useGameStore.getState().dispatch({ type: 'chooseDialogue', choice: 0 })
+      }
     }
+    playOut()
     useGameStore.getState().dispatch({ type: 'advanceTime', days: 1 })
-    for (let step = 0; step < 5 && useGameStore.getState().state?.narrative.pending; step += 1) {
-      useGameStore.getState().dispatch({ type: 'chooseDialogue', choice: 0 })
-    }
+    playOut()
     // A day spent ends on the map; the map is the only base after a scene.
     expect(useGameStore.getState().screen).toBe('map')
 
@@ -906,5 +928,31 @@ describe('the Act I card', () => {
 
     useGameStore.getState().start({ seed: 'act-card-again' })
     expect(useGameStore.getState().actCardDismissed).toBe(false)
+  })
+
+  it('keeps the line an answer printed when its scene stays on the same node', () => {
+    start()
+    const state = useGameStore.getState().state
+    if (!state) throw new Error('a started run has a state')
+    // The borrowed-life work list answers inside one node: the press, the bread, the jar.
+    useGameStore.setState({
+      screen: 'scene',
+      state: {
+        ...state,
+        narrative: {
+          ...state.narrative,
+          pending: { kind: 'dialogue', dialogue: 'dlg.act1.borrowed-life', node: 'work' },
+        },
+      },
+    })
+
+    useGameStore.getState().dispatch({ type: 'chooseDialogue', choice: 0 })
+
+    const after = useGameStore.getState()
+    expect(after.state?.narrative.pending?.node).toBe('work')
+    expect(after.answerOutcome).toEqual({
+      node: 'work',
+      text: 'The seam holds, and your hands are split by noon.',
+    })
   })
 })

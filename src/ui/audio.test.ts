@@ -72,10 +72,13 @@ describe('audio catalog', () => {
     }
   })
 
-  it('puts the crossing on open water and gives it no non-diegetic score', () => {
+  it('puts the crossing on open water with the road piece, never a port bed', () => {
     const audio = gameAudioFor({ screen: 'map', travelling: true })
     expect(audio.ambience?.id).toBe('audio.ambient.sea')
-    expect(audio.music).toBeNull()
+    // The road is a place in the story, so it has a piece: water's falling fifth under the
+    // traveler's walk. It is not a port's bed and not a random cue.
+    expect(audio.music?.id).toBe('audio.music.road')
+    expect(audio.music?.title).toBe('The River Gate')
   })
 
   it('routes each place, market and night to the matching bed', () => {
@@ -132,6 +135,58 @@ describe('audio catalog', () => {
     expect(gameAudioFor({ screen: 'map' }).music).toBeNull()
   })
 
+  it('gives every stop its own named piece, chosen by what the place is for', () => {
+    const piece = (placeId: string, destinationId = 'dest.ugarit') =>
+      gameAudioFor({ screen: 'scene', destinationId, placeId }).music
+    expect(piece('act.ugarit.market')?.title).toBe('Salt and Cedar')
+    expect(piece('act.ugarit.temple')?.title).toBe('A Hymn Practiced')
+    expect(piece('act.ugarit.workshops')?.title).toBe('The Copper Yard')
+    expect(piece('act.cyprus.smithy', 'dest.cyprus')?.title).toBe('The Copper Yard')
+    expect(piece('act.cyprus.market', 'dest.cyprus')?.title).toBe('Salt and Cedar')
+    expect(piece('act.cyprus.inn', 'dest.cyprus')?.title).toBe('The Loom and the Lamp')
+    // A city carries one piece when no finer place applies, and Carchemish carries the
+    // register: the side thread's own motif, not a borrowed mood.
+    expect(gameAudioFor({ screen: 'map', destinationId: 'dest.ugarit' }).music?.title).toBe(
+      'The Wanderer’s Road',
+    )
+    expect(gameAudioFor({ screen: 'map', destinationId: 'dest.carchemish' }).music?.title).toBe(
+      'The Name in the Clay',
+    )
+  })
+
+  it('changes the piece at night, everywhere, and never at random', () => {
+    for (const destination of ['dest.ugarit', 'dest.cyprus', 'dest.carchemish']) {
+      expect(
+        gameAudioFor({ screen: 'map', destinationId: destination, atNight: true }).music?.title,
+      ).toBe('Night Water')
+    }
+    // Night beats place: the temple after dark is not the hymn.
+    expect(
+      gameAudioFor({
+        screen: 'scene',
+        destinationId: 'dest.ugarit',
+        placeId: 'act.ugarit.temple',
+        atNight: true,
+      }).music?.title,
+    ).toBe('Night Water')
+  })
+
+  it('names every piece and states the motifs each one is built from', () => {
+    const motifs = ['wanderer', 'road', 'water', 'name', 'hearth', 'seal']
+    const pieces = Object.values(AUDIO).filter((asset) => asset.kind === 'music')
+    expect(pieces.length).toBeGreaterThanOrEqual(8)
+    expect(new Set(pieces.map((asset) => asset.title)).size).toBe(pieces.length)
+    for (const piece of pieces) {
+      // A name, not an internal id, and never one word that could mean anything.
+      expect(piece.title.split(' ').length, `${piece.id} title`).toBeGreaterThan(1)
+      expect(piece.title.trim().length, `${piece.id} title`).toBeGreaterThan(8)
+      expect(piece.note, `${piece.id} purpose`).toMatch(/Form:/)
+      expect(piece.note, `${piece.id} purpose`).toMatch(/Motifs:/)
+      const named = motifs.some((motif) => piece.note.includes(motif))
+      expect(named, `${piece.id} names no leitmotif`).toBe(true)
+    }
+  })
+
   it('maps the action one-shots and the smithy entry', () => {
     expect(sfxForCommand('buy')?.id).toBe('audio.sfx.balance')
     expect(sfxForCommand('sell')?.id).toBe('audio.sfx.balance')
@@ -147,13 +202,18 @@ describe('audio catalog', () => {
       used.add(gameAudioFor({ screen }).ambience?.id ?? '')
       used.add(gameAudioFor({ screen }).music?.id ?? '')
     }
-    used.add(gameAudioFor({ screen: 'map', travelling: true }).ambience?.id ?? '')
+    const road = gameAudioFor({ screen: 'map', travelling: true })
+    used.add(road.ambience?.id ?? '')
+    used.add(road.music?.id ?? '')
     for (const destination of index.destinations.values()) {
       used.add(gameAudioFor({ screen: 'map', destinationId: destination.id }).ambience?.id ?? '')
-      used.add(
-        gameAudioFor({ screen: 'map', destinationId: destination.id, atNight: true }).ambience
-          ?.id ?? '',
-      )
+      const night = gameAudioFor({
+        screen: 'map',
+        destinationId: destination.id,
+        atNight: true,
+      })
+      used.add(night.ambience?.id ?? '')
+      used.add(night.music?.id ?? '')
       const selection = gameAudioFor({ screen: 'scene', destinationId: destination.id })
       used.add(selection.ambience?.id ?? '')
       used.add(selection.music?.id ?? '')

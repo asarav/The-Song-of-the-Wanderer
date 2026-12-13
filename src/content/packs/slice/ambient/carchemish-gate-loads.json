@@ -1,0 +1,22 @@
+{
+  "id": "ambient.carchemish.day.gate-loads",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "day",
+  "cultures": ["culture.anatolia.hittite"],
+  "scope": {
+    "destinations": ["dest.carchemish"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["day", "carchemish"],
+  "text": "A guard counts bales through the gate with a rod. A carter argues the count with him without any heat, and neither of them stops counting.",
+  "beatArt": ["art.carchemish.gate"],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Euphrates crossing at Carchemish, general"],
+    "notes": "Daily detail and people are invented; the setting is documented."
+  }
+}

@@ -35,11 +35,11 @@
       ]
     },
     "thanks": {
-      "text": "Yada takes the other handle and does not slow down. At the far side of the courtyard he sets the basket down and taps the empty corner of the board. \"You did not ask what was in them. That is the whole of the test. **Come back when the tablets are shelved** and I will show you what a catalogue is.\"",
+      "text": "Yada takes the other handle and keeps the pace. At the far side of the courtyard he sets the basket down and taps the empty corner of the board. \"You did not ask what was in them. That is the whole of the test. **Come back when the tablets are shelved** and I will show you what a catalogue is.\"",
       "beatArt": ["art.ugarit.yada"],
       "choices": [
         {
-          "text": "Let him finish the move.",
+          "text": "Leave him to the tablets.",
           "next": null,
           "id": "let-him-finish-the",
           "intent": "deflect"

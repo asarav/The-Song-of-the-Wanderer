@@ -4,7 +4,7 @@
   "contentVersion": 1,
   "kind": "storylet",
   "title": "A knot for the Lady",
-  "description": "A sailor ties a knot in a strip of cloth and leaves it at the terrace. He does not explain it, and the priest does not ask.",
+  "description": "A sailor ties a knot in a strip of cloth and leaves it at the terrace. He leaves it unexplained, and the priest asks nothing.",
   "scope": {
     "destinations": ["dest.byblos"]
   },

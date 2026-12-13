@@ -4,7 +4,7 @@
   "contentVersion": 1,
   "kind": "storylet",
   "title": "The board at the scale",
-  "description": "A porter says a tally was moved, and the harbor board has your name.",
+  "description": "A porter says, \"A tally was moved, and the harbor board has your name.\"",
   "scope": {
     "destinations": ["dest.ugarit"]
   },

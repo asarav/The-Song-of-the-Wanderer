@@ -4,7 +4,7 @@
   "contentVersion": 1,
   "kind": "storylet",
   "title": "One measure short",
-  "description": "A caravan's grain is being weighed, and Amnit's tally does not match the sacks.",
+  "description": "A caravan's grain is being weighed, and Amnit's tally stands one sack off.",
   "scope": {
     "destinations": ["dest.ugarit"]
   },

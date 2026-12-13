@@ -4,11 +4,15 @@
   "contentVersion": 1,
   "context": "day",
   "cultures": ["culture.levant.coastal"],
-  "scope": { "destinations": ["dest.ugarit"] },
-  "conditions": { "all": [] },
+  "scope": {
+    "destinations": ["dest.ugarit"]
+  },
+  "conditions": {
+    "all": []
+  },
   "weight": 1,
   "tags": ["market", "grain"],
-  "text": "A woman weighs grain against a stone and does not like the answer. The porter says the inland road is slow, the clerk says the road is always slow, and neither of them lowers the price.",
+  "text": "A woman weighs grain against a stone and pulls a face at the beam. The porter says, \"The inland road is slow.\" The clerk says, \"The road is always slow.\" Neither of them lowers the price.",
   "beatArt": ["art.ugarit.market"],
   "provenance": {
     "confidence": "plausible",

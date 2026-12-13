@@ -91,7 +91,7 @@ shape of a good hand-authored quest, not its interface:
    reason with its consequence reported.
 6. **A trace.** A journal line, relationship, obligation, deed, rumor or changed access.
    There is no separate quest record, objective list, marker or reward track. A derived
-   Thread ledger (ADR-0046) may read these traces together; it is a view, not a second
+   Thread map (ADR-0046) may read these traces together; it is a view, not a second
    saved record.
 
 A set piece uses the same grammar with a tighter frame: one named place, one clear stake, a

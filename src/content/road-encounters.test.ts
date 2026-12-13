@@ -123,6 +123,11 @@ function crossing(
       knownRoutes: [routeId, 'route.ugarit-emar'],
       knownDestinations: [route.from, route.to, 'dest.ugarit', 'dest.emar'],
       inventory: [],
+      // The Act I road thread opens on any day the traveller spends, and it would take
+      // the scene slot this file is testing. Mark its first beat seen so the drawn road
+      // beat is the one that presents. The Act I storylet that shares this crossing is
+      // marked the same way, for the same reason: this file tests the deck beats.
+      flags: { 'act1.seen.dying-man': true, 'act1.wild.tomb': true },
     },
     index,
   ).state

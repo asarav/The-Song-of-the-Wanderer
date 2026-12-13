@@ -44,6 +44,11 @@ export function dispositionOf(def: ConflictDef): EnemyDisposition {
   return def.enemy.disposition ?? (def.enemy.kind === 'predator' ? 'animal' : 'neutral')
 }
 
+/** The fight action's title. One animal is drawn on as "it"; people as "them". */
+export function drawTitle(def: ConflictDef): string {
+  return dispositionOf(def) === 'animal' ? 'Draw on it' : 'Draw on them'
+}
+
 export const DISPOSITION_LABELS: Record<EnemyDisposition, string> = {
   lawful: 'Lawful',
   outlaw: 'Outlaws',
@@ -228,7 +233,7 @@ export function conflictGroups(state: ConflictState, def: ConflictDef): Conflict
     { id: 'leave', title: 'Leave the road', moves: ['flee'] },
     {
       id: 'hostile',
-      title: 'Draw on them',
+      title: drawTitle(def),
       note: conflictHonorNote(def),
       moves: ['fight'],
     },
@@ -241,7 +246,12 @@ export function parleyLine(move: ConflictMove, def: ConflictDef): string {
   if (move === 'persuade') return def.persuade?.line ?? ''
   if (move === 'intimidate') return def.intimidate?.line ?? ''
   if (move === 'flee') return 'Break away before it comes to blows.'
-  if (move === 'fight') return 'Draw on them. Talk and pay end here.'
+  // An animal is not a person: "them" and "talk and pay" both name somebody who is not
+  // there, so the animal's own line speaks of the one thing in front of the traveller.
+  if (move === 'fight')
+    return dispositionOf(def) === 'animal'
+      ? 'Draw on it. It will not be talked down.'
+      : 'Draw on them. Talk and pay end here.'
   if (move === 'around') return `Take the long way around; ${def.crossing?.aroundDays ?? 1} days.`
   if (move === 'across') return `Ford it for ${def.crossing?.acrossCost ?? 1} silver.`
   return ''

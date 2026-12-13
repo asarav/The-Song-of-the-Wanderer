@@ -5,7 +5,7 @@
   "start": "gate-clerk",
   "nodes": {
     "gate-clerk": {
-      "text": "A low table stands across the road where it leaves the fields, and a clerk sits behind it with a cedar board and a wet brush. He does not look up until you are close enough to read the marks. The fee is one shekel for a loaded animal, he says, and the same for a person walking. Behind him a boy watches to see which of you pays first.",
+      "text": "A low table stands across the road where it leaves the fields, and a clerk sits behind it with a cedar board and a wet brush. He reads the marks before he looks up. The fee is one shekel for a loaded animal, he says, and the same for a person walking. Behind him a boy watches to see which of you pays first.",
       "beatArt": ["art.travel.toll-silver"],
       "choices": [
         {
@@ -61,12 +61,12 @@
           "next": null,
           "id": "step-back-from-gate",
           "intent": "refuse",
-          "outcome": "You keep the shekel and walk on. The clerk does not look up; the boy writes nothing."
+          "outcome": "You keep the shekel and walk on. The clerk keeps his eyes on the tablet; the boy writes nothing."
         }
       ]
     },
     "bridge-fee": {
-      "text": "The bridge is two spans of timber over a brown river, and a woman with a rope belt stands at the near end with a bowl. She names the fee before you step onto the boards: one shekel for a back, two for a load. The far bank is only thirty paces away. The water below is loud enough that she has to say it twice.",
+      "text": "The bridge is two spans of timber over a brown river, and a woman with a rope belt stands at the near end with a bowl. She names the fee before you step onto the boards: one shekel for a person, two for a load. The far bank is only thirty paces away. The water below is loud enough that she has to say it twice.",
       "beatArt": ["art.travel.master-pays"],
       "choices": [
         {

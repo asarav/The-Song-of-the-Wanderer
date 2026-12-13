@@ -59,6 +59,11 @@ export interface NewGameInput {
   contentVersions?: Record<string, number>
   knownDestinations?: string[]
   knownRoutes?: string[]
+  /**
+   * Flags the run starts with. A scenario needs this to open on a state a played run
+   * reaches, so a later act gate can be tested without replaying every earlier scene.
+   */
+  flags?: Record<string, boolean>
 }
 
 /** An empty record of every RNG stream, used when building drafts. */
@@ -117,7 +122,7 @@ export function createInitialState(input: NewGameInput): GameState {
       reputation: {},
       obligations: [],
       knacks: [],
-      flags: {},
+      flags: input.flags ?? {},
     },
     knowledge: {
       entries: [],

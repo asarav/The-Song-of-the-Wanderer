@@ -5,7 +5,7 @@
   "start": "starving-family",
   "nodes": {
     "starving-family": {
-      "text": "A woman sits at the edge of the road with two children and a folded mat. The mat is what they carried. She does not hold out her hand; she asks whether the road ahead has water, and waits for the answer.\n\nThe smaller child watches your load, not your face.",
+      "text": "A woman sits at the edge of the road with two children and a folded mat. The folded mat is everything they carried. She asks whether the road ahead has water, and waits for the answer.\n\nThe smaller child watches your load, not your face.",
       "beatArt": ["art.travel.bread-boy", "art.travel.passenger"],
       "choices": [
         {
@@ -77,7 +77,7 @@
           "next": "after-lost",
           "id": "people-child-point-on",
           "intent": "refuse",
-          "outcome": "You point him down the road. He goes, and you do not look back."
+          "outcome": "You point him down the road. He goes, and you keep your eyes on the road."
         }
       ]
     },
@@ -162,7 +162,7 @@
           "next": null,
           "id": "passing-messenger-ask",
           "intent": "probe",
-          "outcome": "He taps the satchel and does not stop. The count is not his to give, and he is three steps past you already."
+          "outcome": "He taps the satchel and keeps walking. The tablets are not his to show, and he is three steps past you already."
         },
         {
           "text": "Step off the road and let him pass.",

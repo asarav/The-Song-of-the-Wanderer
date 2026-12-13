@@ -294,6 +294,8 @@ and Hannu do not, and a name inside a bold phrase stays bold. Settings offers a 
 names" switch, on by default, stored per device beside the text size; with it off the
 prose returns to one colour. Tone is never content: an author writes plain names.
 
+**Speech is quoted.** Anything a character says sits inside double quotes, with a speech tag: "\"The twelfth went somewhere,\" she says." A line that only reports the act of speaking gives no words, so it stays narration: "He asks for water.", "She says nothing.", "He tells you, and the number is small." A reported question ("She asks whose bag it is") names no words and stays narration as well. Written matter is read, not said: a letter, a tally or a board is described, and only what a person says aloud takes quotes. A character who quotes another keeps the inner words in the same marks with a tag before them. The traveller is "you" inside a quote, the same as on the page. `pnpm prose:lint` fails a line that reports the content of speech in the third person (ADR-0101).
+
 ### Words in their own script
 
 When a word belongs to a language whose writing can be shown, write it in that script and

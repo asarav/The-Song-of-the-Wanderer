@@ -6,25 +6,25 @@
   "start": "close",
   "nodes": {
     "close": {
-      "text": "The letter went back unopened, and the palace sent a clerk to ask why.",
+      "text": "The gate closes on the unanswered letter. Hannu goes back to his board; the palace will send someone to ask, and he will have nothing to show.",
       "choices": [
         {
           "id": "carry-it",
           "intent": "reveal",
-          "text": "Carry the day with you.",
+          "text": "Walk back through the gate.",
           "effects": [
             {
               "flag": "hannu.arc-closed"
             }
           ],
           "next": "after",
-          "outcome": "You carry the day with you."
+          "outcome": "The gate closes behind you both."
         }
       ],
-      "beatArt": ["art.cyprus.inn-interior"]
+      "beatArt": ["art.ugarit.hannu-board-down"]
     },
     "after": {
-      "text": "The gate closes on the unanswered letter. Hannu goes back to his board; the palace will send someone to ask, and he will have nothing to show.",
+      "text": "The letter went back unopened, and the palace will ask why.",
       "choices": [
         {
           "id": "let-the-day-close",
@@ -33,7 +33,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.land.levant"]
+      "beatArt": ["art.ugarit.hannu-gate"]
     }
   },
   "provenance": {

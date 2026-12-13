@@ -55,7 +55,7 @@
   "nodes": {
     "advice": {
       "beatArt": ["art.cyprus.smithy"],
-      "text": "Ada sets the hammer down on the anvil and looks at you the way she looks at a piece of metal that has not decided what it is. \"Ask,\" she says. \"The yard has already heard everything else.\"",
+      "text": "Ada sets the hammer down on the anvil and looks at you for a while without speaking. \"Ask,\" she says. \"The yard has already heard everything else.\"",
       "choices": [
         {
           "id": "counsel-bench",
@@ -117,7 +117,7 @@
               }
             }
           ],
-          "outcome": "The bellows are heavier than they look. You work until the charcoal is white and the boy comes back with water, and Ada does not once tell you to go faster. When the sun clears the wall she takes the handle from you. \"The morning is paid,\" she says. \"Do not make it a habit.\"",
+          "outcome": "The bellows are heavier than they look. You work until the charcoal is white and the boy comes back with water, and Ada lets you set the pace. When the sun clears the wall she takes the handle from you. \"The morning is paid,\" she says. \"Do not make it a habit.\"",
           "next": null
         },
         {
@@ -130,7 +130,7 @@
       ]
     },
     "light": {
-      "text": "You are standing in the light.\n\nShe does not stop working. The hammer comes down, the piece turns, the hammer comes down. A girl of about nine — her daughter — is sorting charcoal by size and watching you instead. \"If you are buying, **the price is on the wall**. If you are selling, put it on the scale. If you are admiring, admire from the door; the sparks have opinions.\"",
+      "text": "You are standing in the light.\n\nThe hammer comes down, the piece turns, the hammer comes down. A girl of about nine — her daughter — is sorting charcoal by size and watching you instead. \"If you are buying, **the price is on the wall**. If you are selling, put it on the scale. If you are admiring, admire from the door; the sparks have opinions.\"",
       "choices": [
         {
           "text": "Do you need tin brought in?",
@@ -208,7 +208,7 @@
       ]
     },
     "again-tin": {
-      "text": "She remembers the weight before she remembers your face.\n\n\"More tin? **Put it on the scale**. Do not tell me it is good; the scale decides.\" The girl has stopped sorting and is watching the pan, and Ada does not tell her to look away. \"You can watch,\" she says, to the girl. \"You will be weighing it yourself soon enough.\"",
+      "text": "She remembers the weight before she remembers your face.\n\n\"More tin? **Put it on the scale**. Do not tell me it is good; the scale decides.\" The girl has stopped sorting and is watching the pan, and Ada lets her watch. \"You can watch,\" she says, to the girl. \"You will be weighing it yourself soon enough.\"",
       "choices": [
         {
           "text": "Do you need tin brought in?",
@@ -339,7 +339,7 @@
       ]
     },
     "again-word": {
-      "text": "\"You will not need it,\" she says, before you ask. \"Nobody buys a three-legged stand twice.\"\n\nShe is already reaching for the next piece, and the girl has taken up the small hammer to tap the charcoal loose. \"If you are going to stand there, hold the light. My hands are full and the light is a child's job.\"",
+      "text": "\"You will not need it,\" she says, before you ask again. \"Nobody buys a three-legged stand twice.\"\n\nShe is already reaching for the next piece, and the girl has taken up the small hammer to tap the charcoal loose. \"If you are going to stand there, hold the light. My hands are full and the light is a child's job.\"",
       "choices": [
         {
           "text": "Ask what is on the bench now.",
@@ -502,7 +502,7 @@
     },
     "contract-tin": {
       "beatArt": ["art.cyprus.smithy", "art.cyprus.yard"],
-      "text": "She does not stop the hammer. \"Two ingots. Not the gray stuff.\" The girl writes a mark on the charcoal board and Ada lets her. \"You bring them here, I weigh them, and the yard hears that I paid before it hears what I paid. **Ten days**. After that I buy from someone who is standing in front of me.\"\n\nThe hammer falls once, and the yard goes back to its own noise.",
+      "text": "The hammer keeps its rhythm. \"Two ingots. Not the gray stuff.\" The girl writes a mark on the charcoal board and Ada lets her. \"You bring them here, I weigh them, and the yard hears that I paid before it hears what I paid. **Ten days**. After that I buy from someone who is standing in front of me.\"\n\nThe hammer falls once, and the yard goes back to its own noise.",
       "choices": [
         {
           "text": "Two ingots in ten days.",
@@ -520,7 +520,7 @@
     },
     "contract-tin-paid": {
       "beatArt": ["art.cyprus.ada", "art.cyprus.smithy"],
-      "text": "She weighs both ingots, then the two together, then one alone. \"Good.\" The silver is counted onto the bench in a stack she does not bother to hide. \"Tell the yard you sold to Ada. They will not believe you, but it will make them ask.\"\n\nThe girl has already taken the ingots to the rack.",
+      "text": "She weighs both ingots, then the two together, then one alone. \"Good.\" The silver is counted onto the bench in a stack, in the open. \"Tell the yard you sold to Ada. They will not believe you, but it will make them ask.\"\n\nThe girl has already taken the ingots to the rack.",
       "choices": [
         {
           "text": "Take the silver.",

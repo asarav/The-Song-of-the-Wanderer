@@ -14,6 +14,8 @@
  */
 
 import { spawnSync } from 'node:child_process'
+
+import { PIECES, wavBuffer } from './audio-score.mjs'
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -172,20 +174,6 @@ function pluck(frequency, seconds, gain, random) {
   return out
 }
 
-function frameDrum(gain, random, low = 1) {
-  const length = Math.round(0.65 * SR)
-  const out = new Float32Array(length)
-  let filtered = 0
-  for (let i = 0; i < length; i += 1) {
-    const t = i / SR
-    const envelope = Math.exp(-t * 9)
-    const body = Math.sin(2 * Math.PI * (72 * low - 18 * t) * t)
-    filtered = filtered * 0.92 + (random() * 2 - 1) * 0.08
-    out[i] = (body * 0.7 + filtered * 0.6) * envelope * gain
-  }
-  return out
-}
-
 function metalStrike(frequency, gain, seconds = 1.4) {
   const length = Math.round(seconds * SR)
   const out = new Float32Array(length)
@@ -282,6 +270,21 @@ function smithyBed(seconds, seed = 61) {
   return normalize(buffer, 0.58)
 }
 
+/** A low open fifth for the temple room bed; the score module has its own for the music. */
+function drone(buffer, seconds, root, gain) {
+  for (let i = 0; i < buffer.length; i += 1) {
+    const t = i / SR
+    const breathe = 0.68 + 0.32 * Math.sin(2 * Math.PI * 0.045 * t + 1.2)
+    buffer[i] +=
+      (Math.sin(2 * Math.PI * root * t) * 0.55 +
+        Math.sin(2 * Math.PI * root * 1.5 * t) * 0.25 +
+        Math.sin(2 * Math.PI * root * 2.01 * t) * 0.12) *
+      breathe *
+      gain
+  }
+  return buffer
+}
+
 /** A cool stone room with a low, slowly moving hush and rare chimes. */
 function templeRoom(seconds) {
   const buffer = windBed(seconds, 331)
@@ -322,116 +325,6 @@ function seaCreaks(seconds) {
   return normalize(buffer, 0.3)
 }
 
-/** A low, wordless tone for the temple cue; not a reconstructed hymn. */
-function voiceTone(frequency, seconds, gain) {
-  const length = Math.round(seconds * SR)
-  const out = new Float32Array(length)
-  for (let i = 0; i < length; i += 1) {
-    const t = i / SR
-    const attack = Math.min(1, t / 0.9)
-    const release = Math.min(1, (seconds - t) / 1.6)
-    const vibrato = 1 + 0.005 * Math.sin(2 * Math.PI * 4.4 * t)
-    const value =
-      Math.sin(2 * Math.PI * frequency * vibrato * t) * 0.6 +
-      Math.sin(2 * Math.PI * frequency * 2 * t) * 0.18 +
-      Math.sin(2 * Math.PI * frequency * 3 * t) * 0.06
-    out[i] = value * gain * attack * release
-  }
-  return out
-}
-
-/**
- * A just-intonation seven-note Dorian collection: D E F G A B C. The raised sixth and
- * minor seventh give the modal colour without the flat second that can sound exotic to a
- * modern ear. The Hurrian material is not a key signature or a surviving melody; this is
- * an original collection in a period-adjacent idiom.
- */
-const MODAL_SCALE = [1, 9 / 8, 6 / 5, 4 / 3, 3 / 2, 5 / 3, 9 / 5, 2]
-
-function modalNote(root, degree, octave = 0) {
-  const index = ((degree % MODAL_SCALE.length) + MODAL_SCALE.length) % MODAL_SCALE.length
-  const oct = Math.floor(degree / MODAL_SCALE.length) + octave
-  return root * MODAL_SCALE[index] * 2 ** oct
-}
-
-/** A breathy end-blown pipe, used to sustain and answer the lyre. */
-function pipeTone(frequency, seconds, gain) {
-  const length = Math.round(seconds * SR)
-  const out = new Float32Array(length)
-  const random = seeded(Math.round(frequency * 10))
-  let breath = 0
-  for (let i = 0; i < length; i += 1) {
-    const t = i / SR
-    const attack = Math.min(1, t / 0.16)
-    const release = Math.min(1, (seconds - t) / 0.42)
-    const vibrato = 1 + 0.004 * Math.sin(2 * Math.PI * 4.7 * t + 0.7)
-    breath = breath * 0.92 + (random() * 2 - 1) * 0.08
-    const value =
-      Math.sin(2 * Math.PI * frequency * vibrato * t) * 0.7 +
-      Math.sin(2 * Math.PI * frequency * 2 * t) * 0.1 +
-      breath * 0.045
-    out[i] = value * gain * attack * release
-  }
-  return out
-}
-
-/**
- * Sing a phrase on the lyre, with the pipe doubling selected long notes. Notes are
- * [scale degree or null, beats]; the rhythm is deliberately not a constant pulse.
- */
-function sing(buffer, root, start, notes, beat, gain, random, octave = 0, pipe = 0.3) {
-  let at = start
-  for (const [degree, beats] of notes) {
-    if (degree !== null) {
-      const note = modalNote(root, degree, octave)
-      const duration = beats * beat
-      addInto(
-        buffer,
-        at,
-        pluck(note, Math.min(4.8, duration + 1.8), gain * (0.86 + random() * 0.22), random),
-        1,
-      )
-      if (beats >= 2 && pipe > 0) {
-        addInto(buffer, at + 0.02, pipeTone(note, duration * 1.06, gain * pipe), 1)
-      }
-      if (random() < 0.14) {
-        addInto(buffer, at + 0.035, pluck(note * 2, 1.5, gain * 0.1, random), 1)
-      }
-    }
-    at += beats * beat
-  }
-  return at
-}
-
-/** A pipe answers a lyre phrase, with only a ghost of plucked pitch for ensemble. */
-function pipeLine(buffer, root, start, notes, beat, gain, octave = 0) {
-  let at = start
-  for (const [degree, beats] of notes) {
-    if (degree !== null) {
-      const note = modalNote(root, degree, octave)
-      const duration = beats * beat
-      addInto(buffer, at, pipeTone(note, duration * 1.08, gain), 1)
-      addInto(buffer, at + 0.03, pluck(note, 2.4, gain * 0.12, seeded(degree + 20)), 1)
-    }
-    at += beats * beat
-  }
-  return at
-}
-
-function drone(buffer, seconds, root, gain) {
-  for (let i = 0; i < buffer.length; i += 1) {
-    const t = i / SR
-    const breathe = 0.68 + 0.32 * Math.sin(2 * Math.PI * 0.045 * t + 1.2)
-    buffer[i] +=
-      (Math.sin(2 * Math.PI * root * t) * 0.55 +
-        Math.sin(2 * Math.PI * root * 1.5 * t) * 0.25 +
-        Math.sin(2 * Math.PI * root * 2.01 * t) * 0.12) *
-      breathe *
-      gain
-  }
-  return buffer
-}
-
 function normalize(buffer, peak = 0.86) {
   let high = 0
   for (const sample of buffer) high = Math.max(high, Math.abs(sample))
@@ -464,233 +357,6 @@ function writeWav(path, samples) {
   writeFileSync(path, Buffer.concat([header, data]))
 }
 
-/**
- * The title theme: a lyre melody with pipe heterophony and frame drum. The A and B
- * phrases are singable and return with changed register and ornament, rather than
- * cycling one short pattern.
- */
-function titleTheme(seconds) {
-  const root = 146.83
-  const beat = 0.62
-  const buffer = makeBuffer(seconds)
-  const random = seeded(1206)
-  drone(buffer, seconds, root / 2, 0.04)
-  drone(buffer, seconds, root * 0.75, 0.012)
-
-  const a = [
-    [0, 2],
-    [2, 1],
-    [3, 1],
-    [4, 2],
-    [3, 1],
-    [2, 1],
-    [0, 3],
-    [null, 1],
-    [2, 1],
-    [3, 1],
-    [4, 2],
-    [5, 1],
-    [4, 1],
-    [3, 2],
-    [2, 3],
-    [null, 1],
-    [4, 2],
-    [5, 1],
-    [6, 1],
-    [5, 2],
-    [4, 1],
-    [3, 1],
-    [2, 3],
-    [null, 1],
-    [0, 2],
-    [2, 1],
-    [1, 1],
-    [0, 2],
-    [null, 4],
-  ]
-  const b = [
-    [4, 2],
-    [5, 1],
-    [6, 2],
-    [5, 1],
-    [4, 2],
-    [3, 3],
-    [null, 1],
-    [2, 1],
-    [3, 1],
-    [4, 2],
-    [5, 2],
-    [6, 2],
-    [5, 1],
-    [4, 3],
-    [null, 1],
-    [5, 2],
-    [6, 1],
-    [7, 2],
-    [6, 1],
-    [5, 2],
-    [4, 3],
-    [null, 1],
-    [4, 1],
-    [3, 1],
-    [2, 1],
-    [1, 1],
-    [0, 4],
-    [null, 3],
-  ]
-
-  sing(buffer, root, 3, a, beat, 0.1, random, 1, 0.22)
-  addInto(buffer, 3, pluck(root, 5, 0.09, random), 1)
-  sing(buffer, root, 34, b, beat, 0.115, random, 1, 0.3)
-  addInto(buffer, 34, pluck(root, 5, 0.09, random), 1)
-  sing(buffer, root, 65, a, beat, 0.12, random, 2, 0.25)
-  addInto(buffer, 65, pluck(root * 2, 5, 0.06, random), 1)
-  pipeLine(buffer, root, 96, b, beat, 0.055, 1)
-  sing(buffer, root, 127, a, beat, 0.105, random, 1, 0.4)
-  addInto(buffer, 127, pluck(root, 5, 0.09, random), 1)
-  sing(
-    buffer,
-    root,
-    156,
-    [
-      [0, 3],
-      [4, 2],
-      [2, 2],
-      [0, 5],
-    ],
-    beat,
-    0.09,
-    random,
-    1,
-    0.45,
-  )
-
-  for (const [at, gain] of [
-    [30, 0.07],
-    [32, 0.04],
-    [61, 0.06],
-    [93, 0.075],
-    [124, 0.05],
-    [154, 0.035],
-  ]) {
-    if (at < seconds - 1) addInto(buffer, at, frameDrum(gain, random, 0.94), 1)
-  }
-  return normalize(buffer, 0.62)
-}
-
-/**
- * The temple cue: lyre calls answered by a pipe, with a low room and sparse metal.
- * It is a practiced hymn shape, not an invented text or a surviving melody.
- */
-function templeTheme(seconds) {
-  const root = 146.83
-  const beat = 0.58
-  const buffer = makeBuffer(seconds)
-  const random = seeded(1230)
-  drone(buffer, seconds, root / 2, 0.065)
-  drone(buffer, seconds, 110, 0.015)
-
-  const call = [
-    [0, 3],
-    [2, 1],
-    [3, 2],
-    [4, 3],
-    [3, 1],
-    [2, 2],
-    [0, 5],
-    [null, 2],
-    [2, 2],
-    [3, 1],
-    [4, 3],
-    [5, 1],
-    [4, 2],
-    [3, 3],
-    [2, 5],
-    [null, 2],
-  ]
-  const answer = [
-    [4, 3],
-    [5, 1],
-    [6, 2],
-    [5, 3],
-    [4, 1],
-    [3, 2],
-    [4, 5],
-    [null, 2],
-    [5, 2],
-    [6, 1],
-    [7, 3],
-    [6, 1],
-    [5, 2],
-    [4, 3],
-    [2, 5],
-    [null, 2],
-  ]
-
-  sing(buffer, root, 4, call, beat, 0.09, random, 1, 0.2)
-  pipeLine(buffer, root, 28, answer, beat, 0.065, 1)
-  sing(buffer, root, 52, call, beat, 0.085, random, 1, 0.32)
-  pipeLine(buffer, root, 76, answer, beat, 0.06, 2)
-  sing(
-    buffer,
-    root,
-    100,
-    [
-      [0, 3],
-      [4, 2],
-      [3, 2],
-      [2, 3],
-      [0, 7],
-    ],
-    beat,
-    0.08,
-    random,
-    1,
-    0.4,
-  )
-  sing(
-    buffer,
-    root,
-    114,
-    [
-      [0, 4],
-      [2, 2],
-      [3, 2],
-      [4, 4],
-      [2, 6],
-      [0, 8],
-    ],
-    beat,
-    0.07,
-    random,
-    1,
-    0.28,
-  )
-  pipeLine(
-    buffer,
-    root,
-    124,
-    [
-      [0, 4],
-      [2, 2],
-      [3, 2],
-      [0, 8],
-    ],
-    beat,
-    0.04,
-    1,
-  )
-
-  for (const at of [2, 26, 50, 74, 98, 122, 142]) {
-    if (at < seconds - 3) {
-      addInto(buffer, at, metalStrike(392 + random() * 35, 0.01, 2.2), 1)
-      addInto(buffer, at + 0.24, metalStrike(293, 0.005, 1.5), 1)
-    }
-  }
-  addInto(buffer, 119, voiceTone(146.83, 9, 0.012), 1)
-  return normalize(buffer, 0.44)
-}
-
 function buildGenerated() {
   mkdirSync(GENERATED, { recursive: true })
   const files = {
@@ -699,11 +365,23 @@ function buildGenerated() {
     'smithy-bed.wav': smithyBed(160),
     'loom-bed.wav': loomBed(160),
     'sea-creaks.wav': seaCreaks(180),
-    'music-title.wav': titleTheme(168),
-    'music-temple.wav': templeTheme(150),
   }
   for (const [name, samples] of Object.entries(files)) {
     writeWav(join(GENERATED, name), samples)
+  }
+
+  // The score: each named piece is written once, as a phrase-built song, and normalised
+  // well under full scale so the loudness pass never has to clamp it.
+  for (const piece of PIECES) {
+    const buffer = makeBuffer(piece.duration)
+    // A piece is a factory: it takes its length and hands back the builder for that length.
+    piece.build(piece.duration).build(buffer)
+    normalize(buffer, 0.7)
+    let peak = 0
+    for (const sample of buffer) peak = Math.max(peak, Math.abs(sample))
+    if (peak < 0.05) throw new Error(`${piece.title} rendered silent (peak ${peak})`)
+    writeFileSync(join(GENERATED, piece.wav), wavBuffer(buffer))
+    console.log(`scored ${piece.title} (${piece.duration}s, peak ${peak.toFixed(2)})`)
   }
 
   const balance = makeBuffer(1.5)
@@ -769,7 +447,28 @@ function mixTrack({ file, duration, sources, fade = 0.16, bitrate = '112k' }) {
     join(OUT, file),
   )
   run('ffmpeg', args)
+  assertAudible(join(OUT, file), file)
   console.log(`built ${file}`)
+}
+
+/**
+ * A bed that renders silent is a valid MP3 of the right length, so `audio:check` has no reason
+ * to object. Measure it and refuse: a place with no room is worse than no file at all.
+ */
+function assertAudible(path, label) {
+  const result = spawnSync(
+    'ffmpeg',
+    ['-hide_banner', '-nostats', '-i', path, '-af', 'volumedetect', '-f', 'null', '-'],
+    {
+      encoding: 'utf8',
+    },
+  )
+  const match = /max_volume:\s*(-?[\d.]+) dB/.exec(`${result.stderr ?? ''}`)
+  if (!match) throw new Error(`${label}: could not measure loudness`)
+  const peak = Number(match[1])
+  if (!Number.isFinite(peak) || peak < -50) {
+    throw new Error(`${label} rendered silent (max volume ${match[1]} dB)`)
+  }
 }
 
 function originalMusicTrack({ file, wav, duration, fade = 0.5 }) {
@@ -1036,27 +735,88 @@ const TRACKS = [
     note: 'The sea is louder than it should be, and frogs keep at the cistern.',
   },
   {
-    id: 'audio.music.title',
-    kind: 'music',
-    file: 'music-title.mp3',
-    title: 'The traveler’s theme',
+    id: 'audio.ambient.carchemish.gate',
+    kind: 'ambience',
+    file: 'carchemish-gate.mp3',
+    title: 'The Orontes gate',
     loop: true,
-    duration: 168,
-    volume: 0.16,
-    sources: [generatedSource('The traveler’s theme', join(GENERATED, 'music-title.wav'), 0.62)],
-    note: 'An original lyre melody answered by an end-blown pipe, with frame drum and a just-intonation modal drone. Period-informed atmosphere, not a surviving melody or a reconstruction.',
+    duration: 156,
+    volume: 0.26,
+    environment: 'gate',
+    layers: ['river', 'gate-murmur', 'wind'],
+    sources: [
+      fieldSource(265, 30, 156, 0.42, 'lowpass=f=1400,highpass=f=60', true),
+      fieldSource(2728, 24, 156, 0.1, 'lowpass=f=1400,highpass=f=140'),
+      generatedSource('Wind bed', join(GENERATED, 'wind-bed.wav'), 0.16, 'lowpass=f=1600'),
+    ],
+    note: 'The river running past a working gate: water under the crossing toll, a low crowd at the tablet, dry wind. No gulls, because Carchemish is inland.',
   },
   {
-    id: 'audio.music.temple',
-    kind: 'music',
-    file: 'music-temple.mp3',
-    title: 'A hymn practiced',
+    id: 'audio.ambient.carchemish.market',
+    kind: 'ambience',
+    file: 'carchemish-market.mp3',
+    title: 'Carchemish market',
     loop: true,
     duration: 150,
-    volume: 0.14,
-    sources: [generatedSource('A hymn practiced', join(GENERATED, 'music-temple.wav'), 0.44)],
-    note: 'An original wordless hymn shape: lyre calls, pipe answers, a low room and sparse metal. No reconstructed text, language or surviving melody.',
+    volume: 0.24,
+    environment: 'market',
+    layers: ['crowd-murmur', 'river', 'kiln'],
+    sources: [
+      fieldSource(2728, 60, 150, 0.72, 'highpass=f=130,lowpass=f=5800'),
+      fieldSource(265, 44, 150, 0.16, 'lowpass=f=900,highpass=f=60', true),
+      fieldSource(30, 20, 150, 0.16, 'lowpass=f=1500', true),
+      generatedSource('Wind bed', join(GENERATED, 'wind-bed.wav'), 0.08, 'lowpass=f=1500'),
+    ],
+    note: 'A market above the water: the murmur carried, the river heard under it, and a kiln working at one end.',
   },
+  {
+    id: 'audio.ambient.carchemish.temple',
+    kind: 'ambience',
+    file: 'carchemish-temple.mp3',
+    title: 'The Carchemish temple',
+    loop: true,
+    duration: 158,
+    volume: 0.22,
+    environment: 'temple',
+    layers: ['stone-room', 'river', 'wind'],
+    sources: [
+      generatedSource('Temple room', join(GENERATED, 'temple-drone.wav'), 0.5),
+      fieldSource(265, 12, 158, 0.1, 'lowpass=f=700,highpass=f=50', true),
+      generatedSource('Wind bed', join(GENERATED, 'wind-bed.wav'), 0.1, 'lowpass=f=800'),
+    ],
+    note: 'A cool stone room with the river outside it and no bell, no choir and no modern reverb.',
+  },
+  {
+    id: 'audio.ambient.carchemish.night',
+    kind: 'ambience',
+    file: 'carchemish-night.mp3',
+    title: 'Carchemish after dark',
+    loop: true,
+    duration: 152,
+    volume: 0.23,
+    environment: 'night',
+    layers: ['river', 'crickets', 'frogs'],
+    sources: [
+      fieldSource(265, 40, 152, 0.34, 'lowpass=f=4000,highpass=f=60', true),
+      fieldSource(1020, 10, 152, 0.07, 'highpass=f=1800,lowpass=f=5200', true),
+      fieldSource(997, 15, 152, 0.04, 'highpass=f=180,lowpass=f=2600', true),
+      generatedSource('Wind bed', join(GENERATED, 'wind-bed.wav'), 0.12, 'lowpass=f=1000'),
+    ],
+    note: 'The Orontes at night: current against the bank, dry-field crickets and frogs from the irrigation cuts. No dogs.',
+  },
+  // The eight named pieces. Each carries its purpose, the leitmotifs it states and the
+  // instruments it uses, so the catalog is a plan a reader can check, not only a file list.
+  ...PIECES.map((piece) => ({
+    id: piece.id,
+    kind: 'music',
+    file: piece.file,
+    title: piece.title,
+    loop: true,
+    duration: piece.duration,
+    volume: piece.volume,
+    sources: [generatedSource(piece.title, join(GENERATED, piece.wav), 1)],
+    note: `${piece.intent} Form: ${piece.form}. Motifs: ${piece.motifs.join(', ')}. Instruments: ${piece.instruments.join(', ')}. Original synthesis in late-Bronze-Age modal idiom; not a surviving melody or a reconstruction.`,
+  })),
   {
     id: 'audio.sfx.balance',
     kind: 'sfx',
@@ -1112,12 +872,9 @@ async function main() {
   const mixed = TRACKS.filter((track) => track.kind === 'ambience')
   for (const track of mixed) mixTrack(track)
   for (const track of TRACKS.filter((track) => track.kind === 'music')) {
-    const isTemple = track.file.includes('temple')
-    originalMusicTrack({
-      file: track.file,
-      wav: isTemple ? 'music-temple.wav' : 'music-title.wav',
-      duration: track.duration,
-    })
+    const piece = PIECES.find((entry) => entry.id === track.id)
+    if (!piece) throw new Error(`${track.id} has no score`)
+    originalMusicTrack({ file: track.file, wav: piece.wav, duration: track.duration })
   }
   for (const track of TRACKS.filter((track) => track.kind === 'sfx')) {
     originalSfx({ file: track.file, wav: track.sources[0].path })
@@ -1128,8 +885,8 @@ async function main() {
     `${JSON.stringify(
       {
         version: 1,
-        updated: '2026-12-07',
-        note: 'Shipped exploratory audio. Field recordings are CC0; music and effects are original synthesis dedicated to CC0. The music is period-informed atmosphere, not a reconstruction of a surviving melody.',
+        updated: '2026-12-12',
+        note: 'Shipped exploratory audio. Field recordings are CC0; music and effects are original synthesis dedicated to CC0. Each music entry names its purpose, its form and the leitmotifs it states; the idiom is late-Bronze-Age Mediterranean, and no piece claims to be a surviving melody.',
         assets: TRACKS.map(manifestEntry),
       },
       null,
@@ -1139,7 +896,22 @@ async function main() {
   console.log(`wrote ${MANIFEST}`)
 }
 
-main().catch((error) => {
-  console.error(error)
-  process.exitCode = 1
-})
+/**
+ * `--audible <file>` runs the silence guard on any file and exits non-zero when it is silent.
+ * The build calls the same function on every bed it mixes, so a silent file cannot ship, and
+ * this mode lets a check prove the guard rather than assume it.
+ */
+if (process.argv[2] === '--audible') {
+  try {
+    assertAudible(process.argv[3], process.argv[3])
+    console.log(`${process.argv[3]}: audible`)
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : error)
+    process.exitCode = 1
+  }
+} else {
+  main().catch((error) => {
+    console.error(error)
+    process.exitCode = 1
+  })
+}

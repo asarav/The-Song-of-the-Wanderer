@@ -22,12 +22,16 @@
   "provenance": {
     "confidence": "documented",
     "sources": ["Aegean palace archaeology and Linear B archives, general"],
-    "notes": "The palaces and sea roads are documented; the map is schematic."
+    "notes": "The palaces and sea roads are documented; the map is schematic. Danger reads law 0.55 and wild 0.5: The Aegean palaces: chariot roads near the centers, wolf and boar beyond them, and the sea roads as the only fast way between."
   },
   "geoBounds": {
     "west": 20,
     "south": 34,
     "east": 29,
     "north": 40
+  },
+  "danger": {
+    "law": 0.55,
+    "wild": 0.5
   }
 }

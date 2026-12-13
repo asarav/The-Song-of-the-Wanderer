@@ -51,7 +51,7 @@
   {
     "id": "road-conflict",
     "title": "Road — the Argolid pass",
-    "description": "Resumed on the land road from Pylos to Mycenae; the first road scene is open and the bandit fight lies ahead.",
+    "description": "Resumed on the Pylos map, day 10 of month 6, with the road to Mycenae drawn and no scene open. The bandit ambush is a weighted road beat, so it may or may not come; no step count puts the fight at the front.",
     "scenario": "m9-act1-road",
     "steps": 77
   },
@@ -128,14 +128,14 @@
   {
     "id": "curtain-kept",
     "title": "Mycenae — the curtain, names kept",
-    "description": "The curtain gate answered; the kept ending is open.",
+    "description": "The curtain gate is open and unanswered, with \"Name what you are carrying\" as one of its answers; that answer leads to the kept ending.",
     "scenario": "m9-act1-curtain",
     "steps": 1
   },
   {
     "id": "curtain-road",
     "title": "Mycenae — the curtain, the road taken",
-    "description": "The curtain gate answered on the road branch; the going ending is open.",
+    "description": "The same unanswered curtain gate, with \"Leave the names for the road\" as one of its answers; that answer leads to the going ending.",
     "scenario": "m9-act1-curtain-road",
     "steps": 1
   },

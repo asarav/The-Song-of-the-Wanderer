@@ -1,6 +1,6 @@
 # M9–M19 — Production waves
 
-**Status:** M9d–M9h complete; M9i active; M10–M19 future · **Depends on:** M8
+**Status:** M9d–M9i complete; M10 active; M11–M19 future · **Depends on:** M8
 
 Directional plan for everything after Gate B (M8). These milestones are specified here
 and split into individual files at the start of each wave, so late content is planned
@@ -103,6 +103,15 @@ noble's claim, or the reason a toll or border exists — in one or two lines fro
 cares (`docs/design/act-one-dossier.md` §"Who rules, and what people remember"). Scoped as
 **M9k**. No narrator, no lecture, no hindsight.
 
+**Writing guardrails:** every act's copy is held by the rules in
+`docs/design/writing-guardrails.md`: no ledger framing in a line or in a story plan, history
+that does not bend, short main-thread beats in every act, earned access, one voice per speaker,
+a story with one human want and one value, and a card that carries its proof. The gates are
+`prose:ledger`, `prose:hindsight`, `prose:beats`, `history:claims` and `story:check`, all in
+`pnpm check`; the implementation and its open tasks are **M9n**. What the gates cannot see — nine
+arcs sharing one shape, endings that restate themselves, one road choice repeated — is read in
+`docs/design/storyline-review-2026-12-13.md` and rewritten under **M9o**.
+
 **Exit (Gate C):** fifteen destinations (raised 2026-12-12 by M9l: Carchemish, Aleppo,
 Tarsus, Miletus and Wilusa join the ten), two language families, one regional arc with three
 outcomes, a full travel chain from Ugarit to the Aegean, and a persona run that completes
@@ -164,8 +173,8 @@ as open M7 work.
 **Goal:** make the completed Plan v12 slice a clean foundation for the region waves.
 One supply owner, one owner per UI surface, contract documents that match the schema,
 strictness and accessibility in the gate, and tracked source.
-**Depends on:** M9d–M9h. **Feeds:** M10. **Status:** active; M10 is blocked until its
-exit criteria pass. The detailed file is
+**Depends on:** M9d–M9h. **Feeds:** M10. **Status:** closed 2026-12-08; M10 is no longer
+blocked by it. The detailed file is
 [`M9i-foundation-hardening.md`](M9i-foundation-hardening.md).
 
 **Deliverables:** grain last-resort rule; `DATA_MODEL`/`ARCHITECTURE`/`SCALING` aligned

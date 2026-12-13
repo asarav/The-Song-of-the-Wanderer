@@ -1,0 +1,281 @@
+{
+  "id": "dlg.act1.borrowed-life",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "start": "morning",
+  "scene": {
+    "goal": "Live a dead man's life well enough that the house holds.",
+    "obstacle": "Every kindness costs the traveller something, and every kindness is watched.",
+    "turn": "The household stops being a story and becomes a place with work in it.",
+    "stakes": "Whether the lie is a thing done to a house or a thing done for one."
+  },
+  "nodes": {
+    "morning": {
+      "text": "Morning comes through the roof hole and finds you in his room with his coat on the peg and his cup on the shelf. Downstairs the fire is going.\n\nAlkmene is at the press. \"The press has been leaking since the spring, and the old woman will want to hear a man's voice in the yard. The water jar is empty,\" she says.",
+      "beatArt": ["art.mycena.court", "art.mycena.workshop"],
+      "choices": [
+        {
+          "id": "go-to-work",
+          "intent": "help",
+          "text": "Ask what wants doing first.",
+          "next": "work",
+          "outcome": "The house finds out what kind of man has been left in it."
+        }
+      ]
+    },
+    "work": {
+      "text": "The yard is a list of small jobs. The press leaks at the seam. The bread is in the oven and the oven is too hot. The water jar is cracked at the neck. And behind the hanging cloth the old woman waits for someone to come and be spoken to.",
+      "beatArt": ["art.mycena.workshop"],
+      "choices": [
+        {
+          "id": "mend-the-press",
+          "intent": "cost",
+          "text": "Mend the seam on the press.",
+          "conditions": {
+            "not": {
+              "flag": "act1.house.press"
+            }
+          },
+          "hiddenWhenUnavailable": true,
+          "next": "work",
+          "outcome": "The seam holds, and your hands are split by noon.",
+          "effects": [
+            {
+              "health": -1
+            },
+            {
+              "flag": "act1.house.press"
+            },
+            {
+              "relationship": {
+                "character": "char.mycena.alkemene",
+                "delta": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "bring-the-bread",
+          "intent": "cost",
+          "text": "Bring the bread out before it burns.",
+          "conditions": {
+            "not": {
+              "flag": "act1.house.bread"
+            }
+          },
+          "hiddenWhenUnavailable": true,
+          "next": "work",
+          "outcome": "The house eats warm bread, and the day's grain is one loaf shorter.",
+          "effects": [
+            {
+              "food": -1
+            },
+            {
+              "flag": "act1.house.bread"
+            },
+            {
+              "relationship": {
+                "character": "char.mycena.theano",
+                "dimension": "affection",
+                "delta": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "fill-the-jar",
+          "intent": "cost",
+          "text": "Fill the cracked water jar at the cistern.",
+          "conditions": {
+            "not": {
+              "flag": "act1.house.jar"
+            }
+          },
+          "hiddenWhenUnavailable": true,
+          "next": "work",
+          "outcome": "The jar comes back full and heavier than the day before.",
+          "effects": [
+            {
+              "water": -1
+            },
+            {
+              "flag": "act1.house.jar"
+            },
+            {
+              "relationship": {
+                "character": "char.mycena.kleitos",
+                "delta": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "walk-to-the-tomb",
+          "intent": "help",
+          "text": "Walk to the grave circle with Iphigenia.",
+          "conditions": {
+            "all": [
+              {
+                "not": {
+                  "flag": "act1.house.walk"
+                }
+              },
+              {
+                "relationship": {
+                  "character": "char.mycena.iphigenia",
+                  "atLeast": 1
+                }
+              }
+            ]
+          },
+          "hiddenWhenUnavailable": true,
+          "next": "work",
+          "outcome": "She talks on the path down, and stops talking at the stones.",
+          "effects": [
+            {
+              "flag": "act1.house.walk"
+            },
+            {
+              "relationship": {
+                "character": "char.mycena.iphigenia",
+                "dimension": "affection",
+                "delta": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "end-the-day",
+          "intent": "reveal",
+          "text": "Let the day end.",
+          "next": "evening"
+        }
+      ]
+    },
+    "evening": {
+      "text": "At dusk the old woman sends for you. She takes your hands in both of hers and turns them over, and her thumb finds the split on your palm.\n\n\"You have his hands,\" she says. \"Alkimos. You always had his hands.\" Then she lets go and asks for the lamp to be moved, and the room goes back to being a room with a bed in it.",
+      "beatArt": ["art.mycena.court", "art.mycena.grave"],
+      "choices": [
+        {
+          "id": "sit-with-her-awhile",
+          "intent": "help",
+          "text": "Sit with her until she sleeps.",
+          "next": "kleitos",
+          "effects": [
+            {
+              "relationship": {
+                "character": "char.mycena.theano",
+                "dimension": "affection",
+                "delta": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "take-the-lamp-away",
+          "intent": "deflect",
+          "text": "Move the lamp and go.",
+          "next": "kleitos"
+        }
+      ]
+    },
+    "kleitos": {
+      "text": "Kleitos comes to the yard at dusk with his tally board under his arm and watches your hands on the lever.\n\n\"I know,\" he says. \"I knew at the gate — Alkimos had a scar on the back of his wrist and you do not.\" He sets the board down. \"I am not going to say it to the yard. Do not make me.\"",
+      "beatArt": ["art.mycena.gate", "art.mycena.klymenos"],
+      "choices": [
+        {
+          "id": "thank-him-for-the-silence",
+          "intent": "help",
+          "text": "Thank him for the silence.",
+          "next": "iphigenia",
+          "outcome": "He nods once and takes his board back up.",
+          "effects": [
+            {
+              "relationship": {
+                "character": "char.mycena.kleitos",
+                "delta": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "ask-what-he-wants",
+          "intent": "probe",
+          "text": "Ask what he wants in return.",
+          "next": "iphigenia",
+          "outcome": "\"I want the house to keep its place, and nothing else,\" he says.",
+          "effects": [
+            {
+              "relationship": {
+                "character": "char.mycena.kleitos",
+                "delta": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "iphigenia": {
+      "text": "Iphigenia brings the lamp out and sets it between the two of you on the press. She stays to trim the wick, and she stays after that.\n\nWhen you catch her looking, she holds your eye and lets the moment run. The lamp burns down while the two of you stand in the yard and listen to the house settle.",
+      "beatArt": ["art.mycena.iphigenia", "art.mycena.court"],
+      "choices": [
+        {
+          "id": "let-her-look",
+          "intent": "reveal",
+          "text": "Let her look.",
+          "next": "close",
+          "effects": [
+            {
+              "relationship": {
+                "character": "char.mycena.iphigenia",
+                "dimension": "affection",
+                "delta": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "turn-away-first",
+          "intent": "deflect",
+          "text": "Turn away first.",
+          "next": "close"
+        }
+      ]
+    },
+    "close": {
+      "text": "The lamp is out and the yard is dark. Somewhere below the wall a dog barks at the gate, and the gate answers with a guard's voice. The house is asleep and you are still in it.",
+      "beatArt": ["art.mycena.gate"],
+      "choices": [
+        {
+          "id": "go-in-to-sleep",
+          "intent": "reveal",
+          "text": "Go in to sleep.",
+          "next": null,
+          "outcome": "A week of the house passes, and none of it is yours.",
+          "effects": [
+            {
+              "advanceTime": {
+                "days": 5
+              }
+            },
+            {
+              "flag": "act1.house.lived"
+            },
+            {
+              "schedule": {
+                "event": "evt.act1.season",
+                "inDays": 0
+              }
+            }
+          ]
+        }
+      ],
+      "ending": true
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["docs/design/threads-and-climaxes.md §4"],
+    "notes": "The borrowed life (M9j-T03): the old woman's hands, the friend who keeps the secret and the betrothed who looks too long. The small tests are the daily work of a Mycenaean household."
+  }
+}

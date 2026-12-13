@@ -1,0 +1,33 @@
+{
+  "id": "evt.carchemish.day-crossing-queue",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "local",
+  "title": "The crossing queue",
+  "description": "The queue at the ferry is longer than the raft, and the men at the back have begun to bargain with the men at the front.",
+  "scope": {
+    "destinations": ["dest.carchemish"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "carchemish.seen.day-crossing-queue"
+        }
+      }
+    ]
+  },
+  "priority": 15,
+  "major": false,
+  "place": "act.carchemish.landing",
+  "effects": [
+    {
+      "flag": "carchemish.seen.day-crossing-queue"
+    }
+  ],
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The crossing, the court and the Hittite province are documented in general terms; the people and daily detail are authored."
+  }
+}

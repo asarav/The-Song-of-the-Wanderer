@@ -29,7 +29,7 @@
       ]
     },
     "dues": {
-      "text": "\"Both take you. Both pay dues.\" He taps the board. \"The difference is who writes the receipt. In the north, the harbor writes it. In the south, the temple does. A man who trades again likes his name in the harbor book.\"\n\nHe does not say the rest.",
+      "text": "\"Both take you. Both pay dues.\" He taps the board. \"The difference is who writes the receipt. In the north, the harbor writes it. In the south, the temple does. A man who trades again likes his name in the harbor book.\"\n\nHe leaves the rest unsaid.",
       "beatArt": ["art.rhodes.harbour", "art.rhodes.hero"],
       "choices": [
         {
@@ -69,7 +69,7 @@
       ]
     },
     "rope": {
-      "text": "The north harbor is louder close up. A ropewalker on the strand looks at your hands, then at your cargo, and decides you are neither a buyer nor a hauler. \"Loading berths are past the second crane,\" he says. \"Waiting berths are south. You look like waiting.\"",
+      "text": "The north harbor is louder close up. A ropemaker on the strand looks at your hands, then at your cargo, and decides you are neither a buyer nor a hauler. \"Loading berths are past the second crane,\" he says. \"Waiting berths are south. You look like waiting.\"",
       "beatArt": ["art.rhodes.ropewalk"],
       "choices": [
         {

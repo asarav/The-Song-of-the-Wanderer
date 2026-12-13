@@ -1186,11 +1186,11 @@
     "forbidden": "a problem solved by a speech alone; a local who exists only to explain the road"
   },
   "dlg.ugarit.sibtu.arc": {
-    "who": "Sibtu, the traveller",
-    "nodes": ["open", "choice", "settled", "refused", "close"],
+    "who": "Sibtu, the traveler",
+    "nodes": ["open", "stake", "shown", "folded", "paid", "door", "refused", "close"],
     "wants": "Sibtu: Work for three more pairs of hands",
     "knows": "The quarter will side with the household if the street is made angry",
-    "conceals": "how much of the outcome they have already decided before the traveller speaks",
+    "conceals": "how much of the outcome they have already decided before the traveler speaks",
     "wontSay": "a promise they cannot write down, or thanks they would have to mean",
     "changes": [
       {
@@ -1289,5 +1289,250 @@
     "understand": "the meeting is a choice of what kind of traveler you are: a buyer, a listener, or a thief",
     "voice": "the older man counts and decides; the younger one talks and is told to stop",
     "forbidden": "a merchant who only sells; a robbery with no honor cost; a road lesson that is only a map pin"
+  },
+  "dlg.act1.dying-man": {
+    "who": "Alkimos, a dying man from Mycenae, and the traveller on the inland road.",
+    "nodes": ["rock", "meet", "names", "promise", "dies", "refused"],
+    "wants": "To get his bag to his mother's house before he dies, and to be believed without proof.",
+    "knows": "That he is dying, that the house below the lowest gate has no other man to answer for it, and that a stranger has no reason to help him.",
+    "conceals": "That the bag holds a pot of honey meant as a gift and a letter he did not finish, and that he has already failed to send word.",
+    "wontSay": "He will not say what should be done with his body, and he will not ask a second time.",
+    "changes": [
+      {
+        "effect": "flag",
+        "text": "`carry-it-home` sets `carries.alkimos-bag`; the traveller owns the errand for the rest of the thread."
+      },
+      {
+        "effect": "advanceTime",
+        "text": "`go-on-toward-mycenae` passes two days and hands the road to the bag scene."
+      },
+      {
+        "effect": "schedule",
+        "text": "The closing answer queues `evt.act1.bag`, so the bag is opened on the way up."
+      }
+    ],
+    "understand": "That a promise to a dying man is cheap to make and expensive to keep, and that this household's place depends on a man dying in the road.",
+    "voice": "Short, effortful sentences with no self-pity. He gives instructions rather than reasons, and says his mother's name as a place, not a person.",
+    "forbidden": "No speech about gods, fate or the sea; no description of the wound; he never asks to be remembered."
+  },
+  "dlg.act1.bag": {
+    "who": "The traveller, alone with the bag, and a harbour porter who recognises the coat.",
+    "nodes": ["road", "letter", "gift", "porter", "close"],
+    "wants": "To know who the dead man was before he reaches the house.",
+    "knows": "That the bag holds a coat, a letter and a sealed pot, and that the household is known at the harbour.",
+    "conceals": "The traveller hides from the porter that the coat's owner is dead.",
+    "wontSay": "The traveller will not say aloud that opening the bag is a way of taking from a dead man.",
+    "changes": [
+      {
+        "effect": "journal",
+        "text": "`let-the-road-run` writes `journal.act1.bag` and lets the road run on to the house."
+      }
+    ],
+    "understand": "That the letter names Alkmene and stops in the middle of a line, and that the pot is a gift for her rather than a payment.",
+    "voice": "Interior and physical: what the hands do with a wax seal, a bench and a cart. Plain sentences, no commentary.",
+    "forbidden": "No inventory list of the bag; no riddle; the porter never explains the family or the road ahead."
+  },
+  "dlg.act1.door": {
+    "who": "Alkmene, the household head, and the traveller at her threshold.",
+    "nodes": ["knock", "known", "ask", "room"],
+    "wants": "To keep her house's place in the yard, which needs a son at the door.",
+    "knows": "That her son is dead the moment she sees the bag, that her mother-in-law is dying in the back room, and that Iphigenia's betrothal depends on the house having a son.",
+    "conceals": "That she has already told the yard her son is coming home.",
+    "wontSay": "She will not use the word lie; she asks the traveller to be him until the old woman is gone.",
+    "changes": [
+      {
+        "effect": "flag",
+        "text": "`i-will-be-him` sets `act1.house.welcomed` and `act1.house.borrowed`; `i-will-stay-as-myself` sets `act1.house.guest`."
+      },
+      {
+        "effect": "relationship",
+        "text": "Alkmene warms by 2 for the borrowed son and by 1 for the guest."
+      },
+      {
+        "effect": "journal",
+        "text": "Either answer writes `journal.act1.house`."
+      },
+      {
+        "effect": "advanceTime",
+        "text": "`sit-on-the-bed` passes one day."
+      },
+      {
+        "effect": "schedule",
+        "text": "The same answer queues `evt.act1.borrowed-life`."
+      }
+    ],
+    "understand": "That she asks for the lie before she asks how her son died, and that the ask is for the dying woman in the back room.",
+    "voice": "Even housekeeping sentences. She names objects and tasks, never feelings, and makes her one request while her hands are busy with something else.",
+    "forbidden": "No weeping scene and no appeal to the gods; she does not call the traveller her son to his face in this scene."
+  },
+  "dlg.act1.borrowed-life": {
+    "who": "The household — Alkmene, Theano, Kleitos, Iphigenia — and the traveller in Alkimos's coat.",
+    "nodes": ["morning", "work", "evening", "kleitos", "iphigenia", "close"],
+    "wants": "To get through a day of the house's work without being caught out.",
+    "knows": "That three people in the yard know more than they say: Kleitos carried the tally, Iphigenia is betrothed to the name, and Theano is dying.",
+    "conceals": "That the traveller is not Alkimos, from Theano and from the yard.",
+    "wontSay": "Nobody says the name Alkimos aloud in the yard during the day.",
+    "changes": [
+      {
+        "effect": "health",
+        "text": "`mend-the-press` costs 1 health and sets `act1.house.press`."
+      },
+      {
+        "effect": "food",
+        "text": "`bring-the-bread` spends 1 food and sets `act1.house.bread`."
+      },
+      {
+        "effect": "water",
+        "text": "`fill-the-jar` spends 1 water and sets `act1.house.jar`."
+      },
+      {
+        "effect": "flag",
+        "text": "`walk-to-the-tomb` sets `act1.house.walk`; `go-in-to-sleep` sets `act1.house.lived`."
+      },
+      {
+        "effect": "relationship",
+        "text": "Each kindness moves one person by 1 or 2: Alkmene, Theano, Kleitos or Iphigenia."
+      },
+      {
+        "effect": "advanceTime",
+        "text": "The end of the day passes five days."
+      },
+      {
+        "effect": "schedule",
+        "text": "The end of the day queues `evt.act1.season`."
+      }
+    ],
+    "understand": "That the household runs on small work rather than on grief, that Theano believes her grandson is back, and that Kleitos and Iphigenia are watching the traveller and not the work.",
+    "voice": "Work-toned and concrete; each character says one sentence about the object in their hands.",
+    "forbidden": "No montage prose and no narration of the season passing; nobody explains the betrothal here."
+  },
+  "dlg.act1.season": {
+    "who": "Alkmene on the night Theano dies, Iphigenia at the grave, and the traveller.",
+    "nodes": ["night", "end", "ask", "promised", "refused", "grave", "letters", "close"],
+    "wants": "Alkmene wants the lie made permanent before the burial; Iphigenia wants to know what she is marrying into.",
+    "knows": "That the old woman's death removes the last person the lie was told for, and that the yard will count the house at the naming.",
+    "conceals": "Alkmene hides that she has already sent word to the palace that her son will answer.",
+    "wontSay": "Alkmene will not say what the house loses if the traveller refuses; she says only that they will lose it.",
+    "changes": [
+      {
+        "effect": "flag",
+        "text": "`promise-her` sets `act1.house.promised`; `refuse-her` sets `act1.house.refused-good`; `leave-the-stone-quiet` sets `act1.grave.name`."
+      },
+      {
+        "effect": "relationship",
+        "text": "Alkmene moves by +1 for the promise and by -2 for the refusal."
+      },
+      {
+        "effect": "journal",
+        "text": "`leave-the-stone-quiet` writes `journal.act1.grave`."
+      },
+      {
+        "effect": "advanceTime",
+        "text": "`go-in-to-the-house` passes three days."
+      },
+      {
+        "effect": "schedule",
+        "text": "The same answer queues `evt.mycena.naming`."
+      }
+    ],
+    "understand": "That the letters on the grave are older than the wall and that nobody can read them, and that the naming in the yard is now fixed.",
+    "voice": "Practical grief: the cloth, the kettle, the swept yard. Iphigenia talks about the stone, never about herself.",
+    "forbidden": "No deathbed speech from Theano, and no explanation of the script or the burial rite."
+  },
+  "dlg.act1.naming": {
+    "who": "A palace herald, the steward, Alkmene, Kleitos, Iphigenia and the yard, with the traveller in the middle of it.",
+    "nodes": [
+      "yard",
+      "read",
+      "taken",
+      "refused",
+      "silent",
+      "silent-lie",
+      "silent-truth",
+      "night-taken",
+      "night-refused",
+      "night-silent",
+      "after",
+      "people",
+      "road"
+    ],
+    "wants": "The yard wants a man for the ships list; Alkmene wants a son who answers; Kleitos wants not to be asked to swear; the traveller wants to decide what he is called.",
+    "knows": "Everyone in the yard knows the house's son was on the ships list, and only Alkmene, Kleitos and Iphigenia know he is dead.",
+    "conceals": "The traveller's answer stays hidden until the herald reaches the house's line, and Alkmene's own answer stays hidden until the traveller says nothing.",
+    "wontSay": "Nobody says liar in the yard; the steward says the house's place instead.",
+    "changes": [
+      {
+        "effect": "flag",
+        "text": "`i-am-he` sets `main.act1.name-taken`; `he-is-dead` sets `main.act1.name-refused`; `say-nothing` sets `main.act1.name-silent`, and the two answers to the silence set `.silent-lie` and `.silent-truth`; the final posture sets `act1.curtain` with `act1.ending.people` or `act1.ending.road`."
+      },
+      {
+        "effect": "localName",
+        "text": "Taking the name registers the traveller in `region.aegean` as Alkimos."
+      },
+      {
+        "effect": "grantPass",
+        "text": "Taking the name grants `pass.mycena.ships-list`, issued by Alkmene."
+      },
+      {
+        "effect": "relationship",
+        "text": "Kleitos drops 2 when the name is taken, and Alkmene drops 3 when it is refused."
+      },
+      {
+        "effect": "journal",
+        "text": "Each answer writes its own `journal.act1.naming-*` entry."
+      },
+      {
+        "effect": "advanceTime",
+        "text": "The night scenes pass one day."
+      }
+    ],
+    "understand": "That the palace and not the house grants the name, and that one answer in the yard decides a household's place, a betrothal and what the traveller is called.",
+    "voice": "Public and formal in the yard: the herald reads, the steward states consequences, Alkmene speaks in short declaratives. Private and low at night.",
+    "forbidden": "No crowd chatter and no speech from the herald beyond the list; the traveller never explains himself twice."
+  },
+  "dlg.carchemish.zida.gate": {
+    "who": "Zida, the crossing clerk, a scribe of the register",
+    "nodes": [
+      "gate",
+      "register",
+      "readers",
+      "paid",
+      "wanted",
+      "given",
+      "plain",
+      "decides",
+      "trade",
+      "taken-back"
+    ],
+    "wants": "Zida: the count on the register to match the count on the bank, and a name he can look for later",
+    "knows": "who crossed and with what; that the court reads the register when a man is missing; that the scribe at Hattusa has never seen this river",
+    "conceals": "that he has drawn a line through more names than he has written",
+    "wontSay": "that he is afraid of the king's son reading his tablet",
+    "changes": [
+      {
+        "effect": "money",
+        "text": "the toll is paid in silver, and the register is written either way"
+      }
+    ],
+    "understand": "the register is not the toll: it is the court's memory of who came through, and a name is a thing that can be used",
+    "voice": "Zida asks, writes, and asks again in different words",
+    "forbidden": "a clerk who is only a barrier; a bribe that works without a cost; a register that never matters again"
+  },
+  "dlg.carchemish.tiwata.landing": {
+    "who": "Tiwata, the ferry pilot, who knows the bars",
+    "nodes": ["landing", "toll", "count", "paid", "helping", "far-bank", "queue"],
+    "wants": "Tiwata: the toll counted before the cart comes off the raft, and the queue kept in order without a fight",
+    "knows": "where the bars shift; that the two counts never match; that the court boat leaves at first light",
+    "conceals": "that she has lost a cart off the raft before, and what it cost her",
+    "wontSay": "that she would take the court's side if the crossing ever closed",
+    "changes": [
+      {
+        "effect": "money",
+        "text": "the crossing is paid in silver, or worked off with the pole"
+      }
+    ],
+    "understand": "the water is hers and the crossing is the court's, and the difference is the whole arrangement",
+    "voice": "Tiwata talks about the river as a neighbour with habits",
+    "forbidden": "a pilot who is only transport; a crossing with no cost; a queue that resolves without waiting"
   }
 }

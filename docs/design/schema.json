@@ -1408,6 +1408,17 @@
         "weight": {
           "type": "number",
           "minimum": 0
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "violence",
+            "authority",
+            "wildlife",
+            "hardship",
+            "people",
+            "quiet"
+          ]
         }
       },
       "required": [
@@ -5603,6 +5614,26 @@
             ],
             "additionalProperties": false
           }
+        },
+        "danger": {
+          "type": "object",
+          "properties": {
+            "law": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "wild": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "law",
+            "wild"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [

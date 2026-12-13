@@ -140,6 +140,23 @@ if (failureMode === 'render' || failureMode === 'content') {
         travelRoute: null,
         mapPlace: null,
       })
+    } else if (extra === 'place-card') {
+      // The place reading surface, open on a quarter the opening can walk to. The extra
+      // exists so the drop cap is looked at in a capture rather than inferred from CSS.
+      useGameStore.setState({
+        state: fixture.stateFor('map', false, null),
+        screen: 'map',
+        placeId: 'act.ugarit.market',
+        feedback: null,
+        timePassed: null,
+        sfx: null,
+        sceneExit: null,
+        nightPending: false,
+        dialogueLog: [],
+        readPassages: [],
+        travelRoute: null,
+        mapPlace: null,
+      })
     } else if (extra === 'roads-booked') {
       const booked = fixture.roadsBooked()
       useGameStore.setState({

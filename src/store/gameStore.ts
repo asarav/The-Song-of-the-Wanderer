@@ -109,6 +109,12 @@ interface GameStore {
   sfx: SoundCue | null
   /** A scene has closed; show its exit card before the next screen asks anything. */
   sceneExit: SceneExit | null
+  /**
+   * The line the last answer printed while its scene stayed open. An answer that returns
+   * to the same node used to leave no trace on screen but the counters; now the line it
+   * carries is read under the prose until a new node or scene takes the screen.
+   */
+  answerOutcome: { node: string; text: string } | null
   /** A passing was swallowed by a scene; show the night when that scene closes. */
   nightPending: boolean
   /** What has been said this session; cleared by a new run or a load. */
@@ -581,6 +587,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   timePassed: null,
   sfx: null,
   sceneExit: null,
+  answerOutcome: null,
   nightPending: false,
   dialogueLog: [],
   readPassages: [],
@@ -614,6 +621,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       timePassed: null,
       sfx: null,
       sceneExit: null,
+      answerOutcome: null,
       nightPending: false,
       dialogueLog: [],
       readPassages: [],
@@ -746,6 +754,20 @@ export const useGameStore = create<GameStore>((set, get) => ({
         : null,
       result.events.some((entry) => entry.event.type === 'EffectSkipped'),
     )
+    /*
+     * An answer whose scene stays open still says what it did. The line it carries is the
+     * one the reader gets; without it a job on the work list changed a counter and left the
+     * prose saying the press still leaks.
+     */
+    const answered =
+      command.type === 'chooseDialogue' || command.type === 'resolveEncounter'
+        ? command.choice
+        : null
+    const before = state.narrative.pending
+    const openNode = before ? index.dialogues.get(before.dialogue)?.nodes[before.node] : undefined
+    const answerLine =
+      answered === null || !openNode ? undefined : openNode.choices[answered]?.outcome
+    const answerOutcome = answerLine && before ? { node: before.node, text: answerLine } : null
     const confirmation = [
       survivalConfirmation(result.events),
       wildConfirmation(result.events, index),
@@ -770,6 +792,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       // A scene opening clears any card left from an earlier one; otherwise the card
       // stays until the reader dismisses it or moves screen.
       sceneExit: sceneExit ?? (result.state.narrative.pending ? null : get().sceneExit),
+      answerOutcome,
       nightPending,
       feedback: confirmation.length > 0 ? confirmation.join(' ') : null,
       sfx: { id: (soundCues += 1), command: command.type },
@@ -810,6 +833,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       timePassed: null,
       sfx: null,
       sceneExit: null,
+      answerOutcome: null,
       nightPending: false,
       dialogueLog: [],
       readPassages: [],
@@ -829,6 +853,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       timePassed: null,
       sfx: null,
       sceneExit: null,
+      answerOutcome: null,
       nightPending: false,
       dialogueLog: [],
       readPassages: [],

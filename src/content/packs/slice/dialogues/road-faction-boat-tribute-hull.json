@@ -5,7 +5,7 @@
   "start": "tribute-hull",
   "nodes": {
     "tribute-hull": {
-      "text": "The boat flies a great house's cloth and rows close enough for the oars to touch. The man at the bow wants tribute for the water ahead and says the price is the same for everyone who passes.",
+      "text": "The boat flies a great house's cloth and rows close enough for the oars to touch your hull. The man at the bow wants tribute for the water ahead. \"The price is the same for everyone who passes,\" he says.",
       "beatArt": ["art.travel.patrol-hail"],
       "choices": [
         {

@@ -53,7 +53,7 @@
               "flag": "teshub.met"
             }
           ],
-          "next": "hearing",
+          "next": "fee",
           "outcome": "You ask what the hearing costs."
         }
       ],
@@ -83,7 +83,7 @@
               "flag": "teshub.met"
             }
           ],
-          "next": "offer",
+          "next": null,
           "outcome": "You say the case is his to hear."
         }
       ],
@@ -108,14 +108,14 @@
               }
             }
           ],
-          "next": "close",
+          "next": "sworn",
           "outcome": "You accept the witness's place."
         },
         {
           "id": "refuse-the-witness",
           "intent": "refuse",
-          "text": "Refuse to swear to something you did not see.",
-          "next": "close"
+          "text": "Refuse to swear to what you never saw.",
+          "next": "declined"
         }
       ],
       "beatArt": ["art.cyprus.inn-interior"]
@@ -146,7 +146,7 @@
           "id": "leave-the-ford",
           "intent": "deflect",
           "text": "Leave the ford before the morning is named.",
-          "next": "close"
+          "next": null
         }
       ],
       "beatArt": ["art.cyprus.copper-board", "art.cyprus.good-copper"]
@@ -159,9 +159,118 @@
           "intent": "reveal",
           "text": "Go.",
           "next": null
+        },
+        {
+          "id": "ask-what-the-tablet-costs",
+          "intent": "probe",
+          "text": "Ask what it costs to enter the tablet in the record.",
+          "next": null,
+          "outcome": "He tells you, and the number is small."
         }
       ],
       "beatArt": ["art.cyprus.inn-interior"]
+    },
+    "sworn": {
+      "beatArt": ["art.kadesh.ford"],
+      "text": "\"Then stand at the jar, on the dry side, where both men can see your face.\" He writes your name himself and turns the tablet so you can watch him do it. \"You say what you saw at the loading. Nothing else. If they ask what you think, you say you are not paid to think.\"",
+      "choices": [
+        {
+          "id": "ask-what-you-saw",
+          "intent": "probe",
+          "text": "Ask what you are supposed to have seen.",
+          "next": "saw",
+          "outcome": "You ask what the morning wants from you."
+        },
+        {
+          "id": "go-to-the-jar",
+          "intent": "help",
+          "text": "Go and stand at the jar.",
+          "next": null,
+          "outcome": "You take your place on the dry side of the ford."
+        }
+      ]
+    },
+    "saw": {
+      "beatArt": ["art.cyprus.copper-board"],
+      "text": "\"A porter rolled a jar to the water and another porter rolled one back. Whether it was the same jar is the whole case.\" He puts the tablet under his arm. \"You do not have to remember it right. You have to remember it the same twice.\"",
+      "choices": [
+        {
+          "id": "say-you-will-say-it-the-same",
+          "intent": "help",
+          "text": "Say you will say it the same twice.",
+          "next": null,
+          "outcome": "He nods, and the morning gets on with itself."
+        },
+        {
+          "id": "say-you-do-not-remember",
+          "intent": "reveal",
+          "text": "Say you were not watching the jars.",
+          "next": null,
+          "outcome": "He writes that down too, unbothered."
+        }
+      ]
+    },
+    "declined": {
+      "text": "\"No witness is a finding of its own.\" He closes the tablet. \"The merchant will say the hand bribed you, and the hand will say the merchant did. Both will be wrong, and I will write that both were wrong.\"\n\nThe ford goes on without you.",
+      "choices": [
+        {
+          "id": "ask-what-he-will-write",
+          "intent": "probe",
+          "text": "Ask what he will write about you.",
+          "next": "declined-write",
+          "outcome": "You ask what the tablet will say."
+        },
+        {
+          "id": "leave-the-ford",
+          "intent": "deflect",
+          "text": "Leave the ford.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.kadesh.tablet-closed", "art.kadesh.ford-without"]
+    },
+    "declined-write": {
+      "beatArt": ["art.kadesh.ford-low"],
+      "text": "\"That a stranger was asked and declined, and that no one bought him.\" He taps the tablet once. \"It is a small thing to be able to write about a stranger.\"",
+      "choices": [
+        {
+          "id": "thank-him-for-it",
+          "intent": "help",
+          "text": "Thank him for writing it.",
+          "next": null
+        },
+        {
+          "id": "say-it-is-not-enough",
+          "intent": "reveal",
+          "text": "Say a note on a tablet will not save the hand.",
+          "next": null
+        }
+      ]
+    },
+    "fee": {
+      "text": "\"Nothing,\" he says. \"I am paid by the road, not by the case. That is the only reason both men are still talking to me.\"\n\nHe turns the tablet round. \"What a hearing costs is the morning. Whose morning is the question.\"",
+      "choices": [
+        {
+          "id": "offer-your-morning",
+          "intent": "help",
+          "text": "Offer the morning to the hearing.",
+          "next": "hearing",
+          "effects": [
+            {
+              "flag": "teshub.met"
+            }
+          ],
+          "outcome": "He writes your name under the porter’s."
+        },
+        {
+          "id": "ask-who-pays-for-the-ford",
+          "intent": "probe",
+          "text": "Ask who pays for the ford.",
+          "next": null,
+          "outcome": "He tells you, and it is the palace."
+        }
+      ],
+      "beatArt": ["art.kadesh.paid-by-road", "art.kadesh.morning-cost"]
     }
   },
   "scene": {

@@ -1,0 +1,53 @@
+{
+  "id": "char.mycena.alkemene",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Alkmene",
+  "pronunciation": "alk-MEH-nee",
+  "culture": "culture.aegean.palace",
+  "languages": ["lang.mycenean-greek"],
+  "home": "dest.mycena",
+  "tier": "local",
+  "roles": ["household head", "Alkimos's mother"],
+  "dialogue": "dlg.act1.door",
+  "fears": ["the yard counting her house and finding no son in it"],
+  "contradiction": "She keeps her household's name by telling the yard a lie she did not write.",
+  "ties": [
+    {
+      "character": "char.mycena.theano",
+      "kind": "kin"
+    },
+    {
+      "character": "char.mycena.kleitos",
+      "kind": "neighbor"
+    }
+  ],
+  "recognitionRules": [
+    {
+      "id": "alkemene.knock-at-the-hearth",
+      "basis": "ritual",
+      "outcome": "claims-divine",
+      "ambiguity": "A mother prays at her hearth every evening for a son to come home, and a stranger knocks while she is still on her knees. She says the one who leads travelers home heard her. She prays the same prayer whether or not anyone knocks.",
+      "requires": {
+        "flag": "carries.alkimos-bag"
+      }
+    }
+  ],
+  "presence": ["dest.mycena"],
+  "appearances": ["dlg.act1.door", "dlg.act1.season", "dlg.act1.curtain", "dlg.act1.naming"],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented household head of the Act I main thread at a documented citadel. The household, the betrothal, the grave and the naming in the yard are recorded in docs/design/dossiers/mycena.md §11."
+  },
+  "appearance": "A woman of fifty with gray hair bound in a plain linen head-cloth, wearing a heavy wool tunic pinned at each shoulder with a bone pin over a wool skirt. Her hands are red from the hearth, and she holds a small clay cup of oil for the household shrine.",
+  "art": "art.mycena.alkemene",
+  "wants": [
+    {
+      "id": "house-place",
+      "text": "Her house's place in the yard kept by a son who answers to the name",
+      "stake": "The household's place in the palace count",
+      "scene": "dlg.act1.naming"
+    }
+  ]
+}

@@ -982,7 +982,7 @@ export function Map({ active }: { active: boolean }) {
               <p className="act-complete-kicker">The first road</p>
               <h3>Act I is complete</h3>
               <p>
-                Day {state.calendar.day} · {shekels(state.player.money)} ·{' '}
+                {formatDisplayDate(state.calendar.day)} · {shekels(state.player.money)} ·{' '}
                 {
                   deriveThreads(state, index).filter(
                     (thread) => thread.state === 'closed' || thread.state === 'failed',
@@ -1335,7 +1335,8 @@ function MapPlaceCard({
 
         <aside className="map-place-side">
           <section className="map-card-section" aria-label={`Threads that answer in ${place.name}`}>
-            <h3>Work waiting here</h3>
+            {/* A heading over "no work" reads as a contradiction, so it appears only with work. */}
+            {threads.length > 0 ? <h3>Work waiting here</h3> : null}
             {threads.length > 0 ? (
               <ul className="map-card-threads">
                 {threads.map((thread) => (

@@ -8,7 +8,7 @@
   "conditions": { "all": [] },
   "weight": 1,
   "tags": ["weather", "omens"],
-  "text": "The moon has a ring around it. A porter says that means rain before the market opens; the harbor master says it means the moon has a ring around it, and goes back to his accounts.",
+  "text": "The moon has a ring around it. A porter says, \"That means rain before the market opens.\" The harbor master says, \"It means the moon has a ring around it.\" He goes back to his accounts.",
   "beatArt": ["art.ugarit.mole"],
   "provenance": {
     "confidence": "plausible",

@@ -1,5 +1,5 @@
 /**
- * The Thread ledger (M9-T08b decision: a derived Journal view, not a saved quest).
+ * The Thread map (M9-T08b decision: a derived Journal view, not a saved quest).
  *
  * These tests read the real pack: an open contract, an open promise and a running arc
  * each produce a row with a title, a next line, who gave it, where to return and what

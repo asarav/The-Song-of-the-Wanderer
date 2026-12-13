@@ -6,25 +6,25 @@
   "start": "close",
   "nodes": {
     "close": {
-      "text": "The hymn was sung as written, and Belet kept her place by giving up the argument.",
+      "text": "The hymn ends. Belet sets the drum down and faces the wall. The name stays in the palace’s version of the hymn.",
       "choices": [
         {
           "id": "carry-it",
           "intent": "reveal",
-          "text": "Carry the day with you.",
+          "text": "Stand until the drum is set down.",
           "effects": [
             {
               "flag": "belet.arc-closed"
             }
           ],
           "next": "after",
-          "outcome": "You carry the day with you."
+          "outcome": "The court files out past you."
         }
       ],
-      "beatArt": ["art.cyprus.inn-interior"]
+      "beatArt": ["art.ugarit.belet-drum"]
     },
     "after": {
-      "text": "The hymn ends. Belet sets the drum down and does not look at the court. The name stays where the palace put it.",
+      "text": "The hymn was sung as written, and she gave up the argument to keep her place.",
       "choices": [
         {
           "id": "let-the-day-close",
@@ -33,7 +33,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.land.levant"]
+      "beatArt": ["art.ugarit.belet-threshold"]
     }
   },
   "provenance": {

@@ -765,7 +765,7 @@ carry its own `conditions`; `nextBeat` takes the first target whose condition ho
 authored order. `visibility` returns to `offscreen` once a presented scene has finished, so
 an arc can show a second scene on a later day.
 
-`flags['thread.known']` is reserved for the Thread ledger: it is set when one of the arc's
+`flags['thread.known']` is reserved for the Thread map: it is set when one of the arc's
 beats reaches the screen, including a direct dialogue handoff. It is not authored content
 and it is not a second quest record; it only keeps an offscreen opening out of the
 player-facing Journal. A character already in the knowledge index is accepted as a

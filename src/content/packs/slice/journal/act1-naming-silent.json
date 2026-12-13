@@ -1,0 +1,13 @@
+{
+  "id": "journal.act1.naming-silent",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "I said nothing",
+  "text": "Someone read Alkimos's name into the yard and the yard waited. I gave the yard nothing. Alkmene answered for the house, because someone had to, and I stood beside her and let her do it.\n\nWhat she said is lost to me. I know that the yard listened, and that the door of her house was closed on me by evening, and that Kleitos looked past me when he opened the gate. I chose nothing, and I lost the only people who had wanted me.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The 'said nothing' gate outcome of M9j-T05. The mother's answer is resolved in the scene; this entry records what the traveller keeps."
+  },
+  "beatArt": ["art.mycena.gate", "art.mycena.court"]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "dlg.carchemish.register.end",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.carchemish.zida",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The ford toll, the register and the court seal are documented practice in general terms; the bag and the man are invented."
+  },
+  "start": "settled",
+  "entries": [
+    {
+      "when": {
+        "flag": "carchemish.seal-withheld"
+      },
+      "node": "stayed"
+    }
+  ],
+  "nodes": {
+    "settled": {
+      "text": "Zida turns the tablet back and sets his stylus down, which he has not done all afternoon. \"He crossed,\" he says. \"That is what the line says. A man who crossed, in the month of the harvest, with one bag.\"\n\nHe ties the cord on the bag again, over the new clay. \"Your road is open. The clerk's copy goes north with the morning tablet, so do not be surprised if the north knows the name before you do.\"",
+      "beatArt": ["art.carchemish.zida", "art.carchemish.gate"],
+      "choices": [
+        {
+          "id": "take-the-bag",
+          "intent": "help",
+          "text": "Take the bag and go south.",
+          "next": null
+        }
+      ]
+    },
+    "stayed": {
+      "text": "The clerk comes at dusk with the seal and a boy to carry it. The page is turned, the clay pressed, and the bag goes under the bench with the other unclaimed loads.\n\nZida writes you a token on a sherd: the day, the seal, the bench. \"Come back with the token and a name,\" he says. \"The court does not hurry, and it does not forget either.\"",
+      "beatArt": ["art.carchemish.gate", "art.carchemish.zida"],
+      "choices": [
+        {
+          "id": "take-the-token",
+          "intent": "help",
+          "text": "Take the token and go down to the water.",
+          "next": null
+        }
+      ]
+    }
+  }
+}

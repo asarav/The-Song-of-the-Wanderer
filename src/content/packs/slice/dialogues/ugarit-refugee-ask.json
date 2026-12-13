@@ -105,7 +105,7 @@
     },
     "thanks": {
       "art": "art.ugarit.cloth-tied",
-      "text": "\"Then I am owed,\" she says. \"What it fetches, when it is sold.\" She ties the cord tighter and does not look up. \"I will not forget it, and I will not mention it again.\"\n\nThe loom takes her back, and the street keeps its noise.",
+      "text": "\"Then I am owed,\" she says. \"What it fetches, when it is sold.\" She ties the cord tighter, eyes on the knot. \"I will not forget it, and I will not mention it again.\"\n\nThe loom takes her back, and the street keeps its noise.",
       "beatArt": ["art.ugarit.cloth-tied", "art.ugarit.sibtu-again-loom"],
       "choices": [
         {

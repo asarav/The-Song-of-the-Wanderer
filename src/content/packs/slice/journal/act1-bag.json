@@ -1,0 +1,13 @@
+{
+  "id": "journal.act1.bag",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "A bag for Mycenae",
+  "text": "A man called Alkimos died beside the road with his bag in my hands. He asked me to take it to his mother Alkmene at Mycenae. He said, \"She will not cry in front of you, and do not think her hard.\" He said, \"My grandmother Theano is dying, and she must not be told.\"\n\nHe said, \"There is a girl, Iphigenia. Her father will not send her into a house with no son.\" He said, \"My friend Kleitos keeps the gate. He will not believe you, and you should let him not believe you.\"\n\nI have carried grain and letters for money. This is the first thing anyone has asked me to carry for nothing. The bag is light. The promise is not.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The traveller's own record of the Act I main thread's inciting promise (M9j-T01)."
+  },
+  "beatArt": ["art.travel.passenger", "art.travel.words", "art.travel.empty-sea"]
+}

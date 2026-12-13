@@ -1,0 +1,17 @@
+{
+  "id": "codex.carchemish",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "Carchemish",
+  "category": "place",
+  "unlockedBy": {
+    "knowsFact": "carchemish.viceroyalty"
+  },
+  "text": "Carchemish holds the great crossing of the Euphrates, where the road from the Syrian steppe meets the road up to the Hittite plateau. The river is wide and slow here, and everything that crosses pays the court twice.\n\nThe city is the seat of a king's son of the Hittite royal house. He holds the Hittite peace over the province, hears appeals that the local courts will not settle, and keeps the register of the crossing. Emar answers to him. So do the villages on the plain and the caravans that use the ford.\n\nThe temple keeps its own count of what it receives, and the court keeps a copy. The difference between the two is argued in the open, by people who will live with the answer.",
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The crossing, the court and the Hittite province are documented in general terms; the people and daily detail are authored."
+  },
+  "beatArt": ["art.carchemish.hero", "art.carchemish.gate", "art.carchemish.market"]
+}

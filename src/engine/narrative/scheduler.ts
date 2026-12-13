@@ -189,6 +189,22 @@ export function applyEvent(
 }
 
 /**
+ * Whether a scene event can open where the traveller is standing right now.
+ *
+ * A scene staged `anywhere` still needs a stage, and a deck is not one: a sea leg has no
+ * road, no yard and no gate under it. Before this rule the Act I dying man could be met on
+ * the Cyprus crossing, with his path and cistern nowhere near the boat. A scene that waits
+ * keeps its place in the queue and opens at the next port or road.
+ */
+export function stageableNow(state: GameState, event: EventDef, index: ContentIndex): boolean {
+  if (!event.scene) return true
+  if (event.place && event.place !== 'anywhere') return true
+  const journey = state.narrative.journey
+  if (!journey) return true
+  return index.routes.get(journey.route)?.kind !== 'sea'
+}
+
+/**
  * Fire everything due today, in stable order. A scene pauses the queue: the remaining
  * due events stay scheduled and fire on the next command.
  */
@@ -198,7 +214,11 @@ export function fireDue(ctx: SchedulerContext): void {
 
   for (let chain = 0; chain < MAX_CHAIN; chain += 1) {
     const due = dueScheduled(ctx.state, ctx.index)
-    const next = due[0]
+    // A scene that waits for its stage stays scheduled; the day can fire the rest.
+    const next = due.find((entry) => {
+      const event = ctx.index.events.get(entry.event)
+      return !event || stageableNow(ctx.state, event, ctx.index)
+    })
     if (!next) return
 
     removeScheduled(ctx.state, next)

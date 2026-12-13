@@ -22,10 +22,16 @@
       }
     }
   ],
+  "followUps": [
+    {
+      "event": "evt.act1.dying-man",
+      "inDays": 1
+    }
+  ],
   "provenance": {
     "confidence": "plausible",
     "sources": [],
-    "notes": "The opening of the slice: a paced introduction to the setting, then the gate scene with Hannu, invented."
+    "notes": "The opening of the slice: a paced introduction to the setting, then the gate scene with Hannu, invented. It schedules the Act I main thread's first beat for the next day (M9j-T01)."
   },
   "placeReason": "The opening begins on the road at the edge of Ugarit before any quarter is entered."
 }

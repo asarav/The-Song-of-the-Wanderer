@@ -1,0 +1,14 @@
+{
+  "id": "carchemish.viceroyalty",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.carchemish",
+  "predicate": "hittite-viceroyalty",
+  "value": true,
+  "certainty": "attested",
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The crossing, the court and the Hittite province are documented in general terms; the people and daily detail are authored."
+  }
+}

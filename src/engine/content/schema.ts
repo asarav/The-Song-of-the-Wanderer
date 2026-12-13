@@ -402,6 +402,15 @@ export const RegionSchema = z
     mapRadius: z.number().min(1).max(50).optional(),
     /** Schematic ridges, rivers and border lines. Presentation data, not geography. */
     mapFeatures: z.array(MapFeatureSchema).optional(),
+    /**
+     * How much order this region keeps and how much of it is dangerous country, 0–1 each
+     * (ADR-0098). A garrisoned heartland reads high law and low wild; a mountain march reads
+     * the reverse. Provenance for the numbers lives on the region itself.
+     */
+    danger: z
+      .object({ law: z.number().min(0).max(1), wild: z.number().min(0).max(1) })
+      .strict()
+      .optional(),
   })
   .strict()
 
@@ -792,10 +801,27 @@ export const PlaceSchema = z
   })
   .strict()
 
+export const HOSTILITY_KINDS = [
+  'violence',
+  'authority',
+  'wildlife',
+  'hardship',
+  'people',
+  'quiet',
+] as const
+
+export type HostilityKind = (typeof HOSTILITY_KINDS)[number]
+
 export const EncounterEntrySchema = z
   .object({
     event: z.string().min(1),
     weight: z.number().min(0),
+    /**
+     * What sort of trouble this entry adds to the road (ADR-0098). Omitted means the event's
+     * own archetype decides; `violence`, `authority` and `wildlife` entries are reweighted by
+     * the road's danger, and the rest keep their authored weight.
+     */
+    kind: z.enum(HOSTILITY_KINDS).optional(),
   })
   .strict()
 

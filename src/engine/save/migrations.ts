@@ -728,7 +728,7 @@ function migrateV23ToV24(input: RawSave): RawSave {
 /**
  * v24 → v25.
  *
- * Before v25 the Thread ledger showed every arc that had a runtime, including arcs the
+ * Before v25 the Thread map showed every arc that had a runtime, including arcs the
  * director opened offscreen. Mark those existing arc states known so loading an older
  * save keeps the rows the player could already see. New v25 saves start with an empty
  * flag and gain it only when a beat is presented.

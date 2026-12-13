@@ -1,5 +1,5 @@
 ---
-status: draft
+status: canon
 ---
 
 # Destination dossier — Mycenae
@@ -83,11 +83,11 @@ Scope of this pass: [`README.md`](README.md) in this folder.
 
 These are planned briefs, not authored runtime characters in this pass.
 
-| Name     | Role             | Lives/visits | Arc potential                                                                                         |
-| -------- | ---------------- | ------------ | ----------------------------------------------------------------------------------------------------- |
-| Klymenos | Palace steward   | resident     | A guest-friend from the coast has not returned; three routes: force, compensation, or public witness. |
-| Theano   | Weaving mistress | resident     | Knows which palace cloth is actually tribute and which is private trade.                              |
-| Eumelos  | Gate captain     | resident     | Controls who enters and what they carry; his account is not the palace's.                             |
+| Name     | Role             | Lives/visits | Arc potential                                                                                                                                                                            |
+| -------- | ---------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Klymenos | Palace steward   | resident     | A guest-friend from the coast has not returned; three routes: force, compensation, or public witness.                                                                                    |
+| Theano   | Weaving mistress | resident     | Knows which palace cloth is actually tribute and which is private trade. Still a brief: the authored Theano of §11 is the household's grandmother, a different woman with the same name. |
+| Eumelos  | Gate captain     | resident     | Controls who enters and what they carry; his account is not the palace's.                                                                                                                |
 
 ## 10. Sensory identity
 
@@ -99,6 +99,22 @@ These are planned briefs, not authored runtime characters in this pass.
 - Colors/materials: massive grey stone, red plaster, bronze, purple cloth.
 - Animals: sheep, goats, dogs, hawks.
 - Crowd/quiet: crowded lower town; wind-quiet citadel top.
+
+## 11. The Act I household (A Borrowed Name)
+
+The main thread of Act I is staged in the lower town, not in the palace: a house below the wall,
+the household of a dead son, and a naming in the yard. The people are invented; the social
+machinery they stand on is not. Design: `docs/design/threads-and-climaxes.md` §4, ADR-0094.
+
+| Claim                                                                                               | Category                     | Source                                                          | Notes                                                                                             |
+| --------------------------------------------------------------------------------------------------- | ---------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| A household's standing rested on a living male heir, and land and obligation passed with him        | strongly-supported (general) | Linear B land-holding and obligation tablets; survey literature | The game's "the house's place" is this model, simplified. No specific holding is claimed.         |
+| A son could be away for a season on the household's business while his name stayed on a ship's list | plausible                    | Palace redistribution and ship-list material, general           | A ship's list as a household's claim is a game abstraction; no tablet is cited for it.            |
+| A betrothal was arranged between households, and could be undone if the man's house failed          | plausible                    | Comparative and later Greek practice; no Linear B record        | Iphigenia's betrothal and her father's recall of her are invented for M9j.                        |
+| Elite families buried their dead in grave circles marked by named stelae within sight of the wall   | documented                   | Grave Circle A at Mycenae, excavation reports                   | The grave, the reused name on it, and the letters left there are fictional.                       |
+| A herald read a name aloud in a yard and the household answered for it                              | fictional                    | none                                                            | Authored for M9j-T05 so the three answers have a public stage; no procedure is claimed.           |
+| The household's names are attested Greek given names                                                | documented (names only)      | Greek name stock                                                | Alkmene, Alkimos, Kleitos, Theano, Iphigenia, Perimos are real names; the people are invented.    |
+| The grandmother's dying, the mother's prayer, and the son's death at sea are authored events        | fictional                    | none                                                            | No dated death, prayer or voyage is claimed; the divine hints stay ambiguous (02-protagonist §2). |
 
 ## Data model hooks
 

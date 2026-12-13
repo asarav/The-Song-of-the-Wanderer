@@ -4,7 +4,7 @@
   "contentVersion": 1,
   "kind": "storylet",
   "title": "A headwind",
-  "description": "The wind holds against the boat all day and the land does not move.",
+  "description": "The wind holds against the boat all day and the land holds its place.",
   "archetype": "archetype.weather",
   "variant": "headwind",
   "ground": ["coast", "open-water", "approach"],

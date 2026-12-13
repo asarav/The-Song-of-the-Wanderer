@@ -3,17 +3,25 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "name": "Iphigenia",
-  "culture": "culture.aegean.palace",
   "pronunciation": "ih-fih-jeh-NEE-ah",
+  "culture": "culture.aegean.palace",
   "languages": ["lang.mycenean-greek"],
   "home": "dest.mycena",
   "tier": "local",
-  "roles": ["shrine attendant"],
+  "roles": ["shrine attendant", "betrothed to Alkimos"],
+  "fears": ["being sent home to her father with a house's name on her"],
+  "contradiction": "She keeps the household's grave clean for a man she is not allowed to marry while he is missing.",
   "presence": ["dest.mycena"],
+  "appearances": [
+    "dlg.act1.borrowed-life",
+    "dlg.act1.season",
+    "dlg.act1.curtain",
+    "dlg.act1.naming"
+  ],
   "provenance": {
     "confidence": "fictional",
     "sources": [],
-    "notes": "Invented local shrine attendant at dest.mycena; walk-on texture, no dialogue graph."
+    "notes": "Shipped Mycenae shrine attendant, raised to the betrothed of the Act I main thread so the betrothal uses cast the act already has (M9j-T01). The betrothal itself is recorded in docs/design/dossiers/mycena.md §4."
   },
   "appearance": "A shrine attendant of sixteen with two dark braids under a plain linen head-band, wearing a linen dress of rectangular cloth folded and pinned at the shoulders with two bone pins. She carries a burnished clay bowl of barley in both hands, the grain heaped and a few grains spilled over the rim.",
   "art": "art.mycena.iphigenia"

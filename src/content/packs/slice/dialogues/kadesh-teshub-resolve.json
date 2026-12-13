@@ -117,7 +117,7 @@
       ]
     },
     "settled": {
-      "text": "The porter speaks first, because the list was read where he could hear his own name in it. The merchant starts to object and Teshub-milku raises one hand.\n\n\"The jar was opened,\" he says. \"The hand is paid. The license stands.\" He writes the finding on the tablet and does not look up until the ford is empty.",
+      "text": "The porter speaks first, because the list was read where he could hear his own name in it. The merchant starts to object and Teshub-milku raises one hand.\n\n\"The jar was opened,\" he says. \"The hand is paid. The license stands.\" He writes the finding on the tablet and keeps writing until the ford is empty.",
       "choices": [
         {
           "id": "leave-the-ford",
@@ -129,7 +129,7 @@
       "beatArt": ["art.cyprus.copper-board", "art.cyprus.good-copper"]
     },
     "refused": {
-      "text": "The silver is warm from the merchant’s hand. Teshub-milku watches you take it and does not stop you.\n\n\"A fee is not a bribe when it is written down,\" he says. \"I will write this one down.\" The porter looks at the ground. The caravan hand looks at you, which is worse.",
+      "text": "The silver is warm from the merchant’s hand. Teshub-milku watches you take it and lets you.\n\n\"A fee is not a bribe when it is written down,\" he says. \"I will write this one down.\" The porter looks at the ground. The caravan hand looks at you, which is worse.",
       "choices": [
         {
           "id": "take-the-road",

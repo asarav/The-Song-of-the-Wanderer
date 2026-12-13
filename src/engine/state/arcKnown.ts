@@ -1,5 +1,5 @@
 /**
- * One writer for the Thread ledger's knowledge flag.
+ * One writer for the Thread map's knowledge flag.
  *
  * An arc exists in state from world start, but the Journal may not show it until a beat
  * has reached the screen. Every presentation path calls this instead of spelling the

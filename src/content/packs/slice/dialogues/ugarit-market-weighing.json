@@ -125,7 +125,7 @@
       ]
     },
     "refuse": {
-      "text": "She takes the beam herself without a word. The count goes slowly and she does not look at you until it is done. \"One measure short,\" she says. \"I will make it up.\" She does not offer silver.",
+      "text": "She takes the beam herself without a word. The count goes slowly and she watches the pan until it settles. \"One measure short,\" she says. \"I will make it up.\" Her hands stay empty.",
       "beatArt": ["art.ugarit.market"],
       "choices": [
         {
@@ -137,7 +137,7 @@
       ]
     },
     "done": {
-      "text": "The clerk ties the sacks and the caravan moves on. Amnit stays at the scale, writing the last line. A blue thread is tied around the short measure's wrap; she does not look at it.",
+      "text": "The clerk ties the sacks and the caravan moves on. Amnit stays at the scale, writing the last line. A blue thread is tied around the short measure's wrap; her eyes pass over it.",
       "beatArt": ["art.ugarit.market"],
       "choices": [
         {

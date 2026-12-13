@@ -6,7 +6,7 @@
   "start": "return",
   "nodes": {
     "return": {
-      "text": "Kupanta has two tablets open under the same seal and a third voice already in the room. \"You came back,\" he says. \"The first reading was correct for the room it was read in. This room is not that room.\"",
+      "text": "Kupanta has two tablets open under the same seal and a third copy already spoken for. \"You came back,\" he says. \"The first reading was correct for the room it was read in. This room is not that room.\"",
       "beatArt": ["art.hattusa.kupanta"],
       "choices": [
         {
@@ -18,7 +18,7 @@
         {
           "id": "ask-which-seal",
           "intent": "probe",
-          "text": "Ask which seal will stand.",
+          "text": "Ask whose seal the court will accept.",
           "next": null
         }
       ],

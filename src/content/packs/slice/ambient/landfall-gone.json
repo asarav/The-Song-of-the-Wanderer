@@ -4,11 +4,15 @@
   "contentVersion": 1,
   "context": "travel",
   "cultures": ["culture.levant.coastal", "culture.cyprus.harbour"],
-  "scope": { "routes": ["route.ugarit-cyprus"] },
-  "conditions": { "all": [] },
+  "scope": {
+    "routes": ["route.ugarit-cyprus"]
+  },
+  "conditions": {
+    "all": []
+  },
   "weight": 1,
   "tags": ["sea", "distance"],
-  "text": "The last headland goes down behind the stern and does not come back. The sailors stop talking about the harbor and start talking about the weather, which is their way of saying that the land is no longer an answer.",
+  "text": "The last headland goes down behind the stern for good. The sailors stop talking about the harbor and start talking about the weather, which is their way of saying that the land is no longer an answer.",
   "beatArt": ["art.ugarit.mole"],
   "provenance": {
     "confidence": "plausible",

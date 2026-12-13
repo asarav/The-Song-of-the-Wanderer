@@ -222,7 +222,7 @@ This game takes that division seriously:
   BCE is the source of the depth: a real trade coast, real scripts, real obligations and a
   world that moves whether or not the player does.
 - **Simple and straightforward mechanics.** One purse, one health bar, Food and Water as
-  day-counts, a small road-skill set, ordinary promises and a derived Thread ledger. A
+  day-counts, a small road-skill set, ordinary promises and a derived Thread map. A
   player should be able to say what a choice costs before making it.
 - **No maze of dialogue and actions.** A conversation is a hub with three to five topics
   that each return to the hub; a situation offers two or three routes, and every route has

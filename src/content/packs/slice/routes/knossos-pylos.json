@@ -120,15 +120,18 @@
     },
     {
       "event": "evt.road.faction-boat.war-boat",
-      "weight": 1
+      "weight": 1,
+      "kind": "violence"
     },
     {
       "event": "evt.road.faction-boat.tribute-hull",
-      "weight": 1
+      "weight": 1,
+      "kind": "authority"
     },
     {
       "event": "evt.road.faction-boat.enforcer-galley",
-      "weight": 2
+      "weight": 2,
+      "kind": "authority"
     },
     {
       "event": "evt.road.wreckage.dying-courier",

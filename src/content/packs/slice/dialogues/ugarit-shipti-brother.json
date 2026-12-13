@@ -5,7 +5,7 @@
   "start": "harbor",
   "nodes": {
     "harbor": {
-      "text": "The harbor is between boats. A man sits on an upturned trough with a net across his knees, and when you ask for the brother of the woman who keeps the loom on Cyprus, he does not look surprised.\n\n\"That would be me,\" he says. \"What has she sent?\"\n\nThe net does not move in his hands.",
+      "text": "The harbor is between boats. A man sits on an upturned trough with a net across his knees, and when you ask for the brother of the woman who keeps the loom on Cyprus, he takes it as expected.\n\n\"That would be me,\" he says. \"What has she sent?\"\n\nThe net stays still in his hands.",
       "beatArt": ["art.ugarit.harbour", "art.ugarit.market", "art.ugarit.mole"],
       "choices": [
         {
@@ -25,7 +25,7 @@
         {
           "id": "keep-the-words",
           "intent": "deflect",
-          "text": "Decide not to carry it after all.",
+          "text": "Say nothing of her words and leave.",
           "effects": [
             {
               "settlePromise": {
@@ -34,7 +34,7 @@
               }
             }
           ],
-          "outcome": "You leave him with the net and no word from his sister. He does not call after you. On the walk back, the promise weighs on you; you have put it down in the wrong place.",
+          "outcome": "You leave him with the net and no word from his sister. He lets you go. On the walk back, the promise weighs on you; you have put it down in the wrong place.",
           "next": null
         }
       ]

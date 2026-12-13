@@ -373,6 +373,7 @@ export function Scene() {
   const story = useBeats(scene?.text ?? '')
   const sceneId = scene ? `${scene.dialogue}:${scene.node}` : null
   const hasSceneExit = useGameStore((s) => Boolean(s.sceneExit))
+  const answerOutcome = useGameStore((s) => s.answerOutcome)
 
   // A new scene node replaces the control the reader just used, so put focus on the
   // scene itself rather than letting it fall to the body. If a scene-exit card is up,
@@ -439,6 +440,10 @@ export function Scene() {
           if (scene) markPassageRead(passageKey.scene(scene.dialogue, scene.node))
         }}
       />
+      {/* The line the last answer printed, while this same node is still in front of it. */}
+      {story.done && answerOutcome && scene.node === answerOutcome.node ? (
+        <p className="scene-answer">{answerOutcome.text}</p>
+      ) : null}
       {story.done ? (
         <div className="choices" ref={choices} tabIndex={-1}>
           {scene.choices.map((choice) => {

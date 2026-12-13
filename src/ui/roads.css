@@ -732,7 +732,9 @@
   border-bottom: 1px solid var(--reading-line);
   color: var(--reading-muted);
   font-family: 'Trebuchet MS', system-ui, sans-serif;
-  font-size: 0.58rem;
+  /* The one row you must read before the values: at 0.58rem it was 9.28px and the
+     values beside it were 12 to 14px (UI review, U7). */
+  font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }

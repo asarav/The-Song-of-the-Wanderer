@@ -1,6 +1,238 @@
 # Status
 
-**Updated:** 2026-12-12 · **Phase:** M10, Egypt (M9i closed)
+**A character's words are in quotes (2026-12-13):** a reader could not tell dialogue from description,
+so every line that reported what a person said now puts the words in quotes with a speech tag, in 61
+passages across the packs: 28 dialogue nodes, 21 journal entries, 12 ambient observations and the
+Pylos arrival. A line that only reports the act of speaking, and a reported question, gives no words
+and stays narration; a letter or a board is read, not said. `pnpm prose:lint` fails reported speech at
+error severity (`reportedSpeechProblems` in `tools/prose-lint.ts`, choice labels skipped),
+`docs/CONTENT.md` §"Speech is quoted" states the rule and `ADR-0101` records the decision. The 98
+passage hashes bound to those passages were re-sealed against each plate's recorded depiction and no
+plate was repainted. Open: those plates were matched to their depiction lines, not re-read at size, so
+a full plate read is still owed.
+
+**The clarity reading is closed (2026-12-13):** all 118 dialogue files were read for lines that make a
+reader stop on the way to a choice. 108 instances were found: 103 now say plainly what the traveller
+does or what the scene holds, and 5 are dismissed with the reason the line stays. The shrine at
+Cyprus now poses the question its answers reply to. The record is
+`docs/design/clarity-review-2026-12-13.md`, and `M9o-T19` is closed; nothing in that family is open.
+
+**Twelve of the browser pass's thirteen findings are closed, and R4 is the one design decision left
+(2026-12-13):** the Act I card shows the rail's date instead of a day of the year (R5), the place card
+takes the quarter key's own word for a kind of place (R7), the harbour hint names the roads list the
+crossing is in (R8), "Work waiting here" appears only with work (R12), an animal is drawn on as "it"
+and not asked to talk payments (R13), and three checkpoint descriptions name the state their saves hold
+(R11). The prose findings are closed too: a scene staged `anywhere` no longer opens on a sea leg and
+waits for a port (R2, ADR-0100), an answer that keeps its scene open prints the line it carries under
+the prose (R3), the cloth is tied once and by one hand in `dlg.act1.season` (R6, both plates re-read and
+re-sealed), the road departure's bread gives the pack its 2 food (R9), and the dry well's shepherd's
+track can be taken for a day's water (R10). Open: **R4** — the main thread is not a promise record, so
+the Journal reads "Threads 0" after the Act I curtain; recording it as a promise or changing the card
+is the user's call. The record is `docs/playtests/agent/2026-12-13-browser-pass/05-issues.md`, and
+`pnpm check` is **53/53** gates green, exit 0, with `art:ledger --check` reading 331 reviewed and 0
+problems.
+
+**Every changed plate was looked at again, and the 26 bare beats have pictures (2026-12-13):** the
+prose sweep moved 344 passages, so all 133 plates whose words changed were re-read against their
+contracts and re-sealed to the text that now sits beside them; no plate needed repainting. Two fell
+from pass to residual on sight — the Mycenae smith wears a flat cap, and Ugarit's incised signs read
+as letters rather than wedges. The 26 beats with no plate now have their own: four in Act I, nine in
+Byblos, nine in Cyprus and four in Kadesh, mapped 18 day, 6 interior and 2 water. The ledger reads
+331 reviewed, **0 problems**, 1,234 beats with none missing and none stale. All 26 were then
+looked at in the running game: nine fell from pass to residual (eight generator signatures, one
+tablet whose marks read as letters), five alt lines were corrected, and the defects that still need
+a repaint or a code fix are recorded once in `docs/ASSETS.md` §1.4 with severity and owner
+(`docs/milestones/M9p-art-verification.md`). The ledger now reads **222 pass, 109 residual, 180
+named notes**. `pnpm check` is 53/53 gates green with 3,399 tests in 211 files, and nothing is
+committed. The re-seal and its two plate residuals are in §1.3, the in-game look and its defects in
+§1.4, and the WORKLOG entry of 2026-12-13 holds both.
+
+**The seven broken threads are rebuilt, and the negative-action rule covers all shipped prose
+(2026-12-13):** Sibtu, Belet, Amnit, Abiram, Teshub-milku, Kinyras, Emar and the register answer the
+line the player just read, a refusal carries its own consequence, and no rebuilt decision has one
+answer. Kinyras's share names what the right to be counted buys and pays it off in the scene.
+`prose:lint` checks dialogue text, choice outcomes, journal, ambient, seasons and the reference pages
+(codex, cultures, religions, works, conflicts, destinations, factions, families, routes, arcs,
+characters, events) at error severity, 0 findings; the sweep's totals and whitelist are owned by
+`docs/design/act-one-threads-rebuilt.md` §"The sweep is done". O1 and O2 are decided and implemented; the reason is in
+`docs/design/storyline-review-2026-12-13.md` §"O1 and O2, decided". The single-answer audit is closed: `M9o-T18`
+holds the count (271) and its reconciliation against `HEAD`, and the WORKLOG entry of 2026-12-13 holds
+the repairs and the six-line resolutions. Nothing is committed.
+
+**A storyline review names the shapes that repeat, and a milestone holds the work (2026-12-13):**
+the audit read the five families that carry the story — the Act I thread and its cards, the nine arcs
+and their endings, the twenty road decks, the systems copy (crimes, honour, wilds, offers) and the
+reading surfaces — and filed 28 findings, each with a written replacement, plus the fault that
+describes people by what they do not do (353 lines). Playtest R3 and R6 and the 2026-12-09 prose review
+are pointed at by id, not filed again. The seven unsound threads are redesigned in
+`docs/design/act-one-threads-rebuilt.md`: one want, one obstacle, the fact the player is told before
+choosing, two or three actions that each change something. Design:
+`docs/design/storyline-review-2026-12-13.md`; work: `docs/milestones/M9o-story-shape.md`, fifteen
+tasks. Two wait on your sign-off (O1 the curtain's second question, O2 a refused dying man's road to
+the house) and block nothing else; O3 is answered and the rebuild is ready. Four are audits of the
+families nobody has read: the epilogues, the wild-place interiors, the remaining contracts and the
+other dialogue files. Nothing in content was changed by the review.
+
+**Road danger is derived from the place and the era, and now measured on a real crossing
+(2026-12-13):** each region declares how much order it keeps and how much is dangerous country
+(`danger.law`, `danger.wild`); each route keeps its `risk`; each deck entry may name its `kind`.
+`roadDanger` reads the route, the region, the ground, the port pressures and the era (palaces,
+strained, collapse), and `dangerWeight` prices violence by hostility, wildlife by wild country
+and authority by law. A lawless road adds one beat per leg, drawn from violence and wildlife
+only, and two ambient ambush scenes (`evt.road.ambush.watched-road`, `.held-ford`) make the
+collapse able to be more violent than the palace century. Measured through `reduce` on the
+inland road: palaces watched, 3.83 hostile beats a crossing, violence 61% of hostile and
+authority 25%; collapse lawless, 4.46, 66% and 12%. The Aegean pass reads its own profile (no
+gate, wildlife 15% → 25%) and the low-risk Byblos road stays quiet or watched in every era.
+Design: `docs/design/road-danger.md` §6, ADR-0098 and ADR-0099; tests:
+`src/content/road-danger.journey.test.ts`, `src/content/road-danger.test.ts`,
+`src/engine/world/danger.test.ts`.
+
+**Every place and every arc now names its piece, and Carchemish has its own rooms (2026-12-13):**
+the one broad music table is three tables — place, city and arc — read in one order: pregame,
+road, night, arc, place, city. All fifty authored places resolve to the piece their work calls
+for, all eleven cities carry a piece on the map, and all nine arcs land where their name says:
+the Carchemish register is _The Name in the Clay_, the Kadesh oath the _River Gate_, a household
+the _Loom and the Lamp_. `liveArcFor` finds the live thread, so the arc outranks the place it
+happens in while night still outranks both. `audio.routing.test.ts` enumerates the routing
+against the content and fails on a wrong or missing piece. Carchemish also has four ambience
+beds of its own — gate, market, temple, night — built from the cached CC0 recordings and the
+generated room tone, measured −24.4 to −25.1 LUFS with no clipping, and the build now refuses
+any bed that renders silent as well as any silent piece. `audio:check` reads 26 assets, 0
+errors. Design: `docs/design/audio.md`.
+
+**The score is written in motifs and has its own volume (2026-12-12):** the two old cues are
+now eight named pieces — _The Wanderer's Road_, _Salt and Cedar_, _The Copper Yard_, _The
+River Gate_, _A Hymn Practiced_, _Night Water_, _The Name in the Clay_, _The Loom and the
+Lamp_ — each 156–184 seconds, each with a purpose, a form and the leitmotifs it states. Six
+cells (`wanderer`, `road`, `water`, `name`, `hearth`, `seal`) are developed by transposition,
+inversion, augmentation and sequence, so a cue says where the traveler stands. Instruments are
+late-Bronze-Age eastern Mediterranean: lyre, long-necked lute, single and double reed pipes,
+frame and hand drum, sistrum, cymbal, horn, struck box and the wordless voice, in
+just-intonation Dorian, Mixolydian and Phrygian. The choice is a table (pregame, road, night,
+place, city), never random; the road and the night carry no drum and the smithy works in seven
+beats, so nothing becomes a march. Music and ambience have separate volume sliders in Settings,
+stored on the device. Plan: `docs/design/audio.md`, ADR-0096; authoring:
+`tools/audio-score.mjs`; `audio:check` reads 22 assets, 0 errors.
+
+**Carchemish has a side thread and stops reusing a night plate only by a painter (2026-12-12):**
+the cast through-line and the city's side thread are written. Zida and Tiwata are in
+`docs/design/cast-threads.md` with their Act I jobs, and `arc.carchemish.register` ("The name in
+the register") is the road that delays the bag in _A Borrowed Name_: last year a man crossed
+south with a sealed bag and never came back, and at dusk the court's clerk seals the page. The
+traveller can write his name into a public register or leave the bag under the seal. Scenes
+`dlg.carchemish.register.stop` (time-critical situation, two non-violent routes) and
+`dlg.carchemish.register.end` (entry-gated `settled` / `stayed` nodes); `scenario.m9.arc.carchemish.register.settled` and `.answered` pass in
+`tools/simulate.test.ts`, `src/content/carchemish-register.test.ts` pins the wiring,
+`model:check` reads 0 errors and `card:check` 0 problems. M9l-T04
+boxes 1 and 2 are ticked on that evidence.
+
+The night plate is still `art.emar.night`, because no attempt has produced a plate that is both
+inside the band and a picture of this city. Six attempts are recorded under M9l-T05, the last of
+them drawn from primitives rather than generated: one run met every night band (`meanS` 0.458,
+`paintedS10` 0.160, `meanV` 0.244, `vStd` 0.130, `highlight` 0.006, `warm` 0.360, `cool` 0.433,
+`edge` 0.061, light `SW`, `hueJSD` inside range) and was rejected at full size as a flat
+elevation with a comb of black merlons and no depth. Re-dressing it broke the band (`edge` 0.052,
+`hueJSD` 0.2426). That box stays unticked and **M9l-T05 is parked on the user**: the night plate wants a
+hand-painted plate or an art-direction call, not another generator run.
+
+**Next unit: contracts, promises and situations for Carchemish (M9l-T04, box 4)** — the side
+thread and the cast through-line are now done, so this is the next authorable Carchemish work.
+After it: the tin seed (M9l-T03, box 3) and the thin phase prose (M9l-T03, box 4).
+
+**Carchemish has its own art (2026-12-12):** eight plates were made for the city and are wired
+through the catalog: `art.carchemish.hero` for the destination, `art.carchemish.gate`,
+`.landing`, `.market`, `.citadel` and `.temple` for the five places, and the portraits
+`art.carchemish.zida` and `.tiwata`. Each plate was measured against the shipped art bands
+(`art:ownership` 331/331 pass), opened at full size beside its copy, and the copy was corrected
+where the picture disagreed: the clerk holds a wooden writing board, the guard wears a plumed
+bronze helmet, the hero shows logs and horses. Every Carchemish beat now names the plate that
+matches its place, and all 38 passages are stamped. The city still uses `art.emar.night`, because
+a generated night plate could not meet the night band. `art:ledger --check` reads 331 reviewed and
+0 problems, `art.test` passes 472/472, `portraitBriefs` passes 9/9.
+
+**Carchemish exists and is green (2026-12-12):** the first M9l city
+is in the world. `dest.carchemish` holds the river gate, the landing, the market, the citadel and
+the temple, with the five pools covered (`evt.carchemish.arrival`, `market-talk`, `harbor`,
+`temple`, `evening`), eight place observations, six travel observations, a market row of cedar,
+grain, oil, wine, cloth, copper, tin and pottery, and the crossing toll in the copy. Two roads
+make it reachable: `route.carchemish-emar` (river road, four modes, a court boat) and
+`route.carchemish-hattusa` (the king's road north, three modes, the pass post). The cast is Zida
+the crossing clerk and Tiwata the ferry pilot, each with wants, fears, a contradiction and a
+voice; their dialogues are `dlg.carchemish.zida.gate` and `dlg.carchemish.tiwata.landing`, both
+reached by `scenario.m9.carchemish.crossing`, so no dialogue is orphaned. Codex, two facts, two
+journal entries and a rumour ride on them. `content:lint` reads 0 errors, `art:ledger --check`
+reads 297 reviewed and 0 problems with all 38 new passages stamped, and `locale:check`,
+`prose:lint`, `prose:beats`, `prose:ledger`, `card:check`, `road:audit`, `explore:audit`,
+`ambient:check`, `map:accuracy`, `story:audit`, `docs:check` and `format:check` pass. Six M9l
+boxes are ticked for Carchemish. The test tier that was red on `cast-matrix`, `destination-matrix`,
+`art.test` and `portraitBriefs` is green. — a hero plate, place art
+for the gate, landing, market, citadel and temple, and portraits for Zida and Tiwata, then the
+side thread (now written, see the top of this file). The city still reuses one shipped night
+plate, which breaks the "no plate is reused for two cities" rule; the milestone lists every
+blocked box under "Blocked on the user".
+
+**The Act I writing guardrails have no exception left (2026-12-12):** M9n's last two
+mechanical tasks are closed. The eight main-thread beats that sat above the five-sentence
+limit are rewritten to five or fewer with every fact kept — the scar at the gate, Alkmene's
+name, the grandmother who must not be told, the six houses and the herald's reading — and
+`content/prose-allowlist.json` holds no beat entry, so `prose:beats` reads 45 main-thread
+beats at 0 problems. The derived view is now the **Thread map** (eleven names changed in
+`docs/DATA_MODEL.md`, five design pages and four source comments; the UI label was already
+"Threads"), and the four ledger entries are gone: `prose:ledger` reads 659 content and design
+files with one entry left, a stall that sells a jar on credit. M9n-T06, the review pass that
+records the four answers in each story's `## Review`, stays open. The rest of the Act I scope
+is M9l (`docs/milestones/M9l-act-one-destinations.md`, 42 boxes: Carchemish, Aleppo, Tarsus,
+Miletus and Wilusa, plus the Knossos correction), M9k (19) and M9b (25), and the human
+acceptance boxes in `M9-act-i.md`.
+
+**Updated:** 2026-12-12 · **Phase:** M10, Egypt (M9i, M9j closed)
+
+**The act opens on a borrowed name, and it has been played (2026-12-12):** M9j is closed on
+`docs/milestones/M9j-act-one-main-thread.md`, all 32 boxes, each backed by a replayed scenario.
+The thread now runs from the Ugarit arrival: a dying man beside the road names his mother
+Alkmene, his dying grandmother Theano, his betrothed Iphigenia and his friend Kleitos, and hands
+over his bag; the bag scene gives the half-written letter, the sealed gift and the porter; the
+Mycenae arrival hands a bag-carrier to the household's door and a traveller without one to the
+shipped curtain, so no arrival dead-ends. The door, the borrowed life, the season, the grave
+with its older cutting, and the gate where the son's name is read are one chain
+(`dlg.act1.dying-man`, `-bag`, `-door`, `-borrowed-life`, `-season`, `-naming`), scheduled by
+`schedule` and `advanceTime` effects rather than by a clock. The three answers set
+`main.act1.name-taken`, `-refused` and `-silent` (plus `-silent-lie` / `-silent-truth`), all
+declared terminal for M10-T00, and the shipped posture choices `name-what-you-carry` /
+`leave-the-names` are two of the three answers' tails. Six new scenarios replay every outcome and
+both the promise and its refusal; the two shipped curtain scenarios still pass after the arrival
+hand-off. The drop cap is confirmed in a capture, not inferred: `docs/playtests/m9j/drop-cap-1280.png`
+and `-768.png` show the 4.05em initial reading as one word in the place card. The four people the
+thread introduced have portrait plates and briefs (`art.mycena.alkemene`, `.kleitos`, `.theano`,
+`.alkimos`, each with a review verdict and its named residuals), the six scenes are planned in
+`docs/design/stories/a-borrowed-name.md` and carry cards in `docs/design/cards/`, and the older
+fixtures that met the dying man before their own scene start with `act1.seen.dying-man` set so
+the road does not take their scene slot. `pnpm check` is **53/53 gates green**, `art:ledger --check`
+reads 297 reviewed and 0 problems with the new passages stamped, and `playtest:review` reports
+0 errors.
+
+**The Act I playtest audits are addressed (2026-12-12):** the three reports of the 2026-12-09 branch
+sweep (`25-ui-ux-review.md`, `26-prose-and-language-review.md`, `27-character-arcs.md`) were read as
+the defect list, and every finding that holds was fixed at its owner. In the content, four meeting
+scenes now open before the argument instead of after it (`dlg.byblos.nebet`, `dlg.hattusa.kupanta`,
+`dlg.knossos.kore`, `dlg.pylos.echephron`), the doubled gesture in `dlg.amnit.meeting` is gone, and
+the bay-water ambient line has its full stop. All twelve arc endings open on their own consequence,
+name their own action, and keep the summary at the close; each now uses its own place's plates
+instead of `art.cyprus.inn-interior` and `art.land.levant`. `arc.byblos.cedar-debt` and
+`arc.kadesh.oath` gained distinct resolution and refusal text. The curtain journal entry names kinds
+rather than people, Hannu, Bēlessunu and Abiram gained a `from` window, and `dlg.kadesh.teshub`
+offers `close-after-byblos` when `abiram.settled` is set, so the two arcs now meet. `prose:lint` gained
+a joined-sentence rule with ten tests. In the interface the 768 cockpit header wraps in two columns
+instead of running past the edge (measured at 768×900: date on its own line, place and purse beside
+each other, health on the line under them), the Roads sheet says **Book a place, then join it.**,
+its column heads read 0.68rem instead of 9.28px, one-column scene prose takes the same 34rem measure
+as the beat beside it, the speaker name is 0.95rem bold, **Speak** is no longer a small button, and
+the drop cap is floated with a two-line box. `pnpm check` is 49/49; the plate ledger reads 293
+reviewed and 0 problems; `coverage:choices` baselines the one conditional answer with its reason.
+M9j (`docs/milestones/M9j-act-one-main-thread.md`, 32 open) and M9l
+(`docs/milestones/M9l-act-one-destinations.md`, 42 open) remain the rest of the Act I scope, and the
+UI review's U4, U5, U8–U10 and U12–U15 stay open.
 
 **A messenger may pass, and one may die, and now it has been played (2026-12-12):** the road gains three rare beats at the
 A courier goes by the other way with one sentence about the ford and the bridge. All three sit at weight 0.06 against the 1–3 of the beats beside them, and a headless soak of 200 real crossings each measures 6.5%, 1.5% and 0.5%. The tablet's letter allows 34 days, because the raft lands in Cyprus and the inland road to Emar is long; a run takes the tablet on day 5 and puts it in Šaggar-abu's hand on day 30 for the fee.
@@ -43,7 +275,7 @@ fighters. The first conflict re-rolls came back as medieval soldiers and were ro
 out of period at full size (glass, paper, metal fittings, dovetails, a meander, a dome) and were
 rolled again from the full style block until each passed a full-size read; all 21 now ship, and
 `docs/ASSETS.md` §1.2 keeps no open plate list. The mechanical sweep proves 0 exact and 0
-near-duplicate pairs across 293 plates; the ledger reads 200 pass, 93 residual, 163 named notes. Five older plates with a named later-period defect (the prologue gate, the Mycenae citadel, Ugarit's temple terrace, the Knossos workshop and the Rhodes ropewalk) were repainted and read at full size, and twenty-three of the audited plates were rebuilt by recomposition. No shipped plate now carries a visible defect; only the three named limitations stand (Rhodes yard, Rhodes harbour and the Mycenae smithy), in `docs/ASSETS.md` §1.2.
+near-duplicate pairs across 293 plates; the ledger reads 200 pass, 93 residual, 163 named notes. Five older plates with a named later-period defect (the prologue gate, the Mycenae citadel, Ugarit's temple terrace, the Knossos workshop and the Rhodes ropewalk) were repainted and read at full size, and twenty-three of the audited plates were rebuilt by recomposition. No shipped plate carried a visible defect when this pass closed; the three named limitations (Rhodes yard, Rhodes harbour and the Mycenae smithy) are in `docs/ASSETS.md` §1.2, and the 2026-12-13 re-look adds two named residuals in §1.3.
 
 **A spent traveller comes back (2026-12-11):** the five defects the S20–S24 sitting found are
 closed. The rule that returns a traveller who spends the last of their strength on a leg already
@@ -118,7 +350,7 @@ drives the same loop through the rendered crossing (Fish, then Cook, Food +3, th
 line). The crossing's day note states the catch while one waits, and the status band docks under
 the heading on a narrow screen so it never covers Sail on.
 
-**Health:** `pnpm check` is 49/49 gates green in about three minutes: 3,235 tests in 200 files, a **per-module**
+**Health:** `pnpm check` is 53/53 gates green on 2026-12-13, exit 0, and the tier budget (340 s) is now read at reference speed rather than off the wall clock (ADR-0097): two consecutive runs read 324.9 s and 294.9 s at reference speed, both inside budget, where raw wall time on the same host ranged 332.7–478.0 s for the same 53 gates. `prose:lint` reads 0 findings. 3,399 tests in 211 files, a **per-module**
 coverage floor for all 127 engine modules (78.17% statements, 79.37% branches, 93.58%
 functions, 79.81% lines overall) enforced inside the gate, and
 `coverage:registry` fails if any engine file has no floor, the floors list a file that is gone, or
@@ -472,8 +704,8 @@ decision is recorded in [ADR-0076](DECISIONS/ADR-0076-caravans-need-a-town-or-a-
 
 M9d–M9h are complete: twelve archetypes, thirty-six variants, nine route decks and the
 `road:audit` guardrail; unknown travel and its fog; and Act I around stakes with
-`story:audit`. Their milestone files record the evidence. M9i is the active task in
-`docs/milestones/M9i-foundation-hardening.md`; M10 remains blocked until M9i exits.
+`story:audit`. Their milestone files record the evidence. M9i closed on 2026-12-08, and M10 is the
+active milestone, at M10-T01.
 
 The Act I audit then reopened the commitments that had only metadata: every Act I
 contract now has an authored completion, every open promise a settlement or a break,
@@ -688,10 +920,20 @@ on this tree:
   desert-dominant and historically loose plates are still M18 review work, not a claim
   that all 265 are clean.
 
+## Blocked on the user
+
+- **Carchemish night plate (M9l-T05, box 1).** Parked: the city still shows `art.emar.night`,
+  and the six recorded attempts leave it open for a hand-painted plate or an art-direction call.
+  No generator run closes it, and no Emar plate is relabelled.
+- **Art sign-off** for the eight Carchemish plates and the two portraits.
+- **Local-water art and an audio owner** for Carchemish (`docs/ASSETS.md`).
+- **The copy read** — CONTENT §4 budgets, the codex unlock order and the ruler/toll rules.
+- **A human play session** of Act I, which no gate replaces.
+
 ## Blockers
 
 No delivery blocker. The branch is ready for a human Act I playtest: `pnpm check` is
-49/49 on this tree, `pnpm playtest:build` writes 36 checkpoints to `public/playtests`, and
+53/53 on this tree, `pnpm playtest:build` writes 36 checkpoints to `public/playtests`, and
 `playtest:review` reports **0 errors and 0 warnings**; its six notes are accepted
 observations (long scenes, quiet regard moves, a declared repeat, clamped water costs and
 expected refusals), none of them a defect. The two causes of the old review

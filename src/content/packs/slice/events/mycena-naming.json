@@ -1,0 +1,34 @@
+{
+  "id": "evt.mycena.naming",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "local",
+  "title": "The naming in the yard",
+  "scope": {
+    "destinations": ["dest.mycena"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "flag": "act1.house.season"
+      },
+      {
+        "not": {
+          "flag": "act1.curtain"
+        }
+      }
+    ]
+  },
+  "priority": 100,
+  "major": true,
+  "once": true,
+  "scene": "dlg.act1.naming",
+  "place": "act.mycena.gate",
+  "effects": [],
+  "cast": ["char.mycena.alkemene", "char.mycena.iphigenia", "char.mycena.kleitos"],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["docs/design/threads-and-climaxes.md §4", "docs/design/dossiers/mycena.md §4"],
+    "notes": "The Act I climax (M9j-T05): the household called into the yard and the son's name read aloud. Scheduled by the season turn."
+  }
+}

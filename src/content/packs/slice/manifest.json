@@ -22,7 +22,8 @@
       "dest.rhodes",
       "dest.knossos",
       "dest.pylos",
-      "dest.mycena"
+      "dest.mycena",
+      "dest.carchemish"
     ],
     "routes": [
       "route.ugarit-cyprus",
@@ -35,7 +36,9 @@
       "route.knossos-pylos",
       "route.pylos-mycenae",
       "route.ugarit-byblos",
-      "route.ugarit-byblos-sea"
+      "route.ugarit-byblos-sea",
+      "route.carchemish-emar",
+      "route.carchemish-hattusa"
     ],
     "economies": [
       "economy.aegean-palace",
@@ -84,12 +87,15 @@
       "emar.temple-keeps-its-own-count",
       "emar.two-kings",
       "emar.elders-hear-disputes",
-      "emar.temple-count-short"
+      "emar.temple-count-short",
+      "carchemish.viceroyalty",
+      "carchemish.ford-toll"
     ],
     "rumors": [
       "rumor.levant.grain-anxiety",
       "rumor.emar.short-count",
-      "rumor.cyprus.nameless-buyer"
+      "rumor.cyprus.nameless-buyer",
+      "rumor.carchemish.court-hears"
     ],
     "goods": ["good.sibtu-cloth"],
     "objects": ["obj.ugarit.hannu-letter", "obj.road.courier-tablet"],
@@ -150,7 +156,9 @@
       "char.ugarit.yada",
       "char.emar.dagan-belu",
       "char.emar.belessunu",
-      "char.emar.shaggar-abu"
+      "char.emar.shaggar-abu",
+      "char.carchemish.zida",
+      "char.carchemish.tiwata"
     ],
     "ambient": [
       "ambient.levant.day.market-grain",
@@ -226,7 +234,21 @@
       "ambient.act1.anatolia-hittite.kadesh.night.barracks-lamp",
       "ambient.act1.anatolia-hittite.kadesh.night.cold-loaves",
       "ambient.act1.anatolia-hittite.kadesh.night.ford-sound",
-      "ambient.act1.anatolia-hittite.kadesh.night.gate-fire"
+      "ambient.act1.anatolia-hittite.kadesh.night.gate-fire",
+      "ambient.carchemish.day.gate-loads",
+      "ambient.carchemish.day.quay-ferry",
+      "ambient.carchemish.night.citadel-lamp",
+      "ambient.carchemish.night.night-river",
+      "ambient.travel.carchemish-bank-camp",
+      "ambient.travel.carchemish-ferry-wait",
+      "ambient.travel.carchemish-toll-post",
+      "ambient.travel.carchemish-field-work",
+      "ambient.travel.carchemish-stone-marker",
+      "ambient.travel.carchemish-night-fire",
+      "ambient.carchemish.day.market-weights",
+      "ambient.carchemish.day.temple-smoke",
+      "ambient.carchemish.night.gate-bar",
+      "ambient.carchemish.night.ferry-rope"
     ],
     "events": [
       "evt.act1.byblos.arrival",
@@ -312,8 +334,10 @@
       "evt.pylos.arrival",
       "evt.rhodes.arrival",
       "evt.road.ambush.bridge-block",
+      "evt.road.ambush.held-ford",
       "evt.road.ambush.night-shapes",
       "evt.road.ambush.rockslide",
+      "evt.road.ambush.watched-road",
       "evt.road.cargo.broken-axle",
       "evt.road.cargo.shifted-load",
       "evt.road.cargo.spilled-grain",
@@ -374,7 +398,18 @@
       "evt.ugarit.yada-archive",
       "evt.road.people.passing-messenger",
       "evt.road.wreckage.dying-courier",
-      "evt.road.wreckage.dead-merchant"
+      "evt.road.wreckage.dead-merchant",
+      "evt.carchemish.arrival",
+      "evt.carchemish.market",
+      "evt.carchemish.market-talk",
+      "evt.carchemish.harbor",
+      "evt.carchemish.temple",
+      "evt.carchemish.evening",
+      "evt.carchemish.evening-again",
+      "evt.carchemish.night-register-late",
+      "evt.carchemish.day-load-count",
+      "evt.carchemish.day-crossing-queue",
+      "evt.carchemish.arrival-activity"
     ],
     "dialogues": [
       "dlg.act1.curtain",
@@ -484,7 +519,11 @@
       "dlg.ugarit.tiro.passage",
       "dlg.ugarit.water-line",
       "dlg.ugarit.yada.archive",
-      "dlg.ugarit.yada.lesson"
+      "dlg.ugarit.yada.lesson",
+      "dlg.carchemish.zida.gate",
+      "dlg.carchemish.tiwata.landing",
+      "dlg.carchemish.register.stop",
+      "dlg.carchemish.register.end"
     ],
     "journal": [
       "journal.act1.curtain-people",
@@ -545,7 +584,9 @@
       "journal.emar.count-failed",
       "journal.emar.feast-measure",
       "journal.emar.feast-measure-settled",
-      "journal.emar.feast-measure-late"
+      "journal.emar.feast-measure-late",
+      "journal.carchemish.gate",
+      "journal.carchemish.ferry"
     ],
     "codex": [
       "codex.ugarit",
@@ -566,7 +607,8 @@
       "codex.religion.levant",
       "codex.religion.cyprus",
       "codex.work.hymn-ninshubur",
-      "codex.emar"
+      "codex.emar",
+      "codex.carchemish"
     ],
     "contracts": [
       "contract.road.mule-train-copper",
@@ -592,7 +634,8 @@
       "arc.ugarit.belet-votive",
       "arc.ugarit.hannu-gate",
       "arc.ugarit.sibtu-house",
-      "arc.emar.temple-count"
+      "arc.emar.temple-count",
+      "arc.carchemish.register"
     ],
     "epiloguePowers": ["power.epilogue.hold-road", "power.epilogue.remember-language"],
     "crimes": ["crime.ugarit.market-steal", "crime.levant.road-rob", "crime.levant.night-murder"],

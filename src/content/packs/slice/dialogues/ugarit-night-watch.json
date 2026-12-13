@@ -117,7 +117,7 @@
       ]
     },
     "again-walked": {
-      "text": "Hannu lifts the lamp before you have decided to speak, and this time he does not move on at once.\n\n“You walked,” Hannu says. “So did I. The gate does not look smaller in the dark. You are just tired enough to see it straight.” He holds the lamp lower. “Go on. I will remember that you did not ask me for anything.”",
+      "text": "Hannu lifts the lamp before you have decided to speak, and this time he stays a moment longer.\n\n“You walked,” Hannu says. “So did I. The gate looks the same size in the dark. You are just tired enough to see it straight.” He holds the lamp lower. “Go on. I will remember that you did not ask me for anything.”",
       "beatArt": ["art.ugarit.night", "art.ugarit.hannu"],
       "choices": [
         {

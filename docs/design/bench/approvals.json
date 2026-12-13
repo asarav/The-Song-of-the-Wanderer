@@ -16,5 +16,29 @@
     "hash": "16848e06ede31abd",
     "date": "2026-12-03",
     "reason": "M9-T05: the gate answer \"Ask who holds the city\" learns the city’s control; the page and its other answers are unchanged."
+  },
+  {
+    "id": "hannu-errand",
+    "hash": "4e6b5f474129fc0f",
+    "date": "2026-12-13",
+    "reason": "Prose repair: the gate guard writes instead of looking up, so the gesture matches the tablet he holds."
+  },
+  {
+    "id": "kinyras-seal",
+    "hash": "72f0ef071c6f749e",
+    "date": "2026-12-13",
+    "reason": "Prose repair: the partner has seen enough, replacing the double negative about not looking at the seal."
+  },
+  {
+    "id": "mystery-never",
+    "hash": "b661698f965505dd",
+    "date": "2026-12-13",
+    "reason": "Prose repair: the priestess says the line as a question, replacing the false negation."
+  },
+  {
+    "id": "charcoal-yard",
+    "hash": "a3c1b2b742f9e785",
+    "date": "2026-12-13",
+    "reason": "Quoted-speech pass: Ada's line about the basket is quoted, and the girl is named as Ada's daughter."
   }
 ]

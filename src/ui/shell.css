@@ -1238,31 +1238,43 @@
   }
 }
 
+/* The cockpit header at 768: the date, place, purse and vitals wrap in a two-column
+   shape instead of running past the edge in one non-wrapping strip. The strip pushed
+   the vitals to x=774 on a 768 screen and printed the purse over the place name, so
+   neither could be read (UI review, U2). The date takes its own line, the place keeps
+   the left of the next one with the purse at its right, and the vitals take the line
+   under them. The weather is not shown here: the earlier 52rem rule hides it, and the
+   strip's own rule used to bring it back at 0.56rem. */
 @media (max-width: 52rem) {
   .game-atlas .sidebar .where {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    white-space: nowrap;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.1rem 0.6rem;
+    overflow: visible;
+    white-space: normal;
   }
-}
 
-@media (max-width: 52rem) {
-  .game-atlas .sidebar .where::-webkit-scrollbar {
-    display: none;
+  .game-atlas .sidebar .where .eyebrow {
+    grid-column: 1 / -1;
+    grid-row: 1;
   }
-}
 
-@media (max-width: 52rem) {
-  .game-atlas .sidebar .where .weather {
-    display: -webkit-box;
-    flex: 0 1 16rem;
+  .game-atlas .sidebar .where .place {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .game-atlas .sidebar .where .purse {
+    grid-column: 2;
+    grid-row: 2;
     margin: 0;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 1;
-    font-size: 0.56rem;
-    line-height: 1.35;
+  }
+
+  .game-atlas .sidebar .where .vitals {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin: 0;
   }
 }
 

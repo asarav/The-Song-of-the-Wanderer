@@ -6,7 +6,7 @@
   "start": "return",
   "nodes": {
     "return": {
-      "text": "Kore is in the wool rooms with the first count chalked on the wall and a fresh basket at her feet. \"You came back,\" she says. \"The first count was true in the morning. The morning is not the whole day.\"",
+      "text": "Kore is in the wool rooms with the first count chalked on the wall and a fresh basket at her feet. \"You came back,\" she says. \"The first count was true in the morning. Fleeces come in all day.\"",
       "beatArt": ["art.knossos.kore"],
       "choices": [
         {

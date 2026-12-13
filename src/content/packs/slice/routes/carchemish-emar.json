@@ -1,0 +1,161 @@
+{
+  "id": "route.carchemish-emar",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "The river road",
+  "kind": "road",
+  "from": "dest.carchemish",
+  "to": "dest.emar",
+  "risk": "low",
+  "distance": 14,
+  "segments": [
+    {
+      "id": "leg.carchemish-south-bank",
+      "name": "The south bank",
+      "kind": "road",
+      "days": 2,
+      "notes": "Downstream along the west bank, with the river on the left and barley stubble on the right."
+    },
+    {
+      "id": "leg.emar-approach-river",
+      "name": "The bend at Emar",
+      "kind": "road",
+      "days": 1,
+      "notes": "The road turns inland where the river bends west, and the tell of Emar shows above the orchards."
+    }
+  ],
+  "modes": [
+    {
+      "id": "mode.caravan",
+      "name": "Caravan",
+      "days": 3,
+      "pace": 4.5,
+      "baseCost": 5,
+      "capacity": 20,
+      "exertion": 2,
+      "hazardModifier": 0,
+      "description": "Join a donkey caravan on the river road. Slow, dusty, and scheduled by the water jars.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
+    },
+    {
+      "id": "mode.own-pace",
+      "name": "On your own pace",
+      "days": 5,
+      "pace": 3.1,
+      "baseCost": 2,
+      "capacity": 12,
+      "exertion": 3,
+      "hazardModifier": 0,
+      "description": "Walk it yourself. Villages are close and the water is close, but the days are yours to spend.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
+    },
+    {
+      "id": "mode.horse",
+      "name": "Horse",
+      "days": 2,
+      "pace": 6,
+      "baseCost": 8,
+      "capacity": 8,
+      "exertion": 2,
+      "hazardModifier": 2,
+      "description": "Ride the bank road. Fast, and hard on a horse in the heat.",
+      "supplies": {
+        "food": 1,
+        "water": 3
+      }
+    },
+    {
+      "id": "mode.boat",
+      "name": "Downstream boat",
+      "days": 1,
+      "pace": 9,
+      "baseCost": 4,
+      "capacity": 30,
+      "exertion": 1,
+      "hazardModifier": 1,
+      "description": "Take a loaded boat down with the current. The pilot knows the bars; the current does the work.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
+    }
+  ],
+  "services": [
+    {
+      "id": "service.carchemish.emar-boat",
+      "name": "The downstream boat",
+      "mode": "mode.boat",
+      "owner": {
+        "kind": "faction",
+        "id": "faction.carchemish.court"
+      },
+      "capacity": 30,
+      "fare": 4,
+      "every": 1,
+      "offset": 0,
+      "description": "A court boat leaves the landing at first light with sealed jars and a place for a passenger who pays the pilot."
+    }
+  ],
+  "encounters": [
+    {
+      "event": "evt.road.people.mule-train",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.people.driver-parcel",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.water.dry-well",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.toll.gate-clerk",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.ambush.rockslide",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.departure.road-short",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.departure.road-long",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.people.passing-messenger",
+      "weight": 0.06
+    }
+  ],
+  "encountersPerJourney": {
+    "min": 1,
+    "max": 2
+  },
+  "waypoints": [
+    {
+      "id": "way.carchemish-emar.bank-well",
+      "name": "The bank well",
+      "kind": "calm",
+      "afterDays": 1,
+      "geo": {
+        "lon": 38.02,
+        "lat": 36.72
+      },
+      "description": "A well and a thorn tree where the bank road bends, with room for a word and a change of watch."
+    }
+  ],
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The crossing, the court and the Hittite province are documented in general terms; the people and daily detail are authored."
+  }
+}

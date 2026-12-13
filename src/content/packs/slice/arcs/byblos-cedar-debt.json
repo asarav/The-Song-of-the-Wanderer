@@ -22,7 +22,10 @@
         ]
       },
       "once": true,
-      "next": ["settled", "refused"]
+      "next": ["settled", "refused"],
+      "window": {
+        "from": "1230-05-01"
+      }
     },
     {
       "id": "settled",
@@ -47,14 +50,14 @@
     {
       "id": "byblos-cedar-debt.resolved",
       "beat": "settled",
-      "text": "The count was made public and the road settled without a lie."
+      "text": "The two tallies were read out at the ford, the brother took the letter, and the cedar road kept its name."
     }
   ],
   "failureStates": [
     {
       "id": "byblos-cedar-debt.failed",
       "beat": "refused",
-      "text": "The traveler took the payment and let the false count travel."
+      "text": "Abiram paid the road's price in silver, and the false count went north beside the mule."
     }
   ],
   "provenance": {

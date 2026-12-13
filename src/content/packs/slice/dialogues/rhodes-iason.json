@@ -37,7 +37,7 @@
       ]
     },
     "account": {
-      "text": "He sets the coil down and draws the manifest from his belt. The bales are marked with a Cypriot hand, and the figure beside them is the figure an empty crate makes on the scale.\n\n\"A wet bale is a hole in the hold,\" he says. \"If the bales are dry, we sail with the wind. If they are wet, we leave them on the quay and the merchant can shout at the harbor.\"\n\nHe tests the strand again and waits.",
+      "text": "He sets the coil down and draws the manifest from his belt. The bales are marked with a Cypriot hand, and the weight written beside them is what an empty crate would weigh.\n\n\"A wet bale is dead weight,\" he says. \"If the bales are dry, we sail with the wind. If they are wet, we leave them on the quay and the merchant can shout at the harbor.\"\n\nHe tests the strand again and waits.",
       "choices": [
         {
           "id": "name-a-price",
@@ -97,7 +97,7 @@
             }
           ],
           "next": "close",
-          "outcome": "He tells you the two harbors share a list because neither will trust the other’s clerk."
+          "outcome": "\"The two harbors share a list because neither will trust the other’s clerk,\" he says."
         }
       ],
       "beatArt": ["art.rhodes.iason", "art.rhodes.yard", "art.rhodes.ropewalk"]

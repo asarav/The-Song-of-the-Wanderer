@@ -24,12 +24,16 @@
   "provenance": {
     "confidence": "strongly-supported",
     "sources": ["Late Bronze Age Levantine coastal polities, general"],
-    "notes": "A region for the slice: one harbor city and its sea road, not a political map."
+    "notes": "A region for the slice: one harbor city and its sea road, not a political map. Danger reads law 0.7 and wild 0.5: The Levantine coast: Ugarit and Byblos kept patrols and tolls on the sea and river roads, while the Orontes and Jordan valleys held lion and boar."
   },
   "geoBounds": {
     "west": 33.5,
     "south": 31,
     "east": 39.5,
     "north": 37.5
+  },
+  "danger": {
+    "law": 0.7,
+    "wild": 0.5
   }
 }

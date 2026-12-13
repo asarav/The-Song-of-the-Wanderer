@@ -4,7 +4,7 @@
   "contentVersion": 1,
   "kind": "storylet",
   "title": "Harbor",
-  "description": "A boatman offers to take a letter downriver for a shekel. He does not ask what is in it, which is either discretion or a price of its own.",
+  "description": "A boatman offers to take a letter downriver for a shekel and leaves the seal alone, which is either discretion or a price of its own.",
   "scope": {
     "destinations": ["dest.emar"]
   },

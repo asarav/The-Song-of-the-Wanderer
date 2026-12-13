@@ -1,0 +1,22 @@
+{
+  "id": "ambient.travel.carchemish-bank-camp",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "travel",
+  "cultures": ["culture.anatolia.hittite"],
+  "scope": {
+    "routes": ["route.carchemish-emar", "route.carchemish-hattusa"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["road", "road-camp"],
+  "text": "A caravan has stopped on the bank to let its animals drink, and a boy is holding two of them by the rope and looking at the water.",
+  "beatArt": ["art.travel.passenger"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 travel dossiers, general"],
+    "notes": "Roadside detail is authored for play; no specific event is claimed."
+  }
+}

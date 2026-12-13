@@ -7,13 +7,13 @@
   "scene": {
     "goal": "He writes the bay’s sails into a record that the palace reads each month.",
     "obstacle": "A ship has been entered twice under two names.",
-    "turn": "He shows the traveler both lines and asks which name is real.",
+    "turn": "He shows the traveler both lines after the landing officer has left and asks which name is real.",
     "stakes": "Echephron’s place at the record room, and whether the bay record survives the month.",
     "want": "bay-record"
   },
   "nodes": {
     "greet": {
-      "text": "The record room is cool and smells of cedar boxes. Echephron has three tablets open on the table and a fourth propped against a jar; he reads the same line twice, then looks at the door.\n\n\"A ship came in from Knossos this morning,\" he says. \"It is written twice: once under her master’s name, once under the name of a man who did not sail. **The bay record will show two ships** unless I find which name is real. You were at the landing. Tell me what you saw.\"",
+      "text": "The landing officer is still at the door, saying the second name belongs to the master’s brother. Echephron lets him finish, closes the door after him, and turns the tablets so their two entries face the room.\n\n“A ship came in from Knossos this morning,” he says. “It is written twice: once under her master’s name, once under the name of a man who did not sail. **The bay record will show two ships** unless I find which name is real. You were at the landing. Tell me what you saw.”",
       "beatArt": ["art.pylos.archive", "art.pylos.echephron"],
       "choices": [
         {
@@ -31,7 +31,7 @@
         {
           "id": "say-you-are-passing",
           "intent": "deflect",
-          "text": "Say you did not watch the landing.",
+          "text": "Say the landing went on without you.",
           "next": "close"
         }
       ]
@@ -97,7 +97,7 @@
             }
           ],
           "next": "close",
-          "outcome": "He tells you the palace reads the bay record at the month’s end."
+          "outcome": "\"The palace reads the bay record at the month’s end,\" he says."
         }
       ],
       "beatArt": ["art.pylos.echephron", "art.pylos.landing", "art.pylos.archive"]

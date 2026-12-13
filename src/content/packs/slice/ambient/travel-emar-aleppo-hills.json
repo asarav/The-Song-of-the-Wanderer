@@ -12,7 +12,7 @@
   },
   "weight": 1,
   "tags": ["travel", "inland"],
-  "text": "The hills are dry and pale, and the road goes around them rather than over. A boy says he has seen Aleppo from the top, and nobody believes him.",
+  "text": "The hills are dry and pale, and the road goes around them rather than over. A boy says, \"I have seen Aleppo from the top.\" Nobody believes him.",
   "beatArt": ["art.land.levant"],
   "provenance": {
     "confidence": "plausible",

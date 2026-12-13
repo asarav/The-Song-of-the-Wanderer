@@ -27,7 +27,7 @@
   "nodes": {
     "greet": {
       "beatArt": ["art.ugarit.belet-doorway"],
-      "text": "She stops singing when your shadow falls across the threshold. The temple is cold and the lamps are low. \"If you have come to look, look from the doorway. If you have come to buy, the oil is behind me. The goddess needs the lamp lit more than she needs your silver.\" She does not turn around. \"The steward wants a copy of the line. A copy is not a singing.\"",
+      "text": "She stops singing when your shadow falls across the threshold. The temple is cold and the lamps are low. \"If you have come to look, look from the doorway. If you have come to buy, the oil is behind me. The goddess needs the lamp lit more than she needs your silver.\" Her back stays to you. \"The steward wants a copy of the line. A copy is not a singing.\"",
       "choices": [
         {
           "text": "What are you singing?",
@@ -75,7 +75,7 @@
           "outcome": "You hand over the olive oil. Six shekels weigh in your hand."
         },
         {
-          "text": "I will answer to the name this city gives me.",
+          "text": "I came to look. And I will answer to the name this city gives me.",
           "effects": [
             {
               "takeStance": {
@@ -94,15 +94,15 @@
           "next": null,
           "id": "carry-it-as-a-duty",
           "intent": "reveal",
-          "outcome": "Belet hears the words and sets the lamp where you can see it."
+          "outcome": "She hears the words and sets the lamp where you can see it."
         },
         {
-          "text": "I am a traveler. The lamp does not name me.",
+          "text": "I came to look, not to be named by a lamp.",
           "effects": [
             {
               "takeStance": {
                 "stance": "rejected",
-                "reason": "In Belet's temple you said the lamp does not get to name you."
+                "reason": "In Belet's temple you refused to let the lamp name you."
               }
             },
             {
@@ -119,7 +119,7 @@
           "outcome": "She lets the words stand and turns back to the hymn."
         },
         {
-          "text": "Tell me what the temple means by a name.",
+          "text": "I came to look. Tell me what the temple means by a name.",
           "effects": [
             {
               "takeStance": {
@@ -131,15 +131,15 @@
           "next": null,
           "id": "teach-me-and-i-will-test",
           "intent": "probe",
-          "outcome": "She considers the question and does not answer it for you."
+          "outcome": "She considers the question and leaves the answer to you."
         },
         {
-          "text": "I do not know yet.",
+          "text": "I came to look. The answer comes later.",
           "effects": [
             {
               "takeStance": {
                 "stance": "undecided",
-                "reason": "In Belet's temple you said you did not know yet."
+                "reason": "In Belet's temple you had no answer yet."
               }
             }
           ],
@@ -159,7 +159,7 @@
     },
     "again-hymn": {
       "beatArt": ["art.ugarit.belet-cloth"],
-      "text": "\"You again.\" She is folding the same cloth along the same crease. \"I have not found another verse, if that is what you came for. I have found three versions of the same line and none of them sing.\"",
+      "text": "\"You again.\" She is folding the same cloth along the same crease. \"I have not found another verse, if that is what you came for. I have found three versions of the same line and none of them can be sung.\"",
       "choices": [
         {
           "text": "It is still only a name.",
@@ -265,7 +265,7 @@
     },
     "after-mystery": {
       "beatArt": ["art.ugarit.belet-threshold", "art.ugarit.belet-lamp"],
-      "text": "She does not sing now. The doorway is the same and the stillness in it is not.\n\n\"You came back. Good. I have stopped singing it at strangers, and the temple has noticed.\" She looks at the lamp. \"They have asked me to sing the palace version at the feast — **the third evening after the next market**. The short one.\"",
+      "text": "The court is quiet now. The doorway is the same and the stillness in it is not.\n\n\"You came back. Good. I have stopped singing it at strangers, and the temple has noticed.\" She looks at the lamp. \"They have asked me to sing the palace version at the feast — **the third evening after the next market**. The short one.\"",
       "choices": [
         {
           "text": "Ask what changed.",
@@ -334,6 +334,13 @@
           "next": null,
           "id": "leave-her-the-silence",
           "intent": "deflect"
+        },
+        {
+          "id": "ask-what-the-cup-was",
+          "intent": "probe",
+          "text": "Ask what the cup was for.",
+          "next": null,
+          "outcome": "\"A guest cup,\" she says, and leaves it at that."
         }
       ]
     },
@@ -346,6 +353,13 @@
           "next": null,
           "id": "concede-the-point",
           "intent": "reveal"
+        },
+        {
+          "id": "ask-about-the-sister",
+          "intent": "probe",
+          "text": "Ask about the sister.",
+          "next": null,
+          "outcome": "She tells you one thing about her and stops."
         }
       ]
     },
@@ -358,6 +372,13 @@
           "next": null,
           "id": "take-the-silver",
           "intent": "reveal"
+        },
+        {
+          "id": "ask-why-the-goddess-will-not-notice",
+          "intent": "probe",
+          "text": "Ask what the goddess does notice.",
+          "next": null,
+          "outcome": "\"The lamps,\" she says, and nothing else."
         }
       ]
     }

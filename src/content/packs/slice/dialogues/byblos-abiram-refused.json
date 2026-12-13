@@ -6,25 +6,25 @@
   "start": "close",
   "nodes": {
     "close": {
-      "text": "The purse is spent before Kadesh. The lie goes north with the mule, and the name on the tally is still Abiram’s, which is the only part of the bargain he cared about.",
+      "text": "You leave Byblos with an empty purse and a name Abiram can still use. The road north runs beside the sea for a while, and then it turns inland.",
       "choices": [
         {
           "id": "carry-it",
           "intent": "reveal",
-          "text": "Carry the day with you.",
+          "text": "Count what is left in the purse.",
           "effects": [
             {
               "flag": "abiram.arc-closed"
             }
           ],
           "next": "after",
-          "outcome": "You carry the day with you."
+          "outcome": "You count it twice and get the same number."
         }
       ],
-      "beatArt": ["art.cyprus.inn-interior"]
+      "beatArt": ["art.byblos.abiram"]
     },
     "after": {
-      "text": "You leave Byblos with an empty purse and a name Abiram can still use. The road north runs beside the sea for a while, and then it does not.",
+      "text": "The lie goes north beside the mule, and the tally that carries it is not yours.",
       "choices": [
         {
           "id": "let-the-day-close",
@@ -33,7 +33,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.land.levant"]
+      "beatArt": ["art.byblos.harbour"]
     }
   },
   "provenance": {

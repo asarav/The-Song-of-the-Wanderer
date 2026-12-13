@@ -91,7 +91,7 @@
     },
     "advice-brother": {
       "beatArt": ["art.cyprus.shipti-shelf-seal", "art.cyprus.shipti-pour"],
-      "text": "\"My brother is in Ugarit. Three years of a debt, and one letter short of being a stranger.\" She does not stop mending. \"He works the harbor. Tell him I have not forgiven him, and that I have not sold the loom. He will know which of those to answer.\"\n\nShe holds the net up, looks at it a moment longer than it needs, and puts it down.",
+      "text": "\"My brother is in Ugarit. Three years of a debt, and one letter short of being a stranger.\" The needle keeps going. \"He works the harbor. Tell him I have not forgiven him, and that I have not sold the loom. He will know which of those to answer.\"\n\nShe holds the net up, looks at it a moment longer than it needs, and puts it down.",
       "choices": [
         {
           "id": "counsel-again-brother",
@@ -128,7 +128,7 @@
     },
     "courtyard": {
       "beatArt": ["art.cyprus.shipti-mend-net", "art.cyprus.shipti-stools"],
-      "text": "The courtyard is empty except for Shipti, who is mending a net she does not own and listening to everything.\n\n\"The yard is honest and the harbor is not. I said that already, did I?\" She does not look up. \"Sit. The bench is free, and the wine is not, but the morning has been kind and it is early.\"",
+      "text": "The courtyard is empty except for Shipti, who is mending a borrowed net and listening to everything.\n\n\"The yard is honest and the harbor is not. I said that already, did I?\" She stays with her work. \"Sit. The bench is free, and the wine is not, but the morning has been kind and it is early.\"",
       "choices": [
         {
           "text": "Who buys copper here?",
@@ -243,7 +243,7 @@
     },
     "again-left": {
       "beatArt": ["art.cyprus.shipti-net-lap"],
-      "text": "\"The letter is still on the shelf, face down, where you left it.\" She does not look up from the net. \"I am not its keeper, and I am not yours.\" The net comes through her hands, and she finds a seam she has already mended. \"But if you leave it another month, someone will decide it is mine.\"",
+      "text": "\"The letter is still on the shelf, face down, where you left it.\" The net takes all of her hands. \"I am not its keeper, and I am not yours.\" The net comes through her hands, and she finds a seam she has already mended. \"But if you leave it another month, someone will decide it is mine.\"",
       "choices": [
         {
           "text": "I have changed my mind about the letter.",
@@ -309,7 +309,7 @@
     },
     "read": {
       "beatArt": ["art.cyprus.shipti-sealed", "art.cyprus.shipti-net-idle"],
-      "text": "The seal is Ugarit's. The hand is Hannu's, and the signs are cramped. He wrote quickly. It says: come back. It does not say why.\n\nShipti has already turned back to the net, but her hands have stopped moving. \"If it is about my brother,\" she says, \"do not tell me yet. Tell me after I have had something to drink.\"",
+      "text": "The seal is Ugarit's. The hand is Hannu's, and the signs are cramped. He wrote quickly. It says: come back. The reason stays off the tablet.\n\nShipti has already turned back to the net, but her hands have stopped moving. \"If it is about my brother,\" she says, \"do not tell me yet. Tell me after I have had something to drink.\"",
       "choices": [
         {
           "text": "Put it inside your tunic.",
@@ -411,7 +411,7 @@
     },
     "quiet": {
       "beatArt": ["art.cyprus.shipti-pour"],
-      "text": "She pours something that is not water and does not charge you for it, and the two of you listen to the yard until the light goes. Once, when a door bangs, she says a name under her breath, and does not repeat it.",
+      "text": "She pours something that is not water and asks nothing for it, and the two of you listen to the yard until the light goes. Once, when a door bangs, she says a name under her breath, and lets it go.",
       "choices": [
         {
           "text": "Go to bed.",

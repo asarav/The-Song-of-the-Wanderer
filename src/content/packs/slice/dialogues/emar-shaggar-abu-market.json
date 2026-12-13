@@ -110,7 +110,7 @@
       ]
     },
     "wool": {
-      "text": "\"Four shekels for a measure of the good weave. I will take your silver and give you a witness line.\" He sets one thumb on the pan. \"If you want it on credit, the price is the same and the name is not. Credit is a name the elders can read.\"\n\nHe leaves the pan where it is; the next word will be either silver or a name.",
+      "text": "\"Four shekels for a measure of the good weave. I will take your silver and write the sale, with a witness’s name beside it.\" He sets one thumb on the pan. \"If you want it on credit, the price is the same and the name is not. Credit is a name the elders can read.\"\n\nHe leaves the pan where it is; the next word will be either silver or a name.",
       "beatArt": ["art.emar.shaggar-abu", "art.emar.market"],
       "choices": [
         {
@@ -288,7 +288,7 @@
       "resolves": "promise.emar.wool-credit"
     },
     "advice-late": {
-      "text": "\"Then I read the line to the elders, and they decide whether your name is worth more than the cloth.\" He does not soften it. \"Pay it before the feast and the reading never happens.\"",
+      "text": "\"Then I read the line to the elders, and they decide whether your name is worth more than the cloth.\" He says it as it is. \"Pay it before the feast and the reading never happens.\"",
       "beatArt": ["art.emar.shaggar-abu"],
       "choices": [
         {
@@ -353,7 +353,7 @@
       "beatArt": ["art.emar.shaggar-abu", "art.emar.market"]
     },
     "courier-tablet": {
-      "text": "He does not ask how you came by it. He counts the courier's fee out of a bowl under the table, sets the tablet face down where the boy can reach it, and says: \"The merchants pay for a word to arrive. They do not pay for the man who carries it.\"",
+      "text": "He takes the tablet as it comes. He counts the courier's fee out of a bowl under the table, sets the tablet face down where the boy can reach it, and says: \"The merchants pay for a word to arrive. The pay is for the tablet, not the man.\"",
       "beatArt": ["art.travel.master-pays"],
       "choices": [
         {

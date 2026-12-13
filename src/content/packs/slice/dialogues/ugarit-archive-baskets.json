@@ -44,7 +44,7 @@
       "beatArt": ["art.ugarit.yada"],
       "choices": [
         {
-          "text": "Ask about the basket from the north.",
+          "text": "Ask about the tied basket on the shelf.",
           "next": "north",
           "id": "ask-about-the-north",
           "intent": "probe"

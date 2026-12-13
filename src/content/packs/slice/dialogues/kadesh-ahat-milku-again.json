@@ -12,7 +12,7 @@
         {
           "id": "carry-forward",
           "intent": "reveal",
-          "text": "Carry the first count into the new crossing.",
+          "text": "Cross now, at the new water line.",
           "next": null
         },
         {

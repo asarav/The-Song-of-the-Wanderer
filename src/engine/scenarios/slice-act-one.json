@@ -5,6 +5,9 @@
   "start": {
     "date": "1230-04-01",
     "location": "dest.ugarit",
+    "flags": {
+      "act1.seen.dying-man": true
+    },
     "money": 120,
     "capacity": 20,
     "languages": {

@@ -1,0 +1,35 @@
+{
+  "id": "evt.carchemish.market-talk",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The timber market",
+  "description": "A load of cedar is counted against a sale made two days ago, and the two counts sit apart. The buyer wants the smaller number written down.",
+  "scope": {
+    "destinations": ["dest.carchemish"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "carchemish.seen.market-talk"
+        }
+      }
+    ]
+  },
+  "priority": 15,
+  "major": false,
+  "pool": "market",
+  "tags": ["market"],
+  "cooldownDays": 4,
+  "effects": [
+    {
+      "flag": "carchemish.seen.market-talk"
+    }
+  ],
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The crossing, the court and the Hittite province are documented in general terms; the people and daily detail are authored."
+  }
+}

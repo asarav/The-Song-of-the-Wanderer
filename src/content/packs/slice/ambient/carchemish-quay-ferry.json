@@ -1,0 +1,22 @@
+{
+  "id": "ambient.carchemish.day.quay-ferry",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "day",
+  "cultures": ["culture.anatolia.hittite"],
+  "scope": {
+    "destinations": ["dest.carchemish"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["day", "carchemish"],
+  "text": "The ferry goes over loaded with a cart and comes back with two men and a dog, and the pilot keeps his eyes on the far bank.",
+  "beatArt": ["art.carchemish.landing"],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Euphrates crossing at Carchemish, general"],
+    "notes": "Daily detail and people are invented; the setting is documented."
+  }
+}

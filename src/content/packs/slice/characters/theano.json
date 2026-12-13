@@ -1,0 +1,37 @@
+{
+  "id": "char.mycena.theano",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Theano",
+  "pronunciation": "theh-AH-no",
+  "culture": "culture.aegean.palace",
+  "languages": ["lang.mycenean-greek"],
+  "home": "dest.mycena",
+  "tier": "local",
+  "roles": ["the grandmother", "Alkmene's mother"],
+  "ties": [
+    {
+      "character": "char.mycena.alkemene",
+      "kind": "kin"
+    }
+  ],
+  "presence": ["dest.mycena"],
+  "appearances": ["dlg.act1.door", "dlg.act1.borrowed-life", "dlg.act1.season"],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented grandmother of the Act I main thread. Her dying is authored for the season turn of M9j; no dated event is claimed. She is not the palace weaving mistress named as a planned brief in docs/design/dossiers/mycena.md §9, who stays unauthored."
+  },
+  "appearance": "An old woman lying propped on a low bed, white hair in one thin braid, a heavy wool cloak folded over her shoulders and closed with a bone pin, her hands at rest on the wool. A small clay lamp stands on the stool beside the bed, and a bowl of water is set where she can reach it.",
+  "art": "art.mycena.theano",
+  "wants": [
+    {
+      "id": "grandson-home",
+      "text": "Her grandson at the door before she dies",
+      "stake": "Dying with the house whole",
+      "scene": "dlg.act1.borrowed-life"
+    }
+  ],
+  "fears": ["that the yard will count the house and find no son in it"],
+  "dialogue": "dlg.act1.borrowed-life"
+}

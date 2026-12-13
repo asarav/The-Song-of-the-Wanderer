@@ -21,6 +21,7 @@ in this list wins.
 | Act dates, story time and skips                     | `act-clock.md`                   |
 | Act promises, shapes and the thematic spine         | `03-acts.md`                     |
 | Rules an act obeys, main threads, war outcomes      | `threads-and-climaxes.md`        |
+| Rules a line obeys                                  | `writing-guardrails.md`          |
 | Act I wants, costs, unknowns, rulers and references | `act-one-dossier.md`             |
 | Places, landscapes and what people live on          | `05-the-world-in-1230.md`        |
 | Cast wants, pressures and through-lines             | `cast-threads.md`, `characters/` |
@@ -64,6 +65,8 @@ in this list wins.
 - `afflictions-and-road-hazards.md` — what can go wrong on the road, and how it reads.
 - `contracts.md` — the six slice contracts, their parties and the merchant/palace tension.
 - `clarity-rubric.md` — the seven rules a scene has to pass before a reader sees it.
+- `writing-guardrails.md` — the rules our design added: no ledger framing, history does not
+  bend, short Act I lines, earned access, one voice, and the four proof lines on a scene card.
 - `copy-review.md` — the editorial pass: economy, AI-slop shapes, scene contracts and the forest/tree review pipeline.
 - `difficulty.md` — the numbers a scene may lean on without retuning the slice.
 

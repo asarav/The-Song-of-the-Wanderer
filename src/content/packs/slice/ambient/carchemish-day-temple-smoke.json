@@ -1,0 +1,22 @@
+{
+  "id": "ambient.carchemish.day.temple-smoke",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "day",
+  "cultures": ["culture.anatolia.hittite"],
+  "scope": {
+    "destinations": ["dest.carchemish"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["day", "carchemish"],
+  "text": "Smoke goes up from the temple courtyard and bends east, and a woman at the door says, \"It will rain before the crossing closes.\"",
+  "beatArt": ["art.carchemish.temple"],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Euphrates crossing at Carchemish, general"],
+    "notes": "Daily detail is invented; the setting is documented."
+  }
+}

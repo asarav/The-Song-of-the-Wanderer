@@ -4,7 +4,7 @@
   "contentVersion": 1,
   "kind": "storylet",
   "title": "A town that keeps its rooms",
-  "description": "The palace does not present a face. It goes on, room into storeroom into court, and the oil jars in the dark are counted by a woman who does not look up when your shadow crosses the doorway.",
+  "description": "The palace keeps its face to itself. It goes on, room into storeroom into court, and the oil jars in the dark are counted by a woman whose eyes stay on the jars when your shadow crosses the doorway.",
   "scope": {
     "destinations": ["dest.knossos"]
   },

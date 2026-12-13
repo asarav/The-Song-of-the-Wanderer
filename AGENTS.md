@@ -68,7 +68,7 @@ Do not read the whole specification. It is 2,000 lines; grep the section you nee
 **Start**
 
 1. Read the top of `docs/STATUS.md` (phase, active task, health, blockers).
-2. Open the active milestone file, currently `docs/milestones/M9i-foundation-hardening.md`.
+2. Open the active milestone file, currently `docs/milestones/M10-egypt.md`.
 3. Read only the docs that task touches:
    - engine / state / saves → `docs/ARCHITECTURE.md`, `docs/DATA_MODEL.md` §1–4, §14
    - time/events/rumors → `docs/WORLD_MODEL.md`, `docs/DATA_MODEL.md` §7, §13

@@ -1,0 +1,13 @@
+{
+  "id": "journal.carchemish.ferry",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The crossing",
+  "text": "The pilot took one shekel and steered with the current instead of against it. She said, \"The water is mine and the crossing is the court's. That is the whole arrangement.\"",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Euphrates crossing at Carchemish, general"],
+    "notes": "Daily detail and people are invented; the setting is documented."
+  },
+  "beatArt": ["art.carchemish.landing"]
+}

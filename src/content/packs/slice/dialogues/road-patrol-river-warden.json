@@ -23,7 +23,7 @@
         {
           "id": "name-the-wardens-man",
           "intent": "reveal",
-          "text": "Name the warden's man who crossed you before.",
+          "text": "Name the patrol officer you dealt with before.",
           "effects": [
             {
               "flag": "patrol.known-name"

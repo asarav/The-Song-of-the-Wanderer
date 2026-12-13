@@ -8,7 +8,7 @@
   "conditions": { "all": [] },
   "weight": 1,
   "tags": ["stars", "omens"],
-  "text": "The sky is clear and the sea is black. A fisherman says the star low over the water is the one that brings the wind. He says it without looking up.",
+  "text": "The sky is clear and the sea is black. A fisherman says, \"The star low over the water is the one that brings the wind.\" He says it without looking up.",
   "beatArt": ["art.cyprus.night"],
   "provenance": {
     "confidence": "plausible",

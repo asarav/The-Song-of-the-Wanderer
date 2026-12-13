@@ -11,6 +11,10 @@
   },
   "commands": [
     {
+      "type": "advanceTime",
+      "days": 1
+    },
+    {
       "type": "chooseChoice",
       "choiceId": "leave-the-names",
       "dialogue": "dlg.act1.curtain",

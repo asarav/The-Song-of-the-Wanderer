@@ -292,7 +292,7 @@ world changes and the road does not, the phase work is not finished.
 | Storylets, conditions, scopes, cooldowns        | Leg decks use the same event shape; no new encounter entity          |
 | Situations and the five families                | Road encounters use the same grammar and exit rule                   |
 | Health, food, water, goods, prices              | One health bar; supplies counted in days and spent at leg boundaries |
-| Contracts, promises, obligations, arcs, journal | A derived Thread ledger gives one view over them                     |
+| Contracts, promises, obligations, arcs, journal | A derived Thread map gives one view over them                        |
 | Phases, rumours, faction standing               | They select and alter road events                                    |
 | Dialogue graph                                  | Topic hubs with return choices; no terminal probes                   |
 

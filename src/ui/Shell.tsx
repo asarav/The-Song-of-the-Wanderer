@@ -314,7 +314,7 @@ export function FirstSteps() {
       'Buy here, sell there. Gain compares the sale with what you paid; language changes the bargain, not whether you can trade.'
   } else if (screen === 'map' && place?.kind === 'harbour') {
     hint = state.knowledge.knownRoutes.length
-      ? 'Choose a crossing from the harbor card. The fare and the first leg’s health are spent when you sail; food and water are spent as each leg of the journey ends.'
+      ? 'Open the roads you know and choose a crossing. The fare and the first leg’s health are spent when you sail; food and water are spent as each leg of the journey ends.'
       : 'Ask the harbor master about a crossing. You need to know a route before the map offers it.'
   } else if (screen === 'map' && place) {
     hint =

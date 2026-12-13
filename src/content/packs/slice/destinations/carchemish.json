@@ -1,0 +1,365 @@
+{
+  "id": "dest.carchemish",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Carchemish",
+  "kind": "city",
+  "size": "large",
+  "art": "art.carchemish.hero",
+  "beatArt": ["art.carchemish.hero"],
+  "region": "region.levant",
+  "intro": "Carchemish stands at the great crossing of the Euphrates, where the road from the Syrian steppe meets the road up to the Hittite plateau. The river is wide here and slow, and everything that crosses it pays the court twice: once to come in and once to go out.",
+  "cultures": ["culture.anatolia.hittite"],
+  "waterAccess": {
+    "kind": "river",
+    "name": "the Euphrates"
+  },
+  "languages": ["lang.hittite", "lang.akkadian"],
+  "currency": "currency.silver-levant",
+  "mapPosition": {
+    "x": 35,
+    "y": 34.726190476190474
+  },
+  "geo": {
+    "lon": 38,
+    "lat": 36.83
+  },
+  "localMap": {
+    "water": {
+      "kind": "river",
+      "name": "The Euphrates",
+      "shape": [
+        {
+          "x": 0,
+          "y": 74
+        },
+        {
+          "x": 20,
+          "y": 76
+        },
+        {
+          "x": 40,
+          "y": 79
+        },
+        {
+          "x": 62,
+          "y": 77
+        },
+        {
+          "x": 84,
+          "y": 81
+        },
+        {
+          "x": 106,
+          "y": 78
+        },
+        {
+          "x": 128,
+          "y": 82
+        },
+        {
+          "x": 150,
+          "y": 79
+        },
+        {
+          "x": 150,
+          "y": 100
+        },
+        {
+          "x": 0,
+          "y": 100
+        }
+      ]
+    }
+  },
+  "localPlan": {
+    "note": "The city on the west bank, its landing below the wall and the citadel above the crossing.",
+    "wall": [
+      {
+        "x": 16,
+        "y": 58
+      },
+      {
+        "x": 18,
+        "y": 38
+      },
+      {
+        "x": 30,
+        "y": 22
+      },
+      {
+        "x": 48,
+        "y": 14
+      },
+      {
+        "x": 66,
+        "y": 18
+      },
+      {
+        "x": 80,
+        "y": 30
+      },
+      {
+        "x": 84,
+        "y": 48
+      },
+      {
+        "x": 76,
+        "y": 64
+      },
+      {
+        "x": 58,
+        "y": 70
+      },
+      {
+        "x": 38,
+        "y": 68
+      },
+      {
+        "x": 22,
+        "y": 64
+      }
+    ],
+    "citadel": [
+      {
+        "x": 30,
+        "y": 26
+      },
+      {
+        "x": 46,
+        "y": 22
+      },
+      {
+        "x": 62,
+        "y": 26
+      },
+      {
+        "x": 68,
+        "y": 36
+      },
+      {
+        "x": 58,
+        "y": 44
+      },
+      {
+        "x": 40,
+        "y": 42
+      },
+      {
+        "x": 30,
+        "y": 34
+      }
+    ],
+    "mole": [
+      {
+        "x": 54,
+        "y": 84
+      },
+      {
+        "x": 70,
+        "y": 80
+      },
+      {
+        "x": 86,
+        "y": 84
+      }
+    ],
+    "streets": [
+      [
+        {
+          "x": 48,
+          "y": 66
+        },
+        {
+          "x": 40,
+          "y": 58
+        },
+        {
+          "x": 32,
+          "y": 50
+        },
+        {
+          "x": 34,
+          "y": 38
+        }
+      ],
+      [
+        {
+          "x": 48,
+          "y": 66
+        },
+        {
+          "x": 60,
+          "y": 58
+        },
+        {
+          "x": 70,
+          "y": 46
+        },
+        {
+          "x": 62,
+          "y": 34
+        }
+      ],
+      [
+        {
+          "x": 32,
+          "y": 50
+        },
+        {
+          "x": 52,
+          "y": 52
+        },
+        {
+          "x": 70,
+          "y": 46
+        }
+      ]
+    ]
+  },
+  "institutions": ["faction.carchemish.court"],
+  "cast": ["char.carchemish.zida", "char.carchemish.tiwata"],
+  "places": [
+    {
+      "id": "act.carchemish.gate",
+      "art": "art.carchemish.gate",
+      "mapPosition": {
+        "x": 48,
+        "y": 66
+      },
+      "name": "The river gate",
+      "kind": "quarter",
+      "description": "A clerk, a writing board, and a guard who counts bales with a rod and believes no story about the road.",
+      "actions": [],
+      "cast": ["char.carchemish.zida"]
+    },
+    {
+      "id": "act.carchemish.landing",
+      "art": "art.carchemish.landing",
+      "mapPosition": {
+        "x": 62,
+        "y": 82
+      },
+      "name": "The landing",
+      "kind": "harbour",
+      "description": "Ferries, rafts and a court boat, with a pilot who knows the bars and charges for the knowledge.",
+      "actions": [],
+      "cast": ["char.carchemish.tiwata"]
+    },
+    {
+      "id": "act.carchemish.market",
+      "art": "art.carchemish.market",
+      "mapPosition": {
+        "x": 34,
+        "y": 48
+      },
+      "name": "The market",
+      "kind": "market",
+      "description": "Cedar from the hills, grain from the plain, tin going up and copper coming down. The court takes a share of every sale it can see.",
+      "actions": ["trade"],
+      "cast": []
+    },
+    {
+      "id": "act.carchemish.citadel",
+      "art": "art.carchemish.citadel",
+      "mapPosition": {
+        "x": 48,
+        "y": 32
+      },
+      "name": "The citadel",
+      "kind": "quarter",
+      "description": "The king's son holds court here for the Hittite king, hears appeals from Emar and keeps the register of the crossing.",
+      "actions": [],
+      "cast": []
+    },
+    {
+      "id": "act.carchemish.temple",
+      "art": "art.carchemish.temple",
+      "mapPosition": {
+        "x": 66,
+        "y": 40
+      },
+      "name": "The temple of the storm god",
+      "kind": "temple",
+      "description": "A courtyard, a standing stone and a fire that is kept by people who are paid in grain.",
+      "actions": [],
+      "cast": []
+    }
+  ],
+  "market": {
+    "priceModifier": 1,
+    "goods": [
+      {
+        "item": "good.cedar",
+        "basePrice": 10,
+        "stock": 10
+      },
+      {
+        "item": "good.grain",
+        "basePrice": 4,
+        "stock": 26
+      },
+      {
+        "item": "good.olive-oil",
+        "basePrice": 7,
+        "stock": 8
+      },
+      {
+        "item": "good.wine",
+        "basePrice": 10,
+        "stock": 6
+      },
+      {
+        "item": "good.textile",
+        "basePrice": 8,
+        "stock": 12
+      },
+      {
+        "item": "good.copper",
+        "basePrice": 14,
+        "stock": 5
+      },
+      {
+        "item": "good.tin",
+        "basePrice": 18,
+        "stock": 4
+      },
+      {
+        "item": "good.pottery",
+        "basePrice": 3,
+        "stock": 14
+      }
+    ]
+  },
+  "day": {
+    "art": "art.land.levant",
+    "events": [
+      {
+        "event": "evt.carchemish.day-load-count",
+        "weight": 1
+      },
+      {
+        "event": "evt.carchemish.day-crossing-queue",
+        "weight": 1
+      }
+    ]
+  },
+  "night": {
+    "art": "art.emar.night",
+    "text": "The river is a broad darkness with clay lamps on it. The gate is shut, the market is empty, and one lamp still burns behind the citadel gate.",
+    "events": [
+      {
+        "event": "evt.carchemish.night-register-late",
+        "weight": 1
+      }
+    ],
+    "beatArt": ["art.emar.night"]
+  },
+  "routes": ["route.carchemish-emar", "route.carchemish-hattusa"],
+  "onArrival": "The gate clerk looks at your load before he looks at you, and asks which side of the river you came from.",
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The crossing, the court and the Hittite province are documented in general terms; the people and daily detail are authored."
+  }
+}

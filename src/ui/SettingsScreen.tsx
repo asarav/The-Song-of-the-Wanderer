@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { placeName } from '@engine/content'
 import { formatDisplayDate } from '@engine/time'
 import { useGameStore } from '@store/gameStore'
-import { NameToneControl, TextSizeControl } from './ComfortControls'
+import { NameToneControl, VolumeControl } from './ComfortControls'
 import { shekels } from './units'
 
 // --- settings surface ---
@@ -17,11 +17,19 @@ export function Settings() {
         change the world.
       </p>
 
-      <TextSizeControl />
       <NameToneControl />
       <p className="note">
         Color names sets places in bronze and people in ink-blue wherever they are named in the
         prose. Turn it off for plain text.
+      </p>
+
+      <h3>Sound</h3>
+      <VolumeControl channel="music" />
+      <VolumeControl channel="ambience" />
+      <p className="note">
+        Music belongs to the place and the hour: every stop and every night has its own named piece.
+        Ambience is the room you stand in. Set them apart if you would rather hear one than the
+        other. The sound toggle at the corner mutes both.
       </p>
 
       <h3>Play</h3>
@@ -85,10 +93,6 @@ function JourneyControls() {
         <div>
           <dt>Deeds</dt>
           <dd>{deeds}</dd>
-        </div>
-        <div>
-          <dt>Autosave</dt>
-          <dd>after every action</dd>
         </div>
         {/* The seed is the one string a player may want to copy: it is how a run is
             shared. The page takes no text selection, so this line opts back in

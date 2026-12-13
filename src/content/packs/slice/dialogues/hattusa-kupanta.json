@@ -13,7 +13,7 @@
   },
   "nodes": {
     "greet": {
-      "text": "The tablet house smells of wet clay and cold stone. Kupanta holds a drying tablet flat in both hands while a boy wipes the board beneath it; he checks the same line twice before he looks up.\n\n\"The treaty was corrected once in the spring,\" he says. \"It was corrected again this morning. **The second hand changed who feeds the border garrison**. You are not from this room. Hear the line before the court does.\"",
+      "text": "The tablet house is empty except for a boy holding the lamp. Kupanta finishes the line he is copying, sends the boy out with the lamp, and turns the tablet face down before he says anything.\n\n“The treaty was corrected once in the spring,” he says. “It was corrected again this morning. **The second correction changed who feeds the border garrison**. You are not from this room. Hear the line before the court does.”",
       "beatArt": ["art.hattusa.archive", "art.hattusa.kupanta"],
       "choices": [
         {
@@ -37,7 +37,7 @@
       ]
     },
     "account": {
-      "text": "He sets the tablet on a wooden frame and turns it toward the lamp. The first correction gave the garrison’s barley to a town on the border; the second gives it back to the crown.\n\n\"I can copy the second line,\" he says. \"I cannot make the first line disappear. If you read it aloud before the court, the room will hear which version the tablet house sent.\"\n\nHis hand has gone still on the tablet. He turns it once and does not write.",
+      "text": "He sets the tablet on a wooden frame and turns it toward the lamp. The first correction gave the garrison’s barley to a town on the border; the second gives it back to the crown.\n\n\"I can copy the second line,\" he says. \"I cannot make the first line disappear. If you read it aloud before the court, the room will hear which version the tablet house sent.\"\n\nHis hand has gone still on the tablet. He turns it once and keeps the stylus in his fingers.",
       "choices": [
         {
           "id": "name-a-price",
@@ -108,7 +108,7 @@
         {
           "id": "ask-about-the-road-tongue",
           "intent": "probe",
-          "text": "Ask why Akkadian is the road tongue here.",
+          "text": "Ask why the road’s business is written in Akkadian.",
           "effects": [
             {
               "knowledge": {
@@ -119,7 +119,7 @@
             }
           ],
           "next": "close",
-          "outcome": "He tells you Akkadian is the tongue a Hittite order travels in."
+          "outcome": "\"Akkadian is the tongue a Hittite order travels in,\" he says."
         }
       ],
       "beatArt": ["art.hattusa.kupanta", "art.hattusa.court", "art.hattusa.archive"]

@@ -4,12 +4,13 @@
 Egypt: one supply owner, one owner per UI surface, honest contract documents,
 strictness and accessibility enforced, and a save chain tested at every hop.
 **Depends on:** M9d–M9h. **Feeds:** M10, the region waves, and every later gate.
-**Status:** active · 2026-12-08.
+**Status:** closed · 2026-12-08. M9i-T01–T06 landed; the evidence is in `docs/STATUS.md`.
 
 This milestone exists because the Plan v12 work is green but the handoff is not
 yet 10/10: the source is uncommitted, `App.tsx` still owns every surface, and
 the route/travel documents describe retired mechanics. It is deliberately a
-foundation milestone, not content. M10 is blocked until its exit criteria pass.
+foundation milestone, not content. M10 was blocked until its exit criteria passed; it closed on
+2026-12-08.
 
 ## Tasks
 
@@ -167,5 +168,7 @@ foundation milestone, not content. M10 is blocked until its exit criteria pass.
 - [x] Every save hop has named evidence: `docs/save-hop-evidence.md` plus the two
       hop-evidence tests.
 - [x] `git status` has no untracked `src/**` file, or STATUS explicitly calls the
-      tree a working copy and M10 remains blocked. STATUS does the latter: 44 untracked
-      `src/**` files, 124 untracked paths overall, M10 blocked.
+      tree a working copy and M10 was blocked. At this milestone's close STATUS did the latter:
+      44 untracked `src/**` files, 124 untracked paths overall, M10 blocked. T06 then committed the
+      tree this file describes; the tree has been edited since, and the current campaign's changes are
+      uncommitted, as `STATUS.md` says.

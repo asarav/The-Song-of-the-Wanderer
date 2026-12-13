@@ -1,6 +1,6 @@
 {
   "statements": 78,
-  "branches": 79,
+  "branches": 80,
   "functions": 94,
   "lines": 80,
   "src/engine/collapse/index.ts": {
@@ -46,20 +46,20 @@
     "lines": 100
   },
   "src/engine/content/registry.ts": {
-    "statements": 87,
+    "statements": 88,
     "branches": 79,
     "functions": 100,
     "lines": 90
   },
   "src/engine/content/schema.ts": {
-    "statements": 94,
+    "statements": 95,
     "branches": 83,
     "functions": 93,
     "lines": 94
   },
   "src/engine/contracts.ts": {
     "statements": 86,
-    "branches": 78,
+    "branches": 79,
     "functions": 94,
     "lines": 91
   },
@@ -119,7 +119,7 @@
   },
   "src/engine/dsl/effects.ts": {
     "statements": 94,
-    "branches": 84,
+    "branches": 85,
     "functions": 98,
     "lines": 96
   },
@@ -149,7 +149,7 @@
   },
   "src/engine/economy/balance.ts": {
     "statements": 94,
-    "branches": 82,
+    "branches": 86,
     "functions": 100,
     "lines": 100
   },
@@ -275,7 +275,7 @@
   },
   "src/engine/narrative/arcs.ts": {
     "statements": 93,
-    "branches": 82,
+    "branches": 88,
     "functions": 100,
     "lines": 95
   },
@@ -298,8 +298,8 @@
     "lines": 99
   },
   "src/engine/narrative/director.ts": {
-    "statements": 84,
-    "branches": 77,
+    "statements": 85,
+    "branches": 78,
     "functions": 90,
     "lines": 95
   },
@@ -328,10 +328,10 @@
     "lines": 91
   },
   "src/engine/narrative/journey.ts": {
-    "statements": 94,
-    "branches": 82,
-    "functions": 94,
-    "lines": 97
+    "statements": 95,
+    "branches": 85,
+    "functions": 97,
+    "lines": 98
   },
   "src/engine/narrative/memory.ts": {
     "statements": 92,
@@ -358,10 +358,10 @@
     "lines": 81
   },
   "src/engine/narrative/scheduler.ts": {
-    "statements": 83,
-    "branches": 73,
+    "statements": 86,
+    "branches": 76,
     "functions": 87,
-    "lines": 85
+    "lines": 88
   },
   "src/engine/narrative/storylets.ts": {
     "statements": 96,
@@ -412,16 +412,16 @@
     "lines": 0
   },
   "src/engine/qa/inspect.ts": {
-    "statements": 75,
+    "statements": 78,
     "branches": 45,
-    "functions": 68,
-    "lines": 75
+    "functions": 73,
+    "lines": 78
   },
   "src/engine/qa/long-run.ts": {
-    "statements": 70,
-    "branches": 46,
-    "functions": 78,
-    "lines": 76
+    "statements": 73,
+    "branches": 48,
+    "functions": 84,
+    "lines": 78
   },
   "src/engine/rng/index.ts": {
     "statements": 0,
@@ -538,8 +538,8 @@
     "lines": 100
   },
   "src/engine/state/schema.ts": {
-    "statements": 97,
-    "branches": 78,
+    "statements": 98,
+    "branches": 85,
     "functions": 100,
     "lines": 100
   },
@@ -574,8 +574,8 @@
     "lines": 0
   },
   "src/engine/testing/scenario.ts": {
-    "statements": 88,
-    "branches": 75,
+    "statements": 89,
+    "branches": 76,
     "functions": 95,
     "lines": 93
   },
@@ -710,6 +710,12 @@
     "branches": 0,
     "functions": 0,
     "lines": 100
+  },
+  "src/engine/world/danger.ts": {
+    "statements": 78,
+    "branches": 80,
+    "functions": 100,
+    "lines": 77
   },
   "src/engine/world/dayContext.ts": {
     "statements": 82,

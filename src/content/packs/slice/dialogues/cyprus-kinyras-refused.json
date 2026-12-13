@@ -6,25 +6,25 @@
   "start": "close",
   "nodes": {
     "close": {
-      "text": "The seal was broken in public and the partner was written down as a thief.",
+      "text": "Work resumes before you reach the gate. The partner’s name is on the tablet now, and the seal is in Kinyras’s hand.",
       "choices": [
         {
           "id": "carry-it",
           "intent": "reveal",
-          "text": "Carry the day with you.",
+          "text": "Walk back to the gate.",
           "effects": [
             {
               "flag": "kinyras.arc-closed"
             }
           ],
           "next": "after",
-          "outcome": "You carry the day with you."
+          "outcome": "The yard is already working when you look back."
         }
       ],
-      "beatArt": ["art.cyprus.inn-interior"]
+      "beatArt": ["art.cyprus.kinyras"]
     },
     "after": {
-      "text": "Work resumes before you reach the gate. The partner’s name is on the tablet now, and the seal is in Kinyras’s hand.",
+      "text": "The seal is opened, and the clerk writes the partner’s name as the one who broke the share.",
       "choices": [
         {
           "id": "let-the-day-close",
@@ -33,7 +33,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.land.levant"]
+      "beatArt": ["art.cyprus.copper-board"]
     }
   },
   "provenance": {

@@ -104,7 +104,7 @@
       ]
     },
     "silence": {
-      "text": "\"A man who will not give a name gives me a problem, not a crime.\" He writes something short, and the stylus scratches.\n\n\"Go on, then. The **market** is up the hill.\" He turns the board a little so you cannot read it. \"And if you are still here at dark, do not be still here at the gate.\"",
+      "text": "\"A man who gives a name and hides his cargo gives me a problem, not a crime.\" He writes something short, and the stylus scratches.\n\n\"Go on, then. The **market** is up the hill.\" He turns the board a little so you cannot read it. \"And if you are still here at dark, do not be still here at the gate.\"",
       "choices": [
         {
           "text": "Go up the hill.",
@@ -121,7 +121,7 @@
       ]
     },
     "seal": {
-      "text": "He looks at the seal for exactly as long as it takes to decide not to look at it. Then he looks at your face, and something in it closes.\n\n\"Then you are expected, or you are trouble. Either way, not at this gate.\" He steps aside, and does not wish you well.",
+      "text": "He looks at the seal for exactly as long as it takes to decide he has seen enough. Then he looks at your face, and something in it closes.\n\n\"Then you are expected, or you are trouble. Either way, not at this gate.\" He steps aside without a word.",
       "choices": [
         {
           "text": "Go through.",

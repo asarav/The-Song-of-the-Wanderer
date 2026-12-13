@@ -5,7 +5,7 @@
   "start": "meet",
   "nodes": {
     "meet": {
-      "text": "A mule train has stopped where the road widens: four donkeys, red wool bales, a jar of grain and a copper ingot slung on a carrying pole. The two drivers watch you come and do not move out of the way.\n\n\"You are going the other way,\" the older one says. \"Or you would be behind us.\"",
+      "text": "A mule train has stopped where the road widens: four donkeys, red wool bales, a jar of grain and a copper ingot slung on a carrying pole. The two drivers watch you come and hold their ground.\n\n\"You are going the other way,\" the older one says. \"Or you would be behind us.\"",
       "beatArt": ["art.conflict.traders.meet", "art.good.copper"],
       "choices": [
         {
@@ -101,7 +101,7 @@
           "outcome": "The measure of copper goes into your load. The older driver names Šaggar-abu twice, so you will not forget it."
         },
         {
-          "text": "Take the load.",
+          "text": "Take the load by force.",
           "effects": [
             {
               "conflict": {
@@ -123,7 +123,7 @@
       ]
     },
     "errand": {
-      "text": "The copper is wrapped in a strip of the same red wool and tied with a knot the older driver does not let you watch him tie. \"Šaggar-abu, in the market at Emar,\" he says. \"He will weigh it and he will pay you. If he asks whose it is, say it came off the Aleppo road and let him work out the rest.\"\n\nThe younger one has already turned the donkeys. The road is going the other way.",
+      "text": "The copper is wrapped in a strip of the same red wool and tied with a knot the older driver ties with his back to you. \"Šaggar-abu, in the market at Emar,\" he says. \"He will weigh it and he will pay you. If he asks whose it is, say it came off the Aleppo road and let him work out the rest.\"\n\nThe younger one has already turned the donkeys. The road is going the other way.",
       "beatArt": ["art.conflict.traders.meet", "art.good.copper"],
       "choices": [
         {

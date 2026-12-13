@@ -38,7 +38,7 @@
     },
     {
       "id": "brush-fire",
-      "text": "Smoke stands over the dry hills and does not move.",
+      "text": "Smoke hangs over the dry hills, still.",
       "kind": "fire",
       "weight": 8,
       "regions": ["region.levant", "region.anatolia", "region.aegean"],

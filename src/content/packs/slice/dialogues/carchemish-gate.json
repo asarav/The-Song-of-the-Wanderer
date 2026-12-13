@@ -1,0 +1,197 @@
+{
+  "id": "dlg.carchemish.zida.gate",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.carchemish.zida",
+  "counsel": {
+    "ask": "Ask him to write your name plainly.",
+    "node": "plain"
+  },
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The crossing, the court and the Hittite province are documented in general terms; the people and daily detail are authored."
+  },
+  "start": "gate",
+  "nodes": {
+    "gate": {
+      "text": "Zida has your name half written before you finish saying it. \"Two shekels for a man, one for a load,\" he says. \"The register is not for the toll.\"",
+      "beatArt": ["art.carchemish.gate"],
+      "choices": [
+        {
+          "id": "ask-what-the-register-is-for",
+          "intent": "probe",
+          "text": "Ask what the register is for, if not the toll.",
+          "next": "register"
+        },
+        {
+          "id": "pay-the-toll",
+          "intent": "cost",
+          "text": "Pay the toll and ask nothing.",
+          "next": "paid",
+          "conditions": {
+            "moneyAtLeast": 2
+          },
+          "unavailableNote": "Two shekels is the toll; you do not have two.",
+          "effects": [
+            {
+              "money": -2
+            }
+          ]
+        },
+        {
+          "id": "ask-who-reads-it",
+          "intent": "probe",
+          "text": "Ask who reads the register after him.",
+          "next": "readers"
+        }
+      ]
+    },
+    "register": {
+      "text": "The tablet comes round so you can see the columns. Every name, every load, every side of the river. \"The court reads it when a man is missing,\" he says. \"The king's son reads it when a man is wanted.\"",
+      "beatArt": ["art.carchemish.gate"],
+      "choices": [
+        {
+          "id": "ask-about-the-wanted",
+          "intent": "probe",
+          "text": "Ask what happens to a name that is wanted.",
+          "next": "wanted",
+          "journal": "journal.carchemish.gate"
+        },
+        {
+          "id": "give-a-name",
+          "intent": "reveal",
+          "text": "Give him a name that is not yours.",
+          "next": "given"
+        },
+        {
+          "id": "leave-the-gate",
+          "intent": "help",
+          "text": "Thank him and go in.",
+          "next": null
+        }
+      ]
+    },
+    "readers": {
+      "text": "\"The court, and the king's son, and a scribe at Hattusa who has never seen this river,\" he says. \"The last one is the reason I write plainly.\"",
+      "beatArt": ["art.carchemish.gate"],
+      "choices": [
+        {
+          "id": "ask-him-to-write-it-plainly",
+          "intent": "bargain",
+          "text": "Ask him to write your name plainly.",
+          "next": "plain"
+        },
+        {
+          "id": "leave-the-gate",
+          "intent": "help",
+          "text": "Let him write what he writes.",
+          "next": null
+        }
+      ]
+    },
+    "paid": {
+      "text": "He counts the silver twice, marks the tablet, and says, \"The toll is the court's. The register is mine.\" The guard lifts the bar without looking up.",
+      "beatArt": ["art.carchemish.gate"],
+      "choices": [
+        {
+          "id": "ask-what-the-register-is-for",
+          "intent": "probe",
+          "text": "Ask what the register is for.",
+          "next": "register"
+        },
+        {
+          "id": "go-through",
+          "intent": "help",
+          "text": "Go through the gate.",
+          "next": null
+        }
+      ]
+    },
+    "wanted": {
+      "text": "\"A wanted name is not taken at the gate,\" he says. \"It is written, and the writing goes up to the citadel, and the citadel decides.\" He says it without any pleasure at all.",
+      "beatArt": ["art.carchemish.gate"],
+      "choices": [
+        {
+          "id": "ask-who-decides",
+          "intent": "probe",
+          "text": "Ask who at the citadel decides.",
+          "next": "decides"
+        },
+        {
+          "id": "leave-the-gate",
+          "intent": "help",
+          "text": "Leave it with the citadel.",
+          "next": null
+        }
+      ]
+    },
+    "given": {
+      "text": "He writes the name you give him, and asks for the side of the river the man came from. He writes it down without a question. The guard has stopped counting bales to listen.",
+      "beatArt": ["art.carchemish.gate"],
+      "choices": [
+        {
+          "id": "name-the-trade",
+          "intent": "bargain",
+          "text": "Name a trade the man might follow.",
+          "next": "trade"
+        },
+        {
+          "id": "take-it-back",
+          "intent": "refuse",
+          "text": "Take the name back.",
+          "next": "taken-back"
+        }
+      ]
+    },
+    "plain": {
+      "text": "He writes it plainly, in signs a scribe at Hattusa will read without asking, and says, \"Plain writing is the only kind that survives a long road.\"",
+      "beatArt": ["art.carchemish.gate"],
+      "choices": [
+        {
+          "id": "go-through",
+          "intent": "help",
+          "text": "Go through the gate.",
+          "next": null
+        }
+      ]
+    },
+    "decides": {
+      "text": "\"The king's son, and the men who write for him,\" he says. \"He is not a cruel man. That is not the same as a fair one.\"",
+      "beatArt": ["art.carchemish.gate"],
+      "choices": [
+        {
+          "id": "leave-the-gate",
+          "intent": "help",
+          "text": "Thank him and go in.",
+          "next": null
+        }
+      ]
+    },
+    "trade": {
+      "text": "He writes the trade beside the name and says, \"A name with a trade on it is a name the court can look for.\" He says it as a warning, and as an offer.",
+      "beatArt": ["art.carchemish.gate"],
+      "choices": [
+        {
+          "id": "go-through",
+          "intent": "help",
+          "text": "Go through the gate.",
+          "next": null
+        }
+      ]
+    },
+    "taken-back": {
+      "text": "He draws a line through the name. \"A line is cheaper than a lie,\" he says. \"I have drawn a great many lines.\"",
+      "beatArt": ["art.carchemish.gate"],
+      "choices": [
+        {
+          "id": "go-through",
+          "intent": "help",
+          "text": "Go through the gate.",
+          "next": null
+        }
+      ]
+    }
+  },
+  "entries": []
+}

@@ -12,7 +12,7 @@
   },
   "nodes": {
     "yard": {
-      "text": "The girl comes across the yard with the basket against her chest and her chin up. Ada watches from the forge without moving. \"She will drop it,\" Ada says, \"or she will not. It is her basket.\"",
+      "text": "Ada’s daughter comes across the yard with the basket against her chest and her chin up. Ada watches from the forge without moving. \"She will drop it,\" Ada says, \"or she will not. It is her basket.\"",
       "beatArt": ["art.cyprus.smithy"],
       "choices": [
         {
@@ -66,7 +66,7 @@
       "ending": true
     },
     "take-result": {
-      "text": "The girl lets you take it, which is worse than if she had argued. Ada does not look up from the bronze. \"She will have to carry it tomorrow,\" she says. The basket is heavier than it looked.",
+      "text": "The girl lets you take it, which is worse than if she had argued. Ada's eyes stay on the bronze. \"She will have to carry it tomorrow,\" she says. The basket is heavier than it looked.",
       "beatArt": ["art.cyprus.yard"],
       "choices": [
         {

@@ -1,0 +1,38 @@
+{
+  "id": "char.mycena.kleitos",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Kleitos",
+  "pronunciation": "KLY-tos",
+  "culture": "culture.aegean.palace",
+  "languages": ["lang.mycenean-greek"],
+  "home": "dest.mycena",
+  "tier": "local",
+  "roles": ["gate runner", "Alkimos's friend"],
+  "fears": ["that the yard will ask him to swear to a thing he saw"],
+  "contradiction": "He is the one man at the gate who knows the truth, and he keeps it to save a house he does not live in.",
+  "ties": [
+    {
+      "character": "char.mycena.alkimos",
+      "kind": "neighbor"
+    }
+  ],
+  "presence": ["dest.mycena"],
+  "appearances": ["dlg.act1.borrowed-life", "dlg.act1.curtain", "dlg.act1.naming"],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented gate runner of the Act I main thread. The Lion Gate and its guard routine are documented; this man is invented."
+  },
+  "appearance": "A young man of twenty-four with a shaved jaw, a scar through one eyebrow and short dark hair, wearing a short wool kilt and a wool tunic tied with a braided cord at one shoulder, a leather strap across the chest. He carries a wooden tally board under one arm and counts along its edge with the other hand.",
+  "art": "art.mycena.kleitos",
+  "wants": [
+    {
+      "id": "keep-the-silence",
+      "text": "The silence he was never paid for kept, and the house kept with it",
+      "stake": "The house's place and his own word",
+      "scene": "dlg.act1.borrowed-life"
+    }
+  ],
+  "dialogue": "dlg.act1.borrowed-life"
+}

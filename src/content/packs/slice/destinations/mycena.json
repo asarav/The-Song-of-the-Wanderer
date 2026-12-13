@@ -21,7 +21,10 @@
     "char.mycena.klymenos",
     "char.mycena.elektra",
     "char.mycena.thrason",
-    "char.mycena.iphigenia"
+    "char.mycena.iphigenia",
+    "char.mycena.alkemene",
+    "char.mycena.theano",
+    "char.mycena.kleitos"
   ],
   "places": [
     {
@@ -35,7 +38,20 @@
         "y": 20
       },
       "art": "art.mycena.gate",
-      "cast": ["char.mycena.klymenos", "char.mycena.thrason"]
+      "cast": ["char.mycena.klymenos", "char.mycena.thrason", "char.mycena.kleitos"]
+    },
+    {
+      "id": "act.mycena.house",
+      "name": "The house below the wall",
+      "kind": "quarter",
+      "description": "A low house with an olive press in the yard and a fig tree against the wall. Smoke comes out of the roof hole most of the day.",
+      "actions": ["passage"],
+      "mapPosition": {
+        "x": 38,
+        "y": 32
+      },
+      "art": "art.mycena.court",
+      "cast": ["char.mycena.alkemene", "char.mycena.theano"]
     },
     {
       "id": "act.mycena.market",

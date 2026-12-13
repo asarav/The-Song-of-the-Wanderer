@@ -4,11 +4,15 @@
   border-radius: 3px;
 }
 
+/* The name is the strongest thing on the screen after the prose: it is the only
+   thing that says who is speaking. At 0.75rem it whispered against a 1.12rem body
+   (UI review, scene hierarchy). */
 .speaker {
   margin: 0 0 0.75rem;
   font-family: 'Trebuchet MS', system-ui, sans-serif;
-  font-size: 0.75rem;
-  letter-spacing: 0.16em;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--bronze);
 }
@@ -102,6 +106,15 @@
   font-size: 1.12rem;
   line-height: 1.72;
   overflow-wrap: break-word;
+  /* One measure for prose wherever a scene is read. The two-column beat already
+     sits near this width; the one-column beat and the completed passage ran to the
+     full frame (about 93 characters at 1280), which the UI review measured as a
+     second, wider measure for the same game. */
+  max-width: 34rem;
+}
+
+.stage-scene .story-complete p {
+  max-width: 34rem;
 }
 
 .scene-head {
@@ -160,7 +173,8 @@
   color: var(--bronze);
 }
 
-.scene-exit-outcome {
+.scene-exit-outcome,
+.scene-answer {
   margin: 0 0 1.2rem;
   padding: 0.55rem 0 0.55rem 0.9rem;
   border-left: 2px solid rgba(196, 154, 74, 0.55);

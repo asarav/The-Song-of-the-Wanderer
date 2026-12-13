@@ -36,7 +36,7 @@
       ]
     },
     "whose": {
-      "text": "\"A neighbor's,\" she says. \"He is inland. The tide does not care.\" She does not move toward it.",
+      "text": "\"A neighbor's,\" she says. \"He is inland. The tide does not care.\" She stays on the dry sand.",
       "beatArt": ["art.cyprus.shipti"],
       "choices": [
         {
@@ -130,7 +130,7 @@
       ]
     },
     "saved": {
-      "text": "The net comes up the beach in a bundle. Shipti does not thank you. She wrings out one corner and says, \"He will ask who did it. I will say the tide.\"",
+      "text": "The net comes up the beach in a bundle. Shipti looks at the water instead of you. She wrings out one corner and says, \"He will ask who did it. I will say the tide.\"",
       "beatArt": ["art.cyprus.shipti-net-idle"],
       "choices": [
         {
@@ -154,7 +154,7 @@
       ]
     },
     "done": {
-      "text": "The water reaches the stake and goes back. Shipti walks up the beach with the net, and does not look behind her.",
+      "text": "The water reaches the stake and goes back. Shipti walks up the beach with the net, her eyes on the path.",
       "beatArt": ["art.cyprus.night"],
       "choices": [
         {

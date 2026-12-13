@@ -12,20 +12,25 @@ promoted. It complements `TOOLING.md` §10 and `DATA_MODEL.md`.
   reviewed for period detail. They are not final art and they are not in the M18
   manifest.
 - Content references `art.*` and `audio.*` IDs, never file paths. The slice's art IDs
-  resolve through `src/ui/art.ts`; `public/art/` contains exactly the 293 files the
+  resolve through `src/ui/art.ts`; `public/art/` contains exactly the 331 files the
   catalog serves. `assets/exploratory/` keeps the generation record and superseded
   takes, not a duplicate of every served plate.
-- Every `ArtAsset` carries its ADR-0010 horizon (`A`, `B` or `C`). All 293 current
+- Every `ArtAsset` carries its ADR-0010 horizon (`A`, `B` or `C`). All 331 current
   exploratory records are horizon A; `art.test.ts` rejects a missing or invalid horizon,
   a missing file, and an unreferenced file in `public/art/`.
-- `content/art-reviews.json` records all 293 verdicts: **200 pass, 93 residual, 163 named
-  residual notes** (the 2026-12-07 audit, the nineteen conflict and traveller plates of
-  2026-12-10 and the 149 plates replaced on 2026-12-12). A residual is not a pass; the
-  ledger names what still needs M18 regeneration or human sign-off.
-- Exploratory audio ships in `public/audio/`: ten 140–180 second ambience beds, two
-  original period-informed melodic cues (168 seconds and 150 seconds) and four one-shot
-  effects. `src/ui/audio.ts` resolves `audio.*` IDs and chooses a bed by screen, place and
-  night; `assets/audio/manifest.json` is the licensing ledger. All are CC0.
+- `content/art-reviews.json` records all 331 verdicts: **222 pass, 109 residual, 180 named
+  residual notes** (read 2026-12-13; the 2026-12-07 audit, the nineteen conflict and traveller
+  plates of 2026-12-10, the 149 plates replaced on 2026-12-12, the re-seal in §1.3 and the
+  in-game look in §1.4). A
+  residual is not a pass; the ledger names what still needs M18 regeneration or human sign-off.
+  The verdict counts inside §1.1 and §1.2 are those passes' snapshots, not the current reading.
+- Exploratory audio ships in `public/audio/`: ten 140–180 second ambience beds, **eight named
+  pieces** of 156–184 seconds and four one-shot effects. `src/ui/audio.ts` resolves `audio.*`
+  IDs and chooses a bed and a piece by screen, place, night and travel;
+  `assets/audio/manifest.json` is the licensing ledger. All are CC0.
+  The score is written in six leitmotifs with a form and a purpose per piece; the plan, the
+  motifs and the instrument list are in `docs/design/audio.md` and ADR-0096. Music and
+  ambience have separate volume sliders in Settings, stored on the device, never in a save.
 - The asset manifest maps IDs to files and fallback descriptors.
 - A missing `art.*` entry is not an error: the screen shows no picture. `art.test.ts`
   keeps the catalog and the authored content in step.
@@ -159,7 +164,8 @@ a superseded file.
   `mycena.thrason`, `knossos.minos`, `pylos.thrasymedes`, `kadesh.gate`, `hattusa.huzziya`,
   `opening.unloading`, `rhodes.karpathos`, `cyprus.ada.portrait`, `cyprus.shipti`,
   `cyprus.girl-blade`, `cyprus.arrival`, `good.bronze` and `good.textile`.
-- **No shipped plate now carries a visible period or style defect.** The last six were fixed by
+- **No shipped plate from this pass carried a visible period or style defect at that read.** The
+  last six were fixed by
   recomposition: `cyprus.ada.portrait` is framed at the collarbone so the button row is outside
   the plate and the apron hangs on cord, not a buckle; `cyprus.shipti` is framed above the belt so
   no key is in shot, with her hair pinned up; `cyprus.girl-blade` carries the blade wrapped in
@@ -176,10 +182,67 @@ a superseded file.
     a waterline framing removes the harbor the beat needs.
   - `mycena.workshop` — two rolls. The last cleared the flat cap, the stovepipe flue and the
     boots, but put glazed panes in the forge window; the anvil also stays European in pattern.
-- **What this does and does not prove.** The hash sweep proves no two shipped plates are the
-  same picture. It does not prove period truth: twenty-one takes passed the hash and failed
+- **What this does and does not prove.** The hash sweep proves no two shipped plates are
+  the same picture. It does not prove period truth: twenty-one takes passed the hash and failed
   the eye at full size, and were rolled again until they held up at their own size. The eye
   pass decides; the sweep only confirms it.
+
+### 1.3 Audit — 2026-12-13
+
+The prose sweep changed 344 passages whose plates were reviewed against the older text, and 26
+beats had no plate at all. Both were closed by looking at the pictures, not by trusting the
+records.
+
+- **All 133 flagged plates were re-read.** Every plate on the ledger's changed list was opened
+  on a contact sheet and read against its contract, then re-sealed to the passage it now sits
+  beside: 344 passage hashes and 27 usage links. No plate was repainted, because the sweep
+  changed the words around the pictures and not the pictures.
+- **Two plates fell from pass to residual on sight.** `mycena.workshop` puts a flat cloth cap
+  with a short brim on the smith, which reads as modern workwear; `ugarit.yada-signs` incises
+  signs that read as alphabetic letters rather than cuneiform wedges. §1.2 had recorded the
+  smithy's cap as cleared on the last roll; this look saw it on the shipped plate, so the
+  residual stands by name and the §1.2 entry is read as that roll's claim, not the plate's.
+- **Twenty-six beats got their first plate.** They are four for Act I (the carried bag, the
+  guard at the gate with the bag, the empty-handed road, the road that never found its man),
+  nine for Abiram in Byblos, nine for Amnit and Kinyras in Cyprus, and four for Kadesh (the
+  closed tablet, the ford without him, the paid road, the morning cost). Each was made against
+  its `beatArt` contract, read on a contact sheet, and mapped by scene type: 18 day, 6
+  interior, 2 water. `art:ownership` reads 331/331 and rejects 4/4 repaint fixtures.
+- **One plate repeated in a scene and was replaced at that beat.**
+  `dlg.cyprus.kinyras.meeting:share` showed `art.cyprus.kinyras` on two of its three beats, so
+  the third uses `art.cyprus.kinyras-margin`.
+- **The count.** `content/art-ownership.json` is re-derived from the 331 shipped files, and the
+  two constants that held 305 now hold 331 with the reason written beside them. At `715c32a`
+  the ledger read 293 reviews, 198 pass and 95 residual; the prose re-seal took it to 331, 231
+  pass and 100 residual, and the in-game look in §1.4 to the current reading in §1.
+  `art:ledger --check` is 0 problems with 1,234 beats, 0 missing and 0 stale.
+
+### 1.4 Defects found in the running game — 2026-12-13
+
+A contact sheet proves that a plate can be read. It does not prove the plate sits well in the
+frame a player meets. All 26 new plates were then opened in the real app: the dev server, the
+ordinary store, each of the 14 nodes that carry a new plate, every beat and the finished
+passage, at 1280×900. Nine of the 26 fell from pass to residual on sight and five `alt` lines
+described something the plate does not show. This table is the only record of these defects;
+the ledger holds each plate's verdict and its named residual, and
+`docs/milestones/M9p-art-verification.md` holds the work and closes each id.
+
+| ID  | Severity | Where                                                                                                                                                                                                                      | What the player sees                                                                                                                                                                                                                                                                                                           | Status                                                                                                                                                     |
+| --- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| D-1 | High     | eight new plates: `act1.gate-guard-bag`, `act1.road-empty-hands`, `act1.road-unfound`, `byblos.abiram-tally-corner`, `byblos.tally-brazier`, `cyprus.amnit-wedding`, `cyprus.kinyras-manifest`, `cyprus.kinyras-seal-open` | The generator signed the picture: a monogram is painted into the bottom-right corner, on the sand, reeds, cloak or tree. It is legible at play size and reads as a modern artist's signature. No older plate checked for this pass (`mycena-court`, `ugarit-market`, `cyprus-yard`, `emar-gate`) has one.                      | Open — repaint each with the lower frame given to shadow or plain ground, then re-seal. M9p-T01                                                            |
+| D-2 | Medium   | all 26 new plates, in the finished passage only                                                                                                                                                                            | The 26 files are 1392×752 (16:9); the shipped scene plates are 1248×832 and 1184×880. `.stage-scene .story-complete .passage-art` caps the frame at `max-height: 24vh` with `object-fit: contain`, so at 1280×900 the 980×216 frame holds a 400×216 picture between two flat beige bars. The beat view above it is unaffected. | Open — decide the frame (ratio-aware height, `cover` with a crop the plate survives, or 26 re-crops) and re-measure `ui:check` at all five widths. M9p-T03 |
+| D-3 | Medium   | five plates: `byblos.abiram-letter`, `byblos.abiram-finger`, `byblos.abiram-tally-returned`, `cyprus.kinyras-manifest`, `cyprus.amnit-wedding`                                                                             | The `alt` and `depicts` text named a plastered room, shelves of jars, a writing board in a boy's hands and a wedding veil; the plates show an open yard, doorways, a cup and a plain dress. A blind player was told a different picture.                                                                                       | Fixed 2026-12-13: each `alt` in `src/ui/art.ts` and each `depicts` line now matches the plate.                                                             |
+| D-4 | Medium   | `cyprus.amnit-wedding`                                                                                                                                                                                                     | The prop Amnit holds reads as a flat plank or a lute: no beam, no pan, no weights. The weighing board is what her whole arc turns on, so the one plate that should show it at rest does not.                                                                                                                                   | Open — repaint or recompose so the board reads as a balance, then re-seal. M9p-T02                                                                         |
+| D-5 | Low      | any beat plate; seen on `byblos.abiram-finger`                                                                                                                                                                             | Pressing Continue showed an empty beige frame for one paint while the JPEG decoded; the plate drew when the next look came a second later. Not reproduced on any other plate or revisit.                                                                                                                                       | Open — preload the passage's plates when the node opens, or hold the beat until the first plate decodes, and test the first painted frame. M9p-T04         |
+| D-6 | Low      | `byblos.abiram-tablet-lines`                                                                                                                                                                                               | The incised marks read as Latin-looking letters rather than a Bronze Age hand — the same reading as the named residual on `ugarit.yada-signs`. The ledger now carries that residual on this plate too.                                                                                                                         | Open — repaint with wedges or an undeciphered linear hand, then re-seal. M9p-T05                                                                           |
+
+What the look did not find: every plate matched the beat it sits beside, no figure floated
+or stood on water, the paint style held with the shipped set, and the beat view filled the
+column without a bad crop.
+
+The generator signing a composition is a known class, recorded in §1.2 under "Where the pen
+slips" as six rolls caught in time. D-1 above is the eight plates that got through; it does not
+restate how the pen slips.
 
 ## 2. Art direction: one unified visual language
 

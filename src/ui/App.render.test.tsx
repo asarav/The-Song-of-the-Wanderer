@@ -485,7 +485,8 @@ describe('the rendered interface over a seeded save', () => {
     expect(offered).toContain('Book a place')
     expect(offered).toContain('A place for a traveler and twenty minas of cargo')
     expect(offered).toContain('8 shekels')
-    expect(offered).toContain('Scheduled passages')
+    // The sheet says the order itself: book a place, then join it (UI review, U6).
+    expect(offered).toContain('Book a place, then join it.')
 
     state.narrative.booking = {
       service: 'service.ugarit.merchant-sailing',
@@ -512,7 +513,7 @@ describe('the rendered interface over a seeded save', () => {
 
     const text = visibleText(render('map'))
     expect(text).toContain('Ways to go')
-    expect(text).toContain('Scheduled passages')
+    expect(text).toContain('Book a place, then join it.')
     expect(text).toContain('On your own pace')
     expect(text).toContain('Default')
     expect(text).toContain('10 days at your own pace')
@@ -975,6 +976,17 @@ describe('the rendered interface over a seeded save', () => {
     expect(text).toContain('The inland road')
     expect(text).toContain('16 days at your own pace')
     expect(text).toContain('fares from 4 shekels')
+  })
+
+  it('gives the sound two channels on the settings screen, each with its own label', () => {
+    const html = render('settings')
+    const sliders = html.match(/<input[^>]*type="range"[^>]*>/g) ?? []
+    expect(sliders).toHaveLength(2)
+    expect(visibleText(html)).toContain('Music volume')
+    expect(visibleText(html)).toContain('Ambience volume')
+    // The readout is part of the control, so a player can see the level he set.
+    expect(html).toContain('70%')
+    expect(html).toContain('80%')
   })
 
   it('renders every seeded screen without a British spelling or a note about the drawing', () => {

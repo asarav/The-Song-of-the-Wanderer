@@ -20,7 +20,10 @@
         "item": "good.grain",
         "quantity": 1
       }
-    ]
+    ],
+    "flags": {
+      "act1.seen.dying-man": true
+    }
   },
   "commands": [
     {

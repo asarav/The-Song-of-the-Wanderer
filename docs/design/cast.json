@@ -133,6 +133,107 @@
       "appearances": []
     },
     {
+      "id": "char.carchemish.tiwata",
+      "name": "Tiwata",
+      "tier": "local",
+      "dialogue": "dlg.carchemish.tiwata.landing",
+      "wants": [
+        {
+          "id": "the-toll-counted",
+          "text": "The toll counted before the cart comes off the raft",
+          "stake": "Who pays for a load that is already wet",
+          "scene": "dlg.carchemish.tiwata.landing"
+        },
+        {
+          "id": "the-line-kept",
+          "text": "The queue kept in order without a fight",
+          "stake": "Whether the crossing stays open till dark",
+          "scene": "dlg.carchemish.tiwata.landing"
+        }
+      ],
+      "voice": {
+        "register": "Plain and unhurried, with long pauses while she looks at the water.",
+        "address": [
+          "you"
+        ],
+        "tics": [
+          "holding the raft with one pole while she talks",
+          "looking at the water instead of the man"
+        ],
+        "avoid": [
+          "apology",
+          "haste"
+        ],
+        "maxSentenceWords": 26,
+        "sampleLines": [
+          "The water is mine. The crossing is theirs.",
+          "The two counts are never the same. The difference is called the river's share.",
+          "A man who wants to cross fast should buy a boat."
+        ]
+      },
+      "ties": [],
+      "knowledge": [
+        {
+          "fact": "carchemish.ford-toll"
+        }
+      ],
+      "appearances": [
+        "dlg.carchemish.tiwata.landing"
+      ]
+    },
+    {
+      "id": "char.carchemish.zida",
+      "name": "Zida",
+      "tier": "local",
+      "dialogue": "dlg.carchemish.zida.gate",
+      "wants": [
+        {
+          "id": "the-count-right",
+          "text": "The count on the register to match the count on the bank",
+          "stake": "What the court takes from the crossing",
+          "scene": "dlg.carchemish.zida.gate"
+        },
+        {
+          "id": "a-name-given",
+          "text": "A name on the tablet that the man will answer to later",
+          "stake": "Whether the court can find a man again",
+          "scene": "dlg.carchemish.zida.gate"
+        }
+      ],
+      "voice": {
+        "register": "Even and dry, with the scribe's habit of saying a thing twice in different words.",
+        "address": [
+          "you"
+        ],
+        "tics": [
+          "turning the tablet a quarter turn before writing",
+          "counting the bales again with his eyes"
+        ],
+        "avoid": [
+          "threats",
+          "promises"
+        ],
+        "maxSentenceWords": 26,
+        "sampleLines": [
+          "The toll is the court's. The register is mine.",
+          "A line is cheaper than a lie.",
+          "I write plainly because a scribe at Hattusa has never seen this river."
+        ]
+      },
+      "ties": [],
+      "knowledge": [
+        {
+          "fact": "carchemish.viceroyalty"
+        },
+        {
+          "fact": "carchemish.ford-toll"
+        }
+      ],
+      "appearances": [
+        "dlg.carchemish.zida.gate"
+      ]
+    },
+    {
       "id": "char.cyprus.ada",
       "name": "Ada",
       "tier": "recurring",
@@ -734,6 +835,56 @@
       "appearances": []
     },
     {
+      "id": "char.mycena.alkemene",
+      "name": "Alkmene",
+      "tier": "local",
+      "dialogue": "dlg.act1.door",
+      "wants": [
+        {
+          "id": "house-place",
+          "text": "Her house's place in the yard kept by a son who answers to the name",
+          "stake": "The household's place in the palace count",
+          "scene": "dlg.act1.naming"
+        }
+      ],
+      "voice": null,
+      "ties": [
+        {
+          "character": "char.mycena.theano",
+          "kind": "kin"
+        },
+        {
+          "character": "char.mycena.kleitos",
+          "kind": "neighbor"
+        }
+      ],
+      "knowledge": [],
+      "appearances": [
+        "dlg.act1.door",
+        "dlg.act1.season",
+        "dlg.act1.curtain",
+        "dlg.act1.naming"
+      ]
+    },
+    {
+      "id": "char.mycena.alkimos",
+      "name": "Alkimos",
+      "tier": "local",
+      "dialogue": "dlg.act1.dying-man",
+      "wants": [
+        {
+          "id": "bag-home",
+          "text": "His bag carried to his mother's house below the lowest gate",
+          "stake": "Being carried home at all",
+          "scene": "dlg.act1.dying-man"
+        }
+      ],
+      "voice": null,
+      "ties": [],
+      "knowledge": [],
+      "appearances": []
+    },
+    {
       "id": "char.mycena.elektra",
       "name": "Elektra",
       "tier": "local",
@@ -753,7 +904,39 @@
       "voice": null,
       "ties": [],
       "knowledge": [],
-      "appearances": []
+      "appearances": [
+        "dlg.act1.borrowed-life",
+        "dlg.act1.season",
+        "dlg.act1.curtain",
+        "dlg.act1.naming"
+      ]
+    },
+    {
+      "id": "char.mycena.kleitos",
+      "name": "Kleitos",
+      "tier": "local",
+      "dialogue": "dlg.act1.borrowed-life",
+      "wants": [
+        {
+          "id": "keep-the-silence",
+          "text": "The silence he was never paid for kept, and the house kept with it",
+          "stake": "The house's place and his own word",
+          "scene": "dlg.act1.borrowed-life"
+        }
+      ],
+      "voice": null,
+      "ties": [
+        {
+          "character": "char.mycena.alkimos",
+          "kind": "neighbor"
+        }
+      ],
+      "knowledge": [],
+      "appearances": [
+        "dlg.act1.borrowed-life",
+        "dlg.act1.curtain",
+        "dlg.act1.naming"
+      ]
     },
     {
       "id": "char.mycena.klymenos",
@@ -792,6 +975,33 @@
       "appearances": [
         "dlg.mycena.klymenos",
         "dlg.mycena.klymenos.again"
+      ]
+    },
+    {
+      "id": "char.mycena.theano",
+      "name": "Theano",
+      "tier": "local",
+      "dialogue": "dlg.act1.borrowed-life",
+      "wants": [
+        {
+          "id": "grandson-home",
+          "text": "Her grandson at the door before she dies",
+          "stake": "Dying with the house whole",
+          "scene": "dlg.act1.borrowed-life"
+        }
+      ],
+      "voice": null,
+      "ties": [
+        {
+          "character": "char.mycena.alkemene",
+          "kind": "kin"
+        }
+      ],
+      "knowledge": [],
+      "appearances": [
+        "dlg.act1.door",
+        "dlg.act1.borrowed-life",
+        "dlg.act1.season"
       ]
     },
     {
@@ -1261,7 +1471,7 @@
         },
         {
           "id": "a-student",
-          "text": "A student who does not waste his morning",
+          "text": "A student who spends his morning well",
           "stake": "His hand and his patience",
           "scene": "dlg.ugarit.yada.lesson"
         }

@@ -1,5 +1,5 @@
 /**
- * The derived Thread ledger.
+ * The derived Thread map.
  *
  * One view over records the traveller already has — contracts, promises and arc
  * beats — answering what is open, for whom and where to return. Nothing is saved

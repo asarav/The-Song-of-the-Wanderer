@@ -131,7 +131,7 @@
   },
   "night": {
     "art": "art.land.levant",
-    "text": "The gate is shut, and the cold comes down off the ridge and settles in the street. A guard walks the wall and does not look over it.",
+    "text": "The gate is shut, and the cold comes down off the ridge and settles in the street. A guard walks the wall and keeps his eyes on the walk.",
     "events": [
       {
         "event": "evt.act1.hattusa.evening",

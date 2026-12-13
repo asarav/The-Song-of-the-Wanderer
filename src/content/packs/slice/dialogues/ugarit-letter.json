@@ -6,7 +6,7 @@
   "start": "letter",
   "nodes": {
     "letter": {
-      "text": "A tablet has been left at the gate with your name on the outside and Hannu's hand on the inside.\n\nIt says: the seal was opened before it reached the island. **Say nothing**. Come to the gate at the second hour, and if I am not there, do not come again.",
+      "text": "A tablet has been left at the gate with your name on the outside and Hannu's hand on the inside.\n\nIt says: the seal was opened before it reached the island. **Say nothing**. Come to the gate at the second hour. If I am elsewhere, that is your answer.",
       "beatArt": ["art.good.palace-seal", "art.ugarit.palace-gate"],
       "choices": [
         {
@@ -67,7 +67,7 @@
       ]
     },
     "gate": {
-      "text": "He is not there. The wall is in shadow and the second hour comes and goes, and a scribe you do not know watches you from the gate and writes nothing down.",
+      "text": "He is not there. The wall is in shadow and the second hour comes and goes, and a strange scribe watches you from the gate with an idle stylus.",
       "beatArt": ["art.ugarit.palace-gate"],
       "choices": [
         {
@@ -79,7 +79,7 @@
       ]
     },
     "burn": {
-      "text": "The tablet does not burn well. It cracks, and the pieces go into the water, and the harbor keeps its own accounts.",
+      "text": "The tablet burns slowly. It cracks, and the pieces go into the water, and the harbor keeps its own accounts.",
       "beatArt": ["art.ugarit.harbour"],
       "choices": [
         {

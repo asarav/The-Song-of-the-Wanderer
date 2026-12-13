@@ -24,10 +24,6 @@
     "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
   },
   {
-    "flag": "abiram.settled",
-    "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
-  },
-  {
     "flag": "abiram.settled-force",
     "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
   },
@@ -164,8 +160,12 @@
     "reason": "Terminal M9 flag: records a road outcome or destination activity state that later prose or the journal can describe; no dialogue entry branches on it yet."
   },
   {
-    "flag": "act1.curtain",
-    "reason": "Terminal Act I flag: records that the traveller reached the curtain at Mycenae and chose how the act closes; the ending flag and journal entry carry the outcome, and no later condition branches on it yet."
+    "flag": "act1.amnit.knew",
+    "reason": "One-shot answer gate: Amnit’s line about the dead man is asked once per run, and the flag keeps it out of the yard hub on later visits."
+  },
+  {
+    "flag": "act1.bag.refused",
+    "reason": "Terminal M9 flag: records that the bag was taken without the promise. The same answer already schedules evt.act1.bag, so no later condition branches on it; it is kept for the ending and the journal."
   },
   {
     "flag": "act1.ending.people",
@@ -174,6 +174,42 @@
   {
     "flag": "act1.ending.road",
     "reason": "Terminal Act I flag: the road-first ending chosen at the curtain; the journal entry is the player-facing record, and M10 may read it when Act II opens."
+  },
+  {
+    "flag": "act1.grave.name",
+    "reason": "Scene record: the traveller read the name on the household’s grave. Prose and the journal can describe it; no entry branches on it."
+  },
+  {
+    "flag": "act1.house.borrowed",
+    "reason": "Records how the traveller entered the house. It is read by the hidden answers of the naming question, not by a scene entry."
+  },
+  {
+    "flag": "act1.house.bread",
+    "reason": "Household task record: names what the traveller did in the son’s place. Later prose can describe it; no entry branches on a single task."
+  },
+  {
+    "flag": "act1.house.guest",
+    "reason": "Records that the traveller stayed as a guest rather than as the son. The naming scene carries the difference in its answer text; no entry branches on it yet."
+  },
+  {
+    "flag": "act1.house.jar",
+    "reason": "Household task record: names what the traveller did in the son’s place. Later prose can describe it; no entry branches on a single task."
+  },
+  {
+    "flag": "act1.house.press",
+    "reason": "Household task record: names what the traveller did in the son’s place. Later prose can describe it; no entry branches on a single task."
+  },
+  {
+    "flag": "act1.house.promised",
+    "reason": "Records the traveller’s answer when the mother asked for the lie to continue. Kept for the Act II house thread."
+  },
+  {
+    "flag": "act1.house.refused-good",
+    "reason": "Records that the traveller refused the mother’s ask while the house could still be saved. Kept for the Act II house thread."
+  },
+  {
+    "flag": "act1.house.walk",
+    "reason": "Household task record: the traveller walked to the grave circle with the betrothed. Later prose can describe it; no entry branches on it."
   },
   {
     "flag": "ada.hosted-guest",
@@ -242,6 +278,22 @@
   {
     "flag": "called.wreck",
     "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "carchemish.bag-questioned",
+    "reason": "Terminal Carchemish flag: records that the sealed bag was brought to the register; the arc beat reads it and no dialogue entry branches on it."
+  },
+  {
+    "flag": "carchemish.name-entered",
+    "reason": "Terminal Carchemish flag: records that the dead man's name was written into the register, the settled ending of arc.carchemish.register."
+  },
+  {
+    "flag": "carchemish.register-refused",
+    "reason": "Terminal Carchemish flag: records that the traveller left the bag with the court; the arc beat reads it and no dialogue entry branches on it."
+  },
+  {
+    "flag": "carchemish.seal-withheld",
+    "reason": "Terminal Carchemish flag: records that the bag stayed under the court's seal, the failure ending of arc.carchemish.register."
   },
   {
     "flag": "crossed.high-ford",
@@ -440,6 +492,26 @@
     "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
   },
   {
+    "flag": "main.act1.name-refused",
+    "reason": "Terminal M9j flag: one of the three answers at the gate. M10-T00 reads it when Act II opens; no scene branches on it yet."
+  },
+  {
+    "flag": "main.act1.name-silent",
+    "reason": "Terminal M9j flag: one of the three answers at the gate. M10-T00 reads it when Act II opens; no scene branches on it yet."
+  },
+  {
+    "flag": "main.act1.name-taken",
+    "reason": "Terminal M9j flag: one of the three answers at the gate. M10-T00 reads it when Act II opens; no scene branches on it yet."
+  },
+  {
+    "flag": "main.act1.silent-lie",
+    "reason": "Terminal M9j flag: records whose answer the mother gave when the traveller said nothing. Kept for the Act II door."
+  },
+  {
+    "flag": "main.act1.silent-truth",
+    "reason": "Terminal M9j flag: records whose answer the mother gave when the traveller said nothing. Kept for the Act II door."
+  },
+  {
     "flag": "marked.wreckage",
     "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
   },
@@ -457,6 +529,14 @@
   },
   {
     "flag": "paid.ambush.bridge",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "paid.ambush.ford",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "paid.ambush.narrows",
     "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
   },
   {
@@ -716,7 +796,15 @@
     "reason": "Terminal slice flag: records a state the journal and scenes can describe; no later condition branches on it yet."
   },
   {
+    "flag": "waded.ambush.ford",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
     "flag": "waited.toll.bridge",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
+    "flag": "walked.ambush.narrows",
     "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
   },
   {

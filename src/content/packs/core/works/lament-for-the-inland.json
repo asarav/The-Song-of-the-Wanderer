@@ -10,12 +10,12 @@
   "variants": [
     {
       "id": "household",
-      "text": "Sung in the house of the dead, it names the dead and the road they did not take; the household answers the last line.",
+      "text": "Sung in the house of the dead, it names the dead and the road they left; the household answers the last line.",
       "context": "A household mourning."
     },
     {
       "id": "market",
-      "text": "Sung in the market for money, it drops the names and keeps the road, and the men who pay for it do not stay to the end.",
+      "text": "Sung in the market for money, it drops the names and keeps the road, and the men who pay for it leave before the end.",
       "context": "A paid singer at the edge of the stalls."
     }
   ],

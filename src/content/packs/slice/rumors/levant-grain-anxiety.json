@@ -6,11 +6,11 @@
   "about": "market.talk-of-the-road-inland",
   "variants": [
     {
-      "text": "A carter at the gate says the inland road is slow, and that grain will be dear before the month is out.",
+      "text": "A carter at the gate says, \"The inland road is slow, and grain will be dear before the month is out.\"",
       "distortion": 0.1
     },
     {
-      "text": "A carter at the gate says the inland road is closed and the palace is hoarding what grain it has.",
+      "text": "A carter at the gate says, \"The inland road is closed, and the palace is hoarding what grain it has.\"",
       "distortion": 0.5
     }
   ],

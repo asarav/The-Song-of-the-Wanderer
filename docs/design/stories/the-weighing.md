@@ -18,6 +18,10 @@ writes. The player can call it true, shade it with a thumb on the pan, or refuse
 missing measure went to Sibtu's household; Amnit never says so, but a blue thread on the
 short measure's wrap is Sibtu's.
 
+## Human want and values
+
+Amnit wants the count right and Sibtu's household fed, and she will not say aloud that she chose between them. The value is truth kept in a small measure.
+
 ## Reader
 
 Assume no knowledge of beam scales, weighed grain or a measure. The story must teach: grain

@@ -19,7 +19,7 @@
         {
           "id": "ask-what-is-wrong",
           "intent": "probe",
-          "text": "Ask which mark came first.",
+          "text": "Ask whose mark on the tally is older.",
           "next": "account"
         },
         {
@@ -37,12 +37,12 @@
       ]
     },
     "account": {
-      "text": "She sets the tally on a flat stone and weights it with a pebble. The officer’s mark is cut beside her family’s mark, and the officer’s mark is newer.\n\n\"I do not want coin,\" she says. \"I want a witness who will tell the gate that the water was ours before the horses came. If the officer stops you, show him the tally. If he takes it, let him. I can cut another board.\"\n\nThe river moves around her ankles. She does not step out of it.",
+      "text": "She sets the tally on a flat stone and weights it with a pebble. The officer’s mark is cut beside her family’s mark, and the officer’s mark is newer.\n\n\"I do not want coin,\" she says. \"I want a witness who will tell the gate that the water was ours before the horses came. If the officer stops you, show him the tally. If he takes it, let him. I can cut another board.\"\n\nThe river moves around her ankles. She stands where she is, in the light.",
       "choices": [
         {
           "id": "name-a-price",
           "intent": "bargain",
-          "text": "Name the fee for standing at the gate.",
+          "text": "Ask what she will give a witness.",
           "effects": [
             {
               "flag": "kadesh.crossing-rights.met"
@@ -108,7 +108,7 @@
         {
           "id": "ask-about-the-watch-list",
           "intent": "probe",
-          "text": "Ask why the ford keeps a watch list.",
+          "text": "Ask whether the watch keeps a list of who crosses.",
           "effects": [
             {
               "knowledge": {
@@ -119,7 +119,7 @@
             }
           ],
           "next": "close",
-          "outcome": "She tells you the watch list is the officer’s, and her family’s names are not on it."
+          "outcome": "\"The watch list is the officer’s,\" she says. \"My family’s names are not on it.\""
         }
       ],
       "beatArt": ["art.kadesh.ahat-milku", "art.kadesh.ford", "art.kadesh.market"]

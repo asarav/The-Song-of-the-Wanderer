@@ -37,21 +37,15 @@
     },
     {
       "type": "chooseChoice",
-      "choiceId": "offer-to-act",
+      "choiceId": "count-the-weave",
       "dialogue": "dlg.ugarit.sibtu.arc",
       "node": "open"
     },
     {
       "type": "chooseChoice",
-      "choiceId": "count-the-weave",
+      "choiceId": "stay-for-the-count",
       "dialogue": "dlg.ugarit.sibtu.arc",
-      "node": "choice"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "leave",
-      "dialogue": "dlg.ugarit.sibtu.arc",
-      "node": "settled"
+      "node": "shown"
     },
     {
       "type": "chooseChoice",

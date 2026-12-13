@@ -1,0 +1,22 @@
+{
+  "id": "ambient.travel.carchemish-stone-marker",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "travel",
+  "cultures": ["culture.anatolia.hittite"],
+  "scope": {
+    "routes": ["route.carchemish-emar", "route.carchemish-hattusa"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["road", "road-camp"],
+  "text": "A boundary stone stands at the bend, its inscription worn to a few signs that could be a name or a warning.",
+  "beatArt": ["art.travel.passenger"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 travel dossiers, general"],
+    "notes": "Roadside detail is authored for play; no specific event is claimed."
+  }
+}

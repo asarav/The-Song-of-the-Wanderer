@@ -18,12 +18,16 @@
   "provenance": {
     "confidence": "strongly-supported",
     "sources": ["Late Cypriot material culture, general"],
-    "notes": "The island held several polities. The slice shows one harbor community, not the whole island."
+    "notes": "The island held several polities. The slice shows one harbor community, not the whole island. Danger reads law 0.6 and wild 0.3: Cyprus: harbor-town authority over a short coastal ring, no large predator on the island, and mountains that were never patrolled."
   },
   "geoBounds": {
     "west": 31.5,
     "south": 33.8,
     "east": 35.5,
     "north": 36.6
+  },
+  "danger": {
+    "law": 0.6,
+    "wild": 0.3
   }
 }

@@ -1,0 +1,192 @@
+{
+  "id": "dlg.act1.season",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.mycena.alkemene",
+  "start": "night",
+  "scene": {
+    "goal": "Get through the old woman's death, and answer what the house asks next.",
+    "obstacle": "The house's place depends on a son who is dead, and the mother knows it.",
+    "turn": "The lie stops being a season and becomes a life.",
+    "stakes": "A household's place in the yard, and what you are willing to be called."
+  },
+  "nodes": {
+    "night": {
+      "text": "The old woman does not wake for her evening water. Alkmene sits by the bed with the lamp turned low and keeps her own watch.\n\nBy dawn the breathing has changed. The house gathers without being called: Iphigenia with her hands empty, Kleitos in the doorway with his board still under his arm.",
+      "beatArt": ["art.mycena.court", "art.mycenae.megaron"],
+      "choices": [
+        {
+          "id": "sit-with-the-house",
+          "intent": "help",
+          "text": "Sit with the house.",
+          "next": "end"
+        },
+        {
+          "id": "stand-in-the-yard",
+          "intent": "deflect",
+          "text": "Stand in the yard until it is over.",
+          "next": "end"
+        }
+      ]
+    },
+    "end": {
+      "text": "She dies before the sun is over the wall. Alkmene closes her eyes and puts her hands in her lap, and nobody in the room moves.\n\nThen Alkmene says, without looking up, \"The grave is below the wall. She will want to be in it before dark. The cloth is on the peg.\"",
+      "beatArt": ["art.mycenae.megaron", "art.mycena.grave"],
+      "choices": [
+        {
+          "id": "ask-what-she-needs",
+          "intent": "help",
+          "text": "Ask what she needs done.",
+          "next": "ask"
+        },
+        {
+          "id": "take-the-cloth",
+          "intent": "help",
+          "text": "Take the cloth and tie the shroud.",
+          "next": "ask"
+        }
+      ]
+    },
+    "ask": {
+      "text": "When the yard is swept and the lamp is lit again, Alkmene sends the others out and stands in front of you with her hands folded.\n\n\"Keep being him,\" she says. \"Not for a season. For good. The house has no other son, and a house with no son comes off the roll, and then the press and the yard and the door are not ours.\" She says it plainly, and leaves it there.",
+      "beatArt": ["art.mycena.court", "art.mycena.market"],
+      "choices": [
+        {
+          "id": "promise-her",
+          "intent": "help",
+          "text": "Promise her.",
+          "next": "promised",
+          "outcome": "The lie becomes a life, and the house keeps its place.",
+          "effects": [
+            {
+              "flag": "act1.house.promised"
+            },
+            {
+              "relationship": {
+                "character": "char.mycena.alkemene",
+                "delta": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "refuse-her",
+          "intent": "refuse",
+          "text": "Tell her you will not be him for good.",
+          "next": "refused",
+          "outcome": "The house will lose its place, and she will not be told twice.",
+          "effects": [
+            {
+              "flag": "act1.house.refused-good"
+            },
+            {
+              "relationship": {
+                "character": "char.mycena.alkemene",
+                "delta": -2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "promised": {
+      "text": "\"Then it is done,\" she says, and goes to the fire, and puts the kettle on it. She turns back to the kettle. Nobody in this house has been thanked for years.",
+      "beatArt": ["art.mycena.court"],
+      "choices": [
+        {
+          "id": "go-to-the-grave",
+          "intent": "reveal",
+          "text": "Go down to the grave.",
+          "next": "grave"
+        }
+      ]
+    },
+    "refused": {
+      "text": "\"Then we will lose it,\" she says. \"Do not tell the others before the burial.\" She goes to the fire, puts the kettle on it, and keeps her back to you.",
+      "beatArt": ["art.mycena.market"],
+      "choices": [
+        {
+          "id": "go-down-to-the-grave",
+          "intent": "reveal",
+          "text": "Go down to the grave.",
+          "next": "grave"
+        }
+      ]
+    },
+    "grave": {
+      "text": "Iphigenia takes you to the grave circle below the wall. The household's stone has been swept, and the new carving has the son’s name on it. Under the new cutting there is an older one, worn to two letters.\n\nShe reads the two letters out and stops. You have heard the same sound in a harbor, from a clerk with a brush between his teeth, about a stranger who came over water.",
+      "beatArt": ["art.mycena.grave", "art.mycena.iphigenia"],
+      "choices": [
+        {
+          "id": "ask-what-the-letters-are",
+          "intent": "probe",
+          "text": "Ask what the letters are.",
+          "next": "letters"
+        },
+        {
+          "id": "leave-her-to-the-stone",
+          "intent": "deflect",
+          "text": "Leave her to the stone.",
+          "next": "close"
+        }
+      ]
+    },
+    "letters": {
+      "text": "\"No one knows,\" she says. \"His grandmother said the stone was cut before the wall was built. She said the name belonged to the house, and the house belonged to the name.\" She sets the bowl of barley down and says nothing more.",
+      "beatArt": ["art.mycena.iphigenia"],
+      "choices": [
+        {
+          "id": "leave-the-stone-quiet",
+          "intent": "deflect",
+          "text": "Leave the stone quiet.",
+          "next": "close",
+          "effects": [
+            {
+              "flag": "act1.grave.name"
+            },
+            {
+              "journal": {
+                "entry": "journal.act1.grave"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "close": {
+      "text": "The sun is on the wall when the two of you come back up the path. The house has a burial to do and a season to get through, and a road out of Mycenae that will still be there after both.",
+      "beatArt": ["art.mycena.gate"],
+      "choices": [
+        {
+          "id": "go-in-to-the-house",
+          "intent": "reveal",
+          "text": "Go in to the house.",
+          "next": null,
+          "outcome": "The season turns, and the household is called to the gate.",
+          "effects": [
+            {
+              "advanceTime": {
+                "days": 3
+              }
+            },
+            {
+              "flag": "act1.house.season"
+            },
+            {
+              "schedule": {
+                "event": "evt.mycena.naming",
+                "inDays": 0
+              }
+            }
+          ]
+        }
+      ],
+      "ending": true
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["docs/design/threads-and-climaxes.md §4", "docs/design/dossiers/mycena.md §4"],
+    "notes": "The season turns (M9j-T04): the grandmother's death, the ask for good, and the grave's worn name. The grave circle is documented at Mycenae; the household's stone and its older cutting are invented."
+  }
+}

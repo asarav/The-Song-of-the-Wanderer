@@ -1,0 +1,32 @@
+{
+  "id": "evt.act1.dying-man",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "world",
+  "title": "A man praying on the road",
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "act1.seen.dying-man"
+        }
+      }
+    ]
+  },
+  "priority": 95,
+  "major": true,
+  "once": true,
+  "scene": "dlg.act1.dying-man",
+  "place": "anywhere",
+  "placeReason": "The dying man is met on whatever road the traveller takes out of the first port; the road is the subject, and no quarter owns it.",
+  "effects": [
+    {
+      "flag": "act1.seen.dying-man"
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["docs/design/threads-and-climaxes.md §4"],
+    "notes": "The Act I main thread's opening beat (M9j-T01). It is scheduled from the opening rather than drawn, so every run meets the promise."
+  }
+}

@@ -3,6 +3,7 @@ import { useGameStore } from '@store/gameStore'
 import { artFor } from './art'
 import { ArtPlate } from './ArtPlate'
 import { placeKindLabel } from './labels'
+import { LOCAL_MARK_KEY } from './MapSketch'
 import { interpreterLine } from './PeopleScreen'
 import { gateNotes, placeActionFor } from './place'
 import { Rich } from './reading'
@@ -50,7 +51,7 @@ export function PlaceCard({
       <header className="place-card-head">
         <div>
           <p className="place-context">
-            {destination.name} · {placeKindLabel(view.kind)}
+            {destination.name} · {LOCAL_MARK_KEY[view.kind] ?? placeKindLabel(view.kind)}
           </p>
           <h2 id="place-card-title">{view.name}</h2>
         </div>
@@ -134,7 +135,7 @@ export function PlaceCard({
                     ) : null}
                     <button
                       type="button"
-                      className="btn small"
+                      className="btn"
                       onClick={() => dispatch({ type: 'talkTo', character: person.id })}
                     >
                       Speak
@@ -156,7 +157,7 @@ export function PlaceCard({
           {ambient ? (
             <details className="place-day-fold">
               <summary>Today at {view.name}</summary>
-              <AmbientPassage entry={ambient} label="Today" showArt={false} />
+              <AmbientPassage entry={ambient} label="What the day holds" showArt={false} />
             </details>
           ) : null}
 

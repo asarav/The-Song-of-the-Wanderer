@@ -75,3 +75,10 @@ the rest are copy, feedback or checkpoint hygiene.
 2. **Long page scripts time out at 10 s** when they click and wait repeatedly. Every session
    was advanced in steps of three to seven clicks; two early loops were cut off mid-scene but
    left the game in a coherent place.
+
+## Recheck, later the same day
+
+`07-cockpit-recheck.md` covers a second sitting on `715c32a`: title, prologue, new journey, the map
+at both depths, the market and harbour cards, Cargo, Journal, People, Settings, text size, the Roads
+sheet and a booked crossing. It files six findings, all fixed in that pass, and owns them; nothing
+here is repeated there and nothing there is repeated here.

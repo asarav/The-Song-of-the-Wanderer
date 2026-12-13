@@ -15,7 +15,10 @@
     "knownRoutes": ["route.ugarit-cyprus"],
     "knownDestinations": ["dest.ugarit"],
     "inventory": [],
-    "health": 8
+    "health": 8,
+    "flags": {
+      "act1.seen.dying-man": true
+    }
   },
   "commands": [
     {
@@ -419,13 +422,16 @@
       "quantity": 1
     },
     {
-      "type": "provision",
-      "supply": "water",
-      "quantity": 1
+      "type": "chooseChoice",
+      "choiceId": "name-what-you-carry",
+      "dialogue": "dlg.act1.curtain",
+      "node": "gate"
     },
     {
-      "type": "rest",
-      "days": 1
+      "type": "chooseChoice",
+      "choiceId": "go-down-to-the-harbor",
+      "dialogue": "dlg.act1.curtain",
+      "node": "kept"
     }
   ],
   "assert": [

@@ -18,6 +18,10 @@ Shipti stands at the top of the beach and says the net is not hers. The player c
 the edge, work the knot, cut it free, or ask whose it is. There is no pay; the ending is
 Shipti's account of what the tide did.
 
+## Human want and values
+
+Shipti wants the net saved without claiming it, and she will not say whose it is. The value is right action where nobody is watching and no reward is offered.
+
 ## Reader
 
 Assume no knowledge of nets, mooring stakes or tides. The story must teach: the net is

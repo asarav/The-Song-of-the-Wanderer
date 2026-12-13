@@ -7,13 +7,13 @@
   "scene": {
     "goal": "She counts fleeces for the palace and keeps her own mark in the corner.",
     "obstacle": "A shepherd has brought fewer fleeces than his tag claims.",
-    "turn": "She offers the traveler the count before the palace sees it.",
+    "turn": "She asks the traveler to get the count right after the scribe has already written the shepherd's number.",
     "stakes": "Kore’s place at the wool rooms, and whether the palace believes her count.",
     "want": "fleece-count"
   },
   "nodes": {
     "greet": {
-      "text": "Fleeces are stacked to the ceiling of the wool room, and the air is warm with lanolin. Kore stands at a sloping board with a notched tally in one hand, turning it so the light catches each cut.\n\n\"The shepherd’s tag says forty fleeces,\" she says. \"The fold says thirty-eight. **Two are missing**, and the palace scribe comes at noon. You have walked in from the road; the scribe will believe a stranger before he believes me.\"",
+      "text": "The scribe has come and gone. His number is written on the board by the door, thirty-eight fleeces, and Kore is standing under it with the shepherd’s tag still in her hand.\n\n“The shepherd’s tag says forty fleeces,” she says. “The fold said thirty-eight, and the scribe wrote what he was told. **Two are missing**, and the palace has the number now. You have walked in from the road; the scribe will believe a stranger before he believes me.”",
       "beatArt": ["art.knossos.workshop", "art.knossos.kore"],
       "choices": [
         {
@@ -97,13 +97,13 @@
             }
           ],
           "next": "close",
-          "outcome": "She tells you the palace counts the wool because the palace pays for it."
+          "outcome": "\"The palace counts the wool because the palace pays for it,\" she says."
         }
       ],
       "beatArt": ["art.knossos.kore", "art.knossos.record", "art.knossos.workshop"]
     },
     "close": {
-      "text": "Kore sets the tally down and folds the blue cloth over it. \"The palace will hear one number,\" she says. \"You will have the other. Keep it until the scribe asks.\"\n\nShe goes back to the fleeces and does not watch you leave.",
+      "text": "Kore sets the tally down and folds the blue cloth over it. \"The palace will hear one number,\" she says. \"You will have the other. Keep it until the scribe asks.\"\n\nShe goes back to the fleeces and leaves you the road.",
       "choices": [
         {
           "id": "go-on",

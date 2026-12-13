@@ -30,7 +30,7 @@
       ]
     },
     "choice": {
-      "text": "The steward holds the wax board flat against his chest. The scribe has already cut the first line into it. Belet stands with the drum against her hip, and the court waits to hear which version will be sung.\n\n\"A copy can be corrected a word at a time,\" Belet says. \"A singing cannot. That is why he wants it.\"",
+      "text": "The steward holds the wax board flat against his chest. The scribe has already cut the first line into it. Belet stands with the drum against her hip, and the court waits to hear which version will be sung.\n\n\"A copy can be corrected a word at a time,\" Belet says. \"A singing cannot. He can take the name out of a copy and no one will hear where it was.\"",
       "choices": [
         {
           "id": "sing-the-line",
@@ -141,7 +141,7 @@
       "beatArt": ["art.ugarit.temple", "art.ugarit.belet-lamp"]
     },
     "settled-copied": {
-      "text": "The steward writes the line on the wax board and has it copied into the temple text. Belet does not sing it that night. She stands with the choir and lets the others carry the name, which is how the temple keeps it.\n\n\"The next feast will be different,\" she says. \"Different is not the same as better.\"",
+      "text": "The steward writes the line on the wax board and has it copied into the temple text. Belet stands with the choir that night and lets the others carry the name, which is how the temple keeps it.\n\n\"The next feast will be different,\" she says. \"Different is not the same as better.\"",
       "choices": [
         {
           "id": "leave-copied",
@@ -165,7 +165,7 @@
       "beatArt": ["art.ugarit.belet-wall", "art.ugarit.belet-doorway"]
     },
     "refused": {
-      "text": "The steward takes the wax board away. The hymn is sung as written. Belet’s voice is steady through the line, and afterward she does not come to the court door.\n\nThe lamp is still burning when you leave.",
+      "text": "The steward takes the wax board away. The hymn is sung as written. Belet’s voice is steady through the line, and afterward she stays by the lamp.\n\nThe lamp is still burning when you leave.",
       "choices": [
         {
           "id": "leave-anyway",
@@ -177,7 +177,7 @@
       "beatArt": ["art.ugarit.belet-threshold", "art.ugarit.belet-doorway"]
     },
     "close": {
-      "text": "The court returns to its business. Belet is still holding the drum, and the last line is still in the air.",
+      "text": "The court returns to its business. Belet holds the drum, and the last line is still in the air.",
       "choices": [
         {
           "id": "go",

@@ -1,0 +1,149 @@
+{
+  "id": "route.carchemish-hattusa",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "The king's road north",
+  "kind": "road",
+  "from": "dest.carchemish",
+  "to": "dest.hattusa",
+  "risk": "moderate",
+  "distance": 34,
+  "segments": [
+    {
+      "id": "leg.carchemish-north-plain",
+      "name": "The north plain",
+      "kind": "road",
+      "days": 3,
+      "notes": "North across the plain of Carchemish, past villages that pay the court and say so."
+    },
+    {
+      "id": "leg.hattusa-pass",
+      "name": "The pass",
+      "kind": "pass",
+      "days": 3,
+      "notes": "The road climbs into the Anatolian plateau through a pass with a guard post at its throat."
+    },
+    {
+      "id": "leg.hattusa-approach",
+      "name": "The approach to Hattusa",
+      "kind": "road",
+      "days": 2,
+      "notes": "The last day is all stone: the road, the walls above it, and the gate that sees you coming."
+    }
+  ],
+  "modes": [
+    {
+      "id": "mode.caravan",
+      "name": "Caravan",
+      "days": 9,
+      "pace": 4.2,
+      "baseCost": 12,
+      "capacity": 20,
+      "exertion": 3,
+      "hazardModifier": 1,
+      "description": "Join a caravan going up to the plateau with tin and cloth. Slow, and the pass is the schedule.",
+      "supplies": {
+        "food": 2,
+        "water": 3
+      }
+    },
+    {
+      "id": "mode.own-pace",
+      "name": "On your own pace",
+      "days": 14,
+      "pace": 2.9,
+      "baseCost": 4,
+      "capacity": 12,
+      "exertion": 4,
+      "hazardModifier": 1,
+      "description": "Walk it yourself. The plain is open; the pass is not kind to a man alone.",
+      "supplies": {
+        "food": 2,
+        "water": 3
+      }
+    },
+    {
+      "id": "mode.horse",
+      "name": "Horse",
+      "days": 7,
+      "pace": 5.6,
+      "baseCost": 18,
+      "capacity": 8,
+      "exertion": 3,
+      "hazardModifier": 3,
+      "description": "Ride up with a post rider. Fast, and the pass will test the horse.",
+      "supplies": {
+        "food": 2,
+        "water": 3
+      }
+    }
+  ],
+  "services": [
+    {
+      "id": "service.carchemish.hattusa-post",
+      "name": "The king's post",
+      "mode": "mode.horse",
+      "owner": {
+        "kind": "faction",
+        "id": "faction.carchemish.court"
+      },
+      "capacity": 4,
+      "fare": 18,
+      "every": 2,
+      "offset": 1,
+      "description": "A court rider carries sealed tablets north on the second day and takes one passenger with a reason to be there."
+    }
+  ],
+  "encounters": [
+    {
+      "event": "evt.road.people.mule-train",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.toll.gate-clerk",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.water.dry-well",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.ambush.rockslide",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.departure.road-short",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.departure.road-long",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.people.passing-messenger",
+      "weight": 0.06
+    }
+  ],
+  "encountersPerJourney": {
+    "min": 1,
+    "max": 2
+  },
+  "waypoints": [
+    {
+      "id": "way.carchemish-hattusa.pass-post",
+      "name": "The pass post",
+      "kind": "pass",
+      "afterDays": 5,
+      "geo": {
+        "lon": 35.6,
+        "lat": 38.2
+      },
+      "description": "A stone hut, a fire and two guards who write down every name that goes north."
+    }
+  ],
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The crossing, the court and the Hittite province are documented in general terms; the people and daily detail are authored."
+  }
+}

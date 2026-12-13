@@ -1767,12 +1767,16 @@
   hyphens: auto;
 }
 
+/* A two-line drop cap, not a large letter with a gap after it. The cap's box is a
+   little under two lines of the paragraph's leading, and its right margin is small
+   enough that the first word reads as one word: at 3.05em the cap stood 1.3 lines
+   tall and the 0.12em gap made "Timber" read as "T imber" (UI review, drop cap). */
 .drop-cap {
   float: left;
-  margin: 0.04em 0.12em 0 0;
+  margin: 0.02em 0.06em 0 0;
   color: var(--bronze);
-  font-size: 3.05em;
-  line-height: 0.82;
+  font-size: 4.05em;
+  line-height: 0.8;
 }
 
 .drop-cap-rest {

@@ -26,7 +26,7 @@
   ],
   "nodes": {
     "force-after": {
-      "text": "\"You held the yard,\" Amnit says. She does not sound grateful. Her voice is flat. \"He paid. The watch saw how. That is not the same as being right.\"\n\nShe folds the tally closed. \"I will not pretend I did not need it. I will remember that you did it, and so will the yard.\"",
+      "text": "\"You held the yard,\" Amnit says. Her voice stays flat. \"He paid. The watch saw how. That is not the same as being right.\"\n\nShe folds the tally closed. \"I will not pretend I did not need it. I will remember that you did it, and so will the yard.\"",
       "choices": [
         {
           "id": "take-the-thanks",
@@ -125,7 +125,7 @@
       "beatArt": ["art.ugarit.amnit", "art.cyprus.copper-board"]
     },
     "answer": {
-      "text": "\"Nothing,\" she says, and means it. \"A witness is not a creditor.\"\n\nShe goes back to the tally board and does not look up again.",
+      "text": "\"Nothing,\" she says, and means it. \"A witness is not a creditor.\"\n\nShe goes back to the tally board and works the slate as she talks.",
       "choices": [
         {
           "id": "leave-her-to-it",

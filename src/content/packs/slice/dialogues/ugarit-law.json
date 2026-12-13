@@ -6,7 +6,7 @@
   "start": "board",
   "scene": {
     "goal": "Get clear of the harbor board's tally without losing more than the morning.",
-    "obstacle": "A porter says a mark was moved, the board already has your name, and Hannu would rather close the matter than find out who is lying.",
+    "obstacle": "A porter has accused you of moving a mark, the board already has your name, and Hannu would rather close the matter than find out who is lying.",
     "turn": "Hannu offers a fine, a witness, or a record that will follow the traveler; each costs something different.",
     "stakes": "Three shekels, the morning's work, and what the harbor remembers about you."
   },
@@ -104,7 +104,7 @@
       ]
     },
     "witness": {
-      "text": "Amnit does not hurry. She sets down the weight she was pretending to use and says, \"The mark was mine. I moved it when the porter was at the water jar. The traveler was at the gate.\"\n\nHannu looks at her for a long moment. Then he closes the board. \"A witness,\" he says, and writes it down. \"The board will remember the witness too.\"\n\nAmnit picks up her weight again. \"You owe me a morning,\" she says, to you, in the same tone.",
+      "text": "Amnit takes her time. She sets down the weight she was pretending to use and says, \"The mark was mine. I moved it when the porter was at the water jar. The traveler was at the gate.\"\n\nHannu looks at her for a long moment. Then he closes the board. \"A witness,\" he says, and writes it down. \"The board will remember the witness too.\"\n\nAmnit picks up her weight again. \"You owe me a morning,\" she says, to you, in the same tone.",
       "beatArt": ["art.ugarit.amnit", "art.ugarit.market", "art.ugarit.hannu"],
       "choices": [
         {
@@ -116,7 +116,7 @@
       ]
     },
     "refused": {
-      "text": "Hannu does not raise his voice. He writes one line, turns the board toward you so you can see it, and turns it back.\n\n\"Then it is written,\" he says. \"You can go. The harbor will ask again, and it will not be me asking.\"\n\nThe porter puts his cap on. Amnit has stopped pretending to weigh anything.",
+      "text": "Hannu keeps his voice level. He writes one line, turns the board toward you so you can see it, and turns it back.\n\n\"Then it is written,\" he says. \"You can go. The harbor will ask again, and it will not be me asking.\"\n\nThe porter puts his cap on. Amnit has stopped pretending to weigh anything.",
       "beatArt": ["art.ugarit.hannu", "art.ugarit.market", "art.ugarit.workshops"],
       "choices": [
         {

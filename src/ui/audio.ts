@@ -73,25 +73,161 @@ const PLACE_AMBIENCE: Record<string, string> = {
   'act.cyprus.harbour': 'audio.ambient.cyprus.yard',
   'act.cyprus.smithy': 'audio.ambient.cyprus.smithy',
   'act.cyprus.inn': 'audio.ambient.cyprus.inn',
+  'act.carchemish.gate': 'audio.ambient.carchemish.gate',
+  'act.carchemish.landing': 'audio.ambient.carchemish.gate',
+  'act.carchemish.market': 'audio.ambient.carchemish.market',
+  'act.carchemish.citadel': 'audio.ambient.carchemish.gate',
+  'act.carchemish.temple': 'audio.ambient.carchemish.temple',
 }
 
 /** The bed a port uses when no finer place sound applies. */
 const DESTINATION_AMBIENCE: Record<string, string> = {
   'dest.ugarit': 'audio.ambient.ugarit.harbour',
   'dest.cyprus': 'audio.ambient.cyprus.yard',
+  'dest.carchemish': 'audio.ambient.carchemish.gate',
 }
 
 const NIGHT_AMBIENCE: Record<string, string> = {
   'dest.ugarit': 'audio.ambient.ugarit.night',
   'dest.cyprus': 'audio.ambient.cyprus.night',
+  'dest.carchemish': 'audio.ambient.carchemish.night',
 }
 
 const PREGAME_SCREENS = new Set(['title', 'new', 'prologue', 'world', 'credits'])
+
+/**
+ * Which named piece belongs to each place, which to each city, and which to each arc.
+ *
+ * This table is the whole routing. A place that is not here plays its city's piece, and a
+ * city that is not here plays nothing, so a new place is always a deliberate entry rather
+ * than a guess; `audio.routing.test.ts` walks the content index and fails on either gap.
+ *
+ * The matching is by what the place is for, not by what sounds nice: a market haggles, a
+ * temple answers a call, a smithy or a ropewalk works, an archive writes a name down, a
+ * harbour or a ford is the road, and a house or a quarter is the hearth.
+ */
+const PLACE_MUSIC: Record<string, string> = {
+  // Byblos: a cedar port with a debt in it.
+  'act.byblos.harbour': 'audio.music.road',
+  'act.byblos.market': 'audio.music.market',
+  'act.byblos.temple': 'audio.music.temple',
+  'act.byblos.quarter': 'audio.music.hearth',
+
+  // Carchemish: the river gate, the register and the crossing toll.
+  'act.carchemish.gate': 'audio.music.road',
+  'act.carchemish.landing': 'audio.music.road',
+  'act.carchemish.market': 'audio.music.market',
+  'act.carchemish.citadel': 'audio.music.register',
+  'act.carchemish.temple': 'audio.music.temple',
+
+  // Cyprus: copper, the smithy and the inn.
+  'act.cyprus.market': 'audio.music.market',
+  'act.cyprus.harbour': 'audio.music.road',
+  'act.cyprus.smithy': 'audio.music.smithy',
+  'act.cyprus.inn': 'audio.music.hearth',
+
+  // Emar: the river crossing and the elders' court.
+  'act.emar.gate': 'audio.music.road',
+  'act.emar.market': 'audio.music.market',
+  'act.emar.landing': 'audio.music.road',
+  'act.emar.temple': 'audio.music.temple',
+  'act.emar.elders-court': 'audio.music.register',
+
+  // Hattusa: the Hittite court, its archive and its temple.
+  'act.hattusa.palace': 'audio.music.register',
+  'act.hattusa.market': 'audio.music.market',
+  'act.hattusa.archive': 'audio.music.register',
+  'act.hattusa.temple': 'audio.music.temple',
+
+  // Kadesh: the ford, the oath and the barracks.
+  'act.kadesh.gate': 'audio.music.road',
+  'act.kadesh.market': 'audio.music.market',
+  'act.kadesh.ford': 'audio.music.road',
+  'act.kadesh.barracks': 'audio.music.smithy',
+
+  // Knossos: a town around a ruin.
+  'act.knossos.palace': 'audio.music.hearth',
+  'act.knossos.market': 'audio.music.market',
+  'act.knossos.workshop': 'audio.music.smithy',
+  'act.knossos.shrine': 'audio.music.temple',
+
+  // Mycenae: the gate, the houses and the graves.
+  'act.mycena.gate': 'audio.music.road',
+  'act.mycena.house': 'audio.music.hearth',
+  'act.mycena.market': 'audio.music.market',
+  'act.mycena.grave': 'audio.music.temple',
+  'act.mycena.workshop': 'audio.music.smithy',
+
+  // Pylos: the palace archive and the harbour.
+  'act.pylos.palace': 'audio.music.register',
+  'act.pylos.harbour': 'audio.music.road',
+  'act.pylos.archive': 'audio.music.register',
+  'act.pylos.temple': 'audio.music.temple',
+
+  // Rhodes: a harbour, a market and a ropewalk.
+  'act.rhodes.harbour': 'audio.music.road',
+  'act.rhodes.market': 'audio.music.market',
+  'act.rhodes.shrine': 'audio.music.temple',
+  'act.rhodes.ropewalk': 'audio.music.smithy',
+
+  // Ugarit: the market, the gate, the archive and the high city.
+  'act.ugarit.market': 'audio.music.market',
+  'act.ugarit.harbour': 'audio.music.road',
+  'act.ugarit.palace-gate': 'audio.music.register',
+  'act.ugarit.temple': 'audio.music.temple',
+  'act.ugarit.workshops': 'audio.music.smithy',
+  'act.ugarit.archive': 'audio.music.register',
+  'act.ugarit.high-city': 'audio.music.hearth',
+}
+
+/** The piece a whole city carries on the map or at no named place. */
+const DESTINATION_MUSIC: Record<string, string> = {
+  'dest.byblos': 'audio.music.market',
+  'dest.carchemish': 'audio.music.register',
+  'dest.cyprus': 'audio.music.market',
+  'dest.emar': 'audio.music.temple',
+  'dest.hattusa': 'audio.music.register',
+  'dest.kadesh': 'audio.music.road',
+  'dest.knossos': 'audio.music.hearth',
+  'dest.mycena': 'audio.music.hearth',
+  'dest.pylos': 'audio.music.register',
+  'dest.rhodes': 'audio.music.market',
+  'dest.ugarit': 'audio.music.title',
+}
+
+/**
+ * The arc moments that deserve their own cue. The register is the name in the clay, a
+ * household is the loom and the lamp, a copper share is the yard, a vow at the ford is the
+ * road, and a count at the temple is the hymn. No arc plays a piece its name does not fit.
+ */
+const ARC_MUSIC: Record<string, string> = {
+  'arc.amnit.ledger': 'audio.music.hearth',
+  'arc.byblos.cedar-debt': 'audio.music.market',
+  'arc.carchemish.register': 'audio.music.register',
+  'arc.cyprus.kinyras-share': 'audio.music.smithy',
+  'arc.emar.temple-count': 'audio.music.temple',
+  'arc.kadesh.oath': 'audio.music.road',
+  'arc.ugarit.belet-votive': 'audio.music.temple',
+  'arc.ugarit.hannu-gate': 'audio.music.register',
+  'arc.ugarit.sibtu-house': 'audio.music.hearth',
+}
+
+/** The road has its own cue: water's falling fifth under the traveler's walk. */
+export const ROAD_MUSIC = 'audio.music.road'
+/** After dark, everywhere: no drum, no close. */
+export const NIGHT_MUSIC = 'audio.music.night'
+/** A run that has not started: the main theme states the traveler's cell in full. */
+export const TITLE_MUSIC = 'audio.music.title'
+
+/** The three tables, exported so a check can enumerate them against the content. */
+export const MUSIC_ROUTING = { place: PLACE_MUSIC, destination: DESTINATION_MUSIC, arc: ARC_MUSIC }
 
 export interface GameAudioInput {
   screen: string
   destinationId?: string | null | undefined
   placeId?: string | null | undefined
+  /** The arc whose moment is on screen or live in this city, if one is. */
+  arcId?: string | null | undefined
   /** A scene opened by a night encounter is still after dark. */
   atNight?: boolean | undefined
   /** Between one coast and the next: the sea bed belongs to the crossing, not the port. */
@@ -112,16 +248,64 @@ function firstAudio(...ids: (string | null | undefined)[]): AudioAsset | null {
 }
 
 /**
- * Pick the looping beds for the current screen. Place beats destination, and night beats
- * place; a scene keeps the room it is happening in. Pregame screens use open water and
- * the title theme, never a harbor the traveler has not reached.
+ * The arc that owns the current moment, if any: the arc whose beat is the open scene, or else
+ * the arc that advanced most recently and belongs to someone in this city. Reading it here
+ * keeps the player component free of the rule.
+ */
+export function liveArcFor(
+  state: {
+    player: { location: string }
+    narrative: {
+      pending: { dialogue: string } | null
+      arcStates: Record<
+        string,
+        {
+          arc: string
+          owner: string
+          current: string
+          lastAdvanced: number
+          stranded: boolean
+          visibility?: string
+        }
+      >
+    }
+  },
+  index: {
+    arcs: Map<string, { id: string; beats: { id: string; scene: string }[] }>
+    characters: Map<string, { home?: string | undefined }>
+  },
+): string | null {
+  const dialogue = state.narrative.pending?.dialogue ?? null
+  let best: { arc: string; day: number } | null = null
+  for (const runtime of Object.values(state.narrative.arcStates)) {
+    const arc = index.arcs.get(runtime.arc)
+    if (!arc) continue
+    const beat = arc.beats.find((entry) => entry.id === runtime.current)
+    if (dialogue && beat?.scene === dialogue) return arc.id
+    if (runtime.stranded) continue
+    const home = index.characters.get(runtime.owner)?.home
+    if (home && home !== state.player.location) continue
+    if (!best || runtime.lastAdvanced > best.day) best = { arc: arc.id, day: runtime.lastAdvanced }
+  }
+  return best?.arc ?? null
+}
+
+/**
+ * Pick the looping beds and the piece for the current screen.
+ *
+ * Order, and why: pregame screens are the title; the road outranks everything on it; night
+ * outranks the place, because after dark every room sounds like night; an arc moment outranks
+ * the place it happens in, because the thread is the more specific event; then the place, then
+ * the city. Nothing here is random.
  */
 export function gameAudioFor(input: GameAudioInput): GameAudio {
   const destination = input.destinationId ?? null
   const placeAmbience = input.placeId ? PLACE_AMBIENCE[input.placeId] : undefined
   const destinationAmbience = destination ? DESTINATION_AMBIENCE[destination] : undefined
   const nightAmbience = destination ? NIGHT_AMBIENCE[destination] : undefined
-  const temple = input.placeId === 'act.ugarit.temple'
+  const placeMusic = input.placeId ? PLACE_MUSIC[input.placeId] : undefined
+  const destinationMusic = destination ? DESTINATION_MUSIC[destination] : undefined
+  const arcMusic = input.arcId ? ARC_MUSIC[input.arcId] : undefined
 
   let ambience: string | null | undefined
   if (PREGAME_SCREENS.has(input.screen)) {
@@ -136,12 +320,15 @@ export function gameAudioFor(input: GameAudioInput): GameAudio {
     ambience = destinationAmbience ?? placeAmbience
   }
 
+  let music: string | null | undefined
+  if (PREGAME_SCREENS.has(input.screen)) music = TITLE_MUSIC
+  else if (input.travelling) music = ROAD_MUSIC
+  else if (input.atNight) music = NIGHT_MUSIC
+  else music = arcMusic ?? placeMusic ?? destinationMusic
+
   return {
     ambience: firstAudio(ambience),
-    music: firstAudio(
-      PREGAME_SCREENS.has(input.screen) ? 'audio.music.title' : null,
-      temple ? 'audio.music.temple' : null,
-    ),
+    music: firstAudio(music),
   }
 }
 

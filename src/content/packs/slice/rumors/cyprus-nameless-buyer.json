@@ -6,11 +6,11 @@
   "about": "alashiya.nameless-buyer",
   "variants": [
     {
-      "text": "A smith at Enkomi says the copper that leaves the island is bought by a man whose name nobody writes down, and the yard is content to keep it that way.",
+      "text": "A smith at Enkomi says, \"The copper that leaves the island is bought by a man whose name nobody writes down, and the yard is content to keep it that way.\"",
       "distortion": 0.1
     },
     {
-      "text": "A smith at Enkomi says the island's copper goes to a king with no name, and the yards are selling to a ghost.",
+      "text": "A smith at Enkomi says, \"The island's copper goes to a king with no name, and the yards are selling to a ghost.\"",
       "distortion": 0.5
     }
   ],

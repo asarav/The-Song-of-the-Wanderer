@@ -6,7 +6,7 @@
   "start": "open",
   "nodes": {
     "open": {
-      "text": "The copper is stacked in the store room with the seal on the top ingot. The palace clerk has brought a chisel and a witness, and Kinyras has brought neither.\n\n\"If I break it,\" Kinyras says, \"my partner is a thief. If I do not, the palace writes me down as a man who will not open his own share.\" The clerk waits with the chisel against the seal.",
+      "text": "The copper is stacked in the store room with the seal on the top ingot. The palace clerk has brought a chisel and a witness, and Kinyras has brought neither.\n\n\"If I break it and the weight is short,\" Kinyras says, \"my partner is a thief. If I do not, the palace writes me down as a man who will not open his own share.\" The clerk waits with the chisel against the seal.",
       "beatArt": ["art.cyprus.night", "art.cyprus.inn-interior"],
       "choices": [
         {
@@ -18,7 +18,7 @@
         {
           "id": "offer-to-act",
           "intent": "help",
-          "text": "Offer to act before the tide or the clerk.",
+          "text": "Offer to settle the seal before the clerk opens it.",
           "next": "choice"
         },
         {
@@ -71,7 +71,7 @@
             }
           ],
           "next": "settled",
-          "outcome": "You count seven shekels onto the table. Kinyras does not thank you; he watches the clerk write the sum beside the partner’s seal."
+          "outcome": "You count seven shekels onto the table. Kinyras watches the clerk write the sum beside the partner’s seal."
         },
         {
           "id": "break-the-seal",
@@ -142,7 +142,7 @@
       "beatArt": ["art.cyprus.copper-board", "art.cyprus.good-copper"]
     },
     "refused": {
-      "text": "The chisel goes through the seal in one blow. The witness writes the partner’s name in the record, and the clerk does not look up when Kinyras leaves the store room.\n\nThe copper is weighed before the sun moves.",
+      "text": "The chisel goes through the seal in one blow. The witness writes the partner’s name in the record, and the clerk keeps his eyes on the ink.\n\nThe copper is weighed before the sun moves.",
       "choices": [
         {
           "id": "leave-anyway",

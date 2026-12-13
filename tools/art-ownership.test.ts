@@ -27,7 +27,9 @@ describe('art ownership contract', () => {
   it('classifies every shipped plate in one of the six scene types', () => {
     const entries = parseCatalog()
     const sceneTypes = loadSceneTypes()
-    expect(entries).toHaveLength(293)
+    // 305 plates at the 2026-12-13 art pass, plus the 26 beat plates authored that day for the
+    // beats that had no plate of their own.
+    expect(entries).toHaveLength(331)
     expect(Object.keys(sceneTypes.plates)).toHaveLength(entries.length)
     for (const entry of entries) expect(sceneTypes.plates[entry.id]).toBeTruthy()
   })
@@ -36,7 +38,7 @@ describe('art ownership contract', () => {
     expect(result.stale).toEqual([])
     expect(result.inventoryProblems).toEqual([])
     expect(result.contentProblems).toEqual([])
-    expect(result.shipped).toBe(293)
+    expect(result.shipped).toBe(331)
     expect(result.shippedFailures).toEqual([])
   }, 120_000)
 

@@ -19,7 +19,7 @@
   },
   "nodes": {
     "greet": {
-      "text": "The yard is dark except for one kiln. Its mouth throws a red square onto the ground, and **Ada** sits inside that square with her sleeves pushed past her elbows.\n\nShe does not look up. \"You again. Stand where the heat reaches you, or go back to bed. And do not wake the girl; she has been at the charcoal since dawn.\"",
+      "text": "The yard is dark except for one kiln. Its mouth throws a red square onto the ground, and **Ada** sits inside that square with her sleeves pushed past her elbows.\n\nShe stays with her work. \"You again. Stand where the heat reaches you, or go back to bed. And do not wake the girl; she has been at the charcoal since dawn.\"",
       "choices": [
         {
           "text": "Take the bellows without being asked.",
@@ -67,7 +67,7 @@
       ]
     },
     "bellows": {
-      "text": "The leather is warm and stiff. You work it until your shoulders ache and the coals go from red to a white that hurts to look at.\n\nAda watches the color, not you. \"Good. Again.\"\n\nWhen she finally banks the fire, the sky over the sea has begun to gray. She says nothing about thanks. She hands you a cup of water and sits down beside you, which is her way. \"The girl will be better than me,\" she says, to the kiln. \"She has the hands. She does not yet have the patience. Do not tell her I said the first part.\"",
+      "text": "The leather is warm and stiff. You work it until your shoulders ache and the coals go from red to a white that hurts to look at.\n\nAda watches the color, not you. \"Good. Again.\"\n\nWhen she finally banks the fire, the sky over the sea has begun to gray. Thanks would embarrass you both. She hands you a cup of water and sits down beside you, which is her way. \"The girl will be better than me,\" she says, to the kiln. \"She has the hands. Patience comes later for her. Do not tell her I said the first part.\"",
       "choices": [
         {
           "text": "Drink and watch the sky.",

@@ -33,7 +33,7 @@
   "nodes": {
     "greet": {
       "beatArt": ["art.ugarit.hannu-gate"],
-      "text": "The gate remembers faces better than names. Yours is familiar and he cannot place it, which is the worst of both. He has a board in front of him and a lamp that smokes, and he turns the board a little as you stop. \"If you are selling, **the market is up the hill**. If you are complaining, I am the wrong desk.\"",
+      "text": "Hannu remembers faces better than names. Yours is familiar and he cannot place it, which is worse than being a stranger. He has a board in front of him and a lamp that smokes, and he turns the board a little as you stop. \"If you are selling, **the market is up the hill**. If you are complaining, I am the wrong desk.\"",
       "choices": [
         {
           "text": "I need the palace's ear.",
@@ -142,7 +142,7 @@
     },
     "again": {
       "beatArt": ["art.ugarit.hannu-lamp"],
-      "text": "\"**Second hour**. You know where the shadow is.\" He turns the board so you cannot read it. \"Or have you come to tell me you have forgotten?\" The lamp smokes between you. He does not move it. \"Men forget. The board does not.\"",
+      "text": "\"**Second hour**. You know where the shadow is.\" He turns the board so you cannot read it. \"Or have you come to tell me you have forgotten?\" The lamp smokes between you. He leaves it where it lies. \"Men forget. The board does not.\"",
       "choices": [
         {
           "text": "I need the palace's ear.",
@@ -218,7 +218,7 @@
     },
     "after-answered": {
       "beatArt": ["art.ugarit.hannu-tablet", "art.ugarit.hannu-shadow"],
-      "text": "He does not mention the tablet.\n\n\"You went to the shadow and I was not there. You did as you were told, which is not the same as being trusted.\" He looks at the gate behind you. \"Do not come back with a story. Come back with **the thing itself**, or do not come back.\"",
+      "text": "He talks around the tablet.\n\n\"You went to the wall’s shadow at the second hour and I was not there. You did as you were told, which is not the same as being trusted.\" He looks at the gate behind you. \"Do not come back with a story. Come back with **the thing itself**, or do not come back.\"",
       "choices": [
         {
           "text": "Ask whether the errand is finished.",
@@ -313,7 +313,7 @@
     },
     "tablet-refused": {
       "beatArt": ["art.ugarit.hannu-sealed"],
-      "text": "He does not ask again. \"A man who will not say what he carries is either honest or careful,\" he says, \"and both are expensive.\" He turns the reed and draws a line under something already written. \"Come back when the carrier has decided, or do not.\"",
+      "text": "He waits. \"A man who will not say what he carries is either honest or careful,\" he says, \"and both are expensive.\" He turns the reed and draws a line under something already written. \"Come back when the carrier has decided, or do not.\"",
       "choices": [
         {
           "text": "Leave him to his board.",
@@ -371,7 +371,7 @@
     },
     "errand": {
       "beatArt": ["art.ugarit.hannu-bread"],
-      "text": "\"Not here.\" He does not look up. \"Come back **at the second hour** and stand where the wall is in shadow. If I am not there, I was never asked.\" He pushes the bread along the wall toward you, an inch. \"Eat something. You look tired. You have been sleeping on the harbor wall. The palace does not bargain with the tired.\"",
+      "text": "\"Not here.\" He writes. \"Come back **at the second hour** and stand where the wall is in shadow. If I am not there, I was never asked.\" He pushes the bread along the wall toward you, an inch. \"Eat something. You look tired. You have been sleeping on the harbor wall. The palace does not bargain with the tired.\"",
       "choices": [
         {
           "text": "I will come.",
@@ -394,7 +394,7 @@
       ]
     },
     "letter-shipti": {
-      "text": "He looks at the door before he answers. \"One. A sealed tablet for a woman named Shipti, at the inn below the copper yard. The seal is the palace's and the hand is mine. Put it in her hand and bring back her mark. Twelve shekels, and three back from you if it never leaves your bag.\"",
+      "text": "He looks at the door before he answers. \"One. A sealed tablet for a woman named Shipti, at the inn below the copper yard. The seal is the palace's and the hand is mine. Put it in her hand and bring back her mark. Twelve shekels, and three of them back to you if the seal is never broken.\"",
       "beatArt": ["art.ugarit.hannu-lamp"],
       "choices": [
         {
@@ -442,7 +442,7 @@
           "next": null,
           "id": "take-the-letter-sealed",
           "intent": "help",
-          "outcome": "He gives you the tablet and does not watch you leave."
+          "outcome": "He gives you the tablet and turns back to the gate."
         },
         {
           "text": "Then find another carrier.",

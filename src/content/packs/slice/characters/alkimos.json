@@ -1,0 +1,30 @@
+{
+  "id": "char.mycena.alkimos",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Alkimos",
+  "pronunciation": "AL-kee-mos",
+  "culture": "culture.aegean.palace",
+  "languages": ["lang.mycenean-greek"],
+  "home": "dest.mycena",
+  "tier": "local",
+  "roles": ["a man coming home"],
+  "presence": ["dest.mycena"],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The dying man of the Act I main thread. A Mycenaean household name of the kind the Aegean dossier describes; the man himself is invented (M9j)."
+  },
+  "appearance": "A man of twenty-six with a short black beard and cropped dark hair, wearing a wool tunic torn at one shoulder and tied with a cord, a leather belt at his waist. His hands are split across the palms, and a worn leather satchel with a rope tie sits against his side.",
+  "art": "art.mycena.alkimos",
+  "wants": [
+    {
+      "id": "bag-home",
+      "text": "His bag carried to his mother's house below the lowest gate",
+      "stake": "Being carried home at all",
+      "scene": "dlg.act1.dying-man"
+    }
+  ],
+  "fears": ["that he will be left on the road with the bag and no one will know his name"],
+  "dialogue": "dlg.act1.dying-man"
+}

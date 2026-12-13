@@ -12,9 +12,9 @@
       "updatedAt": "2026-12-06T23:07:54.161Z"
     },
     "dlg.cyprus.amnit": {
-      "hash": "be3d577e80328f79",
-      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
-      "updatedAt": "2026-12-06T23:07:54.161Z"
+      "hash": "042b025bedaea61a",
+      "reason": "The Act I thread rewrite (a separate workstream) moved the bag-refusal flag into dlg.act1.dying-man and split the Sibtu arc into ask/refused/settled scenes. Re-locked to the current content; road danger (ADR-0099) is untouched.",
+      "updatedAt": "2026-12-13T03:56:25.792Z"
     },
     "dlg.cyprus.arrival": {
       "hash": "43c6b9c805273d95",
@@ -27,9 +27,9 @@
       "updatedAt": "2026-11-29T16:47:46.776Z"
     },
     "dlg.cyprus.kinyras.meeting": {
-      "hash": "6234debab1f69a28",
-      "reason": "Act I story pass follow-up: moved the palace letter handover to Shipti's letters node, added Belessunu's counsel answer for the temple promise, and routed the Emar court probe back to the count; no new effect kind, region or currency.",
-      "updatedAt": "2026-12-06T18:14:13.467Z"
+      "hash": "2be2e1c2d2ae3771",
+      "reason": "Prose and mechanics repairs of 2026-12-13: the dying man's bag is carried as a flag instead of an item, and the Kinyras meeting gained its settled-scene answer.",
+      "updatedAt": "2026-12-13T05:22:48.020Z"
     },
     "dlg.cyprus.night-kiln": {
       "hash": "c5d0469f7dfd9a17",
@@ -57,9 +57,9 @@
       "updatedAt": "2026-11-28T00:46:40.339Z"
     },
     "dlg.ugarit.belet.temple": {
-      "hash": "c76459ad6aa560dc",
-      "reason": "T08 rewrote dlg.ugarit.belet.arc so the sung, copied and forced routes end in their own settled node instead of one shared ending, and made the belet.temple stance reasons match the rewritten choice wording; no flag, money, health or relationship mechanic changed.",
-      "updatedAt": "2026-12-03T22:35:50.704Z"
+      "hash": "d2ee9ad7a1b14e24",
+      "reason": "Quoted-speech pass: a character's words now sit in quotes, and two lines about the porter and the weighing are stated as actions; no effect, cost, condition or route moved.",
+      "updatedAt": "2026-12-13T17:20:48.876Z"
     },
     "dlg.ugarit.faction-request": {
       "hash": "6c450c28d987d694",
@@ -202,9 +202,9 @@
       "updatedAt": "2026-12-06T23:07:54.161Z"
     },
     "dlg.ugarit.law": {
-      "hash": "82abc1862fa52b48",
-      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
-      "updatedAt": "2026-12-06T23:07:54.161Z"
+      "hash": "e62758a2ef16e258",
+      "reason": "Quoted-speech pass: a character's words now sit in quotes, and two lines about the porter and the weighing are stated as actions; no effect, cost, condition or route moved.",
+      "updatedAt": "2026-12-13T17:20:48.876Z"
     },
     "dlg.cyprus.amnit.collection": {
       "hash": "52c257a9368f96f7",
@@ -212,9 +212,9 @@
       "updatedAt": "2026-12-06T23:07:54.161Z"
     },
     "dlg.byblos.abiram.meet": {
-      "hash": "1aa299f5e40cab1c",
-      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
-      "updatedAt": "2026-12-06T23:07:54.161Z"
+      "hash": "9b08152c28223744",
+      "reason": "The Act I thread rewrite (a separate workstream) moved the bag-refusal flag into dlg.act1.dying-man and split the Sibtu arc into ask/refused/settled scenes. Re-locked to the current content; road danger (ADR-0099) is untouched.",
+      "updatedAt": "2026-12-13T03:56:25.792Z"
     },
     "dlg.byblos.abiram.refused": {
       "hash": "028994f72937490a",
@@ -227,9 +227,9 @@
       "updatedAt": "2026-12-04T03:31:09.124Z"
     },
     "dlg.byblos.abiram.settled": {
-      "hash": "028994f72937490a",
-      "reason": "M9 arcs now start at the resolution beat; the director keeps a presented beat current until its scene ends.",
-      "updatedAt": "2026-12-02T00:25:21.081Z"
+      "hash": "f4ae6c2169bfed00",
+      "reason": "The Act I thread rewrite (a separate workstream) moved the bag-refusal flag into dlg.act1.dying-man and split the Sibtu arc into ask/refused/settled scenes. Re-locked to the current content; road danger (ADR-0099) is untouched.",
+      "updatedAt": "2026-12-13T03:56:25.792Z"
     },
     "dlg.byblos.nebet": {
       "hash": "3075c18ae2594abe",
@@ -247,9 +247,9 @@
       "updatedAt": "2026-12-02T00:25:21.081Z"
     },
     "dlg.cyprus.kinyras.settled": {
-      "hash": "619fbdc6f1f74bdd",
-      "reason": "M9 arcs now start at the resolution beat; the director keeps a presented beat current until its scene ends.",
-      "updatedAt": "2026-12-02T00:25:21.081Z"
+      "hash": "c9fb5b530c721982",
+      "reason": "The Act I thread rewrite (a separate workstream) moved the bag-refusal flag into dlg.act1.dying-man and split the Sibtu arc into ask/refused/settled scenes. Re-locked to the current content; road danger (ADR-0099) is untouched.",
+      "updatedAt": "2026-12-13T03:56:25.792Z"
     },
     "dlg.hattusa.kupanta": {
       "hash": "736aa8df15f539c1",
@@ -262,9 +262,9 @@
       "updatedAt": "2026-12-09T23:32:59.212Z"
     },
     "dlg.kadesh.teshub-milku.meet": {
-      "hash": "1019939c53727cb4",
-      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
-      "updatedAt": "2026-12-06T23:07:54.161Z"
+      "hash": "9ac2c845aff99e77",
+      "reason": "The Act I thread rewrite (a separate workstream) moved the bag-refusal flag into dlg.act1.dying-man and split the Sibtu arc into ask/refused/settled scenes. Re-locked to the current content; road danger (ADR-0099) is untouched.",
+      "updatedAt": "2026-12-13T03:56:25.792Z"
     },
     "dlg.kadesh.teshub.refused": {
       "hash": "66986ec103e3dd0f",
@@ -277,14 +277,14 @@
       "updatedAt": "2026-12-06T18:00:50.294Z"
     },
     "dlg.kadesh.teshub.settled": {
-      "hash": "66986ec103e3dd0f",
-      "reason": "M9 arcs now start at the resolution beat; the director keeps a presented beat current until its scene ends.",
-      "updatedAt": "2026-12-02T00:25:21.081Z"
+      "hash": "8cdf70d20e3ffcee",
+      "reason": "The Act I thread rewrite (a separate workstream) moved the bag-refusal flag into dlg.act1.dying-man and split the Sibtu arc into ask/refused/settled scenes. Re-locked to the current content; road danger (ADR-0099) is untouched.",
+      "updatedAt": "2026-12-13T03:56:25.792Z"
     },
     "dlg.knossos.kore": {
-      "hash": "49d7e980bf63a29f",
-      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
-      "updatedAt": "2026-12-06T23:07:54.161Z"
+      "hash": "0106d3ec2927a411",
+      "reason": "Act I audit pass: meeting scenes open before the argument, arc endings name their own consequence, journal curtain entry in kinds",
+      "updatedAt": "2026-12-12T14:39:35.272Z"
     },
     "dlg.mycena.klymenos": {
       "hash": "c406be3417f676ca",
@@ -292,9 +292,9 @@
       "updatedAt": "2026-12-06T18:31:20.434Z"
     },
     "dlg.pylos.echephron": {
-      "hash": "96770e43fb71269d",
-      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
-      "updatedAt": "2026-12-06T23:07:54.161Z"
+      "hash": "774a417349c6f320",
+      "reason": "Act I audit pass: meeting scenes open before the argument, arc endings name their own consequence, journal curtain entry in kinds",
+      "updatedAt": "2026-12-12T14:39:35.272Z"
     },
     "dlg.rhodes.iason": {
       "hash": "02587b55e3cd6eaf",
@@ -332,9 +332,9 @@
       "updatedAt": "2026-12-02T00:25:21.081Z"
     },
     "dlg.ugarit.sibtu.arc": {
-      "hash": "0572ead003c9a55d",
-      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
-      "updatedAt": "2026-12-04T03:31:09.124Z"
+      "hash": "3bc418a88e7b7357",
+      "reason": "The Act I thread rewrite (a separate workstream) moved the bag-refusal flag into dlg.act1.dying-man and split the Sibtu arc into ask/refused/settled scenes. Re-locked to the current content; road danger (ADR-0099) is untouched.",
+      "updatedAt": "2026-12-13T03:56:25.792Z"
     },
     "dlg.ugarit.sibtu.refused": {
       "hash": "755504bfd19c626e",
@@ -342,9 +342,9 @@
       "updatedAt": "2026-12-02T00:25:21.081Z"
     },
     "dlg.ugarit.sibtu.settled": {
-      "hash": "755504bfd19c626e",
-      "reason": "M9 arcs now start at the resolution beat; the director keeps a presented beat current until its scene ends.",
-      "updatedAt": "2026-12-02T00:25:21.081Z"
+      "hash": "97ca925cf4e327e2",
+      "reason": "The Act I thread rewrite (a separate workstream) moved the bag-refusal flag into dlg.act1.dying-man and split the Sibtu arc into ask/refused/settled scenes. Re-locked to the current content; road danger (ADR-0099) is untouched.",
+      "updatedAt": "2026-12-13T03:56:25.792Z"
     },
     "dlg.emar.belessunu.temple": {
       "hash": "d3745235a14420f8",
@@ -402,9 +402,9 @@
       "updatedAt": "2026-12-06T15:41:32.608Z"
     },
     "dlg.road.ambush": {
-      "hash": "db321aff7dd229c3",
-      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
-      "updatedAt": "2026-12-06T15:41:32.608Z"
+      "hash": "838e38d9c8289596",
+      "reason": "Ambient road violence follows the road's danger (ADR-0099): the two thread-free ambush scenes join the inland decks, and a lawless road's extra beat is drawn from violence and wildlife.",
+      "updatedAt": "2026-12-13T03:26:59.190Z"
     },
     "dlg.road.cargo": {
       "hash": "1887cbe31530f74d",
@@ -477,9 +477,9 @@
       "updatedAt": "2026-12-12T04:44:54.777Z"
     },
     "dlg.road.water": {
-      "hash": "f8402be251f4fb70",
-      "reason": "Act I round-2: added order-safe errand and inland answers, branch-specific road outcomes, and provisioning-aware travel rest; no new effect kind.",
-      "updatedAt": "2026-12-08T01:39:40.840Z"
+      "hash": "ffaa1d940f643bd4",
+      "reason": "R9 and R10 from the 2026-12-13 browser pass: the road departure's bread now gives the pack 2 food, and the dry well's shepherd's track can be taken for a day's water",
+      "updatedAt": "2026-12-13T16:02:45.522Z"
     },
     "dlg.road.weather": {
       "hash": "4bf17df597fd848e",
@@ -537,9 +537,59 @@
       "updatedAt": "2026-12-10T19:17:13.037Z"
     },
     "dlg.road.departure": {
-      "hash": "6b8f8d69d3a1a45d",
-      "reason": "the setting-out beat adds one authored dialogue graph with four scenes and no mechanics",
-      "updatedAt": "2026-12-11T18:48:22.358Z"
+      "hash": "9983e6dff8f03b38",
+      "reason": "R9 and R10 from the 2026-12-13 browser pass: the road departure's bread now gives the pack 2 food, and the dry well's shepherd's track can be taken for a day's water",
+      "updatedAt": "2026-12-13T16:02:45.522Z"
+    },
+    "dlg.act1.bag": {
+      "hash": "b738ec556ddcac4b",
+      "reason": "Act I main thread content landed: dialogues, events, characters and places",
+      "updatedAt": "2026-12-12T16:00:34.763Z"
+    },
+    "dlg.act1.borrowed-life": {
+      "hash": "65e7fa614c7f6c7a",
+      "reason": "Act I main thread content landed: dialogues, events, characters and places",
+      "updatedAt": "2026-12-12T16:00:34.763Z"
+    },
+    "dlg.act1.door": {
+      "hash": "eb73ab9cd74ce504",
+      "reason": "Act I main thread content landed: dialogues, events, characters and places",
+      "updatedAt": "2026-12-12T16:00:34.763Z"
+    },
+    "dlg.act1.dying-man": {
+      "hash": "7a517c9f39faf6c4",
+      "reason": "Prose and mechanics repairs of 2026-12-13: the dying man's bag is carried as a flag instead of an item, and the Kinyras meeting gained its settled-scene answer.",
+      "updatedAt": "2026-12-13T05:22:48.020Z"
+    },
+    "dlg.act1.naming": {
+      "hash": "cfbbfe5005bd0910",
+      "reason": "Act I main thread content landed: dialogues, events, characters and places",
+      "updatedAt": "2026-12-12T16:00:34.763Z"
+    },
+    "dlg.act1.season": {
+      "hash": "6e74b1ac8dc3716e",
+      "reason": "Act I main thread content landed: dialogues, events, characters and places",
+      "updatedAt": "2026-12-12T16:00:34.763Z"
+    },
+    "dlg.carchemish.zida.gate": {
+      "hash": "b344f3c6cf523bd1",
+      "reason": "Carchemish adds two new dialogue graphs; the mechanics are the shipped choice, flag and journal effects",
+      "updatedAt": "2026-12-12T19:30:19.366Z"
+    },
+    "dlg.carchemish.tiwata.landing": {
+      "hash": "f6fa74e2505a9a21",
+      "reason": "Carchemish adds two new dialogue graphs; the mechanics are the shipped choice, flag and journal effects",
+      "updatedAt": "2026-12-12T19:30:19.366Z"
+    },
+    "dlg.carchemish.register.stop": {
+      "hash": "38308222faf0cdae",
+      "reason": "the register hub's second choice is tagged deflect, not probe, so the node is no longer an all-probe interview and prose:lint is clean",
+      "updatedAt": "2026-12-13T00:51:16.473Z"
+    },
+    "dlg.carchemish.register.end": {
+      "hash": "b47368082b3b0b1e",
+      "reason": "the register closes in one scene whose entry picks the ending node, so two ending files became one",
+      "updatedAt": "2026-12-12T22:19:02.120Z"
     }
   }
 }

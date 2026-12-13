@@ -1,9 +1,16 @@
 import { useEffect, useState } from 'react'
 
 import {
+  AMBIENCE_VOLUME_KEY,
+  AUDIO_LEVELS_EVENT,
+  DEFAULT_AMBIENCE_VOLUME,
+  DEFAULT_MUSIC_VOLUME,
   DEFAULT_TEXT_SIZE,
+  MUSIC_VOLUME_KEY,
   NAME_TONE_KEY,
   normalizeTextSize,
+  normalizeVolume,
+  readAudioLevels,
   readNameTone,
   readTextSize,
   TEXT_SIZE_KEY,
@@ -75,6 +82,56 @@ export function NameToneControl() {
         checked={coloured}
         onChange={(event) => setColoured(event.target.checked)}
       />
+    </label>
+  )
+}
+
+/**
+ * One volume channel. Music and ambience are separate because they are different jobs: the
+ * score is the game speaking, the bed is the room the traveler stands in.
+ *
+ * The control writes the device preference and raises one event; the player listens for it and
+ * changes level at once, with no reload and no state in the save.
+ */
+export function VolumeControl({ channel }: { channel: 'music' | 'ambience' }) {
+  const key = channel === 'music' ? MUSIC_VOLUME_KEY : AMBIENCE_VOLUME_KEY
+  const fallback = channel === 'music' ? DEFAULT_MUSIC_VOLUME : DEFAULT_AMBIENCE_VOLUME
+  const label = channel === 'music' ? 'Music volume' : 'Ambience volume'
+  const [level, setLevel] = useState<number>(() => {
+    try {
+      return readAudioLevels(typeof window === 'undefined' ? null : window.localStorage)[channel]
+    } catch {
+      return fallback
+    }
+  })
+
+  const commit = (next: number) => {
+    setLevel(next)
+    try {
+      window.localStorage.setItem(key, String(next))
+    } catch {
+      // A blocked store must not break the control.
+    }
+    try {
+      window.dispatchEvent(new CustomEvent(AUDIO_LEVELS_EVENT))
+    } catch {
+      // An old browser without CustomEvent keeps the stored value for the next load.
+    }
+  }
+
+  return (
+    <label className="comfort">
+      <span>{label}</span>
+      <input
+        type="range"
+        min={0}
+        max={100}
+        step={5}
+        value={Math.round(level * 100)}
+        aria-valuetext={`${Math.round(level * 100)} percent`}
+        onChange={(event) => commit(normalizeVolume(Number(event.target.value) / 100, fallback))}
+      />
+      <output>{`${Math.round(level * 100)}%`}</output>
     </label>
   )
 }

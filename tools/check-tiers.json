@@ -1,0 +1,16 @@
+{
+  "stage": {
+    "excludes": ["test:coverage", "ui:check", "ui:a11y"],
+    "adds": ["test"]
+  },
+  "paths": [
+    { "prefix": "docs/", "tier": 0 },
+    { "prefix": "content/", "tier": 2 },
+    { "prefix": "src/content/", "tier": 2 },
+    { "prefix": "src/engine/", "tier": 3 },
+    { "prefix": "src/store/", "tier": 3 },
+    { "prefix": "src/ui/", "tier": 3 },
+    { "prefix": "tools/", "tier": 3 }
+  ],
+  "defaultTier": 3
+}

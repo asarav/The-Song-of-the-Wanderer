@@ -42,7 +42,7 @@
         {
           "id": "name-a-price",
           "intent": "bargain",
-          "text": "Name the fee for standing surety.",
+          "text": "Name the fee for standing behind them.",
           "effects": [
             {
               "flag": "mycena.gate-vouch.met"
@@ -112,7 +112,7 @@
             }
           ],
           "next": "close",
-          "outcome": "He tells you a name is how the gate knows whom to hold if the caravan runs."
+          "outcome": "\"A name is how the gate knows whom to hold if the caravan runs,\" he says."
         }
       ],
       "beatArt": ["art.mycena.klymenos", "art.mycena.court", "art.mycena.gate"]

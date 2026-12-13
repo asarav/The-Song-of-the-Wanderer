@@ -13,7 +13,7 @@
   },
   "nodes": {
     "greet": {
-      "text": "Cedar dust has settled into the joints of the terrace paving. Nebet kneels at a low bench with two counts open before her, one on a board and one on a tablet, and she touches the second tablet before she answers.\n\n\"The harbor wrote twelve jars of oil,\" she says. \"The temple wrote eleven. **The twelfth went somewhere**, and the audit comes tomorrow. You are not from the harbor, so the gate clerk will hear you.\"",
+      "text": "The broker is already on the stair when Nebet sets the second tablet down. \"The twelfth jar came back to the harbor full,\" he says. \"It never came back at all. The temple seal is still on it, unbroken,\" she says. The terrace is empty before either of them finishes.\n\nNebet turns the board so the sealed side shows. “The harbor wrote twelve jars of oil,” she says. “The temple wrote eleven. **The twelfth went somewhere**, and the audit comes tomorrow. You are not from the harbor, so the gate clerk will hear you.”",
       "beatArt": ["art.byblos.temple", "art.byblos.nebet"],
       "choices": [
         {
@@ -37,7 +37,7 @@
       ]
     },
     "account": {
-      "text": "Nebet turns the board so the harbor’s hand faces the light. The twelfth jar is entered against Abiram’s yard, and the temple’s copy has the same name crossed out.\n\n\"Abiram will say the jar was returned,\" she says. \"The seal says it was not. If I carry the count, the temple says I lost it. If you carry it, the harbor clerk must write what you saw.\"\n\nShe sets a broken clay token beside the line. It is the temple’s mark, and it is still sealed.",
+      "text": "Nebet turns the board so the harbor’s hand faces the light. The twelfth jar is entered against Abiram’s yard. In the temple’s copy his name has a line through it, drawn by a hand that was not Nebet’s.\n\n\"Abiram will say the jar was returned,\" she says. \"The seal says it was not. If I carry the count, the temple says I lost it. If you carry it, the harbor clerk must write what you saw.\"\n\nShe sets a broken clay token beside the line. It is the temple’s mark, and it is still sealed.",
       "choices": [
         {
           "id": "name-a-price",
@@ -86,7 +86,7 @@
         {
           "id": "pay-for-the-rendering",
           "intent": "cost",
-          "text": "Pay one shekel to hear the harbor clerk’s Akkadian in plain Ugaritic.",
+          "text": "Pay one shekel for Nebet to read the harbor record out in Ugaritic.",
           "conditions": {
             "moneyAtLeast": 1
           },
@@ -119,7 +119,7 @@
             }
           ],
           "next": "close",
-          "outcome": "She tells you the second tally is the one the temple keeps for itself."
+          "outcome": "\"The second tally is the one the temple keeps for itself,\" she says."
         }
       ],
       "beatArt": ["art.byblos.nebet", "art.byblos.market", "art.byblos.temple"]

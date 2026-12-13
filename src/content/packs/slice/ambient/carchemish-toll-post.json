@@ -1,0 +1,22 @@
+{
+  "id": "ambient.travel.carchemish-toll-post",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "travel",
+  "cultures": ["culture.anatolia.hittite"],
+  "scope": {
+    "routes": ["route.carchemish-emar", "route.carchemish-hattusa"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["road", "road-camp"],
+  "text": "A toll post stands where the road narrows, with a tablet and a stool and nobody sitting on the stool.",
+  "beatArt": ["art.travel.passenger"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 travel dossiers, general"],
+    "notes": "Roadside detail is authored for play; no specific event is claimed."
+  }
+}

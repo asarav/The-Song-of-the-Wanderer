@@ -6,7 +6,7 @@
   "start": "return",
   "nodes": {
     "return": {
-      "text": "Klymenos is at the Lion Gate with the gate record open and a blank line where the house should be. \"You came back,\" he says. \"The first errand did not find the house. The house has not moved.\"",
+      "text": "Klymenos is at the Lion Gate with the gate record open and a blank line where the house should be. \"You came back,\" he says. \"The caravan still has no house name. The house has not moved.\"",
       "beatArt": ["art.mycena.klymenos"],
       "choices": [
         {

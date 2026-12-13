@@ -63,7 +63,7 @@
         "lon": 34.5,
         "lat": 35.35
       },
-      "description": "A small harbor where a clerk may take an interest in cargo he did not load."
+      "description": "A small harbor where a clerk may take an interest in cargo loaded by other hands."
     }
   ],
   "modes": [
@@ -255,15 +255,18 @@
     },
     {
       "event": "evt.road.faction-boat.war-boat",
-      "weight": 1
+      "weight": 1,
+      "kind": "violence"
     },
     {
       "event": "evt.road.faction-boat.tribute-hull",
-      "weight": 1
+      "weight": 1,
+      "kind": "authority"
     },
     {
       "event": "evt.road.faction-boat.enforcer-galley",
-      "weight": 2
+      "weight": 2,
+      "kind": "authority"
     },
     {
       "event": "evt.road.wreckage.dying-courier",

@@ -4,7 +4,7 @@
   "contentVersion": 1,
   "kind": "storylet",
   "title": "The quiet offering",
-  "description": "A woman leaves a small bowl at the temple door and does not look at the god. The doorkeeper pretends not to see her.",
+  "description": "A woman leaves a small bowl at the temple door, her eyes on the step. The doorkeeper looks the other way.",
   "scope": {
     "destinations": ["dest.hattusa"]
   },

@@ -108,7 +108,7 @@ const conflictArt = [...index.conflicts.values()].flatMap((definition) =>
 
 describe('art catalog', () => {
   it('covers every place, person and beat the slice shows', () => {
-    expect(referenced.length).toBe(134)
+    expect(referenced.length).toBe(148)
   })
 
   it('illustrates the menu and every prologue beat', () => {

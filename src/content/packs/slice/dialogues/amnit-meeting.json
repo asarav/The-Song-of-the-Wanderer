@@ -142,7 +142,7 @@
               }
             }
           ],
-          "outcome": "The morning goes one scoop at a time. Amnit corrects your hand twice and does not raise her voice either time. At the end she takes the apron back before you can thank her. \"The morning is paid,\" she says. \"The next one is your own. Spend it better.\"",
+          "outcome": "The morning goes one scoop at a time. Amnit corrects your hand twice, in the same low voice both times. At the end she takes the apron back before you can thank her. \"The morning is paid,\" she says. \"The next one is your own. Spend it better.\"",
           "next": null
         },
         {
@@ -155,7 +155,7 @@
       ]
     },
     "greet": {
-      "text": "The woman at the scale does not look up. She has a scoop of grain in one hand, a weight in the other, and she watches the beam and does not look away. A boy waits beside her with a tally board and the patience of someone paid by the day. \"You have the look of someone who slept on a boat,\" she says, to the grain. \"**Stand at the end of the mat**. Not that end. The end where I can see your hands.\"",
+      "text": "The woman at the scale reads the beam and lets it settle. She has a scoop of grain in one hand, a weight in the other, and she watches the pan. A boy waits beside her with a tally board and the patience of someone paid by the day. \"You have the look of someone who slept on a boat,\" she says, to the grain. \"**Stand at the end of the mat**. Not that end. The end where I can see your hands.\"",
       "choices": [
         {
           "text": "Only the last three nights.",
@@ -238,7 +238,7 @@
     },
     "contract-grain": {
       "beatArt": ["art.ugarit.amnit", "art.ugarit.market"],
-      "text": "\"The palace is buying grain and holding it,\" she says, and does not look pleased about it. \"Two measures to Hannu at the gate. He will count them and I will hear about it if they are short.\"\n\nShe turns the scale. \"Bring your own grain. I am not your warehouse and I am not the palace's.\"",
+      "text": "\"The palace is buying grain and holding it,\" she says. Her mouth goes flat. \"Two measures to Hannu at the gate. He will count them and I will hear about it if they are short.\"\n\nShe turns the scale. \"Bring your own grain. I am not your warehouse and I am not the palace's.\"",
       "choices": [
         {
           "text": "I will bring two measures.",
@@ -257,7 +257,7 @@
       ]
     },
     "grain-share": {
-      "text": "The tally is on the board and the lot is already spoken for. Amnit does not move the weight. \"I will not write a stranger into the tally for nothing. Put three shekels in, put your name where I can read it, or read the measure before you sign it.\"\n\nShe taps the board. \"The tally closes five days after you take it up. If the measure is not on my scale by then, the share is mine and your name comes off.\"",
+      "text": "The tally is on the board and the lot is already spoken for. Amnit’s hand stays on the beam. \"I will not write a stranger into the tally for nothing. Put three shekels in, put your name where I can read it, or read the measure before you sign it.\"\n\nShe taps the board. \"The tally closes five days after you take it up. If the measure is not on my scale by then, the share is mine and your name comes off.\"",
       "beatArt": ["art.ugarit.amnit", "art.ugarit.market"],
       "choices": [
         {
@@ -376,7 +376,7 @@
       ]
     },
     "grain-share-paid": {
-      "text": "She sets the measure on the scale and does not look at you until the beam settles. \"The share is yours. You brought it in time.\" She marks the board and turns it so the room can see.",
+      "text": "She sets the measure on the scale and watches the beam come down. \"The share is yours. You brought it in time.\" She marks the board and turns it so the room can see.",
       "beatArt": ["art.ugarit.amnit"],
       "choices": [
         {
@@ -388,7 +388,7 @@
       ]
     },
     "again": {
-      "text": "The jar has moved and the mat has not. She has a new bruise across the back of her hand and has not bothered to explain it; the boy with the board is gone, and the scale is turned so the beam faces the wall.\n\n\"You again. The light is still good, and I am still counting.\" She tips the scale with one finger and watches it settle. \"Ask me something worth the interruption, or take the weight off my mat.\"",
+      "text": "The jar has moved and the mat has not. She has a new bruise across the back of her hand and has not bothered to explain it; the boy with the board is gone, and the scale is turned so the beam faces the wall.\n\n\"You again. The light is still good, and I am still counting.\" She tips the scale with one finger and watches it settle. \"Ask me something worth the interruption, or get off my mat.\"",
       "choices": [
         {
           "text": "I have copper to sell.",
@@ -605,12 +605,12 @@
       ]
     },
     "laughs": {
-      "text": "She moves a jar off the mat with her foot and does not invite you to sit. \"Then sit,\" she says. \"The good end of the table is for people who pay, but you can have the end where the wind is not.\"",
+      "text": "She moves a jar off the mat with her foot and leaves the mat to you. \"Then sit,\" she says. \"The good end of the table is for people who pay, but you can have the end where the wind is not.\"",
       "textByLanguage": {
         "lang.akkadian": {
           "basic": "Then sit where the light is. The good end of the table is for people who pay; the end by the wall is for people who are still deciding.",
           "conversational": "The good end of the table is where the light is and the wind is not. Sit before the boy decides you are a buyer and starts being polite.",
-          "fluent": "Then you will want the good end of the table. Sit before I change my mind about the light, and do not tell my cousin I have started feeding strangers again."
+          "fluent": "Then you will want the good end of the table. Sit before I change my mind about the light, and keep my cousin from hearing that I feed strangers again."
         }
       },
       "choices": [
@@ -752,7 +752,7 @@
       ]
     },
     "inland-road": {
-      "text": "\"East, up the Orontes and past Aleppo, then down to the river at Emar.\" She does not stop weighing. \"A caravan goes when it is full, not when you are ready. The Hittite king's peace keeps the road, and the elders at Emar keep the yard. It is a slower way to be somewhere. But it is a way.\"\n\nShe sets the weight down and looks at you for the first time. \"Now you know a road you did not know. Do not make me say it twice.\"",
+      "text": "\"East, up the Orontes and past Aleppo, then down to the river at Emar.\" She keeps the weight moving. \"A caravan goes when it is full, not when you are ready. The Hittite king's peace keeps the road, and the elders at Emar keep the yard. It is a slower way to be somewhere. But it is a way.\"\n\nShe sets the weight down and looks at you for the first time. \"Now you know a road you did not know. Do not make me say it twice.\"",
       "choices": [
         {
           "text": "Remember the road.",
@@ -822,7 +822,7 @@
       "beatArt": ["art.ugarit.amnit", "art.ugarit.market"]
     },
     "escort-sibtu": {
-      "text": "She weighs the question before she answers it. \"The house has a crossing in eight days. She will not go alone, and I will not send a man I have not weighed. See her ashore in Cyprus and bring me her mark on a tally. Twenty shekels, and five back from you if she is not on the boat.\"",
+      "text": "She weighs the question before she answers it. \"The house has a crossing in eight days. She will not go alone, and I will not send a man I have not weighed. See her ashore in Cyprus and bring me her mark on a tally. Twenty shekels, and five of them back to me if she is not on the boat.\"",
       "beatArt": ["art.ugarit.amnit"],
       "choices": [
         {
@@ -855,7 +855,7 @@
       ]
     },
     "escort-sibtu-why": {
-      "text": "\"Her sister went to Cyprus two years ago and stopped writing. Sibtu has not said a word about it, which is how I know she is afraid. The house is not being kind. It wants the workshop quarter to see that it can move a woman and bring her back.\"\n\nShe does not soften it. \"A woman who goes and comes back is a woman the quarter will listen to. A woman who goes and stays is a loss the house can price.\"",
+      "text": "\"Her sister went to Cyprus two years ago and stopped writing. Sibtu has not said a word about it, which is how I know she is afraid. The house is not being kind. It wants the workshop quarter to see that it can move a woman and bring her back.\"\n\nShe says it as it is. \"A woman who goes and comes back is a woman the quarter will listen to. A woman who goes and stays is a loss the house can price.\"",
       "beatArt": ["art.ugarit.amnit", "art.ugarit.market"],
       "choices": [
         {
@@ -870,7 +870,7 @@
           "next": null,
           "id": "take-the-escort-anyway",
           "intent": "help",
-          "outcome": "She marks the tally and does not thank you."
+          "outcome": "She marks the tally and turns the board away."
         },
         {
           "text": "That is the house's work, not mine.",

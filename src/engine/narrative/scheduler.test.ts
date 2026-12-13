@@ -2,11 +2,12 @@ import { describe, expect, it } from 'vitest'
 
 import { createDslContent } from '../content'
 import { RngCursor } from '../rng'
-import { createInitialState } from '../state'
+import { createInitialState, type GameState } from '../state'
 import { testContent } from '../testing'
 import {
   applyEvent,
   dueScheduled,
+  fireDue,
   isEligible,
   selectEncounter,
   type SchedulerContext,
@@ -133,5 +134,61 @@ describe('applying an event', () => {
     expect(applyEvent(ctx, once).presented).toBe(false)
     expect(applyEvent(ctx, once).presented).toBe(false)
     expect(ctx.events.some((entry) => entry.type === 'EffectSkipped')).toBe(true)
+  })
+})
+
+describe('a scene needs a stage', () => {
+  /** One due scene, staged anywhere, on the fixture dialogue. */
+  function dueAnywhereScene(): { id: string; dialogue: string } {
+    const base = index.events.get('evt.test.arrival')
+    const dialogue = base?.scene
+    if (!base || !dialogue) throw new Error('fixture scene event missing')
+    const id = 'evt.test.anywhere-scene'
+    index.events.set(id, {
+      ...base,
+      id,
+      once: false,
+      priority: 5,
+      place: 'anywhere',
+      scene: dialogue,
+      effects: [],
+      conditions: { all: [] },
+    })
+    return { id, dialogue }
+  }
+
+  function onRoute(route: string): NonNullable<GameState['narrative']['journey']> {
+    return { route } as unknown as NonNullable<GameState['narrative']['journey']>
+  }
+
+  it('waits on a sea leg and opens the moment the boat is behind them', () => {
+    const { id, dialogue } = dueAnywhereScene()
+    const at = state()
+    at.narrative.pending = null
+    at.world.scheduled.push({ event: id, dueDay: 0, source: 'test' })
+    at.narrative.journey = onRoute('route.ugarit-cyprus')
+
+    fireDue(context(at))
+
+    // No deck, no gate, no path: the scene is owed, not shown.
+    expect(at.narrative.pending).toBeNull()
+    expect(at.world.scheduled.some((entry) => entry.event === id)).toBe(true)
+
+    at.narrative.journey = null
+    fireDue(context(at))
+
+    expect(at.narrative.pending).toMatchObject({ dialogue })
+  })
+
+  it('opens on a road leg', () => {
+    const { id, dialogue } = dueAnywhereScene()
+    const at = state()
+    at.narrative.pending = null
+    at.world.scheduled.push({ event: id, dueDay: 0, source: 'test' })
+    at.narrative.journey = onRoute('route.ugarit-inland')
+
+    fireDue(context(at))
+
+    expect(at.narrative.pending).toMatchObject({ dialogue })
   })
 })

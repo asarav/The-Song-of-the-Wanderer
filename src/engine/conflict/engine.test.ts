@@ -310,6 +310,21 @@ describe('authored conflict', () => {
     expect(copper?.quantity).toBe(2)
     expect(state.player.honor).toBeGreaterThan(50)
 
+    // A second beating tops up a line the traveller already carries.
+    const carrying = base('conflict-loot-held')
+    open(carrying, 'conflict.road.bandits')
+    const again = carrying.narrative.conflict
+    if (!again) throw new Error('open')
+    again.ended = { kind: 'routed', peace: false, loot: true }
+    carrying.player.inventory.push({ item: 'good.copper', quantity: 1 })
+    lootConflict(
+      { state: carrying, rng: new RngCursor(carrying.rng) },
+      def('conflict.road.bandits'),
+    )
+    expect(carrying.player.inventory.filter((line) => line.item === 'good.copper')).toEqual([
+      { item: 'good.copper', quantity: 3 },
+    ])
+
     const spared = base('conflict-no-loot')
     open(spared, 'conflict.road.bandits')
     const none = spared.narrative.conflict

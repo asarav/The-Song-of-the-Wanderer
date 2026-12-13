@@ -131,7 +131,7 @@
       "ending": true
     },
     "feast-measure": {
-      "text": "Bēlessunu sees the measure before she sees you. She sets the drum down and comes to the jar, one hand out for the cord. \"Put it here,\" she says. \"The feast does not wait for a boy who has been sent twice.\"\n\nThe grain is heavier than it looks, and the temple is quieter than the market. She does not ask what it cost or who paid.",
+      "text": "Bēlessunu sees the measure before she sees you. She sets the drum down and comes to the jar, one hand out for the cord. \"Put it here,\" she says. \"The feast does not wait for a boy who has been sent twice.\"\n\nThe grain is heavier than it looks, and the temple is quieter than the market. She asks nothing about the price.",
       "beatArt": ["art.emar.belessunu", "art.emar.temple"],
       "choices": [
         {

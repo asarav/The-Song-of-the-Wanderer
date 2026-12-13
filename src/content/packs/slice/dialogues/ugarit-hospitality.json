@@ -108,7 +108,7 @@
       ]
     },
     "guest": {
-      "text": "She does not thank you. She moves the children's blanket so it covers your feet as well as theirs and says, \"You eat first tomorrow. That is what a guest does in this room.\"\n\nIn the morning the bowl is set out before she takes any, and the smallest child watches you eat with open calculation. Sibtu mentions Amnit once, in passing, in the tone of a bill being entered somewhere.",
+      "text": "She turns back to the kettle. She moves the children's blanket so it covers your feet as well as theirs and says, \"You eat first tomorrow. That is what a guest does in this room.\"\n\nIn the morning the bowl is set out before she takes any, and the smallest child watches you eat with open calculation. Sibtu mentions Amnit once, in passing, in the tone of a bill being entered somewhere.",
       "beatArt": ["art.ugarit.cloth-tied", "art.ugarit.sibtu"],
       "choices": [
         {
@@ -129,7 +129,7 @@
               }
             }
           ],
-          "outcome": "You sweep the loom room while the children eat, then carry the wool to the market and bring back the empty sack. Sibtu checks the loom before she checks the corners. \"The roof is paid,\" she says, and does not look up from the warp.",
+          "outcome": "You sweep the loom room while the children eat, then carry the wool to the market and bring back the empty sack. Sibtu checks the loom before she checks the corners. \"The roof is paid,\" she says, and works the shuttle as she talks.",
           "next": null
         },
         {

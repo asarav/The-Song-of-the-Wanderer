@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updated": "2026-12-07",
-  "note": "Shipped exploratory audio. Field recordings are CC0; music and effects are original synthesis dedicated to CC0. The music is period-informed atmosphere, not a reconstruction of a surviving melody.",
+  "updated": "2026-12-12",
+  "note": "Shipped exploratory audio. Field recordings are CC0; music and effects are original synthesis dedicated to CC0. Each music entry names its purpose, its form and the leitmotifs it states; the idiom is late-Bronze-Age Mediterranean, and no piece claims to be a surviving melody.",
   "assets": [
     {
       "id": "audio.ambient.sea",
@@ -519,21 +519,39 @@
       "note": "The sea is louder than it should be, and frogs keep at the cistern."
     },
     {
-      "id": "audio.music.title",
-      "kind": "music",
-      "file": "music-title.mp3",
-      "title": "The traveler’s theme",
-      "duration": 168,
+      "id": "audio.ambient.carchemish.gate",
+      "kind": "ambience",
+      "file": "carchemish-gate.mp3",
+      "title": "The Orontes gate",
+      "duration": 156,
       "loop": true,
-      "volume": 0.16,
-      "environment": null,
-      "layers": [],
-      "source": "The traveler’s theme",
-      "performer": "Synthesized for the project",
-      "recordingDate": "2026",
+      "volume": 0.26,
+      "environment": "gate",
+      "layers": ["river", "gate-murmur", "wind"],
+      "source": "Beach: Small Waves + Outdoor Market #1 + Wind bed",
+      "performer": "Joseph SARDIN + Joseph SARDIN + Synthesized for the project",
+      "recordingDate": "n.d. / 2026",
       "sources": [
         {
-          "name": "The traveler’s theme",
+          "name": "Beach: Small Waves",
+          "url": "https://bigsoundbank.com/beach-small-waves-s0265.html",
+          "author": "Joseph SARDIN",
+          "performer": "Joseph SARDIN",
+          "recordingDate": "n.d.",
+          "license": "cc0",
+          "modification": "trimmed to 156s, filtered, looped and mixed"
+        },
+        {
+          "name": "Outdoor Market #1",
+          "url": "https://bigsoundbank.com/outdoor-market-1-s2728.html",
+          "author": "Joseph SARDIN",
+          "performer": "Joseph SARDIN",
+          "recordingDate": "n.d.",
+          "license": "cc0",
+          "modification": "trimmed to 156s, filtered and mixed"
+        },
+        {
+          "name": "Wind bed",
           "url": null,
           "author": "The Song of the Wanderer project",
           "performer": "Synthesized for the project",
@@ -545,24 +563,299 @@
       "license": "cc0",
       "use": "shipped",
       "reviewStatus": "licensed",
-      "note": "An original lyre melody answered by an end-blown pipe, with frame drum and a just-intonation modal drone. Period-informed atmosphere, not a surviving melody or a reconstruction."
+      "note": "The river running past a working gate: water under the crossing toll, a low crowd at the tablet, dry wind. No gulls, because Carchemish is inland."
+    },
+    {
+      "id": "audio.ambient.carchemish.market",
+      "kind": "ambience",
+      "file": "carchemish-market.mp3",
+      "title": "Carchemish market",
+      "duration": 150,
+      "loop": true,
+      "volume": 0.24,
+      "environment": "market",
+      "layers": ["crowd-murmur", "river", "kiln"],
+      "source": "Outdoor Market #1 + Beach: Small Waves + Fireplace #1 + Wind bed",
+      "performer": "Joseph SARDIN + Joseph SARDIN + Joseph SARDIN + Synthesized for the project",
+      "recordingDate": "n.d. / 2026",
+      "sources": [
+        {
+          "name": "Outdoor Market #1",
+          "url": "https://bigsoundbank.com/outdoor-market-1-s2728.html",
+          "author": "Joseph SARDIN",
+          "performer": "Joseph SARDIN",
+          "recordingDate": "n.d.",
+          "license": "cc0",
+          "modification": "trimmed to 150s, filtered and mixed"
+        },
+        {
+          "name": "Beach: Small Waves",
+          "url": "https://bigsoundbank.com/beach-small-waves-s0265.html",
+          "author": "Joseph SARDIN",
+          "performer": "Joseph SARDIN",
+          "recordingDate": "n.d.",
+          "license": "cc0",
+          "modification": "trimmed to 150s, filtered, looped and mixed"
+        },
+        {
+          "name": "Fireplace #1",
+          "url": "https://bigsoundbank.com/fireplace-1-s0030.html",
+          "author": "Joseph SARDIN",
+          "performer": "Joseph SARDIN",
+          "recordingDate": "n.d.",
+          "license": "cc0",
+          "modification": "trimmed to 150s, filtered, looped and mixed"
+        },
+        {
+          "name": "Wind bed",
+          "url": null,
+          "author": "The Song of the Wanderer project",
+          "performer": "Synthesized for the project",
+          "recordingDate": "2026",
+          "license": "cc0",
+          "modification": "original procedural synthesis, generated for this project"
+        }
+      ],
+      "license": "cc0",
+      "use": "shipped",
+      "reviewStatus": "licensed",
+      "note": "A market above the water: the murmur carried, the river heard under it, and a kiln working at one end."
+    },
+    {
+      "id": "audio.ambient.carchemish.temple",
+      "kind": "ambience",
+      "file": "carchemish-temple.mp3",
+      "title": "The Carchemish temple",
+      "duration": 158,
+      "loop": true,
+      "volume": 0.22,
+      "environment": "temple",
+      "layers": ["stone-room", "river", "wind"],
+      "source": "Temple room + Beach: Small Waves + Wind bed",
+      "performer": "Synthesized for the project + Joseph SARDIN + Synthesized for the project",
+      "recordingDate": "2026 / n.d.",
+      "sources": [
+        {
+          "name": "Temple room",
+          "url": null,
+          "author": "The Song of the Wanderer project",
+          "performer": "Synthesized for the project",
+          "recordingDate": "2026",
+          "license": "cc0",
+          "modification": "original procedural synthesis, generated for this project"
+        },
+        {
+          "name": "Beach: Small Waves",
+          "url": "https://bigsoundbank.com/beach-small-waves-s0265.html",
+          "author": "Joseph SARDIN",
+          "performer": "Joseph SARDIN",
+          "recordingDate": "n.d.",
+          "license": "cc0",
+          "modification": "trimmed to 158s, filtered, looped and mixed"
+        },
+        {
+          "name": "Wind bed",
+          "url": null,
+          "author": "The Song of the Wanderer project",
+          "performer": "Synthesized for the project",
+          "recordingDate": "2026",
+          "license": "cc0",
+          "modification": "original procedural synthesis, generated for this project"
+        }
+      ],
+      "license": "cc0",
+      "use": "shipped",
+      "reviewStatus": "licensed",
+      "note": "A cool stone room with the river outside it and no bell, no choir and no modern reverb."
+    },
+    {
+      "id": "audio.ambient.carchemish.night",
+      "kind": "ambience",
+      "file": "carchemish-night.mp3",
+      "title": "Carchemish after dark",
+      "duration": 152,
+      "loop": true,
+      "volume": 0.23,
+      "environment": "night",
+      "layers": ["river", "crickets", "frogs"],
+      "source": "Beach: Small Waves + Field Cricket + Frogs #1 + Wind bed",
+      "performer": "Joseph SARDIN + Joseph SARDIN + Joseph SARDIN + Synthesized for the project",
+      "recordingDate": "n.d. / 2026",
+      "sources": [
+        {
+          "name": "Beach: Small Waves",
+          "url": "https://bigsoundbank.com/beach-small-waves-s0265.html",
+          "author": "Joseph SARDIN",
+          "performer": "Joseph SARDIN",
+          "recordingDate": "n.d.",
+          "license": "cc0",
+          "modification": "trimmed to 152s, filtered, looped and mixed"
+        },
+        {
+          "name": "Field Cricket",
+          "url": "https://bigsoundbank.com/field-cricket-s1020.html",
+          "author": "Joseph SARDIN",
+          "performer": "Joseph SARDIN",
+          "recordingDate": "n.d.",
+          "license": "cc0",
+          "modification": "trimmed to 152s, filtered, looped and mixed"
+        },
+        {
+          "name": "Frogs #1",
+          "url": "https://bigsoundbank.com/frogs-1-s0997.html",
+          "author": "Joseph SARDIN",
+          "performer": "Joseph SARDIN",
+          "recordingDate": "n.d.",
+          "license": "cc0",
+          "modification": "trimmed to 152s, filtered, looped and mixed"
+        },
+        {
+          "name": "Wind bed",
+          "url": null,
+          "author": "The Song of the Wanderer project",
+          "performer": "Synthesized for the project",
+          "recordingDate": "2026",
+          "license": "cc0",
+          "modification": "original procedural synthesis, generated for this project"
+        }
+      ],
+      "license": "cc0",
+      "use": "shipped",
+      "reviewStatus": "licensed",
+      "note": "The Orontes at night: current against the bank, dry-field crickets and frogs from the irrigation cuts. No dogs."
+    },
+    {
+      "id": "audio.music.title",
+      "kind": "music",
+      "file": "music-title.mp3",
+      "title": "The Wanderer’s Road",
+      "duration": 184,
+      "loop": true,
+      "volume": 0.17,
+      "environment": null,
+      "layers": [],
+      "source": "The Wanderer’s Road",
+      "performer": "Synthesized for the project",
+      "recordingDate": "2026",
+      "sources": [
+        {
+          "name": "The Wanderer’s Road",
+          "url": null,
+          "author": "The Song of the Wanderer project",
+          "performer": "Synthesized for the project",
+          "recordingDate": "2026",
+          "license": "cc0",
+          "modification": "original procedural synthesis, generated for this project"
+        }
+      ],
+      "license": "cc0",
+      "use": "shipped",
+      "reviewStatus": "licensed",
+      "note": "The main theme and the sound of a run starting: the traveller motif stated, developed and left on the fifth because the road is not finished. Form: intro · A · A′ · B (mixolydian) · development (inversion over a walking bass) · A″ · coda on the fifth. Motifs: wanderer, road. Instruments: lyre, lute, reed pipe, frame drum, hand drum, sistrum, cymbal, wordless voice. Original synthesis in late-Bronze-Age modal idiom; not a surviving melody or a reconstruction."
+    },
+    {
+      "id": "audio.music.market",
+      "kind": "music",
+      "file": "music-market.mp3",
+      "title": "Salt and Cedar",
+      "duration": 168,
+      "loop": true,
+      "volume": 0.14,
+      "environment": null,
+      "layers": [],
+      "source": "Salt and Cedar",
+      "performer": "Synthesized for the project",
+      "recordingDate": "2026",
+      "sources": [
+        {
+          "name": "Salt and Cedar",
+          "url": null,
+          "author": "The Song of the Wanderer project",
+          "performer": "Synthesized for the project",
+          "recordingDate": "2026",
+          "license": "cc0",
+          "modification": "original procedural synthesis, generated for this project"
+        }
+      ],
+      "license": "cc0",
+      "use": "shipped",
+      "reviewStatus": "licensed",
+      "note": "A market at work: a haggling pair of phrases that resolves on the root, because a bargain is the one thing here that closes. Form: A · A′ (pipe an octave up) · B (a step up, answered a step down) · A″ · cadence on the root. Motifs: hearth, road. Instruments: long-necked lute, reed pipe, lyre, hand drum, sistrum. Original synthesis in late-Bronze-Age modal idiom; not a surviving melody or a reconstruction."
+    },
+    {
+      "id": "audio.music.smithy",
+      "kind": "music",
+      "file": "music-smithy.mp3",
+      "title": "The Copper Yard",
+      "duration": 160,
+      "loop": true,
+      "volume": 0.13,
+      "environment": null,
+      "layers": [],
+      "source": "The Copper Yard",
+      "performer": "Synthesized for the project",
+      "recordingDate": "2026",
+      "sources": [
+        {
+          "name": "The Copper Yard",
+          "url": null,
+          "author": "The Song of the Wanderer project",
+          "performer": "Synthesized for the project",
+          "recordingDate": "2026",
+          "license": "cc0",
+          "modification": "original procedural synthesis, generated for this project"
+        }
+      ],
+      "license": "cc0",
+      "use": "shipped",
+      "reviewStatus": "licensed",
+      "note": "Work in bronze: a seven-beat wheel instead of a march, hammered box as the pulse, and a horn under the last line for the furnace. Form: call · A (work phrase) · B (the name cell struck) · A″ with horn · coda: three hammers, slowing. Motifs: name, road, wanderer. Instruments: struck box, bronze cymbal, reed pipe, lyre, lute, horn. Original synthesis in late-Bronze-Age modal idiom; not a surviving melody or a reconstruction."
+    },
+    {
+      "id": "audio.music.road",
+      "kind": "music",
+      "file": "music-road.mp3",
+      "title": "The River Gate",
+      "duration": 176,
+      "loop": true,
+      "volume": 0.15,
+      "environment": null,
+      "layers": [],
+      "source": "The River Gate",
+      "performer": "Synthesized for the project",
+      "recordingDate": "2026",
+      "sources": [
+        {
+          "name": "The River Gate",
+          "url": null,
+          "author": "The Song of the Wanderer project",
+          "performer": "Synthesized for the project",
+          "recordingDate": "2026",
+          "license": "cc0",
+          "modification": "original procedural synthesis, generated for this project"
+        }
+      ],
+      "license": "cc0",
+      "use": "shipped",
+      "reviewStatus": "licensed",
+      "note": "Travel and the crossing: water’s falling fifth under the road’s walk, a horn at the far bank, no drum, because a crossing is not a march. Form: intro (water alone) · A · B (far bank: horn, then lute) · development (water inverted) · A″ · coda on the fifth. Motifs: water, road, wanderer. Instruments: lyre, double pipe, lute, reed pipe, horn, struck box, wordless voice. Original synthesis in late-Bronze-Age modal idiom; not a surviving melody or a reconstruction."
     },
     {
       "id": "audio.music.temple",
       "kind": "music",
       "file": "music-temple.mp3",
-      "title": "A hymn practiced",
-      "duration": 150,
+      "title": "A Hymn Practiced",
+      "duration": 174,
       "loop": true,
-      "volume": 0.14,
+      "volume": 0.13,
       "environment": null,
       "layers": [],
-      "source": "A hymn practiced",
+      "source": "A Hymn Practiced",
       "performer": "Synthesized for the project",
       "recordingDate": "2026",
       "sources": [
         {
-          "name": "A hymn practiced",
+          "name": "A Hymn Practiced",
           "url": null,
           "author": "The Song of the Wanderer project",
           "performer": "Synthesized for the project",
@@ -574,7 +867,94 @@
       "license": "cc0",
       "use": "shipped",
       "reviewStatus": "licensed",
-      "note": "An original wordless hymn shape: lyre calls, pipe answers, a low room and sparse metal. No reconstructed text, language or surviving melody."
+      "note": "A temple in use, not a fantasy choir: lyre calls answered by a double pipe, the wordless voice entering only in the last third, Phrygian, and no request made of anyone. Form: call and answer ×2 · choir · call a step up · horn · coda: the call unanswered. Motifs: name, wanderer. Instruments: lyre, double pipe, horn, bronze cymbal, wordless voice. Original synthesis in late-Bronze-Age modal idiom; not a surviving melody or a reconstruction."
+    },
+    {
+      "id": "audio.music.night",
+      "kind": "music",
+      "file": "music-night.mp3",
+      "title": "Night Water",
+      "duration": 158,
+      "loop": true,
+      "volume": 0.11,
+      "environment": null,
+      "layers": [],
+      "source": "Night Water",
+      "performer": "Synthesized for the project",
+      "recordingDate": "2026",
+      "sources": [
+        {
+          "name": "Night Water",
+          "url": null,
+          "author": "The Song of the Wanderer project",
+          "performer": "Synthesized for the project",
+          "recordingDate": "2026",
+          "license": "cc0",
+          "modification": "original procedural synthesis, generated for this project"
+        }
+      ],
+      "license": "cc0",
+      "use": "shipped",
+      "reviewStatus": "licensed",
+      "note": "Every night, anywhere: no percussion, no cadence that closes, the name cell twice and the traveller’s second half sung very quietly. Form: water · pipe · the name · water inverted · voice · water an octave up · two cymbals, a section apart. Motifs: water, name, wanderer. Instruments: lyre, reed pipe, lute, bronze cymbal, wordless voice. Original synthesis in late-Bronze-Age modal idiom; not a surviving melody or a reconstruction."
+    },
+    {
+      "id": "audio.music.register",
+      "kind": "music",
+      "file": "music-register.mp3",
+      "title": "The Name in the Clay",
+      "duration": 170,
+      "loop": true,
+      "volume": 0.13,
+      "environment": null,
+      "layers": [],
+      "source": "The Name in the Clay",
+      "performer": "Synthesized for the project",
+      "recordingDate": "2026",
+      "sources": [
+        {
+          "name": "The Name in the Clay",
+          "url": null,
+          "author": "The Song of the Wanderer project",
+          "performer": "Synthesized for the project",
+          "recordingDate": "2026",
+          "license": "cc0",
+          "modification": "original procedural synthesis, generated for this project"
+        }
+      ],
+      "license": "cc0",
+      "use": "shipped",
+      "reviewStatus": "licensed",
+      "note": "The register at Carchemish and every scribe’s room: the name cell written and rewritten, the court’s horn for the seal, and the traveller’s own cell under it — he is the one being written. Form: statement · the writing (a step down) · B (seal on the horn) · A″ (the traveller under the name) · coda stops on the fifth. Motifs: name, seal, wanderer. Instruments: lyre, lute, reed pipe, double pipe, horn, sistrum, wordless voice. Original synthesis in late-Bronze-Age modal idiom; not a surviving melody or a reconstruction."
+    },
+    {
+      "id": "audio.music.hearth",
+      "kind": "music",
+      "file": "music-hearth.mp3",
+      "title": "The Loom and the Lamp",
+      "duration": 156,
+      "loop": true,
+      "volume": 0.11,
+      "environment": null,
+      "layers": [],
+      "source": "The Loom and the Lamp",
+      "performer": "Synthesized for the project",
+      "recordingDate": "2026",
+      "sources": [
+        {
+          "name": "The Loom and the Lamp",
+          "url": null,
+          "author": "The Song of the Wanderer project",
+          "performer": "Synthesized for the project",
+          "recordingDate": "2026",
+          "license": "cc0",
+          "modification": "original procedural synthesis, generated for this project"
+        }
+      ],
+      "license": "cc0",
+      "use": "shipped",
+      "reviewStatus": "licensed",
+      "note": "A warm interior — inn, weaving room, household at dusk: the smallest piece in the set, with a loom’s uneven knock and no percussion on the beat. Form: A · a held answer · A′ ornamented · voice · the traveller on the pipe · coda, slower. Motifs: hearth, wanderer. Instruments: long-necked lute, lyre, reed pipe, struck box, wordless voice. Original synthesis in late-Bronze-Age modal idiom; not a surviving melody or a reconstruction."
     },
     {
       "id": "audio.sfx.balance",

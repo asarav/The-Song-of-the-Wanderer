@@ -35,7 +35,7 @@
       ]
     },
     "after": {
-      "text": "The war boat falls away toward its own shore. Its rowers do not look back. The master spits over the side and holds the tiller with both hands.",
+      "text": "The war boat falls away toward its own shore. Its rowers face the water ahead. The master spits over the side and holds the tiller with both hands.",
       "beatArt": ["art.travel.empty-sea"],
       "choices": [
         {

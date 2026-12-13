@@ -24,7 +24,24 @@
     ],
     "theophoric": [],
     "pattern": "A given name, often two words joined; the palace sets the father's name beside it instead of a family name.",
-    "exceptions": []
+    "exceptions": [
+      {
+        "character": "char.mycena.alkemene",
+        "reason": "Attested Greek given name kept for the M9j household (ADR-0094); the shipped stem stock is for generated names, and this family is authored."
+      },
+      {
+        "character": "char.mycena.alkimos",
+        "reason": "Attested Greek given name kept for the M9j household (ADR-0094); the shipped stem stock is for generated names, and this family is authored."
+      },
+      {
+        "character": "char.mycena.kleitos",
+        "reason": "Attested Greek given name kept for the M9j household (ADR-0094); the shipped stem stock is for generated names, and this family is authored."
+      },
+      {
+        "character": "char.mycena.theano",
+        "reason": "Attested Greek given name kept for the M9j household (ADR-0094); the shipped stem stock is for generated names, and this family is authored."
+      }
+    ]
   },
   "notes": "Palace-centered towns tied by wool, oil, wine and chariot service, with scribes counting what households owe.",
   "provenance": {

@@ -8496,3 +8496,323 @@ sum(recorded seconds)` against `tools/check-timings.json`. `--record` keeps the 
   coverage table and the withdrawn claims in `00-index.md` and R11/R4 extended in
   `05-issues.md`. `pnpm playtest:build` 44 checkpoints, `pnpm docs:check` 0 problems,
   `pnpm format:check` clean.
+
+### 2026-12-13 — the storyline review, and one milestone for the shapes
+
+- The request: read every thread against the house rules and say where the writing stops being
+  simple and elegant, with a replacement for each finding. Read in full: the seven Act I scenes,
+  nine arcs and eight endings, twenty road decks, the destination scenes, crimes, contracts, the
+  honour gate, wilds, nine journal entries, twelve codex pages, four rumours and the cards.
+- The line-level prose holds up; the shapes do not. Twenty-eight findings, each with the line, the
+  rule and a written replacement, plus a table of facts said twice. Page:
+  `docs/design/storyline-review-2026-12-13.md`; the findings are not repeated here.
+- A new milestone holds the work: `docs/milestones/M9o-story-shape.md`, fourteen tasks. Three wait
+  on the user's sign-off because they change what a thread is (O1 the curtain's second question, O2
+  a refused dying man's road to the house, O3 seven arcs' premise); they block nothing else. Four
+  are audits of the families no pass has read: the epilogues, the wild-place interiors, the
+  remaining contracts and the other dialogue files.
+- The page was then reconciled with every audit of the campaign, so the five families (arcs,
+  road, systems, Act I, reading surfaces) each have their findings in one place, playtest R3 and R6
+  are pointed at by id rather than retold, and the queue lives only in the milestone. Nothing in
+  content was edited, so no prose gate changed and no scenario was replayed. STATUS carries the
+  pointer. `docs:check` 0 problems, `canon:check` 0 problems, `prose:ledger` 0 findings on the new
+  page, `format:check` clean.
+- A second pass answered the deeper note: the threads themselves are the problem, not only their
+  lines. The seven unsound threads were read at node level and redesigned in
+  `docs/design/act-one-threads-rebuilt.md` — one want, one physical obstacle, the fact the player is
+  told before choosing, two or three actions that each change something, and a loss at the end.
+  The concrete faults are quoted: Belet asks the player to answer a question about their own name
+  that the scene never raised; Sibtu's "block the door" and "count the weave" both end in one
+  public count; Kinyras sells "a right to be counted" before anything shows what being counted
+  does. O3 is answered by that direction and the rebuild is queued as M9o-T05.
+- The phrase fault the user kept flagging is now measured and named: people described by what they
+  do not do. 353 lines of "did / does / do not + verb" across the dialogue packs, 53 of "does not
+  look up, stop or turn" in 36 files, six of "does not stop" in one Sibtu scene. The worst are
+  tabulated with replacements, the rule is written, and the sweep plus its `prose:lint` rule is
+  M9o-T16.
+
+### 2026-12-13 — the danger model, proven on a real crossing
+
+- Asked for: prove road danger shapes real journeys, at three era checkpoints on one road, plus
+  a second region and ground, plus a policed road; repair whatever stops it being true.
+- `src/content/road-danger.journey.test.ts` walks the runtime path — `travel`, then `advanceTime`
+  a day at a time through `reduce`, every scene answered and every fight fought to its end — at
+  a palace day (300), the strained gap (16 500) and after the collapse (17 000, fired through
+  the authored `{ collapse: { region } }` effect). It records the table in
+  `docs/design/road-danger.md` §6.
+- The first run failed the same way the weights predicted it would: the inland road had one
+  unconditional violence scene (the act-one ambush, once per run, then a flag), so the collapse
+  drew no more violence than the palace century, and the lawless extra beat landed on tolls.
+  Repaired at the source: two ambient ambushes (`evt.road.ambush.watched-road`, `.held-ford`)
+  with their own nodes on `dlg.road.ambush`, in the four inland decks; the extra lawless beat is
+  drawn from violence and wildlife only; and the weights rebalanced (violence 0.1 + 2.6 ×
+  hostility, toll 0.2 + 2.5 × law, patrol 0.2 + 3 × law). The thread ambushes stay scripted, and
+  `road:audit` still refuses a scripted scene without a thread.
+- Measured after the repair, 24 crossings per era: inland palaces watched, 8.88 beats, 3.83
+  hostile, violence 61% of hostile, authority 25%; collapse lawless, 10.33, 4.46, 66%, 12%. The
+  Aegean pass: 2.44 hostile before, 3.94 after, no authority in either era, wildlife 15% → 25%.
+  The low-risk Byblos road: quiet, quiet, watched, one gate a crossing and never an ambush.
+- ADR-0099 records the decision; the design note carries the numbers. `pnpm check` green.
+
+### 2026-12-13 — the seven threads rewritten in the content
+
+- Asked for: rebuild the seven broken threads in the game files, not in a design page; decide O1 and
+  O2; sweep the negative-action phrases; prove the outcomes differ; leave it uncommitted.
+- `ugarit-sibtu-arc.json` rebuilt end to end: the lane reads the pattern, the purchase, the doorway
+  and the surrender are four scenes with four costs, and every ending asks what the traveller does
+  next. Belet's four name answers now answer "if you have come to look". Amnit's `debt` node lost its
+  single answer and gained `debt-cost`; `answer` gained the wedding. Abiram's two tallies split at
+  `price` and `brother`, and refusing the letter has `refused-errand` and `letter`. Teshub-milku
+  accepts (`sworn`, `saw`) and declines (`declined`, `declined-write`) in different scenes.
+- O1: the curtain's two answers are two different mornings, and each closing node says what the
+  traveller does first. O2: the refusal now refuses the promise and still carries the bag
+  (`act1.bag.refused`), so `evt.act1.bag` and the house stay reachable; leaving him and the bag is a
+  separate choice with its own ending.
+- The phrase sweep ran over the whole content and rewrote every hit into what the person does in that
+  moment. Its totals, the split by surface and the four kept lines are in
+  `docs/design/act-one-threads-rebuilt.md` §"The sweep is done", which owns them.
+- `prose:lint` now reads choice outcomes and the reference pages as well as the scene prose, at error
+  severity. A planted line in `codex.akkadian` failed the gate and was removed.
+- Kinyras's `share` now states the entitlement in the scene — a row on the manifest, your name after
+  his, and the right to stand at the Ugarit scale while the weigher fills the space beside the number
+  — and `share-done` pays it off when the boy reads the row back.
+- `docs/design/act-one-threads-walkthrough.md` is regenerated from the content: no missing target, no
+  single-answer decision and no two answers reaching one node in the rebuilt threads.
+- `pnpm content:lint` 0 errors, `pnpm prose:lint` 0 findings, `pnpm typecheck` green.
+
+### 2026-12-13 — the narrative audit: every rewritten scene and every single-answer exit
+
+- Asked for: play the rewritten scenes, then audit every single-answer exit and record the coverage and
+  the repairs here, once.
+- **Coverage.** Read in play order, with the node text, the answer labels and the outcome each answer
+  shows: 75 dialogues and 150 changed nodes from the sweep, the seven rebuilt threads from their start
+  nodes, and then all **271** single-answer exits in the packs, reachable and unreachable alike. The
+  count, its reconciliation and the reachable split are in `M9o-T18`.
+- **Play-pass repairs (fifteen sentences, twelve defects).** A dangling "instead" in
+  `act1.borrowed-life`; "She marks the tally and marks the tally" in `amnit.meeting`; "Her voice stays
+  flat. Her voice is flat." in `cyprus.amnit.ledger-settled`; a doubled bolt in `ugarit.sibtu.arc`;
+  "says … and says it as a fact" in `cyprus.amnit`; two "still"s in `hattusa.kupanta`; "stays with the
+  board" where the man holds a splice in `ugarit.tiro.passage`; a repeated "count" in
+  `ugarit.market.weighing`; a repeated "table" in `ugarit.sibtu.ask`; "the oxen walk on" beside a cart
+  left behind in `road.cargo`; a sentence pair that said the same thing twice in `road.water`; the
+  third "the work in her hands".
+- **Exit repairs (twelve).** "watches the beam settles" in `amnit.meeting`; the ellipsis "Kleitos does
+  not." in `act1.naming`, and "and then it does not." in `byblos.abiram.refused`, both given their
+  object; "She turns back to the lamps" in `act1.season`, where the room has a kettle and no lamps;
+  "decide not to look at it", said of a man who is looking, in `cyprus.kinyras.meeting` and
+  `ugarit.arrival`; "Belet stands with the choir" said twice in `ugarit.belet.arc`; "the pause to mean
+  something" in `ugarit.gate-queue`; and four outcomes that only repeated their own button
+  (`cyprus.harbour.net:cut`, `ugarit.sibtu.ask:story`, `ugarit.yada.lesson:free`,
+  `ugarit.archive.lamp:close`).
+- **Six flagged lines, one resolution each.** Ada's kiln is rewritten and the text is in the pack:
+  "Thanks would embarrass you both. She hands you a cup of water and sits down beside you, which is her
+  way." Knossos is rewritten and in the pack: "The name she wrote first was the one you gave." The
+  earlier pass left its four flat lines unnamed, so they cannot be shown to be the button echoes and are
+  resolved on their own terms. The test is reproducible: the four shortest single-answer node texts in
+  the rebuilt threads. One is rewritten — `ugarit.belet.arc:close` lost its doubled "still". Three
+  stand as they are for stated reasons: `cyprus.amnit:sibtu-ashore-paid` is flat because Amnit's line
+  is the tally writing a person down; `ugarit.belet.arc:refused` ends on the lamp, which is the
+  refusal's whole image; `ugarit.belet.temple:changed` opens on "Nothing changed. I only stopped.",
+  and that flatness is Belet's voice.
+- **One tic.** Sixteen lines used "eyes on X" after the sweep. Eight were varied; the rest carry it.
+- `pnpm prose:lint` 0 findings, `pnpm content:lint` 0 errors, and `docs:check`, `format:check`,
+  `canon:check`, `prose:ledger` and `typecheck` pass.
+
+### 2026-12-13 — the cockpit recheck in the browser, and every finding closed
+
+- Asked for: run the game, then own every defect it showed.
+- The dev server ran at `127.0.0.1:5173` on `715c32a`. Played the title, prologue, new-journey form,
+  the opening scenes, the Ugarit map at both depths, the market and harbour cards, a scene with
+  Amnit, Cargo, Journal, People and Settings; set text to Largest, changed the width from 1280 to
+  390, opened the Roads sheet, booked a place aboard and boarded the Cyprus crossing.
+- Cargo printed `good.alkimos-bag` because a dialogue granted an item no pack defined. The grant is
+  gone — the bag is carried by its flag, which is how the story uses it — and `content:lint` gained
+  `findUndefinedItemIssues`, which fails an `item` effect that names no good. Re-planting the grant
+  made the gate exit 1; removing it again returned 0 errors.
+- Three UI faults are closed: Settings repeated the autosave line and mounted a second "Text size"
+  select beside the rail's, and the place card headed the day "Today" twice.
+- Two repeated objects are repaired in the prose: Amnit watched the beam she had just read, and Tiro
+  worked the splice he was already fretting. Both were read again in their scenes.
+- The travel refusal the earlier pass filed is gone. A mode the route sells as a scheduled passage is
+  offered only as a booking; a self-paced mode keeps its "Set out". Both were played: the Cyprus
+  crossing booked and boarded, and the inland road to Emar went from 8/8 health and 37 shekels to
+  5/8 and 33 when "Set out" was pressed.
+- `docs/playtests/agent/2026-12-13-browser-pass/07-cockpit-recheck.md` owns the six findings and
+  their fixed state; this entry does not repeat its evidence.
+
+### 2026-12-13 — the gate repair after the story and travel work
+
+- Asked for: fix every red gate the session's own edits left behind.
+- Ten gates that the browser pass and the earlier story work turned red now pass: `model:check` (the
+  bag-refusal flag is declared terminal in `content/terminals.json`, because `evt.act1.bag` is
+  already scheduled by the same answer), `content:guard` (re-locked with a reason for
+  `dlg.act1.dying-man` and `dlg.cyprus.kinyras.meeting`), `story:audit` (American spellings and one
+  wrong-person line in the Kadesh tablet), `card:check` (`dlg.ugarit.sibtu.arc`'s card names the
+  nodes the scene now has), `copy:check` (the "weight of" phrase), `price:check` (the Sibtu payment
+  node named an amount the answer above it had already moved), `bench:check` (three pages
+  re-approved after prose repairs), `coverage:choices` (one Kinyras answer baselined),
+  `locale:check` and `docs:check` (re-extracted and re-synced after the prose edits).
+- Two test files are repaired to match the game rather than the old shape: sixteen scenario fixtures
+  name the choice ids the rebuilt Amnit and arc scenes now offer, and the Roads comparison expects
+  three ways on Byblos–Kadesh and four bookings, with no "Set out", on Ugarit–Cyprus.
+- Still red, and the only reds: `art:ledger` and `beatArt.test.ts`. The prose sweep changed 344
+  passages whose plates were reviewed against their old text, and 26 beats still have no plate of
+  their own. The design owner chose a fresh visual review for the plates and new plates for the
+  beats, so the review runs plate by plate from `public/art`; the first nine plates were looked at
+  against their contracts and still show what they claim. Neither gate goes green until that pass
+  and the new plates are done.
+
+### 2026-12-13 — the art gates close: 133 plates re-read, 26 new
+
+- Asked for: finish the art gates so the dev tier is green, with a fresh visual review of the plates
+  whose prose changed and new plates for the 26 beats that had none. No assert, baseline or reason
+  may be weakened to get there.
+- All 133 plates on the ledger's changed list were opened on contact sheets and read against their
+  contracts. Every one still shows what it claims, so each was re-sealed against its new passages:
+  344 passages re-hashed, and 27 usage links added where a rebuilt beat uses a plate it did not
+  record before. No plate was replaced: the sweep changed the words around the pictures, not the
+  pictures.
+- Two plates were demoted from `pass` to `residual` instead of re-sealed as passed, because the
+  review found what the earlier one missed. `art.mycena.workshop` puts a modern flat cap on the
+  smith. `art.ugarit.yada-signs` incises signs that read as alphabetic letters, not cuneiform
+  wedges. Both keep their named residual in `content/art-reviews.json`; the ledger counts them as
+  reviewed, not as clean.
+- Stale review keys left by the Sibtu arc rename were remapped, not dropped: `…sibtu.arc:settled`
+  → `:shown` and `:choice` → `:paid`. The plate was correct; only its review pointer was old.
+- One repeated plate was found and fixed in the ledger's own reading: `dlg.cyprus.kinyras.meeting:share`
+  showed `art.cyprus.kinyras` twice, so the third beat now uses `art.cyprus.kinyras-margin`.
+- The 26 beats with no plate now have their own, made against their `beatArt` contracts and
+  registered in `src/ui/art.ts`, `content/art-scene-types.json` and `content/art-reviews.json`
+  (day 18, interior 6, water 2): four for the carried bag and the empty road in Act I, nine for Abiram's
+  letter, tally and cedar road in Byblos, nine for Amnit's wedding and Kinyras's manifest and seal
+  in Cyprus, and four for the closed tablet, the ford, the paid road and the morning cost in
+  Kadesh. All were opened on contact sheets and pass `art:ownership` in their bands.
+- The plate count moved 305 → 331 in `tools/art-ownership.test.ts` and `tools/guardrail-audit.ts`.
+  Both constants carry the reason: the 26 beats had no plate, the design owner chose new plates,
+  and `content/art-ownership.json` was re-derived from the 331 shipped files.
+- `art:ledger --check` reads 0 problems, 331 reviewed, 1,234 beats with 0 missing and 0 stale;
+  `art:ownership` 331/331 pass with 4/4 repaint fixtures rejected; `beatArt.test.ts` 7/7.
+- `pnpm check -- --tier dev` is 7/7 gates green with 3,399 tests. The full tier's first run after
+  this pass failed only `format:check` on the thirteen files the pass wrote; they were formatted and
+  the full tier was rerun.
+
+### 2026-12-13 — the 26 new plates seen in the game: nine demoted, five alts fixed
+
+- Asked for: look at the new plates in the running game and note the issues; then make the docs and
+  the ledger account for them, fix the five alt texts, re-seal every new plate's verdict, record the
+  defects that need a repaint once, and put that work in the milestone set.
+- Looked at: the dev server, the real app and its ordinary store, each of the 14 nodes that carry a
+  new plate, every beat and the finished passage, at 1280×900, then the 26 files at full size to read
+  corners too small on screen.
+- Nine of the 26 fell from pass to residual. Eight carry a painted signature in the bottom-right
+  corner: `act1.gate-guard-bag`, `act1.road-empty-hands`, `act1.road-unfound`,
+  `byblos.abiram-tally-corner`, `byblos.tally-brazier`, `cyprus.amnit-wedding`,
+  `cyprus.kinyras-manifest` and `cyprus.kinyras-seal-open`. `cyprus.amnit-wedding` also shows a
+  board that does not read as a balance. `byblos.abiram-tablet-lines` has marks that read as Latin
+  letters — the same reading as `ugarit.yada-signs`. The four older plates checked for comparison
+  (`mycena-court`, `ugarit-market`, `cyprus-yard`, `emar-gate`) carry no signature. The ledger now
+  reads **222 pass, 109 residual, 180 named notes**.
+- Five `alt` lines and their `depicts` contracts now match the plates: the Byblos merchant sits in an
+  open yard, the close view has a yard wall behind, the tally pair stands by doorways, Kinyras's boy
+  holds a cup, and the woman behind Amnit wears a plain dress, not a veil.
+- Four further defects are recorded once, with severity and owner, in `docs/ASSETS.md` §1.4: the
+  signatures (high), the finished-passage letterbox of the 16:9 plates (medium), Amnit's board
+  (medium) and an empty first frame after Continue (low). The alt mismatch is closed there as D-3.
+- The work is `docs/milestones/M9p-art-verification.md`, six tasks; nothing was repainted in this
+  pass. The milestone board in `docs/PLAN.md` carries it, and M9o's "the milestone set stays as it
+  is" sentence now names what it means: the storyline audit gets no milestone of its own.
+- Verified: `art:ledger --check` 0 problems with 331 reviewed and 1,234 beats; `docs:check`,
+  `format:check` and the dev tier re-run at the end of this entry. Nothing committed; HEAD
+  `715c32a`.
+
+### 2026-12-13 — the browser pass's UI and data findings closed, six prose findings named
+
+- Read `docs/playtests/agent/2026-12-13-browser-pass/05-issues.md` against the tree and closed the six
+  findings that need no prose change. R5: the Act I card printed `Day 131` under a header that reads
+  `Year … · month 5 · day 12`; it now calls `formatDisplayDate`, so one screen shows one date
+  (`src/ui/MapScreen.tsx`). R7: the quarter key said "landing" and the card said "harbor"; the card now
+  takes its kind word from `LOCAL_MARK_KEY`, the table the key is drawn from (`src/ui/PlaceCard.tsx`).
+  R8: the harbor hint pointed at a crossing the card does not hold, and now says "Open the roads you
+  know and choose a crossing" (`src/ui/Shell.tsx`). R12: "Work waiting here" headed an empty list and
+  now appears only with work. R13: the lion's fight action read "Draw on them"; `drawTitle` and
+  `parleyLine` read the enemy's disposition, so an animal is drawn on as "it" and its line does not
+  promise talk (`src/ui/conflict-view.ts`). R11: three checkpoint descriptions promised branches their
+  saves do not hold, and now name the state the prefix produces (`tools/playtest/checkpoints.json`).
+- Left open with their reason, recorded in the issues file: R2 (the Act I scene can fire on a sea leg),
+  R3 (the borrowed-life jobs answer silently; M9o-T01), R4 (the main thread is not a promise record — a
+  design choice), R6 (the cloth is tied twice), R9 (the copy buys bread the pack does not get) and R10
+  (the shepherd's track is promised with no answer). Each changes dialogue prose, so each needs its
+  plate read again and re-sealed in `content/art-reviews.json`.
+- Verified: `pnpm check` **53/53**, exit 0, 582.9 s wall; `ui/conflict-view`, `ui/copy` and `ui/place`
+  tests pass. Nothing committed.
+
+### 2026-12-13 — the browser pass's five prose findings closed, R4 left as the design call
+
+- R2: a scene staged `anywhere` no longer opens on a sea leg. `stageableNow` in
+  `src/engine/narrative/scheduler.ts` keeps the due event in the queue while the route is kind `sea`
+  and opens it at the next port or road leg, so the Act I dying man is met where his path and cistern
+  are. ADR-0100. `scheduler.test.ts` proves the wait and the road case; `slice-act-one`,
+  `slice-crossing-amnit`, `slice-travel-alternates` and `slice-travel-sleep-outside` set
+  `act1.seen.dying-man`, the M9j convention for fixtures that are not about the opening.
+- R3: the store keeps the answered choice's outcome as `answerOutcome: { node, text }` and
+  `SceneScreen` reads it under the prose while that node is still in front of it, so a job on the
+  borrowed life's work list prints its own line instead of moving a counter in silence.
+  `gameStore.test.ts` and `App.scene.dom.test.tsx` cover it.
+- R6: `dlg.act1.season:end` no longer ties the cloth twice. Plates read: `art.mycenae.megaron` (pass)
+  and `art.mycena.grave` (residual, unchanged); both re-sealed to the new passage `ba8e25a8a5be74d5`
+  with a 2026-12-13 date, and no other seal moved.
+- R9: both answers at `dlg.road.departure:road-long` give the 2 food the copy buys. No prose or plate
+  changed. `tools/explore-quote.test.ts` now allows for that bread when it measures what a crossing
+  charges.
+- R10: the dry well's shared-water node gains "Look for the stones he drew", which pays a day's water;
+  `coverage:choices` baselines the answer because the scene is drawn from the road deck.
+- `src/content/road-browser-pass.test.ts` plays both on the runtime path: it sets out on the inland
+  road, answers the setting-out beat and reads Food +2, then puts the dry well in front of the
+  traveller, takes the track and reads Water 3 → 4.
+- Verified: `pnpm check` **53/53**, exit 0, 307.2 s wall; `pnpm docs:check` 0 problems;
+  `art:ledger --check` 331 reviewed, 0 missing, 0 stale; `format:check` clean; `content:guard`
+  re-locked with the reason; `coverage:choices` 641 baselined; 243 scenario fixtures pass.
+  Nothing committed.
+
+## 2026-12-13 — the lines a reader has to decode
+
+- Read all 118 dialogue files for cryptic lines. 91 found, each with a plain replacement, in
+  `docs/design/clarity-review-2026-12-13.md`; queued once in `M9o-T19`.
+- Fixed 14 strings in 12 passages: the room's missing price, the "three coppers" bench, Hannu's
+  reply to a named traveller, "The second hand", "a witness line", the saws' closed door, "Let him
+  finish the move", the votive bowl's unmet request, Amnit's cousin's wedding, Klymenos's errand,
+  Amnit's collection return, and one label that named a robbery as a delivery.
+- Re-sealed 16 plate reviews over 15 plates after a fresh look at each picture; nothing repainted.
+- `locale:extract` also carried earlier unextracted prose in the tree into `content/locale/en.json`, and
+  `docs:sync` added the three new spoken prices to `docs/design/generated/prices.md`.
+- Verified: `art:review --check` and `art:ledger --check` 0 problems; `clarity:audit` 0 errors and
+  its one pre-existing warning; `prose:lint`, `docs:check` and `format:check` clean. Nothing committed.
+
+## 2026-12-13 — the clarity queue applied and closed
+
+- Applied 89 of the 94 queued rows to the dialogue packs and dismissed 5 with a reason, so
+  the record has no open row. Rewrote the third beat of `cyprus-temple-votive:shrine`: the woman asks
+  what the traveller is, and the "say yes" answer now answers that.
+- Re-pinned 97 passage hashes on 75 plates against each plate's recorded depiction; the shrine shelf
+  was opened and read beside the new beat. Regenerated `content/locale/en.json` and
+  `docs/design/generated/prices.md`.
+- Closed `M9o-T19`; PLAN, STATUS and the storyline review's pointer each state the closure once, and
+  the clarity record holds the rows.
+- Verified: `pnpm check -- --tier dev` 7/7; `art:review --check --strict`, `art:ledger --check`,
+  `prose:lint`, `clarity:audit`, `docs:check` and `format:check` green. Nothing committed.
+
+## 2026-12-13 — quoted speech
+
+- A reader could not tell dialogue from description, so every line that reported a character's words
+  now quotes them with a speech tag: 61 passages across the packs (28 dialogue nodes, 21 journal
+  entries, 12 ambient observations, the Pylos arrival, plus choice outcomes and four rumors). A line
+  that only reports the act of speaking, a reported question, and a letter or a board stay narration.
+- `tools/prose-lint.ts` gained `reportedSpeechProblems`: a speech verb, a subject and one finite verb
+  in the third person fail at error severity, choice labels are skipped, and four tests hold it.
+  `docs/CONTENT.md` §"Speech is quoted" states the rule and ADR-0101 records the decision.
+- Re-sealed 98 passage hashes on the plates bound to those passages, each matched to its plate's
+  recorded depiction; no plate was repainted. `content:guard` re-locked two dialogues (words only,
+  no effect, cost, condition or route moved), and `content/locale/en.json` was regenerated.
+- Verified: `pnpm prose:lint` 0 errors, `art:ledger --check` 331 reviewed and 0 problems, `pnpm check`
+  green, `docs:check` and `format:check` clean. Open: the changed plates were matched to their
+  depiction lines, not re-read at size, so a full plate read is still owed. Nothing committed.

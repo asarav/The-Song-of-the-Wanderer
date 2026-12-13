@@ -22,3 +22,14 @@
   height: 1rem;
   accent-color: var(--bronze);
 }
+
+.comfort input[type='range'] {
+  width: 9rem;
+  accent-color: var(--bronze);
+}
+
+.comfort output {
+  min-width: 2.4rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}

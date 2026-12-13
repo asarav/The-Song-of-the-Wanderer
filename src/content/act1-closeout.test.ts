@@ -15,16 +15,59 @@ function setsFlag(
 }
 
 describe('Act I closeout content', () => {
-  it('presents the Act I curtain on the first arrival at Mycenae', () => {
+  it('hands the first arrival at Mycenae to the house, or to the road-end curtain', () => {
     const arrival = index.events.get('evt.mycena.arrival')
     const curtain = index.dialogues.get('dlg.act1.curtain')
+    const house = index.events.get('evt.act1.door')
+    const roadEnd = index.events.get('evt.mycena.road-end')
 
-    expect(arrival?.scene).toBe('dlg.act1.curtain')
+    // The arrival stages no scene of its own: it chooses between the household's door for
+    // a traveller carrying the bag and the curtain for one who is not, so both paths end
+    // the act and neither is orphaned (M9j-T03).
+    expect(arrival?.scene).toBeUndefined()
     expect(arrival?.once).toBe(true)
+    expect(arrival?.followUps?.map((followUp) => followUp.event).sort()).toEqual([
+      'evt.act1.door',
+      'evt.mycena.road-end',
+    ])
+    expect(house?.scene).toBe('dlg.act1.door')
+    expect(roadEnd?.scene).toBe('dlg.act1.curtain')
     expect(curtain).toBeDefined()
     expect(curtain?.nodes['gate']).toBeDefined()
     expect(curtain?.nodes['kept']?.ending).toBe(true)
     expect(curtain?.nodes['going']?.ending).toBe(true)
+  })
+
+  it('reads the son\u2019s name at the gate and offers three answers', () => {
+    const naming = index.dialogues.get('dlg.act1.naming')
+    const event = index.events.get('evt.mycena.naming')
+    const read = naming?.nodes['read']
+    const answers = [
+      ['i-am-he', 'main.act1.name-taken'],
+      ['he-is-dead', 'main.act1.name-refused'],
+      ['say-nothing', 'main.act1.name-silent'],
+    ] as const
+
+    expect(event?.scene).toBe('dlg.act1.naming')
+    expect(event?.place).toBe('act.mycena.gate')
+    expect(naming).toBeDefined()
+    for (const [choiceId, flag] of answers) {
+      const answer = read?.choices.find((choice) => choice.id === choiceId)
+      expect(answer, choiceId).toBeDefined()
+      expect(setsFlag(answer, flag), flag).toBe(true)
+    }
+  })
+
+  it('keeps the shipped posture choices as two of the three answers', () => {
+    const naming = index.dialogues.get('dlg.act1.naming')
+    const after = naming?.nodes['after']
+    const people = after?.choices.find((choice) => choice.id === 'name-what-you-carry')
+    const road = after?.choices.find((choice) => choice.id === 'leave-the-names')
+
+    expect(setsFlag(people, 'act1.curtain')).toBe(true)
+    expect(setsFlag(people, 'act1.ending.people')).toBe(true)
+    expect(setsFlag(road, 'act1.curtain')).toBe(true)
+    expect(setsFlag(road, 'act1.ending.road')).toBe(true)
   })
 
   it('records an authored act ending rather than a silent close', () => {

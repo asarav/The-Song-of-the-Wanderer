@@ -14,7 +14,7 @@
   ],
   "nodes": {
     "yard": {
-      "text": "The man who owes her comes into the yard with two servants and a smile he has used before. He does not look at the tally board. Amnit does not stand up.\n\n\"You know why I am here,\" she says. He spreads his hands and smiles. The servants stay by the gate, where the harbor watch can see them and can also see you.",
+      "text": "The man who owes her comes into the yard with two servants and a smile he has used before. He looks at you instead of the board. Amnit stays on the mat.\n\n\"You know why I am here,\" she says. He spreads his hands and smiles. The servants stay by the gate, where the harbor watch can see them and can also see you.",
       "beatArt": ["art.cyprus.yard", "art.cyprus.copper-board"],
       "choices": [
         {
@@ -158,7 +158,7 @@
         {
           "id": "hold-the-yard",
           "intent": "cost",
-          "text": "Hold the yard and let him decide what his name is worth.",
+          "text": "Stand your ground and let him weigh his name.",
           "effects": [
             {
               "health": -2
@@ -194,7 +194,7 @@
         {
           "id": "take-the-part",
           "intent": "bargain",
-          "text": "Take the part he offers and call it collected.",
+          "text": "Take the part payment and call the debt collected.",
           "effects": [
             {
               "flag": "amnit.ledger-collected"
@@ -247,7 +247,7 @@
       ]
     },
     "return": {
-      "text": "You come back before the evening tide. The debtor is still in the yard. Amnit has not called him in, and the morning has not gone well for him.\n\nShe does not ask where you went. She moves the tally board half an inch toward you and says, \"You are here now.\"",
+      "text": "You come back before the evening tide. The debtor is still in the yard. Amnit has not called him in, and the morning has not gone well for him.\n\nShe asks why you came back. She moves the tally board half an inch toward you and says, \"You are here now.\"",
       "beatArt": ["art.cyprus.copper-board", "art.ugarit.amnit"],
       "choices": [
         {
@@ -301,7 +301,7 @@
       ]
     },
     "done": {
-      "text": "The tally is closed. The man leaves with his servants and his smile, which has come back now that the yard is behind him.\n\nAmnit writes the day on her board and does not offer you the board to read. \"It is done,\" she says. \"The rest is the harbor's business.\"",
+      "text": "The tally is closed. The man leaves with his servants and his smile, which has come back now that the yard is behind him.\n\nAmnit writes the day on her board and turns it away as she writes. \"It is done,\" she says. \"The rest is the harbor's business.\"",
       "beatArt": ["art.cyprus.good-copper", "art.cyprus.inn-interior"],
       "choices": [
         {

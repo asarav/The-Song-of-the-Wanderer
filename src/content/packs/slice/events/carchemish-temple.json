@@ -1,0 +1,35 @@
+{
+  "id": "evt.carchemish.temple",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The offering count",
+  "description": "The temple keeps its own count of what comes in. A boy reads the numbers aloud to a man who writes them down twice, once for the temple and once for the court.",
+  "scope": {
+    "destinations": ["dest.carchemish"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "carchemish.seen.temple"
+        }
+      }
+    ]
+  },
+  "priority": 15,
+  "major": false,
+  "pool": "temple",
+  "tags": ["temple"],
+  "cooldownDays": 4,
+  "effects": [
+    {
+      "flag": "carchemish.seen.temple"
+    }
+  ],
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The crossing, the court and the Hittite province are documented in general terms; the people and daily detail are authored."
+  }
+}

@@ -5,7 +5,7 @@
   "start": "approach-search",
   "nodes": {
     "approach-search": {
-      "text": "The patrol waits off the island approach with its oars shipped. A man with a tally board wants the bales opened before the boat is allowed into the roadstead, and he does not step aboard to ask.",
+      "text": "The patrol waits off the island approach with its oars pulled in. A man with a tally board wants the bales opened before the boat is allowed into the roadstead, and he asks from the quay.",
       "beatArt": ["art.travel.patrol-speaker"],
       "choices": [
         {
@@ -35,7 +35,7 @@
       ]
     },
     "after": {
-      "text": "The patrol lets the boat go on. The speaker makes one mark on his tally and does not look up. The water between the hulls widens, and the search party sits down.",
+      "text": "The patrol lets the boat go on. The speaker makes one mark on his tally, eyes down. The water between the hulls widens, and the search party sits down.",
       "beatArt": ["art.travel.patrol-leaving"],
       "choices": [
         {

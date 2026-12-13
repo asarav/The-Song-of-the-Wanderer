@@ -45,7 +45,7 @@ arrival, a question, a summary, or a line in a book.
 5. **The main thread is about the protagonist.** Each act answers one rung of the mystery
    ladder (`02-protagonist.md`) and shows one way that power works on people. The way power
    works is the act's subject; the rung is the traveller's private wound.
-6. **Side threads supply the climax with names, leverage and witnesses.** A side thread
+6. **Side threads supply the climax with names, pressure and witnesses.** A side thread
    can change who is in the room and what the decision takes. It cannot change whether the
    decision happens.
 7. **A deferred main-thread situation stays open, and the ending records it**

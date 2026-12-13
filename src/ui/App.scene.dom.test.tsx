@@ -123,3 +123,31 @@ describe('an authored arrival scene', () => {
     expect(after.player.money).toBe(beforeMoney)
   })
 })
+
+describe('an answer that keeps its scene open', () => {
+  it('reads out the line the answer printed under the prose', async () => {
+    const store = useGameStore.getState()
+    store.start({ seed: 'borrowed-work-dom' })
+    const state = useGameStore.getState().state
+    if (!state) throw new Error('the work test state did not start')
+    // The borrowed life's work list answers inside one node; before this line the three
+    // jobs changed a counter and left the prose saying the press still leaked.
+    state.narrative.pending = {
+      kind: 'dialogue',
+      dialogue: 'dlg.act1.borrowed-life',
+      node: 'work',
+    }
+    useGameStore.setState({ state, screen: 'scene', feedback: null, answerOutcome: null })
+
+    const user = userEvent.setup()
+    render(<App />)
+
+    // The choice's accessible name carries its cost, so it is matched by its words.
+    const mend = await screen.findByRole('button', { name: /Mend the seam on the press/ })
+    await user.click(mend)
+
+    expect(useGameStore.getState().state?.narrative.pending?.node).toBe('work')
+    expect(screen.getByText('The seam holds, and your hands are split by noon.')).toBeTruthy()
+    expect(screen.queryByRole('button', { name: /Mend the seam on the press/ })).toBeNull()
+  })
+})

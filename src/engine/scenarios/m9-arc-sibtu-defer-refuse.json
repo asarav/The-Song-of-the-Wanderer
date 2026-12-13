@@ -37,15 +37,15 @@
     },
     {
       "type": "chooseChoice",
-      "choiceId": "offer-to-act",
+      "choiceId": "step-back",
       "dialogue": "dlg.ugarit.sibtu.arc",
       "node": "open"
     },
     {
       "type": "chooseChoice",
-      "choiceId": "walk-away",
+      "choiceId": "come-back-when-the-lane-is-empty",
       "dialogue": "dlg.ugarit.sibtu.arc",
-      "node": "choice"
+      "node": "close"
     },
     {
       "kind": "presentArcScene",
@@ -53,7 +53,7 @@
     },
     {
       "type": "chooseChoice",
-      "choiceId": "offer-to-act",
+      "choiceId": "ask-what-is-at-stake",
       "dialogue": "dlg.ugarit.sibtu.arc",
       "node": "open"
     },
@@ -61,7 +61,7 @@
       "type": "chooseChoice",
       "choiceId": "give-way",
       "dialogue": "dlg.ugarit.sibtu.arc",
-      "node": "choice"
+      "node": "stake"
     },
     {
       "type": "chooseChoice",

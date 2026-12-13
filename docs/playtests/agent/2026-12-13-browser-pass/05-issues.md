@@ -184,3 +184,69 @@ time or confidence, `cosmetic` is a wording or format wart.
   was not tested, so this is a note for a keyboard pass rather than a filed defect.
 - The fight moved health 5 → 2 across three exchanges and never printed the damage. The lion
   was then met at 2/8 with the same options as at 5/8; no warning about the health band.
+
+## Closed since this pass (2026-12-13, later in the day)
+
+- **R5 — closed.** The Act I card now prints the rail's own date format (`formatDisplayDate`), so the
+  card and the header show one date, not a month-and-day beside a day of the year.
+- **R7 — closed.** The place card takes its kind word from `LOCAL_MARK_KEY`, the table the quarter's
+  key is drawn from, so the landing reads "landing" on the card as it does in the key.
+- **R8 — closed.** The harbor hint now reads "Open the roads you know and choose a crossing": the
+  crossing is one level down, and the hint says so.
+- **R11 — closed.** The three descriptions now name the state the prefix produces; `road-conflict`
+  says the ambush is a weighted beat that may or may not come, and the two curtain rows say the gate
+  is unanswered and which answer leads to which ending.
+- **R12 — closed.** "Work waiting here" is printed only when there is work; the sentence under it
+  carries the empty case.
+- **R13 — closed.** `drawTitle` and `parleyLine` read the enemy's disposition, so an animal is drawn
+  on as "it" and its line does not promise talk.
+
+## R2 — closed: a scene staged `anywhere` waits for a stage
+
+No prose changed, so no plate was re-sealed. `stageableNow` in `src/engine/narrative/scheduler.ts`
+keeps a due scene staged `anywhere` in the queue while the traveller is on a route of kind `sea`,
+and it opens at the next port or on the next road leg. The rule is written as ADR-0100. The Act I
+dying man and the bag scene are both covered, because the rule reads the event, not the id. Four
+whole-slice fixtures that are not about the Act I opening now set `act1.seen.dying-man` in `start`,
+the convention M9j used: `slice-act-one`, `slice-crossing-amnit`, `slice-travel-alternates` and
+`slice-travel-sleep-outside`. `scheduler.test.ts` proves both halves.
+
+## R3 — closed: an answer that keeps its scene open still speaks
+
+No prose changed, so no plate was re-sealed. The store now keeps the answered choice's `outcome` as
+`answerOutcome: { node, text }`, and `SceneScreen` reads it under the prose while that same node is in
+front of it, styled by the same rule as the exit card's outcome line. Picking a job on the borrowed
+life's work list prints its authored line ("The seam holds, and your hands are split by noon.") and
+the rail still shows the health, food or water it cost. `gameStore.test.ts` and
+`App.scene.dom.test.tsx` drive the press answer through the real screen.
+
+## R6 — closed: the cloth is tied once
+
+Plates read: `art.mycenae.megaron` (a hall with a burning hearth and two figures standing still;
+verdict pass) and `art.mycena.grave` (the grave circle at dusk; verdict residual, its two named
+residuals unchanged). `dlg.act1.season:end` no longer has Alkmene tie the cloth: she dies, the room
+holds still, and she says the grave is below the wall and the cloth is on the peg. The second answer
+now reads "Take the cloth and tie the shroud." — one tie, one wording, one place. Both plates were
+re-sealed against the new passage (`ba8e25a8a5be74d5`) with a 2026-12-13 date, and no other plate's
+seal moved.
+
+## R9 — closed: the bread reaches the pack
+
+No prose changed, so no plate was re-sealed. Both answers at `dlg.road.departure:road-long` now carry
+`{ "food": 2 }`, the bread the node says is bought. The scene's own plates (`art.travel.master-pays`)
+still match the words beside them, so their seals stand. `src/content/road-browser-pass.test.ts`
+walks the inland road with the player's own commands, answers the setting-out beat, and reads Food
++2 on the state that comes back.
+
+## R10 — closed: the shepherd's track can be taken
+
+No prose changed, so no plate was re-sealed. The dry well's shared-water node gains the answer "Look
+for the stones he drew", which pays a day's water (`{ "water": 1 }`) and says the track is shorter.
+The scene's plates (`art.travel.water-jar`, `art.travel.words`) are unchanged and still sealed. The
+answer is drawn from the road storylet deck, so `coverage:choices` baselines it with that reason.
+`src/content/road-browser-pass.test.ts` puts the well in front of a walking traveller, takes the
+track, and reads Water 3 → 4 as the scene closes.
+
+**Still open: R4 only.** The main thread is recorded as flags and journal entries, not as a promise
+record, so the Journal reads "Threads 0" after the Act I curtain. Recording it as a promise or
+changing the card's line are both real design choices, and neither is taken here.

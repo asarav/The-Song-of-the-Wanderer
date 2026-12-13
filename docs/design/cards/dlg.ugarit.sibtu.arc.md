@@ -10,13 +10,16 @@ node that does not exist, or claims a change the node's answers do not carry.
 
 ## Who speaks
 
-Sibtu, the traveller
+Sibtu, the traveler
 
 ## Nodes
 
 - `open`
-- `choice`
-- `settled`
+- `stake`
+- `shown`
+- `folded`
+- `paid`
+- `door`
 - `refused`
 - `close`
 
@@ -30,7 +33,7 @@ The quarter will side with the household if the street is made angry
 
 ## Conceals
 
-how much of the outcome they have already decided before the traveller speaks
+how much of the outcome they have already decided before the traveler speaks
 
 ## Will not say
 
