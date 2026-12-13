@@ -54,7 +54,8 @@ export function TextSizeControl() {
 
 /**
  * The name tone: whether places and people are coloured in the prose. Stored on the device
- * beside the text size, and applied as an attribute the stylesheet reads.
+ * beside the text size, and applied as an attribute the stylesheet reads. Turning it off also
+ * drops the hairline every tinted run carries, so the reading text returns to plain weight.
  */
 export function NameToneControl() {
   const [coloured, setColoured] = useState<boolean>(() => {

@@ -1,11 +1,17 @@
 # Status
 
 **A tinted word is drawn a little heavier (2026-12-13):** a place in bronze and a person in
-ink-blue read thin at play size, so every tinted run now carries one hairline of its own colour: the
-names in prose, the answer line under a scene, the line an exit card carries, and a gain or a loss in
-the market. The reading faces have only regular and bold, so a weight step would jump to bold; the
-hairline thickens the glyph instead. The "Colour names" switch returns a run to plain body text,
-hairline included. `docs/CONTENT.md` §"Names in the prose" states the rule.
+ink-blue read thin at play size, so every tinted run that is read as words now carries one hairline
+of its own colour: the names in prose, the answer line under a scene, the line an exit card carries,
+a gain or a loss in the market, and the tinted status lines in the roads panel, a conflict, a map
+card and the journal's thread list. A tinted heading, label, chip, button or chart mark stays as it
+is, because it is already set at 600 or 700 or drawn as chrome. The reading faces have only regular
+and bold, so a weight step would jump to bold; the hairline thickens the glyph instead. The "Color
+names" switch returns a name to the body colour and takes the hairline off every run above.
+`docs/CONTENT.md` §"Names in the prose" states the rule. Read in the running game: the answer line
+under `dlg.act1.borrowed-life:work`, the exit card of `dlg.ugarit.amnit.meeting:board-due`, and the
+loss column of the Carchemish market, each with the switch on and off. The answer line was also
+wrong before this pass: the reading surface outranked its tint, so it drew in body ink.
 
 **A character's words are in quotes (2026-12-13):** a reader could not tell dialogue from description,
 so every line that reported what a person said now puts the words in quotes with a speech tag, in 61

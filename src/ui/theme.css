@@ -732,9 +732,63 @@ html[data-text-size='larger'] {
   text-shadow: 0.6px 0 0 currentColor;
 }
 
+/* Tinted text that is read as words carries the same hairline wherever it sits: a status
+   line in the roads panel, a stance in a conflict, a note on a map card. A tinted heading,
+   label, chip, button or chart mark does not, because it is already set at 600 or 700, or
+   it is drawn as chrome rather than read as prose. */
+
+.thread-here,
+.thread-index-next,
+.act-complete .note,
+.map-inspector-note,
+.map-place-copy small,
+.map-card-threads small,
+.conflict-action-line,
+.conflict-cue,
+.conflict-disposition.is-animal,
+.conflict-disposition.is-lawful,
+.conflict-disposition.is-neutral,
+.conflict-disposition.is-outlaw,
+.route-shut-reason,
+.route-choice-note,
+.route-state.is-closed,
+.route-state.is-open {
+  text-shadow: 0.6px 0 0 currentColor;
+}
+
+/* The "Color names" control returns a tinted run to plain body weight everywhere it is
+   drawn, so a reader who turns the colour off is left with one colour and one weight:
+   the names above, the answer line under a scene, the line an exit card carries, a gain
+   or a loss in the market, and the tinted lines listed just above. A tinted block keeps
+   its tint, because the tint is what marks it; only the hairline goes. */
+
 html[data-name-tone='off'] .name-place,
 html[data-name-tone='off'] .name-person {
   color: inherit;
+}
+
+html[data-name-tone='off'] .name-place,
+html[data-name-tone='off'] .name-person,
+html[data-name-tone='off'] section.scene > p.scene-answer,
+html[data-name-tone='off'] .scene-exit-outcome,
+html[data-name-tone='off'] .market-gain .gain,
+html[data-name-tone='off'] .market-gain .loss,
+html[data-name-tone='off'] .thread-here,
+html[data-name-tone='off'] .thread-index-next,
+html[data-name-tone='off'] .act-complete .note,
+html[data-name-tone='off'] .map-inspector-note,
+html[data-name-tone='off'] .map-place-copy small,
+html[data-name-tone='off'] .map-card-threads small,
+html[data-name-tone='off'] .conflict-action-line,
+html[data-name-tone='off'] .conflict-cue,
+html[data-name-tone='off'] .conflict-disposition.is-animal,
+html[data-name-tone='off'] .conflict-disposition.is-lawful,
+html[data-name-tone='off'] .conflict-disposition.is-neutral,
+html[data-name-tone='off'] .conflict-disposition.is-outlaw,
+html[data-name-tone='off'] .route-shut-reason,
+html[data-name-tone='off'] .route-choice-note,
+html[data-name-tone='off'] .route-state.is-closed,
+html[data-name-tone='off'] .route-state.is-open {
   text-shadow: none;
 }
 

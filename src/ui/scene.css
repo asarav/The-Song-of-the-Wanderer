@@ -173,8 +173,12 @@
   color: var(--bronze);
 }
 
+/* The reading surface sets every paragraph inside the panel to reading ink, and it outranks
+   one class. The answer line names its container and its element, so it keeps the tint it is
+   drawn for: the line under the prose carries the same colour and hairline as the line an
+   exit card carries. */
 .scene-exit-outcome,
-.scene-answer {
+section.scene > p.scene-answer {
   margin: 0 0 1.2rem;
   padding: 0.55rem 0 0.55rem 0.9rem;
   border-left: 2px solid rgba(196, 154, 74, 0.55);
