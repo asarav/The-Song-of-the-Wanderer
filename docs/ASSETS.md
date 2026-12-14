@@ -18,10 +18,10 @@ promoted. It complements `TOOLING.md` §10 and `DATA_MODEL.md`.
 - Every `ArtAsset` carries its ADR-0010 horizon (`A`, `B` or `C`). All 331 current
   exploratory records are horizon A; `art.test.ts` rejects a missing or invalid horizon,
   a missing file, and an unreferenced file in `public/art/`.
-- `content/art-reviews.json` records all 331 verdicts: **222 pass, 109 residual, 182 named
+- `content/art-reviews.json` records all 332 verdicts: **222 pass, 110 residual, 184 named
   residual notes** (read 2026-12-14; the 2026-12-07 audit, the nineteen conflict and traveller
   plates of 2026-12-10, the 149 plates replaced on 2026-12-12, the re-seal in §1.3, the
-  in-game look in §1.4 and the breadth pass in §1.5). A
+  in-game look in §1.4, the breadth pass in §1.5 and the smithy repaint of 2026-12-14). A
   residual is not a pass; the ledger names what still needs M18 regeneration or human sign-off.
   The verdict counts inside §1.1 and §1.2 are those passes' snapshots, not the current reading.
 - Exploratory audio ships in `public/audio/`: ten 140–180 second ambience beds, **eight named
@@ -173,15 +173,17 @@ a superseded file.
   shingle with the boats hauled up and their masts bare of sail; `good.bronze` is a Levantine flat
   axe head with a round shaft hole, not a socketed crescent; and `good.textile` shows a pierced
   clay loom weight and a whorl on the fold in place of the buckle-like fitting.
-- **Three plates remain named limitations, not image claims.** Each entry stands until an attempt
+- **Two plates remain named limitations, not image claims.** Each entry stands until an attempt
   again reads clean at full size:
   - `rhodes.yard` — three rolls. Two gave a tall rig with a set sail and a chimneyed house; the
     third kept the rig and added a bowsprit. The beat needs a yard, and the generator renders a
     "yard" as a sailing yardarm under a square sail.
   - `rhodes.harbour` — two rolls. Both returned triangular headsails and chimneys on the skyline;
     a waterline framing removes the harbor the beat needs.
-  - `mycena.workshop` — two rolls. The last cleared the flat cap, the stovepipe flue and the
-    boots, but put glazed panes in the forge window; the anvil also stays European in pattern.
+  - `mycena.workshop` left this list on 2026-12-14. The smith now wears a knee-length wool tunic,
+    a twisted-cord belt, a woven wool head-band and thonged leather sandals, and the forge has a
+    stone hood and a stone anvil on a block, with no glazed pane and no stovepipe flue. The plate
+    was read at full size, its verdict is `pass`, and the ledger's rows were re-sealed.
 - **What this does and does not prove.** The hash sweep proves no two shipped plates are
   the same picture. It does not prove period truth: twenty-one takes passed the hash and failed
   the eye at full size, and were rolled again until they held up at their own size. The eye
@@ -197,8 +199,9 @@ records.
   on a contact sheet and read against its contract, then re-sealed to the passage it now sits
   beside: 344 passage hashes and 27 usage links. No plate was repainted, because the sweep
   changed the words around the pictures and not the pictures.
-- **Two plates fell from pass to residual on sight.** `mycena.workshop` puts a flat cloth cap
-  with a short brim on the smith, which reads as modern workwear; `ugarit.yada-signs` incises
+- **Two plates fell from pass to residual on sight.** `mycena.workshop` put a flat cloth cap
+  with a short brim on the smith, which read as modern workwear (repainted 2026-12-14, see the
+  limitations list above); `ugarit.yada-signs` incises
   signs that read as alphabetic letters rather than cuneiform wedges. §1.2 had recorded the
   smithy's cap as cleared on the last roll; this look saw it on the shipped plate, so the
   residual stands by name and the §1.2 entry is read as that roll's claim, not the plate's.

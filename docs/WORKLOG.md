@@ -9082,3 +9082,15 @@ open question about more escorts stays with the user.
   checkpoint parked at a land cannot show its Codex entry unlock. The grant is covered by
   `src/content/codex-lands.test.ts`; this pass read the entries with the facts present.
 - Verification: `pnpm check:dev` 7/7 and `pnpm escort:gate` 5/5.
+
+## 2026-12-14 — M9q-T26 — The Mycenae smith wears Mycenaean clothes
+
+- Player report: the blacksmith at Mycenae read as a 1920s workman. The plate's own residual named it
+  (flat cap, stovepipe flue) and §1.2 had recorded the cap as cleared on a roll that did not clear it.
+- `art.mycena.workshop` repainted: wool tunic, twisted-cord belt, woven wool head-band, thonged leather
+  sandals, a stone hood and a stone anvil, no glazed pane. Read at full size, so the verdict moved from
+  residual to pass and the residual note is gone. `src/ui/art.ts` alt follows the picture.
+- The `plate:` ledger row was re-sealed to the new alt (a0e->a4e hash), so `art:ledger --check` reads
+  0 problems at 1,273 beats; `art:ownership` re-derived and reads 332/332. The served file is the new
+  picture (HTTP 200, 284 KB).
+- Verification: `pnpm check:dev` 7/7, `pnpm escort:gate` 5/5, `docs:check` clean.

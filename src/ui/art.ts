@@ -1850,7 +1850,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'place',
     horizon: 'A',
     src: file('mycena-workshop.jpg'),
-    alt: 'A palace workshop with a small bronze furnace, bellows, an anvil, hammered vessels and a smith shaping a blade.',
+    alt: 'A stone palace workshop with a small furnace under a stone hood, clay jars, a stone anvil and hammered bronze vessels, and a smith in a wool tunic and head-band shaping a blade on a wooden bench.',
   },
   'art.byblos.abiram': {
     id: 'art.byblos.abiram',

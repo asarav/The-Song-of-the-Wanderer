@@ -37,7 +37,9 @@ axe, with no sword; eating, cooking, chatting, herding and begging are almost ab
 appear on 4 plates and the poor on 1. Two plates were repainted where the prose already held the
 scene: `art.ugarit.workshops` now shows a potter, a weaver and a boy with bread, and
 `art.kadesh.barracks` shows a muster with a spear line, an archer, a slinger and a shield. Both
-are residual with named notes; the ledger reads 222 pass and 109 residual. `docs/ASSETS.md` §1.5
+are residual with named notes. `art.mycena.workshop` was repainted on 2026-12-14: the smith now wears a
+wool tunic, a cord belt, a head-band and sandals, and the plate reads pass. The ledger reads 332
+verdicts, 222 pass and 110 residual. `docs/ASSETS.md` §1.5
 holds the count, the two defects left open (`rhodes.ropewalk` has a wooden cross in the sand and
 `yada-shelves` reads as books on a modern shelf) and the ranked next batch. No character was
 added: a noble or a temple singer the player can talk to is content work and needs a decision.

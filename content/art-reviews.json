@@ -4367,7 +4367,7 @@
       "date": "2026-12-13"
     },
     "art.mycena.workshop": {
-      "depicts": "A smith in a stone workshop draws a curved blade over a wooden bench, beside a small stone furnace with a fire and a tall hood, clay jars, a wooden rake, a hammer head and an anvil-hammered vessel.",
+      "depicts": "A smith in a stone workshop draws a short bronze blade over a wooden bench with a hammer, wearing a knee-length undyed wool tunic, a twisted-cord belt, a narrow woven wool head-band and thonged leather sandals, beside a small furnace under a stone hood, clay jars, a wooden rake, a stone anvil on a block and hammered bronze vessels.",
       "excludes": [
         "a flat cap or any later European work clothes",
         "a riveted metal stovepipe",
@@ -4385,14 +4385,12 @@
         },
         {
           "passage": "plate:art.mycena.workshop",
-          "hash": "488fb33832f31b7c"
+          "hash": "a4ebce2d0ff72e8e"
         }
       ],
-      "verdict": "residual",
-      "residuals": [
-        "The smith wears a flat cloth cap with a short brim that reads as modern workwear, not a Bronze Age head-cloth."
-      ],
-      "date": "2026-12-13"
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-14"
     },
     "art.mycenae.megaron": {
       "depicts": "A monumental Mycenaean hall with a round stone hearth burning at its centre, four plain tapered timber posts on stone bases, white plaster walls with flat red, blue and yellow bands and a spiral frieze, low stone benches at the far wall, and a king with an attendant small in the room.",
