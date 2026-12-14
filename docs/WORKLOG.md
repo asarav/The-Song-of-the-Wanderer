@@ -9160,3 +9160,9 @@ open question about more escorts stays with the user.
 - What it needs next, per city: fix the model and prose findings, trim each deck to three to five
   archetypes and one to two encounters, script each dialogue in a scenario, project the four map
   marks, and paint or backlog the new beats. That is a session per city, not one pass.
+- Fourth uninterrupted run, at `6bfacd3`: 52/53, because `ui:check` read the scene plate at 360 px
+  while `ui:a11y` was driving 126 surfaces on the same machine and the 284 KB picture was still in
+  flight, so it failed on "a plate that was never fetched". The gate was right about the rule and
+  wrong about the clock: `tools/ui-measure.ts` now waits up to 10 s for the plate fetch to settle
+  before it measures, and still fails if the picture never arrives (`naturalWidth` 0). `ui:check`
+  alone reads 0 problems, and the run after the fix is recorded below.

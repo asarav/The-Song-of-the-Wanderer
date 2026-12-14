@@ -331,6 +331,24 @@ async function measureScreen(cdp: Cdp, screen: string, width: number): Promise<n
     // M9q-T21 (G34): a plate must be a picture, not a strip, and it must be fetched.
     // At HEAD `a98731d` a lazy plate had no height, so the browser never fetched it and
     // the scene showed nothing; this is the measurement that would have caught it.
+    //
+    // The plate is fetched from the dev server while the rest of the gate runs: `ui:a11y`
+    // drives 126 surfaces in its own browser on the same machine, and on 2026-12-14 a
+    // 284 KB plate was still in flight when this read ran at 360 px, so the gate failed on
+    // the clock rather than on the page. Wait, bounded, for the fetch to settle. The
+    // failure below is unchanged: a plate that never arrives still has naturalWidth 0.
+    for (let attempt = 0; attempt < 40; attempt += 1) {
+      const settled = await cdp.evaluate<boolean>(
+        `(() => {
+          const images = [...document.querySelectorAll('.stage-scene img.art-plate')];
+          return images.every(
+            (image) => image instanceof HTMLImageElement && image.complete,
+          );
+        })()`,
+      )
+      if (settled) break
+      await new Promise((resolve) => setTimeout(resolve, 250))
+    }
     const plate = await cdp.evaluate<{
       count: number
       allComplete: boolean
