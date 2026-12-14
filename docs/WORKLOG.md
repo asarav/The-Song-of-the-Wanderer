@@ -9094,3 +9094,15 @@ open question about more escorts stays with the user.
   0 problems at 1,273 beats; `art:ownership` re-derived and reads 332/332. The served file is the new
   picture (HTTP 200, 284 KB).
 - Verification: `pnpm check:dev` 7/7, `pnpm escort:gate` 5/5, `docs:check` clean.
+
+## 2026-12-14 — M9q-T26 — The new smith reads in the running game
+
+- Walked the borrowed-life morning in the app from the Mycenae door checkpoint, with a cache-busted
+  load: the beat shows `mycena-workshop.jpg` at 1184 px, the smith in a wool tunic, cord belt,
+  head-band and thonged sandals, a stone forge hood and a stone anvil, no cap, no flue, no boots.
+- Byte check: the rendered file is 284,641 bytes with the same hash as `public/art/mycena-workshop.jpg`,
+  and its alt is the new line. The `work` node and the bronze yard place card use the same asset and
+  show the same file, so no use of the plate serves the old picture.
+- The dev server answers `Cache-Control: no-cache` with a fresh ETag for the plate, so no asset
+  versioning was needed; a reload revalidates.
+- Checks: `art:ledger --check`, `art:ownership`, `docs:check`, `pnpm escort:gate` all green.
