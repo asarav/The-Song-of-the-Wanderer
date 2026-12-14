@@ -9165,4 +9165,5 @@ open question about more escorts stays with the user.
   flight, so it failed on "a plate that was never fetched". The gate was right about the rule and
   wrong about the clock: `tools/ui-measure.ts` now waits up to 10 s for the plate fetch to settle
   before it measures, and still fails if the picture never arrives (`naturalWidth` 0). `ui:check`
-  alone reads 0 problems, and the run after the fix is recorded below.
+  alone reads 0 problems. The run after the fix passed **53/53 gates in 347.2 s at `b479750`**,
+  exit 0, with `ui:check` at 22.7 s.
