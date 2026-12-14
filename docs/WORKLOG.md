@@ -9140,3 +9140,23 @@ open question about more escorts stays with the user.
 - After the fix: `guardrail-audit` 17/17, `format:check` clean, `typecheck`, `content:lint` 0 errors, `art:ledger --check` 0 problems at 1,273 beats, `docs:check` clean.
 - Second uninterrupted run, committed as `b302d4d`: **`pnpm check` 53/53 gates in 337.1 s wall, exit 0**, inside the 340 s budget. Slowest: `ui:a11y` 183.4 s, `test:coverage` 151.6 s, `art:ownership` 46.8 s. Both escort gate modes still pass (39 cases; `--fast` skips the same four scans).
 - Third uninterrupted run, at `550e6e0` (the commit that added the line above): **`pnpm check` 53/53 gates in 321.7 s wall, exit 0**, inside the 340 s budget; slowest `ui:a11y` 181.6 s and `test:coverage` 138.0 s. The WORKLOG line a run records is itself covered by `format:check` and `docs:check`, so the last run was made after that line landed, not before it.
+
+## 2026-12-14 — M9n-T06 recorded, and the four M9l cities drafted on a branch
+
+- **M9n-T06 is done.** The four review answers are recorded in `docs/design/stories/a-borrowed-name.md`,
+  `sibtu-cloth.md` and `ada-tin.md`, in the dated agent-pass format the other reviews use, each
+  answer naming the node and line it rests on; the T06 boxes and its acceptance box are ticked.
+  No human reader is claimed.
+- **The four missing M9l cities are authored but not shipped.** Aleppo, Tarsus, Miletus and Wilusa
+  each have a dossier, five places, a market row, two routes, two characters, dialogues, five events,
+  a codex page, journal entries, facts, a rumour and a side thread. Carchemish gains a temple-measure
+  contract, a ferry-count situation, a tin broker who names the eastern road, and Tarsus answers the
+  other half of the tin thread ("The tin comes from the far east, over the Assyrian road").
+- It is committed on the local branch `act1-m9l-cities` (`ea2d1c1`), **not on `main`**, because the
+  draft fails gates that this repo will not suppress: 44 model findings (flags written and never
+  read, answers with effects and no outcome line), 29 prose findings (comparisons and unquoted
+  reported speech), four road-deck rules, fifteen dialogues no checked-in scenario reaches, no plate
+  for any new beat, and four placeholder map marks. Shipping it would have turned `main` red.
+- What it needs next, per city: fix the model and prose findings, trim each deck to three to five
+  archetypes and one to two encounters, script each dialogue in a scenario, project the four map
+  marks, and paint or backlog the new beats. That is a session per city, not one pass.

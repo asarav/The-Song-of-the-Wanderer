@@ -198,6 +198,14 @@ These need a person, not a gate:
 
 ## Open work (authorable, not blocked)
 
+**Drafted, not shipped (2026-12-14).** All four cities are authored on the local branch
+`act1-m9l-cities` (`ea2d1c1`): dossier, places, market, two routes, two characters, dialogues, five
+events, codex, journal, facts, a rumour and a side thread each, plus Carchemish's temple-measure
+contract, its ferry-count situation and the tin thread that Tarsus answers. The draft is not
+shippable and is not on `main`: it fails 44 model findings, 29 prose findings and four road-deck
+rules, fifteen of its dialogues are reached by no scenario, no new beat has a plate, and the four
+map marks are placeholders. Each city needs its own pass, in the order below, before it ships.
+
 - **Carchemish night art.** Five generated night scenes, four graded or remapped variants and a
   procedural plate drawn from primitives were all measured; one procedural pass met every night
   band and was rejected on the full-size review. The city still uses `art.emar.night`, so one

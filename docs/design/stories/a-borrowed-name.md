@@ -167,6 +167,28 @@ her own portrait brief so she is not a lookalike of the other Mycenaean women. O
 the father, `char.mycena.perimos`, is named in the letter and the pass but has no
 scene of his own; that belongs to M9l, not this thread.
 
+Recorded 2026-12-14 — agent pass; no human reader is claimed. The four questions are the ones
+named in `docs/design/copy-review.md`, which points at `writing-guardrails.md` §§1–4.
+
+- **Removal test.** No amount decides a beat: the bag, the letter and the pot of honey are what
+  the traveller is asked for, and `dlg.act1.door:ask` turns on "She must not be told", not on a
+  price. Delete the sums and the naming still stands on the herald's line, "Alkimos, son of
+  Perimos, of the house below the gate" (`dlg.act1.naming:read`), so money is texture here. The
+  one thing that looks like payment, the place in the ship's list, is granted and written down
+  (`pass.mycena.ships-list`), never bought.
+- **War question.** No battle is staged or changed. The palace wants a man for the ships, and
+  the herald reads names rather than outcomes; each answer moves the household's place in the
+  yard and Iphigenia's betrothal — `i-am-he`, `he-is-dead`, `say-nothing` — and none of the three
+  rewrites a documented event.
+- **Sentence count.** The six `dlg.act1.*` scenes keep every beat at five sentences or fewer:
+  `dlg.act1.naming:read` is three, and `dlg.act1.door:knock` is three across two paragraphs.
+  `pnpm prose:beats` reads 45 main-thread beats at 0 problems, so the gate holds this, not the
+  pass.
+- **Service that earns the audience.** Nothing buys an audience. The yard decides the name, and
+  the only paper is the pass Alkmene grants after a season of work: `dlg.act1.door:i-will-be-him`
+  opens the room, and the service is the small work of `dlg.act1.borrowed-life`. `model:check`
+  holds the scene contract that says so.
+
 ## Endings
 
 - char.mycena.alkimos: dies on the road before the light goes, named or unnamed

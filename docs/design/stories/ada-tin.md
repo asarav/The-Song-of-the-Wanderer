@@ -83,6 +83,26 @@ the thing Ada cannot write. "Votive" is explained where it first matters. Open: 
 goddess's votive was described but never seen; `the-shelf` now stages it. The blade's buyer
 stays off-stage.
 
+Recorded 2026-12-14 — agent pass; no human reader is claimed. The four questions are the ones
+named in `docs/design/copy-review.md`, which points at `writing-guardrails.md` §§1–4.
+
+- **Removal test.** The tin is a sale, and the yard stands without the sums:
+  `dlg.cyprus.ada.smithy:light` turns on whether the traveller has tin at all, and the real
+  subject is in `blade` — "Someone promised a blade to a goddess and then did not want to give up
+  a good one." The one amount that shapes a choice is the contract's ten days
+  (`contract-tin`), which is a delivery condition and not a price, so the scene is not a ledger
+  entry.
+- **War question.** No documented outcome is touched. The blade is a votive and the ingots are
+  weighed (`blade`, `contract-tin-paid`); the answers move Ada's trust, the girl's watching and
+  the player's silver, and no answer reaches a king, a war or a town's fate.
+- **Sentence count.** The smithy is not main-thread, so the five-sentence rule does not apply;
+  `prose:lint` reads 0 findings. `dlg.cyprus.ada.smithy:contract-tin` is three sentences, and
+  `light`, the longest node, stays under the 90-word warn.
+- **Service that earns the audience.** No court audience is staged. The yard opens to a
+  stranger who stands in the light and has tin, and Ada's acceptance is her scale, not a fee —
+  "Good tin. Not the gray stuff." (`tin`). The one grant, the tin contract, follows a question
+  she answers because the traveller is standing in front of her.
+
 ## Endings
 
 - char.cyprus.ada: the yard stays hers, the firing is finished before dawn, and the girl

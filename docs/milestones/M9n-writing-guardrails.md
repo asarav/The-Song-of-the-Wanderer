@@ -70,9 +70,12 @@ fails a run and names the file and line.
 
 ### M9n-T06 — The review pass
 
-- [ ] `copy-review.md` carries the four questions as a pointer, not a restatement. Shipped.
-- [ ] Still open: a reviewed scene records the four answers in its `## Review` section, and the
-      first pass covers a main thread and one destination per court.
+- [x] `copy-review.md` carries the four questions as a pointer, not a restatement. Shipped.
+- [x] Still open: a reviewed scene records the four answers in its `## Review` section, and the
+      first pass covers a main thread and one destination per court. Done 2026-12-14: the four
+      answers are recorded in `docs/design/stories/a-borrowed-name.md` (main thread),
+      `sibtu-cloth.md` (Ugarit) and `ada-tin.md` (Cyprus), each as a dated agent pass under the
+      `## Review` section that already stood there.
 
 ### M9n-T07 — Rename the "Thread ledger" view
 
@@ -90,5 +93,5 @@ fails a run and names the file and line.
 - [x] Each new gate fails on a planted violation and passes again when the plant is reverted.
 - [x] The four card proof lines map to gates that already existed.
 - [x] The eight long beats are shortened (T05).
-- [ ] A reviewed scene records the four answers (T06).
+- [x] A reviewed scene records the four answers (T06).
 - [x] The "Thread map" view is renamed and its entries removed (T07).

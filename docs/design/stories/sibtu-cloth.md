@@ -87,6 +87,26 @@ and flag as taking the bundle, so the story's difference between a favour and a 
 not visible in the record (recorded, M7). Fixes: none in this pass. The paid, kept and
 refused endings are all on the page.
 
+Recorded 2026-12-14 — agent pass; no human reader is claimed. The four questions are the ones
+named in `docs/design/copy-review.md`, which points at `writing-guardrails.md` §§1–4.
+
+- **Removal test.** The five shekels are the price of cloth and the promise, and the scene
+  stands without them: `dlg.ugarit.sibtu.ask:settle` keeps its shape on "She sets the shuttle
+  down and holds out her hand, palm up" whoever names a sum. The want is `work-for-hands` and the
+  turn is that she asks plainly and hates asking, so the sum is texture and the scene is not a
+  ledger entry.
+- **War question.** No documented event is touched. The answers move the player's silver,
+  Sibtu's trust and her household's week (`i-was-wrong-i` sets `refugee.helped` and raises
+  obligation), and her husband inland stays a report she gives rather than a fact the scene
+  settles. Nothing here changes a court, a town or a year.
+- **Sentence count.** No node here is main-thread, so the five-sentence rule does not apply;
+  `prose:lint` reads 0 findings. `dlg.ugarit.sibtu.ask:settle` is three sentences, and the long
+  nodes carry the money (`bundle-missing`, `settle`) and were written to the beat limit.
+- **Service that earns the audience.** No court is petitioned, so there is no audience to earn;
+  the one door that opens is a dry corner in a workshop room, offered only after the cloth is
+  settled — "That is not a debt. That is a dry corner." (`dlg.ugarit.sibtu.ask:settled`).
+  Payment buys no entry anywhere in this story.
+
 ## Endings
 
 - char.ugarit.sibtu: paid — flax bought, the loom busy, the children working; kept — she
