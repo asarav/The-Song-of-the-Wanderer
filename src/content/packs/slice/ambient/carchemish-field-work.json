@@ -1,0 +1,22 @@
+{
+  "id": "ambient.travel.carchemish-field-work",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "travel",
+  "cultures": ["culture.anatolia.hittite"],
+  "scope": {
+    "routes": ["route.carchemish-emar", "route.carchemish-hattusa"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["road", "road-camp"],
+  "text": "Two women are cutting barley with bronze sickles, and the reaping goes on as the road passes them.",
+  "beatArt": ["art.travel.passenger"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 travel dossiers, general"],
+    "notes": "Roadside detail is authored for play; no specific event is claimed."
+  }
+}

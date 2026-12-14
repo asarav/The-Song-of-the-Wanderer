@@ -3,7 +3,7 @@
  *
  * A route's availability is derived from authored rules plus the player's knowledge,
  * never stored as a display value. Place is derived from phase, deltas, and events in
- * M5; here it is knowledge, authored closure, and requirements.
+ * M5; here it is knowledge, authored closure and gates.
  */
 
 import { evaluateCondition } from '../dsl'
@@ -11,11 +11,18 @@ import type { RouteDef, TravelModeDef } from '../content'
 import { createDslContent, placeName, type ContentIndex } from '../content'
 import { RngCursor } from '../rng'
 import type { GameState } from '../state'
-import { cargoWeight, deriveServices, type ServiceView } from '../economy'
+import {
+  CARAVAN_MODE,
+  caravanAllowedAt,
+  cargoWeight,
+  deriveServices,
+  type ServiceView,
+} from '../economy'
 import { knackHeld } from '../culture'
 import { gateOpen, gateViews, type GateView } from '../society/access'
-import { phaseAt, seasonClosureAt } from '../time'
+import { phaseAt, seasonAt, seasonClosureAt, weatherFor, type WeatherView } from '../time'
 import { assessHazard, type HazardView } from './hazard'
+import { plannedDays } from './survival'
 
 /** The one good a passage expects in the hold. Its content id belongs here, not in screens. */
 export const PASSAGE_PROVISION = 'good.grain'
@@ -29,25 +36,33 @@ export interface RouteView {
   /** Display names for the two ends, so no screen ever prints a raw id. */
   fromName: string
   toName: string
-  risk?: RouteDef['risk']
+  risk?: RouteDef['risk'] | undefined
   segments: NonNullable<RouteDef['segments']>
   waypoints: NonNullable<RouteDef['waypoints']>
   modes: TravelModeDef[]
+  /** Modes the traveller can take directly, with own pace first on land. */
+  ownModes: TravelModeDef[]
   /** Authored departures on this route, read for today (ADR-0038). */
   services: ServiceView[]
   /** The derived road risk for each mode, in the same order as `modes`. */
   hazards: Record<string, HazardView>
   /** Waypoints that cannot be used today, and the reason each one gives. */
   waypointNotes: Record<string, string>
-  /** The authored checkpoints and tolls on this crossing, read for today. */
+  /** The authored gates and tolls on this crossing, read for today. */
   gates: GateView[]
+  /** Days by the fastest mode, with distance, ground and pace applied. */
+  days: number
   known: boolean
   open: boolean
   usable: boolean
-  reason?: string
+  reason?: string | undefined
 }
 
-function conditionHolds(state: GameState, index: ContentIndex, condition: RouteDef['closedWhen']): boolean {
+function conditionHolds(
+  state: GameState,
+  index: ContentIndex,
+  condition: RouteDef['closedWhen'],
+): boolean {
   if (!condition) return false
   return evaluateCondition(condition, {
     state,
@@ -56,9 +71,34 @@ function conditionHolds(state: GameState, index: ContentIndex, condition: RouteD
   })
 }
 
+/**
+ * The storm, if one is running at either end of a sea crossing. Weather is chosen for the
+ * region, so the same day can be calm at one harbor and shut at the next; both ends are
+ * checked so a boat already in the far port also stays put.
+ */
+function seaStorm(
+  state: GameState,
+  route: RouteDef,
+  index: ContentIndex,
+): { weather: WeatherView; place: string } | null {
+  if (route.kind !== 'sea') return null
+  const season = seasonAt(index, state.calendar.day)
+  for (const end of [route.from, route.to]) {
+    const region = index.destinations.get(end)?.region
+    const weather = weatherFor(season, state.meta.seed, state.calendar.day, region)
+    if (weather?.blocksSea) return { weather, place: placeName(index, end) }
+  }
+  return null
+}
+
 /** Why this route cannot be taken, or `null` when it can. */
-export function routeProblem(state: GameState, route: RouteDef, index: ContentIndex): string | null {
-  if (!state.knowledge.knownRoutes.includes(route.id)) {
+export function routeProblem(
+  state: GameState,
+  route: RouteDef,
+  index: ContentIndex,
+  requireKnowledge = true,
+): string | null {
+  if (requireKnowledge && !state.knowledge.knownRoutes.includes(route.id)) {
     return 'You have not heard of this crossing.'
   }
 
@@ -76,6 +116,10 @@ export function routeProblem(state: GameState, route: RouteDef, index: ContentIn
     return seasonal.note ?? route.closureNote ?? 'This crossing is not open in this season.'
   }
 
+  // A storm shuts the water for the day; the harbor reopens when the weather turns.
+  const storm = seaStorm(state, route, index)
+  if (storm) return `${storm.weather.text} No boat will put in at ${storm.place} today.`
+
   if (conditionHolds(state, index, route.closedWhen)) {
     return route.closureNote ?? 'This crossing is closed for now.'
   }
@@ -90,17 +134,8 @@ export function routeProblem(state: GameState, route: RouteDef, index: ContentIn
     }
   }
 
-  if (route.requirements) {
-    const met = evaluateCondition(route.requirements, {
-      state,
-      content: createDslContent(index),
-      rng: new RngCursor(state.rng),
-    })
-    if (!met) return route.requirementsNote ?? 'You do not have what this crossing asks for.'
-  }
-
-  // A checkpoint reads a pass or a standing; a toll reads a purse. Neither resolves
-  // anything else, so a shut gate returns its own authored sentence and stops there.
+  // A gate reads a pass, a standing or a purse. It resolves nothing else, so a shut
+  // gate returns its own authored sentence and stops there.
   for (const gate of route.gates ?? []) {
     if (gateOpen(state, index, gate)) continue
     return gate.note
@@ -109,10 +144,19 @@ export function routeProblem(state: GameState, route: RouteDef, index: ContentIn
   return null
 }
 
+/** A road's closures without requiring the traveller to have heard of it. */
+export function unchartedRouteProblem(
+  state: GameState,
+  route: RouteDef,
+  index: ContentIndex,
+): string | null {
+  return routeProblem(state, route, index, false)
+}
+
 /** The tolls this crossing charges today: one entry per open toll gate with a fee. */
 /**
  * The fare one mode asks, after any authored edge. Never below zero, and the tolls are
- * still paid at the gate, so a knack cannot waive a checkpoint.
+ * still paid at the gate, so a knack cannot waive one.
  */
 export function journeyFare(state: GameState, mode: TravelModeDef): number {
   const discount = knackHeld(state, 'knack.road-fare') ? 1 : 0
@@ -163,6 +207,14 @@ export function deriveRoute(
     }
   }
 
+  const services = deriveServices(state, route, index)
+  const caravanOffered = services.some((service) => service.mode === CARAVAN_MODE)
+  const modes = route.modes.filter((mode) => mode.id !== CARAVAN_MODE || caravanOffered)
+  const serviceModes = new Set(services.map((service) => service.mode))
+  const ownModes = modes
+    .filter((mode) => mode.id === 'mode.own-pace' || !serviceModes.has(mode.id))
+    .sort((a, b) => Number(b.id === 'mode.own-pace') - Number(a.id === 'mode.own-pace'))
+
   return {
     id: route.id,
     name: route.name,
@@ -174,11 +226,13 @@ export function deriveRoute(
     risk: route.risk,
     segments: reversed ? [...segments].reverse() : segments,
     waypoints: reversed ? [...waypoints].reverse() : waypoints,
-    modes: route.modes,
-    services: deriveServices(state, route, index),
+    modes,
+    ownModes,
+    services,
     hazards,
     waypointNotes,
     gates: gateViews(state, index, route.gates),
+    days: Math.min(...route.modes.map((mode) => plannedDays(state, route, mode))),
     known,
     open: problem === null,
     usable: problem === null,
@@ -196,17 +250,17 @@ export function deriveKnownRoutes(state: GameState, index: ContentIndex): RouteV
 
 export interface TravelQuote {
   ok: boolean
-  reason?: string
+  reason?: string | undefined
   mode?: TravelModeDef
 }
 
-/** How much of the one stamina track a departure asks for. */
+/** How much of the one health track a departure asks for. */
 export function exertionOf(mode: TravelModeDef): number {
   return mode.exertion ?? Math.max(1, Math.ceil(mode.days / 2))
 }
 
 /**
- * Validate a departure: known, open, requirements met, mode exists, cargo and fare fit.
+ * Validate a departure: known, open, mode exists, cargo and fare fit.
  * `paidFare` is silver already spent on a booked place, so boarding does not charge it
  * twice.
  */
@@ -216,15 +270,21 @@ export function quoteTravel(
   modeId: string,
   index: ContentIndex,
   paidFare = 0,
+  /** A fogged point is quoted before it is knowledge; it still pays the same fare. */
+  requireKnowledge = true,
 ): TravelQuote {
   const route = index.routes.get(routeId)
   if (!route) return { ok: false, reason: 'There is no such crossing.' }
 
-  const problem = routeProblem(state, route, index)
+  const problem = routeProblem(state, route, index, requireKnowledge)
   if (problem) return { ok: false, reason: problem }
 
   const mode = route.modes.find((candidate) => candidate.id === modeId)
   if (!mode) return { ok: false, reason: 'There is no such way to travel.' }
+
+  if (mode.id === CARAVAN_MODE && !caravanAllowedAt(state, route, index)) {
+    return { ok: false, reason: 'No caravan is leaving from here.' }
+  }
 
   // A corridor has two ends. Anywhere else, the fare and the boat are not there.
   if (state.player.location !== route.from && state.player.location !== route.to) {
@@ -236,20 +296,8 @@ export function quoteTravel(
     return { ok: false, reason: 'You cannot pay the passage.' }
   }
 
-  if (state.player.stamina < exertionOf(mode)) {
+  if (state.player.health < exertionOf(mode)) {
     return { ok: false, reason: 'You do not have the strength for this passage. Rest first.' }
-  }
-
-  const provisions = mode.provisions ?? 0
-  if (provisions > 0) {
-    const carried =
-      state.player.inventory.find((entry) => entry.item === PASSAGE_PROVISION)?.quantity ?? 0
-    if (carried < provisions) {
-      return {
-        ok: false,
-        reason: `You need ${provisions === 1 ? 'one measure' : `${provisions} measures`} of grain for the passage.`,
-      }
-    }
   }
 
   if (cargoWeight(state, index) > mode.capacity) {

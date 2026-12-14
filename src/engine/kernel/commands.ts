@@ -18,16 +18,33 @@ import type { KernelContext } from './context'
 export type Command =
   | { type: 'advanceTime'; days: number }
   | { type: 'travel'; route: string; mode: string }
+  | { type: 'explore'; x: number; y: number; mode: 'foot' | 'boat' }
   | { type: 'book'; route: string; service: string }
   | { type: 'giveUpBooking' }
+  | { type: 'abandonContract'; contract: string }
   | { type: 'buy'; item: string; quantity: number }
   | { type: 'sell'; item: string; quantity: number }
+  | { type: 'provision'; supply: 'food' | 'water'; quantity: number }
   | { type: 'talkTo'; character: string }
   | { type: 'resolveEncounter'; choice: number }
   | { type: 'chooseDialogue'; choice: number }
-  | { type: 'chooseChoice'; choiceId: string; dialogue?: string; node?: string }
+  | {
+      type: 'chooseChoice'
+      choiceId: string
+      dialogue?: string | undefined
+      node?: string | undefined
+    }
   | { type: 'rest'; days: number }
   | { type: 'work'; days: number }
+  | { type: 'survivalAction'; action: 'hunt' | 'fish' | 'gather' | 'camp' | 'cook' }
+  | { type: 'conflictMove'; move: string }
+  | { type: 'leaveConflict' }
+  | { type: 'wildAction'; action: string }
+  | { type: 'enterWild'; place: string }
+  | { type: 'leaveWild' }
+  | { type: 'honorDeed'; entry: string; caught: boolean }
+  | { type: 'honorGate'; gate: string; escape?: string | undefined }
+  | { type: 'crime'; entry: string }
 
 export type CommandType = Command['type']
 
@@ -39,15 +56,55 @@ export const COMMAND_SCHEMAS: Record<CommandType, ZodType<Command>> = {
   advanceTime: z.object({ type: z.literal('advanceTime'), days: z.int() }).strict(),
   rest: z.object({ type: z.literal('rest'), days: z.int() }).strict(),
   work: z.object({ type: z.literal('work'), days: z.int() }).strict(),
+  conflictMove: z.object({ type: z.literal('conflictMove'), move: z.string().min(1) }).strict(),
+  leaveConflict: z.object({ type: z.literal('leaveConflict') }).strict(),
+  wildAction: z.object({ type: z.literal('wildAction'), action: z.string().min(1) }).strict(),
+  enterWild: z.object({ type: z.literal('enterWild'), place: z.string().min(1) }).strict(),
+  leaveWild: z.object({ type: z.literal('leaveWild') }).strict(),
+  honorDeed: z
+    .object({ type: z.literal('honorDeed'), entry: z.string().min(1), caught: z.boolean() })
+    .strict(),
+  honorGate: z
+    .object({
+      type: z.literal('honorGate'),
+      gate: z.string().min(1),
+      escape: z.string().min(1).optional(),
+    })
+    .strict(),
+  crime: z.object({ type: z.literal('crime'), entry: z.string().min(1) }).strict(),
+  survivalAction: z
+    .object({
+      type: z.literal('survivalAction'),
+      action: z.enum(['hunt', 'fish', 'gather', 'camp', 'cook']),
+    })
+    .strict(),
   travel: z
     .object({ type: z.literal('travel'), route: z.string().min(1), mode: z.string().min(1) })
+    .strict(),
+  explore: z
+    .object({
+      type: z.literal('explore'),
+      x: z.number().min(0).max(100),
+      y: z.number().min(0).max(100),
+      mode: z.enum(['foot', 'boat']),
+    })
     .strict(),
   book: z
     .object({ type: z.literal('book'), route: z.string().min(1), service: z.string().min(1) })
     .strict(),
   giveUpBooking: z.object({ type: z.literal('giveUpBooking') }).strict(),
+  abandonContract: z
+    .object({ type: z.literal('abandonContract'), contract: z.string().min(1) })
+    .strict(),
   buy: z.object({ type: z.literal('buy'), item: z.string().min(1), quantity: z.int() }).strict(),
   sell: z.object({ type: z.literal('sell'), item: z.string().min(1), quantity: z.int() }).strict(),
+  provision: z
+    .object({
+      type: z.literal('provision'),
+      supply: z.enum(['food', 'water']),
+      quantity: z.int().min(1).max(12),
+    })
+    .strict(),
   talkTo: z.object({ type: z.literal('talkTo'), character: z.string().min(1) }).strict(),
   resolveEncounter: z.object({ type: z.literal('resolveEncounter'), choice: z.int() }).strict(),
   chooseDialogue: z.object({ type: z.literal('chooseDialogue'), choice: z.int() }).strict(),

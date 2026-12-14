@@ -1,0 +1,33 @@
+{
+  "id": "evt.act1.borrowed-life",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "local",
+  "title": "His room, his work, his table",
+  "scope": {
+    "destinations": ["dest.mycena"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "flag": "act1.house.welcomed"
+      },
+      {
+        "not": {
+          "flag": "act1.house.lived"
+        }
+      }
+    ]
+  },
+  "priority": 85,
+  "major": true,
+  "once": true,
+  "scene": "dlg.act1.borrowed-life",
+  "place": "act.mycena.house",
+  "effects": [],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["docs/design/threads-and-climaxes.md §4"],
+    "notes": "The borrowed life (M9j-T03). Scheduled by the door, so the house's work follows the promise without a gap."
+  }
+}

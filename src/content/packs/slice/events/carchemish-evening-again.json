@@ -1,0 +1,35 @@
+{
+  "id": "evt.carchemish.evening-again",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "A word at the gate",
+  "description": "A driver with an empty cart waits at the gate for a man who has not come, and asks whether you saw him on the road.",
+  "scope": {
+    "destinations": ["dest.carchemish"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "carchemish.seen.evening-again"
+        }
+      }
+    ]
+  },
+  "priority": 15,
+  "major": false,
+  "pool": "evening",
+  "tags": ["evening"],
+  "cooldownDays": 5,
+  "effects": [
+    {
+      "flag": "carchemish.seen.evening-again"
+    }
+  ],
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The crossing, the court and the Hittite province are documented in general terms; the people and daily detail are authored."
+  }
+}

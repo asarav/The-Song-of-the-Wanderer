@@ -8,13 +8,13 @@ complete as of 2026-11-28.
 
 ## Evidence in hand
 
-| Source | Kind | Counts toward the original M4-T01 protocol? |
-|---|---|---|
-| `agent/2026-11-26-curious-traveller.md` | agent session | no |
-| `agent/2026-11-27-trader.md` | agent session | no |
-| `agent/2026-11-27-helper.md` | agent session | no |
-| `human/2026-11-27-design-owner-quick-pass.md` | design-owner pass, notes only | no |
-| `human/2026-11-28-fresh-reader.md` | owner attestation, not a transcript | M4b condition |
+| Source                                        | Kind                                | Counts toward the original M4-T01 protocol? |
+| --------------------------------------------- | ----------------------------------- | ------------------------------------------- |
+| `agent/2026-11-26-curious-traveller.md`       | agent session                       | no                                          |
+| `agent/2026-11-27-trader.md`                  | agent session                       | no                                          |
+| `agent/2026-11-27-helper.md`                  | agent session                       | no                                          |
+| `human/2026-11-27-design-owner-quick-pass.md` | design-owner pass, notes only       | no                                          |
+| `human/2026-11-28-fresh-reader.md`            | owner attestation, not a transcript | M4b condition                               |
 
 ## What the evidence agrees on
 
@@ -136,7 +136,9 @@ around characters who do not yet want anything.
 ## Not blockers, still known
 
 - **Audio loops are too short** for a session of this length. One bed per place; the loop
-  length is the cause. This belongs to the M18 audio pass, not M4b.
+  length is the cause. Resolved in the 2026-12-07 audio pass: the beds are now 140–180
+  seconds, the two cues are 150 and 168 seconds, and `audio:check` refuses a looping bed
+  under 90 seconds. Final regional profiles remain M18 work.
 - **The sea-toll trap** still asks the player to keep silver back. It is signposted, and no
   evidence says it is unfair; leave it.
 - **Beat-art debt** is 256 beats. M4's non-goal is new art; do not grow the debt in M4b.

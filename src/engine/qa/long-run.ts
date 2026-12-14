@@ -23,11 +23,7 @@ export interface Persona {
   opening: (state: GameState, index: ContentIndex) => Command[]
 }
 
-function talkToFirst(
-  state: GameState,
-  index: ContentIndex,
-  speaker: string,
-): Command[] {
+function talkToFirst(state: GameState, index: ContentIndex, speaker: string): Command[] {
   if (state.narrative.pending) return []
   const character = index.characters.get(speaker)
   if (!character || character.home !== state.player.location) return []
@@ -113,6 +109,8 @@ export interface LongRunReport {
   languagesStudied: string[]
   languageExposure: number
   journalEntries: number
+  /** The journal entry ids the run ended with, for path assertions. */
+  journalEntryIds: string[]
   findings: ContinuityFinding[]
   ok: boolean
 }
@@ -313,7 +311,8 @@ export function runLongRun(options: LongRunOptions, index: ContentIndex): LongRu
     const resolved = resolvePending(state, persona, index)
     state = resolved.state
     scenesResolved += resolved.resolved
-    if (index.destinations.has(state.player.location)) destinationsVisited.add(state.player.location)
+    if (index.destinations.has(state.player.location))
+      destinationsVisited.add(state.player.location)
 
     if (state.calendar.day - lastCheckpoint >= checkpointYears * DAYS_PER_YEAR) {
       lastCheckpoint = state.calendar.day
@@ -373,6 +372,7 @@ export function runLongRun(options: LongRunOptions, index: ContentIndex): LongRu
       0,
     ),
     journalEntries: state.knowledge.journalEntries.length,
+    journalEntryIds: [...state.knowledge.journalEntries],
     findings,
     ok: findings.every((entry) => entry.severity !== 'error'),
   }
@@ -386,7 +386,7 @@ function createStart(seed: string, index: ContentIndex, day: number): GameState 
     day,
     location: 'dest.ugarit',
     money: 40,
-    stamina: 8,
+    health: 8,
     capacity: 20,
     knownDestinations: [...index.destinations.keys()],
     knownRoutes: [...index.routes.keys()],

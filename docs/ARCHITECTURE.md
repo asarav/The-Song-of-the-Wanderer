@@ -63,7 +63,7 @@ are canonical in `DATA_MODEL.md`; this section is the save partition.
 
 ```ts
 GameState = {
-  meta: { saveVersion; engineVersion; contentVersions; seed }
+  meta: { saveVersion; engineVersion; contentVersions; seed; difficulty; eventSequence }
   calendar: { day: number }                    // day 0 = 1230-01-01 (provisional)
   world: {
     destinationStates: Record<DestinationId, string[]>   // local deltas only
@@ -182,7 +182,7 @@ type SaveFile = {
   saveVersion: number
   engineVersion: string
   contentVersions: Record<PackId, number>
-  savedAt: string              // informational only
+  savedAt: string // informational only
   state: GameState
 }
 ```
@@ -208,31 +208,38 @@ Details: `SCALING.md` §4.
 
 The UI never reads world truth directly. It reads derived, player-facing views:
 
-| Read model | Built from | Must not reveal |
-|---|---|---|
-| Journal | knowledge entries + journal content | facts the protagonist never learned |
-| Character index | knowledge + character defs | current status if unknown |
-| Map (local/regional/world) | known destinations/routes + current region + rumor state | unknown places, closed routes, and region names under fog |
-| Codex | phase-appropriate authored entries | deliberate ambiguity resolutions |
-| Market | derived destination state + player knowledge | hidden modifiers without an in-world reason |
-| Day context | calendar + phases + active events | events the protagonist has not learned of |
-| Ambient passage | seed + day + location + route/destination cultures + conditions | world truth the traveller has not learned; never saved or RNG-mutating |
-| Day report | afflictions before/after a calendar move + definitions | conditions the player does not have |
-| Route view | route def + route state + knowledge | unknown closures, waypoints, or dangers |
+| Read model                 | Built from                                                      | Must not reveal                                                        |
+| -------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Journal                    | knowledge entries + journal content                             | facts the protagonist never learned                                    |
+| Character index            | knowledge + character defs                                      | current status if unknown                                              |
+| Map (local/regional/world) | known destinations/routes + current region + rumor state        | unknown places, closed routes, and region names under fog              |
+| Codex                      | phase-appropriate authored entries                              | deliberate ambiguity resolutions                                       |
+| Market                     | derived destination state + player knowledge                    | hidden modifiers without an in-world reason                            |
+| Day context                | calendar + phases + active events                               | events the protagonist has not learned of                              |
+| Ambient passage            | seed + day + location + route/destination cultures + conditions | world truth the traveller has not learned; never saved or RNG-mutating |
+| Day report                 | afflictions before/after a calendar move + definitions          | conditions the player does not have                                    |
+| Route view                 | route def + route state + knowledge                             | unknown closures, waypoints, or dangers                                |
 
 A "no truth leak" test suite is mandatory from M5.
 
 ## 9. Travel and encounter resolution
 
-1. Player selects route and mode in travel preparation.
-2. `travel` validates requirements (knowledge, pass, language, guide, season, capacity).
-3. Time advances by base duration modified by mode and events.
-4. Encounter slots and waypoint stops are generated deterministically from route, date,
-   and state.
-5. Eligible authored events are selected by priority and seeded weight; `major` events
-   bypass randomness.
-6. A scene is presented; choices apply conditions/effects; unresolved scenes pause travel.
-7. On arrival, destination state is derived from phase + delta + local events.
+1. Player selects a known route and a mode on the map; a fogged point may be marked
+   instead of a named route.
+2. `travel` or `explore` validates the route's authored access: knowledge, a shut gate,
+   capacity, fare and the mode's own condition. There is no route requirement list and
+   no required waypoint checkpoint.
+3. `planRoad` derives the days from distance, mode pace and ground; it stores the leg
+   boundaries and the drawn encounter slots once, at departure.
+4. Each leg draws one or two authored variants from the route's weighted deck. A patrol
+   is eligible only on coast, approach or river ground with its authored pressure; an
+   ambush, enforcer or faction boat is eligible only while its thread is open.
+5. Time advances to the next authored boundary. `spendSupplies` spends Food and Water,
+   opens grain only when Food is short, and announces the transition. A scene pauses the
+   crossing; choices apply conditions/effects.
+6. On arrival, the destination is an authored landfall; its state is derived from phase
+   - delta + local events. Unknown travel resolves only to an authored destination and
+     never generates a coast, market or people.
 
 ## 10. Module map
 
@@ -255,16 +262,16 @@ Cross-cutting work goes through kernel types. Pure state utilities (`cloneState`
 
 ## 11. Testing strategy
 
-| Layer | Test type |
-|---|---|
-| DSL atoms/effects | Table-driven unit tests |
-| Calendar/RNG | Fixed-value unit tests |
-| Save/load | Round-trip, migration corpus, fuzz |
-| Content | Schema, references, provenance, continuity, coverage |
-| Scenes | Scenario scripts, one per major path |
-| World | Long-run invariants over 200 years × seeds |
-| Balance | Persona runs and Monte Carlo diagnostics |
-| UI | Smoke renders and accessibility checks |
+| Layer             | Test type                                            |
+| ----------------- | ---------------------------------------------------- |
+| DSL atoms/effects | Table-driven unit tests                              |
+| Calendar/RNG      | Fixed-value unit tests                               |
+| Save/load         | Round-trip, migration corpus, fuzz                   |
+| Content           | Schema, references, provenance, continuity, coverage |
+| Scenes            | Scenario scripts, one per major path                 |
+| World             | Long-run invariants over 200 years × seeds           |
+| Balance           | Persona runs and Monte Carlo diagnostics             |
+| UI                | Smoke renders and accessibility checks               |
 
 The scenario runner and long-run simulator are the main regression tools. Details:
 `TOOLING.md`.

@@ -38,6 +38,8 @@ const content: DslContent = {
     id === 'char.ugarit.amnit' && kind === 'loyalty' ? 'faction.ugarit.merchants' : undefined,
   routeExists: (id) => id === 'route.ugarit-cyprus',
   routeClosedWhen: () => undefined,
+  routeEnds: (id) =>
+    id === 'route.ugarit-cyprus' ? { from: 'dest.ugarit', to: 'dest.cyprus' } : undefined,
   itemWeight: () => 1,
   goodFragile: () => false,
   afflictionTreatments: () => [],
@@ -48,6 +50,12 @@ const content: DslContent = {
   languageExposure: () => null,
   destinationLanguages: () => [],
   contract: () => undefined,
+  conflict: () => undefined,
+  wild: () => undefined,
+  honor: () => undefined,
+  collapse: () => undefined,
+  power: () => undefined,
+  crime: () => undefined,
   hasObject: () => false,
   objectInitial: () => undefined,
 }
@@ -70,8 +78,8 @@ describe('dsl module public surface', () => {
   it('publishes both vocabularies as { schema, run } registries', () => {
     expect(conditionAtomNames()).toEqual(Object.keys(CONDITION_ATOMS).sort())
     expect(effectAtomNames()).toEqual(Object.keys(EFFECT_ATOMS).sort())
-    expect(conditionAtomNames()).toHaveLength(37)
-    expect(effectAtomNames()).toHaveLength(42)
+    expect(conditionAtomNames()).toHaveLength(41)
+    expect(effectAtomNames()).toHaveLength(54)
 
     for (const atom of Object.values(CONDITION_ATOMS)) {
       expect(typeof atom.schema.safeParse).toBe('function')
@@ -86,8 +94,20 @@ describe('dsl module public surface', () => {
   it('names the additions the milestone approved', () => {
     expect(effectAtomNames()).toContain('deed')
     expect(effectAtomNames()).toContain('knowledge')
-    expect(CONDITION_ATOMS['relationship']?.schema.safeParse({ character: 'c', dimension: 'respect', atLeast: 1 }).success).toBe(true)
-    expect(CONDITION_ATOMS['factionStanding']?.schema.safeParse({ faction: 'f', dimension: 'suspicion', atLeast: 1 }).success).toBe(true)
+    expect(
+      CONDITION_ATOMS['relationship']?.schema.safeParse({
+        character: 'c',
+        dimension: 'respect',
+        atLeast: 1,
+      }).success,
+    ).toBe(true)
+    expect(
+      CONDITION_ATOMS['factionStanding']?.schema.safeParse({
+        faction: 'f',
+        dimension: 'suspicion',
+        atLeast: 1,
+      }).success,
+    ).toBe(true)
   })
 
   it('refuses unknown atoms instead of throwing', () => {
@@ -96,7 +116,9 @@ describe('dsl module public surface', () => {
 
     expect(evaluateCondition({ teleport: 'dest.cyprus' } as unknown as Condition, ctx)).toBe(false)
     applyEffects([{ teleport: 'dest.cyprus' } as unknown as Effect], ctx)
-    expect(ctx.events).toEqual([{ type: 'EffectSkipped', effect: 'teleport', reason: 'unknown effect' }])
+    expect(ctx.events).toEqual([
+      { type: 'EffectSkipped', effect: 'teleport', reason: 'unknown effect' },
+    ])
 
     expect(parseCondition({ teleport: 'dest.cyprus' }).ok).toBe(false)
     expect(parseEffects([{ teleport: 'dest.cyprus' } as unknown as Effect]).ok).toBe(false)
@@ -136,7 +158,11 @@ describe('dsl module public surface', () => {
     const before = JSON.stringify(state)
     const after = runEffects(
       state,
-      [{ money: -10 }, { advanceTime: { days: 1 } }, { deed: { id: 'deed.x', kind: 'traded', subject: 'good.olive-oil' } }],
+      [
+        { money: -10 },
+        { advanceTime: { days: 1 } },
+        { deed: { id: 'deed.x', kind: 'traded', subject: 'good.olive-oil' } },
+      ],
       content,
       new RngCursor(state.rng),
     )
@@ -156,7 +182,9 @@ describe('dsl module public surface', () => {
   })
 
   it('enforces the authored structural limits', () => {
-    expect(parseEffects(Array.from({ length: MAX_EFFECTS + 1 }, () => ({ money: 1 }))).ok).toBe(false)
+    expect(parseEffects(Array.from({ length: MAX_EFFECTS + 1 }, () => ({ money: 1 }))).ok).toBe(
+      false,
+    )
 
     let deep: Condition = { flag: 'leaf' }
     for (let i = 0; i < MAX_CONDITION_DEPTH + 2; i += 1) deep = { all: [deep] }

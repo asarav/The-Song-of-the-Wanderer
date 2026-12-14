@@ -7,9 +7,7 @@
   "generations": [
     {
       "index": 1,
-      "members": [
-        "char.cyprus.shipti"
-      ],
+      "members": ["char.cyprus.shipti"],
       "from": "1230-01-01",
       "notes": "A harbor household that lives by other people's cargo."
     }

@@ -1,0 +1,43 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "contract.byblos.cedar-road",
+  "name": "Cedar for the Kadesh yard",
+  "issuer": {
+    "kind": "character",
+    "id": "char.byblos.abiram"
+  },
+  "kind": "delivery",
+  "summary": "Carry three loads of cedar to the chariot yard at Kadesh before the caravan turns back.",
+  "goal": {
+    "goods": [
+      {
+        "item": "good.cedar",
+        "quantity": 3
+      }
+    ],
+    "destination": "dest.kadesh",
+    "recipient": "char.kadesh.teshub-milku"
+  },
+  "terms": [
+    {
+      "reward": 24,
+      "deadlineDays": 12,
+      "penalty": 6
+    }
+  ],
+  "onComplete": [
+    {
+      "relationship": {
+        "character": "char.byblos.abiram",
+        "dimension": "trust",
+        "delta": 1
+      }
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "Invented M9 contract on the cedar road."
+  }
+}

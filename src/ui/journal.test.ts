@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
-import { filterJournalEntries } from './journal'
+import type { ThreadView } from '@engine/views'
+import { filterJournalEntries, filterThreads } from './journal'
 
 const entry = (id: string, title: string, text: string) => ({ id, title, text })
 
@@ -38,5 +39,72 @@ describe('journal index filter', () => {
 
   it('has nothing to show when nothing matches', () => {
     expect(filterJournalEntries(entries, 'elephant')).toEqual([])
+  })
+})
+
+function thread(
+  id: string,
+  state: ThreadView['state'],
+  returnPlace: string,
+  overrides: Partial<ThreadView> = {},
+): ThreadView {
+  return {
+    id,
+    title: id,
+    next: `Next for ${id}`,
+    giverName: 'A giver',
+    returnPlace,
+    returnName: returnPlace,
+    lastChange: 'Opened today.',
+    state,
+    source: 'promise',
+    ...overrides,
+  }
+}
+
+describe('thread index filter', () => {
+  const here = 'dest.ugarit'
+  const rows = [
+    thread('open-here', 'open', here, { title: 'The gate errand' }),
+    thread('open-away', 'waiting', 'dest.cyprus', {
+      title: 'The seal on the share',
+      next: 'Answer Kinyras.',
+      giverName: 'Kinyras',
+    }),
+    thread('closed', 'closed', here, { title: 'The grain contract' }),
+    thread('failed', 'failed', 'dest.byblos', {
+      title: 'The cedar debt',
+      returnName: 'Byblos',
+    }),
+  ]
+
+  it('keeps only live work in the active list', () => {
+    expect(filterThreads(rows, 'active', here, '').map((row) => row.id)).toEqual([
+      'open-here',
+      'open-away',
+    ])
+  })
+
+  it('keeps only live work answerable here in the here list', () => {
+    expect(filterThreads(rows, 'here', here, '').map((row) => row.id)).toEqual(['open-here'])
+  })
+
+  it('shows closed, failed and lost threads only under done', () => {
+    expect(filterThreads(rows, 'done', here, '').map((row) => row.id)).toEqual(['closed', 'failed'])
+  })
+
+  it('searches the title, next step, giver and return place', () => {
+    expect(filterThreads(rows, 'all', here, 'kinyras').map((row) => row.id)).toEqual(['open-away'])
+    expect(filterThreads(rows, 'all', here, 'byblos').map((row) => row.id)).toEqual(['failed'])
+    expect(filterThreads(rows, 'all', here, 'answer').map((row) => row.id)).toEqual(['open-away'])
+  })
+
+  it('brings threads answerable here to the top without reordering each group', () => {
+    expect(filterThreads(rows, 'all', here, '').map((row) => row.id)).toEqual([
+      'open-here',
+      'closed',
+      'open-away',
+      'failed',
+    ])
   })
 })

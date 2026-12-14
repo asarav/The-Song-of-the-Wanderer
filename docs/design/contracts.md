@@ -13,14 +13,17 @@ for Late Bronze Age Ugarit and are marked `fictional` in the JSON.
 
 ## The six
 
-| Contract | Kind | Issuer | What is carried | Where it ends |
-| --- | --- | --- | --- | --- |
-| Two measures for the palace | delivery | Amnit | 2 grain | Hannu at the Ugarit gate |
-| A measure in the winter lot | delivery | Amnit | 1 grain | Amnit at the Ugarit market |
-| Two ingots for the smith | procurement | Ada | 2 tin | Ada's smithy in Cyprus |
-| See Sibtu to the island | escort | the merchant house | Sibtu herself | the Cypriot harbour |
-| A letter for Shipti | letter | Hannu | the palace's sealed pass | Shipti's inn in Cyprus |
-| Find the yard a buyer | find-buyer | Kinyras | 2 copper | Ada's smithy in Cyprus |
+| Contract                    | Kind        | Issuer             | What is carried          | Where it ends              |
+| --------------------------- | ----------- | ------------------ | ------------------------ | -------------------------- |
+| Two measures for the palace | delivery    | Amnit              | 2 grain                  | Hannu at the Ugarit gate   |
+| A measure in the winter lot | delivery    | Amnit              | 1 grain                  | Amnit at the Ugarit market |
+| Two ingots for the smith    | procurement | Ada                | 2 tin                    | Ada's smithy in Cyprus     |
+| See Sibtu to the island     | escort      | the merchant house | Sibtu herself            | the Cypriot harbour        |
+| A letter for Shipti         | letter      | Hannu              | the palace's sealed pass | Shipti's inn in Cyprus     |
+| Find the yard a buyer       | find-buyer  | Kinyras            | 2 copper                 | Ada's smithy in Cyprus     |
+| See Nebet home              | escort      | Amnit              | Nebet                    | the Byblos stair           |
+| See the officer back        | escort      | Abiram             | Teshub-milku             | his ford at Kadesh         |
+| See the pilot home          | escort      | Ahat-milku         | Tiwata                   | the Carchemish landing     |
 
 ## What each kind asks
 
@@ -29,13 +32,13 @@ destination, character or pass the pack does not know. The goal checks the trave
 location and what they carry; the authored turn-in is what puts the recipient in front of
 them.
 
-| Kind | Goal fields | Handed in when | What the engine does |
-| --- | --- | --- | --- |
-| delivery | `goods[]`, `destination`, `recipient` | At the destination with the ordinary goods | Consumes the goods, pays the snapshotted reward |
-| procurement | `goods[]`, `destination`, `recipient` | At the destination with the ordinary goods | Consumes the goods, pays the snapshotted reward |
-| escort | `character`, `destination` | At the destination with the character alive | Moves the character to the destination, pays the reward |
-| letter | `pass`, `recipient`, `destination` | At the destination with the pass unrevoked | Revokes the pass, pays the reward |
-| find-buyer | `goods[]`, `buyer`, `destination` | At the destination with the ordinary goods | Consumes the goods, pays the reward; the sale is the authored scene |
+| Kind        | Goal fields                           | Handed in when                              | What the engine does                                                |
+| ----------- | ------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------- |
+| delivery    | `goods[]`, `destination`, `recipient` | At the destination with the ordinary goods  | Consumes the goods, pays the snapshotted reward                     |
+| procurement | `goods[]`, `destination`, `recipient` | At the destination with the ordinary goods  | Consumes the goods, pays the snapshotted reward                     |
+| escort      | `character`, `destination`            | At the destination with the character alive | Moves the character to the destination, pays the reward             |
+| letter      | `pass`, `recipient`, `destination`    | At the destination with the pass unrevoked  | Revokes the pass, pays the reward                                   |
+| find-buyer  | `goods[]`, `buyer`, `destination`     | At the destination with the ordinary goods  | Consumes the goods, pays the reward; the sale is the authored scene |
 
 Delivery and procurement share a goal shape because both are goods carried to a person;
 the authored contract carries the social difference. Protected cargo never counts as goods
@@ -52,7 +55,15 @@ more at Cypriot `conversational`.
 
 Acceptance snapshots the reward, penalty and deadline into the contract record. The due day
 is `acceptedDay + deadlineDays`; later reputation or language changes cannot alter a signed
-deal. There is one record per definition and no repeatables.
+deal. There is one record per definition. A definition may carry `repeatable: true`, and
+then acceptance clears the closed row first, so the job can be signed again and the ledger
+keeps one row for it (ADR-0103). An open record is never cleared.
+
+The three land escorts are repeatable work: Nebet on the coast road, Teshub-milku on the
+cedar road and Tiwata on the northern road. Each is a person with an errand that comes
+round with the season. Failing one charges the forfeit and sets the traveller to `missing`
+rather than returning them home, so the destination has no one to meet; the next
+acceptance is the search that finds them again.
 
 A contract is `open` until it is completed, failed at its deadline, or abandoned. Expiry
 runs when time advances past the due day: the penalty is charged once, clamped at zero, and
@@ -61,7 +72,11 @@ the same `onFail` once. Completion pays the reward once, applies `onComplete`, a
 the record; a completed or failed contract is never paid or penalised again.
 
 Escorting Sibtu marks her `travelling` when the contract is accepted, puts her in Cyprus on
-completion, and returns her to Ugarit through `onFail`. A letter is a pass, not an object:
+completion, and returns her to Ugarit through `onFail`. The offer in Amnit's Ugarit
+dialogue closes once any record exists for the contract, so a finished or failed crossing
+cannot be offered twice; the Cypriot turn-in opens only while the record is open and Sibtu
+is alive, and the engine moves her when it pays rather than a second authored effect. A
+letter is a pass, not an object:
 acceptance grants `pass.ugarit.shipti-letter`, delivery revokes it in Shipti's hand, and
 failure revokes it through `onFail`. Neither has a follower or object system behind it; no
 companion system exists in the milestone, and letters remain passes. T07 adds schedules,
@@ -79,7 +94,10 @@ wrong place.
 The Status screen lists active contracts before closed ones, marks an active contract
 overdue once its due day has passed, and shows completed and failed rows with their closed
 day. A penalty is only legible when the destination's speech is at least conversational;
-otherwise the clause says it cannot be read.
+otherwise the clause says it cannot be read. The same sentence (`forfeitLine` in
+`src/engine/views/contracts.ts`) sits on the answer that offers the contract and on the
+Record, so the offer names the forfeit before the player decides and the two cannot
+disagree.
 
 Save v14 added `narrative.contracts`. A v13 save has no contract history and opens with an
 empty ledger; the migration claims nothing more.

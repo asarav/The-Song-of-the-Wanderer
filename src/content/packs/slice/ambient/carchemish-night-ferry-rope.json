@@ -1,0 +1,22 @@
+{
+  "id": "ambient.carchemish.night.ferry-rope",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "night",
+  "cultures": ["culture.anatolia.hittite"],
+  "scope": {
+    "destinations": ["dest.carchemish"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["night", "carchemish"],
+  "text": "A rope creaks against the landing post all night, and nobody comes down to check it.",
+  "beatArt": ["art.emar.night"],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Euphrates crossing at Carchemish, general"],
+    "notes": "Daily detail is invented; the setting is documented."
+  }
+}

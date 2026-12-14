@@ -38,7 +38,13 @@ function indexWith(event: EventDef): ContentIndex {
 function context(index: ContentIndex): KernelContext {
   const state = newGame({ seed: 'memory', location: 'dest.ugarit', day: 20 }, index).state
   state.narrative.pending = null
-  return { state, index, content: createDslContent(index), rng: new RngCursor(state.rng), events: [] }
+  return {
+    state,
+    index,
+    content: createDslContent(index),
+    rng: new RngCursor(state.rng),
+    events: [],
+  }
 }
 
 describe('character memory', () => {
@@ -72,12 +78,9 @@ describe('character memory', () => {
     expect(tellingOf(ctx.state, ctx.index, KINYRAS, FACT)?.belief).toBe('disbelieved')
     expect(tellingOf(ctx.state, ctx.index, 'char.cyprus.ada', FACT)).toBeNull()
 
-    expect(
-      evaluateCondition(
-        { characterKnows: { character: AMNIT, fact: FACT } },
-        evalCtx,
-      ),
-    ).toBe(true)
+    expect(evaluateCondition({ characterKnows: { character: AMNIT, fact: FACT } }, evalCtx)).toBe(
+      true,
+    )
   })
 
   it('repeats a belief, not the world’s record, when a character tells it', () => {

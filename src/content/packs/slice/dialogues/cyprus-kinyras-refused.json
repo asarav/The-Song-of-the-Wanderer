@@ -1,0 +1,44 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "dlg.cyprus.kinyras.refused",
+  "speaker": "char.cyprus.kinyras",
+  "start": "close",
+  "nodes": {
+    "close": {
+      "text": "Work resumes before you reach the gate. The partner’s name is on the tablet now, and the seal is in Kinyras’s hand.",
+      "choices": [
+        {
+          "id": "carry-it",
+          "intent": "reveal",
+          "text": "Walk back to the gate.",
+          "effects": [
+            {
+              "flag": "kinyras.arc-closed"
+            }
+          ],
+          "next": "after",
+          "outcome": "The yard is already working when you look back."
+        }
+      ],
+      "beatArt": ["art.cyprus.kinyras"]
+    },
+    "after": {
+      "text": "The seal is opened, and the clerk writes the partner’s name as the one who broke the share.",
+      "choices": [
+        {
+          "id": "let-the-day-close",
+          "intent": "reveal",
+          "text": "Let the day close.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.cyprus.copper-board"]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Ending scene for an existing major; records the outcome in a flag the arc reads."
+  }
+}

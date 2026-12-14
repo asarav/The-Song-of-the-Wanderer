@@ -4,7 +4,6 @@
   "contentVersion": 1,
   "name": "Ilu-habdu",
   "pronunciation": "EE-loo HAB-doo",
-  "art": "art.travel.passenger",
   "culture": "culture.levant.coastal",
   "languages": ["lang.ugaritic", "lang.akkadian"],
   "home": "dest.ugarit",
@@ -30,14 +29,12 @@
     "A patrol that remembers his face and not the passenger's."
   ],
   "presence": ["dest.ugarit"],
-  "appearances": [
-    "dlg.ugarit.ilu-habdu",
-    "dlg.ugarit.tiro.passage",
-    "dlg.travel.checkpoint"
-  ],
+  "appearances": ["dlg.ugarit.ilu-habdu", "dlg.ugarit.tiro.passage", "dlg.road.patrol.coast-hail"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],
     "notes": "A local harbor guide hired for one crossing. He is a named person with a wage, not a follower system or a second ledger."
-  }
+  },
+  "art": "art.ugarit.ilu-habdu",
+  "appearance": "A lean guide of about thirty-five, long dark hair under a dusty head-wrap, a short beard, a patched woollen cloak pinned at the shoulder over a linen kilt tied with a cord, a walking staff in one hand and a waterskin across his chest."
 }

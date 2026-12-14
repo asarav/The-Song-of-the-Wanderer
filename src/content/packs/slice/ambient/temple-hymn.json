@@ -8,7 +8,7 @@
   "conditions": { "all": [] },
   "weight": 1,
   "tags": ["temple", "gods"],
-  "text": "Behind the temple wall a singer practices the same line until it stops sounding like words. A boy carries in a jar of oil and comes out blinking, as if he had been in the dark a long time.",
+  "text": "Behind the temple wall a singer practices the same line until the words stop carrying. A boy carries in a jar of oil and comes out blinking. He had been in the dark a long time.",
   "beatArt": ["art.ugarit.temple"],
   "provenance": {
     "confidence": "plausible",

@@ -1,0 +1,63 @@
+{
+  "id": "char.carchemish.zida",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Zida",
+  "art": "art.carchemish.zida",
+  "culture": "culture.anatolia.hittite",
+  "languages": ["lang.hittite", "lang.akkadian"],
+  "home": "dest.carchemish",
+  "tier": "local",
+  "roles": ["crossing clerk", "scribe of the register"],
+  "dialogue": "dlg.carchemish.zida.gate",
+  "wants": [
+    {
+      "id": "the-count-right",
+      "text": "The count on the register to match the count on the bank",
+      "stake": "What the court takes from the crossing",
+      "scene": "dlg.carchemish.zida.gate"
+    },
+    {
+      "id": "a-name-given",
+      "text": "A name on the tablet that the man will answer to later",
+      "stake": "Whether the court can find a man again",
+      "scene": "dlg.carchemish.zida.gate"
+    }
+  ],
+  "fears": [
+    "a short count found after the seal is set",
+    "a name written for a man who never gave it"
+  ],
+  "contradiction": "He writes everything down and trusts nothing he has written.",
+  "voice": {
+    "register": "Even and dry, with the scribe's habit of saying a thing twice in different words.",
+    "address": ["you"],
+    "tics": [
+      "turning the tablet a quarter turn before writing",
+      "counting the bales again with his eyes"
+    ],
+    "avoid": ["threats", "promises"],
+    "sampleLines": [
+      "The toll is the court's. The register is mine.",
+      "A line is cheaper than a lie.",
+      "I write plainly because a scribe at Hattusa has never seen this river."
+    ],
+    "maxSentenceWords": 26
+  },
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The crossing, the court and the Hittite province are documented in general terms; the people and daily detail are authored."
+  },
+  "presence": ["dest.carchemish"],
+  "appearances": ["dlg.carchemish.zida.gate"],
+  "knowledge": [
+    {
+      "fact": "carchemish.viceroyalty"
+    },
+    {
+      "fact": "carchemish.ford-toll"
+    }
+  ],
+  "appearance": "A crossing clerk in his forties, close-cropped dark hair and a short gray-flecked beard, a plain knee-length linen tunic belted with a knotted cord and closed at the neck with the same cord, a short wool cloak fastened at the shoulder and thrown back on one side, a reed stylus in one hand and a wooden writing board held flat in the other, a wooden stool and the edge of a barred timber gate behind him."
+}

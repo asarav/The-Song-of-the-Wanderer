@@ -9,10 +9,7 @@
     "destinations": ["dest.ugarit"]
   },
   "conditions": {
-    "any": [
-      { "flag": "yada.paid-lesson" },
-      { "flag": "yada.free-lesson" }
-    ]
+    "any": [{ "flag": "yada.paid-lesson" }, { "flag": "yada.free-lesson" }]
   },
   "priority": 31,
   "major": false,
@@ -22,6 +19,7 @@
   "tags": ["archive", "scribes"],
   "cast": ["char.ugarit.yada"],
   "scene": "dlg.ugarit.archive.baskets",
+  "place": "act.ugarit.archive",
   "effects": [],
   "provenance": {
     "confidence": "fictional",

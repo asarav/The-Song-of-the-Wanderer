@@ -1,17 +1,20 @@
-import { readFileSync } from 'node:fs'
-
 import { describe, expect, it } from 'vitest'
 
 import { loadContentIndex } from '@store/content'
 
 import { artFor } from './art'
+import { readUiSource } from './sourceText'
 import {
   CREDITS,
   MENU,
   MENU_LANDS,
   PROLOGUE_BEATS,
+  PROLOGUE_CHOICE_AT,
+  PROLOGUE_NOTICES,
   TITLE_BACKDROPS,
+  TITLE_SCENES,
   WORLD_WONDERS,
+  prologueArrivalNote,
   prologueBeatAt,
   titleBackdropAt,
 } from './title'
@@ -22,7 +25,7 @@ import {
  * picture, that every land names a region the content actually has, and that no beat or
  * card addresses the build.
  */
-const app = readFileSync(new URL('./App.tsx', import.meta.url), 'utf8')
+const app = readUiSource()
 const index = loadContentIndex()
 
 const DEVELOPER_WORDS = [
@@ -48,6 +51,29 @@ describe('the menu and its prologue', () => {
     const arrival = PROLOGUE_BEATS.findIndex((beat) => /You come ashore/i.test(beat.text))
     expect(arrival).toBeGreaterThan(1)
     expect(prologueBeatAt(PROLOGUE_BEATS.length - 1).text).toMatch(/trader/i)
+  })
+
+  it('keeps the prologue to two world pages and the shore, inside its word budget', () => {
+    // M9q-T08 (G12): the courts and lands beyond the two shores are not read on the way
+    // in; they wait in the world gallery and in the Codex as they are learned.
+    expect(PROLOGUE_BEATS).toHaveLength(5)
+    const words = PROLOGUE_BEATS.flatMap((beat) => beat.text.trim().split(/\s+/)).length
+    expect(words).toBeGreaterThanOrEqual(280)
+    expect(words).toBeLessThanOrEqual(340)
+    expect(PROLOGUE_CHOICE_AT).toBeGreaterThanOrEqual(1)
+    expect(PROLOGUE_CHOICE_AT).toBeLessThan(PROLOGUE_BEATS.length - 1)
+    expect(PROLOGUE_NOTICES).toHaveLength(2)
+    expect(new Set(PROLOGUE_NOTICES.map((notice) => notice.id)).size).toBe(2)
+    expect(PROLOGUE_NOTICES.every((notice) => notice.label.trim().length > 10)).toBe(true)
+  })
+
+  it('turns the early choice into one arrival line and nothing when unmade', () => {
+    const river = prologueArrivalNote('river')
+    const road = prologueArrivalNote('road')
+    expect(river).toMatch(/river first/)
+    expect(road).toMatch(/road first/)
+    expect(river).not.toBe(road)
+    expect(prologueArrivalNote(null)).toBeNull()
   })
 
   it('gives every beat its own picture', () => {
@@ -88,8 +114,9 @@ describe('the menu and its prologue', () => {
     expect(illustration?.lines.join(' ')).toMatch(/No third-party image/)
   })
 
-  it('cycles every wonder and both shores behind the title', () => {
-    expect(TITLE_BACKDROPS).toHaveLength(WORLD_WONDERS.length + MENU_LANDS.length)
+  it('cycles the journey and both shores behind the title', () => {
+    expect(TITLE_SCENES).toHaveLength(4)
+    expect(TITLE_BACKDROPS).toHaveLength(TITLE_SCENES.length + MENU_LANDS.length)
     expect(new Set(TITLE_BACKDROPS).size).toBe(TITLE_BACKDROPS.length)
     for (const id of TITLE_BACKDROPS) expect(artFor(id), `${id} has no picture`).not.toBeNull()
 

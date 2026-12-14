@@ -75,7 +75,10 @@
   "festivals": ["obs.cyprus.copper-pouring"],
   "sacredPlaces": ["act.cyprus.harbour"],
   "clergy": [
-    { "role": "priestess of the shrine", "who": "char.cyprus.shipti" }
+    {
+      "role": "priestess of the shrine",
+      "who": "char.cyprus.shipti"
+    }
   ],
   "texts": ["work.cyprus.harbour-work-song"],
   "taboos": [
@@ -88,7 +91,7 @@
   "disagreement": [
     {
       "id": "disagreement.cyprus.sea",
-      "text": "The crews call the water between by its own name; the shrine calls it part of the goddess's gift and does not use the sailors' word."
+      "text": "The crews call the water between by its own name; the shrine calls it part of the goddess's gift and keeps its own name for it."
     }
   ],
   "provenance": {

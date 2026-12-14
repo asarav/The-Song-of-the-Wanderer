@@ -6,28 +6,39 @@
   "start": "yard",
   "entries": [
     {
-      "when": { "flag": "amnit.collection-force" },
+      "when": {
+        "flag": "amnit.collection-force"
+      },
       "node": "force-after"
     },
     {
-      "when": { "flag": "amnit.collection-silver" },
+      "when": {
+        "flag": "amnit.collection-silver"
+      },
       "node": "silver-after"
     },
     {
-      "when": { "flag": "amnit.ledger-collected" },
+      "when": {
+        "flag": "amnit.ledger-collected"
+      },
       "node": "yard"
     }
   ],
   "nodes": {
     "force-after": {
-      "text": "\"You held the yard,\" Amnit says. She does not sound grateful. She sounds like a woman counting a cost she did not agree to. \"He paid. The watch saw how. That is not the same as being right.\"\n\nShe folds the tally closed. \"I will not pretend I did not need it. I will remember that you did it, and so will the yard.\"",
+      "text": "\"You held the yard,\" Amnit says. Her voice stays flat. \"He paid. The watch saw how. That is not the same as being right.\"\n\nShe folds the tally closed. \"I will not pretend I did not need it. I will remember that you did it, and so will the yard.\"",
       "choices": [
         {
           "id": "take-the-thanks",
           "text": "Take it as thanks.",
           "intent": "reveal",
           "effects": [
-            { "settlePromise": { "id": "promise.amnit.witness", "status": "settled" } },
+            {
+              "settlePromise": {
+                "id": "promise.amnit.witness",
+                "status": "settled"
+              }
+            },
             {
               "relationship": {
                 "character": "char.ugarit.amnit",
@@ -36,7 +47,8 @@
               }
             }
           ],
-          "next": null
+          "next": null,
+          "outcome": "You take it as thanks."
         }
       ],
       "beatArt": ["art.cyprus.yard", "art.cyprus.night"]
@@ -49,7 +61,12 @@
           "text": "Let the story stand.",
           "intent": "deflect",
           "effects": [
-            { "settlePromise": { "id": "promise.amnit.witness", "status": "settled" } },
+            {
+              "settlePromise": {
+                "id": "promise.amnit.witness",
+                "status": "settled"
+              }
+            },
             {
               "relationship": {
                 "character": "char.ugarit.amnit",
@@ -58,7 +75,8 @@
               }
             }
           ],
-          "next": null
+          "next": null,
+          "outcome": "You let the story stand, and Amnit closes the ledger on it."
         }
       ],
       "beatArt": ["art.cyprus.copper-board", "art.cyprus.inn-interior"]
@@ -85,7 +103,8 @@
               }
             }
           ],
-          "next": null
+          "next": null,
+          "outcome": "You put the scrap away."
         },
         {
           "id": "ask-what-she-owes",
@@ -99,16 +118,14 @@
               }
             }
           ],
-          "next": "answer"
+          "next": "answer",
+          "outcome": "You ask what she thinks she owes you."
         }
       ],
-      "beatArt": [
-        "art.ugarit.amnit",
-        "art.cyprus.copper-board"
-      ]
+      "beatArt": ["art.ugarit.amnit", "art.cyprus.copper-board"]
     },
     "answer": {
-      "text": "\"Nothing,\" she says, and means it. \"A witness is not a creditor. That is the whole use of one.\"\n\nShe goes back to the tally board and does not look up again.",
+      "text": "\"Nothing,\" she says, and means it. \"A witness is not a creditor.\"\n\nShe goes back to the tally board and works the slate as she talks.",
       "choices": [
         {
           "id": "leave-her-to-it",
@@ -117,10 +134,7 @@
           "next": null
         }
       ],
-      "beatArt": [
-        "art.cyprus.inn-interior",
-        "art.cyprus.good-copper"
-      ]
+      "beatArt": ["art.cyprus.inn-interior", "art.cyprus.good-copper"]
     }
   },
   "provenance": {

@@ -1,0 +1,13 @@
+{
+  "id": "journal.carchemish.gate",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The register at Carchemish",
+  "text": "The clerk at the river gate wrote my name, my load and the side of the river I came from, and asked for the toll before he asked anything else. He said, \"The register is not for the toll. It is for finding a man again.\"",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Euphrates crossing at Carchemish, general"],
+    "notes": "Daily detail and people are invented; the setting is documented."
+  },
+  "beatArt": ["art.carchemish.gate"]
+}

@@ -55,7 +55,7 @@ opportunity once and reports it. It is not inferred from the calendar after the 
 The Cyprus collection confirmed the block is enough to author and inspect a confrontation.
 Two details changed during the build:
 
-- An unmet ending condition does not hold a *future* beat open; it leaves the current beat
+- An unmet ending condition does not hold a _future_ beat open; it leaves the current beat
   current. So deferral is recorded by the scene's flag and journal trace, and the beat waits
   at the situation rather than advancing to an ending. `markStranded` reports the pause.
 - A route's blocking condition needs `unavailableNote`, or the option is hidden and coverage

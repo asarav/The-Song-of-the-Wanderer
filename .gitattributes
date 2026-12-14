@@ -1,0 +1,4 @@
+# The repository is authored with LF, and `format:check` (Prettier) enforces LF.
+# Without this, a checkout on a machine with core.autocrlf=true rewrites every text file to
+# CRLF, so a fresh clone fails the format gate before anyone edits a line.
+* text=auto eol=lf

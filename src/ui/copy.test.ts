@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 import { findBritishSpellings, findMetaNotes } from './copyRules'
-import { deedKindLabel, placeKindLabel } from './labels'
+import { deedKindLabel, exploreQuoteLine, placeKindLabel } from './labels'
+import { readUiCss, readUiSource } from './sourceText'
 
 /**
  * The interface is read by a trader, not by whoever builds it. Comments may say what they
@@ -11,9 +12,10 @@ import { deedKindLabel, placeKindLabel } from './labels'
  * may print a raw content id (a `dest.…` or `route.…` in a cell is a working note left on
  * screen).
  */
-const source = readFileSync(new URL('./App.tsx', import.meta.url), 'utf8')
+const source = readUiSource()
 /** Alt text is read aloud by a screen reader, so it is player-facing copy too. */
 const artSource = readFileSync(new URL('./art.ts', import.meta.url), 'utf8')
+const themeSource = readUiCss()
 
 const shipped = source
   .replace(/\/\*[\s\S]*?\*\//g, '') // block comments, including JSX comments
@@ -67,37 +69,81 @@ describe('interface copy', () => {
     expect(found).toEqual([])
   })
 
-  it('keeps every price and the purse in the traveler\'s own silver', () => {
+  it("keeps every price and the purse in the traveler's own silver", () => {
     // A destination's `currency` is a description of the place, never a second purse.
     expect(shipped).not.toMatch(/\.currency\b/)
     expect(shipped).toContain('Prices are in shekels of silver')
     expect(shipped).toContain('Your purse is silver by weight')
   })
 
-  it('states how a sale compares with the cargo\'s cost', () => {
+  it("states how a sale compares with the cargo's cost", () => {
     expect(shipped).toContain('Gain / loss')
-    expect(shipped).toContain('Gain compares the sale price for one unit with the average price you paid')
+    expect(shipped).toContain(
+      'Gain compares the sale price for one unit with the average price you paid',
+    )
     expect(shipped).toContain('says “unknown”')
   })
 
-  it('defines the reserve and names what each day control costs', () => {
-    expect(shipped).toContain('One number for sleep, food, water and nerve.')
-    expect(shipped).toContain('Reserve</strong> is your stamina')
+  it('defines the one health track and the two supply day-counts', () => {
+    expect(shipped).toContain('Health</strong> is your one bar')
+    expect(shipped).toMatch(/Food and Water are\s+day-counts/)
     expect(shipped).toContain('Pass a day (errands, no recovery)')
-    expect(shipped).toContain('Rest three days (restores reserve)')
+    expect(shipped).toContain('Rest three days (heals 6, uses 2 Food and Water)')
+    expect(
+      source.match(/Act I is complete; the roads stay open\. The Nile is next\./g),
+    ).toHaveLength(1)
+    expect(shipped).toContain('Act I is complete')
+    expect(shipped).toContain('Keep walking')
+    expect(shipped).toContain('Grain stays cargo')
+    expect(shipped).toContain('until your Food runs out')
+  })
+
+  it('keeps the drop-cap gap and drops the retired scene-exit rules', () => {
+    expect(shipped).toContain('<span className="drop-cap-rest">{rest}</span>')
+    expect(themeSource).toMatch(/\.drop-cap-rest\s*\{[^}]*white-space: pre-wrap/)
+    expect(themeSource).not.toContain('.scene-exit-line')
   })
 
   it('labels the passage terms instead of hiding them in a sentence', () => {
-    for (const term of ['Fare', 'Days', 'Cargo', 'Reserve', 'Grain', 'Risk']) {
+    for (const term of ['Departs', 'Days', 'Fare', 'Hold', 'Condition']) {
       expect(shipped).toContain(`<dt>${term}</dt>`)
     }
-    expect(shipped).toContain('Take passage to {route.toName}')
+    expect(shipped).toContain('Fare short ${shekels(shortFare)}')
+    expect(shipped).toContain('Hold over ${overWeight}')
+    expect(shipped).toContain('Health ${exertion}')
+    expect(shipped).toContain('Food / Water each leg: {row.supplies}')
   })
 
-  it('draws fog as unknown ground and names the local shapes', () => {
-    expect(shipped).toContain('map-fog-hatch')
-    expect(shipped).toContain('unexplored · no account')
-    expect(shipped).toContain('Shapes: market canopy')
+  it('draws fog as a dotted surface and names the local shapes', () => {
+    expect(shipped).toContain('map-fog-ground')
+    expect(shipped).toContain('map-fog-speck')
+    expect(shipped).toContain('map-fog-cell')
+    expect(shipped).not.toContain('map-fog-hatch')
+    expect(shipped).not.toContain('map-fog-line')
+    expect(shipped).not.toContain('map-land-hatch')
+    expect(shipped).not.toContain('map-region-hatch')
+    expect(shipped).not.toContain('region-tone-')
+    expect(themeSource).not.toContain('map-land-hatch')
+    expect(themeSource).not.toContain('map-region-hatch')
+    expect(themeSource).not.toContain('region-tone-')
+    expect(shipped).not.toContain('no account')
+    // The key names the kind of place, so an Emar landing is not called a Ugarit harbor mole.
+    expect(shipped).toContain("harbour: 'landing'")
+    expect(shipped).toContain("palace: 'seat of power'")
+    expect(shipped).not.toContain('harbor mole')
+    expect(shipped).not.toContain('palace tower')
+  })
+
+  it('keeps fog off known labels and sizes known region labels to fit', () => {
+    const unknownBranch = shipped.slice(
+      shipped.indexOf('if (!region.known)'),
+      shipped.indexOf('const name ='),
+    )
+    expect(unknownBranch).toContain('map-region fog')
+    expect(unknownBranch).not.toContain('map-fog-hatch')
+    expect(shipped).toMatch(/if \(region\.id === currentPlace\?\.regionId\) return null/)
+    expect(shipped).toContain('const size = regionLabelSize(name, region.radius)')
+    expect(shipped).toContain('fontSize={size}')
   })
 
   it('never prints a raw content id', () => {
@@ -130,5 +176,44 @@ describe('interface copy', () => {
 
   it('catches a note about the drawing when one is present', () => {
     expect(findMetaNotes('Footprints are a sketch of a quarter.')).toEqual(['"sketch of"'])
+  })
+})
+
+describe('the plan a mark shows', () => {
+  const plan = {
+    days: 5,
+    landfall: 'Byblos',
+    food: 2,
+    water: 4,
+    grain: 0,
+    shortFood: 0,
+    shortWater: 0,
+    fare: 0,
+  }
+
+  it('names the days, the food and the water of a passage', () => {
+    expect(exploreQuoteLine(plan)).toBe('5 days to Byblos · 2 food, 4 water')
+  })
+
+  it('names the fare the crossing takes at the rail', () => {
+    expect(exploreQuoteLine({ ...plan, fare: 8 })).toBe(
+      '5 days to Byblos · 2 food, 4 water, 8 shekels',
+    )
+  })
+
+  it('names what is short before the traveller leaves', () => {
+    expect(exploreQuoteLine({ ...plan, shortFood: 1, shortWater: 2 })).toBe(
+      '5 days to Byblos · 2 food, 4 water · short 1 food and 2 water',
+    )
+  })
+
+  it('says where the food comes from when grain is opened', () => {
+    expect(exploreQuoteLine({ ...plan, grain: 1 })).toBe(
+      '5 days to Byblos · 2 food (1 from grain), 4 water',
+    )
+  })
+
+  it('says plainly when a way is closed', () => {
+    expect(exploreQuoteLine({ ...plan, days: null, landfall: null })).toBe('no way')
   })
 })

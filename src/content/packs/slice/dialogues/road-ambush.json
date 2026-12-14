@@ -1,0 +1,205 @@
+{
+  "id": "dlg.road.ambush",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "start": "rockslide",
+  "nodes": {
+    "rockslide": {
+      "text": "The slope above the road gives way with a crack, and stones rattle down across the track. Nobody is hurt. When the dust clears, three men are standing on the high side with staves, and one of them is already talking: the road is theirs to clear, and clearing costs. They have not moved toward you.",
+      "beatArt": ["art.travel.wreckage"],
+      "choices": [
+        {
+          "text": "Pay them to clear the stones.",
+          "effects": [
+            {
+              "money": -2
+            },
+            {
+              "flag": "paid.ambush.rockslide"
+            }
+          ],
+          "next": "after",
+          "id": "pay-for-the-stones",
+          "intent": "cost",
+          "outcome": "The leader takes the two shekels, and his men set their staves against the stones."
+        },
+        {
+          "text": "Pick up a stone and stand your ground.",
+          "effects": [
+            {
+              "health": -1
+            },
+            {
+              "flag": "stood.ambush.rockslide"
+            }
+          ],
+          "next": "after",
+          "id": "stand-under-the-slope",
+          "intent": "refuse",
+          "outcome": "You pick up a stone and stand your ground."
+        }
+      ]
+    },
+    "night-shapes": {
+      "text": "The fire has burned down to coals when the shapes come out of the dark: four men, spread wide, walking slowly enough to be seen. Their leader stops at the edge of the light and names a price for the night's peace. Behind him the river sounds louder than it did before.",
+      "beatArt": ["art.travel.night-watch"],
+      "choices": [
+        {
+          "text": "Pay for the night.",
+          "effects": [
+            {
+              "money": -2
+            },
+            {
+              "flag": "paid.ambush.night"
+            }
+          ],
+          "next": "after",
+          "id": "pay-for-the-night",
+          "intent": "cost",
+          "outcome": "The leader takes the two shekels and steps back into the dark without another word."
+        },
+        {
+          "text": "Kick the coals at them and take the dark.",
+          "effects": [
+            {
+              "health": -1
+            },
+            {
+              "flag": "ran.ambush.night"
+            }
+          ],
+          "next": "after",
+          "id": "kick-the-coals",
+          "intent": "refuse",
+          "outcome": "You kick the coals at them and take the dark."
+        }
+      ]
+    },
+    "bridge-block": {
+      "text": "Two men have pulled a cart across the bridge and left it there, wheels turned. A third sits on the parapet and explains, reasonably, that the bridge is closed to those who have not paid for its keeping. The river below is too deep to ford here. He waits with the patience of a man who has done this before.",
+      "beatArt": ["art.travel.cargo-over-side"],
+      "choices": [
+        {
+          "text": "Pay the bridge's keeper.",
+          "effects": [
+            {
+              "money": -2
+            },
+            {
+              "flag": "paid.ambush.bridge"
+            }
+          ],
+          "next": "after",
+          "id": "pay-the-blocked-bridge",
+          "intent": "cost",
+          "outcome": "The keeper takes the two shekels, and the cart is dragged clear of the bridge."
+        },
+        {
+          "text": "Help them move the cart, then cross.",
+          "effects": [
+            {
+              "health": -1
+            },
+            {
+              "flag": "helped.ambush.bridge"
+            }
+          ],
+          "next": "after",
+          "id": "help-move-the-cart",
+          "intent": "help",
+          "outcome": "You help them move the cart, then cross."
+        }
+      ]
+    },
+    "narrows": {
+      "text": "The road bends between two banks of earth, and the men are already standing in it: four of them, one with a spear held low. The one in front says, \"The road is watched, and the watching is paid for.\" They keep the name of the house they work for to themselves.",
+      "beatArt": ["art.travel.words"],
+      "choices": [
+        {
+          "text": "Pay for the watching.",
+          "effects": [
+            {
+              "money": -2
+            },
+            {
+              "flag": "paid.ambush.narrows"
+            }
+          ],
+          "next": "after",
+          "id": "pay-for-the-watching",
+          "intent": "cost",
+          "outcome": "The man takes the two shekels, and the four of them step aside."
+        },
+        {
+          "text": "Walk through them.",
+          "effects": [
+            {
+              "health": -1
+            },
+            {
+              "flag": "walked.ambush.narrows"
+            }
+          ],
+          "next": "after",
+          "id": "walk-through-the-narrows",
+          "intent": "refuse",
+          "outcome": "You walk through them, and one of them makes you pay for it with a shoulder."
+        }
+      ]
+    },
+    "held-ford": {
+      "text": "The water is shallow enough to cross, and there are men standing in it, knee-deep, with the patience of men who have been there since morning. One of them holds out a hand. The river goes on past them.",
+      "beatArt": ["art.travel.words"],
+      "choices": [
+        {
+          "text": "Pay the ford.",
+          "effects": [
+            {
+              "money": -2
+            },
+            {
+              "flag": "paid.ambush.ford"
+            }
+          ],
+          "next": "after",
+          "id": "pay-the-ford",
+          "intent": "cost",
+          "outcome": "The man takes the two shekels, and the water is yours to cross."
+        },
+        {
+          "text": "Wade past them.",
+          "effects": [
+            {
+              "health": -1
+            },
+            {
+              "flag": "waded.ambush.ford"
+            }
+          ],
+          "next": "after",
+          "id": "wade-past-the-ford",
+          "intent": "refuse",
+          "outcome": "You wade past them, and one of them puts a shoulder into you as you go."
+        }
+      ]
+    },
+    "after": {
+      "text": "The road is passable again, by coin or by work. One of them watches you longer than the others, and the quiet that follows is not the same quiet as before.",
+      "beatArt": ["art.travel.words"],
+      "choices": [
+        {
+          "text": "Walk on.",
+          "next": null,
+          "id": "walk-on-from-the-ambush",
+          "intent": "reveal"
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Late Bronze Age road danger, general"],
+    "notes": "The situations are invented. The thread scenes are scripted by an open thread; the watched road is drawn by the road's own danger, so a lawless road can put men in it without a thread to author them."
+  }
+}

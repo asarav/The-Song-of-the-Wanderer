@@ -67,7 +67,8 @@ export function checkBench(
   const saved = new Map(snapshot.map((entry) => [entry.id, entry]))
 
   for (const scene of scenes) {
-    if (!scene.why || scene.why.trim() === '') problems.push(`${scene.id}: no reason it is the standard`)
+    if (!scene.why || scene.why.trim() === '')
+      problems.push(`${scene.id}: no reason it is the standard`)
     const now = current.get(scene.id)
     if (!now) {
       problems.push(`${scene.id}: ${scene.dialogue}/${scene.node} does not exist`)
@@ -81,7 +82,9 @@ export function checkBench(
     if (before.hash === now.hash) continue
     const approval = approvals.find((entry) => entry.id === scene.id && entry.hash === now.hash)
     if (!approval) {
-      problems.push(`${scene.id} changed without re-approval; run pnpm bench:diff and add an approval entry`)
+      problems.push(
+        `${scene.id} changed without re-approval; run pnpm bench:diff and add an approval entry`,
+      )
     } else if (!approval.reason?.trim() || !approval.date?.trim()) {
       problems.push(`${scene.id} approval needs a date and a reason`)
     }
@@ -97,7 +100,10 @@ export function checkBench(
 }
 
 async function loadCurrent(scenes: BenchScene[]): Promise<Map<string, SnapshotEntry>> {
-  const dialogues = new Map<string, { nodes?: Record<string, { text?: string; choices?: { text: string }[] }> }>()
+  const dialogues = new Map<
+    string,
+    { nodes?: Record<string, { text?: string; choices?: { text: string }[] }> }
+  >()
   for (const pack of await readdir(PACKS)) {
     const dir = join(PACKS, pack, 'dialogues')
     if (!existsSync(dir)) continue
@@ -129,7 +135,9 @@ async function loadCurrent(scenes: BenchScene[]): Promise<Map<string, SnapshotEn
 }
 
 async function latestSnapshot(): Promise<{ file: string; entries: SnapshotEntry[] }> {
-  const files = (await readdir(SNAPSHOTS).catch(() => [] as string[])).filter((file) => file.endsWith('.json')).sort()
+  const files = (await readdir(SNAPSHOTS).catch(() => [] as string[]))
+    .filter((file) => file.endsWith('.json'))
+    .sort()
   const file = files.at(-1)
   if (!file) return { file: '', entries: [] }
   const entries = JSON.parse(await readFile(join(SNAPSHOTS, file), 'utf8')) as SnapshotEntry[]

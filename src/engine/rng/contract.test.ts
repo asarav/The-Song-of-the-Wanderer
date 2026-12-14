@@ -20,7 +20,15 @@ import {
 
 describe('rng module public surface', () => {
   it('exposes seven named streams and the helpers', () => {
-    expect(RNG_STREAMS).toEqual(['market', 'encounters', 'travel', 'hazard', 'flavour', 'narrative', 'tests'])
+    expect(RNG_STREAMS).toEqual([
+      'market',
+      'encounters',
+      'travel',
+      'hazard',
+      'flavour',
+      'narrative',
+      'tests',
+    ])
     for (const helper of [createRngState, hashString, seedStream, stepUint32]) {
       expect(typeof helper).toBe('function')
     }

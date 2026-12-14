@@ -18,6 +18,10 @@ to the player. Her sister sang the long version at her funeral a year ago. On th
 rehearsal before the feast, Belet sings both and asks which the goddess would hear. The
 feast happens off-stage; the story is the choice, not the performance.
 
+## Human want and values
+
+Belet wants her sister's name kept in the hymn, and she will not trade grief for a smoother feast. The value is memory that costs the singer something.
+
 ## Reader
 
 Assume the player has already heard the name Ninshubur explained in the mystery scene and

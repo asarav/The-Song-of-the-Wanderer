@@ -1,0 +1,29 @@
+{
+  "id": "evt.act1.cyprus.market-again",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The second basket",
+  "description": "A copper buyer turns the same ingot twice and finds a different weight each time. The stallkeeper watches the hands, not the scale.",
+  "scope": {
+    "destinations": ["dest.cyprus"]
+  },
+  "conditions": {
+    "all": [{ "flag": "act1.activity.cyprus.market" }, { "flag": "act1.activity.cyprus.harbour" }]
+  },
+  "priority": 9,
+  "major": false,
+  "cooldownDays": 7,
+  "pool": "market",
+  "tags": ["act1", "cyprus", "market"],
+  "effects": [
+    {
+      "flag": "act1.activity.cyprus.market-again"
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["Late Cypriot copper trade, general"],
+    "notes": "A second market beat for Cyprus; the buyer and the double weighing are invented for play."
+  }
+}

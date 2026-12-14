@@ -86,10 +86,22 @@ export function coverage(index: ContentIndex): Finding[] {
           entry.scope?.destinations?.includes(id),
       )
       if (day.length < 4) {
-        push(findings, 'warning', 'ambient', id, `has ${day.length}/4 day observations for ${culture}`)
+        push(
+          findings,
+          'warning',
+          'ambient',
+          id,
+          `has ${day.length}/4 day observations for ${culture}`,
+        )
       }
       if (night.length < 4) {
-        push(findings, 'warning', 'ambient', id, `has ${night.length}/4 night observations for ${culture}`)
+        push(
+          findings,
+          'warning',
+          'ambient',
+          id,
+          `has ${night.length}/4 night observations for ${culture}`,
+        )
       }
     }
     for (const route of destination.routes) {
@@ -158,8 +170,9 @@ export function coverage(index: ContentIndex): Finding[] {
   }
 
   for (const id of index.languages.keys()) {
-    const learned = [...index.dialogues.values()].some((dialogue) =>
-      JSON.stringify(dialogue).includes(id) && JSON.stringify(dialogue).includes('language'),
+    const learned = [...index.dialogues.values()].some(
+      (dialogue) =>
+        JSON.stringify(dialogue).includes(id) && JSON.stringify(dialogue).includes('language'),
     )
     if (!learned) push(findings, 'warning', 'language', id, 'has no visible learning path')
   }
@@ -181,7 +194,13 @@ export function coverage(index: ContentIndex): Finding[] {
       push(findings, 'warning', 'situation', dialogue.id, 'has a single route')
     }
     if (situation.routes.length > 3) {
-      push(findings, 'warning', 'situation', dialogue.id, `has ${situation.routes.length} routes; three is the ceiling`)
+      push(
+        findings,
+        'warning',
+        'situation',
+        dialogue.id,
+        `has ${situation.routes.length} routes; three is the ceiling`,
+      )
     }
     const families = new Set(situation.routes.map((route) => route.family))
     if (families.size === 6) {
@@ -192,10 +211,22 @@ export function coverage(index: ContentIndex): Finding[] {
     }
     for (const route of situation.routes) {
       if (route.family === 'force' && !route.consequence) {
-        push(findings, 'warning', 'situation', dialogue.id, `force route "${route.choice}" names no consequence`)
+        push(
+          findings,
+          'warning',
+          'situation',
+          dialogue.id,
+          `force route "${route.choice}" names no consequence`,
+        )
       }
       if (route.family === 'providence') {
-        push(findings, 'warning', 'situation', dialogue.id, `providence is offered as the standard route "${route.choice}"`)
+        push(
+          findings,
+          'warning',
+          'situation',
+          dialogue.id,
+          `providence is offered as the standard route "${route.choice}"`,
+        )
       }
       const choice = dialogue.nodes[route.node]?.choices.find((entry) => entry.id === route.choice)
       if (choice?.conditions && !choice.unavailableNote && !choice.hiddenWhenUnavailable) {
@@ -211,11 +242,18 @@ export function coverage(index: ContentIndex): Finding[] {
     if (!situation.exit.returnTo && !situation.exit.trace) {
       push(findings, 'warning', 'situation', dialogue.id, 'exit has no return address or trace')
     }
-    const blocked = situation.routes.some((route) =>
-      dialogue.nodes[route.node]?.choices.find((entry) => entry.id === route.choice)?.conditions,
+    const blocked = situation.routes.some(
+      (route) =>
+        dialogue.nodes[route.node]?.choices.find((entry) => entry.id === route.choice)?.conditions,
     )
     if (blocked && !situation.preparation?.length) {
-      push(findings, 'warning', 'situation', dialogue.id, 'has a blocked route and no preparation path')
+      push(
+        findings,
+        'warning',
+        'situation',
+        dialogue.id,
+        'has a blocked route and no preparation path',
+      )
     }
     if (situation.kind === 'time-critical' && !situation.deadline) {
       push(findings, 'warning', 'situation', dialogue.id, 'is time-critical and states no deadline')
@@ -276,12 +314,14 @@ async function main(): Promise<void> {
   }
 
   const errors = findings.filter((entry) => entry.level === 'error')
-  const warnings = findings.filter((entry) => entry.level === 'warning').map((entry) => ({
-    level: entry.level,
-    rule: entry.area,
-    entity: entry.entity,
-    message: entry.message,
-  }))
+  const warnings = findings
+    .filter((entry) => entry.level === 'warning')
+    .map((entry) => ({
+      level: entry.level,
+      rule: entry.area,
+      entity: entry.entity,
+      message: entry.message,
+    }))
   const baseline = await loadBaseline()
 
   if (update) {

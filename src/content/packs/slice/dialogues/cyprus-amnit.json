@@ -11,6 +11,22 @@
   "entries": [
     {
       "when": {
+        "all": [
+          {
+            "contractStatus": {
+              "contract": "contract.ugarit.escort-sibtu",
+              "status": "open"
+            }
+          },
+          {
+            "characterAlive": "char.ugarit.sibtu"
+          }
+        ]
+      },
+      "node": "sibtu-ashore"
+    },
+    {
+      "when": {
         "flag": "amnit.collection-deferred"
       },
       "node": "back-to-the-yard"
@@ -24,10 +40,8 @@
   ],
   "nodes": {
     "advice": {
-      "beatArt": [
-        "art.cyprus.yard"
-      ],
-      "text": "\"Plainly?\" She hands the tally board to a boy and gives you her whole attention, which she does not do often. \"Then ask plainly.\"",
+      "beatArt": ["art.cyprus.yard"],
+      "text": "\"Plainly?\" She hands the tally board to a boy and gives you her whole attention, which is rare. \"Then ask plainly.\"",
       "choices": [
         {
           "id": "counsel-witness",
@@ -55,11 +69,8 @@
       ]
     },
     "advice-witness": {
-      "beatArt": [
-        "art.cyprus.copper-board",
-        "art.cyprus.yard"
-      ],
-      "text": "\"Stand where he can see you and say nothing. That is the whole of it.\" She counts something off on her fingers. \"A man pays a witness the way he pays a god: because someone is watching. If he asks your name, give it. If he asks what you are owed, say nothing. You are not owed. You are standing.\"\n\nShe takes the board back. \"When it is done, I will tell you it is done.\"",
+      "beatArt": ["art.cyprus.copper-board", "art.cyprus.yard"],
+      "text": "\"Stand where he can see you and say nothing.\" She counts something off on her fingers. \"A man pays a witness the way he pays a god: because someone is watching. If he asks your name, give it. If he asks what you are owed, say nothing. You are not owed. You are standing.\"\n\nShe takes the board back. \"When it is done, I will tell you it is done.\"",
       "choices": [
         {
           "id": "counsel-again-witness",
@@ -77,9 +88,7 @@
       "resolves": "promise.amnit.witness"
     },
     "advice-debt": {
-      "beatArt": [
-        "art.cyprus.yard"
-      ],
+      "beatArt": ["art.cyprus.yard"],
       "text": "\"A man who pays a messenger has already decided not to pay me. It has to be a face he can be ashamed in front of.\" She shrugs. \"So I am here, in the yard, in the morning, counting somebody else's copper until he comes. It is not clever. It is only patient.\"",
       "choices": [
         {
@@ -97,10 +106,10 @@
       ]
     },
     "yard": {
-      "text": "She is already in the yard with her sleeves tied back, arguing about the weight of somebody else's copper, and she sees you before you decide whether to interrupt.\n\n\"You took the fast boat and I took the cheap one, and here we both are.\" She does not smile until the argument is finished, and then she smiles at you and not at the copper. \"**Do not tell the yard we know each other**. I am here to collect a debt, and a friendly face makes a debtor brave.\"",
+      "text": "She is already in the yard with her sleeves tied back, arguing about the weight of somebody else's copper, and she sees you before you decide whether to interrupt.\n\n\"You took the fast boat and I took the cheap one, and here we both are.\" She keeps her face to the copper until the argument is finished, and then she smiles at you. \"**Do not tell the yard we know each other**. I am here to collect a debt, and a friendly face makes a debtor brave.\"",
       "choices": [
         {
-          "text": "You did not say you were crossing.",
+          "text": "You never wrote that you were crossing.",
           "effects": [
             {
               "flag": "amnit.cyprus"
@@ -119,7 +128,7 @@
               }
             }
           ],
-          "next": "answer",
+          "next": "said-crossing",
           "id": "you-did-not-say",
           "intent": "help"
         },
@@ -146,11 +155,41 @@
           "next": "answer",
           "id": "what-is-worth-the",
           "intent": "probe"
+        },
+        {
+          "id": "ask-about-the-bag",
+          "intent": "probe",
+          "text": "\"I am carrying a dead man's bag to Mycenae. Did you know him?\"",
+          "conditions": {
+            "all": [
+              {
+                "flag": "carries.alkimos-bag"
+              },
+              {
+                "not": {
+                  "flag": "act1.amnit.knew"
+                }
+              }
+            ]
+          },
+          "effects": [
+            {
+              "flag": "act1.amnit.knew"
+            },
+            {
+              "relationship": {
+                "character": "char.ugarit.amnit",
+                "dimension": "affection",
+                "delta": 1
+              }
+            }
+          ],
+          "next": "a-man-from-mycenae"
         }
       ]
     },
     "again": {
-      "text": "“The wedding is over and the copper is still here.” She shifts a crate with her foot and does not offer you her hands, which are full.\n\n“Ask me something I have not already answered. Or help me carry this, and I will tell you something for free.”",
+      "text": "“My cousin’s wedding is over and the copper is still here.” She shifts a crate with her foot, and her hands stay full.\n\n“Ask me something I have not already answered. Or help me carry this, and I will tell you something for free.”",
       "choices": [
         {
           "text": "Does the debt get collected?",
@@ -189,6 +228,13 @@
           "next": null,
           "id": "let-her-go",
           "intent": "reveal"
+        },
+        {
+          "id": "ask-about-the-wedding",
+          "intent": "probe",
+          "text": "Ask about the cousin and the wedding.",
+          "next": "answer-wedding",
+          "outcome": "You ask about the bride."
         }
       ]
     },
@@ -210,16 +256,21 @@
                 "text": "Stand as Amnit’s witness when she collects the debt"
               }
             }
-          ]
+          ],
+          "outcome": "You stand as her witness when the time comes."
+        },
+        {
+          "id": "ask-what-standing-costs",
+          "intent": "probe",
+          "text": "Ask what standing there costs you.",
+          "next": "debt-cost",
+          "outcome": "You ask what it costs before you answer."
         }
       ]
     },
     "back-to-the-yard": {
-      "text": "She is still at the board when you come back, and the debtor is still pretending the morning is not over. \"You came back,\" she says, and does not make it a question.\n\nShe turns the board so you can see the figures, which she has not done before, and waits for you to take your place beside her.",
-      "beatArt": [
-        "art.cyprus.yard",
-        "art.cyprus.copper-board"
-      ],
+      "text": "She is still at the board when you come back, and the debtor is still pretending the morning is not over. \"You came back,\" she says, flatly.\n\nShe turns the board so you can see the figures, which she has not done before, and waits for you to take your place beside her.",
+      "beatArt": ["art.cyprus.yard", "art.cyprus.copper-board"],
       "nextDialogue": "dlg.cyprus.amnit.collection",
       "choices": [
         {
@@ -231,20 +282,152 @@
       ]
     },
     "to-the-yard": {
-      "text": "She looks toward the gate, where a man with two servants has just come in and is pretending to admire the copper. \"He is here now,\" she says. \"I did not think he would come to me.\"\n\nShe picks up the tally board and does not ask you again.",
-      "beatArt": [
-        "art.cyprus.yard",
-        "art.cyprus.copper-board"
-      ],
+      "text": "She looks toward the gate, where a man with two servants has just come in and is pretending to admire the copper. \"He is here now,\" she says. \"I did not think he would come to me.\"\n\nShe picks up the tally board and leaves the asking to you.",
+      "beatArt": ["art.cyprus.yard", "art.cyprus.copper-board"],
       "nextDialogue": "dlg.cyprus.amnit.collection",
       "choices": [
         {
           "id": "follow-her-to-the-yard",
           "intent": "help",
-          "text": "Follow her to the yard.",
+          "text": "Go with her to meet the man.",
           "next": null
+        },
+        {
+          "id": "ask-what-he-did",
+          "intent": "probe",
+          "text": "Ask what the man did to her.",
+          "next": null,
+          "outcome": "She tells you, in one sentence, and picks up the board."
         }
       ]
+    },
+    "sibtu-ashore": {
+      "text": "Sibtu comes through the yard gate with her bag on her shoulder and stops when she sees Amnit. For a moment neither of them speaks. \"You brought her,\" Amnit says at last, and it is not clear whether that is surprise or a debt being counted.",
+      "beatArt": ["art.cyprus.yard"],
+      "choices": [
+        {
+          "text": "She is ashore. Ask for the escort pay.",
+          "effects": [
+            {
+              "completeContract": {
+                "contract": "contract.ugarit.escort-sibtu"
+              }
+            }
+          ],
+          "next": "sibtu-ashore-paid",
+          "id": "count-the-escort",
+          "intent": "help",
+          "outcome": "Amnit takes the tally and pays without counting it twice."
+        },
+        {
+          "text": "Let her speak for herself.",
+          "next": null,
+          "id": "let-sibtu-speak",
+          "intent": "probe",
+          "outcome": "Sibtu says, \"I am here,\" and that is enough for both of them."
+        }
+      ]
+    },
+    "sibtu-ashore-paid": {
+      "text": "Amnit counts twenty shekels into your hand. Sibtu has already turned toward the workshop street, her back to the yard. \"She will write,\" Amnit says. \"That is what the tally is for.\"",
+      "beatArt": ["art.cyprus.yard"],
+      "choices": [
+        {
+          "text": "Leave her to it.",
+          "next": null,
+          "id": "leave-sibtu-ashore",
+          "intent": "reveal"
+        }
+      ]
+    },
+    "a-man-from-mycenae": {
+      "text": "She is quiet long enough that the argument about the copper finishes without her.\n\n\"Alkimos. He came through here two winters back with a broken cart and nothing to pay with. He carried my aunt's grain up the hill for the price of a meal.\" She looks at the bag on your shoulder and leaves it shut. \"He kept that promise. Tell the house Amnit of Ugarit remembers him.\"",
+      "beatArt": ["art.cyprus.yard", "art.travel.passenger"],
+      "choices": [
+        {
+          "id": "i-will-tell-them",
+          "intent": "reveal",
+          "text": "\"I will tell them.\"",
+          "next": "answer",
+          "outcome": "Amnit's word goes with you to the house below the wall."
+        },
+        {
+          "id": "say-nothing-about-the-bag",
+          "intent": "deflect",
+          "text": "Say nothing more about the bag.",
+          "next": null,
+          "outcome": "You leave the bag on your shoulder and let her think what she likes."
+        }
+      ]
+    },
+    "debt-cost": {
+      "beatArt": ["art.cyprus.yard", "art.cyprus.copper-board"],
+      "text": "\"A morning, and your name on his list of people who watched.\" She taps the board. \"He will remember you. He may send someone to ask what you saw. I would not tell him anything.\"\n\nShe waits, and the yard waits with her.",
+      "choices": [
+        {
+          "id": "stand-after-all",
+          "intent": "help",
+          "text": "Stand as her witness when the time comes.",
+          "effects": [
+            {
+              "promise": {
+                "id": "promise.amnit.witness",
+                "character": "char.ugarit.amnit",
+                "kind": "promise",
+                "owedBy": "player",
+                "text": "Stand as Amnit’s witness when she collects the debt"
+              }
+            }
+          ],
+          "next": "to-the-yard",
+          "outcome": "You tell her you will stand."
+        },
+        {
+          "id": "decline-the-witness",
+          "intent": "deflect",
+          "text": "Say you will not put your name on his list.",
+          "next": "answer",
+          "outcome": "She nods once and turns back to the board."
+        }
+      ]
+    },
+    "answer-wedding": {
+      "text": "\"The bride is sixteen and the groom is a good man with a bad boat.\" She says it flatly. \"My cousin wanted a wedding that his neighbours would remember. He has one. The debt is what I came for, and the debt is what I will leave with.\"\n\nShe picks the board up again.",
+      "choices": [
+        {
+          "id": "say-the-boat-is-not-a-marriage",
+          "intent": "reveal",
+          "text": "Say a bad boat is not the same as a bad marriage.",
+          "next": null,
+          "outcome": "She laughs once, and it is not a friendly sound."
+        },
+        {
+          "id": "let-her-count",
+          "intent": "deflect",
+          "text": "Let her get back to the count.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.cyprus.amnit-wedding", "art.cyprus.amnit-board-again"]
+    },
+    "said-crossing": {
+      "text": "\"No,\" she says. \"I did not. I took the cheap boat. I wrote nothing, because a letter costs a shekel. A face says it better.\"\n\nShe hands the board to the boy and looks at you properly. \"You are here now. That is the whole of the letter.\"",
+      "choices": [
+        {
+          "id": "ask-about-the-debt-then",
+          "intent": "probe",
+          "text": "Ask about the debt she came to collect.",
+          "next": "debt",
+          "outcome": "She tells you what the debt is for."
+        },
+        {
+          "id": "let-her-get-back-to-the-yard",
+          "intent": "deflect",
+          "text": "Let her get back to the yard.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.cyprus.amnit-cheap-boat", "art.cyprus.amnit-boy-board"]
     }
   },
   "provenance": {
@@ -255,7 +438,7 @@
   "scene": {
     "goal": "Collect a debt in person",
     "obstacle": "Her name is no good on this island",
-    "turn": "She asks the traveller to stand as witness",
+    "turn": "She asks the traveler to stand as witness",
     "stakes": "The debt and her cousin's household",
     "want": "clean-name",
     "callback": "journal:journal.slice.amnit-met"

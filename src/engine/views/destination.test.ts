@@ -38,9 +38,9 @@ describe('deriveDestination', () => {
       capacity: 20,
       knownRoutes: ['route.ugarit-cyprus'],
     })
-    expect(deriveDestination(learned, 'dest.ugarit', index)?.routes.map((route) => route.id)).toEqual([
-      'route.ugarit-cyprus',
-    ])
+    expect(
+      deriveDestination(learned, 'dest.ugarit', index)?.routes.map((route) => route.id),
+    ).toEqual(['route.ugarit-cyprus'])
   })
 
   it('explains an active state instead of leaving a bare tag', () => {

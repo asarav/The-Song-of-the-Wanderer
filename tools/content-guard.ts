@@ -81,10 +81,7 @@ export function fingerprintAll(index: ContentIndex): Record<string, string> {
 }
 
 /** The predicate. The CLI and the broken-fixture test both run this function. */
-export function guardProblems(
-  current: Record<string, string>,
-  lock: LockFile,
-): string[] {
+export function guardProblems(current: Record<string, string>, lock: LockFile): string[] {
   const added = Object.keys(current).filter((id) => !lock.dialogues[id])
   const removed = Object.keys(lock.dialogues).filter((id) => !current[id])
   const changed = Object.keys(current).filter(

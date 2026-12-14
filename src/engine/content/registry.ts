@@ -11,6 +11,7 @@
 import { parseCondition } from '../dsl'
 import { parseEffects } from '../dsl'
 import type { Condition, DslContent } from '../dsl'
+import type { CrimeEntity } from '../crime'
 import { phaseAt, seasonAt } from '../time'
 import {
   ENTITY_SCHEMAS,
@@ -37,6 +38,11 @@ import {
   type CurrencyDef,
   type RegionalEconomyDef,
   type ContractDef,
+  type ConflictEntity,
+  type WildPlaceEntity,
+  type HonorEntry,
+  type CollapseEntity,
+  type EpiloguePowerEntity,
   type AfflictionDef,
   type JournalDef,
   type LanguageDef,
@@ -98,6 +104,12 @@ export interface ContentIndex {
   currencies: Map<string, CurrencyDef>
   economies: Map<string, RegionalEconomyDef>
   contracts: Map<string, ContractDef>
+  conflicts: Map<string, ConflictEntity>
+  wilds: Map<string, WildPlaceEntity>
+  honors: Map<string, HonorEntry>
+  collapses: Map<string, CollapseEntity>
+  epiloguePowers: Map<string, EpiloguePowerEntity>
+  crimes: Map<string, CrimeEntity>
   afflictions: Map<string, AfflictionDef>
   characters: Map<string, CharacterDef>
   arcs: Map<string, ArcDef>
@@ -145,6 +157,12 @@ const SINGULAR: Record<EntityFolder, string> = {
   currencies: 'currency',
   economies: 'regional economy',
   contracts: 'contract',
+  conflicts: 'conflict',
+  wilds: 'wild place',
+  honors: 'honor',
+  collapses: 'collapse',
+  epiloguePowers: 'epilogue power',
+  crimes: 'crime',
   afflictions: 'affliction',
   characters: 'character',
   arcs: 'arc',
@@ -184,6 +202,12 @@ export function emptyContentIndex(): ContentIndex {
     currencies: new Map(),
     economies: new Map(),
     contracts: new Map(),
+    conflicts: new Map(),
+    wilds: new Map(),
+    honors: new Map(),
+    collapses: new Map(),
+    epiloguePowers: new Map(),
+    crimes: new Map(),
     afflictions: new Map(),
     characters: new Map(),
     arcs: new Map(),
@@ -240,7 +264,12 @@ function requireHolder(
   field: string,
 ): void {
   if (!holder || holder.kind === 'player') return
-  const folder = holder.kind === 'character' ? 'characters' : holder.kind === 'faction' ? 'factions' : 'destinations'
+  const folder =
+    holder.kind === 'character'
+      ? 'characters'
+      : holder.kind === 'faction'
+        ? 'factions'
+        : 'destinations'
   requireRef(index, issues, folder, holder.id ?? '', path, field)
 }
 
@@ -275,7 +304,7 @@ function checkConditionsAndEffects(
 
   if (folder === 'routes') {
     const route = entity as RouteDef
-    for (const field of ['requirements', 'closedWhen'] as const) {
+    for (const field of ['closedWhen'] as const) {
       const condition = route[field]
       if (!condition) continue
       const parsed = parseCondition(condition)
@@ -287,11 +316,13 @@ function checkConditionsAndEffects(
     for (const service of route.services ?? []) {
       if (service.cancelWhen) {
         const parsed = parseCondition(service.cancelWhen)
-        if (!parsed.ok) issue(issues, path, `services.${service.id}.cancelWhen: ${parsed.issues.join('; ')}`)
+        if (!parsed.ok)
+          issue(issues, path, `services.${service.id}.cancelWhen: ${parsed.issues.join('; ')}`)
       }
       if (service.delay) {
         const parsed = parseCondition(service.delay.when)
-        if (!parsed.ok) issue(issues, path, `services.${service.id}.delay.when: ${parsed.issues.join('; ')}`)
+        if (!parsed.ok)
+          issue(issues, path, `services.${service.id}.delay.when: ${parsed.issues.join('; ')}`)
       }
     }
   }
@@ -301,6 +332,24 @@ function checkConditionsAndEffects(
     if (codex.unlockedBy) {
       const parsed = parseCondition(codex.unlockedBy)
       if (!parsed.ok) issue(issues, path, `unlockedBy: ${parsed.issues.join('; ')}`)
+    }
+  }
+
+  if (folder === 'epiloguePowers') {
+    const power = entity as unknown as { effects?: unknown[] }
+    if (power.effects) {
+      const parsed = parseEffects(power.effects as never)
+      if (!parsed.ok) issue(issues, path, `effects: ${parsed.issues.join('; ')}`)
+    }
+  }
+
+  if (folder === 'crimes') {
+    const crime = entity as unknown as CrimeEntity
+    for (const field of ['when', 'witnessed'] as const) {
+      const condition = crime[field]
+      if (!condition) continue
+      const parsed = parseCondition(condition)
+      if (!parsed.ok) issue(issues, path, `${field}: ${parsed.issues.join('; ')}`)
     }
   }
 
@@ -362,11 +411,18 @@ function checkDialogue(
   // The counsel node is opened by an option the engine adds to the top of the
   // conversation, so it is an opening for reachability even though no choice points at it.
   if (dialogue.counsel) {
-
     if (!dialogue.nodes[dialogue.counsel.node]) {
       issue(issues, path, `counsel node "${dialogue.counsel.node}" does not exist`)
     } else {
       openings.push(dialogue.counsel.node)
+    }
+  }
+
+  // A generated road variant opens this scene at its own authored node, so every
+  // event that names it is an opening too.
+  for (const event of index.events.values()) {
+    if (event.scene === dialogue.id && event.sceneNode && dialogue.nodes[event.sceneNode]) {
+      openings.push(event.sceneNode)
     }
   }
 
@@ -620,10 +676,49 @@ export function buildContentIndex(packs: RawPack[]): BuildResult {
     }
   }
 
+  for (const [id, crime] of index.crimes) {
+    const path = `crimes/${id}`
+    if (!index.factions.has(crime.faction)) {
+      issue(issues, path, `faction references unknown faction "${crime.faction}"`)
+    }
+    for (const destination of crime.destinations ?? []) {
+      requireRef(index, issues, 'destinations', destination, path, 'destinations')
+    }
+    for (const place of crime.places ?? []) {
+      if (
+        ![...index.destinations.values()].some((destination) =>
+          destination.places.some((entry) => entry.id === place),
+        )
+      ) {
+        issue(issues, path, `places references unknown place "${place}"`)
+      }
+    }
+    for (const kind of crime.wilds ?? []) {
+      if (![...index.wilds.values()].some((wild) => wild.kind === kind)) {
+        issue(issues, path, `wilds names no ${kind} place`)
+      }
+    }
+    if (!index.conflicts.has(crime.response.encounter)) {
+      issue(issues, path, `response references unknown conflict "${crime.response.encounter}"`)
+    }
+    const rival = crime.response.rival
+    if (rival) {
+      if (!index.factions.has(rival)) {
+        issue(issues, path, `rival references unknown faction "${rival}"`)
+      } else if (rival === crime.faction) {
+        issue(issues, path, 'a crime cannot be its own rival')
+      }
+    }
+    for (const good of crime.payoff?.goods ?? []) {
+      requireRef(index, issues, 'goods', good.item, path, 'payoff goods')
+    }
+  }
+
   for (const [id, object] of index.objects) {
     const path = `objects/${id}`
     requireHolder(index, issues, object.holder, path, 'holder')
-    if (object.location) requireRef(index, issues, 'destinations', object.location, path, 'location')
+    if (object.location)
+      requireRef(index, issues, 'destinations', object.location, path, 'location')
   }
 
   for (const [id, good] of index.goods) {
@@ -716,7 +811,14 @@ export function buildContentIndex(packs: RawPack[]): BuildResult {
 
   for (const [id, contract] of index.contracts) {
     const path = `contracts/${id}`
-    requireRef(index, issues, contract.issuer.kind === 'faction' ? 'factions' : 'characters', contract.issuer.id, path, 'issuer')
+    requireRef(
+      index,
+      issues,
+      contract.issuer.kind === 'faction' ? 'factions' : 'characters',
+      contract.issuer.id,
+      path,
+      'issuer',
+    )
     requireRef(index, issues, 'destinations', contract.goal.destination, path, 'goal.destination')
     if ('goods' in contract.goal) {
       for (const good of contract.goal.goods) {
@@ -841,8 +943,7 @@ export function buildContentIndex(packs: RawPack[]): BuildResult {
     }
     const serviceIds = new Set<string>()
     for (const service of route.services ?? []) {
-      if (serviceIds.has(service.id))
-        issue(issues, path, `service "${service.id}" is listed twice`)
+      if (serviceIds.has(service.id)) issue(issues, path, `service "${service.id}" is listed twice`)
       serviceIds.add(service.id)
       const mode = modeById.get(service.mode)
       if (!mode) {
@@ -1003,12 +1104,14 @@ export function createDslContent(index: ContentIndex): DslContent {
     hasCharacter: (id) => index.characters.has(id),
     characterHome: (id) => index.characters.get(id)?.home,
     characterAllegiance: (id, kind) => {
-      const allegiance = index.characters
-        .get(id)
-        ?.allegiances?.find((entry) => entry.kind === kind)
+      const allegiance = index.characters.get(id)?.allegiances?.find((entry) => entry.kind === kind)
       return allegiance?.faction ?? allegiance?.household ?? allegiance?.character
     },
     routeExists: (id) => index.routes.has(id),
+    routeEnds: (id) => {
+      const route = index.routes.get(id)
+      return route ? { from: route.from, to: route.to } : undefined
+    },
     routeClosedWhen: (id) => index.routes.get(id)?.closedWhen as Condition | undefined,
     itemWeight: (id) => index.goods.get(id)?.weight ?? 1,
     goodFragile: (id) => index.goods.get(id)?.fragile === true,
@@ -1020,6 +1123,12 @@ export function createDslContent(index: ContentIndex): DslContent {
     languageExposure: (id) => index.languages.get(id)?.learning?.exposure ?? null,
     destinationLanguages: (id) => index.destinations.get(id)?.languages ?? [],
     contract: (id) => index.contracts.get(id),
+    conflict: (id) => index.conflicts.get(id),
+    wild: (id) => index.wilds.get(id),
+    honor: (id) => index.honors.get(id),
+    collapse: (region) => [...index.collapses.values()].find((entry) => entry.region === region),
+    power: (id) => index.epiloguePowers.get(id),
+    crime: (id) => index.crimes.get(id),
     hasObject: (id) => index.objects.has(id),
     objectInitial: (id) => {
       const object = index.objects.get(id)
@@ -1045,7 +1154,11 @@ function checkLanguageGraph(index: ContentIndex, issues: ContentIssue[]): void {
         .get(edge.language)
         ?.related?.find((candidate) => candidate.language === id)
       if (back && Math.abs(back.intelligibility - edge.intelligibility) > 0.01) {
-        issue(issues, path, `related ${edge.language} must state the same intelligibility both ways`)
+        issue(
+          issues,
+          path,
+          `related ${edge.language} must state the same intelligibility both ways`,
+        )
       }
     }
   }
@@ -1081,7 +1194,18 @@ function checkTimelineReferences(index: ContentIndex, issues: ContentIssue[]): v
   }
 
   for (const [id, season] of index.seasons) {
-    requireRef(index, issues, 'calendars', season.calendar, `seasons/${id}`, 'calendar')
+    const path = `seasons/${id}`
+    requireRef(index, issues, 'calendars', season.calendar, path, 'calendar')
+    const weatherIds = new Set<string>()
+    for (const weather of season.weather ?? []) {
+      if (weatherIds.has(weather.id)) {
+        issue(issues, path, `weather id "${weather.id}" is used twice in this season`)
+      }
+      weatherIds.add(weather.id)
+      for (const region of weather.regions ?? []) {
+        requireRef(index, issues, 'regions', region, path, 'weather.regions')
+      }
+    }
   }
 
   for (const [id, observance] of index.observances) {
@@ -1107,7 +1231,14 @@ function checkTimelineReferences(index: ContentIndex, issues: ContentIssue[]): v
 
   for (const [id, rumor] of index.rumors) {
     const path = `rumors/${id}`
-    requireRef(index, issues, rumor.aboutKind === 'event' ? 'events' : 'facts', rumor.about, path, 'about')
+    requireRef(
+      index,
+      issues,
+      rumor.aboutKind === 'event' ? 'events' : 'facts',
+      rumor.about,
+      path,
+      'about',
+    )
     for (const hop of rumor.hops)
       requireRef(index, issues, 'destinations', hop.destination, path, 'hops')
     if (rumor.sourceDestination)
@@ -1175,7 +1306,8 @@ function checkCultureGraph(index: ContentIndex, issues: ContentIssue[]): void {
       requireRef(index, issues, 'observances', observance, path, 'festivals')
     }
     for (const place of religion.sacredPlaces ?? []) {
-      if (!placeExists(index, place)) issue(issues, path, `sacredPlaces cites unknown place "${place}"`)
+      if (!placeExists(index, place))
+        issue(issues, path, `sacredPlaces cites unknown place "${place}"`)
     }
     for (const work of religion.texts ?? []) {
       requireRef(index, issues, 'works', work, path, 'texts')
@@ -1206,11 +1338,7 @@ function checkCultureGraph(index: ContentIndex, issues: ContentIssue[]): void {
     const religion = index.religions.get(cult.religion)
     for (const power of cult.powers) {
       if (religion && !religion.powers.some((entry) => entry.id === power)) {
-        issue(
-          issues,
-          path,
-          `power "${power}" does not belong to religion "${cult.religion}"`,
-        )
+        issue(issues, path, `power "${power}" does not belong to religion "${cult.religion}"`)
       }
     }
   }

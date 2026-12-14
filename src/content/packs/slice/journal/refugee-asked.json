@@ -9,7 +9,5 @@
     "sources": [],
     "notes": "The refugee thread's setup."
   },
-  "beatArt": [
-    "art.ugarit.sibtu"
-  ]
+  "beatArt": ["art.ugarit.sibtu"]
 }

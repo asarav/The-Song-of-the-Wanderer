@@ -10,7 +10,13 @@
  * passes a traveller carries.
  */
 
-import { createInitialState, DEFAULT_DIFFICULTY, STAMINA_MAX } from '../state'
+import {
+  createInitialState,
+  DEFAULT_DIFFICULTY,
+  HEALTH_MAX,
+  HONOR_START,
+  SUPPLY_START,
+} from '../state'
 import { seedStream } from '../rng'
 import type { GameState } from '../state'
 
@@ -92,7 +98,7 @@ function migrateV1ToV2(input: RawSave): RawSave {
  * v2 → v3.
  *
  * The traveller gained one light-survival track. A v2 run has no history of exertion,
- * so it opens at full stamina rather than at zero.
+ * so it opens at full health rather than at zero.
  */
 function migrateV2ToV3(input: RawSave): RawSave {
   const state = asRecord(input.state)
@@ -100,6 +106,11 @@ function migrateV2ToV3(input: RawSave): RawSave {
 
   const meta = asRecord(state.meta)
   const player = asRecord(state.player)
+  // v2 wrote the old reserve field. It is folded into Health here and removed, so a
+  // migrated save does not carry a second invisible number beside the visible track.
+  const rest = Object.fromEntries(
+    Object.entries(player ?? {}).filter(([field]) => field !== 'stamina'),
+  )
 
   return {
     ...input,
@@ -107,7 +118,7 @@ function migrateV2ToV3(input: RawSave): RawSave {
     state: {
       ...state,
       ...(meta ? { meta: { ...meta, saveVersion: 3 } } : {}),
-      ...(player ? { player: { ...player, stamina: STAMINA_MAX } } : {}),
+      ...(player ? { player: { ...rest, health: HEALTH_MAX } } : {}),
     },
   }
 }
@@ -156,9 +167,7 @@ function migrateV4ToV5(input: RawSave): RawSave {
     saveVersion: 5,
     state: {
       ...state,
-      ...(meta
-        ? { meta: { ...meta, saveVersion: 5, difficulty: DEFAULT_DIFFICULTY } }
-        : {}),
+      ...(meta ? { meta: { ...meta, saveVersion: 5, difficulty: DEFAULT_DIFFICULTY } } : {}),
     },
   }
 }
@@ -318,9 +327,7 @@ function migrateV8ToV9(input: RawSave): RawSave {
     state: {
       ...state,
       ...(meta ? { meta: { ...meta, saveVersion: 9 } } : {}),
-      ...(narrative
-        ? { narrative: { ...narrative, characterStates: migratedCharacters } }
-        : {}),
+      ...(narrative ? { narrative: { ...narrative, characterStates: migratedCharacters } } : {}),
     },
   }
 }
@@ -451,9 +458,7 @@ function migrateV13ToV14(input: RawSave): RawSave {
     state: {
       ...state,
       ...(meta ? { meta: { ...meta, saveVersion: 14 } } : {}),
-      ...(narrative
-        ? { narrative: { ...narrative, contracts: narrative.contracts ?? [] } }
-        : {}),
+      ...(narrative ? { narrative: { ...narrative, contracts: narrative.contracts ?? [] } } : {}),
     },
   }
 }
@@ -550,6 +555,209 @@ function migrateV16ToV17(input: RawSave): RawSave {
 }
 
 /** Keyed by the version it reads, so a lookup is one line and a new version one entry. */
+/**
+ * v17 → v18: Health, Food and Water.
+ *
+ * v17's reserve field is already the Health track under its old name. It carries over
+ * as Health. A v17 run never had supplies, so it opens with the authored starting days.
+ * The old key is removed rather than left beside the new one.
+ */
+function migrateV17ToV18(input: RawSave): RawSave {
+  const state = asRecord(input.state)
+  if (!state) return { ...input, saveVersion: 18 }
+
+  const meta = asRecord(state.meta)
+  const narrative = asRecord(state.narrative)
+  const journey = asRecord(narrative?.journey)
+  const player = asRecord(state.player) ?? {}
+  const {
+    stamina: legacyReserve,
+    health: storedHealth,
+    food: storedFood,
+    water: storedWater,
+    ...rest
+  } = player
+
+  return {
+    ...input,
+    saveVersion: 18,
+    state: {
+      ...state,
+      ...(meta ? { meta: { ...meta, saveVersion: 18 } } : {}),
+      player: {
+        ...rest,
+        health:
+          typeof storedHealth === 'number'
+            ? storedHealth
+            : typeof legacyReserve === 'number'
+              ? legacyReserve
+              : HEALTH_MAX,
+        food: typeof storedFood === 'number' ? storedFood : SUPPLY_START,
+        water: typeof storedWater === 'number' ? storedWater : SUPPLY_START,
+      },
+      ...(narrative && journey
+        ? {
+            narrative: {
+              ...narrative,
+              journey: {
+                ...journey,
+                legs: Array.isArray(journey.legs) ? journey.legs : [],
+                leg: typeof journey.leg === 'number' ? journey.leg : 0,
+              },
+            },
+          }
+        : {}),
+    },
+  }
+}
+
+/**
+ * v18 → v19: Honor, points of no return, scene values and the collapse.
+ *
+ * v18 had no honor axis, so a migrated run opens in the ordinary band. No thread
+ * carries a point of no return or a post-collapse fate, so none is written. The
+ * collapse has not happened, and an open scene has no values yet.
+ */
+/**
+ * The wild place is content (ADR-0061): an older save has none open and no wild
+ * scene was ever persisted, so the field starts null.
+ */
+/**
+ * Honor is one axis (ADR-0062): a caught deed may leave a witness, and a save before
+ * that consequence has none.
+ */
+/**
+ * The collapse is a reset (ADR-0063): an older save's collapse has no observables yet,
+ * so they start empty and nothing is lost twice.
+ */
+function migrateV22ToV23(input: RawSave): RawSave {
+  const state = (input.state ?? {}) as Record<string, unknown>
+  const narrative = (state.narrative ?? {}) as Record<string, unknown>
+  const collapse = narrative.collapse as Record<string, unknown> | null | undefined
+  if (!collapse) return { ...input, saveVersion: 23 }
+  return {
+    ...input,
+    saveVersion: 23,
+    state: {
+      ...state,
+      narrative: {
+        ...narrative,
+        collapse: {
+          closed: [],
+          opened: [],
+          scattered: [],
+          reformed: [],
+          lostSilver: 0,
+          lostGoods: [],
+          ...collapse,
+        },
+      },
+    },
+  }
+}
+
+function migrateV21ToV22(input: RawSave): RawSave {
+  const state = (input.state ?? {}) as Record<string, unknown>
+  const narrative = (state.narrative ?? {}) as Record<string, unknown>
+  return {
+    ...input,
+    saveVersion: 22,
+    state: { ...state, narrative: { ...narrative, witness: narrative.witness ?? null } },
+  }
+}
+
+function migrateV20ToV21(input: RawSave): RawSave {
+  const state = (input.state ?? {}) as Record<string, unknown>
+  const narrative = (state.narrative ?? {}) as Record<string, unknown>
+  return {
+    ...input,
+    saveVersion: 21,
+    state: { ...state, narrative: { ...narrative, wild: narrative.wild ?? null } },
+  }
+}
+
+function migrateV19ToV20(input: RawSave): RawSave {
+  const state = (input.state ?? {}) as Record<string, unknown>
+  const narrative = (state.narrative ?? {}) as Record<string, unknown>
+  return {
+    ...input,
+    saveVersion: 20,
+    state: { ...state, narrative: { ...narrative, conflict: null } },
+  } as RawSave
+}
+
+function migrateV18ToV19(input: RawSave): RawSave {
+  const state = asRecord(input.state)
+  if (!state) return { ...input, saveVersion: 19 }
+
+  const meta = asRecord(state.meta)
+  const player = asRecord(state.player) ?? {}
+  const narrative = asRecord(state.narrative) ?? {}
+  const pending = asRecord(narrative.pending)
+
+  return {
+    ...input,
+    saveVersion: 19,
+    state: {
+      ...state,
+      ...(meta ? { meta: { ...meta, saveVersion: 19 } } : {}),
+      player: {
+        ...player,
+        honor: typeof player.honor === 'number' ? player.honor : HONOR_START,
+      },
+      narrative: {
+        ...narrative,
+        collapse: narrative.collapse ?? null,
+        ...(pending ? { pending: { ...pending, vars: asRecord(pending.vars) ?? {} } } : {}),
+      },
+    },
+  }
+}
+
+function migrateV23ToV24(input: RawSave): RawSave {
+  const state = (input.state ?? {}) as Record<string, unknown>
+  const narrative = (state.narrative ?? {}) as Record<string, unknown>
+  if (narrative.power !== undefined) return { ...input, saveVersion: 24 }
+  return {
+    ...input,
+    saveVersion: 24,
+    state: { ...state, narrative: { ...narrative, power: null } },
+  }
+}
+
+/**
+ * v24 → v25.
+ *
+ * Before v25 the Thread map showed every arc that had a runtime, including arcs the
+ * director opened offscreen. Mark those existing arc states known so loading an older
+ * save keeps the rows the player could already see. New v25 saves start with an empty
+ * flag and gain it only when a beat is presented.
+ */
+function migrateV24ToV25(input: RawSave): RawSave {
+  const state = asRecord(input.state) ?? {}
+  const narrative = asRecord(state.narrative) ?? {}
+  const arcStates = asRecord(narrative.arcStates) ?? {}
+  const meta = asRecord(state.meta)
+  const migratedArcs = Object.fromEntries(
+    Object.entries(arcStates).map(([id, value]) => {
+      const runtime = asRecord(value)
+      if (!runtime) return [id, value]
+      const flags = asRecord(runtime.flags) ?? {}
+      return [id, { ...runtime, flags: { ...flags, 'thread.known': true } }]
+    }),
+  )
+
+  return {
+    ...input,
+    saveVersion: 25,
+    state: {
+      ...state,
+      ...(meta ? { meta: { ...meta, saveVersion: 25 } } : {}),
+      narrative: { ...narrative, arcStates: migratedArcs },
+    },
+  }
+}
+
 export const MIGRATIONS: Record<number, Migration> = {
   0: { from: 0, to: 1, migrate: migrateV0ToV1 },
   1: { from: 1, to: 2, migrate: migrateV1ToV2 },
@@ -568,6 +776,14 @@ export const MIGRATIONS: Record<number, Migration> = {
   14: { from: 14, to: 15, migrate: migrateV14ToV15 },
   15: { from: 15, to: 16, migrate: migrateV15ToV16 },
   16: { from: 16, to: 17, migrate: migrateV16ToV17 },
+  17: { from: 17, to: 18, migrate: migrateV17ToV18 },
+  18: { from: 18, to: 19, migrate: migrateV18ToV19 },
+  19: { from: 19, to: 20, migrate: migrateV19ToV20 },
+  20: { from: 20, to: 21, migrate: migrateV20ToV21 },
+  21: { from: 21, to: 22, migrate: migrateV21ToV22 },
+  22: { from: 22, to: 23, migrate: migrateV22ToV23 },
+  23: { from: 23, to: 24, migrate: migrateV23ToV24 },
+  24: { from: 24, to: 25, migrate: migrateV24ToV25 },
 }
 
 /**

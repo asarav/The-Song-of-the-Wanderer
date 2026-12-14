@@ -1,0 +1,29 @@
+{
+  "id": "evt.act1.cyprus.evening-again",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The cold forge",
+  "description": "The kiln is out and the yard is quiet. Someone is still sorting slag by touch, and the pile is smaller than it was that morning.",
+  "scope": {
+    "destinations": ["dest.cyprus"]
+  },
+  "conditions": {
+    "all": [{ "flag": "act1.activity.cyprus.night-kiln" }]
+  },
+  "priority": 9,
+  "major": false,
+  "cooldownDays": 7,
+  "pool": "evening",
+  "tags": ["act1", "cyprus", "evening"],
+  "effects": [
+    {
+      "flag": "act1.activity.cyprus.evening-again"
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["Late Cypriot copper working, general"],
+    "notes": "A second evening beat for Cyprus; the slag sorting is invented for play."
+  }
+}

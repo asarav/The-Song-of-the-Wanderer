@@ -1,5 +1,6 @@
 import { readdir, readFile } from 'node:fs/promises'
 import { runScenario } from '../src/engine/testing/scenario'
+import { dialogueOpenings } from './lib/reach-openings'
 import { loadContent, SCENARIO_ROOT } from './simulate'
 
 interface Producer {
@@ -65,12 +66,19 @@ for (const dialogue of index.dialogues.values()) {
 for (const event of index.events.values()) {
   effectsOf(event.effects, `event:${event.id}`, event.conditions)
 }
+// A contract's acceptance grants its pass, objects and flags; the reach tool must read
+// that producer or a pass the contract really grants reads as dead.
+for (const contract of index.contracts.values()) {
+  effectsOf(contract.onAccept, `contract:${contract.id}:accept`, undefined)
+}
 
 const files = (await readdir(SCENARIO_ROOT)).filter((file) => file.endsWith('.json'))
 const visited = new Set<string>()
 const taken = new Set<string>()
 for (const file of files) {
-  const scenario = JSON.parse(await readFile(`${SCENARIO_ROOT}/${file}`, 'utf8')) as Parameters<typeof runScenario>[0]
+  const scenario = JSON.parse(await readFile(`${SCENARIO_ROOT}/${file}`, 'utf8')) as Parameters<
+    typeof runScenario
+  >[0]
   for (const command of scenario.commands) {
     if ('type' in command && command.type === 'chooseChoice') {
       taken.add(`${command.dialogue ?? ''}:${command.node ?? ''}:${command.choiceId}`)
@@ -101,7 +109,11 @@ function producer(key: string, seen: Set<string>, forbidden: Set<string>): Reaso
   return last ?? `${key} is only produced by a cycle`
 }
 
-function missing(condition: unknown, seen: Set<string> = new Set(), forbidden: Set<string> = new Set()): Reason {
+function missing(
+  condition: unknown,
+  seen: Set<string> = new Set(),
+  forbidden: Set<string> = new Set(),
+): Reason {
   if (!condition || typeof condition !== 'object') return null
   const atom = condition as Record<string, unknown>
   if (Array.isArray(atom.all)) {
@@ -117,9 +129,11 @@ function missing(condition: unknown, seen: Set<string> = new Set(), forbidden: S
   }
   if ('not' in atom) return null
   if (typeof atom.flag === 'string') return producer(`flag:${atom.flag}`, seen, forbidden)
-  if (typeof atom.promiseOpen === 'string') return producer(`promise:${atom.promiseOpen}`, seen, forbidden)
+  if (typeof atom.promiseOpen === 'string')
+    return producer(`promise:${atom.promiseOpen}`, seen, forbidden)
   if (typeof atom.hasPass === 'string') return producer(`pass:${atom.hasPass}`, seen, forbidden)
-  if (typeof atom.hasJournalEntry === 'string') return producer(`journal:${atom.hasJournalEntry}`, seen, forbidden)
+  if (typeof atom.hasJournalEntry === 'string')
+    return producer(`journal:${atom.hasJournalEntry}`, seen, forbidden)
   if (typeof atom.hasKnack === 'string') return producer(`knack:${atom.hasKnack}`, seen, forbidden)
   if (typeof atom.contractStatus === 'object' && atom.contractStatus) {
     const status = (atom.contractStatus as { status?: string }).status
@@ -131,18 +145,26 @@ function missing(condition: unknown, seen: Set<string> = new Set(), forbidden: S
     const id = (atom.itemAtLeast as { item: string }).item
     return index.goods.has(id) || index.objects.has(id) ? null : `item ${id} absent`
   }
-  if (typeof atom.holdsObject === 'string') return index.objects.has(atom.holdsObject) ? null : `object ${atom.holdsObject} absent`
+  if (typeof atom.holdsObject === 'string')
+    return index.objects.has(atom.holdsObject) ? null : `object ${atom.holdsObject} absent`
   if (typeof atom.languageAtLeast === 'object' && atom.languageAtLeast) {
     const id = (atom.languageAtLeast as { language: string }).language
     return index.languages.has(id) ? null : `language ${id} absent`
   }
-  if (typeof atom.characterAlive === 'string') return index.characters.has(atom.characterAlive) ? null : `character ${atom.characterAlive} absent`
+  if (typeof atom.characterAlive === 'string')
+    return index.characters.has(atom.characterAlive)
+      ? null
+      : `character ${atom.characterAlive} absent`
   if (typeof atom.characterAt === 'object' && atom.characterAt) {
     const id = (atom.characterAt as { character: string }).character
     return index.characters.has(id) ? null : `character ${id} absent`
   }
-  if (typeof atom.routeOpen === 'string') return index.routes.has(atom.routeOpen) ? null : `route ${atom.routeOpen} absent`
-  if (typeof atom.knowsFact === 'string') return index.facts.has(atom.knowsFact) || index.rumors.has(atom.knowsFact) ? null : `fact ${atom.knowsFact} absent`
+  if (typeof atom.routeOpen === 'string')
+    return index.routes.has(atom.routeOpen) ? null : `route ${atom.routeOpen} absent`
+  if (typeof atom.knowsFact === 'string')
+    return index.facts.has(atom.knowsFact) || index.rumors.has(atom.knowsFact)
+      ? null
+      : `fact ${atom.knowsFact} absent`
   if (typeof atom.factionStanding === 'object' && atom.factionStanding) {
     const id = (atom.factionStanding as { faction: string }).faction
     return index.factions.has(id) ? null : `faction ${id} absent`
@@ -151,13 +173,16 @@ function missing(condition: unknown, seen: Set<string> = new Set(), forbidden: S
     const id = (atom.knownAs as { region: string }).region
     return index.regions.has(id) ? null : `region ${id} absent`
   }
-  if (typeof atom.season === 'string') return index.seasons.has(atom.season) ? null : `season ${atom.season} absent`
+  if (typeof atom.season === 'string')
+    return index.seasons.has(atom.season) ? null : `season ${atom.season} absent`
   if (typeof atom.regionPhase === 'object' && atom.regionPhase) {
     const id = (atom.regionPhase as { phase: string }).phase
     return index.phases.has(id) ? null : `phase ${id} absent`
   }
-  if (typeof atom.workKnown === 'string') return index.works.has(atom.workKnown) ? null : `work ${atom.workKnown} absent`
-  if (typeof atom.cultureKnown === 'string') return index.cultures.has(atom.cultureKnown) ? null : `culture ${atom.cultureKnown} absent`
+  if (typeof atom.workKnown === 'string')
+    return index.works.has(atom.workKnown) ? null : `work ${atom.workKnown} absent`
+  if (typeof atom.cultureKnown === 'string')
+    return index.cultures.has(atom.cultureKnown) ? null : `culture ${atom.cultureKnown} absent`
   if (typeof atom.obligationOpen === 'object' && atom.obligationOpen) {
     const id = (atom.obligationOpen as { id?: string }).id
     return id ? producer(`obligation:${id}`, seen, forbidden) : null
@@ -168,7 +193,10 @@ function missing(condition: unknown, seen: Set<string> = new Set(), forbidden: S
 function forbiddenKeys(condition: unknown, out: Set<string> = new Set()): Set<string> {
   if (!condition || typeof condition !== 'object') return out
   const atom = condition as Record<string, unknown>
-  if (Array.isArray(atom.all)) { for (const part of atom.all) forbiddenKeys(part, out); return out }
+  if (Array.isArray(atom.all)) {
+    for (const part of atom.all) forbiddenKeys(part, out)
+    return out
+  }
   if ('not' in atom) {
     const inner = atom.not as Record<string, unknown> | undefined
     if (inner) {
@@ -190,11 +218,10 @@ const rows: {
   choices: string[]
 }[] = []
 for (const dialogue of index.dialogues.values()) {
+  // The same opening rule the registry uses, so a variant node a player can meet is not
+  // reported as dead content.
   const nodeReachable = new Set<string>()
-  const stack = [dialogue.start, dialogue.counsel?.node].filter(
-    (node): node is string => typeof node === 'string',
-  )
-  for (const entry of dialogue.entries ?? []) stack.push(entry.node)
+  const stack = dialogueOpenings(dialogue, index.events.values())
   while (stack.length > 0) {
     const nodeId = stack.pop()
     if (!nodeId || nodeReachable.has(nodeId)) continue
@@ -231,8 +258,12 @@ for (const dialogue of index.dialogues.values()) {
 rows.sort((a, b) => b.reachable - a.reachable || b.raw - a.raw)
 const list = process.argv.includes('--list')
 for (const row of rows) {
-  console.log(`${String(row.reachable).padStart(3)} reachable / ${String(row.raw).padStart(3)} raw  ${row.id}`)
+  console.log(
+    `${String(row.reachable).padStart(3)} reachable / ${String(row.raw).padStart(3)} raw  ${row.id}`,
+  )
   for (const line of row.dead) console.log(`      DEAD ${line}`)
   if (list) for (const line of row.choices) console.log(`      ${line}`)
 }
-console.log(`TOTAL ${rows.reduce((n, r) => n + r.reachable, 0)} reachable / ${rows.reduce((n, r) => n + r.raw, 0)} raw`)
+console.log(
+  `TOTAL ${rows.reduce((n, r) => n + r.reachable, 0)} reachable / ${rows.reduce((n, r) => n + r.raw, 0)} raw`,
+)

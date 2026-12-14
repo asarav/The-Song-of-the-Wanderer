@@ -1,0 +1,154 @@
+{
+  "id": "route.ugarit-byblos",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "The coastal road",
+  "kind": "road",
+  "from": "dest.ugarit",
+  "to": "dest.byblos",
+  "risk": "low",
+  "distance": 22,
+  "segments": [
+    {
+      "id": "leg.ugarit-south-road",
+      "name": "The shore road",
+      "kind": "road",
+      "days": 2,
+      "notes": "South along the shore behind the dunes, with the sea on one hand and the orchard walls on the other."
+    },
+    {
+      "id": "leg.byblos-approach-road",
+      "name": "The cedar gate",
+      "kind": "road",
+      "days": 2,
+      "notes": "The road climbs to the tell; cedar stacks and the smell of pitch announce the town before its wall does."
+    }
+  ],
+  "modes": [
+    {
+      "id": "mode.caravan",
+      "name": "Caravan",
+      "days": 5,
+      "pace": 4.5,
+      "baseCost": 6,
+      "capacity": 20,
+      "exertion": 2,
+      "hazardModifier": 0,
+      "description": "Join a donkey caravan on the shore road. Slow, dusty, and scheduled by the water jars.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
+    },
+    {
+      "id": "mode.own-pace",
+      "name": "On your own pace",
+      "days": 8,
+      "pace": 3.1,
+      "baseCost": 2,
+      "capacity": 12,
+      "exertion": 3,
+      "hazardModifier": 0,
+      "description": "Walk it yourself. The road is open and the villages are close, but the days are yours to spend.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
+    },
+    {
+      "id": "mode.horse",
+      "name": "Horse",
+      "days": 4,
+      "pace": 6,
+      "baseCost": 9,
+      "capacity": 8,
+      "exertion": 2,
+      "hazardModifier": 2,
+      "description": "A hired horse and a boy to bring it back. Fast, and the beast needs water before you do.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
+    }
+  ],
+  "services": [
+    {
+      "id": "service.ugarit.byblos-caravan",
+      "name": "The shore caravan",
+      "mode": "mode.caravan",
+      "owner": {
+        "kind": "faction",
+        "id": "faction.ugarit.merchants"
+      },
+      "capacity": 20,
+      "fare": 6,
+      "every": 1,
+      "offset": 0,
+      "description": "The merchant house's shore caravan leaves the land gate at first light with jars, cloth and a place for a traveler."
+    }
+  ],
+  "encounters": [
+    {
+      "event": "evt.road.people.mule-train",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.people.driver-parcel",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.water.dry-well",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.toll.gate-clerk",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.ambush.rockslide",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.departure.sea-short",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.departure.sea-long",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.departure.road-short",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.departure.road-long",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.people.passing-messenger",
+      "weight": 0.06
+    }
+  ],
+  "encountersPerJourney": {
+    "min": 1,
+    "max": 2
+  },
+  "provenance": {
+    "confidence": "strongly-supported",
+    "sources": ["Late Bronze Age Levantine coastal road, general"],
+    "notes": "A coast road between Ugarit and Byblos is strongly supported in general terms; the distance, modes and fares are game abstraction."
+  },
+  "waypoints": [
+    {
+      "id": "way.ugarit-byblos.shore-well",
+      "name": "The shore well",
+      "kind": "calm",
+      "afterDays": 2,
+      "geo": {
+        "lon": 35.72,
+        "lat": 34.86
+      },
+      "description": "A well and a fig tree where the road bends inland, with room for a word and a change of watch."
+    }
+  ]
+}

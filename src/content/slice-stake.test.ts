@@ -71,7 +71,7 @@ describe('the first stake', () => {
     expect(offer?.text).toContain('three shekels')
     expect(offer?.text).toContain('name')
     expect(offer?.text).toContain('read the measure')
-    expect(offer?.text).toContain('fifth day')
+    expect(offer?.text).toContain('five days after you take it up')
   })
 
   it('allows refusal without opening a contract', () => {
@@ -93,7 +93,7 @@ describe('the first stake', () => {
 
     const deferred = index.dialogues.get('dlg.ugarit.amnit.meeting')?.nodes['grain-share-deferred']
     expect(deferred?.text).toContain('Three shekels')
-    expect(deferred?.text).toContain('fifth day')
+    expect(deferred?.text).toContain('five days')
     expect(deferred?.text).toContain('tally closes')
 
     expect(startDialogue(ctx, 'dlg.ugarit.amnit.meeting')).toBeNull()
@@ -122,9 +122,7 @@ describe('the first stake', () => {
     choose(ctx, 'grain-share-name')
     expect(ctx.state.player.money).toBe(10)
     expect(contract(ctx)?.status).toBe('open')
-    expect(
-      ctx.state.narrative.relationships['char.ugarit.amnit']?.trust ?? 0,
-    ).toBe(1)
+    expect(ctx.state.narrative.relationships['char.ugarit.amnit']?.trust ?? 0).toBe(1)
   })
 
   it('takes the reading route only with Ugaritic, and teaches a little more', () => {

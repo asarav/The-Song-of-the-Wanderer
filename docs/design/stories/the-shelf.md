@@ -18,6 +18,10 @@ Before he does, the blade goes on the yard's shelf with a cup of oil. Ada's daug
 to carry it. The player can give oil, hold the blade, or ask who promised it; whatever
 happens, the girl carries the blade and Ada lets her.
 
+## Human want and values
+
+Ada wants the promise to the goddess kept without giving up work worth giving, and she will not be pushed by a man's convenience. The value is craft honesty against a promise used as pressure.
+
 ## Reader
 
 Assume no knowledge of votives, household shrines or oil offerings. The story must teach:

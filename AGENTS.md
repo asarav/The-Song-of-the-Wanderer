@@ -5,6 +5,8 @@ set in the Late Bronze Age. It is a text-and-illustration game: no 3D, no open-w
 combat, no live AI-generated story content.
 
 Read this file, then `docs/STATUS.md`, then the active milestone in `docs/milestones/`.
+Read `docs/DIRECTION.md` before touching the map, travel or screens: the map is the
+cockpit, travel is generated, and the Port/Place pages and fixed checkpoint are retired.
 Do not read the whole specification. It is 2,000 lines; grep the section you need.
 
 ---
@@ -46,12 +48,27 @@ Do not read the whole specification. It is 2,000 lines; grep the section you nee
 
 ---
 
+## Current state
+
+- **Active milestone:** M10 — Egypt and the Nile, beginning at M10-T01 (geography).
+  M9i is closed: T01–T06 landed, including the commit that made `HEAD` the program the gate
+  tests. M9d–M9h are also closed.
+- **Direction:** map cockpit at two depths; generated travel from twelve archetypes and
+  thirty-six variants across nine route decks; no Port page, Place page, required
+  checkpoint, route requirement or fixed waypoint event; patrol and scripted trouble
+  follow their authored placement rules.
+- **Health:** `pnpm check` passes **49/49** gates. The exact test count, coverage
+  floors, bundle size, accessibility totals and current audit results are in
+  `docs/STATUS.md`; this file does not repeat them, so they cannot drift here.
+
+---
+
 ## Session protocol
 
 **Start**
 
-1. Read `docs/STATUS.md` (≤150 lines: phase, active task, next tasks, blockers).
-2. Open the active milestone file, e.g. `docs/milestones/M5-world-timeline.md`.
+1. Read the top of `docs/STATUS.md` (phase, active task, health, blockers).
+2. Open the active milestone file, currently `docs/milestones/M10-egypt.md`.
 3. Read only the docs that task touches:
    - engine / state / saves → `docs/ARCHITECTURE.md`, `docs/DATA_MODEL.md` §1–4, §14
    - time/events/rumors → `docs/WORLD_MODEL.md`, `docs/DATA_MODEL.md` §7, §13
@@ -61,17 +78,27 @@ Do not read the whole specification. It is 2,000 lines; grep the section you nee
    - tools/QA → `docs/TOOLING.md`
    - content → `docs/CONTENT.md`; history → `docs/HISTORY.md`
    - assets/visuals → `docs/ASSETS.md`
+   - **skills** → load the matching one from `.agents/skills/` before editing: `docs/TOOLING.md`
+     §1.2 maps each area to its trigger, and the skill carries the rules and pitfalls that area
+     has already paid for. `pnpm task:brief` prints where this list is.
 4. Claim exactly one task by writing it into `STATUS.md` under _Active task_.
 
 **Work**
 
 - One task per session unless the task is trivial and adjacent.
 - Keep engine changes test-first. Keep content changes lint-clean.
-- Commit per task: `M2-T04: resolve travel encounters through the event pipeline`.
+- **Inner loop.** After a small edit run `pnpm check:fast` (typecheck, lint, content
+  lint, continuity, locale) and `pnpm test:changed` (`vitest run --changed HEAD`).
+  `pnpm affected --run` maps the dirty tree to the checks it needs. These shorten the
+  loop; they do not replace the full gate.
+- **Full loop.** Before handing off, run `pnpm check`. It runs all 49 gates, including
+  the 1280/768 UI measurement. `pnpm check -- --sequential` is the diagnostic mode.
+- Commit only when the user or the task authorizes it; otherwise leave the tree for
+  review.
 
 **Finish**
 
-1. Run `pnpm check`.
+1. Run `pnpm check`; the fast tier alone is not a handoff.
 2. Tick the acceptance criteria in the milestone file.
 3. Rewrite `STATUS.md` (not append): completed, active, next 3, blockers, health.
 4. Append one entry to `docs/WORKLOG.md`.
@@ -89,13 +116,13 @@ A new agent needs one instruction: _"Read `AGENTS.md` and continue from
 ```
 docs/                 plan, status, architecture, data model, assets, world/narrative/tooling rules
 .agents/              canonical cross-harness skills and agents
-.claude/, .cline/, ... mirrored harness skill/agent directories (synced)
+.claude/, .cline/, .freebuff/, ... mirrored harness skill/agent directories (synced)
 docs/design/          distilled design decisions (read these instead of the spec)
 docs/milestones/      one file per milestone with task IDs and acceptance criteria
 docs/templates/       dossier, region timeline, character, arc, event, route templates
 src/engine/           pure deterministic simulation (no UI)
 src/content/          authored JSON packs
-src/ui/               React screens (greybox until M4)
+src/ui/               React screens: map cockpit and reading, scene and dedicated ledgers
 src/store/            Zustand adapters that dispatch commands into the engine
 src/studio/           dev inspector (from M8)
 tools/                linters, simulators, generators, save tools
@@ -106,14 +133,28 @@ tools/                linters, simulators, generators, save tools
 ## Commands
 
 ```
-pnpm dev           # run the app
-pnpm check         # typecheck + lint + tests + every content gate (bounded parallel)
-pnpm test          # vitest
-pnpm content:lint  # validate authored content
+pnpm dev            # run the app
+pnpm check          # all 49 gates: typecheck, lint, the suite with per-module floors, the floor registry, content and current audits
+pnpm check:fast     # small-edit tier: typecheck, lint, content:lint, continuity, locale
+pnpm check:dev      # inner loop: check:fast plus the suite without coverage (~31 s)
+pnpm test:changed   # vitest, only tests affected by the edited files
+pnpm affected --run # changed files → the checks that own them
+pnpm test           # full vitest suite
+pnpm test:coverage  # suite with v8 coverage over src/engine, then the per-module floor check
+pnpm coverage:floors # regenerate tools/coverage-thresholds.json from the last coverage run
+pnpm coverage:registry # fail if any engine file has no floor, or the floors list a file that is gone
+pnpm deps:audit     # pnpm audit; on demand, needs the network (not part of the gate)
+pnpm content:lint   # validate authored content
 pnpm model:check   # wants, scene contracts, choice ids, callbacks, ties, terminal flags
 pnpm prose:lint    # POV, anachronism, beat length, voice ceilings, probe-only nodes
 pnpm price:check   # every named price matches a money effect, or is allowlisted
 pnpm content:guard # mechanics fingerprint; use --update --reason when mechanics change
+pnpm stranded:audit         # destination × health/purse/supplies × 33 holds × season/phase day: no legal way forward
+pnpm honor:audit            # honor deeds, gates and their authored escapes
+pnpm collapse:audit         # the authored reset: roads, losses, fates, replay
+pnpm power:budget          # one authored epilogue act, once, at a visible cost
+pnpm crime:audit           # crime, witnesses, honor, standing, guard response and run-end
+pnpm wild:check             # wild places: shapes, refs, determinism, pinned tables
 pnpm factory -- new ambient ambient.levant.day.market  # dry run; add --write
 pnpm factory -- variants ambient-example --count 4 --seed harbor
 pnpm factory -- audit       # variation coverage and missing families
@@ -127,18 +168,27 @@ pnpm card:sync              # render cards from docs/design/cards/cards.json
 pnpm card:check             # cards against node ids and the effects answers carry
 pnpm clarity:audit          # the seven clarity rules, warning-first
 pnpm room:brief <id>        # budgeted brief for a story or a scene
-pnpm bench:snapshot | diff | check  # the twelve approved pages
+pnpm bench:snapshot | diff | check  # the current approved pages
 pnpm playtest:review -- --persona helper  # deterministic pre-pass for a playtest
+
+# Current direction audits
+pnpm map:accuracy    # projection, place marks, terrain, water, fog grid
+pnpm road:audit      # generated decks, draw bounds, patrol and scripted placement
+pnpm explore:audit   # fogged-point travel, cancellation and authored landfall
+pnpm guardrail-audit # every gate belongs to the current direction
+pnpm ui:check        # live 1280/768 layout budgets and map cards
 ```
 
 `pnpm check -- --sequential` runs the same gates one at a time when diagnosing a failure.
+`pnpm check:fast` and `pnpm test:changed` are the development loop; `pnpm check` is the
+handoff gate.
 
 Session start: `pnpm task:brief`. Look something up with `pnpm ask`, `pnpm entity`,
 `pnpm flag` or `pnpm impact` instead of re-reading the tree. Rewrite one graph with
 `pnpm content:workbench <id>` and read it with `pnpm manuscript`.
 
-From M1: `pnpm simulate`, `pnpm save:inspect`, `pnpm save:migrate`.
-From M8: `pnpm studio`, `pnpm content:coverage`, `pnpm content:continuity`,
+Simulation and inspection: `pnpm simulate`, `pnpm save:inspect`, `pnpm save:migrate`,
+`pnpm studio`, `pnpm content:coverage`, `pnpm content:continuity`,
 `pnpm simulate:long`, `pnpm simulate:personas`, `pnpm new:*`.
 Full catalog: `docs/TOOLING.md`.
 
@@ -147,7 +197,7 @@ Full catalog: `docs/TOOLING.md`.
 ## Definition of done
 
 - [ ] Acceptance criteria in the milestone file are met.
-- [ ] `pnpm check` is green; new checks are part of the gate.
+- [ ] `pnpm check` is green (not only `check:fast`); new checks are part of the gate.
 - [ ] New engine behavior has a unit or scenario test.
 - [ ] New historical content has provenance and, where needed, a dossier entry.
 - [ ] New data has a definition, state/view/knowledge plan, and coverage entry.
@@ -165,7 +215,9 @@ Full catalog: `docs/TOOLING.md`.
 - Keep `STATUS.md` short. It is a cache, not a history. History goes in `WORKLOG.md`.
 - Do not restate the plan in conversation; link to `docs/PLAN.md` and milestone files.
 - When a task needs more than ~1,500 lines of reading, split the task.
-- At M8+, use the studio to inspect state and graphs instead of tracing code by hand.
+- Use the studio to inspect state and graphs instead of tracing code by hand.
+- Start at `docs/DIRECTION.md` for the current product; historical milestone files and
+  ADRs remain history, not current instructions.
 
 ## Escalation
 

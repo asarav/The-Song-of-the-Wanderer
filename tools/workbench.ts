@@ -33,7 +33,9 @@ async function main(): Promise<void> {
   process.stdout.write(`speaker  ${speaker?.name ?? '(none)'} (${dialogue.speaker ?? '-'})\n`)
   process.stdout.write(`start    ${dialogue.start}\n`)
   process.stdout.write(`entries  ${(dialogue.entries ?? []).length}\n`)
-  process.stdout.write(`scene    ${dialogue.scene ? JSON.stringify(dialogue.scene) : '(missing)'}\n\n`)
+  process.stdout.write(
+    `scene    ${dialogue.scene ? JSON.stringify(dialogue.scene) : '(missing)'}\n\n`,
+  )
 
   for (const [nodeId, node] of Object.entries(dialogue.nodes)) {
     process.stdout.write(`## ${nodeId}\n`)
@@ -42,7 +44,8 @@ async function main(): Promise<void> {
         `  [${choice.id ?? 'NO-ID'}] ${choice.intent ?? 'NO-INTENT'} -> ${choice.next ?? '(end)'}  ${choice.text}\n`,
       )
       if (choice.effects) process.stdout.write(`    effects: ${JSON.stringify(choice.effects)}\n`)
-      if (choice.conditions) process.stdout.write(`    when:    ${JSON.stringify(choice.conditions)}\n`)
+      if (choice.conditions)
+        process.stdout.write(`    when:    ${JSON.stringify(choice.conditions)}\n`)
     }
   }
 
@@ -70,9 +73,7 @@ async function main(): Promise<void> {
   process.stdout.write(`\n## prose\n`)
   if (lint.length === 0) process.stdout.write('  clean\n')
   for (const issue of lint) {
-    process.stdout.write(
-      `  ${issue.level} ${issue.node ?? '-'}: ${issue.message}\n`,
-    )
+    process.stdout.write(`  ${issue.level} ${issue.node ?? '-'}: ${issue.message}\n`)
   }
 
   process.stdout.write(`\n## guard\n`)

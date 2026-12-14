@@ -1,0 +1,44 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "dlg.ugarit.sibtu.refused",
+  "speaker": "char.ugarit.sibtu",
+  "start": "close",
+  "nodes": {
+    "close": {
+      "text": "The workshop is quiet. Sibtu works the loom with her back to the door, and the bolt of cloth is not on the shelf.",
+      "choices": [
+        {
+          "id": "carry-it",
+          "intent": "reveal",
+          "text": "Leave the yard to its quiet.",
+          "effects": [
+            {
+              "flag": "sibtu.arc-closed"
+            }
+          ],
+          "next": "after",
+          "outcome": "The shuttle stops when the door closes."
+        }
+      ],
+      "beatArt": ["art.ugarit.sibtu-refusal-lap"]
+    },
+    "after": {
+      "text": "The cloth was taken, and the workshop kept the woman but lost the work.",
+      "choices": [
+        {
+          "id": "let-the-day-close",
+          "intent": "reveal",
+          "text": "Let the day close.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.ugarit.sibtu-missing-table"]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Ending scene for an existing major; records the outcome in a flag the arc reads."
+  }
+}

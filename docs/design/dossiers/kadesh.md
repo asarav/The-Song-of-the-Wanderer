@@ -7,19 +7,17 @@ status: draft
 **ID:** `dest.kadesh` · **Region:** `region.levant` · **Game phase:** Act I road opening
 **Dates covered:** c. 1230–1185 BCE · **Author:** M9-T01 research pass · **Reviewer:** not yet assigned (M9-T07 gate open)
 
-A dossier written before the destination's wider content. This pass authors the route node,
-market, passage and arrival bookkeeping; the full cast, activities and regional arc remain
-M9-T03–T06 work. Where a section is thin, it says so.
+Scope of this pass: [`README.md`](README.md) in this folder.
 
 ## 1. People and social roles
 
-| Role | Attested? | Notes |
-|---|---|---|
-| Chariot officers | documented | Maintain horses, wheels and crews; a muster list is a form of local power. |
-| Ford keepers | reconstructed | Know the river, the crossing and who may use it; tolls and favors overlap. |
-| Grain brokers | plausible | Buy from villages and sell to armies, caravans and the town. |
-| Scribes | documented | Write Akkadian and local languages; the treaty tradition makes writing politically visible. |
-| Villagers from the tell | reconstructed | Grow grain and olives; their labor supports the chariot households. |
+| Role                    | Attested?     | Notes                                                                                       |
+| ----------------------- | ------------- | ------------------------------------------------------------------------------------------- |
+| Chariot officers        | documented    | Maintain horses, wheels and crews; a muster list is a form of local power.                  |
+| Ford keepers            | reconstructed | Know the river, the crossing and who may use it; tolls and favors overlap.                  |
+| Grain brokers           | plausible     | Buy from villages and sell to armies, caravans and the town.                                |
+| Scribes                 | documented    | Write Akkadian and local languages; the treaty tradition makes writing politically visible. |
+| Villagers from the tell | reconstructed | Grow grain and olives; their labor supports the chariot households.                         |
 
 ## 2. Food and drink
 
@@ -78,21 +76,23 @@ M9-T03–T06 work. Where a section is thin, it says so.
 - No collapse is staged in this phase.
 - 1185 is a play boundary, not a documented local event.
 
-| Phase | From | To | What changes here | Evidence |
-|---|---|---|---|---|
+| Phase                 | From       | To         | What changes here                                                                                                    | Evidence                                                     |
+| --------------------- | ---------- | ---------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | `phase.levant.height` | 1230-01-01 | 1185-01-01 | The road opening: the destination is reachable, its market and passage work, and its wider cast is not yet authored. | Phase boundary is a play convention, not a historical event. |
 
 ## 9. Recurring characters and visitors
 
 These are planned briefs, not authored runtime characters in this pass.
 
-| Name | Role | Lives/visits | Arc potential |
-|---|---|---|---|
-| Teshub-milku | Chariot officer | resident | An oath sworn at the ford binds him to a dead man's household; three routes: force, compensation, public witness. |
-| Amatu | Grain broker | resident | She knows which villages have already sold their harvest twice. |
-| Ilimilku | Scribe | visits from the south | Carries letters that make the frontier legible; may sell a copy. |
+| Name         | Role            | Lives/visits          | Arc potential                                                                                                     |
+| ------------ | --------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Teshub-milku | Chariot officer | resident              | An oath sworn at the ford binds him to a dead man's household; three routes: force, compensation, public witness. |
+| Amatu        | Grain broker    | resident              | She knows which villages have already sold their harvest twice.                                                   |
+| Ilimilku     | Scribe          | visits from the south | Carries letters that make the frontier legible; may sell a copy.                                                  |
 
 ## 10. Sensory identity
+
+- One thing only this place has: the ford: a shallow river crossing that every road in the valley must use.
 
 - Landscape: a tell above a shallow river, brown hills, chariot tracks.
 - Sounds: wheels, horses, river, gate arguments.
@@ -111,12 +111,12 @@ These are planned briefs, not authored runtime characters in this pass.
 
 ## Evidence ledger
 
-| Claim | Category | Source | Notes |
-|---|---|---|---|
-| The place existed and was occupied in the Late Bronze Age | documented | Excavation and survey literature, general | The destination is not invented. |
-| The route connection is plausible for this period | strongly-supported / plausible | See the route provenance | Exact schedules, fares and services are game abstraction. |
-| Prices, crowd sizes and individual biographies | fictional | none | Authored for play; not historical claims. |
-| Local cult names and political arrangements | partly unresolved | See open questions | The dossier avoids filling gaps with false certainty. |
+| Claim                                                     | Category                       | Source                                    | Notes                                                     |
+| --------------------------------------------------------- | ------------------------------ | ----------------------------------------- | --------------------------------------------------------- |
+| The place existed and was occupied in the Late Bronze Age | documented                     | Excavation and survey literature, general | The destination is not invented.                          |
+| The route connection is plausible for this period         | strongly-supported / plausible | See the route provenance                  | Exact schedules, fares and services are game abstraction. |
+| Prices, crowd sizes and individual biographies            | fictional                      | none                                      | Authored for play; not historical claims.                 |
+| Local cult names and political arrangements               | partly unresolved              | See open questions                        | The dossier avoids filling gaps with false certainty.     |
 
 ## Open questions
 

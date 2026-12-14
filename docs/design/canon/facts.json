@@ -18,9 +18,26 @@
       "taughtBy": []
     },
     {
+      "id": "byblos.temple-keeps-a-second-tally",
+      "taughtBy": [
+        "dlg.byblos.nebet:account"
+      ]
+    },
+    {
+      "id": "carchemish.ford-toll",
+      "taughtBy": [
+        "dlg.carchemish.register.stop:naming"
+      ]
+    },
+    {
+      "id": "carchemish.viceroyalty",
+      "taughtBy": []
+    },
+    {
       "id": "coast.lights-are-farmsteads",
       "taughtBy": [
-        "dlg.travel.quiet-night:night"
+        "dlg.road.merchant:meet",
+        "dlg.road.quiet:night-watch"
       ]
     },
     {
@@ -36,7 +53,7 @@
     {
       "id": "cyprus.copper-by-weight",
       "taughtBy": [
-        "dlg.travel.fellow-sailor:talk"
+        "dlg.road.wreckage:floating-cargo"
       ]
     },
     {
@@ -46,17 +63,77 @@
       ]
     },
     {
+      "id": "dest.cyprus.control",
+      "taughtBy": [
+        "dlg.cyprus.kinyras.meeting:greet"
+      ]
+    },
+    {
+      "id": "dest.ugarit.control",
+      "taughtBy": [
+        "dlg.ugarit.gate-queue:gate"
+      ]
+    },
+    {
       "id": "displacement.inland-to-coast",
       "taughtBy": [
-        "dlg.travel.refugees:bound"
+        "dlg.road.people:starving-family"
+      ]
+    },
+    {
+      "id": "emar.elders-hear-disputes",
+      "taughtBy": [
+        "dlg.emar.shaggar-abu.market:elders"
+      ]
+    },
+    {
+      "id": "emar.gate-keeps-a-name-list",
+      "taughtBy": [
+        "dlg.emar.dagan-belu.gate:toll"
+      ]
+    },
+    {
+      "id": "emar.temple-count-short",
+      "taughtBy": [
+        "dlg.emar.temple-count:choice"
+      ]
+    },
+    {
+      "id": "emar.temple-keeps-its-own-count",
+      "taughtBy": [
+        "dlg.emar.belessunu.temple:count"
+      ]
+    },
+    {
+      "id": "emar.two-kings",
+      "taughtBy": [
+        "dlg.emar.belessunu.temple:kings"
+      ]
+    },
+    {
+      "id": "hattusa.akkadian-is-the-road-tongue",
+      "taughtBy": [
+        "dlg.hattusa.kupanta:account"
+      ]
+    },
+    {
+      "id": "kadesh.ford-keeps-a-watch-list",
+      "taughtBy": [
+        "dlg.kadesh.ahat-milku:account"
       ]
     },
     {
       "id": "kinyras.buys-at-yard-price",
       "taughtBy": [
         "dlg.cyprus.copper-offer:done",
-        "dlg.cyprus.copper-offer:hard",
-        "dlg.travel.fellow-sailor:news"
+        "dlg.cyprus.copper-offer:hard"
+      ]
+    },
+    {
+      "id": "knossos.wool-is-counted-by-the-palace",
+      "taughtBy": [
+        "dlg.knossos.arrival:yard",
+        "dlg.knossos.kore:account"
       ]
     },
     {
@@ -73,6 +150,12 @@
       ]
     },
     {
+      "id": "mycena.the-gate-needs-a-house-name",
+      "taughtBy": [
+        "dlg.mycena.klymenos:account"
+      ]
+    },
+    {
       "id": "ninshubur.a-messengers-name",
       "taughtBy": [
         "dlg.ugarit.mystery:recognize"
@@ -83,9 +166,23 @@
       "taughtBy": []
     },
     {
+      "id": "pylos.the-bay-record-is-read-monthly",
+      "taughtBy": [
+        "dlg.pylos.arrival:correct",
+        "dlg.pylos.echephron:account"
+      ]
+    },
+    {
       "id": "refugees.moving-to-ugarit",
       "taughtBy": [
-        "evt.travel.refugees"
+        "dlg.road.people:starving-family"
+      ]
+    },
+    {
+      "id": "rhodes.two-harbors-one-dues-list",
+      "taughtBy": [
+        "dlg.rhodes.arrival:dues",
+        "dlg.rhodes.iason:account"
       ]
     },
     {

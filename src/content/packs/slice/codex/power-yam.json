@@ -4,7 +4,7 @@
   "contentVersion": 1,
   "title": "Yam, the sea",
   "category": "religion",
-  "text": "Not evil and not kind. The sea takes what is not tied down and returns what the current decides to return, and the masters on the mole speak of it the way a man speaks of a creditor who has never once been early.\n\nThe temple has a name for it and the harbor has a different one. Both are in use, and neither is a translation of the other.",
+  "text": "Not evil and not kind. The sea takes what is not tied down and returns what the current decides to return, and the masters on the mole say it never comes early.\n\nThe temple has a name for it and the harbor has a different one. Both are in use, and neither is a translation of the other.",
   "unlockedBy": { "powerKnown": "power.levant.yam" },
   "beatArt": ["art.ugarit.harbour", "art.travel.squall"],
   "provenance": {

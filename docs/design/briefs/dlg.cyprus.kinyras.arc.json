@@ -1,0 +1,13 @@
+{
+  "id": "dlg.cyprus.kinyras.arc",
+  "scene": "dlg.cyprus.kinyras.arc",
+  "allowed": [
+    "dlg.cyprus.kinyras.arc",
+    "dlg.ugarit.belet.arc",
+    "dlg.ugarit.hannu.arc",
+    "dlg.ugarit.sibtu.arc",
+    "charcoal-yard",
+    "smithy-word",
+    "sibtu-settle"
+  ]
+}

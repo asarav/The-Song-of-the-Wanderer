@@ -5,36 +5,36 @@ code disagree, the code wins; update this file.
 
 ## Entity folders and prefixes
 
-| Folder | Prefix | Key fields |
-|---|---|---|
-| `regions/` | `region.` | `id`, `name`, `description`, `climate`, `ecology`, `cultures[]`, `languages[]`, `destinations[]`, `phases[]`, `provenance` |
-| `destinations/` | `dest.` | `id`, `kind`, `region`, `name`, `profiles`, `sites[]`, `institutions[]`, `phaseStates[]`, `characters[]`, `routes[]`, `provenance` |
-| `sites/` | `site.` | `id`, `parent`, `kind`, `function`, `access`, `characters[]`, `eventPools[]`, `provenance` |
-| `routes/` | `route.` | `id`, `kind`, `from`, `to`, `segments[]`, `waypoints[]`, `modes[]`, `encounterPools[]`, `requirements`, `phaseStates[]`, `provenance` |
-| `waypoints/` | `waypoint.` | `id`, `route`, `kind`, `name`, `description`, `characters[]`, `eventPools[]`, `knowledgeRefs[]`, `provenance` |
-| `groups/` | `group.` | `id`, `kind`, `territory[]`, `motives[]`, `taboos[]`, `strength`, `seasonality[]`, `relationships[]`, `provenance` |
-| `goods/` | `good.` | `id`, `name`, `category`, `weight`, `baseValue`, `tags[]`, `substitutes[]`, `provenance` |
-| `currencies/` | `currency.` | `id`, `name`, `units[]`, `basis`, `conventions[]`, `provenance` |
-| `characters/` | `char.` | `id`, `home`, `name`, `tier`, `culture`, `languages[]`, `position`, `allegiances[]`, `fame`, `wants[]`, `fears[]`, `worldview`, `itinerary[]`, `arcs[]`, `reactionRules[]`, `provenance` |
-| `families/` | `family.` | `id`, `name`, `home`, `generations[]`, `inheritance[]` |
-| `arcs/` | `arc.` | `id`, `owner`, `premise`, `beats[]`, `resolutionStates[]`, `failureStates[]`, `successor?`, `provenance` |
-| `events/` | `evt.` | see event shape below |
-| `dialogues/` | `dlg.` | `id`, `speaker`, `start`, `nodes`, `provenance` |
-| `storylets/` | `evt.` | `pool`, `conditions`, `weight`, `cooldownDays`, `tags[]`, `scene`, `provenance` |
-| `ambient/` | `ambient.` | `id`, `context` (`day`/`night`/`travel`), `cultures[]`, `scope`, `conditions`, `weight`, `tags[]`, `text`, `beatArt[]`, `provenance` |
-| `journal/` | `journal.` | `id`, `title`, `body`, `voice`, `knowledgeRefs[]` |
-| `codex/` | `codex.` | `id`, `title`, `body`, `sources[]`, `provenance` |
-| `languages/` | `lang.` | `id`, `family`, `script`, `related[]`, `tradeRole?`, `tiers` |
-| `factions/` | `faction.` | `id`, `type`, `ideology`, `interests[]`, `resources[]`, `hierarchy[]`, `territory[]`, `relationships[]`, `currents[]?`, `phaseStates[]`, `provenance` |
-| `cultures/` | `culture.` | `id`, `naming`, `address`, `hospitality`, `taboos[]`, `festivals[]`, `dress`, `food`, `art[]`, `music[]`, `literature[]`, `materialCulture`, `provenance` |
-| `religions/` | `religion.` / `cult.` | `id`, `powers[]`, `practices[]`, `festivals[]`, `sacredPlaces[]`, `clergy[]`, `taboos[]`, `secrecy`, `provenance` |
-| `works/` | `work.` | `id`, `kind`, `culture`, `language`, `medium`, `variants[]`, `knowledgeRefs[]`, `provenance` |
-| `climates/` | `climate.` | `id`, `bands`, `seasons[]`, `hazards[]`, `effects`, `provenance` |
-| `ecologies/` | `ecology.` | `id`, `flora[]`, `fauna[]`, `resources[]`, `hazards[]`, `seasonality[]`, `provenance` |
-| `phases/` | `phase.` | `id`, `region`, `from`, `to`, `description`, `destinations[]`, `provenance` |
-| `observances/` | `observance.` | `id`, `calendar`, `date`, `culture`, `religion`, `public`, `effects`, `provenance` |
-| `rumors/` | `rumor.` | `id`, `about`, `variants[]`, `baseDelayDays`, `hops[]` |
-| `objects/` | `object.` | `id`, `kind`, `holder`, `location`, `knowledgeRefs[]`, `provenance` |
+| Folder          | Prefix                | Key fields                                                                                                                                                                               |
+| --------------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `regions/`      | `region.`             | `id`, `name`, `description`, `climate`, `ecology`, `cultures[]`, `languages[]`, `destinations[]`, `phases[]`, `provenance`                                                               |
+| `destinations/` | `dest.`               | `id`, `kind`, `region`, `name`, `profiles`, `sites[]`, `institutions[]`, `phaseStates[]`, `characters[]`, `routes[]`, `provenance`                                                       |
+| `sites/`        | `site.`               | `id`, `parent`, `kind`, `function`, `access`, `characters[]`, `eventPools[]`, `provenance`                                                                                               |
+| `routes/`       | `route.`              | `id`, `kind`, `from`, `to`, `segments[]`, `waypoints[]`, `modes[]`, `encounterPools[]`, `requirements`, `phaseStates[]`, `provenance`                                                    |
+| `waypoints/`    | `waypoint.`           | `id`, `route`, `kind`, `name`, `description`, `characters[]`, `eventPools[]`, `knowledgeRefs[]`, `provenance`                                                                            |
+| `groups/`       | `group.`              | `id`, `kind`, `territory[]`, `motives[]`, `taboos[]`, `strength`, `seasonality[]`, `relationships[]`, `provenance`                                                                       |
+| `goods/`        | `good.`               | `id`, `name`, `category`, `weight`, `baseValue`, `tags[]`, `substitutes[]`, `provenance`                                                                                                 |
+| `currencies/`   | `currency.`           | `id`, `name`, `units[]`, `basis`, `conventions[]`, `provenance`                                                                                                                          |
+| `characters/`   | `char.`               | `id`, `home`, `name`, `tier`, `culture`, `languages[]`, `position`, `allegiances[]`, `fame`, `wants[]`, `fears[]`, `worldview`, `itinerary[]`, `arcs[]`, `reactionRules[]`, `provenance` |
+| `families/`     | `family.`             | `id`, `name`, `home`, `generations[]`, `inheritance[]`                                                                                                                                   |
+| `arcs/`         | `arc.`                | `id`, `owner`, `premise`, `beats[]`, `resolutionStates[]`, `failureStates[]`, `successor?`, `provenance`                                                                                 |
+| `events/`       | `evt.`                | see event shape below                                                                                                                                                                    |
+| `dialogues/`    | `dlg.`                | `id`, `speaker`, `start`, `nodes`, `provenance`                                                                                                                                          |
+| `storylets/`    | `evt.`                | `pool`, `conditions`, `weight`, `cooldownDays`, `tags[]`, `scene`, `provenance`                                                                                                          |
+| `ambient/`      | `ambient.`            | `id`, `context` (`day`/`night`/`travel`), `cultures[]`, `scope`, `conditions`, `weight`, `tags[]`, `text`, `beatArt[]`, `provenance`                                                     |
+| `journal/`      | `journal.`            | `id`, `title`, `body`, `voice`, `knowledgeRefs[]`                                                                                                                                        |
+| `codex/`        | `codex.`              | `id`, `title`, `body`, `sources[]`, `provenance`                                                                                                                                         |
+| `languages/`    | `lang.`               | `id`, `family`, `script`, `related[]`, `tradeRole?`, `tiers`                                                                                                                             |
+| `factions/`     | `faction.`            | `id`, `type`, `ideology`, `interests[]`, `resources[]`, `hierarchy[]`, `territory[]`, `relationships[]`, `currents[]?`, `phaseStates[]`, `provenance`                                    |
+| `cultures/`     | `culture.`            | `id`, `naming`, `address`, `hospitality`, `taboos[]`, `festivals[]`, `dress`, `food`, `art[]`, `music[]`, `literature[]`, `materialCulture`, `provenance`                                |
+| `religions/`    | `religion.` / `cult.` | `id`, `powers[]`, `practices[]`, `festivals[]`, `sacredPlaces[]`, `clergy[]`, `taboos[]`, `secrecy`, `provenance`                                                                        |
+| `works/`        | `work.`               | `id`, `kind`, `culture`, `language`, `medium`, `variants[]`, `knowledgeRefs[]`, `provenance`                                                                                             |
+| `climates/`     | `climate.`            | `id`, `bands`, `seasons[]`, `hazards[]`, `effects`, `provenance`                                                                                                                         |
+| `ecologies/`    | `ecology.`            | `id`, `flora[]`, `fauna[]`, `resources[]`, `hazards[]`, `seasonality[]`, `provenance`                                                                                                    |
+| `phases/`       | `phase.`              | `id`, `region`, `from`, `to`, `description`, `destinations[]`, `provenance`                                                                                                              |
+| `observances/`  | `observance.`         | `id`, `calendar`, `date`, `culture`, `religion`, `public`, `effects`, `provenance`                                                                                                       |
+| `rumors/`       | `rumor.`              | `id`, `about`, `variants[]`, `baseDelayDays`, `hops[]`                                                                                                                                   |
+| `objects/`      | `object.`             | `id`, `kind`, `holder`, `location`, `knowledgeRefs[]`, `provenance`                                                                                                                      |
 
 ## Authoring factory
 
@@ -86,7 +86,7 @@ per route. Astrology and divine statements are reported belief, never facts.
     "destinations": ["dest.ugarit"],
     "routes": [],
     "waypoints": [],
-    "groups": []
+    "groups": [],
   },
   "conditions": { "all": [] },
   "priority": 10,
@@ -102,7 +102,7 @@ per route. Astrology and divine statements are reported belief, never facts.
   "followUps": [{ "event": "evt.slice.example-after", "inDays": 30 }],
   "art": "art.slice.example",
   "audio": "audio.slice.example",
-  "provenance": {}
+  "provenance": {},
 }
 ```
 
@@ -163,19 +163,19 @@ Tiers: `unfamiliar`, `basic`, `conversational`, `fluent`, `deep`.
     "greet": {
       "text": "You have the look of someone who slept on a boat.",
       "textByLanguage": {
-        "lang.akkadian": { "basic": "You look tired." }
+        "lang.akkadian": { "basic": "You look tired." },
       },
       "choices": [
         {
           "text": "Only the last three nights.",
           "conditions": { "all": [] },
           "next": "laughs",
-          "effects": { "relationship": { "character": "char.ugarit.amnit", "delta": 1 } }
+          "effects": { "relationship": { "character": "char.ugarit.amnit", "delta": 1 } },
         },
-        { "text": "(Say nothing.)", "next": null }
-      ]
-    }
-  }
+        { "text": "(Say nothing.)", "next": null },
+      ],
+    },
+  },
 }
 ```
 

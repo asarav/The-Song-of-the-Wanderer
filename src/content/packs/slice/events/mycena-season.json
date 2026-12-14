@@ -1,0 +1,33 @@
+{
+  "id": "evt.act1.season",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "local",
+  "title": "The old woman is dying",
+  "scope": {
+    "destinations": ["dest.mycena"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "flag": "act1.house.lived"
+      },
+      {
+        "not": {
+          "flag": "act1.house.season"
+        }
+      }
+    ]
+  },
+  "priority": 88,
+  "major": true,
+  "once": true,
+  "scene": "dlg.act1.season",
+  "place": "act.mycena.house",
+  "effects": [],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["docs/design/threads-and-climaxes.md §4"],
+    "notes": "The season turns (M9j-T04): the grandmother's death, the ask for good, the grave's worn name. Scheduled by the borrowed life."
+  }
+}

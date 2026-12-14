@@ -22,7 +22,9 @@ const index: ContentIndex = loadContentIndex()
 
 function state(overrides: Partial<Parameters<typeof createInitialState>[0]> = {}): GameState {
   return createInitialState({
-    seed: 'slice-services',
+    // A calm day: this fixture tests booking, not the weather's sea closure. The seed was
+    // re-picked when the regions got their own spring and summer lines.
+    seed: 'slice-services-calm-4',
     location: 'dest.ugarit',
     money: 20,
     capacity: 20,
@@ -76,24 +78,20 @@ describe('the Cyprus crossing services', () => {
       every: 7,
       offset: 3,
     })
-    expect(services.find((service) => service.id === MERCHANT)?.description).toContain(
-      'Eight shekels',
-    )
+    // The fare row states the price; a description never quotes one, because the
+    // road-fare knack lowers the fare under the prose.
+    expect(services.find((service) => service.id === MERCHANT)?.description).not.toMatch(/shekels?/)
     expect(services.find((service) => service.id === MERCHANT)?.description).toContain(
       'If the sailing day passes without you',
     )
-    expect(services.find((service) => service.id === MASTER)?.description).toContain(
-      'Fourteen shekels',
-    )
+    expect(services.find((service) => service.id === MASTER)?.description).not.toMatch(/shekels?/)
     expect(services.find((service) => service.id === MASTER)?.description).toContain(
       'sailing day passes without you',
     )
     expect(services.find((service) => service.id === PRIORITY)?.description).toContain(
       'counted with',
     )
-    expect(services.find((service) => service.id === PALACE)?.description).toContain(
-      'token shekel',
-    )
+    expect(services.find((service) => service.id === PALACE)?.description).not.toMatch(/shekels?/)
     expect(services.find((service) => service.id === PALACE)?.description).toContain(
       'If the day passes without you',
     )
@@ -144,9 +142,7 @@ describe('the Cyprus crossing services', () => {
   })
 
   it('refuses cargo above the service hold and money below the fare', () => {
-    const heavy = book(
-      state({ inventory: [{ item: 'good.copper', quantity: 21 }] }),
-    )
+    const heavy = book(state({ inventory: [{ item: 'good.copper', quantity: 21 }] }))
     expect(heavy.rejected?.reason).toBe('Your cargo is too heavy for this passage.')
 
     const poor = book(state({ money: 7 }))
@@ -171,11 +167,7 @@ describe('the Cyprus crossing services', () => {
         entry.advance > 0
           ? reduce(booked.state, { type: 'advanceTime', days: entry.advance }, index)
           : booked
-      const boarded = reduce(
-        ready.state,
-        { type: 'travel', route: ROUTE, mode: entry.mode },
-        index,
-      )
+      const boarded = reduce(ready.state, { type: 'travel', route: ROUTE, mode: entry.mode }, index)
       expect(boarded.rejected).toBeUndefined()
       expect(boarded.state.narrative.journey?.route).toBe(ROUTE)
     }
@@ -188,28 +180,6 @@ describe('the Cyprus crossing services', () => {
     expect(first.events.map((entry) => entry.event)).toEqual(
       second.events.map((entry) => entry.event),
     )
-  })
-
-  it('cancels the palace errand for a traveller who forced the checkpoint, refunding the fare once', () => {
-    const booked = book(state({ money: 5 }), PALACE)
-    expect(booked.rejected).toBeUndefined()
-    expect(booked.state.narrative.booking?.departureDay).toBe(3)
-
-    booked.state.player.flags['passed.checkpoint.by-force'] = true
-    const waited = reduce(booked.state, { type: 'advanceTime', days: 3 }, index)
-    expect(waited.events.map((entry) => entry.event.type)).toContain('PassageCancelled')
-    expect(waited.state.narrative.booking).toBeNull()
-    expect(waited.state.player.money).toBe(5)
-  })
-
-  it('refuses to sell the palace berth to a traveller who forced the checkpoint', () => {
-    const flagged = state({ money: 5 })
-    flagged.player.flags['passed.checkpoint.by-force'] = true
-    const refused = book(flagged, PALACE)
-
-    expect(refused.rejected?.reason).toContain('checkpoint')
-    expect(refused.state.player.money).toBe(5)
-    expect(refused.state.narrative.booking).toBeNull()
   })
 
   it('delays the merchant sailing when its grain is late, and says so', () => {

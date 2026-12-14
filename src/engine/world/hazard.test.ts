@@ -72,7 +72,7 @@ describe('assessHazard', () => {
 
   it('rises with wounds, low reserve and a port under pressure', () => {
     const worse = state()
-    worse.player.stamina = 2
+    worse.player.health = 2
     worse.player.afflictions.push({ id: 'aff.fever', sinceDay: 1 })
     worse.world.destinationStates['dest.cyprus'] = ['war']
     const view = assessHazard(worse, risked, coastal, 'dest.cyprus', index)
@@ -102,11 +102,18 @@ describe('a hazardous journey', () => {
     let triggered = false
     for (let attempt = 0; attempt < 40 && !triggered; attempt += 1) {
       const ctx = context(`hazard-journey-${attempt}`)
-      startJourney(ctx, { ...risked, hazard: { baseChance: 100, outcomes: risked.hazard.outcomes } }, 'mode.coastal', 5)
+      startJourney(
+        ctx,
+        { ...risked, hazard: { baseChance: 100, outcomes: risked.hazard.outcomes } },
+        'mode.coastal',
+        5,
+      )
       const fired = ctx.events.find((event) => event.type === 'HazardTriggered')
       if (!fired) continue
       triggered = true
-      expect(ctx.state.narrative.journey?.slots.some((slot) => slot.event === 'evt.test.arrival')).toBe(true)
+      expect(
+        ctx.state.narrative.journey?.slots.some((slot) => slot.event === 'evt.test.arrival'),
+      ).toBe(true)
       expect(ctx.events.some((event) => event.type === 'HazardRolled')).toBe(true)
     }
     expect(triggered).toBe(true)

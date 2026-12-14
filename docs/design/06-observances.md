@@ -11,13 +11,13 @@ What content may assume about the calendar, and what it must not claim.
 The playable year has five seasons in the Levant and on Cyprus, authored in
 `seasons/*` as day-of-year bands that tile 365 days exactly:
 
-| Season | Days | What it is for |
-|---|---|---|
-| Winter | 0–89 | Rain, low roads, thin markets; the year's quiet |
-| Spring | 90–149 | Green hills, sailing opens, first-fruits near the end |
-| Early summer | 150–209 | Grain, dry wind, hard light |
-| Late summer | 210–299 | Dust, low streams, heat, the hardest inland roads |
-| Autumn | 300–364 | First rain, harvest, returning green |
+| Season       | Days    | What it is for                                        |
+| ------------ | ------- | ----------------------------------------------------- |
+| Winter       | 0–89    | Rain, low roads, thin markets; the year's quiet       |
+| Spring       | 90–149  | Green hills, sailing opens, first-fruits near the end |
+| Early summer | 150–209 | Grain, dry wind, hard light                           |
+| Late summer  | 210–299 | Dust, low streams, heat, the hardest inland roads     |
+| Autumn       | 300–364 | First rain, harvest, returning green                  |
 
 A season may carry a market multiplier, a road-risk delta and its own weather copy. Those
 are **playable approximations**, not a palaeoclimate reconstruction; the design palette is
@@ -48,7 +48,7 @@ One astronomical event is authored, and it is a **report**:
 It is marked `confidence: fictional` with no sources, because it is not a claim that any
 dated eclipse was observed at Ugarit. The Ugaritic omen material and later eclipse
 candidates are genuinely disputed in the literature; a game that silently picked a date
-would be inventing a historical claim. What is authored here is the *social* fact: people
+would be inventing a historical claim. What is authored here is the _social_ fact: people
 heard of a darkening and asked what it meant.
 
 Any future astronomical entry follows the same rule: either it cites a source with a

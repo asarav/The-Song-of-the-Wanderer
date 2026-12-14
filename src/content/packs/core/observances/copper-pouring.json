@@ -7,9 +7,7 @@
   "month": 6,
   "dayOfMonth": 3,
   "days": 1,
-  "regions": [
-    "region.cyprus"
-  ],
+  "regions": ["region.cyprus"],
   "text": "The smiths pour a charge for the goddess of the hill and the yard stops work to watch.",
   "marketMultiplier": 1.05,
   "provenance": {

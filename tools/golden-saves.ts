@@ -29,10 +29,14 @@ async function main(): Promise<void> {
 
   await mkdir(OUT, { recursive: true })
   for (const file of files) {
-    const scenario = JSON.parse(await readFile(join(SCENARIO_ROOT, file), 'utf8')) as Parameters<typeof runScenario>[0]
+    const scenario = JSON.parse(await readFile(join(SCENARIO_ROOT, file), 'utf8')) as Parameters<
+      typeof runScenario
+    >[0]
     const result = runScenario(scenario, index)
     if (!result.ok) {
-      problems.push(`${file}: scenario failed (${result.failures.map((entry) => entry.path).join(', ')})`)
+      problems.push(
+        `${file}: scenario failed (${result.failures.map((entry) => entry.path).join(', ')})`,
+      )
     }
     const envelope = serialize(result.finalState, { savedAt: '1970-01-01T00:00:00.000Z' })
     const text = `${JSON.stringify(envelope, null, 2)}\n`
@@ -52,7 +56,9 @@ async function main(): Promise<void> {
   }
 
   if (json) {
-    process.stdout.write(`${JSON.stringify({ ok: problems.length === 0, rows, problems }, null, 2)}\n`)
+    process.stdout.write(
+      `${JSON.stringify({ ok: problems.length === 0, rows, problems }, null, 2)}\n`,
+    )
   } else {
     for (const problem of problems) process.stdout.write(`golden:saves ${problem}\n`)
     process.stdout.write(

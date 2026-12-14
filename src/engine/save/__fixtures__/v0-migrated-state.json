@@ -1,6 +1,6 @@
 {
   "meta": {
-    "saveVersion": 17,
+    "saveVersion": 25,
     "engineVersion": "0.1.0",
     "contentVersions": {},
     "seed": "v0-golden",
@@ -38,16 +38,19 @@
     "money": 63,
     "inventory": [],
     "capacity": 20,
-    "stamina": 8,
+    "health": 8,
+    "food": 5,
+    "water": 5,
+    "honor": 50,
     "afflictions": [],
     "transport": "transport.on-foot",
     "languages": {},
+    "languageExposure": {},
     "deeds": [],
     "reputation": {},
     "obligations": [],
     "knacks": [],
-    "flags": {},
-    "languageExposure": {}
+    "flags": {}
   },
   "knowledge": {
     "entries": [],
@@ -58,6 +61,7 @@
     "cultures": [],
     "powers": [],
     "objects": {},
+    "prices": {},
     "works": {}
   },
   "narrative": {
@@ -72,7 +76,12 @@
     "pending": null,
     "journey": null,
     "booking": null,
-    "storyletCooldowns": {}
+    "storyletCooldowns": {},
+    "conflict": null,
+    "wild": null,
+    "witness": null,
+    "power": null,
+    "collapse": null
   },
   "rng": {
     "market": 331463759,

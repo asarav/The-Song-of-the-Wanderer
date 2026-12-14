@@ -50,7 +50,9 @@ export function validateStorylets(index: ContentIndex): string[] {
   for (const event of storylets) {
     const scoped = Boolean(event.scope?.destinations?.length || event.scope?.routes?.length)
     if (!scoped && !referenced.has(event.id)) {
-      problems.push(`storylet "${event.id}" names no destination or route, so it can never be drawn`)
+      problems.push(
+        `storylet "${event.id}" names no destination or route, so it can never be drawn`,
+      )
     }
   }
 

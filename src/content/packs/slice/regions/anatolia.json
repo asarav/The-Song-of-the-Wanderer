@@ -4,31 +4,29 @@
   "contentVersion": 1,
   "name": "The Anatolian plateau",
   "climate": "climate.levant-coast",
-  "cultures": [
-    "culture.anatolia.hittite"
-  ],
-  "languages": [
-    "lang.hittite",
-    "lang.akkadian"
-  ],
+  "cultures": ["culture.anatolia.hittite"],
+  "languages": ["lang.hittite", "lang.akkadian"],
   "tradeLanguage": "lang.akkadian",
-  "destinations": [
-    "dest.hattusa"
-  ],
-  "routes": [
-    "route.kadesh-hattusa",
-    "route.hattusa-rhodes"
-  ],
+  "destinations": ["dest.hattusa"],
+  "routes": ["route.kadesh-hattusa", "route.hattusa-rhodes"],
   "mapPosition": {
-    "x": 58,
-    "y": 20
+    "x": 32.5,
+    "y": 31.55
   },
-  "mapRadius": 22,
+  "mapRadius": 5,
   "provenance": {
     "confidence": "documented",
-    "sources": [
-      "Hittite archives and Anatolian archaeology, general"
-    ],
-    "notes": "The Hittite core and its roads are documented; the map is schematic."
+    "sources": ["Hittite archives and Anatolian archaeology, general"],
+    "notes": "The Hittite core and its roads are documented; the map is schematic. Danger reads law 0.75 and wild 0.7: The Hittite plateau: garrisoned roads between the capital and its frontier, with bear, wolf and lion in the hills either side."
+  },
+  "geoBounds": {
+    "west": 26,
+    "south": 36,
+    "east": 42,
+    "north": 43
+  },
+  "danger": {
+    "law": 0.75,
+    "wild": 0.7
   }
 }

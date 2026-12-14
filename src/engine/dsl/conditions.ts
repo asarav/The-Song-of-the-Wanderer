@@ -26,6 +26,7 @@ import {
   type RelationshipDimension,
   type ReputationBand,
 } from '../state'
+import { CONFLICT_STATS, statOf } from '../state'
 import { tryParseDate } from '../time'
 import { COMBINATORS, MAX_CONDITION_DEPTH, conditionLimitIssue } from './limits'
 import type { Condition, ConditionAtom, ConditionContext } from './types'
@@ -66,7 +67,11 @@ export const CONDITION_ATOMS: Record<string, ConditionAtom> = {
       // Comprehension includes related languages at their reduced tier; a scene that asks
       // for conversational Ugaritic is satisfied by fluent Akkadian where content says the
       // two are close enough to follow.
-      const understood = comprehensionFor(ctx.state, language, ctx.content.languageRelated(language))
+      const understood = comprehensionFor(
+        ctx.state,
+        language,
+        ctx.content.languageRelated(language),
+      )
       const required = LANGUAGE_TIERS.indexOf(tier)
       return LANGUAGE_TIERS.indexOf(understood.tier) >= required && required >= 0
     },
@@ -155,6 +160,39 @@ export const CONDITION_ATOMS: Record<string, ConditionAtom> = {
     evaluate: (payload, ctx) => ctx.state.player.money >= (payload as number),
   },
 
+  /** The one honor axis at least this value (ADR-0055). */
+  honorAtLeast: {
+    schema: z.int().min(0),
+    evaluate: (payload, ctx) => ctx.state.player.honor >= (payload as number),
+  },
+
+  /** A value of the open scene at least this number: distance or morale (ADR-0057). */
+  var: {
+    schema: z.object({ name: z.string().min(1), atLeast: z.int() }).strict(),
+    evaluate: (payload, ctx) => {
+      const { name, atLeast } = payload as { name: string; atLeast: number }
+      return (ctx.state.narrative.pending?.vars?.[name] ?? 0) >= atLeast
+    },
+  },
+
+  /** Whether the collapse has come (ADR-0056). */
+  collapsed: {
+    schema: z.boolean(),
+    evaluate: (payload, ctx) => (payload as boolean) === (ctx.state.narrative.collapse !== null),
+  },
+
+  /** A derived conflict stat at least this number: body, wits or presence (ADR-0057). */
+  statAtLeast: {
+    schema: z.object({ stat: z.enum(CONFLICT_STATS), atLeast: z.int() }).strict(),
+    evaluate: (payload, ctx) => {
+      const { stat, atLeast } = payload as {
+        stat: (typeof CONFLICT_STATS)[number]
+        atLeast: number
+      }
+      return statOf(ctx.state, stat) >= atLeast
+    },
+  },
+
   characterAlive: {
     schema: z.string().min(1),
     evaluate: (payload, ctx) => {
@@ -219,8 +257,7 @@ export const CONDITION_ATOMS: Record<string, ConditionAtom> = {
 
   knowsFact: {
     schema: z.string().min(1),
-    evaluate: (payload, ctx) =>
-      ctx.state.knowledge.entries.some((entry) => entry.fact === payload),
+    evaluate: (payload, ctx) => ctx.state.knowledge.entries.some((entry) => entry.fact === payload),
   },
 
   regardBand: {
@@ -268,7 +305,9 @@ export const CONDITION_ATOMS: Record<string, ConditionAtom> = {
   },
 
   chance: {
-    schema: z.object({ p: z.number().min(0).max(1), stream: z.enum(RNG_STREAMS).optional() }).strict(),
+    schema: z
+      .object({ p: z.number().min(0).max(1), stream: z.enum(RNG_STREAMS).optional() })
+      .strict(),
     evaluate: (payload, ctx) => {
       const { p, stream } = payload as { p: number; stream?: (typeof RNG_STREAMS)[number] }
       return ctx.rng.chance(stream ?? 'narrative', p)
@@ -395,8 +434,7 @@ export const CONDITION_ATOMS: Record<string, ConditionAtom> = {
         status?: 'open' | 'completed' | 'failed' | 'abandoned'
       }
       return ctx.state.narrative.contracts.some(
-        (entry) =>
-          entry.contract === contract && (status === undefined || entry.status === status),
+        (entry) => entry.contract === contract && (status === undefined || entry.status === status),
       )
     },
   },
@@ -448,10 +486,11 @@ const atomSchemas: z.ZodType[] = Object.entries(CONDITION_ATOMS).map(([name, ato
 /** Any syntactically valid condition. Size limits are checked by `parseCondition`. */
 export const conditionSchema: z.ZodType<Condition> = z.lazy(
   () =>
-    z.union([
-      ...combinatorSchemas,
-      ...atomSchemas,
-    ] as unknown as [z.ZodType, z.ZodType, ...z.ZodType[]]) as unknown as z.ZodType<Condition>,
+    z.union([...combinatorSchemas, ...atomSchemas] as unknown as [
+      z.ZodType,
+      z.ZodType,
+      ...z.ZodType[],
+    ]) as unknown as z.ZodType<Condition>,
 )
 
 export interface ConditionParseResult {
@@ -484,18 +523,16 @@ export function parseCondition(input: unknown): ConditionParseResult {
  * Depth is guarded so malformed content can never overflow the stack: an over-deep tree
  * evaluates to `false` rather than throwing during play.
  */
-export function evaluateCondition(
-  condition: Condition,
-  ctx: ConditionContext,
-  depth = 0,
-): boolean {
+export function evaluateCondition(condition: Condition, ctx: ConditionContext, depth = 0): boolean {
   if (depth > MAX_CONDITION_DEPTH) return false
 
   const record = condition as unknown as Record<string, unknown>
 
   if ('all' in record) {
     const list = record['all']
-    return Array.isArray(list) ? list.every((child) => evaluateCondition(child as Condition, ctx, depth + 1)) : false
+    return Array.isArray(list)
+      ? list.every((child) => evaluateCondition(child as Condition, ctx, depth + 1))
+      : false
   }
   if ('any' in record) {
     const list = record['any']
@@ -554,6 +591,10 @@ const ATOM_LABELS: Record<string, string> = {
   routeOpen: 'route is open:',
   itemAtLeast: 'cargo at least',
   moneyAtLeast: 'silver at least',
+  honorAtLeast: 'honor at least',
+  var: 'scene value at least',
+  statAtLeast: 'stat at least',
+  collapsed: 'collapse has come:',
   characterAlive: 'character is alive:',
   characterAt: 'character is at',
   hasJournalEntry: 'journal has',

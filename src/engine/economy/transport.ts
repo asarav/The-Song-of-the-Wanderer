@@ -8,7 +8,7 @@
  */
 
 import { evaluateCondition } from '../dsl'
-import type { RouteDef, RouteServiceDef, TravelModeDef } from '../content'
+import type { DestinationDef, RouteDef, RouteServiceDef, TravelModeDef } from '../content'
 import { createDslContent, subjectName, type ContentIndex } from '../content'
 import { knackHeld } from '../culture'
 import { RngCursor } from '../rng'
@@ -20,6 +20,8 @@ export interface ServiceView {
   /** The travel mode this departure uses. */
   mode: string
   modeName: string
+  /** The end this departure leaves from; omitted means either end. */
+  origin?: string
   owner: string
   ownerName: string
   capacity: number
@@ -32,9 +34,19 @@ export interface ServiceView {
   /** Whether this arrangement is open to the traveller's current means. */
   available: boolean
   unavailableNote?: string
+  /** A merchant only passing through, offered at a small place while present. */
+  passing: boolean
   delayDays: number
   delayNote?: string
   description?: string
+}
+
+/** The authored mode id a caravan service uses. */
+export const CARAVAN_MODE = 'mode.caravan'
+
+/** Whether this authored settlement keeps a resident caravan (ADR-0076). */
+export function isLargeSettlement(size: DestinationDef['size'] | undefined): boolean {
+  return size === 'large'
 }
 
 /** The next day on or after `day` on which the cadence sails. */
@@ -102,6 +114,7 @@ export function deriveService(
     name: service.name,
     mode: service.mode,
     modeName: mode?.name ?? service.mode,
+    ...(service.origin ? { origin: service.origin } : {}),
     owner: service.owner.id,
     ownerName: subjectName(index, service.owner.id),
     capacity: service.capacity,
@@ -111,6 +124,7 @@ export function deriveService(
     ...(cancelled && service.cancelNote ? { cancelNote: service.cancelNote } : {}),
     available,
     ...(!available && service.unavailableNote ? { unavailableNote: service.unavailableNote } : {}),
+    passing: service.passing === true,
     delayDays,
     ...(delayDays > 0 && service.delay?.note ? { delayNote: service.delay.note } : {}),
     ...(service.description ? { description: service.description } : {}),
@@ -123,5 +137,31 @@ export function deriveServices(
   route: RouteDef,
   index: ContentIndex,
 ): ServiceView[] {
-  return (route.services ?? []).map((service) => deriveService(state, route, service, index))
+  const here = state.player.location
+  const size = index.destinations.get(here)?.size
+  return (route.services ?? [])
+    .map((service) => deriveService(state, route, service, index))
+    .filter((service) => serviceOffered(service, here, size))
+}
+
+/** Whether a departure is offered at this end, by this settlement's authored size. */
+export function serviceOffered(
+  service: ServiceView,
+  here: string,
+  settlementSize: DestinationDef['size'] | undefined,
+): boolean {
+  if (service.origin !== undefined && service.origin !== here) return false
+  if (service.mode !== CARAVAN_MODE) return true
+  // A passing merchant is present or gone wherever they are; size does not keep them.
+  if (service.passing) return service.available && !service.cancelled
+  return isLargeSettlement(settlementSize)
+}
+
+/**
+ * Whether a caravan can leave from where the traveller stands. This asks the same
+ * offered-service list the sheet and booking path read; a large settlement does not get
+ * a second shortcut around a merchant who is absent.
+ */
+export function caravanAllowedAt(state: GameState, route: RouteDef, index: ContentIndex): boolean {
+  return deriveServices(state, route, index).some((service) => service.mode === CARAVAN_MODE)
 }

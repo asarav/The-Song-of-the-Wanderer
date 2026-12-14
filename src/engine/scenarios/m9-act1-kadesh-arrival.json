@@ -1,0 +1,48 @@
+{
+  "id": "scenario.m9.act1-kadesh-arrival",
+  "seed": "m9-kadesh-arrival-001",
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.kadesh",
+    "money": 80,
+    "capacity": 20,
+    "health": 8,
+    "knownRoutes": ["route.kadesh-hattusa"],
+    "knownDestinations": ["dest.kadesh"],
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 4
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "book",
+      "route": "route.kadesh-hattusa",
+      "service": "service.kadesh.royal-road"
+    },
+    {
+      "type": "travel",
+      "route": "route.kadesh-hattusa",
+      "mode": "mode.caravan"
+    },
+    {
+      "kind": "resolveTravel"
+    }
+  ],
+  "assert": [
+    {
+      "path": "player.location",
+      "equals": "dest.hattusa"
+    },
+    {
+      "path": "knowledge.knownDestinations",
+      "contains": "dest.hattusa"
+    },
+    {
+      "path": "knowledge.knownRoutes",
+      "contains": "route.kadesh-hattusa"
+    }
+  ]
+}

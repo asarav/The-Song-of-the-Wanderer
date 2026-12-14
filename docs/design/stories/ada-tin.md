@@ -16,6 +16,10 @@ goddess who does not write. The story is about craft as inheritance and as stubb
 she will not sell the yard for a price some man decides on his way to lunch. The player
 should leave understanding that the tin mattered less than being weighed honestly.
 
+## Human want and values
+
+Ada wants to be weighed honestly for the work of her hands, and she will not let a stranger's hurry set the worth of her yard. The value is fairness a person can say out loud and repeat.
+
 ## Reader
 
 The workshop is legible from work: tin is weighed, charcoal is sorted, a blade is made.

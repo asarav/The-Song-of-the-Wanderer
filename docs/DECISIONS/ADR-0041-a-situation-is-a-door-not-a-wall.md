@@ -22,7 +22,9 @@ not a repeatable action that raises a number.
    for a later attempt or states clearly that it has closed and why. There is no state in
    which the player is simply stuck. A deferral names the person or place to return to, and
    leaves a visible trace in the journal or in standing counsel. The absence of a quest log
-   is never an excuse to hide the return address.
+   is never an excuse to hide the return address. **Amendment (ADR-0046):** a derived Thread
+   ledger may show those traces together; it is a read view over existing records, not the
+   separate saved quest record this decision rejects.
 3. **Show why and what might help.** A blocked route names the missing thing in plain
    words and, where possible, one concrete preparation path: earn silver, learn the
    language or custom, find a pass, hire a guard, build a relationship, buy or make a tool.

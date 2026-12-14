@@ -1,0 +1,29 @@
+{
+  "id": "evt.road.people.mule-train",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The mule train",
+  "description": "Two drivers with loaded donkeys stop beside the road and wait to see what you will do.",
+  "archetype": "archetype.people",
+  "variant": "mule-train",
+  "ground": ["road", "river", "pass"],
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 5,
+  "pool": "road",
+  "tags": ["trade", "news", "merchant"],
+  "scene": "dlg.road.merchant",
+  "sceneNode": "meet",
+  "place": "anywhere",
+  "placeReason": "A mule train can meet the traveller on any leg of a land crossing.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["Ugarit–Emar and Ugarit–Kadesh caravan traffic, general"],
+    "notes": "Donkey caravans carrying wool, grain and copper are attested on these corridors; the two drivers are invented."
+  }
+}

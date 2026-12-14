@@ -1,0 +1,44 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "dlg.ugarit.belet.settled",
+  "speaker": "char.ugarit.belet",
+  "start": "close",
+  "nodes": {
+    "close": {
+      "text": "The last line of the hymn is the old one. The court hears it, the palace hears it, and Belet keeps her place.",
+      "choices": [
+        {
+          "id": "carry-it",
+          "intent": "reveal",
+          "text": "Take the copied line with you.",
+          "effects": [
+            {
+              "flag": "belet.arc-closed"
+            }
+          ],
+          "next": "after",
+          "outcome": "The line is in your hand before the court stands."
+        }
+      ],
+      "beatArt": ["art.ugarit.belet-drum"]
+    },
+    "after": {
+      "text": "The hymn is sung as it was written, and Belet keeps her place.",
+      "choices": [
+        {
+          "id": "let-the-day-close",
+          "intent": "reveal",
+          "text": "Let the day close.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.ugarit.temple"]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Ending scene for an existing major; records the outcome in a flag the arc reads."
+  }
+}

@@ -9,11 +9,11 @@ current slice, not historical claims and not universal rules for later regions.
 
 ## Thresholds
 
-| Measure | Threshold | Why |
-| --- | --- | --- |
-| Route cost per day | ≤ 5 silver | A crossing or road should not eat a small trader's whole margin before the first sale. |
-| Contract profit per day | ≥ 0.5 silver | A contract that pays less than a day's food is not worth the acceptance click. |
-| Days to conversational Akkadian | ≤ 120 | A player who invests in language should reach the useful tier inside one act. |
+| Measure                         | Threshold    | Why                                                                                    |
+| ------------------------------- | ------------ | -------------------------------------------------------------------------------------- |
+| Route cost per day              | ≤ 5 silver   | A crossing or road should not eat a small trader's whole margin before the first sale. |
+| Contract profit per day         | ≥ 0.5 silver | A contract that pays less than a day's food is not worth the acceptance click.         |
+| Days to conversational Akkadian | ≤ 120        | A player who invests in language should reach the useful tier inside one act.          |
 
 Route cost is `baseCost / days` for the cheapest authored mode on the route. Contract
 profit is the reward minus any authored cost, divided by the days between acceptance and

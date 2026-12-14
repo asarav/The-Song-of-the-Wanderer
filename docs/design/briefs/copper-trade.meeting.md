@@ -2,17 +2,20 @@
 
 Everything a drafting pass needs, and nothing else. Write to this packet; if the packet
 is missing what you need, the brief is wrong and should be rebuilt, not supplemented.
+
 ## Story
 
 Story: `copper-trade`
 
 ### Premise
+
 Copper is worth what the boats say, and a broker who says otherwise is lying to somebody.
 The story is about honesty as a negotiating position: Kinyras will not cheat the count, and
 he will not forgive a man who charms him. The player should learn that in this yard a fair
 price is a number you can repeat.
 
 ### Beginning, middle, end
+
 Beginning: the player meets Kinyras counting a stack that has already been counted; he
 names the yard price, nine the ingot, ten to a stranger. Middle: the player can sell at
 that price or argue it up to thirty-six, and the argument is respected rather than
@@ -21,6 +24,7 @@ keep it — and whichever they choose, the price moves because somebody decided 
 which is the whole lesson.
 
 ### Character arcs
+
 Kinyras wants a yard that cannot be taken from him again; he believes charm is how his
 father lost it, so he trusts only what he can weigh twice. He does not change, but he
 offers the player the only intimacy he has: the count, and the admission that he counted
@@ -106,16 +110,19 @@ Stakes: A first trade on the island
 ## Three approved pages
 
 ### charcoal-yard
+
 Why it is the standard: The tightest example of stakes that are domestic rather than dramatic: a child's pride, a workshop's fuel, and a stranger who can help by not helping.
 
 > The girl comes across the yard with the basket against her chest and her chin up. Ada watches from the forge without moving. "She will drop it," Ada says, "or she will not. It is her basket."
 
 ### smithy-word
+
 Why it is the standard: Learning a word by being laughed at. The vocabulary the game teaches arrives inside a joke, never as a glossary.
 
 > She says it twice, slowly, and then laughs at your face. "You will not need it. Nobody buys a tripod twice." The girl says it again, quieter, and Ada pretends not to hear, which is as good as saying she is pleased.
 
 ### sibtu-settle
+
 Why it is the standard: The five shekels change hands in three sentences and the register does not rise. The slice's clearest proof that a resolution can be quiet.
 
 > "You sold it, then." She sets the shuttle down and holds out her hand, palm up, as if the price were a weight she could check. "Five. **The market gives five**, and I am not asking for more than the market."

@@ -1,0 +1,13 @@
+{
+  "id": "journal.slice.pylos-arrival",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The bay record",
+  "text": "Pylos is a shallow bay and a palace set above it, low and long, built to be looked down from rather than at. Sheep are counted in the yard below the wall. The numbers go on longer than I expect, and nobody hurries them.\n\nAt the landing a scribe reads a tablet and asks my name twice, writing it differently each time. **The bay record** is read at the palace once a month, he says. Every hull, every jar, every man who came ashore. He says it as a fact about the weather.",
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossier, general"],
+    "notes": "Pylos landfall; invented for play, from the bay record and palace above the sand."
+  },
+  "beatArt": ["art.pylos.hero", "art.pylos.harbour"]
+}

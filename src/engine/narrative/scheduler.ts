@@ -45,11 +45,18 @@ export function isOnCooldown(state: GameState, event: EventDef): boolean {
 }
 
 /** Where the player is: a destination ID, or a route ID while travelling. */
-function playerScopeMatches(state: GameState, event: EventDef, index: ContentIndex): boolean {
+function playerScopeMatches(
+  state: GameState,
+  event: EventDef,
+  index: ContentIndex,
+  routeId?: string,
+): boolean {
   const scope = event.scope
   if (!scope) return true
 
-  const location = state.player.location
+  // A route deck is planned before departure, while `player.location` is still the
+  // origin. Read the route being planned, or every route-scoped event is refused.
+  const location = routeId ?? state.player.location
   const inDestinations = scope.destinations?.includes(location) ?? false
   const onRoute = scope.routes?.includes(location) ?? false
   const waypoint =
@@ -69,7 +76,10 @@ function playerScopeMatches(state: GameState, event: EventDef, index: ContentInd
       )
     }) ?? false
   const hasScope = Boolean(
-    scope.destinations?.length || scope.routes?.length || scope.regions?.length || scope.waypoints?.length,
+    scope.destinations?.length ||
+    scope.routes?.length ||
+    scope.regions?.length ||
+    scope.waypoints?.length,
   )
   if (!hasScope) return true
   return inDestinations || onRoute || waypoint || inRegions
@@ -81,6 +91,7 @@ export function isEligible(
   content: DslContent,
   rng: RngCursor,
   index?: ContentIndex,
+  routeId?: string,
 ): boolean {
   if (isOnCooldown(state, event)) return false
   if (event.dateRange) {
@@ -89,7 +100,7 @@ export function isEligible(
     if (from === null || (to !== null && state.calendar.day < from)) return false
     if (to !== Infinity && to !== null && state.calendar.day > to) return false
   }
-  if (index && !playerScopeMatches(state, event, index)) return false
+  if (index && !playerScopeMatches(state, event, index, routeId)) return false
   return evaluateCondition(event.conditions, { state, content, rng })
 }
 
@@ -156,18 +167,41 @@ export function applyEvent(
   if (options.presentScene !== false && event.scene) {
     const dialogue = ctx.index.dialogues.get(event.scene)
     if (dialogue) {
+      // A scene with a place is staged there, without moving the traveller: the place
+      // selects the stage, while `player.location` stays the destination the day belongs to.
+      // A generated road variant opens on its own node in the archetype's scene; an
+      // ordinary event starts the dialogue where its author put the beginning.
+      const node =
+        event.sceneNode && dialogue.nodes[event.sceneNode] ? event.sceneNode : dialogue.start
       ctx.state.narrative.pending = {
         kind: 'dialogue',
         dialogue: dialogue.id,
-        node: dialogue.start,
+        node,
         event: event.id,
+        ...(event.place && event.place !== 'anywhere' ? { place: event.place } : {}),
       }
-      ctx.events.push({ type: 'DialoguePresented', dialogue: dialogue.id, node: dialogue.start })
+      ctx.events.push({ type: 'DialoguePresented', dialogue: dialogue.id, node })
       return { presented: true }
     }
   }
 
   return { presented: false }
+}
+
+/**
+ * Whether a scene event can open where the traveller is standing right now.
+ *
+ * A scene staged `anywhere` still needs a stage, and a deck is not one: a sea leg has no
+ * road, no yard and no gate under it. Before this rule the Act I dying man could be met on
+ * the Cyprus crossing, with his path and cistern nowhere near the boat. A scene that waits
+ * keeps its place in the queue and opens at the next port or road.
+ */
+export function stageableNow(state: GameState, event: EventDef, index: ContentIndex): boolean {
+  if (!event.scene) return true
+  if (event.place && event.place !== 'anywhere') return true
+  const journey = state.narrative.journey
+  if (!journey) return true
+  return index.routes.get(journey.route)?.kind !== 'sea'
 }
 
 /**
@@ -180,7 +214,11 @@ export function fireDue(ctx: SchedulerContext): void {
 
   for (let chain = 0; chain < MAX_CHAIN; chain += 1) {
     const due = dueScheduled(ctx.state, ctx.index)
-    const next = due[0]
+    // A scene that waits for its stage stays scheduled; the day can fire the rest.
+    const next = due.find((entry) => {
+      const event = ctx.index.events.get(entry.event)
+      return !event || stageableNow(ctx.state, event, ctx.index)
+    })
     if (!next) return
 
     removeScheduled(ctx.state, next)
@@ -214,7 +252,9 @@ export function deliverRumors(ctx: SchedulerContext): void {
       continue
     }
 
-    const roll = hash32(`${ctx.state.meta.seed}|${rumor.id}|${delivery.destination}|${delivery.dueDay}`)
+    const roll = hash32(
+      `${ctx.state.meta.seed}|${rumor.id}|${delivery.destination}|${delivery.dueDay}`,
+    )
     const variant = variantFor(rumor, (roll % 1000) / 1000, (condition) =>
       evaluateCondition(condition, ctx),
     )
@@ -228,7 +268,12 @@ export function deliverRumors(ctx: SchedulerContext): void {
       detail: variant.text,
       rumor: rumor.id,
     })
-    ctx.events.push({ type: 'KnowledgeLearned', fact: rumor.about, source: 'rumor', belief: 'believed' })
+    ctx.events.push({
+      type: 'KnowledgeLearned',
+      fact: rumor.about,
+      source: 'rumor',
+      belief: 'believed',
+    })
     ctx.events.push({
       type: 'RumorArrived',
       rumor: rumor.id,
@@ -270,13 +315,17 @@ export function lastStorylet(state: GameState, index: ContentIndex): EventDef | 
 export function selectEncounter(
   ctx: SchedulerContext,
   candidates: readonly { event: string; weight: number }[],
+  routeId?: string,
 ): EventDef | null {
   const eligible = candidates
-    .map((candidate) => ({ event: ctx.index.events.get(candidate.event), weight: candidate.weight }))
+    .map((candidate) => ({
+      event: ctx.index.events.get(candidate.event),
+      weight: candidate.weight,
+    }))
     .filter((entry): entry is { event: EventDef; weight: number } => Boolean(entry.event))
     .filter((entry) => !entry.event.major)
     .filter((entry) => entry.weight > 0)
-    .filter((entry) => isEligible(ctx.state, entry.event, ctx.content, ctx.rng, ctx.index))
+    .filter((entry) => isEligible(ctx.state, entry.event, ctx.content, ctx.rng, ctx.index, routeId))
 
   if (eligible.length === 0) return null
 
@@ -315,7 +364,12 @@ export function fireDay(ctx: SchedulerContext): void {
   // its authored weight.
   const candidates = new Map<string, number>()
   for (const entry of destination.day?.events ?? []) candidates.set(entry.event, entry.weight)
-  for (const entry of storyletCandidates(ctx.index, destination.id, ['arrival', 'market', 'harbor', 'temple'])) {
+  for (const entry of storyletCandidates(ctx.index, destination.id, [
+    'arrival',
+    'market',
+    'harbor',
+    'temple',
+  ])) {
     if (!candidates.has(entry.event)) candidates.set(entry.event, entry.weight)
   }
   if (candidates.size === 0) return

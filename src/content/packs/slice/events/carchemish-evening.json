@@ -1,0 +1,35 @@
+{
+  "id": "evt.carchemish.evening",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The gate at dusk",
+  "description": "The gate closes when the light goes, and the last carts are counted in a hurry by a clerk who wants his supper.",
+  "scope": {
+    "destinations": ["dest.carchemish"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "carchemish.seen.evening"
+        }
+      }
+    ]
+  },
+  "priority": 15,
+  "major": false,
+  "pool": "evening",
+  "tags": ["evening"],
+  "cooldownDays": 3,
+  "effects": [
+    {
+      "flag": "carchemish.seen.evening"
+    }
+  ],
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The crossing, the court and the Hittite province are documented in general terms; the people and daily detail are authored."
+  }
+}

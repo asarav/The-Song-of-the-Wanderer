@@ -11,7 +11,12 @@
  * eclipse report once it is visible where they are standing.
  */
 
-import { createDslContent, type AstronomicalEventDef, type ContentIndex, type RegionPhaseDef } from '../content'
+import {
+  createDslContent,
+  type AstronomicalEventDef,
+  type ContentIndex,
+  type RegionPhaseDef,
+} from '../content'
 import { evaluateCondition } from '../dsl'
 import { RngCursor } from '../rng'
 import type { GameState, KnowledgeState } from '../state'
@@ -25,13 +30,9 @@ import {
   riskDeltaAt,
   seasonAt,
   seasonClosureAt,
+  weatherFor,
+  type WeatherView,
 } from '../time'
-import { hash32 } from '../text/hash'
-
-export interface WeatherView {
-  id: string
-  text: string
-}
 
 export interface RumorArrival {
   rumor: string
@@ -59,7 +60,7 @@ export interface DayContext {
   modifiers: {
     market: number
     risk: number
-    routes: { route: string; state: 'open' | 'risky' | 'closed'; note?: string }[]
+    routes: { route: string; state: 'open' | 'risky' | 'closed'; note?: string | undefined }[]
     encounters: string[]
   }
   arrivals: RumorArrival[]
@@ -91,21 +92,6 @@ function phasesInScope(index: ContentIndex, state: GameState): Record<string, st
     if (phase) phases[region.id] = phase.id
   }
   return phases
-}
-
-function weatherFor(
-  index: ContentIndex,
-  seasonId: string | null,
-  seed: string,
-  day: number,
-  region: string | undefined,
-): WeatherView | null {
-  if (!seasonId) return null
-  const season = index.seasons.get(seasonId)
-  const options = season?.weather ?? []
-  if (options.length === 0) return null
-  const pick = options[hash32(`${seed}|${day}|weather|${region ?? ''}`) % options.length]
-  return pick ?? null
 }
 
 /**
@@ -158,6 +144,7 @@ export function deriveDayContext(
   const season = seasonAt(index, day)
   const observed = observationsFor(state, index, region)
   const destination = index.destinations.get(state.player.location)
+  const weather = weatherFor(season, state.meta.seed, day, region)
 
   const routes: DayContext['modifiers']['routes'] = []
   for (const route of index.routes.values()) {
@@ -184,13 +171,15 @@ export function deriveDayContext(
     regionPhases: phases,
     phase: phaseId,
     climate: phase?.climate ? [phase.climate] : [],
-    weather: weatherFor(index, season?.id ?? null, state.meta.seed, day, region),
+    weather,
     observances: observed.observances,
     astronomical: observed.astronomical.map((entry) => entry.id),
     activeEvents: activeEventsFor(state, index, region),
     modifiers: {
-      market: marketMultiplierAt(index, day, { region, destination: destination?.id }),
-      risk: riskDeltaAt(index, day, region),
+      market:
+        marketMultiplierAt(index, day, { region, destination: destination?.id }) *
+        (weather?.marketMultiplier ?? 1),
+      risk: riskDeltaAt(index, day, region) + (weather?.riskDelta ?? 0),
       routes,
       encounters: [],
     },

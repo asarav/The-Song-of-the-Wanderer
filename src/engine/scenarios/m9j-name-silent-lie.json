@@ -1,0 +1,170 @@
+{
+  "id": "scenario.m9j.name-silent-lie",
+  "seed": "m9j-name-silent-lie-001",
+  "newGame": true,
+  "start": {
+    "date": "1230-05-01",
+    "location": "dest.mycena",
+    "money": 40,
+    "capacity": 20,
+    "health": 8,
+    "flags": {
+      "carries.alkimos-bag": true,
+      "act1.house.borrowed": true
+    }
+  },
+  "commands": [
+    { "type": "advanceTime", "days": 1 },
+    {
+      "type": "chooseChoice",
+      "choiceId": "hold-out-the-bag",
+      "dialogue": "dlg.act1.door",
+      "node": "knock"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "come-inside",
+      "dialogue": "dlg.act1.door",
+      "node": "known"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "i-will-be-him",
+      "dialogue": "dlg.act1.door",
+      "node": "ask"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "sit-on-the-bed",
+      "dialogue": "dlg.act1.door",
+      "node": "room"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-to-work",
+      "dialogue": "dlg.act1.borrowed-life",
+      "node": "morning"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "bring-the-bread",
+      "dialogue": "dlg.act1.borrowed-life",
+      "node": "work"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "end-the-day",
+      "dialogue": "dlg.act1.borrowed-life",
+      "node": "work"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "sit-with-her-awhile",
+      "dialogue": "dlg.act1.borrowed-life",
+      "node": "evening"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "thank-him-for-the-silence",
+      "dialogue": "dlg.act1.borrowed-life",
+      "node": "kleitos"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "let-her-look",
+      "dialogue": "dlg.act1.borrowed-life",
+      "node": "iphigenia"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-in-to-sleep",
+      "dialogue": "dlg.act1.borrowed-life",
+      "node": "close"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "sit-with-the-house",
+      "dialogue": "dlg.act1.season",
+      "node": "night"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-she-needs",
+      "dialogue": "dlg.act1.season",
+      "node": "end"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "promise-her",
+      "dialogue": "dlg.act1.season",
+      "node": "ask"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-to-the-grave",
+      "dialogue": "dlg.act1.season",
+      "node": "promised"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-her-to-the-stone",
+      "dialogue": "dlg.act1.season",
+      "node": "grave"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-in-to-the-house",
+      "dialogue": "dlg.act1.season",
+      "node": "close"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "listen-to-the-herald",
+      "dialogue": "dlg.act1.naming",
+      "node": "yard"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "say-nothing",
+      "dialogue": "dlg.act1.naming",
+      "node": "read"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "let-her-lie",
+      "dialogue": "dlg.act1.naming",
+      "node": "silent"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "stand-in-the-empty-yard",
+      "dialogue": "dlg.act1.naming",
+      "node": "silent-lie"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-at-morning",
+      "dialogue": "dlg.act1.naming",
+      "node": "night-silent"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "name-what-you-carry",
+      "dialogue": "dlg.act1.naming",
+      "node": "after"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-down-to-the-harbor",
+      "dialogue": "dlg.act1.naming",
+      "node": "people"
+    }
+  ],
+  "assert": [
+    { "path": "player.flags.main.act1.name-silent", "equals": true },
+    { "path": "player.flags.main.act1.silent-lie", "equals": true },
+    { "path": "player.flags.act1.curtain", "equals": true },
+    { "path": "knowledge.journalEntries", "contains": "journal.act1.naming-silent" },
+    { "path": "narrative.pending", "equals": null }
+  ]
+}

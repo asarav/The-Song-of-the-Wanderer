@@ -12,34 +12,79 @@
         {
           "text": "Hold the beam and call it level when it is.",
           "effects": [
-            { "relationship": { "character": "char.ugarit.amnit", "dimension": "trust", "delta": 1 } },
-            { "journal": { "entry": "journal.slice.weighing-true" } }
+            {
+              "relationship": {
+                "character": "char.ugarit.amnit",
+                "dimension": "trust",
+                "delta": 1
+              }
+            },
+            {
+              "journal": {
+                "entry": "journal.slice.weighing-true"
+              }
+            }
           ],
           "next": "true",
           "id": "call-it-true",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You hold the beam and call it level when it is."
         },
         {
           "text": "Rest your thumb on the pan and call it level early.",
           "effects": [
-            { "relationship": { "character": "char.ugarit.amnit", "dimension": "trust", "delta": 1 } },
-            { "faction": { "faction": "faction.ugarit.merchants", "dimension": "trust", "delta": -1 } },
-            { "journal": { "entry": "journal.slice.weighing-shaded" } },
-            { "deed": { "id": "deed.ugarit.market-weighing", "kind": "bargained", "subject": "char.ugarit.amnit" } }
+            {
+              "relationship": {
+                "character": "char.ugarit.amnit",
+                "dimension": "trust",
+                "delta": 1
+              }
+            },
+            {
+              "faction": {
+                "faction": "faction.ugarit.merchants",
+                "dimension": "trust",
+                "delta": -1
+              }
+            },
+            {
+              "journal": {
+                "entry": "journal.slice.weighing-shaded"
+              }
+            },
+            {
+              "deed": {
+                "id": "deed.ugarit.market-weighing",
+                "kind": "bargained",
+                "subject": "char.ugarit.amnit"
+              }
+            }
           ],
           "next": "shade",
           "id": "shade-the-beam",
-          "intent": "bargain"
+          "intent": "bargain",
+          "outcome": "You rest your thumb on the pan and call it level early."
         },
         {
           "text": "Say you will not call another person's weight.",
           "effects": [
-            { "relationship": { "character": "char.ugarit.amnit", "dimension": "trust", "delta": -1 } },
-            { "journal": { "entry": "journal.slice.weighing-refused" } }
+            {
+              "relationship": {
+                "character": "char.ugarit.amnit",
+                "dimension": "trust",
+                "delta": -1
+              }
+            },
+            {
+              "journal": {
+                "entry": "journal.slice.weighing-refused"
+              }
+            }
           ],
           "next": "refuse",
           "id": "refuse-to-call",
-          "intent": "refuse"
+          "intent": "refuse",
+          "outcome": "You say you will not call another person's weight."
         }
       ]
     },
@@ -50,11 +95,14 @@
         {
           "text": "Take the silver.",
           "effects": [
-            { "money": 3 }
+            {
+              "money": 3
+            }
           ],
           "next": "done",
           "id": "take-the-silver",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You take the silver. Three shekels sit light in your palm."
         }
       ]
     },
@@ -65,16 +113,19 @@
         {
           "text": "Put the silver away.",
           "effects": [
-            { "money": 5 }
+            {
+              "money": 5
+            }
           ],
           "next": "done",
           "id": "put-the-silver-away",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You put the silver away. Five shekels settle against the others."
         }
       ]
     },
     "refuse": {
-      "text": "She takes the beam herself without a word. The count goes slowly and she does not look at you until it is done. \"One measure short,\" she says. \"I will make it up.\" She does not offer silver.",
+      "text": "She takes the beam herself without a word. The count goes slowly and she watches the pan until it settles. \"One measure short,\" she says. \"I will make it up.\" Her hands stay empty.",
       "beatArt": ["art.ugarit.market"],
       "choices": [
         {
@@ -86,7 +137,7 @@
       ]
     },
     "done": {
-      "text": "The clerk ties the sacks and the caravan moves on. Amnit stays at the scale, writing the last line. A blue thread is tied around the short measure's wrap; she does not look at it.",
+      "text": "The clerk ties the sacks and the caravan moves on. Amnit stays at the scale, writing the last line. A blue thread is tied around the short measure's wrap; her eyes pass over it.",
       "beatArt": ["art.ugarit.market"],
       "choices": [
         {

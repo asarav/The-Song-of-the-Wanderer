@@ -23,8 +23,8 @@ callback existed, not that a scene had an aftermath.
    `owedBy: 'player' | 'character'`.
    - `player` means the traveler owes the named character.
    - `character` means the named character owes the traveler.
-   The field is required in the save schema and in the DSL effect, and is emitted on
-   `PromiseOpened`. `promiseConfirmation`, Status and Journal read it directly.
+     The field is required in the save schema and in the DSL effect, and is emitted on
+     `PromiseOpened`. `promiseConfirmation`, Status and Journal read it directly.
 2. **Relationship obligations are directional in the UI.** A positive person obligation
    reads “Owes you N”; a negative one reads “You owe N”. Faction obligations keep a
    faction label because a faction is not a person who can owe a personal debt.

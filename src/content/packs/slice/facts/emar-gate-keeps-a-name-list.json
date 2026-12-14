@@ -1,0 +1,14 @@
+{
+  "id": "emar.gate-keeps-a-name-list",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.emar",
+  "predicate": "gate-keeps-a-name-list",
+  "value": true,
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["Emar tablet corpus, Akkadian legal and administrative texts, general"],
+    "notes": "Gate administration and name lists are plausible for a walled river city; this exact list is invented."
+  }
+}

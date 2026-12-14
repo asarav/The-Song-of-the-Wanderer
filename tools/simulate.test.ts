@@ -1,3 +1,5 @@
+import { readdirSync } from 'node:fs'
+
 import { describe, expect, it } from 'vitest'
 
 import { reduce } from '../src/engine/kernel'
@@ -7,8 +9,47 @@ import { loadContent, loadScenario, reportScenario } from './simulate'
 import { SCENARIO_SAVED_AT, formatTrace, runScenario } from '../src/engine/testing'
 
 const scenarios = [
+  'm9-abiram-road-present',
+  'm9-carchemish-crossing',
+  'm9-act1-curtain',
+  'm9-act1-curtain-road',
   'm9-act1-road',
-  'm9-act1-road-gate',
+  'm9-act1-honor-gate',
+  'm9-act1-honor-debt',
+  'm9-mycena-margin',
+  'm9-mycena-empty-purse',
+  'm9-perilous-end',
+  'm9-act1-kadesh-arrival',
+  'm9j-dying-man',
+  'm9j-dying-man-refused',
+  'm9j-name-refused',
+  'm9j-name-silent-lie',
+  'm9j-name-silent-truth',
+  'm9j-name-taken',
+  'm9-arc-abiram-defer-refuse',
+  'm9-arc-abiram-refused-room',
+  'm9-arc-abiram-settled',
+  'm9-arc-abiram-settled-room',
+  'm9-arc-belet-defer-refuse',
+  'm9-arc-belet-settled',
+  'm9-arc-emar-count-refused',
+  'm9-arc-carchemish-register-answered',
+  'm9-arc-carchemish-register-settled',
+  'm9-arc-emar-count-settled',
+  'm9-emar-feast-measure',
+  'm9-shipti-brother',
+  'm9-arc-hannu-defer-refuse',
+  'm9-arc-hannu-settled',
+  'm9-arc-kinyras-defer-refuse',
+  'm9-arc-kinyras-settled',
+  'm9-arc-sibtu-defer-refuse',
+  'm9-arc-sibtu-settled',
+  'm9-arc-teshub-defer-refuse',
+  'm9-arc-teshub-settled',
+  'm9-unknown-cancel',
+  'm9-unknown-land',
+  'm9-unknown-remark',
+  'm9-unknown-sea',
   'slice-act-one',
   'slice-ada-again-ask',
   'slice-ada-blade',
@@ -81,17 +122,11 @@ const scenarios = [
   'slice-belet-person',
   'slice-belet-teach',
   'slice-cargo-hold',
-  'slice-checkpoint-argue',
-  'slice-checkpoint-customs',
-  'slice-checkpoint-guide-favor-broken',
-  'slice-checkpoint-guide-favor-kept',
-  'slice-checkpoint-guide-thanked',
-  'slice-checkpoint-guide-wage-broken',
-  'slice-checkpoint-guide-wage-paid',
-  'slice-checkpoint-pay',
-  'slice-checkpoint-seal',
-  'slice-checkpoint-stood',
-  'slice-checkpoint-worked',
+  'slice-crossing-amnit',
+  'slice-crossing-customs',
+  'slice-crossing-guide-favor',
+  'slice-crossing-guide-thanked',
+  'slice-crossing-guide-wage',
   'slice-contract-breach',
   'slice-contract-grain',
   'slice-copper-run',
@@ -209,10 +244,21 @@ const scenarios = [
   'slice-yada-who',
   'slice-yard-girl',
   'slice-yard-watch',
-
 ]
 
-describe('authored scenarios', () => {
+// Every generated case replays a scenario against the whole pack. Under the coverage gate
+// this file runs beside three other gates and a cold replay passed the 30 s limit now and
+// then; the work is real and a slow replay is not a failing one.
+describe('authored scenarios', { timeout: 90_000 }, () => {
+  it('runs every checked-in scenario fixture exactly once', () => {
+    const fixtures = readdirSync(new URL('../src/engine/scenarios/', import.meta.url))
+      .filter((name) => name.endsWith('.json'))
+      .map((name) => name.replace(/\.json$/, ''))
+      .sort()
+
+    expect(fixtures).toEqual([...scenarios].sort())
+  })
+
   it.each(scenarios)('%s passes against the authored content', async (id) => {
     const index = await loadContent()
     const scenario = await loadScenario(id)

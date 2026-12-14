@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.ugarit.temple.hymn-short
+dialogue: { { dialogue } }
 ---
 
 # dlg.ugarit.temple.hymn-short — conversation card

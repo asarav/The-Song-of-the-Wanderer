@@ -48,17 +48,23 @@ describe('learning a power', () => {
 
   it('unlocks the codex entry that cites it', () => {
     const state = fresh()
-    const locked = evaluateCondition({ powerKnown: 'power.levant.baal' }, {
-      state,
-      content,
-      rng: new RngCursor(state.rng),
-    })
+    const locked = evaluateCondition(
+      { powerKnown: 'power.levant.baal' },
+      {
+        state,
+        content,
+        rng: new RngCursor(state.rng),
+      },
+    )
     const learned = run([{ learnPower: 'power.levant.baal' }], state)
-    const unlocked = evaluateCondition({ powerKnown: 'power.levant.baal' }, {
-      state: learned.state,
-      content,
-      rng: new RngCursor(learned.state.rng),
-    })
+    const unlocked = evaluateCondition(
+      { powerKnown: 'power.levant.baal' },
+      {
+        state: learned.state,
+        content,
+        rng: new RngCursor(learned.state.rng),
+      },
+    )
 
     expect(locked).toBe(false)
     expect(unlocked).toBe(true)
@@ -91,7 +97,12 @@ describe('hearing a work', () => {
       variant: 'long',
     })
     expect(result.events).toEqual([
-      { type: 'WorkLearned', work: 'work.levant.hymn-ninshubur', variant: 'long', misquoted: false },
+      {
+        type: 'WorkLearned',
+        work: 'work.levant.hymn-ninshubur',
+        variant: 'long',
+        misquoted: false,
+      },
     ])
   })
 
@@ -113,9 +124,7 @@ describe('hearing a work', () => {
   })
 
   it('never rewrites a remembered variant silently', () => {
-    const heard = run([
-      { learnWork: { work: 'work.levant.hymn-ninshubur', variant: 'long' } },
-    ])
+    const heard = run([{ learnWork: { work: 'work.levant.hymn-ninshubur', variant: 'long' } }])
     const second = run(
       [{ learnWork: { work: 'work.levant.hymn-ninshubur', variant: 'short' } }],
       heard.state,
@@ -159,11 +168,14 @@ describe('granting a knack', () => {
     const before = fresh()
     const after = run([{ grantKnack: { id: 'knack.bargain', reason: 'The shrine' } }], before)
     const reads = (state: GameState) =>
-      evaluateCondition({ hasKnack: 'knack.bargain' }, {
-        state,
-        content,
-        rng: new RngCursor(state.rng),
-      })
+      evaluateCondition(
+        { hasKnack: 'knack.bargain' },
+        {
+          state,
+          content,
+          rng: new RngCursor(state.rng),
+        },
+      )
 
     expect(reads(before)).toBe(false)
     expect(reads(after.state)).toBe(true)

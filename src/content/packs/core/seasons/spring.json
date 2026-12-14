@@ -11,22 +11,77 @@
   "weather": [
     {
       "id": "green-hills",
-      "text": "The hills behind the town have gone green."
+      "text": "The hills behind the town have gone green.",
+      "kind": "sun",
+      "weight": 120,
+      "regions": ["region.levant"]
     },
     {
       "id": "wildflowers",
-      "text": "Wildflowers stand in the ditches and the bees are loud."
+      "text": "Wildflowers stand in the ditches and the bees are loud.",
+      "kind": "sun",
+      "weight": 100,
+      "regions": ["region.levant"]
     },
     {
       "id": "showers",
-      "text": "Brief showers pass and the stones steam afterwards."
+      "text": "Brief showers pass and the gutters run brown.",
+      "kind": "rain",
+      "weight": 120,
+      "marketMultiplier": 1.01,
+      "riskDelta": 1,
+      "regions": ["region.levant"]
+    },
+    {
+      "id": "clear-spring",
+      "text": "The air is clear and the new leaves move in it.",
+      "kind": "sun",
+      "weight": 80,
+      "regions": ["region.levant"]
+    },
+    {
+      "id": "dust-wind",
+      "text": "Dust comes off the interior on a dry wind and the light goes brown.",
+      "kind": "wind",
+      "weight": 16,
+      "regions": ["region.levant", "region.anatolia"],
+      "marketMultiplier": 1.02,
+      "riskDelta": 2
+    },
+    {
+      "id": "thunderstorm",
+      "text": "A thunderstorm walks in over the water and the harbor goes quiet.",
+      "kind": "storm",
+      "weight": 12,
+      "regions": ["region.levant", "region.cyprus", "region.aegean"],
+      "marketMultiplier": 1.08,
+      "riskDelta": 4
+    },
+    {
+      "id": "spring-anatolia",
+      "text": "The high ground still holds snow and the plain under it is green.",
+      "kind": "sun",
+      "weight": 90,
+      "regions": ["region.anatolia"]
+    },
+    {
+      "id": "spring-aegean",
+      "text": "The islands stand sharp and the first figs are on the trees.",
+      "kind": "sun",
+      "weight": 90,
+      "regions": ["region.aegean"]
+    },
+    {
+      "id": "spring-cyprus",
+      "text": "The carob trees are in leaf and the coast road smells of thyme.",
+      "kind": "sun",
+      "weight": 90,
+      "regions": ["region.cyprus"]
     }
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "docs/design/05-the-world-in-1230.md §2"
-    ],
+    "sources": ["docs/design/05-the-world-in-1230.md §2"],
     "notes": "The five seasons are the design palette, not a palaeoclimate record."
   }
 }

@@ -1,0 +1,44 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "dlg.kadesh.teshub.refused",
+  "speaker": "char.kadesh.teshub-milku",
+  "start": "close",
+  "nodes": {
+    "close": {
+      "text": "The ford is still open. You cross it with the caravan hand’s silence behind you, and the officer’s fee written where the next clerk will find it.",
+      "choices": [
+        {
+          "id": "carry-it",
+          "intent": "reveal",
+          "text": "Cross where the water is shallow.",
+          "effects": [
+            {
+              "flag": "teshub.arc-closed"
+            }
+          ],
+          "next": "after",
+          "outcome": "You keep your feet and lose the sound of his voice."
+        }
+      ],
+      "beatArt": ["art.kadesh.ford"]
+    },
+    "after": {
+      "text": "The fee is in the margin, and the hand is paid nothing.",
+      "choices": [
+        {
+          "id": "let-the-day-close",
+          "intent": "reveal",
+          "text": "Let the day close.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.kadesh.ford-low"]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Ending scene for an M9 major arc; records the outcome in a flag the arc reads."
+  }
+}

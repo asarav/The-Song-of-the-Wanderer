@@ -1,0 +1,149 @@
+{
+  "id": "dlg.carchemish.register.stop",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.carchemish.zida",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The ford toll, the register and the court seal are documented practice in general terms; the bag, the dead man and this dispute are invented."
+  },
+  "start": "stop",
+  "nodes": {
+    "stop": {
+      "text": "The bag is on the bench between you, and Zida has not touched it. The seal on the cord is a lump of clay pressed with a ring, and the cord runs through it.\n\n\"This was sealed at this ford,\" he says. \"A year ago, or near it. The man who sealed it went south and stayed there. I have him entering in the register. I have no line saying he left.\"",
+      "beatArt": ["art.carchemish.zida", "art.carchemish.gate"],
+      "choices": [
+        {
+          "id": "ask-about-the-register",
+          "intent": "probe",
+          "text": "Ask what the register wants with the bag.",
+          "next": "register"
+        },
+        {
+          "id": "give-the-name",
+          "intent": "reveal",
+          "text": "Say the dead man's name and let him write it.",
+          "next": "naming"
+        }
+      ]
+    },
+    "register": {
+      "text": "He sets the tablet where you can see the columns, though you cannot read them. \"Every load that crosses goes in,\" he says. \"The man, the beast, the load, the day.\"\n\n\"At dusk the court's clerk sets his seal on the day's page, and what is not written is the court's until it is claimed.\" He puts one finger on a line. \"Your bag is written nowhere.\"\n\nSo at dusk, he says, it becomes their bag, and you become a man asking them for it. He turns the tablet a quarter turn and squares it to the bench.",
+      "beatArt": ["art.carchemish.zida", "art.carchemish.gate", "art.carchemish.landing"],
+      "choices": [
+        {
+          "id": "ask-what-the-line-needs",
+          "intent": "probe",
+          "text": "Ask what the empty line needs.",
+          "next": "naming"
+        },
+        {
+          "id": "back-to-the-tablet",
+          "intent": "deflect",
+          "text": "Look at the bag again before you answer.",
+          "next": "stop"
+        }
+      ]
+    },
+    "naming": {
+      "text": "\"A name and a hand,\" he says. \"I write the name. You put your hand on the tablet beside it, and the bag is yours to carry.\"\n\nHe says a wrong name makes the bag the court's, and you too, held at the gate until the court finishes asking. The clerk's copy goes north in the spring, where a household may ask about a son.",
+      "beatArt": ["art.carchemish.zida", "art.carchemish.gate"],
+      "choices": [
+        {
+          "id": "say-the-name",
+          "intent": "reveal",
+          "text": "Give the dead man's name, as he gave it to you.",
+          "effects": [
+            {
+              "flag": "carchemish.name-entered"
+            },
+            {
+              "flag": "carchemish.bag-questioned"
+            },
+            {
+              "knowledge": {
+                "fact": "carchemish.ford-toll",
+                "source": "witnessed",
+                "reliability": 1
+              }
+            },
+            {
+              "relationship": {
+                "character": "char.carchemish.zida",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "outcome": "He writes the name in small, even wedges and presses your hand flat beside it, then blows on the clay.",
+          "next": null
+        },
+        {
+          "id": "give-another-name",
+          "intent": "deflect",
+          "text": "Give a name that is not his.",
+          "effects": [
+            {
+              "flag": "carchemish.seal-withheld"
+            },
+            {
+              "flag": "carchemish.bag-questioned"
+            },
+            {
+              "relationship": {
+                "character": "char.carchemish.zida",
+                "dimension": "trust",
+                "delta": -1
+              }
+            }
+          ],
+          "outcome": "He writes what you say without looking up, asks you to say it a second time, and writes it the same way both times.",
+          "next": null
+        }
+      ]
+    }
+  },
+  "situation": {
+    "anchor": {
+      "arc": "arc.carchemish.register",
+      "beat": "stop"
+    },
+    "kind": "time-critical",
+    "deadline": {
+      "when": "The court's clerk sets the day's seal at dusk",
+      "consequence": "The bag becomes the court's, and the road south waits on a claim."
+    },
+    "exit": {
+      "node": "naming",
+      "choice": "give-another-name",
+      "returnTo": "the gate at Carchemish before dusk",
+      "trace": "journal.carchemish.gate"
+    },
+    "routes": [
+      {
+        "node": "naming",
+        "choice": "say-the-name",
+        "family": "speech",
+        "reads": "the name the dying man gave you",
+        "cost": "his name is now public on a Hittite tablet",
+        "consequence": "the bag crosses with a man's name against it"
+      },
+      {
+        "node": "register",
+        "choice": "ask-what-the-line-needs",
+        "family": "knowledge",
+        "reads": "what the register does with a name",
+        "cost": "an hour of the day",
+        "consequence": "the entry goes north with the clerk's copy"
+      }
+    ],
+    "preparation": [
+      {
+        "family": "knowledge",
+        "path": "Ask Zida what the register does with a name before you give one."
+      }
+    ]
+  },
+  "entries": []
+}

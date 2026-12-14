@@ -35,20 +35,25 @@ See `docs/DATA_MODEL.md` §8 and `docs/NARRATIVE_SYSTEMS.md` §2.4–2.5.
 
 ## Tiers and budget
 
-| Tier | Per region | Requirement |
-|---|---|---|
-| Major | 3–5 | Arc with resolution and failure; family/household; possible descendant |
-| Recurring | 8–15 | Reason to travel; 2–4 appearances; one relationship arc |
-| Local | 20–40 | Daily life, one want, one piece of knowledge |
-| Ambient | pooled | Role, voice, one detail; no arc |
+| Tier      | Per region | Requirement                                                            |
+| --------- | ---------- | ---------------------------------------------------------------------- |
+| Major     | 3–5        | Arc with resolution and failure; family/household; possible descendant |
+| Recurring | 8–15       | Reason to travel; 2–4 appearances; one relationship arc                |
+| Local     | 20–40      | Daily life, one want, one piece of knowledge                           |
+| Ambient   | pooled     | Role, voice, one detail; no arc                                        |
 
 ## Itinerary before appearance
 
 Every appearance must be explained by an itinerary entry:
 
 ```jsonc
-{ "from": "1230-04-01", "to": "1230-10-01", "location": "dest.cyprus",
-  "reason": "trade", "route": "route.ugarit-cyprus" }
+{
+  "from": "1230-04-01",
+  "to": "1230-10-01",
+  "location": "dest.cyprus",
+  "reason": "trade",
+  "route": "route.ugarit-cyprus",
+}
 ```
 
 - Moving between destinations requires a route and enough time.
@@ -98,25 +103,27 @@ Every appearance must be explained by an itinerary entry:
 ## Validation
 
 ```
-pnpm content:continuity
-pnpm content:coverage
+pnpm test:changed
 pnpm simulate -- --scenario scenario.<arc>
-pnpm test
+pnpm content:continuity
+pnpm check
 ```
 
 The recurrence auditor must pass: no dead speakers, no simultaneous locations, no
 impossible ages, no descendant before birth, no appearance without a feasible route.
+`pnpm coverage:choices` and `pnpm content:coverage` are focused investigations; the full
+check is the handoff gate.
 
 ## Common mistakes
 
-| Symptom | Fix |
-|---|---|
-| Character feels like a quest-giver | Give them a life, a want, and a cost |
-| Reappears for fan service | Add an itinerary reason and travel time |
-| Arc never resolves | Add a resolution and a failure state; test both |
-| Player learns a secret instantly | Route it through knowledge, not facts |
-| Descendant appears too early | Check birth window and generation timing |
-| Same tone every travel | Tag storylets and enforce cooldowns |
-| Fame as one global number | Key fame by region, faction, and stratum |
-| Reaction improvised | Use an authored `ReactionRule` |
-| Mystery solved by a character | Remove the confirmation; leave a mundane reading |
+| Symptom                            | Fix                                              |
+| ---------------------------------- | ------------------------------------------------ |
+| Character feels like a quest-giver | Give them a life, a want, and a cost             |
+| Reappears for fan service          | Add an itinerary reason and travel time          |
+| Arc never resolves                 | Add a resolution and a failure state; test both  |
+| Player learns a secret instantly   | Route it through knowledge, not facts            |
+| Descendant appears too early       | Check birth window and generation timing         |
+| Same tone every travel             | Tag storylets and enforce cooldowns              |
+| Fame as one global number          | Key fame by region, faction, and stratum         |
+| Reaction improvised                | Use an authored `ReactionRule`                   |
+| Mystery solved by a character      | Remove the confirmation; leave a mundane reading |

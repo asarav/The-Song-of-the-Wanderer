@@ -1,0 +1,68 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "arc.carchemish.register",
+  "owner": "char.carchemish.zida",
+  "title": "The name in the register",
+  "premise": "A year ago a man crossed south at the ford with a sealed bag, and Zida wrote his name in the register. He never came back across. Now a traveler comes north with a bag that carries the same seal, and the court's clerk sets the seal at dusk: before then the register must say whose bag it is, or the court holds it.",
+  "stakes": "Whether the dead man's name becomes a public entry that a household far away can use, or the bag waits under a court seal and the road to Mycenae is delayed.",
+  "beats": [
+    {
+      "id": "stop",
+      "title": "The sealed bag on the bench",
+      "scene": "dlg.carchemish.register.stop",
+      "conditions": {
+        "any": [
+          {
+            "flag": "carchemish.bag-questioned"
+          },
+          {
+            "flag": "carchemish.register-refused"
+          }
+        ]
+      },
+      "once": true,
+      "next": ["settled", "stayed"],
+      "window": {
+        "from": "1230-04-18"
+      }
+    },
+    {
+      "id": "settled",
+      "title": "The name entered",
+      "scene": "dlg.carchemish.register.end",
+      "conditions": {
+        "flag": "carchemish.name-entered"
+      },
+      "once": true
+    },
+    {
+      "id": "stayed",
+      "title": "The court's seal",
+      "scene": "dlg.carchemish.register.end",
+      "conditions": {
+        "flag": "carchemish.seal-withheld"
+      },
+      "once": true
+    }
+  ],
+  "resolutionStates": [
+    {
+      "id": "carchemish.register.resolved",
+      "beat": "settled",
+      "text": "The bag crossed with a name against it, and the register now has an entry that Hattusa and Mycenae can both read."
+    }
+  ],
+  "failureStates": [
+    {
+      "id": "carchemish.register.failed",
+      "beat": "stayed",
+      "text": "The bag stayed under the court's seal, and the road south waited on a clerk who takes his time."
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The ford toll, the register and the court's seal are built from documented Carchemish practice; the bag, the dead man and this dispute are invented. It is the road that delays the bag in A Borrowed Name, and it does not stand in for the gate."
+  }
+}

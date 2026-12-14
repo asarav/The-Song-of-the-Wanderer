@@ -91,7 +91,8 @@ export function checkCards(snapshot: CardsSnapshot): string[] {
   const problems: string[] = []
 
   for (const [id, facts] of snapshot.dialogues) {
-    if (facts.hasScene && !snapshot.cards[id]) problems.push(`${id} has a scene contract and no card`)
+    if (facts.hasScene && !snapshot.cards[id])
+      problems.push(`${id} has a scene contract and no card`)
   }
 
   for (const [id, card] of Object.entries(snapshot.cards)) {
@@ -102,10 +103,12 @@ export function checkCards(snapshot: CardsSnapshot): string[] {
     }
     for (const field of FIELDS) {
       const value = card[field]
-      if (typeof value !== 'string' || value.trim() === '') problems.push(`${id}: "${field}" is empty`)
+      if (typeof value !== 'string' || value.trim() === '')
+        problems.push(`${id}: "${field}" is empty`)
       else if (/TODO:/.test(value)) problems.push(`${id}: "${field}" still says TODO`)
     }
-    if (!Array.isArray(card.nodes) || card.nodes.length === 0) problems.push(`${id}: no nodes named`)
+    if (!Array.isArray(card.nodes) || card.nodes.length === 0)
+      problems.push(`${id}: no nodes named`)
     for (const node of card.nodes ?? []) {
       if (!facts.nodes.has(node)) problems.push(`${id}: node ${node} does not exist`)
     }

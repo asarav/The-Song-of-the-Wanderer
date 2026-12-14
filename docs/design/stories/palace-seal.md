@@ -17,6 +17,10 @@ turns a person into a line in a ledger. The story is about what a favour costs w
 granted by an institution rather than a friend, and why the man at the gate keeps two
 ledgers. The player should end it unsure whether they were trusted or used.
 
+## Human want and values
+
+The gatekeeper wants the record to be true and the man in front of him spared, and he will not pretend one of them is not there. The value is whether an institution can do a kindness without owning the person it helps.
+
 ## Reader
 
 The palace is explained by what it does, not by a lecture: a gate that reads marks, a seal

@@ -14,14 +14,14 @@ recognises the protagonist turns a story about ordinary people into a chosen-one
 
 Every `RecognitionRule` names a **basis** the player can eventually understand:
 
-| Basis | What the character is working from |
-|---|---|
-| `met-before` | Their own memory of an earlier meeting (`minYearsSinceMeeting` optional) |
-| `family-story` | A story told in the family; requires `via.fact` |
-| `token` | A thing the protagonist carries or wears; requires `via.item` |
-| `name` | A name the protagonist uses, or one already circulating |
-| `resemblance` | A likeness to someone the character knew |
-| `ritual` | An office, gesture, or formula the character performs |
+| Basis          | What the character is working from                                       |
+| -------------- | ------------------------------------------------------------------------ |
+| `met-before`   | Their own memory of an earlier meeting (`minYearsSinceMeeting` optional) |
+| `family-story` | A story told in the family; requires `via.fact`                          |
+| `token`        | A thing the protagonist carries or wears; requires `via.item`            |
+| `name`         | A name the protagonist uses, or one already circulating                  |
+| `resemblance`  | A likeness to someone the character knew                                 |
+| `ritual`       | An office, gesture, or formula the character performs                    |
 
 `claims-divine` is an outcome, not a basis, and a rule that uses it must record the
 ambiguity it rests on in `ambiguity`. The claim stays the character's; no rule, fact, or

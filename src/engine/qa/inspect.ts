@@ -182,9 +182,7 @@ function characterHolders(state: GameState, index: ContentIndex): HolderKnowledg
 }
 
 export function inspectState(state: GameState, index: ContentIndex): StateInspection {
-  const destinationId = index.destinations.has(state.player.location)
-    ? state.player.location
-    : null
+  const destinationId = index.destinations.has(state.player.location) ? state.player.location : null
   return {
     savedAtDay: state.calendar.day,
     date: formatDate(state.calendar.day),

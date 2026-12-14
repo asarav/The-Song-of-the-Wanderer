@@ -5,7 +5,20 @@
   "name": "Coastal Levantine",
   "names": {
     "order": "given-first",
-    "elements": ["amn", "belet", "sib", "tir", "yad", "han", "ilu", "baal", "yam", "mot"],
+    "elements": [
+      "amn",
+      "belet",
+      "sib",
+      "tir",
+      "yad",
+      "han",
+      "ilu",
+      "baal",
+      "yam",
+      "mot",
+      "abi",
+      "nebet"
+    ],
     "theophoric": ["ilu", "baal", "yam", "mot", "shapsh", "kotar"],
     "pattern": "A short household or trade name, sometimes joined to the name of a power: the town writes a person the way it writes a jar, by what the household is known for.",
     "exceptions": []
@@ -66,7 +79,7 @@
   "taboos": [
     {
       "id": "taboo.levant.threshold",
-      "text": "A guest does not cross a threshold backwards, and does not step on it while speaking of the dead."
+      "text": "A guest crosses a threshold facing forward, and steps past it while speaking of the dead."
     },
     {
       "id": "taboo.levant.oath",

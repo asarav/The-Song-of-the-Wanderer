@@ -1,0 +1,44 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "dlg.ugarit.belet.refused",
+  "speaker": "char.ugarit.belet",
+  "start": "close",
+  "nodes": {
+    "close": {
+      "text": "The hymn ends. Belet sets the drum down and faces the wall. The name stays in the palace’s version of the hymn.",
+      "choices": [
+        {
+          "id": "carry-it",
+          "intent": "reveal",
+          "text": "Stand until the drum is set down.",
+          "effects": [
+            {
+              "flag": "belet.arc-closed"
+            }
+          ],
+          "next": "after",
+          "outcome": "The court files out past you."
+        }
+      ],
+      "beatArt": ["art.ugarit.belet-drum"]
+    },
+    "after": {
+      "text": "The hymn was sung as written, and she gave up the argument to keep her place.",
+      "choices": [
+        {
+          "id": "let-the-day-close",
+          "intent": "reveal",
+          "text": "Let the day close.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.ugarit.belet-threshold"]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Ending scene for an existing major; records the outcome in a flag the arc reads."
+  }
+}

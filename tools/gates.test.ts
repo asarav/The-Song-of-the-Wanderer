@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs'
 
 import { describe, expect, it } from 'vitest'
 
-import type { CharacterDef, ContentIndex, DialogueDef } from '../src/engine/content'
+import type { CharacterDef, ContentIndex, DialogueDef, EventDef } from '../src/engine/content'
 import { testContent } from '../src/engine/testing'
 import { checkCanonData } from './canon-check'
 import { auditContent } from './factory'
@@ -29,6 +29,9 @@ function indexOf(parts: {
   dialogues?: DialogueDef[]
   destinations?: { id: string; cast?: string[]; places?: unknown[] }[]
   routes?: { id: string; from: string; to: string; gates?: unknown[] }[]
+  events?: EventDef[]
+  facts?: { id: string; value: string }[]
+  objects?: { id: string; name: string }[]
 }): ContentIndex {
   return {
     characters: new Map((parts.characters ?? []).map((entry) => [entry.id, entry])),
@@ -40,8 +43,11 @@ function indexOf(parts: {
     seasons: new Map(),
     observances: new Map(),
     astronomy: new Map(),
-    events: new Map(),
+    events: new Map((parts.events ?? []).map((entry) => [entry.id, entry])),
+    facts: new Map((parts.facts ?? []).map((entry) => [entry.id, entry])),
     journal: new Map(),
+    objects: new Map((parts.objects ?? []).map((entry) => [entry.id, entry])),
+    byId: new Map(),
   } as unknown as ContentIndex
 }
 
@@ -170,6 +176,345 @@ describe('model:check rejects broken character and scene models', () => {
     expect(messages(issues)).toContain('kin tie to char.two is not mirrored')
   })
 
+  it('rejects a repeat node reachable without a condition', () => {
+    const repeat = dialogue({
+      nodes: {
+        open: {
+          text: 'A clerk waits with a tally board.',
+          choices: [{ id: 'go', intent: 'reveal', text: 'Go on.', next: 'again' }],
+        },
+        again: {
+          text: '"You again," the clerk says, and does not look up.',
+          choices: [{ id: 'leave', intent: 'reveal', text: 'Leave.', next: null }],
+        },
+      },
+    })
+    const issues = checkModel(indexOf({ characters: [character()], dialogues: [repeat] }))
+    expect(messages(issues)).toContain(
+      'node "again" is a repeat ("again") reachable without a condition; gate it or give the first meeting its own answer',
+    )
+  })
+
+  it('accepts a repeat node that is reachable only through a condition', () => {
+    const repeat = dialogue({
+      nodes: {
+        open: {
+          text: 'A clerk waits with a tally board.',
+          choices: [
+            {
+              id: 'go',
+              intent: 'reveal',
+              text: 'Go on.',
+              conditions: { flag: 'clerk.met' },
+              next: 'again',
+            },
+          ],
+        },
+        again: {
+          text: '"You again," the clerk says, and does not look up.',
+          choices: [{ id: 'leave', intent: 'reveal', text: 'Leave.', next: null }],
+        },
+      },
+    })
+    const issues = checkModel(indexOf({ characters: [character()], dialogues: [repeat] }))
+    expect(messages(issues).some((message) => message.includes('is a repeat'))).toBe(false)
+  })
+
+  it('rejects a question naming someone the traveller has not met', () => {
+    const named = dialogue({
+      nodes: {
+        open: {
+          text: 'The clerk waits with a tally board.',
+          choices: [
+            {
+              id: 'ask',
+              intent: 'probe',
+              text: 'Any word of Sibtu?',
+              effects: [{ flag: 'seen' }],
+              outcome: 'The clerk says nothing.',
+              next: null,
+            },
+          ],
+        },
+      },
+    })
+    const other = character({
+      id: 'char.sibtu',
+      name: 'Sibtu',
+      tier: 'local',
+      dialogue: undefined,
+      wants: [],
+      voice: undefined,
+      appearances: [],
+    })
+    const issues = checkModel(indexOf({ characters: [character(), other], dialogues: [named] }))
+    expect(messages(issues)).toContain(
+      'node "open" choice "ask" names char.sibtu with no meeting or knowledge condition',
+    )
+  })
+
+  it('rejects a named person gated on money rather than a meeting', () => {
+    const named = dialogue({
+      nodes: {
+        open: {
+          text: 'The clerk waits with a tally board.',
+          choices: [
+            {
+              id: 'ask',
+              intent: 'probe',
+              text: 'Any word of Sibtu?',
+              conditions: { moneyAtLeast: 3 },
+              next: null,
+            },
+          ],
+        },
+      },
+    })
+    const other = character({
+      id: 'char.sibtu',
+      name: 'Sibtu',
+      tier: 'local',
+      dialogue: undefined,
+      wants: [],
+      voice: undefined,
+      appearances: [],
+    })
+    const issues = checkModel(indexOf({ characters: [character(), other], dialogues: [named] }))
+    expect(messages(issues)).toContain(
+      'node "open" choice "ask" names char.sibtu with no meeting or knowledge condition',
+    )
+  })
+
+  it('rejects a named fact gated on something unrelated', () => {
+    const fact = {
+      id: 'fact.test.road',
+      claim: 'A test claim about the road.',
+      value: 'The road is closed at the ford.',
+      provenance: { confidence: 'fictional', sources: [] },
+    } as unknown as { id: string; value: string }
+    const named = dialogue({
+      nodes: {
+        open: {
+          text: 'The clerk waits with a tally board.',
+          choices: [
+            {
+              id: 'say',
+              intent: 'reveal',
+              text: 'The road is closed at the ford.',
+              conditions: { moneyAtLeast: 3 },
+              next: null,
+            },
+          ],
+        },
+      },
+    })
+    const issues = checkModel(
+      indexOf({ characters: [character()], dialogues: [named], facts: [fact] }),
+    )
+    expect(messages(issues)).toContain(
+      'node "open" choice "say" states fact.test.road with no knowledge condition',
+    )
+  })
+
+  it('rejects a scene event whose scope is not a place', () => {
+    const event = {
+      id: 'evt.test.scene',
+      kind: 'local',
+      title: 'A test scene',
+      scene: 'dlg.test',
+      scope: { destinations: ['dest.ugarit'] },
+      conditions: { all: [] },
+      effects: [],
+    } as unknown as EventDef
+    const issues = checkModel(
+      indexOf({ characters: [character()], dialogues: [dialogue()], events: [event] }),
+    )
+    expect(messages(issues)).toContain(
+      'scene "evt.test.scene" must say where it happens: a place, or "anywhere" with a reason',
+    )
+  })
+
+  it('accepts a scene event that names its place', () => {
+    const event = {
+      id: 'evt.test.scene',
+      kind: 'local',
+      title: 'A test scene',
+      scene: 'dlg.test',
+      place: 'act.ugarit.temple',
+      conditions: { all: [] },
+      effects: [],
+    } as unknown as EventDef
+    const issues = checkModel(
+      indexOf({ characters: [character()], dialogues: [dialogue()], events: [event] }),
+    )
+    expect(messages(issues).some((message) => message.includes('must say where'))).toBe(false)
+  })
+
+  it('rejects a probe node that neither returns nor declares ending', () => {
+    const probe = dialogue({
+      nodes: {
+        open: {
+          text: 'The clerk waits with a tally board.',
+          choices: [
+            {
+              id: 'ask',
+              intent: 'probe',
+              text: 'What is the tax?',
+              effects: [{ flag: 'seen' }],
+              outcome: 'The clerk names a sum.',
+              next: null,
+            },
+          ],
+        },
+      },
+    })
+    const issues = checkModel(indexOf({ characters: [character()], dialogues: [probe] }))
+    expect(messages(issues)).toContain(
+      'probe node "open" neither returns to its hub nor declares ending',
+    )
+  })
+
+  it('accepts a probe node that returns to its hub', () => {
+    const probe = dialogue({
+      nodes: {
+        open: {
+          text: 'The clerk waits with a tally board.',
+          choices: [
+            {
+              id: 'ask',
+              intent: 'probe',
+              text: 'What is the tax?',
+              next: 'open',
+            },
+          ],
+        },
+      },
+    })
+    const issues = checkModel(indexOf({ characters: [character()], dialogues: [probe] }))
+    expect(messages(issues).some((message) => message.includes('probe node'))).toBe(false)
+  })
+
+  it('accepts a probe node that declares ending', () => {
+    const probe = dialogue({
+      nodes: {
+        open: {
+          text: 'The clerk waits with a tally board.',
+          ending: true,
+          choices: [
+            {
+              id: 'ask',
+              intent: 'probe',
+              text: 'What is the tax?',
+              next: null,
+            },
+          ],
+        },
+      },
+    })
+    const issues = checkModel(indexOf({ characters: [character()], dialogues: [probe] }))
+    expect(messages(issues).some((message) => message.includes('probe node'))).toBe(false)
+  })
+
+  it('rejects a probe that only closes through an answer', () => {
+    const probe = dialogue({
+      nodes: {
+        open: {
+          text: 'The clerk waits with a tally board.',
+          choices: [{ id: 'ask', intent: 'probe', text: 'What is the tax?', next: 'answer' }],
+        },
+        answer: {
+          text: 'He names the sum and turns back to his board.',
+          choices: [{ id: 'leave', intent: 'reveal', text: 'Leave him.', next: null }],
+        },
+      },
+    })
+    const issues = checkModel(indexOf({ characters: [character()], dialogues: [probe] }))
+    expect(messages(issues)).toContain(
+      'probe node "open" neither returns to its hub nor declares ending',
+    )
+  })
+
+  it('rejects a probe whose answer tree ends without the probe declaring ending', () => {
+    const probe = dialogue({
+      nodes: {
+        open: {
+          text: 'The clerk waits with a tally board.',
+          choices: [{ id: 'ask', intent: 'probe', text: 'What is the tax?', next: 'answer' }],
+        },
+        answer: {
+          text: 'He names the sum and turns back to his board.',
+          ending: true,
+          choices: [{ id: 'leave', intent: 'reveal', text: 'Leave him.', next: null }],
+        },
+      },
+    })
+    const issues = checkModel(indexOf({ characters: [character()], dialogues: [probe] }))
+    expect(messages(issues)).toContain(
+      'probe node "open" neither returns to its hub nor declares ending',
+    )
+  })
+
+  it('accepts a probe that reaches its hub through an answer', () => {
+    const probe = dialogue({
+      nodes: {
+        open: {
+          text: 'The clerk waits with a tally board.',
+          choices: [{ id: 'ask', intent: 'probe', text: 'What is the tax?', next: 'answer' }],
+        },
+        answer: {
+          text: 'He names the sum and turns back to his board.',
+          choices: [{ id: 'again', intent: 'probe', text: 'Ask another.', next: 'open' }],
+        },
+      },
+    })
+    const issues = checkModel(indexOf({ characters: [character()], dialogues: [probe] }))
+    expect(messages(issues).some((message) => message.includes('probe node'))).toBe(false)
+  })
+
+  it('rejects a probe that leaves into another dialogue without its hub or ending', () => {
+    const probe = dialogue({
+      nodes: {
+        open: {
+          text: 'The clerk waits with a tally board.',
+          nextDialogue: 'dlg.test',
+          choices: [{ id: 'ask', intent: 'probe', text: 'What is the tax?', next: null }],
+        },
+      },
+    })
+    const issues = checkModel(indexOf({ characters: [character()], dialogues: [probe] }))
+    expect(messages(issues)).toContain(
+      'probe node "open" neither returns to its hub nor declares ending',
+    )
+  })
+
+  it('rejects an effect-bearing choice with no authored outcome', () => {
+    const noOutcome = dialogue({
+      nodes: {
+        open: {
+          text: 'A clerk waits with a tally board.',
+          choices: [
+            { id: 'pay', intent: 'bargain', text: 'Pay the tax.', effects: [{ flag: 'seen' }] },
+          ],
+        },
+      },
+    })
+    const issues = checkModel(indexOf({ characters: [character()], dialogues: [noOutcome] }))
+    expect(messages(issues)).toContain('node "open" choice "pay" has effects but no outcome line')
+  })
+
+  it('rejects an object no scene references', () => {
+    const issues = checkModel(
+      indexOf({
+        characters: [character()],
+        dialogues: [dialogue()],
+        objects: [{ id: 'object.test', name: 'A test seal' }],
+      }),
+    )
+    expect(messages(issues)).toContain(
+      'object "object.test" is never referenced by a scene, condition or effect',
+    )
+  })
+
   it('rejects a recurring scene where every answer is a probe', () => {
     const probe = dialogue({
       nodes: {
@@ -183,9 +528,7 @@ describe('model:check rejects broken character and scene models', () => {
       },
     })
     const issues = checkModel(indexOf({ characters: [character()], dialogues: [probe] }))
-    expect(messages(issues)).toContain(
-      'every answer is a probe; the scene does nothing but ask',
-    )
+    expect(messages(issues)).toContain('every answer is a probe; the scene does nothing but ask')
   })
 
   it('rejects a gate that nobody can be asked about', () => {
@@ -248,7 +591,9 @@ describe('model:check rejects broken character and scene models', () => {
       nodes: {
         open: {
           text: 'A clerk waits with a tally board.',
-          choices: [{ id: 'pay', intent: 'bargain', text: 'Pay the tax.', effects: [{ flag: 'seen' }] }],
+          choices: [
+            { id: 'pay', intent: 'bargain', text: 'Pay the tax.', effects: [{ flag: 'seen' }] },
+          ],
         },
         advice: {
           text: 'He tells you where the hinge is.',
@@ -539,16 +884,12 @@ describe('model:check rejects broken character and scene models', () => {
       nodes: {
         open: {
           text: 'A clerk waits with a tally board.',
-          choices: [
-            { id: 'pay', intent: 'bargain', text: 'Pay.', effects: [{ flag: 'ghost' }] },
-          ],
+          choices: [{ id: 'pay', intent: 'bargain', text: 'Pay.', effects: [{ flag: 'ghost' }] }],
         },
       },
     })
     const issues = checkModel(indexOf({ characters: [character()], dialogues: [unread] }))
-    expect(messages(issues)).toContain(
-      'flag is written but never read, and not declared terminal',
-    )
+    expect(messages(issues)).toContain('flag is written but never read, and not declared terminal')
   })
 })
 
@@ -568,7 +909,7 @@ describe('copy:check rejects editorial slop', () => {
   })
 
   it('rejects a modern summary voice', () => {
-    const findings = copyIssues(unit('It was a testament to the harbor\'s patience.'))
+    const findings = copyIssues(unit("It was a testament to the harbor's patience."))
     expect(findings).toContainEqual(
       expect.objectContaining({ level: 'error', rule: 'slop-testament' }),
     )
@@ -583,7 +924,9 @@ describe('copy:check rejects editorial slop', () => {
   })
 
   it('leaves concrete prose alone', () => {
-    expect(copyIssues(unit('The clerk sets the copper on the scale. "Four minas," he says.'))).toEqual([])
+    expect(
+      copyIssues(unit('The clerk sets the copper on the scale. "Four minas," he says.')),
+    ).toEqual([])
   })
 
   it('flags a scene contract that only restates itself', () => {
@@ -614,7 +957,9 @@ describe('copy:check rejects editorial slop', () => {
 describe('prose:lint rejects broken prose', () => {
   it('rejects first person outside quotes', () => {
     const issues = lintProse(
-      indexOf({ dialogues: [dialogue({ nodes: { open: { text: 'My hands are cold.', choices: [] } } })] }),
+      indexOf({
+        dialogues: [dialogue({ nodes: { open: { text: 'My hands are cold.', choices: [] } } })],
+      }),
     )
     expect(messages(issues)).toContain('first person "My" in second-person narration')
   })
@@ -635,7 +980,9 @@ describe('prose:lint rejects broken prose', () => {
       indexOf({
         dialogues: [
           dialogue({
-            nodes: { open: { text: Array.from({ length: 141 }, () => 'word').join(' '), choices: [] } },
+            nodes: {
+              open: { text: Array.from({ length: 141 }, () => 'word').join(' '), choices: [] },
+            },
           }),
         ],
       }),
@@ -745,9 +1092,7 @@ describe('prose:lint rejects broken prose', () => {
   it('rejects prose that states the mystery outright', () => {
     const issues = lintProse(
       indexOf({
-        dialogues: [
-          dialogue({ nodes: { open: { text: 'You are a god.', choices: [] } } }),
-        ],
+        dialogues: [dialogue({ nodes: { open: { text: 'You are a god.', choices: [] } } })],
       }),
     )
     expect(messages(issues).some((message) => message.includes('mystery is stated outright'))).toBe(
@@ -831,9 +1176,7 @@ describe('invariant:check rejects a broken authored invariant', () => {
         },
       ],
     )
-    expect(failures).toEqual([
-      { id: 'gate-tax', message: 'expected money -5 at open:pay' },
-    ])
+    expect(failures).toEqual([{ id: 'gate-tax', message: 'expected money -5 at open:pay' }])
   })
 })
 
@@ -882,7 +1225,9 @@ describe('docs:check rejects missing and stale docs', () => {
 describe('timeline:validate', () => {
   it('passes a region whose single phase opens the calendar', () => {
     const report = checkTimeline({
-      phases: new Map([['phase.test', { id: 'phase.test', region: 'region.test', from: '1230-01-01' }]]),
+      phases: new Map([
+        ['phase.test', { id: 'phase.test', region: 'region.test', from: '1230-01-01' }],
+      ]),
     })
 
     expect(report.ok).toBe(true)
@@ -892,7 +1237,10 @@ describe('timeline:validate', () => {
   it('reports a gap between two phases of one region', () => {
     const report = checkTimeline({
       phases: new Map([
-        ['phase.one', { id: 'phase.one', region: 'region.test', from: '1230-01-01', to: '1220-01-01' }],
+        [
+          'phase.one',
+          { id: 'phase.one', region: 'region.test', from: '1230-01-01', to: '1220-01-01' },
+        ],
         ['phase.two', { id: 'phase.two', region: 'region.test', from: '1200-01-01' }],
       ]),
     })
@@ -949,7 +1297,9 @@ describe('event envelope lint', () => {
 
   it('warns about an event nothing references', () => {
     const issues = findEventEnvelopeIssues(eventsIndex([base]))
-    expect(issues.some((issue) => issue.level === 'warning' && /no pool/.test(issue.message))).toBe(true)
+    expect(issues.some((issue) => issue.level === 'warning' && /no pool/.test(issue.message))).toBe(
+      true,
+    )
   })
 })
 
@@ -961,7 +1311,9 @@ describe('canon data validation', () => {
 
   it('rejects a fact row without an id or a taughtBy list', () => {
     const problems = checkCanonData(
-      new Map([['canon/facts.json', JSON.stringify({ facts: [{ id: '', taughtBy: [] }, { id: 'a.b' }] })]]),
+      new Map([
+        ['canon/facts.json', JSON.stringify({ facts: [{ id: '', taughtBy: [] }, { id: 'a.b' }] })],
+      ]),
     )
     expect(problems.join('\n')).toMatch(/fact 0 has no id/)
     expect(problems.join('\n')).toMatch(/fact "a\.b" has no taughtBy list/)

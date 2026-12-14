@@ -41,6 +41,7 @@ const intents: Command[] = [
   { type: 'advanceTime', days: 1 },
   { type: 'book', route: 'route.ugarit-cyprus', service: 'service.none' },
   { type: 'giveUpBooking' },
+  { type: 'abandonContract', contract: 'contract.none' },
   { type: 'rest', days: 1 },
   { type: 'travel', route: 'route.ugarit-cyprus', mode: 'mode.coastal' },
   { type: 'buy', item: 'good.grain', quantity: 1 },
@@ -49,22 +50,42 @@ const intents: Command[] = [
   { type: 'resolveEncounter', choice: 0 },
   { type: 'chooseDialogue', choice: 0 },
   { type: 'chooseChoice', choiceId: 'go-up-the-hill' },
+  { type: 'conflictMove', move: 'fight' },
+  { type: 'leaveConflict' },
+  { type: 'wildAction', action: 'forage' },
+  { type: 'enterWild', place: 'wild.tomb' },
+  { type: 'leaveWild' },
+  { type: 'explore', x: 40, y: 40, mode: 'foot' },
+  { type: 'honorDeed', entry: 'honor.test.deed', caught: false },
+  { type: 'honorGate', gate: 'honor.test.gate' },
 ]
 
 describe('kernel module public surface', () => {
   it('publishes the command vocabulary as a registry', () => {
     expect(commandNames()).toEqual([
+      'abandonContract',
       'advanceTime',
       'book',
       'buy',
       'chooseChoice',
       'chooseDialogue',
+      'conflictMove',
+      'crime',
+      'enterWild',
+      'explore',
       'giveUpBooking',
+      'honorDeed',
+      'honorGate',
+      'leaveConflict',
+      'leaveWild',
+      'provision',
       'resolveEncounter',
       'rest',
       'sell',
+      'survivalAction',
       'talkTo',
       'travel',
+      'wildAction',
       'work',
     ])
     expect(Object.keys(COMMAND_REGISTRY).sort()).toEqual(commandNames())
@@ -110,6 +131,7 @@ describe('kernel module public surface', () => {
       { type: 'MoneyChanged', delta: -4, money: 96 },
     ])
     expect(eventsOfType(first.events, 'ItemChanged')).toHaveLength(1)
+    expect(eventsOfType(first.events, 'SuppliesChanged')).toEqual([])
     expect(eventsOfType(first.events, 'TimeAdvanced')).toEqual([])
   })
 

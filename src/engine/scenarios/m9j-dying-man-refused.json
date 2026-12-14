@@ -1,0 +1,66 @@
+{
+  "id": "scenario.m9j.dying-man-refused",
+  "seed": "m9j-dying-man-refused-001",
+  "newGame": true,
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.ugarit",
+    "money": 40,
+    "capacity": 20,
+    "health": 8,
+    "food": 5,
+    "water": 5
+  },
+  "commands": [
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-up-the-hill",
+      "dialogue": "dlg.slice.opening",
+      "node": "shore"
+    },
+    {
+      "type": "advanceTime",
+      "days": 1
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "call-from-the-path",
+      "dialogue": "dlg.act1.dying-man",
+      "node": "rock"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "who-else",
+      "dialogue": "dlg.act1.dying-man",
+      "node": "meet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "he-should-tell-someone-else",
+      "dialogue": "dlg.act1.dying-man",
+      "node": "names"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-him-to-the-road",
+      "dialogue": "dlg.act1.dying-man",
+      "node": "refused"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "walk-on-faster",
+      "dialogue": "dlg.act1.dying-man",
+      "node": "left"
+    }
+  ],
+  "assert": [
+    {
+      "path": "player.flags.act1.seen.dying-man",
+      "equals": true
+    },
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

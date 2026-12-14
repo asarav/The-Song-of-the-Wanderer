@@ -1,0 +1,31 @@
+.tag {
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bronze);
+  border: 1px solid var(--line);
+  padding: 0.15rem 0.45rem;
+  border-radius: 2px;
+}
+
+.cargo-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.cargo-body > .tag {
+  align-self: flex-start;
+}
+
+.tag {
+  border: 1px solid rgba(143, 79, 30, 0.32);
+  background: rgba(196, 154, 74, 0.12);
+  color: #6f4318;
+}
+
+.cargo-comparison li {
+  align-items: start;
+}

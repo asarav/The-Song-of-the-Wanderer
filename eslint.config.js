@@ -1,4 +1,5 @@
 import js from '@eslint/js'
+import reactHooks from 'eslint-plugin-react-hooks'
 import tseslint from 'typescript-eslint'
 
 /**
@@ -19,6 +20,7 @@ const ENGINE_MODULES = [
   'state',
   'testing',
   'time',
+  'geo',
   'views',
   'world',
 ]
@@ -41,7 +43,7 @@ const boundaryPatterns = ENGINE_MODULES.flatMap((module) => [
 
 export default tseslint.config(
   {
-    ignores: ['dist/**', 'node_modules/**', 'coverage/**', 'pnpm-lock.yaml'],
+    ignores: ['dist/**', 'node_modules/**', 'coverage/**', '.cache/**', 'pnpm-lock.yaml'],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
@@ -73,12 +75,19 @@ export default tseslint.config(
         'error',
         { name: 'window', message: 'src/engine must not touch the DOM.' },
         { name: 'document', message: 'src/engine must not touch the DOM.' },
-        { name: 'localStorage', message: 'src/engine must not touch storage; saves are passed in.' },
+        {
+          name: 'localStorage',
+          message: 'src/engine must not touch storage; saves are passed in.',
+        },
       ],
       'no-restricted-properties': [
         'error',
         { object: 'Math', property: 'random', message: 'Use the seeded engine RNG.' },
-        { object: 'Date', property: 'now', message: 'Use the engine calendar, never the wall clock.' },
+        {
+          object: 'Date',
+          property: 'now',
+          message: 'Use the engine calendar, never the wall clock.',
+        },
       ],
     },
   },
@@ -92,6 +101,36 @@ export default tseslint.config(
           patterns: boundaryPatterns,
         },
       ],
+    },
+  },
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    rules: {
+      'no-console': 'error',
+    },
+  },
+  {
+    // React's own hook rules. The UI is written by hand against a store, so a stale
+    // dependency list or a conditional hook is a real defect the type checker cannot see.
+    files: ['src/**/*.{ts,tsx}'],
+    plugins: { 'react-hooks': reactHooks },
+    rules: reactHooks.configs.recommended.rules,
+  },
+  {
+    // The content loader's single diagnostic is the named exception: a pack that fails to
+    // load must leave one line in the console before the error screen, and there is no UI
+    // available at that point.
+    files: ['src/store/content.ts'],
+    rules: {
+      'no-console': 'off',
+    },
+  },
+  {
+    // A caught render fault is logged once for the bug report. The player gets the crash
+    // panel, so there is no other channel for the stack.
+    files: ['src/ui/ErrorBoundary.tsx'],
+    rules: {
+      'no-console': 'off',
     },
   },
   {

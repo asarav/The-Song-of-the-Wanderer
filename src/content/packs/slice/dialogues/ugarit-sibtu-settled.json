@@ -1,0 +1,62 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "dlg.ugarit.sibtu.settled",
+  "speaker": "char.ugarit.sibtu",
+  "start": "close",
+  "nodes": {
+    "close": {
+      "text": "The loom starts again before you are out of the yard. The woman is at the second warp, and Sibtu is counting the weft aloud.",
+      "choices": [
+        {
+          "id": "carry-it",
+          "intent": "reveal",
+          "text": "Stop and listen to the count.",
+          "effects": [
+            {
+              "flag": "sibtu.arc-closed"
+            }
+          ],
+          "next": "after",
+          "outcome": "The count is right, and the loom keeps going."
+        },
+        {
+          "id": "say-the-count-is-right",
+          "intent": "help",
+          "text": "Tell her the count is right.",
+          "next": null,
+          "effects": [
+            {
+              "flag": "sibtu.arc-closed"
+            }
+          ],
+          "outcome": "She hears it and goes on counting."
+        }
+      ],
+      "beatArt": ["art.ugarit.sibtu-after-loom"]
+    },
+    "after": {
+      "text": "The weave was counted in public, and the woman stayed. Sibtu counts the weft aloud, and the woman at the second warp answers her, and the count comes out right.",
+      "choices": [
+        {
+          "id": "let-the-day-close",
+          "intent": "reveal",
+          "text": "Let the day close.",
+          "next": null
+        },
+        {
+          "id": "ask-what-the-neighbour-is-owed",
+          "intent": "probe",
+          "text": "Ask what the neighbor is owed.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.ugarit.sibtu-kept-door"]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Ending scene for an existing major; records the outcome in a flag the arc reads."
+  }
+}

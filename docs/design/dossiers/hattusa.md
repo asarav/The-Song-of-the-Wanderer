@@ -7,19 +7,17 @@ status: draft
 **ID:** `dest.hattusa` · **Region:** `region.anatolia` · **Game phase:** Act I road opening
 **Dates covered:** c. 1230–1185 BCE · **Author:** M9-T01 research pass · **Reviewer:** not yet assigned (M9-T07 gate open)
 
-A dossier written before the destination's wider content. This pass authors the route node,
-market, passage and arrival bookkeeping; the full cast, activities and regional arc remain
-M9-T03–T06 work. Where a section is thin, it says so.
+Scope of this pass: [`README.md`](README.md) in this folder.
 
 ## 1. People and social roles
 
-| Role | Attested? | Notes |
-|---|---|---|
-| Court scribes | documented | Write cuneiform tablets, keep treaties and inventories, and know which version is authoritative. |
-| Palace officials | documented | Manage stores, labor, tribute and audience; office is a relationship to the king. |
-| Temple households | documented | Keep the great temple's stores, offerings and personnel. |
-| Craft households | reconstructed | Potters, smiths, weavers and cooks attached to palace or temple. |
-| Pastoralists | documented | Sheep and cattle on the plateau; wool and dairy enter palace accounts. |
+| Role              | Attested?     | Notes                                                                                            |
+| ----------------- | ------------- | ------------------------------------------------------------------------------------------------ |
+| Court scribes     | documented    | Write cuneiform tablets, keep treaties and inventories, and know which version is authoritative. |
+| Palace officials  | documented    | Manage stores, labor, tribute and audience; office is a relationship to the king.                |
+| Temple households | documented    | Keep the great temple's stores, offerings and personnel.                                         |
+| Craft households  | reconstructed | Potters, smiths, weavers and cooks attached to palace or temple.                                 |
+| Pastoralists      | documented    | Sheep and cattle on the plateau; wool and dairy enter palace accounts.                           |
 
 ## 2. Food and drink
 
@@ -77,21 +75,23 @@ M9-T03–T06 work. Where a section is thin, it says so.
 - Frontier obligations and dynastic disputes are felt as letters, levies and refugees.
 - No collapse is staged; the phase boundary is a play convention.
 
-| Phase | From | To | What changes here | Evidence |
-|---|---|---|---|---|
+| Phase                   | From       | To         | What changes here                                                                                                    | Evidence                                                     |
+| ----------------------- | ---------- | ---------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | `phase.anatolia.empire` | 1230-01-01 | 1185-01-01 | The road opening: the destination is reachable, its market and passage work, and its wider cast is not yet authored. | Phase boundary is a play convention, not a historical event. |
 
 ## 9. Recurring characters and visitors
 
 These are planned briefs, not authored runtime characters in this pass.
 
-| Name | Role | Lives/visits | Arc potential |
-|---|---|---|---|
-| Kupanta | Court scribe | resident | A tablet that names the wrong border village; three routes: correct it, suppress it, or let a witness speak. |
-| Nani | Temple administrator | resident | Controls grain stores and knows who is owed. |
-| Zida | Palace gate officer | resident | Decides who gets an audience; his favor has a price. |
+| Name    | Role                 | Lives/visits | Arc potential                                                                                                |
+| ------- | -------------------- | ------------ | ------------------------------------------------------------------------------------------------------------ |
+| Kupanta | Court scribe         | resident     | A tablet that names the wrong border village; three routes: correct it, suppress it, or let a witness speak. |
+| Nani    | Temple administrator | resident     | Controls grain stores and knows who is owed.                                                                 |
+| Zida    | Palace gate officer  | resident     | Decides who gets an audience; his favor has a price.                                                         |
 
 ## 10. Sensory identity
+
+- One thing only this place has: the cyclopean wall and Lion Gate on the ridge, visible from the road below.
 
 - Landscape: a walled ridge above the plateau, dry grass, pine.
 - Sounds: wind, sheep, scribes' styluses, temple drums.
@@ -110,12 +110,12 @@ These are planned briefs, not authored runtime characters in this pass.
 
 ## Evidence ledger
 
-| Claim | Category | Source | Notes |
-|---|---|---|---|
-| The place existed and was occupied in the Late Bronze Age | documented | Excavation and survey literature, general | The destination is not invented. |
-| The route connection is plausible for this period | strongly-supported / plausible | See the route provenance | Exact schedules, fares and services are game abstraction. |
-| Prices, crowd sizes and individual biographies | fictional | none | Authored for play; not historical claims. |
-| Local cult names and political arrangements | partly unresolved | See open questions | The dossier avoids filling gaps with false certainty. |
+| Claim                                                     | Category                       | Source                                    | Notes                                                     |
+| --------------------------------------------------------- | ------------------------------ | ----------------------------------------- | --------------------------------------------------------- |
+| The place existed and was occupied in the Late Bronze Age | documented                     | Excavation and survey literature, general | The destination is not invented.                          |
+| The route connection is plausible for this period         | strongly-supported / plausible | See the route provenance                  | Exact schedules, fares and services are game abstraction. |
+| Prices, crowd sizes and individual biographies            | fictional                      | none                                      | Authored for play; not historical claims.                 |
+| Local cult names and political arrangements               | partly unresolved              | See open questions                        | The dossier avoids filling gaps with false certainty.     |
 
 ## Open questions
 

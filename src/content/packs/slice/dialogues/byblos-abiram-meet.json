@@ -1,0 +1,462 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "dlg.byblos.abiram.meet",
+  "speaker": "char.byblos.abiram",
+  "start": "yard",
+  "nodes": {
+    "yard": {
+      "text": "Abiram keeps his office in the corner of a cedar shed, where the saws are loud enough that no one outside can hear a word. He is weighing a bronze seal in his palm when you come in.\n\n\"You are the one who came in on the grain boat,\" he says. \"Good. I have a contract that needs a stranger's name on it, and a brother in Kadesh who has stopped answering letters.\"",
+      "beatArt": ["art.cyprus.night", "art.cyprus.inn-interior"],
+      "choices": [
+        {
+          "id": "ask-about-the-contract",
+          "intent": "probe",
+          "text": "Ask what the contract carries.",
+          "next": "contract"
+        },
+        {
+          "id": "ask-about-the-brother",
+          "intent": "probe",
+          "text": "Ask why the brother has stopped writing.",
+          "next": "brother"
+        },
+        {
+          "id": "name-your-own-business",
+          "intent": "bargain",
+          "text": "Say you are not a name for hire.",
+          "next": "price"
+        },
+        {
+          "id": "ask-about-the-officer",
+          "intent": "probe",
+          "text": "Does the officer need an escort?",
+          "next": "escort-teshub",
+          "conditions": {
+            "not": {
+              "contractStatus": {
+                "contract": "contract.byblos.escort-teshub",
+                "status": "open"
+              }
+            }
+          },
+          "hiddenWhenUnavailable": true,
+          "unavailableNote": "The officer has no road out of Byblos."
+        }
+      ]
+    },
+    "contract": {
+      "text": "He lays out two tallies. Both say cedar. One says forty logs for the temple. The other says forty logs for the harbor, and the harbor has already paid.\n\n\"The temple will count the logs,\" he says. \"The harbor will count the silver. Nobody counts what happens between the two counts. That is where a man like me makes his living.\"",
+      "choices": [
+        {
+          "id": "say-the-count-is-wrong",
+          "intent": "reveal",
+          "text": "Say the two tallies cannot both be honest.",
+          "effects": [
+            {
+              "flag": "abiram.met"
+            }
+          ],
+          "next": "offer",
+          "outcome": "You say the two tallies cannot both be honest."
+        },
+        {
+          "id": "ask-what-he-wants",
+          "intent": "bargain",
+          "text": "Ask what he wants from you.",
+          "effects": [
+            {
+              "flag": "abiram.met"
+            }
+          ],
+          "next": "price",
+          "outcome": "You ask what he wants from you, and he names a figure before the sentence ends."
+        }
+      ],
+      "beatArt": ["art.cyprus.good-copper", "art.cyprus.ada"]
+    },
+    "brother": {
+      "text": "The seal stops moving. \"My brother keeps the ford accounts at Kadesh. He has written nothing since the last caravan, and the caravan came back without his tally.\"\n\nHe puts the seal down. \"I am not asking you to find him. I am asking you to carry a letter and say you saw him alive.\"",
+      "choices": [
+        {
+          "id": "ask-why-you",
+          "intent": "probe",
+          "text": "Ask why a stranger must carry it.",
+          "effects": [
+            {
+              "flag": "abiram.met"
+            }
+          ],
+          "next": "offer",
+          "outcome": "You ask why a stranger must carry it, and he tells you."
+        },
+        {
+          "id": "refuse-the-errand",
+          "intent": "refuse",
+          "text": "Refuse to carry a letter you cannot read.",
+          "effects": [
+            {
+              "flag": "abiram.met"
+            }
+          ],
+          "next": "refused-errand",
+          "outcome": "You refuse to carry a letter you cannot read."
+        }
+      ],
+      "beatArt": ["art.cyprus.copper-board", "art.cyprus.good-copper"]
+    },
+    "price": {
+      "text": "He smiles without warmth. \"Everyone is a name for hire. The only question is whether the price is written down.\"\n\nHe writes a figure on the edge of the tally and turns it toward you. It is not a generous figure, but it is a real one.",
+      "choices": [
+        {
+          "id": "take-the-figure",
+          "intent": "bargain",
+          "text": "Take the figure and the road with it.",
+          "effects": [
+            {
+              "flag": "abiram.met"
+            },
+            {
+              "flag": "abiram.hired"
+            }
+          ],
+          "next": "offer",
+          "outcome": "You take the figure and the road with it."
+        },
+        {
+          "id": "leave-the-figure",
+          "intent": "deflect",
+          "text": "Leave the figure where it is.",
+          "effects": [
+            {
+              "flag": "abiram.met"
+            }
+          ],
+          "next": null,
+          "outcome": "You leave the figure where it is."
+        },
+        {
+          "id": "ask-the-canaanite-word",
+          "intent": "probe",
+          "text": "Ask him the Byblos word for the cedar count.",
+          "effects": [
+            {
+              "languageXp": {
+                "language": "lang.canaanite",
+                "amount": 4
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "You ask him the Byblos word for the cedar count."
+        }
+      ],
+      "beatArt": ["art.cyprus.inn-interior", "art.ugarit.amnit"]
+    },
+    "offer": {
+      "text": "He folds the second tally and puts it in your hand. \"The Kadesh caravan leaves at first light. My brother will be at the ford, or his tally will. Either way, you will know which of my lists is the lie.\"\n\nHe watches your hand close around the tablet and says nothing more about promises.",
+      "choices": [
+        {
+          "id": "take-the-tally",
+          "intent": "help",
+          "text": "Take the tally and go.",
+          "effects": [
+            {
+              "flag": "abiram.errand"
+            },
+            {
+              "relationship": {
+                "character": "char.byblos.abiram",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "You take the tally and go."
+        },
+        {
+          "id": "leave-the-tally",
+          "intent": "refuse",
+          "text": "Leave the tally on the shed floor.",
+          "next": "left-tally"
+        },
+        {
+          "id": "ask-about-the-officer",
+          "intent": "probe",
+          "text": "Does the officer need an escort?",
+          "next": "escort-teshub",
+          "conditions": {
+            "not": {
+              "contractStatus": {
+                "contract": "contract.byblos.escort-teshub",
+                "status": "open"
+              }
+            }
+          },
+          "hiddenWhenUnavailable": true,
+          "unavailableNote": "The officer has no road out of Byblos."
+        }
+      ],
+      "beatArt": ["art.cyprus.inn-interior", "art.ugarit.amnit"]
+    },
+    "close": {
+      "text": "The saws start again outside. Abiram turns back to his seal, and the shed becomes a place of work rather than a place of decisions.\n\nThe foreman calls a count from the far end of the yard, and Abiram lifts one hand without turning around.",
+      "choices": [
+        {
+          "id": "go",
+          "intent": "reveal",
+          "text": "Go.",
+          "effects": [
+            {
+              "moveCharacter": {
+                "character": "char.byblos.abiram",
+                "to": "dest.kadesh"
+              }
+            }
+          ],
+          "next": null,
+          "outcome": "You go. They take the road."
+        },
+        {
+          "id": "ask-where-the-ford-is",
+          "intent": "probe",
+          "text": "Ask where the ford is.",
+          "next": null,
+          "outcome": "He tells you, eyes on the seal."
+        }
+      ],
+      "beatArt": ["art.cyprus.inn-interior", "art.cyprus.yard"]
+    },
+    "refused-errand": {
+      "beatArt": ["art.cyprus.inn-interior", "art.cyprus.copper-board"],
+      "text": "\"Then you will not carry it.\" He takes the letter back and sets it under the seal. \"I will find someone who does not read.\"\n\nThe letter stays on the desk between you, folded twice, and the saws go on outside.",
+      "choices": [
+        {
+          "id": "ask-what-the-letter-says",
+          "intent": "probe",
+          "text": "Ask what the letter says that a reader cannot carry.",
+          "next": "letter",
+          "outcome": "You ask what is written in it."
+        },
+        {
+          "id": "take-it-after-all",
+          "intent": "help",
+          "text": "Take the letter after all.",
+          "effects": [
+            {
+              "flag": "abiram.errand"
+            }
+          ],
+          "next": "close",
+          "outcome": "You hold out your hand, and he puts the letter in it without a word."
+        }
+      ]
+    },
+    "letter": {
+      "text": "\"Four lines. That his brother is alive, that the ford is quiet, that the tally is short by one measure.\" He puts one finger on the seal. \"A man who reads it can change it. That is why I wanted a stranger who would not.\"\n\nHe leaves his finger there.",
+      "choices": [
+        {
+          "id": "swear-not-to-read-it",
+          "intent": "help",
+          "text": "Say you will carry it sealed and not read it.",
+          "effects": [
+            {
+              "flag": "abiram.errand"
+            }
+          ],
+          "next": "close",
+          "outcome": "He gives you the letter sealed, and watches your hand close round it."
+        },
+        {
+          "id": "say-you-will-read-it",
+          "intent": "reveal",
+          "text": "Say you will read it before you carry it.",
+          "next": "read-it",
+          "outcome": "He takes the letter back, and then, slowly, gives it to you anyway."
+        }
+      ],
+      "beatArt": ["art.byblos.abiram-letter", "art.byblos.abiram-finger"]
+    },
+    "left-tally": {
+      "text": "You set the tally back on the desk. Abiram looks at it, then at you, and puts one finger on the corner so it cannot slide.\n\n\"A man who leaves a thing where he found it is telling me something,\" he says. \"I have not decided what.\"",
+      "choices": [
+        {
+          "id": "say-you-do-not-carry-lies",
+          "intent": "reveal",
+          "text": "Say you will not carry another man’s lie north.",
+          "next": null
+        },
+        {
+          "id": "walk-out",
+          "intent": "deflect",
+          "text": "Walk out of the shed.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.byblos.abiram-tally-returned", "art.byblos.abiram-tally-corner"]
+    },
+    "read-it": {
+      "text": "\"Then read it now,\" he says, \"and tell me whether it is still worth carrying.\" He turns the tablet so the four lines face you and waits with his hand flat on the desk.\n\nThe lines say what he said they say.",
+      "choices": [
+        {
+          "id": "carry-it-anyway",
+          "intent": "help",
+          "text": "Close the tablet and carry it.",
+          "effects": [
+            {
+              "flag": "abiram.errand"
+            }
+          ],
+          "next": "close",
+          "outcome": "You close the tablet and put it under your arm."
+        },
+        {
+          "id": "give-it-back-to-him",
+          "intent": "deflect",
+          "text": "Give it back to him.",
+          "next": null,
+          "outcome": "He takes it and sets it under the seal."
+        }
+      ],
+      "beatArt": ["art.byblos.abiram-tablet-lines", "art.byblos.abiram-tablet-read"]
+    },
+    "escort-teshub": {
+      "beatArt": ["art.byblos.abiram"],
+      "text": "The officer stands with the cedar count under his arm, looking past the saws at the road. \"He came down for the count and he must be back at the ford before the hearing,\" Abiram says. \"Eleven days to Kadesh. Sixteen shekels, and five of them back to me if he is not at his own ford.\"",
+      "choices": [
+        {
+          "id": "take-the-teshub-escort",
+          "intent": "help",
+          "text": "I will see him to Kadesh.",
+          "next": null,
+          "outcome": "Abiram seals the terms with a thumbprint and sets the tally where the officer can read it.",
+          "conditions": {
+            "characterAlive": "char.kadesh.teshub-milku"
+          },
+          "hiddenWhenUnavailable": true,
+          "unavailableNote": "He is lost on the road.",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.byblos.escort-teshub"
+              }
+            }
+          ]
+        },
+        {
+          "id": "take-the-lost-officer",
+          "intent": "help",
+          "text": "He never reached the ford. I will find him.",
+          "next": "escort-teshub-lost",
+          "conditions": {
+            "not": {
+              "characterAlive": "char.kadesh.teshub-milku"
+            }
+          },
+          "hiddenWhenUnavailable": true,
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.byblos.escort-teshub"
+              }
+            }
+          ],
+          "outcome": "Abiram writes the day and the forfeit with his eyes on the board."
+        },
+        {
+          "id": "ask-why-the-officer",
+          "intent": "probe",
+          "text": "Why does a cedar broker care?",
+          "next": "escort-teshub-why"
+        },
+        {
+          "id": "refuse-the-teshub-escort",
+          "intent": "deflect",
+          "text": "Not my road.",
+          "next": null,
+          "outcome": "He puts the tally under the seal weight. \"Then the officer waits, and the count waits with him.\""
+        }
+      ]
+    },
+    "escort-teshub-why": {
+      "beatArt": ["art.byblos.abiram"],
+      "text": "\"A road with a dead officer on it is a road with a garrison on it,\" he says. \"Then every load is opened, and every count is short, and I am the man who is short.\" He turns the tally so the cedar marks face you. \"I want him at his ford with the count in his hand, and I want it to be nobody's fault.\"",
+      "choices": [
+        {
+          "id": "take-the-teshub-escort-anyway",
+          "intent": "help",
+          "text": "Then I will put him at his ford.",
+          "next": null,
+          "outcome": "He adds his own name under the terms and sets the seal beside it.",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.byblos.escort-teshub"
+              }
+            }
+          ],
+          "conditions": {
+            "characterAlive": "char.kadesh.teshub-milku"
+          },
+          "hiddenWhenUnavailable": true,
+          "unavailableNote": "He is lost on the road."
+        },
+        {
+          "id": "leave-the-officer",
+          "intent": "deflect",
+          "text": "Settle it without me.",
+          "next": null,
+          "outcome": "He sets the tally face down and calls the saws back in."
+        }
+      ]
+    },
+    "escort-teshub-lost": {
+      "beatArt": ["art.byblos.cedar-road"],
+      "text": "\"Nothing since he left the yard,\" Abiram says. \"The garrison has not written, which means the garrison does not know either.\" He weighs the seal in his hand. \"Find him and the terms stand. Sixteen, five back to me.\"",
+      "choices": [
+        {
+          "id": "take-the-officer-search",
+          "intent": "help",
+          "text": "I will find him and put him at his ford.",
+          "next": null,
+          "outcome": "He writes the day beside the name and presses the seal into the wax.",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.byblos.escort-teshub"
+              }
+            }
+          ]
+        },
+        {
+          "id": "leave-the-officer-search",
+          "intent": "deflect",
+          "text": "The road has him.",
+          "next": null,
+          "outcome": "He puts the seal away. \"Then the road keeps him.\""
+        }
+      ]
+    }
+  },
+  "scene": {
+    "goal": "Find out what the cedar broker is really selling",
+    "obstacle": "Both of his tallies are internally honest",
+    "turn": "He offers the traveler a road errand instead of a contract",
+    "stakes": "A brother at the ford and a name that can survive an audit",
+    "want": "clear-name"
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "First Abiram scene; the two-tally fraud is invented for the M9 road."
+  },
+  "entries": [
+    {
+      "when": {
+        "flag": "abiram.met"
+      },
+      "node": "offer"
+    }
+  ]
+}

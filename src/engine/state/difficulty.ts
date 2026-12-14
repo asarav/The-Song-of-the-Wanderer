@@ -16,7 +16,7 @@ export interface DifficultyConfig {
   /** Player-facing description of what the mode changes. */
   note: string
   startingMoney: number
-  startingStamina: number
+  startingHealth: number
   /** Percentage points added to every authored road hazard. */
   hazardShift: number
   /** Reads in the route risk factors when the shift is not zero. */
@@ -27,27 +27,27 @@ export const DIFFICULTY_CONFIG: Record<Difficulty, DifficultyConfig> = {
   gentle: {
     id: 'gentle',
     name: 'Gentle',
-    note: 'More silver, a full reserve, and a kinder road. The same story, with more room to recover.',
+    note: 'More silver, a full Health track, and a kinder road. The same story, with more room to recover.',
     startingMoney: 60,
-    startingStamina: 8,
+    startingHealth: 8,
     hazardShift: -8,
     hazardLabel: 'A gentler road',
   },
   wanderer: {
     id: 'wanderer',
     name: 'Wanderer',
-    note: "The measured journey: forty shekels, a full reserve, and the road's own odds.",
+    note: "The measured journey: forty shekels, a full Health track, and the road's own odds.",
     startingMoney: 40,
-    startingStamina: 8,
+    startingHealth: 8,
     hazardShift: 0,
     hazardLabel: 'The measured road',
   },
   perilous: {
     id: 'perilous',
     name: 'Perilous',
-    note: 'A thin purse, six reserve, and a harder road. Learning the world matters more.',
+    note: 'A thin purse, six health, and a harder road. Learning the world matters more.',
     startingMoney: 24,
-    startingStamina: 6,
+    startingHealth: 6,
     hazardShift: 10,
     hazardLabel: 'A harder road',
   },

@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 
 import { quoteSell, hagglingTier } from '../economy'
 import type { TravelModeDef } from '../content'
-import { createInitialState, type GameState } from '../state'
+import { createInitialState, type GameState, type KnackId } from '../state'
 import { testContent } from '../testing'
-import { journeyFare, quoteTravel, routeTolls } from '../world'
+import { journeyFare, plannedDays, quoteTravel, routeTolls } from '../world'
 
 const index = testContent()
 const route = index.routes.get('route.ugarit-cyprus')!
@@ -19,7 +19,7 @@ function fresh(): GameState {
   return state
 }
 
-function withKnack(state: GameState, id: 'knack.road-fare' | 'knack.bargain'): GameState {
+function withKnack(state: GameState, id: KnackId): GameState {
   state.player.knacks.push({ id, day: 0, reason: 'A test beat' })
   return state
 }
@@ -160,6 +160,21 @@ describe('a tongue for the scale', () => {
     )
     // No language in common: the knack steps from unfamiliar to basic, not further.
     expect(hagglingTier(state, cyprus)).toBe('basic')
+  })
+})
+
+describe('a pace that holds', () => {
+  it('takes a day off a crossing with distance and pace', () => {
+    const mode: TravelModeDef = { ...coastal, pace: 3 }
+    const road = {
+      ...route,
+      distance: 36,
+      segments: [{ ...route.segments![0]!, kind: 'road' as const, days: 1 }],
+    }
+    const plain = fresh()
+    const taught = withKnack(fresh(), 'knack.pace')
+
+    expect(plannedDays(taught, road, mode)).toBe(plannedDays(plain, road, mode) - 1)
   })
 })
 

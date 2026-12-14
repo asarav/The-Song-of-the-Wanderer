@@ -9,7 +9,5 @@
     "sources": [],
     "notes": "The palace errand."
   },
-  "beatArt": [
-    "art.good.palace-seal"
-  ]
+  "beatArt": ["art.good.palace-seal"]
 }

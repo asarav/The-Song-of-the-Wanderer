@@ -38,9 +38,12 @@
       "baseCost": 15,
       "capacity": 20,
       "exertion": 3,
-      "provisions": 2,
       "hazardModifier": 3,
-      "description": "A caravan to the coast and a berth on a coaster. The fare covers both, and the master keeps to his own sailing day."
+      "description": "A caravan to the coast and a berth on a coaster. The fare covers both, and the master keeps to his own sailing day.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
     },
     {
       "id": "mode.own-pace",
@@ -49,9 +52,12 @@
       "baseCost": 7,
       "capacity": 12,
       "exertion": 4,
-      "provisions": 3,
       "hazardModifier": 7,
-      "description": "Walk to the coast and bargain for a crossing. Cheaper, slower, and no one owes you a berth."
+      "description": "Walk to the coast and bargain for a crossing. Cheaper, slower, and no one owes you a berth.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
     }
   ],
   "services": [
@@ -61,30 +67,91 @@
       "mode": "mode.road-sea",
       "owner": {
         "kind": "faction",
-        "id": "faction.carchemish.court"
+        "id": "faction.hattusa.court"
       },
       "capacity": 20,
       "fare": 15,
       "every": 1,
       "offset": 0,
-      "description": "The court's carrier goes down to the coast every third day and holds a berth on the island boat. Fifteen shekels covers the road and the crossing."
+      "description": "The king's seaward carrier goes down to the coast every third day and holds a berth on the island boat. The road and the crossing in one fare."
     }
   ],
   "encounters": [
     {
-      "event": "evt.act1.road-watch",
+      "event": "evt.road.weather.squall",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.weather.fog-bank",
       "weight": 1
+    },
+    {
+      "event": "evt.road.weather.headwind",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.quiet.night-watch",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.quiet.anchorage",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.quiet.calm-day",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.people.starving-family",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.people.lost-child",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.people.driver-parcel",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.cargo.shifted-load",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.cargo.broken-axle",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.cargo.spilled-grain",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.faction-boat.war-boat",
+      "weight": 1,
+      "kind": "violence"
+    },
+    {
+      "event": "evt.road.faction-boat.tribute-hull",
+      "weight": 1,
+      "kind": "authority"
+    },
+    {
+      "event": "evt.road.faction-boat.enforcer-galley",
+      "weight": 2,
+      "kind": "authority"
+    },
+    {
+      "event": "evt.road.people.passing-messenger",
+      "weight": 0.06
     }
   ],
   "encountersPerJourney": {
-    "min": 0,
-    "max": 0
+    "min": 1,
+    "max": 2
   },
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Hittite southern road and Aegean maritime contacts, general"
-    ],
+    "sources": ["Hittite southern road and Aegean maritime contacts, general"],
     "notes": "The road-and-sea corridor is plausible in general terms; the service, fare and toll are game abstraction."
   },
   "waypoints": [
@@ -93,8 +160,11 @@
       "name": "The coast road",
       "kind": "camp",
       "afterDays": 6,
-      "description": "A stop on the Act I road, with room for a word and a change of watch.",
-      "event": "evt.act1.road-watch"
+      "geo": {
+        "lon": 31.8,
+        "lat": 38.6
+      },
+      "description": "A stop on the Act I road, with room for a word and a change of watch."
     }
   ]
 }

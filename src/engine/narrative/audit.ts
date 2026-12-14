@@ -62,17 +62,22 @@ export function validateDisplacements(index: ContentIndex): string[] {
 
   for (const event of index.events.values()) {
     for (const effect of event.effects) {
-      const migration = (effect as { migration?: { from?: string; to?: string; characters?: string[] } })
-        .migration
+      const migration = (
+        effect as { migration?: { from?: string; to?: string; characters?: string[] } }
+      ).migration
       if (!migration) continue
       const key = `${event.id}:${migration.from}:${migration.to}`
       if (seen.has(key)) continue
       seen.add(key)
       if (typeof migration.from === 'string' && !index.destinations.has(migration.from)) {
-        problems.push(`event "${event.id}" displaces people from unknown destination "${migration.from}"`)
+        problems.push(
+          `event "${event.id}" displaces people from unknown destination "${migration.from}"`,
+        )
       }
       if (typeof migration.to === 'string' && !index.destinations.has(migration.to)) {
-        problems.push(`event "${event.id}" displaces people to unknown destination "${migration.to}"`)
+        problems.push(
+          `event "${event.id}" displaces people to unknown destination "${migration.to}"`,
+        )
       }
       for (const character of migration.characters ?? []) {
         if (!index.characters.has(character)) {
@@ -122,9 +127,7 @@ export function auditRecurrence(state: GameState, index: ContentIndex): Recurren
 
     const appearances = character.appearances?.length ?? 0
     if (appearances > 4 && (character.arcs ?? []).length === 0) {
-      soft.push(
-        `character "${character.id}" appears in ${appearances} scenes without an arc`,
-      )
+      soft.push(`character "${character.id}" appears in ${appearances} scenes without an arc`)
     }
     if (character.tier === 'major' && appearances === 0) {
       soft.push(`major character "${character.id}" has no scene after their introduction`)

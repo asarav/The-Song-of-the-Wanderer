@@ -9,10 +9,7 @@
     "destinations": ["dest.cyprus"]
   },
   "conditions": {
-    "any": [
-      { "flag": "ada.blade-asked" },
-      { "flag": "ada.watched-blade" }
-    ]
+    "any": [{ "flag": "ada.blade-asked" }, { "flag": "ada.watched-blade" }]
   },
   "priority": 24,
   "major": false,
@@ -22,6 +19,7 @@
   "tags": ["votive", "craft"],
   "cast": ["char.cyprus.ada"],
   "scene": "dlg.cyprus.yard.pouring",
+  "place": "act.cyprus.smithy",
   "effects": [],
   "provenance": {
     "confidence": "fictional",

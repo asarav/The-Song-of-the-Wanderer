@@ -40,6 +40,9 @@ market.
 ## Consequences
 
 - No new dependency, no save format change at the time, no stock state.
+- Prices are otherwise stable: a purchase or a sale never moves one, and the player
+  never optimizes a market. Only an authored macro change — a war, a drought, a famine,
+  a season, an observance, a local state, an event consequence — moves the number.
 - Reversing the order, adding a multiplier source or simulating stock needs a new ADR.
 - The slice's cross-port copper trade stays intentional: the audit, not a hidden mechanic,
   is where unbounded profit would show up.

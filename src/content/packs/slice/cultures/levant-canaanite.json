@@ -3,12 +3,17 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "name": "Canaanite coast and upland",
+  "names": {
+    "order": "given-first",
+    "elements": ["ahat", "amat", "ili", "qart", "sido", "abi", "nebet", "baal"],
+    "theophoric": ["shapsh", "milku", "yaton", "baal"],
+    "pattern": "A short household or trade name, often joined to the name of a power; the town names a person by household and patron.",
+    "exceptions": []
+  },
   "notes": "Harbor towns and inland tells tied by tribute, cedar, grain and obligation. The same household may answer to a local king and to a distant court.",
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Late Bronze Age Canaanite urban and rural society, general"
-    ],
+    "sources": ["Late Bronze Age Canaanite urban and rural society, general"],
     "notes": "A composite of coastal and inland Canaanite life; not a claim about one town."
   }
 }

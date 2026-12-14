@@ -1,0 +1,44 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "dlg.ugarit.hannu.settled",
+  "speaker": "char.ugarit.hannu",
+  "start": "close",
+  "nodes": {
+    "close": {
+      "text": "The gate stays open. Hannu writes the answer where the envoy can read it, and the name on the step is the one the quarter uses.",
+      "choices": [
+        {
+          "id": "carry-it",
+          "intent": "reveal",
+          "text": "Leave the answer where the envoy can read it.",
+          "effects": [
+            {
+              "flag": "hannu.arc-closed"
+            }
+          ],
+          "next": "after",
+          "outcome": "The envoy reads it twice and goes back down to the water."
+        }
+      ],
+      "beatArt": ["art.ugarit.hannu-sealed"]
+    },
+    "after": {
+      "text": "The letter is answered in public, and the gate keeps its name.",
+      "choices": [
+        {
+          "id": "let-the-day-close",
+          "intent": "reveal",
+          "text": "Let the day close.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.ugarit.hannu-gate"]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Ending scene for an existing major; records the outcome in a flag the arc reads."
+  }
+}

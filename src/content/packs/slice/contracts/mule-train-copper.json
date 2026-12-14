@@ -1,0 +1,52 @@
+{
+  "id": "contract.road.mule-train-copper",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Copper for the Emar market",
+  "issuer": {
+    "kind": "faction",
+    "id": "faction.ugarit.merchants"
+  },
+  "kind": "delivery",
+  "summary": "Carry one measure of the drivers' copper to Šaggar-abu in the Emar market.",
+  "postCollapseFate": "lost",
+  "goal": {
+    "goods": [
+      {
+        "item": "good.copper",
+        "quantity": 1
+      }
+    ],
+    "destination": "dest.emar",
+    "recipient": "char.emar.shaggar-abu"
+  },
+  "terms": [
+    {
+      "reward": 12,
+      "deadlineDays": 20,
+      "penalty": 4
+    }
+  ],
+  "onAccept": [
+    {
+      "items": {
+        "item": "good.copper",
+        "quantity": 1
+      }
+    }
+  ],
+  "onComplete": [
+    {
+      "faction": {
+        "faction": "faction.ugarit.merchants",
+        "dimension": "trust",
+        "delta": 1
+      }
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Ugarit–Emar commercial links, general"],
+    "notes": "The drivers pay a stranger to carry a measure to a broker they name. The errand, the price and the broker's part in it are invented; carrying copper by weight on this corridor is documented in general terms."
+  }
+}

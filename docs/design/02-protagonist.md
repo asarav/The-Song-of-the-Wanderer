@@ -54,13 +54,13 @@ The deeper origin is not selected and not explained.
 The protagonist accumulates names. Each is a local interpretation, not a translation
 table:
 
-| Kind | Example shape | Rule |
-|---|---|---|
-| Epithet | "the one who arrives" | Coined by a community; linguistically researched |
-| Title | a ruler's grant | Tied to a specific favor and court |
-| Story-name | a figure in an old tale | The tale predates the protagonist's apparent life |
-| Mistaken name | a god or hero's name | Locals disagree about the identification |
-| Family name | inherited from someone who helped them | Descendants use it without meeting the protagonist |
+| Kind          | Example shape                          | Rule                                               |
+| ------------- | -------------------------------------- | -------------------------------------------------- |
+| Epithet       | "the one who arrives"                  | Coined by a community; linguistically researched   |
+| Title         | a ruler's grant                        | Tied to a specific favor and court                 |
+| Story-name    | a figure in an old tale                | The tale predates the protagonist's apparent life  |
+| Mistaken name | a god or hero's name                   | Locals disagree about the identification           |
+| Family name   | inherited from someone who helped them | Descendants use it without meeting the protagonist |
 
 Rules:
 
@@ -77,23 +77,23 @@ Rules:
 
 These are **separate local interpretations, never a translation table** (rule 4 above).
 
-| Where | Name | Kind | Provenance |
-|---|---|---|---|
+| Where                              | Name          | Kind                                                                    | Provenance                                               |
+| ---------------------------------- | ------------- | ----------------------------------------------------------------------- | -------------------------------------------------------- |
 | Ugarit, the Akkadian scribal world | **Ninshubur** | story-name; a messenger's name out of older Sumerian and Akkadian texts | theonym `documented`; its use as a story-name is fiction |
-| Cyprus and the Aegean, on tablets | **e-ma-a₂** | the display name: the Linear B tablet spelling | spelling `documented`; the person is fiction |
-| Later Aegean tradition | **Hermes** | reserved; never used in the slice | identification `strongly-supported`, attributed only |
+| Cyprus and the Aegean, on tablets  | **e-ma-a₂**   | the display name: the Linear B tablet spelling                          | spelling `documented`; the person is fiction             |
+| Later Aegean tradition             | **Hermes**    | reserved; never used in the slice                                       | identification `strongly-supported`, attributed only     |
 
 - **In-game display is the tablet name, written in its own signs.** Wherever the interface
   prints it — the new-run masthead, the Status screen — it shows `𐀁𐀔𐀀 (e-ma-a₂)`: the
   Linear B signs with the transliteration in parentheses. The transliteration stays what
-  the engine stores and what prose uses. The reconstructed linguistic form (*Ermahas* /
-  *Hermahas*) remains a scholarly gloss for the dossier and the codex; no character in
+  the engine stores and what prose uses. The reconstructed linguistic form (_Ermahas_ /
+  _Hermahas_) remains a scholarly gloss for the dossier and the codex; no character in
   1230 BCE says it.
 - **Written forms.** The tablet spelling is `𐀁𐀔𐀀` in Linear B; Ninshubur is `𒀭𒎏𒋚`
   (dNIN.ŠUBUR); later Greek writes Hermes as `Ἑρμῆς`; the city is `𐎜𐎂𐎗𐎚` (ugrt) in its
   own alphabet. Each appears with its reading in parentheses — in the codex, and, for the
-  name and the city heading, in the interface (see `docs/CONTENT.md`, *Words in their own
-  script*).
+  name and the city heading, in the interface (see `docs/CONTENT.md`, _Words in their own
+  script_).
 - No line asserts that the tablet name is the classical Hermes. The codex may say
   "read as…"; dialogue may not.
 - Stable ASCII id: `name.aegean.ema-a2`. Fixtures and tooling key the name by that id;
@@ -118,15 +118,15 @@ These are **separate local interpretations, never a translation table** (rule 4 
 
 How much the player can infer, by phase. Never more than this:
 
-| Phase | What the world offers |
-|---|---|
-| Prologue | One recognition that cannot be explained; one dream or symbol |
-| Act I | Contradictory local names; a story that seems to describe them; a stranger's odd courtesy |
-| Act II | Someone recognizes them after decades; a temple specialist is unsettled; a rumor precedes them |
-| Act III | A community's story places them at an event they never attended; a god seems to notice them |
-| Act IV | Descendants know them; different traditions claim them; the protagonist's own memory is questioned |
-| Act V | Direct encounters with apparent gods; the player's interpretation is tested, not answered |
-| Endgame | The player chooses what it means to them; the cosmos stays silent |
+| Phase    | What the world offers                                                                              |
+| -------- | -------------------------------------------------------------------------------------------------- |
+| Prologue | One recognition that cannot be explained; one dream or symbol                                      |
+| Act I    | Contradictory local names; a story that seems to describe them; a stranger's odd courtesy          |
+| Act II   | Someone recognizes them after decades; a temple specialist is unsettled; a rumor precedes them     |
+| Act III  | A community's story places them at an event they never attended; a god seems to notice them        |
+| Act IV   | Descendants know them; different traditions claim them; the protagonist's own memory is questioned |
+| Act V    | Direct encounters with apparent gods; the player's interpretation is tested, not answered          |
+| Endgame  | The player chooses what it means to them; the cosmos stays silent                                  |
 
 The ladder is a ceiling, not a checklist. A run that avoids the mystery must remain
 coherent.

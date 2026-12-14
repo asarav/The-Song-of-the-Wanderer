@@ -1,0 +1,29 @@
+{
+  "id": "evt.road.ambush.held-ford",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The ford is held",
+  "description": "Men stand knee-deep in the ford with the patience of men who have been there since morning.",
+  "archetype": "archetype.ambush",
+  "variant": "held-ford",
+  "ground": ["road", "river", "pass"],
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 3,
+  "pool": "road",
+  "tags": ["road", "ambush", "river"],
+  "scene": "dlg.road.ambush",
+  "sceneNode": "held-ford",
+  "place": "anywhere",
+  "placeReason": "A ford is held wherever the road is forced through water, and the road's danger decides how often it is.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["Late Bronze Age road danger, general"],
+    "notes": "An ambient ambush at a crossing, drawn by the road's danger rather than by an open thread. The men and the price are invented."
+  }
+}

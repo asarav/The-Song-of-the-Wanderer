@@ -50,8 +50,7 @@ async function main(): Promise<void> {
 
   process.stdout.write(`entity ${id} (${kind})\n`)
 
-  const definition =
-    character ?? dialogue ?? event ?? journal ?? codex ?? destination ?? good
+  const definition = character ?? dialogue ?? event ?? journal ?? codex ?? destination ?? good
   process.stdout.write(`${JSON.stringify(definition, null, 2)}\n`)
 
   const files = [
@@ -90,13 +89,17 @@ async function main(): Promise<void> {
         (character.appearances ?? []).includes(entry.id) ||
         entry.entries?.some(() => false),
     )
-    process.stdout.write(`scenes\n${graphs.map((entry) => `  ${entry.id}`).join('\n') || '  (none)'}\n`)
+    process.stdout.write(
+      `scenes\n${graphs.map((entry) => `  ${entry.id}`).join('\n') || '  (none)'}\n`,
+    )
   }
 
   if (dialogue) {
     process.stdout.write(`\nnodes\n`)
     for (const [nodeId, node] of Object.entries(dialogue.nodes)) {
-      process.stdout.write(`  ${nodeId}: ${node.choices.map((choice) => choice.id ?? '?').join(', ')}\n`)
+      process.stdout.write(
+        `  ${nodeId}: ${node.choices.map((choice) => choice.id ?? '?').join(', ')}\n`,
+      )
     }
   }
 }

@@ -32,8 +32,18 @@ function context(
   return { state, content, rng: new RngCursor(state.rng) }
 }
 
-const cases: { name: string; condition: Condition; expected: boolean; mutate?: (s: GameState) => void }[] = [
-  { name: 'flag set', condition: { flag: 'helped' }, expected: true, mutate: (s) => (s.player.flags['helped'] = true) },
+const cases: {
+  name: string
+  condition: Condition
+  expected: boolean
+  mutate?: (s: GameState) => void
+}[] = [
+  {
+    name: 'flag set',
+    condition: { flag: 'helped' },
+    expected: true,
+    mutate: (s) => (s.player.flags['helped'] = true),
+  },
   {
     name: 'region phase through the override',
     condition: { regionPhase: { region: 'region.levant', phase: 'phase.levant.height' } },
@@ -55,7 +65,12 @@ const cases: { name: string; condition: Condition; expected: boolean; mutate?: (
       }),
   },
   { name: 'flag absent', condition: { flag: 'helped' }, expected: false },
-  { name: 'flag false', condition: { flag: 'helped' }, expected: false, mutate: (s) => (s.player.flags['helped'] = false) },
+  {
+    name: 'flag false',
+    condition: { flag: 'helped' },
+    expected: false,
+    mutate: (s) => (s.player.flags['helped'] = false),
+  },
   {
     name: 'language at tier',
     condition: { languageAtLeast: { language: 'lang.akkadian', tier: 'basic' } },
@@ -68,7 +83,11 @@ const cases: { name: string; condition: Condition; expected: boolean; mutate?: (
     expected: false,
     mutate: (s) => (s.player.languages['lang.akkadian'] = { xp: 25, tier: 'basic' }),
   },
-  { name: 'language unknown', condition: { languageAtLeast: { language: 'lang.hurrian', tier: 'basic' } }, expected: false },
+  {
+    name: 'language unknown',
+    condition: { languageAtLeast: { language: 'lang.hurrian', tier: 'basic' } },
+    expected: false,
+  },
   {
     name: 'relationship at threshold',
     condition: { relationship: { character: 'char.ugarit.amnit', atLeast: 2 } },
@@ -84,7 +103,9 @@ const cases: { name: string; condition: Condition; expected: boolean; mutate?: (
   },
   {
     name: 'relationship on a named dimension',
-    condition: { relationship: { character: 'char.ugarit.amnit', dimension: 'respect', atLeast: 3 } },
+    condition: {
+      relationship: { character: 'char.ugarit.amnit', dimension: 'respect', atLeast: 3 },
+    },
     expected: false,
     mutate: (s) =>
       (s.narrative.relationships['char.ugarit.amnit'] = {
@@ -123,9 +144,23 @@ const cases: { name: string; condition: Condition; expected: boolean; mutate?: (
         suspicion: 2,
       }),
   },
-  { name: 'faction unknown', condition: { factionStanding: { faction: 'faction.unknown', atLeast: 0 } }, expected: false },
-  { name: 'date after', condition: { dateAfter: '1230-01-01' }, expected: true, mutate: (s) => (s.calendar.day = 90) },
-  { name: 'date after, same day', condition: { dateAfter: '1230-04-01' }, expected: false, mutate: (s) => (s.calendar.day = 90) },
+  {
+    name: 'faction unknown',
+    condition: { factionStanding: { faction: 'faction.unknown', atLeast: 0 } },
+    expected: false,
+  },
+  {
+    name: 'date after',
+    condition: { dateAfter: '1230-01-01' },
+    expected: true,
+    mutate: (s) => (s.calendar.day = 90),
+  },
+  {
+    name: 'date after, same day',
+    condition: { dateAfter: '1230-04-01' },
+    expected: false,
+    mutate: (s) => (s.calendar.day = 90),
+  },
   { name: 'date before', condition: { dateBefore: '1230-04-01' }, expected: true },
   { name: 'date before, same day', condition: { dateBefore: '1230-01-01' }, expected: false },
   { name: 'route open', condition: { routeOpen: 'route.ugarit-cyprus' }, expected: true },
@@ -154,9 +189,23 @@ const cases: { name: string; condition: Condition; expected: boolean; mutate?: (
     expected: false,
     mutate: (s) => s.player.inventory.push({ item: 'good.copper', quantity: 2 }),
   },
-  { name: 'money at least', condition: { moneyAtLeast: 100 }, expected: true, mutate: (s) => (s.player.money = 100) },
-  { name: 'money short', condition: { moneyAtLeast: 101 }, expected: false, mutate: (s) => (s.player.money = 100) },
-  { name: 'character alive from content', condition: { characterAlive: 'char.ugarit.amnit' }, expected: true },
+  {
+    name: 'money at least',
+    condition: { moneyAtLeast: 100 },
+    expected: true,
+    mutate: (s) => (s.player.money = 100),
+  },
+  {
+    name: 'money short',
+    condition: { moneyAtLeast: 101 },
+    expected: false,
+    mutate: (s) => (s.player.money = 100),
+  },
+  {
+    name: 'character alive from content',
+    condition: { characterAlive: 'char.ugarit.amnit' },
+    expected: true,
+  },
   {
     name: 'character dead',
     condition: { characterAlive: 'char.ugarit.amnit' },
@@ -194,7 +243,11 @@ const cases: { name: string; condition: Condition; expected: boolean; mutate?: (
     expected: true,
     mutate: (s) => s.knowledge.journalEntries.push('journal.slice.first-crossing'),
   },
-  { name: 'journal entry unknown', condition: { hasJournalEntry: 'journal.slice.missing' }, expected: false },
+  {
+    name: 'journal entry unknown',
+    condition: { hasJournalEntry: 'journal.slice.missing' },
+    expected: false,
+  },
   {
     name: 'affliction active',
     condition: { hasAffliction: 'aff.wound' },
@@ -232,7 +285,11 @@ const cases: { name: string; condition: Condition; expected: boolean; mutate?: (
         topics: ['greet'],
       }),
   },
-  { name: 'topic not asked', condition: { topicAsked: { character: 'char.ugarit.amnit', topic: 'debt' } }, expected: false },
+  {
+    name: 'topic not asked',
+    condition: { topicAsked: { character: 'char.ugarit.amnit', topic: 'debt' } },
+    expected: false,
+  },
   {
     name: 'fact known',
     condition: { knowsFact: 'ugarit.harbor-tax' },
@@ -260,7 +317,11 @@ const cases: { name: string; condition: Condition; expected: boolean; mutate?: (
         respect: 0,
       }),
   },
-  { name: 'regard band without a relationship', condition: { regardBand: { character: 'char.ugarit.amnit', band: 'neutral' } }, expected: true },
+  {
+    name: 'regard band without a relationship',
+    condition: { regardBand: { character: 'char.ugarit.amnit', band: 'neutral' } },
+    expected: true,
+  },
   {
     name: 'promise open',
     condition: { promiseOpen: 'promise.test' },
@@ -279,6 +340,52 @@ const cases: { name: string; condition: Condition; expected: boolean; mutate?: (
   { name: 'promise absent', condition: { promiseOpen: 'promise.test' }, expected: false },
   { name: 'chance certain', condition: { chance: { p: 1 } }, expected: true },
   { name: 'chance impossible', condition: { chance: { p: 0 } }, expected: false },
+  {
+    name: 'honor at least',
+    condition: { honorAtLeast: 50 },
+    expected: true,
+    mutate: (s) => (s.player.honor = 50),
+  },
+  {
+    name: 'honor short',
+    condition: { honorAtLeast: 51 },
+    expected: false,
+    mutate: (s) => (s.player.honor = 50),
+  },
+  {
+    name: 'stat at least',
+    condition: { statAtLeast: { stat: 'presence', atLeast: 5 } },
+    expected: true,
+    mutate: (s) => (s.player.honor = 50),
+  },
+  {
+    name: 'stat short',
+    condition: { statAtLeast: { stat: 'presence', atLeast: 6 } },
+    expected: false,
+    mutate: (s) => (s.player.honor = 50),
+  },
+  {
+    name: 'scene value absent',
+    condition: { var: { name: 'morale', atLeast: 1 } },
+    expected: false,
+  },
+  { name: 'collapsed', condition: { collapsed: true }, expected: false },
+  {
+    name: 'collapse has come',
+    condition: { collapsed: true },
+    expected: true,
+    mutate: (s) =>
+      (s.narrative.collapse = {
+        day: 10,
+        region: 'region.levant',
+        closed: [],
+        opened: [],
+        scattered: [],
+        reformed: [],
+        lostSilver: 0,
+        lostGoods: [],
+      }),
+  },
 ]
 
 describe('condition atoms', () => {
@@ -295,6 +402,7 @@ describe('condition atoms', () => {
         'characterAt',
         'characterBelieves',
         'characterKnows',
+        'collapsed',
         'contractStatus',
         'cultureKnown',
         'dateAfter',
@@ -308,6 +416,7 @@ describe('condition atoms', () => {
         'hasJournalEntry',
         'hasKnack',
         'hasPass',
+        'honorAtLeast',
         'holdsObject',
         'itemAtLeast',
         'knownAs',
@@ -324,7 +433,9 @@ describe('condition atoms', () => {
         'routeOpen',
         'season',
         'selfUnderstanding',
+        'statAtLeast',
         'topicAsked',
+        'var',
         'workKnown',
       ].sort(),
     )
@@ -364,6 +475,10 @@ function samplePayload(name: string): unknown {
     regionPhase: { region: 'region.levant', phase: 'phase.levant.height' },
     factionPhase: { faction: 'faction.ugarit.palace', phase: 'phase.levant.height' },
     chance: { p: 0.5 },
+    collapsed: true,
+    honorAtLeast: 0,
+    statAtLeast: { stat: 'body', atLeast: 1 },
+    var: { name: 'morale', atLeast: 0 },
     characterKnows: { character: 'char.ugarit.amnit', fact: 'ugarit.harbor-tax' },
     characterBelieves: {
       character: 'char.ugarit.amnit',
@@ -399,10 +514,7 @@ describe('condition combinators', () => {
       state.player.money = 50
     })
     const condition: Condition = {
-      all: [
-        { flag: 'a' },
-        { any: [{ moneyAtLeast: 100 }, { not: { flag: 'b' } }] },
-      ],
+      all: [{ flag: 'a' }, { any: [{ moneyAtLeast: 100 }, { not: { flag: 'b' } }] }],
     }
     expect(evaluateCondition(condition, ctx)).toBe(true)
     expect(evaluateCondition(condition, ctx)).toBe(true)
@@ -416,14 +528,16 @@ describe('condition validation', () => {
   })
 
   it('rejects malformed payloads', () => {
-    expect(conditionSchema.safeParse({ languageAtLeast: { language: 'lang.x', tier: 'fluent-ish' } }).success).toBe(
-      false,
-    )
+    expect(
+      conditionSchema.safeParse({ languageAtLeast: { language: 'lang.x', tier: 'fluent-ish' } })
+        .success,
+    ).toBe(false)
     expect(conditionSchema.safeParse({ moneyAtLeast: -1 }).success).toBe(false)
     expect(conditionSchema.safeParse({ dateAfter: 'yesterday' }).success).toBe(false)
-    expect(conditionSchema.safeParse({ relationship: { character: 'char.x', atLeast: 1, bogus: 2 } }).success).toBe(
-      false,
-    )
+    expect(
+      conditionSchema.safeParse({ relationship: { character: 'char.x', atLeast: 1, bogus: 2 } })
+        .success,
+    ).toBe(false)
   })
 
   it('reports a readable issue through parseCondition', () => {
@@ -443,9 +557,12 @@ describe('condition validation', () => {
   it('evaluates an over-deep tree as false instead of overflowing the stack', () => {
     let condition: Condition = { flag: 'leaf' }
     for (let i = 0; i < 20; i += 1) condition = { all: [condition] }
-    expect(evaluateCondition(condition, context((state) => (state.player.flags['leaf'] = true)))).toBe(
-      false,
-    )
+    expect(
+      evaluateCondition(
+        condition,
+        context((state) => (state.player.flags['leaf'] = true)),
+      ),
+    ).toBe(false)
   })
 
   it('is order-stable and does not mutate the state it reads', () => {
@@ -481,7 +598,7 @@ const invalidPayloads: Record<string, unknown> = {
   characterAt: { character: 'char.ugarit.amnit' },
   hasJournalEntry: 5,
   hasAffliction: '',
-  deed: { kind: 'stole' },
+  deed: { kind: 'invented' },
   topicAsked: { character: 'char.ugarit.amnit' },
   knowsFact: '',
   regardBand: { character: 'char.ugarit.amnit', band: 'fond' },
@@ -490,6 +607,10 @@ const invalidPayloads: Record<string, unknown> = {
   regionPhase: { region: 'region.levant' },
   factionPhase: { faction: 'faction.ugarit.palace' },
   chance: { p: 2 },
+  collapsed: 'yes',
+  honorAtLeast: -1,
+  statAtLeast: { stat: 'luck', atLeast: 1 },
+  var: { name: '' },
   characterKnows: { character: 'char.ugarit.amnit' },
   characterBelieves: { character: 'char.ugarit.amnit', fact: 'f', belief: 'certain' },
   fameAtLeast: { character: 'char.ugarit.amnit', key: 'region.levant', atLeast: 1.5 },
@@ -571,8 +692,6 @@ describe('condition determinism', () => {
 
     // A fresh context each time: the chance atom draws from the seeded stream, so a
     // shared cursor would be two different draws, not two evaluations of one state.
-    expect(evaluateCondition(condition, context())).toBe(
-      evaluateCondition(condition, context()),
-    )
+    expect(evaluateCondition(condition, context())).toBe(evaluateCondition(condition, context()))
   })
 })

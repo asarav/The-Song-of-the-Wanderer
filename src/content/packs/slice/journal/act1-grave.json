@@ -1,0 +1,13 @@
+{
+  "id": "journal.act1.grave",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The name on the stone",
+  "text": "Iphigenia took me to the grave circle and showed me the household's stone. Her betrothed's name is cut on it, and the cutting is old. Under it are two worn letters that no one in the house can read any more.\n\nI have heard the same sound in a harbor, from a clerk with a brush between his teeth, about me. It is a common way to name a stranger who has come over water. It is also cut into this stone. What that means, I cannot say, and no one here can tell me.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The mystery rung of M9j-T04: the household's grave carries a name the traveller has been called. Deliberately unresolved."
+  },
+  "beatArt": ["art.mycena.grave", "art.mycena.iphigenia"]
+}

@@ -1,0 +1,172 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "dlg.mycena.klymenos",
+  "speaker": "char.mycena.klymenos",
+  "start": "greet",
+  "scene": {
+    "goal": "He decides which strangers the gate will vouch for.",
+    "obstacle": "A caravan has arrived without a house name.",
+    "turn": "He offers to write a name if someone will stand behind it.",
+    "stakes": "Klymenos’s place at the Lion Gate, and whether the gate’s word is good.",
+    "want": "gate-vouch"
+  },
+  "nodes": {
+    "greet": {
+      "text": "The Lion Gate throws a long shadow across the ramp. Klymenos stands in it with a pair of tally tags in one hand, touching them as a caravan waits below with its mules still loaded.\n\n\"The caravan has no house name,\" he says. \"**The gate cannot write them in** without one, and the market will not let them unload. You came through this gate. Stand where I can see you while I decide.\"",
+      "beatArt": ["art.mycena.gate", "art.mycena.klymenos"],
+      "choices": [
+        {
+          "id": "ask-what-is-wrong",
+          "intent": "probe",
+          "text": "Ask why the gate needs a name.",
+          "next": "account"
+        },
+        {
+          "id": "offer-a-hand",
+          "intent": "help",
+          "text": "Offer to stand for the caravan.",
+          "next": "account"
+        },
+        {
+          "id": "say-you-are-passing",
+          "intent": "deflect",
+          "text": "Say the caravan is not your affair.",
+          "next": "close"
+        }
+      ]
+    },
+    "account": {
+      "text": "He holds up two tags: one blank, one cut with the mark of a house he will not name. \"A house name is a promise,\" he says. \"If I write one and the caravan steals, the gate pays.\"\n\n\"If you stand for them, stand until they are through,\" he says. \"The gate will remember your face. That is the price.\"\n\nThe caravan master waits at the foot of the ramp with his hands open.",
+      "choices": [
+        {
+          "id": "ask-whose-name",
+          "intent": "probe",
+          "text": "Ask whose name the blank tag is waiting for.",
+          "next": "blank-tag"
+        },
+        {
+          "id": "name-a-price",
+          "intent": "bargain",
+          "text": "Name the fee for standing behind them.",
+          "effects": [
+            {
+              "flag": "mycena.gate-vouch.met"
+            },
+            {
+              "relationship": {
+                "character": "char.mycena.klymenos",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "He cuts the fee into the blank tag and hangs it at the gate."
+        },
+        {
+          "id": "take-the-count",
+          "intent": "help",
+          "text": "Take the blank tag and say you will stand.",
+          "effects": [
+            {
+              "flag": "mycena.gate-vouch.met"
+            },
+            {
+              "relationship": {
+                "character": "char.mycena.klymenos",
+                "dimension": "affection",
+                "delta": 1
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "You take the blank tag. He ties it to your belt himself."
+        },
+        {
+          "id": "leave-it",
+          "intent": "refuse",
+          "text": "Leave the tags with him.",
+          "next": "close"
+        },
+        {
+          "id": "ask-the-mycenaean-word",
+          "intent": "probe",
+          "text": "Ask him the Mycenaean word for the gate count.",
+          "effects": [
+            {
+              "languageXp": {
+                "language": "lang.mycenean-greek",
+                "amount": 4
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "He says the word once, slowly, and makes you say it back."
+        },
+        {
+          "id": "ask-about-the-gate-name",
+          "intent": "probe",
+          "text": "Ask why the Lion Gate needs a house name.",
+          "effects": [
+            {
+              "knowledge": {
+                "fact": "mycena.the-gate-needs-a-house-name",
+                "source": "told",
+                "reliability": 0.8
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "\"A name is how the gate knows whom to hold if the caravan runs,\" he says."
+        }
+      ],
+      "beatArt": ["art.mycena.klymenos", "art.mycena.court", "art.mycena.gate"]
+    },
+    "close": {
+      "text": "Klymenos cuts a mark into the blank tag and ties it to the gate post. \"The name will hold until the market closes,\" he says. \"After that, the caravan is its own problem.\"\n\nHe touches the tags at his belt and turns to the next arrival.",
+      "choices": [
+        {
+          "id": "go-on",
+          "intent": "reveal",
+          "text": "Go on.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.mycena.gate", "art.mycena.klymenos"]
+    },
+    "blank-tag": {
+      "beatArt": ["art.mycena.klymenos"],
+      "text": "\"That one is mine to leave blank,\" he says. \"A house with no name still needs a tag. The gate writes the load and leaves the name for later. If the caravan pays, the name goes on. If it does not, the tag comes down.\" He turns the blank tag over. \"A blank tag is a promise the gate has not made yet.\"",
+      "choices": [
+        {
+          "id": "ask-what-a-tag-costs",
+          "intent": "probe",
+          "text": "Ask what a tag costs a house.",
+          "next": null,
+          "outcome": "He says, \"Less than a name it cannot take back,\" and sets the tag against the gate."
+        },
+        {
+          "id": "leave-the-blank-tag",
+          "intent": "deflect",
+          "text": "Leave him to the gate.",
+          "next": null,
+          "outcome": "He touches the tags once and turns to the caravan master."
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented recurring Klymenos at mycena; supports a destination-specific first meeting."
+  },
+  "entries": [
+    {
+      "when": {
+        "flag": "mycena.gate-vouch.met"
+      },
+      "node": "close"
+    }
+  ]
+}

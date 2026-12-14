@@ -15,9 +15,14 @@ already obeys.
 
 A weaver who came in from inland with three more pairs of hands than she has work for
 needs someone to sell a bundle of cloth at the Ugarit market, because she cannot go
-herself without becoming merchandise. The story is about the difference between a favour,
-a transaction and a debt — and about whether a stranger can be trusted with a small amount
-of someone else's dignity. The player should feel the weight of five shekels.
+herself without becoming merchandise. The story is about the difference between help given
+freely, a kindness that keeps a count, and a kindness that expects nothing back — and about
+whether a stranger can be trusted with a small piece of someone else's dignity. The player
+should feel the weight of five shekels.
+
+## Human want and values
+
+Sibtu wants her household fed without being read as a woman for sale, and she will not ask twice. The value is dignity kept while accepting help.
 
 ## Reader
 

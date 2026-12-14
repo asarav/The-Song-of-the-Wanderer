@@ -16,11 +16,15 @@ import { formatDisplayDate } from '../time'
 import {
   difficultyConfig,
   regardBand,
-  STAMINA_MAX,
+  HONOR_BAND_LABELS,
+  honorBand,
+  HEALTH_MAX,
   type Difficulty,
   type GameState,
+  type HonorBand,
   type RegardBand,
 } from '../state'
+import { supplyCapacity } from '../world'
 
 export interface SelfGoodView {
   id: string
@@ -45,10 +49,11 @@ export interface SelfPromiseView {
   text: string
   name: string
   band: RegardBand
+  kind: 'promise' | 'debt'
   owedBy: 'player' | 'character'
   status: string
   opened: string
-  due?: string
+  due?: string | undefined
 }
 
 /** An arc beat reads the same way: the owner's band, and the beat's own title. */
@@ -72,7 +77,7 @@ export interface SelfDeedView {
   date: string
   placeName: string
   subjectName: string
-  consequence?: string
+  consequence?: string | undefined
 }
 
 export interface SelfReputationView {
@@ -95,7 +100,7 @@ export interface SelfAfflictionView {
   name: string
   severity: 'light' | 'grave'
   description: string
-  remedy?: string
+  remedy?: string | undefined
   sinceDay: number
 }
 
@@ -122,10 +127,15 @@ export interface SelfView {
   travelling: boolean
   date: string
   money: number
+  /** Honor, one axis, read as a band of words and never as a number (ADR-0055). */
+  honor: { band: HonorBand; label: string }
   carried: number
   capacity: number
-  stamina: number
-  staminaMax: number
+  health: number
+  healthMax: number
+  food: number
+  water: number
+  supplyMax: number
   difficulty: SelfDifficultyView
   afflictions: SelfAfflictionView[]
   transport: string
@@ -199,14 +209,19 @@ export function deriveSelf(state: GameState, index: ContentIndex): SelfView {
         name: subjectName(index, id),
         amount: faction.obligation,
         kind: 'faction' as const,
-        direction:
-          faction.obligation > 0 ? ('faction-owes-you' as const) : ('faction' as const),
+        direction: faction.obligation > 0 ? ('faction-owes-you' as const) : ('faction' as const),
       })),
   ]
 
   const bandOf = (id: string): RegardBand =>
     regardBand(
-      state.narrative.relationships[id] ?? { trust: 0, affection: 0, obligation: 0, respect: 0, fear: 0 },
+      state.narrative.relationships[id] ?? {
+        trust: 0,
+        affection: 0,
+        obligation: 0,
+        respect: 0,
+        fear: 0,
+      },
     )
 
   const promises: SelfPromiseView[] = state.narrative.promises.map((promise) => ({
@@ -214,6 +229,7 @@ export function deriveSelf(state: GameState, index: ContentIndex): SelfView {
     text: promise.text,
     name: subjectName(index, promise.character),
     band: bandOf(promise.character),
+    kind: promise.kind,
     owedBy: promise.owedBy,
     status: promise.status,
     opened: formatDisplayDate(promise.openedDay),
@@ -266,11 +282,18 @@ export function deriveSelf(state: GameState, index: ContentIndex): SelfView {
     locationName: destination?.name ?? placeName(index, state.player.location),
     travelling: !destination,
     date: formatDisplayDate(state.calendar.day),
+    honor: {
+      band: honorBand(state.player.honor),
+      label: HONOR_BAND_LABELS[honorBand(state.player.honor)],
+    },
     money: state.player.money,
     carried: goods.reduce((total, good) => total + good.weight, 0),
     capacity: state.player.capacity,
-    stamina: state.player.stamina,
-    staminaMax: STAMINA_MAX,
+    health: state.player.health,
+    healthMax: HEALTH_MAX,
+    food: state.player.food,
+    water: state.player.water,
+    supplyMax: supplyCapacity(state),
     difficulty: {
       id: mode.id,
       name: mode.name,

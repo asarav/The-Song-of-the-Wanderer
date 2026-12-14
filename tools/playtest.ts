@@ -135,7 +135,9 @@ async function main(): Promise<void> {
       pending: state.narrative.pending?.dialogue ?? null,
       journey: state.narrative.journey?.route ?? null,
     })
-    process.stdout.write(`  ${definition.id}  (${state.player.location}, day ${state.calendar.day})\n`)
+    process.stdout.write(
+      `  ${definition.id}  (${state.player.location}, day ${state.calendar.day})\n`,
+    )
   }
 
   await writeFile(

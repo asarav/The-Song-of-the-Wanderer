@@ -1,0 +1,55 @@
+{
+  "id": "char.hattusa.kupanta",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Kupanta",
+  "pronunciation": "koo-PAN-ta",
+  "culture": "culture.anatolia.hittite",
+  "languages": ["lang.hittite", "lang.akkadian"],
+  "home": "dest.hattusa",
+  "tier": "recurring",
+  "roles": ["court scribe"],
+  "dialogue": "dlg.hattusa.kupanta",
+  "wants": [
+    {
+      "id": "clean-tablet",
+      "text": "A tablet copied without a mistake",
+      "stake": "His standing in the tablet house",
+      "scene": "dlg.hattusa.kupanta"
+    }
+  ],
+  "fears": ["a copying error traced to his hand"],
+  "contradiction": "He copies the king’s words and edits them to keep them true.",
+  "voice": {
+    "register": "Tablet-house scribe: dry, exact, gives the copy before the claim.",
+    "address": ["you"],
+    "tics": ["checking the same line twice before he writes"],
+    "avoid": ["grand statements", "confession"],
+    "sampleLines": [
+      "The first copy is in the archive. This one is not.",
+      "Read the line as it stands. Do not improve it.",
+      "A seal is a witness, not a truth."
+    ],
+    "maxSentenceWords": 20
+  },
+  "ties": [],
+  "presence": ["dest.hattusa"],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented recurring court scribe at dest.hattusa; supports the M9 road texture."
+  },
+  "appearances": ["dlg.hattusa.kupanta", "dlg.hattusa.kupanta.again"],
+  "interpreter": {
+    "pairs": [
+      {
+        "from": "lang.hittite",
+        "to": "lang.akkadian"
+      }
+    ],
+    "fee": 2,
+    "note": "A tablet scribe will read a Hittite order aloud in Akkadian, but not seal it."
+  },
+  "art": "art.hattusa.kupanta",
+  "appearance": "An older Hittite court scribe, a trimmed gray beard, his hair bound up under a tall, sharply pointed felt cap with ear flaps tied under the chin, a long undyed woollen tunic with a woven sash, both hands resting on the rims of two shallow baskets of clay tablets."
+}

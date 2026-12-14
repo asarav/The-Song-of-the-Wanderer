@@ -1,0 +1,54 @@
+{
+  "id": "contract.ugarit.escort-nebet",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "See Nebet home to Byblos",
+  "issuer": {
+    "kind": "character",
+    "id": "char.ugarit.amnit"
+  },
+  "kind": "escort",
+  "summary": "Take the temple clerk Nebet up the coast road to Byblos before the audit.",
+  "repeatable": true,
+  "goal": {
+    "character": "char.byblos.nebet",
+    "destination": "dest.byblos"
+  },
+  "terms": [
+    {
+      "reward": 14,
+      "deadlineDays": 9,
+      "penalty": 4
+    }
+  ],
+  "onAccept": [
+    {
+      "moveCharacter": {
+        "character": "char.byblos.nebet",
+        "to": "travelling"
+      }
+    }
+  ],
+  "onComplete": [
+    {
+      "moveCharacter": {
+        "character": "char.byblos.nebet",
+        "to": "dest.byblos"
+      }
+    }
+  ],
+  "onFail": [
+    {
+      "characterStatus": {
+        "character": "char.byblos.nebet",
+        "status": "missing"
+      }
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The temple clerk's copy of the second tally travels between Ugarit and Byblos each season; the audit is her authored fear. Invented."
+  },
+  "postCollapseFate": "lost"
+}

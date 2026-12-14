@@ -21,6 +21,11 @@ export function polylinePath(points: SketchPoint[]): string {
     .join(' ')
 }
 
+/** The same line as the point list an SVG `<polyline>` expects. */
+export function polylinePoints(points: SketchPoint[]): string {
+  return points.map((point) => `${round(point.x)},${round(point.y)}`).join(' ')
+}
+
 /**
  * A ridge of triangular peaks along the authored line. Peaks alternate either side of
  * the line's normal, spaced evenly along each segment, so a sketch of mountains reads as
@@ -65,26 +70,20 @@ export function peakPath(points: SketchPoint[], spacing = 5, rise = 2.6): string
   return parts.join(' ')
 }
 
+export { smoothClosedPath } from '../engine/geo'
+
 /**
  * A coastline for a known region: an ellipse with a deterministic, gentle irregularity,
  * so the chart reads as land rather than a diagram. Points are 0–100 sketch units.
  */
-export function coastPath(
-  x: number,
-  y: number,
-  rx: number,
-  ry: number,
-  variant = 0,
-): string {
+export function coastPath(x: number, y: number, rx: number, ry: number, variant = 0): string {
   const steps = 20
   const points: SketchPoint[] = []
 
   for (let index = 0; index < steps; index += 1) {
     const angle = (index / steps) * Math.PI * 2
     const wobble =
-      1 +
-      Math.sin(angle * 3 + variant * 1.7) * 0.055 +
-      Math.cos(angle * 5 - variant * 0.9) * 0.025
+      1 + Math.sin(angle * 3 + variant * 1.7) * 0.055 + Math.cos(angle * 5 - variant * 0.9) * 0.025
     points.push({
       x: x + Math.cos(angle) * rx * wobble,
       y: y + Math.sin(angle) * ry * wobble,
@@ -130,4 +129,28 @@ export function cityPath(x: number, y: number, scale = 1): string {
     `L ${round(x + half)} ${round(y + wall)}`,
     'Z',
   ].join(' ')
+}
+
+/** The ring every wild-place mark shares: a small diamond, not a city gate. */
+export function landmarkRing(x: number, y: number, size = 2.4): string {
+  return `M ${round(x)} ${round(y - size)} L ${round(x + size)} ${round(y)} L ${round(x)} ${round(y + size)} L ${round(x - size)} ${round(y)} Z`
+}
+
+/** The glyph for one wild kind, drawn inside the diamond. Presentation only. */
+export function landmarkGlyph(x: number, y: number, kind: string): string {
+  const r = (value: number): number => round(value)
+  switch (kind) {
+    case 'ruin':
+      return `M ${r(x - 1)} ${r(y + 0.7)} L ${r(x - 1)} ${r(y - 0.5)} L ${r(x - 0.1)} ${r(y - 0.5)} M ${r(x + 0.3)} ${r(y + 0.7)} L ${r(x + 0.3)} ${r(y - 1)} L ${r(x + 1)} ${r(y - 1)}`
+    case 'cave':
+      return `M ${r(x - 0.9)} ${r(y + 0.6)} L ${r(x - 0.9)} ${r(y + 0.1)} Q ${r(x)} ${r(y - 0.9)} ${r(x + 0.9)} ${r(y + 0.1)} L ${r(x + 0.9)} ${r(y + 0.6)}`
+    case 'tomb':
+      return `M ${r(x - 0.9)} ${r(y + 0.6)} L ${r(x - 0.9)} ${r(y - 0.1)} Q ${r(x)} ${r(y - 1)} ${r(x + 0.9)} ${r(y - 0.1)} L ${r(x + 0.9)} ${r(y + 0.6)}`
+    case 'mountain':
+      return `M ${r(x - 1)} ${r(y + 0.6)} L ${r(x)} ${r(y - 1)} L ${r(x + 1)} ${r(y + 0.6)}`
+    case 'forest':
+      return `M ${r(x)} ${r(y + 0.7)} L ${r(x)} ${r(y - 0.4)} M ${r(x - 0.8)} ${r(y + 0.1)} L ${r(x)} ${r(y - 0.9)} L ${r(x + 0.8)} ${r(y + 0.1)}`
+    default:
+      return `M ${r(x - 0.8)} ${r(y - 0.9)} L ${r(x - 0.2)} ${r(y + 0.9)} M ${r(x + 0.8)} ${r(y - 0.9)} L ${r(x + 0.2)} ${r(y + 0.9)}`
+  }
 }

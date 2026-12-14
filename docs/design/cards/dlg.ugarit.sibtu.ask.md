@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.ugarit.sibtu.ask
+dialogue: { { dialogue } }
 ---
 
 # dlg.ugarit.sibtu.ask — conversation card

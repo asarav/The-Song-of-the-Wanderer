@@ -1,9 +1,15 @@
 import { describe, expect, it } from 'vitest'
 
-import { cityPath, coastPath, localStreetPath, peakPath, polylinePath } from './sketch'
+import {
+  cityPath,
+  coastPath,
+  localStreetPath,
+  peakPath,
+  polylinePath,
+  smoothClosedPath,
+} from './sketch'
 
-const numbers = (path: string): number[] =>
-  (path.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number)
+const numbers = (path: string): number[] => (path.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number)
 
 describe('polylinePath', () => {
   it('starts at the first authored point and visits the rest in order', () => {
@@ -89,6 +95,38 @@ describe('localStreetPath', () => {
 
   it('has no street when the mark sits at the centre', () => {
     expect(localStreetPath(50, 50)).toBe('')
+  })
+})
+
+describe('smoothClosedPath', () => {
+  it('closes an authored outline with curves rather than square corners', () => {
+    const path = smoothClosedPath([
+      { x: 0, y: 80 },
+      { x: 50, y: 76 },
+      { x: 100, y: 82 },
+      { x: 100, y: 100 },
+    ])
+
+    expect(path.startsWith('M 0 80')).toBe(true)
+    expect(path.endsWith('Z')).toBe(true)
+    expect(path).toContain('C')
+    expect(path).toBe(
+      smoothClosedPath([
+        { x: 0, y: 80 },
+        { x: 50, y: 76 },
+        { x: 100, y: 82 },
+        { x: 100, y: 100 },
+      ]),
+    )
+  })
+
+  it('falls back to a line when it cannot make a shape', () => {
+    expect(
+      smoothClosedPath([
+        { x: 1, y: 2 },
+        { x: 3, y: 4 },
+      ]),
+    ).toBe('M 1 2 L 3 4')
   })
 })
 

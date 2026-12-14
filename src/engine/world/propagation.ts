@@ -54,7 +54,12 @@ export function propagationTarget(propagation: PropagationDef): string {
   }
 }
 
-function deferred(ctx: PropagationContext, propagation: PropagationDef, source: string, afterDays: number): null {
+function deferred(
+  ctx: PropagationContext,
+  propagation: PropagationDef,
+  source: string,
+  afterDays: number,
+): null {
   // The stored copy has no delay of its own: when it fires it must apply, not wait again.
   const rest = { ...(propagation as unknown as Record<string, unknown>) }
   delete rest.afterDays
@@ -65,6 +70,9 @@ function deferred(ctx: PropagationContext, propagation: PropagationDef, source: 
   })
   return null
 }
+
+/** The dimensions a faction ledger holds. A dimension outside this is a content bug. */
+const FACTION_DIMENSIONS = ['trust', 'favour', 'obligation', 'standing', 'suspicion'] as const
 
 function factionState(ctx: PropagationContext, faction: string): FactionState {
   const existing = ctx.state.narrative.factions[faction]
@@ -132,9 +140,12 @@ const APPLIERS: Record<PropagationDef['to'], Applier> = {
 
   faction: (ctx, payload) => {
     if (payload.to !== 'faction') return 'wrong payload'
+    // The dimension is checked before the ledger row is created: a refused propagation
+    // must leave no trace, and an empty row for a typo would be exactly such a trace.
+    if (!(FACTION_DIMENSIONS as readonly string[]).includes(payload.dimension))
+      return `unknown faction dimension "${payload.dimension}"`
     const state = factionState(ctx, payload.faction)
     const dimensions = state as unknown as Record<string, number>
-    if (!(payload.dimension in dimensions)) return `unknown faction dimension "${payload.dimension}"`
     const before = dimensions[payload.dimension] ?? 0
     const next = Math.max(-5, Math.min(5, before + payload.delta))
     dimensions[payload.dimension] = next
@@ -150,7 +161,8 @@ const APPLIERS: Record<PropagationDef['to'], Applier> = {
 
   factionControl: (ctx, payload) => {
     if (payload.to !== 'factionControl') return 'wrong payload'
-    if (!ctx.index.destinations.has(payload.destination)) return 'unknown destination'
+    if (!ctx.index.destinations.has(payload.destination))
+      return `unknown destination "${payload.destination}"`
     // Declared in content as `<destination>.control`; an undeclared one clamps below.
     const factId = `${payload.destination}.control`
     const reason = assertFact(ctx.state, ctx.index, factId, 'propagation', ctx.state.calendar.day)
@@ -173,14 +185,21 @@ const APPLIERS: Record<PropagationDef['to'], Applier> = {
 
   characterMove: (ctx, payload, source) => {
     if (payload.to !== 'characterMove') return 'wrong payload'
-    if (!ctx.index.characters.has(payload.character)) return `unknown character "${payload.character}"`
-    if (!ctx.index.destinations.has(payload.destination)) return 'unknown destination'
+    if (!ctx.index.characters.has(payload.character))
+      return `unknown character "${payload.character}"`
+    if (!ctx.index.destinations.has(payload.destination))
+      return `unknown destination "${payload.destination}"`
     if (payload.afterDays) return deferred(ctx, payload, source, payload.afterDays)
     const state = characterState(ctx, payload.character)
     if (!state) return `unknown character "${payload.character}"`
     const from = state.location
     state.location = payload.destination
-    ctx.events.push({ type: 'CharacterMoved', character: payload.character, from, to: payload.destination })
+    ctx.events.push({
+      type: 'CharacterMoved',
+      character: payload.character,
+      from,
+      to: payload.destination,
+    })
     return null
   },
 
@@ -214,7 +233,8 @@ const APPLIERS: Record<PropagationDef['to'], Applier> = {
 
   market: (ctx, payload) => {
     if (payload.to !== 'market') return 'wrong payload'
-    if (!ctx.index.destinations.has(payload.destination)) return 'unknown destination'
+    if (!ctx.index.destinations.has(payload.destination))
+      return `unknown destination "${payload.destination}"`
     if (!ctx.index.goods.has(payload.good)) return `unknown good "${payload.good}"`
     ctx.state.world.marketModifiers.push({
       destination: payload.destination,
@@ -234,8 +254,9 @@ const APPLIERS: Record<PropagationDef['to'], Applier> = {
 
   migration: (ctx, payload, source) => {
     if (payload.to !== 'migration') return 'wrong payload'
-    if (!ctx.index.destinations.has(payload.from)) return 'unknown origin'
-    if (!ctx.index.destinations.has(payload.destination)) return 'unknown destination'
+    if (!ctx.index.destinations.has(payload.from)) return `unknown origin "${payload.from}"`
+    if (!ctx.index.destinations.has(payload.destination))
+      return `unknown destination "${payload.destination}"`
     if (payload.afterDays) return deferred(ctx, payload, source, payload.afterDays)
     ctx.state.world.migrations.push({
       group: payload.group,
@@ -260,7 +281,11 @@ const APPLIERS: Record<PropagationDef['to'], Applier> = {
       dueDay: ctx.state.calendar.day + payload.inDays,
       source: 'propagation',
     })
-    ctx.events.push({ type: 'EventScheduled', event: payload.event, dueDay: ctx.state.calendar.day + payload.inDays })
+    ctx.events.push({
+      type: 'EventScheduled',
+      event: payload.event,
+      dueDay: ctx.state.calendar.day + payload.inDays,
+    })
     return null
   },
 
@@ -281,7 +306,12 @@ const APPLIERS: Record<PropagationDef['to'], Applier> = {
       reliability,
       source,
     })
-    ctx.events.push({ type: 'RumorScheduled', rumor: rumor.id, destination: payload.destination, dueDay })
+    ctx.events.push({
+      type: 'RumorScheduled',
+      rumor: rumor.id,
+      destination: payload.destination,
+      dueDay,
+    })
     return null
   },
 
@@ -320,7 +350,13 @@ export function applyPropagations(
     const reason = applyPropagation(ctx, propagation, source)
     const target = propagationTarget(propagation)
     if (reason) {
-      ctx.events.push({ type: 'PropagationClamped', propagation: propagation.to, target, reason, source })
+      ctx.events.push({
+        type: 'PropagationClamped',
+        propagation: propagation.to,
+        target,
+        reason,
+        source,
+      })
     } else {
       ctx.events.push({ type: 'PropagationApplied', propagation: propagation.to, target, source })
     }
@@ -334,7 +370,9 @@ export function applyPropagations(
 export function runPendingPropagations(ctx: PropagationContext): void {
   const due = ctx.state.world.pending
     .filter((entry) => entry.dueDay <= ctx.state.calendar.day)
-    .sort((a, b) => (a.dueDay === b.dueDay ? a.source.localeCompare(b.source) : a.dueDay - b.dueDay))
+    .sort((a, b) =>
+      a.dueDay === b.dueDay ? a.source.localeCompare(b.source) : a.dueDay - b.dueDay,
+    )
   for (const entry of due) {
     const at = ctx.state.world.pending.indexOf(entry)
     if (at >= 0) ctx.state.world.pending.splice(at, 1)

@@ -19,39 +19,38 @@ import { eventsOfType, type Command, type SequencedEvent } from '@engine/kernel'
 import { newGame } from '@engine/kernel'
 import { reduce } from '@engine/kernel'
 import { deserialize, SaveError, serialize } from '@engine/save'
-import { DEFAULT_DIFFICULTY, type Difficulty, type GameState } from '@engine/state'
+import { DEFAULT_DIFFICULTY, runOver, type Difficulty, type GameState } from '@engine/state'
+import { formatDisplayDate } from '@engine/time'
 import { deriveDayReport, type DayReport } from '@engine/views'
+import { project } from '@engine/geo'
+import { wildsAlong } from '@engine/wild'
 import { loadContentIndex } from './content'
 import { appendDialogueLog, type DialogueLogEntry } from './dialogueLog'
 
-export type GameScreen =
-  | 'title'
-  | 'world'
-  | 'credits'
-  | 'prologue'
-  | 'new'
-  | 'destination'
-  | 'place'
-  | 'night'
-  | 'status'
-  | 'map'
-  | 'market'
-  | 'routes'
-  | 'journey'
-  | 'scene'
-  | 'journal'
-  | 'codex'
-  | 'characters'
-  | 'factions'
-  | 'languages'
-  | 'cargo'
-  | 'settings'
-  | 'save'
+/**
+ * Every screen the interface can route to. One list, so a declared screen that nothing
+ * can reach fails `guardrail-audit` instead of rendering as an orphan.
+ */
+export const GAME_SCREENS = [
+  'title',
+  'world',
+  'credits',
+  'prologue',
+  'new',
+  'map',
+  'scene',
+  'journal',
+  'characters',
+  'cargo',
+  'settings',
+] as const
+
+export type GameScreen = (typeof GAME_SCREENS)[number]
 
 export const SAVE_KEY = 'song-of-the-wanderer.save.v1'
 export const AUTOSAVE_KEY = 'song-of-the-wanderer.autosave.v1'
 
-const STARTING_PLACES = {
+export const STARTING_PLACES = {
   location: 'dest.ugarit',
   capacity: 20,
   languages: { 'lang.akkadian': { xp: 25, tier: 'basic' as const } },
@@ -81,8 +80,11 @@ export interface TimePassed {
 export interface SceneExit {
   id: number
   speaker: string | null
-  line: string
+  /** What the answer changed, when the choice authored one. */
+  outcome?: string
   destination: string | null
+  /** The destination's id, so the card can open its quarter; null when none is known. */
+  destinationId: string | null
   /** True when the scene spent a day and the night is waiting behind the card. */
   night: boolean
 }
@@ -107,6 +109,12 @@ interface GameStore {
   sfx: SoundCue | null
   /** A scene has closed; show its exit card before the next screen asks anything. */
   sceneExit: SceneExit | null
+  /**
+   * The line the last answer printed while its scene stayed open. An answer that returns
+   * to the same node used to leave no trace on screen but the counters; now the line it
+   * carries is read under the prose until a new node or scene takes the screen.
+   */
+  answerOutcome: { node: string; text: string } | null
   /** A passing was swallowed by a scene; show the night when that scene closes. */
   nightPending: boolean
   /** What has been said this session; cleared by a new run or a load. */
@@ -114,41 +122,70 @@ interface GameStore {
   /** Paced passages already read this session, so they are not paced twice. */
   readPassages: string[]
   /**
-   * The place the player last entered. Presentation only: not saved, and cleared when
-   * they leave the port, so a scene or the market can return to the place it opened from.
+   * The building chosen on the quarter sketch. Presentation only: not saved. The place
+   * sketch mark sets it, and it is the one reading the chart lays over itself.
    */
   placeId: string | null
+  /**
+   * The one road chosen on the map. Presentation only: the Roads screen narrows to it;
+   * navigation and a new run clear it so the full list is never hidden by stale state.
+   */
+  travelRoute: string | null
+  /**
+   * The one place chosen on the map. Presentation only: not saved, and the seam the
+   * card under the sketch is read through, so a card check can choose a place
+   * without a pointer landing on a mark.
+   */
+  mapPlace: string | null
+  /** The chart depth the traveller was last reading. Presentation only: not saved. */
+  mapDepth: MapDepth
+  /** The Act I card was read and put away; a new run or a load shows it again. */
+  actCardDismissed: boolean
   start: (options: StartOptions) => void
   noteDialogue: (entry: DialogueLogEntry) => void
   markPassageRead: (passage: string) => void
   dismissSceneExit: () => void
+  /**
+   * Put the closing card away and open the quarter of the place it names. Refused while a
+   * scene must be answered, so no caller can step around a pending choice or a conflict.
+   */
+  openQuarter: () => boolean
   setScreen: (screen: GameScreen) => void
-  visitPlace: (placeId: string) => void
+  focusTravelRoute: (routeId: string | null) => void
+  setMapPlace: (placeId: string | null) => void
+  setMapDepth: (depth: MapDepth) => void
+  dismissActCard: () => void
+  visitPlace: (placeId: string | null) => void
   dispatch: (command: Command) => void
   save: () => void
   load: () => void
   reset: () => void
 }
 
+/**
+ * A conflict needs the scene surface as much as a pending dialogue does. A crime
+ * opens `narrative.conflict` straight from the map, and with only `pending` checked
+ * the fight could never be shown or answered (C21, guard response).
+ */
 function screenFor(state: GameState): GameScreen {
-  if (state.narrative.pending) return 'scene'
-  if (state.narrative.journey) return 'journey'
-  return 'destination'
+  return state.narrative.pending || state.narrative.conflict ? 'scene' : 'map'
+}
+
+/** A choice or a conflict owns the scene until it is answered. */
+function mustStay(state: GameState): boolean {
+  return Boolean(state.narrative.pending || state.narrative.conflict)
 }
 
 /**
- * Keep the current screen for ordinary commands (a purchase should not eject the player
- * from the market), but follow scenes and journeys as they open and close.
+ * The map is the base. A scene takes the stage while it is pending, and then returns
+ * to the map; every other command keeps the sheet it was issued from open.
  */
-export function screenAfter(
-  state: GameState,
-  current: GameScreen,
-  placeId: string | null = null,
-): GameScreen {
-  if (state.narrative.pending) return 'scene'
-  if (state.narrative.journey) return 'journey'
-  if (current === 'scene') return placeId ? 'place' : 'destination'
-  if (current === 'journey') return 'destination'
+export function screenAfter(state: GameState, current: GameScreen): GameScreen {
+  if (state.narrative.pending || state.narrative.conflict) return 'scene'
+  // A wild place is a scene too: walking into the tomb from the quarter opens the place
+  // where the traveller stands, and leaving it returns to the map (ADR-0090).
+  if (state.narrative.wild) return 'scene'
+  if (current === 'scene') return 'map'
   return current
 }
 
@@ -165,50 +202,67 @@ export function hasSavedJourney(storage?: Pick<Storage, 'getItem'>): boolean {
       return false
     }
   }
-  for (const key of [SAVE_KEY, AUTOSAVE_KEY]) {
-    try {
-      const raw = disk.getItem(key)
-      if (!raw) continue
-      if (deserialize(JSON.parse(raw) as unknown).ok) return true
-    } catch {
-      // An unreadable slot is skipped; the other may still hold a run.
-    }
+  try {
+    return 'state' in readNewest(disk)
+  } catch {
+    return false
   }
-  return false
 }
 
-function readSave(): { state: GameState } | { error: SaveError } {
+/**
+ * A save written before a content rename can point at a dialogue or node this build no
+ * longer has. The scene surface has nothing to render and no way to answer, so the run
+ * soft-locks. On load, set the stale scene down and say so once.
+ */
+function clearStalePending(state: GameState, index: ContentIndex): boolean {
+  const pending = state.narrative.pending
+  if (!pending) return false
+  const dialogue = index.dialogues.get(pending.dialogue)
+  if (dialogue?.nodes[pending.node]) return false
+  state.narrative.pending = null
+  return true
+}
+
+function readNewest(disk: Pick<Storage, 'getItem'>): { state: GameState } | { error: SaveError } {
   // Continue takes the most recent save. Preferring the manual slot stranded a run whose
   // autosave had moved on, because the manual save was older but looked more official.
   const candidates = [SAVE_KEY, AUTOSAVE_KEY]
-    .map((key) => window.localStorage.getItem(key))
+    .map((key) => disk.getItem(key))
     .filter((raw): raw is string => raw !== null)
 
-  const first = candidates[0]
-  if (first === undefined) {
+  if (candidates.length === 0) {
     return { error: new SaveError('not-a-save', 'There is no save yet.') }
   }
 
-  let raw = first
-  let newest = ''
-  for (const candidate of candidates) {
-    try {
-      const envelope = JSON.parse(candidate) as { savedAt?: unknown }
-      const savedAt = typeof envelope.savedAt === 'string' ? envelope.savedAt : ''
-      if (savedAt > newest) {
-        newest = savedAt
-        raw = candidate
+  const ordered = candidates
+    .map((raw) => {
+      try {
+        const envelope = JSON.parse(raw) as { savedAt?: unknown }
+        return { raw, savedAt: typeof envelope.savedAt === 'string' ? envelope.savedAt : '' }
+      } catch {
+        return { raw, savedAt: '' }
       }
+    })
+    .sort((a, b) => b.savedAt.localeCompare(a.savedAt))
+
+  for (const candidate of ordered) {
+    let parsed: unknown
+    try {
+      parsed = JSON.parse(candidate.raw)
     } catch {
-      // An unreadable slot is skipped; another one may still load.
+      return { error: new SaveError('not-a-save', 'The save could not be read.') }
     }
+    const loaded = deserialize(parsed)
+    if (!loaded.ok) return { error: loaded.error }
+    // A save of a dead perilous run is a record of an ending, not a run to continue.
+    if (runOver(loaded.state)) continue
+    return { state: loaded.state }
   }
-  try {
-    const loaded = deserialize(JSON.parse(raw) as unknown)
-    return loaded.ok ? { state: loaded.state } : { error: loaded.error }
-  } catch {
-    return { error: new SaveError('not-a-save', 'The save could not be read.') }
-  }
+  return { error: new SaveError('not-a-save', 'That journey is over. Begin a new one.') }
+}
+
+function readSave(): { state: GameState } | { error: SaveError } {
+  return readNewest(window.localStorage)
 }
 
 /**
@@ -235,10 +289,7 @@ function tradeConfirmation(
  * Say what a conversation taught the traveller. Language growth used to happen in the
  * Languages screen and nowhere else, so a lesson read as no change at all.
  */
-function languageConfirmation(
-  events: SequencedEvent[],
-  index: ContentIndex,
-): string | null {
+function languageConfirmation(events: SequencedEvent[], index: ContentIndex): string | null {
   const parts: string[] = []
   for (const event of eventsOfType(events, 'LanguageXpGained')) {
     if (event.amount <= 0) continue
@@ -260,10 +311,7 @@ function languageConfirmation(
  * regard into a score popup, and the scene itself carries the smaller reaction. The
  * playtest review records that policy as an accepted observation rather than a gap.
  */
-function regardConfirmation(
-  events: SequencedEvent[],
-  index: ContentIndex,
-): string | null {
+function regardConfirmation(events: SequencedEvent[], index: ContentIndex): string | null {
   const phrases: Record<string, string> = {
     hostile: 'has turned against you',
     cold: 'is cold with you now',
@@ -282,10 +330,7 @@ function regardConfirmation(
  * Say when an institution has noticed the traveller. Faction standing had no confirmation
  * at all: it moved in the save while the player saw it only if they opened Factions.
  */
-function factionConfirmation(
-  events: SequencedEvent[],
-  index: ContentIndex,
-): string | null {
+function factionConfirmation(events: SequencedEvent[], index: ContentIndex): string | null {
   const phrases: Record<string, [string, string]> = {
     trust: ['trusts you a little more', 'trusts you a little less'],
     favour: ['will remember the favour', 'will remember the refusal'],
@@ -303,17 +348,185 @@ function factionConfirmation(
   return lines.length > 0 ? lines.join(' ') : null
 }
 
+/** The road work's authored outcome is the whole point of the choice; say it. */
+function survivalConfirmation(events: SequencedEvent[]): string | null {
+  const action = eventsOfType(events, 'SurvivalAction').at(-1)
+  return action?.outcome ?? null
+}
+
+/**
+ * A gather is the whole point of a wild place, so say what it gave rather than leaving the
+ * player to compare two numbers. The yield travels on the event (ADR-0090).
+ */
+function wildConfirmation(events: SequencedEvent[], index: ContentIndex): string | null {
+  const gather = eventsOfType(events, 'WildGathered').at(-1)
+  if (!gather) return null
+  const parts: string[] = []
+  if (gather.food) parts.push(`${gather.food} Food`)
+  if (gather.water) parts.push(`${gather.water} Water`)
+  if (gather.silver) parts.push(`${gather.silver} ${gather.silver === 1 ? 'shekel' : 'shekels'}`)
+  for (const entry of gather.goods ?? []) {
+    const name = index.goods.get(entry.item)?.name ?? entry.item
+    parts.push(`${entry.quantity} ${entry.quantity === 1 ? 'measure' : 'measures'} of ${name}`)
+  }
+  return parts.length > 0 ? `You take ${parts.join(', ')}.` : null
+}
+
+/**
+ * Grain is food only when Food has run out. Say when the reserve was opened, and how
+ * much is left, so the change is never a silent inventory edit.
+ */
+function grainConfirmation(events: SequencedEvent[]): string | null {
+  const opened = eventsOfType(events, 'GrainOpened').at(-1)
+  if (!opened) return null
+  const lead =
+    opened.reason === 'rest' ? 'Your Food ran out for the rest.' : 'Your Food ran out on the road.'
+  const measures = opened.measures === 1 ? 'measure' : 'measures'
+  const total = opened.measures === 1 ? 'the last measure' : `the last ${opened.measures} measures`
+  const left =
+    opened.grain === 0
+      ? `that was ${total} of grain.`
+      : `${opened.grain} ${opened.grain === 1 ? 'measure remains' : 'measures remain'}.`
+  return `${lead} You opened ${opened.measures} ${measures} of grain; ${left}`
+}
+
+/**
+ * A dry landfall is a state, not a chip the player has to notice. Say it in the same
+ * breath as the arrival; the affliction itself is applied by the engine at the quay.
+ */
+function arrivalThirstConfirmation(events: SequencedEvent[], water: number): string | null {
+  if (water > 0) return null
+  return eventsOfType(events, 'JourneyArrived').length > 0
+    ? 'You come in with dry skins. Your tongue is thick; find water before the day gets away.'
+    : null
+}
+
 /** A promise or debt is a standing record, so it is announced when it is opened. */
-function promiseConfirmation(
-  events: SequencedEvent[],
-  index: ContentIndex,
-): string | null {
+function promiseConfirmation(events: SequencedEvent[], index: ContentIndex): string | null {
   const opened = eventsOfType(events, 'PromiseOpened')[0]
   if (!opened) return null
   const name = characterName(index, opened.character)
   return opened.owedBy === 'player'
-    ? `You owe ${name}: ${opened.kind === 'debt' ? 'a debt' : 'a promise'}. It is written in the journal.`
-    : `${name} owes you. It is written in the journal.`
+    ? `${opened.kind === 'debt' ? 'Debt opened — you owe' : 'Promise opened — you promised'} ${name}: ${opened.text}. It is in your journal.`
+    : `${name} owes you: ${opened.text}. It is in your journal.`
+}
+
+/** A road someone has just told you about is a discovery; name it where it happens. */
+function routeConfirmation(events: SequencedEvent[], index: ContentIndex): string | null {
+  const learned = eventsOfType(events, 'RouteLearned')[0]
+  if (!learned) return null
+  const route = index.routes.get(learned.route)
+  return `Road learned — ${route?.name ?? learned.route} is open. It is on the Roads sheet.`
+}
+
+/**
+ * A crime always answers. Before this, an unwitnessed theft moved silver and honor with
+ * no sentence at all, and a witnessed murder could open no scene and print nothing. The
+ * sentence names the act, what it yielded, and — when there was a witness — the standing,
+ * the witness and the rival whose favour the answer opened.
+ */
+export function crimeConfirmation(
+  events: SequencedEvent[],
+  index: ContentIndex,
+  after: GameState,
+): string | null {
+  const committed = eventsOfType(events, 'CrimeCommitted')[0]
+  if (!committed) return null
+  const crime = index.crimes.get(committed.crime)
+  const lines: string[] = []
+  const title = crime?.title ?? 'The act'
+  const payoff = crime?.payoff
+  const parts: string[] = []
+  if (payoff?.silver !== undefined) parts.push(`${payoff.silver} shekels`)
+  for (const good of payoff?.goods ?? []) {
+    parts.push(`${good.quantity} ${goodName(index, good.item).toLowerCase()}`)
+  }
+  lines.push(parts.length > 0 ? `${title}: ${parts.join(' and ')}.` : `${title}.`)
+
+  if (!committed.witnessed) {
+    lines.push('No one raised a hand.')
+    return lines.join(' ')
+  }
+
+  const faction = crime?.faction ?? committed.faction
+  if (faction) {
+    const band = after.player.reputation[faction]
+    lines.push(
+      band
+        ? `Witnessed: ${factionName(index, faction)} now counts you as ${band}.`
+        : `Witnessed by ${factionName(index, faction)}.`,
+    )
+  }
+  const rival = crime?.response.rival
+  if (rival && after.player.flags[`crime.rival-favour:${rival}`]) {
+    lines.push(`${factionName(index, rival)} will remember the favour.`)
+  }
+  if (after.narrative.conflict) {
+    lines.push('The guards are on you.')
+  } else {
+    lines.push('No guard answered, but the act is on your record.')
+  }
+  return lines.join(' ')
+}
+
+/** The one epilogue power a curtain ending grants; say which one, once. */
+export function powerConfirmation(events: SequencedEvent[], index: ContentIndex): string | null {
+  const taken = eventsOfType(events, 'PowerTaken')[0]
+  if (!taken) return null
+  const title = index.epiloguePowers.get(taken.id)?.title ?? taken.id
+  return `Power taken — ${title}. It is in your record.`
+}
+
+/**
+ * A contract that closes or lapses is a change the player must be able to read. The
+ * completion or failure already happened in the scene; this says which contract and what
+ * it cost, so a fee or a lost deadline is never a silent edit to the purse.
+ */
+export function contractConfirmation(events: SequencedEvent[], index: ContentIndex): string | null {
+  const lines: string[] = []
+  for (const event of eventsOfType(events, 'ContractCompleted')) {
+    const name = index.contracts.get(event.contract)?.name ?? event.contract
+    lines.push(`${name} is complete: ${event.reward} shekels.`)
+  }
+  for (const event of eventsOfType(events, 'ContractFailed')) {
+    const name = index.contracts.get(event.contract)?.name ?? event.contract
+    const reason =
+      event.reason === 'deadline'
+        ? 'the deadline passed'
+        : event.reason === 'abandoned'
+          ? 'you set it down'
+          : event.reason === 'point-of-no-return'
+            ? 'its point of no return passed'
+            : 'the collapse took it'
+    lines.push(`${name} failed: ${reason}.`)
+  }
+  for (const event of eventsOfType(events, 'ContractFailedAtPoint')) {
+    const name = index.contracts.get(event.contract)?.name ?? event.contract
+    lines.push(
+      `${name} failed at its point of no return, on ${formatDisplayDate(event.pointOfNoReturnDay)}.`,
+    )
+  }
+  return lines.length > 0 ? lines.join(' ') : null
+}
+
+/**
+ * A missed sailing takes the fare. The engine already records the loss; say it before the
+ * booking card disappears, or the player only sees silver gone and no reason.
+ */
+function passageConfirmation(events: SequencedEvent[], index: ContentIndex): string | null {
+  const missed = eventsOfType(events, 'PassageMissed')[0]
+  if (missed) {
+    const route = index.routes.get(missed.route)
+    const fare =
+      missed.farePaid > 0 ? `The ${missed.farePaid}-shekel fare is lost.` : 'The fare is lost.'
+    return `${route?.name ?? 'The passage'} left without you on ${formatDisplayDate(missed.day)}. ${fare}`
+  }
+  const cancelled = eventsOfType(events, 'PassageCancelled')[0]
+  if (cancelled) {
+    const route = index.routes.get(cancelled.route)
+    return `${route?.name ?? 'The passage'} was cancelled. ${cancelled.refund} shekels returned.`
+  }
+  return null
 }
 
 let passages = 0
@@ -321,24 +534,8 @@ let soundCues = 0
 let exits = 0
 
 /**
- * The last spoken line of a scene, without markdown emphasis. A scene often closes on a
- * line of narration after the speaker has stopped; quoting that sentence would put the
- * narrator's description in the speaker's mouth.
- */
-function closingLine(text: string): string {
-  const plain = text.replace(/\*\*/g, '').replace(/\n+/g, ' ').trim()
-  const spoken = [...plain.matchAll(/["“]([^"”]+)["”]/g)]
-  if (spoken.length > 0) return spoken.at(-1)?.[1]?.trim() ?? plain
-  const sentences = plain.split(/(?<=[.!?])\s+/).filter(Boolean)
-  const line = sentences.at(-1) ?? plain
-  // The card supplies its own quotation marks; do not double them when the line already
-  // ends inside a character's speech.
-  return line.replace(/^["“]/, '').replace(/["”]$/, '')
-}
-
-/**
- * A scene that ends is a moment, not a cut. The card names who was speaking and keeps
- * their last line in front of the reader until they choose to go on.
+ * A scene that ends is a moment, not a cut. The card names who was speaking and what
+ * their answer changed until the reader chooses to go on.
  */
 function sceneExitAfter(
   before: GameState,
@@ -346,12 +543,17 @@ function sceneExitAfter(
   index: ContentIndex,
   previousScreen: GameScreen,
   overnight: boolean,
+  chosen: number | null,
+  skipped: boolean,
 ): SceneExit | null {
   if (previousScreen !== 'scene') return null
   const pending = before.narrative.pending
   if (!pending) return null
+  // A card belongs to a scene that has closed. If the answer opened another scene, that
+  // scene owns the screen: an outcome from an earlier scene must never print over it, and
+  // this is where the "full skins" line would have leaked into a road scene.
   const next = after.narrative.pending
-  if (next && next.dialogue === pending.dialogue) return null
+  if (next) return null
 
   const dialogue = index.dialogues.get(pending.dialogue)
   const node = dialogue?.nodes[pending.node]
@@ -359,14 +561,23 @@ function sceneExitAfter(
   const speaker = dialogue.speaker ? characterName(index, dialogue.speaker) : null
   const destinationId = after.narrative.journey?.destination ?? after.player.location
   const destination = index.destinations.get(destinationId)?.name ?? null
+  // An answer whose effect was skipped did not do what its line says. Do not print the
+  // success text over a refusal ("the postern opens" over "already open").
+  const picked = chosen === null || skipped ? undefined : node.choices[chosen]?.outcome
+  // The line printed is the line the answered choice carries, and nothing else: an
+  // outcome with no choice behind it is not the traveller's own.
+  const outcome = picked
   return {
     id: (exits += 1),
     speaker,
-    line: closingLine(node.text),
+    ...(outcome ? { outcome } : {}),
     destination,
+    destinationId: destination ? destinationId : null,
     night: overnight,
   }
 }
+
+export type MapDepth = 'local' | 'world'
 
 export const useGameStore = create<GameStore>((set, get) => ({
   index: loadContentIndex(),
@@ -376,10 +587,15 @@ export const useGameStore = create<GameStore>((set, get) => ({
   timePassed: null,
   sfx: null,
   sceneExit: null,
+  answerOutcome: null,
   nightPending: false,
   dialogueLog: [],
   readPassages: [],
   placeId: null,
+  travelRoute: null,
+  mapPlace: null,
+  mapDepth: 'local',
+  actCardDismissed: false,
 
   start: ({ seed, difficulty = DEFAULT_DIFFICULTY }) => {
     const index = get().index
@@ -405,10 +621,15 @@ export const useGameStore = create<GameStore>((set, get) => ({
       timePassed: null,
       sfx: null,
       sceneExit: null,
+      answerOutcome: null,
       nightPending: false,
       dialogueLog: [],
       readPassages: [],
       placeId: null,
+      travelRoute: null,
+      mapPlace: null,
+      actCardDismissed: false,
+      mapDepth: 'local',
     })
   },
 
@@ -424,30 +645,66 @@ export const useGameStore = create<GameStore>((set, get) => ({
 
   dismissSceneExit: () => set({ sceneExit: null }),
 
+  openQuarter: () => {
+    const state = get().state
+    if (!state || mustStay(state)) return false
+    set({
+      screen: 'map',
+      placeId: null,
+      mapDepth: 'local',
+      travelRoute: null,
+      feedback: null,
+      sceneExit: null,
+    })
+    return true
+  },
+
   setScreen: (screen) => {
     // A scene stays in front of you until it is answered: walking away from it used to
     // strand the run, with no control left that could resolve it.
-    if (get().state?.narrative.pending && screen !== 'scene') {
+    const state = get().state
+    if (state && mustStay(state) && screen !== 'scene') {
       set({ screen: 'scene' })
       return
     }
-    // The port index is the top level; leaving a place for it forgets the last place.
+    // The map is the base; leaving it for another sheet forgets the selected place.
     // Trade confirmation belongs to the screen it happened on, not every screen after it.
+    // Going somewhere is answering the breath after the last scene: the recap is read or
+    // set aside, never a thing that follows the player between screens.
     set({
       screen,
       feedback: null,
-      ...(screen === 'destination' || screen === 'title' ? { placeId: null } : {}),
+      sceneExit: null,
+      travelRoute: null,
+      ...(screen === 'map' || screen === 'title' ? { placeId: null } : {}),
     })
   },
+
+  focusTravelRoute: (routeId) => {
+    // A scene stays in front of you until it is answered, map or no map.
+    const state = get().state
+    if (state && mustStay(state)) {
+      set({ screen: 'scene' })
+      return
+    }
+    set({ travelRoute: routeId, screen: 'map', feedback: null, sceneExit: null })
+  },
+
+  setMapPlace: (mapPlace) => set({ mapPlace }),
+  setMapDepth: (mapDepth) => set({ mapDepth }),
+
+  dismissActCard: () => set({ actCardDismissed: true }),
 
   visitPlace: (placeId) => {
     const state = get().state
     if (!state) return
-    if (state.narrative.pending) {
+    if (mustStay(state)) {
       set({ screen: 'scene' })
       return
     }
-    set({ screen: 'place', placeId, feedback: null })
+    // One card for one building: choosing it keeps the map, and clearing it closes the
+    // card without leaving the cockpit.
+    set({ screen: 'map', placeId, travelRoute: null, feedback: null, sceneExit: null })
   },
 
   dispatch: (command) => {
@@ -482,31 +739,60 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const pending = Boolean(result.state.narrative.pending)
     const journey = Boolean(result.state.narrative.journey)
     const nightPending = !journey && (to > from || get().nightPending) && pending
-    const nightFalls = !pending && !journey && (to > from || get().nightPending)
 
-    // A place belongs to the port; changing where the player is ends that visit.
+    // A visit belongs to the place; changing where the player is ends it.
     const placeId = result.state.player.location === state.player.location ? get().placeId : null
-    const screen = nightFalls ? 'night' : screenAfter(result.state, get().screen, placeId)
+    const screen = screenAfter(result.state, get().screen)
     const sceneExit = sceneExitAfter(
       state,
       result.state,
       index,
       previousScreen,
       get().nightPending || to > from,
+      command.type === 'chooseDialogue' || command.type === 'resolveEncounter'
+        ? command.choice
+        : null,
+      result.events.some((entry) => entry.event.type === 'EffectSkipped'),
     )
+    /*
+     * An answer whose scene stays open still says what it did. The line it carries is the
+     * one the reader gets; without it a job on the work list changed a counter and left the
+     * prose saying the press still leaks.
+     */
+    const answered =
+      command.type === 'chooseDialogue' || command.type === 'resolveEncounter'
+        ? command.choice
+        : null
+    const before = state.narrative.pending
+    const openNode = before ? index.dialogues.get(before.dialogue)?.nodes[before.node] : undefined
+    const answerLine =
+      answered === null || !openNode ? undefined : openNode.choices[answered]?.outcome
+    const answerOutcome = answerLine && before ? { node: before.node, text: answerLine } : null
     const confirmation = [
+      survivalConfirmation(result.events),
+      wildConfirmation(result.events, index),
+      grainConfirmation(result.events),
+      arrivalThirstConfirmation(result.events, result.state.player.water),
       tradeConfirmation(command, result.events, index),
       languageConfirmation(result.events, index),
       regardConfirmation(result.events, index),
       factionConfirmation(result.events, index),
       promiseConfirmation(result.events, index),
+      contractConfirmation(result.events, index),
+      powerConfirmation(result.events, index),
+      crimeConfirmation(result.events, index, result.state),
+      routeConfirmation(result.events, index),
+      passageConfirmation(result.events, index),
     ].filter((line): line is string => Boolean(line))
 
     set({
       state: result.state,
       screen,
       placeId,
-      sceneExit: sceneExit ?? get().sceneExit,
+      // A scene opening clears any card left from an earlier one; otherwise the card
+      // stays until the reader dismisses it or moves screen.
+      sceneExit: sceneExit ?? (result.state.narrative.pending ? null : get().sceneExit),
+      answerOutcome,
       nightPending,
       feedback: confirmation.length > 0 ? confirmation.join(' ') : null,
       sfx: { id: (soundCues += 1), command: command.type },
@@ -537,17 +823,25 @@ export const useGameStore = create<GameStore>((set, get) => ({
       set({ feedback: loaded.error.message })
       return
     }
+    const stale = clearStalePending(loaded.state, get().index)
     set({
       state: loaded.state,
       screen: screenFor(loaded.state),
-      feedback: null,
+      feedback: stale
+        ? 'The scene this journey was waiting on is no longer in the story. The road goes on.'
+        : null,
       timePassed: null,
       sfx: null,
       sceneExit: null,
+      answerOutcome: null,
       nightPending: false,
       dialogueLog: [],
       readPassages: [],
       placeId: null,
+      travelRoute: null,
+      mapPlace: null,
+      actCardDismissed: false,
+      mapDepth: 'local',
     })
   },
 
@@ -559,9 +853,182 @@ export const useGameStore = create<GameStore>((set, get) => ({
       timePassed: null,
       sfx: null,
       sceneExit: null,
+      answerOutcome: null,
       nightPending: false,
       dialogueLog: [],
       readPassages: [],
       placeId: null,
+      travelRoute: null,
+      mapPlace: null,
+      actCardDismissed: false,
+      mapDepth: 'local',
     }),
 }))
+
+/**
+ * Dev-only chart staging, read from the query string: `?devmap=1`.
+ *
+ * A chart mark for a wild place is hard to reach by hand — a ruin needs a road that
+ * passes it, and a port counted as visited needs days of travel — so a reviewer stages
+ * what the chart must show and then looks at it. The stage writes only what play writes:
+ * `knownDestinations` (through the corridor test `startJourney` runs, and through the same
+ * push the `wild` effect makes) and a `travelled` deed. It is off in a build, and inert
+ * without the parameter, so a normal session cannot see it.
+ *
+ *   ?devmap=1&route=dest.ugarit>dest.emar   wild places the corridor reveals
+ *   &wild=wild.ruin                          a wild place granted the way a scene grants it
+ *   &visit=dest.cyprus                       a port stood in (a `travelled` deed)
+ *   &know=dest.hattusa                       a port only heard of
+ *   &food=0&water=0                          a load too small for the plan it quotes
+ */
+/**
+ * Dev-only resume, read from the query string: `?resume=1`.
+ *
+ * The checkpoint page (`playtest.html`) writes a normal save and opens the game. Without
+ * this the game opened on the title, so a reviewer had to press Continue and the checkpoint
+ * did not land on the moment it promised. Off in a build, inert without the parameter, and
+ * it loads only a save that `hasSavedJourney` accepts.
+ */
+export function resumeFromQuery(params?: URLSearchParams): boolean {
+  if (!import.meta.env.DEV) return false
+  const search = params ?? new URLSearchParams(globalThis.location?.search ?? '')
+  if (!search.has('resume')) return false
+  if (!hasSavedJourney()) return false
+  useGameStore.getState().load()
+  // Drop the parameter, so a later reload does not resume over a run that has moved on.
+  try {
+    globalThis.history?.replaceState?.(null, '', globalThis.location?.pathname ?? '/')
+  } catch {
+    // A history that refuses the rewrite leaves the parameter in place; the worst case is
+    // that a reload resumes the same save the reviewer just loaded.
+  }
+  return true
+}
+
+function devMapStage(): URLSearchParams | null {
+  if (!import.meta.env.DEV) return null
+  const search = globalThis.location?.search ?? ''
+  const params = new URLSearchParams(search)
+  return params.has('devmap') ? params : null
+}
+
+let staging = false
+/** The stage lands on the world chart once; after that the reader navigates as they like. */
+let stagedWorld = false
+
+function stageDevMap(params: URLSearchParams): void {
+  if (staging) return
+  staging = true
+  try {
+    const store = useGameStore
+    // The stage runs again on every store change, so it must answer only the opening
+    // scene, and only when it has just made the state. Answering whatever is pending
+    // answered every road scene the player opened, and a crossing that should pause on a
+    // beat ran to its destination in one step.
+    const opening = !store.getState().state
+    if (opening) store.getState().start({ seed: 'dev-map-0001' })
+    if (opening) {
+      // The opening scene owns the stage until it is answered. Answer it as a player would,
+      // so the chart is the screen and every command below runs on a settled state.
+      for (let step = 0; step < 12; step += 1) {
+        const state = store.getState().state
+        if (!state || !state.narrative.pending) break
+        store.getState().dispatch({ type: 'chooseDialogue', choice: 0 })
+      }
+    }
+    const state = store.getState().state
+    if (!state) return
+    const index = store.getState().index
+
+    const granted: string[] = []
+    const route = params.get('route')
+    const ends = route ? route.split('>') : []
+    const origin = ends[0] ? index.destinations.get(ends[0])?.geo : undefined
+    const destination = ends[1] ? index.destinations.get(ends[1])?.geo : undefined
+    if (origin && destination) {
+      const points = []
+      for (let step = 0; step <= 12; step += 1) {
+        const t = step / 12
+        points.push(
+          project({
+            lon: origin.lon + (destination.lon - origin.lon) * t,
+            lat: origin.lat + (destination.lat - origin.lat) * t,
+          }),
+        )
+      }
+      granted.push(...wildsAlong(index, points))
+    }
+    granted.push(...params.getAll('wild').filter((id) => index.wilds.has(id)))
+    const visited = params.getAll('visit').filter((id) => index.destinations.has(id))
+    const heard = params.getAll('know').filter((id) => index.destinations.has(id))
+    // `here` starts the traveller in a named town, so a reviewer can look at its quarter
+    // without walking there first. It is the one thing the stage writes that a day of
+    // road would write, and it is off in a build like the rest.
+    const here = params.get('here')
+    const stands = here && index.destinations.has(here) ? here : null
+    // A shortfall is a reading of the jar, and no command writes a jar this small, so a
+    // reviewer sets the load directly. Only the first staging applies it, so a passage
+    // taken from the staged chart spends as play does.
+    const load = (name: string): number | null => {
+      const raw = params.get(name)
+      if (raw === null) return null
+      const value = Number(raw)
+      return Number.isFinite(value) && value >= 0 ? Math.floor(value) : null
+    }
+    const food = load('food')
+    const water = load('water')
+
+    const addKnown = [...granted, ...visited, ...heard].filter(
+      (id) => !state.knowledge.knownDestinations.includes(id),
+    )
+    const addDeeds = visited
+      .filter(
+        (place) =>
+          !state.player.deeds.some((deed) => deed.kind === 'travelled' && deed.place === place),
+      )
+      .map((place) => ({
+        id: `deed.travelled.dev.${place}`,
+        kind: 'travelled' as const,
+        day: state.calendar.day,
+        place,
+        subject: 'route.dev',
+        witnesses: [],
+        knowledge: [],
+      }))
+    const first = !stagedWorld
+    if (addKnown.length === 0 && addDeeds.length === 0 && !first) return
+    stagedWorld = true
+    // The stage lands on the world chart, which is the screen the review reads.
+    store.setState({
+      state: {
+        ...state,
+        knowledge: {
+          ...state.knowledge,
+          knownDestinations: [...state.knowledge.knownDestinations, ...addKnown],
+        },
+        player: {
+          ...state.player,
+          ...(stands ? { location: stands } : {}),
+          ...(food !== null ? { food } : {}),
+          ...(water !== null ? { water } : {}),
+          deeds: [...state.player.deeds, ...addDeeds],
+        },
+      },
+      // Only the first landing forces the screen: a reader who opens the quarter, or the
+      // journal, must not be pulled back to the chart by the next store change.
+      ...(first ? { screen: 'map' as const, sceneExit: null, mapDepth: 'world' as const } : {}),
+    })
+  } finally {
+    staging = false
+  }
+}
+
+resumeFromQuery()
+
+const staged = devMapStage()
+if (staged) {
+  // A reload or a hot replacement builds a fresh store; staging it again is what keeps a
+  // staged chart on screen instead of dropping the reviewer back on the title.
+  stageDevMap(staged)
+  useGameStore.subscribe(() => stageDevMap(staged))
+}

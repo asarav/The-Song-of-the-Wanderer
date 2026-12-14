@@ -1,0 +1,43 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "contract.kadesh.grain-ford",
+  "name": "Grain across the ford",
+  "issuer": {
+    "kind": "character",
+    "id": "char.kadesh.teshub-milku"
+  },
+  "kind": "delivery",
+  "summary": "Bring two measures of grain to the chariot yard before the ford closes for the afternoon.",
+  "goal": {
+    "goods": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      }
+    ],
+    "destination": "dest.kadesh",
+    "recipient": "char.kadesh.ahat-milku"
+  },
+  "terms": [
+    {
+      "reward": 12,
+      "deadlineDays": 5,
+      "penalty": 3
+    }
+  ],
+  "onComplete": [
+    {
+      "relationship": {
+        "character": "char.kadesh.teshub-milku",
+        "dimension": "trust",
+        "delta": 1
+      }
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "Invented M9 contract at the ford."
+  }
+}

@@ -38,9 +38,7 @@ export function validateCharacters(index: ContentIndex): string[] {
       }
       for (const language of [pair.from, pair.to]) {
         if (!index.languages.has(language)) {
-          problems.push(
-            `character "${character.id}" interprets unknown language "${language}"`,
-          )
+          problems.push(`character "${character.id}" interprets unknown language "${language}"`)
         }
       }
     }
@@ -61,7 +59,9 @@ export function validateCharacters(index: ContentIndex): string[] {
         problems.push(`character "${character.id}" is placed at unknown location "${place}"`)
       }
       if (entry.to !== undefined && entry.to < entry.from) {
-        problems.push(`character "${character.id}" has an itinerary entry that ends before it starts`)
+        problems.push(
+          `character "${character.id}" has an itinerary entry that ends before it starts`,
+        )
       }
       if (entry.route && !index.routes.has(entry.route)) {
         problems.push(`character "${character.id}" travels by unknown route "${entry.route}"`)
@@ -76,9 +76,7 @@ export function validateCharacters(index: ContentIndex): string[] {
         )
       }
       if (rule.memory && !index.facts.has(rule.memory.fact)) {
-        problems.push(
-          `character "${character.id}" remembers undeclared fact "${rule.memory.fact}"`,
-        )
+        problems.push(`character "${character.id}" remembers undeclared fact "${rule.memory.fact}"`)
       }
     }
 

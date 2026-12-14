@@ -12,13 +12,8 @@
         "tier": "basic"
       }
     },
-    "knownRoutes": [
-      "route.ugarit-cyprus"
-    ],
-    "knownDestinations": [
-      "dest.ugarit",
-      "dest.cyprus"
-    ]
+    "knownRoutes": ["route.ugarit-cyprus"],
+    "knownDestinations": ["dest.ugarit", "dest.cyprus"]
   },
   "commands": [
     {
@@ -31,53 +26,18 @@
       "item": "good.bronze",
       "quantity": 2
     },
-    {"type": "book", "route": "route.ugarit-cyprus", "service": "service.ugarit.merchant-sailing"},
+    {
+      "type": "book",
+      "route": "route.ugarit-cyprus",
+      "service": "service.ugarit.merchant-sailing"
+    },
     {
       "type": "travel",
       "route": "route.ugarit-cyprus",
       "mode": "mode.coastal"
     },
     {
-      "type": "chooseChoice",
-      "choiceId": "say-the-word-back",
-      "dialogue": "dlg.travel.harbour-talk",
-      "node": "bow"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "keep-the-four-words",
-      "dialogue": "dlg.travel.harbour-talk",
-      "node": "word"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "watch-the-water",
-      "dialogue": "dlg.travel.harbour-talk",
-      "node": "kept"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "stay-until-the-light",
-      "dialogue": "dlg.travel.quiet-night",
-      "node": "night"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "go-below-as-the",
-      "dialogue": "dlg.travel.quiet-night",
-      "node": "watched"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "say-nothing-and-let",
-      "dialogue": "dlg.travel.checkpoint",
-      "node": "hail"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "count-what-is-left",
-      "dialogue": "dlg.travel.checkpoint",
-      "node": "settled"
+      "kind": "resolveTravel"
     },
     {
       "type": "sell",
@@ -97,11 +57,19 @@
     },
     {
       "path": "player.inventory",
-      "length": 0
+      "length": 1
+    },
+    {
+      "path": "player.inventory.0.item",
+      "equals": "good.grain"
+    },
+    {
+      "path": "player.inventory.0.quantity",
+      "equals": 1
     },
     {
       "path": "player.money",
-      "equals": 43
+      "equals": 46
     }
   ]
 }

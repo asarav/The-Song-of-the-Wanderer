@@ -32,7 +32,12 @@ export function freeCapacity(state: GameState, index: ContentIndex): number {
 }
 
 /** How many more units fit, given each unit's weight. */
-export function fits(state: GameState, index: ContentIndex, item: string, quantity: number): number {
+export function fits(
+  state: GameState,
+  index: ContentIndex,
+  item: string,
+  quantity: number,
+): number {
   const weight = itemWeight(index, item)
   if (weight <= 0) return quantity
   return Math.floor(freeCapacity(state, index) / weight)

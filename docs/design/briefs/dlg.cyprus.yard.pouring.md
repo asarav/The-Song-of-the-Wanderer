@@ -2,11 +2,13 @@
 
 Everything a drafting pass needs, and nothing else. Write to this packet; if the packet
 is missing what you need, the brief is wrong and should be rebuilt, not supplemented.
+
 ## Story
 
 Story: `the-shelf`
 
 ### Premise
+
 A man from the harbor promised a blade to the goddess and then did not want to give up a
 good one. Ada made him a beautiful blade too weak to use, and the buyer comes at dusk.
 Before he does, the blade goes on the yard's shelf with a cup of oil. Ada's daughter wants
@@ -14,6 +16,7 @@ to carry it. The player can give oil, hold the blade, or ask who promised it; wh
 happens, the girl carries the blade and Ada lets her.
 
 ### Reader
+
 Assume no knowledge of votives, household shrines or oil offerings. The story must teach:
 a votive is a gift promised to a god, not goods for sale; the blade is beautiful and
 deliberately not strong enough to use; the buyer promised it; the shelf in the yard is the
@@ -22,12 +25,14 @@ player can say why Ada is proud of a blade that would fail in a fight, and why t
 carrying it matters.
 
 ### Beginning, middle, end
+
 Beginning: the blade on the bench, the shelf, the jar, and the buyer's expected hour.
 Middle: the player gives oil, holds the blade, or asks who promised it; Ada pours and the
 girl takes the blade before Ada can. End: the blade is on the shelf, the buyer will take
 it in the morning, and Ada says the best thing she makes is the thing nobody uses.
 
 ### Character arcs
+
 Ada wants tin enough to finish the season and her daughter to learn the trade properly.
 She believes a votive is not a waste if the work is seen. She does not soften toward the
 buyer or explain the goddess. What changes is the girl's place in the ritual: she is not
@@ -119,16 +124,19 @@ Stakes: The workshop's best work and the girl's place in it
 ## Three approved pages
 
 ### charcoal-yard
+
 Why it is the standard: The tightest example of stakes that are domestic rather than dramatic: a child's pride, a workshop's fuel, and a stranger who can help by not helping.
 
 > The girl comes across the yard with the basket against her chest and her chin up. Ada watches from the forge without moving. "She will drop it," Ada says, "or she will not. It is her basket."
 
 ### smithy-word
+
 Why it is the standard: Learning a word by being laughed at. The vocabulary the game teaches arrives inside a joke, never as a glossary.
 
 > She says it twice, slowly, and then laughs at your face. "You will not need it. Nobody buys a three-legged stand twice." The girl says it again, quieter, and Ada pretends not to hear, which is as good as saying she is pleased.
 
 ### sibtu-settle
+
 Why it is the standard: The five shekels change hands in three sentences and the register does not rise. The slice's clearest proof that a resolution can be quiet.
 
 > "You sold it, then." She sets the shuttle down and holds out her hand, palm up, as if the price were a weight she could check. "Five. **The market gives five**, and I am not asking for more than the market."

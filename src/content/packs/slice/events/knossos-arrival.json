@@ -5,9 +5,7 @@
   "kind": "local",
   "title": "Arrival at Knossos",
   "scope": {
-    "destinations": [
-      "dest.knossos"
-    ]
+    "destinations": ["dest.knossos"]
   },
   "conditions": {
     "all": [
@@ -21,7 +19,15 @@
   "priority": 100,
   "major": true,
   "once": true,
+  "scene": "dlg.knossos.arrival",
+  "place": "anywhere",
+  "placeReason": "The road up from the harbor reaches a gate with no gatehouse; the scene stages that gate before the quarter opens.",
   "effects": [
+    {
+      "journal": {
+        "entry": "journal.slice.knossos-arrival"
+      }
+    },
     {
       "flag": "act1.seen.knossos"
     },
@@ -31,9 +37,7 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 road-opening research pass; destination dossier is draft"
-    ],
-    "notes": "Arrival bookkeeping is authored for play; the place is documented in its dossier."
+    "sources": ["M9 road-opening research pass; destination dossier is draft"],
+    "notes": "Arrival scene and landfall journal are authored for play; the place is documented in its dossier."
   }
 }

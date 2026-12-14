@@ -1,0 +1,14 @@
+{
+  "id": "emar.temple-keeps-its-own-count",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.emar",
+  "predicate": "temple-keeps-its-own-count",
+  "value": true,
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["Emar tablet corpus, temple and offering records, general"],
+    "notes": "Temple offering records are documented at Emar; a private duplicate tally is an authored plausible detail."
+  }
+}

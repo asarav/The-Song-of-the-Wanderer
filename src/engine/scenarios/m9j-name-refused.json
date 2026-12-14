@@ -1,0 +1,158 @@
+{
+  "id": "scenario.m9j.name-refused",
+  "seed": "m9j-name-refused-001",
+  "newGame": true,
+  "start": {
+    "date": "1230-05-01",
+    "location": "dest.mycena",
+    "money": 40,
+    "capacity": 20,
+    "health": 8,
+    "flags": {
+      "carries.alkimos-bag": true
+    }
+  },
+  "commands": [
+    { "type": "advanceTime", "days": 1 },
+    {
+      "type": "chooseChoice",
+      "choiceId": "hold-out-the-bag",
+      "dialogue": "dlg.act1.door",
+      "node": "knock"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "come-inside",
+      "dialogue": "dlg.act1.door",
+      "node": "known"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "i-will-stay-as-myself",
+      "dialogue": "dlg.act1.door",
+      "node": "ask"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "sit-on-the-bed",
+      "dialogue": "dlg.act1.door",
+      "node": "room"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-to-work",
+      "dialogue": "dlg.act1.borrowed-life",
+      "node": "morning"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "end-the-day",
+      "dialogue": "dlg.act1.borrowed-life",
+      "node": "work"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "take-the-lamp-away",
+      "dialogue": "dlg.act1.borrowed-life",
+      "node": "evening"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-he-wants",
+      "dialogue": "dlg.act1.borrowed-life",
+      "node": "kleitos"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "turn-away-first",
+      "dialogue": "dlg.act1.borrowed-life",
+      "node": "iphigenia"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-in-to-sleep",
+      "dialogue": "dlg.act1.borrowed-life",
+      "node": "close"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "stand-in-the-yard",
+      "dialogue": "dlg.act1.season",
+      "node": "night"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "take-the-cloth",
+      "dialogue": "dlg.act1.season",
+      "node": "end"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "refuse-her",
+      "dialogue": "dlg.act1.season",
+      "node": "ask"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-down-to-the-grave",
+      "dialogue": "dlg.act1.season",
+      "node": "refused"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-her-to-the-stone",
+      "dialogue": "dlg.act1.season",
+      "node": "grave"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-in-to-the-house",
+      "dialogue": "dlg.act1.season",
+      "node": "close"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "listen-to-the-herald",
+      "dialogue": "dlg.act1.naming",
+      "node": "yard"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "he-is-dead",
+      "dialogue": "dlg.act1.naming",
+      "node": "read"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "walk-out-of-the-yard",
+      "dialogue": "dlg.act1.naming",
+      "node": "refused"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "pass-quietly",
+      "dialogue": "dlg.act1.naming",
+      "node": "night-refused"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-the-names",
+      "dialogue": "dlg.act1.naming",
+      "node": "after"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-down-to-the-harbor-road",
+      "dialogue": "dlg.act1.naming",
+      "node": "road"
+    }
+  ],
+  "assert": [
+    { "path": "player.flags.main.act1.name-refused", "equals": true },
+    { "path": "player.flags.act1.curtain", "equals": true },
+    { "path": "player.flags.act1.ending.road", "equals": true },
+    { "path": "knowledge.journalEntries", "contains": "journal.act1.naming-refused" },
+    { "path": "knowledge.journalEntries", "contains": "journal.act1.curtain-road" },
+    { "path": "narrative.pending", "equals": null }
+  ]
+}

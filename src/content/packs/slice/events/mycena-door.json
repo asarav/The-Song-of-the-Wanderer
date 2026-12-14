@@ -1,0 +1,37 @@
+{
+  "id": "evt.act1.door",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "local",
+  "title": "The house below the wall",
+  "scope": {
+    "destinations": ["dest.mycena"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "flag": "carries.alkimos-bag"
+      },
+      {
+        "not": {
+          "flag": "act1.seen.door"
+        }
+      }
+    ]
+  },
+  "priority": 90,
+  "major": true,
+  "once": true,
+  "scene": "dlg.act1.door",
+  "place": "act.mycena.house",
+  "effects": [
+    {
+      "flag": "act1.seen.door"
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["docs/design/threads-and-climaxes.md §4", "docs/design/dossiers/mycena.md §4"],
+    "notes": "The door at Mycenae (M9j-T03), staged the moment the traveller arrives with the bag."
+  }
+}

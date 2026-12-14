@@ -1,0 +1,13 @@
+{
+  "id": "journal.act1.house",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "Alkmene's house",
+  "text": "I knocked at a house below the wall, and a woman on her knees at the hearth opened the door before I could knock twice. She saw the bag and knew. Her face stayed still. She asked me to stay until the old woman is gone, and then to go. She said, \"I will not stop you.\"\n\nI am in her son's room. His coat is on the peg. His cup is on the shelf. She has not moved either of them.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The traveller's record of the door at Mycenae (M9j-T03)."
+  },
+  "beatArt": ["art.mycena.court", "art.mycenae.megaron"]
+}

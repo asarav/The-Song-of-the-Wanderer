@@ -1,0 +1,34 @@
+{
+  "id": "evt.carchemish.arrival-activity",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The crossing at Carchemish",
+  "description": "The gate clerk counts your load before he looks at you. Behind him the river runs wide and slow, and a raft is coming over with a cart on it.",
+  "scope": {
+    "destinations": ["dest.carchemish"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "carchemish.seen.arrival-activity"
+        }
+      }
+    ]
+  },
+  "priority": 20,
+  "major": false,
+  "pool": "arrival",
+  "tags": ["act1", "carchemish", "arrival"],
+  "effects": [
+    {
+      "flag": "carchemish.seen.arrival-activity"
+    }
+  ],
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)"],
+    "notes": "The crossing and the court are documented; the clerk and the raft are authored."
+  }
+}

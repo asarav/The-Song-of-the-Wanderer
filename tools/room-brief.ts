@@ -78,7 +78,10 @@ export function trim(text: string, cap: number): string {
 }
 
 function cardBody(markdown: string): string {
-  return markdown.replace(/^---[\s\S]*?---\r?\n/, '').replace(/^# .*\r?\n+/, '').trim()
+  return markdown
+    .replace(/^---[\s\S]*?---\r?\n/, '')
+    .replace(/^# .*\r?\n+/, '')
+    .trim()
 }
 
 function storySection(id: string, text: string): string {
@@ -86,7 +89,9 @@ function storySection(id: string, text: string): string {
   const wanted = ['Premise', 'Reader', 'Beginning, middle, end', 'Character arcs']
   const parts: string[] = []
   for (const heading of wanted) {
-    const match = new RegExp(`^## ${heading}\\r?\\n([\\s\\S]*?)(?=^## |$(?![\\s\\S]))`, 'm').exec(body)
+    const match = new RegExp(`^## ${heading}\\r?\\n([\\s\\S]*?)(?=^## |$(?![\\s\\S]))`, 'm').exec(
+      body,
+    )
     if (match) parts.push(`### ${heading}\n${(match[1] ?? '').trim()}`)
   }
   return `Story: \`${id}\`\n\n${parts.join('\n\n')}`.trim()
@@ -118,19 +123,25 @@ export function checkBrief(id: string, allowed: string[], markdown: string): str
       problems.push(`${id}: brief is missing the "${key}" section`)
       continue
     }
-    if (body.trim().length > cap) problems.push(`${id}: "${key}" is ${body.trim().length} characters, over ${cap}`)
+    if (body.trim().length > cap)
+      problems.push(`${id}: "${key}" is ${body.trim().length} characters, over ${cap}`)
   }
-  if (markdown.length > TOTAL_BUDGET) problems.push(`${id}: the brief is ${markdown.length} characters, over ${TOTAL_BUDGET}`)
+  if (markdown.length > TOTAL_BUDGET)
+    problems.push(`${id}: the brief is ${markdown.length} characters, over ${TOTAL_BUDGET}`)
 
   for (const match of markdown.matchAll(/dlg\.[a-z0-9.-]+/g)) {
-    if (!allowed.includes(match[0])) problems.push(`${id}: the brief leaks ${match[0]}, which is not in its packet`)
+    if (!allowed.includes(match[0]))
+      problems.push(`${id}: the brief leaks ${match[0]}, which is not in its packet`)
   }
   return problems
 }
 
 export function renderBrief(input: BriefInput): string {
   const examples = input.examples
-    .map((example) => `### ${example.id}\nWhy it is the standard: ${example.why}\n\n> ${example.text.replace(/\n+/g, ' ')}`)
+    .map(
+      (example) =>
+        `### ${example.id}\nWhy it is the standard: ${example.why}\n\n> ${example.text.replace(/\n+/g, ' ')}`,
+    )
     .join('\n\n')
 
   const sections: [string, string][] = [
@@ -186,14 +197,18 @@ async function main(): Promise<void> {
   const content = await loadContent()
 
   if (arg === '--check') {
-    const files = (await readdir(BRIEFS).catch(() => [] as string[])).filter((file) => file.endsWith('.md'))
+    const files = (await readdir(BRIEFS).catch(() => [] as string[])).filter((file) =>
+      file.endsWith('.md'),
+    )
     const problems: string[] = []
     for (const file of files) {
       const id = file.slice(0, -3)
       const markdown = await readFile(join(BRIEFS, file), 'utf8')
       let allowed: string[] = []
       try {
-        const packet = JSON.parse(await readFile(join(BRIEFS, `${id}.json`), 'utf8')) as { allowed?: string[] }
+        const packet = JSON.parse(await readFile(join(BRIEFS, `${id}.json`), 'utf8')) as {
+          allowed?: string[]
+        }
         allowed = packet.allowed ?? []
       } catch {
         problems.push(`${id}: no packet beside the brief; rebuild it with pnpm room:brief`)
@@ -242,8 +257,7 @@ async function main(): Promise<void> {
   const cardPath = join(CARDS, `${sceneId}.md`)
   const card = existsSync(cardPath) ? await readFile(cardPath, 'utf8') : ''
   const scene = content.scenes.get(sceneId) as
-    | { goal?: string; obstacle?: string; turn?: string; stakes?: string }
-    | undefined
+    { goal?: string; obstacle?: string; turn?: string; stakes?: string } | undefined
   const contract = scene
     ? [
         `Scene: \`${sceneId}\``,
@@ -267,14 +281,25 @@ async function main(): Promise<void> {
     .filter((example) => example.text !== '')
 
   const id = dialogue ?? `${storyId}.${sceneId.split('.').slice(-1)[0]}`
-  const markdown = renderBrief({ id, storyId, story, card, contract, examples, scenes: storyScenes })
+  const markdown = renderBrief({
+    id,
+    storyId,
+    story,
+    card,
+    contract,
+    examples,
+    scenes: storyScenes,
+  })
 
   await mkdir(BRIEFS, { recursive: true })
   const path = join(BRIEFS, `${id}.md`)
   await writeFile(path, markdown)
   const allowed = [...new Set([sceneId, ...storyScenes, ...examples.map((example) => example.id)])]
   const problems = checkBrief(id, allowed, markdown)
-  await writeFile(join(BRIEFS, `${id}.json`), `${JSON.stringify({ id, scene: sceneId, allowed }, null, 2)}\n`)
+  await writeFile(
+    join(BRIEFS, `${id}.json`),
+    `${JSON.stringify({ id, scene: sceneId, allowed }, null, 2)}\n`,
+  )
   console.log(`room:brief wrote ${path} (${markdown.length} characters)`)
   for (const problem of problems) console.log(`room:brief ${problem}`)
   if (problems.length > 0) process.exitCode = 1

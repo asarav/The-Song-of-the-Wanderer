@@ -14,7 +14,7 @@
         "flag": "amnit.met"
       },
       "next": "collection",
-      "title": "A favour asked in the copper market"
+      "title": "A favor asked in the copper market"
     },
     {
       "id": "collection",
@@ -23,10 +23,7 @@
         "from": "1230-04-01"
       },
       "cooldownDays": 1,
-      "next": [
-        "settled",
-        "bad-credit"
-      ],
+      "next": ["settled", "bad-credit"],
       "title": "The copper yard before the tide"
     },
     {
@@ -66,14 +63,14 @@
     {
       "id": "collected",
       "beat": "settled",
-      "text": "Amnit collected in person, with the traveller standing where the debtor could see."
+      "text": "Amnit collected in person, with the traveler standing where the debtor could see."
     }
   ],
   "failureStates": [
     {
       "id": "unwitnessed",
       "beat": "bad-credit",
-      "text": "Amnit collected alone, and did not send word afterward."
+      "text": "Amnit collected alone, and kept the news to herself."
     }
   ],
   "provenance": {

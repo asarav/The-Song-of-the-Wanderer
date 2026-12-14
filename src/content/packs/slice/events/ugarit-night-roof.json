@@ -19,6 +19,7 @@
   "tags": ["household", "lodging", "night"],
   "cast": ["char.ugarit.sibtu"],
   "scene": "dlg.ugarit.hospitality",
+  "place": "act.ugarit.high-city",
   "effects": [],
   "provenance": {
     "confidence": "fictional",

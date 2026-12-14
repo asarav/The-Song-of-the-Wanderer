@@ -8,41 +8,70 @@
     "goal": "Find a dry corner for the night without turning a neighbour's kindness into a debt.",
     "obstacle": "Sibtu has four children in one room, a loom she cannot stop, and no flour for the morning.",
     "turn": "She offers the floor and a share of what she has; paying, accepting, and leaving are all real answers.",
-    "stakes": "A night's rest, a household's credit with its neighbour, and what the traveller owes in the morning."
+    "stakes": "A night's rest, a household's credit with its neighbor, and what the traveler owes in the morning."
   },
   "nodes": {
     "roof": {
       "text": "The loom is covered with a cloth that was once a sail. Sibtu is mending a strap by the lamp, and the four children are asleep in a row that leaves one corner of the floor bare.\n\n\"The floor is dry,\" she says, without looking up. \"The children sleep through anything. I can give you a corner and a bowl, and you can pay me or not. Amnit's name is on my door, so I will hear about it either way.\"\n\nThe bare corner is narrow. The bowl is chipped. She has already moved the loom's spare beam out of it.",
-      "beatArt": ["art.ugarit.sibtu-greet-loom", "art.ugarit.cloth-refused", "art.ugarit.workshops"],
+      "beatArt": [
+        "art.ugarit.sibtu-greet-loom",
+        "art.ugarit.cloth-refused",
+        "art.ugarit.workshops"
+      ],
       "choices": [
         {
           "id": "pay-for-the-corner",
           "intent": "cost",
           "text": "Pay her for the corner.",
-          "conditions": { "moneyAtLeast": 2 },
+          "conditions": {
+            "moneyAtLeast": 2
+          },
           "unavailableNote": "You do not have two shekels to put in her hand.",
           "effects": [
-            { "money": -2 },
-            { "stamina": 2 },
-            { "flag": "sibtu.hosted-paid" },
-            { "relationship": { "character": "char.ugarit.sibtu", "dimension": "trust", "delta": 1 } }
+            {
+              "money": -2
+            },
+            {
+              "health": 2
+            },
+            {
+              "flag": "sibtu.hosted-paid"
+            },
+            {
+              "relationship": {
+                "character": "char.ugarit.sibtu",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
           ],
-          "next": "paid"
+          "next": "paid",
+          "outcome": "The two shekels pass into Sibtu's hand, and the corner is yours before the children stir."
         },
         {
           "id": "accept-as-guest",
           "intent": "help",
           "text": "Accept the corner as her guest.",
           "effects": [
-            { "stamina": 3 },
-            { "flag": "sibtu.hosted-guest" },
+            {
+              "health": 3
+            },
+            {
+              "flag": "sibtu.hosted-guest"
+            },
             {
               "openObligation": {
                 "id": "obligation.sibtu.roof",
-                "debtor": { "kind": "character", "id": "char.ugarit.sibtu" },
-                "creditor": { "kind": "character", "id": "char.ugarit.amnit" },
+                "debtor": {
+                  "kind": "character",
+                  "id": "char.ugarit.sibtu"
+                },
+                "creditor": {
+                  "kind": "character",
+                  "id": "char.ugarit.amnit"
+                },
                 "kind": "favour",
-                "text": "Sibtu kept Amnit's traveller under her roof; Amnit will hear of it."
+                "text": "Sibtu kept Amnit's traveler under her roof; Amnit will hear of it."
               }
             },
             {
@@ -55,7 +84,8 @@
               }
             }
           ],
-          "next": "guest"
+          "next": "guest",
+          "outcome": "You accept the corner as her guest. You get your breath back."
         },
         {
           "id": "find-another-roof",
@@ -78,9 +108,30 @@
       ]
     },
     "guest": {
-      "text": "She does not thank you. She moves the children's blanket so it covers your feet as well as theirs and says, \"You eat first tomorrow. That is what a guest does in this room.\"\n\nIn the morning the bowl is set out before she takes any, and the smallest child watches you eat with open calculation. Sibtu mentions Amnit once, in passing, in the tone of a bill being entered somewhere.",
+      "text": "She turns back to the kettle. She moves the children's blanket so it covers your feet as well as theirs and says, \"You eat first tomorrow. That is what a guest does in this room.\"\n\nIn the morning the bowl is set out before she takes any, and the smallest child watches you eat with open calculation. Sibtu mentions Amnit once, in passing, in the tone of a bill being entered somewhere.",
       "beatArt": ["art.ugarit.cloth-tied", "art.ugarit.sibtu"],
       "choices": [
+        {
+          "id": "work-the-morning",
+          "intent": "help",
+          "text": "Sweep the loom room and carry the wool before you go.",
+          "effects": [
+            {
+              "settlePromise": {
+                "id": "promise.sibtu.roof"
+              }
+            },
+            {
+              "relationship": {
+                "character": "char.ugarit.sibtu",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "outcome": "You sweep the loom room while the children eat, then carry the wool to the market and bring back the empty sack. Sibtu checks the loom before she checks the corners. \"The roof is paid,\" she says, and works the shuttle as she talks.",
+          "next": null
+        },
         {
           "id": "leave-guest",
           "intent": "deflect",
@@ -93,6 +144,6 @@
   "provenance": {
     "confidence": "fictional",
     "sources": ["Ugaritic household and guest practice, general"],
-    "notes": "A crowded workshop-quarter household taking in a traveller is plausible; Sibtu, her children, the amounts and the arrangement are invented."
+    "notes": "A crowded workshop-quarter household taking in a traveler is plausible; Sibtu, her children, the amounts and the arrangement are invented."
   }
 }

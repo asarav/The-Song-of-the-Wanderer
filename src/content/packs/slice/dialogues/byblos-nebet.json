@@ -1,0 +1,196 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "dlg.byblos.nebet",
+  "speaker": "char.byblos.nebet",
+  "start": "greet",
+  "scene": {
+    "goal": "She keeps the temple’s second tally and has found a jar the harbor wrote twice.",
+    "obstacle": "The broker who took the jar wants the count buried before the audit.",
+    "turn": "She shows the sealed token and asks the traveler to carry the temple’s copy.",
+    "stakes": "Nebet’s place in the temple household, and whether the audit names her or the broker.",
+    "want": "temple-tally"
+  },
+  "nodes": {
+    "greet": {
+      "text": "The broker is already on the stair when Nebet sets the second tablet down. \"The twelfth jar came back to the harbor full,\" he says. \"It never came back at all. The temple seal is still on it, unbroken,\" she says. The terrace is empty before either of them finishes.\n\nNebet turns the board so the sealed side shows. “The harbor wrote twelve jars of oil,” she says. “The temple wrote eleven. **The twelfth went somewhere**, and the audit comes tomorrow. You are not from the harbor, so the gate clerk will hear you.”",
+      "beatArt": ["art.byblos.temple", "art.byblos.nebet"],
+      "choices": [
+        {
+          "id": "ask-what-is-wrong",
+          "intent": "probe",
+          "text": "Ask which count is wrong.",
+          "next": "account"
+        },
+        {
+          "id": "offer-a-hand",
+          "intent": "help",
+          "text": "Offer to carry the temple’s copy to the harbor gate.",
+          "next": "account"
+        },
+        {
+          "id": "say-you-are-passing",
+          "intent": "deflect",
+          "text": "Say the audit is not your work.",
+          "next": "close"
+        }
+      ]
+    },
+    "account": {
+      "text": "Nebet turns the board so the harbor’s hand faces the light. The twelfth jar is entered against Abiram’s yard. In the temple’s copy his name has a line through it, drawn by a hand that was not Nebet’s.\n\n\"Abiram will say the jar was returned,\" she says. \"The seal says it was not. If I carry the count, the temple says I lost it. If you carry it, the harbor clerk must write what you saw.\"\n\nShe sets a broken clay token beside the line. It is the temple’s mark, and it is still sealed.",
+      "choices": [
+        {
+          "id": "name-a-price",
+          "intent": "bargain",
+          "text": "Name the fee for carrying a temple count.",
+          "effects": [
+            {
+              "flag": "byblos.temple-tally.met"
+            },
+            {
+              "relationship": {
+                "character": "char.byblos.nebet",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "She marks the fee on the board and tells you which gate takes the temple’s copy."
+        },
+        {
+          "id": "take-the-count",
+          "intent": "help",
+          "text": "Take the temple’s copy and say you will carry it.",
+          "effects": [
+            {
+              "flag": "byblos.temple-tally.met"
+            },
+            {
+              "relationship": {
+                "character": "char.byblos.nebet",
+                "dimension": "affection",
+                "delta": 1
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "You take the temple’s copy. She weights it with a stone so the wind cannot move it."
+        },
+        {
+          "id": "leave-it",
+          "intent": "refuse",
+          "text": "Leave the count on her bench.",
+          "next": "close"
+        },
+        {
+          "id": "pay-for-the-rendering",
+          "intent": "cost",
+          "text": "Pay one shekel for Nebet to read the harbor record out in Ugaritic.",
+          "conditions": {
+            "moneyAtLeast": 1
+          },
+          "unavailableNote": "Nebet asks one shekel for the rendering.",
+          "effects": [
+            {
+              "money": -1
+            },
+            {
+              "languageXp": {
+                "language": "lang.ugaritic",
+                "amount": 5
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "You pay one shekel to hear the harbor clerk’s Akkadian in plain Ugaritic."
+        },
+        {
+          "id": "ask-about-the-second-tally",
+          "intent": "probe",
+          "text": "Ask what the second tally is kept for.",
+          "effects": [
+            {
+              "knowledge": {
+                "fact": "byblos.temple-keeps-a-second-tally",
+                "source": "told",
+                "reliability": 0.8
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "\"The second tally is the one the temple keeps for itself,\" she says."
+        }
+      ],
+      "beatArt": ["art.byblos.nebet", "art.byblos.market", "art.byblos.temple"]
+    },
+    "close": {
+      "text": "Nebet sets the board face down and presses the seal flat with her thumb. \"The gate clerk will ask why a stranger carries a temple count,\" she says. \"Tell him the truth. A lie costs more than the truth in a town that writes everything down.\"\n\nShe turns back to the tablets before you reach the stair.",
+      "choices": [
+        {
+          "id": "go-on",
+          "intent": "reveal",
+          "text": "Go on.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.byblos.temple", "art.byblos.nebet"]
+    },
+    "nebet-home": {
+      "beatArt": ["art.byblos.nebet"],
+      "text": "Nebet sets the tablet box down inside her own door and keeps one hand on the lid. \"The copy is here,\" she says. \"The audit can come.\"",
+      "choices": [
+        {
+          "id": "count-the-nebet-escort",
+          "intent": "help",
+          "text": "She is home. Take the escort pay.",
+          "next": null,
+          "effects": [
+            {
+              "completeContract": {
+                "contract": "contract.ugarit.escort-nebet"
+              }
+            }
+          ],
+          "outcome": "The tally is paid at the gate, and Amnit's hand is on it."
+        },
+        {
+          "id": "ask-what-the-copy-says",
+          "intent": "probe",
+          "text": "Ask what the copy says.",
+          "next": null,
+          "outcome": "She says, \"It says the same as the first one,\" and sets the box on the shelf."
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented recurring Nebet at byblos; supports a destination-specific first meeting."
+  },
+  "entries": [
+    {
+      "when": {
+        "all": [
+          {
+            "contractStatus": {
+              "contract": "contract.ugarit.escort-nebet",
+              "status": "open"
+            }
+          },
+          {
+            "characterAlive": "char.byblos.nebet"
+          }
+        ]
+      },
+      "node": "nebet-home"
+    },
+    {
+      "when": {
+        "flag": "byblos.temple-tally.met"
+      },
+      "node": "close"
+    }
+  ]
+}

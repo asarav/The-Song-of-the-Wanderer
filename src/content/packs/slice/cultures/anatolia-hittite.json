@@ -3,12 +3,26 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "name": "Hittite Anatolia",
+  "names": {
+    "order": "given-first",
+    "elements": ["huzzi", "anna", "tudhal", "kupant"],
+    "theophoric": ["teshub"],
+    "pattern": "A given name, sometimes carrying a god's name; the court adds the office, not a family name.",
+    "exceptions": [
+      {
+        "character": "char.carchemish.zida",
+        "reason": "Zida is an attested Hittite personal name; the stock list is short, not closed."
+      },
+      {
+        "character": "char.carchemish.tiwata",
+        "reason": "Tiwata is a Luwian name, and Luwian names are common in the Hittite province."
+      }
+    ]
+  },
   "notes": "Court, temple and provincial households on the plateau, where written obligation and local custom are both enforceable.",
   "provenance": {
     "confidence": "documented",
-    "sources": [
-      "Hittite archives and Anatolian archaeology, general"
-    ],
+    "sources": ["Hittite archives and Anatolian archaeology, general"],
     "notes": "Court and provincial institutions are documented; daily customs are reconstructed."
   }
 }

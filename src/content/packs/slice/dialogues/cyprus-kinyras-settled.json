@@ -1,0 +1,80 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "dlg.cyprus.kinyras.settled",
+  "speaker": "char.cyprus.kinyras",
+  "start": "close",
+  "nodes": {
+    "close": {
+      "text": "The yard is loud again. Kinyras holds the opened seal, and the partner counts the copper twice before he signs.\n\nKinyras turns back to his board. He sets the seal down where the boy can see it and says, \"Write the weight in the margin. Both weights.\"",
+      "choices": [
+        {
+          "id": "watch-the-partner-sign",
+          "intent": "reveal",
+          "text": "Watch the partner sign.",
+          "effects": [
+            {
+              "flag": "kinyras.arc-closed"
+            }
+          ],
+          "next": "after",
+          "outcome": "The partner signs, and the yard goes back to being a yard."
+        },
+        {
+          "id": "ask-what-he-tells-the-yard",
+          "intent": "probe",
+          "text": "Ask what he will tell the yard.",
+          "effects": [
+            {
+              "flag": "kinyras.arc-closed"
+            }
+          ],
+          "next": "told",
+          "outcome": "He tells you, and it is shorter than you expected."
+        }
+      ],
+      "beatArt": ["art.cyprus.kinyras-seal-open", "art.cyprus.kinyras-margin"]
+    },
+    "after": {
+      "text": "The seal is broken and nobody at the yard is called a thief. The boy copies the two weights into the margin, and the partner watches him do it.",
+      "choices": [
+        {
+          "id": "let-the-day-close",
+          "intent": "reveal",
+          "text": "Let the day close.",
+          "next": null
+        },
+        {
+          "id": "ask-the-boy-his-name",
+          "intent": "help",
+          "text": "Ask the boy his name.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.cyprus.copper-board"]
+    },
+    "told": {
+      "text": "\"That the count was short and the copper was mine.\" He turns the board face down. \"A yard that tells the truth once is a yard people watch. That is not a compliment. It is a price.\"",
+      "choices": [
+        {
+          "id": "say-it-is-a-fair-price",
+          "intent": "reveal",
+          "text": "Say it is a fair price.",
+          "next": null
+        },
+        {
+          "id": "leave-without-answering",
+          "intent": "deflect",
+          "text": "Leave without answering.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.cyprus.kinyras-board-down"]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Ending scene for an existing major; records the outcome in a flag the arc reads."
+  }
+}

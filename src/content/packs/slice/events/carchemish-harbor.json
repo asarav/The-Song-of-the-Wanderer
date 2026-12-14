@@ -1,0 +1,35 @@
+{
+  "id": "evt.carchemish.harbor",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The raft line",
+  "description": "Two rafts wait for the current to ease while a man argues that his load was weighed on the far bank and should not be weighed again.",
+  "scope": {
+    "destinations": ["dest.carchemish"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "carchemish.seen.harbor"
+        }
+      }
+    ]
+  },
+  "priority": 15,
+  "major": false,
+  "pool": "harbor",
+  "tags": ["harbor"],
+  "cooldownDays": 3,
+  "effects": [
+    {
+      "flag": "carchemish.seen.harbor"
+    }
+  ],
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The crossing, the court and the Hittite province are documented in general terms; the people and daily detail are authored."
+  }
+}

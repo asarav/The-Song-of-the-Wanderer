@@ -7,6 +7,7 @@
   "from": "dest.byblos",
   "to": "dest.kadesh",
   "risk": "moderate",
+  "distance": 30,
   "segments": [
     {
       "id": "leg.byblos-hills",
@@ -28,23 +29,46 @@
       "id": "mode.caravan",
       "name": "Caravan",
       "days": 7,
+      "pace": 4.5,
       "baseCost": 8,
       "capacity": 20,
       "exertion": 2,
-      "provisions": 2,
       "hazardModifier": 0,
-      "description": "Join a donkey caravan on the inland road. Slow, dusty and scheduled by water."
+      "description": "Join a donkey caravan on the inland road. Slow, dusty and scheduled by water.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
     },
     {
       "id": "mode.own-pace",
       "name": "On your own pace",
       "days": 10,
+      "pace": 3.1,
       "baseCost": 3,
       "capacity": 12,
       "exertion": 3,
-      "provisions": 2,
       "hazardModifier": 5,
-      "description": "Walk with your own load and buy water as you go. Cheaper, with nobody to stand watch."
+      "description": "Walk with your own load and buy water as you go. Cheaper, with nobody to stand watch.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
+    },
+    {
+      "id": "mode.horse",
+      "name": "Horse",
+      "days": 6,
+      "pace": 6,
+      "baseCost": 14,
+      "capacity": 8,
+      "exertion": 2,
+      "hazardModifier": 2,
+      "description": "Hire a horse at the lower market. The cedar hills pass quickly; the Orontes ford does not.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
     }
   ],
   "services": [
@@ -60,24 +84,121 @@
       "fare": 8,
       "every": 1,
       "offset": 0,
-      "description": "The harbor's caravan leaves the lower market every morning. Eight shekels buys a place and twenty minas on the Orontes road."
+      "description": "The harbor's caravan leaves the lower market every morning. A place and twenty minas on the Orontes road."
+    },
+    {
+      "id": "service.byblos.horse",
+      "name": "The hill horses",
+      "mode": "mode.horse",
+      "owner": {
+        "kind": "faction",
+        "id": "faction.ugarit.merchants"
+      },
+      "capacity": 8,
+      "fare": 14,
+      "every": 2,
+      "offset": 1,
+      "description": "A hired horse and a boy who knows the ford, leaving the lower market every other morning."
     }
   ],
   "encounters": [
     {
-      "event": "evt.act1.road-watch",
+      "event": "evt.road.people.starving-family",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.people.lost-child",
       "weight": 1
+    },
+    {
+      "event": "evt.road.people.driver-parcel",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.cargo.shifted-load",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.cargo.broken-axle",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.cargo.spilled-grain",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.water.dry-well",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.water.muddy-spring",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.water.river-ford",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.toll.gate-clerk",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.toll.bridge-fee",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.toll.harbor-seal",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.ambush.rockslide",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.ambush.night-shapes",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.ambush.bridge-block",
+      "weight": 2
+    },
+    {
+      "event": "evt.act1.orontes-crossing",
+      "weight": 4,
+      "kind": "hardship"
+    },
+    {
+      "event": "evt.act1.road-ambush",
+      "weight": 2,
+      "kind": "violence"
+    },
+    {
+      "event": "evt.road.ambush.watched-road",
+      "weight": 2,
+      "kind": "violence"
+    },
+    {
+      "event": "evt.road.ambush.held-ford",
+      "weight": 2,
+      "kind": "violence"
+    },
+    {
+      "event": "evt.act1.wild-lion",
+      "weight": 1,
+      "kind": "wildlife"
+    },
+    {
+      "event": "evt.road.people.passing-messenger",
+      "weight": 0.06
     }
   ],
   "encountersPerJourney": {
-    "min": 0,
-    "max": 0
+    "min": 1,
+    "max": 2
   },
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Late Bronze Age Levantine overland transport, general"
-    ],
+    "sources": ["Late Bronze Age Levantine overland transport, general"],
     "notes": "The corridor is documented in general terms; stages, fares and durations are authored for play."
   },
   "waypoints": [
@@ -86,8 +207,11 @@
       "name": "The Orontes ford",
       "kind": "ford",
       "afterDays": 5,
-      "description": "A stop on the Act I road, with room for a word and a change of watch.",
-      "event": "evt.act1.road-watch"
+      "geo": {
+        "lon": 36,
+        "lat": 34.3
+      },
+      "description": "A stop on the Act I road, with room for a word and a change of watch."
     }
   ]
 }

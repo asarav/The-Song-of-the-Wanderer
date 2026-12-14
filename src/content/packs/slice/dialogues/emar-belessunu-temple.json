@@ -1,0 +1,241 @@
+{
+  "id": "dlg.emar.belessunu.temple",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.emar.belessunu",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [
+      "Emar tablet corpus, temple and offering records, general",
+      "Yamada, 'The King of Carchemish and the Hittite Rule of Emar', Orient 55 (2020)"
+    ],
+    "notes": "Temple offerings, the local king and appeals to Carchemish are documented; the singer, her private count and this conversation are invented."
+  },
+  "start": "greet",
+  "nodes": {
+    "greet": {
+      "text": "Bēlessunu is singing to the smoke, or to the space above it, and stops when your shadow crosses the threshold. The temple is small and cool and the lamps are doing their work badly. \"If you have come to look, look from the door. If you have come to give, the jar is behind me. The gods do not need either of us to pretend.\"",
+      "beatArt": ["art.emar.belessunu"],
+      "choices": [
+        {
+          "id": "ask-what-the-count-is",
+          "intent": "probe",
+          "text": "Ask what the temple is counting.",
+          "next": "count"
+        },
+        {
+          "id": "ask-about-the-two-kings",
+          "intent": "probe",
+          "text": "Ask about the two kings.",
+          "next": "kings"
+        },
+        {
+          "id": "leave-the-doorway",
+          "intent": "deflect",
+          "text": "Leave her to the smoke.",
+          "next": null
+        }
+      ]
+    },
+    "count": {
+      "text": "\"Oil, grain, a lamb when there is one. The palace keeps a copy and sends it to Carchemish. I keep the temple's own count, because the palace's copy has been short before.\" She touches the drum frame once. \"A short count is not a theft anyone can name. That is what makes it useful.\"\n\nShe lets the drum speak last, one soft beat, and waits for the answer to settle.",
+      "beatArt": ["art.emar.belessunu", "art.emar.temple"],
+      "choices": [
+        {
+          "id": "offer-to-carry-the-count",
+          "intent": "help",
+          "text": "Offer to carry the temple's number to the elders.",
+          "effects": [
+            {
+              "flag": "emar.temple-count-carried"
+            },
+            {
+              "promise": {
+                "id": "promise.emar.count",
+                "character": "char.emar.belessunu",
+                "kind": "promise",
+                "owedBy": "player",
+                "text": "Carry the temple's count to the elders before the feast"
+              }
+            },
+            {
+              "journal": {
+                "entry": "journal.emar.count-carried"
+              }
+            },
+            {
+              "knowledge": {
+                "fact": "emar.temple-keeps-its-own-count",
+                "source": "told",
+                "reliability": 0.9
+              }
+            },
+            {
+              "relationship": {
+                "character": "char.emar.belessunu",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "outcome": "She gives you a number small enough to remember and large enough to matter, and watches you say it back before she turns to the lamp.",
+          "next": null
+        },
+        {
+          "id": "say-the-count-is-not-yours",
+          "intent": "deflect",
+          "text": "Say the count is not yours to carry.",
+          "effects": [
+            {
+              "flag": "emar.count-refused"
+            },
+            {
+              "journal": {
+                "entry": "journal.emar.count-kept"
+              }
+            },
+            {
+              "relationship": {
+                "character": "char.emar.belessunu",
+                "dimension": "trust",
+                "delta": -1
+              }
+            }
+          ],
+          "outcome": "She nods and goes back to the lamp.",
+          "next": null
+        }
+      ]
+    },
+    "kings": {
+      "text": "\"The king in Carchemish hears appeals. The king in Emar hears neighbors.\" She lets the distinction sit. \"When a clerk says the king, ask which one he is afraid of. That will tell you what kind of trouble you are in.\"\n\nShe turns back to the lamp, the matter closed for her until it is not.",
+      "beatArt": ["art.emar.belessunu", "art.emar.temple"],
+      "choices": [
+        {
+          "id": "remember-the-two-kings",
+          "intent": "probe",
+          "text": "Remember the difference.",
+          "effects": [
+            {
+              "knowledge": {
+                "fact": "emar.two-kings",
+                "source": "told",
+                "reliability": 0.9
+              }
+            }
+          ],
+          "outcome": "You leave with the distinction clear: one king can be appealed to, and one king can be met at the market.",
+          "next": null
+        }
+      ],
+      "ending": true
+    },
+    "feast-measure": {
+      "text": "Bēlessunu sees the measure before she sees you. She sets the drum down and comes to the jar, one hand out for the cord. \"Put it here,\" she says. \"The feast does not wait for a boy who has been sent twice.\"\n\nThe grain is heavier than it looks, and the temple is quieter than the market. She asks nothing about the price.",
+      "beatArt": ["art.emar.belessunu", "art.emar.temple"],
+      "choices": [
+        {
+          "id": "set-down-the-measure",
+          "text": "Set the measure beside the offering jar.",
+          "intent": "help",
+          "effects": [
+            {
+              "completeContract": {
+                "contract": "contract.emar.feast-measure"
+              }
+            }
+          ],
+          "outcome": "She cuts the cord and sets the measure beside the jar. Then she marks the temple's copy with one wedge, presses the reed flat, and sets the tablet where the next reader can see it. \"The count is whole,\" she says. \"Šaggar-abu will hear it from the street before he hears it from me.\"",
+          "next": null
+        }
+      ]
+    },
+    "again-count": {
+      "text": "Bēlessunu is at the same lamp. \"You still have the number,\" she says. \"That is not the same as having delivered it.\"",
+      "choices": [
+        {
+          "id": "leave",
+          "text": "Leave her to the lamp.",
+          "next": null,
+          "intent": "deflect"
+        }
+      ],
+      "beatArt": ["art.emar.belessunu"]
+    },
+    "advice": {
+      "text": "She sets the reed down and turns the tablet so the blank side faces you. \"Ask, if you like. The count is not a secret. It is only not yours to carry.\"",
+      "beatArt": ["art.emar.belessunu"],
+      "choices": [
+        {
+          "text": "What happens if the count is never entered?",
+          "conditions": {
+            "promiseOpen": "promise.emar.count"
+          },
+          "unavailableNote": "You have not taken up the temple's count, so the question is not yours to ask.",
+          "next": "advice-count",
+          "id": "counsel-count",
+          "intent": "probe"
+        },
+        {
+          "text": "Nothing. I only came to stand here.",
+          "next": null,
+          "id": "counsel-leave-count",
+          "intent": "deflect",
+          "outcome": "She picks the reed up again and goes back to the tablet."
+        }
+      ]
+    },
+    "advice-count": {
+      "text": "She looks toward the court. \"The palace copy goes upriver alone, and the temple's number becomes a thing the king's men say we never had. The elders close it on the third day. After that, nobody hears it.\"",
+      "beatArt": ["art.emar.belessunu"],
+      "choices": [
+        {
+          "text": "Then I will be in the court when it is heard.",
+          "next": null,
+          "id": "counsel-carry-count",
+          "intent": "reveal",
+          "outcome": "She nods once, and the nod is the whole agreement."
+        },
+        {
+          "text": "That is the temple's quarrel, not mine.",
+          "next": null,
+          "id": "counsel-drop-count",
+          "intent": "deflect",
+          "outcome": "She says nothing and turns the tablet back over."
+        }
+      ],
+      "resolves": "promise.emar.count"
+    }
+  },
+  "entries": [
+    {
+      "when": {
+        "all": [
+          {
+            "contractStatus": {
+              "contract": "contract.emar.feast-measure",
+              "status": "open"
+            }
+          },
+          {
+            "itemAtLeast": {
+              "item": "good.grain",
+              "quantity": 1
+            }
+          }
+        ]
+      },
+      "node": "feast-measure"
+    },
+    {
+      "when": {
+        "flag": "emar.temple-count-carried"
+      },
+      "node": "again-count"
+    }
+  ],
+  "counsel": {
+    "node": "advice",
+    "ask": "Ask her about the count."
+  }
+}

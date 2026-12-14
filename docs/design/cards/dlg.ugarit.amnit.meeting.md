@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.ugarit.amnit.meeting
+dialogue: { { dialogue } }
 ---
 
 # dlg.ugarit.amnit.meeting — conversation card

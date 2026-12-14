@@ -11,9 +11,7 @@
   "description": "Amphorae packed in straw. The good stuff goes to courts; the rest goes to harbor taverns.",
   "provenance": {
     "confidence": "documented",
-    "sources": [
-      "Eastern Mediterranean amphora trade, general"
-    ],
+    "sources": ["Eastern Mediterranean amphora trade, general"],
     "notes": "Wine trade is attested; quality tiers are a game abstraction."
   }
 }

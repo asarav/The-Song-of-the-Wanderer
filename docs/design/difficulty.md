@@ -13,11 +13,11 @@ status: canon
 After the prologue, before the seed and **Step ashore**, the new-journey screen asks for
 a road:
 
-| Mode | You land with | The road |
-|---|---|---|
-| **Gentle** | 60 shekels, 8 of 8 reserve | 8 points kinder |
+| Mode         | You land with              | The road          |
+| ------------ | -------------------------- | ----------------- |
+| **Gentle**   | 60 shekels, 8 of 8 reserve | 8 points kinder   |
 | **Wanderer** | 40 shekels, 8 of 8 reserve | the measured odds |
-| **Perilous** | 24 shekels, 6 of 8 reserve | 10 points harder |
+| **Perilous** | 24 shekels, 6 of 8 reserve | 10 points harder  |
 
 The choice is fixed for that run. It is shown on Status as **Road** and is included in the
 route risk factors before a crossing. The same seed, the same choices and the same mode
@@ -41,11 +41,11 @@ not the shape of the road.
 The Ugarit–Cyprus crossing has a base 14% hazard, moderate risk (+4) and basic Akkadian
 (+2). With a full reserve and no ties it reads:
 
-| Mode | Coastal | Open water |
-|---|---:|---:|
-| Gentle | 12% | 17% |
-| Wanderer | **20%** | **25%** |
-| Perilous | 30% | 35% |
+| Mode     | Coastal | Open water |
+| -------- | ------: | ---------: |
+| Gentle   |     12% |        17% |
+| Wanderer | **20%** |    **25%** |
+| Perilous |     30% |        35% |
 
 The middle column is the design brief's “about 20% when starting out.” The other two are
 deliberate departures from it, not accidental drift.

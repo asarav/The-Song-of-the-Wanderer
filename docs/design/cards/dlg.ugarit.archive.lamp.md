@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.ugarit.archive.lamp
+dialogue: { { dialogue } }
 ---
 
 # dlg.ugarit.archive.lamp — conversation card

@@ -1,0 +1,173 @@
+{
+  "id": "scenario.m9j.name-taken",
+  "seed": "m9j-name-taken-001",
+  "newGame": true,
+  "start": {
+    "date": "1230-05-01",
+    "location": "dest.mycena",
+    "money": 40,
+    "capacity": 20,
+    "health": 8,
+    "flags": {
+      "carries.alkimos-bag": true,
+      "act1.house.borrowed": true
+    }
+  },
+  "commands": [
+    { "type": "advanceTime", "days": 1 },
+    {
+      "type": "chooseChoice",
+      "choiceId": "hold-out-the-bag",
+      "dialogue": "dlg.act1.door",
+      "node": "knock"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "come-inside",
+      "dialogue": "dlg.act1.door",
+      "node": "known"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "i-will-be-him",
+      "dialogue": "dlg.act1.door",
+      "node": "ask"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "sit-on-the-bed",
+      "dialogue": "dlg.act1.door",
+      "node": "room"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-to-work",
+      "dialogue": "dlg.act1.borrowed-life",
+      "node": "morning"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "mend-the-press",
+      "dialogue": "dlg.act1.borrowed-life",
+      "node": "work"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "end-the-day",
+      "dialogue": "dlg.act1.borrowed-life",
+      "node": "work"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "sit-with-her-awhile",
+      "dialogue": "dlg.act1.borrowed-life",
+      "node": "evening"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "thank-him-for-the-silence",
+      "dialogue": "dlg.act1.borrowed-life",
+      "node": "kleitos"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "let-her-look",
+      "dialogue": "dlg.act1.borrowed-life",
+      "node": "iphigenia"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-in-to-sleep",
+      "dialogue": "dlg.act1.borrowed-life",
+      "node": "close"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "sit-with-the-house",
+      "dialogue": "dlg.act1.season",
+      "node": "night"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-she-needs",
+      "dialogue": "dlg.act1.season",
+      "node": "end"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "promise-her",
+      "dialogue": "dlg.act1.season",
+      "node": "ask"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-to-the-grave",
+      "dialogue": "dlg.act1.season",
+      "node": "promised"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-the-letters-are",
+      "dialogue": "dlg.act1.season",
+      "node": "grave"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-the-stone-quiet",
+      "dialogue": "dlg.act1.season",
+      "node": "letters"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-in-to-the-house",
+      "dialogue": "dlg.act1.season",
+      "node": "close"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "listen-to-the-herald",
+      "dialogue": "dlg.act1.naming",
+      "node": "yard"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "i-am-he",
+      "dialogue": "dlg.act1.naming",
+      "node": "read"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "stand-until-the-yard-empties",
+      "dialogue": "dlg.act1.naming",
+      "node": "taken"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "sit-at-the-table",
+      "dialogue": "dlg.act1.naming",
+      "node": "night-taken"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "name-what-you-carry",
+      "dialogue": "dlg.act1.naming",
+      "node": "after"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-down-to-the-harbor",
+      "dialogue": "dlg.act1.naming",
+      "node": "people"
+    }
+  ],
+  "assert": [
+    { "path": "player.flags.main.act1.name-taken", "equals": true },
+    { "path": "player.flags.act1.curtain", "equals": true },
+    { "path": "player.flags.act1.ending.people", "equals": true },
+    { "path": "player.flags.act1.grave.name", "equals": true },
+    { "path": "player.identity.localNames.region.aegean", "contains": "Alkimos" },
+    { "path": "knowledge.journalEntries", "contains": "journal.act1.naming-taken" },
+    { "path": "knowledge.journalEntries", "contains": "journal.act1.curtain-people" },
+    { "path": "narrative.pending", "equals": null }
+  ]
+}

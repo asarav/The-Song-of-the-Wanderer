@@ -12,7 +12,9 @@ import { PROTAGONIST_NAME } from './protagonist'
 import { DEFAULT_DIFFICULTY } from './difficulty'
 import {
   GameStateSchema,
-  STAMINA_MAX,
+  HEALTH_MAX,
+  HONOR_START,
+  SUPPLY_START,
   type CargoEntry,
   type Difficulty,
   type GameState,
@@ -45,7 +47,9 @@ export interface NewGameInput {
   background?: string[]
   money?: number
   capacity?: number
-  stamina?: number
+  health?: number
+  food?: number
+  water?: number
   afflictions?: { id: string; sinceDay: number; source?: string }[]
   transport?: string
   inventory?: CargoEntry[]
@@ -55,6 +59,11 @@ export interface NewGameInput {
   contentVersions?: Record<string, number>
   knownDestinations?: string[]
   knownRoutes?: string[]
+  /**
+   * Flags the run starts with. A scenario needs this to open on a state a played run
+   * reaches, so a later act gate can be tested without replaying every earlier scene.
+   */
+  flags?: Record<string, boolean>
 }
 
 /** An empty record of every RNG stream, used when building drafts. */
@@ -101,7 +110,10 @@ export function createInitialState(input: NewGameInput): GameState {
       money: input.money ?? 0,
       inventory: input.inventory ?? [],
       capacity: input.capacity ?? DEFAULT_CAPACITY,
-      stamina: input.stamina ?? STAMINA_MAX,
+      health: input.health ?? HEALTH_MAX,
+      food: input.food ?? SUPPLY_START,
+      water: input.water ?? SUPPLY_START,
+      honor: HONOR_START,
       afflictions: input.afflictions ?? [],
       transport: input.transport ?? DEFAULT_TRANSPORT,
       languages: input.languages ?? {},
@@ -110,7 +122,7 @@ export function createInitialState(input: NewGameInput): GameState {
       reputation: {},
       obligations: [],
       knacks: [],
-      flags: {},
+      flags: input.flags ?? {},
     },
     knowledge: {
       entries: [],
@@ -121,6 +133,7 @@ export function createInitialState(input: NewGameInput): GameState {
       cultures: [],
       powers: [],
       objects: {},
+      prices: {},
       works: {},
     },
     narrative: {
@@ -136,6 +149,11 @@ export function createInitialState(input: NewGameInput): GameState {
       journey: null,
       booking: null,
       storyletCooldowns: {},
+      power: null,
+      collapse: null,
+      conflict: null,
+      wild: null,
+      witness: null,
     },
     rng: createRngState(input.seed),
   }

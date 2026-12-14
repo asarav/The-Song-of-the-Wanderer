@@ -1,0 +1,13 @@
+{
+  "id": "journal.act1.naming-refused",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "I named the man dead",
+  "text": "I said, \"The man was dead at sea,\" and I had brought his bag. That was true when I said it. The truth saved nothing in that yard. The yard took Alkmene's place from her before the sun moved. Iphigenia was sent home to her father, and her father will marry her into a house that has a son.\n\nI kept my own name. Kleitos walked me to the gate and said, \"I will say the same thing anywhere you ask me to.\" It is the only thing anyone gave me at Mycenae.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The 'name refused' gate outcome of M9j-T05."
+  },
+  "beatArt": ["art.mycena.gate", "art.mycena.market"]
+}

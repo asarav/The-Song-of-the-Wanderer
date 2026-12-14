@@ -3,13 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { ENGINE_VERSION, SAVE_FORMAT_VERSION } from '../version'
 import { DEFAULT_CAPACITY, DEFAULT_SELF_NAME, createInitialState } from './initial'
 import { PROTAGONIST_NAME } from './protagonist'
-import {
-  DIMENSION_MAX,
-  DIMENSION_MIN,
-  GameStateSchema,
-  RngSchema,
-  type GameState,
-} from './schema'
+import { DIMENSION_MAX, DIMENSION_MIN, GameStateSchema, RngSchema, type GameState } from './schema'
 import { RNG_STREAMS } from '../rng'
 import { stateIssues, validateState } from './validate'
 
@@ -106,9 +100,9 @@ describe('validateState', () => {
       fear: 0,
       respect: 0,
     }
-    expect(stateIssues(broken).some((issue) => issue.path.startsWith('narrative.relationships'))).toBe(
-      true,
-    )
+    expect(
+      stateIssues(broken).some((issue) => issue.path.startsWith('narrative.relationships')),
+    ).toBe(true)
   })
 
   it('rejects an unknown language tier', () => {
@@ -253,6 +247,8 @@ describe('validateState rejections', () => {
           arrivesAt: 3,
           slots: [{ atDay: -1, event: 'evt.x' }],
           nextSlot: 0,
+          legs: [],
+          leg: 0,
         }
       },
       path: 'narrative.journey.slots[0].atDay',
@@ -349,7 +345,13 @@ describe('validateState boundaries', () => {
         const state = fresh()
         state.knowledge.entries.push(
           { fact: 'fact.zero', learnedAt: 0, source: 'told', reliability: 0, belief: 'doubted' },
-          { fact: 'fact.one', learnedAt: 0, source: 'witnessed', reliability: 1, belief: 'believed' },
+          {
+            fact: 'fact.one',
+            learnedAt: 0,
+            source: 'witnessed',
+            reliability: 1,
+            belief: 'believed',
+          },
         )
         return state
       },
@@ -385,7 +387,7 @@ describe('the persisted shape', () => {
         location: state.player.location,
         money: state.player.money,
         capacity: state.player.capacity,
-        stamina: state.player.stamina,
+        health: state.player.health,
         afflictions: state.player.afflictions,
         transport: state.player.transport,
         inventory: state.player.inventory,
@@ -395,6 +397,7 @@ describe('the persisted shape', () => {
         obligations: state.player.obligations,
         flags: state.player.flags,
         knacks: state.player.knacks,
+        honor: state.player.honor,
       },
       knowledge: state.knowledge,
       narrative: state.narrative,
@@ -432,7 +435,7 @@ describe('the persisted shape', () => {
         location: 'dest.ugarit',
         money: 0,
         capacity: 20,
-        stamina: 8,
+        health: 8,
         afflictions: [],
         transport: 'transport.on-foot',
         inventory: [],
@@ -442,6 +445,7 @@ describe('the persisted shape', () => {
         obligations: [],
         flags: {},
         knacks: [],
+        honor: 50,
       },
       knowledge: {
         entries: [],
@@ -452,6 +456,7 @@ describe('the persisted shape', () => {
         cultures: [],
         powers: [],
         objects: {},
+        prices: {},
         works: {},
       },
       narrative: {
@@ -467,6 +472,11 @@ describe('the persisted shape', () => {
         contracts: [],
         passes: [],
         storyletCooldowns: {},
+        power: null,
+        collapse: null,
+        conflict: null,
+        wild: null,
+        witness: null,
       },
       world: {
         objects: [],
@@ -538,6 +548,8 @@ describe('the persisted shape', () => {
       arrivesAt: 3,
       slots: [{ atDay: 1, event: 'evt.x' }],
       nextSlot: 0,
+      legs: [],
+      leg: 0,
     }
 
     expect(nonJsonValues(state)).toEqual([])

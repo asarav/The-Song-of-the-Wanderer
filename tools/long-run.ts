@@ -119,9 +119,7 @@ async function main(): Promise<void> {
       }
     }
     const failed = reports.filter((report) => !report.ok)
-    process.stdout.write(
-      `simulate:long - ${reports.length} runs, ${failed.length} failed\n`,
-    )
+    process.stdout.write(`simulate:long - ${reports.length} runs, ${failed.length} failed\n`)
   }
 
   if (reports.some((report) => !report.ok)) process.exitCode = 1

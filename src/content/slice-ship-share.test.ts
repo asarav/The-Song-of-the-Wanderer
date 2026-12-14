@@ -17,11 +17,7 @@ function state(money = 20): GameState {
 
 describe('M7-T12d ship share', () => {
   it('buys one share for ten shekels and records it as a pass, not income', () => {
-    const opened = reduce(
-      state(),
-      { type: 'chooseChoice', choiceId: 'what-would-a-share' },
-      index,
-    )
+    const opened = reduce(state(), { type: 'chooseChoice', choiceId: 'what-would-a-share' }, index)
     expect(opened.rejected).toBeUndefined()
     expect(opened.state.narrative.pending).toMatchObject({ dialogue: DIALOGUE, node: 'share' })
 
@@ -44,22 +40,14 @@ describe('M7-T12d ship share', () => {
   })
 
   it('refuses the purchase without ten shekels', () => {
-    const poor = reduce(
-      state(4),
-      { type: 'chooseChoice', choiceId: 'what-would-a-share' },
-      index,
-    )
+    const poor = reduce(state(4), { type: 'chooseChoice', choiceId: 'what-would-a-share' }, index)
     expect(poor.rejected).toBeDefined()
     expect(poor.state.narrative.passes).toEqual([])
     expect(poor.state.player.money).toBe(4)
   })
 
   it('never pays the share holder a daily or background sum', () => {
-    const opened = reduce(
-      state(),
-      { type: 'chooseChoice', choiceId: 'what-would-a-share' },
-      index,
-    )
+    const opened = reduce(state(), { type: 'chooseChoice', choiceId: 'what-would-a-share' }, index)
     const bought = reduce(
       opened.state,
       { type: 'chooseChoice', choiceId: 'ten-shekels-count-me' },

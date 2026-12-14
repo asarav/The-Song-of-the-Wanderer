@@ -11,15 +11,32 @@
       "choices": [
         {
           "text": "Offer oil for the pouring.",
-          "conditions": { "itemAtLeast": { "item": "good.olive-oil", "quantity": 1 } },
+          "conditions": {
+            "itemAtLeast": {
+              "item": "good.olive-oil",
+              "quantity": 1
+            }
+          },
           "unavailableNote": "You have no oil to pour, and she will not take a promise of it.",
           "effects": [
-            { "items": { "item": "good.olive-oil", "quantity": -1 } },
-            { "relationship": { "character": "char.cyprus.ada", "dimension": "trust", "delta": 1 } }
+            {
+              "items": {
+                "item": "good.olive-oil",
+                "quantity": -1
+              }
+            },
+            {
+              "relationship": {
+                "character": "char.cyprus.ada",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
           ],
           "next": "pour",
           "id": "give-oil",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You offer oil for the pouring. You hand over the olive oil."
         },
         {
           "text": "Hold the blade while she pours.",
@@ -72,8 +89,8 @@
       ]
     },
     "girl": {
-      "text": "Ada watches the girl carry the blade to the shelf. It is too long for her, and she holds it the way a person holds a full jar. \"The best thing I make is the thing nobody uses,\" Ada says. The girl sets it down. \"I know,\" she says.",
-      "beatArt": ["art.cyprus.ada"],
+      "text": "Ada watches the girl carry the blade to the shelf. It is too long for her, and she holds it with both hands and takes care. \"The best thing I make is the thing nobody uses,\" Ada says. The girl sets it down. \"I know,\" she says.",
+      "beatArt": ["art.cyprus.girl-blade"],
       "choices": [
         {
           "text": "Leave the yard.",
@@ -96,18 +113,25 @@
       ]
     },
     "done": {
-      "text": "The blade lies on the shelf with the cup beside it. Ada picks up her hammer. \"The buyer will take it in the morning,\" she says. \"Tonight it is hers.\"",
+      "text": "The blade rests on the shelf with the cup beside it. Ada picks up her hammer. \"The buyer will take it in the morning,\" she says. \"Tonight it is the goddess’s.\"",
       "beatArt": ["art.cyprus.yard"],
       "choices": [
         {
           "text": "Leave her to the work.",
           "effects": [
-            { "journal": { "entry": "journal.slice.votive" } },
-            { "flag": "ada.votive" }
+            {
+              "journal": {
+                "entry": "journal.slice.votive"
+              }
+            },
+            {
+              "flag": "ada.votive"
+            }
           ],
           "next": "close",
           "id": "leave-her-to-the",
-          "intent": "deflect"
+          "intent": "deflect",
+          "outcome": "You leave her to the work."
         }
       ]
     },
@@ -118,12 +142,19 @@
         {
           "text": "Go.",
           "effects": [
-            { "journal": { "entry": "journal.slice.votive" } },
-            { "flag": "ada.votive" }
+            {
+              "journal": {
+                "entry": "journal.slice.votive"
+              }
+            },
+            {
+              "flag": "ada.votive"
+            }
           ],
           "next": null,
           "id": "go",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You go."
         }
       ]
     }

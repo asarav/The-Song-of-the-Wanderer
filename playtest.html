@@ -22,7 +22,10 @@
         padding: 2rem 1rem 4rem;
         background: var(--paper);
         color: var(--ink);
-        font: 16px/1.5 Georgia, 'Times New Roman', serif;
+        font:
+          16px/1.5 Georgia,
+          'Times New Roman',
+          serif;
       }
       main {
         max-width: 62rem;
@@ -113,8 +116,8 @@
     <main>
       <h1>Playtest checkpoints</h1>
       <p class="lede">
-        Jump straight to a moment instead of replaying the opening. Loading writes a normal save
-        to this browser and opens the game at that point.
+        Jump straight to a moment instead of replaying the opening. Loading writes a normal save to
+        this browser and opens the game at that point.
       </p>
       <p id="status" class="status">Loading checkpoints…</p>
       <div id="list" role="list"></div>
@@ -148,7 +151,9 @@
           save.savedAt = new Date().toISOString()
           localStorage.setItem(SAVE_KEY, JSON.stringify(save))
           localStorage.removeItem(AUTOSAVE_KEY)
-          window.location.assign('./')
+          // `?resume=1` asks the game to open the save it just wrote, so the checkpoint
+          // lands on the moment it promises instead of the title.
+          window.location.assign('./?resume=1')
         } catch (error) {
           status.textContent = `Could not load ${checkpoint.id}: ${error.message}`
           status.className = 'error'
@@ -186,8 +191,7 @@
         status.textContent = `${checkpoints.length} checkpoints ready.`
       } catch (error) {
         status.className = 'error'
-        status.textContent =
-          `No checkpoints found (${error.message}). Run "pnpm playtest:build", then reload this page.`
+        status.textContent = `No checkpoints found (${error.message}). Run "pnpm playtest:build", then reload this page.`
       }
     </script>
   </body>

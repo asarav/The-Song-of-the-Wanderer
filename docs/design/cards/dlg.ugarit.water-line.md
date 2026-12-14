@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.ugarit.water-line
+dialogue: { { dialogue } }
 ---
 
 # dlg.ugarit.water-line — conversation card

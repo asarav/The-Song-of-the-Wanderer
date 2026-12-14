@@ -1,0 +1,137 @@
+{
+  "id": "dlg.act1.door",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.mycena.alkemene",
+  "start": "knock",
+  "scene": {
+    "goal": "Deliver the bag, and answer a mother's one request.",
+    "obstacle": "She asks for a lie, and she asks for it before she has heard a word of the bag.",
+    "turn": "The errand becomes a place in a household.",
+    "stakes": "Whether the house keeps its place in the yard, and who has to live in it."
+  },
+  "nodes": {
+    "knock": {
+      "text": "The house is the one below the lowest gate, with the olive press in the yard and a fig tree against the wall. Smoke comes from the roof hole, and a lamp is already burning inside.\n\nThe door opens before the second knock. A woman is on her knees on the other side of it, still holding the cup of oil she was pouring at the hearth. She looks at your face, and then at the bag.",
+      "beatArt": ["art.mycena.court", "art.mycena.iphigenia"],
+      "choices": [
+        {
+          "id": "hold-out-the-bag",
+          "intent": "help",
+          "text": "Hold out the bag.",
+          "next": "known",
+          "outcome": "The house knows before a word is said."
+        },
+        {
+          "id": "say-his-name",
+          "intent": "reveal",
+          "text": "Say his name first.",
+          "next": "known",
+          "outcome": "She hears the name and puts the cup down."
+        }
+      ]
+    },
+    "known": {
+      "text": "She does not weep. She puts the cup down on the threshold stone and stands up, and her hands are steady.\n\n\"He is dead,\" she says. It is not a question. \"Come in before the yard sees the bag.\"",
+      "beatArt": ["art.mycena.court", "art.mycena.market"],
+      "choices": [
+        {
+          "id": "come-inside",
+          "intent": "reveal",
+          "text": "Come inside.",
+          "next": "ask"
+        }
+      ]
+    },
+    "ask": {
+      "text": "Inside, the fire is small and the room is swept, and a bed stands behind a hanging cloth.\n\n\"My mother is in that bed,\" she says, \"and she asks for him every evening. She must not be told.\" She looks at the bag on your shoulder. \"Stay until she is gone, then go, and I will not stop you.\"",
+      "beatArt": ["art.mycena.court", "art.mycenae.megaron"],
+      "choices": [
+        {
+          "id": "i-will-be-him",
+          "intent": "help",
+          "text": "Say you will be him until the old woman is gone.",
+          "next": "room",
+          "outcome": "The house has a son in it again, and the son is a stranger.",
+          "effects": [
+            {
+              "flag": "act1.house.welcomed"
+            },
+            {
+              "flag": "act1.house.borrowed"
+            },
+            {
+              "relationship": {
+                "character": "char.mycena.alkemene",
+                "delta": 2
+              }
+            },
+            {
+              "journal": {
+                "entry": "journal.act1.house"
+              }
+            }
+          ]
+        },
+        {
+          "id": "i-will-stay-as-myself",
+          "intent": "cost",
+          "text": "Say you will stay, but not as her son.",
+          "next": "room",
+          "outcome": "She has a guest, a bag and a room with a coat still on the peg.",
+          "effects": [
+            {
+              "flag": "act1.house.welcomed"
+            },
+            {
+              "flag": "act1.house.guest"
+            },
+            {
+              "relationship": {
+                "character": "char.mycena.alkemene",
+                "delta": 1
+              }
+            },
+            {
+              "journal": {
+                "entry": "journal.act1.house"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "room": {
+      "text": "She takes you to a room behind the press: a bed, a chest, and a peg with a coat on it. The coat is the one from the bag, in a different cloth.\n\n\"His room,\" she says. \"Sleep. In the morning there is work.\" She closes the door, and her steps go back toward the fire.",
+      "beatArt": ["art.mycenae.megaron", "art.mycena.court"],
+      "choices": [
+        {
+          "id": "sit-on-the-bed",
+          "intent": "reveal",
+          "text": "Sit down on his bed.",
+          "next": null,
+          "outcome": "You sleep in a dead man's room, and the house sleeps around you.",
+          "effects": [
+            {
+              "advanceTime": {
+                "days": 1
+              }
+            },
+            {
+              "schedule": {
+                "event": "evt.act1.borrowed-life",
+                "inDays": 0
+              }
+            }
+          ]
+        }
+      ],
+      "ending": true
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["docs/design/threads-and-climaxes.md §4", "docs/design/dossiers/mycena.md §4"],
+    "notes": "The door at Mycenae (M9j-T03). The mother, her ask and the household are invented at a documented citadel; the hearth prayer is a plausible domestic rite."
+  }
+}

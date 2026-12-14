@@ -14,14 +14,12 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Late Cypriot copper and pottery working, general"
-    ],
+    "sources": ["Late Cypriot copper and pottery working, general"],
     "notes": "A night firing is plausible; Ada's words and the yard scene are invented."
   },
   "nodes": {
     "greet": {
-      "text": "The yard is dark except for one kiln. Its mouth throws a red square onto the ground, and **Ada** sits inside that square with her sleeves pushed past her elbows.\n\nShe does not look up. \"You again. Stand where the heat reaches you, or go back to bed. And do not wake the girl; she has been at the charcoal since dawn.\"",
+      "text": "The yard is dark except for one kiln. Its mouth throws a red square onto the ground, and **Ada** sits inside that square with her sleeves pushed past her elbows.\n\nShe stays with her work. \"You again. Stand where the heat reaches you, or go back to bed. And do not wake the girl; she has been at the charcoal since dawn.\"",
       "choices": [
         {
           "text": "Take the bellows without being asked.",
@@ -45,7 +43,8 @@
           ],
           "next": "bellows",
           "id": "take-the-bellows-without",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You take the bellows without being asked."
         },
         {
           "text": "Ask why she is firing so late.",
@@ -56,7 +55,8 @@
           ],
           "next": "why",
           "id": "ask-why-she-is",
-          "intent": "probe"
+          "intent": "probe",
+          "outcome": "You ask why she is firing so late."
         },
         {
           "text": "Leave her to it.",
@@ -67,7 +67,7 @@
       ]
     },
     "bellows": {
-      "text": "The leather is warm and stiff. You work it until your shoulders ache and the coals go from red to a white that hurts to look at.\n\nAda watches the color, not you. \"Good. Again.\"\n\nWhen she finally banks the fire, the sky over the sea has begun to gray. She says nothing about thanks. She hands you a cup of water and sits down beside you, which is her way. \"The girl will be better than me,\" she says, to the kiln. \"She has the hands. She does not yet have the patience. Do not tell her I said the first part.\"",
+      "text": "The leather is warm and stiff. You work it until your shoulders ache and the coals go from red to a white that hurts to look at.\n\nAda watches the color, not you. \"Good. Again.\"\n\nWhen she finally banks the fire, the sky over the sea has begun to gray. Thanks would embarrass you both. She hands you a cup of water and sits down beside you, which is her way. \"The girl will be better than me,\" she says, to the kiln. \"She has the hands. Patience comes later for her. Do not tell her I said the first part.\"",
       "choices": [
         {
           "text": "Drink and watch the sky.",
@@ -78,7 +78,7 @@
       ]
     },
     "why": {
-      "text": "\"Because the tin came late, and the mold will not wait for daylight,\" she says.\n\nShe turns a clay mold over in her hands. \"Tomorrow a man from Enkomi will tell me **the price of copper has fallen**. Tonight it is still worth what it is worth.\" She sets the mold down. \"My father sold this yard for a debt. I am not going to sell it for a price some man decides on his way to lunch.\"",
+      "text": "\"Because the tin came late, and the mold will not wait for daylight,\" she says.\n\nShe turns a clay mold over in her hands. \"Tomorrow a man from Enkomi will tell me **the price of copper has fallen**. Tonight it is still worth what it is worth.\" She sets the mold down. \"My father sold this yard for a debt. I am not going to sell it for a price some man decides on his way to his midday meal.\"",
       "choices": [
         {
           "text": "Ask what she thinks it will be worth tomorrow.",
@@ -93,7 +93,8 @@
           ],
           "next": "worth",
           "id": "ask-what-she-thinks",
-          "intent": "probe"
+          "intent": "probe",
+          "outcome": "You ask what she thinks it will be worth tomorrow."
         },
         {
           "text": "Let her get back to it.",
@@ -115,11 +116,8 @@
       ]
     },
     "again": {
-      "text": "The kiln is cold. Ada sits on the bench with a cracked mold in her lap, turning it over and over as if the break might move.\n\n\"Not every night is a firing,\" she says. \"Sit if you are staying.\" The girl is asleep against the wall with the charcoal basket still in her arms. \"She will not leave it. I have stopped asking.\"",
-      "beatArt": [
-        "art.cyprus.night",
-        "art.cyprus.ada"
-      ],
+      "text": "The kiln is cold. Ada sits on the bench with a cracked mold in her lap, turning it over and over.\n\n\"Not every night is a firing,\" she says. \"Sit if you are staying.\" The girl is asleep against the wall with the charcoal basket still in her arms. \"She will not leave it. I have stopped asking.\"",
+      "beatArt": ["art.cyprus.night", "art.cyprus.ada"],
       "choices": [
         {
           "text": "Ask whether the mold can be mended.",
@@ -133,7 +131,8 @@
           ],
           "next": "mend",
           "id": "ask-whether-the-mold",
-          "intent": "probe"
+          "intent": "probe",
+          "outcome": "You ask whether the mold can be mended."
         },
         {
           "text": "Sit with her until the lamp goes down.",
@@ -145,9 +144,7 @@
     },
     "mend": {
       "text": "\"It can be fired again and it will crack in the same place. It can be broken clean and made into something smaller.\" She sets it down. \"Most things are like that. The girl wants to keep it as it is. I want to make a cup.\"",
-      "beatArt": [
-        "art.cyprus.ada"
-      ],
+      "beatArt": ["art.cyprus.ada"],
       "choices": [
         {
           "text": "Let her get back to it.",

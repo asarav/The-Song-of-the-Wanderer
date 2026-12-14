@@ -1,5 +1,5 @@
 ---
-id: {{id}}
+id: { { id } }
 status: draft
 scenes: []
 characters: []
@@ -16,6 +16,10 @@ characters it names.
 
 TODO: what this story is about, and the emotional experience it is for. One paragraph,
 written for the design owner rather than the player.
+
+## Human want and values
+
+TODO: who wants what, in one sentence a person would say out loud; what they will not do to get it; and the value the story puts at stake. Name a person's want, not a system's balance. No ledger, market or economy language: the story is about people.
 
 ## Reader
 

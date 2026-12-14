@@ -1,0 +1,330 @@
+{
+  "id": "dlg.act1.naming",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "start": "yard",
+  "scene": {
+    "goal": "Decide who answers to the dead man's name in front of the yard.",
+    "obstacle": "The yard, the herald and the palace steward are all waiting, and the house has one son.",
+    "turn": "The name is read aloud, and whoever answers to it owns it.",
+    "stakes": "A home, a mother, a betrothed, a place in the household, and the truth."
+  },
+  "nodes": {
+    "yard": {
+      "text": "The household is called into the yard before the sun is high. A herald stands on the step with a wax tablet, and behind him a steward from the palace counts the houses as they answer.\n\nAlkmene is on your left in her good cloth. Iphigenia is on your right with her hands full of grain. Kleitos stands at the gate with his tally board, and he counts the yard off it with his thumb.",
+      "beatArt": ["art.mycena.gate", "art.mycena.court"],
+      "choices": [
+        {
+          "id": "listen-to-the-herald",
+          "intent": "reveal",
+          "text": "Listen to the herald.",
+          "next": "read"
+        }
+      ]
+    },
+    "read": {
+      "text": "The herald reads the houses that owe the palace a man for the ships, and at the sixth he stops and reads it again, louder: \"Alkimos, son of Perimos, of the house below the gate.\"\n\nThe yard waits, and Alkmene stands still as a post. Iphigenia's hands close on the grain. Kleitos looks at the gate, then at you, then at the ground.",
+      "beatArt": ["art.mycena.klymenos", "art.mycena.gate"],
+      "choices": [
+        {
+          "id": "i-am-he",
+          "intent": "reveal",
+          "text": "\"I am he.\"",
+          "next": "taken",
+          "outcome": "You take the name, and the house keeps its place.",
+          "effects": [
+            {
+              "flag": "main.act1.name-taken"
+            },
+            {
+              "localName": {
+                "region": "region.aegean",
+                "name": "Alkimos"
+              }
+            },
+            {
+              "grantPass": {
+                "id": "pass.mycena.ships-list",
+                "kind": "permit",
+                "text": "Alkimos, son of Perimos, on the house's place in the southern ship's list.",
+                "issuer": {
+                  "kind": "character",
+                  "id": "char.mycena.alkemene"
+                }
+              }
+            },
+            {
+              "relationship": {
+                "character": "char.mycena.kleitos",
+                "delta": -2
+              }
+            },
+            {
+              "journal": {
+                "entry": "journal.act1.naming-taken"
+              }
+            }
+          ]
+        },
+        {
+          "id": "he-is-dead",
+          "intent": "reveal",
+          "text": "\"He died at sea. I brought his bag.\"",
+          "next": "refused",
+          "outcome": "You keep your own name, and the house loses its place.",
+          "effects": [
+            {
+              "flag": "main.act1.name-refused"
+            },
+            {
+              "relationship": {
+                "character": "char.mycena.alkemene",
+                "delta": -3
+              }
+            },
+            {
+              "relationship": {
+                "character": "char.mycena.kleitos",
+                "delta": 3
+              }
+            },
+            {
+              "journal": {
+                "entry": "journal.act1.naming-refused"
+              }
+            }
+          ]
+        },
+        {
+          "id": "say-nothing",
+          "intent": "deflect",
+          "text": "Say nothing.",
+          "next": "silent",
+          "outcome": "Someone else has to answer, and someone else has to live with it.",
+          "effects": [
+            {
+              "flag": "main.act1.name-silent"
+            },
+            {
+              "journal": {
+                "entry": "journal.act1.naming-silent"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "taken": {
+      "text": "The herald's brush moves. Alkmene puts her hand flat on your arm, once, and takes it away.\n\nThe steward writes the house's name on the ship's list with a place beside it, and the yard moves on to the next house. Iphigenia lets out the breath she was holding. Kleitos keeps his breath for the gate.",
+      "beatArt": ["art.mycena.gate", "art.mycena.court"],
+      "choices": [
+        {
+          "id": "stand-until-the-yard-empties",
+          "intent": "reveal",
+          "text": "Stand until the yard empties.",
+          "next": "night-taken"
+        }
+      ]
+    },
+    "refused": {
+      "text": "The herald lowers the tablet. Behind him the steward is already looking at the house, and at the door, and at who is standing in it.\n\nBy evening Alkmene's place is off the yard's roll, and Iphigenia has been walked to her father's gate by her uncle. Kleitos meets you at the gate. \"I will repeat your words anywhere you ask me to,\" he says.",
+      "beatArt": ["art.mycena.market", "art.mycena.klymenos"],
+      "choices": [
+        {
+          "id": "walk-out-of-the-yard",
+          "intent": "reveal",
+          "text": "Walk out of the yard.",
+          "next": "night-refused"
+        }
+      ]
+    },
+    "silent": {
+      "text": "You do not answer. The yard waits, and the herald waits, and the steward starts to write something and stops.\n\nAlkmene steps forward. She has one breath to decide what this house is, and she takes it.",
+      "beatArt": ["art.mycena.gate", "art.mycena.court"],
+      "choices": [
+        {
+          "id": "let-her-lie",
+          "intent": "deflect",
+          "text": "Let her answer.",
+          "conditions": {
+            "flag": "act1.house.borrowed"
+          },
+          "hiddenWhenUnavailable": true,
+          "next": "silent-lie",
+          "effects": [
+            {
+              "flag": "main.act1.silent-lie"
+            }
+          ]
+        },
+        {
+          "id": "let-her-tell-the-truth",
+          "intent": "deflect",
+          "text": "Let her answer.",
+          "conditions": {
+            "not": {
+              "flag": "act1.house.borrowed"
+            }
+          },
+          "hiddenWhenUnavailable": true,
+          "next": "silent-truth",
+          "effects": [
+            {
+              "flag": "main.act1.silent-truth"
+            }
+          ]
+        }
+      ]
+    },
+    "silent-lie": {
+      "text": "\"My son is standing here,\" she says. \"Count him.\" The herald counts him. The steward writes the house down, and the yard moves on.\n\nShe turns her face to the wall for the rest of the day. At the door she says, \"You made me do it,\" and goes in, and the door is shut.",
+      "beatArt": ["art.mycena.gate", "art.mycena.court"],
+      "choices": [
+        {
+          "id": "stand-in-the-empty-yard",
+          "intent": "reveal",
+          "text": "Stand in the empty yard.",
+          "next": "night-silent"
+        }
+      ]
+    },
+    "silent-truth": {
+      "text": "\"My son died at sea,\" she says. \"This is the man who brought his bag.\" She says it in a clear voice, and then stands with her hands folded while the steward writes the house off the roll.\n\nShe does it with her back straight and her chin up. When it is done she goes to the door, opens it for you, and stands aside.",
+      "beatArt": ["art.mycena.court", "art.mycena.gate"],
+      "choices": [
+        {
+          "id": "go-through-the-door",
+          "intent": "reveal",
+          "text": "Go through the door.",
+          "next": "night-silent"
+        }
+      ]
+    },
+    "night-taken": {
+      "text": "That night the house is loud with work. The chest is opened for cloth, the ship's list is read twice, and Alkmene sets food in front of you without being asked.\n\nIphigenia stays in the back room while the table is set. Kleitos stays at the gate until the second watch, in the cold.",
+      "beatArt": ["art.mycenae.megaron", "art.mycena.court"],
+      "choices": [
+        {
+          "id": "sit-at-the-table",
+          "intent": "reveal",
+          "text": "Sit at the table.",
+          "next": "after",
+          "effects": [
+            {
+              "advanceTime": {
+                "days": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "night-refused": {
+      "text": "The house is quiet that night, and the door of the room behind the press is open. The coat is gone from the peg and the chest is empty.\n\nIphigenia is at her father's house. Alkmene sits at the hearth with her back to the door and faces the fire when you pass.",
+      "beatArt": ["art.mycena.court", "art.mycena.market"],
+      "choices": [
+        {
+          "id": "pass-quietly",
+          "intent": "deflect",
+          "text": "Pass quietly.",
+          "next": "after",
+          "effects": [
+            {
+              "advanceTime": {
+                "days": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "night-silent": {
+      "text": "The yard is quiet in a way this house has not been quiet before. Alkmene's lamp burns late behind the shut door, and no one comes out.\n\nIn the morning the press is covered with a cloth and the yard is swept, and nobody in this house will look at you.",
+      "beatArt": ["art.mycena.court", "art.mycena.gate"],
+      "choices": [
+        {
+          "id": "leave-at-morning",
+          "intent": "deflect",
+          "text": "Leave at morning.",
+          "next": "after",
+          "effects": [
+            {
+              "advanceTime": {
+                "days": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "after": {
+      "text": "The house is quiet in a way it has not been all season. The door of the room you slept in stands open and the bed is made, and nobody has decided yet whether the room is still yours. Iphigenia keeps her eyes on her bowl across the table, and Alkmene lets her.\n\nBy first light the gate is opened for the south road, and the road goes down to the harbor where the ship's list is kept. Whatever the yard has decided, you are the one who carries it out of the gate.",
+      "beatArt": ["art.mycena.court", "art.mycena.gate"],
+      "choices": [
+        {
+          "id": "name-what-you-carry",
+          "intent": "reveal",
+          "text": "Count the names you are carrying.",
+          "next": "people",
+          "outcome": "You take stock of what this house has left you owing.",
+          "journal": "journal.act1.curtain-people",
+          "effects": [
+            {
+              "flag": "act1.curtain"
+            },
+            {
+              "flag": "act1.ending.people"
+            }
+          ]
+        },
+        {
+          "id": "leave-the-names",
+          "intent": "deflect",
+          "text": "Leave the names for the road.",
+          "next": "road",
+          "outcome": "You leave the names where they were made and take the next road.",
+          "journal": "journal.act1.curtain-road",
+          "effects": [
+            {
+              "flag": "act1.curtain"
+            },
+            {
+              "flag": "act1.ending.road"
+            }
+          ]
+        }
+      ]
+    },
+    "people": {
+      "text": "You count them on the way down: a mother, a betrothed, a friend who kept a secret longer than he wanted to. The count is short and exact, and each name was asked of you by someone standing in a yard.\n\nAhead, the harbor is a line of masts, and the sea past it is gray and open. The bag is empty now, and your hands are not.",
+      "beatArt": ["art.mycena.hero", "art.mycena.gate"],
+      "choices": [
+        {
+          "id": "go-down-to-the-harbor",
+          "intent": "reveal",
+          "text": "Go down to the harbor.",
+          "next": null
+        }
+      ],
+      "ending": true
+    },
+    "road": {
+      "text": "You leave the names in the yard where they were spoken. A road is a way of carrying them without holding them all at once, and this road is going south.\n\nThe gate closes behind you and the guard turns back to his fire. Below the wall the harbor smells of tar and fish, and the ship for the south is loading.",
+      "beatArt": ["art.mycena.gate", "art.land.levant"],
+      "choices": [
+        {
+          "id": "go-down-to-the-harbor-road",
+          "intent": "reveal",
+          "text": "Go down to the harbor.",
+          "next": null
+        }
+      ],
+      "ending": true
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["docs/design/threads-and-climaxes.md §4", "docs/design/dossiers/mycena.md §4"],
+    "notes": "The Act I climax (M9j-T05): the naming in the yard and the three answers. The Lion Gate and palace muster are plausible; the herald, the household and the ship's list are invented."
+  }
+}

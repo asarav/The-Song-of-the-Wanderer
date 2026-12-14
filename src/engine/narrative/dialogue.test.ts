@@ -66,7 +66,11 @@ describe('cargo in scene text', () => {
   })
 
   it('fills the token and leaves no braces on screen', () => {
-    const rendered = renderCargoText('{cargo} has gone into the water.', carry([{ item: 'good.copper', quantity: 1 }]), index)
+    const rendered = renderCargoText(
+      '{cargo} has gone into the water.',
+      carry([{ item: 'good.copper', quantity: 1 }]),
+      index,
+    )
     expect(rendered).toBe('the copper has gone into the water.')
     expect(rendered).not.toContain('{')
   })

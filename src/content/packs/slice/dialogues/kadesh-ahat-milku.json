@@ -1,0 +1,402 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "dlg.kadesh.ahat-milku",
+  "speaker": "char.kadesh.ahat-milku",
+  "start": "greet",
+  "scene": {
+    "goal": "She sells water at a ford her family has kept for three generations.",
+    "obstacle": "A chariot officer has begun charging for the same water.",
+    "turn": "She asks the traveler to carry a complaint, not a coin.",
+    "stakes": "Ahat-milku’s place at the upper ford, and whether the officer’s mark replaces her family’s.",
+    "want": "crossing-rights"
+  },
+  "nodes": {
+    "greet": {
+      "text": "The Orontes is low enough to show the ford’s stones. Ahat-milku stands in the shallows with her skirt kilted above the knee, a water jar on one hip and a notched tally in the other hand; she wipes the jar rim before she speaks.\n\n\"The chariot officer says the ford is his to tax,\" she says. \"My family has sold water here since my grandmother’s time. **He has begun charging for the same water twice**. You are going north. The gate will listen to you before it listens to me.\"",
+      "beatArt": ["art.kadesh.ford-low", "art.kadesh.ahat-milku"],
+      "choices": [
+        {
+          "id": "ask-what-is-wrong",
+          "intent": "probe",
+          "text": "Ask whose mark on the tally is older.",
+          "next": "account"
+        },
+        {
+          "id": "offer-a-hand",
+          "intent": "help",
+          "text": "Offer to carry her complaint to the gate.",
+          "next": "account"
+        },
+        {
+          "id": "say-you-are-passing",
+          "intent": "deflect",
+          "text": "Say you are only crossing.",
+          "next": "close"
+        },
+        {
+          "id": "ask-who-waits-by-the-ford",
+          "intent": "probe",
+          "text": "Who is that by the ford?",
+          "next": "escort-tiwata",
+          "conditions": {
+            "not": {
+              "contractStatus": {
+                "contract": "contract.kadesh.escort-tiwata",
+                "status": "open"
+              }
+            }
+          },
+          "hiddenWhenUnavailable": true,
+          "unavailableNote": "No pilot is waiting at the ford."
+        }
+      ]
+    },
+    "account": {
+      "text": "She sets the tally on a flat stone and weights it with a pebble. The officer’s mark is cut beside her family’s mark, and the officer’s mark is newer.\n\n\"I do not want coin,\" she says. \"I want a witness who will tell the gate that the water was ours before the horses came. If the officer stops you, show him the tally. If he takes it, let him. I can cut another board.\"\n\nThe river moves around her ankles. She stands where she is, in the light.",
+      "choices": [
+        {
+          "id": "name-a-price",
+          "intent": "bargain",
+          "text": "Ask what she will give a witness.",
+          "effects": [
+            {
+              "flag": "kadesh.crossing-rights.met"
+            },
+            {
+              "relationship": {
+                "character": "char.kadesh.ahat-milku",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "She fills the jar and sets it beside you. The fee is water, not silver."
+        },
+        {
+          "id": "take-the-count",
+          "intent": "help",
+          "text": "Take the tally and say you will show it.",
+          "effects": [
+            {
+              "flag": "kadesh.crossing-rights.met"
+            },
+            {
+              "relationship": {
+                "character": "char.kadesh.ahat-milku",
+                "dimension": "affection",
+                "delta": 1
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "You take the tally. She wraps it in a scrap of cloth before it goes into your hand."
+        },
+        {
+          "id": "leave-it",
+          "intent": "refuse",
+          "text": "Leave the tally on the stone.",
+          "next": "close"
+        },
+        {
+          "id": "pay-for-the-akkadian",
+          "intent": "cost",
+          "text": "Pay one shekel to hear the watch’s Hittite in plain Akkadian.",
+          "conditions": {
+            "moneyAtLeast": 1
+          },
+          "unavailableNote": "Ahat-milku asks one shekel for the rendering.",
+          "effects": [
+            {
+              "money": -1
+            },
+            {
+              "languageXp": {
+                "language": "lang.hittite",
+                "amount": 5
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "You pay one shekel to hear the watch’s Hittite in plain Akkadian."
+        },
+        {
+          "id": "ask-about-the-watch-list",
+          "intent": "probe",
+          "text": "Ask whether the watch keeps a list of who crosses.",
+          "effects": [
+            {
+              "knowledge": {
+                "fact": "kadesh.ford-keeps-a-watch-list",
+                "source": "told",
+                "reliability": 0.8
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "\"The watch list is the officer’s,\" she says. \"My family’s names are not on it.\""
+        }
+      ],
+      "beatArt": ["art.kadesh.ahat-milku", "art.kadesh.ford", "art.kadesh.market"]
+    },
+    "postern": {
+      "text": "Ahat-milku has already heard. \"The postern opened,\" she says, and sets the jar down so both hands are free. \"The porter told the yard, and the yard told the ford.\"\n\nShe looks at the tally where it sits on the stone, then at you. \"So the officer's mark is the newer one, and the gate knows it now. That is all I asked for.\"",
+      "choices": [
+        {
+          "id": "say-the-ford-is-named",
+          "intent": "reveal",
+          "text": "Tell her the ford is named at the gate.",
+          "effects": [
+            {
+              "relationship": {
+                "character": "char.kadesh.ahat-milku",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "next": null,
+          "outcome": "She nods once, the way she weights the tally, and goes back to the shallows."
+        },
+        {
+          "id": "go-on",
+          "intent": "reveal",
+          "text": "Go on.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.kadesh.ford-low", "art.kadesh.ahat-milku"]
+    },
+    "close": {
+      "text": "Ahat-milku lifts the jar to her shoulder. \"The ford was here before the officer,\" she says. \"It will be here after. Tell the gate what you saw.\"\n\nShe turns back to the shallows and the next buyer.",
+      "choices": [
+        {
+          "id": "help-the-porter",
+          "intent": "help",
+          "text": "Take the porter’s load while the watch looks elsewhere.",
+          "effects": [
+            {
+              "honorDeed": {
+                "entry": "honor.help.stranger"
+              }
+            }
+          ],
+          "next": null,
+          "outcome": "The porter gets the strap over the load and the postern stays open a moment longer. The watch saw the hand you lent."
+        },
+        {
+          "id": "ask-the-postern",
+          "intent": "probe",
+          "text": "Ask the watch to open the postern on your name.",
+          "conditions": {
+            "honorAtLeast": 70
+          },
+          "unavailableNote": "The watch has not heard your name often enough.",
+          "effects": [
+            {
+              "honorGate": {
+                "gate": "honor.gate.gate-watch"
+              }
+            }
+          ],
+          "next": null,
+          "outcome": "The watch lifts the bar without a word. The postern opens on your name."
+        },
+        {
+          "id": "pay-for-the-postern",
+          "intent": "cost",
+          "text": "Pay six shekels for the postern.",
+          "conditions": {
+            "moneyAtLeast": 6
+          },
+          "unavailableNote": "The watch wants six shekels, not a promise.",
+          "effects": [
+            {
+              "honorGate": {
+                "gate": "honor.gate.gate-watch",
+                "escape": "honor.gate.gate-watch.restitution"
+              }
+            }
+          ],
+          "next": null,
+          "outcome": "You count six shekels into the watch’s hand. The postern opens, and the wall keeps its price."
+        },
+        {
+          "id": "stand-the-watch",
+          "intent": "cost",
+          "text": "Stand three nights on the wall instead.",
+          "effects": [
+            {
+              "honorGate": {
+                "gate": "honor.gate.gate-watch",
+                "escape": "honor.gate.gate-watch.debt"
+              }
+            }
+          ],
+          "next": null,
+          "outcome": "Three nights on the wall. On the fourth morning the watch opens the postern without being asked."
+        },
+        {
+          "id": "go-on",
+          "intent": "reveal",
+          "text": "Go on.",
+          "next": null
+        },
+        {
+          "id": "ask-who-waits-by-the-ford",
+          "intent": "probe",
+          "text": "Who is that by the ford?",
+          "next": "escort-tiwata",
+          "conditions": {
+            "not": {
+              "contractStatus": {
+                "contract": "contract.kadesh.escort-tiwata",
+                "status": "open"
+              }
+            }
+          },
+          "hiddenWhenUnavailable": true,
+          "unavailableNote": "No pilot is waiting at the ford."
+        }
+      ],
+      "beatArt": ["art.kadesh.ford-low", "art.kadesh.ahat-milku"]
+    },
+    "escort-tiwata": {
+      "beatArt": ["art.kadesh.ford"],
+      "text": "A woman waits by the stones with a raft pole across her shoulders. \"Tiwata,\" Ahat-milku says. \"She pilots the Carchemish crossing and she came up to argue the toll. Thirty days by the Hattusa road. Twenty-eight shekels, six back to me if she is not on her own bank.\"",
+      "choices": [
+        {
+          "id": "take-the-tiwata-escort",
+          "intent": "help",
+          "text": "I will see her home.",
+          "next": null,
+          "outcome": "Ahat-milku marks the tally on the flat stone and weights it with a pebble.",
+          "conditions": {
+            "characterAlive": "char.carchemish.tiwata"
+          },
+          "hiddenWhenUnavailable": true,
+          "unavailableNote": "She is lost on the north road.",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.kadesh.escort-tiwata"
+              }
+            }
+          ]
+        },
+        {
+          "id": "take-the-lost-pilot",
+          "intent": "help",
+          "text": "She never came back. I will find her.",
+          "next": "escort-tiwata-lost",
+          "conditions": {
+            "not": {
+              "characterAlive": "char.carchemish.tiwata"
+            }
+          },
+          "hiddenWhenUnavailable": true,
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.kadesh.escort-tiwata"
+              }
+            }
+          ],
+          "outcome": "She wipes the jar rim and writes the day under the name."
+        },
+        {
+          "id": "ask-why-the-pilot",
+          "intent": "probe",
+          "text": "Why does the ford care about a raft?",
+          "next": "escort-tiwata-why"
+        },
+        {
+          "id": "refuse-the-tiwata-escort",
+          "intent": "deflect",
+          "text": "She can find her own road.",
+          "next": null,
+          "outcome": "Ahat-milku lifts the jar to her shoulder. \"Then the toll is argued without her.\""
+        }
+      ]
+    },
+    "escort-tiwata-why": {
+      "beatArt": ["art.kadesh.ford-low"],
+      "text": "\"Because the toll is hers and the argument is not finished,\" she says. \"A pilot who stays up here loses the raft. A pilot who goes home loses the argument. She will go home either way. The road decides which one she is when she gets there.\"",
+      "choices": [
+        {
+          "id": "take-the-tiwata-escort-anyway",
+          "intent": "help",
+          "text": "Then I will put her on her bank.",
+          "next": null,
+          "outcome": "She nods once and turns back to the water.",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.kadesh.escort-tiwata"
+              }
+            }
+          ],
+          "conditions": {
+            "characterAlive": "char.carchemish.tiwata"
+          },
+          "hiddenWhenUnavailable": true,
+          "unavailableNote": "She is lost on the north road."
+        },
+        {
+          "id": "leave-the-pilot",
+          "intent": "deflect",
+          "text": "Let the river settle it.",
+          "next": null,
+          "outcome": "She pours for the next man in the line."
+        }
+      ]
+    },
+    "escort-tiwata-lost": {
+      "beatArt": ["art.kadesh.ford"],
+      "text": "\"No word from the north road,\" Ahat-milku says. \"The raft is still tied and the toll is still argued.\" She wipes the jar rim. \"Find her and the terms stand. Twenty, six back to me.\"",
+      "choices": [
+        {
+          "id": "take-the-pilot-search",
+          "intent": "help",
+          "text": "I will find her and put her on her bank.",
+          "next": null,
+          "outcome": "She writes the day on the flat stone and sets the pebble on it.",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.kadesh.escort-tiwata"
+              }
+            }
+          ]
+        },
+        {
+          "id": "leave-the-pilot-search",
+          "intent": "deflect",
+          "text": "The road has her.",
+          "next": null,
+          "outcome": "She lifts the jar. \"The road has a lot of people.\""
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented recurring Ahat-milku at kadesh; supports a destination-specific first meeting."
+  },
+  "entries": [
+    {
+      "when": {
+        "flag": "honor.gate.gate-watch"
+      },
+      "node": "postern"
+    },
+    {
+      "when": {
+        "flag": "kadesh.crossing-rights.met"
+      },
+      "node": "close"
+    }
+  ]
+}

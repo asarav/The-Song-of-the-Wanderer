@@ -11,9 +11,15 @@ import { z } from 'zod'
 import type { DomainEvent } from '../kernel'
 import { addLanguageXp } from '../culture'
 import { openObligation, settleObligation } from '../society/obligations'
-import { abandonContract, acceptContract, completeContract } from '../contracts'
+import { abandonContract, acceptContract, completeContract, reopenContract } from '../contracts'
+import { collapseCame } from '../state'
+import { takePower } from '../power'
+import { openConflict } from '../conflict'
+import { commitCrime } from '../crime'
+import { enterWildPlace } from '../wild'
 import { grantPass, revokePass } from '../society/passes'
-import { createInitialState } from '../state'
+import { applyHonorDeed, honorDeedRecorded, recordHonorDeed, resolveHonorGate } from '../honor'
+import { createInitialState, markArcPresented, spendHealth } from '../state'
 import {
   cloneState,
   CHARACTER_STATUSES,
@@ -27,7 +33,9 @@ import {
   BELIEFS,
   RELATIONSHIP_DIMENSIONS,
   REPUTATION_BANDS,
-  STAMINA_MAX,
+  SUPPLY_MAX,
+  clampHonor,
+  honorBand,
   regardBand,
   type CharacterRuntimeState,
   type FactionState,
@@ -41,8 +49,12 @@ import { MAX_EFFECTS } from './limits'
 import { evaluateCondition } from './conditions'
 import type { Effect, EffectAtom, EffectContext, DslContent, ContractRule } from './types'
 
-/** The first authored term whose condition holds; the registry guarantees a default. */
-function contractTerms(
+/**
+ * The first authored term whose condition holds; the registry guarantees a default. The scene
+ * reads an offer's forfeit through this same function, so an offer and its acceptance price
+ * the same term (C38).
+ */
+export function contractTerms(
   def: ContractRule,
   ctx: EffectContext,
 ): { reward: number; deadlineDays: number; penalty?: number } | null {
@@ -111,7 +123,7 @@ function ensureCharacter(ctx: EffectContext, characterId: string): CharacterRunt
  * a bale goes over the side, and the arrival report says which cargo went.
  */
 export function pickCargoItem(
-  inventory: readonly { item: string; quantity: number; protected?: boolean }[],
+  inventory: readonly { item: string; quantity: number; protected?: boolean | undefined }[],
   isFragile: (item: string) => boolean = () => false,
 ): string | undefined {
   const candidates = inventory.filter((entry) => entry.quantity > 0 && !entry.protected)
@@ -155,10 +167,9 @@ function removeCargo(ctx: EffectContext, item: string, quantity: number, effect:
     }
     entry.quantity -= removable
     if (entry.quantity <= 0) {
-      ctx.state.player.inventory = ctx.state.player.inventory.filter(
-        (cargo) => cargo.item !== item,
-      )
+      ctx.state.player.inventory = ctx.state.player.inventory.filter((cargo) => cargo.item !== item)
     }
+    if (item === GRAIN_ITEM) refreshHunger(ctx)
     ctx.events.push({
       type: 'ItemChanged',
       item,
@@ -171,6 +182,18 @@ function removeCargo(ctx: EffectContext, item: string, quantity: number, effect:
 function inventoryQuantity(state: GameState, item: string): number {
   const entry = state.player.inventory.find((cargo) => cargo.item === item)
   return entry?.quantity ?? 0
+}
+
+/** The one cargo good that keeps hunger away when prepared Food reaches zero. */
+const GRAIN_ITEM = 'good.grain'
+
+/** Hunger means no Food and no grain reserve, not merely an empty prepared-food skin. */
+function refreshHunger(ctx: EffectContext): void {
+  if (ctx.state.player.food > 0) return
+  if (inventoryQuantity(ctx.state, GRAIN_ITEM) > 0) return
+  if (ctx.state.player.afflictions.some((entry) => entry.id === 'aff.hunger')) return
+  const add = EFFECT_ATOMS.affliction
+  if (add) add.apply({ id: 'aff.hunger', source: 'no food or grain left' }, ctx)
 }
 
 function usedCapacity(state: GameState, content: DslContent): number {
@@ -218,23 +241,241 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
   },
 
   /** The one light-survival track. Clamped, reported, and never below zero. */
-  stamina: {
+  health: {
     schema: z.int(),
     apply: (payload, ctx) => {
       const delta = payload as number
-      const before = ctx.state.player.stamina
-      const after = Math.min(STAMINA_MAX, Math.max(0, before + delta))
-      ctx.state.player.stamina = after
-      ctx.events.push({ type: 'StaminaChanged', delta: after - before, stamina: after })
+      const before = ctx.state.player.health
+      // The one spend walks the same rule a conflict's damage does: the last of the strength
+      // on a leg marks the road spent, and the journey hands the traveller back (ADR-0092).
+      const after = spendHealth(ctx.state, delta)
+      ctx.events.push({ type: 'HealthChanged', delta: after - before, health: after })
       if (after - before !== delta) {
-        ctx.events.push(clampEvent('stamina', delta, after - before, 'stamina cannot leave its range'))
-      }
-      // A choice can spend the last of the traveller's strength on the road. The journey
-      // reads this flag after the scene ends and returns them to the last port.
-      if (after === 0 && ctx.state.narrative.journey) {
-        ctx.state.player.flags['road.exhausted'] = true
+        ctx.events.push(
+          clampEvent('health', delta, after - before, 'health cannot leave its range'),
+        )
       }
     },
+  },
+
+  /**
+   * Moves honor, one axis, clamped at both ends (ADR-0055). The event carries the band
+   * so the interface can say how people will meet the traveller next.
+   */
+  conflict: {
+    schema: z.object({ encounter: z.string().min(1) }).strict(),
+    apply: (payload, ctx) => {
+      const { encounter } = payload as { encounter: string }
+      if (ctx.state.narrative.conflict) {
+        ctx.events.push({
+          type: 'EffectSkipped',
+          effect: 'conflict',
+          reason: 'a scene is already open',
+        })
+        return
+      }
+      const def = ctx.content.conflict(encounter)
+      if (!def) {
+        ctx.events.push({
+          type: 'EffectSkipped',
+          effect: 'conflict',
+          reason: `no conflict ${encounter}`,
+        })
+        return
+      }
+      const opened = openConflict(ctx, def, (condition) =>
+        evaluateCondition(condition as never, ctx),
+      )
+      ctx.state.narrative.conflict = opened.state
+      ctx.events.push({ type: 'ConflictOpened', encounter: def.id, variant: opened.variant })
+    },
+  },
+
+  /**
+   * Enters an authored wild place (ADR-0061). It opens the scene and never a
+   * conflict; without one open it is skipped, never invented.
+   */
+  wild: {
+    schema: z.object({ place: z.string().min(1) }).strict(),
+    apply: (payload, ctx) => {
+      const { place } = payload as { place: string }
+      if (ctx.state.narrative.wild) {
+        ctx.events.push({
+          type: 'EffectSkipped',
+          effect: 'wild',
+          reason: 'a wild place is already open',
+        })
+        return
+      }
+      const def = ctx.content.wild(place)
+      if (!def) {
+        ctx.events.push({ type: 'EffectSkipped', effect: 'wild', reason: `no wild place ${place}` })
+        return
+      }
+      const variant = enterWildPlace(ctx.state, ctx.rng, def, (condition) =>
+        evaluateCondition(condition as never, ctx),
+      )
+      ctx.events.push({ type: 'WildEntered', place: def.id, variant })
+    },
+  },
+
+  honor: {
+    schema: z.int(),
+    apply: (payload, ctx) => {
+      const delta = payload as number
+      const before = ctx.state.player.honor
+      const after = clampHonor(before + delta)
+      ctx.state.player.honor = after
+      ctx.events.push({
+        type: 'HonorChanged',
+        delta: after - before,
+        honor: after,
+        band: honorBand(after),
+      })
+      if (after - before !== delta) {
+        ctx.events.push(clampEvent('honor', delta, after - before, 'honor cannot leave its range'))
+      }
+    },
+  },
+
+  /** An authored deed calls the one honor engine; it never invents a second scoreboard. */
+  honorDeed: {
+    schema: z
+      .object({
+        entry: z.string().min(1),
+        caught: z.boolean().optional(),
+        /** Who or what the deed was done for, as a content id; the place by default. */
+        subject: z.string().min(1).optional(),
+      })
+      .strict(),
+    apply: (payload, ctx) => {
+      const {
+        entry,
+        caught,
+        subject: forSubject,
+      } = payload as { entry: string; caught?: boolean; subject?: string }
+      const def = ctx.content.honor(entry)
+      if (!def || def.kind !== 'deed') {
+        ctx.events.push({ type: 'EffectSkipped', effect: 'honorDeed', reason: `no deed ${entry}` })
+        return
+      }
+      // A deed is something the traveller did once. The same answer taken again is
+      // reported, not paid again, so a returning conversation cannot farm honor.
+      if (honorDeedRecorded(ctx.state, def.id)) {
+        ctx.events.push({
+          type: 'EffectSkipped',
+          effect: 'honorDeed',
+          reason: 'that deed has already been done',
+        })
+        return
+      }
+      const applied = applyHonorDeed(ctx.state, def, caught ?? false)
+      recordHonorDeed(ctx.state, def.id)
+      // The deed is also a record a player can read (C34). Honor alone is a band of words; the
+      // Record's Deeds list is where a good turn is named, with the place and the day.
+      const deedId = `deed.${def.id}`
+      if (!ctx.state.player.deeds.some((record) => record.id === deedId)) {
+        const subject = forSubject ?? def.faction ?? ctx.state.player.location
+        ctx.state.player.deeds.push({
+          id: deedId,
+          kind: def.deed,
+          day: ctx.state.calendar.day,
+          place: ctx.state.player.location,
+          subject,
+          witnesses: applied.witness ? [applied.witness.faction] : [],
+          knowledge: [],
+          consequence: def.title,
+        })
+        ctx.events.push({ type: 'DeedRecorded', deed: deedId, kind: def.deed, subject })
+      }
+      ctx.events.push({ type: 'HonorDeed', entry: def.id, honor: applied.honor })
+      if (applied.witness) {
+        ctx.events.push({
+          type: 'HonorWitnessed',
+          entry: def.id,
+          faction: applied.witness.faction,
+        })
+      }
+    },
+  },
+
+  /** The authored gate uses the same pass-or-escape rules as the kernel command. */
+  honorGate: {
+    schema: z.object({ gate: z.string().min(1), escape: z.string().optional() }).strict(),
+    apply: (payload, ctx) => {
+      const { gate, escape } = payload as { gate: string; escape?: string }
+      const def = ctx.content.honor(gate)
+      if (!def || def.kind !== 'gate') {
+        ctx.events.push({ type: 'EffectSkipped', effect: 'honorGate', reason: `no gate ${gate}` })
+        return
+      }
+      const outcome = resolveHonorGate(ctx.state, def, escape)
+      if (!outcome.opened) {
+        ctx.events.push({ type: 'EffectSkipped', effect: 'honorGate', reason: outcome.reason })
+        return
+      }
+      // A debt is days, and days are the same clock an authored `advanceTime` moves.
+      if (outcome.days > 0) {
+        advanceDaysLearning(ctx, outcome.days)
+        ctx.events.push({
+          type: 'TimeAdvanced',
+          days: outcome.days,
+          day: ctx.state.calendar.day,
+        })
+      }
+      ctx.events.push({ type: 'HonorGatePassed', gate: def.id, via: outcome.via })
+    },
+  },
+
+  /**
+   * The authored collapse (ADR-0056). It happens once; a second trigger is reported
+   * and changes nothing, because the reset does not repeat.
+   */
+  collapse: {
+    schema: z.object({ region: z.string().min(1) }).strict(),
+    apply: (payload, ctx) => {
+      const { region } = payload as { region: string }
+      collapseCame(ctx, region, ctx.content.collapse(region))
+    },
+  },
+
+  /**
+   * Changes one value of the open scene (ADR-0057): distance, the enemy's morale or its
+   * condition. An authored encounter only; with no scene open it is skipped, not invented.
+   */
+  power: {
+    schema: z.object({ id: z.string().min(1) }).strict(),
+    apply: (payload, ctx) => {
+      takePower(ctx, (payload as { id: string }).id, (effects) => applyEffects(effects, ctx))
+    },
+  },
+
+  var: {
+    schema: z
+      .object({ name: z.string().min(1), set: z.int().optional(), delta: z.int().optional() })
+      .strict(),
+    apply: (payload, ctx) => {
+      const { name, set, delta } = payload as { name: string; set?: number; delta?: number }
+      const pending = ctx.state.narrative.pending
+      if (!pending) {
+        ctx.events.push({ type: 'EffectSkipped', effect: 'var', reason: 'no scene is open' })
+        return
+      }
+      const vars = (pending.vars ??= {})
+      vars[name] = set ?? (vars[name] ?? 0) + (delta ?? 0)
+    },
+  },
+
+  /** Days of food. Spent only at a leg boundary or in an authored scene. */
+  food: {
+    schema: z.int(),
+    apply: (payload, ctx) => supplyChanged('food', payload as number, ctx),
+  },
+
+  /** Days of water, the same day-count currency as food. */
+  water: {
+    schema: z.int(),
+    apply: (payload, ctx) => supplyChanged('water', payload as number, ctx),
   },
 
   /** A lasting condition. Adding is idempotent; removing a missing one is a no-op. */
@@ -253,9 +494,7 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
       const existing = ctx.state.player.afflictions.find((entry) => entry.id === id)
       if (existing) return
       if (ctx.state.player.afflictions.length >= AFFLICTION_MAX) {
-        ctx.events.push(
-          clampEvent('affliction', 1, 0, 'too many afflictions are already active'),
-        )
+        ctx.events.push(clampEvent('affliction', 1, 0, 'too many afflictions are already active'))
         return
       }
       ctx.state.player.afflictions.push({
@@ -314,8 +553,7 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
           ctx.events.push(clampEvent('items', quantity, applied, 'not enough carrying capacity'))
         }
         if (applied > 0) {
-          const costPart =
-            cost === undefined ? undefined : Math.round((cost * applied) / quantity)
+          const costPart = cost === undefined ? undefined : Math.round((cost * applied) / quantity)
           if (entry) {
             entry.quantity += applied
             if (costPart !== undefined && entry.costBasis !== null) {
@@ -346,9 +584,7 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
     schema: z.object({ quantity: z.int().min(1) }).strict(),
     apply: (payload, ctx) => {
       const { quantity } = payload as { quantity: number }
-      const item = pickCargoItem(ctx.state.player.inventory, (id) =>
-        ctx.content.goodFragile(id),
-      )
+      const item = pickCargoItem(ctx.state.player.inventory, (id) => ctx.content.goodFragile(id))
       if (!item) {
         ctx.events.push(clampEvent('loseCargo', -quantity, 0, 'nothing in the hold to lose'))
         return
@@ -404,7 +640,9 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
         })
       }
       if (after - before !== delta) {
-        ctx.events.push(clampEvent(`relationship.${key}`, delta, after - before, 'dimension capped'))
+        ctx.events.push(
+          clampEvent(`relationship.${key}`, delta, after - before, 'dimension capped'),
+        )
       }
     },
   },
@@ -450,16 +688,20 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
         owedBy: z.enum(['player', 'character']),
         text: z.string().min(1),
         dueDay: z.int().min(0).optional(),
+        pointOfNoReturnDays: z.int().min(1).optional(),
+        fate: z.enum(['kept', 'lost', 'changed']).optional(),
       })
       .strict(),
     apply: (payload, ctx) => {
-      const { id, character, kind, owedBy, text, dueDay } = payload as {
+      const { id, character, kind, owedBy, text, dueDay, pointOfNoReturnDays, fate } = payload as {
         id: string
         character: string
         kind: 'promise' | 'debt'
         owedBy: 'player' | 'character'
         text: string
         dueDay?: number
+        pointOfNoReturnDays?: number
+        fate?: 'kept' | 'lost' | 'changed'
       }
       if (ctx.state.narrative.promises.some((entry) => entry.id === id)) return
       ctx.state.narrative.promises.push({
@@ -470,6 +712,10 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
         text,
         openedDay: ctx.state.calendar.day,
         ...(dueDay === undefined ? {} : { dueDay }),
+        ...(pointOfNoReturnDays === undefined
+          ? {}
+          : { pointOfNoReturnDay: ctx.state.calendar.day + pointOfNoReturnDays }),
+        ...(fate === undefined ? {} : { fate }),
         status: 'open',
       })
       ctx.events.push({
@@ -477,6 +723,7 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
         id,
         character,
         kind,
+        text,
         owedBy,
         ...(dueDay === undefined ? {} : { dueDay }),
       })
@@ -679,9 +926,20 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
       const { contract } = payload as { contract: string }
       const def = ctx.content.contract(contract)
       if (!def) return
+      // A repeatable job clears its own closed row before it is signed again (ADR-0103).
+      if (def.repeatable === true) reopenContract(ctx, contract)
       const terms = contractTerms(def, ctx)
       if (!terms) return
-      if (!acceptContract(ctx, contract, terms)) return
+      const snapshot = {
+        reward: terms.reward,
+        deadlineDays: terms.deadlineDays,
+        ...(terms.penalty === undefined ? {} : { penalty: terms.penalty }),
+        ...(def.pointOfNoReturnDays === undefined
+          ? {}
+          : { pointOfNoReturnDays: def.pointOfNoReturnDays }),
+        ...(def.postCollapseFate === undefined ? {} : { postCollapseFate: def.postCollapseFate }),
+      }
+      if (!acceptContract(ctx, contract, snapshot)) return
       applyEffects(def.onAccept ?? [], ctx)
     },
   },
@@ -868,9 +1126,7 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
   },
 
   characterStatus: {
-    schema: z
-      .object({ character: z.string().min(1), status: z.enum(CHARACTER_STATUSES) })
-      .strict(),
+    schema: z.object({ character: z.string().min(1), status: z.enum(CHARACTER_STATUSES) }).strict(),
     apply: (payload, ctx) => {
       const { character, status } = payload as {
         character: string
@@ -891,6 +1147,16 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
       // otherwise the map and travel screens still say you have never heard of it.
       if (!ctx.state.knowledge.knownRoutes.includes(route)) {
         ctx.state.knowledge.knownRoutes.push(route)
+        // The grant is a beat the player can see, not only a new row on the Roads sheet.
+        ctx.events.push({ type: 'RouteLearned', route })
+      }
+      // A crossing someone has told you about names both coasts. Learning the road
+      // is learning where it lands, so the fog at those marks clears as knowledge.
+      const ends = ctx.content.routeEnds(route)
+      for (const end of [ends?.from, ends?.to]) {
+        if (!end) continue
+        if (ctx.state.knowledge.knownDestinations.includes(end)) continue
+        ctx.state.knowledge.knownDestinations.push(end)
       }
       ctx.events.push({ type: 'RouteStateChanged', route, state: 'open' })
     },
@@ -914,7 +1180,11 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
       })
       .strict(),
     apply: (payload, ctx) => {
-      const { destination, state: name, active = true } = payload as {
+      const {
+        destination,
+        state: name,
+        active = true,
+      } = payload as {
         destination: string
         state: string
         active?: boolean
@@ -967,11 +1237,13 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
   },
 
   arc: {
-    schema: z.object({ arc: z.string().min(1), beat: z.string().min(1), owner: z.string().min(1) }).strict(),
+    schema: z
+      .object({ arc: z.string().min(1), beat: z.string().min(1), owner: z.string().min(1) })
+      .strict(),
     apply: (payload, ctx) => {
       const { arc, beat, owner } = payload as { arc: string; beat: string; owner: string }
       const existing = ctx.state.narrative.arcStates[arc]
-      ctx.state.narrative.arcStates[arc] = {
+      const runtime = {
         arc,
         owner: existing?.owner ?? owner,
         current: beat,
@@ -980,6 +1252,8 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
         visibility: existing?.visibility ?? 'player-present',
         stranded: false,
       }
+      if (runtime.visibility === 'player-present') markArcPresented(runtime)
+      ctx.state.narrative.arcStates[arc] = runtime
       ctx.events.push({ type: 'ArcAdvanced', arc, beat })
     },
   },
@@ -1060,7 +1334,12 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
       })
       .strict(),
     apply: (payload, ctx) => {
-      const { character, fact, reliability = 0.6, detail } = payload as {
+      const {
+        character,
+        fact,
+        reliability = 0.6,
+        detail,
+      } = payload as {
         character: string
         fact: string
         reliability?: number
@@ -1070,7 +1349,11 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
       const belief = memory?.believes[fact]
       if (!memory || !memory.knows.includes(fact) || !belief) {
         // A character who does not hold the fact cannot repeat it.
-        ctx.events.push({ type: 'EffectSkipped', effect: 'tell', reason: 'the character does not know this' })
+        ctx.events.push({
+          type: 'EffectSkipped',
+          effect: 'tell',
+          reason: 'the character does not know this',
+        })
         return
       }
       ctx.state.knowledge.entries.push({
@@ -1104,6 +1387,42 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
       if (after - before !== delta) {
         ctx.events.push(clampEvent(`fame.${key}`, delta, after - before, 'fame capped'))
       }
+    },
+  },
+
+  /**
+   * A price the traveller was told for a market they may not have stood in. It is
+   * knowledge, never market truth: the teller may be wrong, so the reliability and the
+   * day are recorded with the figure.
+   */
+  hearPrice: {
+    schema: z
+      .object({
+        destination: z.string().min(1),
+        item: z.string().min(1),
+        price: z.int().min(1),
+        source: z.enum(KNOWLEDGE_SOURCES).optional(),
+        reliability: z.number().min(0).max(1).optional(),
+      })
+      .strict(),
+    apply: (payload, ctx) => {
+      const {
+        destination,
+        item,
+        price,
+        source = 'told',
+        reliability = 0.6,
+      } = payload as {
+        destination: string
+        item: string
+        price: number
+        source?: (typeof KNOWLEDGE_SOURCES)[number]
+        reliability?: number
+      }
+      const byGood = ctx.state.knowledge.prices[destination] ?? {}
+      byGood[item] = { price, day: ctx.state.calendar.day, source, reliability }
+      ctx.state.knowledge.prices[destination] = byGood
+      ctx.events.push({ type: 'PriceHeard', destination, item, price, source })
     },
   },
 
@@ -1142,6 +1461,21 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
       ctx.events.push({ type: 'KnowledgeLearned', fact, source, belief })
     },
   },
+
+  /**
+   * One authored crime (ADR-0065). The engine decides what the act costs and who
+   * saw it; a refused act is a skipped effect, never an exception.
+   */
+  crime: {
+    schema: z.object({ entry: z.string().min(1) }).strict(),
+    apply: (payload, ctx) => {
+      const { entry } = payload as { entry: string }
+      const result = commitCrime(ctx, entry)
+      if ('reason' in result) {
+        ctx.events.push({ type: 'EffectSkipped', effect: 'crime', reason: result.reason })
+      }
+    },
+  },
 }
 
 const effectSchemas: z.ZodType[] = Object.entries(EFFECT_ATOMS).map(([name, atom]) =>
@@ -1149,7 +1483,10 @@ const effectSchemas: z.ZodType[] = Object.entries(EFFECT_ATOMS).map(([name, atom
 )
 
 export const effectSchema: z.ZodType<Effect> = z.lazy(
-  () => z.union(effectSchemas as unknown as [z.ZodType, ...z.ZodType[]]) as unknown as z.ZodType<Effect>,
+  () =>
+    z.union(
+      effectSchemas as unknown as [z.ZodType, ...z.ZodType[]],
+    ) as unknown as z.ZodType<Effect>,
 )
 
 export interface EffectParseResult {
@@ -1203,6 +1540,37 @@ export function applyEffects(effects: readonly Effect[], ctx: EffectContext): vo
     }
     atom.apply(validated.data, ctx)
   }
+}
+
+function supplyChanged(which: 'food' | 'water', delta: number, ctx: EffectContext): void {
+  const before = ctx.state.player[which]
+  const after = Math.min(SUPPLY_MAX, Math.max(0, before + delta))
+  ctx.state.player[which] = after
+  if (after - before !== delta) {
+    ctx.events.push(clampEvent(which, delta, after - before, `${which} cannot leave its range`))
+  }
+
+  if (after === 0 && before > 0) {
+    if (which === 'food') refreshHunger(ctx)
+    else if (!ctx.state.player.afflictions.some((entry) => entry.id === 'aff.thirst')) {
+      const add = EFFECT_ATOMS.affliction
+      if (add) add.apply({ id: 'aff.thirst', source: 'the road' }, ctx)
+    }
+  }
+  // Health is lost by an authored outcome, never by this supply arithmetic. The
+  // condition is the stake; it is up to a scene to say what it costs.
+  if (after > 0 && before === 0) {
+    const treat = EFFECT_ATOMS.treatment
+    if (treat) treat.apply(which, ctx)
+  }
+
+  ctx.events.push({
+    type: 'SuppliesChanged',
+    food: ctx.state.player.food,
+    water: ctx.state.player.water,
+    deltaFood: which === 'food' ? after - before : 0,
+    deltaWater: which === 'water' ? after - before : 0,
+  })
 }
 
 export interface RunEffectsResult {

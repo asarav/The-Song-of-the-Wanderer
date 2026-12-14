@@ -2,24 +2,24 @@
   "version": 1,
   "dialogues": {
     "dlg.ugarit.amnit.meeting": {
-      "hash": "6226d54e13c610a1",
-      "reason": "Record the consequences the playtest review flagged: Amnit's 'I will bring two' writes journal.slice.amnit-met, the grain-share-taken and Ada tin contract nodes gain a closing beat, and the caravan word/labour help answers spend or restore 1 stamina with a closing beat; no condition or route changes",
-      "updatedAt": "2026-12-01T02:12:45.874Z"
+      "hash": "4397828cc73c222c",
+      "reason": "Repeatable land escorts (ADR-0103) and three playtest repairs: the Mycenae blank tag can be asked about, Ada's counsel names no morning, the Emar salt custom is a note on the place.",
+      "updatedAt": "2026-12-14T01:58:04.868Z"
     },
     "dlg.cyprus.ada.smithy": {
-      "hash": "693357ef0c77ced3",
-      "reason": "Remove the dead light/i-have-the-two duplicate: once the tin contract is open the again-tin entry shadows light, so the same answer can only be offered from again-tin",
-      "updatedAt": "2026-12-01T01:12:13.252Z"
+      "hash": "e07f2d0c3672a34f",
+      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
+      "updatedAt": "2026-12-06T23:07:54.161Z"
     },
     "dlg.cyprus.amnit": {
-      "hash": "57aebc4ab84134f8",
-      "reason": "M8b hardening: the collection's return entry and cleared deferral flag add the played return path; choices and a flag write only, no engine mechanic changed",
-      "updatedAt": "2026-12-01T00:15:56.426Z"
+      "hash": "97b3cca725cd2906",
+      "reason": "The escort offer closes once a contract record exists, the Cypriot turn-in no longer moves Sibtu twice (completeContract moves her on payment), and the turn-in waits on her being alive; no new effect kind, entity or screen.",
+      "updatedAt": "2026-12-13T19:38:28.179Z"
     },
     "dlg.cyprus.arrival": {
-      "hash": "65a298f550d1aab7",
-      "reason": "M7-T03c playtest: the crossing always calls a word in the bow, the inn's lodging is shut to travellers Shipti cannot name until they carry the reference, and the harbour talk fires once",
-      "updatedAt": "2026-11-29T03:28:56.214Z"
+      "hash": "43c6b9c805273d95",
+      "reason": "Act I round-2: the Cyprus room answer is ordered after the free refusal, and remains a three-shekel money choice.",
+      "updatedAt": "2026-12-08T02:09:36.960Z"
     },
     "dlg.cyprus.copper-offer": {
       "hash": "79022388bde61938",
@@ -27,9 +27,9 @@
       "updatedAt": "2026-11-29T16:47:46.776Z"
     },
     "dlg.cyprus.kinyras.meeting": {
-      "hash": "86af68d83f1faabe",
-      "reason": "M7b stance moves, T12d Cyprus ship share, and M9 Tiro inland-road question",
-      "updatedAt": "2026-11-30T02:45:42.482Z"
+      "hash": "e6054b1ce0e2c7c8",
+      "reason": "M9q repairs: wreckage endings split, Sibtu's now-offer, Kinyras' nine, Tiro's days, the landfall exit, regional weather, and the Knossos and Mycenae gates.",
+      "updatedAt": "2026-12-14T02:50:01.016Z"
     },
     "dlg.cyprus.night-kiln": {
       "hash": "c5d0469f7dfd9a17",
@@ -42,94 +42,14 @@
       "updatedAt": "2026-11-28T22:13:43.644Z"
     },
     "dlg.cyprus.shipti.inn": {
-      "hash": "e7ae452b2cd810ee",
-      "reason": "M7-T04 prep: standing counsel — every gate and promise now has a person who will answer for it, offered as one option at the top of that conversation and repeatable on every visit",
-      "updatedAt": "2026-11-29T04:07:41.189Z"
+      "hash": "d3595e0b1d75c94b",
+      "reason": "Act I story pass follow-up: moved the palace letter handover to Shipti's letters node, added Belessunu's counsel answer for the temple promise, and routed the Emar court probe back to the count; no new effect kind, region or currency.",
+      "updatedAt": "2026-12-06T18:14:13.467Z"
     },
     "dlg.slice.opening": {
       "hash": "19f9fb12464b19c1",
       "reason": "Opening aim remains available after asking the oil price",
       "updatedAt": "2026-11-30T03:58:20.724Z"
-    },
-    "dlg.travel.cargo-shift": {
-      "hash": "e83df8bc650f9151",
-      "reason": "M4b model migration: stable choice ids, intents and scene contracts",
-      "updatedAt": "2026-11-28T00:46:40.339Z"
-    },
-    "dlg.travel.checkpoint": {
-      "hash": "aace62f8deea1159",
-      "reason": "M7-T12b: Ilu-habdu's named retainer, wage promise and patrol edge",
-      "updatedAt": "2026-11-30T00:03:29.121Z"
-    },
-    "dlg.travel.exhaustion": {
-      "hash": "8eaccc4632616522",
-      "reason": "M4b model migration: stable choice ids, intents and scene contracts",
-      "updatedAt": "2026-11-28T00:46:40.339Z"
-    },
-    "dlg.travel.fellow-sailor": {
-      "hash": "8c618730830c6939",
-      "reason": "M4b model migration: stable choice ids, intents and scene contracts",
-      "updatedAt": "2026-11-28T00:46:40.339Z"
-    },
-    "dlg.travel.harbour-talk": {
-      "hash": "bba34ec557cfcd42",
-      "reason": "M7-T03c: the checkpoint offers the customs line and the master's word now grants the reference; the harbour talk closes on a beat",
-      "updatedAt": "2026-11-29T03:03:01.433Z"
-    },
-    "dlg.travel.peril-fever": {
-      "hash": "e572d10be9215aaf",
-      "reason": "M4b model migration: stable choice ids, intents and scene contracts",
-      "updatedAt": "2026-11-28T00:46:40.339Z"
-    },
-    "dlg.travel.peril-thirst": {
-      "hash": "536d03c9d69541ac",
-      "reason": "M4b model migration: stable choice ids, intents and scene contracts",
-      "updatedAt": "2026-11-28T00:46:40.339Z"
-    },
-    "dlg.travel.peril-wreck": {
-      "hash": "6c03f6ad6e28feaa",
-      "reason": "M4b model migration: stable choice ids, intents and scene contracts",
-      "updatedAt": "2026-11-28T00:46:40.339Z"
-    },
-    "dlg.travel.quiet-night": {
-      "hash": "82591cd1b3cc0262",
-      "reason": "Playtest revision: directional promises, result nodes, scene exits and corrected continuity",
-      "updatedAt": "2026-11-28T03:37:37.048Z"
-    },
-    "dlg.travel.refugees": {
-      "hash": "8230fb9bbdc29ac5",
-      "reason": "M4b model migration: stable choice ids, intents and scene contracts",
-      "updatedAt": "2026-11-28T00:46:40.339Z"
-    },
-    "dlg.travel.rescue-caravan": {
-      "hash": "2f42aa78a110e98d",
-      "reason": "Record the consequences the playtest review flagged: Amnit's 'I will bring two' writes journal.slice.amnit-met, the grain-share-taken and Ada tin contract nodes gain a closing beat, and the caravan word/labour help answers spend or restore 1 stamina with a closing beat; no condition or route changes",
-      "updatedAt": "2026-12-01T02:12:45.874Z"
-    },
-    "dlg.travel.rescue-healer": {
-      "hash": "2128f3f30d23c72e",
-      "reason": "M4b model migration: stable choice ids, intents and scene contracts",
-      "updatedAt": "2026-11-28T00:46:40.339Z"
-    },
-    "dlg.travel.rescue-patrol": {
-      "hash": "f9d1c5c769523cd5",
-      "reason": "M4b model migration: stable choice ids, intents and scene contracts",
-      "updatedAt": "2026-11-28T00:46:40.339Z"
-    },
-    "dlg.travel.spring": {
-      "hash": "ea8196f9b65bd967",
-      "reason": "Playtest revision: directional promises, result nodes, scene exits and corrected continuity",
-      "updatedAt": "2026-11-28T03:37:37.048Z"
-    },
-    "dlg.travel.squall": {
-      "hash": "2628c1452f215ebc",
-      "reason": "M4b model migration: stable choice ids, intents and scene contracts",
-      "updatedAt": "2026-11-28T00:46:40.339Z"
-    },
-    "dlg.travel.wreckage": {
-      "hash": "18012ad6225bd1b6",
-      "reason": "M4b model migration: stable choice ids, intents and scene contracts",
-      "updatedAt": "2026-11-28T00:46:40.339Z"
     },
     "dlg.ugarit.arrival": {
       "hash": "5aa191d08470f296",
@@ -137,9 +57,9 @@
       "updatedAt": "2026-11-28T00:46:40.339Z"
     },
     "dlg.ugarit.belet.temple": {
-      "hash": "455ad984a62aca20",
-      "reason": "M7b stance moves, T12d Cyprus ship share, and M9 Tiro inland-road question",
-      "updatedAt": "2026-11-30T02:45:42.482Z"
+      "hash": "d2ee9ad7a1b14e24",
+      "reason": "Quoted-speech pass: a character's words now sit in quotes, and two lines about the porter and the weighing are stated as actions; no effect, cost, condition or route moved.",
+      "updatedAt": "2026-12-13T17:20:48.876Z"
     },
     "dlg.ugarit.faction-request": {
       "hash": "6c450c28d987d694",
@@ -147,9 +67,9 @@
       "updatedAt": "2026-11-29T01:49:28.205Z"
     },
     "dlg.ugarit.hannu.gate": {
-      "hash": "86bab75ba9e9d664",
-      "reason": "M7-T06c contract offers and turn-ins are authored choices in Amnit's, Ada's and Hannu's conversations",
-      "updatedAt": "2026-11-29T21:19:00.045Z"
+      "hash": "46110c6da56b3beb",
+      "reason": "Act I story pass: wire the escort, palace letter and yard copper errands and their handovers, record the quiet night, gate the names codex, and correct American spelling in player copy; no new effect kind, region or currency.",
+      "updatedAt": "2026-12-06T18:00:50.294Z"
     },
     "dlg.ugarit.letter": {
       "hash": "353b5fbeceb20512",
@@ -172,19 +92,19 @@
       "updatedAt": "2026-11-30T01:05:35.819Z"
     },
     "dlg.ugarit.sibtu.ask": {
-      "hash": "bf92691393e9a4fa",
-      "reason": "T07c/T08 add availability, hospitality scenes and a harbour-board outcome. bundle-missing/take-the-bundle is structurally unreachable: every producer of carries.sibtu-cloth (refugee-ask:thanks/take-the-bundle and sibtu.ask:amends/take-the-bundle) also sets sibtu.cloth-taken in the same effect list, which the bundle-missing entry excludes with not sibtu.cloth-taken; settle always wins, so no legitimate path exists.",
-      "updatedAt": "2026-11-30T01:40:15.189Z"
+      "hash": "96f94d6b68f4181c",
+      "reason": "M9q repairs: wreckage endings split, Sibtu's now-offer, Kinyras' nine, Tiro's days, the landfall exit, regional weather, and the Knossos and Mycenae gates.",
+      "updatedAt": "2026-12-14T02:50:01.016Z"
     },
     "dlg.ugarit.tiro.passage": {
-      "hash": "c7db714d5175c3df",
-      "reason": "M7b stance moves, T12d Cyprus ship share, and M9 Tiro inland-road question",
-      "updatedAt": "2026-11-30T02:45:42.482Z"
+      "hash": "19988911a5688ac7",
+      "reason": "Act I round-2 closeout: added the Rhodes, Knossos and Pylos arrival scenes and Tiro's road-fare knack; the arrival flags record which landing the traveler chose.",
+      "updatedAt": "2026-12-08T03:17:51.552Z"
     },
     "dlg.ugarit.yada.lesson": {
-      "hash": "b3716c4a4b965f71",
-      "reason": "M7-T04 prep: standing counsel — every gate and promise now has a person who will answer for it, offered as one option at the top of that conversation and repeatable on every visit",
-      "updatedAt": "2026-11-29T04:07:41.189Z"
+      "hash": "b773327abf2609f3",
+      "reason": "M9q repairs: wreckage endings split, Sibtu's now-offer, Kinyras' nine, Tiro's days, the landfall exit, regional weather, and the Knossos and Mycenae gates.",
+      "updatedAt": "2026-12-14T02:50:01.016Z"
     },
     "dlg.cyprus.tiro": {
       "hash": "df18cd11b8f25172",
@@ -207,9 +127,9 @@
       "updatedAt": "2026-11-29T15:51:42.755Z"
     },
     "dlg.ugarit.gate-queue": {
-      "hash": "77421f70372bfa2b",
-      "reason": "M7-T13: checkpoint force route, gate deferral and salt-caravan routes change dialogue mechanics",
-      "updatedAt": "2026-11-29T23:31:06.034Z"
+      "hash": "89bd0f2ba3218f74",
+      "reason": "M9-T05 added interpreter fee, language and knowledge answers using only existing effects; no new mechanic, effect kind, region or currency.",
+      "updatedAt": "2026-12-03T01:48:40.740Z"
     },
     "dlg.ugarit.water-line": {
       "hash": "498bee9ff5c00c1d",
@@ -242,9 +162,9 @@
       "updatedAt": "2026-11-29T00:27:43.576Z"
     },
     "dlg.ugarit.archive.baskets": {
-      "hash": "2075d22ee29e51b9",
-      "reason": "bounded slice breadth pass: two places, six scenes, journals and stories",
-      "updatedAt": "2026-11-29T00:27:43.576Z"
+      "hash": "2bf1ec38499592e3",
+      "reason": "M9-T08b: Amnit harbour and archive north answers now return to their gated hubs, and mystery/story/hymn probes declare ending",
+      "updatedAt": "2026-12-05T06:22:42.107Z"
     },
     "dlg.ugarit.archive.lamp": {
       "hash": "01c1992642edd10e",
@@ -267,29 +187,409 @@
       "updatedAt": "2026-11-29T23:31:06.034Z"
     },
     "dlg.ugarit.ilu-habdu": {
-      "hash": "ffa45336e27f8e1d",
-      "reason": "M7-T12b: Ilu-habdu's named retainer, wage promise and patrol edge",
-      "updatedAt": "2026-11-30T00:03:29.121Z"
+      "hash": "15faebc595fa958d",
+      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
+      "updatedAt": "2026-12-06T15:41:32.608Z"
     },
     "dlg.cyprus.hospitality": {
-      "hash": "fcab3fa30c90054c",
-      "reason": "T07c/T08 add availability, hospitality scenes and a harbour-board outcome",
-      "updatedAt": "2026-11-30T01:40:15.189Z"
+      "hash": "b882159d681541a4",
+      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
+      "updatedAt": "2026-12-06T23:07:54.161Z"
     },
     "dlg.ugarit.hospitality": {
-      "hash": "0e5d5bf7ddfc8496",
-      "reason": "T07c/T08 add availability, hospitality scenes and a harbour-board outcome",
-      "updatedAt": "2026-11-30T01:40:15.189Z"
+      "hash": "056ced6617973d98",
+      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
+      "updatedAt": "2026-12-06T23:07:54.161Z"
     },
     "dlg.ugarit.law": {
-      "hash": "484902b5acee767a",
-      "reason": "T07c/T08 add availability, hospitality scenes and a harbour-board outcome",
-      "updatedAt": "2026-11-30T01:40:15.189Z"
+      "hash": "e62758a2ef16e258",
+      "reason": "Quoted-speech pass: a character's words now sit in quotes, and two lines about the porter and the weighing are stated as actions; no effect, cost, condition or route moved.",
+      "updatedAt": "2026-12-13T17:20:48.876Z"
     },
     "dlg.cyprus.amnit.collection": {
-      "hash": "25bf71a9788614ae",
-      "reason": "M8b hardening: the collection's return entry and cleared deferral flag add the played return path; choices and a flag write only, no engine mechanic changed",
-      "updatedAt": "2026-12-01T00:15:56.426Z"
+      "hash": "52c257a9368f96f7",
+      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
+      "updatedAt": "2026-12-06T23:07:54.161Z"
+    },
+    "dlg.byblos.abiram.meet": {
+      "hash": "e75b512fa422e9da",
+      "reason": "A contract definition may carry repeatable: true (ADR-0103): acceptance clears the closed record so a repeatable job can be signed again, and three land escorts use it. Failure sets the traveller missing instead of returning them home.",
+      "updatedAt": "2026-12-14T01:05:01.056Z"
+    },
+    "dlg.byblos.abiram.refused": {
+      "hash": "028994f72937490a",
+      "reason": "M9 arcs now start at the resolution beat; the director keeps a presented beat current until its scene ends.",
+      "updatedAt": "2026-12-02T00:25:21.081Z"
+    },
+    "dlg.byblos.abiram.resolve": {
+      "hash": "bff71d7ec94e1898",
+      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
+      "updatedAt": "2026-12-04T03:31:09.124Z"
+    },
+    "dlg.byblos.abiram.settled": {
+      "hash": "f4ae6c2169bfed00",
+      "reason": "The Act I thread rewrite (a separate workstream) moved the bag-refusal flag into dlg.act1.dying-man and split the Sibtu arc into ask/refused/settled scenes. Re-locked to the current content; road danger (ADR-0099) is untouched.",
+      "updatedAt": "2026-12-13T03:56:25.792Z"
+    },
+    "dlg.byblos.nebet": {
+      "hash": "0921c7fa21ffb594",
+      "reason": "A contract definition may carry repeatable: true (ADR-0103): acceptance clears the closed record so a repeatable job can be signed again, and three land escorts use it. Failure sets the traveller missing instead of returning them home.",
+      "updatedAt": "2026-12-14T01:05:01.056Z"
+    },
+    "dlg.cyprus.kinyras.arc": {
+      "hash": "9acb5441c6ecca81",
+      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
+      "updatedAt": "2026-12-06T23:07:54.161Z"
+    },
+    "dlg.cyprus.kinyras.refused": {
+      "hash": "619fbdc6f1f74bdd",
+      "reason": "M9 arcs now start at the resolution beat; the director keeps a presented beat current until its scene ends.",
+      "updatedAt": "2026-12-02T00:25:21.081Z"
+    },
+    "dlg.cyprus.kinyras.settled": {
+      "hash": "c9fb5b530c721982",
+      "reason": "The Act I thread rewrite (a separate workstream) moved the bag-refusal flag into dlg.act1.dying-man and split the Sibtu arc into ask/refused/settled scenes. Re-locked to the current content; road danger (ADR-0099) is untouched.",
+      "updatedAt": "2026-12-13T03:56:25.792Z"
+    },
+    "dlg.hattusa.kupanta": {
+      "hash": "736aa8df15f539c1",
+      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
+      "updatedAt": "2026-12-06T23:07:54.161Z"
+    },
+    "dlg.kadesh.ahat-milku": {
+      "hash": "8ab6920bd41e14e3",
+      "reason": "A contract definition may carry repeatable: true (ADR-0103): acceptance clears the closed record so a repeatable job can be signed again, and three land escorts use it. Failure sets the traveller missing instead of returning them home.",
+      "updatedAt": "2026-12-14T01:05:01.056Z"
+    },
+    "dlg.kadesh.teshub-milku.meet": {
+      "hash": "690335bb4940b0c1",
+      "reason": "A contract definition may carry repeatable: true (ADR-0103): acceptance clears the closed record so a repeatable job can be signed again, and three land escorts use it. Failure sets the traveller missing instead of returning them home.",
+      "updatedAt": "2026-12-14T01:05:01.056Z"
+    },
+    "dlg.kadesh.teshub.refused": {
+      "hash": "66986ec103e3dd0f",
+      "reason": "M9 arcs now start at the resolution beat; the director keeps a presented beat current until its scene ends.",
+      "updatedAt": "2026-12-02T00:25:21.081Z"
+    },
+    "dlg.kadesh.teshub-milku.resolve": {
+      "hash": "7571258596004769",
+      "reason": "Act I story pass: wire the escort, palace letter and yard copper errands and their handovers, record the quiet night, gate the names codex, and correct American spelling in player copy; no new effect kind, region or currency.",
+      "updatedAt": "2026-12-06T18:00:50.294Z"
+    },
+    "dlg.kadesh.teshub.settled": {
+      "hash": "8cdf70d20e3ffcee",
+      "reason": "The Act I thread rewrite (a separate workstream) moved the bag-refusal flag into dlg.act1.dying-man and split the Sibtu arc into ask/refused/settled scenes. Re-locked to the current content; road danger (ADR-0099) is untouched.",
+      "updatedAt": "2026-12-13T03:56:25.792Z"
+    },
+    "dlg.knossos.kore": {
+      "hash": "0106d3ec2927a411",
+      "reason": "Act I audit pass: meeting scenes open before the argument, arc endings name their own consequence, journal curtain entry in kinds",
+      "updatedAt": "2026-12-12T14:39:35.272Z"
+    },
+    "dlg.mycena.klymenos": {
+      "hash": "ad5ec72516ce5043",
+      "reason": "Repeatable land escorts (ADR-0103) and three playtest repairs: the Mycenae blank tag can be asked about, Ada's counsel names no morning, the Emar salt custom is a note on the place.",
+      "updatedAt": "2026-12-14T01:58:04.868Z"
+    },
+    "dlg.pylos.echephron": {
+      "hash": "774a417349c6f320",
+      "reason": "Act I audit pass: meeting scenes open before the argument, arc endings name their own consequence, journal curtain entry in kinds",
+      "updatedAt": "2026-12-12T14:39:35.272Z"
+    },
+    "dlg.rhodes.iason": {
+      "hash": "02587b55e3cd6eaf",
+      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
+      "updatedAt": "2026-12-06T23:07:54.161Z"
+    },
+    "dlg.ugarit.belet.arc": {
+      "hash": "1d13d3325a06d867",
+      "reason": "M9b survival: stamina is folded into Health, Food and Water are day-counts, route modes declare supplies, and the games' dialogue cards now name the Health effect that the engine actually applies",
+      "updatedAt": "2026-12-04T03:31:09.124Z"
+    },
+    "dlg.ugarit.belet.refused": {
+      "hash": "da3c090b727cd4b9",
+      "reason": "M9 arcs now start at the resolution beat; the director keeps a presented beat current until its scene ends.",
+      "updatedAt": "2026-12-02T00:25:21.081Z"
+    },
+    "dlg.ugarit.belet.settled": {
+      "hash": "da3c090b727cd4b9",
+      "reason": "M9 arcs now start at the resolution beat; the director keeps a presented beat current until its scene ends.",
+      "updatedAt": "2026-12-02T00:25:21.081Z"
+    },
+    "dlg.ugarit.hannu.arc": {
+      "hash": "14cd577ca13bb292",
+      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
+      "updatedAt": "2026-12-06T23:07:54.161Z"
+    },
+    "dlg.ugarit.hannu.refused": {
+      "hash": "65a40ebc986e88ec",
+      "reason": "M9 arcs now start at the resolution beat; the director keeps a presented beat current until its scene ends.",
+      "updatedAt": "2026-12-02T00:25:21.081Z"
+    },
+    "dlg.ugarit.hannu.settled": {
+      "hash": "65a40ebc986e88ec",
+      "reason": "M9 arcs now start at the resolution beat; the director keeps a presented beat current until its scene ends.",
+      "updatedAt": "2026-12-02T00:25:21.081Z"
+    },
+    "dlg.ugarit.sibtu.arc": {
+      "hash": "3bc418a88e7b7357",
+      "reason": "The Act I thread rewrite (a separate workstream) moved the bag-refusal flag into dlg.act1.dying-man and split the Sibtu arc into ask/refused/settled scenes. Re-locked to the current content; road danger (ADR-0099) is untouched.",
+      "updatedAt": "2026-12-13T03:56:25.792Z"
+    },
+    "dlg.ugarit.sibtu.refused": {
+      "hash": "755504bfd19c626e",
+      "reason": "M9 arcs now start at the resolution beat; the director keeps a presented beat current until its scene ends.",
+      "updatedAt": "2026-12-02T00:25:21.081Z"
+    },
+    "dlg.ugarit.sibtu.settled": {
+      "hash": "97ca925cf4e327e2",
+      "reason": "The Act I thread rewrite (a separate workstream) moved the bag-refusal flag into dlg.act1.dying-man and split the Sibtu arc into ask/refused/settled scenes. Re-locked to the current content; road danger (ADR-0099) is untouched.",
+      "updatedAt": "2026-12-13T03:56:25.792Z"
+    },
+    "dlg.emar.belessunu.temple": {
+      "hash": "d3745235a14420f8",
+      "reason": "Retagged nine return-scene closing acknowledgements from help/bargain to reveal because they record nothing, split the shared quiet closing into one per variant, and added a closing beat to the opening's second aim node.",
+      "updatedAt": "2026-12-08T23:00:49.083Z"
+    },
+    "dlg.emar.dagan-belu.gate": {
+      "hash": "e627e0c79097653f",
+      "reason": "Retagged nine return-scene closing acknowledgements from help/bargain to reveal because they record nothing, split the shared quiet closing into one per variant, and added a closing beat to the opening's second aim node.",
+      "updatedAt": "2026-12-08T23:00:49.083Z"
+    },
+    "dlg.emar.shaggar-abu.market": {
+      "hash": "f6bc6929bdc50e19",
+      "reason": "The road gains three rare encounters (a courier passing on the road, a dying courier whose tablet becomes a contract, a drowned merchant's load that can be looted), and the tablet is delivered to the Emar market; no new effect kind.",
+      "updatedAt": "2026-12-12T05:30:34.066Z"
+    },
+    "dlg.byblos.nebet.again": {
+      "hash": "4ecda22d18ee0c34",
+      "reason": "Retagged nine return-scene closing acknowledgements from help/bargain to reveal because they record nothing, split the shared quiet closing into one per variant, and added a closing beat to the opening's second aim node.",
+      "updatedAt": "2026-12-08T23:00:49.083Z"
+    },
+    "dlg.hattusa.kupanta.again": {
+      "hash": "5a95fdc1ae0d609e",
+      "reason": "Retagged nine return-scene closing acknowledgements from help/bargain to reveal because they record nothing, split the shared quiet closing into one per variant, and added a closing beat to the opening's second aim node.",
+      "updatedAt": "2026-12-08T23:00:49.083Z"
+    },
+    "dlg.kadesh.ahat-milku.again": {
+      "hash": "30458ed635d7bb12",
+      "reason": "Retagged nine return-scene closing acknowledgements from help/bargain to reveal because they record nothing, split the shared quiet closing into one per variant, and added a closing beat to the opening's second aim node.",
+      "updatedAt": "2026-12-08T23:00:49.083Z"
+    },
+    "dlg.knossos.kore.again": {
+      "hash": "35b767ab8584b688",
+      "reason": "Retagged nine return-scene closing acknowledgements from help/bargain to reveal because they record nothing, split the shared quiet closing into one per variant, and added a closing beat to the opening's second aim node.",
+      "updatedAt": "2026-12-08T23:00:49.083Z"
+    },
+    "dlg.mycena.klymenos.again": {
+      "hash": "379f41433ff1588e",
+      "reason": "Retagged nine return-scene closing acknowledgements from help/bargain to reveal because they record nothing, split the shared quiet closing into one per variant, and added a closing beat to the opening's second aim node.",
+      "updatedAt": "2026-12-08T23:00:49.083Z"
+    },
+    "dlg.pylos.echephron.again": {
+      "hash": "826aa5d395f982f1",
+      "reason": "Retagged nine return-scene closing acknowledgements from help/bargain to reveal because they record nothing, split the shared quiet closing into one per variant, and added a closing beat to the opening's second aim node.",
+      "updatedAt": "2026-12-08T23:00:49.083Z"
+    },
+    "dlg.rhodes.iason.again": {
+      "hash": "181394bb51767bcc",
+      "reason": "Retagged nine return-scene closing acknowledgements from help/bargain to reveal because they record nothing, split the shared quiet closing into one per variant, and added a closing beat to the opening's second aim node.",
+      "updatedAt": "2026-12-08T23:00:49.083Z"
+    },
+    "dlg.journey.exhaustion": {
+      "hash": "8eaccc4632616522",
+      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
+      "updatedAt": "2026-12-06T15:41:32.608Z"
+    },
+    "dlg.road.ambush": {
+      "hash": "838e38d9c8289596",
+      "reason": "Ambient road violence follows the road's danger (ADR-0099): the two thread-free ambush scenes join the inland decks, and a lawless road's extra beat is drawn from violence and wildlife.",
+      "updatedAt": "2026-12-13T03:26:59.190Z"
+    },
+    "dlg.road.cargo": {
+      "hash": "1887cbe31530f74d",
+      "reason": "Act I round-2: added order-safe errand and inland answers, branch-specific road outcomes, and provisioning-aware travel rest; no new effect kind.",
+      "updatedAt": "2026-12-08T01:39:40.840Z"
+    },
+    "dlg.road.enforcer": {
+      "hash": "4b9af727704d7d61",
+      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
+      "updatedAt": "2026-12-06T15:41:32.608Z"
+    },
+    "dlg.road.faction-boat.enforcer-galley": {
+      "hash": "d5543b0d6000ef86",
+      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
+      "updatedAt": "2026-12-06T15:41:32.608Z"
+    },
+    "dlg.road.faction-boat.tribute-hull": {
+      "hash": "30c80798d540f36f",
+      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
+      "updatedAt": "2026-12-06T15:41:32.608Z"
+    },
+    "dlg.road.faction-boat.war-boat": {
+      "hash": "a52bbc21ad82b6d2",
+      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
+      "updatedAt": "2026-12-06T15:41:32.608Z"
+    },
+    "dlg.road.patrol.approach-search": {
+      "hash": "0c1984a71b84526d",
+      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
+      "updatedAt": "2026-12-06T15:41:32.608Z"
+    },
+    "dlg.road.patrol.coast-hail": {
+      "hash": "c343e4cc238d8b67",
+      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
+      "updatedAt": "2026-12-06T15:41:32.608Z"
+    },
+    "dlg.road.patrol.river-warden": {
+      "hash": "e155fbe6c814d2b8",
+      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
+      "updatedAt": "2026-12-06T15:41:32.608Z"
+    },
+    "dlg.road.people": {
+      "hash": "56c02721f00a0380",
+      "reason": "The road gains three rare encounters (a courier passing on the road, a dying courier whose tablet becomes a contract, a drowned merchant's load that can be looted), and the tablet is delivered to the Emar market; no new effect kind.",
+      "updatedAt": "2026-12-12T05:30:34.066Z"
+    },
+    "dlg.road.quiet": {
+      "hash": "1e6c3801d78b1591",
+      "reason": "Retagged nine return-scene closing acknowledgements from help/bargain to reveal because they record nothing, split the shared quiet closing into one per variant, and added a closing beat to the opening's second aim node.",
+      "updatedAt": "2026-12-08T23:00:49.083Z"
+    },
+    "dlg.road.sea-help.boat-in-distress": {
+      "hash": "8ee2f485b1b5539c",
+      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
+      "updatedAt": "2026-12-06T15:41:32.608Z"
+    },
+    "dlg.road.sea-help.leaking-hull": {
+      "hash": "60b5b229b93ac7eb",
+      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
+      "updatedAt": "2026-12-06T15:41:32.608Z"
+    },
+    "dlg.road.sea-help.man-overboard": {
+      "hash": "61dd41e7e765011f",
+      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
+      "updatedAt": "2026-12-06T15:41:32.608Z"
+    },
+    "dlg.road.toll": {
+      "hash": "529ba792463c6961",
+      "reason": "dlg.road.toll gained an answer-gate node so the clerk's answer to the fee question is its own beat (authored 2026-12-12); the fee, the boy and the clerk still read the same.",
+      "updatedAt": "2026-12-12T04:44:54.777Z"
+    },
+    "dlg.road.water": {
+      "hash": "ffaa1d940f643bd4",
+      "reason": "R9 and R10 from the 2026-12-13 browser pass: the road departure's bread now gives the pack 2 food, and the dry well's shepherd's track can be taken for a day's water",
+      "updatedAt": "2026-12-13T16:02:45.522Z"
+    },
+    "dlg.road.weather": {
+      "hash": "4bf17df597fd848e",
+      "reason": "Split the shared wreckage, weather and people closings one per variant, and added a reviewed-repeat list for re-asked answers; no new effect kind.",
+      "updatedAt": "2026-12-08T23:14:07.510Z"
+    },
+    "dlg.road.wreckage": {
+      "hash": "c989ba3cc0646a2d",
+      "reason": "M9q repairs: wreckage endings split, Sibtu's now-offer, Kinyras' nine, Tiro's days, the landfall exit, regional weather, and the Knossos and Mycenae gates.",
+      "updatedAt": "2026-12-14T02:50:01.016Z"
+    },
+    "dlg.emar.temple-count.refused": {
+      "hash": "e914495b529353e8",
+      "reason": "Act I story pass: wire the escort, palace letter and yard copper errands and their handovers, record the quiet night, gate the names codex, and correct American spelling in player copy; no new effect kind, region or currency.",
+      "updatedAt": "2026-12-06T18:00:50.294Z"
+    },
+    "dlg.emar.temple-count.settled": {
+      "hash": "a401ad606cf3627d",
+      "reason": "Act I story pass: wire the escort, palace letter and yard copper errands and their handovers, record the quiet night, gate the names codex, and correct American spelling in player copy; no new effect kind, region or currency.",
+      "updatedAt": "2026-12-06T18:00:50.294Z"
+    },
+    "dlg.emar.temple-count": {
+      "hash": "38a58b8587ac8400",
+      "reason": "Added the Act I curtain and moved the Emar refusal to the opening choice; no new effect kind, region or currency.",
+      "updatedAt": "2026-12-07T13:38:39.684Z"
+    },
+    "dlg.ugarit.shipti-brother": {
+      "hash": "7798c6ac4f85b5ac",
+      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
+      "updatedAt": "2026-12-06T23:07:54.161Z"
+    },
+    "dlg.act1.curtain": {
+      "hash": "0a3ef81d210e4ed0",
+      "reason": "The Act I curtain no longer offers the epilogue power, and a road conflict now pauses and resumes the crossing (ADR-0082, ADR-0083).",
+      "updatedAt": "2026-12-10T02:21:10.940Z"
+    },
+    "dlg.knossos.arrival": {
+      "hash": "dee2f778a4e0687e",
+      "reason": "Act I round-2 closeout: the arrival choices now grant their authored facts instead of terminal flags; the new closing paragraphs add no mechanics.",
+      "updatedAt": "2026-12-08T03:31:13.138Z"
+    },
+    "dlg.pylos.arrival": {
+      "hash": "811551021be21898",
+      "reason": "Act I round-2 closeout: the arrival choices now grant their authored facts instead of terminal flags; the new closing paragraphs add no mechanics.",
+      "updatedAt": "2026-12-08T03:31:13.138Z"
+    },
+    "dlg.rhodes.arrival": {
+      "hash": "a2d117c72e6b6731",
+      "reason": "Act I round-2 closeout: the arrival choices now grant their authored facts instead of terminal flags; the new closing paragraphs add no mechanics.",
+      "updatedAt": "2026-12-08T03:31:13.138Z"
+    },
+    "dlg.road.merchant": {
+      "hash": "b159749a2dccc147",
+      "reason": "the mule train now offers a copper errand and Emar settles it",
+      "updatedAt": "2026-12-10T19:17:13.037Z"
+    },
+    "dlg.road.departure": {
+      "hash": "2f3e21dfaa3c0764",
+      "reason": "Routes may name a departureVariant so two short sea crossings do not share an opening (M9q-T14).",
+      "updatedAt": "2026-12-14T03:00:17.745Z"
+    },
+    "dlg.act1.bag": {
+      "hash": "b738ec556ddcac4b",
+      "reason": "Act I main thread content landed: dialogues, events, characters and places",
+      "updatedAt": "2026-12-12T16:00:34.763Z"
+    },
+    "dlg.act1.borrowed-life": {
+      "hash": "65e7fa614c7f6c7a",
+      "reason": "Act I main thread content landed: dialogues, events, characters and places",
+      "updatedAt": "2026-12-12T16:00:34.763Z"
+    },
+    "dlg.act1.door": {
+      "hash": "eb73ab9cd74ce504",
+      "reason": "Act I main thread content landed: dialogues, events, characters and places",
+      "updatedAt": "2026-12-12T16:00:34.763Z"
+    },
+    "dlg.act1.dying-man": {
+      "hash": "6914ac52a41e942a",
+      "reason": "M9q repairs: the landfall exit keeps the bag schedule without the two-day cost.",
+      "updatedAt": "2026-12-14T02:52:44.638Z"
+    },
+    "dlg.act1.naming": {
+      "hash": "cfbbfe5005bd0910",
+      "reason": "Act I main thread content landed: dialogues, events, characters and places",
+      "updatedAt": "2026-12-12T16:00:34.763Z"
+    },
+    "dlg.act1.season": {
+      "hash": "6e74b1ac8dc3716e",
+      "reason": "Act I main thread content landed: dialogues, events, characters and places",
+      "updatedAt": "2026-12-12T16:00:34.763Z"
+    },
+    "dlg.carchemish.zida.gate": {
+      "hash": "b344f3c6cf523bd1",
+      "reason": "Carchemish adds two new dialogue graphs; the mechanics are the shipped choice, flag and journal effects",
+      "updatedAt": "2026-12-12T19:30:19.366Z"
+    },
+    "dlg.carchemish.tiwata.landing": {
+      "hash": "affdaca1a0cd395d",
+      "reason": "A contract definition may carry repeatable: true (ADR-0103): acceptance clears the closed record so a repeatable job can be signed again, and three land escorts use it. Failure sets the traveller missing instead of returning them home.",
+      "updatedAt": "2026-12-14T01:05:01.056Z"
+    },
+    "dlg.carchemish.register.stop": {
+      "hash": "38308222faf0cdae",
+      "reason": "the register hub's second choice is tagged deflect, not probe, so the node is no longer an all-probe interview and prose:lint is clean",
+      "updatedAt": "2026-12-13T00:51:16.473Z"
+    },
+    "dlg.carchemish.register.end": {
+      "hash": "b47368082b3b0b1e",
+      "reason": "the register closes in one scene whose entry picks the ending node, so two ending files became one",
+      "updatedAt": "2026-12-12T22:19:02.120Z"
     }
   }
 }

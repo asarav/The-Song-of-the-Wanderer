@@ -6,17 +6,24 @@
   "start": "shelves",
   "nodes": {
     "shelves": {
-      "text": "The new archive smells of straw and dust. Yada has one basket open on the table and a clay tag in his hand, and he holds the tag at arm's length as if the light were the problem. \"Read this,\" he says. \"The steward's mark is on it, and my eyes are tired.\"",
+      "text": "The new archive smells of straw and dust. Yada has one basket open on the table and a clay tag in his hand, and he holds the tag at arm's length and squints. \"Read this,\" he says. \"The steward's mark is on it, and my eyes are tired.\"",
       "beatArt": ["art.ugarit.archive"],
       "choices": [
         {
           "text": "Read the two names aloud.",
           "effects": [
-            { "relationship": { "character": "char.ugarit.yada", "dimension": "trust", "delta": 1 } }
+            {
+              "relationship": {
+                "character": "char.ugarit.yada",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
           ],
           "next": "truth",
           "id": "read-it-truly",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You read the two names aloud."
         },
         {
           "text": "Say the light is too poor to read by.",
@@ -37,7 +44,7 @@
       "beatArt": ["art.ugarit.yada"],
       "choices": [
         {
-          "text": "Ask about the basket from the north.",
+          "text": "Ask about the tied basket on the shelf.",
           "next": "north",
           "id": "ask-about-the-north",
           "intent": "probe"
@@ -83,6 +90,12 @@
           "next": "kept-tag",
           "id": "let-him-keep-it",
           "intent": "deflect"
+        },
+        {
+          "text": "Ask about another basket.",
+          "next": "shelves",
+          "id": "ask-about-another-basket",
+          "intent": "probe"
         }
       ]
     },
@@ -129,11 +142,16 @@
         {
           "text": "Go home.",
           "effects": [
-            { "journal": { "entry": "journal.slice.archive-baskets" } }
+            {
+              "journal": {
+                "entry": "journal.slice.archive-baskets"
+              }
+            }
           ],
           "next": null,
           "id": "go-home",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You go home."
         }
       ]
     }

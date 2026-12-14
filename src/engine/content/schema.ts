@@ -8,6 +8,21 @@
 
 import { z } from 'zod'
 
+import { ConflictDefSchema } from '../conflict'
+import { WildPlaceEntitySchema } from '../wild/schema'
+import { HonorEntrySchema } from '../honor/schema'
+import { CollapseEntitySchema } from '../collapse/schema'
+import { CrimeSchema } from '../crime/schema'
+import { EpiloguePowerSchema } from '../power/schema'
+
+export type { EpiloguePowerEntity } from '../power/schema'
+
+export type { CollapseEntity } from '../collapse/schema'
+
+export type { HonorEntry } from '../honor/schema'
+
+export type { WildPlaceEntity } from '../wild/schema'
+
 import { conditionSchema } from '../dsl'
 import { effectSchema, TREATMENT_TAGS } from '../dsl'
 import { tryParseDate } from '../time'
@@ -155,11 +170,7 @@ export const ReligionSchema = z
     festivals: z.array(z.string().min(1)).optional(),
     sacredPlaces: z.array(z.string().min(1)).optional(),
     clergy: z
-      .array(
-        z
-          .object({ role: z.string().min(1), who: z.string().min(1).optional() })
-          .strict(),
-      )
+      .array(z.object({ role: z.string().min(1), who: z.string().min(1).optional() }).strict())
       .optional(),
     texts: z.array(z.string().min(1)).optional(),
     taboos: z.array(LabeledNoteSchema).optional(),
@@ -259,9 +270,7 @@ export const LanguageSchema = z
     /** Living among speakers; the cap is the whole lifetime allowance per language. */
     learning: z
       .object({
-        exposure: z
-          .object({ xpPerDay: z.int().min(0), cap: z.int().min(0) })
-          .strict(),
+        exposure: z.object({ xpPerDay: z.int().min(0), cap: z.int().min(0) }).strict(),
       })
       .strict()
       .optional(),
@@ -272,9 +281,7 @@ export const LanguageSchema = z
 const factionDimension = z.int().min(-5).max(5)
 
 /** A named authored statement: an ideology, a goal, a resource, a symbol or a ritual. */
-const factionStatement = z
-  .object({ id: z.string().min(1), text: z.string().min(1) })
-  .strict()
+const factionStatement = z.object({ id: z.string().min(1), text: z.string().min(1) }).strict()
 
 export const FactionRankSchema = z
   .object({
@@ -377,6 +384,16 @@ export const RegionSchema = z
     economy: z.string().min(1).optional(),
     destinations: z.array(z.string()).optional(),
     routes: z.array(z.string()).optional(),
+    /** Geographic window for the regional sketch; the same projection as the world map. */
+    geoBounds: z
+      .object({
+        west: z.number().min(-180).max(180),
+        south: z.number().min(-90).max(90),
+        east: z.number().min(-180).max(180),
+        north: z.number().min(-90).max(90),
+      })
+      .strict()
+      .optional(),
     /** Schematic map centre and radius, 0–100. Presentation data, not geography. */
     mapPosition: z
       .object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100) })
@@ -385,6 +402,15 @@ export const RegionSchema = z
     mapRadius: z.number().min(1).max(50).optional(),
     /** Schematic ridges, rivers and border lines. Presentation data, not geography. */
     mapFeatures: z.array(MapFeatureSchema).optional(),
+    /**
+     * How much order this region keeps and how much of it is dangerous country, 0–1 each
+     * (ADR-0098). A garrisoned heartland reads high law and low wild; a mountain march reads
+     * the reverse. Provenance for the numbers lives on the region itself.
+     */
+    danger: z
+      .object({ law: z.number().min(0).max(1), wild: z.number().min(0).max(1) })
+      .strict()
+      .optional(),
   })
   .strict()
 
@@ -407,8 +433,9 @@ export const EraSchema = z
 /**
  * A season is a band of the year, not a mood. The five Mediterranean seasons in
  * `docs/design/05-the-world-in-1230.md` §2 are one authored table; other regions author
- * their own. A season may move prices and road risk, and may carry its own weather copy,
- * which is presentation chosen deterministically from the seed and the day.
+ * their own. A season may move prices and road risk, and may carry its own weather pool.
+ * Weather is chosen deterministically from the seed, the day and the region, and an entry
+ * may carry a modest authored effect on prices, road risk or sea crossings.
  */
 export const SeasonSchema = z
   .object({
@@ -422,9 +449,42 @@ export const SeasonSchema = z
     marketMultiplier: z.number().min(0.5).max(2).optional(),
     /** Added to a road's hazard chance while the season is active. */
     riskDelta: z.int().min(-20).max(20).optional(),
-    /** Deterministic weather flavour. Copy only; never saved and never a rule. */
+    /**
+     * Deterministic weather. Chosen from seed, day and region; never saved. An entry's
+     * weight is its relative share of the season's pool, not a percentage, and its
+     * effects are small authored rules rather than a simulation.
+     */
     weather: z
-      .array(z.object({ id: z.string().min(1), text: z.string().min(1) }).strict())
+      .array(
+        z
+          .object({
+            id: z.string().min(1),
+            text: z.string().min(1),
+            kind: z.enum([
+              'sun',
+              'cloud',
+              'rain',
+              'storm',
+              'wind',
+              'heat',
+              'cold',
+              'fire',
+              'earthquake',
+              'fog',
+            ]),
+            /** Relative share of the season's weather; omitted means one. */
+            weight: z.int().min(1).max(1000).optional(),
+            /** Restrict this weather to these regions; omitted means everywhere. */
+            regions: z.array(z.string()).min(1).optional(),
+            /** Multiplied into market prices while this weather lasts. */
+            marketMultiplier: z.number().min(0.5).max(2).optional(),
+            /** Added to a road's hazard chance while this weather lasts. */
+            riskDelta: z.int().min(-20).max(20).optional(),
+            /** A severe storm closes sea crossings for the day. */
+            blocksSea: z.boolean().optional(),
+          })
+          .strict(),
+      )
       .optional(),
   })
   .strict()
@@ -554,7 +614,9 @@ export const RumorSchema = z
  * tier; `afterDays` defers the same change instead of applying it now.
  */
 export const PropagationSchema = z.union([
-  z.object({ to: z.literal('regionPhase'), region: z.string().min(1), phase: z.string().min(1) }).strict(),
+  z
+    .object({ to: z.literal('regionPhase'), region: z.string().min(1), phase: z.string().min(1) })
+    .strict(),
   z
     .object({
       to: z.literal('destinationState'),
@@ -601,7 +663,12 @@ export const PropagationSchema = z.union([
     })
     .strict(),
   z
-    .object({ to: z.literal('characterArc'), character: z.string().min(1), arc: z.string().min(1), beat: z.string().min(1) })
+    .object({
+      to: z.literal('characterArc'),
+      character: z.string().min(1),
+      arc: z.string().min(1),
+      beat: z.string().min(1),
+    })
     .strict(),
   z
     .object({
@@ -621,7 +688,9 @@ export const PropagationSchema = z.union([
       afterDays: z.int().min(0).optional(),
     })
     .strict(),
-  z.object({ to: z.literal('schedule'), event: z.string().min(1), inDays: z.int().min(0) }).strict(),
+  z
+    .object({ to: z.literal('schedule'), event: z.string().min(1), inDays: z.int().min(0) })
+    .strict(),
   z
     .object({
       to: z.literal('rumor'),
@@ -679,14 +748,7 @@ export const PLACE_ACTIONS = ['trade', 'passage'] as const
 export const PlaceActionSchema = z.enum(PLACE_ACTIONS)
 
 /** What a gate controls. A gate refuses; it never resolves a conflict (ADR-0027). */
-export const GATE_KINDS = [
-  'audience',
-  'market',
-  'toll',
-  'passage',
-  'lodging',
-  'checkpoint',
-] as const
+export const GATE_KINDS = ['audience', 'market', 'toll', 'passage', 'lodging'] as const
 
 /**
  * One authored access rule on a place or a route. `when` is a condition like any other,
@@ -739,12 +801,89 @@ export const PlaceSchema = z
   })
   .strict()
 
+export const HOSTILITY_KINDS = [
+  'violence',
+  'authority',
+  'wildlife',
+  'hardship',
+  'people',
+  'quiet',
+] as const
+
+export type HostilityKind = (typeof HOSTILITY_KINDS)[number]
+
 export const EncounterEntrySchema = z
   .object({
     event: z.string().min(1),
     weight: z.number().min(0),
+    /**
+     * What sort of trouble this entry adds to the road (ADR-0098). Omitted means the event's
+     * own archetype decides; `violence`, `authority` and `wildlife` entries are reweighted by
+     * the road's danger, and the rest keep their authored weight.
+     */
+    kind: z.enum(HOSTILITY_KINDS).optional(),
   })
   .strict()
+
+const PlanPointSchema = z
+  .object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100) })
+  .strict()
+
+/**
+ * A town's own plan, authored rather than generated: the features that identify it from
+ * the air. The wall, the citadel inside it, the streets from the centre, the mole that
+ * makes it a harbor. The quarter sketch draws the plan; a seeded hand may vary the
+ * country around it, never the backbone (`docs/design/local-plans.md`).
+ *
+ * Coordinates are the same 0–100 quarter space as a place's `mapPosition`, so a plan and
+ * its buildings sit where the author put them.
+ */
+export const LocalPlanSchema = z
+  .object({
+    /** One line naming what makes this town this town; it stands in the map's caption. */
+    note: z.string().min(1),
+    /** The wall line, closed by the drawing. */
+    wall: z.array(PlanPointSchema).min(3),
+    /** The citadel, upper town or palace enclosure inside the wall. */
+    citadel: z.array(PlanPointSchema).min(3).optional(),
+    /** A mole, quay or breakwater at the water. */
+    mole: z.array(PlanPointSchema).min(2).optional(),
+    /** Main streets out from the centre; each is a line, not a road net. */
+    streets: z.array(z.array(PlanPointSchema).min(2)).optional(),
+    /** Wall towers to draw; the drawing spaces them along the wall. */
+    towers: z.int().min(4).max(20).optional(),
+  })
+  .strict()
+export type LocalPlan = z.infer<typeof LocalPlanSchema>
+
+/**
+ * Water on the local sketch. `shape` is a closed outline in sketch units, drawn smooth:
+ * a sea against the coast, a river through the quarter, or a lake. Presentation only.
+ */
+export const LocalWaterSchema = z
+  .object({
+    kind: z.enum(['sea', 'river', 'lake']),
+    name: z.string().min(1),
+    shape: z
+      .array(z.object({ x: z.number().min(0).max(150), y: z.number().min(0).max(100) }).strict())
+      .min(3),
+  })
+  .strict()
+
+/**
+ * The public water a traveller can reach at a stop, or an explicit dry marker.
+ *
+ * `localMap.water` is drawing, not access: a sea is not a drinking source and a river on
+ * the sketch does not say whether a stranger may fill a skin. Access is declared here, so
+ * a stop can be dry without the engine guessing from its picture.
+ */
+export const WaterAccessSchema = z.discriminatedUnion('kind', [
+  z
+    .object({ kind: z.enum(['river', 'well', 'spring', 'coast']), name: z.string().min(1) })
+    .strict(),
+  z.object({ kind: z.literal('dry'), note: z.string().min(1) }).strict(),
+])
+export type WaterAccess = z.infer<typeof WaterAccessSchema>
 
 /**
  * One destination's content in one region phase. A destination without phase states keeps
@@ -775,11 +914,18 @@ export const DestinationPhaseStateSchema = z
   })
   .strict()
 
+export const SETTLEMENT_SIZES = ['large', 'small'] as const
+
 export const DestinationSchema = z
   .object({
     ...envelope,
     name: z.string().min(1),
     kind: z.enum(['city', 'port', 'village', 'shrine', 'camp', 'ruin', 'quarter']),
+    /**
+     * Authored settlement size. Only `large` keeps a resident caravan; this is a fact
+     * about the place, not a privilege inherited from its kind (ADR-0076).
+     */
+    size: z.enum(SETTLEMENT_SIZES),
     /** Exploratory illustration ID (`docs/ASSETS.md` §3). Presentation only. */
     art: z.string().min(1).optional(),
     region: z.string().min(1),
@@ -793,11 +939,28 @@ export const DestinationSchema = z
      * prices and the traveller's money stay in weighed silver (ADR-0009, ADR-0035).
      */
     currency: z.string().optional(),
+    /** The destination's real position, used to project its map mark. */
+    geo: z
+      .object({ lon: z.number().min(-180).max(180), lat: z.number().min(-90).max(90) })
+      .strict()
+      .optional(),
     /** Schematic map position, 0–100 on each axis. Presentation data, not geography. */
     mapPosition: z
       .object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100) })
       .strict()
       .optional(),
+    /**
+     * The water a person standing here would name. A port needs a sea; a river landing or
+     * ford needs its river. Omitted only for a place with no water in its quarter.
+     */
+    localMap: z.object({ water: LocalWaterSchema }).strict().optional(),
+    /**
+     * The town's plan, drawn by the quarter sketch whether or not it has water: walls,
+     * citadel, streets and mole in the same 0–100 space as its places.
+     */
+    localPlan: LocalPlanSchema.optional(),
+    /** The water a traveller may actually reach here. Required: no stop is silently dry. */
+    waterAccess: WaterAccessSchema,
     institutions: z.array(z.string()).optional(),
     cast: z.array(z.string()),
     places: z.array(PlaceSchema),
@@ -807,6 +970,8 @@ export const DestinationSchema = z
      */
     day: z
       .object({
+        /** The place in daylight, when the hero plate is the road in. */
+        art: z.string().min(1).optional(),
         events: z.array(EncounterEntrySchema),
       })
       .strict()
@@ -858,17 +1023,34 @@ export const DestinationSchema = z
   })
   .strict()
 
+export const SupplyCostSchema = z
+  .object({
+    food: z.int().min(0),
+    water: z.int().min(0),
+  })
+  .strict()
+
 export const TravelModeSchema = z
   .object({
     id: z.string().min(1),
     name: z.string().min(1),
     days: z.int().min(1),
+    /**
+     * Leagues a day at this mode's own pace. With the route's distance it sets the
+     * crossing's length, so a horse or a faster method gives fewer legs.
+     */
+    pace: z.number().positive().max(100).optional(),
     baseCost: z.int().min(0),
     capacity: z.int().min(1),
-    /** The stamina one departure costs. Omitted means a gentle mode. */
+    /** The health one departure costs. Omitted means a gentle mode. */
     exertion: z.int().min(0).optional(),
-    /** Grain the passage eats before it begins. Omitted means none. */
-    provisions: z.int().min(0).optional(),
+    /** Days of Food and Water one leg of this mode costs, from content. */
+    supplies: SupplyCostSchema.optional(),
+    /**
+     * Who keeps the food and water. A carrier's boat feeds its passengers; an own
+     * pace or own caravan spends the traveller's day-counts. Omitted means self.
+     */
+    suppliedBy: z.enum(['self', 'carrier']).optional(),
     /** Added to the route's hazard chance for this way of travelling. */
     hazardModifier: z.int().min(-50).max(50).optional(),
     description: z.string().min(1),
@@ -882,6 +1064,8 @@ export const RouteSegmentSchema = z
     name: z.string().min(1),
     kind: z.enum(['coast', 'open-water', 'approach', 'road', 'river', 'pass']),
     days: z.int().min(1).optional(),
+    /** What this leg asks from the day-counts; omitted falls back to the mode. */
+    supplies: SupplyCostSchema.optional(),
     notes: z.string().min(1).optional(),
   })
   .strict()
@@ -891,7 +1075,12 @@ export const RouteWaypointSchema = z
   .object({
     id: z.string().min(1),
     name: z.string().min(1),
-    kind: z.enum(['anchorage', 'shrine', 'ford', 'pass', 'camp', 'ruin', 'calm', 'checkpoint']),
+    kind: z.enum(['anchorage', 'shrine', 'ford', 'pass', 'camp', 'ruin', 'calm']),
+    /** Optional real position, used to place the stop on the route map. */
+    geo: z
+      .object({ lon: z.number().min(-180).max(180), lat: z.number().min(-90).max(90) })
+      .strict()
+      .optional(),
     afterDays: z.int().min(1),
     description: z.string().min(1),
     event: z.string().min(1).optional(),
@@ -933,6 +1122,8 @@ export const RouteServiceSchema = z
     name: z.string().min(1),
     /** One of the route's travel modes. The service cannot invent a way to cross. */
     mode: z.string().min(1),
+    /** The end this departure leaves from. Omitted means either end of the corridor. */
+    origin: z.string().min(1).optional(),
     owner: z.object({ kind: z.enum(['faction', 'character']), id: z.string().min(1) }).strict(),
     /** Minas of cargo this departure will take. Never more than the mode's hold. */
     capacity: z.int().min(1),
@@ -955,6 +1146,12 @@ export const RouteServiceSchema = z
       .optional(),
     /** Authored access to this arrangement; omitted means open to every traveller. */
     availableWhen: conditionSchema.optional(),
+    /**
+     * A visiting merchant's caravan. A small settlement offers it only while
+     * `availableWhen` holds; a settlement authored `size: "large"` may keep a resident
+     * caravan. Ships are not subject to this rule.
+     */
+    passing: z.boolean().optional(),
     /** Shown when the arrangement is not open to this traveller. */
     unavailableNote: z.string().min(1).optional(),
     description: z.string().min(1).optional(),
@@ -968,24 +1165,28 @@ export const RouteSchema = z
     kind: z.enum(['sea', 'river', 'road', 'pass', 'canyon', 'desert', 'steppe', 'coastal']),
     from: z.string().min(1),
     to: z.string().min(1),
+    /** The authored crossing in leagues; days are derived from pace, never written. */
+    distance: z.number().positive().max(10000).optional(),
     segments: z.array(RouteSegmentSchema).min(1).optional(),
     waypoints: z.array(RouteWaypointSchema).optional(),
     risk: z.enum(ROUTE_RISKS).optional(),
     modes: z.array(TravelModeSchema).min(1),
     /** Authored scheduled passages; a route with none is taken whenever it is open. */
     services: z.array(RouteServiceSchema).optional(),
-    /** What the traveller must satisfy before departure. */
-    requirements: conditionSchema.optional(),
     /** Authored closure rule, evaluated when the route is read. */
     closedWhen: conditionSchema.optional(),
     encounters: z.array(EncounterEntrySchema),
     encountersPerJourney: z.object({ min: z.int().min(0), max: z.int().min(0) }).strict(),
-    /** Shown when a traveller does not satisfy `requirements`. */
-    requirementsNote: z.string().optional(),
-    /** Authored checkpoints and tolls. A shut gate explains itself in its own note. */
+    /** Authored gates and tolls. A shut gate explains itself in its own note. */
     gates: z.array(GateSchema).optional(),
     /** Shown when the route is closed. */
     closureNote: z.string().optional(),
+    /**
+     * The `variant` of the setting-out beat this crossing opens with. Omitted means the pool
+     * chooses by band and ground, which drew the same beat for every short crossing
+     * (M9q-T14, 2026-12-14).
+     */
+    departureVariant: z.string().min(1).optional(),
     /** The scene shown if exertion leaves the traveller with nothing in reserve. */
     exhaustionDialogue: z.string().min(1).optional(),
     /** A road's own chance of trouble, resolved once per journey. */
@@ -1175,18 +1376,10 @@ export const RegionalEconomySchema = z
 
 // --- contracts ------------------------------------------------------------
 
-export const CONTRACT_KINDS = [
-  'delivery',
-  'procurement',
-  'escort',
-  'letter',
-  'find-buyer',
-] as const
+export const CONTRACT_KINDS = ['delivery', 'procurement', 'escort', 'letter', 'find-buyer'] as const
 export type ContractKind = (typeof CONTRACT_KINDS)[number]
 
-const ContractGoodsSchema = z
-  .object({ item: z.string().min(1), quantity: z.int().min(1) })
-  .strict()
+const ContractGoodsSchema = z.object({ item: z.string().min(1), quantity: z.int().min(1) }).strict()
 
 export const ContractTermsSchema = z
   .object({
@@ -1203,6 +1396,19 @@ const contractBase = {
   name: z.string().min(1),
   issuer: FactionPartySchema,
   summary: z.string().min(1),
+  /**
+   * Days from acceptance after which an open contract fails (ADR-0054). Not every
+   * contract has one; without it only the deadline prices a broken promise.
+   */
+  pointOfNoReturnDays: z.int().min(1).max(365).optional(),
+  /** How the contract comes out of the collapse (ADR-0056). */
+  postCollapseFate: z.enum(['kept', 'lost', 'changed']).optional(),
+  /**
+   * A repeatable job may be signed again once its record is closed: acceptance clears the
+   * closed record, so the ledger keeps one row per job rather than a history (ADR-0103).
+   * Only a job whose reason survives its own ending should carry it.
+   */
+  repeatable: z.boolean().optional(),
   terms: z.array(ContractTermsSchema).min(1),
   onAccept: z.array(effectSchema).max(20).optional(),
   onComplete: z.array(effectSchema).max(20).optional(),
@@ -1274,14 +1480,17 @@ export const ContractSchema = z.discriminatedUnion('kind', [
 export type ContractTerms = z.infer<typeof ContractTermsSchema>
 export type ContractDef = z.infer<typeof ContractSchema>
 
-export const AFFLICTION_KINDS = [
-  'thirst',
-  'hunger',
-  'wound',
-  'fever',
-  'poison',
-  'curse',
-] as const
+export const ConflictEntitySchema = ConflictDefSchema.extend({
+  pack: z.string().min(1).optional(),
+  contentVersion: z.int().min(0).optional(),
+  tags: z.array(z.string()).optional(),
+  provenance: ProvenanceSchema,
+  art: z.string().min(1).optional(),
+}).strict()
+
+export type ConflictEntity = z.infer<typeof ConflictEntitySchema>
+
+export const AFFLICTION_KINDS = ['thirst', 'hunger', 'wound', 'fever', 'poison', 'curse'] as const
 
 /**
  * A lasting condition on the traveller, not a meter. It is cured by an authored tag:
@@ -1367,10 +1576,7 @@ export const AllegianceSchema = z
  * What a person is known for, by region, faction and social stratum. A key is a region id,
  * a faction id, or `stratum:<name>`; the value is a coarse band, not a score to grind.
  */
-export const CharacterFameSchema = z.record(
-  z.string(),
-  z.int().min(-5).max(5),
-)
+export const CharacterFameSchema = z.record(z.string(), z.int().min(-5).max(5))
 
 /** Values, prejudices and a grievance: the part of a person that decides what is wrong. */
 export const WorldviewSchema = z
@@ -1561,6 +1767,10 @@ export const FamilySchema = z
 export const STORYLET_POOLS = ['arrival', 'market', 'harbor', 'road', 'temple', 'evening'] as const
 export type StoryletPool = (typeof STORYLET_POOLS)[number]
 
+/** The ground a road encounter can be drawn on, one per authored leg kind. */
+export const TRAVEL_GROUNDS = ['road', 'river', 'pass', 'coast', 'open-water', 'approach'] as const
+export type TravelGround = (typeof TRAVEL_GROUNDS)[number]
+
 /** Effects a storylet may never carry: they belong to arcs and the world's own history. */
 export const STORYLET_FORBIDDEN_EFFECTS = [
   'destinationState',
@@ -1680,7 +1890,23 @@ export const EventSchema = z
     cooldownDays: z.int().min(0).optional(),
     /** Which storylet pool this event belongs to; required for `kind: "storylet"`. */
     pool: z.enum(STORYLET_POOLS).optional(),
+    /**
+     * Generated travel: the archetype this event is one variant of, the variant's own
+     * name, the ground it may be drawn on, and whether it needs a patrol's pressure or
+     * an authored thread. The route deck names variants; the generator groups them by
+     * archetype so a leg draws from a deck rather than a flat table.
+     */
+    archetype: z.string().min(1).optional(),
+    variant: z.string().min(1).optional(),
+    ground: z.array(z.enum(TRAVEL_GROUNDS)).min(1).optional(),
+    placement: z.enum(['patrol', 'scripted']).optional(),
+    /** The dialogue node a variant opens on; defaults to the dialogue's own start. */
+    sceneNode: z.string().min(1).optional(),
     scene: z.string().optional(),
+    /** A scene event stages where it happens. It fires only from that place. */
+    place: z.string().min(1).optional(),
+    /** Why a scene must stage `anywhere`; the reader is shown no empty theatre. */
+    placeReason: z.string().min(1).optional(),
     cast: z.array(z.string()).optional(),
     effects: z.array(effectSchema),
     /** The closed propagation vocabulary. Ordered, applied breadth-first. */
@@ -1716,6 +1942,39 @@ export const EventSchema = z
     } else if (event.pool) {
       ctx.addIssue({ code: 'custom', path: ['pool'], message: 'only a storylet names a pool' })
     }
+    const travel = Boolean(
+      event.archetype || event.variant || event.ground || event.placement || event.sceneNode,
+    )
+    if (travel) {
+      if (event.pool !== 'road') {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['pool'],
+          message: 'a generated road encounter must name the road pool',
+        })
+      }
+      if (!event.archetype || !event.variant || !event.ground) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['archetype'],
+          message: 'a road variant names its archetype, its variant and its ground',
+        })
+      }
+      if (event.placement && !event.archetype) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['placement'],
+          message: 'a patrol or a scripted encounter belongs to an archetype',
+        })
+      }
+      if (event.sceneNode && !event.scene) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['sceneNode'],
+          message: 'a scene node without a scene names nowhere to stand',
+        })
+      }
+    }
   })
 
 /**
@@ -1745,7 +2004,11 @@ export const AmbientObservationSchema = z
   .superRefine((entry, ctx) => {
     const beats = splitBeats(entry.text).length
     if (beats > 2) {
-      ctx.addIssue({ code: 'custom', message: 'ambient copy may have at most two beats', path: ['text'] })
+      ctx.addIssue({
+        code: 'custom',
+        message: 'ambient copy may have at most two beats',
+        path: ['text'],
+      })
     }
     if (entry.beatArt.length !== beats) {
       ctx.addIssue({
@@ -1884,6 +2147,8 @@ export const DialogueChoiceSchema = z
     text: z.string().min(1),
     conditions: conditionSchema.optional(),
     effects: z.array(effectSchema).optional(),
+    /** What the world visibly does with the answer, once the scene closes. */
+    outcome: z.string().min(1).optional(),
     /** `null` or omitted ends the conversation. */
     next: z.string().nullable().optional(),
     /** Optional journal entry added when the choice is taken. */
@@ -1906,6 +2171,11 @@ export const DialogueNodeSchema = z
     choices: z.array(DialogueChoiceSchema),
     /** Another graph to enter when the choices resolve. */
     nextDialogue: z.string().optional(),
+    /**
+     * A probe-only node may close the scene instead of returning to its hub, but it has
+     * to say so. `model:check` refuses a dead end that is neither.
+     */
+    ending: z.boolean().optional(),
     /**
      * Under a counsel hub: the authored gate or promise thread this node answers. The
      * declaration lives with the prose, so coverage is read from the graph rather than
@@ -2068,7 +2338,10 @@ export const BeatSchema = z
     title: z.string().min(1).optional(),
     scene: z.string().min(1),
     conditions: conditionSchema.optional(),
-    window: z.object({ from: z.string().min(1), to: z.string().optional() }).strict().optional(),
+    window: z
+      .object({ from: z.string().min(1), to: z.string().optional() })
+      .strict()
+      .optional(),
     priority: z.int().optional(),
     optional: z.boolean().optional(),
     once: z.boolean().optional(),
@@ -2220,6 +2493,12 @@ export const ENTITY_SCHEMAS = {
   currencies: CurrencySchema,
   economies: RegionalEconomySchema,
   contracts: ContractSchema,
+  conflicts: ConflictEntitySchema,
+  wilds: WildPlaceEntitySchema,
+  honors: HonorEntrySchema,
+  collapses: CollapseEntitySchema,
+  epiloguePowers: EpiloguePowerSchema,
+  crimes: CrimeSchema,
   afflictions: AfflictionSchema,
   characters: CharacterSchema,
   events: EventSchema,
@@ -2257,6 +2536,7 @@ export type AnyEntity =
   | CurrencyDef
   | RegionalEconomyDef
   | ContractDef
+  | ConflictEntity
   | AfflictionDef
   | CharacterDef
   | EventDef

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
+import { conflictMoveOrder } from '../src/engine/conflict'
 import type { ContentIndex } from '../src/engine/content'
 import { reduce, type Command } from '../src/engine/kernel'
 import { PERSONAS, runLongRun } from '../src/engine/qa'
@@ -17,7 +18,7 @@ function travelState(index: ContentIndex): GameState {
     day: 0,
     location: 'dest.ugarit',
     money: 100,
-    stamina: 8,
+    health: 8,
     capacity: 20,
     knownDestinations: ['dest.ugarit', 'dest.emar'],
     knownRoutes: ['route.ugarit-emar'],
@@ -39,7 +40,30 @@ function travelState(index: ContentIndex): GameState {
   expect(travelled.rejected).toBeUndefined()
   state = travelled.state
 
-  for (let guard = 0; guard < 40; guard += 1) {
+  // A road conflict pauses the crossing (ADR-0082), so this helper resolves it the way
+  // a player does before it answers the scenes after it.
+  for (let guard = 0; guard < 60; guard += 1) {
+    const conflict = state.narrative.conflict
+    if (conflict) {
+      if (conflict.ended) {
+        const left = reduce(state, { type: 'leaveConflict' }, index)
+        if (left.rejected) break
+        state = left.state
+        continue
+      }
+      const def = index.conflicts.get(conflict.encounter)
+      if (!def) break
+      let next: GameState | null = null
+      for (const move of conflictMoveOrder(state, def, state.narrative.wild?.place ?? null)) {
+        const attempt = reduce(state, { type: 'conflictMove', move }, index)
+        if (attempt.rejected) continue
+        next = attempt.state
+        break
+      }
+      if (!next) break
+      state = next
+      continue
+    }
     if (!state.narrative.pending) break
     const pending = state.narrative.pending
     const dialogue = index.dialogues.get(pending.dialogue)
@@ -60,7 +84,9 @@ function travelState(index: ContentIndex): GameState {
 }
 
 function roundTrip(state: GameState): GameState {
-  const loaded = deserialize(JSON.parse(JSON.stringify(serialize(state, { savedAt: SAVE_AT }))) as unknown)
+  const loaded = deserialize(
+    JSON.parse(JSON.stringify(serialize(state, { savedAt: SAVE_AT }))) as unknown,
+  )
   if (!loaded.ok) throw new Error(loaded.error.message)
   return loaded.state
 }
@@ -91,7 +117,9 @@ describe('continuity v2 on the general model', () => {
     }
 
     const loaded = roundTrip(state)
-    expect(loaded.knowledge.entries.some((entry) => entry.fact === 'amnit.buys-copper-on-the-island')).toBe(true)
+    expect(
+      loaded.knowledge.entries.some((entry) => entry.fact === 'amnit.buys-copper-on-the-island'),
+    ).toBe(true)
     expect(loaded.knowledge.objects['obj.ugarit.hannu-letter']).toBeDefined()
     expect(loaded.world.objects).toContainEqual({
       id: 'obj.ugarit.hannu-letter',
@@ -113,6 +141,8 @@ describe('continuity v2 on the general model', () => {
       arrivesAt: 13,
       slots: [],
       nextSlot: 0,
+      legs: [],
+      leg: 0,
     }
     state.world.objects.push({ id: 'obj.ugarit.hannu-letter', holder: { kind: 'player' } })
     state.world.objects.push({ id: 'obj.ugarit.hannu-letter', location: 'dest.ugarit' })
@@ -135,7 +165,11 @@ describe('continuity v2 on the general model', () => {
 describe('personas and long run', () => {
   it('author three policies that choose differently on the same opening', async () => {
     const index = await loadContent()
-    const state = createInitialState({ seed: 'persona-opening', location: 'dest.ugarit', money: 40 })
+    const state = createInitialState({
+      seed: 'persona-opening',
+      location: 'dest.ugarit',
+      money: 40,
+    })
     const choices = Object.values(PERSONAS).map((persona) => ({
       id: persona.id,
       opening: persona.opening(state, index),
@@ -167,7 +201,9 @@ describe('personas and long run', () => {
     const expected = { 'destination.dest.ugarit.name': 'Ugarit' }
     expect(localeProblems(expected, expected)).toEqual([])
     expect(localeProblems(expected, {})).toEqual(['missing key destination.dest.ugarit.name'])
-    expect(localeProblems(expected, { ...expected, 'extra.key': 'x' })).toEqual(['extra key extra.key'])
+    expect(localeProblems(expected, { ...expected, 'extra.key': 'x' })).toEqual([
+      'extra key extra.key',
+    ])
     expect(localeProblems(expected, { 'destination.dest.ugarit.name': 'Ugarit ' })).toEqual([
       'text differs at destination.dest.ugarit.name',
     ])

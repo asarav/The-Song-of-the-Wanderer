@@ -23,7 +23,7 @@ type SaveFile = {
   saveVersion: number
   engineVersion: string
   contentVersions: Record<PackId, number>
-  savedAt: string              // informational only
+  savedAt: string // informational only
   state: GameState
 }
 ```
@@ -32,7 +32,13 @@ type SaveFile = {
 
 ```ts
 GameState = {
-  meta, calendar, world, player, knowledge, narrative, rng
+  meta,
+  calendar,
+  world,
+  player,
+  knowledge,
+  narrative,
+  rng,
 }
 ```
 
@@ -89,13 +95,13 @@ stored.
 
 ## Common mistakes
 
-| Symptom | Fix |
-|---|---|
-| Save grows every patch | A derived value is being stored |
-| Migration fails only in production | Fixture does not match the real old shape |
-| Unknown field ignored | Validation is too loose |
-| Save size too large | Store deltas, not full region state |
-| Replay differs after load | RNG stream or scheduled event was not persisted |
+| Symptom                                    | Fix                                                                            |
+| ------------------------------------------ | ------------------------------------------------------------------------------ |
+| Save grows every patch                     | A derived value is being stored                                                |
+| Migration fails only in production         | Fixture does not match the real old shape                                      |
+| Unknown field ignored                      | Validation is too loose                                                        |
+| Save size too large                        | Store deltas, not full region state                                            |
+| Replay differs after load                  | RNG stream or scheduled event was not persisted                                |
 | Content patch changes an in-progress story | Protect authored events with facts and event history, not cached display state |
 
 ## Checklist

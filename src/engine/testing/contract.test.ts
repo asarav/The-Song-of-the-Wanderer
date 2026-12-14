@@ -40,6 +40,7 @@ const crossing: Scenario = {
   commands: [
     { type: 'buy', item: 'good.grain', quantity: 2 },
     { type: 'travel', route: 'route.ugarit-cyprus', mode: 'mode.open' },
+    { kind: 'resolveTravel' },
   ],
   assert: [
     { path: 'player.location', equals: 'dest.cyprus' },
@@ -78,13 +79,19 @@ const arrival: Scenario = {
 
 describe('scenario runner public surface', () => {
   it('publishes both registries and the trace helpers', () => {
-    expect(Object.keys(SCENARIO_ACTIONS)).toEqual(['save'])
+    expect(Object.keys(SCENARIO_ACTIONS)).toEqual([
+      'save',
+      'presentArcScene',
+      'resolveTravel',
+      'runDirector',
+    ])
     expect(Object.keys(ASSERTION_MATCHERS).sort()).toEqual([
       'contains',
       'count',
       'equals',
       'length',
       'noRepeatPerDay',
+      'notContains',
       'order',
     ])
     expect(typeof formatTrace).toBe('function')
@@ -137,7 +144,9 @@ describe('scenario runner public surface', () => {
     expect(result.failures).toEqual([
       { path: 'accepted', step: 0, message: 'expected false, found true' },
     ])
-    expect(formatTrace(result)).toContain('scenario contract.test.failing (seed "contract-001") — FAILED')
+    expect(formatTrace(result)).toContain(
+      'scenario contract.test.failing (seed "contract-001") — FAILED',
+    )
   })
 
   it('opens a state the runner would build, for comparison', () => {

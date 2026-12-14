@@ -19,6 +19,7 @@
   "tags": ["archive", "night"],
   "cast": ["char.ugarit.yada"],
   "scene": "dlg.ugarit.archive.lamp",
+  "place": "act.ugarit.archive",
   "effects": [],
   "provenance": {
     "confidence": "fictional",

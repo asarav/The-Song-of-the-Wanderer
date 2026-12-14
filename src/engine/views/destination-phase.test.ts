@@ -45,7 +45,10 @@ describe('phase states', () => {
     const view = deriveDestination(state(), 'dest.ugarit', index)
 
     expect(view?.intro).toBe(index.destinations.get('dest.ugarit')?.intro)
-    expect(view?.places.map((place) => place.id)).toEqual(['act.ugarit.market', 'act.ugarit.harbour'])
+    expect(view?.places.map((place) => place.id)).toEqual([
+      'act.ugarit.market',
+      'act.ugarit.harbour',
+    ])
   })
 
   it('has no view at all for a destination its region phase does not have', () => {
@@ -60,6 +63,9 @@ describe('phase states', () => {
 
     // No authored state for the override, so the flat fields are the fallback.
     const view = deriveDestination(at, 'dest.ugarit', index)
-    expect(view?.places.map((place) => place.id)).toEqual(['act.ugarit.market', 'act.ugarit.harbour'])
+    expect(view?.places.map((place) => place.id)).toEqual([
+      'act.ugarit.market',
+      'act.ugarit.harbour',
+    ])
   })
 })

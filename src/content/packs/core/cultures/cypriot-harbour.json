@@ -8,7 +8,12 @@
     "elements": ["ada", "kiny", "shipt", "kinyr"],
     "theophoric": ["ada", "shipt"],
     "pattern": "A short name of the household or the workshop, with the divine element carried in a few families only; the island writes fewer names than the coast does.",
-    "exceptions": []
+    "exceptions": [
+      {
+        "character": "char.cyprus.pygmalion",
+        "reason": "A fictional smith whose name comes from Cypriot legend rather than the harbor's household stock; the character's provenance records it as invented, so it is excused here instead of being added to the stock."
+      }
+    ]
   },
   "address": [
     {
@@ -56,7 +61,7 @@
   "hospitality": [
     {
       "id": "hospitality.cyprus.fire",
-      "text": "A traveller is given the fire and a place to sleep before the household asks what he is carrying."
+      "text": "A traveler is given the fire and a place to sleep before the household asks what he is carrying."
     },
     {
       "id": "hospitality.cyprus.leave",
@@ -66,7 +71,7 @@
   "taboos": [
     {
       "id": "taboo.cyprus.furnace",
-      "text": "A stranger does not touch the furnace mouth; the smith's word for the metal is not spoken while the slag is running."
+      "text": "A stranger keeps his hands off the furnace mouth; the smith keeps his word for the metal back while the slag is running."
     },
     {
       "id": "taboo.cyprus.shrine",

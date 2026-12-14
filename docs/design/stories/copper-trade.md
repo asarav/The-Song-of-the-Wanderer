@@ -17,6 +17,10 @@ The story is about honesty as a negotiating position: Kinyras will not cheat the
 he will not forgive a man who charms him. The player should learn that in this yard a fair
 price is a number you can repeat.
 
+## Human want and values
+
+Kinyras wants a count that stays true after he has said it, and he will not cheat a man even when cheating would be believed. The value is honesty held as a position, not preached as a virtue.
+
 ## Reader
 
 Copper is the island's export and the yard's whole argument. The story must teach that

@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.ugarit.yada.lesson
+dialogue: { { dialogue } }
 ---
 
 # dlg.ugarit.yada.lesson — conversation card

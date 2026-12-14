@@ -3,7 +3,7 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "name": "Hannu's sealed letter",
-  "description": "A clay tablet the length of your hand, facedown under a lump of clay pressed over its cord. The seal is Ugarit's; the hand is cramped, as if written quickly.",
+  "description": "A clay tablet the length of your hand, facedown under a lump of clay pressed over its cord. The seal is Ugarit's; the hand is cramped. He wrote quickly.",
   "kind": "writing",
   "holder": {
     "kind": "character",

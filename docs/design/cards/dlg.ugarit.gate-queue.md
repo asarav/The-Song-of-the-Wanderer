@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.ugarit.gate-queue
+dialogue: { { dialogue } }
 ---
 
 # dlg.ugarit.gate-queue — conversation card

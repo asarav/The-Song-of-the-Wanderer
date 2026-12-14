@@ -15,7 +15,10 @@
     "knownRoutes": ["route.ugarit-cyprus"],
     "knownDestinations": ["dest.ugarit"],
     "inventory": [],
-    "stamina": 8
+    "health": 8,
+    "flags": {
+      "act1.seen.dying-man": true
+    }
   },
   "commands": [
     {
@@ -80,76 +83,17 @@
       "mode": "mode.open"
     },
     {
-      "type": "chooseChoice",
-      "choiceId": "say-the-word-back",
-      "dialogue": "dlg.travel.harbour-talk",
-      "node": "bow"
+      "kind": "resolveTravel"
     },
     {
-      "type": "chooseChoice",
-      "choiceId": "keep-the-four-words",
-      "dialogue": "dlg.travel.harbour-talk",
-      "node": "word"
+      "type": "provision",
+      "supply": "food",
+      "quantity": 1
     },
     {
-      "type": "chooseChoice",
-      "choiceId": "watch-the-water",
-      "dialogue": "dlg.travel.harbour-talk",
-      "node": "kept"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "drink-and-give-thanks",
-      "dialogue": "dlg.travel.rescue-caravan",
-      "node": "dust"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "stay-until-the-light",
-      "dialogue": "dlg.travel.quiet-night",
-      "node": "night"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "go-below-as-the",
-      "dialogue": "dlg.travel.quiet-night",
-      "node": "watched"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "fill-every-skin-at",
-      "dialogue": "dlg.travel.spring",
-      "node": "seep"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "push-off-with-the",
-      "dialogue": "dlg.travel.spring",
-      "node": "watered"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "say-nothing-and-let",
-      "dialogue": "dlg.travel.checkpoint",
-      "node": "hail"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "count-what-is-left",
-      "dialogue": "dlg.travel.checkpoint",
-      "node": "settled"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "in-a-small-boat",
-      "dialogue": "dlg.cyprus.arrival",
-      "node": "door"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "not-at-that-price",
-      "dialogue": "dlg.cyprus.arrival",
-      "node": "room"
+      "type": "provision",
+      "supply": "water",
+      "quantity": 1
     },
     {
       "type": "rest",
@@ -208,6 +152,12 @@
       "node": "done"
     },
     {
+      "type": "chooseChoice",
+      "choiceId": "take-the-thanks",
+      "dialogue": "dlg.cyprus.amnit.ledger-settled",
+      "node": "force-after"
+    },
+    {
       "type": "advanceTime",
       "days": 1
     },
@@ -224,16 +174,6 @@
       "node": "smoke"
     },
     {
-      "type": "advanceTime",
-      "days": 1
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "take-the-thanks",
-      "dialogue": "dlg.cyprus.amnit.ledger-settled",
-      "node": "force-after"
-    },
-    {
       "type": "buy",
       "item": "good.grain",
       "quantity": 6
@@ -249,32 +189,21 @@
       "mode": "mode.coastal"
     },
     {
-      "type": "resolveEncounter",
-      "choice": 0
+      "kind": "resolveTravel"
     },
     {
-      "type": "resolveEncounter",
-      "choice": 0
+      "type": "provision",
+      "supply": "food",
+      "quantity": 1
     },
     {
-      "type": "resolveEncounter",
-      "choice": 1
-    },
-    {
-      "type": "resolveEncounter",
-      "choice": 0
-    },
-    {
-      "type": "resolveEncounter",
-      "choice": 1
-    },
-    {
-      "type": "resolveEncounter",
-      "choice": 0
+      "type": "provision",
+      "supply": "water",
+      "quantity": 1
     },
     {
       "type": "rest",
-      "days": 3
+      "days": 1
     },
     {
       "type": "book",
@@ -287,20 +216,7 @@
       "mode": "mode.coastal"
     },
     {
-      "type": "resolveEncounter",
-      "choice": 0
-    },
-    {
-      "type": "resolveEncounter",
-      "choice": 0
-    },
-    {
-      "type": "resolveEncounter",
-      "choice": 1
-    },
-    {
-      "type": "resolveEncounter",
-      "choice": 0
+      "kind": "resolveTravel"
     },
     {
       "type": "book",
@@ -311,6 +227,19 @@
       "type": "travel",
       "route": "route.cyprus-byblos",
       "mode": "mode.coastal"
+    },
+    {
+      "kind": "resolveTravel"
+    },
+    {
+      "type": "provision",
+      "supply": "food",
+      "quantity": 1
+    },
+    {
+      "type": "provision",
+      "supply": "water",
+      "quantity": 1
     },
     {
       "type": "rest",
@@ -327,6 +256,19 @@
       "mode": "mode.caravan"
     },
     {
+      "kind": "resolveTravel"
+    },
+    {
+      "type": "provision",
+      "supply": "food",
+      "quantity": 1
+    },
+    {
+      "type": "provision",
+      "supply": "water",
+      "quantity": 1
+    },
+    {
       "type": "rest",
       "days": 1
     },
@@ -334,6 +276,24 @@
       "type": "buy",
       "item": "good.grain",
       "quantity": 4
+    },
+    {
+      "type": "provision",
+      "supply": "food",
+      "quantity": 2
+    },
+    {
+      "type": "provision",
+      "supply": "water",
+      "quantity": 2
+    },
+    {
+      "type": "rest",
+      "days": 1
+    },
+    {
+      "type": "rest",
+      "days": 1
     },
     {
       "type": "book",
@@ -346,13 +306,21 @@
       "mode": "mode.caravan"
     },
     {
-      "type": "rest",
-      "days": 1
+      "kind": "resolveTravel"
     },
     {
-      "type": "buy",
-      "item": "good.grain",
-      "quantity": 6
+      "type": "provision",
+      "supply": "food",
+      "quantity": 2
+    },
+    {
+      "type": "provision",
+      "supply": "water",
+      "quantity": 2
+    },
+    {
+      "type": "rest",
+      "days": 3
     },
     {
       "type": "book",
@@ -363,6 +331,19 @@
       "type": "travel",
       "route": "route.hattusa-rhodes",
       "mode": "mode.road-sea"
+    },
+    {
+      "kind": "resolveTravel"
+    },
+    {
+      "type": "provision",
+      "supply": "food",
+      "quantity": 1
+    },
+    {
+      "type": "provision",
+      "supply": "water",
+      "quantity": 1
     },
     {
       "type": "rest",
@@ -379,6 +360,19 @@
       "mode": "mode.coastal"
     },
     {
+      "kind": "resolveTravel"
+    },
+    {
+      "type": "provision",
+      "supply": "food",
+      "quantity": 1
+    },
+    {
+      "type": "provision",
+      "supply": "water",
+      "quantity": 1
+    },
+    {
       "type": "rest",
       "days": 1
     },
@@ -391,6 +385,19 @@
       "type": "travel",
       "route": "route.knossos-pylos",
       "mode": "mode.coastal"
+    },
+    {
+      "kind": "resolveTravel"
+    },
+    {
+      "type": "provision",
+      "supply": "food",
+      "quantity": 1
+    },
+    {
+      "type": "provision",
+      "supply": "water",
+      "quantity": 1
     },
     {
       "type": "rest",
@@ -407,8 +414,24 @@
       "mode": "mode.caravan"
     },
     {
-      "type": "rest",
-      "days": 1
+      "kind": "resolveTravel"
+    },
+    {
+      "type": "provision",
+      "supply": "food",
+      "quantity": 1
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "name-what-you-carry",
+      "dialogue": "dlg.act1.curtain",
+      "node": "gate"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-down-to-the-harbor",
+      "dialogue": "dlg.act1.curtain",
+      "node": "kept"
     }
   ],
   "assert": [
@@ -493,7 +516,7 @@
       "path": "",
       "noRepeatPerDay": {
         "event": "ArcAdvanced",
-        "key": "arc"
+        "key": "beat"
       }
     },
     {
@@ -551,6 +574,26 @@
           "beat": "settled"
         }
       ]
+    },
+    {
+      "path": "knowledge.journalEntries",
+      "contains": "journal.slice.byblos-arrival"
+    },
+    {
+      "path": "knowledge.journalEntries",
+      "contains": "journal.slice.rhodes-arrival"
+    },
+    {
+      "path": "knowledge.journalEntries",
+      "contains": "journal.slice.knossos-arrival"
+    },
+    {
+      "path": "knowledge.journalEntries",
+      "contains": "journal.slice.pylos-arrival"
+    },
+    {
+      "path": "knowledge.journalEntries",
+      "notContains": "journal.slice.mystery"
     }
   ],
   "newGame": true

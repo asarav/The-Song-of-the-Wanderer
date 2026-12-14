@@ -2,8 +2,18 @@
   "id": "culture.synthetic.expanse",
   "name": "The Salt Expanse (test fixture)",
   "notes": "A deliberately invented culture used only to prove that the general model loads a region unlike the Levant. It is not canon and no player route reaches it.",
-  "hospitality": [{ "id": "salt-share", "text": "A guest is given salt before food, and the salt is not counted." }],
-  "law": [{ "id": "ledger-law", "text": "A debt is read aloud at the assembly before it can be called due." }],
+  "hospitality": [
+    {
+      "id": "salt-share",
+      "text": "A guest is given salt before food, and the salt is not counted."
+    }
+  ],
+  "law": [
+    {
+      "id": "ledger-law",
+      "text": "A debt is read aloud at the assembly before it can be called due."
+    }
+  ],
   "provenance": {
     "confidence": "fictional",
     "sources": [],

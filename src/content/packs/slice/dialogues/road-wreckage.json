@@ -1,0 +1,287 @@
+{
+  "id": "dlg.road.wreckage",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "start": "broken-hull",
+  "nodes": {
+    "broken-hull": {
+      "text": "A hull lies against the rocks with its side stove in. The sea goes in and out of it without hurry. There is no one on the deck and no boat near. A crate is wedged in the gap, still tied. The master brings the boat close enough to look and no closer.",
+      "beatArt": ["art.travel.wreckage"],
+      "choices": [
+        {
+          "text": "Go aboard.",
+          "effects": [
+            {
+              "flag": "boarded.wreck"
+            },
+            {
+              "health": -1
+            }
+          ],
+          "next": "after-broken",
+          "id": "broken-hull-go-aboard",
+          "intent": "cost",
+          "outcome": "You cross the wet boards and come back with salt in your mouth and nothing in your hands."
+        },
+        {
+          "text": "Call out across the water.",
+          "effects": [
+            {
+              "flag": "called.wreck"
+            }
+          ],
+          "next": "after-broken",
+          "id": "broken-hull-call-out",
+          "intent": "probe",
+          "outcome": "Your voice goes out over the water and comes back without an answer."
+        }
+      ]
+    },
+    "floating-cargo": {
+      "text": "Bales of goods float ahead of the boat, still lashed two by two. The ropes are good and the knots were tied by hand. There is no ship in sight. The master watches them and waits for you to say something.",
+      "beatArt": ["art.travel.two-boats"],
+      "choices": [
+        {
+          "text": "Take a bale aboard.",
+          "effects": [
+            {
+              "flag": "took.bale"
+            },
+            {
+              "knowledge": {
+                "fact": "cyprus.copper-by-weight",
+                "source": "witnessed",
+                "reliability": 0.7
+              }
+            }
+          ],
+          "next": "after-cargo-took",
+          "id": "floating-cargo-take-bale",
+          "intent": "bargain",
+          "outcome": "You take a bale, and the crew make room for it without being asked."
+        },
+        {
+          "text": "Leave them and keep the boat light.",
+          "effects": [
+            {
+              "flag": "left.bales"
+            }
+          ],
+          "next": "after-cargo-left",
+          "id": "floating-cargo-leave-bales",
+          "intent": "refuse",
+          "outcome": "You leave the bales where they float, and the master nods once."
+        }
+      ]
+    },
+    "lost-oar": {
+      "text": "An oar comes past the bow, blade up, turning slowly. It is a good oar, and there is a name cut into the loom. The master leaves the oar where it floats. The crew look at it and then at the water behind it. The boat has oars enough.",
+      "beatArt": ["art.travel.fishing-hull"],
+      "choices": [
+        {
+          "text": "Take the oar.",
+          "effects": [
+            {
+              "flag": "took.oar"
+            }
+          ],
+          "next": "after-oar-took",
+          "id": "lost-oar-take-oar",
+          "intent": "probe",
+          "outcome": "You take the oar and read the name twice before you stow it."
+        },
+        {
+          "text": "Let it pass.",
+          "effects": [
+            {
+              "flag": "let.oar.pass"
+            }
+          ],
+          "next": "after-oar-left",
+          "id": "lost-oar-let-pass",
+          "intent": "refuse",
+          "outcome": "You let it turn away, and the name stays with you longer than the wood would."
+        }
+      ]
+    },
+    "after-broken": {
+      "text": "The wreck stays against the rocks and the boat goes on. The master marks the place on his board and keeps it to himself.",
+      "beatArt": ["art.travel.wreckage"],
+      "choices": [
+        {
+          "text": "Go back to your place.",
+          "next": null,
+          "id": "wreckage-back-place-broken",
+          "intent": "reveal"
+        }
+      ]
+    },
+    "dying-courier": {
+      "text": "A raft has come in against the rocks, and a man is lying on it with one arm over the side. He is still breathing. There is a sealed tablet under his belt with the cord still on it, and a paddle lying across his legs, unused.\n\nWhen you come close he opens his eyes and says the name of the man the tablet is for, twice, in case you are the kind of person who forgets.",
+      "beatArt": ["art.travel.wreckage", "art.travel.passenger"],
+      "choices": [
+        {
+          "text": "Take the tablet and swear to carry it.",
+          "next": null,
+          "id": "dying-courier-take-tablet",
+          "intent": "help",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.road.courier-tablet"
+              }
+            },
+            {
+              "deed": {
+                "id": "deed.courier-promise",
+                "kind": "helped",
+                "subject": "the tablet on the raft",
+                "witnesses": []
+              }
+            }
+          ],
+          "outcome": "He lets go of the cord and closes his eyes. The tablet is heavier in your hand than it was under his belt."
+        },
+        {
+          "text": "Sit with him until he stops.",
+          "next": null,
+          "id": "dying-courier-sit",
+          "intent": "cost",
+          "effects": [
+            {
+              "advanceTime": {
+                "days": 1
+              }
+            },
+            {
+              "deed": {
+                "id": "deed.courier-watched",
+                "kind": "preserved",
+                "subject": "the courier on the raft",
+                "witnesses": []
+              }
+            }
+          ],
+          "outcome": "The crew wait and say nothing about the day it costs them. By evening the raft is only a raft, and the tablet goes into the water with him."
+        },
+        {
+          "text": "Leave him and keep the boat on its course.",
+          "next": null,
+          "id": "dying-courier-leave",
+          "intent": "refuse",
+          "outcome": "You tell the master to keep the boat off the rocks. The man on the raft lets you go."
+        }
+      ]
+    },
+    "dead-merchant": {
+      "text": "The tide has gone out of the cove and left what it was carrying: four bales of cloth, one jar still whole, and a rope running from the bales into the shallows.\n\nThe rope ends at a man face down in the water with his hand still on it. The gulls have been at him. Nobody has been here before you, or the bales would be gone.",
+      "beatArt": ["art.travel.cargo-lashing", "art.travel.wet-rope"],
+      "choices": [
+        {
+          "text": "Cut the bales loose and take them.",
+          "next": null,
+          "id": "dead-merchant-take-bales",
+          "intent": "bargain",
+          "effects": [
+            {
+              "items": {
+                "item": "good.textile",
+                "quantity": 1
+              }
+            },
+            {
+              "deed": {
+                "id": "deed.looted-drowned-merchant",
+                "kind": "stole",
+                "subject": "good.textile",
+                "witnesses": []
+              }
+            }
+          ],
+          "outcome": "The cloth comes away wet and heavy. You keep your eyes on the cloth while you do it."
+        },
+        {
+          "text": "Cover him with a bale and leave the load.",
+          "next": null,
+          "id": "dead-merchant-cover-him",
+          "intent": "help",
+          "effects": [
+            {
+              "deed": {
+                "id": "deed.covered-the-drowned",
+                "kind": "preserved",
+                "subject": "the drowned merchant",
+                "witnesses": []
+              }
+            }
+          ],
+          "outcome": "You roll one bale over him and weight it with stones. The rest stays where the water put it."
+        },
+        {
+          "text": "Leave the cove as you found it.",
+          "next": null,
+          "id": "dead-merchant-leave",
+          "intent": "deflect",
+          "outcome": "You go back to the boat and say nothing about the cove. The crew leave you alone."
+        }
+      ]
+    },
+    "after-cargo-took": {
+      "text": "The bale comes over the gunwale and sits between your knees, wet and heavier than it looks. The crew make room for it and say nothing about what is inside. The master marks it on his board with one stroke.",
+      "beatArt": ["art.travel.two-boats"],
+      "choices": [
+        {
+          "text": "Sit by the bale and keep it dry.",
+          "next": null,
+          "id": "wreckage-back-place-cargo-took",
+          "intent": "reveal",
+          "outcome": "You keep an arm over the bale until the boat reaches the next harbor."
+        }
+      ]
+    },
+    "after-cargo-left": {
+      "text": "The bales fall behind, two by two, until the water takes them. The crew work the boat and leave you alone with it.",
+      "beatArt": ["art.travel.two-boats"],
+      "choices": [
+        {
+          "text": "Go back to your place.",
+          "next": null,
+          "id": "wreckage-back-place-cargo-left",
+          "intent": "reveal",
+          "outcome": "You find your place at the bench and watch the water go by."
+        }
+      ]
+    },
+    "after-oar-took": {
+      "text": "The oar comes aboard blade first and the boat leans until the crew shift for it. You read the name cut into the loom twice before you stow it under the bench. The master sees you do it and says nothing.",
+      "beatArt": ["art.travel.fishing-hull"],
+      "choices": [
+        {
+          "text": "Keep the oar where you can reach it.",
+          "next": null,
+          "id": "wreckage-back-place-oar-took",
+          "intent": "reveal",
+          "outcome": "The oar stays beside your bench, and the name on it stays with you."
+        }
+      ]
+    },
+    "after-oar-left": {
+      "text": "The oar turns past the stern and is gone. The master keeps his eyes on the water and gives the crew the stroke.",
+      "beatArt": ["art.travel.fishing-hull"],
+      "choices": [
+        {
+          "text": "Go back to your place.",
+          "next": null,
+          "id": "wreckage-back-place-oar-left",
+          "intent": "reveal",
+          "outcome": "You take your seat again and the stroke goes on without you."
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "Three wreckage openings for one road archetype; invented."
+  }
+}

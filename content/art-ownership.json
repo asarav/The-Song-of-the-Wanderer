@@ -1,0 +1,548 @@
+{
+  "version": 1,
+  "generatedFrom": {
+    "catalog": "src/ui/art.ts",
+    "sceneTypes": "content/art-scene-types.json",
+    "plateCount": 331,
+    "sourceDigest": "c7ea1f49f9bab4545bef8ec3c5305b36",
+    "mappingDigest": "eb182cd675c5b20260c7ff8dac4744b9",
+    "catalogDigest": "c6a1dc1121ff90cd4c31a16d910cf1b3",
+    "derivedAt": "2026-12-14"
+  },
+  "types": {
+    "day": {
+      "label": "Outdoor daylight — streets, gates, fields, roads and open ground",
+      "count": 90,
+      "light": {
+        "direction": "NE",
+        "name": "light from the upper right",
+        "acceptedDirections": ["N", "NE", "E", "SE", "S", "W", "NW"],
+        "brightEdge": {
+          "min": 0.2174,
+          "max": 0.5132
+        },
+        "deepShadow": {
+          "min": 0.0083,
+          "max": 0.5149
+        },
+        "highlight": {
+          "min": 0.0378,
+          "max": 0.6456
+        }
+      },
+      "bands": {
+        "meanS": {
+          "min": 0.1829,
+          "max": 0.6316
+        },
+        "paintedS": {
+          "min": 0.1998,
+          "max": 0.65
+        },
+        "paintedS10": {
+          "min": 0.0308,
+          "max": 0.4527
+        },
+        "paintedS90": {
+          "min": 0.3367,
+          "max": 0.8642
+        },
+        "meanV": {
+          "min": 0.3226,
+          "max": 0.779
+        },
+        "vStd": {
+          "min": 0.1755,
+          "max": 0.3029
+        },
+        "paper": {
+          "min": 0,
+          "max": 0.2813
+        },
+        "dark": {
+          "min": 0.0083,
+          "max": 0.5149
+        },
+        "highlight": {
+          "min": 0.0378,
+          "max": 0.6456
+        },
+        "warm": {
+          "min": 0.5029,
+          "max": 0.9971
+        },
+        "cool": {
+          "min": 0,
+          "max": 0.3012
+        },
+        "balance": {
+          "min": 0.2509,
+          "max": 1
+        },
+        "paperWarm": {
+          "min": -0.0455,
+          "max": 0.0924
+        },
+        "edge": {
+          "min": 0.2174,
+          "max": 0.5132
+        }
+      },
+      "hue": {
+        "mean": [
+          0.38513740695698623, 0.507341535003846, 0.045288927097298634, 0.004761544291904182,
+          0.0020093553783581946, 0.002924606820341388, 0.036967270372771865, 0.009040526383515744,
+          0.0013990119288231986, 0.0006979562691763347, 0.0008238801578843508, 0.003607979339093963
+        ],
+        "maxJSD": 1.6946
+      }
+    },
+    "water": {
+      "label": "Water — harbors, landings, fords, boats and the sea",
+      "count": 48,
+      "light": {
+        "direction": "N",
+        "name": "light from above",
+        "acceptedDirections": ["N", "NE", "E", "SE", "W", "NW"],
+        "brightEdge": {
+          "min": 0.1451,
+          "max": 0.4973
+        },
+        "deepShadow": {
+          "min": 0.0181,
+          "max": 0.7737
+        },
+        "highlight": {
+          "min": 0,
+          "max": 0.5258
+        }
+      },
+      "bands": {
+        "meanS": {
+          "min": 0.1556,
+          "max": 0.5083
+        },
+        "paintedS": {
+          "min": 0.1556,
+          "max": 0.5083
+        },
+        "paintedS10": {
+          "min": 0.0389,
+          "max": 0.3018
+        },
+        "paintedS90": {
+          "min": 0.357,
+          "max": 0.7732
+        },
+        "meanV": {
+          "min": 0.2025,
+          "max": 0.7805
+        },
+        "vStd": {
+          "min": 0.0937,
+          "max": 0.272
+        },
+        "paper": {
+          "min": 0,
+          "max": 0.2264
+        },
+        "dark": {
+          "min": 0.0181,
+          "max": 0.7737
+        },
+        "highlight": {
+          "min": 0,
+          "max": 0.5258
+        },
+        "warm": {
+          "min": 0.187,
+          "max": 0.9909
+        },
+        "cool": {
+          "min": 0,
+          "max": 0.5085
+        },
+        "balance": {
+          "min": -0.4622,
+          "max": 1
+        },
+        "paperWarm": {
+          "min": -0.0217,
+          "max": 0.0942
+        },
+        "edge": {
+          "min": 0.1451,
+          "max": 0.4973
+        }
+      },
+      "hue": {
+        "mean": [
+          0.27444199108283024, 0.5093351672325883, 0.06875736441153758, 0.03870341764125291,
+          0.02836357302306357, 0.029342041644718205, 0.045130418386136566, 0.004954053633436271,
+          0.00018777738994152674, 0.000052341198608305955, 0.00007050464662182052,
+          0.000661349709264621
+        ],
+        "maxJSD": 2.1523
+      }
+    },
+    "interior": {
+      "label": "Interior — rooms, halls, workshops, archives and shrines",
+      "count": 115,
+      "light": {
+        "direction": "NE",
+        "name": "light from the upper right",
+        "acceptedDirections": ["N", "NE", "E", "SE", "S", "SW", "W", "NW"],
+        "brightEdge": {
+          "min": 0.1038,
+          "max": 0.534
+        },
+        "deepShadow": {
+          "min": 0.0127,
+          "max": 0.6733
+        },
+        "highlight": {
+          "min": 0.007,
+          "max": 0.5293
+        }
+      },
+      "bands": {
+        "meanS": {
+          "min": 0.1387,
+          "max": 0.7802
+        },
+        "paintedS": {
+          "min": 0.1512,
+          "max": 0.7802
+        },
+        "paintedS10": {
+          "min": 0.0168,
+          "max": 0.6159
+        },
+        "paintedS90": {
+          "min": 0.2561,
+          "max": 0.9033
+        },
+        "meanV": {
+          "min": 0.2309,
+          "max": 0.7684
+        },
+        "vStd": {
+          "min": 0.1447,
+          "max": 0.3763
+        },
+        "paper": {
+          "min": 0,
+          "max": 0.3308
+        },
+        "dark": {
+          "min": 0.0127,
+          "max": 0.6733
+        },
+        "highlight": {
+          "min": 0.007,
+          "max": 0.5293
+        },
+        "warm": {
+          "min": 0.246,
+          "max": 0.9999
+        },
+        "cool": {
+          "min": 0,
+          "max": 0.5215
+        },
+        "balance": {
+          "min": -0.3589,
+          "max": 1
+        },
+        "paperWarm": {
+          "min": -0.0747,
+          "max": 0.0899
+        },
+        "edge": {
+          "min": 0.1038,
+          "max": 0.534
+        }
+      },
+      "hue": {
+        "mean": [
+          0.4890177696403261, 0.40607759063350385, 0.018096889563927163, 0.0026296481914623742,
+          0.0021905967385872933, 0.004819628552004637, 0.034046839148821915, 0.028566729970213825,
+          0.005121046209243052, 0.001880020945106941, 0.0015280173576035718, 0.006025223049199227
+        ],
+        "maxJSD": 1.4227
+      }
+    },
+    "night": {
+      "label": "Night — the same world under dark sky or firelight",
+      "count": 4,
+      "light": {
+        "direction": "W",
+        "name": "light from the left",
+        "acceptedDirections": ["SW", "W"],
+        "brightEdge": {
+          "min": 0.0593,
+          "max": 0.2811
+        },
+        "deepShadow": {
+          "min": 0.4406,
+          "max": 0.8601
+        },
+        "highlight": {
+          "min": 0.005,
+          "max": 0.107
+        }
+      },
+      "bands": {
+        "meanS": {
+          "min": 0.3664,
+          "max": 0.692
+        },
+        "paintedS": {
+          "min": 0.3664,
+          "max": 0.6921
+        },
+        "paintedS10": {
+          "min": 0.1165,
+          "max": 0.1762
+        },
+        "paintedS90": {
+          "min": 0.5709,
+          "max": 1
+        },
+        "meanV": {
+          "min": 0.162,
+          "max": 0.3636
+        },
+        "vStd": {
+          "min": 0.1192,
+          "max": 0.22
+        },
+        "paper": {
+          "min": 0,
+          "max": 0.0003
+        },
+        "dark": {
+          "min": 0.4406,
+          "max": 0.8601
+        },
+        "highlight": {
+          "min": 0.005,
+          "max": 0.107
+        },
+        "warm": {
+          "min": 0.1593,
+          "max": 0.4686
+        },
+        "cool": {
+          "min": 0.3751,
+          "max": 0.5128
+        },
+        "balance": {
+          "min": -0.5259,
+          "max": 0.1108
+        },
+        "paperWarm": {
+          "min": -0.0559,
+          "max": 0.0527
+        },
+        "edge": {
+          "min": 0.0593,
+          "max": 0.2811
+        }
+      },
+      "hue": {
+        "mean": [
+          0.2900568737801927, 0.0656346356091637, 0.02040908021167724, 0.004167747995898967,
+          0.0036275859744420227, 0.017687710691832646, 0.2503765526918656, 0.276879040692085,
+          0.03609872554860052, 0.0066476977046551235, 0.006012518450940021, 0.022401830648646488
+        ],
+        "maxJSD": 0.2202
+      }
+    },
+    "portrait": {
+      "label": "Portrait — a single figure against a paper ground",
+      "count": 54,
+      "light": {
+        "direction": "N",
+        "name": "light from above",
+        "acceptedDirections": ["N", "NE", "E", "SE", "S", "SW", "W", "NW"],
+        "brightEdge": {
+          "min": 0.1793,
+          "max": 0.4849
+        },
+        "deepShadow": {
+          "min": 0.0023,
+          "max": 0.4486
+        },
+        "highlight": {
+          "min": 0.0226,
+          "max": 0.5145
+        }
+      },
+      "bands": {
+        "meanS": {
+          "min": 0.1023,
+          "max": 0.6564
+        },
+        "paintedS": {
+          "min": 0.1202,
+          "max": 0.6564
+        },
+        "paintedS10": {
+          "min": 0.0286,
+          "max": 0.4321
+        },
+        "paintedS90": {
+          "min": 0.2367,
+          "max": 0.8582
+        },
+        "meanV": {
+          "min": 0.3499,
+          "max": 0.8689
+        },
+        "vStd": {
+          "min": 0.1524,
+          "max": 0.2812
+        },
+        "paper": {
+          "min": 0,
+          "max": 0.5725
+        },
+        "dark": {
+          "min": 0.0023,
+          "max": 0.4486
+        },
+        "highlight": {
+          "min": 0.0226,
+          "max": 0.5145
+        },
+        "warm": {
+          "min": 0.3057,
+          "max": 0.9999
+        },
+        "cool": {
+          "min": 0,
+          "max": 0.5497
+        },
+        "balance": {
+          "min": -0.1903,
+          "max": 1
+        },
+        "paperWarm": {
+          "min": -0.007,
+          "max": 0.0878
+        },
+        "edge": {
+          "min": 0.1793,
+          "max": 0.4849
+        }
+      },
+      "hue": {
+        "mean": [
+          0.4003645654425696, 0.5122910375814345, 0.02613608628020229, 0.0032662343065745455,
+          0.002151242975050269, 0.003510414650658105, 0.029936203045795143, 0.014475703104075244,
+          0.0014927461228615242, 0.0007236694170888835, 0.0005400552488121017, 0.0051120418248779935
+        ],
+        "maxJSD": 2.0455
+      }
+    },
+    "good": {
+      "label": "Good — a market thumbnail or object close-up, not a scene",
+      "count": 20,
+      "light": {
+        "direction": "W",
+        "name": "light from the left",
+        "acceptedDirections": ["N", "NE", "E", "SW", "W", "NW"],
+        "brightEdge": {
+          "min": 0.0618,
+          "max": 0.4918
+        },
+        "deepShadow": {
+          "min": 0.0021,
+          "max": 0.8815
+        },
+        "highlight": {
+          "min": 0.0005,
+          "max": 0.7082
+        }
+      },
+      "bands": {
+        "meanS": {
+          "min": 0.1915,
+          "max": 0.5822
+        },
+        "paintedS": {
+          "min": 0.212,
+          "max": 0.5822
+        },
+        "paintedS10": {
+          "min": 0.0717,
+          "max": 0.4706
+        },
+        "paintedS90": {
+          "min": 0.3746,
+          "max": 0.7703
+        },
+        "meanV": {
+          "min": 0.2778,
+          "max": 0.7671
+        },
+        "vStd": {
+          "min": 0.0729,
+          "max": 0.3083
+        },
+        "paper": {
+          "min": 0,
+          "max": 0.1616
+        },
+        "dark": {
+          "min": 0.0021,
+          "max": 0.8815
+        },
+        "highlight": {
+          "min": 0.0005,
+          "max": 0.7082
+        },
+        "warm": {
+          "min": 0.714,
+          "max": 0.9999
+        },
+        "cool": {
+          "min": 0,
+          "max": 0.0355
+        },
+        "balance": {
+          "min": 0.9053,
+          "max": 1
+        },
+        "paperWarm": {
+          "min": 0,
+          "max": 0.0841
+        },
+        "edge": {
+          "min": 0.0618,
+          "max": 0.4918
+        }
+      },
+      "hue": {
+        "mean": [
+          0.37592533285368696, 0.5892991586495425, 0.010234596114871956, 0.004777803299851575,
+          0.0017568772623422903, 0.0018669757496678936, 0.0001088258128247208,
+          0.00044969750926336345, 0.0002735100804937366, 0.00011870334768231414,
+          0.0020567599656769425, 0.013131759354095765
+        ],
+        "maxJSD": 1.5172
+      }
+    }
+  },
+  "rejectRules": {
+    "signature": "No signature, initials, lettering or maker’s mark anywhere in the frame, including the paper margin. A painted margin is part of the picture.",
+    "metal-hinges": "No metal strap hinges, latches, nails or screws on doors or chests. Use wooden pivots, bindings or rope.",
+    "chimney": "No chimney stack, flue or stovepipe above a thatched, reed or flat roof.",
+    "lateen-sail": "No triangular lateen sail or fore-and-aft rig. A Bronze Age boat carries one square sail on a horizontal yard and one mast.",
+    "gull-on-water": "No bird, person or object standing on the water surface. A bird must perch on a stone, shore, spar or be airborne.",
+    "teapot-lamp": "No handled or spouted metal vessel that reads as a teapot or kettle. A lamp is a pinched-spout clay bowl.",
+    "misdirected-pour": "A poured stream must enter the receiving vessel, not the sea or the space between vessels.",
+    "disembodied-limb": "Every visible hand, arm, foot or leg must connect to a body inside the frame."
+  }
+}

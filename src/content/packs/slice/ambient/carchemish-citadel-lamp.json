@@ -1,0 +1,22 @@
+{
+  "id": "ambient.carchemish.night.citadel-lamp",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "night",
+  "cultures": ["culture.anatolia.hittite"],
+  "scope": {
+    "destinations": ["dest.carchemish"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["night", "carchemish"],
+  "text": "One lamp burns behind the citadel gate after the lower town has put its fires out, and someone is still writing by it.",
+  "beatArt": ["art.emar.night"],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Euphrates crossing at Carchemish, general"],
+    "notes": "Daily detail and people are invented; the setting is documented."
+  }
+}

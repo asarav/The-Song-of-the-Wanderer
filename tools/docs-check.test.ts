@@ -99,7 +99,11 @@ describe('docs check', () => {
 
   it('refuses an active task that is not in its milestone file', () => {
     const problems = checkDocs(
-      snapshot(M6_CLOSED, 'M6', STATUS.replace('**Active task:** M8b-T01', '**Active task:** M8b-T99')),
+      snapshot(
+        M6_CLOSED,
+        'M6',
+        STATUS.replace('**Active task:** M8b-T01', '**Active task:** M8b-T99'),
+      ),
     )
     expect(problems).toContain(
       'docs/milestones/M8b-situations.md has no task M8b-T99 (tasks: M8b-T01)',
@@ -111,10 +115,7 @@ describe('docs check', () => {
       snapshot(
         M6_CLOSED,
         'M6',
-        STATUS.replace(
-          'docs/milestones/M8b-situations.md',
-          'docs/milestones/M8b-missing.md',
-        ),
+        STATUS.replace('docs/milestones/M8b-situations.md', 'docs/milestones/M8b-missing.md'),
       ),
     )
     expect(problems).toContain(

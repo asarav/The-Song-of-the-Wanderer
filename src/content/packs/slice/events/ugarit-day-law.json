@@ -4,12 +4,22 @@
   "contentVersion": 1,
   "kind": "storylet",
   "title": "The board at the scale",
-  "description": "A porter says a tally was moved, and the harbour board has your name.",
+  "description": "A porter says, \"A tally was moved, and the harbor board has your name.\"",
   "scope": {
     "destinations": ["dest.ugarit"]
   },
   "conditions": {
-    "all": [{ "hasJournalEntry": "journal.slice.opening" }]
+    "any": [
+      {
+        "hasJournalEntry": "journal.slice.weighing-true"
+      },
+      {
+        "hasJournalEntry": "journal.slice.weighing-shaded"
+      },
+      {
+        "hasJournalEntry": "journal.slice.weighing-refused"
+      }
+    ]
   },
   "priority": 20,
   "major": false,
@@ -19,6 +29,7 @@
   "tags": ["law", "harbour", "market"],
   "cast": ["char.ugarit.hannu", "char.ugarit.amnit"],
   "scene": "dlg.ugarit.law",
+  "place": "act.ugarit.market",
   "effects": [],
   "provenance": {
     "confidence": "fictional",

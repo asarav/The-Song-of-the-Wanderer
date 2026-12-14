@@ -179,7 +179,11 @@ function context(
   }
 }
 
-function opening(index: ContentIndex, dialogue: string, setup: { flags?: string[]; journal?: string[] }) {
+function opening(
+  index: ContentIndex,
+  dialogue: string,
+  setup: { flags?: string[]; journal?: string[] },
+) {
   const ctx = context(index, setup)
   const rejected = startDialogue(ctx, dialogue)
   return { rejected, node: ctx.state.narrative.pending?.node, events: ctx.events }
@@ -207,7 +211,10 @@ describe('recurring dialogue memory', () => {
     '$dialogue opens on $node when $when',
     async ({ dialogue, flags, journal, node }) => {
       const index = await loadContent()
-      const result = opening(index, dialogue, { flags, journal })
+      const result = opening(index, dialogue, {
+        ...(flags ? { flags } : {}),
+        ...(journal ? { journal } : {}),
+      })
 
       expect(result.rejected).toBeNull()
       expect(result.node).toBe(node)

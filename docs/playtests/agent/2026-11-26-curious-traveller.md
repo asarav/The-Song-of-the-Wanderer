@@ -148,17 +148,17 @@ copper at ten), the three map scales, the codex, and the journal.
 
 ## Friction
 
-| Where | What the player was trying to do | What cost them time or confidence |
-|---|---|---|
-| Place (Ugarit), day 1 | Visit the harbour, the palace gate, the temple, the workshop quarter — the opening says each wants something different from a stranger | All four are cards with title, illustration and description but no control; only "The market" has a button. The first instinct after the introduction leads nowhere, and the player cannot tell whether it is broken or closed. |
-| Market (Cyprus), day 7 | Buy a copper ingot to see how trade works | Pressing Buy changes the stock, the carried count and the purse, and says nothing. The note "Your basic speech gets you 2% off the asking price" is not observable either: the price shown was 10 and 10 was taken. The player asks "did that go through, and did my language help?" |
-| Codex, day 7 | Read up on the places and goods just met | One entry exists after two ports, nine people and a purchase: "Akkadian, the language of the ledger". The screen shows no count and no locked shelf, so it reads as empty rather than early. |
-| Journal, day 7 | Re-read the day | The three entries are a small block above a conversation log that repeats every line of the session, oldest first. The good prose is buried under the transcript. |
-| Map → Region (Cyprus), day 7 | See the island | One marker ("you are here / The Cypriot harbour") and a lot of blank; the copy explains that only known ground is drawn, but the curious player's question — "is that all there is here?" — has no answer on screen. The world scale is much more informative. |
-| Journey, days 4-6 | Follow a conversation | The man at the bow and the patrol's speaker talk in quotation marks with no name tag, while Hannu, Yada, Tiro, Shipti and Ada all get one. Narration and speech are hard to tell apart at a glance. |
-| Patrol boat, day 5 | Understand who paid | "Say nothing and let the master handle it" still costs the player six silver; the prose ("The silver goes into a bag that is already full") does not say whose silver. |
-| Yada, day 1 | Meet the scribe | His opening line, "You write like a man copying a sign he does not love", assumes a writing ability the opening never gave the protagonist (it says only that you speak enough Akkadian to be understood at a gate). Small, but it is the first line of the first character the player chooses to meet. |
-| Place (Ugarit), day 1-2 | Leave a conversation | Clicking a sidebar screen during a scene strands it (B2), so the cost of looking at the map mid-conversation is a day. |
+| Where                        | What the player was trying to do                                                                                                       | What cost them time or confidence                                                                                                                                                                                                                                                                       |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Place (Ugarit), day 1        | Visit the harbour, the palace gate, the temple, the workshop quarter — the opening says each wants something different from a stranger | All four are cards with title, illustration and description but no control; only "The market" has a button. The first instinct after the introduction leads nowhere, and the player cannot tell whether it is broken or closed.                                                                         |
+| Market (Cyprus), day 7       | Buy a copper ingot to see how trade works                                                                                              | Pressing Buy changes the stock, the carried count and the purse, and says nothing. The note "Your basic speech gets you 2% off the asking price" is not observable either: the price shown was 10 and 10 was taken. The player asks "did that go through, and did my language help?"                    |
+| Codex, day 7                 | Read up on the places and goods just met                                                                                               | One entry exists after two ports, nine people and a purchase: "Akkadian, the language of the ledger". The screen shows no count and no locked shelf, so it reads as empty rather than early.                                                                                                            |
+| Journal, day 7               | Re-read the day                                                                                                                        | The three entries are a small block above a conversation log that repeats every line of the session, oldest first. The good prose is buried under the transcript.                                                                                                                                       |
+| Map → Region (Cyprus), day 7 | See the island                                                                                                                         | One marker ("you are here / The Cypriot harbour") and a lot of blank; the copy explains that only known ground is drawn, but the curious player's question — "is that all there is here?" — has no answer on screen. The world scale is much more informative.                                          |
+| Journey, days 4-6            | Follow a conversation                                                                                                                  | The man at the bow and the patrol's speaker talk in quotation marks with no name tag, while Hannu, Yada, Tiro, Shipti and Ada all get one. Narration and speech are hard to tell apart at a glance.                                                                                                     |
+| Patrol boat, day 5           | Understand who paid                                                                                                                    | "Say nothing and let the master handle it" still costs the player six silver; the prose ("The silver goes into a bag that is already full") does not say whose silver.                                                                                                                                  |
+| Yada, day 1                  | Meet the scribe                                                                                                                        | His opening line, "You write like a man copying a sign he does not love", assumes a writing ability the opening never gave the protagonist (it says only that you speak enough Akkadian to be understood at a gate). Small, but it is the first line of the first character the player chooses to meet. |
+| Place (Ugarit), day 1-2      | Leave a conversation                                                                                                                   | Clicking a sidebar screen during a scene strands it (B2), so the cost of looking at the map mid-conversation is a day.                                                                                                                                                                                  |
 
 ## Ideas
 
@@ -230,15 +230,15 @@ copper at ten), the three map scales, the codex, and the journal.
 
 ## The seven questions
 
-| # | Question | Verdict | Confidence |
-|---|---|---|---|
-| 1 | Travel loop enjoyment | promising | medium |
-| 2 | Trading as a reason to travel | not enough evidence | medium |
-| 3 | Character memorability and desire to return | promising | medium |
-| 4 | Language progression as reward, not obstruction | weak | low |
-| 5 | Faction relationships as understandable opportunity | not enough evidence | high |
-| 6 | Vivid, distinctive ancient world | strong | medium |
-| 7 | Mystery as curiosity, not confusion | not enough evidence | high |
+| #   | Question                                            | Verdict             | Confidence |
+| --- | --------------------------------------------------- | ------------------- | ---------- |
+| 1   | Travel loop enjoyment                               | promising           | medium     |
+| 2   | Trading as a reason to travel                       | not enough evidence | medium     |
+| 3   | Character memorability and desire to return         | promising           | medium     |
+| 4   | Language progression as reward, not obstruction     | weak                | low        |
+| 5   | Faction relationships as understandable opportunity | not enough evidence | high       |
+| 6   | Vivid, distinctive ancient world                    | strong              | medium     |
+| 7   | Mystery as curiosity, not confusion                 | not enough evidence | high       |
 
 **1. Travel loop.** Buying passage was legible — two modes, price and days side by side,
 a captain who quotes the same numbers he quoted in conversation — and the crossing

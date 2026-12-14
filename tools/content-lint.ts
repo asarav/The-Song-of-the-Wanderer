@@ -22,9 +22,132 @@ import {
   type ContentIssue,
   type RawEntityFile,
   type RawPack,
+  ENTITY_SCHEMAS,
+  type EntityFolder,
 } from '../src/engine/content'
-import { ENTITY_SCHEMAS, type EntityFolder } from '../src/engine/content'
 
+/**
+ * A character who carries a dialogue has to stand somewhere. When a destination casts
+ * them but no place lists them, the only screen that names them — "Elsewhere in the port"
+ * — sends the player to a People index that lists only faces already met, so the scene
+ * cannot be reached at all. All seven M9 destinations shipped that way; this keeps it
+ * from happening again.
+ */
+export function findUnplacedCastIssues(index: ContentIndex): ContentIssue[] {
+  const issues: ContentIssue[] = []
+
+  for (const destination of index.destinations.values()) {
+    const path = index.byId.get(destination.id)?.path ?? destination.id
+    const placed = new Set<string>()
+    for (const place of destination.places ?? []) {
+      for (const characterId of place.cast ?? []) placed.add(characterId)
+    }
+
+    // The destination cast, and the cast a phase state adds, are the people a phase says
+    // are here. Every one of them with a dialogue has to stand in a place, in every phase
+    // the phase state covers, or the scene exists for nobody.
+    const present = new Set<string>(destination.cast ?? [])
+    for (const state of destination.phaseStates ?? []) {
+      for (const entry of state.cast ?? []) {
+        if (entry.presence !== 'absent') present.add(entry.character)
+      }
+    }
+
+    for (const characterId of present) {
+      const character = index.characters.get(characterId)
+      if (!character || !character.dialogue) continue
+      if (placed.has(characterId)) continue
+
+      issues.push({
+        level: 'error',
+        path,
+        message: `${destination.name} casts ${character.name} (${characterId}), who has a dialogue, but no place lists them; put them in a place or drop the dialogue`,
+      })
+    }
+
+    // A place cast is a subset of the destination's. A face listed only in a place is a
+    // face the destination says is elsewhere, and the other screens disagree with the map.
+    for (const place of destination.places ?? []) {
+      for (const characterId of place.cast ?? []) {
+        if (present.has(characterId)) continue
+        if (!index.characters.has(characterId)) continue
+        issues.push({
+          level: 'error',
+          path,
+          message: `place ${place.id} lists ${characterId}, who is not in the destination's cast; add them to the cast or take them out of the place`,
+        })
+      }
+    }
+  }
+
+  return issues
+}
+
+/** Number words a passage description might use instead of a digit. */
+const NUMBER_WORDS = [
+  'one',
+  'two',
+  'three',
+  'four',
+  'five',
+  'six',
+  'seven',
+  'eight',
+  'nine',
+  'ten',
+  'eleven',
+  'twelve',
+  'thirteen',
+  'fourteen',
+  'fifteen',
+  'sixteen',
+  'seventeen',
+  'eighteen',
+  'nineteen',
+  'twenty',
+  'thirty',
+  'forty',
+  'fifty',
+  'sixty',
+  'seventy',
+  'eighty',
+  'ninety',
+  'hundred',
+]
+
+const QUOTED_FARE = new RegExp(`\\b(?:\\d+|${NUMBER_WORDS.join('|')})\\s+shekels?\\b`, 'i')
+
+/**
+ * A scheduled passage's description must not quote its fare. The card states the fare, and
+ * the road-fare knack takes a shekel off it, so a number in the prose disagrees with the
+ * row inches below it the moment the traveller knows a master. The description says what
+ * the passage is; the fare row says what it costs.
+ */
+export function findQuotedFareIssues(packs: RawPack[]): ContentIssue[] {
+  const issues: ContentIssue[] = []
+
+  for (const pack of packs) {
+    const packId =
+      isRecord(pack.manifest) && typeof pack.manifest.id === 'string' ? pack.manifest.id : 'pack'
+
+    for (const file of pack.files) {
+      if (file.folder !== 'routes') continue
+      if (!isRecord(file.data) || !Array.isArray(file.data.services)) continue
+      const path = `${packId}/${file.folder}/${file.file}`
+      for (const service of file.data.services) {
+        if (!isRecord(service) || typeof service.description !== 'string') continue
+        if (!QUOTED_FARE.test(service.description)) continue
+        issues.push({
+          level: 'error',
+          path,
+          message: `scheduled passage ${String(service.id)} quotes a fare in its description; the fare row states the price and the road-fare knack lowers it, so describe the passage instead`,
+        })
+      }
+    }
+  }
+
+  return issues
+}
 export interface LintResult {
   issues: ContentIssue[]
   counts: ContentCounts
@@ -56,9 +179,8 @@ export function findScriptReadingIssues(packs: RawPack[]): ContentIssue[] {
   const seen = new Set<string>()
 
   for (const pack of packs) {
-    const packId = isRecord(pack.manifest) && typeof pack.manifest.id === 'string'
-      ? pack.manifest.id
-      : 'pack'
+    const packId =
+      isRecord(pack.manifest) && typeof pack.manifest.id === 'string' ? pack.manifest.id : 'pack'
 
     for (const file of pack.files) {
       const path = `${packId}/${file.folder}/${file.file}`
@@ -80,6 +202,57 @@ export function findScriptReadingIssues(packs: RawPack[]): ContentIssue[] {
               message: `script word "${match[0]}" needs a reading in parentheses, for example "𐀁𐀔𐀀 (e-ma-a₂, read Ermahas)"`,
             })
           }
+          return
+        }
+
+        if (Array.isArray(value)) {
+          value.forEach((item, index) => visit(item, `${where}[${index}]`))
+          return
+        }
+
+        if (isRecord(value)) {
+          for (const key of Object.keys(value)) visit(value[key], `${where}.${key}`)
+        }
+      }
+
+      visit(file.data, path)
+    }
+  }
+
+  return issues
+}
+
+/**
+ * A paragraph break belongs in a JSON string as a real newline. When it is written as a
+ * doubled backslash the player reads `\n` between sentences, as happened to seven M9
+ * destination intros. Nothing in player-facing content needs a backslash at all, so any
+ * literal escape sequence is an error rather than a warning.
+ */
+export function findLiteralEscapeIssues(packs: RawPack[]): ContentIssue[] {
+  const issues: ContentIssue[] = []
+  const seen = new Set<string>()
+
+  for (const pack of packs) {
+    const packId =
+      isRecord(pack.manifest) && typeof pack.manifest.id === 'string' ? pack.manifest.id : 'pack'
+
+    for (const file of pack.files) {
+      const path = `${packId}/${file.folder}/${file.file}`
+
+      const visit = (value: unknown, where: string): void => {
+        if (typeof value === 'string') {
+          const match = /\\[nrt]/.exec(value)
+          if (!match) return
+
+          const key = `${path}|${where}`
+          if (seen.has(key)) return
+          seen.add(key)
+
+          issues.push({
+            level: 'error',
+            path,
+            message: `literal escape "${match[0]}" at ${where}: write the line break as a real newline, not an escaped one`,
+          })
           return
         }
 
@@ -205,7 +378,6 @@ const PLAYER_PROSE_KEYS = new Set([
   'name',
   'description',
   'unavailableNote',
-  'requirementsNote',
   'closureNote',
 ])
 
@@ -237,9 +409,8 @@ export function findDeveloperProseIssues(packs: RawPack[]): ContentIssue[] {
   const seen = new Set<string>()
 
   for (const pack of packs) {
-    const packId = isRecord(pack.manifest) && typeof pack.manifest.id === 'string'
-      ? pack.manifest.id
-      : 'pack'
+    const packId =
+      isRecord(pack.manifest) && typeof pack.manifest.id === 'string' ? pack.manifest.id : 'pack'
 
     for (const file of pack.files) {
       const path = `${packId}/${file.folder}/${file.file}`
@@ -315,9 +486,8 @@ export function findCargoClaimIssues(packs: RawPack[]): ContentIssue[] {
   }
 
   for (const pack of packs) {
-    const packId = isRecord(pack.manifest) && typeof pack.manifest.id === 'string'
-      ? pack.manifest.id
-      : 'pack'
+    const packId =
+      isRecord(pack.manifest) && typeof pack.manifest.id === 'string' ? pack.manifest.id : 'pack'
 
     for (const file of pack.files) {
       if (file.folder !== 'dialogues' || !isRecord(file.data)) continue
@@ -395,6 +565,46 @@ export function findCargoClaimIssues(packs: RawPack[]): ContentIssue[] {
 }
 
 /**
+ * An item effect must name a good the packs define.
+ *
+ * The Act I bag was granted as `good.alkimos-bag` with no definition anywhere, so it reached
+ * the Cargo screen as a raw id and an "unknown" category. The schema checked the effect's
+ * shape and the run carried whatever string it was given, so nothing asked whether the good
+ * existed. This is that question, asked at build time.
+ */
+export function findUndefinedItemIssues(index: ContentIndex): ContentIssue[] {
+  const issues: ContentIssue[] = []
+
+  const check = (value: unknown, path: string): void => {
+    if (Array.isArray(value)) {
+      for (const entry of value) check(entry, path)
+      return
+    }
+    if (!isRecord(value)) return
+    const item = value['item']
+    if (typeof item === 'string' && item.startsWith('good.') && !index.goods.has(item)) {
+      issues.push({
+        level: 'error',
+        path,
+        message: `item "${item}" is not a defined good`,
+      })
+    }
+    for (const entry of Object.values(value)) check(entry, path)
+  }
+
+  for (const dialogue of index.dialogues.values()) {
+    for (const [nodeId, node] of Object.entries(dialogue.nodes)) {
+      for (const choice of node.choices ?? []) {
+        check(choice.effects, `dialogues/${dialogue.id}:${nodeId}`)
+      }
+    }
+  }
+  for (const event of index.events.values()) check(event.effects, `events/${event.id}`)
+
+  return issues
+}
+
+/**
  * The event envelope, where a mistake is invisible until the scene never fires.
  *
  * A follow-up to an event that does not exist is an error. An event with no scene, no
@@ -427,15 +637,28 @@ export function findEventEnvelopeIssues(index: ContentIndex): ContentIssue[] {
   for (const route of index.routes.values()) visit(route)
   for (const dialogue of index.dialogues.values()) visit(dialogue)
   // A pooled storylet is reached by the director, not by a named reference.
-  for (const event of index.events.values()) if (event.kind === 'storylet' && event.pool) visit(event.id)
+  for (const event of index.events.values())
+    if (event.kind === 'storylet' && event.pool) visit(event.id)
   for (const event of index.events.values()) {
     visit(event.effects)
     visit(event.followUps)
     visit(event.propagation)
   }
 
-  const scoped = (event: { scope?: { destinations?: string[]; routes?: string[]; waypoints?: string[] } }): boolean =>
-    Boolean(event.scope?.destinations?.length || event.scope?.routes?.length || event.scope?.waypoints?.length)
+  const scoped = (event: {
+    scope?:
+      | {
+          destinations?: string[] | undefined
+          routes?: string[] | undefined
+          waypoints?: string[] | undefined
+        }
+      | undefined
+  }): boolean =>
+    Boolean(
+      event.scope?.destinations?.length ||
+      event.scope?.routes?.length ||
+      event.scope?.waypoints?.length,
+    )
 
   for (const event of index.events.values()) {
     const path = `events/${event.id}`
@@ -487,6 +710,64 @@ export function findEventEnvelopeIssues(index: ContentIndex): ContentIssue[] {
   return issues
 }
 
+/**
+ * A dialogue is not finished content until a checked-in scenario reaches it, or the
+ * quality baseline carries a dated reason it cannot yet be scripted. Without one of
+ * those, a new graph can ship that no test and no player path has ever opened.
+ */
+export async function findDialogueDodIssues(index: ContentIndex): Promise<ContentIssue[]> {
+  const issues: ContentIssue[] = []
+  const sceneRoot = join(process.cwd(), 'src', 'engine', 'scenarios')
+  const sceneText: string[] = []
+  if (existsSync(sceneRoot)) {
+    for (const file of await readdir(sceneRoot)) {
+      if (file.endsWith('.json')) sceneText.push(await readFile(join(sceneRoot, file), 'utf8'))
+    }
+  }
+
+  let baselined = new Set<string>()
+  try {
+    const baseline = JSON.parse(
+      await readFile(join(process.cwd(), 'content', 'quality-baseline.json'), 'utf8'),
+    ) as { entries?: { tool?: string; entity?: string }[] }
+    baselined = new Set(
+      (baseline.entries ?? [])
+        .filter((entry) => entry.tool === 'coverage:choices' && entry.entity)
+        .map((entry) => entry.entity as string),
+    )
+  } catch {
+    // Missing baseline is reported by the coverage gate; here it just means no reasons.
+  }
+
+  // A scene named by an event a route deck can draw is reachable in play even when no
+  // checked-in scenario has happened to draw it yet: the deck is the path. A landfall
+  // scene is the same fact: the destination's onArrival event is what the engine applies.
+  const reachableScenes = new Set<string>()
+  for (const route of index.routes?.values() ?? []) {
+    for (const entry of route.encounters) {
+      const event = index.events?.get(entry.event)
+      if (event?.scene) reachableScenes.add(event.scene)
+    }
+  }
+  for (const destination of index.destinations?.values() ?? []) {
+    const event = destination.onArrival ? index.events?.get(destination.onArrival) : undefined
+    if (event?.scene) reachableScenes.add(event.scene)
+  }
+
+  for (const dialogue of index.dialogues.values()) {
+    const reached =
+      reachableScenes.has(dialogue.id) || sceneText.some((text) => text.includes(dialogue.id))
+    if (!reached && !baselined.has(dialogue.id)) {
+      issues.push({
+        level: 'error',
+        path: index.byId.get(dialogue.id)?.path ?? dialogue.id,
+        message: `${dialogue.id}: no scenario reaches this dialogue and no quality baseline gives a reason`,
+      })
+    }
+  }
+  return issues
+}
+
 export async function lintContentDirectory(
   root: string,
   options: { skipFixtures?: boolean } = {},
@@ -498,9 +779,14 @@ export async function lintContentDirectory(
       ...loaded.issues,
       ...built.issues,
       ...findScriptReadingIssues(loaded.packs),
+      ...findLiteralEscapeIssues(loaded.packs),
+      ...findUnplacedCastIssues(built.index),
+      ...findQuotedFareIssues(loaded.packs),
       ...findDeveloperProseIssues(loaded.packs),
       ...findCargoClaimIssues(loaded.packs),
+      ...findUndefinedItemIssues(built.index),
       ...findEventEnvelopeIssues(built.index),
+      ...(await findDialogueDodIssues(built.index)),
     ],
     counts: built.counts,
   }

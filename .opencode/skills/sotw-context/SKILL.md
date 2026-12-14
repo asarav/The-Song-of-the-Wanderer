@@ -10,10 +10,11 @@ not authoritative. Disk is.
 
 ## Start of session
 
-1. Read `AGENTS.md` (non-negotiables and definition of done).
-2. Read `docs/STATUS.md`. It is short by design.
-3. Open the milestone named in STATUS under *Active task* or *Next three tasks*
-   (`docs/milestones/M*.md`).
+1. Read `AGENTS.md` (non-negotiables, current state and definition of done).
+2. Read `docs/STATUS.md`. It is short by design. It currently names **M10 — Egypt
+   and the Nile** as active; M9d–M9h are closed.
+3. Read `docs/DIRECTION.md` for the map cockpit, generated travel and retired page
+   rules. Then open the milestone named in STATUS (`docs/milestones/M*.md`).
 4. Read only the docs that task touches:
    - engine / store / saves → `docs/ARCHITECTURE.md`
    - timeline, phases, events, rumors → `docs/WORLD_MODEL.md`
@@ -25,13 +26,15 @@ not authoritative. Disk is.
    - anything historical → `docs/HISTORY.md` + the destination dossier
    - narrative / character / tone → `docs/design/02-protagonist.md`,
      `docs/design/03-acts.md`
-5. Confirm the working tree and checks:
+5. Confirm the working tree and the fast checks:
    ```
    git status --short
-   pnpm check
+   pnpm check:fast
+   pnpm test:changed
    ```
    If checks fail before you change anything, report it and fix or record it in STATUS
-   before claiming new work.
+   before claiming new work. Run the full `pnpm check` before handoff, not before every
+   edit.
 
 ## Claiming work
 
@@ -56,7 +59,8 @@ not authoritative. Disk is.
    finished), next three tasks, blockers, open questions.
 3. Append one entry to `docs/WORKLOG.md` using the format at the top of that file.
 4. Tick completed acceptance criteria in the milestone file.
-5. Commit with `Mx-Tyy: imperative summary`.
+5. Commit only when the user or the task authorizes it; otherwise leave the tree for
+   review and say so in the handoff.
 6. If a structural decision was made, add an ADR in `docs/DECISIONS/`.
 
 ## Handoff line

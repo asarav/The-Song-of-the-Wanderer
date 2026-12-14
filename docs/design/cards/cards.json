@@ -7,15 +7,23 @@
     "conceals": "how much of the debt she has already written off",
     "wontSay": "that she needs the traveler there for more than the money",
     "changes": [
-      { "effect": "flag", "text": "the yard is collected, deferred, or held by force" },
-      { "effect": "journal", "text": "the deferral and the force outcome leave a trace" },
-      { "effect": "relationship", "text": "Amnit's trust or affection moves with how it was done" }
+      {
+        "effect": "flag",
+        "text": "the yard is collected, deferred, or held by force"
+      },
+      {
+        "effect": "journal",
+        "text": "the deferral and the force outcome leave a trace"
+      },
+      {
+        "effect": "relationship",
+        "text": "Amnit's trust or affection moves with how it was done"
+      }
     ],
     "understand": "the routes are different kinds of standing: a promise, a payment, or a threat the whole yard will remember",
     "voice": "Amnit counts; the debtor performs; the servants listen",
     "forbidden": "a debt that resolves into money alone; a threat with no witness; a debtor who is only a villain"
   },
-
   "dlg.ugarit.refugee-ask": {
     "who": "Sibtu, the traveler",
     "nodes": ["ask", "thanks", "refused"],
@@ -23,21 +31,47 @@
     "knows": "the inland farms failed; the flax did not come; asking is the only road left",
     "conceals": "that she has already sold the loom's spare beam to buy flax",
     "wontSay": "please, and anything that sounds like a claim on a stranger",
-    "changes": [{ "effect": "promise", "text": "a promise to sell the bundle, to lend silver instead, or a refusal she accepts" }],
+    "changes": [
+      {
+        "effect": "promise",
+        "text": "a promise to sell the bundle, to lend silver instead, or a refusal she accepts"
+      }
+    ],
     "understand": "she is not selling cloth, she is avoiding being sold; the bundle is an errand, not a gift",
     "voice": "quiet, exact numbers, no adjectives about herself",
     "forbidden": "gratitude in the first breath; any hint that the player is her last hope"
   },
   "dlg.ugarit.sibtu.ask": {
     "who": "Sibtu, the traveler",
-    "nodes": ["greet", "again", "after-help", "after-refusal", "amends", "bundle-missing", "settle", "settled", "kept", "after-cloth", "after-cloth-kept", "news", "story", "need"],
+    "nodes": [
+      "greet",
+      "again",
+      "after-help",
+      "after-refusal",
+      "amends",
+      "bundle-missing",
+      "settle",
+      "settled",
+      "kept",
+      "after-cloth",
+      "after-cloth-kept",
+      "news",
+      "story",
+      "need"
+    ],
     "wants": "Sibtu: the five shekels, and the household fed without a scene",
     "knows": "what the market gives for cloth; who in the quarter has already refused her",
     "conceals": "how close the household is to leaving the coast again",
     "wontSay": "that she counted on the traveler and was afraid they would not come",
     "changes": [
-      { "effect": "settlePromise", "text": "the promise is settled as paid, kept or refused" },
-      { "effect": "items", "text": "the bundle leaves her hands or stays in the traveler's pack" }
+      {
+        "effect": "settlePromise",
+        "text": "the promise is settled as paid, kept or refused"
+      },
+      {
+        "effect": "items",
+        "text": "the bundle leaves her hands or stays in the traveler's pack"
+      }
     ],
     "understand": "the endings are hers to judge: paid buys flax, kept is remembered, refused closes the door",
     "voice": "same quiet register; the closer the matter is to her, the fewer words she uses",
@@ -50,7 +84,12 @@
     "knows": "which well runs low in the afternoon; whose turn is whose",
     "conceals": "that she is tired enough to accept a place she did not earn",
     "wontSay": "thank you twice",
-    "changes": [{ "effect": "relationship", "text": "the quarter's opinion of the traveler moves with Sibtu's turn" }],
+    "changes": [
+      {
+        "effect": "relationship",
+        "text": "the quarter's opinion of the traveler moves with Sibtu's turn"
+      }
+    ],
     "understand": "this is her ordinary morning; the favour is small and the rule is not",
     "voice": "household talk, practical, no mystery",
     "forbidden": "turning the well into a lesson; a queue that exists only to be generous to"
@@ -62,21 +101,41 @@
     "knows": "the marks on the seal; what the hall will and will not hear",
     "conceals": "that he could admit the petitioner and chooses not to",
     "wontSay": "that the gate is a machine and he is a part of it",
-    "changes": [{ "effect": "money", "text": "the fee is paid, waived, or the queue keeps its shape" }],
+    "changes": [
+      {
+        "effect": "money",
+        "text": "the fee is paid, waived, or the queue keeps its shape"
+      }
+    ],
     "understand": "the gate reads marks, not appeals; Yada is not cruel, he is procedural; stepping back names the seal, name, fee or language that would open it",
     "voice": "catalogue cadence; names things by their record",
     "forbidden": "a bureaucrat who is secretly kind; a petitioner who is only a lesson"
   },
   "dlg.ugarit.hannu.gate": {
     "who": "Hannu, the traveler",
-    "nodes": ["greet", "again", "after-answered", "after-burned", "wants", "finished", "errand", "passing"],
+    "nodes": [
+      "greet",
+      "again",
+      "after-answered",
+      "after-burned",
+      "wants",
+      "finished",
+      "errand",
+      "passing"
+    ],
     "wants": "Hannu: a year without an incident, and a son at the harbor school",
     "knows": "the two ledgers; the second hour; which names the palace will deny",
     "conceals": "that his house is empty and the errand is the only company he has",
     "wontSay": "that he trusts the traveler, or that he needs them to come back",
     "changes": [
-      { "effect": "schedule", "text": "the errand is named for the second hour" },
-      { "effect": "flag", "text": "the gate's favour is granted or withheld" }
+      {
+        "effect": "schedule",
+        "text": "the errand is named for the second hour"
+      },
+      {
+        "effect": "flag",
+        "text": "the gate's favour is granted or withheld"
+      }
     ],
     "understand": "he is asking without asking; a refusal is administratively acceptable and personally not",
     "voice": "ledger sentences; patience with the queue and none with a story",
@@ -89,21 +148,42 @@
     "knows": "which warehouses are watched; what the fee is for a locker",
     "conceals": "that he walks because he cannot sleep in the house",
     "wontSay": "the word lonely, or his son's name more than once",
-    "changes": [{ "effect": "knowledge", "text": "the traveler learns the fee, the route, or the reason" }],
+    "changes": [
+      {
+        "effect": "knowledge",
+        "text": "the traveler learns the fee, the route, or the reason"
+      }
+    ],
     "understand": "off duty he is the same man with less to hide; sharing the watch is the whole favour",
     "voice": "short, flat, sea-words; silence he does not fill",
     "forbidden": "a confession; a night watch that ends in danger"
   },
   "dlg.cyprus.ada.smithy": {
     "who": "Ada, the girl, the traveler",
-    "nodes": ["light", "again-tin", "again-word", "again-work", "blade", "tin", "work", "word", "watched"],
+    "nodes": [
+      "light",
+      "again-tin",
+      "again-word",
+      "again-work",
+      "blade",
+      "tin",
+      "work",
+      "word",
+      "watched"
+    ],
     "wants": "Ada: tin at an honest weight and the girl taught what a fair scale looks like",
     "knows": "the tin is late; the mould will not wait; the yard was sold by her father",
     "conceals": "that she is proud of the girl, and that the votive blade is the best thing she makes",
     "wontSay": "a price she has not weighed, or thanks for a courtesy",
     "changes": [
-      { "effect": "money", "text": "the tin is sold at the yard's weight" },
-      { "effect": "knowledge", "text": "the word for tripod is learned or lost" }
+      {
+        "effect": "money",
+        "text": "the tin is sold at the yard's weight"
+      },
+      {
+        "effect": "knowledge",
+        "text": "the word for tripod is learned or lost"
+      }
     ],
     "understand": "she lets the girl watch the weighing on purpose; being weighed honestly is the courtesy",
     "voice": "imperatives and numbers; no similes; a smith's shop-floor bluntness",
@@ -116,7 +196,12 @@
     "knows": "the girl cannot see her feet; the basket is too heavy and is hers anyway",
     "conceals": "the pride behind letting her try",
     "wontSay": "stop her",
-    "changes": [{ "effect": "relationship", "text": "Ada warms if the traveler steadies and does not take the basket" }],
+    "changes": [
+      {
+        "effect": "relationship",
+        "text": "Ada warms if the traveler steadies and does not take the basket"
+      }
+    ],
     "understand": "helping without taking is the exact difference Ada is weighing",
     "voice": "one sentence per observation; no commentary on children",
     "forbidden": "making the girl cute; a moral from Ada; the basket as a metaphor"
@@ -129,8 +214,14 @@
     "conceals": "that she has been sleeping in the yard since the debt",
     "wontSay": "that she wants the company",
     "changes": [
-      { "effect": "flag", "text": "the traveler stays for the firing or does not" },
-      { "effect": "knowledge", "text": "what the goddess is owed, and why the bad blades are the good ones" }
+      {
+        "effect": "flag",
+        "text": "the traveler stays for the firing or does not"
+      },
+      {
+        "effect": "knowledge",
+        "text": "what the goddess is owed, and why the bad blades are the good ones"
+      }
     ],
     "understand": "the bellows is the price of the conversation; nothing is asked in words",
     "voice": "husky with the smoke; long pauses she does not apologise for",
@@ -144,8 +235,14 @@
     "conceals": "that he counted the stack himself before anyone came",
     "wontSay": "a number he has not weighed twice, or the story of the lost yard",
     "changes": [
-      { "effect": "faction", "text": "the harbor's read on the traveler begins" },
-      { "effect": "journal", "text": "the copper errand is recorded" }
+      {
+        "effect": "faction",
+        "text": "the harbor's read on the traveler begins"
+      },
+      {
+        "effect": "journal",
+        "text": "the copper errand is recorded"
+      }
     ],
     "understand": "the count is the language; a fair price is one you can repeat",
     "voice": "arithmetic in sentences; questions that are already prices",
@@ -159,8 +256,14 @@
     "conceals": "that he would rather have a repeat customer than the extra shekel",
     "wontSay": "a discount",
     "changes": [
-      { "effect": "money", "text": "the measure is paid at the yard price or at thirty-six if argued" },
-      { "effect": "deed", "text": "the sale is recorded against the yard" }
+      {
+        "effect": "money",
+        "text": "the measure is paid at the yard price or at thirty-six if argued"
+      },
+      {
+        "effect": "deed",
+        "text": "the sale is recorded against the yard"
+      }
     ],
     "understand": "arguing is allowed and respected; cheating is neither",
     "voice": "same board voice; the harder the bargain the fewer the words",
@@ -173,7 +276,12 @@
     "knows": "what a rumour is worth in the hour before it is public",
     "conceals": "that he has already sent a boy to check",
     "wontSay": "how much he would pay for the whole story",
-    "changes": [{ "effect": "money", "text": "the news is bought, traded for a price, or kept" }],
+    "changes": [
+      {
+        "effect": "money",
+        "text": "the news is bought, traded for a price, or kept"
+      }
+    ],
     "understand": "the rumor's value is its timing; the player can sell it once",
     "voice": "quick, flat, businesslike; no small talk",
     "forbidden": "news that is simply true or false; a merchant who does not count the hour"
@@ -186,8 +294,14 @@
     "conceals": "that the letter she is holding is not for her",
     "wontSay": "the name on the letter",
     "changes": [
-      { "effect": "money", "text": "the room is paid for" },
-      { "effect": "advanceTime", "text": "the evening passes into the courtyard" }
+      {
+        "effect": "money",
+        "text": "the room is paid for"
+      },
+      {
+        "effect": "advanceTime",
+        "text": "the evening passes into the courtyard"
+      }
     ],
     "understand": "the inn is the island's information desk; nothing here is a favour yet",
     "voice": "courtyard cadence; welcomes that are also inventory",
@@ -195,14 +309,32 @@
   },
   "dlg.cyprus.shipti.inn": {
     "who": "Shipti, the traveler",
-    "nodes": ["courtyard", "again-who", "again-letters", "again-carried", "again-left", "late-letter", "read", "who", "letters", "shelf", "quiet"],
+    "nodes": [
+      "courtyard",
+      "again-who",
+      "again-letters",
+      "again-carried",
+      "again-left",
+      "late-letter",
+      "read",
+      "who",
+      "letters",
+      "shelf",
+      "quiet"
+    ],
     "wants": "Shipti: her courtyard full and her letters moving",
     "knows": "who buys copper; which ships are late; whose post has been waiting",
     "conceals": "that she reads the envelopes and not the letters",
     "wontSay": "a guess about the seal, or a name she was not given",
     "changes": [
-      { "effect": "promise", "text": "the letter is taken on, or left on the shelf" },
-      { "effect": "knowledge", "text": "the copper buyer is named" }
+      {
+        "effect": "promise",
+        "text": "the letter is taken on, or left on the shelf"
+      },
+      {
+        "effect": "knowledge",
+        "text": "the copper buyer is named"
+      }
     ],
     "understand": "she trades in what passes through, not in what it means",
     "voice": "warm, quick, deflecting; questions answered with better questions",
@@ -215,7 +347,12 @@
     "knows": "when the boat leaves; who has already paid; what the crossing costs",
     "conceals": "that he would take the traveler for less and cannot say so in front of the crew",
     "wontSay": "the reduced fare",
-    "changes": [{ "effect": "markTopic", "text": "the crossing is named as a thing to arrange" }],
+    "changes": [
+      {
+        "effect": "markTopic",
+        "text": "the crossing is named as a thing to arrange"
+      }
+    ],
     "understand": "the introduction is the fare; the harbor keeps its accounts in faces",
     "voice": "dock talk, half sentences, salt and hurry",
     "forbidden": "a captain who explains the plot; a discount offered freely"
@@ -228,8 +365,14 @@
     "conceals": "that the ledger is the only thing he is proud of",
     "wontSay": "his own opinion of the palace",
     "changes": [
-      { "effect": "flag", "text": "entry is granted as a worker, a guest or not at all" },
-      { "effect": "money", "text": "the gate fee is charged or waived" }
+      {
+        "effect": "flag",
+        "text": "entry is granted as a worker, a guest or not at all"
+      },
+      {
+        "effect": "money",
+        "text": "the gate fee is charged or waived"
+      }
     ],
     "understand": "the gate is not hostile, it is procedural; the traveler's business is the only currency",
     "voice": "practised, bored, precise; a form read aloud for the hundredth time",
@@ -237,14 +380,30 @@
   },
   "dlg.ugarit.belet.temple": {
     "who": "Belet, the traveler",
-    "nodes": ["greet", "again-hymn", "again-oil", "after-mystery", "changed", "hymn", "heard", "only", "oil"],
+    "nodes": [
+      "greet",
+      "again-hymn",
+      "again-oil",
+      "after-mystery",
+      "changed",
+      "hymn",
+      "heard",
+      "only",
+      "oil"
+    ],
     "wants": "Belet: the oil poured and the hymn kept, and to know why her name follows a stranger",
     "knows": "the hymn's second line; who else has heard it; what the oil is for",
     "conceals": "that the name in the hymn is not hers and she has stopped correcting people",
     "wontSay": "the rest of the line",
     "changes": [
-      { "effect": "items", "text": "the oil is bought, given, or poured" },
-      { "effect": "languageXp", "text": "the hymn's language is learned by hearing" }
+      {
+        "effect": "items",
+        "text": "the oil is bought, given, or poured"
+      },
+      {
+        "effect": "languageXp",
+        "text": "the hymn's language is learned by hearing"
+      }
     ],
     "understand": "the hymn is a real thing she does, not a clue dispenser",
     "voice": "liturgical fragments inside ordinary speech; tired patience",
@@ -257,25 +416,58 @@
     "knows": "that the name travels east; that she cannot follow it",
     "conceals": "that she has decided not to follow it",
     "wontSay": "that she is afraid the name is the only thing that will outlast her",
-    "changes": [{ "effect": "knowledge", "text": "the traveler learns the name travels and the priestess will not" }],
+    "changes": [
+      {
+        "effect": "knowledge",
+        "text": "the traveler learns the name travels and the priestess will not"
+      }
+    ],
     "understand": "the thread resolves into a decision, not an answer; that is the design",
     "voice": "the same voice with the liturgy gone quiet; jokes that are not jokes",
     "forbidden": "an explanation of the mystery; a promise that it will be solved later"
   },
   "dlg.ugarit.tiro.passage": {
     "who": "Tiro, Ilu-habdu, the traveler",
-    "nodes": ["greet", "again", "again-booked", "sailing", "price", "work", "guide-offer", "guide-hired", "aim-revise"],
+    "nodes": [
+      "greet",
+      "again",
+      "again-booked",
+      "sailing",
+      "price",
+      "work",
+      "guide-offer",
+      "guide-hired",
+      "aim-revise"
+    ],
     "wants": "Tiro: the fare agreed and the boat loaded before the wind turns",
     "knows": "the fare; which cargo is late; who works for passage; the patrol's officer",
     "conceals": "that the hold is not as full as he says",
     "wontSay": "a berth for nothing",
     "changes": [
-      { "effect": "unlockRoute", "text": "the crossing is opened or left unbooked" },
-      { "effect": "flag", "text": "passage is paid in silver or in work; the guide is hired" },
-      { "effect": "promise", "text": "Ilu-habdu's wage is promised as silver or a favor" },
-      { "effect": "journal", "text": "the guide's hire is recorded" },
-      { "effect": "flag", "text": "a chosen aim is set, or cleared and replaced at the cost of Tiro's trust" },
-      { "effect": "relationship", "text": "changing an aim costs one point of Tiro's trust" }
+      {
+        "effect": "unlockRoute",
+        "text": "the crossing is opened or left unbooked"
+      },
+      {
+        "effect": "flag",
+        "text": "passage is paid in silver or in work; the guide is hired"
+      },
+      {
+        "effect": "promise",
+        "text": "Ilu-habdu's wage is promised as silver or a favor"
+      },
+      {
+        "effect": "journal",
+        "text": "the guide's hire is recorded"
+      },
+      {
+        "effect": "flag",
+        "text": "a chosen aim is set, or cleared and replaced at the cost of Tiro's trust"
+      },
+      {
+        "effect": "relationship",
+        "text": "changing an aim costs one point of Tiro's trust"
+      }
     ],
     "understand": "the fare is the scene; work for passage is the alternative, not a discount",
     "voice": "harbor shorthand; the sea in the verbs",
@@ -288,21 +480,42 @@
     "knows": "what is in the boxes; which shelf is dry; who else has asked",
     "conceals": "that his own work is the least valuable thing in the room",
     "wontSay": "that he would rather be read than praised",
-    "changes": [{ "effect": "markTopic", "text": "the archive is marked as a place with something in it" }],
+    "changes": [
+      {
+        "effect": "markTopic",
+        "text": "the archive is marked as a place with something in it"
+      }
+    ],
     "understand": "carrying is not the point; being asked to read something is",
     "voice": "catalogue voice, dry humour, no exclamation",
     "forbidden": "a scholar who is only comic relief; a tablet that explains the mystery"
   },
   "dlg.ugarit.yada.lesson": {
     "who": "Yada, the traveler",
-    "nodes": ["greet", "asked", "lesson", "free", "return", "practised", "who", "work", "practised-done"],
+    "nodes": [
+      "greet",
+      "asked",
+      "lesson",
+      "free",
+      "return",
+      "practised",
+      "who",
+      "work",
+      "practised-done"
+    ],
     "wants": "Yada: a student who returns, and a fee that is not insulting",
     "knows": "the signs; who taught him; which mistakes mean nothing",
     "conceals": "that he has taught for free before and been sorry",
     "wontSay": "that he would teach for nothing again",
     "changes": [
-      { "effect": "languageXp", "text": "signs are learned by practising, not by paying" },
-      { "effect": "money", "text": "the lesson is paid for or worked off" }
+      {
+        "effect": "languageXp",
+        "text": "signs are learned by practising, not by paying"
+      },
+      {
+        "effect": "money",
+        "text": "the lesson is paid for or worked off"
+      }
     ],
     "understand": "the lesson's value is the return visit; the fee is a formality either way",
     "voice": "patient, precise, a little vain about the archive",
@@ -310,19 +523,52 @@
   },
   "dlg.ugarit.amnit.meeting": {
     "who": "Amnit, the traveler",
-    "nodes": ["greet", "again", "again-harbour", "laughs", "copper", "harbour", "sibtu", "grain-share", "grain-share-taken", "grain-share-deferred", "grain-share-paid"],
+    "nodes": [
+      "greet",
+      "again",
+      "again-harbour",
+      "laughs",
+      "copper",
+      "harbour",
+      "sibtu",
+      "grain-share",
+      "grain-share-taken",
+      "grain-share-deferred",
+      "grain-share-paid"
+    ],
     "wants": "Amnit: to sell grain at her price without being cheated by a stranger",
     "knows": "the market's real prices; who is owed what in the quarter",
     "conceals": "how much of the grain is spoken for before it is sold",
     "wontSay": "a price she has not decided",
     "changes": [
-      { "effect": "relationship", "text": "the quarter's regard for the traveler shifts" },
-      { "effect": "knowledge", "text": "the harbour price and the copper buyer are named" },
-      { "effect": "acceptContract", "text": "the winter grain share is taken on, with its fifth-day deadline" },
-      { "effect": "money", "text": "the silver route puts three shekels into the lot" },
-      { "effect": "languageXp", "text": "reading the tally before signing teaches a little Ugaritic" },
-      { "effect": "completeContract", "text": "one measure closes the share at Amnit's scale" },
-      { "effect": "journal", "text": "the journal records the stake, its settlement, or its lateness" }
+      {
+        "effect": "relationship",
+        "text": "the quarter's regard for the traveler shifts"
+      },
+      {
+        "effect": "knowledge",
+        "text": "the harbour price and the copper buyer are named"
+      },
+      {
+        "effect": "acceptContract",
+        "text": "the winter grain share is taken on, with its fifth-day deadline"
+      },
+      {
+        "effect": "money",
+        "text": "the silver route puts three shekels into the lot"
+      },
+      {
+        "effect": "languageXp",
+        "text": "reading the tally before signing teaches a little Ugaritic"
+      },
+      {
+        "effect": "completeContract",
+        "text": "one measure closes the share at Amnit's scale"
+      },
+      {
+        "effect": "journal",
+        "text": "the journal records the stake, its settlement, or its lateness"
+      }
     ],
     "understand": "she is the quarter's ledger in person; the talk is the transaction",
     "voice": "market cadence, quick deflections, laughs where a price is",
@@ -336,8 +582,14 @@
     "conceals": "that she has already written the debt off and came anyway",
     "wontSay": "that she came for the visit",
     "changes": [
-      { "effect": "promise", "text": "the debt is carried, answered, or forgiven" },
-      { "effect": "flag", "text": "the quarter records who came" }
+      {
+        "effect": "promise",
+        "text": "the debt is carried, answered, or forgiven"
+      },
+      {
+        "effect": "flag",
+        "text": "the quarter records who came"
+      }
     ],
     "understand": "the debt is an excuse to be seen; the answer matters less than the walk over",
     "voice": "the market voice with the crowd removed; slower, more exact",
@@ -376,14 +628,7 @@
   },
   "dlg.ugarit.archive.lamp": {
     "who": "Yada, a palace scribe, and the traveler",
-    "nodes": [
-      "step",
-      "writes",
-      "counts",
-      "steward",
-      "done",
-      "close"
-    ],
+    "nodes": ["step", "writes", "counts", "steward", "done", "close"],
     "wants": "Yada: a record that he was there; the traveler: to decide whether a copy counts",
     "knows": "the room's catalogue line; that the sealed door will not open for him",
     "conceals": "that writing his name is a small defiance, not a plan",
@@ -408,16 +653,7 @@
   },
   "dlg.ugarit.temple.hymn-short": {
     "who": "Belet, temple singer, and the traveler",
-    "nodes": [
-      "lamps",
-      "wants",
-      "both",
-      "choice",
-      "keep",
-      "short",
-      "refuse",
-      "done"
-    ],
+    "nodes": ["lamps", "wants", "both", "choice", "keep", "short", "refuse", "done"],
     "wants": "Belet: the feast sung properly, and to know what the name is owed",
     "knows": "both versions; what the temple asked for; what her sister sang",
     "conceals": "that she has already decided the short version is safer",
@@ -446,15 +682,7 @@
   },
   "dlg.cyprus.yard.pouring": {
     "who": "Ada, smith; her daughter; the traveler",
-    "nodes": [
-      "bench",
-      "promised",
-      "pour",
-      "girl",
-      "watch",
-      "done",
-      "close"
-    ],
+    "nodes": ["bench", "promised", "pour", "girl", "watch", "done", "close"],
     "wants": "Ada: the votive on the shelf before the buyer comes; the girl: to carry it",
     "knows": "the buyer's promise; that the blade is deliberately weak; that the oil is for the people who see it",
     "conceals": "that she is proud of the girl and will not say so",
@@ -483,13 +711,7 @@
   },
   "dlg.ugarit.market.weighing": {
     "who": "Amnit, grain trader; a caravan clerk; the traveler",
-    "nodes": [
-      "scale",
-      "true",
-      "shade",
-      "refuse",
-      "done"
-    ],
+    "nodes": ["scale", "true", "shade", "refuse", "done"],
     "wants": "Amnit: the caravan counted and her household's name kept clean",
     "knows": "the tally is one measure short; the blue thread is Sibtu's; what the clerk will accept",
     "conceals": "where the missing measure went",
@@ -518,17 +740,7 @@
   },
   "dlg.cyprus.harbour.net": {
     "who": "Shipti, innkeeper; the traveler; an absent neighbor",
-    "nodes": [
-      "shore",
-      "whose",
-      "hold",
-      "knot",
-      "cut",
-      "saved",
-      "ruined",
-      "done",
-      "close"
-    ],
+    "nodes": ["shore", "whose", "hold", "knot", "cut", "saved", "ruined", "done", "close"],
     "wants": "Shipti: the net freed without her being the one who touched it first",
     "knows": "the tide; whose net it is; that the owner is inland",
     "conceals": "that she will not let it be lost if the player does nothing",
@@ -555,9 +767,18 @@
     "conceals": "which of the children is coughing and how long it has gone on",
     "wontSay": "thank you, or that she needs the two shekels more than the company",
     "changes": [
-      { "effect": "money", "text": "paying takes two shekels; guesting takes none" },
-      { "effect": "stamina", "text": "the floor is a real rest, warmer as a guest" },
-      { "effect": "promise", "text": "guesting opens a promise to Sibtu and an obligation between her and Amnit" }
+      {
+        "effect": "money",
+        "text": "paying takes two shekels; guesting takes none"
+      },
+      {
+        "effect": "health",
+        "text": "the floor is a real rest, warmer as a guest"
+      },
+      {
+        "effect": "promise",
+        "text": "guesting opens a promise to Sibtu and an obligation between her and Amnit"
+      }
     ],
     "understand": "the floor is already given; the question is whether it is paid, owed, or left alone",
     "voice": "terse household talk; the loom keeps moving",
@@ -571,9 +792,18 @@
     "conceals": "that the child has been sleeping behind the anvil for a week",
     "wontSay": "that she would rather have the morning than the coppers",
     "changes": [
-      { "effect": "money", "text": "paying takes three coppers; guesting takes none" },
-      { "effect": "stamina", "text": "the bench is a real rest, warmer when the yard owes it" },
-      { "effect": "promise", "text": "guesting opens a promise to Ada and an obligation between her and Kinyras" }
+      {
+        "effect": "money",
+        "text": "paying takes three coppers; guesting takes none"
+      },
+      {
+        "effect": "health",
+        "text": "the bench is a real rest, warmer when the yard owes it"
+      },
+      {
+        "effect": "promise",
+        "text": "guesting opens a promise to Ada and an obligation between her and Kinyras"
+      }
     ],
     "understand": "the bench is not charity; it is a price or a morning, and Ada will collect either",
     "voice": "workshop talk; metal before people",
@@ -587,12 +817,722 @@
     "conceals": "that he does not believe the porter and cannot say so",
     "wontSay": "that the fine is arbitrary; that he is sorry",
     "changes": [
-      { "effect": "money", "text": "paying the fine takes three shekels" },
-      { "effect": "promise", "text": "Amnit's witness opens a promise to her" },
-      { "effect": "relationship", "text": "refusing costs Hannu's trust" }
+      {
+        "effect": "money",
+        "text": "paying the fine takes three shekels"
+      },
+      {
+        "effect": "promise",
+        "text": "Amnit's witness opens a promise to her"
+      },
+      {
+        "effect": "relationship",
+        "text": "refusing costs Hannu's trust"
+      }
     ],
     "understand": "the board is not a trial; every answer closes it, and each leaves a different record",
     "voice": "bureaucratic, numbers before names, dry mercy",
     "forbidden": "a speech about justice; a hidden true culprit; a punishment loop"
+  },
+  "dlg.act1.curtain": {
+    "who": "The traveller, the steward counting jars, the smith arguing about tin, and the names the road has left owing",
+    "nodes": ["gate", "kept", "going"],
+    "wants": "The traveller: to know what the first road has made of them before the next one begins",
+    "knows": "The names carried from Ugarit, Cyprus and Emar; which promises are settled, broken or still open",
+    "conceals": "That the next road has no name yet",
+    "wontSay": "Which ending is the better one",
+    "changes": [
+      {
+        "effect": "flag",
+        "text": "the act closes on the people or on the road; the chosen ending also writes its journal entry"
+      }
+    ],
+    "understand": "The two answers are not a tally: naming the people keeps them close, leaving the names keeps the road open; both close the act",
+    "voice": "Plain, unhurried, the traveller's own reckoning; no oracle",
+    "forbidden": "a scoreboard of deeds; a promise resolved by the curtain itself; a future region announced as implemented content"
+  },
+  "dlg.byblos.abiram.meet": {
+    "who": "Abiram, the traveller",
+    "nodes": ["yard", "contract", "brother", "price", "offer", "close"],
+    "wants": "Abiram: A cedar contract with no second ledger",
+    "knows": "Both of his tallies are internally honest",
+    "conceals": "how much of the outcome they have already decided before the traveller speaks",
+    "wontSay": "a promise they cannot write down, or thanks they would have to mean",
+    "changes": [
+      {
+        "effect": "flag",
+        "text": "the outcome is written as a flag the arc or return scene can read"
+      },
+      {
+        "effect": "relationship",
+        "text": "trust or affection moves with how the answer was given"
+      }
+    ],
+    "understand": "He offers the traveller a road errand instead of a contract",
+    "voice": "Harbor broker. Warm until money is named, then exact.",
+    "forbidden": "a problem solved by a speech alone; a local who exists only to explain the road"
+  },
+  "dlg.byblos.abiram.resolve": {
+    "who": "Abiram, the traveller",
+    "nodes": ["road", "settled", "refused"],
+    "wants": "Abiram: A cedar contract with no second ledger",
+    "knows": "He has porters, a mule and a legal-looking paper",
+    "conceals": "how much of the outcome they have already decided before the traveller speaks",
+    "wontSay": "a promise they cannot write down, or thanks they would have to mean",
+    "changes": [
+      {
+        "effect": "flag",
+        "text": "the outcome is written as a flag the arc or return scene can read"
+      },
+      {
+        "effect": "relationship",
+        "text": "trust or affection moves with how the answer was given"
+      },
+      {
+        "effect": "money",
+        "text": "silver changes hands"
+      },
+      {
+        "effect": "health",
+        "text": "the answer costs reserve"
+      }
+    ],
+    "understand": "The porters will not act unless someone makes the count public",
+    "voice": "Harbor broker. Warm until money is named, then exact.",
+    "forbidden": "a problem solved by a speech alone; a local who exists only to explain the road"
+  },
+  "dlg.byblos.nebet": {
+    "who": "Nebet, the traveller",
+    "nodes": ["greet", "account", "close"],
+    "wants": "Nebet: The temple’s second tally kept honest",
+    "knows": "A cedar broker wants the mismatch buried before the audit.",
+    "conceals": "how much of the outcome they have already decided before the traveller speaks",
+    "wontSay": "a promise they cannot write down, or thanks they would have to mean",
+    "changes": [
+      {
+        "effect": "flag",
+        "text": "the outcome is written as a flag the arc or return scene can read"
+      },
+      {
+        "effect": "relationship",
+        "text": "trust or affection moves with how the answer was given"
+      }
+    ],
+    "understand": "She shows the traveller the line instead of hiding it.",
+    "voice": "Working voice: concrete nouns, measured claims, no speeches.",
+    "forbidden": "a problem solved by a speech alone; a local who exists only to explain the road"
+  },
+  "dlg.cyprus.kinyras.arc": {
+    "who": "Kinyras, the traveller",
+    "nodes": ["open", "choice", "settled", "refused", "close"],
+    "wants": "Kinyras: A buyer who will not argue about weight",
+    "knows": "The palace will read any delay as a confession",
+    "conceals": "how much of the outcome they have already decided before the traveller speaks",
+    "wontSay": "a promise they cannot write down, or thanks they would have to mean",
+    "changes": [
+      {
+        "effect": "flag",
+        "text": "the outcome is written as a flag the arc or return scene can read"
+      },
+      {
+        "effect": "relationship",
+        "text": "trust or affection moves with how the answer was given"
+      },
+      {
+        "effect": "money",
+        "text": "silver changes hands"
+      },
+      {
+        "effect": "health",
+        "text": "the answer costs reserve"
+      }
+    ],
+    "understand": "Kinyras offers the traveller the chisel",
+    "voice": "Jovial, familiar; “my friend” is a warning. Numbers as endearments; never threatens.",
+    "forbidden": "a problem solved by a speech alone; a local who exists only to explain the road"
+  },
+  "dlg.hattusa.kupanta": {
+    "who": "Kupanta, the traveller",
+    "nodes": ["greet", "account", "close"],
+    "wants": "Kupanta: A tablet copied without a mistake",
+    "knows": "The second correction changes who owes the border garrison.",
+    "conceals": "how much of the outcome they have already decided before the traveller speaks",
+    "wontSay": "a promise they cannot write down, or thanks they would have to mean",
+    "changes": [
+      {
+        "effect": "flag",
+        "text": "the outcome is written as a flag the arc or return scene can read"
+      },
+      {
+        "effect": "relationship",
+        "text": "trust or affection moves with how the answer was given"
+      }
+    ],
+    "understand": "He reads the changed line aloud and waits.",
+    "voice": "Working voice: concrete nouns, measured claims, no speeches.",
+    "forbidden": "a problem solved by a speech alone; a local who exists only to explain the road"
+  },
+  "dlg.kadesh.ahat-milku": {
+    "who": "Ahat-milku, the traveller",
+    "nodes": ["greet", "account", "close"],
+    "wants": "Ahat-milku: Her family’s right to sell water at the ford",
+    "knows": "A chariot officer has begun charging for the same water.",
+    "conceals": "how much of the outcome they have already decided before the traveller speaks",
+    "wontSay": "a promise they cannot write down, or thanks they would have to mean",
+    "changes": [
+      {
+        "effect": "flag",
+        "text": "the outcome is written as a flag the arc or return scene can read"
+      },
+      {
+        "effect": "relationship",
+        "text": "trust or affection moves with how the answer was given"
+      }
+    ],
+    "understand": "She asks the traveller to carry a complaint, not a coin.",
+    "voice": "Working voice: concrete nouns, measured claims, no speeches.",
+    "forbidden": "a problem solved by a speech alone; a local who exists only to explain the road"
+  },
+  "dlg.kadesh.teshub-milku.meet": {
+    "who": "Teshub-milku, the traveller",
+    "nodes": ["ford", "case", "belief", "offer", "hearing", "close"],
+    "wants": "Teshub-milku: A ford with no incident on his watch",
+    "knows": "Both parties have already bought the people who might speak",
+    "conceals": "how much of the outcome they have already decided before the traveller speaks",
+    "wontSay": "a promise they cannot write down, or thanks they would have to mean",
+    "changes": [
+      {
+        "effect": "flag",
+        "text": "the outcome is written as a flag the arc or return scene can read"
+      },
+      {
+        "effect": "relationship",
+        "text": "trust or affection moves with how the answer was given"
+      }
+    ],
+    "understand": "The officer offers the traveller a place where both sides can see them",
+    "voice": "Military administrator. Formal, then suddenly plain.",
+    "forbidden": "a problem solved by a speech alone; a local who exists only to explain the road"
+  },
+  "dlg.kadesh.teshub-milku.resolve": {
+    "who": "Teshub-milku, the traveller",
+    "nodes": ["hearing", "settled", "refused"],
+    "wants": "Teshub-milku: A ford with no incident on his watch",
+    "knows": "The merchant has paid for the story he wants",
+    "conceals": "how much of the outcome they have already decided before the traveller speaks",
+    "wontSay": "a promise they cannot write down, or thanks they would have to mean",
+    "changes": [
+      {
+        "effect": "flag",
+        "text": "the outcome is written as a flag the arc or return scene can read"
+      },
+      {
+        "effect": "relationship",
+        "text": "trust or affection moves with how the answer was given"
+      },
+      {
+        "effect": "money",
+        "text": "silver changes hands"
+      },
+      {
+        "effect": "health",
+        "text": "the answer costs reserve"
+      }
+    ],
+    "understand": "The porter will speak only if the count is read in public",
+    "voice": "Military administrator. Formal, then suddenly plain.",
+    "forbidden": "a problem solved by a speech alone; a local who exists only to explain the road"
+  },
+  "dlg.knossos.kore": {
+    "who": "Kore, the traveller",
+    "nodes": ["greet", "account", "close"],
+    "wants": "Kore: A count the palace cannot dispute",
+    "knows": "A shepherd has brought fewer fleeces than his tag claims.",
+    "conceals": "how much of the outcome they have already decided before the traveller speaks",
+    "wontSay": "a promise they cannot write down, or thanks they would have to mean",
+    "changes": [
+      {
+        "effect": "flag",
+        "text": "the outcome is written as a flag the arc or return scene can read"
+      },
+      {
+        "effect": "relationship",
+        "text": "trust or affection moves with how the answer was given"
+      }
+    ],
+    "understand": "She offers the traveller the count before the palace sees it.",
+    "voice": "Working voice: concrete nouns, measured claims, no speeches.",
+    "forbidden": "a problem solved by a speech alone; a local who exists only to explain the road"
+  },
+  "dlg.mycena.klymenos": {
+    "who": "Klymenos, the traveller",
+    "nodes": ["greet", "account", "close"],
+    "wants": "Klymenos: A stranger vouched for at the Lion Gate",
+    "knows": "A caravan has arrived without a house name.",
+    "conceals": "how much of the outcome they have already decided before the traveller speaks",
+    "wontSay": "a promise they cannot write down, or thanks they would have to mean",
+    "changes": [
+      {
+        "effect": "flag",
+        "text": "the outcome is written as a flag the arc or return scene can read"
+      },
+      {
+        "effect": "relationship",
+        "text": "trust or affection moves with how the answer was given"
+      }
+    ],
+    "understand": "He offers to write a name if someone will stand behind it.",
+    "voice": "Working voice: concrete nouns, measured claims, no speeches.",
+    "forbidden": "a problem solved by a speech alone; a local who exists only to explain the road"
+  },
+  "dlg.pylos.echephron": {
+    "who": "Echephron, the traveller",
+    "nodes": ["greet", "account", "close"],
+    "wants": "Echephron: A harbor record that matches the bay",
+    "knows": "A ship has been entered twice under two names.",
+    "conceals": "how much of the outcome they have already decided before the traveller speaks",
+    "wontSay": "a promise they cannot write down, or thanks they would have to mean",
+    "changes": [
+      {
+        "effect": "flag",
+        "text": "the outcome is written as a flag the arc or return scene can read"
+      },
+      {
+        "effect": "relationship",
+        "text": "trust or affection moves with how the answer was given"
+      }
+    ],
+    "understand": "He shows the traveller both lines and asks which name is real.",
+    "voice": "Working voice: concrete nouns, measured claims, no speeches.",
+    "forbidden": "a problem solved by a speech alone; a local who exists only to explain the road"
+  },
+  "dlg.rhodes.iason": {
+    "who": "Iason, the traveller",
+    "nodes": ["greet", "account", "close"],
+    "wants": "Iason: A full hold before the wind turns",
+    "knows": "A merchant has offered cargo that is heavier than its manifest.",
+    "conceals": "how much of the outcome they have already decided before the traveller speaks",
+    "wontSay": "a promise they cannot write down, or thanks they would have to mean",
+    "changes": [
+      {
+        "effect": "flag",
+        "text": "the outcome is written as a flag the arc or return scene can read"
+      },
+      {
+        "effect": "relationship",
+        "text": "trust or affection moves with how the answer was given"
+      }
+    ],
+    "understand": "He asks the traveller to look at the load, not the papers.",
+    "voice": "Working voice: concrete nouns, measured claims, no speeches.",
+    "forbidden": "a problem solved by a speech alone; a local who exists only to explain the road"
+  },
+  "dlg.ugarit.belet.arc": {
+    "who": "Belet, the traveller",
+    "nodes": ["open", "choice", "settled", "refused", "close"],
+    "wants": "Belet: The feast sung properly",
+    "knows": "The temple steward can lose her place with one word to the palace",
+    "conceals": "how much of the outcome they have already decided before the traveller speaks",
+    "wontSay": "a promise they cannot write down, or thanks they would have to mean",
+    "changes": [
+      {
+        "effect": "flag",
+        "text": "the outcome is written as a flag the arc or return scene can read"
+      },
+      {
+        "effect": "relationship",
+        "text": "trust or affection moves with how the answer was given"
+      },
+      {
+        "effect": "money",
+        "text": "silver changes hands"
+      },
+      {
+        "effect": "health",
+        "text": "the answer costs reserve"
+      }
+    ],
+    "understand": "The steward offers to have the line copied out instead of sung",
+    "voice": "Liturgical cadence in ordinary speech; sudden bluntness; grief held under work.",
+    "forbidden": "a problem solved by a speech alone; a local who exists only to explain the road"
+  },
+  "dlg.ugarit.hannu.arc": {
+    "who": "Hannu, the traveller",
+    "nodes": ["open", "choice", "settled", "refused", "close"],
+    "wants": "Hannu: No incident he has to explain",
+    "knows": "The seal is the only proof that the letter was not read",
+    "conceals": "how much of the outcome they have already decided before the traveller speaks",
+    "wontSay": "a promise they cannot write down, or thanks they would have to mean",
+    "changes": [
+      {
+        "effect": "flag",
+        "text": "the outcome is written as a flag the arc or return scene can read"
+      },
+      {
+        "effect": "relationship",
+        "text": "trust or affection moves with how the answer was given"
+      },
+      {
+        "effect": "money",
+        "text": "silver changes hands"
+      },
+      {
+        "effect": "health",
+        "text": "the answer costs reserve"
+      }
+    ],
+    "understand": "Hannu offers the traveller the choice of which insult to send",
+    "voice": "Bureaucratic, terse, numbers before names. Dry mercy when he thinks no one is looking.",
+    "forbidden": "a problem solved by a speech alone; a local who exists only to explain the road"
+  },
+  "dlg.ugarit.sibtu.arc": {
+    "who": "Sibtu, the traveler",
+    "nodes": ["open", "stake", "shown", "folded", "paid", "door", "refused", "close"],
+    "wants": "Sibtu: Work for three more pairs of hands",
+    "knows": "The quarter will side with the household if the street is made angry",
+    "conceals": "how much of the outcome they have already decided before the traveler speaks",
+    "wontSay": "a promise they cannot write down, or thanks they would have to mean",
+    "changes": [
+      {
+        "effect": "flag",
+        "text": "the outcome is written as a flag the arc or return scene can read"
+      },
+      {
+        "effect": "relationship",
+        "text": "trust or affection moves with how the answer was given"
+      },
+      {
+        "effect": "money",
+        "text": "silver changes hands"
+      },
+      {
+        "effect": "health",
+        "text": "the answer costs reserve"
+      }
+    ],
+    "understand": "Sibtu asks the neighbors to come in and count the weave",
+    "voice": "Terse, concrete, refuses pity. Speaks to the loom; uses the children to end a conversation.",
+    "forbidden": "a problem solved by a speech alone; a local who exists only to explain the road"
+  },
+  "dlg.rhodes.arrival": {
+    "who": "The harbor clerk, and a ropewalker in the north harbor",
+    "nodes": ["quay", "dues", "book", "rope", "waiting", "read"],
+    "wants": "The clerk wants the next hull counted and the choice off his desk; the ropewalker wants his stretch of strand left to him.",
+    "knows": "The clerk knows both harbors and both ledgers; the ropewalker knows the berths and who waits in them.",
+    "conceals": "The clerk hides that a second, temple copy of the harbor book makes a receipt worth keeping.",
+    "wontSay": "The name of anyone who keeps the temple copy.",
+    "changes": [
+      {
+        "effect": "knowledge",
+        "text": "the traveler learns that the two harbors keep two dues books"
+      }
+    ],
+    "understand": "A landing is a name in a book, and two books can disagree.",
+    "voice": "Clerk: flat, unhurried, answers in receipts. Ropewalker: practical, dismissive, exact about labor.",
+    "forbidden": "A harbor that is scenery only; a choice with no record behind it."
+  },
+  "dlg.knossos.arrival": {
+    "who": "The gate woman with the seal box, and the palace porters",
+    "nodes": ["gate", "wool", "count", "reads", "porters", "yard"],
+    "wants": "The gate woman wants every arrival written down; the traveler wants to get past her with a cargo she will accept.",
+    "knows": "She knows what the palace counts; the porters know the yard and say nothing about it.",
+    "conceals": "That the yard is a holding place for people whose word is not enough.",
+    "wontSay": "Whether the steward will ever remember a stranger.",
+    "changes": [
+      {
+        "effect": "knowledge",
+        "text": "the traveler learns the palace counts wool and strangers at the gate"
+      }
+    ],
+    "understand": "The palace counts people as goods, and a name needs a sponsor.",
+    "voice": "Gate: short declaratives, stylus already moving. Porters: silence and the weight of jars.",
+    "forbidden": "A palace that explains itself; a gate that can be talked past by charm."
+  },
+  "dlg.pylos.arrival": {
+    "who": "The landing scribe, and the palace's counting yard",
+    "nodes": ["landing", "list", "correct", "record", "missing", "silence"],
+    "wants": "The scribe wants the day's list closed; the traveler wants a name in the bay record.",
+    "knows": "The scribe knows what the bay record is read for; the yard knows the count.",
+    "conceals": "That a missing name leaves no trace, which is the record's real use.",
+    "wontSay": "What it costs to be left off the list.",
+    "changes": [
+      {
+        "effect": "knowledge",
+        "text": "the traveler learns the bay record is read at the palace once a month"
+      }
+    ],
+    "understand": "Being recorded is not the same as being remembered, but it is the beginning.",
+    "voice": "Scribe: tired, exact, reads names back wrong. Yard: numbers and sheep.",
+    "forbidden": "A scribe who becomes a friend; a record that solves the scene by itself."
+  },
+  "dlg.road.merchant": {
+    "who": "Two travelling drivers with a mule train, an older man and a younger one",
+    "nodes": ["meet", "errand", "bought", "told", "news"],
+    "wants": "The older driver: silver before the toll, and no trouble on the road",
+    "knows": "the price of copper, the road north to Kadesh and Hattusa, and what the coast is saying",
+    "conceals": "that the younger driver wants to be rid of the load before the lambs sicken",
+    "wontSay": "a price he will not take, or a road he has not walked",
+    "changes": [
+      {
+        "effect": "items",
+        "text": "copper bought for silver"
+      },
+      {
+        "effect": "unlockRoute",
+        "text": "the Hittite road learned"
+      },
+      {
+        "effect": "conflict",
+        "text": "a robbery opens the fight"
+      }
+    ],
+    "understand": "the meeting is a choice of what kind of traveler you are: a buyer, a listener, or a thief",
+    "voice": "the older man counts and decides; the younger one talks and is told to stop",
+    "forbidden": "a merchant who only sells; a robbery with no honor cost; a road lesson that is only a map pin"
+  },
+  "dlg.act1.dying-man": {
+    "who": "Alkimos, a dying man from Mycenae, and the traveller on the inland road.",
+    "nodes": ["rock", "meet", "names", "promise", "dies", "refused"],
+    "wants": "To get his bag to his mother's house before he dies, and to be believed without proof.",
+    "knows": "That he is dying, that the house below the lowest gate has no other man to answer for it, and that a stranger has no reason to help him.",
+    "conceals": "That the bag holds a pot of honey meant as a gift and a letter he did not finish, and that he has already failed to send word.",
+    "wontSay": "He will not say what should be done with his body, and he will not ask a second time.",
+    "changes": [
+      {
+        "effect": "flag",
+        "text": "`carry-it-home` sets `carries.alkimos-bag`; the traveller owns the errand for the rest of the thread."
+      },
+      {
+        "effect": "advanceTime",
+        "text": "`go-on-toward-mycenae` passes two days and hands the road to the bag scene."
+      },
+      {
+        "effect": "schedule",
+        "text": "The closing answer queues `evt.act1.bag`, so the bag is opened on the way up."
+      }
+    ],
+    "understand": "That a promise to a dying man is cheap to make and expensive to keep, and that this household's place depends on a man dying in the road.",
+    "voice": "Short, effortful sentences with no self-pity. He gives instructions rather than reasons, and says his mother's name as a place, not a person.",
+    "forbidden": "No speech about gods, fate or the sea; no description of the wound; he never asks to be remembered."
+  },
+  "dlg.act1.bag": {
+    "who": "The traveller, alone with the bag, and a harbour porter who recognises the coat.",
+    "nodes": ["road", "letter", "gift", "porter", "close"],
+    "wants": "To know who the dead man was before he reaches the house.",
+    "knows": "That the bag holds a coat, a letter and a sealed pot, and that the household is known at the harbour.",
+    "conceals": "The traveller hides from the porter that the coat's owner is dead.",
+    "wontSay": "The traveller will not say aloud that opening the bag is a way of taking from a dead man.",
+    "changes": [
+      {
+        "effect": "journal",
+        "text": "`let-the-road-run` writes `journal.act1.bag` and lets the road run on to the house."
+      }
+    ],
+    "understand": "That the letter names Alkmene and stops in the middle of a line, and that the pot is a gift for her rather than a payment.",
+    "voice": "Interior and physical: what the hands do with a wax seal, a bench and a cart. Plain sentences, no commentary.",
+    "forbidden": "No inventory list of the bag; no riddle; the porter never explains the family or the road ahead."
+  },
+  "dlg.act1.door": {
+    "who": "Alkmene, the household head, and the traveller at her threshold.",
+    "nodes": ["knock", "known", "ask", "room"],
+    "wants": "To keep her house's place in the yard, which needs a son at the door.",
+    "knows": "That her son is dead the moment she sees the bag, that her mother-in-law is dying in the back room, and that Iphigenia's betrothal depends on the house having a son.",
+    "conceals": "That she has already told the yard her son is coming home.",
+    "wontSay": "She will not use the word lie; she asks the traveller to be him until the old woman is gone.",
+    "changes": [
+      {
+        "effect": "flag",
+        "text": "`i-will-be-him` sets `act1.house.welcomed` and `act1.house.borrowed`; `i-will-stay-as-myself` sets `act1.house.guest`."
+      },
+      {
+        "effect": "relationship",
+        "text": "Alkmene warms by 2 for the borrowed son and by 1 for the guest."
+      },
+      {
+        "effect": "journal",
+        "text": "Either answer writes `journal.act1.house`."
+      },
+      {
+        "effect": "advanceTime",
+        "text": "`sit-on-the-bed` passes one day."
+      },
+      {
+        "effect": "schedule",
+        "text": "The same answer queues `evt.act1.borrowed-life`."
+      }
+    ],
+    "understand": "That she asks for the lie before she asks how her son died, and that the ask is for the dying woman in the back room.",
+    "voice": "Even housekeeping sentences. She names objects and tasks, never feelings, and makes her one request while her hands are busy with something else.",
+    "forbidden": "No weeping scene and no appeal to the gods; she does not call the traveller her son to his face in this scene."
+  },
+  "dlg.act1.borrowed-life": {
+    "who": "The household — Alkmene, Theano, Kleitos, Iphigenia — and the traveller in Alkimos's coat.",
+    "nodes": ["morning", "work", "evening", "kleitos", "iphigenia", "close"],
+    "wants": "To get through a day of the house's work without being caught out.",
+    "knows": "That three people in the yard know more than they say: Kleitos carried the tally, Iphigenia is betrothed to the name, and Theano is dying.",
+    "conceals": "That the traveller is not Alkimos, from Theano and from the yard.",
+    "wontSay": "Nobody says the name Alkimos aloud in the yard during the day.",
+    "changes": [
+      {
+        "effect": "health",
+        "text": "`mend-the-press` costs 1 health and sets `act1.house.press`."
+      },
+      {
+        "effect": "food",
+        "text": "`bring-the-bread` spends 1 food and sets `act1.house.bread`."
+      },
+      {
+        "effect": "water",
+        "text": "`fill-the-jar` spends 1 water and sets `act1.house.jar`."
+      },
+      {
+        "effect": "flag",
+        "text": "`walk-to-the-tomb` sets `act1.house.walk`; `go-in-to-sleep` sets `act1.house.lived`."
+      },
+      {
+        "effect": "relationship",
+        "text": "Each kindness moves one person by 1 or 2: Alkmene, Theano, Kleitos or Iphigenia."
+      },
+      {
+        "effect": "advanceTime",
+        "text": "The end of the day passes five days."
+      },
+      {
+        "effect": "schedule",
+        "text": "The end of the day queues `evt.act1.season`."
+      }
+    ],
+    "understand": "That the household runs on small work rather than on grief, that Theano believes her grandson is back, and that Kleitos and Iphigenia are watching the traveller and not the work.",
+    "voice": "Work-toned and concrete; each character says one sentence about the object in their hands.",
+    "forbidden": "No montage prose and no narration of the season passing; nobody explains the betrothal here."
+  },
+  "dlg.act1.season": {
+    "who": "Alkmene on the night Theano dies, Iphigenia at the grave, and the traveller.",
+    "nodes": ["night", "end", "ask", "promised", "refused", "grave", "letters", "close"],
+    "wants": "Alkmene wants the lie made permanent before the burial; Iphigenia wants to know what she is marrying into.",
+    "knows": "That the old woman's death removes the last person the lie was told for, and that the yard will count the house at the naming.",
+    "conceals": "Alkmene hides that she has already sent word to the palace that her son will answer.",
+    "wontSay": "Alkmene will not say what the house loses if the traveller refuses; she says only that they will lose it.",
+    "changes": [
+      {
+        "effect": "flag",
+        "text": "`promise-her` sets `act1.house.promised`; `refuse-her` sets `act1.house.refused-good`; `leave-the-stone-quiet` sets `act1.grave.name`."
+      },
+      {
+        "effect": "relationship",
+        "text": "Alkmene moves by +1 for the promise and by -2 for the refusal."
+      },
+      {
+        "effect": "journal",
+        "text": "`leave-the-stone-quiet` writes `journal.act1.grave`."
+      },
+      {
+        "effect": "advanceTime",
+        "text": "`go-in-to-the-house` passes three days."
+      },
+      {
+        "effect": "schedule",
+        "text": "The same answer queues `evt.mycena.naming`."
+      }
+    ],
+    "understand": "That the letters on the grave are older than the wall and that nobody can read them, and that the naming in the yard is now fixed.",
+    "voice": "Practical grief: the cloth, the kettle, the swept yard. Iphigenia talks about the stone, never about herself.",
+    "forbidden": "No deathbed speech from Theano, and no explanation of the script or the burial rite."
+  },
+  "dlg.act1.naming": {
+    "who": "A palace herald, the steward, Alkmene, Kleitos, Iphigenia and the yard, with the traveller in the middle of it.",
+    "nodes": [
+      "yard",
+      "read",
+      "taken",
+      "refused",
+      "silent",
+      "silent-lie",
+      "silent-truth",
+      "night-taken",
+      "night-refused",
+      "night-silent",
+      "after",
+      "people",
+      "road"
+    ],
+    "wants": "The yard wants a man for the ships list; Alkmene wants a son who answers; Kleitos wants not to be asked to swear; the traveller wants to decide what he is called.",
+    "knows": "Everyone in the yard knows the house's son was on the ships list, and only Alkmene, Kleitos and Iphigenia know he is dead.",
+    "conceals": "The traveller's answer stays hidden until the herald reaches the house's line, and Alkmene's own answer stays hidden until the traveller says nothing.",
+    "wontSay": "Nobody says liar in the yard; the steward says the house's place instead.",
+    "changes": [
+      {
+        "effect": "flag",
+        "text": "`i-am-he` sets `main.act1.name-taken`; `he-is-dead` sets `main.act1.name-refused`; `say-nothing` sets `main.act1.name-silent`, and the two answers to the silence set `.silent-lie` and `.silent-truth`; the final posture sets `act1.curtain` with `act1.ending.people` or `act1.ending.road`."
+      },
+      {
+        "effect": "localName",
+        "text": "Taking the name registers the traveller in `region.aegean` as Alkimos."
+      },
+      {
+        "effect": "grantPass",
+        "text": "Taking the name grants `pass.mycena.ships-list`, issued by Alkmene."
+      },
+      {
+        "effect": "relationship",
+        "text": "Kleitos drops 2 when the name is taken, and Alkmene drops 3 when it is refused."
+      },
+      {
+        "effect": "journal",
+        "text": "Each answer writes its own `journal.act1.naming-*` entry."
+      },
+      {
+        "effect": "advanceTime",
+        "text": "The night scenes pass one day."
+      }
+    ],
+    "understand": "That the palace and not the house grants the name, and that one answer in the yard decides a household's place, a betrothal and what the traveller is called.",
+    "voice": "Public and formal in the yard: the herald reads, the steward states consequences, Alkmene speaks in short declaratives. Private and low at night.",
+    "forbidden": "No crowd chatter and no speech from the herald beyond the list; the traveller never explains himself twice."
+  },
+  "dlg.carchemish.zida.gate": {
+    "who": "Zida, the crossing clerk, a scribe of the register",
+    "nodes": [
+      "gate",
+      "register",
+      "readers",
+      "paid",
+      "wanted",
+      "given",
+      "plain",
+      "decides",
+      "trade",
+      "taken-back"
+    ],
+    "wants": "Zida: the count on the register to match the count on the bank, and a name he can look for later",
+    "knows": "who crossed and with what; that the court reads the register when a man is missing; that the scribe at Hattusa has never seen this river",
+    "conceals": "that he has drawn a line through more names than he has written",
+    "wontSay": "that he is afraid of the king's son reading his tablet",
+    "changes": [
+      {
+        "effect": "money",
+        "text": "the toll is paid in silver, and the register is written either way"
+      }
+    ],
+    "understand": "the register is not the toll: it is the court's memory of who came through, and a name is a thing that can be used",
+    "voice": "Zida asks, writes, and asks again in different words",
+    "forbidden": "a clerk who is only a barrier; a bribe that works without a cost; a register that never matters again"
+  },
+  "dlg.carchemish.tiwata.landing": {
+    "who": "Tiwata, the ferry pilot, who knows the bars",
+    "nodes": ["landing", "toll", "count", "paid", "helping", "far-bank", "queue"],
+    "wants": "Tiwata: the toll counted before the cart comes off the raft, and the queue kept in order without a fight",
+    "knows": "where the bars shift; that the two counts never match; that the court boat leaves at first light",
+    "conceals": "that she has lost a cart off the raft before, and what it cost her",
+    "wontSay": "that she would take the court's side if the crossing ever closed",
+    "changes": [
+      {
+        "effect": "money",
+        "text": "the crossing is paid in silver, or worked off with the pole"
+      }
+    ],
+    "understand": "the water is hers and the crossing is the court's, and the difference is the whole arrangement",
+    "voice": "Tiwata talks about the river as a neighbour with habits",
+    "forbidden": "a pilot who is only transport; a crossing with no cost; a queue that resolves without waiting"
   }
 }

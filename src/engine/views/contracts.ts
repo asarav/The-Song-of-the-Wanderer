@@ -5,8 +5,7 @@
  */
 
 import { goodName, placeName, subjectName, type ContentIndex } from '../content'
-import { tierRank } from '../culture'
-import { hagglingTier } from '../economy'
+import { clauseReadable, forfeitLine } from '../forfeit'
 import { formatDisplayDate } from '../time'
 import type { ContractState, GameState } from '../state'
 
@@ -28,13 +27,15 @@ export interface ContractView {
   penalty?: number
   /** A penalty exists but the traveller cannot read the clause. */
   penaltyUnreadable: boolean
+  /** The shared forfeit sentence, or absent when declining costs nothing. */
+  forfeit?: string
 }
 
 const KIND_LABELS: Record<string, string> = {
   delivery: 'delivery',
   procurement: 'procurement',
   escort: 'escort',
-  'letter': 'letter',
+  letter: 'letter',
   'find-buyer': 'find a buyer',
 }
 
@@ -67,8 +68,8 @@ export function deriveContractView(state: GameState, index: ContentIndex): Contr
     const def = index.contracts.get(record.contract)
     if (!def) continue
     const destination = index.destinations.get(def.goal.destination)
-    const tier = destination ? hagglingTier(state, destination, index) : 'unfamiliar'
-    const readable = tierRank(tier) >= tierRank('conversational')
+    const readable = clauseReadable(state, index, def.goal.destination)
+    const forfeit = forfeitLine(record.penalty, readable)
     rows.push({
       id: record.contract,
       name: def.name,
@@ -80,12 +81,13 @@ export function deriveContractView(state: GameState, index: ContentIndex): Contr
       overdue: record.status === 'open' && record.dueDay < state.calendar.day,
       accepted: formatDisplayDate(record.acceptedDay),
       due: formatDisplayDate(record.dueDay),
-      ...(record.closedDay === undefined
-        ? {}
-        : { closed: formatDisplayDate(record.closedDay) }),
+      ...(record.closedDay === undefined ? {} : { closed: formatDisplayDate(record.closedDay) }),
       reward: record.reward,
-      ...(record.penalty !== undefined && readable ? { penalty: record.penalty } : {}),
-      penaltyUnreadable: record.penalty !== undefined && !readable,
+      ...(record.penalty !== undefined && record.penalty > 0 && readable
+        ? { penalty: record.penalty }
+        : {}),
+      penaltyUnreadable: record.penalty !== undefined && record.penalty > 0 && !readable,
+      ...(forfeit === undefined ? {} : { forfeit }),
       order: record.status === 'open' ? 0 : 1,
     })
   }

@@ -1,12 +1,11 @@
-import { readFileSync } from 'node:fs'
-
 import { describe, expect, it } from 'vitest'
 
+import { readUiSource } from './sourceText'
 import { WRITTEN_WORDS, writtenFor, writtenForDisplay } from './written'
 
 const codes = (text: string) => [...text].map((sign) => sign.codePointAt(0))
 
-const app = readFileSync(new URL('./App.tsx', import.meta.url), 'utf8')
+const app = readUiSource()
 
 describe('words shown in their own script', () => {
   it("shows the protagonist's tablet signs with its spelling, not its reconstruction", () => {

@@ -36,9 +36,7 @@
   ],
   "nodes": {
     "advice": {
-      "beatArt": [
-        "art.cyprus.shipti-net-lap"
-      ],
+      "beatArt": ["art.cyprus.shipti-net-lap"],
       "text": "She sets the net down on her knees. \"Ask,\" she says. \"I am mending anyway, and a question takes less out of me than a silence.\"",
       "choices": [
         {
@@ -73,11 +71,8 @@
       ]
     },
     "advice-roof": {
-      "beatArt": [
-        "art.cyprus.inn-room",
-        "art.cyprus.shipti"
-      ],
-      "text": "\"A name I can check. That is the whole of it, and I am not being difficult.\" She pulls a knot tight. \"The copper yard deals with everyone and remembers most of them. Kinyras says a name once, and only when he means it. Do him an honest turn and he will say yours to me without being asked.\"\n\nShe looks at you over the net. \"The merchant houses keep a ledger of who is owed and who pays. Be in it, and my door opens by itself.\"",
+      "beatArt": ["art.cyprus.inn-room", "art.cyprus.shipti"],
+      "text": "\"A name I can check. I am not being difficult.\" She pulls a knot tight. \"The copper yard deals with everyone and remembers most of them. Kinyras says a name once, and only when he means it. Do him an honest turn and he will say yours to me without being asked.\"\n\nShe looks at you over the net. \"The merchant houses keep a ledger of who is owed and who pays. Be in it, and my door opens by itself.\"",
       "choices": [
         {
           "id": "counsel-again-roof",
@@ -95,11 +90,8 @@
       "resolves": "gate.cyprus.inn-lodging"
     },
     "advice-brother": {
-      "beatArt": [
-        "art.cyprus.shipti-shelf-seal",
-        "art.cyprus.shipti-pour"
-      ],
-      "text": "\"My brother is in Ugarit. Three years of a debt, and one letter short of being a stranger.\" She does not stop mending. \"He works the harbor. Tell him I have not forgiven him, and that I have not sold the loom. He will know which of those to answer.\"\n\nShe holds the net up, decides it is finished, and puts it down unfinished.",
+      "beatArt": ["art.cyprus.shipti-shelf-seal", "art.cyprus.shipti-pour"],
+      "text": "\"My brother is in Ugarit. Three years of a debt, and one letter short of being a stranger.\" The needle keeps going. \"He works the harbor. Tell him I have not forgiven him, and that I have not sold the loom. He will know which of those to answer.\"\n\nShe holds the net up, looks at it a moment longer than it needs, and puts it down.",
       "choices": [
         {
           "id": "counsel-again-brother",
@@ -117,11 +109,8 @@
       "resolves": "promise.shipti.brother"
     },
     "advice-island": {
-      "beatArt": [
-        "art.cyprus.yard",
-        "art.cyprus.landing"
-      ],
-      "text": "\"Kinyras in the yard buys copper and remembers every face that sells to him. Ask at the smithy what bronze is worth before you sell any of yours. And the landing is where the boats come in, which makes it the only road off this island.\"\n\nShe bites the thread. \"Do not give the nameless man from Alashiya your name or your cargo.\"",
+      "beatArt": ["art.cyprus.yard", "art.cyprus.landing"],
+      "text": "\"Kinyras in the yard buys copper and remembers every face that sells to him. Ask at the smithy what bronze is worth before you sell any of yours. And the landing is where the boats come in, which makes it the only road off this island.\"\n\nShe bites the thread. \"Do not give the nameless copper man your name or your cargo.\"",
       "choices": [
         {
           "id": "counsel-again-island",
@@ -138,11 +127,8 @@
       ]
     },
     "courtyard": {
-      "beatArt": [
-        "art.cyprus.shipti-mend-net",
-        "art.cyprus.shipti-stools"
-      ],
-      "text": "The courtyard is empty except for Shipti, who is mending a net she does not own and listening to everything.\n\n\"The yard is honest and the harbor is not. I said that already, did I?\" She does not look up. \"Sit. The bench is free, and the wine is not, but I am in a good mood and it is early.\"",
+      "beatArt": ["art.cyprus.shipti-mend-net", "art.cyprus.shipti-stools"],
+      "text": "The courtyard is empty except for Shipti, who is mending a borrowed net and listening to everything.\n\n\"The yard is honest and the harbor is not. I said that already, did I?\" She stays with her work. \"Sit. The bench is free, and the wine is not, but the morning has been kind and it is early.\"",
       "choices": [
         {
           "text": "Who buys copper here?",
@@ -175,15 +161,14 @@
           ],
           "next": "quiet",
           "id": "say-nothing-and-drink",
-          "intent": "deflect"
+          "intent": "deflect",
+          "outcome": "You say nothing and drink what you are given."
         }
       ]
     },
     "again-who": {
-      "beatArt": [
-        "art.cyprus.shipti-thread"
-      ],
-      "text": "\"Kinyras, and the nameless man from Alashiya.\" She bites the thread. \"I have not changed my mind about either of them, and neither has the yard. If the nameless man offers you a price, **take it and do not ask him to repeat it**.\"",
+      "beatArt": ["art.cyprus.shipti-thread"],
+      "text": "\"Kinyras, and the nameless copper man.\" She bites the thread. \"I have not changed my mind about either of them, and neither has the yard. If the nameless man offers you a price, **take it and do not ask him to repeat it**.\"",
       "choices": [
         {
           "text": "Any letters from the mainland?",
@@ -201,15 +186,13 @@
           ],
           "next": "quiet",
           "id": "say-nothing-and-drink",
-          "intent": "deflect"
+          "intent": "deflect",
+          "outcome": "You say nothing and drink what you are given."
         }
       ]
     },
     "again-letters": {
-      "beatArt": [
-        "art.cyprus.shipti-shelf",
-        "art.cyprus.shipti-shelf-cloth"
-      ],
+      "beatArt": ["art.cyprus.shipti-shelf", "art.cyprus.shipti-shelf-cloth"],
       "text": "\"The shelf is empty of letters and full of other people's business.\"\n\nShe nods at the shelf anyway. \"My brother in Ugarit owes me a letter. He has owed me money for three years, so I do not expect the letter either.\"",
       "choices": [
         {
@@ -228,15 +211,13 @@
           ],
           "next": "quiet",
           "id": "say-nothing-and-drink",
-          "intent": "deflect"
+          "intent": "deflect",
+          "outcome": "You say nothing and drink what you are given."
         }
       ]
     },
     "again-carried": {
-      "beatArt": [
-        "art.cyprus.shipti-net-knot",
-        "art.cyprus.shipti-door"
-      ],
+      "beatArt": ["art.cyprus.shipti-net-knot", "art.cyprus.shipti-door"],
       "text": "She looks at your tunic where the tablet is, and then at the door, and then at her net.\n\n\"Still carrying it. Good. Wear it where it does not show, and **do not read it in the yard**.\" She pulls a knot tight. \"If a man asks what you are carrying, say a debt. It is true often enough.\"",
       "choices": [
         {
@@ -255,15 +236,14 @@
           ],
           "next": "quiet",
           "id": "say-nothing-and-drink",
-          "intent": "deflect"
+          "intent": "deflect",
+          "outcome": "You say nothing and drink what you are given."
         }
       ]
     },
     "again-left": {
-      "beatArt": [
-        "art.cyprus.shipti-net-lap"
-      ],
-      "text": "\"The letter is still on the shelf, face down, where you left it.\" She does not look up from the net. \"I am not its keeper, and I am not yours.\" The net comes through her hands, and she finds a tear she has already mended. \"But if you leave it another month, someone will decide it is mine.\"",
+      "beatArt": ["art.cyprus.shipti-net-lap"],
+      "text": "\"The letter is still on the shelf, face down, where you left it.\" The net takes all of her hands. \"I am not its keeper, and I am not yours.\" The net comes through her hands, and she finds a seam she has already mended. \"But if you leave it another month, someone will decide it is mine.\"",
       "choices": [
         {
           "text": "I have changed my mind about the letter.",
@@ -282,10 +262,7 @@
       ]
     },
     "late-letter": {
-      "beatArt": [
-        "art.cyprus.shipti-tablet-bench",
-        "art.cyprus.shipti-cord"
-      ],
+      "beatArt": ["art.cyprus.shipti-tablet-bench", "art.cyprus.shipti-cord"],
       "text": "She puts the tablet on the table between you and goes back to the net.\n\n\"Take it or leave it. But do not leave it here another month.\" She works a knot, then adds, \"And when you reach Ugarit, **tell my brother I have not forgiven him**. He will know what for. That is the whole of what I ask.\"",
       "choices": [
         {
@@ -318,7 +295,8 @@
           ],
           "next": "read",
           "id": "take-it",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You take it."
         },
         {
           "text": "Leave it after all.",
@@ -330,11 +308,8 @@
       ]
     },
     "read": {
-      "beatArt": [
-        "art.cyprus.shipti-sealed",
-        "art.cyprus.shipti-net-idle"
-      ],
-      "text": "The seal is Ugarit's. The hand is Hannu's, and the signs are cramped as if written quickly. It says: come back. It does not say why.\n\nShipti has already turned back to the net, but her hands have stopped moving. \"If it is about my brother,\" she says, \"do not tell me yet. Tell me after I have had something to drink.\"",
+      "beatArt": ["art.cyprus.shipti-sealed", "art.cyprus.shipti-net-idle"],
+      "text": "The seal is Ugarit's. The hand is Hannu's, and the signs are cramped. He wrote quickly. It says: come back. The reason stays off the tablet.\n\nShipti has already turned back to the net, but her hands have stopped moving. \"If it is about my brother,\" she says, \"do not tell me yet. Tell me after I have had something to drink.\"",
       "choices": [
         {
           "text": "Put it inside your tunic.",
@@ -346,7 +321,7 @@
       ]
     },
     "who": {
-      "text": "\"Kinyras. And a man from Alashiya who does not give a name, which is not the same as not having one.\" She bites the thread. \"**Kinyras will cheat you by the letter of the count**. The nameless man will cheat you by the spirit. Choose which you can live with.\"\n\nShe turns the shirt inside out and begins again.",
+      "text": "\"Kinyras. And the copper man who will not give a name, which is not the same as not having one.\" She bites the thread. \"**Kinyras will cheat you by the letter of the count**. The nameless man will cheat you by the spirit. Choose which you can live with.\"\n\nShe turns the shirt inside out and begins again.",
       "choices": [
         {
           "text": "Remember the warning.",
@@ -361,18 +336,14 @@
           ],
           "next": null,
           "id": "remember-the-warning",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You remember the warning."
         }
       ],
-      "beatArt": [
-        "art.cyprus.shipti",
-        "art.cyprus.inn"
-      ]
+      "beatArt": ["art.cyprus.shipti", "art.cyprus.inn"]
     },
     "letters": {
-      "beatArt": [
-        "art.cyprus.shipti-shelf-seal"
-      ],
+      "beatArt": ["art.cyprus.shipti-shelf-seal"],
       "text": "\"One. It has been on the shelf for a month and the seal is not for me.\" She nods at a shelf. \"Ugarit's mark. If you are going back, **it is yours to carry**. If you are not, it is mine to worry about.\"",
       "choices": [
         {
@@ -391,15 +362,43 @@
           "next": "shelf",
           "id": "look-at-the-shelf",
           "intent": "reveal"
+        },
+        {
+          "text": "I have a letter from Hannu.",
+          "conditions": {
+            "all": [
+              {
+                "flag": "hannu.errand"
+              },
+              {
+                "contractStatus": {
+                  "contract": "contract.ugarit.letter-shipti",
+                  "status": "open"
+                }
+              },
+              {
+                "hasPass": "pass.ugarit.shipti-letter"
+              }
+            ]
+          },
+          "effects": [
+            {
+              "completeContract": {
+                "contract": "contract.ugarit.letter-shipti"
+              }
+            }
+          ],
+          "next": "hannu-letter",
+          "id": "deliver-hannu-letter",
+          "unavailableNote": "You are not carrying Hannu's letter to her.",
+          "intent": "help",
+          "outcome": "She turns the tablet over once and puts it in her lap."
         }
       ]
     },
     "shelf": {
       "text": "You look. It is a tablet the length of your hand, face down, with a lump of clay pressed over the cord.\n\n\"Not here,\" she says, and puts a hand flat on the shelf. \"The yard is watched and the seal is not mine to break. **Come to the courtyard tomorrow**, when the boats are out, and I will put it in your hand myself. And bring something to wrap it in. Clay cracks in the cold.\"",
-      "beatArt": [
-        "art.cyprus.inn",
-        "art.cyprus.shipti"
-      ],
+      "beatArt": ["art.cyprus.inn", "art.cyprus.shipti"],
       "choices": [
         {
           "text": "Agree to come back tomorrow.",
@@ -411,10 +410,8 @@
       ]
     },
     "quiet": {
-      "beatArt": [
-        "art.cyprus.shipti-pour"
-      ],
-      "text": "She pours something that is not water and does not charge you for it, and the two of you listen to the yard until the light goes. Once, when a door bangs, she says a name under her breath, and does not repeat it.",
+      "beatArt": ["art.cyprus.shipti-pour"],
+      "text": "She pours something that is not water and asks nothing for it, and the two of you listen to the yard until the light goes. Once, when a door bangs, she says a name under her breath, and lets it go.",
       "choices": [
         {
           "text": "Go to bed.",
@@ -422,6 +419,19 @@
           "id": "go-to-bed",
           "intent": "reveal",
           "effects": []
+        }
+      ]
+    },
+    "hannu-letter": {
+      "text": "She breaks the seal with her thumb and reads the whole tablet twice. Then she sets it face down on the table, the way she sets a net she is not ready to mend. \"My brother is not dead, then,\" she says. \"He has only been told to write to me by someone with a seal.\"",
+      "beatArt": ["art.cyprus.shipti-sealed"],
+      "choices": [
+        {
+          "text": "Leave her to the letter.",
+          "next": null,
+          "id": "leave-the-letter-with-her",
+          "intent": "reveal",
+          "outcome": "She is still sitting with it when you reach the door."
         }
       ]
     }

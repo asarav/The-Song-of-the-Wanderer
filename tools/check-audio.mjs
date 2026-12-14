@@ -58,11 +58,16 @@ for (const asset of assets) {
   if (text(asset.note).length < 20) fail(`${id}: missing usage note`)
   if (text(asset.performer).length < 3) fail(`${id}: missing performer`)
   if (!text(asset.recordingDate)) fail(`${id}: missing recording date`)
+  if (!(asset.duration > 0)) fail(`${id}: duration must be positive`)
+  if (asset.kind !== 'sfx' && asset.duration < 90) {
+    fail(`${id}: looping bed is ${asset.duration}s; beds must be at least 90s`)
+  }
   if (!(asset.volume > 0 && asset.volume <= 1)) fail(`${id}: volume must be (0, 1]`)
   if (asset.loop !== (asset.kind !== 'sfx')) fail(`${id}: loop flag does not match kind`)
   if (asset.use !== 'shipped') fail(`${id}: use is "${asset.use}", not shipped`)
   if (asset.reviewStatus !== 'licensed') fail(`${id}: review is not licensed`)
-  if (asset.kind === 'ambience' && !text(asset.environment)) fail(`${id}: ambience has no environment`)
+  if (asset.kind === 'ambience' && !text(asset.environment))
+    fail(`${id}: ambience has no environment`)
 
   if (!file || basename(file) !== file || !file.endsWith('.mp3')) {
     fail(`${id}: file must be a bare .mp3 name`)
@@ -111,7 +116,5 @@ for (const file of diskFiles) {
 if (process.exitCode) {
   console.error(`audio:check - ${assets.length} assets, errors above`)
 } else {
-  console.log(
-    `audio:check - ${assets.length} assets, ${files.size} files, 0 errors, 0 warnings`,
-  )
+  console.log(`audio:check - ${assets.length} assets, ${files.size} files, 0 errors, 0 warnings`)
 }

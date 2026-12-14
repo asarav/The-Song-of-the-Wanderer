@@ -7,4 +7,5 @@
  */
 export const ENGINE_VERSION = '0.1.0'
 
-export const SAVE_FORMAT_VERSION = 17
+/** v25 backfills the Thread ledger's known flag for saves written before it. */
+export const SAVE_FORMAT_VERSION = 25

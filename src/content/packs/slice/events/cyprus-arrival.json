@@ -5,9 +5,7 @@
   "kind": "local",
   "title": "Landfall on Cyprus",
   "scope": {
-    "destinations": [
-      "dest.cyprus"
-    ]
+    "destinations": ["dest.cyprus"]
   },
   "conditions": {
     "all": []
@@ -16,6 +14,7 @@
   "major": true,
   "once": true,
   "scene": "dlg.cyprus.arrival",
+  "place": "anywhere",
   "effects": [
     {
       "journal": {
@@ -41,5 +40,6 @@
     "confidence": "plausible",
     "sources": [],
     "notes": "The arrival scene on the island. Invented; see the Cyprus dossier."
-  }
+  },
+  "placeReason": "A landfall finds the traveler at whichever landing the crossing reaches first; the harbour is a destination, not a fixed quarter."
 }

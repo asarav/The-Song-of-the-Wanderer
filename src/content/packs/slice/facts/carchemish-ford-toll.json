@@ -1,0 +1,14 @@
+{
+  "id": "carchemish.ford-toll",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.carchemish",
+  "predicate": "crossing-tolled-twice",
+  "value": true,
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Euphrates crossing at Carchemish, general"],
+    "notes": "Daily detail and people are invented; the setting is documented."
+  }
+}

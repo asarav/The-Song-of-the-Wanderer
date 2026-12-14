@@ -1,0 +1,34 @@
+{
+  "id": "evt.carchemish.arrival",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "local",
+  "title": "The river gate",
+  "description": "The clerk writes your name, your load and the side of the river you came from, and asks for the toll in silver before he asks anything else.",
+  "scope": {
+    "destinations": ["dest.carchemish"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "carchemish.seen.arrival"
+        }
+      }
+    ]
+  },
+  "priority": 15,
+  "major": false,
+  "place": "act.carchemish.gate",
+  "scene": "dlg.carchemish.zida.gate",
+  "effects": [
+    {
+      "flag": "carchemish.seen.arrival"
+    }
+  ],
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The crossing, the court and the Hittite province are documented in general terms; the people and daily detail are authored."
+  }
+}

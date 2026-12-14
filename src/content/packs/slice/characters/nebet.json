@@ -1,0 +1,60 @@
+{
+  "id": "char.byblos.nebet",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Nebet",
+  "culture": "culture.levant.canaanite",
+  "pronunciation": "NEB-et",
+  "languages": ["lang.ugaritic", "lang.akkadian"],
+  "home": "dest.byblos",
+  "tier": "recurring",
+  "roles": ["temple household clerk"],
+  "dialogue": "dlg.byblos.nebet",
+  "wants": [
+    {
+      "id": "temple-tally",
+      "text": "The temple’s second tally kept honest",
+      "stake": "Her place in the household",
+      "scene": "dlg.byblos.nebet"
+    }
+  ],
+  "fears": ["the audit will find her own hand in the missing jar"],
+  "contradiction": "She keeps the temple’s count honest and her own count short.",
+  "voice": {
+    "register": "Temple clerk: counts first, opinions second, short sentences.",
+    "address": ["you"],
+    "tics": ["touching the second tablet before she answers"],
+    "avoid": ["grand statements", "confession"],
+    "sampleLines": [
+      "The harbor count is not wrong. It is unfinished.",
+      "Bring me the sealed token, not the story.",
+      "The audit will ask who carried it."
+    ],
+    "maxSentenceWords": 18
+  },
+  "ties": [
+    {
+      "character": "char.byblos.abiram",
+      "kind": "neighbor"
+    }
+  ],
+  "presence": ["dest.byblos"],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented recurring temple household clerk at dest.byblos; supports the M9 road texture."
+  },
+  "appearances": ["dlg.byblos.nebet", "dlg.byblos.nebet.again"],
+  "interpreter": {
+    "pairs": [
+      {
+        "from": "lang.akkadian",
+        "to": "lang.ugaritic"
+      }
+    ],
+    "fee": 1,
+    "note": "Will repeat a harbor clerk’s Akkadian in Ugaritic for a temple fee."
+  },
+  "art": "art.byblos.nebet",
+  "appearance": "A temple clerk of thirty-five, long dark hair in two braids under a plain linen head-band, a fringed undyed sheath with a red-dyed hem, two bone pins at the shoulders and a woollen sash, one hand on a shallow basket of clay tablets at her hip."
+}

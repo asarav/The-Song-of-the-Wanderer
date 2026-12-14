@@ -1,10 +1,5 @@
 {
   "id": "dlg.ugarit.temple.hymn-short",
   "scene": "dlg.ugarit.temple.hymn-short",
-  "allowed": [
-    "dlg.ugarit.temple.hymn-short",
-    "charcoal-yard",
-    "smithy-word",
-    "sibtu-settle"
-  ]
+  "allowed": ["dlg.ugarit.temple.hymn-short", "charcoal-yard", "smithy-word", "sibtu-settle"]
 }

@@ -5,9 +5,7 @@
   "kind": "local",
   "title": "Arrival at Kadesh",
   "scope": {
-    "destinations": [
-      "dest.kadesh"
-    ]
+    "destinations": ["dest.kadesh"]
   },
   "conditions": {
     "all": [
@@ -31,9 +29,7 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 road-opening research pass; destination dossier is draft"
-    ],
+    "sources": ["M9 road-opening research pass; destination dossier is draft"],
     "notes": "Arrival bookkeeping is authored for play; the place is documented in its dossier."
   }
 }

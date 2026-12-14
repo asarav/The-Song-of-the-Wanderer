@@ -4,10 +4,7 @@
   "contentVersion": 1,
   "name": "A reported darkening of the sun",
   "day": "1228-03-14",
-  "visibleRegions": [
-    "region.levant",
-    "region.cyprus"
-  ],
+  "visibleRegions": ["region.levant", "region.cyprus"],
   "reported": true,
   "text": "Word comes that the sun was eaten for a while yesterday and that the palace has asked what it means.",
   "provenance": {

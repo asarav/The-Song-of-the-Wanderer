@@ -17,6 +17,7 @@ import { deriveMarket, type MarketView } from '../economy'
 import { deriveRoute, type RouteView } from '../world'
 import { phaseAt } from '../time'
 import { whereIs } from '../narrative'
+import { placeCrimeOffers, type CrimeOfferView } from './crime'
 
 /**
  * The destination's content in the phase in force: its authored phase state, or the flat
@@ -42,8 +43,8 @@ export interface PlaceView {
   name: string
   kind: PlaceDef['kind']
   description: string
-  art?: string
-  mapPosition?: { x: number; y: number }
+  art?: string | undefined
+  mapPosition?: { x: number; y: number } | undefined
   /** People assigned here who are also present at the destination right now. */
   cast: PresentCharacter[]
   /** Only actions the place actually affords. Empty means the place is a scene, not a menu. */
@@ -51,7 +52,9 @@ export interface PlaceView {
   /** The authored gates on this place, open or shut, with the sentence for each. */
   gates: GateView[]
   /** Why nothing here can be done today, when the designer wrote a reason. */
-  unavailableNote?: string
+  unavailableNote?: string | undefined
+  /** The authored crimes offered at this place, with their requirement, risk and payoff. */
+  crimes: CrimeOfferView[]
 }
 
 export interface DestinationView {
@@ -59,7 +62,7 @@ export interface DestinationView {
   name: string
   kind: string
   intro: string
-  introBeatArt?: string[]
+  introBeatArt?: string[] | undefined
   states: string[]
   /** Plain-language meaning of each active local state, keyed by state name. */
   stateNotes: Record<string, string>
@@ -120,15 +123,14 @@ function placeView(
   const gates = gateViews(state, index, place.gates)
   // A shut gate hides the verb it closes. Its note is still shown, so the place is never
   // silent about why the market or the passage is not on offer.
-  const closed = new Set(
-    gates.flatMap((gate) => (!gate.open && gate.action ? [gate.action] : [])),
-  )
+  const closed = new Set(gates.flatMap((gate) => (!gate.open && gate.action ? [gate.action] : [])))
   return {
     ...place,
     cast: (place.cast ?? [])
       .map((characterId) => byId.get(characterId))
       .filter((character): character is PresentCharacter => character !== undefined),
     actions: (place.actions ?? []).filter((action) => !closed.has(action)),
+    crimes: placeCrimeOffers(state, place.id, index),
     gates,
     unavailableNote: place.unavailableNote,
   }

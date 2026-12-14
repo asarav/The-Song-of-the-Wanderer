@@ -3,12 +3,50 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "name": "Aegean palace society",
+  "names": {
+    "order": "given-first",
+    "elements": [
+      "aga",
+      "elek",
+      "iph",
+      "nest",
+      "thras",
+      "aria",
+      "mino",
+      "phaed",
+      "kore",
+      "klym",
+      "dori",
+      "ias",
+      "melan",
+      "karpa",
+      "echephr"
+    ],
+    "theophoric": [],
+    "pattern": "A given name, often two words joined; the palace sets the father's name beside it instead of a family name.",
+    "exceptions": [
+      {
+        "character": "char.mycena.alkemene",
+        "reason": "Attested Greek given name kept for the M9j household (ADR-0094); the shipped stem stock is for generated names, and this family is authored."
+      },
+      {
+        "character": "char.mycena.alkimos",
+        "reason": "Attested Greek given name kept for the M9j household (ADR-0094); the shipped stem stock is for generated names, and this family is authored."
+      },
+      {
+        "character": "char.mycena.kleitos",
+        "reason": "Attested Greek given name kept for the M9j household (ADR-0094); the shipped stem stock is for generated names, and this family is authored."
+      },
+      {
+        "character": "char.mycena.theano",
+        "reason": "Attested Greek given name kept for the M9j household (ADR-0094); the shipped stem stock is for generated names, and this family is authored."
+      }
+    ]
+  },
   "notes": "Palace-centered towns tied by wool, oil, wine and chariot service, with scribes counting what households owe.",
   "provenance": {
     "confidence": "documented",
-    "sources": [
-      "Linear B archives and Aegean palace archaeology, general"
-    ],
+    "sources": ["Linear B archives and Aegean palace archaeology, general"],
     "notes": "Palace administration is documented; the harbor and town customs are reconstructed."
   }
 }

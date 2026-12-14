@@ -5,9 +5,7 @@
   "kind": "storylet",
   "title": "News from the mainland",
   "scope": {
-    "destinations": [
-      "dest.cyprus"
-    ]
+    "destinations": ["dest.cyprus"]
   },
   "conditions": {
     "hasJournalEntry": "journal.slice.sibtu-cloth-settled"
@@ -17,10 +15,7 @@
   "once": true,
   "cooldownDays": 20,
   "pool": "arrival",
-  "tags": [
-    "news",
-    "mainland"
-  ],
+  "tags": ["news", "mainland"],
   "effects": [
     {
       "faction": {

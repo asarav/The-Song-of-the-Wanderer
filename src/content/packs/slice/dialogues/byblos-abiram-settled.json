@@ -1,0 +1,80 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "dlg.byblos.abiram.settled",
+  "speaker": "char.byblos.abiram",
+  "start": "close",
+  "nodes": {
+    "close": {
+      "text": "You leave Byblos with the torn tally in your sleeve. Abiram will tell the harbor a version that keeps his name clean; the brother has the letter.\n\nThe cedar road is quiet behind you, and the saws start again as the gate closes.",
+      "choices": [
+        {
+          "id": "put-the-tally-in-your-sleeve",
+          "intent": "reveal",
+          "text": "Put the torn tally in your sleeve.",
+          "effects": [
+            {
+              "flag": "abiram.arc-closed"
+            }
+          ],
+          "next": "after",
+          "outcome": "The road north has one fewer lie on it."
+        },
+        {
+          "id": "give-the-tally-back",
+          "intent": "help",
+          "text": "Give the torn tally back to Abiram.",
+          "effects": [
+            {
+              "flag": "abiram.arc-closed"
+            }
+          ],
+          "next": "returned",
+          "outcome": "He takes it, tears it once more, and puts it in the fire."
+        }
+      ],
+      "beatArt": ["art.byblos.tally-sleeve", "art.byblos.cedar-road"]
+    },
+    "after": {
+      "text": "The gate is behind you and the harbor smells of tar. A porter asks whether you are the one who came in on the grain boat, and you tell him you are.",
+      "choices": [
+        {
+          "id": "let-the-day-close",
+          "intent": "reveal",
+          "text": "Let the day close.",
+          "next": null
+        },
+        {
+          "id": "walk-to-the-harbour",
+          "intent": "help",
+          "text": "Walk down to the harbor.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.byblos.harbour"]
+    },
+    "returned": {
+      "text": "He holds the pieces over the brazier and lets them go. \"Now neither list exists,\" he says. \"That is cleaner than a lie and worse for the temple. Go north before I change my mind.\"",
+      "choices": [
+        {
+          "id": "go-north",
+          "intent": "help",
+          "text": "Go north.",
+          "next": null
+        },
+        {
+          "id": "ask-about-the-brother",
+          "intent": "probe",
+          "text": "Ask whether the brother is alive.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.byblos.tally-brazier"]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Ending scene for an M9 major arc; records the outcome in a flag the arc reads."
+  }
+}

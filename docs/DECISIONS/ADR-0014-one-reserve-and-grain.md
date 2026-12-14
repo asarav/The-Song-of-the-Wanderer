@@ -1,6 +1,6 @@
 # ADR-0014 — One reserve and a grain provision
 
-**Status:** accepted · 2026-11-27
+**Status:** accepted · 2026-11-27 · **amended by [ADR-0080](ADR-0080-grain-is-cargo-until-food-runs-out.md)** (grain is last-resort cargo, not a departure provision or market conversion)
 **Related:** `docs/design/stakes-and-provisioning.md`, `src/engine/state/schema.ts`, `src/engine/world/routes.ts`, `src/engine/narrative/journey.ts`, `src/engine/save/migrations.ts`
 
 ## Context
@@ -22,12 +22,11 @@ two days you cannot account for.
 - **One reserve, not four meters.** `player.stamina` is an integer from 0 to 8. It stands
   for sleep, food, water and nerve together. There is no separate hunger, thirst, fatigue
   or disease track.
-- **Passages carry an authored exertion and provision cost.** A travel mode may declare
-  `exertion` (default `max(1, ceil(days / 2))`) and `provisions`. The slice's coastal
-  crossing costs 2 reserve and one grain; open water costs 3 and one grain. The provision
-  is `good.grain`, already a tradable good, so stocking up is an ordinary market decision.
+- **Passages carry an authored exertion cost.** A travel mode may declare `exertion`
+  (default `max(1, ceil(days / 2))`). Grain is not a departure provision; see ADR-0080.
 - **Spend at departure; restore by rest.** Travel spends the reserve and removes the grain
-  when the traveller boards. `rest` restores `days × 2`; ordinary days at a port do not.
+  when the traveller boards. `rest` restores `days × 2` and spends `ceil(days / 2)` Food and
+  Water, so a free heal is no longer free; ordinary days at a port do not restore it.
   The route quote refuses an impossible passage with a plain reason (“You do not have the
   strength for this passage. Rest first.”), so the player is never stranded by a silent
   failure.
@@ -53,8 +52,9 @@ two days you cannot account for.
 
 - The slice now has a failure that is legible, recoverable, and tied to the world rather
   than to a combat system. It costs the player time and cargo, not the run.
-- Grain is a second reason to visit a market before a crossing. It also gives the Cyprus
-  grain stall a purpose beyond flavour.
+- Grain is cargo until Food runs out, then a last-resort reserve; it gives the Cyprus
+  grain stall a purpose beyond flavour without becoming a second food counter. ADR-0080
+  owns the transition and its message.
 - Reserve is deliberately coarse. Tuning it (max, rest rate, mode exertion, provision
   count) changes the pressure without adding a new subsystem or a new save field.
 - The UI must show the reserve in Status, show exertion and grain on each route mode, and

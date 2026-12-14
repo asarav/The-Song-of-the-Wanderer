@@ -7,19 +7,15 @@
     "location": "dest.ugarit",
     "money": 120,
     "capacity": 20,
-    "stamina": 8,
+    "health": 8,
     "languages": {
       "lang.akkadian": {
         "xp": 25,
         "tier": "basic"
       }
     },
-    "knownRoutes": [
-      "route.ugarit-cyprus"
-    ],
-    "knownDestinations": [
-      "dest.ugarit"
-    ],
+    "knownRoutes": ["route.ugarit-cyprus"],
+    "knownDestinations": ["dest.ugarit"],
     "inventory": [
       {
         "item": "good.olive-oil",
@@ -89,76 +85,7 @@
       "mode": "mode.open"
     },
     {
-      "type": "chooseChoice",
-      "choiceId": "say-the-word-back",
-      "dialogue": "dlg.travel.harbour-talk",
-      "node": "bow"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "keep-the-four-words",
-      "dialogue": "dlg.travel.harbour-talk",
-      "node": "word"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "watch-the-water",
-      "dialogue": "dlg.travel.harbour-talk",
-      "node": "kept"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "go-over-the-side",
-      "dialogue": "dlg.travel.cargo-shift",
-      "node": "shift"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "change-into-something-dry",
-      "dialogue": "dlg.travel.cargo-shift",
-      "node": "wet"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "stay-until-the-light",
-      "dialogue": "dlg.travel.quiet-night",
-      "node": "night"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "go-below-as-the",
-      "dialogue": "dlg.travel.quiet-night",
-      "node": "watched"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "take-the-rope",
-      "dialogue": "dlg.travel.wreckage",
-      "node": "sight"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "leave-it-at-that",
-      "dialogue": "dlg.travel.wreckage",
-      "node": "rope"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "say-nothing-and-let",
-      "dialogue": "dlg.travel.checkpoint",
-      "node": "hail"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "count-what-is-left",
-      "dialogue": "dlg.travel.checkpoint",
-      "node": "settled"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "in-a-small-boat",
-      "dialogue": "dlg.cyprus.arrival",
-      "node": "door"
+      "kind": "resolveTravel"
     },
     {
       "type": "advanceTime",
@@ -172,19 +99,9 @@
     },
     {
       "type": "chooseChoice",
-      "choiceId": "let-her-go",
+      "choiceId": "ask-about-the-debt-then",
       "dialogue": "dlg.cyprus.amnit",
-      "node": "answer"
-    },
-    {
-      "type": "talkTo",
-      "character": "char.ugarit.amnit"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "does-the-debt-get",
-      "dialogue": "dlg.cyprus.amnit",
-      "node": "again"
+      "node": "said-crossing"
     },
     {
       "type": "chooseChoice",
@@ -217,6 +134,12 @@
       "node": "done"
     },
     {
+      "type": "chooseChoice",
+      "choiceId": "let-the-story-stand",
+      "dialogue": "dlg.cyprus.amnit.ledger-settled",
+      "node": "silver-after"
+    },
+    {
       "type": "advanceTime",
       "days": 1
     },
@@ -231,16 +154,6 @@
       "choiceId": "step-back-into-the-street",
       "dialogue": "dlg.cyprus.temple-votive",
       "node": "smoke"
-    },
-    {
-      "type": "advanceTime",
-      "days": 1
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "let-the-story-stand",
-      "dialogue": "dlg.cyprus.amnit.ledger-settled",
-      "node": "silver-after"
     }
   ],
   "assert": [
@@ -254,7 +167,7 @@
     },
     {
       "path": "player.money",
-      "equals": 98
+      "equals": 100
     },
     {
       "path": "player.flags.amnit.collection-deferred",

@@ -17,15 +17,12 @@
 
 import { z } from 'zod'
 
+import { WildSceneSchema } from '../wild/schema'
+import { PowerStateSchema } from '../power/record'
+
 import { RNG_STREAMS } from '../rng'
 
-export const LANGUAGE_TIERS = [
-  'unfamiliar',
-  'basic',
-  'conversational',
-  'fluent',
-  'deep',
-] as const
+export const LANGUAGE_TIERS = ['unfamiliar', 'basic', 'conversational', 'fluent', 'deep'] as const
 export type LanguageTier = (typeof LANGUAGE_TIERS)[number]
 
 export const RELATIONSHIP_DIMENSIONS = [
@@ -46,13 +43,7 @@ export const FACTION_DIMENSIONS = [
 ] as const
 export type FactionDimension = (typeof FACTION_DIMENSIONS)[number]
 
-export const CHARACTER_STATUSES = [
-  'alive',
-  'missing',
-  'dead',
-  'displaced',
-  'unknown',
-] as const
+export const CHARACTER_STATUSES = ['alive', 'missing', 'dead', 'displaced', 'unknown'] as const
 export type CharacterStatus = (typeof CHARACTER_STATUSES)[number]
 
 export const KNOWLEDGE_SOURCES = [
@@ -75,7 +66,12 @@ export const DEED_KINDS = [
   'refused',
   'learned',
   'preserved',
+  'assaulted',
+  'defended',
   'betrayed',
+  'stole',
+  'robbed',
+  'murdered',
   'witnessed',
   'travelled',
 ] as const
@@ -91,12 +87,7 @@ export type Presentation = (typeof PRESENTATIONS)[number]
 export const DIFFICULTIES = ['gentle', 'wanderer', 'perilous'] as const
 export type Difficulty = (typeof DIFFICULTIES)[number]
 
-export const SELF_UNDERSTANDINGS = [
-  'embraced',
-  'rejected',
-  'investigating',
-  'undecided',
-] as const
+export const SELF_UNDERSTANDINGS = ['embraced', 'rejected', 'investigating', 'undecided'] as const
 export type SelfUnderstanding = (typeof SELF_UNDERSTANDINGS)[number]
 
 export const REPUTATION_BANDS = ['unknown', 'noted', 'trusted', 'honoured', 'suspect'] as const
@@ -131,8 +122,29 @@ export function regardBand(relationship: Relationship): RegardBand {
   return 'close'
 }
 
-/** The one light-survival track. It is not hunger, thirst and fatigue separately. */
-export const STAMINA_MAX = 8
+/** The one player-facing survival track. Reserve is folded into it, not shown beside it. */
+export const HEALTH_MAX = 8
+
+/**
+ * Honor is one axis, 0–100, shown as a band of words (ADR-0055). It records how the
+ * traveller regards themself; faction standing still records how a faction regards them.
+ */
+export const HONOR_MAX = 100
+export const HONOR_START = 50
+export const HONOR_BANDS = ['kept', 'watched', 'ordinary', 'trusted', 'remembered'] as const
+export type HonorBand = (typeof HONOR_BANDS)[number]
+
+/**
+ * How a pre-collapse thread came out of the collapse (ADR-0056). Every thread declares
+ * its fate; the engine never guesses and never resets silently.
+ */
+export const POST_COLLAPSE_FATES = ['kept', 'lost', 'changed'] as const
+export type PostCollapseFate = (typeof POST_COLLAPSE_FATES)[number]
+
+/** Food and Water are day-counts, not meters. They cap at a journey's length. */
+export const SUPPLY_MAX = 12
+/** The visible days a new traveller starts with, before any leg is begun. */
+export const SUPPLY_START = 5
 
 /** A cap on simultaneous afflictions, so a save cannot grow without bound. */
 export const AFFLICTION_MAX = 12
@@ -305,6 +317,10 @@ export const KNACKS = [
   'knack.bargain',
   'knack.customs',
   'knack.reference',
+  'knack.foraging',
+  'knack.wayfinding',
+  /** A practised pace on foot or with a horse: fewer days on the same road. */
+  'knack.pace',
 ] as const
 export type KnackId = (typeof KNACKS)[number]
 
@@ -373,7 +389,13 @@ export const PlayerSchema = z
     money: z.int().min(0),
     inventory: z.array(CargoEntrySchema),
     capacity: z.int().min(1),
-    stamina: z.int().min(0).max(STAMINA_MAX),
+    health: z.int().min(0).max(HEALTH_MAX),
+    /** Days of food left. Spent at a leg boundary, never per step. */
+    food: z.int().min(0).max(SUPPLY_MAX),
+    /** Days of water left, the same currency as food. */
+    water: z.int().min(0).max(SUPPLY_MAX),
+    /** One axis, read as a band: how the traveller regards themself (ADR-0055). */
+    honor: z.int().min(0).max(HONOR_MAX),
     afflictions: z.array(AfflictionStateSchema).max(AFFLICTION_MAX),
     transport: IdSchema,
     languages: z.record(z.string(), LanguageStateSchema),
@@ -403,6 +425,21 @@ export const KnowledgeEntrySchema = z
     detail: z.string().optional(),
     /** The rumor that carried it, when the source is `rumor`. */
     rumor: IdSchema.optional(),
+  })
+  .strict()
+
+/**
+ * A price the traveller was told for a market they may not have stood in: a broker's
+ * figure or a driver just back from the road. It is knowledge, never market truth, and
+ * the day it was told is part of the record.
+ */
+export const HeardPriceSchema = z
+  .object({
+    price: z.int().min(1),
+    day: DaySchema,
+    source: z.enum(KNOWLEDGE_SOURCES),
+    /** 0–1: what the teller was worth believing. A low figure is a doubt in the line. */
+    reliability: z.number().min(0).max(1),
   })
   .strict()
 
@@ -438,6 +475,11 @@ export const KnowledgeSchema = z
           .strict(),
       )
       .default({}),
+    /**
+     * What a market pays or asks, as the traveller was last told it, by destination
+     * and good. A told price is a claim, never market truth.
+     */
+    prices: z.record(z.string(), z.record(z.string(), HeardPriceSchema)).default({}),
     /** Works heard, and which variant: a misquote stays the misquote. */
     works: z.record(
       z.string(),
@@ -519,7 +561,11 @@ export const CharacterStateSchema = z
     /** What they are known for, by region, faction and stratum. Derived bands, stored deltas. */
     fame: z.record(z.string(), z.int().min(-5).max(5)).optional(),
     position: z
-      .object({ role: z.string().min(1), rank: z.string().optional(), institution: z.string().optional() })
+      .object({
+        role: z.string().min(1),
+        rank: z.string().optional(),
+        institution: z.string().optional(),
+      })
       .strict()
       .optional(),
     allegiances: z
@@ -567,6 +613,13 @@ export const PromiseSchema = z
     dueDay: DaySchema.optional(),
     status: PromiseStatusSchema,
     closedDay: DaySchema.optional(),
+    /**
+     * An authored moment after which an unsettled promise fails (ADR-0054). It is not a
+     * due day: the due day only prices the broken promise, this closes the story.
+     */
+    pointOfNoReturnDay: DaySchema.optional(),
+    /** This thread's authored fate at the collapse (ADR-0056). */
+    fate: z.enum(POST_COLLAPSE_FATES).optional(),
   })
   .strict()
 
@@ -618,6 +671,10 @@ export const ContractStateSchema = z
     reward: z.int().min(0),
     penalty: z.int().min(0).optional(),
     closedDay: DaySchema.optional(),
+    /** An authored point of no return, snapshotted with the terms (ADR-0054). */
+    pointOfNoReturnDay: DaySchema.optional(),
+    /** This thread's authored fate at the collapse (ADR-0056). */
+    fate: z.enum(POST_COLLAPSE_FATES).optional(),
   })
   .strict()
 
@@ -651,12 +708,51 @@ export const PassSchema = z
 export type PassIssuer = z.infer<typeof PassIssuerSchema>
 export type PassRecord = z.infer<typeof PassSchema>
 
+// --- conflict ---------------------------------------------------------------
+
+/** Conflict is an authored scene; its state lives only while the scene is open. */
+export const CONFLICT_PHASES = ['parley', 'fight'] as const
+export type ConflictPhase = (typeof CONFLICT_PHASES)[number]
+
+/** A victory wounds or routs. There is no word for a death, and none is needed. */
+export const CONFLICT_VICTORIES = ['wounded', 'routed'] as const
+export type ConflictVictory = (typeof CONFLICT_VICTORIES)[number]
+
+export const ConflictStateSchema = z
+  .object({
+    encounter: IdSchema,
+    variant: IdSchema,
+    phase: z.enum(CONFLICT_PHASES),
+    round: z.int().min(0),
+    /** 0 is close enough to strike; 3 is across the road. */
+    distance: z.int().min(0).max(3),
+    morale: z.int().min(0).max(10),
+    condition: z.int().min(0).max(10),
+    /** A failed flee ends the parley for good; only a fight is offered after it. */
+    fledFailed: z.boolean(),
+    ended: z
+      .object({ kind: z.enum(CONFLICT_VICTORIES), peace: z.boolean(), loot: z.boolean() })
+      .strict()
+      .nullable(),
+    log: z.array(z.string()),
+  })
+  .strict()
+
+export type ConflictState = z.infer<typeof ConflictStateSchema>
+
 export const PendingSceneSchema = z
   .object({
     kind: z.literal('dialogue'),
     dialogue: IdSchema,
     node: IdSchema,
     event: IdSchema.optional(),
+    /** The place the scene is staged in, when the event declares one. */
+    place: IdSchema.optional(),
+    /**
+     * Scene values (distance, morale, an enemy's condition) authored by the encounter and
+     * changed by its choices (ADR-0057). They live only while the scene is open.
+     */
+    vars: z.record(z.string(), z.int()).optional(),
   })
   .strict()
 
@@ -665,6 +761,17 @@ export const JourneySlotSchema = z
     /** Absolute day the slot falls on. */
     atDay: DaySchema,
     event: IdSchema,
+  })
+  .strict()
+
+export const JourneyLegSchema = z
+  .object({
+    id: IdSchema,
+    name: z.string().min(1),
+    /** Absolute day this leg ends on. */
+    endsAt: DaySchema,
+    /** Food and Water days this leg spends when it begins. */
+    supplies: z.object({ food: z.int().min(0), water: z.int().min(0) }).strict(),
   })
   .strict()
 
@@ -678,6 +785,10 @@ export const JourneySchema = z
     arrivesAt: DaySchema,
     slots: z.array(JourneySlotSchema),
     nextSlot: z.int().min(0),
+    /** The authored leg plan, so a reload does not rebuild it from patched content. */
+    legs: z.array(JourneyLegSchema),
+    /** The leg whose supplies have been paid; the next boundary pays the next. */
+    leg: z.int().min(0),
   })
   .strict()
 
@@ -717,6 +828,29 @@ export const NarrativeSchema = z
     /** A booked place on a scheduled passage; `journey` starts only when it boards. */
     booking: BookingSchema.nullable(),
     storyletCooldowns: z.record(z.string(), DaySchema),
+    /** The conflict scene in front of the traveller, if one is open (ADR-0057). */
+    conflict: ConflictStateSchema.nullable(),
+    /** The wild place the traveller is standing in, if one is open (ADR-0061). */
+    wild: WildSceneSchema.nullable(),
+    /** The witness a caught deed leaves behind, if one was left (ADR-0062). */
+    witness: z.object({ deed: IdSchema, faction: IdSchema, day: DaySchema }).strict().nullable(),
+    /** The collapse that resets the network, once it has happened (ADR-0056). */
+    /** The one epilogue power, once; null until it is spent (ADR-0064). */
+    power: PowerStateSchema.nullable().default(null),
+    collapse: z
+      .object({
+        day: DaySchema,
+        region: IdSchema,
+        /** The authored reset's observables (ADR-0063). */
+        closed: z.array(IdSchema).default([]),
+        opened: z.array(IdSchema).default([]),
+        scattered: z.array(IdSchema).default([]),
+        reformed: z.array(IdSchema).default([]),
+        lostSilver: z.int().min(0).default(0),
+        lostGoods: z.array(CargoEntrySchema).default([]),
+      })
+      .strict()
+      .nullable(),
   })
   .strict()
 
@@ -780,7 +914,9 @@ export type CharacterRuntimeState = z.infer<typeof CharacterStateSchema>
 export type CharacterMemory = z.infer<typeof CharacterMemorySchema>
 export type PromiseRecord = z.infer<typeof PromiseSchema>
 export type PendingScene = z.infer<typeof PendingSceneSchema>
+export type CollapseRecord = NonNullable<z.infer<typeof NarrativeSchema>['collapse']>
 export type JourneySlot = z.infer<typeof JourneySlotSchema>
+export type JourneyLeg = z.infer<typeof JourneyLegSchema>
 export type Journey = z.infer<typeof JourneySchema>
 export type NarrativeState = z.infer<typeof NarrativeSchema>
 export type RngStateValues = z.infer<typeof RngSchema>

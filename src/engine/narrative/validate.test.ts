@@ -22,12 +22,16 @@ describe('character validation', () => {
 
   it('rejects a home that is not a destination', () => {
     const problems = validateCharacters(brokenCharacter({ home: 'dest.nowhere' }))
-    expect(problems).toContain('character "char.test.broken" lives at unknown destination "dest.nowhere"')
+    expect(problems).toContain(
+      'character "char.test.broken" lives at unknown destination "dest.nowhere"',
+    )
   })
 
   it('rejects a language nobody speaks in this world', () => {
     const problems = validateCharacters(brokenCharacter({ languages: ['lang.nowhere'] }))
-    expect(problems).toContain('character "char.test.broken" speaks unknown language "lang.nowhere"')
+    expect(problems).toContain(
+      'character "char.test.broken" speaks unknown language "lang.nowhere"',
+    )
   })
 
   it('rejects an interpreter pair in one language or in a language that does not exist', () => {
@@ -39,9 +43,7 @@ describe('character validation', () => {
         },
       }),
     )
-    expect(same).toContain(
-      'character "char.test.broken" has an interpreter pair in one language',
-    )
+    expect(same).toContain('character "char.test.broken" has an interpreter pair in one language')
 
     const unknown = validateCharacters(
       brokenCharacter({
@@ -51,7 +53,9 @@ describe('character validation', () => {
         },
       }),
     )
-    expect(unknown).toContain('character "char.test.broken" interprets unknown language "lang.nowhere"')
+    expect(unknown).toContain(
+      'character "char.test.broken" interprets unknown language "lang.nowhere"',
+    )
   })
 
   it('rejects a reaction to a trigger that is neither a moment nor an event', () => {
@@ -80,7 +84,9 @@ describe('character validation', () => {
   it('rejects an itinerary that ends before it starts', () => {
     const problems = validateCharacters(
       brokenCharacter({
-        itinerary: [{ from: '1230-06-01', to: '1230-05-01', location: 'dest.cyprus', reason: 'trade' }],
+        itinerary: [
+          { from: '1230-06-01', to: '1230-05-01', location: 'dest.cyprus', reason: 'trade' },
+        ],
       }),
     )
     expect(problems).toContain(
@@ -93,12 +99,16 @@ describe('character validation', () => {
     if (!base) throw new Error('the test pack must keep Amnit')
     const crowded = new Map(testContent().characters)
     for (let index = 0; index < 6; index += 1) {
-      crowded.set(`char.test.major-${index}`, { ...base, id: `char.test.major-${index}`, tier: 'major' as const })
+      crowded.set(`char.test.major-${index}`, {
+        ...base,
+        id: `char.test.major-${index}`,
+        tier: 'major' as const,
+      })
     }
     const problems = validateCharacters({ ...testContent(), characters: crowded })
-    expect(problems.some((problem) => /has \d+ major characters; the budget is 5/.test(problem))).toBe(
-      true,
-    )
+    expect(
+      problems.some((problem) => /has \d+ major characters; the budget is 5/.test(problem)),
+    ).toBe(true)
   })
 })
 

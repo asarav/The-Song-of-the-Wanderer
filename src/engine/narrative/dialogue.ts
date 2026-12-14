@@ -7,9 +7,10 @@
  * the scene resumes it.
  */
 
-import { evaluateCondition, pickCargoItem } from '../dsl'
+import { contractTerms, evaluateCondition, pickCargoItem } from '../dsl'
 import { applyEffects } from '../dsl'
 import type { DslContent, Effect } from '../dsl'
+import { clauseReadable, forfeitLine } from '../forfeit'
 import { RngCursor } from '../rng'
 import {
   characterName,
@@ -19,7 +20,7 @@ import {
   type DialogueNodeDef,
 } from '../content'
 import { comprehensionFor, tierRank } from '../culture'
-import type { GameState } from '../state'
+import { markArcPresented, type GameState } from '../state'
 import type { KernelContext } from '../kernel'
 import { continueJourney } from './journey'
 
@@ -36,18 +37,46 @@ export interface SceneChoiceCost {
   cargo?: number
   /** Days it spends. */
   days?: number
-  /** Stamina it spends. */
-  stamina?: number
+  /** Health it spends. */
+  health?: number
 }
 
 export interface SceneChoiceView {
   index: number
-  id?: string
-  intent?: string
+  id?: string | undefined
+  intent?: string | undefined
   text: string
   available: boolean
-  reason?: string
-  cost?: SceneChoiceCost
+  reason?: string | undefined
+  cost?: SceneChoiceCost | undefined
+  /**
+   * What declining the contract this answer takes would forfeit, in the same words the
+   * Record uses. Present only on an answer that offers a contract with a forfeit (C38).
+   */
+  forfeit?: string | undefined
+}
+
+/**
+ * The forfeit an answer would carry, read from the very terms acceptance will use, and from
+ * the one readability rule the Record reads. An answer to a contract already taken prices
+ * nothing, because taking it again changes nothing.
+ */
+function offerForfeit(
+  state: GameState,
+  index: ContentIndex,
+  content: DslContent,
+  effects: readonly Effect[] | undefined,
+): string | undefined {
+  for (const effect of effects ?? []) {
+    if (!('acceptContract' in effect)) continue
+    const id = effect.acceptContract.contract
+    if (state.narrative.contracts.some((record) => record.contract === id)) return undefined
+    const def = index.contracts.get(id)
+    if (!def) return undefined
+    const terms = contractTerms(def, { state, content, rng: new RngCursor(state.rng), events: [] })
+    return forfeitLine(terms?.penalty, clauseReadable(state, index, def.goal.destination))
+  }
+  return undefined
 }
 
 /**
@@ -77,12 +106,12 @@ export function choiceCost(
       if (effect.advanceTime.days > 0) {
         cost.days = (cost.days ?? 0) + effect.advanceTime.days
       }
-    } else if ('stamina' in effect) {
-      if (effect.stamina < 0) cost.stamina = (cost.stamina ?? 0) - effect.stamina
+    } else if ('health' in effect) {
+      if (effect.health < 0) cost.health = (cost.health ?? 0) - effect.health
     }
   }
 
-  if (!cost.money && !cost.items?.length && !cost.cargo && !cost.days && !cost.stamina) {
+  if (!cost.money && !cost.items?.length && !cost.cargo && !cost.days && !cost.health) {
     return undefined
   }
   return cost
@@ -95,11 +124,11 @@ export interface SceneView {
   speakerName: string | null
   text: string
   /** The illustration this authored beat carries, if it has one. Presentation only. */
-  art?: string
+  art?: string | undefined
   /** The illustration for each prose beat, in order. Presentation only. */
-  beatArt?: string[]
+  beatArt?: string[] | undefined
   choices: SceneChoiceView[]
-  event?: string
+  event?: string | undefined
 }
 
 /**
@@ -172,17 +201,20 @@ export function deriveScene(
         })
       : true
     if (!available && choice.hiddenWhenUnavailable) return []
-    return [{
-      index: choiceIndex,
-      ...(choice.id ? { id: choice.id } : {}),
-      ...(choice.intent ? { intent: choice.intent } : {}),
-      text: choice.text,
-      available,
-      reason: available
-        ? undefined
-        : (choice.unavailableNote ?? 'You cannot follow where this would lead.'),
-      cost: choiceCost(choice.effects, index),
-    }]
+    return [
+      {
+        index: choiceIndex,
+        ...(choice.id ? { id: choice.id } : {}),
+        ...(choice.intent ? { intent: choice.intent } : {}),
+        text: choice.text,
+        available,
+        reason: available
+          ? undefined
+          : (choice.unavailableNote ?? 'You cannot follow where this would lead.'),
+        cost: choiceCost(choice.effects, index),
+        forfeit: offerForfeit(state, index, content, choice.effects),
+      },
+    ]
   })
 
   // Standing counsel: one option, at the top of the conversation, so a traveller who does
@@ -251,7 +283,9 @@ export function startDialogue(ctx: KernelContext, dialogueId: string): string | 
   for (const runtime of Object.values(ctx.state.narrative.arcStates)) {
     const arc = ctx.index.arcs.get(runtime.arc)
     const beat = arc?.beats.find((entry) => entry.id === runtime.current)
-    if (beat?.scene === dialogue.id) runtime.visibility = 'player-present'
+    if (beat?.scene === dialogue.id) {
+      markArcPresented(runtime)
+    }
   }
   rememberSpeaker(ctx, dialogue, node)
   ctx.events.push({ type: 'DialoguePresented', dialogue: dialogue.id, node })
@@ -295,8 +329,33 @@ function rememberSpeaker(ctx: KernelContext, dialogue: DialogueDef, node: string
 function endScene(ctx: KernelContext): void {
   const pending = ctx.state.narrative.pending
   ctx.state.narrative.pending = null
-  if (pending) ctx.events.push({ type: 'DialogueEnded', dialogue: pending.dialogue })
+  if (pending) {
+    ctx.events.push({ type: 'DialogueEnded', dialogue: pending.dialogue })
+    makeDeferredSceneDueTomorrow(ctx, pending.dialogue)
+  }
   continueJourney(ctx)
+}
+
+/**
+ * A deferrable scene is an invitation to come back, not a dead end. When its scene closes
+ * without resolving the beat, let the next day's director offer it again even if the beat
+ * was first staged by an event and its cooldown began today. Resolving branches set their
+ * flags before this runs, so their ending or transition still wins.
+ */
+function makeDeferredSceneDueTomorrow(ctx: KernelContext, dialogueId: string): void {
+  const dialogue = ctx.index.dialogues.get(dialogueId)
+  if (dialogue?.situation?.kind !== 'deferrable') return
+  for (const runtime of Object.values(ctx.state.narrative.arcStates)) {
+    const arc = ctx.index.arcs.get(runtime.arc)
+    const beat = arc?.beats.find((entry) => entry.id === runtime.current)
+    if (beat?.scene !== dialogueId) continue
+    const key = `${runtime.arc}:${beat.id}`
+    const last = ctx.state.narrative.storyletCooldowns[key]
+    if (last !== undefined && last >= ctx.state.calendar.day) {
+      ctx.state.narrative.storyletCooldowns[key] = ctx.state.calendar.day - 1
+    }
+    runtime.stranded = false
+  }
 }
 
 /** Resolve choice `choiceIndex` of the pending scene. Returns a rejection reason. */
@@ -312,11 +371,7 @@ export function resolveChoice(ctx: KernelContext, choiceIndex: number): string |
   // The counsel option is offered by the engine rather than authored into every beat, so
   // it resolves by its one-past-the-end index: ask to be told, and the graph answers.
   const counsel = dialogue.counsel
-  if (
-    counsel &&
-    choiceIndex === node.choices.length &&
-    openingNodes(dialogue).has(pending.node)
-  ) {
+  if (counsel && choiceIndex === node.choices.length && openingNodes(dialogue).has(pending.node)) {
     if (!dialogue.nodes[counsel.node]) return 'That question has no answer in this scene.'
     ctx.state.narrative.pending = { ...pending, node: counsel.node }
     ctx.events.push({ type: 'DialoguePresented', dialogue: dialogue.id, node: counsel.node })

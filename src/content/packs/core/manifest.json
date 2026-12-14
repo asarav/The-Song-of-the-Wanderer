@@ -3,16 +3,9 @@
   "contentVersion": 1,
   "requires": [],
   "entities": {
-    "climates": [
-      "climate.levant-coast",
-      "climate.cyprus"
-    ],
-    "eras": [
-      "era.late-bronze-age"
-    ],
-    "calendars": [
-      "cal.levant"
-    ],
+    "climates": ["climate.levant-coast", "climate.cyprus"],
+    "eras": ["era.late-bronze-age"],
+    "calendars": ["cal.levant"],
     "seasons": [
       "season.winter",
       "season.spring",
@@ -25,21 +18,10 @@
       "obs.cyprus.copper-pouring",
       "obs.levant.harbor-market-day"
     ],
-    "astronomy": [
-      "astro.levant.reported-eclipse"
-    ],
-    "cultures": [
-      "culture.levant.coastal",
-      "culture.cyprus.harbour"
-    ],
-    "religions": [
-      "religion.levant.coastal",
-      "religion.cyprus.harbour"
-    ],
-    "cults": [
-      "cult.ugarit.temple",
-      "cult.cyprus.shrine"
-    ],
+    "astronomy": ["astro.levant.reported-eclipse"],
+    "cultures": ["culture.levant.coastal", "culture.cyprus.harbour"],
+    "religions": ["religion.levant.coastal", "religion.cyprus.harbour"],
+    "cults": ["cult.ugarit.temple", "cult.cyprus.shrine"],
     "works": [
       "work.levant.hymn-ninshubur",
       "work.levant.gate-inscription",
@@ -54,10 +36,7 @@
       "lang.hittite",
       "lang.mycenean-greek"
     ],
-    "currencies": [
-      "currency.silver-levant",
-      "currency.copper-cyprus"
-    ],
+    "currencies": ["currency.silver-levant", "currency.copper-cyprus"],
     "goods": [
       "good.bronze",
       "good.grain",
@@ -72,13 +51,6 @@
       "good.incense",
       "good.palace-seal"
     ],
-    "afflictions": [
-      "aff.thirst",
-      "aff.hunger",
-      "aff.wound",
-      "aff.fever",
-      "aff.poison",
-      "aff.curse"
-    ]
+    "afflictions": ["aff.thirst", "aff.hunger", "aff.wound", "aff.fever", "aff.poison", "aff.curse"]
   }
 }

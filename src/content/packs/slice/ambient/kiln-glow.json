@@ -8,7 +8,7 @@
   "conditions": { "all": [] },
   "weight": 1,
   "tags": ["kiln", "work"],
-  "text": "The kiln is a red eye at the edge of the yard. Someone is still awake to feed it, though you cannot see who. The frogs at the cistern keep on as if nothing were burning.",
+  "text": "The kiln burns red at the edge of the yard. Someone is still awake to feed it, though you cannot see who. The frogs at the cistern keep calling.",
   "beatArt": ["art.cyprus.night"],
   "provenance": {
     "confidence": "plausible",

@@ -82,7 +82,11 @@ describe('factory variants', () => {
         id: 'ambient.test',
         kind: 'ambient',
         pack: 'pack.slice',
-        defaults: { conditions: { all: [] }, weight: 1, provenance: { confidence: 'fictional', sources: [] } },
+        defaults: {
+          conditions: { all: [] },
+          weight: 1,
+          provenance: { confidence: 'fictional', sources: [] },
+        },
         variants: [],
       },
       {

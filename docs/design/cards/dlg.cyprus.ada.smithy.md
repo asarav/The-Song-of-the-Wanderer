@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.cyprus.ada.smithy
+dialogue: { { dialogue } }
 ---
 
 # dlg.cyprus.ada.smithy — conversation card

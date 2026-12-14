@@ -96,7 +96,10 @@ describe('arc validation', () => {
     const problems = validateArcs(
       indexWith(
         arc({
-          beats: [{ id: 'opening', scene }, { id: 'orphan', scene }],
+          beats: [
+            { id: 'opening', scene },
+            { id: 'orphan', scene },
+          ],
           resolutionStates: [{ id: 'resolved', beat: 'orphan', text: 'It holds.' }],
           failureStates: [{ id: 'failed', beat: 'opening', text: 'It fails.' }],
         }),

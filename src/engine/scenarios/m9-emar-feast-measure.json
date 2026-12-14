@@ -1,0 +1,63 @@
+{
+  "id": "scenario.m9.emar.feast-measure",
+  "seed": "m9-emar-feast-measure",
+  "start": {
+    "date": "1230-05-01",
+    "location": "dest.emar",
+    "money": 20,
+    "capacity": 40,
+    "health": 8
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.emar.shaggar-abu"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-the-price",
+      "dialogue": "dlg.emar.shaggar-abu.market",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-about-the-feast",
+      "dialogue": "dlg.emar.shaggar-abu.market",
+      "node": "wool"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "take-the-errand",
+      "dialogue": "dlg.emar.shaggar-abu.market",
+      "node": "errand"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.emar.belessunu"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "set-down-the-measure",
+      "dialogue": "dlg.emar.belessunu.temple",
+      "node": "feast-measure"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.contracts",
+      "length": 1
+    },
+    {
+      "path": "narrative.contracts.0.contract",
+      "equals": "contract.emar.feast-measure"
+    },
+    {
+      "path": "narrative.contracts.0.status",
+      "equals": "completed"
+    },
+    {
+      "path": "knowledge.journalEntries",
+      "contains": "journal.emar.feast-measure-settled"
+    }
+  ]
+}

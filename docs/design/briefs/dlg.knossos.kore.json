@@ -1,0 +1,23 @@
+{
+  "id": "dlg.knossos.kore",
+  "scene": "dlg.knossos.kore",
+  "allowed": [
+    "dlg.knossos.kore",
+    "dlg.byblos.nebet",
+    "dlg.byblos.nebet.again",
+    "dlg.kadesh.ahat-milku",
+    "dlg.kadesh.ahat-milku.again",
+    "dlg.hattusa.kupanta",
+    "dlg.hattusa.kupanta.again",
+    "dlg.rhodes.iason",
+    "dlg.rhodes.iason.again",
+    "dlg.knossos.kore.again",
+    "dlg.pylos.echephron",
+    "dlg.pylos.echephron.again",
+    "dlg.mycena.klymenos",
+    "dlg.mycena.klymenos.again",
+    "charcoal-yard",
+    "smithy-word",
+    "sibtu-settle"
+  ]
+}

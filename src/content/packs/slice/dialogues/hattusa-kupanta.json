@@ -1,0 +1,153 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "dlg.hattusa.kupanta",
+  "speaker": "char.hattusa.kupanta",
+  "start": "greet",
+  "scene": {
+    "goal": "He is copying a treaty tablet that has been corrected twice.",
+    "obstacle": "The second correction changes who owes the border garrison.",
+    "turn": "He reads the changed line aloud and asks the traveler to hear it before the court does.",
+    "stakes": "Kupanta’s place at the tablet house, and which copy the court will believe.",
+    "want": "clean-tablet"
+  },
+  "nodes": {
+    "greet": {
+      "text": "The tablet house is empty except for a boy holding the lamp. Kupanta finishes the line he is copying, sends the boy out with the lamp, and turns the tablet face down before he says anything.\n\n“The treaty was corrected once in the spring,” he says. “It was corrected again this morning. **The second correction changed who feeds the border garrison**. You are not from this room. Hear the line before the court does.”",
+      "beatArt": ["art.hattusa.archive", "art.hattusa.kupanta"],
+      "choices": [
+        {
+          "id": "ask-what-is-wrong",
+          "intent": "probe",
+          "text": "Ask what the correction changes.",
+          "next": "account"
+        },
+        {
+          "id": "offer-a-hand",
+          "intent": "help",
+          "text": "Offer to hear the line read aloud.",
+          "next": "account"
+        },
+        {
+          "id": "say-you-are-passing",
+          "intent": "deflect",
+          "text": "Say a scribe’s quarrel is not yours.",
+          "next": "close"
+        }
+      ]
+    },
+    "account": {
+      "text": "He sets the tablet on a wooden frame and turns it toward the lamp. The first correction gave the garrison’s barley to a town on the border; the second gives it back to the crown.\n\n\"I can copy the second line,\" he says. \"I cannot make the first line disappear. If you read it aloud before the court, the room will hear which version the tablet house sent.\"\n\nHis hand has gone still on the tablet. He turns it once and keeps the stylus in his fingers.",
+      "choices": [
+        {
+          "id": "name-a-price",
+          "intent": "bargain",
+          "text": "Name the fee for reading a tablet aloud.",
+          "effects": [
+            {
+              "flag": "hattusa.clean-tablet.met"
+            },
+            {
+              "relationship": {
+                "character": "char.hattusa.kupanta",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "He writes the fee on the edge of the board and turns the tablet toward you."
+        },
+        {
+          "id": "take-the-count",
+          "intent": "help",
+          "text": "Take the tablet and say you will read it.",
+          "effects": [
+            {
+              "flag": "hattusa.clean-tablet.met"
+            },
+            {
+              "relationship": {
+                "character": "char.hattusa.kupanta",
+                "dimension": "affection",
+                "delta": 1
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "You take the tablet. He ties the cloth around it twice and lets go."
+        },
+        {
+          "id": "leave-it",
+          "intent": "refuse",
+          "text": "Leave the tablet in its frame.",
+          "next": "close"
+        },
+        {
+          "id": "pay-for-the-reading",
+          "intent": "cost",
+          "text": "Pay two shekels to hear the Hittite order in Akkadian.",
+          "conditions": {
+            "moneyAtLeast": 2
+          },
+          "unavailableNote": "Kupanta asks two shekels for the reading.",
+          "effects": [
+            {
+              "money": -2
+            },
+            {
+              "languageXp": {
+                "language": "lang.hittite",
+                "amount": 5
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "You pay two shekels to hear the Hittite order in Akkadian."
+        },
+        {
+          "id": "ask-about-the-road-tongue",
+          "intent": "probe",
+          "text": "Ask why the road’s business is written in Akkadian.",
+          "effects": [
+            {
+              "knowledge": {
+                "fact": "hattusa.akkadian-is-the-road-tongue",
+                "source": "told",
+                "reliability": 0.8
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "\"Akkadian is the tongue a Hittite order travels in,\" he says."
+        }
+      ],
+      "beatArt": ["art.hattusa.kupanta", "art.hattusa.court", "art.hattusa.archive"]
+    },
+    "close": {
+      "text": "Kupanta rolls the tablet in a cloth and ties the cord twice. \"The court will ask who read it,\" he says. \"Give them your own name. Mine is already on the first copy.\"\n\nHe picks up the tablet and turns back to the board.",
+      "choices": [
+        {
+          "id": "go-on",
+          "intent": "reveal",
+          "text": "Go on.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.hattusa.archive", "art.hattusa.kupanta"]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented recurring Kupanta at hattusa; supports a destination-specific first meeting."
+  },
+  "entries": [
+    {
+      "when": {
+        "flag": "hattusa.clean-tablet.met"
+      },
+      "node": "close"
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import {
   isScenarioAction,
   resolvePath,
   runScenario,
+  SCENARIO_ACTIONS,
   type Scenario,
   type ScenarioEntry,
 } from './scenario'
@@ -20,8 +21,6 @@ const index = testContent()
 const crossing: Scenario = {
   id: 'scenario.test.crossing',
   seed: 'scenario-001',
-  // The fixture keeps one extra resolve beyond the encounters this seed draws.
-  expectRejected: 1,
   start: {
     date: '1230-04-01',
     location: 'dest.ugarit',
@@ -37,8 +36,7 @@ const crossing: Scenario = {
     { type: 'chooseDialogue', choice: 0 },
     { type: 'chooseDialogue', choice: 1 },
     { type: 'travel', route: 'route.ugarit-cyprus', mode: 'mode.open' },
-    { type: 'resolveEncounter', choice: 0 },
-    { type: 'resolveEncounter', choice: 0 },
+    { kind: 'resolveTravel' },
   ],
   assert: [
     { path: 'player.location', equals: 'dest.cyprus' },
@@ -92,7 +90,11 @@ describe('runScenario', () => {
     const play = (from: typeof opening.finalState, entries: ScenarioEntry[]) => {
       let state = from
       for (const entry of entries) {
-        if (isScenarioAction(entry)) continue
+        if (isScenarioAction(entry)) {
+          const result = SCENARIO_ACTIONS[entry.kind]({ state, index }, entry)
+          if (!result.rejected) state = result.state
+          continue
+        }
         const result = reduce(state, entry, index)
         if (!result.rejected) state = result.state
       }
@@ -198,6 +200,30 @@ describe('runScenario', () => {
  * kernel fires the destination's arrival scene, and the runner asserts the opening a
  * player actually gets. This is the M1-T01 mechanic end to end.
  */
+describe('a known road', () => {
+  it('brings its far end onto the map even when the start seeds only routes', () => {
+    const result = runScenario(
+      {
+        id: 'scenario.test.known-road-only',
+        seed: 'scenario-road-001',
+        start: {
+          location: 'dest.ugarit',
+          knownDestinations: [],
+          knownRoutes: ['route.ugarit-cyprus'],
+        },
+        commands: [],
+        assert: [
+          { path: 'knowledge.knownDestinations', contains: 'dest.ugarit' },
+          { path: 'knowledge.knownDestinations', contains: 'dest.cyprus' },
+        ],
+      },
+      index,
+    )
+
+    expect(result.failures).toEqual([])
+  })
+})
+
 describe('a new run', () => {
   const newRun: Scenario = {
     id: 'scenario.test.new-run',
@@ -303,7 +329,7 @@ describe('seeded draws across a crossing', () => {
     ...crossing,
     id: 'scenario.test.seeded-draws',
     seed: 'scenario-seed-a',
-    expectRejected: 2,
+    expectRejected: 1,
     commands: [
       { type: 'travel', route: 'route.ugarit-cyprus', mode: 'mode.open' },
       { type: 'resolveEncounter', choice: 0 },
@@ -324,7 +350,7 @@ describe('seeded draws across a crossing', () => {
     }
   })
 
-  it('replays one seed identically and draws a different run from another', () => {
+  it('replays one seed identically and draws the count the days set, not the die', () => {
     const firstRun = runScenario(seeded, index)
     const again = runScenario(seeded, index)
     const otherRun = runScenario({ ...seeded, seed: 'scenario-seed-b' }, index)
@@ -335,9 +361,13 @@ describe('seeded draws across a crossing', () => {
     expect(other.rng).not.toEqual(first.rng)
     expect(other.player.location).toBe(first.player.location)
     expect(other.calendar).toEqual(first.calendar)
-    // The fixed squall grants the same language xp on every seeding; the second seed
-    // changes which random encounter is drawn, and so the shape of the crossing.
-    expect(otherRun.steps).not.toEqual(firstRun.steps)
+    // The count of scenes follows the days, not the die (src/engine/narrative/journey.ts).
+    // This crossing is short enough that its deck is drawn out in full, so two seeds walk
+    // the same shape: that is the rule working. What still differs is the stream state.
+    const shape = (run: typeof firstRun): string =>
+      run.steps.map((step) => `${step.index}:${step.day}`).join(',')
+    expect(shape(firstRun)).toBe(shape(again))
+    expect(shape(otherRun)).toBe(shape(firstRun))
   })
 })
 
@@ -453,8 +483,7 @@ describe('the runner', () => {
       'command',
       'command',
       'save',
-      'command',
-      'command',
+      'resolveTravel',
     ])
     expect(withSave.steps[5]?.accepted).toBe(true)
     expect(withSave.finalState).toEqual(plain.finalState)
@@ -552,8 +581,8 @@ describe('the runner', () => {
   })
 
   it('keeps assertions true across a different seed when the seed cannot matter', () => {
-    const one = runScenario({ ...crossing, seed: 'seed-a', expectRejected: 2 }, index)
-    const two = runScenario({ ...crossing, seed: 'seed-b', expectRejected: 2 }, index)
+    const one = runScenario({ ...crossing, seed: 'seed-a' }, index)
+    const two = runScenario({ ...crossing, seed: 'seed-b' }, index)
 
     expect(one.ok).toBe(true)
     expect(two.ok).toBe(true)

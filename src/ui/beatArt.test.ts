@@ -15,7 +15,7 @@ const index = loadContentIndex()
 interface Passage {
   key: string
   text: string
-  beatArt?: readonly string[]
+  beatArt?: readonly string[] | undefined
 }
 
 function passages(): Passage[] {
@@ -107,10 +107,9 @@ describe('beat art', () => {
       expect(passage.beatArt.length, `${passage.key} has the wrong number of plates`).toBe(
         splitBeats(passage.text).length,
       )
-      expect(
-        new Set(passage.beatArt).size,
-        `${passage.key} repeats a beat picture`,
-      ).toBe(passage.beatArt.length)
+      expect(new Set(passage.beatArt).size, `${passage.key} repeats a beat picture`).toBe(
+        passage.beatArt.length,
+      )
     }
   })
 
@@ -123,13 +122,12 @@ describe('beat art', () => {
     }
   })
 
-  it('illustrates all twelve beats of the opening', () => {
+  it('illustrates all thirteen beats of the opening', () => {
     const opening = beats.filter(
       (beat) =>
-        beat.key.startsWith('dialogue:dlg.slice.opening:') &&
-        !beat.key.includes(':language:'),
+        beat.key.startsWith('dialogue:dlg.slice.opening:') && !beat.key.includes(':language:'),
     )
-    expect(opening).toHaveLength(12)
+    expect(opening).toHaveLength(13)
     expect(opening.every((beat) => Boolean(beat.art))).toBe(true)
     expect(new Set(opening.map((beat) => beat.art)).size).toBe(opening.length)
     expect(opening.map((beat) => beat.art)).toEqual([
@@ -145,6 +143,7 @@ describe('beat art', () => {
       'art.good.palace-seal',
       'art.prologue.purse',
       'art.ugarit.harbour',
+      'art.ugarit.workshops',
     ])
   })
 })

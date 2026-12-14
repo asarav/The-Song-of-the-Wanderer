@@ -5,9 +5,7 @@
   "kind": "local",
   "title": "Arrival at Rhodes",
   "scope": {
-    "destinations": [
-      "dest.rhodes"
-    ]
+    "destinations": ["dest.rhodes"]
   },
   "conditions": {
     "all": [
@@ -21,7 +19,15 @@
   "priority": 100,
   "major": true,
   "once": true,
+  "scene": "dlg.rhodes.arrival",
+  "place": "anywhere",
+  "placeReason": "The crossing puts the traveller at whichever of Rhodes' two harbors the wind reaches first; the scene is the choice between them.",
   "effects": [
+    {
+      "journal": {
+        "entry": "journal.slice.rhodes-arrival"
+      }
+    },
     {
       "flag": "act1.seen.rhodes"
     },
@@ -31,9 +37,7 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 road-opening research pass; destination dossier is draft"
-    ],
-    "notes": "Arrival bookkeeping is authored for play; the place is documented in its dossier."
+    "sources": ["M9 road-opening research pass; destination dossier is draft"],
+    "notes": "Arrival scene and landfall journal are authored for play; the place is documented in its dossier."
   }
 }

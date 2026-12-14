@@ -1,10 +1,48 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { createDslContent } from '@engine/content'
+import { startJourney } from '@engine/narrative'
+import { RngCursor } from '@engine/rng'
 import { deserialize, serialize } from '@engine/save'
-import { createInitialState } from '@engine/state'
-import { AUTOSAVE_KEY, SAVE_KEY, hasSavedJourney, screenAfter, useGameStore } from './gameStore'
+import { project } from '@engine/geo'
+import { createInitialState, type GameState } from '@engine/state'
+import { formatDisplayDate } from '@engine/time'
+import type { DomainEvent, SequencedEvent } from '@engine/kernel'
+import { loadContentIndex } from './content'
+import {
+  AUTOSAVE_KEY,
+  SAVE_KEY,
+  contractConfirmation,
+  crimeConfirmation,
+  powerConfirmation,
+  hasSavedJourney,
+  screenAfter,
+  useGameStore,
+} from './gameStore'
 
 const start = () => useGameStore.getState().start({ seed: 'store-test-001' })
+
+/**
+ * The Act I road thread opens on any day the traveller spends, and it would take the
+ * scene slot a test is looking at. Mark its first beat seen so the day brings the scene
+ * the test is about.
+ */
+const skipActOneRoad = () => {
+  const state = useGameStore.getState().state
+  if (!state) return
+  useGameStore.setState({
+    state: {
+      ...state,
+      player: {
+        ...state.player,
+        flags: { ...state.player.flags, 'act1.seen.dying-man': true },
+      },
+    },
+  })
+}
+
+/** A point on Byblos, marked the way the chart marks it: by lon/lat on the sheet. */
+const BYBLOS_MARK = project({ lon: 36, lat: 34 })
 
 describe('game store', () => {
   beforeEach(() => {
@@ -18,6 +56,7 @@ describe('game store', () => {
       dialogueLog: [],
       readPassages: [],
       placeId: null,
+      mapDepth: 'local',
     })
   })
 
@@ -37,7 +76,7 @@ describe('game store', () => {
 
     expect(state?.meta.difficulty).toBe('perilous')
     expect(state?.player.money).toBe(24)
-    expect(state?.player.stamina).toBe(6)
+    expect(state?.player.health).toBe(6)
   })
 
   it('paces a passage once per session, not once per save', () => {
@@ -60,6 +99,15 @@ describe('game store', () => {
     expect(useGameStore.getState().state?.calendar.day).toBe(1)
   })
 
+  it('keeps the chart depth for the session and returns to here on a new run', () => {
+    start()
+    useGameStore.getState().setMapDepth('world')
+    expect(useGameStore.getState().mapDepth).toBe('world')
+
+    start()
+    expect(useGameStore.getState().mapDepth).toBe('local')
+  })
+
   it('attaches the daily condition report to a passing day', () => {
     const state = createInitialState({
       seed: 'store-day-report',
@@ -68,7 +116,7 @@ describe('game store', () => {
       capacity: 20,
       afflictions: [{ id: 'aff.fever', sinceDay: 1 }],
     })
-    useGameStore.setState({ state, screen: 'destination' })
+    useGameStore.setState({ state, screen: 'map' })
 
     useGameStore.getState().dispatch({ type: 'advanceTime', days: 1 })
 
@@ -87,14 +135,14 @@ describe('game store', () => {
     useGameStore.getState().setScreen('map')
     useGameStore.getState().visitPlace('act.ugarit.market')
 
-    expect(useGameStore.getState().screen).toBe('place')
+    expect(useGameStore.getState().screen).toBe('map')
     expect(useGameStore.getState().placeId).toBe('act.ugarit.market')
 
-    // Going to the market from the place keeps the way back.
-    useGameStore.getState().setScreen('market')
+    // Opening the market keeps the way back to the quarter.
+    useGameStore.getState().setScreen('journal')
     expect(useGameStore.getState().placeId).toBe('act.ugarit.market')
 
-    useGameStore.getState().setScreen('destination')
+    useGameStore.getState().setScreen('map')
     expect(useGameStore.getState().placeId).toBeNull()
   })
 
@@ -118,46 +166,194 @@ describe('game store', () => {
     }
 
     expect(useGameStore.getState().state?.narrative.pending).toBeFalsy()
-    expect(useGameStore.getState().screen).toBe('place')
+    expect(useGameStore.getState().screen).toBe('map')
     expect(useGameStore.getState().placeId).toBe('act.ugarit.market')
   })
 
-  it('keeps a closing card between a finished scene and the next screen', () => {
+  /** Put one node of the road-water scene in front of the player, as the road does. */
+  const openWaterScene = (node: string): void => {
+    const state = useGameStore.getState().state
+    if (!state) throw new Error('no state')
+    useGameStore.setState({
+      screen: 'scene',
+      sceneExit: null,
+      state: {
+        ...state,
+        narrative: {
+          ...state.narrative,
+          pending: { kind: 'dialogue', dialogue: 'dlg.road.water', node },
+        },
+      },
+    })
+  }
+
+  it('prints a closing card only when the scene has actually closed', () => {
     start()
-    useGameStore.getState().visitPlace('act.ugarit.market')
-    useGameStore.getState().dispatch({ type: 'talkTo', character: 'char.ugarit.amnit' })
-    for (let step = 0; step < 10 && useGameStore.getState().state?.narrative.pending; step += 1) {
+    // Answer the opening scenes. Each answer that hands over to a new scene leaves the
+    // screen to that scene, so no card may show while a scene is still in front.
+    for (let step = 0; step < 8 && useGameStore.getState().state?.narrative.pending; step += 1) {
       const pending = useGameStore.getState().state?.narrative.pending
       const node = pending
         ? useGameStore.getState().index.dialogues.get(pending.dialogue)?.nodes[pending.node]
         : undefined
       if (!node || node.choices.length === 0) break
-      useGameStore.getState().dispatch({ type: 'chooseDialogue', choice: node.choices.length - 1 })
+      useGameStore.getState().dispatch({ type: 'chooseDialogue', choice: 0 })
+      if (useGameStore.getState().state?.narrative.pending) {
+        expect(useGameStore.getState().sceneExit).toBeNull()
+      }
     }
 
+    // One scene that ends with nothing behind it: the man at the market closes the scene.
+    useGameStore.getState().visitPlace('act.ugarit.market')
+    useGameStore.getState().dispatch({ type: 'talkTo', character: 'char.ugarit.amnit' })
+    const pending = useGameStore.getState().state?.narrative.pending
+    const node = pending
+      ? useGameStore.getState().index.dialogues.get(pending.dialogue)?.nodes[pending.node]
+      : undefined
+    expect(node?.choices.length).toBeGreaterThan(0)
+    // A closing answer is one with no scene behind it; the offer answers lead elsewhere.
+    const closing = [...(node?.choices ?? [])]
+      .map((choice, index) => ({ choice, index }))
+      .filter((entry) => entry.choice.next === null)
+    expect(closing.length).toBeGreaterThan(0)
+    const answer = closing[closing.length - 1]!.index
+    useGameStore.getState().dispatch({ type: 'chooseDialogue', choice: answer })
+
     const exit = useGameStore.getState().sceneExit
+    expect(useGameStore.getState().state?.narrative.pending).toBeFalsy()
     expect(exit).not.toBeNull()
-    expect(exit?.line.length).toBeGreaterThan(20)
+    expect(exit?.id).toBeGreaterThan(0)
+    expect(exit?.outcome).toBe(node?.choices[answer]?.outcome)
     useGameStore.getState().dismissSceneExit()
+    expect(useGameStore.getState().sceneExit).toBeNull()
+  })
+
+  it('prints the full-skins line only from the full-skins choice', () => {
+    start()
+    openWaterScene('spring-filled')
+    useGameStore.getState().dispatch({ type: 'chooseDialogue', choice: 0 })
+
+    expect(useGameStore.getState().state?.narrative.pending).toBeFalsy()
+    expect(useGameStore.getState().sceneExit?.outcome).toBe(
+      'You go on with full skins. The girl stays at the spring, waiting for the next one to ask.',
+    )
+  })
+
+  it('does not print the spring line while the scene is still at the spring', () => {
+    start()
+    openWaterScene('muddy-spring')
+    // Waiting your turn moves to the spring node inside the same scene, so the scene owes
+    // no closing card yet, and the line about leaving belongs to the next node's answer.
+    useGameStore.getState().dispatch({ type: 'chooseDialogue', choice: 0 })
+
+    expect(useGameStore.getState().state?.narrative.pending?.node).toBe('spring-filled')
+    expect(useGameStore.getState().sceneExit).toBeNull()
+  })
+
+  it('leaves the spring line behind when the traveller walks on from a mark', () => {
+    start()
+    openWaterScene('spring-filled')
+    useGameStore.getState().dispatch({ type: 'chooseDialogue', choice: 0 })
+    const springLine = useGameStore.getState().sceneExit?.outcome ?? ''
+    expect(springLine).not.toBe('')
+
+    // Answer the opening scenes, then take a passage on foot from a marked point.
+    useGameStore.getState().dismissSceneExit()
+    useGameStore.getState().visitPlace('act.ugarit.market')
+    for (let step = 0; step < 8 && useGameStore.getState().state?.narrative.pending; step += 1) {
+      const pending = useGameStore.getState().state?.narrative.pending
+      const node = pending
+        ? useGameStore.getState().index.dialogues.get(pending.dialogue)?.nodes[pending.node]
+        : undefined
+      if (!node || node.choices.length === 0) break
+      useGameStore.getState().dispatch({ type: 'chooseDialogue', choice: 0 })
+    }
+    // A card left over from an earlier scene must not survive into the passage.
+    useGameStore.setState({
+      sceneExit: {
+        id: 9_001,
+        speaker: null,
+        outcome: springLine,
+        destination: 'The gate',
+        destinationId: null,
+        night: false,
+      },
+    })
+
+    useGameStore.getState().dispatch({ type: 'explore', ...BYBLOS_MARK, mode: 'foot' })
+    for (let step = 0; step < 30 && useGameStore.getState().state?.narrative.journey; step += 1) {
+      const pending = useGameStore.getState().state?.narrative.pending
+      const command = pending
+        ? ({ type: 'resolveEncounter', choice: 0 } as const)
+        : ({ type: 'advanceTime', days: 1 } as const)
+      useGameStore.getState().dispatch(command)
+      if (useGameStore.getState().state?.narrative.pending) {
+        // A road scene owns the screen, so no earlier card may sit over it.
+        expect(useGameStore.getState().sceneExit).toBeNull()
+      }
+    }
+
+    expect(useGameStore.getState().state?.narrative.journey).toBeNull()
+    expect(useGameStore.getState().state?.player.location).toBe('dest.byblos')
+    expect(useGameStore.getState().sceneExit?.outcome).not.toBe(springLine)
+  })
+
+  it('clears an earlier card when a new scene opens', () => {
+    start()
+    openWaterScene('spring-filled')
+    useGameStore.getState().dispatch({ type: 'chooseDialogue', choice: 0 })
+    expect(useGameStore.getState().sceneExit).not.toBeNull()
+
+    useGameStore.getState().visitPlace('act.ugarit.market')
+    useGameStore.getState().dispatch({ type: 'talkTo', character: 'char.ugarit.amnit' })
+
+    expect(useGameStore.getState().screen).toBe('scene')
+    expect(useGameStore.getState().sceneExit).toBeNull()
+  })
+
+  it('does not keep the closing card over the screen the player moves to', () => {
+    start()
+    for (let step = 0; step < 5 && useGameStore.getState().state?.narrative.pending; step += 1) {
+      useGameStore.getState().dispatch({ type: 'chooseDialogue', choice: 0 })
+    }
+    useGameStore.setState({
+      screen: 'map',
+      sceneExit: {
+        id: 77,
+        speaker: 'Shipti',
+        destination: 'The Cypriot harbor',
+        destinationId: null,
+        night: false,
+      },
+    })
+
+    // Going somewhere is an answer: the card used to sit over the next screen as a modal
+    // and swallow the first click. It must never hold the screen the player asks for.
+    useGameStore.getState().setScreen('journal')
+
+    expect(useGameStore.getState().screen).toBe('journal')
     expect(useGameStore.getState().sceneExit).toBeNull()
   })
 
   it('shows the night after a day and returns to day on waking', () => {
     start()
+    skipActOneRoad()
 
     // Answer the opening scene, then spend a day: the first night may bring a scene.
-    for (let step = 0; step < 5 && useGameStore.getState().state?.narrative.pending; step += 1) {
-      useGameStore.getState().dispatch({ type: 'chooseDialogue', choice: 0 })
+    // Play every open scene to its end, including one that runs to a deeper node.
+    const playOut = (): void => {
+      for (let step = 0; step < 40 && useGameStore.getState().state?.narrative.pending; step += 1) {
+        useGameStore.getState().dispatch({ type: 'chooseDialogue', choice: 0 })
+      }
     }
+    playOut()
     useGameStore.getState().dispatch({ type: 'advanceTime', days: 1 })
-    for (let step = 0; step < 5 && useGameStore.getState().state?.narrative.pending; step += 1) {
-      useGameStore.getState().dispatch({ type: 'chooseDialogue', choice: 0 })
-    }
-    // A day spent in a scene ends after dark; the night is not skipped on the way back.
-    expect(useGameStore.getState().screen).toBe('night')
+    playOut()
+    // A day spent ends on the map; the map is the only base after a scene.
+    expect(useGameStore.getState().screen).toBe('map')
 
-    useGameStore.getState().setScreen('destination')
-    expect(useGameStore.getState().screen).toBe('destination')
+    useGameStore.getState().setScreen('map')
+    expect(useGameStore.getState().screen).toBe('map')
   })
 
   it('reports a day passing only when a command moved the clock', () => {
@@ -184,7 +380,7 @@ describe('game store', () => {
       useGameStore.getState().dispatch({ type: 'chooseDialogue', choice: 0 })
     }
 
-    useGameStore.getState().setScreen('market')
+    useGameStore.getState().setScreen('journal')
     useGameStore.getState().dispatch({ type: 'buy', item: 'good.grain', quantity: 1 })
     expect(useGameStore.getState().feedback).toBe('Bought 1 grain for 4 shekels.')
 
@@ -192,7 +388,7 @@ describe('game store', () => {
     expect(useGameStore.getState().feedback).toBe('Sold 1 grain for 3 shekels.')
 
     // The confirmation belongs to the market, not to wherever the player goes next.
-    useGameStore.getState().setScreen('destination')
+    useGameStore.getState().setScreen('map')
     expect(useGameStore.getState().feedback).toBeNull()
   })
 
@@ -212,8 +408,137 @@ describe('game store', () => {
       node: 'ask',
     })
 
+    expect(useGameStore.getState().feedback).toBe('The palace at Ugarit will remember the favour.')
+  })
+
+  it('announces a road the moment it is learned', () => {
+    const state = createInitialState({ seed: 'store-route', location: 'dest.ugarit' })
+    state.narrative.pending = {
+      kind: 'dialogue',
+      dialogue: 'dlg.ugarit.tiro.passage',
+      node: 'price',
+    }
+    useGameStore.setState({ state, screen: 'scene', feedback: null })
+
+    useGameStore.getState().dispatch({
+      type: 'chooseChoice',
+      choiceId: 'i-will-think-on',
+      dialogue: 'dlg.ugarit.tiro.passage',
+      node: 'price',
+    })
+
+    expect(useGameStore.getState().state?.knowledge.knownRoutes).toContain('route.ugarit-cyprus')
     expect(useGameStore.getState().feedback).toBe(
-      'The palace at Ugarit will remember the favour.',
+      'Road learned — The Cyprus crossing is open. It is on the Roads sheet.',
+    )
+  })
+
+  it('announces the inland road when Tiro names it', () => {
+    const state = createInitialState({ seed: 'store-inland-route', location: 'dest.ugarit' })
+    state.narrative.pending = {
+      kind: 'dialogue',
+      dialogue: 'dlg.ugarit.tiro.passage',
+      node: 'inland',
+    }
+    useGameStore.setState({ state, screen: 'scene', feedback: null })
+
+    useGameStore.getState().dispatch({
+      type: 'chooseChoice',
+      choiceId: 'inland-noted',
+      dialogue: 'dlg.ugarit.tiro.passage',
+      node: 'inland',
+    })
+
+    expect(useGameStore.getState().state?.knowledge.knownRoutes).toContain('route.ugarit-emar')
+    expect(useGameStore.getState().feedback).toBe(
+      'Road learned — The inland road is open. It is on the Roads sheet.',
+    )
+  })
+
+  it('says when a booked passage leaves without the traveller', () => {
+    const state = createInitialState({ seed: 'store-booking', location: 'dest.ugarit', money: 100 })
+    state.narrative.booking = {
+      route: 'route.ugarit-cyprus',
+      service: 'service.ugarit.merchant-sailing',
+      mode: 'mode.coastal',
+      owner: 'char.ugarit.tiro',
+      departureDay: 1,
+      farePaid: 8,
+    }
+    useGameStore.setState({ state, screen: 'map', feedback: null })
+
+    useGameStore.getState().dispatch({ type: 'advanceTime', days: 2 })
+
+    expect(useGameStore.getState().state?.narrative.booking).toBeNull()
+    expect(useGameStore.getState().feedback).toBe(
+      `The Cyprus crossing left without you on ${formatDisplayDate(1)}. The 8-shekel fare is lost.`,
+    )
+  })
+
+  it('announces grain opened to cover a rest when Food runs out', () => {
+    const state = createInitialState({
+      seed: 'store-grain-measure',
+      location: 'dest.knossos',
+      money: 20,
+      capacity: 20,
+      health: 1,
+      food: 0,
+      water: 4,
+      inventory: [{ item: 'good.grain', quantity: 2 }],
+    })
+    useGameStore.setState({ state, screen: 'map', feedback: null })
+
+    useGameStore.getState().dispatch({ type: 'rest', days: 3 })
+
+    const after = useGameStore.getState().state
+    expect(after?.player.food).toBe(0)
+    expect(after?.player.inventory).toEqual([])
+    expect(useGameStore.getState().feedback).toBe(
+      'Your Food ran out for the rest. You opened 2 measures of grain; that was the last 2 measures of grain.',
+    )
+  })
+
+  it('speaks a dry landfall when the last leg comes in with an empty waterskin', () => {
+    const index = loadContentIndex()
+    const state = createInitialState({
+      seed: 'store-dry-arrival',
+      location: 'dest.ugarit',
+      money: 20,
+      capacity: 20,
+      knownRoutes: ['route.ugarit-cyprus'],
+      knownDestinations: ['dest.ugarit', 'dest.cyprus'],
+    })
+    const route = index.routes.get('route.ugarit-cyprus')
+    if (!route) throw new Error('test route missing')
+    startJourney(
+      {
+        state,
+        index,
+        content: createDslContent(index),
+        rng: new RngCursor(state.rng),
+        events: [],
+      },
+      route,
+      'mode.coastal',
+      1,
+    )
+    const journey = state.narrative.journey
+    if (!journey) throw new Error('journey did not start')
+    journey.slots = []
+    journey.nextSlot = 0
+    state.player.water = 0
+    state.narrative.pending = {
+      kind: 'dialogue',
+      dialogue: 'dlg.road.quiet',
+      node: 'after-night',
+    }
+    useGameStore.setState({ state, screen: 'scene', feedback: null })
+
+    useGameStore.getState().dispatch({ type: 'chooseChoice', choiceId: 'quiet-take-place-night' })
+
+    expect(useGameStore.getState().feedback).toContain('You come in with dry skins')
+    expect(useGameStore.getState().state?.player.afflictions.map((entry) => entry.id)).toContain(
+      'aff.thirst',
     )
   })
 
@@ -229,16 +554,58 @@ describe('game store', () => {
 
   it('keeps an ordinary command on the screen it was issued from', () => {
     const state = createInitialState({ seed: 'screen-test', location: 'dest.ugarit' })
-    expect(screenAfter(state, 'market')).toBe('market')
-    expect(screenAfter(state, 'status')).toBe('status')
+    expect(screenAfter(state, 'journal')).toBe('journal')
+    expect(screenAfter(state, 'characters')).toBe('characters')
   })
 
-  it('returns a finished scene to the place it began in, or to the port', () => {
+  it('shows an open conflict on the scene surface with no dialogue pending', () => {
+    const state = createInitialState({ seed: 'screen-conflict', location: 'dest.ugarit' })
+    state.narrative.conflict = {
+      encounter: 'conflict.ugarit.guards',
+      variant: 'variant.ugarit-guards.harbour',
+      phase: 'parley',
+      round: 0,
+      distance: 3,
+      morale: 6,
+      condition: 6,
+      fledFailed: false,
+      ended: null,
+      log: [],
+    }
+
+    expect(screenAfter(state, 'map')).toBe('scene')
+  })
+
+  it('keeps a conflict on the scene when a screen or a place is requested', () => {
+    const state = createInitialState({ seed: 'screen-conflict-lock', location: 'dest.ugarit' })
+    state.narrative.pending = null
+    state.narrative.conflict = {
+      encounter: 'conflict.ugarit.guards',
+      variant: 'variant.ugarit-guards.harbour',
+      phase: 'parley',
+      round: 0,
+      distance: 3,
+      morale: 6,
+      condition: 6,
+      fledFailed: false,
+      ended: null,
+      log: [],
+    }
+    useGameStore.setState({ state, screen: 'scene', placeId: null })
+
+    useGameStore.getState().setScreen('map')
+    expect(useGameStore.getState().screen).toBe('scene')
+
+    useGameStore.getState().visitPlace('act.ugarit.market')
+    expect(useGameStore.getState().screen).toBe('scene')
+    expect(useGameStore.getState().placeId).toBeNull()
+  })
+
+  it('returns a finished scene to the map, with its place still chosen', () => {
     const state = createInitialState({ seed: 'screen-place', location: 'dest.ugarit' })
 
-    expect(screenAfter(state, 'scene', 'act.ugarit.market')).toBe('place')
-    expect(screenAfter(state, 'scene')).toBe('destination')
-    expect(screenAfter(state, 'journey', 'act.ugarit.market')).toBe('destination')
+    expect(screenAfter(state, 'scene')).toBe('map')
+    expect(screenAfter(state, 'scene')).toBe('map')
   })
 
   it('records a line once and clears the log for a new run', () => {
@@ -288,7 +655,7 @@ describe('game store', () => {
     start()
     expect(useGameStore.getState().screen).toBe('scene')
 
-    useGameStore.getState().setScreen('market')
+    useGameStore.getState().setScreen('journal')
     expect(useGameStore.getState().screen).toBe('scene')
   })
 
@@ -316,6 +683,37 @@ describe('game store', () => {
 
       useGameStore.getState().load()
       expect(useGameStore.getState().state?.player.money).toBe(7)
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
+  it('sets down a saved scene whose dialogue no longer exists instead of soft-locking', () => {
+    const storage = new Map<string, string>()
+    vi.stubGlobal('window', {
+      localStorage: {
+        getItem: (key: string) => storage.get(key) ?? null,
+        setItem: (key: string, value: string) => storage.set(key, value),
+        removeItem: (key: string) => storage.delete(key),
+      },
+    })
+
+    try {
+      const stranded = createInitialState({ seed: 'stale-scene', location: 'dest.ugarit' })
+      stranded.narrative.pending = {
+        kind: 'dialogue',
+        dialogue: 'dlg.removed.from.the.build',
+        node: 'start',
+      }
+      storage.set(
+        SAVE_KEY,
+        JSON.stringify(serialize(stranded, { savedAt: '2026-01-01T00:00:00.000Z' })),
+      )
+
+      useGameStore.getState().load()
+      expect(useGameStore.getState().state?.narrative.pending).toBeNull()
+      expect(useGameStore.getState().screen).toBe('map')
+      expect(useGameStore.getState().feedback).toContain('no longer in the story')
     } finally {
       vi.unstubAllGlobals()
     }
@@ -350,6 +748,57 @@ describe('game store', () => {
     expect(hasSavedJourney(disk)).toBe(true)
   })
 
+  it('does not offer or load a dead perilous run', () => {
+    const storage = new Map<string, string>()
+    vi.stubGlobal('window', {
+      localStorage: {
+        getItem: (key: string) => storage.get(key) ?? null,
+        setItem: (key: string, value: string) => storage.set(key, value),
+        removeItem: (key: string) => storage.delete(key),
+      },
+    })
+
+    try {
+      const dead = createInitialState({ seed: 'dead-run', location: 'dest.ugarit' })
+      dead.meta.difficulty = 'perilous'
+      dead.player.health = 0
+      storage.set(
+        SAVE_KEY,
+        JSON.stringify(serialize(dead, { savedAt: '2026-01-02T00:00:00.000Z' })),
+      )
+
+      expect(hasSavedJourney({ getItem: (key: string) => storage.get(key) ?? null })).toBe(false)
+
+      useGameStore.setState({ state: null, screen: 'title', feedback: null })
+      useGameStore.getState().load()
+      expect(useGameStore.getState().state).toBeNull()
+      expect(useGameStore.getState().feedback).toContain('journey is over')
+
+      // A live older save behind a dead newest one still loads.
+      const live = createInitialState({ seed: 'live-run', location: 'dest.ugarit', money: 9 })
+      storage.set(
+        AUTOSAVE_KEY,
+        JSON.stringify(serialize(live, { savedAt: '2026-01-01T00:00:00.000Z' })),
+      )
+      useGameStore.getState().load()
+      expect(useGameStore.getState().state?.player.money).toBe(9)
+
+      // A newer save is an error, not a reason to load the older run behind it.
+      const future = JSON.parse(
+        JSON.stringify(serialize(live, { savedAt: '2030-01-01T00:00:00.000Z' })),
+      ) as { saveVersion: number }
+      future.saveVersion = 999
+      storage.set(SAVE_KEY, JSON.stringify(future))
+      expect(hasSavedJourney({ getItem: (key: string) => storage.get(key) ?? null })).toBe(false)
+      useGameStore.setState({ state: null, screen: 'title', feedback: null })
+      useGameStore.getState().load()
+      expect(useGameStore.getState().state).toBeNull()
+      expect(useGameStore.getState().feedback).toContain('newer build')
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
   it('starts a run that can reach a second destination', () => {
     start()
     const index = useGameStore.getState().index
@@ -357,5 +806,158 @@ describe('game store', () => {
 
     expect(route).toBeDefined()
     expect(index.destinations.get('dest.cyprus')).toBeDefined()
+  })
+})
+
+describe('outcome sentences', () => {
+  const sequenced = (event: DomainEvent, sequence = 1): SequencedEvent => ({ sequence, event })
+
+  it('names a contract completion and its reward', () => {
+    const index = loadContentIndex()
+    const name = index.contracts.get('contract.emar.feast-measure')?.name ?? ''
+    expect(name).not.toBe('')
+    const line = contractConfirmation(
+      [
+        sequenced({
+          type: 'ContractCompleted',
+          contract: 'contract.emar.feast-measure',
+          reward: 7,
+        }),
+      ],
+      index,
+    )
+    expect(line).toBe(`${name} is complete: 7 shekels.`)
+  })
+
+  it('names a deadline failure and the point-of-no-return failure', () => {
+    const index = loadContentIndex()
+    const name = index.contracts.get('contract.ugarit.grain-palace')?.name ?? ''
+    expect(
+      contractConfirmation(
+        [
+          sequenced({
+            type: 'ContractFailed',
+            contract: 'contract.ugarit.grain-palace',
+            reason: 'deadline',
+          }),
+        ],
+        index,
+      ),
+    ).toBe(`${name} failed: the deadline passed.`)
+    expect(
+      contractConfirmation(
+        [
+          sequenced(
+            {
+              type: 'ContractFailedAtPoint',
+              contract: 'contract.ugarit.grain-palace',
+              pointOfNoReturnDay: 7,
+            },
+            2,
+          ),
+        ],
+        index,
+      ),
+    ).toBe(`${name} failed at its point of no return, on ${formatDisplayDate(7)}.`)
+  })
+
+  it('names an unwitnessed crime and what it yielded', () => {
+    const index = loadContentIndex()
+    const crime = index.crimes.get('crime.ugarit.market-steal')
+    expect(crime).toBeDefined()
+    const state = createInitialState({ seed: 'sentence-crime', location: 'dest.ugarit' })
+    const line = crimeConfirmation(
+      [
+        sequenced({
+          type: 'CrimeCommitted',
+          crime: 'crime.ugarit.market-steal',
+          witnessed: false,
+        }),
+      ],
+      index,
+      state,
+    )
+    expect(line).toBe(`${crime?.title}: 3 shekels. No one raised a hand.`)
+  })
+
+  it('names the witness, the standing and the guard answer for a witnessed crime', () => {
+    const index = loadContentIndex()
+    const crime = index.crimes.get('crime.ugarit.market-steal')
+    const state = createInitialState({ seed: 'sentence-caught', location: 'dest.ugarit' })
+    state.player.reputation['faction.ugarit.merchants'] = 'noted'
+    state.player.flags['crime.rival-favour:faction.hattusa.court'] = true
+    state.narrative.conflict = {
+      encounter: 'conflict.ugarit.guards',
+      variant: 'variant.guard.day',
+      round: 0,
+      ended: false,
+    } as unknown as GameState['narrative']['conflict']
+    const line = crimeConfirmation(
+      [
+        sequenced({
+          type: 'CrimeCommitted',
+          crime: 'crime.ugarit.market-steal',
+          witnessed: true,
+          faction: 'faction.ugarit.merchants',
+        }),
+      ],
+      index,
+      state,
+    )
+    expect(line).toContain(`${crime?.title}: 3 shekels.`)
+    expect(line).toContain('now counts you as noted')
+    expect(line).toContain('The guards are on you.')
+  })
+})
+
+describe('power sentence', () => {
+  it('names the epilogue power the ending granted', () => {
+    const index = loadContentIndex()
+    const title = index.epiloguePowers.get('power.epilogue.hold-road')?.title ?? ''
+    const line = powerConfirmation(
+      [{ sequence: 1, event: { type: 'PowerTaken', id: 'power.epilogue.hold-road', day: 90 } }],
+      index,
+    )
+    expect(line).toBe(`Power taken — ${title}. It is in your record.`)
+  })
+})
+
+describe('the Act I card', () => {
+  it('stays away once kept walking, and comes back for a new run', () => {
+    const store = useGameStore.getState()
+    store.start({ seed: 'act-card-dismiss' })
+    expect(useGameStore.getState().actCardDismissed).toBe(false)
+
+    useGameStore.getState().dismissActCard()
+    expect(useGameStore.getState().actCardDismissed).toBe(true)
+
+    useGameStore.getState().start({ seed: 'act-card-again' })
+    expect(useGameStore.getState().actCardDismissed).toBe(false)
+  })
+
+  it('keeps the line an answer printed when its scene stays on the same node', () => {
+    start()
+    const state = useGameStore.getState().state
+    if (!state) throw new Error('a started run has a state')
+    // The borrowed-life work list answers inside one node: the press, the bread, the jar.
+    useGameStore.setState({
+      screen: 'scene',
+      state: {
+        ...state,
+        narrative: {
+          ...state.narrative,
+          pending: { kind: 'dialogue', dialogue: 'dlg.act1.borrowed-life', node: 'work' },
+        },
+      },
+    })
+
+    useGameStore.getState().dispatch({ type: 'chooseDialogue', choice: 0 })
+
+    const after = useGameStore.getState()
+    expect(after.state?.narrative.pending?.node).toBe('work')
+    expect(after.answerOutcome).toEqual({
+      node: 'work',
+      text: 'The seam holds, and your hands are split by noon.',
+    })
   })
 })

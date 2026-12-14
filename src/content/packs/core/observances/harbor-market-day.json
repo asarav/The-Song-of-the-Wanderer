@@ -7,16 +7,12 @@
   "month": 9,
   "dayOfMonth": 21,
   "days": 1,
-  "destinations": [
-    "dest.ugarit"
-  ],
+  "destinations": ["dest.ugarit"],
   "text": "Boats from down the coast have come in and the market runs past dark.",
   "marketMultiplier": 0.95,
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Levantine harbor market practice, general"
-    ],
+    "sources": ["Levantine harbor market practice, general"],
     "notes": "A market day is ordinary; the date and the price effect are authored for play."
   }
 }

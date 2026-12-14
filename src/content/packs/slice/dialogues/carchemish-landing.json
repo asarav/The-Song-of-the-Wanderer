@@ -1,0 +1,196 @@
+{
+  "id": "dlg.carchemish.tiwata.landing",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.carchemish.tiwata",
+  "counsel": {
+    "ask": "Ask who keeps the count of what crosses.",
+    "node": "count"
+  },
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The crossing, the court and the Hittite province are documented in general terms; the people and daily detail are authored."
+  },
+  "start": "landing",
+  "nodes": {
+    "landing": {
+      "text": "Tiwata holds the raft against the bank with one pole. \"One shekel for a man, three for a cart,\" she says. \"The toll at the gate is a different matter, and not mine.\"",
+      "beatArt": ["art.carchemish.landing"],
+      "choices": [
+        {
+          "id": "ask-about-the-toll",
+          "intent": "probe",
+          "text": "Ask what the toll at the gate is for.",
+          "next": "toll"
+        },
+        {
+          "id": "pay-the-ferry",
+          "intent": "cost",
+          "text": "Pay for the crossing.",
+          "next": "paid",
+          "conditions": {
+            "moneyAtLeast": 1
+          },
+          "unavailableNote": "One shekel is the crossing; you do not have one.",
+          "effects": [
+            {
+              "money": -1
+            }
+          ]
+        },
+        {
+          "id": "offer-to-help-with-the-line",
+          "intent": "bargain",
+          "text": "Offer to help with the queue instead of paying.",
+          "next": "helping"
+        }
+      ]
+    },
+    "toll": {
+      "text": "\"The toll is the court's,\" she says. \"The court is the king's son, and the king's son answers to a king I have never seen. The water is mine and the crossing is theirs. That is the whole arrangement.\"",
+      "beatArt": ["art.carchemish.landing"],
+      "choices": [
+        {
+          "id": "ask-who-keeps-the-count",
+          "intent": "probe",
+          "text": "Ask who keeps the count of what crosses.",
+          "next": "count",
+          "journal": "journal.carchemish.ferry"
+        },
+        {
+          "id": "cross-and-see",
+          "intent": "cost",
+          "text": "Pay and cross.",
+          "next": "paid",
+          "conditions": {
+            "moneyAtLeast": 1
+          },
+          "unavailableNote": "One shekel is the crossing; you do not have one.",
+          "effects": [
+            {
+              "money": -1
+            }
+          ]
+        }
+      ]
+    },
+    "count": {
+      "text": "\"A clerk at the gate, and a scribe above him, and a tablet that goes north,\" she says. \"The count has never once matched the water. Nobody has ever been punished for it.\"",
+      "beatArt": ["art.carchemish.landing"],
+      "choices": [
+        {
+          "id": "remember-the-toll",
+          "intent": "help",
+          "text": "Remember it and go.",
+          "next": null
+        }
+      ]
+    },
+    "paid": {
+      "text": "She takes the shekel, pushes off, and steers with the current instead of against it. Halfway over she says, \"The far bank has its own clerk. He counts everything that comes off the raft.\"",
+      "beatArt": ["art.carchemish.landing"],
+      "choices": [
+        {
+          "id": "ask-about-the-far-bank",
+          "intent": "probe",
+          "text": "Ask about the clerk on the far bank.",
+          "next": "far-bank"
+        },
+        {
+          "id": "leave-the-bank",
+          "intent": "help",
+          "text": "Step off on the far side.",
+          "next": null
+        }
+      ]
+    },
+    "helping": {
+      "text": "She gives you the pole and tells you where to stand. The queue moves faster with two of you, and the man at the back stops bargaining and starts waiting.",
+      "beatArt": ["art.carchemish.landing"],
+      "choices": [
+        {
+          "id": "ask-about-the-queue",
+          "intent": "probe",
+          "text": "Ask why the queue is always this long.",
+          "next": "queue"
+        },
+        {
+          "id": "leave-the-bank",
+          "intent": "help",
+          "text": "Hand the pole back and go.",
+          "next": null
+        }
+      ]
+    },
+    "far-bank": {
+      "text": "\"The clerk there counts what comes off the raft and writes it against what went on,\" she says. \"The two counts are never the same. The difference is called the river's share.\"",
+      "beatArt": ["art.carchemish.landing"],
+      "choices": [
+        {
+          "id": "leave-the-bank",
+          "intent": "help",
+          "text": "Step off and go up to the gate.",
+          "next": null
+        }
+      ]
+    },
+    "queue": {
+      "text": "\"Because the raft holds one cart, and the court holds one toll, and neither of them has ever been in a hurry,\" she says. \"A man who wants to cross fast should buy a boat.\"",
+      "beatArt": ["art.carchemish.landing"],
+      "choices": [
+        {
+          "id": "leave-the-bank",
+          "intent": "help",
+          "text": "Hand the pole back and go.",
+          "next": null
+        }
+      ]
+    },
+    "tiwata-home": {
+      "beatArt": ["art.carchemish.landing"],
+      "text": "Tiwata is on the bank before the raft is, the pole across her shoulders, looking at the water rather than at you. \"The toll is argued,\" she says. \"The crossing is mine again.\"",
+      "choices": [
+        {
+          "id": "count-the-pilot-escort",
+          "intent": "help",
+          "text": "She is home. Take the escort pay.",
+          "next": null,
+          "effects": [
+            {
+              "completeContract": {
+                "contract": "contract.kadesh.escort-tiwata"
+              }
+            }
+          ],
+          "outcome": "Ahat-milku's tally is honoured at the landing without a word about the road."
+        },
+        {
+          "id": "ask-about-the-toll",
+          "intent": "probe",
+          "text": "Ask how the toll was argued.",
+          "next": null,
+          "outcome": "She says, \"It was not. It was counted,\" and steps onto the raft."
+        }
+      ]
+    }
+  },
+  "entries": [
+    {
+      "when": {
+        "all": [
+          {
+            "contractStatus": {
+              "contract": "contract.kadesh.escort-tiwata",
+              "status": "open"
+            }
+          },
+          {
+            "characterAlive": "char.carchemish.tiwata"
+          }
+        ]
+      },
+      "node": "tiwata-home"
+    }
+  ]
+}

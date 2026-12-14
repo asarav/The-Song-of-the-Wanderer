@@ -1,0 +1,29 @@
+{
+  "id": "evt.road.departure.sea-short",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "Sea-short",
+  "description": "The boat is pushed off before your bag is stowed.",
+  "archetype": "archetype.departure",
+  "variant": "sea-short",
+  "ground": ["coast", "approach"],
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 1,
+  "pool": "road",
+  "tags": ["departure", "short"],
+  "scene": "dlg.road.departure",
+  "sceneNode": "sea-short",
+  "place": "anywhere",
+  "placeReason": "The moment of setting out belongs to every road and every harbor.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "A short crossing leaves with the crew still finding room for the last baskets; invented."
+  }
+}

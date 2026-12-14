@@ -1,5 +1,5 @@
 ---
-status: draft
+status: canon
 ---
 
 # Destination dossier — Mycenae
@@ -7,19 +7,17 @@ status: draft
 **ID:** `dest.mycena` · **Region:** `region.aegean` · **Game phase:** Act I road opening
 **Dates covered:** c. 1230–1185 BCE · **Author:** M9-T01 research pass · **Reviewer:** not yet assigned (M9-T07 gate open)
 
-A dossier written before the destination's wider content. This pass authors the route node,
-market, passage and arrival bookkeeping; the full cast, activities and regional arc remain
-M9-T03–T06 work. Where a section is thin, it says so.
+Scope of this pass: [`README.md`](README.md) in this folder.
 
 ## 1. People and social roles
 
-| Role | Attested? | Notes |
-|---|---|---|
-| Palace officials | documented | Manage stores, labor, cult and exchange for the wanax. |
-| Scribes | documented | Keep Linear B records; writing is a palace tool, not a public literacy. |
-| Smiths and bronzeworkers | documented | Work bronze and tin; their output is counted. |
-| Weavers and wool workers | documented | Produce cloth for palace and exchange. |
-| Guards and retainers | reconstructed | Control the gate, the road and the palace's visible force. |
+| Role                     | Attested?     | Notes                                                                   |
+| ------------------------ | ------------- | ----------------------------------------------------------------------- |
+| Palace officials         | documented    | Manage stores, labor, cult and exchange for the wanax.                  |
+| Scribes                  | documented    | Keep Linear B records; writing is a palace tool, not a public literacy. |
+| Smiths and bronzeworkers | documented    | Work bronze and tin; their output is counted.                           |
+| Weavers and wool workers | documented    | Produce cloth for palace and exchange.                                  |
+| Guards and retainers     | reconstructed | Control the gate, the road and the palace's visible force.              |
 
 ## 2. Food and drink
 
@@ -77,21 +75,23 @@ M9-T03–T06 work. Where a section is thin, it says so.
 - Its monumental walls and tombs are already old in this phase.
 - No collapse is staged.
 
-| Phase | From | To | What changes here | Evidence |
-|---|---|---|---|---|
+| Phase                  | From       | To         | What changes here                                                                                                    | Evidence                                                     |
+| ---------------------- | ---------- | ---------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | `phase.aegean.palaces` | 1230-01-01 | 1185-01-01 | The road opening: the destination is reachable, its market and passage work, and its wider cast is not yet authored. | Phase boundary is a play convention, not a historical event. |
 
 ## 9. Recurring characters and visitors
 
 These are planned briefs, not authored runtime characters in this pass.
 
-| Name | Role | Lives/visits | Arc potential |
-|---|---|---|---|
-| Klymenos | Palace steward | resident | A guest-friend from the coast has not returned; three routes: force, compensation, or public witness. |
-| Theano | Weaving mistress | resident | Knows which palace cloth is actually tribute and which is private trade. |
-| Eumelos | Gate captain | resident | Controls who enters and what they carry; his account is not the palace's. |
+| Name     | Role             | Lives/visits | Arc potential                                                                                                                                                                            |
+| -------- | ---------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Klymenos | Palace steward   | resident     | A guest-friend from the coast has not returned; three routes: force, compensation, or public witness.                                                                                    |
+| Theano   | Weaving mistress | resident     | Knows which palace cloth is actually tribute and which is private trade. Still a brief: the authored Theano of §11 is the household's grandmother, a different woman with the same name. |
+| Eumelos  | Gate captain     | resident     | Controls who enters and what they carry; his account is not the palace's.                                                                                                                |
 
 ## 10. Sensory identity
+
+- One thing only this place has: the Lion Gate and the beehive tombs cut into the hill above the plain.
 
 - Landscape: a citadel between dry hills, olive and cypress, the Argolid plain.
 - Sounds: wind on the wall, hammers, sheep, feast drums.
@@ -99,6 +99,22 @@ These are planned briefs, not authored runtime characters in this pass.
 - Colors/materials: massive grey stone, red plaster, bronze, purple cloth.
 - Animals: sheep, goats, dogs, hawks.
 - Crowd/quiet: crowded lower town; wind-quiet citadel top.
+
+## 11. The Act I household (A Borrowed Name)
+
+The main thread of Act I is staged in the lower town, not in the palace: a house below the wall,
+the household of a dead son, and a naming in the yard. The people are invented; the social
+machinery they stand on is not. Design: `docs/design/threads-and-climaxes.md` §4, ADR-0094.
+
+| Claim                                                                                               | Category                     | Source                                                          | Notes                                                                                             |
+| --------------------------------------------------------------------------------------------------- | ---------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| A household's standing rested on a living male heir, and land and obligation passed with him        | strongly-supported (general) | Linear B land-holding and obligation tablets; survey literature | The game's "the house's place" is this model, simplified. No specific holding is claimed.         |
+| A son could be away for a season on the household's business while his name stayed on a ship's list | plausible                    | Palace redistribution and ship-list material, general           | A ship's list as a household's claim is a game abstraction; no tablet is cited for it.            |
+| A betrothal was arranged between households, and could be undone if the man's house failed          | plausible                    | Comparative and later Greek practice; no Linear B record        | Iphigenia's betrothal and her father's recall of her are invented for M9j.                        |
+| Elite families buried their dead in grave circles marked by named stelae within sight of the wall   | documented                   | Grave Circle A at Mycenae, excavation reports                   | The grave, the reused name on it, and the letters left there are fictional.                       |
+| A herald read a name aloud in a yard and the household answered for it                              | fictional                    | none                                                            | Authored for M9j-T05 so the three answers have a public stage; no procedure is claimed.           |
+| The household's names are attested Greek given names                                                | documented (names only)      | Greek name stock                                                | Alkmene, Alkimos, Kleitos, Theano, Iphigenia, Perimos are real names; the people are invented.    |
+| The grandmother's dying, the mother's prayer, and the son's death at sea are authored events        | fictional                    | none                                                            | No dated death, prayer or voyage is claimed; the divine hints stay ambiguous (02-protagonist §2). |
 
 ## Data model hooks
 
@@ -110,12 +126,12 @@ These are planned briefs, not authored runtime characters in this pass.
 
 ## Evidence ledger
 
-| Claim | Category | Source | Notes |
-|---|---|---|---|
-| The place existed and was occupied in the Late Bronze Age | documented | Excavation and survey literature, general | The destination is not invented. |
-| The route connection is plausible for this period | strongly-supported / plausible | See the route provenance | Exact schedules, fares and services are game abstraction. |
-| Prices, crowd sizes and individual biographies | fictional | none | Authored for play; not historical claims. |
-| Local cult names and political arrangements | partly unresolved | See open questions | The dossier avoids filling gaps with false certainty. |
+| Claim                                                     | Category                       | Source                                    | Notes                                                     |
+| --------------------------------------------------------- | ------------------------------ | ----------------------------------------- | --------------------------------------------------------- |
+| The place existed and was occupied in the Late Bronze Age | documented                     | Excavation and survey literature, general | The destination is not invented.                          |
+| The route connection is plausible for this period         | strongly-supported / plausible | See the route provenance                  | Exact schedules, fares and services are game abstraction. |
+| Prices, crowd sizes and individual biographies            | fictional                      | none                                      | Authored for play; not historical claims.                 |
+| Local cult names and political arrangements               | partly unresolved              | See open questions                        | The dossier avoids filling gaps with false certainty.     |
 
 ## Open questions
 

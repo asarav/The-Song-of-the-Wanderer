@@ -1,0 +1,54 @@
+{
+  "id": "contract.kadesh.escort-tiwata",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "See the ferry pilot home",
+  "issuer": {
+    "kind": "character",
+    "id": "char.kadesh.ahat-milku"
+  },
+  "kind": "escort",
+  "summary": "Take Tiwata the ferry pilot from the Orontes ford back to her raft at Carchemish.",
+  "repeatable": true,
+  "goal": {
+    "character": "char.carchemish.tiwata",
+    "destination": "dest.carchemish"
+  },
+  "terms": [
+    {
+      "reward": 28,
+      "deadlineDays": 30,
+      "penalty": 8
+    }
+  ],
+  "onAccept": [
+    {
+      "moveCharacter": {
+        "character": "char.carchemish.tiwata",
+        "to": "travelling"
+      }
+    }
+  ],
+  "onComplete": [
+    {
+      "moveCharacter": {
+        "character": "char.carchemish.tiwata",
+        "to": "dest.carchemish"
+      }
+    }
+  ],
+  "onFail": [
+    {
+      "characterStatus": {
+        "character": "char.carchemish.tiwata",
+        "status": "missing"
+      }
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The pilot travels to the ford each year to argue a toll and must come home to her raft. Invented; the crossing and the toll are authored."
+  },
+  "postCollapseFate": "lost"
+}

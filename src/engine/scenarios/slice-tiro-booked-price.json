@@ -6,26 +6,21 @@
     "location": "dest.ugarit",
     "money": 100,
     "capacity": 20,
-    "stamina": 8,
+    "health": 8,
     "languages": {
       "lang.akkadian": {
         "xp": 25,
         "tier": "basic"
       }
     },
-    "knownDestinations": [
-      "dest.ugarit",
-      "dest.cyprus"
-    ],
+    "knownDestinations": ["dest.ugarit", "dest.cyprus"],
     "inventory": [
       {
         "item": "good.grain",
         "quantity": 2
       }
     ],
-    "knownRoutes": [
-      "route.ugarit-cyprus"
-    ]
+    "knownRoutes": ["route.ugarit-cyprus"]
   },
   "commands": [
     {

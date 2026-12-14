@@ -7,6 +7,7 @@
   "from": "dest.ugarit",
   "to": "dest.cyprus",
   "risk": "moderate",
+  "distance": 12,
   "segments": [
     {
       "id": "leg.levant-coast",
@@ -36,24 +37,33 @@
       "name": "A word in the bow",
       "kind": "calm",
       "afterDays": 1,
-      "description": "One of the crew finds you at the bow with nothing to do and a language you almost understand.",
-      "event": "evt.travel.harbour-talk"
+      "geo": {
+        "lon": 35.5,
+        "lat": 35.5
+      },
+      "description": "One of the crew finds you at the bow with nothing to do and a language you almost understand."
     },
     {
       "id": "way.quiet-anchorage",
       "name": "A quiet anchorage",
       "kind": "calm",
       "afterDays": 2,
-      "description": "A shallow bay where the boat waits out the dark and nobody is in a hurry.",
-      "event": "evt.travel.quiet-night"
+      "geo": {
+        "lon": 35,
+        "lat": 35.45
+      },
+      "description": "A shallow bay where the boat waits out the dark and nobody is in a hurry."
     },
     {
       "id": "way.harbour-check",
       "name": "A harbor check",
-      "kind": "checkpoint",
+      "kind": "anchorage",
       "afterDays": 3,
-      "description": "A small harbor where a clerk takes an interest in cargo he did not load.",
-      "event": "evt.travel.checkpoint"
+      "geo": {
+        "lon": 34.5,
+        "lat": 35.35
+      },
+      "description": "A small harbor where a clerk may take an interest in cargo loaded by other hands."
     }
   ],
   "modes": [
@@ -61,34 +71,48 @@
       "id": "mode.coastal",
       "name": "Coastal",
       "days": 5,
+      "pace": 2.5,
       "baseCost": 8,
       "capacity": 20,
       "exertion": 2,
-      "provisions": 1,
       "hazardModifier": 0,
-      "description": "Hug the shore, anchor at night. Slower, cheaper, and the captain knows where the water is shallow."
+      "description": "Hug the shore, anchor at night. Slower, cheaper, and the captain knows where the water is shallow.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
     },
     {
       "id": "mode.open",
       "name": "Open water",
       "days": 3,
+      "pace": 4.1,
       "baseCost": 14,
       "capacity": 20,
       "exertion": 3,
-      "provisions": 1,
       "hazardModifier": 5,
-      "description": "Straight across. Fewer nights, more weather, and no land to run for."
+      "description": "Straight across. Fewer nights, more weather, and no land to run for.",
+      "supplies": {
+        "food": 1,
+        "water": 1
+      },
+      "suppliedBy": "carrier"
     },
     {
       "id": "mode.errand",
       "name": "The port's errand",
       "days": 7,
+      "pace": 1.8,
       "baseCost": 1,
       "capacity": 4,
       "exertion": 1,
-      "provisions": 1,
       "hazardModifier": -2,
-      "description": "A berth on the harbor office's own boat, carrying its letters instead of cargo. Slow and cramped, but the master answers to the port and the fare is a token."
+      "description": "A berth on the harbor office's own boat, carrying its letters instead of cargo. Slow and cramped, but the master answers to the port and the fare is a token.",
+      "supplies": {
+        "food": 1,
+        "water": 1
+      },
+      "suppliedBy": "carrier"
     }
   ],
   "services": [
@@ -96,34 +120,45 @@
       "id": "service.ugarit.merchant-sailing",
       "name": "The merchant house's sailing",
       "mode": "mode.coastal",
-      "owner": { "kind": "faction", "id": "faction.ugarit.merchants" },
+      "owner": {
+        "kind": "faction",
+        "id": "faction.ugarit.merchants"
+      },
       "capacity": 20,
       "fare": 8,
       "every": 1,
       "offset": 0,
       "delay": {
-        "when": { "hasJournalEntry": "journal.slice.grain-share-late" },
+        "when": {
+          "hasJournalEntry": "journal.slice.grain-share-late"
+        },
         "days": 1,
         "note": "The house is still waiting for its late grain; the sailing is a day behind."
       },
-      "description": "The merchant house's coastal boat leaves the mole every morning at first light. Eight shekels buys a place and twenty minas of cargo. If the sailing day passes without you, the place and the fare are gone."
+      "description": "The merchant house's coastal boat leaves the mole every morning at first light. A place for a traveler and twenty minas of cargo. If the sailing day passes without you, the place and the fare are gone."
     },
     {
       "id": "service.ugarit.master-packet",
       "name": "The master's packet",
       "mode": "mode.open",
-      "owner": { "kind": "character", "id": "char.ugarit.tiro" },
+      "owner": {
+        "kind": "character",
+        "id": "char.ugarit.tiro"
+      },
       "capacity": 20,
       "fare": 14,
       "every": 3,
       "offset": 0,
-      "description": "Tiro's open-water packet leaves every third day. Fourteen shekels buys a place and twenty minas of cargo. It is the fastest way across; if the sailing day passes without you, the place and the fare are gone."
+      "description": "Tiro's open-water packet leaves every third day. A place for a traveler and twenty minas of cargo. It is the fastest way across; if the sailing day passes without you, the place and the fare are gone."
     },
     {
       "id": "service.ugarit.merchant-priority",
       "name": "The house's priority berth",
       "mode": "mode.coastal",
-      "owner": { "kind": "faction", "id": "faction.ugarit.merchants" },
+      "owner": {
+        "kind": "faction",
+        "id": "faction.ugarit.merchants"
+      },
       "capacity": 20,
       "fare": 6,
       "every": 2,
@@ -136,58 +171,24 @@
         }
       },
       "unavailableNote": "The house keeps this berth for traders it has counted with. Do the merchant house an honest turn and ask again.",
-      "description": "A cheaper berth on the house's coastal boat, kept for traders the house has counted with. Six shekels, twenty minas, every other day. It is the same water as the common sailing, with less room for strangers."
+      "description": "A cheaper berth on the house's coastal boat, kept for traders the house has counted with. Twenty minas, every other day. It is the same water as the common sailing, with less room for strangers."
     },
     {
       "id": "service.ugarit.palace-errand",
       "name": "The port's errand",
       "mode": "mode.errand",
-      "owner": { "kind": "faction", "id": "faction.ugarit.palace" },
+      "owner": {
+        "kind": "faction",
+        "id": "faction.ugarit.palace"
+      },
       "capacity": 4,
       "fare": 1,
       "every": 7,
       "offset": 3,
-      "cancelWhen": { "flag": "passed.checkpoint.by-force" },
-      "cancelNote": "The palace will not sign a berth for a traveller who forced its checkpoint.",
-      "description": "The port's own boat leaves every seventh day with letters, not cargo. A token shekel buys a cramped berth for four minas. If the day passes without you, the place is gone. The palace cancels the berth of anyone who forced its checkpoint."
+      "description": "The port's own boat leaves every seventh day with letters, not cargo. A cramped berth for four minas. If the day passes without you, the place is gone."
     }
   ],
-  "requirements": {
-    "any": [
-      {
-        "flag": "met.tiro"
-      },
-      {
-        "languageAtLeast": {
-          "language": "lang.akkadian",
-          "tier": "basic"
-        }
-      }
-    ]
-  },
-  "requirementsNote": "No master will take you without a word in Akkadian or a captain who knows your face.",
   "gates": [
-    {
-      "id": "gate.ugarit-crossing-checkpoint",
-      "kind": "checkpoint",
-      "when": {
-        "any": [
-          {
-            "hasPass": "pass.ugarit.palace-letter"
-          },
-          {
-            "not": {
-              "factionStanding": {
-                "faction": "faction.ugarit.palace",
-                "dimension": "suspicion",
-                "atLeast": 2
-              }
-            }
-          }
-        ]
-      },
-      "note": "The palace checkpoint holds the crossing for anyone it is watching, unless a sealed letter says otherwise."
-    },
     {
       "id": "gate.ugarit-crossing-toll",
       "kind": "toll",
@@ -198,93 +199,92 @@
       "note": "A clerk takes his fee at the mole before the boat is allowed out."
     }
   ],
-  "exhaustionDialogue": "dlg.travel.exhaustion",
+  "exhaustionDialogue": "dlg.journey.exhaustion",
   "closedWhen": {
     "flag": "route.ugarit-cyprus.closed"
   },
   "closureNote": "The harbor is closed to departures.",
   "encounters": [
     {
-      "event": "evt.travel.squall",
-      "weight": 3
+      "event": "evt.road.weather.squall",
+      "weight": 2
     },
     {
-      "event": "evt.travel.fellow-sailor",
-      "weight": 3
-    },
-    {
-      "event": "evt.travel.wreckage",
+      "event": "evt.road.weather.fog-bank",
       "weight": 1
     },
     {
-      "event": "evt.travel.checkpoint",
-      "weight": 2
-    },
-    {
-      "event": "evt.travel.quiet-night",
-      "weight": 3
-    },
-    {
-      "event": "evt.travel.refugees",
+      "event": "evt.road.weather.headwind",
       "weight": 1
     },
     {
-      "event": "evt.travel.cargo-shift",
+      "event": "evt.road.quiet.night-watch",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.quiet.anchorage",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.quiet.calm-day",
       "weight": 2
     },
     {
-      "event": "evt.travel.harbour-talk",
+      "event": "evt.road.wreckage.broken-hull",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.wreckage.floating-cargo",
       "weight": 2
     },
     {
-      "event": "evt.travel.spring",
+      "event": "evt.road.wreckage.lost-oar",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.sea-help.boat-in-distress",
       "weight": 2
+    },
+    {
+      "event": "evt.road.sea-help.man-overboard",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.sea-help.leaking-hull",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.faction-boat.war-boat",
+      "weight": 1,
+      "kind": "violence"
+    },
+    {
+      "event": "evt.road.faction-boat.tribute-hull",
+      "weight": 1,
+      "kind": "authority"
+    },
+    {
+      "event": "evt.road.faction-boat.enforcer-galley",
+      "weight": 2,
+      "kind": "authority"
+    },
+    {
+      "event": "evt.road.wreckage.dying-courier",
+      "weight": 0.06
+    },
+    {
+      "event": "evt.road.wreckage.dead-merchant",
+      "weight": 0.06
     }
   ],
   "encountersPerJourney": {
     "min": 1,
     "max": 2
   },
-  "hazard": {
-    "baseChance": 14,
-    "outcomes": [
-      {
-        "event": "evt.travel.rescue-caravan",
-        "weight": 2,
-        "kind": "rescue"
-      },
-      {
-        "event": "evt.travel.rescue-patrol",
-        "weight": 2,
-        "kind": "rescue"
-      },
-      {
-        "event": "evt.travel.rescue-healer",
-        "weight": 2,
-        "kind": "rescue"
-      },
-      {
-        "event": "evt.travel.peril-thirst",
-        "weight": 2,
-        "kind": "setback"
-      },
-      {
-        "event": "evt.travel.peril-fever",
-        "weight": 1,
-        "kind": "setback"
-      },
-      {
-        "event": "evt.travel.peril-wreck",
-        "weight": 1,
-        "kind": "grave"
-      }
-    ]
-  },
   "provenance": {
     "confidence": "strongly-supported",
-    "sources": [
-      "Late Bronze Age eastern Mediterranean maritime exchange, general"
-    ],
+    "sources": ["Late Bronze Age eastern Mediterranean maritime exchange, general"],
     "notes": "A sea crossing between the Levantine coast and Cyprus is plausible and well attested in general terms. The specific route, timings, and fares are game abstraction."
-  }
+  },
+  "departureVariant": "sea-short"
 }

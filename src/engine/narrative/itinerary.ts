@@ -16,7 +16,7 @@ export interface Placement {
   location: string
   reason: ItineraryEntry['reason']
   /** Set when the person is between places on an authored route. */
-  route?: string
+  route?: string | undefined
   entry: ItineraryEntry
 }
 
@@ -67,7 +67,10 @@ export function itineraryProblems(character: CharacterDef, index?: ContentIndex)
   const problems: string[] = []
   const entries = [...(character.itinerary ?? [])]
     .map((entry) => ({ entry, range: span(entry) }))
-    .filter((item): item is { entry: ItineraryEntry; range: { from: number; to: number } } => item.range !== null)
+    .filter(
+      (item): item is { entry: ItineraryEntry; range: { from: number; to: number } } =>
+        item.range !== null,
+    )
     .sort((a, b) => a.range.from - b.range.from)
 
   for (let index = 1; index < entries.length; index += 1) {
@@ -82,7 +85,8 @@ export function itineraryProblems(character: CharacterDef, index?: ContentIndex)
   }
 
   for (const entry of character.itinerary ?? []) {
-    if (!span(entry)) problems.push(`character "${character.id}" has an itinerary entry with an unreadable date`)
+    if (!span(entry))
+      problems.push(`character "${character.id}" has an itinerary entry with an unreadable date`)
     if (entry.route && index && !index.routes.has(entry.route)) {
       problems.push(`character "${character.id}" travels by unknown route "${entry.route}"`)
     }

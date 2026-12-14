@@ -1,0 +1,57 @@
+{
+  "id": "scenario.m9.mycena-margin",
+  "seed": "m9-mycena-margin",
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.mycena",
+    "money": 3,
+    "health": 1,
+    "food": 0,
+    "water": 4,
+    "capacity": 20,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": ["dest.mycena"],
+    "knownRoutes": ["route.pylos-mycenae"]
+  },
+  "commands": [
+    {
+      "type": "buy",
+      "item": "good.grain",
+      "quantity": 1
+    },
+    {
+      "type": "rest",
+      "days": 1
+    }
+  ],
+  "assert": [
+    {
+      "path": "player.money",
+      "equals": 0
+    },
+    {
+      "path": "player.health",
+      "equals": 3
+    },
+    {
+      "path": "calendar.day",
+      "equals": 91
+    },
+    {
+      "target": "events",
+      "path": "events",
+      "count": {
+        "match": {
+          "type": "TimeAdvanced",
+          "days": 1
+        },
+        "equals": 1
+      }
+    }
+  ]
+}

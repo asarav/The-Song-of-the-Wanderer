@@ -78,11 +78,11 @@ licenses, and fallbacks. Never put a file path in content.
 
 ## Common mistakes
 
-| Symptom | Fix |
-|---|---|
-| Mixed rendering styles | Re-generate or commission to the approved anchors |
-| Artifact photo used as scene art | Use as reference or codex material only |
-| Missing license metadata | Record source and license before promotion |
-| Audio mood feels modern | Replace with diegetic, period-appropriate sound |
-| Missing asset crashes a screen | Add a fallback descriptor |
-| Style changed by region | Keep rendering style unified; vary subject and palette only |
+| Symptom                          | Fix                                                         |
+| -------------------------------- | ----------------------------------------------------------- |
+| Mixed rendering styles           | Re-generate or commission to the approved anchors           |
+| Artifact photo used as scene art | Use as reference or codex material only                     |
+| Missing license metadata         | Record source and license before promotion                  |
+| Audio mood feels modern          | Replace with diegetic, period-appropriate sound             |
+| Missing asset crashes a screen   | Add a fallback descriptor                                   |
+| Style changed by region          | Keep rendering style unified; vary subject and palette only |

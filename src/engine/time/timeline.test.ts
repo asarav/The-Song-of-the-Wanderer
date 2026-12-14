@@ -8,7 +8,14 @@ import type {
   SeasonLike,
   TimelineSource,
 } from './timeline'
-import { activeObservancesAt, astronomicalAt, eraAt, phaseAt, seasonAt, validateTimeline } from './timeline'
+import {
+  activeObservancesAt,
+  astronomicalAt,
+  eraAt,
+  phaseAt,
+  seasonAt,
+  validateTimeline,
+} from './timeline'
 import { dayToDate, tryParseDate } from './calendar'
 
 function dateToDay(value: string): number {
@@ -137,7 +144,9 @@ describe('astronomicalAt', () => {
     })
     const day = dateToDay('1228-03-14')
 
-    expect(astronomicalAt(index, day, 'region.test').map((entry) => entry.id)).toEqual(['astro.test'])
+    expect(astronomicalAt(index, day, 'region.test').map((entry) => entry.id)).toEqual([
+      'astro.test',
+    ])
     expect(astronomicalAt(index, day, 'region.other')).toEqual([])
   })
 })

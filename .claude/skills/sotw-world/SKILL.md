@@ -80,18 +80,18 @@ If a phase, price, or route looks wrong:
 
 ## Common mistakes
 
-| Symptom | Likely cause |
-|---|---|
-| Event never fires | Wrong kind, scope, date, or condition; phase excluded it |
-| Event fires twice | Missing `once`, or two events share an effect |
-| Price stuck | Modifier applied to a copy; derived state cached |
-| Route open during war | Route state not propagated by the war event |
-| Player knows too much | UI reading facts instead of knowledge |
-| Rumor arrives instantly | Missing latency/hops, or knowledge granted at source |
-| Region stuck in a phase | No exit transition, or transition condition never true |
-| Same festival everywhere | One global calendar; observances are local and cultural |
-| Route feels empty | No waypoints, encounter pools, or calm/reflection storylets |
-| Divine event feels confirmed | Event asserted a fact instead of an interpretation |
+| Symptom                      | Likely cause                                                |
+| ---------------------------- | ----------------------------------------------------------- |
+| Event never fires            | Wrong kind, scope, date, or condition; phase excluded it    |
+| Event fires twice            | Missing `once`, or two events share an effect               |
+| Price stuck                  | Modifier applied to a copy; derived state cached            |
+| Route open during war        | Route state not propagated by the war event                 |
+| Player knows too much        | UI reading facts instead of knowledge                       |
+| Rumor arrives instantly      | Missing latency/hops, or knowledge granted at source        |
+| Region stuck in a phase      | No exit transition, or transition condition never true      |
+| Same festival everywhere     | One global calendar; observances are local and cultural     |
+| Route feels empty            | No waypoints, encounter pools, or calm/reflection storylets |
+| Divine event feels confirmed | Event asserted a fact instead of an interpretation          |
 
 ## Validation
 

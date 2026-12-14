@@ -6,12 +6,7 @@
  * where every other object is.
  */
 
-import {
-  characterName,
-  factionName,
-  subjectName,
-  type ContentIndex,
-} from '../content'
+import { characterName, factionName, subjectName, type ContentIndex } from '../content'
 import type { GameState, ObjectHolderState } from '../state'
 
 export interface ObjectView {
@@ -27,9 +22,9 @@ export interface ObjectView {
 }
 
 export interface ObjectPlacement {
-  holder?: ObjectHolderState
-  location?: string
-  condition?: string
+  holder?: ObjectHolderState | undefined
+  location?: string | undefined
+  condition?: string | undefined
 }
 
 /** The current placement, with the authored placement as the default. */

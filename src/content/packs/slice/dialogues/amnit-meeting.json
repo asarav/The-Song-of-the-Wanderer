@@ -11,6 +11,12 @@
   "entries": [
     {
       "when": {
+        "promiseOpen": "promise.law.amnit"
+      },
+      "node": "board-due"
+    },
+    {
+      "when": {
         "flag": "amnit.harbour"
       },
       "node": "again-harbour"
@@ -24,9 +30,7 @@
   ],
   "nodes": {
     "advice": {
-      "beatArt": [
-        "art.ugarit.amnit"
-      ],
+      "beatArt": ["art.ugarit.amnit"],
       "text": "She turns the scale so the beam faces you. \"That is a question with a short answer and a long one,\" she says. \"Ask it properly.\"",
       "choices": [
         {
@@ -61,11 +65,8 @@
       ]
     },
     "advice-clerk": {
-      "beatArt": [
-        "art.ugarit.market",
-        "art.ugarit.amnit"
-      ],
-      "text": "\"A clerk stands at the end of the row and writes down who buys and who sells. If the palace is watching you, the stalls shut, and I cannot open them. I am not the palace and I do not pretend to be.\"\n\nShe sets a weight down. \"Work the quay until the writing is about someone else. The harbor does not ask who is watching you, and a day of it pays.\"",
+      "beatArt": ["art.ugarit.market", "art.ugarit.amnit"],
+      "text": "\"A clerk stands at the end of the row and writes down who buys and who sells. If the palace is watching you, the stalls shut, and I cannot open them. I am not the palace and I do not pretend to be.\"\n\nShe sets a weight down. \"Work the quay until the writing is about someone else. The harbor does not ask who is watching you, and a day of work there pays.\"",
       "choices": [
         {
           "id": "counsel-again-clerk",
@@ -76,16 +77,14 @@
         {
           "id": "counsel-leave-clerk",
           "intent": "deflect",
-          "text": "Take the weight off her mat.",
+          "text": "Step back from the mat.",
           "next": null
         }
       ],
       "resolves": "gate.ugarit.market-watch"
     },
     "advice-carry": {
-      "beatArt": [
-        "art.ugarit.market"
-      ],
+      "beatArt": ["art.ugarit.market"],
       "text": "\"Grain, oil, cloth. Copper comes up from the ships and goes back as copper, which is the only honest thing about it.\" She tips the scale with one finger and watches it settle. \"Buy what this yard is short of and sell it where it is short. And keep a measure of grain in your hand before you talk about the sea. A man who sails hungry arrives owing.\"",
       "choices": [
         {
@@ -97,17 +96,14 @@
         {
           "id": "counsel-leave-carry",
           "intent": "deflect",
-          "text": "Take the weight off her mat.",
+          "text": "Step back from the mat.",
           "next": null
         }
       ]
     },
     "advice-board": {
-      "beatArt": [
-        "art.ugarit.market",
-        "art.ugarit.amnit"
-      ],
-      "text": "\"The board's copy,\" she says, without turning from her scale. \"Hannu writes one and keeps one. Bring me the one he keeps, and do not tell him I asked. The clerk at the end of the row will not stop you if he is not looking.\"\n\nShe sets a weight down. \"A morning. Not a favour. A favour would make us even, and I do not want us even.\"",
+      "beatArt": ["art.ugarit.market", "art.ugarit.amnit"],
+      "text": "\"A morning at the scale,\" she says, without turning from it. \"You stand where buyers see your hands, weigh what I name, and do not argue the beam. The clerk at the end of the row will write nothing, because you are not selling.\"\n\nShe sets a weight down. \"A morning, not a favor. A favor would make us even, and I do not want us even.\"",
       "choices": [
         {
           "id": "counsel-again-board",
@@ -124,8 +120,42 @@
       ],
       "resolves": "promise.law.amnit"
     },
+    "board-due": {
+      "beatArt": ["art.ugarit.market", "art.ugarit.amnit"],
+      "text": "The board is under the scale and Amnit is already standing where the buyers can see her hands. The apron is folded on the counter, waiting.\n\n\"You said a morning,\" she says. \"The morning is here.\"",
+      "choices": [
+        {
+          "id": "weigh-the-morning",
+          "intent": "help",
+          "text": "Stand at the scale and work the morning.",
+          "effects": [
+            {
+              "settlePromise": {
+                "id": "promise.law.amnit"
+              }
+            },
+            {
+              "relationship": {
+                "character": "char.ugarit.amnit",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "outcome": "The morning goes one scoop at a time. Amnit corrects your hand twice, in the same low voice both times. At the end she takes the apron back before you can thank her. \"The morning is paid,\" she says. \"The next one is your own. Spend it better.\"",
+          "next": null
+        },
+        {
+          "id": "not-yet-board",
+          "intent": "deflect",
+          "text": "Not yet. The morning will keep.",
+          "next": null,
+          "outcome": "She puts the apron back on the counter. \"It will keep,\" she says. \"I will not.\""
+        }
+      ]
+    },
     "greet": {
-      "text": "The woman at the scale does not look up. She has a scoop of grain in one hand, a weight in the other, and she watches the beam the way a mother watches a child on a roof. A boy waits beside her with a tally board and the patience of someone paid by the day. \"You have the look of someone who slept on a boat,\" she says, to the grain. \"**Stand at the end of the mat**. Not that end. The end where I can see your hands.\"",
+      "text": "The woman at the scale reads the beam and lets it settle. She has a scoop of grain in one hand, a weight in the other, and she watches the pan. A boy waits beside her with a tally board and the patience of someone paid by the day. \"You have the look of someone who slept on a boat,\" she says, to the grain. \"**Stand at the end of the mat**. Not that end. The end where I can see your hands.\"",
       "choices": [
         {
           "text": "Only the last three nights.",
@@ -207,11 +237,8 @@
       ]
     },
     "contract-grain": {
-      "beatArt": [
-        "art.ugarit.amnit",
-        "art.ugarit.market"
-      ],
-      "text": "\"The palace is buying grain and holding it,\" she says, and does not look pleased about it. \"Two measures to Hannu at the gate. He will count them and I will hear about it if they are short.\"\n\nShe turns the scale. \"Bring your own grain. I am not your warehouse and I am not the palace's.\"",
+      "beatArt": ["art.ugarit.amnit", "art.ugarit.market"],
+      "text": "\"The palace is buying grain and holding it,\" she says. Her mouth goes flat. \"Two measures to Hannu at the gate. He will count them and I will hear about it if they are short.\"\n\nShe turns the scale. \"Bring your own grain. I am not your warehouse and I am not the palace's.\"",
       "choices": [
         {
           "text": "I will bring two measures.",
@@ -224,16 +251,14 @@
                 "entry": "journal.slice.amnit-met"
               }
             }
-          ]
+          ],
+          "outcome": "Amnit writes two measures against your name and tells you which gate takes them."
         }
       ]
     },
     "grain-share": {
-      "text": "The tally is on the board and the lot is already spoken for. Amnit does not move the weight. \"I will not write a stranger into the tally for nothing. Put three shekels in, put your name where I can read it, or read the measure before you sign it.\"\n\nShe taps the board. \"The tally closes on the fifth day. If the measure is not on my scale by then, the share is mine and your name comes off.\"",
-      "beatArt": [
-        "art.ugarit.amnit",
-        "art.ugarit.market"
-      ],
+      "text": "The tally is on the board and the lot is already spoken for. Amnit’s hand stays on the beam. \"I will not write a stranger into the tally for nothing. Put three shekels in, put your name where I can read it, or read the measure before you sign it.\"\n\nShe taps the board. \"The tally closes five days after you take it up. If the measure is not on my scale by then, the share is mine and your name comes off.\"",
+      "beatArt": ["art.ugarit.amnit", "art.ugarit.market"],
       "choices": [
         {
           "text": "Put three shekels into the lot.",
@@ -253,7 +278,8 @@
           ],
           "next": "grain-share-taken",
           "id": "grain-share-silver",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "The silver goes into the lot, and Amnit writes your name above the measure before she looks up."
         },
         {
           "text": "Put your name on the tally and promise the measure.",
@@ -273,7 +299,8 @@
           ],
           "next": "grain-share-taken",
           "id": "grain-share-name",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You put your name on the tally and promise the measure."
         },
         {
           "text": "Read the tally and mark the short measure before you sign.",
@@ -299,7 +326,8 @@
           ],
           "next": "grain-share-taken",
           "id": "grain-share-read",
-          "intent": "probe"
+          "intent": "probe",
+          "outcome": "You read the tally and mark the short measure before you sign."
         },
         {
           "text": "I need time to raise the stake.",
@@ -316,11 +344,8 @@
       ]
     },
     "grain-share-taken": {
-      "text": "She draws a line under the measure and writes the terms in the same breath. \"One measure back before the fifth day. Not a promise, a measure. If it is late, the share is mine.\"\n\nThe board goes back under the scale. The board goes back under the scale, and the next load is already waiting.",
-      "beatArt": [
-        "art.ugarit.amnit",
-        "art.ugarit.market"
-      ],
+      "text": "She draws a line under the measure and writes the terms in the same breath. \"One measure back within five days of taking it up. Not a promise, a measure. If it is late, the share is mine.\"\n\nThe board goes back under the scale, and the next load is already waiting.",
+      "beatArt": ["art.ugarit.amnit", "art.ugarit.market"],
       "choices": [
         {
           "text": "I will bring it.",
@@ -333,15 +358,14 @@
                 "entry": "journal.slice.amnit-met"
               }
             }
-          ]
+          ],
+          "outcome": "She marks the measure and the day on the board, where you can both see it."
         }
       ]
     },
     "grain-share-deferred": {
-      "text": "She turns the board so the marks face you. \"Three shekels, a name I can write, or the Ugaritic to read the hand. The offer stands until the fifth day. After that the measure goes to my cousin and the tally closes.\"",
-      "beatArt": [
-        "art.ugarit.market"
-      ],
+      "text": "She turns the board so the marks face you. \"Three shekels, a name I can write, or the Ugaritic to read the hand. The offer stands for five days. After that the measure goes to my cousin and the tally closes.\"",
+      "beatArt": ["art.ugarit.market"],
       "choices": [
         {
           "text": "I will come back.",
@@ -352,10 +376,8 @@
       ]
     },
     "grain-share-paid": {
-      "text": "She sets the measure on the scale and does not look at you until the beam settles. \"The share is yours. You brought it in time.\" She marks the board and turns it so the room can see.",
-      "beatArt": [
-        "art.ugarit.amnit"
-      ],
+      "text": "She sets the measure on the scale and watches the beam come down. \"The share is yours. You brought it in time.\" She marks the board and turns it so the room can see.",
+      "beatArt": ["art.ugarit.amnit"],
       "choices": [
         {
           "text": "Take what the tally allows.",
@@ -366,7 +388,7 @@
       ]
     },
     "again": {
-      "text": "The jar has moved and the mat has not. She has a new bruise across the back of her hand and has not bothered to explain it; the boy with the board is gone, and the scale is turned so the beam faces the wall.\n\n\"You again. The light is still good, and I am still counting.\" She tips the scale with one finger and watches it settle. \"Ask me something worth the interruption, or take the weight off my mat.\"",
+      "text": "The jar has moved and the mat has not. She has a new bruise across the back of her hand and has not bothered to explain it; the boy with the board is gone, and the scale is turned so the beam faces the wall.\n\n\"You again. The light is still good, and I am still counting.\" She tips the scale with one finger and watches it settle. \"Ask me something worth the interruption, or get off my mat.\"",
       "choices": [
         {
           "text": "I have copper to sell.",
@@ -486,6 +508,22 @@
           "next": null,
           "id": "another-time",
           "intent": "deflect"
+        },
+        {
+          "id": "ask-about-the-coast-road",
+          "intent": "probe",
+          "text": "Is anyone waiting on the coast road?",
+          "next": "escort-nebet",
+          "conditions": {
+            "not": {
+              "contractStatus": {
+                "contract": "contract.ugarit.escort-nebet",
+                "status": "open"
+              }
+            }
+          },
+          "hiddenWhenUnavailable": true,
+          "unavailableNote": "No one is waiting on the coast road."
         }
       ]
     },
@@ -494,6 +532,12 @@
       "choices": [
         {
           "text": "Any word of Sibtu?",
+          "conditions": {
+            "not": {
+              "flag": "sibtu.met"
+            }
+          },
+          "unavailableNote": "You have already met Sibtu; ask her yourself.",
           "next": "sibtu",
           "id": "any-word-of-sibtu",
           "intent": "reveal"
@@ -573,16 +617,32 @@
           "next": null,
           "id": "then-i-will-not",
           "intent": "reveal"
+        },
+        {
+          "id": "ask-about-the-coast-road",
+          "intent": "probe",
+          "text": "Is anyone waiting on the coast road?",
+          "next": "escort-nebet",
+          "conditions": {
+            "not": {
+              "contractStatus": {
+                "contract": "contract.ugarit.escort-nebet",
+                "status": "open"
+              }
+            }
+          },
+          "hiddenWhenUnavailable": true,
+          "unavailableNote": "No one is waiting on the coast road."
         }
       ]
     },
     "laughs": {
-      "text": "She moves a jar off the mat with her foot and does not invite you to sit, which is its own kind of invitation. \"Then sit,\" she says. \"The good end of the table is for people who pay, but you can have the end where the wind is not.\"",
+      "text": "She moves a jar off the mat with her foot and leaves the mat to you. \"Then sit,\" she says. \"The good end of the table is for people who pay, but you can have the end where the wind is not.\"",
       "textByLanguage": {
         "lang.akkadian": {
           "basic": "Then sit where the light is. The good end of the table is for people who pay; the end by the wall is for people who are still deciding.",
-          "conversational": "Then you will want the good end of the table, where the light is and the wind is not. Sit before the boy decides you are a customer and starts being polite.",
-          "fluent": "Then you will want the good end of the table. Sit before I change my mind about the light, and do not tell my cousin I have started feeding strangers again."
+          "conversational": "The good end of the table is where the light is and the wind is not. Sit before the boy decides you are a buyer and starts being polite.",
+          "fluent": "Then you will want the good end of the table. Sit before I change my mind about the light, and keep my cousin from hearing that I feed strangers again."
         }
       },
       "choices": [
@@ -689,22 +749,58 @@
           ],
           "next": null,
           "id": "it-is-not",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "She looks at you a moment longer and puts the copper back on the scale."
         }
       ],
-      "beatArt": [
-        "art.ugarit.amnit",
-        "art.ugarit.market"
-      ]
+      "beatArt": ["art.ugarit.amnit", "art.ugarit.market"]
     },
     "harbour": {
-      "text": "\"Grain is dear. **The inland road is worse**. Two households came down to the coast this month and my cousin has taken in one of them.\"\n\nShe says it the way people say a thing they have already decided not to be frightened of. Then she moves the weight on the scale a finger's width, because the sentence has cost her something and she would rather you looked at that.",
+      "text": "\"Grain is dear. The inland road is worse. Two households came down to the coast this month, and my cousin has taken in one of them.\" She says it without fear. Then she moves the weight on the scale a finger's width. The sentence has cost her something, and she would rather you looked at that.",
       "choices": [
+        {
+          "text": "Which road goes inland?",
+          "effects": [
+            {
+              "unlockRoute": "route.ugarit-emar"
+            }
+          ],
+          "next": "inland-road",
+          "id": "which-road-goes",
+          "intent": "probe"
+        },
         {
           "text": "Ask which household.",
           "next": "sibtu",
           "id": "ask-which-household",
           "intent": "probe"
+        },
+        {
+          "text": "Thank her and go back to the stalls.",
+          "next": null,
+          "id": "thank-her-and-go",
+          "intent": "deflect"
+        }
+      ]
+    },
+    "inland-road": {
+      "text": "\"East, up the Orontes and past Aleppo, then down to the river at Emar.\" She keeps the weight moving. \"A caravan goes when it is full, not when you are ready. The Hittite king's peace keeps the road, and the elders at Emar keep the yard. It is a slower way to be somewhere. But it is a way.\"\n\nShe sets the weight down and looks at you for the first time. \"Now you know a road you did not know. Do not make me say it twice.\"",
+      "choices": [
+        {
+          "text": "Remember the road.",
+          "next": null,
+          "id": "remember-the-road",
+          "intent": "reveal"
+        },
+        {
+          "text": "Ask about the market instead.",
+          "next": "again-harbour",
+          "id": "ask-about-the-market",
+          "unavailableNote": "You have not yet asked her about the harbor.",
+          "intent": "probe",
+          "conditions": {
+            "flag": "amnit.harbour"
+          }
         }
       ]
     },
@@ -724,12 +820,226 @@
           ],
           "next": null,
           "id": "remember-the-name",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You remember the name."
+        },
+        {
+          "text": "Ask about the weaver instead.",
+          "next": "again-harbour",
+          "id": "ask-about-the-weaver",
+          "unavailableNote": "You have not yet asked her about the harbor.",
+          "intent": "probe",
+          "conditions": {
+            "flag": "amnit.harbour"
+          }
+        },
+        {
+          "text": "Will the house pay to see her to Cyprus?",
+          "conditions": {
+            "all": [
+              {
+                "any": [
+                  {
+                    "hasJournalEntry": "journal.slice.sibtu-cloth-settled"
+                  },
+                  {
+                    "hasJournalEntry": "journal.slice.sibtu-cloth-kept"
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "contractStatus": {
+                    "contract": "contract.ugarit.escort-sibtu"
+                  }
+                }
+              }
+            ]
+          },
+          "hiddenWhenUnavailable": true,
+          "next": "escort-sibtu",
+          "id": "ask-about-the-crossing",
+          "unavailableNote": "You have not yet settled Sibtu's cloth with her.",
+          "intent": "probe"
         }
       ],
-      "beatArt": [
-        "art.ugarit.amnit",
-        "art.ugarit.market"
+      "beatArt": ["art.ugarit.amnit", "art.ugarit.market"]
+    },
+    "escort-sibtu": {
+      "text": "She weighs the question before she answers it. \"The house has a crossing in eight days. She will not go alone, and I will not send a man I have not weighed. See her ashore in Cyprus and bring me her mark on a tally. Twenty shekels, and five of them back to me if she is not on the boat.\"",
+      "beatArt": ["art.ugarit.amnit"],
+      "choices": [
+        {
+          "text": "I will see her ashore.",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.ugarit.escort-sibtu"
+              }
+            }
+          ],
+          "next": null,
+          "id": "take-the-escort",
+          "intent": "help",
+          "outcome": "Amnit writes the terms and sets the tally where you can see it."
+        },
+        {
+          "text": "Why will she not go alone?",
+          "next": "escort-sibtu-why",
+          "id": "ask-why-alone",
+          "intent": "probe"
+        },
+        {
+          "text": "Not this crossing.",
+          "next": null,
+          "id": "refuse-the-escort",
+          "intent": "deflect",
+          "outcome": "She puts the tally face down. \"Then she waits.\""
+        }
+      ]
+    },
+    "escort-sibtu-why": {
+      "text": "\"Her sister went to Cyprus two years ago and stopped writing. Sibtu has not said a word about it, which is how I know she is afraid. The house is not being kind. It wants the workshop quarter to see that it can move a woman and bring her back.\"\n\nShe says it as it is. \"A woman who goes and comes back is a woman the quarter will listen to. A woman who goes and stays is a loss the house can price.\"",
+      "beatArt": ["art.ugarit.amnit", "art.ugarit.market"],
+      "choices": [
+        {
+          "text": "Then I will bring her back.",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.ugarit.escort-sibtu"
+              }
+            }
+          ],
+          "next": null,
+          "id": "take-the-escort-anyway",
+          "intent": "help",
+          "outcome": "She marks the tally and turns the board away."
+        },
+        {
+          "text": "That is the house's work, not mine.",
+          "next": null,
+          "id": "leave-the-crossing",
+          "intent": "deflect",
+          "outcome": "She puts the tally away and turns to the next seller."
+        }
+      ]
+    },
+    "escort-nebet": {
+      "beatArt": ["art.ugarit.amnit"],
+      "text": "\"The temple clerk must be home before the audit reads the tally,\" Amnit says. \"Nebet keeps the second tally at Byblos, and she came up to have it copied. Nine days on the coast road. Fourteen shekels, and four of them back to me if she is not at her own door.\"",
+      "choices": [
+        {
+          "id": "take-the-nebet-escort",
+          "intent": "help",
+          "text": "I will see her to Byblos.",
+          "next": null,
+          "outcome": "Amnit writes the terms in the margin of her own board and turns it so you can see them.",
+          "conditions": {
+            "characterAlive": "char.byblos.nebet"
+          },
+          "hiddenWhenUnavailable": true,
+          "unavailableNote": "She is lost on the coast road.",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.ugarit.escort-nebet"
+              }
+            }
+          ]
+        },
+        {
+          "id": "take-the-lost-nebet",
+          "intent": "help",
+          "text": "She is lost, not late. I will look for her.",
+          "next": "escort-nebet-lost",
+          "conditions": {
+            "not": {
+              "characterAlive": "char.byblos.nebet"
+            }
+          },
+          "hiddenWhenUnavailable": true,
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.ugarit.escort-nebet"
+              }
+            }
+          ],
+          "outcome": "Amnit marks the day and the forfeit, and says nothing about the road."
+        },
+        {
+          "id": "ask-why-a-clerk",
+          "intent": "probe",
+          "text": "Why will the temple not send a man?",
+          "next": "escort-nebet-why"
+        },
+        {
+          "id": "refuse-the-nebet-escort",
+          "intent": "deflect",
+          "text": "Not this road.",
+          "next": null,
+          "outcome": "She turns the board face down. \"Then she waits with the tablets.\""
+        }
+      ]
+    },
+    "escort-nebet-why": {
+      "beatArt": ["art.ugarit.amnit"],
+      "text": "\"A man with a box of tablets is a man somebody wants to read,\" she says. \"A clerk with a box of tablets is only a clerk. The road watches what it can price.\" She sets a weight on the scale and lets the beam settle. \"She has made the trip four times. The fourth is the one the audit is waiting for.\"",
+      "choices": [
+        {
+          "id": "take-the-nebet-escort-anyway",
+          "intent": "help",
+          "text": "Then I will bring her home.",
+          "next": null,
+          "outcome": "Amnit marks the tally, and the forfeit under it, without hurrying.",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.ugarit.escort-nebet"
+              }
+            }
+          ],
+          "conditions": {
+            "characterAlive": "char.byblos.nebet"
+          },
+          "hiddenWhenUnavailable": true,
+          "unavailableNote": "She is lost on the coast road."
+        },
+        {
+          "id": "leave-the-nebet-escort",
+          "intent": "deflect",
+          "text": "That is the temple's work.",
+          "next": null,
+          "outcome": "She puts the board away and turns to the next seller."
+        }
+      ]
+    },
+    "escort-nebet-lost": {
+      "beatArt": ["art.ugarit.market"],
+      "text": "\"No word since the last road,\" Amnit says. \"The temple has stopped asking, which is how a temple grieves. If you find her, the terms stand. Fourteen shekels and the same four back.\"",
+      "choices": [
+        {
+          "id": "take-the-search",
+          "intent": "help",
+          "text": "I will find her and bring her home.",
+          "next": null,
+          "outcome": "She writes the day beside the name and gives the board a push toward you.",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.ugarit.escort-nebet"
+              }
+            }
+          ]
+        },
+        {
+          "id": "leave-the-search",
+          "intent": "deflect",
+          "text": "I have no road for that.",
+          "next": null,
+          "outcome": "She lifts the board away. \"Then she is the road's.\""
+        }
       ]
     }
   },

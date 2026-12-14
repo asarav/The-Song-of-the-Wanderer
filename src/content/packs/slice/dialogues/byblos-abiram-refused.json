@@ -1,0 +1,44 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "dlg.byblos.abiram.refused",
+  "speaker": "char.byblos.abiram",
+  "start": "close",
+  "nodes": {
+    "close": {
+      "text": "You leave Byblos with an empty purse and a name Abiram can still use. The road north runs beside the sea for a while, and then it turns inland.",
+      "choices": [
+        {
+          "id": "carry-it",
+          "intent": "reveal",
+          "text": "Count what is left in the purse.",
+          "effects": [
+            {
+              "flag": "abiram.arc-closed"
+            }
+          ],
+          "next": "after",
+          "outcome": "You count it twice and get the same number."
+        }
+      ],
+      "beatArt": ["art.byblos.abiram"]
+    },
+    "after": {
+      "text": "The lie goes north beside the mule, and the tally that carries it is not yours.",
+      "choices": [
+        {
+          "id": "let-the-day-close",
+          "intent": "reveal",
+          "text": "Let the day close.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.byblos.harbour"]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Ending scene for an M9 major arc; records the outcome in a flag the arc reads."
+  }
+}

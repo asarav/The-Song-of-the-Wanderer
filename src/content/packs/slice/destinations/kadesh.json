@@ -4,36 +4,124 @@
   "contentVersion": 1,
   "name": "Kadesh",
   "kind": "city",
-  "art": "art.land.levant",
+  "size": "large",
+  "art": "art.kadesh.hero",
   "region": "region.levant",
-  "intro": "The tell rises above the Orontes ford in a long brown ridge, its walls following the ground rather than correcting it. Chariots are kept in the open by the north gate, wheels off, and a man is counting them aloud while a boy moves a peg for each count.\\n\\nKadesh is a name that has been fought over. The treaty that ended the last war is older than most of the soldiers here, but the ford, the grain and the road north are not. Egyptian and Hittite words are both understood at the gate, and neither is spoken first.\\n\\nThe river is low. Everyone at the market has an opinion about what that means for the road.",
-  "languages": [
-    "lang.canaanite",
-    "lang.akkadian"
-  ],
-  "mapPosition": {
-    "x": 80,
-    "y": 48
+  "intro": "The tell rises above the Orontes ford in a long brown ridge, its walls following the ground rather than correcting it. Chariots are kept in the open by the north gate, wheels off, and a man is counting them aloud while a boy moves a peg for each count. Kadesh is a name that has been fought over. The treaty that ended the last war is older than most of the soldiers here, but the ford, the grain and the road north are not. Egyptian and Hittite words are both understood at the gate, and neither is spoken first. \n\nThe ford is shallow today. Everyone at the market has an opinion about what that means for the road.",
+  "waterAccess": {
+    "kind": "river",
+    "name": "the Orontes"
   },
-  "cast": [],
+  "languages": ["lang.canaanite", "lang.akkadian"],
+  "mapPosition": {
+    "x": 34.06,
+    "y": 37.42
+  },
+  "localMap": {
+    "water": {
+      "kind": "river",
+      "name": "The Orontes",
+      "shape": [
+        {
+          "x": 0,
+          "y": 80
+        },
+        {
+          "x": 22,
+          "y": 82
+        },
+        {
+          "x": 44,
+          "y": 79
+        },
+        {
+          "x": 66,
+          "y": 84
+        },
+        {
+          "x": 88,
+          "y": 81
+        },
+        {
+          "x": 112,
+          "y": 86
+        },
+        {
+          "x": 134,
+          "y": 83
+        },
+        {
+          "x": 150,
+          "y": 86
+        },
+        {
+          "x": 150,
+          "y": 100
+        },
+        {
+          "x": 0,
+          "y": 100
+        }
+      ]
+    }
+  },
+  "cast": [
+    "char.kadesh.teshub-milku",
+    "char.kadesh.ahat-milku",
+    "char.kadesh.ili",
+    "char.kadesh.shapshu",
+    "char.kadesh.amat"
+  ],
   "places": [
     {
       "id": "act.kadesh.gate",
       "name": "The north gate",
       "kind": "quarter",
       "description": "Chariot sheds, a muster list, and a road that points north toward the Hittite country.",
-      "actions": [],
-      "art": "art.prologue.gate"
+      "actions": ["passage"],
+      "mapPosition": {
+        "x": 50,
+        "y": 24
+      },
+      "art": "art.kadesh.gate",
+      "cast": ["char.kadesh.shapshu"]
     },
     {
       "id": "act.kadesh.market",
       "name": "The ford market",
       "kind": "market",
       "description": "Grain, oil, horses and river fish, priced by people who have seen armies eat.",
-      "actions": [
-        "trade"
-      ],
-      "art": "art.ugarit.market"
+      "actions": ["trade"],
+      "mapPosition": {
+        "x": 42,
+        "y": 52
+      },
+      "art": "art.kadesh.market",
+      "cast": ["char.kadesh.amat"]
+    },
+    {
+      "id": "act.kadesh.ford",
+      "name": "The upper ford",
+      "kind": "quarter",
+      "description": "A gravel shelf where the Orontes can be crossed in summer and cannot be trusted in spring. Chariot tracks cut the bank.",
+      "mapPosition": {
+        "x": 62,
+        "y": 78
+      },
+      "art": "art.kadesh.ford",
+      "cast": ["char.kadesh.teshub-milku", "char.kadesh.ahat-milku"]
+    },
+    {
+      "id": "act.kadesh.barracks",
+      "name": "The chariot yard",
+      "kind": "quarter",
+      "description": "Mudbrick stalls, wheel ruts and a rack of bronze fittings kept under matting. A boy counts horses twice each morning.",
+      "mapPosition": {
+        "x": 66,
+        "y": 38
+      },
+      "art": "art.kadesh.barracks",
+      "cast": ["char.kadesh.ili"]
     }
   ],
   "market": {
@@ -61,10 +149,7 @@
       }
     ]
   },
-  "routes": [
-    "route.byblos-kadesh",
-    "route.kadesh-hattusa"
-  ],
+  "routes": ["route.byblos-kadesh", "route.kadesh-hattusa"],
   "onArrival": "evt.kadesh.arrival",
   "provenance": {
     "confidence": "documented",
@@ -75,36 +160,172 @@
     ],
     "notes": "Kadesh on the Orontes and its strategic importance are documented. The gate, market and prices are authored for play."
   },
-  "cultures": [
-    "culture.levant.canaanite"
-  ],
+  "cultures": ["culture.levant.canaanite", "culture.anatolia.hittite"],
   "currency": "currency.silver-levant",
-  "beatArt": [
-    "art.land.levant"
-  ],
+  "beatArt": ["art.kadesh.hero", "art.kadesh.ford-low"],
   "day": {
     "events": [
       {
-        "event": "evt.act1.road-market",
-        "weight": 1
+        "event": "evt.act1.kadesh.market",
+        "weight": 2
       },
       {
-        "event": "evt.act1.road-harbour",
+        "event": "evt.act1.kadesh.harbor",
+        "weight": 2
+      },
+      {
+        "event": "evt.act1.kadesh.temple",
         "weight": 1
       }
     ]
   },
   "night": {
     "art": "art.land.levant",
-    "text": "The gate is shut, the market is empty, and the last lamp is carried in from the road.",
+    "text": "The gate is shut. The ford is loud tonight, and the ferryman has pulled his boat up where the current cannot take it.",
     "events": [
       {
-        "event": "evt.act1.road-evening",
+        "event": "evt.act1.kadesh.evening",
         "weight": 1
       }
     ],
-    "beatArt": [
-      "art.land.levant"
-    ]
+    "beatArt": ["art.land.levant"]
+  },
+  "geo": {
+    "lon": 36.5,
+    "lat": 34.57
+  },
+  "localPlan": {
+    "note": "The tell above the Orontes ford, its walls looking down on the crossing.",
+    "wall": [
+      {
+        "x": 18,
+        "y": 58
+      },
+      {
+        "x": 16,
+        "y": 34
+      },
+      {
+        "x": 28,
+        "y": 18
+      },
+      {
+        "x": 50,
+        "y": 10
+      },
+      {
+        "x": 70,
+        "y": 14
+      },
+      {
+        "x": 82,
+        "y": 28
+      },
+      {
+        "x": 84,
+        "y": 48
+      },
+      {
+        "x": 76,
+        "y": 64
+      },
+      {
+        "x": 56,
+        "y": 72
+      },
+      {
+        "x": 34,
+        "y": 70
+      },
+      {
+        "x": 22,
+        "y": 66
+      }
+    ],
+    "citadel": [
+      {
+        "x": 36,
+        "y": 26
+      },
+      {
+        "x": 54,
+        "y": 20
+      },
+      {
+        "x": 70,
+        "y": 26
+      },
+      {
+        "x": 72,
+        "y": 38
+      },
+      {
+        "x": 58,
+        "y": 44
+      },
+      {
+        "x": 40,
+        "y": 40
+      }
+    ],
+    "mole": [
+      {
+        "x": 50,
+        "y": 84
+      },
+      {
+        "x": 66,
+        "y": 80
+      },
+      {
+        "x": 82,
+        "y": 84
+      }
+    ],
+    "streets": [
+      [
+        {
+          "x": 50,
+          "y": 26
+        },
+        {
+          "x": 46,
+          "y": 40
+        },
+        {
+          "x": 42,
+          "y": 50
+        }
+      ],
+      [
+        {
+          "x": 50,
+          "y": 26
+        },
+        {
+          "x": 58,
+          "y": 46
+        },
+        {
+          "x": 62,
+          "y": 74
+        }
+      ],
+      [
+        {
+          "x": 44,
+          "y": 50
+        },
+        {
+          "x": 56,
+          "y": 44
+        },
+        {
+          "x": 64,
+          "y": 40
+        }
+      ]
+    ],
+    "towers": 13
   }
 }

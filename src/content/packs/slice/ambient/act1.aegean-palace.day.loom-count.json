@@ -3,35 +3,20 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "context": "day",
-  "cultures": [
-    "culture.aegean.palace"
-  ],
+  "cultures": ["culture.aegean.palace"],
   "scope": {
-    "destinations": [
-      "dest.rhodes",
-      "dest.knossos",
-      "dest.pylos",
-      "dest.mycena"
-    ]
+    "destinations": ["dest.rhodes", "dest.knossos", "dest.pylos", "dest.mycena"]
   },
   "conditions": {
     "all": []
   },
   "weight": 1,
-  "tags": [
-    "act1",
-    "day",
-    "loom-count"
-  ],
+  "tags": ["act1", "day", "loom-count"],
   "text": "A woman counts warp threads at a loom while a boy writes the number on a tablet.",
-  "beatArt": [
-    "art.land.levant"
-  ],
+  "beatArt": ["art.land.levant"],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 destination dossiers, general"
-    ],
+    "sources": ["M9 destination dossiers, general"],
     "notes": "Road-opening ambient detail. Specific people are invented."
   }
 }

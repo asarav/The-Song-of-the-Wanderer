@@ -22,7 +22,7 @@ export interface FindingLike {
   /** Coverage calls this `area`; copy calls it `rule`. */
   rule: string
   entity: string
-  node?: string
+  node?: string | undefined
   message: string
 }
 
@@ -30,7 +30,7 @@ export interface BaselineEntry {
   tool: string
   rule: string
   entity: string
-  node?: string
+  node?: string | undefined
   message: string
   reason: string
   reviewBy: string
@@ -46,6 +46,14 @@ export interface BaselineResult<T> {
   unexpected: T[]
   /** Accepted entries whose finding is gone; reported, never silently deleted. */
   stale: BaselineEntry[]
+}
+
+/**
+ * A report fails on a new finding, and on a stale entry: an exception whose finding is gone
+ * must be removed in the same change, or the baseline quietly stops describing the tree.
+ */
+export function baselineFails(result: { unexpected: unknown[]; stale: unknown[] }): boolean {
+  return result.unexpected.length > 0 || result.stale.length > 0
 }
 
 export function findingKey(
@@ -145,10 +153,7 @@ export function renderBaseline(baseline: BaselineFile): string {
   return `${JSON.stringify({ version: 1, entries: baseline.entries }, null, 2)}\n`
 }
 
-export async function saveBaseline(
-  baseline: BaselineFile,
-  path = BASELINE_PATH,
-): Promise<void> {
+export async function saveBaseline(baseline: BaselineFile, path = BASELINE_PATH): Promise<void> {
   await writeFile(path, renderBaseline(baseline))
 }
 

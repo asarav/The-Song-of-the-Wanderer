@@ -6,7 +6,7 @@
   "start": "lamps",
   "nodes": {
     "lamps": {
-      "text": "The temple is empty except for the lamps and Belet. She stands where the singer stands, with her hands loose at her sides, and she does not begin until you are inside. \"The feast is close,\" she says. \"The palace sent its version. Four lines shorter. I am to sing that one.\"",
+      "text": "The temple is empty except for the lamps and Belet. She stands where the singer stands, with her hands loose at her sides, and she waits until you are inside. \"The feast is close,\" she says. \"The palace sent its version. Four lines shorter. I am to sing that one.\"",
       "beatArt": ["art.ugarit.belet-doorway"],
       "choices": [
         {
@@ -30,7 +30,7 @@
       ]
     },
     "wants": {
-      "text": "\"The short one is easier,\" she says. \"The long one is my sister's. I do not know which of those is a reason.\" She looks at the lamps. \"Ask me again after you have heard them.\"",
+      "text": "\"The short one is easier,\" she says. \"The long one is my sister's. I do not know whether that is a reason to sing it or a reason to leave it.\" She looks at the lamps. \"Ask me again after you have heard them.\"",
       "beatArt": ["art.ugarit.belet-lamp"],
       "choices": [
         {
@@ -39,22 +39,37 @@
           "id": "sing-me-both",
           "intent": "probe"
         }
-      ]
+      ],
+      "ending": true
     },
     "both": {
-      "text": "She sings the short version first, flat and careful, the way a person sings something they have been told to sing. Then she sings the long one, and the four missing lines come back around the name Ninshubur like a room opening. When she stops, the lamps are the only sound.",
+      "text": "She sings the short version first, flat and careful. Then she sings the long one, and the four missing lines come back around the name Ninshubur. When she stops, the lamps are the only sound.",
       "beatArt": ["art.ugarit.belet-drum"],
       "choices": [
         {
           "text": "Wait for her to ask.",
           "effects": [
-            { "learnPower": "power.levant.baal" },
-            { "learnPower": "power.levant.yam" },
             {
-              "learnWork": { "work": "work.levant.hymn-ninshubur", "variant": "long" }
+              "learnPower": "power.levant.baal"
             },
-            { "learnCulture": "culture.levant.coastal" },
-            { "schedule": { "event": "evt.ugarit.temple-omen", "inDays": 1 } },
+            {
+              "learnPower": "power.levant.yam"
+            },
+            {
+              "learnWork": {
+                "work": "work.levant.hymn-ninshubur",
+                "variant": "long"
+              }
+            },
+            {
+              "learnCulture": "culture.levant.coastal"
+            },
+            {
+              "schedule": {
+                "event": "evt.ugarit.temple-omen",
+                "inDays": 1
+              }
+            },
             {
               "grantKnack": {
                 "id": "knack.customs",
@@ -64,7 +79,8 @@
           ],
           "next": "choice",
           "id": "wait-for-her",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You wait for her to ask."
         }
       ]
     },
@@ -75,23 +91,43 @@
         {
           "text": "Tell her to sing the long version and keep the name.",
           "effects": [
-            { "flag": "belet.hymn-kept" },
-            { "relationship": { "character": "char.ugarit.belet", "dimension": "trust", "delta": 1 } },
-            { "journal": { "entry": "journal.slice.hymn-kept" } }
+            {
+              "flag": "belet.hymn-kept"
+            },
+            {
+              "relationship": {
+                "character": "char.ugarit.belet",
+                "dimension": "trust",
+                "delta": 1
+              }
+            },
+            {
+              "journal": {
+                "entry": "journal.slice.hymn-kept"
+              }
+            }
           ],
           "next": "keep",
           "id": "keep-the-name",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You tell her to sing the long version and keep the name."
         },
         {
           "text": "Tell her to sing the palace's short version.",
           "effects": [
-            { "flag": "belet.hymn-cut" },
-            { "journal": { "entry": "journal.slice.hymn-cut" } }
+            {
+              "flag": "belet.hymn-cut"
+            },
+            {
+              "journal": {
+                "entry": "journal.slice.hymn-cut"
+              }
+            }
           ],
           "next": "short",
           "id": "sing-the-short",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You tell her to sing the palace's short version."
         },
         {
           "text": "Tell her you cannot choose for her.",
@@ -102,7 +138,7 @@
       ]
     },
     "keep": {
-      "text": "She nods once, as if you had handed her something heavy. \"The long one, then. If the temple asks, I will say the name would not leave the hymn.\" She does not thank you.",
+      "text": "She nods once. \"The long one, then. If the temple asks, I will say the name would not leave the hymn.\" She turns back to the kettle.",
       "beatArt": ["art.ugarit.belet-threshold"],
       "choices": [
         {
@@ -126,7 +162,7 @@
       ]
     },
     "refuse": {
-      "text": "\"Then I will sing the short one,\" she says. \"It is what the temple asked for, and I am tired of arguing with a word.\" She does not sound relieved.",
+      "text": "\"Then I will sing the short one,\" she says. \"It is what the temple asked for, and I am tired of arguing with a word.\" Her voice stays flat.",
       "beatArt": ["art.ugarit.belet-offering-mat"],
       "choices": [
         {
@@ -138,7 +174,7 @@
       ]
     },
     "done": {
-      "text": "Behind you, she begins the short version again, or the long one; the door takes the difference. The feast will happen either way.",
+      "text": "Behind you, she begins the short version again, or the long one; the closing door hides which version she chose. The feast will happen either way.",
       "beatArt": ["art.ugarit.temple"],
       "choices": [
         {

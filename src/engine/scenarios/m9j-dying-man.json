@@ -1,0 +1,90 @@
+{
+  "id": "scenario.m9j.dying-man",
+  "seed": "m9j-dying-man-001",
+  "newGame": true,
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.ugarit",
+    "money": 40,
+    "capacity": 20,
+    "health": 8,
+    "food": 5,
+    "water": 5
+  },
+  "commands": [
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-up-the-hill",
+      "dialogue": "dlg.slice.opening",
+      "node": "shore"
+    },
+    { "type": "advanceTime", "days": 1 },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-to-him",
+      "dialogue": "dlg.act1.dying-man",
+      "node": "rock"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "who-else",
+      "dialogue": "dlg.act1.dying-man",
+      "node": "meet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "take-the-bag-up",
+      "dialogue": "dlg.act1.dying-man",
+      "node": "names"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "carry-it-home",
+      "dialogue": "dlg.act1.dying-man",
+      "node": "promise"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-on-toward-mycenae",
+      "dialogue": "dlg.act1.dying-man",
+      "node": "dies"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "read-the-letter",
+      "dialogue": "dlg.act1.bag",
+      "node": "road"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "put-the-letter-back",
+      "dialogue": "dlg.act1.bag",
+      "node": "letter"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-it-sealed",
+      "dialogue": "dlg.act1.bag",
+      "node": "gift"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-she-is-like",
+      "dialogue": "dlg.act1.bag",
+      "node": "porter"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "let-the-road-run",
+      "dialogue": "dlg.act1.bag",
+      "node": "close"
+    }
+  ],
+  "assert": [
+    { "path": "player.flags.act1.seen.dying-man", "equals": true },
+    { "path": "player.flags.act1.seen.bag", "equals": true },
+    { "path": "player.flags.carries.alkimos-bag", "equals": true },
+    { "path": "knowledge.journalEntries", "contains": "journal.act1.bag" },
+    { "path": "narrative.pending", "equals": null }
+  ]
+}

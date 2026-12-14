@@ -3,10 +3,8 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "title": "The seal on the board",
-  "text": "I put the palace's seal on Kinyras's board and said nothing. He told me to tell the gate **the count is short**. I do not know what the count is, and he did not offer to explain.",
-  "beatArt": [
-    "art.cyprus.yard"
-  ],
+  "text": "I put the palace's seal on Kinyras's board and said nothing. He told me to tell the gate, \"The count is **short**.\" What the count is, I cannot say, and the explanation stayed his.",
+  "beatArt": ["art.cyprus.yard"],
   "provenance": {
     "confidence": "fictional",
     "sources": [],

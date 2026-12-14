@@ -8,7 +8,7 @@
   "conditions": { "all": [] },
   "weight": 1,
   "tags": ["gods", "harvest"],
-  "text": "Someone has left a handful of barley at the shrine by the yard, and someone else has swept it up. A woman puts down a second handful and says the goddess will understand about the sweeping. The barley stays this time.",
+  "text": "Someone has left a handful of barley at the shrine by the yard, and someone else has swept it up. A woman puts down a second handful and says, \"The goddess will understand about the sweeping.\" The barley stays this time.",
   "beatArt": ["art.cyprus.inn"],
   "provenance": {
     "confidence": "plausible",

@@ -9,9 +9,7 @@
   "description": "Oxhide ingots, heavy as a sleeping dog, stacked in the yard.",
   "provenance": {
     "confidence": "documented",
-    "sources": [
-      "Late Bronze Age oxhide ingots and Cypriot copper, general"
-    ],
+    "sources": ["Late Bronze Age oxhide ingots and Cypriot copper, general"],
     "notes": "Copper is the island's export; ingot weights are abstracted to carrying weight."
   }
 }

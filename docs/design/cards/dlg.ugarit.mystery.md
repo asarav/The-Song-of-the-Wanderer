@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.ugarit.mystery
+dialogue: { { dialogue } }
 ---
 
 # dlg.ugarit.mystery — conversation card

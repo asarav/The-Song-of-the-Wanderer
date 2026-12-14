@@ -19,7 +19,10 @@ export interface ReactionMatch {
 }
 
 /** Whether a rule's trigger names this moment, event or fact. */
-export function triggerMatches(rule: ReactionRule, matter: { moment?: string; eventId?: string; factId?: string }): boolean {
+export function triggerMatches(
+  rule: ReactionRule,
+  matter: { moment?: string; eventId?: string; factId?: string },
+): boolean {
   const structural = (REACTION_MOMENTS as readonly string[]).includes(rule.trigger)
   if (matter.moment && structural) return rule.trigger === matter.moment
   if (matter.eventId) return rule.trigger === matter.eventId
@@ -39,13 +42,18 @@ export function reactionsFor(
     if (matter.character && character.id !== matter.character) continue
     for (const rule of character.reactionRules ?? []) {
       if (!triggerMatches(rule, matter)) continue
-      if (rule.conditions && !evaluateCondition(rule.conditions, { state, content: ctx.content, rng: ctx.rng })) {
+      if (
+        rule.conditions &&
+        !evaluateCondition(rule.conditions, { state, content: ctx.content, rng: ctx.rng })
+      ) {
         continue
       }
       matches.push({ character: character.id, rule })
     }
   }
-  return matches.sort((a, b) => `${a.character}:${a.rule.id}`.localeCompare(`${b.character}:${b.rule.id}`))
+  return matches.sort((a, b) =>
+    `${a.character}:${a.rule.id}`.localeCompare(`${b.character}:${b.rule.id}`),
+  )
 }
 
 function memoryFor(state: GameState, character: string, index: ContentIndex) {
@@ -94,7 +102,13 @@ export function runReactions(
   for (const match of fired) {
     if (match.rule.effects) applyEffects(match.rule.effects, ctx)
     if (match.rule.memory) {
-      remember(ctx.state, ctx.index, match.character, match.rule.memory.fact, match.rule.memory.belief)
+      remember(
+        ctx.state,
+        ctx.index,
+        match.character,
+        match.rule.memory.fact,
+        match.rule.memory.belief,
+      )
     }
     ctx.events.push({
       type: 'CharacterReacted',

@@ -38,7 +38,7 @@ fingerprint the mechanics prose must not change.
    `topics`. Dialogue records the day it first met the traveller, the node it last played
    and every node it has already discussed.
 4. **Obligations.** `narrative.promises[]` records `{id, character, kind, text, openedDay,
-   dueDay?, status, closedDay?}`. Sibtu's five shekels, Amnit's debt and Shipti's brother
+dueDay?, status, closedDay?}`. Sibtu's five shekels, Amnit's debt and Shipti's brother
    use this record. New effects: `promise`, `settlePromise`, `markTopic`. New conditions:
    `deed`, `topicAsked`, `knowsFact`, `regardBand`, `promiseOpen`.
 5. **Regard bands.** `hostile|cold|wary|neutral|warm|close` are derived from the five

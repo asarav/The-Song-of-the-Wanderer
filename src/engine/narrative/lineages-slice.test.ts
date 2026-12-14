@@ -18,7 +18,7 @@ import { loadContent } from '../../../tools/simulate'
 import { advanceGenerations, isBorn } from './families'
 
 const HUNDRED_YEARS = 36_000 // 360-day years (START_YEAR_BCE 1230 → 1130)
-const HEIR = 'char.cyprus.kinyras.ii'
+const HEIR = 'char.cyprus.pygmalion'
 
 let index: ContentIndex
 

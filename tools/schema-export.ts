@@ -67,7 +67,11 @@ function pointer(key: string): string {
   return key.replaceAll('~', '~0').replaceAll('/', '~1')
 }
 
-function collect(module: SchemaModule, names: readonly string[], prefix: string): Record<string, z.ZodType> {
+function collect(
+  module: SchemaModule,
+  names: readonly string[],
+  prefix: string,
+): Record<string, z.ZodType> {
   const schemas: Record<string, z.ZodType> = {}
   for (const name of names) {
     const value = module[name]

@@ -38,9 +38,12 @@
       "baseCost": 7,
       "capacity": 20,
       "exertion": 2,
-      "provisions": 2,
       "hazardModifier": 0,
-      "description": "Join the palace caravan on the Argolid road. Slow and scheduled by the carts."
+      "description": "Join the palace caravan on the Argolid road. Slow and scheduled by the carts.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
     },
     {
       "id": "mode.own-pace",
@@ -49,9 +52,12 @@
       "baseCost": 3,
       "capacity": 12,
       "exertion": 3,
-      "provisions": 2,
       "hazardModifier": 4,
-      "description": "Walk with your own load. Cheaper, with nobody to stand watch."
+      "description": "Walk with your own load. Cheaper, with nobody to stand watch.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
     }
   ],
   "services": [
@@ -61,30 +67,108 @@
       "mode": "mode.caravan",
       "owner": {
         "kind": "faction",
-        "id": "faction.carchemish.court"
+        "id": "faction.aegean.palaces"
       },
       "capacity": 20,
       "fare": 7,
       "every": 1,
       "offset": 0,
-      "description": "The palace caravan leaves the bay every morning. Seven shekels buys a place and twenty minas on the Argolid road."
+      "description": "The palace caravan leaves the bay every morning. A place and twenty minas on the Argolid road."
     }
   ],
   "encounters": [
     {
-      "event": "evt.act1.road-watch",
+      "event": "evt.road.people.starving-family",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.people.lost-child",
       "weight": 1
+    },
+    {
+      "event": "evt.road.people.driver-parcel",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.cargo.shifted-load",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.cargo.broken-axle",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.cargo.spilled-grain",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.water.dry-well",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.water.muddy-spring",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.water.river-ford",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.enforcer.debt-men",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.enforcer.temple-men",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.enforcer.faction-men",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.ambush.rockslide",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.ambush.night-shapes",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.ambush.bridge-block",
+      "weight": 2
+    },
+    {
+      "event": "evt.act1.road-ambush",
+      "weight": 2,
+      "kind": "violence"
+    },
+    {
+      "event": "evt.road.ambush.watched-road",
+      "weight": 2,
+      "kind": "violence"
+    },
+    {
+      "event": "evt.road.ambush.held-ford",
+      "weight": 2,
+      "kind": "violence"
+    },
+    {
+      "event": "evt.act1.wild-lion",
+      "weight": 1,
+      "kind": "wildlife"
+    },
+    {
+      "event": "evt.road.people.passing-messenger",
+      "weight": 0.06
     }
   ],
   "encountersPerJourney": {
-    "min": 0,
-    "max": 0
+    "min": 1,
+    "max": 2
   },
   "provenance": {
     "confidence": "strongly-supported",
-    "sources": [
-      "Late Bronze Age Messenia-Argolid routes, general"
-    ],
+    "sources": ["Late Bronze Age Messenia-Argolid routes, general"],
     "notes": "The overland corridor is strongly supported in general terms; the service and fare are game abstraction."
   },
   "waypoints": [
@@ -93,8 +177,11 @@
       "name": "The Argolid pass",
       "kind": "pass",
       "afterDays": 4,
-      "description": "A stop on the Act I road, with room for a word and a change of watch.",
-      "event": "evt.act1.road-watch"
+      "geo": {
+        "lon": 22.3,
+        "lat": 37.4
+      },
+      "description": "A stop on the Act I road, with room for a word and a change of watch."
     }
   ]
 }

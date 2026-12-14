@@ -16,7 +16,6 @@ import { RngCursor } from '@engine/rng'
 import { gateViews } from '@engine/society'
 import { createInitialState, type FactionState, type GameState } from '@engine/state'
 import { deriveDestination } from '@engine/views'
-import { routeProblem } from '@engine/world'
 import { loadContentIndex } from '@store/content'
 
 const index = loadContentIndex()
@@ -45,39 +44,20 @@ function faction(suspicion = 0, standing = 0): FactionState {
   return { trust: 0, favour: 0, obligation: 0, standing, suspicion }
 }
 
-describe('the crossing checkpoint', () => {
-  const route = index.routes.get('route.ugarit-cyprus')
-
-  it('holds a watched traveller and opens on the palace letter', () => {
-    if (!route) throw new Error('the crossing is missing')
-    const marked = state()
-    marked.narrative.factions['faction.ugarit.palace'] = faction(2)
-    expect(routeProblem(marked, route, index)).toContain('palace checkpoint')
-
-    marked.narrative.passes.push(palaceLetter)
-    expect(routeProblem(marked, route, index)).toBeNull()
-  })
-
-  it('does not hold a traveller the palace is not watching', () => {
-    if (!route) throw new Error('the crossing is missing')
-    expect(routeProblem(state(), route, index)).toBeNull()
-  })
-})
-
 describe('the palace gate and the market', () => {
   const gates = (destination: string, place: string) =>
     index.destinations.get(destination)?.places.find((entry) => entry.id === place)?.gates ?? []
 
   it('admits a letter holder to an audience', () => {
     const stranger = state()
-    expect(gateViews(stranger, index, gates('dest.ugarit', 'act.ugarit.palace-gate'))[0]).toMatchObject(
-      { open: false },
-    )
+    expect(
+      gateViews(stranger, index, gates('dest.ugarit', 'act.ugarit.palace-gate'))[0],
+    ).toMatchObject({ open: false })
 
     stranger.narrative.passes.push(palaceLetter)
-    expect(gateViews(stranger, index, gates('dest.ugarit', 'act.ugarit.palace-gate'))[0]?.open).toBe(
-      true,
-    )
+    expect(
+      gateViews(stranger, index, gates('dest.ugarit', 'act.ugarit.palace-gate'))[0]?.open,
+    ).toBe(true)
   })
 
   it('shuts the market to a traveller the palace is watching', () => {
@@ -91,9 +71,9 @@ describe('the palace gate and the market', () => {
     expect(shutMarket?.gates[0]?.note).toContain('palace clerk')
 
     const open = deriveDestination(state(), 'dest.ugarit', index)
-    expect(
-      open?.places.find((place) => place.id === 'act.ugarit.market')?.actions,
-    ).toEqual(['trade'])
+    expect(open?.places.find((place) => place.id === 'act.ugarit.market')?.actions).toEqual([
+      'trade',
+    ])
   })
 
   it('refuses the trade command itself at a shut market', () => {

@@ -218,7 +218,6 @@ cost per day, contract profit per day and language exposure. Thresholds are docu
 a day, and exposure at most 120 days before conversational Akkadian. `pnpm balance:audit`
 reports no watch findings on the slice.
 
-
 ### M7-T11 — Loans and temple depositories (moved to M9)
 
 **Status:** moved out of M7 after T10 and the T09 object model. The six scoping decisions

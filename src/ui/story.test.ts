@@ -23,7 +23,11 @@ describe('splitBeats', () => {
 
 describe('beatAt', () => {
   const beats = ['one', 'two', 'three']
-  const cases: [string, number, { current: string; index: number; total: number; done: boolean }][] = [
+  const cases: [
+    string,
+    number,
+    { current: string; index: number; total: number; done: boolean },
+  ][] = [
     ['first beat', 1, { current: 'one', index: 1, total: 3, done: false }],
     ['middle beat', 2, { current: 'two', index: 2, total: 3, done: false }],
     ['last beat', 3, { current: 'three', index: 3, total: 3, done: true }],
@@ -120,6 +124,10 @@ describe('name tones', () => {
 
   it('rebuilds the passage exactly, tones or not', () => {
     const text = 'Hannu waits at the gate in Ugarit, and Sibtu does not.'
-    expect(parseRuns(text, terms).map((run) => run.text).join('')).toBe(text)
+    expect(
+      parseRuns(text, terms)
+        .map((run) => run.text)
+        .join(''),
+    ).toBe(text)
   })
 })

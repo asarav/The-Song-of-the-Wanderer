@@ -43,9 +43,7 @@ describe('newGame', () => {
 
   it('stores the chosen road and defaults to the measured journey', () => {
     expect(newGame(base, index).state.meta.difficulty).toBe('wanderer')
-    expect(newGame({ ...base, difficulty: 'gentle' }, index).state.meta.difficulty).toBe(
-      'gentle',
-    )
+    expect(newGame({ ...base, difficulty: 'gentle' }, index).state.meta.difficulty).toBe('gentle')
   })
 
   it('applies the road starting purse and reserve when none are supplied', () => {
@@ -58,7 +56,7 @@ describe('newGame', () => {
       index,
     )
 
-    expect([gentle.state.player.money, gentle.state.player.stamina]).toEqual([60, 8])
-    expect([perilous.state.player.money, perilous.state.player.stamina]).toEqual([24, 6])
+    expect([gentle.state.player.money, gentle.state.player.health]).toEqual([60, 8])
+    expect([perilous.state.player.money, perilous.state.player.health]).toEqual([24, 6])
   })
 })

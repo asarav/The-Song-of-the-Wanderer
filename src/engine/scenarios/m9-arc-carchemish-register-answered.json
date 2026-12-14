@@ -1,0 +1,61 @@
+{
+  "id": "scenario.m9.arc.carchemish.register.answered",
+  "seed": "m9-arc-carchemish-register-answered",
+  "start": {
+    "date": "1230-04-20",
+    "location": "dest.carchemish",
+    "money": 20,
+    "capacity": 40,
+    "health": 8
+  },
+  "commands": [
+    {
+      "kind": "presentArcScene",
+      "arc": "arc.carchemish.register"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-about-the-register",
+      "dialogue": "dlg.carchemish.register.stop",
+      "node": "stop"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "back-to-the-tablet",
+      "dialogue": "dlg.carchemish.register.stop",
+      "node": "register"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "give-the-name",
+      "dialogue": "dlg.carchemish.register.stop",
+      "node": "stop"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "give-another-name",
+      "dialogue": "dlg.carchemish.register.stop",
+      "node": "naming"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "take-the-token",
+      "dialogue": "dlg.carchemish.register.end",
+      "node": "stayed"
+    }
+  ],
+  "assert": [
+    {
+      "path": "player.flags.carchemish.seal-withheld",
+      "equals": true
+    },
+    {
+      "path": "narrative.pending",
+      "equals": null
+    },
+    {
+      "path": "narrative.arcStates.arc.carchemish.register.current",
+      "equals": "stayed"
+    }
+  ]
+}

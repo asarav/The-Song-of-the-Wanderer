@@ -1,0 +1,58 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "arc.kadesh.oath",
+  "owner": "char.kadesh.teshub-milku",
+  "title": "The ford oath",
+  "premise": "A merchant and a caravan hand bring the same jar to the ford with two different counts, and the officer has one morning to hear it.",
+  "stakes": "A hand’s pay, a license and the officer’s record at the crossing.",
+  "beats": [
+    {
+      "id": "resolve",
+      "title": "The ford stone",
+      "scene": "dlg.kadesh.teshub-milku.resolve",
+      "conditions": {
+        "flag": "teshub.met"
+      },
+      "once": true,
+      "next": ["settled", "refused"]
+    },
+    {
+      "id": "settled",
+      "title": "The count is public",
+      "scene": "dlg.kadesh.teshub.settled",
+      "conditions": {
+        "flag": "teshub.settled"
+      },
+      "once": true
+    },
+    {
+      "id": "refused",
+      "title": "The price of silence",
+      "scene": "dlg.kadesh.teshub.refused",
+      "conditions": {
+        "flag": "teshub.refused"
+      },
+      "once": true
+    }
+  ],
+  "resolutionStates": [
+    {
+      "id": "kadesh-oath.resolved",
+      "beat": "settled",
+      "text": "The finding went onto the officer's tablet before the morning was out, and the hand was paid at the stone."
+    }
+  ],
+  "failureStates": [
+    {
+      "id": "kadesh-oath.failed",
+      "beat": "refused",
+      "text": "The fee went into the margin of the officer's record, and the caravan hand crossed with nothing."
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "M9 major arc. The Kadesh hearing is the deferrable court/merchant situation."
+  }
+}

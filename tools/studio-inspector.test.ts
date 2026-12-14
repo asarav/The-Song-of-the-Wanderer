@@ -25,14 +25,17 @@ function initial(index: Awaited<ReturnType<typeof loadContent>>) {
     seed: 'studio-inspector',
     location: 'dest.ugarit',
     money: 40,
-    stamina: 8,
+    health: 8,
     capacity: 20,
     knownDestinations: [...index.destinations.keys()],
     knownRoutes: [...index.routes.keys()],
   })
 }
 
-describe('studio state inspector', () => {
+// Loading every pack and rendering the whole inspector takes a while under coverage, where
+// every worker pays for its own module graph: the default 30 s is a load limit, not a slow
+// assertion.
+describe('studio state inspector', { timeout: 90_000 }, () => {
   it('renders saved, derived, truth and holder knowledge from one real state', async () => {
     const index = await loadContent()
     const state = initial(index)

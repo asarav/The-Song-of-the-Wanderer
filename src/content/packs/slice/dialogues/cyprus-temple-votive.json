@@ -5,15 +5,19 @@
   "start": "shrine",
   "nodes": {
     "shrine": {
-      "text": "The shrine above the harbor keeps a low fire and a shelf of small clay figures, each one a promise somebody could not keep in person. The priestess is elsewhere; the ashes are still warm.\n\nA woman sets down a barley cake and does not look at you. \"If you have brought something, put it where the smoke can reach it. If you have brought a question, the fire is not listening.\"\n\nYou are left with the smell of barley and the sense that a queue forms here even when nobody is standing in it.",
+      "text": "The shrine above the harbor keeps a low fire and a shelf of small clay figures, each one a promise somebody could not keep in person. The priestess is elsewhere; the ashes are still warm.\n\nA woman sets down a barley cake and steps back. \"If you have brought something, put it where the smoke can reach it. If you have brought a question, the fire is not listening.\"\n\nThe woman stays. She stands by the shelf and watches the smoke climb under the roof. \"The goddess asks one thing of a stranger,\" she says. \"Will you say what you are, and let the smoke carry it?\"",
       "choices": [
         {
           "id": "leave-a-pinch",
           "text": "Leave a pinch of barley where the smoke can reach it.",
           "intent": "cost",
           "effects": [
-            { "learnPower": "power.cyprus.great-goddess" },
-            { "learnCulture": "culture.cyprus.harbour" },
+            {
+              "learnPower": "power.cyprus.great-goddess"
+            },
+            {
+              "learnCulture": "culture.cyprus.harbour"
+            },
             {
               "grantKnack": {
                 "id": "knack.bargain",
@@ -21,7 +25,8 @@
               }
             }
           ],
-          "next": "smoke"
+          "next": "smoke",
+          "outcome": "You leave a pinch of barley where the smoke can reach it."
         },
         {
           "id": "watch-the-smoke",
@@ -73,7 +78,7 @@
         },
         {
           "id": "i-do-not-know-what-i-am",
-          "text": "I do not know what I am.",
+          "text": "I cannot say what I am.",
           "intent": "deflect",
           "effects": [
             {
@@ -86,11 +91,7 @@
           "next": "smoke"
         }
       ],
-      "beatArt": [
-        "art.cyprus.landing",
-        "art.cyprus.inn",
-        "art.cyprus.shipti-shelf"
-      ]
+      "beatArt": ["art.cyprus.landing", "art.cyprus.inn", "art.cyprus.shipti-shelf"]
     },
     "smoke": {
       "text": "The smoke goes sideways, finds the gap under the roof, and is gone. The shelf keeps its figures.\n\nNobody thanks you. The fire keeps burning, which is the only answer it gives.",
@@ -102,10 +103,7 @@
           "next": null
         }
       ],
-      "beatArt": [
-        "art.cyprus.night",
-        "art.cyprus.shipti-shelf"
-      ]
+      "beatArt": ["art.cyprus.night", "art.cyprus.shipti-shelf"]
     }
   },
   "provenance": {

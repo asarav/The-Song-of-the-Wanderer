@@ -41,7 +41,8 @@ export function valueAt(
     if (record.validTo !== undefined && day > record.validTo) continue
     const definition = index.facts.get(record.fact)
     if (!definition) continue
-    if (definition.subject === subject && definition.predicate === predicate) return definition.value
+    if (definition.subject === subject && definition.predicate === predicate)
+      return definition.value
   }
   return null
 }
@@ -127,7 +128,10 @@ const EXCLUSIVE_PAIRS: [string, string][] = [
 export function contradictions(state: GameState, index: ContentIndex, day: number): string[] {
   const problems: string[] = []
   const live = state.world.facts
-    .filter((record) => record.validFrom <= day && (record.validTo === undefined || day <= record.validTo))
+    .filter(
+      (record) =>
+        record.validFrom <= day && (record.validTo === undefined || day <= record.validTo),
+    )
     .flatMap((record) => {
       const definition = index.facts.get(record.fact)
       return definition ? [{ record, definition }] : []

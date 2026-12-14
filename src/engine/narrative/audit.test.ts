@@ -45,10 +45,7 @@ function indexWith(extra: CharacterDef[]): ContentIndex {
   const base = testContent()
   return {
     ...base,
-    characters: new Map([
-      ...base.characters,
-      ...extra.map((entry) => [entry.id, entry] as const),
-    ]),
+    characters: new Map([...base.characters, ...extra.map((entry) => [entry.id, entry] as const)]),
   }
 }
 
@@ -117,15 +114,19 @@ describe('recurrence auditor', () => {
 
     const report = auditRecurrence(state, index)
     expect(report.hard).toContain('character "char.test.unborn" appears before their birth')
-    expect(report.hard).toContain(
-      'character "char.test.aged" is 40; the calendar makes them 0',
-    )
+    expect(report.hard).toContain('character "char.test.aged" is 40; the calendar makes them 0')
   })
 
   it('reports overuse and an orphaned introduction softly', () => {
     const busy = character({
       id: 'char.test.busy',
-      appearances: ['dlg.test.one', 'dlg.test.two', 'dlg.test.three', 'dlg.test.four', 'dlg.test.five'],
+      appearances: [
+        'dlg.test.one',
+        'dlg.test.two',
+        'dlg.test.three',
+        'dlg.test.four',
+        'dlg.test.five',
+      ],
     })
     const major = character({ id: 'char.test.major', tier: 'major', appearances: [] })
     const index = indexWith([busy, major])
@@ -147,7 +148,9 @@ describe('displacement content', () => {
   it('rejects a migration that names an unknown person or destination', () => {
     const index = withEvent(displacementEvent(['char.nobody'], 'dest.nowhere'))
     const problems = validateDisplacements(index)
-    expect(problems).toContain('event "evt.test.displacement" displaces unknown character "char.nobody"')
+    expect(problems).toContain(
+      'event "evt.test.displacement" displaces unknown character "char.nobody"',
+    )
     expect(problems).toContain(
       'event "evt.test.displacement" displaces people to unknown destination "dest.nowhere"',
     )

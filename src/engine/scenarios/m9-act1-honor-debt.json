@@ -1,0 +1,98 @@
+{
+  "id": "scenario.m9.act1-honor-debt",
+  "seed": "m9-act1-honor-debt",
+  "start": {
+    "date": "1230-04-01",
+    "location": "dest.kadesh",
+    "money": 20,
+    "capacity": 20,
+    "health": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": ["dest.kadesh"]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.kadesh.ahat-milku"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "say-you-are-passing",
+      "dialogue": "dlg.kadesh.ahat-milku",
+      "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "stand-the-watch",
+      "dialogue": "dlg.kadesh.ahat-milku",
+      "node": "close"
+    },
+    {
+      "type": "talkTo",
+      "character": "char.kadesh.ahat-milku"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "say-the-ford-is-named",
+      "dialogue": "dlg.kadesh.ahat-milku",
+      "node": "postern"
+    }
+  ],
+  "assert": [
+    {
+      "target": "events",
+      "path": "events",
+      "count": {
+        "match": {
+          "type": "HonorGatePassed",
+          "gate": "honor.gate.gate-watch",
+          "via": "debt"
+        },
+        "equals": 1
+      }
+    },
+    {
+      "target": "events",
+      "path": "events",
+      "count": {
+        "match": {
+          "type": "TimeAdvanced",
+          "days": 3
+        },
+        "equals": 1
+      }
+    },
+    {
+      "target": "events",
+      "path": "events",
+      "count": {
+        "match": {
+          "type": "DialoguePresented",
+          "node": "postern"
+        },
+        "equals": 1
+      }
+    },
+    {
+      "path": "player.flags.honor.gate.gate-watch",
+      "equals": "debt"
+    },
+    {
+      "path": "player.money",
+      "equals": 20
+    },
+    {
+      "path": "player.honor",
+      "equals": 50
+    },
+    {
+      "path": "calendar.day",
+      "equals": 93
+    }
+  ]
+}

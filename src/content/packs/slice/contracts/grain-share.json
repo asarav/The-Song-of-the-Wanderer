@@ -12,9 +12,7 @@
     "recipient": "char.ugarit.amnit"
   },
   "terms": [{ "reward": 7, "deadlineDays": 5, "penalty": 0 }],
-  "onAccept": [
-    { "journal": { "entry": "journal.slice.grain-share" } }
-  ],
+  "onAccept": [{ "journal": { "entry": "journal.slice.grain-share" } }],
   "onComplete": [
     {
       "relationship": { "character": "char.ugarit.amnit", "dimension": "trust", "delta": 1 }

@@ -187,7 +187,7 @@ report. Show one deliberately broken entity failing with a precise message.
 **Verdict: passed.** All four exit criteria are met.
 
 - **200 years × 10 seeds passes invariants.** Met. `pnpm simulate:long -- --persona
-  trader --seeds 10 --years 200` completed 10/10 with 0 findings; all three personas were
+trader --seeds 10 --years 200` completed 10/10 with 0 findings; all three personas were
   also run over 200 years. Each 200-year run is 7–35ms, against the 30s budget. Save/load
   equality is checked every 10 years, and the two-identical-runs property still holds.
 - **The slice is fully general.** Met for objects, routes and characters: Emar runs on the

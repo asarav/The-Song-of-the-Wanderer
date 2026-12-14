@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "findings": [
+    {
+      "class": "picture-does-not-show-the-prose",
+      "finding": "Dur-Kurigalzu, Mohenjo-daro and the Emar road, gate and palace pictures were filed with true alts but did not show the paragraph.",
+      "gate": "art:ledger --check",
+      "date": "2026-12-03"
+    },
+    {
+      "class": "repeat-greeting-on-first-visit",
+      "finding": "Kinyras opened the first meeting with \"You again\".",
+      "gate": "model:check",
+      "date": "2026-12-03"
+    },
+    {
+      "class": "question-about-someone-already-met",
+      "finding": "\"Any word of Sibtu?\" was offered after the traveller had met her.",
+      "gate": "model:check",
+      "date": "2026-12-03"
+    },
+    {
+      "class": "scene-with-no-place",
+      "finding": "The name in the hymn staged wherever the traveller stood and left them in another quarter.",
+      "gate": "model:check",
+      "date": "2026-12-03"
+    },
+    {
+      "class": "conversation-drops-the-player",
+      "finding": "A probe answer ended the scene, so the other answers could not be explored.",
+      "gate": "ui:check",
+      "date": "2026-12-03"
+    },
+    {
+      "class": "picture-size-varies",
+      "finding": "Beat pictures took a different amount of space at the same reading width.",
+      "gate": "ui:check",
+      "date": "2026-12-03"
+    },
+    {
+      "class": "region-map-is-a-filtered-world",
+      "finding": "The regional map was the world map with places removed.",
+      "gate": "map:check",
+      "date": "2026-12-03"
+    },
+    {
+      "class": "destination-is-thin",
+      "finding": "Emar had no cast, one road event and borrowed arrival pictures.",
+      "gate": "content:lint",
+      "date": "2026-12-03"
+    },
+    {
+      "class": "outcome-is-unclear",
+      "finding": "A choice with effects did not say what changed.",
+      "gate": "model:check",
+      "date": "2026-12-03"
+    },
+    {
+      "class": "carried-object-has-no-answer",
+      "finding": "Hannu's sealed tablet had no ask, hand-over or refusal at the gate.",
+      "gate": "model:check",
+      "date": "2026-12-03"
+    },
+    {
+      "class": "road-has-no-question",
+      "finding": "There was no answer about the inland road before the passage broker.",
+      "gate": "model:check",
+      "date": "2026-12-03"
+    },
+    {
+      "class": "port-navigation-scrolls",
+      "finding": "Reaching a place meant scrolling past the arrival, the index and the roads.",
+      "gate": "ui:check",
+      "date": "2026-12-03"
+    }
+  ]
+}

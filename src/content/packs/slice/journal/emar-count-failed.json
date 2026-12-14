@@ -1,0 +1,13 @@
+{
+  "id": "journal.emar.count-failed",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The palace copy",
+  "text": "The elders closed the count on the palace copy. The temple's number stayed on the bench, face down.\n\nBēlessunu kept her eyes on the bench when I left.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The player's own note about a failure."
+  },
+  "beatArt": ["art.emar.temple", "art.emar.belessunu"]
+}

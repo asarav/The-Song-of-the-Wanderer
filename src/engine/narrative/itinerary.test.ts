@@ -21,7 +21,13 @@ describe('itineraries', () => {
   it('places a visitor where the entry says, between its dates', () => {
     const character = amnit({
       itinerary: [
-        { from: '1230-04-01', to: '1230-04-20', location: 'dest.cyprus', reason: 'trade', route: 'route.ugarit-cyprus' },
+        {
+          from: '1230-04-01',
+          to: '1230-04-20',
+          location: 'dest.cyprus',
+          reason: 'trade',
+          route: 'route.ugarit-cyprus',
+        },
       ],
     })
     expect(whereIs(character, 100)).toBe('dest.cyprus')
@@ -40,7 +46,9 @@ describe('itineraries', () => {
 
   it('falls back to home after the last authored entry ends', () => {
     const character = amnit({
-      itinerary: [{ from: '1230-04-01', to: '1230-04-10', location: 'dest.cyprus', reason: 'trade' }],
+      itinerary: [
+        { from: '1230-04-01', to: '1230-04-10', location: 'dest.cyprus', reason: 'trade' },
+      ],
     })
     expect(whereIs(character, 200)).toBe('dest.ugarit')
   })

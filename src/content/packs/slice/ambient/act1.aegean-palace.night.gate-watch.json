@@ -3,35 +3,20 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "context": "night",
-  "cultures": [
-    "culture.aegean.palace"
-  ],
+  "cultures": ["culture.aegean.palace"],
   "scope": {
-    "destinations": [
-      "dest.rhodes",
-      "dest.knossos",
-      "dest.pylos",
-      "dest.mycena"
-    ]
+    "destinations": ["dest.rhodes", "dest.knossos", "dest.pylos", "dest.mycena"]
   },
   "conditions": {
     "all": []
   },
   "weight": 1,
-  "tags": [
-    "act1",
-    "night",
-    "gate-watch"
-  ],
+  "tags": ["act1", "night", "gate-watch"],
   "text": "The gate watch changes without a word, each man taking the warm place the other has left.",
-  "beatArt": [
-    "art.land.levant"
-  ],
+  "beatArt": ["art.land.levant"],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 destination dossiers, general"
-    ],
+    "sources": ["M9 destination dossiers, general"],
     "notes": "Road-opening ambient detail. Specific people are invented."
   }
 }

@@ -81,9 +81,7 @@ export function checkPrices(index: ContentIndex, allowances: PriceAllowance[]): 
       const place = `${dialogue.id}:${nodeId}`
       const texts = [
         node.text,
-        ...Object.values(node.textByLanguage ?? {}).flatMap((variants) =>
-          Object.values(variants),
-        ),
+        ...Object.values(node.textByLanguage ?? {}).flatMap((variants) => Object.values(variants)),
         ...node.choices.map((choice) => choice.text),
       ]
       const prices = texts.flatMap(amountsIn)

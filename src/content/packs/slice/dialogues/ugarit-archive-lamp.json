@@ -12,11 +12,18 @@
         {
           "text": "Hold the lamp steady.",
           "effects": [
-            { "relationship": { "character": "char.ugarit.yada", "dimension": "trust", "delta": 1 } }
+            {
+              "relationship": {
+                "character": "char.ugarit.yada",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
           ],
           "next": "writes",
           "id": "hold-the-lamp",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You hold the lamp steady."
         },
         {
           "text": "Tell him a copy will not count.",
@@ -33,7 +40,7 @@
       ]
     },
     "writes": {
-      "text": "He writes slowly, the way a man writes when the hand is tired and the words matter. Under the room's line he adds his own name, small, as if it were a note and not a claim. \"There,\" he says. \"Now the room says I was here.\"",
+      "text": "He writes slowly, and takes care. Under the room's line he adds his own name, small. \"There,\" he says. \"Now the room says I was here.\"",
       "beatArt": ["art.ugarit.yada-board"],
       "choices": [
         {
@@ -69,18 +76,25 @@
       ]
     },
     "done": {
-      "text": "He sets the tag on the step to dry. The sealed door does not open. \"Go home,\" he says. \"I will sit with it until the clay hardens.\"",
+      "text": "He sets the tag on the step to dry. The sealed door stays shut. \"Go home,\" he says. \"I will sit with it until the clay hardens.\"",
       "beatArt": ["art.ugarit.night"],
       "choices": [
         {
           "text": "Leave him the lamp.",
           "effects": [
-            { "journal": { "entry": "journal.slice.archive-lamp" } },
-            { "flag": "yada.archive-tag" }
+            {
+              "journal": {
+                "entry": "journal.slice.archive-lamp"
+              }
+            },
+            {
+              "flag": "yada.archive-tag"
+            }
           ],
           "next": "close",
           "id": "leave-him-the-lamp",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You leave him the lamp."
         }
       ]
     },
@@ -91,12 +105,19 @@
         {
           "text": "Go home.",
           "effects": [
-            { "journal": { "entry": "journal.slice.archive-lamp" } },
-            { "flag": "yada.archive-tag" }
+            {
+              "journal": {
+                "entry": "journal.slice.archive-lamp"
+              }
+            },
+            {
+              "flag": "yada.archive-tag"
+            }
           ],
           "next": null,
           "id": "go-home",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You go home."
         }
       ]
     }

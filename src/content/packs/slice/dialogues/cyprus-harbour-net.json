@@ -36,7 +36,7 @@
       ]
     },
     "whose": {
-      "text": "\"A neighbor's,\" she says. \"He is inland. The tide does not care.\" She does not move toward it.",
+      "text": "\"A neighbor's,\" she says. \"He is inland. The tide does not care.\" She stays on the dry sand.",
       "beatArt": ["art.cyprus.shipti"],
       "choices": [
         {
@@ -68,9 +68,18 @@
           "next": "saved",
           "id": "let-the-net-go",
           "effects": [
-            { "relationship": { "character": "char.cyprus.shipti", "dimension": "trust", "delta": 1 } },
             {
-              "learnWork": { "work": "work.cyprus.harbour-work-song", "variant": "yard" }
+              "relationship": {
+                "character": "char.cyprus.shipti",
+                "dimension": "trust",
+                "delta": 1
+              }
+            },
+            {
+              "learnWork": {
+                "work": "work.cyprus.harbour-work-song",
+                "variant": "yard"
+              }
             }
           ],
           "intent": "reveal"
@@ -84,7 +93,13 @@
         {
           "text": "Shrug.",
           "effects": [
-            { "relationship": { "character": "char.cyprus.shipti", "dimension": "trust", "delta": 1 } }
+            {
+              "relationship": {
+                "character": "char.cyprus.shipti",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
           ],
           "next": "saved",
           "id": "shrug",
@@ -99,16 +114,23 @@
         {
           "text": "Step back.",
           "effects": [
-            { "relationship": { "character": "char.cyprus.shipti", "dimension": "trust", "delta": -1 } }
+            {
+              "relationship": {
+                "character": "char.cyprus.shipti",
+                "dimension": "trust",
+                "delta": -1
+              }
+            }
           ],
           "next": "ruined",
           "id": "step-back",
-          "intent": "deflect"
+          "intent": "deflect",
+          "outcome": "You step back."
         }
       ]
     },
     "saved": {
-      "text": "The net comes up the beach in a bundle. Shipti does not thank you. She wrings out one corner and says, \"He will ask who did it. I will say the tide.\"",
+      "text": "The net comes up the beach in a bundle. Shipti looks at the water instead of you. She wrings out one corner and says, \"He will ask who did it. I will say the tide.\"",
       "beatArt": ["art.cyprus.shipti-net-idle"],
       "choices": [
         {
@@ -132,17 +154,22 @@
       ]
     },
     "done": {
-      "text": "The water reaches the stake and goes back. Shipti walks up the beach with the net, and does not look behind her.",
+      "text": "The water reaches the stake and goes back. Shipti walks up the beach with the net, her eyes on the path.",
       "beatArt": ["art.cyprus.night"],
       "choices": [
         {
           "text": "Go back to the inn.",
           "effects": [
-            { "journal": { "entry": "journal.slice.net" } }
+            {
+              "journal": {
+                "entry": "journal.slice.net"
+              }
+            }
           ],
           "next": "close",
           "id": "go-back-to-the",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You go back to the inn."
         }
       ]
     },
@@ -153,11 +180,16 @@
         {
           "text": "Go in.",
           "effects": [
-            { "journal": { "entry": "journal.slice.net" } }
+            {
+              "journal": {
+                "entry": "journal.slice.net"
+              }
+            }
           ],
           "next": null,
           "id": "go-in",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You go in."
         }
       ]
     }

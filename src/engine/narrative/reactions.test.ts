@@ -26,7 +26,13 @@ function context(index: ContentIndex, trust: number): KernelContext {
   const state = newGame({ seed: 'reactions', location: 'dest.ugarit', day: 90 }, index).state
   state.narrative.pending = null
   state.narrative.relationships[AMNIT] = { trust, affection: 0, obligation: 0, respect: 0, fear: 0 }
-  return { state, index, content: createDslContent(index), rng: new RngCursor(state.rng), events: [] }
+  return {
+    state,
+    index,
+    content: createDslContent(index),
+    rng: new RngCursor(state.rng),
+    events: [],
+  }
 }
 
 const arrivalRule = {
@@ -66,8 +72,18 @@ describe('authored reactions', () => {
   it('matches one moment at a time and leaves other moments alone', () => {
     expect(triggerMatches(arrivalRule, { moment: 'player-arrives' })).toBe(true)
     expect(triggerMatches(arrivalRule, { moment: 'promise-broken' })).toBe(false)
-    expect(triggerMatches({ ...arrivalRule, trigger: 'evt.ugarit.market-day' }, { eventId: 'evt.ugarit.market-day' })).toBe(true)
-    expect(triggerMatches({ ...arrivalRule, trigger: 'evt.ugarit.market-day' }, { factId: 'ugarit.gate-count' })).toBe(false)
+    expect(
+      triggerMatches(
+        { ...arrivalRule, trigger: 'evt.ugarit.market-day' },
+        { eventId: 'evt.ugarit.market-day' },
+      ),
+    ).toBe(true)
+    expect(
+      triggerMatches(
+        { ...arrivalRule, trigger: 'evt.ugarit.market-day' },
+        { factId: 'ugarit.gate-count' },
+      ),
+    ).toBe(false)
   })
 
   it('fires a rule when the event it names is applied', () => {
@@ -146,9 +162,9 @@ describe('authored reactions', () => {
     }
 
     const quiet = context(index, 0)
-    expect(runReactions(quiet, { moment: 'player-arrives', character: AMNIT }).map((m) => m.rule.id)).toEqual([
-      'amnit.loyal',
-    ])
+    expect(
+      runReactions(quiet, { moment: 'player-arrives', character: AMNIT }).map((m) => m.rule.id),
+    ).toEqual(['amnit.loyal'])
 
     const famous = context(index, 0)
     famous.state.narrative.characterStates[AMNIT] = {

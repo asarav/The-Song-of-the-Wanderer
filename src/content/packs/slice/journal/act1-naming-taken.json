@@ -1,0 +1,13 @@
+{
+  "id": "journal.act1.naming-taken",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "I answered to his name",
+  "text": "I said, \"I am him,\" in front of the yard, with the bag on my shoulder. Alkmene stood beside me and let it stand. The house keeps its place, and I have a mother in it, and a room, and a betrothed who will look at me across a table for the rest of my life.\n\nThey have put Alkimos's name on a ship's list for the south, with the house's cargo, and they expect the son back. Kleitos was at the gate and said nothing. He will say it one day.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The 'name taken' gate outcome of M9j-T05."
+  },
+  "beatArt": ["art.mycena.gate", "art.mycena.klymenos"]
+}

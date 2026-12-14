@@ -1,0 +1,13 @@
+{
+  "id": "journal.act1.abiram-deferred",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The cedar road",
+  "text": "Abiram waited under a terebinth with a mule and two porters. I stepped around them. The tally is still in my coat, and the road north is still open.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Deferral trace for an M9 situation; plain return address for the player."
+  },
+  "beatArt": ["art.land.levant"]
+}

@@ -1,0 +1,131 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "dlg.pylos.echephron",
+  "speaker": "char.pylos.echephron",
+  "start": "greet",
+  "scene": {
+    "goal": "He writes the bay’s sails into a record that the palace reads each month.",
+    "obstacle": "A ship has been entered twice under two names.",
+    "turn": "He shows the traveler both lines after the landing officer has left and asks which name is real.",
+    "stakes": "Echephron’s place at the record room, and whether the bay record survives the month.",
+    "want": "bay-record"
+  },
+  "nodes": {
+    "greet": {
+      "text": "The landing officer is still at the door, saying the second name belongs to the master’s brother. Echephron lets him finish, closes the door after him, and turns the tablets so their two entries face the room.\n\n“A ship came in from Knossos this morning,” he says. “It is written twice: once under her master’s name, once under the name of a man who did not sail. **The bay record will show two ships** unless I find which name is real. You were at the landing. Tell me what you saw.”",
+      "beatArt": ["art.pylos.archive", "art.pylos.echephron"],
+      "choices": [
+        {
+          "id": "ask-what-is-wrong",
+          "intent": "probe",
+          "text": "Ask which name is false.",
+          "next": "account"
+        },
+        {
+          "id": "offer-a-hand",
+          "intent": "help",
+          "text": "Offer to name the man you saw.",
+          "next": "account"
+        },
+        {
+          "id": "say-you-are-passing",
+          "intent": "deflect",
+          "text": "Say the landing went on without you.",
+          "next": "close"
+        }
+      ]
+    },
+    "account": {
+      "text": "He turns the tablets so the two entries face you. The cargo is the same in both: oil, wool, two jars of perfume. The harbor fee is paid once.\n\n\"The master says the second name is his brother’s,\" Echephron says. \"The brother is not on the landing list. If you were at the bay, tell me which man you saw.\"\n\nHe sets his stylus down and waits.",
+      "choices": [
+        {
+          "id": "name-a-price",
+          "intent": "bargain",
+          "text": "Name the fee for a landing witness.",
+          "effects": [
+            {
+              "flag": "pylos.bay-record.met"
+            },
+            {
+              "relationship": {
+                "character": "char.pylos.echephron",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "He writes the fee on a broken tablet and sets it aside for you."
+        },
+        {
+          "id": "take-the-count",
+          "intent": "help",
+          "text": "Take the tablet and say you will name the man.",
+          "effects": [
+            {
+              "flag": "pylos.bay-record.met"
+            },
+            {
+              "relationship": {
+                "character": "char.pylos.echephron",
+                "dimension": "affection",
+                "delta": 1
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "You take the tablet. He turns it so the two names face you all the way to the door."
+        },
+        {
+          "id": "leave-it",
+          "intent": "refuse",
+          "text": "Leave the tablets on the table.",
+          "next": "close"
+        },
+        {
+          "id": "ask-about-the-bay-record",
+          "intent": "probe",
+          "text": "Ask how often the bay record is read.",
+          "effects": [
+            {
+              "knowledge": {
+                "fact": "pylos.the-bay-record-is-read-monthly",
+                "source": "told",
+                "reliability": 0.8
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "\"The palace reads the bay record at the month’s end,\" he says."
+        }
+      ],
+      "beatArt": ["art.pylos.echephron", "art.pylos.landing", "art.pylos.archive"]
+    },
+    "close": {
+      "text": "Echephron writes one name in the margin and draws a line through the other. \"The record is not the truth,\" he says. \"It is what the palace will read. Say what you saw before the month’s end.\"\n\nHe turns the tablet face down and reaches for the next one.",
+      "choices": [
+        {
+          "id": "go-on",
+          "intent": "reveal",
+          "text": "Go on.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.pylos.archive", "art.pylos.echephron"]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented recurring Echephron at pylos; supports a destination-specific first meeting."
+  },
+  "entries": [
+    {
+      "when": {
+        "flag": "pylos.bay-record.met"
+      },
+      "node": "close"
+    }
+  ]
+}

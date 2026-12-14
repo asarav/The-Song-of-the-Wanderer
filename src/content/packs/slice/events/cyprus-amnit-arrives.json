@@ -10,6 +10,7 @@
   "major": false,
   "once": true,
   "scene": "dlg.cyprus.amnit",
+  "place": "act.cyprus.harbour",
   "effects": [
     { "moveCharacter": { "character": "char.ugarit.amnit", "to": "dest.cyprus" } },
     { "relationship": { "character": "char.ugarit.amnit", "dimension": "trust", "delta": 1 } }

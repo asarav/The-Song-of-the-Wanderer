@@ -9,7 +9,7 @@
 
 import { languageName, type ContentIndex, type RouteDef, type TravelModeDef } from '../content'
 import { difficultyConfig, LANGUAGE_TIERS, type GameState } from '../state'
-import { riskDeltaAt } from '../time'
+import { riskDeltaAt, seasonAt, weatherFor } from '../time'
 
 export interface HazardFactor {
   label: string
@@ -51,7 +51,11 @@ const PRESSURE_LABEL: Record<string, string> = {
   unrest: 'Unrest at the port',
 }
 
-function languageFactor(state: GameState, destinationId: string, index: ContentIndex): HazardFactor | null {
+function languageFactor(
+  state: GameState,
+  destinationId: string,
+  index: ContentIndex,
+): HazardFactor | null {
   const languages = index.destinations.get(destinationId)?.languages ?? []
   if (languages.length === 0) return null
 
@@ -78,12 +82,16 @@ function healthFactor(state: GameState, index: ContentIndex): HazardFactor | nul
   for (const affliction of state.player.afflictions) {
     delta += index.afflictions.get(affliction.id)?.severity === 'grave' ? 5 : 2
   }
-  if (state.player.stamina < 3) delta += 5
+  if (state.player.health < 3) delta += 5
   if (delta === 0) return null
   return { label: 'Health and reserve', delta: Math.min(12, delta) }
 }
 
-function tiesFactor(state: GameState, destinationId: string, index: ContentIndex): HazardFactor | null {
+function tiesFactor(
+  state: GameState,
+  destinationId: string,
+  index: ContentIndex,
+): HazardFactor | null {
   let ties = 0
   for (const [characterId, relationship] of Object.entries(state.narrative.relationships)) {
     if (relationship.trust < 2) continue
@@ -134,10 +142,22 @@ export function assessHazard(
     factors.push({ label: 'The road is marked risky', delta: 5 })
   }
 
-  // The timeline: a hard season and a pressured region are felt on the road.
+  // The timeline: a hard season, the weather and a pressured region are felt on the road.
   const region = index.destinations.get(destinationId)?.region
   const worldRisk = riskDeltaAt(index, state.calendar.day, region)
   if (worldRisk !== 0) factors.push({ label: 'The season and the region', delta: worldRisk })
+  const weather = weatherFor(
+    seasonAt(index, state.calendar.day),
+    state.meta.seed,
+    state.calendar.day,
+    region,
+  )
+  if (weather?.riskDelta) {
+    factors.push({
+      label: `Weather: ${weather.id.replace(/-/g, ' ')}`,
+      delta: weather.riskDelta,
+    })
+  }
 
   const pressures = state.world.destinationStates[destinationId] ?? []
   for (const pressure of pressures) {

@@ -1,0 +1,30 @@
+.facts {
+  display: grid;
+  gap: 1rem;
+  margin: 1.75rem 0;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.facts div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.facts dt {
+  flex: 0 0 8rem;
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  padding-top: 0.28rem;
+}
+
+.facts dd {
+  flex: 1 1 14rem;
+  margin: 0;
+  line-height: 1.55;
+}

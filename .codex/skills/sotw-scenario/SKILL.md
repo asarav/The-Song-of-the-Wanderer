@@ -70,14 +70,14 @@ This skill is the working procedure.
 
 ## Common mistakes
 
-| Symptom | Fix |
-|---|---|
+| Symptom                             | Fix                                           |
+| ----------------------------------- | --------------------------------------------- |
 | Scenario passes only on one machine | Remove time, locale, or filesystem dependence |
-| Seed changed to hide a failure | Restore the seed and fix the cause |
-| Scenario too broad | Split it into smaller assertions |
-| No scenario for a fixed bug | Add one before closing the task |
-| Scenario asserts prose | Assert IDs, states, flags, and events instead |
-| Scenario depends on a save file | Use a fixture save or a start state |
+| Seed changed to hide a failure      | Restore the seed and fix the cause            |
+| Scenario too broad                  | Split it into smaller assertions              |
+| No scenario for a fixed bug         | Add one before closing the task               |
+| Scenario asserts prose              | Assert IDs, states, flags, and events instead |
+| Scenario depends on a save file     | Use a fixture save or a start state           |
 
 ## Checklist
 

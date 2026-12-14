@@ -1,0 +1,205 @@
+{
+  "id": "dlg.act1.dying-man",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "start": "rock",
+  "scene": {
+    "goal": "Decide whether to take a dying stranger's bag home.",
+    "obstacle": "He has no payment to offer, and no time to persuade.",
+    "turn": "The bag becomes a promise the traveller chooses to keep.",
+    "stakes": "A dead man's household, and whether a stranger's word means anything."
+  },
+  "nodes": {
+    "rock": {
+      "text": "The road out of town narrows between a wall and a shoulder of rock, and a voice comes from the shade on the far side of it — a man praying out loud to be saved, who stops when he hears footsteps.\n\nHe lies with his back against the stone and a rope-tied bag beside him. His hands are split across the palms, and one leg is wet to the knee. The cistern is a little further down the road, where the town keeps it.",
+      "beatArt": ["art.travel.harbor-prayer", "art.travel.passenger"],
+      "choices": [
+        {
+          "id": "go-to-him",
+          "intent": "help",
+          "text": "Go to him.",
+          "next": "meet",
+          "outcome": "You kneel beside a stranger who is dying."
+        },
+        {
+          "id": "call-from-the-path",
+          "intent": "probe",
+          "text": "Ask what he wants from the path.",
+          "next": "meet",
+          "outcome": "He answers with the breath he has left."
+        }
+      ]
+    },
+    "meet": {
+      "text": "His name is Alkimos, he says, and he comes from Mycenae, below the wall; he talks because dying men talk, and he has been saving the words.\n\n\"My mother is called Alkmene. She will not cry in front of you, so do not think she is hard.\" He stops to breathe. \"My grandmother is dying and must not be told. She will ask for me; tell her I am coming.\"",
+      "beatArt": ["art.travel.passenger", "art.travel.words"],
+      "choices": [
+        {
+          "id": "who-else",
+          "intent": "probe",
+          "text": "Ask who else is in the house.",
+          "next": "names"
+        },
+        {
+          "id": "take-the-bag",
+          "intent": "help",
+          "text": "Ask what is in the bag.",
+          "next": "promise"
+        }
+      ]
+    },
+    "names": {
+      "text": "\"There is a girl, Iphigenia. Her father will not send her into a house with no son.\" His hand moves toward the bag and stops.\n\n\"My friend Kleitos keeps the gate. He will not believe you. Let him not believe you.\"",
+      "beatArt": ["art.travel.words", "art.travel.passenger"],
+      "choices": [
+        {
+          "id": "take-the-bag-up",
+          "intent": "help",
+          "text": "Take the bag and say you will carry it.",
+          "next": "promise"
+        },
+        {
+          "id": "he-should-tell-someone-else",
+          "intent": "refuse",
+          "text": "Tell him a stranger's word will not carry that far.",
+          "next": "refused"
+        }
+      ]
+    },
+    "promise": {
+      "text": "\"Take the bag to my mother's house. The lowest gate; the house below it, with the olive press in the yard.\" He says the way twice, and the second time he is slower.\n\nHe asks for water. You hold the skin to his mouth and give him what it holds. \"That is enough,\" he says, and after that he stops talking.",
+      "beatArt": ["art.travel.passenger", "art.land.reeds"],
+      "choices": [
+        {
+          "id": "carry-it-home",
+          "intent": "help",
+          "text": "Take the bag and promise to carry it.",
+          "next": "dies",
+          "outcome": "A promise with no witness but the man who dies.",
+          "effects": [
+            {
+              "flag": "carries.alkimos-bag"
+            }
+          ]
+        }
+      ]
+    },
+    "dies": {
+      "text": "He dies before the light goes. You put the bag on your shoulder and close his eyes with your thumb.\n\nOn the road behind you the rocks keep the day's heat. The bag is lighter than it should be, and the knot in the rope is not one you tied.",
+      "beatArt": ["art.travel.passenger", "art.land.levant"],
+      "choices": [
+        {
+          "id": "go-on-toward-mycenae",
+          "intent": "reveal",
+          "text": "Walk on into town.",
+          "next": null,
+          "outcome": "You carry a dead man's bag back toward the gate you came through.",
+          "effects": [
+            {
+              "schedule": {
+                "event": "evt.act1.bag",
+                "inDays": 0
+              }
+            }
+          ]
+        }
+      ],
+      "ending": true
+    },
+    "refused": {
+      "text": "You tell him a stranger’s word will not carry that far, and that the house will find someone at the gate. He nods, and takes the rebuke without argument.\n\nThen he pushes the bag across the ground with two fingers, and says the way again, slower, and waits with his hand on it.",
+      "beatArt": ["art.land.reeds", "art.travel.empty-sea"],
+      "choices": [
+        {
+          "id": "take-the-bag-without-the-promise",
+          "intent": "cost",
+          "text": "Take the bag as far as the gate, and promise nothing.",
+          "effects": [
+            {
+              "flag": "act1.bag.refused"
+            },
+            {
+              "flag": "carries.alkimos-bag"
+            },
+            {
+              "journal": {
+                "entry": "journal.act1.bag"
+              }
+            },
+            {
+              "advanceTime": {
+                "days": 2
+              }
+            },
+            {
+              "schedule": {
+                "event": "evt.act1.bag",
+                "inDays": 0
+              }
+            }
+          ],
+          "next": "carried-refused",
+          "outcome": "You lift the bag and leave him the water skin."
+        },
+        {
+          "id": "leave-him-to-the-road",
+          "intent": "refuse",
+          "text": "Leave him and the bag on the road.",
+          "effects": [
+            {
+              "journal": {
+                "entry": "journal.act1.dying-man-left"
+              }
+            }
+          ],
+          "next": "left",
+          "outcome": "You walk on with your eyes on the road ahead."
+        }
+      ],
+      "ending": true
+    },
+    "carried-refused": {
+      "text": "The bag is heavier than it looks, and the road is the road. Behind you he says nothing, and after a while the reeds take the sound of him out of hearing.\n\nAt the gate the guard asks whose bag it is. You tell him it belongs to a man who could not walk, and the guard writes that down.",
+      "ending": true,
+      "choices": [
+        {
+          "id": "go-on-to-the-house",
+          "intent": "help",
+          "text": "Go on to the house below the wall.",
+          "next": null
+        },
+        {
+          "id": "ask-the-guard-to-send-water",
+          "intent": "help",
+          "text": "Ask the guard to send water back down the road.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.act1.bag-carried", "art.act1.gate-guard-bag"]
+    },
+    "left": {
+      "text": "You walk on with empty hands. The road bends, the reeds close over the place where he was lying, and the afternoon goes on being an afternoon.\n\nYou never learn whether anyone found him.",
+      "ending": true,
+      "choices": [
+        {
+          "id": "walk-on-faster",
+          "intent": "deflect",
+          "text": "Walk on faster.",
+          "next": null
+        },
+        {
+          "id": "go-back-and-look",
+          "intent": "help",
+          "text": "Go back and look.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.act1.road-empty-hands", "art.act1.road-unfound"]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["docs/design/threads-and-climaxes.md §4", "docs/design/dossiers/mycena.md §4"],
+    "notes": "The Act I main thread's inciting scene (M9j-T01). The man, his household and the errand are invented at a documented citadel; no dated event is claimed."
+  }
+}

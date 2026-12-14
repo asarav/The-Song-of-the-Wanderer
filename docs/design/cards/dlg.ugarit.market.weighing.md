@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.ugarit.market.weighing
+dialogue: { { dialogue } }
 ---
 
 # dlg.ugarit.market.weighing — conversation card

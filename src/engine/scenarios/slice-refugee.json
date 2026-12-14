@@ -13,16 +13,17 @@
         "tier": "basic"
       }
     },
-    "knownDestinations": [
-      "dest.ugarit"
-    ],
+    "knownDestinations": ["dest.ugarit"],
     "knownRoutes": [],
     "inventory": [
       {
         "item": "good.olive-oil",
         "quantity": 2
       }
-    ]
+    ],
+    "flags": {
+      "act1.seen.dying-man": true
+    }
   },
   "commands": [
     {
@@ -64,6 +65,10 @@
       "choiceId": "tomorrow-then",
       "dialogue": "dlg.ugarit.sibtu.ask",
       "node": "need"
+    },
+    {
+      "type": "advanceTime",
+      "days": 1
     },
     {
       "type": "advanceTime",

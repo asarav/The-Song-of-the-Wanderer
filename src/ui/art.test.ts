@@ -5,14 +5,14 @@
  * as a silent blank space.
  */
 
-import { existsSync } from 'node:fs'
-import { join } from 'node:path'
+import { existsSync, readdirSync } from 'node:fs'
+import { basename, join } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
 import { loadContentIndex } from '@store/content'
 import { ART, artFor } from './art'
-import { MENU_LANDS, PROLOGUE_BEATS, WORLD_WONDERS } from './title'
+import { MENU_LANDS, PROLOGUE_BEATS, TITLE_SCENES, WORLD_WONDERS } from './title'
 
 const index = loadContentIndex()
 const base = import.meta.env.BASE_URL
@@ -22,7 +22,7 @@ function publicPath(src: string): string {
   return join(process.cwd(), 'public', relative)
 }
 
-const referenced: { kind: string; id: string; art?: string }[] = [
+const referenced: { kind: string; id: string; art?: string | undefined }[] = [
   ...[...index.destinations.values()].map((destination) => ({
     kind: 'destination',
     id: destination.id,
@@ -96,9 +96,19 @@ const authoredBeatArt = [
   ...[...index.ambient.values()].flatMap((entry) => entry.beatArt ?? []),
 ]
 
+/** A conflict may name a plate per variant and per phase, and a person's portrait. */
+const conflictArt = [...index.conflicts.values()].flatMap((definition) =>
+  [
+    definition.fightArt,
+    definition.aftermathArt,
+    definition.enemy.portrait,
+    ...definition.variants.flatMap((entry) => [entry.art, entry.fightArt, entry.aftermathArt]),
+  ].filter((id): id is string => Boolean(id)),
+)
+
 describe('art catalog', () => {
   it('covers every place, person and beat the slice shows', () => {
-    expect(referenced.length).toBe(89)
+    expect(referenced.length).toBe(148)
   })
 
   it('illustrates the menu and every prologue beat', () => {
@@ -116,6 +126,14 @@ describe('art catalog', () => {
   it('resolves nothing for an unknown or absent ID', () => {
     expect(artFor('art.nowhere')).toBeNull()
     expect(artFor(undefined)).toBeNull()
+  })
+
+  it('serves every catalog file and leaves no orphan plate in public/art', () => {
+    const served = new Set(Object.values(ART).map((asset) => basename(publicPath(asset.src))))
+    const present = readdirSync(join(process.cwd(), 'public', 'art')).filter((file) =>
+      file.endsWith('.jpg'),
+    )
+    expect([...present].sort()).toEqual([...served].sort())
   })
 
   it.each(Object.values(ART))('serves $id from a real file', (asset) => {
@@ -137,10 +155,21 @@ describe('art catalog', () => {
       ...referenced.map((entry) => entry.art),
       ...marketArt.map((entry) => entry.art),
       ...menuArt,
+      ...TITLE_SCENES,
       ...authoredBeatArt,
+      ...conflictArt,
     ])
     const orphans = Object.keys(ART).filter((id) => !used.has(id))
     expect(orphans).toEqual([])
+  })
+
+  it('resolves every conflict plate and portrait', () => {
+    for (const id of conflictArt) expect(artFor(id), `${id} has no picture`).not.toBeNull()
+    for (const definition of index.conflicts.values()) {
+      if (definition.enemy.portrait) {
+        expect(ART[definition.enemy.portrait]?.kind, `${definition.id} portrait`).toBe('portrait')
+      }
+    }
   })
 
   it('gives every illustrated beat its own picture', () => {
@@ -172,6 +201,25 @@ describe('art catalog', () => {
     for (const [dialogue, node, art] of beats) {
       expect(index.dialogues.get(dialogue)?.nodes[node]?.art, `${dialogue}:${node}`).toBe(art)
     }
+  })
+
+  it('gives every character a portrait and a written appearance brief', () => {
+    const appearances = [...index.characters.values()].map((character) => character.appearance)
+    for (const character of index.characters.values()) {
+      expect(character.art, `${character.id} has no art`).toBeTruthy()
+      expect(ART[character.art!]?.kind, `${character.id} does not use a portrait`).toBe('portrait')
+      expect(character.appearance, `${character.id} has no appearance brief`).toBeTruthy()
+      expect(
+        character.appearance!.length,
+        `${character.id} appearance is too thin`,
+      ).toBeGreaterThan(60)
+      expect(character.appearance, `${character.id} still has the placeholder brief`).not.toMatch(
+        /road dust/,
+      )
+    }
+    expect(new Set(appearances).size, 'two characters share an appearance brief').toBe(
+      appearances.length,
+    )
   })
 
   it('never puts one picture in two places on the same screen', () => {

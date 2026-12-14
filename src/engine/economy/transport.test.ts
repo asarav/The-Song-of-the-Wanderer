@@ -1,9 +1,15 @@
 import { describe, expect, it } from 'vitest'
 
-import type { RouteServiceDef } from '../content'
+import type { RouteServiceDef, TravelModeDef } from '../content'
 import { createInitialState, type GameState } from '../state'
 import { testContent } from '../testing'
-import { deriveService, deriveServices, nextDeparture, serviceFare } from './transport'
+import {
+  caravanAllowedAt,
+  deriveService,
+  deriveServices,
+  nextDeparture,
+  serviceFare,
+} from './transport'
 
 const index = testContent()
 const found = index.routes.get('route.ugarit-cyprus')
@@ -31,6 +37,43 @@ function state(day = 0): GameState {
     knownRoutes: [route.id],
     knownDestinations: ['dest.ugarit', 'dest.cyprus'],
   })
+}
+
+function caravanFixture(
+  size: 'large' | 'small',
+  serviceOverrides: Partial<RouteServiceDef> = {},
+): { index: ReturnType<typeof testContent>; route: typeof route } {
+  const local = testContent()
+  const destination = local.destinations.get('dest.ugarit')
+  const base = local.routes.get('route.ugarit-cyprus')
+  if (!destination || !base) throw new Error('test content missing')
+  local.destinations.set(destination.id, { ...destination, size })
+  const caravanMode = {
+    ...mode!,
+    id: 'mode.caravan',
+    name: 'Caravan',
+    days: 8,
+    baseCost: 3,
+    capacity: 8,
+    description: 'A test caravan.',
+  } satisfies TravelModeDef
+  const caravan: RouteServiceDef = {
+    ...ferry,
+    id: 'service.test-caravan',
+    name: 'The inland caravan',
+    mode: 'mode.caravan',
+    capacity: 8,
+    every: 5,
+    offset: 1,
+    ...serviceOverrides,
+  }
+  const landRoute = {
+    ...base,
+    kind: 'road' as const,
+    modes: [...base.modes, caravanMode],
+    services: [caravan],
+  }
+  return { index: local, route: landRoute }
 }
 
 describe('nextDeparture', () => {
@@ -116,6 +159,58 @@ describe('service view', () => {
       suspicion: 0,
     }
     expect(deriveService(trusted, route, gated, index).available).toBe(true)
+  })
+
+  it('keeps a resident caravan at a large settlement and hides it at a small one', () => {
+    const large = caravanFixture('large')
+    expect(deriveServices(state(), large.route, large.index).map((entry) => entry.id)).toContain(
+      'service.test-caravan',
+    )
+
+    const small = caravanFixture('small')
+    expect(deriveServices(state(), small.route, small.index)).toEqual([])
+    expect(caravanAllowedAt(state(), small.route, small.index)).toBe(false)
+  })
+
+  it('offers a passing caravan at a small settlement only while it is there', () => {
+    const passing = caravanFixture('small', { passing: true, origin: 'dest.ugarit' })
+    expect(deriveServices(state(), passing.route, passing.index)).toMatchObject([
+      { id: 'service.test-caravan', passing: true },
+    ])
+    expect(caravanAllowedAt(state(), passing.route, passing.index)).toBe(true)
+
+    const elsewhere = caravanFixture('small', {
+      passing: true,
+      origin: 'dest.cyprus',
+    })
+    expect(deriveServices(state(), elsewhere.route, elsewhere.index)).toEqual([])
+
+    const away = caravanFixture('small', {
+      passing: true,
+      origin: 'dest.ugarit',
+      availableWhen: { flag: 'merchant.present' },
+      unavailableNote: 'The merchant has moved on.',
+    })
+    expect(deriveServices(state(), away.route, away.index)).toEqual([])
+    expect(caravanAllowedAt(state(), away.route, away.index)).toBe(false)
+
+    const present = state()
+    present.player.flags['merchant.present'] = true
+    expect(deriveServices(present, away.route, away.index)).toMatchObject([
+      { id: 'service.test-caravan', available: true },
+    ])
+  })
+
+  it('keeps a ship service at a small harbor', () => {
+    const local = testContent()
+    const destination = local.destinations.get('dest.ugarit')
+    const base = local.routes.get('route.ugarit-cyprus')
+    if (!destination || !base) throw new Error('test content missing')
+    local.destinations.set(destination.id, { ...destination, size: 'small', kind: 'village' })
+
+    expect(deriveServices(state(), { ...base, services: [ferry] }, local)).toMatchObject([
+      { id: 'service.test-ferry', mode: 'mode.coastal' },
+    ])
   })
 
   it('reads a land caravan through the same service model', () => {

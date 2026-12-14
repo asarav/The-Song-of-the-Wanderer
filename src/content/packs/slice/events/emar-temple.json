@@ -4,11 +4,9 @@
   "contentVersion": 1,
   "kind": "storylet",
   "title": "Temple",
-  "description": "At the temple door a woman is pouring out the last of a jar. She does it carefully, as if the amount mattered, and does not look up.",
+  "description": "At the temple door a woman is pouring out the last of a jar. She does it carefully, eyes on the jar.",
   "scope": {
-    "destinations": [
-      "dest.emar"
-    ]
+    "destinations": ["dest.emar"]
   },
   "conditions": {
     "all": [
@@ -23,9 +21,7 @@
   "major": false,
   "cooldownDays": 5,
   "pool": "temple",
-  "tags": [
-    "temple"
-  ],
+  "tags": ["temple"],
   "effects": [
     {
       "flag": "emar.seen.temple"
@@ -33,9 +29,7 @@
   ],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Emar tablets and Late Bronze Age Euphrates trade, general"
-    ],
+    "sources": ["Emar tablets and Late Bronze Age Euphrates trade, general"],
     "notes": "Daily detail and people are invented; the setting is documented."
   }
 }

@@ -13,8 +13,8 @@
 - [x] Retrieval and automation: `task:brief`, `ask`, `entity`, `flag`, `impact`,
       `content:workbench`, `scene:preview`, `manuscript`, `coverage:choices`, `affected`,
       `docs:sync`, `new:dialogue`, `art:ledger`, `task:finish`.
-**Depends on:** M4 (closed on design-owner evidence)
-**Goal:** fix the three weaknesses Gate A found, then open M5.
+      **Depends on:** M4 (closed on design-owner evidence)
+      **Goal:** fix the three weaknesses Gate A found, then open M5.
 
 **Blocks:** M5–M8. Do not start Wave 1 until this milestone's definition of done is met.
 
@@ -29,8 +29,8 @@ comes before the world, so these are fixed while the slice is still small.
 
 - New destinations, routes, goods or systems.
 - M5 world-model work, arcs, directors or off-screen simulation.
-- A new art or audio pipeline. The short audio loops are a known M18 problem; do not
-  re-record the beds here.
+- A new art or audio pipeline. The short audio loops were a known M18 problem and were
+  replaced by the 2026-12-07 audio pass; do not re-record the beds here.
 - Retuning prices or thresholds without observed evidence.
 
 ## Tasks

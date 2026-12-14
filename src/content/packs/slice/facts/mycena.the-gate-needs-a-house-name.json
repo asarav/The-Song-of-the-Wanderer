@@ -1,0 +1,14 @@
+{
+  "id": "mycena.the-gate-needs-a-house-name",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.mycena",
+  "predicate": "the-gate-needs-a-house-name",
+  "value": true,
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "A stranger at the Lion Gate needs a house name before the gate will vouch for them."
+  }
+}

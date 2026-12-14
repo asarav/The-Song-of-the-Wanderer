@@ -34,7 +34,14 @@ const CONTENT = 'src/content/packs'
 /** Canon documents that are data rather than prose, so they cannot carry front matter. */
 const CANON_JSON = ['cast.json', 'canon/facts.json']
 /** Folders whose documents are produced by a tool or are themselves working material. */
-const EXEMPT = [/^generated\//, /^briefs\//, /^cards\//, /^stories\//, /^bench\//, /^canon\/README\.md$/]
+const EXEMPT = [
+  /^generated\//,
+  /^briefs\//,
+  /^cards\//,
+  /^stories\//,
+  /^bench\//,
+  /^canon\/README\.md$/,
+]
 
 /**
  * Canon data, not just canon presence. A registered JSON file that does not parse, or a
@@ -134,14 +141,17 @@ export function checkCanon(snapshot: CanonSnapshot): string[] {
 
   const listed = (path: string): boolean => {
     const folder = path.includes('/') ? path.slice(0, path.lastIndexOf('/') + 1) : null
-    return snapshot.register!.includes(path) || (folder !== null && snapshot.register!.includes(folder))
+    return (
+      snapshot.register!.includes(path) || (folder !== null && snapshot.register!.includes(folder))
+    )
   }
 
   for (const path of canon) {
     if (!listed(path)) problems.push(`canon document ${path} is not listed in the register`)
   }
   for (const path of snapshot.canonJson ?? []) {
-    if (!snapshot.register.includes(path)) problems.push(`canon data ${path} is not listed in the register`)
+    if (!snapshot.register.includes(path))
+      problems.push(`canon data ${path} is not listed in the register`)
   }
 
   if (snapshot.content) {
@@ -185,7 +195,8 @@ async function walkContent(): Promise<Map<string, string>> {
     for (const entry of await readdir(dir, { withFileTypes: true })) {
       const path = join(dir, entry.name)
       if (entry.isDirectory()) await walkPack(path)
-      else if (entry.name.endsWith('.json')) text.set(path.replaceAll('\\', '/'), await readFile(path, 'utf8'))
+      else if (entry.name.endsWith('.json'))
+        text.set(path.replaceAll('\\', '/'), await readFile(path, 'utf8'))
     }
   }
   if (existsSync(CONTENT)) await walkPack(CONTENT)

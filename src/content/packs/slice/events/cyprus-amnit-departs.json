@@ -5,9 +5,7 @@
   "kind": "local",
   "title": "Amnit takes the morning boat",
   "scope": {
-    "destinations": [
-      "dest.cyprus"
-    ]
+    "destinations": ["dest.cyprus"]
   },
   "conditions": {
     "all": [
@@ -41,6 +39,6 @@
   "provenance": {
     "confidence": "fictional",
     "sources": [],
-    "notes": "Amnit finishes her business and leaves on her own schedule, whether or not the traveller is watching."
+    "notes": "Amnit finishes her business and leaves on her own schedule, whether or not the traveler is watching."
   }
 }

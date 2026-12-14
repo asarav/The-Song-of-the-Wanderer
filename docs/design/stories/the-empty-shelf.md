@@ -20,6 +20,10 @@ he already suspects. Then he opens the basket from the north, where the text his
 teacher promised him should be, and finds only the dead man's tag. That night he copies
 the room's catalogue line onto a blank tag and writes his own name under it.
 
+## Human want and values
+
+Yada wants to know whether his teaching still counts for anything, and he will not ask the steward to his face. The value is a life's work recognised by the people who inherited it.
+
 ## Reader
 
 Assume no knowledge of clay tablets, archive baskets, clay tags or stewards. The story

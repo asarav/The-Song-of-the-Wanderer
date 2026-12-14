@@ -3,7 +3,7 @@
 **Wave 1.5 · Complete (2026-11-30) · follows M7-T10 and precedes M8.**
 
 Spec §5.7 gives the player one thing the society milestone did not schedule: the player
-shapes *how the protagonist understands their own nature*. They may embrace a divine
+shapes _how the protagonist understands their own nature_. They may embrace a divine
 reading, reject it, investigate it, or remain undecided. The choice must alter
 relationships and ending possibilities without any scene, codex entry or ending stating
 what the protagonist is.
@@ -98,6 +98,6 @@ divinity and a confirmed denial. Exercised by `slice-stance.test.ts` (4/4) and
 ## Sequencing
 
 M7b needs T03's powers and cults, T04's registers, and M6's recurring cast, so it follows
-M7-T10. It does **not** wait for M15–M17; the ending *conditions* read the stance later, and
+M7-T10. It does **not** wait for M15–M17; the ending _conditions_ read the stance later, and
 the milestone leaves the ending prose to those waves. M8's authoring tools may consume this
 shape but do not block it.

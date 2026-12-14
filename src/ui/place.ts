@@ -4,13 +4,17 @@ import type { PlaceAction } from '@engine/content'
 import type { GateView } from '@engine/society'
 
 export interface PlaceActionView {
-  screen: 'market' | 'routes'
+  kind: 'trade' | 'road'
   label: string
 }
 
+/**
+ * What a building affords, as a thing the map can do in place. Neither answer is a
+ * screen: the market opens as a sheet inside the cockpit and a road opens on the map.
+ */
 export function placeActionFor(action: PlaceAction): PlaceActionView {
-  if (action === 'trade') return { screen: 'market', label: 'Trade at the market' }
-  return { screen: 'routes', label: 'Arrange passage' }
+  if (action === 'trade') return { kind: 'trade', label: 'Trade at the market' }
+  return { kind: 'road', label: 'See the roads you know' }
 }
 
 export interface ShutGateNote {

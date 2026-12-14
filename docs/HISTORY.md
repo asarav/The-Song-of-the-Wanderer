@@ -7,13 +7,13 @@ classify, source, and review historical content.
 
 Every historically significant entity carries exactly one:
 
-| Category | Meaning | In-game treatment |
-|---|---|---|
-| `documented` | Directly attested by contemporary texts, inscriptions, archaeology, or secure records | May be stated plainly; cite the source in the dossier |
-| `strongly-supported` | Scholarly reconstruction supported by multiple independent lines of evidence | State with appropriate hedging ("most scholars", "the evidence suggests") |
-| `plausible` | Consistent with the evidence but not demonstrated | Present as ordinary fictional texture, not as fact; codex must not assert it |
-| `fictional` | Invented characters, dialogue, events, connective story | Free to write, but no false citation and no fake quotation |
-| `unresolved` | Deliberately ambiguous (protagonist, Punt's location, some migrations) | Preserve ambiguity; multiple in-world interpretations, no codex verdict |
+| Category             | Meaning                                                                               | In-game treatment                                                            |
+| -------------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `documented`         | Directly attested by contemporary texts, inscriptions, archaeology, or secure records | May be stated plainly; cite the source in the dossier                        |
+| `strongly-supported` | Scholarly reconstruction supported by multiple independent lines of evidence          | State with appropriate hedging ("most scholars", "the evidence suggests")    |
+| `plausible`          | Consistent with the evidence but not demonstrated                                     | Present as ordinary fictional texture, not as fact; codex must not assert it |
+| `fictional`          | Invented characters, dialogue, events, connective story                               | Free to write, but no false citation and no fake quotation                   |
+| `unresolved`         | Deliberately ambiguous (protagonist, Punt's location, some migrations)                | Preserve ambiguity; multiple in-world interpretations, no codex verdict      |
 
 Notes:
 
@@ -80,6 +80,7 @@ The dossier is the review artifact. If it is not there, the content is not ready
 ## 5. Region-specific pitfalls
 
 **Eastern Mediterranean / Ugarit**
+
 - Ugarit's destruction is not explained by a single cause. Do not stage one villain.
 - Distinguish the city, its port (Ras Shamra / Minet el-Beida), and the kingdom's
   wider territory.
@@ -87,27 +88,32 @@ The dossier is the review artifact. If it is not there, the content is not ready
   "the palace" as the whole state.
 
 **Cyprus**
+
 - Copper is central, but do not reduce the island to a mine. It is a network of
   polities and communities with Aegean, Anatolian, and Levantine ties.
 - "Alashiya" in texts is not automatically the whole island in every period.
 
 **Egypt and Nubia**
+
 - Distinguish Kerma-period political formations from later Napatan and Meroitic states.
   Do not project later Kush backward (spec §4.2E).
 - Egyptian imperial presence is uneven in time and place; local elites negotiated.
 
 **Punt and the Red Sea**
+
 - Punt's location is unresolved. Never fix it on the map with a certainty the evidence
   does not support. Use `unresolved`.
 - Red Sea exchange is long-running and multi-directional; avoid a single expedition
   narrative as the whole story.
 
 **Mesopotamia and Iran**
+
 - There is no unified Iranian empire at this date. Write a patchwork of regions,
   settlements, and pastoral communities.
 - Babylonian and Assyrian political fortunes differ; do not collapse them.
 
 **South Asia**
+
 - The Mature Harappan urban system had already declined. Do not write "the Indus
   civilization" as a contemporary unified state.
 - Painted Gray Ware, early Vedic traditions, and archaeological cultures are not
@@ -115,6 +121,7 @@ The dossier is the review artifact. If it is not there, the content is not ready
 - Do not project later religious forms backward as fixed canon.
 
 **China**
+
 - Center the Late Shang world on Anyang/Yinxu, with oracle-bone divination, bronze
   production, royal warfare, and court politics.
 - Distinguish contemporary Shang evidence from later Zhou accounts of the conquest.

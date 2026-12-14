@@ -26,14 +26,25 @@ simulation rule and no save field.
   material, not evidence for how a Bronze Age place sounded.
 - **Generate original music and one-shots.** The title and temple cues and the trade,
   travel, gate and smithy effects are original procedural synthesis, dedicated to CC0.
-  The music is a modal sketch, not a reconstruction of a surviving melody, and no invented
-  language is sung.
+  The original music was a modal sketch, not a reconstruction of a surviving melody, and
+  no invented language was sung; the 2026-12-07 pass replaces it with the longer cues
+  recorded in the amendment below.
 - **Keep selection presentation-only.** `gameAudioFor` chooses a looping bed from the
   screen, destination, place and night state; `sfxForCommand` maps accepted trade and
   travel commands to a one-shot. No audio ID enters `GameState`, a save, or the reducer.
 - **Make silence safe.** The UI keeps a persistent **Sound on/off** preference on the
   device, attempts playback only after the browser permits it, and never blocks a screen
   or command on audio.
+
+## 2026-12-07 amendment
+
+The original exploratory pass shipped ten 32–36 second beds and two 36–40 second modal
+sketches. The 2026-12-07 audio pass keeps this ADR's selection, licensing and
+presentation-only decisions but replaces those files: the beds are now 140–180 second
+layered mixes, and the title and temple cues are 168 and 150 second original melodies for
+lyre, end-blown pipe, frame drum and drone. `audio:check` now rejects a looping bed under
+90 seconds. The music remains period-informed atmosphere, not a reconstruction of a
+surviving melody.
 
 ## Consequences
 

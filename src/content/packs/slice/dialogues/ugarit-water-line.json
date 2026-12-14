@@ -20,14 +20,29 @@
           "intent": "help",
           "text": "Let the woman with the empty jar go ahead.",
           "next": "settled",
-          "effects": [{ "relationship": { "character": "char.ugarit.sibtu", "delta": 1 } }]
+          "effects": [
+            {
+              "relationship": {
+                "character": "char.ugarit.sibtu",
+                "delta": 1
+              }
+            }
+          ]
         },
         {
           "id": "keep-place",
           "intent": "refuse",
           "text": "Keep your place. The morning is yours too.",
           "next": "settled",
-          "effects": [{ "relationship": { "character": "char.ugarit.sibtu", "delta": -1 } }]
+          "effects": [
+            {
+              "relationship": {
+                "character": "char.ugarit.sibtu",
+                "delta": -1
+              }
+            }
+          ],
+          "outcome": "You keep your place. The morning is yours too."
         },
         {
           "id": "ask-keeper",
@@ -50,7 +65,7 @@
       ]
     },
     "settled": {
-      "text": "The line moves. Sibtu fills her jar, gives the child a drink first, and does not say whether she thinks you did well. The water is cold and tastes of stone.",
+      "text": "The line moves. Sibtu fills her jar, gives the child a drink first, and keeps her opinion to herself. The water is cold and tastes of stone.",
       "beatArt": ["art.ugarit.workshops"],
       "choices": [
         {
@@ -59,7 +74,8 @@
           "text": "Go on about the day.",
           "next": null
         }
-      ]
+      ],
+      "ending": true
     }
   },
   "provenance": {

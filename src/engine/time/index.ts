@@ -3,3 +3,4 @@
 export * from './calendar'
 export * from './advance'
 export * from './timeline'
+export * from './weather'

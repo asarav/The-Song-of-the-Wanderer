@@ -61,7 +61,11 @@ export function extractLocale(index: ContentIndex): Record<string, string> {
       for (const [choiceIndex, choice] of node.choices.entries()) {
         const choiceKey = choice.id ?? String(choiceIndex)
         text(choice.text, `dialogue.${entity.id}.${nodeId}.${choiceKey}.text`, out)
-        text(choice.unavailableNote, `dialogue.${entity.id}.${nodeId}.${choiceKey}.unavailable`, out)
+        text(
+          choice.unavailableNote,
+          `dialogue.${entity.id}.${nodeId}.${choiceKey}.unavailable`,
+          out,
+        )
       }
     }
   }
@@ -72,7 +76,11 @@ export function extractLocale(index: ContentIndex): Record<string, string> {
       text(role, `character.${entity.id}.role.${indexInList}`, out)
     }
     for (const [indexInList, want] of (entity.wants ?? []).entries()) {
-      text(typeof want === 'string' ? want : want.text, `character.${entity.id}.want.${indexInList}`, out)
+      text(
+        typeof want === 'string' ? want : want.text,
+        `character.${entity.id}.want.${indexInList}`,
+        out,
+      )
     }
     for (const [indexInList, fear] of (entity.fears ?? []).entries()) {
       text(fear, `character.${entity.id}.fear.${indexInList}`, out)
@@ -144,6 +152,50 @@ export function extractLocale(index: ContentIndex): Record<string, string> {
     text(base.description, `contract.${entity.id}.description`, out)
   }
 
+  for (const entity of index.wilds.values()) {
+    text(entity.title, `wild.${entity.id}.title`, out)
+    for (const variant of entity.variants) {
+      text(variant.title, `wild.${entity.id}.variant.${variant.id}.title`, out)
+      text(variant.text, `wild.${entity.id}.variant.${variant.id}.text`, out)
+    }
+  }
+
+  for (const entity of index.honors.values()) {
+    text(entity.title, `honor.${entity.id}.title`, out)
+    text(entity.text, `honor.${entity.id}.text`, out)
+    if (entity.kind === 'gate') {
+      for (const escape of entity.escapes) {
+        text(escape.title, `honor.${entity.id}.escape.${escape.id}.title`, out)
+        text(escape.text, `honor.${entity.id}.escape.${escape.id}.text`, out)
+      }
+    }
+  }
+
+  for (const entity of index.epiloguePowers.values()) {
+    text(entity.title, `power.${entity.id}.title`, out)
+    text(entity.text, `power.${entity.id}.text`, out)
+    text(entity.costText, `power.${entity.id}.cost`, out)
+    if (entity.review.note) text(entity.review.note, `power.${entity.id}.review`, out)
+  }
+
+  for (const entity of index.crimes.values()) {
+    text(entity.title, `crime.${entity.id}.title`, out)
+    text(entity.text, `crime.${entity.id}.text`, out)
+    if (entity.offer.requirement) {
+      text(entity.offer.requirement, `crime.${entity.id}.offer.requirement`, out)
+    }
+    text(entity.offer.risk, `crime.${entity.id}.offer.risk`, out)
+    text(entity.offer.payoff, `crime.${entity.id}.offer.payoff`, out)
+  }
+
+  for (const entity of index.collapses.values()) {
+    text(entity.title, `collapse.${entity.id}.title`, out)
+    text(entity.text, `collapse.${entity.id}.text`, out)
+    for (const thread of entity.threads) {
+      text(thread.note, `collapse.${entity.id}.thread.${thread.thread}.note`, out)
+    }
+  }
+
   return Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)))
 }
 
@@ -171,7 +223,9 @@ async function main(): Promise<void> {
   if (write) {
     await mkdir(dirname(LOCALE_FILE), { recursive: true })
     await writeFile(LOCALE_FILE, `${JSON.stringify(expected, null, 2)}\n`)
-    process.stdout.write(`locale:extract - wrote ${Object.keys(expected).length} keys to ${LOCALE_FILE}\n`)
+    process.stdout.write(
+      `locale:extract - wrote ${Object.keys(expected).length} keys to ${LOCALE_FILE}\n`,
+    )
     return
   }
 
@@ -186,7 +240,9 @@ async function main(): Promise<void> {
     process.stdout.write(`${JSON.stringify({ ok: problems.length === 0, problems }, null, 2)}\n`)
   } else {
     for (const problem of problems) process.stdout.write(`locale:check ${problem}\n`)
-    process.stdout.write(`locale:check - ${Object.keys(expected).length} keys, ${problems.length} problems\n`)
+    process.stdout.write(
+      `locale:check - ${Object.keys(expected).length} keys, ${problems.length} problems\n`,
+    )
   }
   if (problems.length > 0) process.exitCode = 1
 }

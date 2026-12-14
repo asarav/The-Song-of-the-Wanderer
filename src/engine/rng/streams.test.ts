@@ -84,9 +84,7 @@ describe('rng streams', () => {
 
   it('draws integers inside the inclusive range', () => {
     const cursor = new RngCursor(createRngState('slice-001'))
-    expect(Array.from({ length: 5 }, () => cursor.nextInt('travel', 1, 6))).toEqual([
-      4, 2, 5, 2, 2,
-    ])
+    expect(Array.from({ length: 5 }, () => cursor.nextInt('travel', 1, 6))).toEqual([4, 2, 5, 2, 2])
     expect(() => cursor.nextInt('travel', 5, 1)).toThrow(RangeError)
   })
 

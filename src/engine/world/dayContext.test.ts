@@ -14,11 +14,16 @@ describe('deriveDayContext', () => {
   it('derives the date, era, phase, season and weather without storing them', () => {
     const context = deriveDayContext(state(), 'region.levant', index)
 
-    expect(context.date).toMatchObject({ year: 1230, month: 1, dayOfMonth: 1, season: 'season.year' })
+    expect(context.date).toMatchObject({
+      year: 1230,
+      month: 1,
+      dayOfMonth: 1,
+      season: 'season.year',
+    })
     expect(context.era).toBe('era.bronze')
     expect(context.phase).toBe('phase.levant.height')
     expect(context.regionPhases['region.levant']).toBe('phase.levant.height')
-    expect(context.weather).toEqual({ id: 'clear', text: 'The sky is clear.' })
+    expect(context.weather).toEqual({ id: 'clear', text: 'The sky is clear.', kind: 'sun' })
   })
 
   it('gives the same answer twice and does not touch the RNG', () => {

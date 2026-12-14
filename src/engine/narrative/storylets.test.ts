@@ -45,7 +45,13 @@ function indexWith(events: EventDef[]): ContentIndex {
 function context(index: ContentIndex): KernelContext {
   const state = newGame({ seed: 'storylets', location: 'dest.ugarit', day: 40 }, index).state
   state.narrative.pending = null
-  return { state, index, content: createDslContent(index), rng: new RngCursor(state.rng), events: [] }
+  return {
+    state,
+    index,
+    content: createDslContent(index),
+    rng: new RngCursor(state.rng),
+    events: [],
+  }
 }
 
 describe('storylets', () => {
@@ -122,6 +128,22 @@ describe('storylets', () => {
       }),
     ])
     expect(validateStorylets(index)).toEqual([])
+  })
+
+  it('matches a route-scoped event against the route being planned', () => {
+    const event = storylet({
+      id: 'evt.test.route-scope',
+      scope: { routes: ['route.ugarit-cyprus'] },
+      pool: 'road',
+      tags: ['road'],
+    })
+    const ctx = context(indexWith([event]))
+
+    expect(ctx.state.player.location).toBe('dest.ugarit')
+    expect(isEligible(ctx.state, event, ctx.content, ctx.rng, ctx.index)).toBe(false)
+    expect(
+      isEligible(ctx.state, event, ctx.content, ctx.rng, ctx.index, 'route.ugarit-cyprus'),
+    ).toBe(true)
   })
 
   it('honours cooldown and once-only on the authored cooldown record', () => {

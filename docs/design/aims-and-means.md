@@ -5,7 +5,10 @@ status: draft
 # Aims and means — proposal
 
 **Status:** T12a–T12c implemented; reference grammar folded in; scale still draft · 2026-11-30
-**Related:** [ADR-0039](../DECISIONS/ADR-0039-aims-are-chosen-means-stay-implicit.md) · [Ways through](ways-through.md) · [Reader rules](07-player.md) · [Acts](03-acts.md)
+**Related:** [ADR-0039](../DECISIONS/ADR-0039-aims-are-chosen-means-stay-implicit.md) ·
+[Ways through](ways-through.md) · [Reader rules](07-player.md) · [Acts](03-acts.md) ·
+[ADR-0047](../DECISIONS/ADR-0047-depth-lives-in-the-world.md) ·
+[ADR-0049](../DECISIONS/ADR-0049-questlines-are-capped-threads.md) · [The pivot](the-pivot.md)
 
 This is a design note, not canon. It records how the traveller gets a direction and how
 late-game capability grows without a second economy.
@@ -42,18 +45,18 @@ old entry visible as a past aim.
 
 The save already holds what the traveller can bring to a situation:
 
-| Mean | Where it lives | What it does |
-| --- | --- | --- |
-| Silver | `player.money` | pays, bribes, buys passage, invests |
-| Goods and capacity | `player.inventory`, `player.capacity` | cargo, gifts, tools, trade |
-| Reserve | `player.stamina` | physical effort, travel, force |
-| Knacks | `player.knacks` | fare, bargain, customs, reference |
-| Languages | `player.languages` | comprehension, speech, documents |
-| Knowledge | `knowledge` | culture, powers, works, routes, who owes whom |
-| Passes | `narrative.passes` | access, standing, a seal or letter |
-| Relationships | `narrative.relationships` | favours, trust, fear, obligation |
-| Reputation | `player.reputation` | local standing, not a global score |
-| Retinue | `narrative.characterStates`, `narrative.promises` | a named guide follows one crossing; his wage is a promise |
+| Mean               | Where it lives                                    | What it does                                              |
+| ------------------ | ------------------------------------------------- | --------------------------------------------------------- |
+| Silver             | `player.money`                                    | pays, bribes, buys passage, invests                       |
+| Goods and capacity | `player.inventory`, `player.capacity`             | cargo, gifts, tools, trade                                |
+| Reserve            | `player.stamina`                                  | physical effort, travel, force                            |
+| Knacks             | `player.knacks`                                   | fare, bargain, customs, reference                         |
+| Languages          | `player.languages`                                | comprehension, speech, documents                          |
+| Knowledge          | `knowledge`                                       | culture, powers, works, routes, who owes whom             |
+| Passes             | `narrative.passes`                                | access, standing, a seal or letter                        |
+| Relationships      | `narrative.relationships`                         | favours, trust, fear, obligation                          |
+| Reputation         | `player.reputation`                               | local standing, not a global score                        |
+| Retinue            | `narrative.characterStates`, `narrative.promises` | a named guide follows one crossing; his wage is a promise |
 
 There is no commitment ledger, power screen or readiness score. A stake in a cargo is a
 storylet or contract and appears where it was gained; a retainer is a person with a wage; a
@@ -67,11 +70,11 @@ A true attribute system would need its own decision and ADR.
 
 The same verbs work at every scale:
 
-| Scale | Example | What changes |
-| --- | --- | --- |
-| Personal | a fare, a small stake, a guide for one crossing | one payment, one due day |
+| Scale     | Example                                                               | What changes                                |
+| --------- | --------------------------------------------------------------------- | ------------------------------------------- |
+| Personal  | a fare, a small stake, a guide for one crossing                       | one payment, one due day                    |
 | Household | a standing share in a caravan, a retainer on wages, a warehouse claim | a named counterpart, a recurring obligation |
-| Network | a caravan company, a ship share, a coalition of households | several counterparts, authored resolutions |
+| Network   | a caravan company, a ship share, a coalition of households            | several counterparts, authored resolutions  |
 
 No daily income, no compounding, no background collection, no passive return. A commitment
 resolves once in an authored scene; a wage is an obligation the traveller must meet. The
@@ -121,14 +124,14 @@ endings remain possible.
 
 ## 7. Historical frame
 
-| Claim | Confidence | Use |
-| --- | --- | --- |
-| Late Bronze Age merchant firms kept ships, cargo and agents, and could act as creditors. | documented / strongly-supported | merchant houses are credible actors; no new institution needed |
-| Hired guards, guides and caravan hands were part of trade. | plausible | a retainer is a person with a wage, not a soldier in an army |
-| Household and craft debt to a merchant or temple was part of the economy. | plausible | debt is social and local; a scene, not a market |
-| A documented foreclosure wave at Ugarit is not attested. | unresolved | no foreclosure system, land market or title registry |
-| Banking houses, branches, paper credit and deposit interest are not attested for this place and period. | unresolved / excluded | no bank, no second purse, no interest clock |
-| Silver circulated by weight, not coinage. | documented | all amounts stay in the existing silver ledger |
+| Claim                                                                                                   | Confidence                      | Use                                                            |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------- | -------------------------------------------------------------- |
+| Late Bronze Age merchant firms kept ships, cargo and agents, and could act as creditors.                | documented / strongly-supported | merchant houses are credible actors; no new institution needed |
+| Hired guards, guides and caravan hands were part of trade.                                              | plausible                       | a retainer is a person with a wage, not a soldier in an army   |
+| Household and craft debt to a merchant or temple was part of the economy.                               | plausible                       | debt is social and local; a scene, not a market                |
+| A documented foreclosure wave at Ugarit is not attested.                                                | unresolved                      | no foreclosure system, land market or title registry           |
+| Banking houses, branches, paper credit and deposit interest are not attested for this place and period. | unresolved / excluded           | no bank, no second purse, no interest clock                    |
+| Silver circulated by weight, not coinage.                                                               | documented                      | all amounts stay in the existing silver ledger                 |
 
 Merchant firms and ships are attested; the specific people and cargoes in the slice are
 invented. The loans proposal (`loans-and-temple-depositories.md`) carries the sources and
@@ -147,6 +150,10 @@ bankers.
 - A stake or retainer that exists only to raise a number.
 - Frontier-level price optimization or a transport-upgrade tree smuggled into the current
   trade loop without a pillar decision.
+- A maze of dialogue and actions that hides the next move; a conversation hub always
+  returns to its topics, so the way forward is never behind a chain of probes.
+- Depth bought with mechanics. The depth is the world, the story, the characters, the
+  culture and the changing world; the mechanics stay simple and legible.
 
 ## 9. Trade depth and its limits
 
@@ -195,3 +202,37 @@ should copy wholesale.
 - `docs/HISTORY.md` for the confidence vocabulary.
 - `docs/DATA_MODEL.md` §4 for the player's actual state; no stat block exists.
 - ADR-0014 (one reserve), ADR-0029 (knacks), ADR-0037 (contracts), ADR-0039 (this note).
+
+## 12. Where the depth lives — reference games
+
+The pleasure of **The Big Al Game** (BBC, early 2000s), **Merchant of the Skies**
+(Coldwild Games), **Caravaneer**, **Frontier** and **Space Trader** is not the depth of
+their rules. It is the depth of the world they put a simple loop inside. The Big Al Game is
+the least open-world sandbox of the set; Merchant of the Skies is the coziest and asks for
+very little micromanaging. Both keep the loop readable and let the setting carry the weight.
+
+**Cyberpunk 2077** and **Caravaneer** are the questline reference pair: the first names
+the fixer, the place and the next step; the second keeps the board small. The lesson is a
+capped board and a clear next line, not more branches. [Road and quests](road-and-quests.md)
+§6 carries the rule.
+
+This game takes that division seriously:
+
+- **Depth of world, story, characters, culture and a changing world.** The Levant in 1230
+  BCE is the source of the depth: a real trade coast, real scripts, real obligations and a
+  world that moves whether or not the player does.
+- **Simple and straightforward mechanics.** One purse, one health bar, Food and Water as
+  day-counts, a small road-skill set, ordinary promises and a derived Thread map. A
+  player should be able to say what a choice costs before making it.
+- **No maze of dialogue and actions.** A conversation is a hub with three to five topics
+  that each return to the hub; a situation offers two or three routes, and every route has
+  an outcome line. The next move is never hidden behind a chain of nodes, and no scene is
+  a dead end with nothing to do next.
+
+If a later milestone wants a mechanic whose whole pleasure is optimization — a price
+spreadsheet, a route solver, a caravan-upgrade tree — that is a new pillar decision and
+needs its own ADR. It does not enter as “more depth” in the mechanics. The world can carry
+as much depth as the fiction supports; the rules should stay thin enough to read at a glance.
+
+ADR-0047 records that guardrail, and [the pivot brief](the-pivot.md) carries the gap
+register and the long-term concerns; §8 already rejects depth bought with mechanics.

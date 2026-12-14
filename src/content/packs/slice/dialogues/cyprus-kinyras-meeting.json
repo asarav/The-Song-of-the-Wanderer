@@ -26,8 +26,46 @@
   ],
   "nodes": {
     "greet": {
-      "text": "He has a board under one arm and a piece of charcoal in the other hand, and he is counting the rough copper blocks the yard calls ingots, in a stack that has already been counted. A boy stands at his elbow with a tally stick and the expression of someone who has been hit for correcting him.\n\n\"You have the smell of the mainland on you. Ugarit?\" He does not look up. \"Do not tell me the crossing was good. Nobody's crossing is good, and I am not in the mood to be lied to before lunch.\"",
+      "text": "He has a board under one arm and a piece of charcoal in the other hand, and he is counting the rough copper blocks the yard calls ingots, in a stack that has already been counted. A boy stands at his elbow with a tally stick and the expression of someone who has been hit for correcting him.\n\n\"You have the smell of the mainland on you. Ugarit?\" He stays with the board. \"Do not tell me the crossing was good. Nobody's crossing is good, and I have no patience for a lie before the midday meal.\"",
       "choices": [
+        {
+          "id": "ask-who-holds-the-island",
+          "intent": "probe",
+          "text": "Ask who holds the island now.",
+          "effects": [
+            {
+              "knowledge": {
+                "fact": "dest.cyprus.control",
+                "source": "told",
+                "reliability": 0.7
+              }
+            }
+          ],
+          "next": "offer",
+          "outcome": "You ask who holds the island now."
+        },
+        {
+          "id": "pay-for-the-cypriot",
+          "intent": "cost",
+          "text": "Pay three shekels to hear the yard’s talk in Akkadian.",
+          "conditions": {
+            "moneyAtLeast": 3
+          },
+          "unavailableNote": "Kinyras asks three shekels for the rendering.",
+          "effects": [
+            {
+              "money": -3
+            },
+            {
+              "languageXp": {
+                "language": "lang.cypriot",
+                "amount": 5
+              }
+            }
+          ],
+          "next": "offer",
+          "outcome": "Kinyras pockets the three shekels and gives the yard’s Cypriot back to you in Akkadian."
+        },
         {
           "text": "Ugarit.",
           "effects": [
@@ -101,12 +139,13 @@
           ],
           "next": "seal",
           "id": "show-him-the-seal",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You show him the seal and say nothing."
         }
       ]
     },
     "again": {
-      "text": "\"You again. The ingots have not learned to weigh less.\" He does not put the board down, which is as close as he comes to an invitation. \"Say your business. The boy is expensive and the light is going.\"",
+      "text": "\"You again. The ingots have not learned to weigh less.\" He keeps the board under his arm, which is as close as he comes to an invitation. \"Say your business. The boy is expensive and the light is going.\"",
       "choices": [
         {
           "text": "What is copper worth today?",
@@ -124,8 +163,14 @@
           "text": "What would a share in the crossing cost?",
           "conditions": {
             "all": [
-              { "moneyAtLeast": 10 },
-              { "not": { "hasPass": "pass.cyprus.copper-share" } }
+              {
+                "moneyAtLeast": 10
+              },
+              {
+                "not": {
+                  "hasPass": "pass.cyprus.copper-share"
+                }
+              }
             ]
           },
           "unavailableNote": "You have no ten shekels to put into his cargo, or you already hold a share.",
@@ -170,13 +215,31 @@
           ],
           "next": "seal",
           "id": "show-him-the-seal",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You show him the seal and say nothing."
         },
         {
           "text": "Leave him to the count.",
           "next": null,
           "id": "leave-him-to-the",
           "intent": "deflect"
+        },
+        {
+          "text": "Do you need two ingots carried to Ada?",
+          "next": "ada-errand",
+          "id": "ask-about-the-yard-copper",
+          "unavailableNote": "You have not yet dealt with Ada at the smithy.",
+          "intent": "probe",
+          "conditions": {
+            "any": [
+              {
+                "flag": "ada.tin"
+              },
+              {
+                "flag": "ada.work"
+              }
+            ]
+          }
         }
       ]
     },
@@ -226,23 +289,38 @@
           ],
           "next": "seal",
           "id": "show-him-the-seal",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You show him the seal and say nothing."
         },
         {
           "text": "Leave him to the count.",
           "next": null,
           "id": "leave-him-to-the",
           "intent": "deflect"
+        },
+        {
+          "text": "Do you need two ingots carried to Ada?",
+          "next": "ada-errand",
+          "id": "ask-about-the-yard-copper",
+          "unavailableNote": "You have not yet dealt with Ada at the smithy.",
+          "intent": "probe",
+          "conditions": {
+            "any": [
+              {
+                "flag": "ada.tin"
+              },
+              {
+                "flag": "ada.work"
+              }
+            ]
+          }
         }
       ]
     },
     "seal": {
       "art": "art.good.palace-seal",
-      "text": "You put the seal on the board between you and say nothing.\n\nHe looks at it for exactly as long as it takes to decide not to look at it. \"Tell the gate **the count is short**. They will know what it means.\" Then, because the boy is listening: \"And tell them Kinyras counted it himself. Twice.\"",
-      "beatArt": [
-        "art.good.palace-seal",
-        "art.cyprus.kinyras"
-      ],
+      "text": "You put the seal on the board between you and say nothing.\n\nHe looks at it for exactly as long as it takes to decide he has seen enough. \"Tell the gate **the count is short**. They will know what it means.\" Then, because the boy is listening: \"And tell them Kinyras counted it himself. Twice.\"",
+      "beatArt": ["art.good.palace-seal", "art.cyprus.kinyras"],
       "choices": [
         {
           "text": "Take it back.",
@@ -256,7 +334,7 @@
       "text": "\"The yard buys whatever the boats cannot eat. Grain is not copper; it does not wait to be sold.\"\n\nHe says it as a fact about grain, not about you. Then he adds, \"If you have grain, **bring it at first light**. The price is better before the harbor wakes up and starts lying.\"",
       "choices": [
         {
-          "text": "Remember it.",
+          "text": "Say you will bring it at first light.",
           "next": null,
           "id": "remember-it",
           "intent": "reveal"
@@ -264,30 +342,45 @@
       ]
     },
     "share": {
-      "beatArt": ["art.cyprus.kinyras", "art.cyprus.yard"],
-      "text": "\"A share.\" He puts the charcoal down. \"Ten shekels buys you one fifth of the copper I put aboard the merchant sailing. Not a promise of profit. A **right to be counted** when the cargo is weighed at Ugarit, and to argue with me if the count is short.\"\n\nThe boy writes something on the tally stick. Kinyras does not stop him. \"If the boat goes down, your ten shekels go with it. If I sell cheap, you may wish they had.\"",
+      "beatArt": ["art.cyprus.kinyras", "art.cyprus.yard", "art.cyprus.kinyras-margin"],
+      "text": "\"A share.\" He puts the charcoal down. \"Ten shekels buys you one fifth of the copper I put aboard the merchant sailing. Not a promise of profit. A place on the manifest, and the right to stand at the scale when the cargo is weighed at Ugarit.\"\n\nThe boy writes something on the tally stick. Kinyras lets him finish. \"At the count, the weigher reads the manifest aloud. Your name comes after mine. If the weight is short, you say so, and the gate writes your objection beside the number. That is what ten shekels buys: a row, a name and a voice at the scale.\"\n\nHe turns the stick so you can see the empty row. \"If the boat goes down, your ten shekels go with it. If I sell cheap, you may wish they had.\"",
       "choices": [
         {
           "text": "Ten shekels. Count me.",
           "conditions": {
             "all": [
-              { "moneyAtLeast": 10 },
-              { "not": { "hasPass": "pass.cyprus.copper-share" } }
+              {
+                "moneyAtLeast": 10
+              },
+              {
+                "not": {
+                  "hasPass": "pass.cyprus.copper-share"
+                }
+              }
             ]
           },
           "unavailableNote": "You have no ten shekels to put into his cargo, or you already hold a share.",
           "effects": [
-            { "money": -10 },
+            {
+              "money": -10
+            },
             {
               "grantPass": {
                 "id": "pass.cyprus.copper-share",
                 "kind": "token",
                 "text": "One fifth of the copper stowed on Kinyras's merchant sailing, to be counted at Ugarit.",
-                "issuer": { "kind": "character", "id": "char.cyprus.kinyras" },
+                "issuer": {
+                  "kind": "character",
+                  "id": "char.cyprus.kinyras"
+                },
                 "authority": "faction.ugarit.merchants"
               }
             },
-            { "journal": { "entry": "journal.slice.ship-share" } },
+            {
+              "journal": {
+                "entry": "journal.slice.ship-share"
+              }
+            },
             {
               "relationship": {
                 "character": "char.cyprus.kinyras",
@@ -298,7 +391,8 @@
           ],
           "next": "share-done",
           "id": "ten-shekels-count-me",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "The ten shekels go onto the tally stick, and the boy writes your name beside the fifth."
         },
         {
           "text": "I will think about it.",
@@ -309,20 +403,49 @@
       ]
     },
     "share-done": {
-      "beatArt": ["art.cyprus.yard"],
-      "text": "He takes the silver, weighs it once, and does not weigh it again. \"Then you are on the manifest.\" He turns the board around so you can see the row where your name has been added in charcoal. \"Do not lose the token. I will not remember your face at the count.\"",
+      "text": "He takes the silver and weighs it once. \"Then you are on the manifest.\" He turns the board around so you can see the row where your name has been added in charcoal.\n\n\"Read it back,\" he tells the boy. The boy reads it: the sailing, the fifth, your name, and a space beside the number. \"That space is yours. At Ugarit the weigher fills it with the weight, and you may stand there while he does.\"",
       "choices": [
         {
-          "text": "Leave him to the count.",
-          "next": null,
           "id": "leave-him-after-share",
-          "intent": "reveal"
+          "intent": "reveal",
+          "text": "Leave him to the count.",
+          "next": null
+        },
+        {
+          "id": "ask-when-the-cargo-sails",
+          "intent": "probe",
+          "text": "Ask when the sailing leaves.",
+          "next": null,
+          "outcome": "He names the tide, and the boy writes it under your name."
         }
-      ]
+      ],
+      "beatArt": ["art.cyprus.kinyras-manifest", "art.cyprus.kinyras-boy-reads"]
     },
     "offer": {
       "text": "\"Copper is **nine the ingot at the yard**. Ten to a stranger who has not learned to ask. Tomorrow it is whatever the boats say.\" He taps the board. \"Come back when you have decided, and bring something worth weighing. I do not weigh opinions.\"\n\nHe turns back to the board, and the harbor fills the silence.",
       "choices": [
+        {
+          "text": "Put nine shekels on the board.",
+          "conditions": {
+            "moneyAtLeast": 9
+          },
+          "unavailableNote": "You do not have nine shekels to put on the board.",
+          "effects": [
+            {
+              "money": -9
+            },
+            {
+              "items": {
+                "item": "good.copper",
+                "quantity": 1
+              }
+            }
+          ],
+          "next": null,
+          "id": "buy-at-nine",
+          "intent": "bargain",
+          "outcome": "He weighs an ingot, takes the nine, and marks the yard's tally before he hands it over."
+        },
         {
           "text": "Leave him to the count.",
           "effects": [
@@ -335,13 +458,71 @@
           ],
           "next": null,
           "id": "leave-him-to-the",
-          "intent": "deflect"
+          "intent": "deflect",
+          "outcome": "You leave him to the count."
         }
       ],
-      "beatArt": [
-        "art.cyprus.kinyras",
-        "art.cyprus.arrival"
-      ]
+      "beatArt": ["art.cyprus.kinyras", "art.cyprus.arrival"]
+    },
+    "ada-errand": {
+      "text": "Kinyras keeps his eyes on the board. \"Two ingots. Ada's bench, before the month turns. She will weigh them and pay the yard's price, and you will bring me her tally. Sixteen shekels when she has weighed them, and four of that back to me if the copper never arrives.\"",
+      "choices": [
+        {
+          "text": "I will take them to her.",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.cyprus.copper-buyer"
+              }
+            }
+          ],
+          "next": null,
+          "id": "take-the-copper",
+          "intent": "help",
+          "outcome": "He marks two ingots off the board and has them set by the door."
+        },
+        {
+          "text": "Why not send your own man?",
+          "next": "ada-errand-why",
+          "id": "ask-why-a-stranger",
+          "intent": "probe"
+        },
+        {
+          "text": "Not this month.",
+          "next": null,
+          "id": "refuse-the-copper",
+          "intent": "deflect",
+          "outcome": "He shrugs and turns the board back to the next seller."
+        }
+      ],
+      "beatArt": ["art.cyprus.yard"]
+    },
+    "ada-errand-why": {
+      "text": "\"Because my own man would sell them on the way and tell me the boat sank.\" He taps the board. \"A stranger has less imagination.\"\n\nHe says it without heat. The arithmetic is the whole of the argument.",
+      "choices": [
+        {
+          "text": "I will take them to her.",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.cyprus.copper-buyer"
+              }
+            }
+          ],
+          "next": null,
+          "id": "take-the-copper-anyway",
+          "intent": "help",
+          "outcome": "He marks the ingots, straight-faced."
+        },
+        {
+          "text": "A stranger also has less reason to come back.",
+          "next": null,
+          "id": "leave-the-copper",
+          "intent": "deflect",
+          "outcome": "He nods once and turns the board back to the next seller."
+        }
+      ],
+      "beatArt": ["art.cyprus.yard", "art.cyprus.kinyras"]
     }
   },
   "provenance": {

@@ -27,7 +27,7 @@
   "nodes": {
     "greet": {
       "beatArt": ["art.ugarit.belet-doorway"],
-      "text": "She is singing to a lamp, or to the space above it, and stops when your shadow falls across the threshold. The temple is cold and the lamps are not doing their job. \"If you have come to look, look from the doorway. If you have come to buy, **the oil is behind me**, and I will not pretend the goddess needs your silver more than she needs the lamp lit.\"",
+      "text": "She stops singing when your shadow falls across the threshold. The temple is cold and the lamps are low. \"If you have come to look, look from the doorway. If you have come to buy, the oil is behind me. The goddess needs the lamp lit more than she needs your silver.\" Her back stays to you. \"The steward wants a copy of the line. A copy is not a singing.\"",
       "choices": [
         {
           "text": "What are you singing?",
@@ -71,15 +71,16 @@
           ],
           "next": "oil",
           "id": "do-you-need-oil",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You hand over the olive oil. Six shekels weigh in your hand."
         },
         {
-          "text": "Then I will carry the name as a duty, not a story.",
+          "text": "I came to look. And I will answer to the name this city gives me.",
           "effects": [
             {
               "takeStance": {
                 "stance": "embraced",
-                "reason": "In Belet's temple you accepted the name as a duty."
+                "reason": "In Belet's temple you agreed to answer to the name the city gives."
               }
             },
             {
@@ -92,15 +93,16 @@
           ],
           "next": null,
           "id": "carry-it-as-a-duty",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "She hears the words and sets the lamp where you can see it."
         },
         {
-          "text": "I am a person, whatever the lamp hears.",
+          "text": "I came to look, not to be named by a lamp.",
           "effects": [
             {
               "takeStance": {
                 "stance": "rejected",
-                "reason": "In Belet's temple you refused the name as a description of yourself."
+                "reason": "In Belet's temple you refused to let the lamp name you."
               }
             },
             {
@@ -113,38 +115,41 @@
           ],
           "next": null,
           "id": "a-person-whatever-the-lamp",
-          "intent": "deflect"
+          "intent": "deflect",
+          "outcome": "She lets the words stand and turns back to the hymn."
         },
         {
-          "text": "Teach me what the temple thinks a name is, and I will test it.",
+          "text": "I came to look. Tell me what the temple means by a name.",
           "effects": [
             {
               "takeStance": {
                 "stance": "investigating",
-                "reason": "In Belet's temple you asked to test what the name means."
+                "reason": "In Belet's temple you asked what the temple means by a name."
               }
             }
           ],
           "next": null,
           "id": "teach-me-and-i-will-test",
-          "intent": "probe"
+          "intent": "probe",
+          "outcome": "She considers the question and leaves the answer to you."
         },
         {
-          "text": "I have no answer to give the lamp.",
+          "text": "I came to look. The answer comes later.",
           "effects": [
             {
               "takeStance": {
                 "stance": "undecided",
-                "reason": "In Belet's temple you said you had no answer."
+                "reason": "In Belet's temple you had no answer yet."
               }
             }
           ],
           "next": null,
           "id": "no-answer-for-the-lamp",
-          "intent": "deflect"
+          "intent": "deflect",
+          "outcome": "She nods once at the unfinished answer and sings the next line."
         },
         {
-          "text": "(Leave her to it.)",
+          "text": "(Leave.)",
           "next": null,
           "id": "leave-her-to-it",
           "intent": "deflect"
@@ -154,7 +159,7 @@
     },
     "again-hymn": {
       "beatArt": ["art.ugarit.belet-cloth"],
-      "text": "\"You again.\" She is folding a cloth that has already been folded. \"I have not found another verse, if that is what you came for. I have found three versions of the same line and none of them sing.\"",
+      "text": "\"You again.\" She is folding the same cloth along the same crease. \"I have not found another verse, if that is what you came for. I have found three versions of the same line and none of them can be sung.\"",
       "choices": [
         {
           "text": "It is still only a name.",
@@ -193,10 +198,11 @@
           ],
           "next": "oil",
           "id": "do-you-need-oil",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You hand over the olive oil. Six shekels weigh in your hand."
         },
         {
-          "text": "Leave her the silence.",
+          "text": "(Say nothing.)",
           "next": null,
           "id": "leave-her-the-silence",
           "intent": "deflect"
@@ -205,7 +211,7 @@
     },
     "again-oil": {
       "beatArt": ["art.ugarit.belet-altar-fire", "art.ugarit.sibtu-again-stool"],
-      "text": "The jar is gone and the lamps are still burning. She looks at you the way a woman looks at a jar that has been filled twice.\n\n\"You are becoming reliable. I am not sure it suits a traveler.\" She moves a stool with her foot, which is as close as she comes to asking you to stay.",
+      "text": "The jar is gone and the lamps are still burning. She looks at you for a long moment.\n\n\"You are becoming reliable. I am not sure it suits a traveler.\" She moves a stool with her foot, which is as close as she comes to asking you to stay.",
       "choices": [
         {
           "text": "Do you need more oil?",
@@ -235,7 +241,8 @@
           ],
           "next": "oil",
           "id": "do-you-need-more",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You hand over the olive oil. Six shekels weigh in your hand."
         },
         {
           "text": "What are you singing?",
@@ -249,7 +256,7 @@
           "intent": "probe"
         },
         {
-          "text": "(Leave her to it.)",
+          "text": "(Leave.)",
           "next": null,
           "id": "leave-her-to-it",
           "intent": "deflect"
@@ -258,7 +265,7 @@
     },
     "after-mystery": {
       "beatArt": ["art.ugarit.belet-threshold", "art.ugarit.belet-lamp"],
-      "text": "She does not sing now. The doorway is the same and the stillness in it is not.\n\n\"You came back. Good. I have stopped singing it at strangers, and the temple has noticed.\" She looks at the lamp. \"They have asked me to sing the palace version at the feast — **the third evening after the next market**. The short one.\"",
+      "text": "The court is quiet now. The doorway is the same and the stillness in it is not.\n\n\"You came back. Good. I have stopped singing it at strangers, and the temple has noticed.\" She looks at the lamp. \"They have asked me to sing the palace version at the feast — **the third evening after the next market**. The short one.\"",
       "choices": [
         {
           "text": "Ask what changed.",
@@ -267,7 +274,7 @@
           "intent": "probe"
         },
         {
-          "text": "Leave her the silence.",
+          "text": "(Say nothing.)",
           "next": null,
           "id": "leave-her-the-silence",
           "intent": "deflect"
@@ -276,7 +283,7 @@
     },
     "changed": {
       "beatArt": ["art.ugarit.belet-wall", "art.ugarit.belet-offering-mat"],
-      "text": "\"Nothing changed. I only stopped.\"\n\nShe says it as if stopping were a kind of work. Then, because you are still there: \"My sister used to say the long version was for people with time to be sad. She had time. I have a feast to prepare.\"",
+      "text": "\"Nothing changed. I only stopped.\"\n\nShe says it slowly. Then, because you are still there: \"My sister used to say the long version was for people with time to be sad. She had time. I have a feast to prepare.\"",
       "choices": [
         {
           "text": "Nod.",
@@ -323,10 +330,17 @@
       "text": "\"From **a trader who came down from the north** with a jar of bad wine and a good story. He said it the way you say a man's name, not a god's. Then he would not say it again.\"\n\nShe looks at the door, and then at you, and then at the door again. \"My sister gave him a cup and he gave her a name. That is all I know. If you find him, **do not tell him I have been singing it**.\"",
       "choices": [
         {
-          "text": "Leave her the silence.",
+          "text": "(Say nothing.)",
           "next": null,
           "id": "leave-her-the-silence",
           "intent": "deflect"
+        },
+        {
+          "id": "ask-what-the-cup-was",
+          "intent": "probe",
+          "text": "Ask what the cup was for.",
+          "next": null,
+          "outcome": "\"A guest cup,\" she says, and leaves it at that."
         }
       ]
     },
@@ -339,27 +353,39 @@
           "next": null,
           "id": "concede-the-point",
           "intent": "reveal"
+        },
+        {
+          "id": "ask-about-the-sister",
+          "intent": "probe",
+          "text": "Ask about the sister.",
+          "next": null,
+          "outcome": "She tells you one thing about her and stops."
         }
       ]
     },
     "oil": {
       "beatArt": ["art.ugarit.belet-oil-jars"],
-      "text": "She weighs the jar in her hands, sniffs it, and pays without haggling, which means it was worth more. \"Good oil,\" she says, as if the words cost her. \"The goddess will not notice, but I will.\"",
+      "text": "She weighs the jar in her hands, sniffs it, and pays without haggling. The oil was worth more. \"Good oil,\" she says, and stops. \"The goddess will not notice, but I will.\"",
       "choices": [
         {
           "text": "Take the silver.",
           "next": null,
           "id": "take-the-silver",
           "intent": "reveal"
+        },
+        {
+          "id": "ask-why-the-goddess-will-not-notice",
+          "intent": "probe",
+          "text": "Ask what the goddess does notice.",
+          "next": null,
+          "outcome": "\"The lamps,\" she says, and nothing else."
         }
       ]
     }
   },
   "provenance": {
     "confidence": "fictional",
-    "sources": [
-      "Ninshubur in Sumerian and Akkadian sources, general"
-    ],
+    "sources": ["Ninshubur in Sumerian and Akkadian sources, general"],
     "notes": "Belet is invented. The theonym is attested; the trader's story, the sister and the recognition are fiction and assert no identity."
   },
   "scene": {

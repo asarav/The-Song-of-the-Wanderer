@@ -21,8 +21,12 @@ async function main(): Promise<void> {
     return
   }
   process.stdout.write(`flag ${flag}\n`)
-  process.stdout.write(`  written  ${use.writer.length ? [...new Set(use.writer)].join(', ') : '(nowhere)'}\n`)
-  process.stdout.write(`  read     ${use.reader.length ? [...new Set(use.reader)].join(', ') : '(nowhere)'}\n`)
+  process.stdout.write(
+    `  written  ${use.writer.length ? [...new Set(use.writer)].join(', ') : '(nowhere)'}\n`,
+  )
+  process.stdout.write(
+    `  read     ${use.reader.length ? [...new Set(use.reader)].join(', ') : '(nowhere)'}\n`,
+  )
 }
 
 void main()

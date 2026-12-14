@@ -1,0 +1,40 @@
+{
+  "id": "evt.act1.orontes-crossing",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The Orontes ford",
+  "description": "The ford is deep and fast on the Orontes.",
+  "scope": {
+    "routes": ["route.byblos-kadesh"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "act1.orontes.crossed"
+        }
+      }
+    ]
+  },
+  "priority": 8,
+  "major": false,
+  "cooldownDays": 90,
+  "pool": "road",
+  "tags": ["act1", "road"],
+  "effects": [
+    {
+      "flag": "act1.orontes.crossed"
+    },
+    {
+      "conflict": {
+        "encounter": "crossing.orontes"
+      }
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 road dossiers, general"],
+    "notes": "Authored encounter opener."
+  }
+}

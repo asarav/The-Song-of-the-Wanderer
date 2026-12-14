@@ -21,6 +21,8 @@ import {
   validateRecognition,
   validateStorylets,
   validateNaming,
+  validateUniqueNames,
+  validateCastCultures,
 } from '../src/engine/narrative'
 import { loadContent } from './simulate'
 
@@ -40,6 +42,8 @@ export function checkNarrative(index: ContentIndex): NarrativeReport {
   problems.push(...validateStorylets(index))
   problems.push(...validateDisplacements(index))
   problems.push(...validateNaming(index))
+  problems.push(...validateUniqueNames(index))
+  problems.push(...validateCastCultures(index))
   for (const character of index.characters.values()) {
     problems.push(...itineraryProblems(character, index))
   }

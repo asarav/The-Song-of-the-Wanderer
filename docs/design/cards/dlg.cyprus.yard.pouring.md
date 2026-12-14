@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.cyprus.yard.pouring
+dialogue: { { dialogue } }
 ---
 
 # dlg.cyprus.yard.pouring — conversation card

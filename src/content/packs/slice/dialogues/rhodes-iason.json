@@ -1,0 +1,131 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "dlg.rhodes.iason",
+  "speaker": "char.rhodes.iason",
+  "start": "greet",
+  "scene": {
+    "goal": "He needs a full hold before the wind turns.",
+    "obstacle": "A merchant has offered cargo that is heavier than its manifest.",
+    "turn": "He asks the traveler to look at the load, not the papers.",
+    "stakes": "Iason’s ship and his crew’s pay, and whether the merchant’s cargo goes aboard.",
+    "want": "freight"
+  },
+  "nodes": {
+    "greet": {
+      "text": "The ropewalk is loud with tar and hemp. Iason walks the length of a new cable with a coil over one arm, stopping to test a strand with his thumb, and the harbor wind moves the loose ends.\n\n\"The wind will turn in two days,\" he says. \"I have a hold half full and a merchant whose cargo is heavier than his manifest. **If I load it, I lose the wind**. If I leave it, I lose the fare. Come to the yard and look at the load, not the paper.\"",
+      "beatArt": ["art.rhodes.ropewalk", "art.rhodes.iason"],
+      "choices": [
+        {
+          "id": "ask-what-is-wrong",
+          "intent": "probe",
+          "text": "Ask what the manifest gets wrong.",
+          "next": "account"
+        },
+        {
+          "id": "offer-a-hand",
+          "intent": "help",
+          "text": "Offer to look at the load.",
+          "next": "account"
+        },
+        {
+          "id": "say-you-are-passing",
+          "intent": "deflect",
+          "text": "Say the cargo is his problem.",
+          "next": "close"
+        }
+      ]
+    },
+    "account": {
+      "text": "He sets the coil down and draws the manifest from his belt. The bales are marked with a Cypriot hand, and the weight written beside them is what an empty crate would weigh.\n\n\"A wet bale is dead weight,\" he says. \"If the bales are dry, we sail with the wind. If they are wet, we leave them on the quay and the merchant can shout at the harbor.\"\n\nHe tests the strand again and waits.",
+      "choices": [
+        {
+          "id": "name-a-price",
+          "intent": "bargain",
+          "text": "Name the fee for looking at the load.",
+          "effects": [
+            {
+              "flag": "rhodes.freight.met"
+            },
+            {
+              "relationship": {
+                "character": "char.rhodes.iason",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "He counts the fee in copper and puts it in your hand before you reach the yard."
+        },
+        {
+          "id": "take-the-count",
+          "intent": "help",
+          "text": "Take the manifest and say you will look.",
+          "effects": [
+            {
+              "flag": "rhodes.freight.met"
+            },
+            {
+              "relationship": {
+                "character": "char.rhodes.iason",
+                "dimension": "affection",
+                "delta": 1
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "You take the manifest. He walks beside you to the yard and says nothing."
+        },
+        {
+          "id": "leave-it",
+          "intent": "refuse",
+          "text": "Leave the manifest with him.",
+          "next": "close"
+        },
+        {
+          "id": "ask-about-the-dues-list",
+          "intent": "probe",
+          "text": "Ask why two harbors share one dues list.",
+          "effects": [
+            {
+              "knowledge": {
+                "fact": "rhodes.two-harbors-one-dues-list",
+                "source": "told",
+                "reliability": 0.8
+              }
+            }
+          ],
+          "next": "close",
+          "outcome": "\"The two harbors share a list because neither will trust the other’s clerk,\" he says."
+        }
+      ],
+      "beatArt": ["art.rhodes.iason", "art.rhodes.yard", "art.rhodes.ropewalk"]
+    },
+    "close": {
+      "text": "Iason coils the rope and hangs it on its peg. \"The dues list is the only honest thing in this harbor,\" he says. \"That is why nobody trusts it. Be at the yard before the tide turns.\"\n\nHe walks back toward the water.",
+      "choices": [
+        {
+          "id": "go-on",
+          "intent": "reveal",
+          "text": "Go on.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.rhodes.ropewalk", "art.rhodes.iason"]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Invented recurring Iason at rhodes; supports a destination-specific first meeting."
+  },
+  "entries": [
+    {
+      "when": {
+        "flag": "rhodes.freight.met"
+      },
+      "node": "close"
+    }
+  ]
+}

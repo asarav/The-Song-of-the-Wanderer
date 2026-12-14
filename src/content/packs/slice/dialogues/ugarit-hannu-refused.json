@@ -1,0 +1,44 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "dlg.ugarit.hannu.refused",
+  "speaker": "char.ugarit.hannu",
+  "start": "close",
+  "nodes": {
+    "close": {
+      "text": "The gate closes on the unanswered letter. Hannu goes back to his board; the palace will send someone to ask, and he will have nothing to show.",
+      "choices": [
+        {
+          "id": "carry-it",
+          "intent": "reveal",
+          "text": "Walk back through the gate.",
+          "effects": [
+            {
+              "flag": "hannu.arc-closed"
+            }
+          ],
+          "next": "after",
+          "outcome": "The gate closes behind you both."
+        }
+      ],
+      "beatArt": ["art.ugarit.hannu-board-down"]
+    },
+    "after": {
+      "text": "The letter went back unopened, and the palace will ask why.",
+      "choices": [
+        {
+          "id": "let-the-day-close",
+          "intent": "reveal",
+          "text": "Let the day close.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.ugarit.hannu-gate"]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Ending scene for an existing major; records the outcome in a flag the arc reads."
+  }
+}

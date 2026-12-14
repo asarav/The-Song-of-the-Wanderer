@@ -1,0 +1,383 @@
+{
+  "id": "dlg.emar.shaggar-abu.market",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.emar.shaggar-abu",
+  "counsel": {
+    "ask": "Ask him how the line of credit is paid.",
+    "node": "advice"
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Emar tablet corpus, wool and textile sales, general"],
+    "notes": "Wool and cloth sales and the elders' role are documented; the broker, prices and conversation are invented."
+  },
+  "start": "greet",
+  "nodes": {
+    "greet": {
+      "text": "Šaggar-abu has the balance set before you are close enough to see the pans. \"Wool,\" he says, \"or cloth? The wool is good. The question is whether you are.\" Behind him the bales are stacked higher than the awning post, and a boy is already reaching for a measure.",
+      "beatArt": ["art.emar.shaggar-abu"],
+      "choices": [
+        {
+          "id": "ask-the-price",
+          "intent": "probe",
+          "text": "Ask the price of a measure of cloth.",
+          "next": "wool"
+        },
+        {
+          "id": "ask-who-the-elders-are",
+          "intent": "probe",
+          "text": "Ask who the elders are.",
+          "next": "elders"
+        },
+        {
+          "id": "drivers-copper",
+          "intent": "help",
+          "text": "Set the drivers' copper on the scale.",
+          "conditions": {
+            "all": [
+              {
+                "contractStatus": {
+                  "contract": "contract.road.mule-train-copper",
+                  "status": "open"
+                }
+              },
+              {
+                "itemAtLeast": {
+                  "item": "good.copper",
+                  "quantity": 1
+                }
+              }
+            ]
+          },
+          "unavailableNote": "You have no copper from the road, or no errand to settle.",
+          "effects": [
+            {
+              "completeContract": {
+                "contract": "contract.road.mule-train-copper"
+              }
+            }
+          ],
+          "next": "drivers-copper-paid",
+          "outcome": "Šaggar-abu weighs the measure, marks a line on his tablet and counts out the drivers' silver."
+        },
+        {
+          "id": "courier-tablet",
+          "intent": "help",
+          "text": "Set the dead courier's tablet on his table.",
+          "conditions": {
+            "all": [
+              {
+                "contractStatus": {
+                  "contract": "contract.road.courier-tablet",
+                  "status": "open"
+                }
+              },
+              {
+                "hasPass": "pass.road.courier-tablet"
+              }
+            ]
+          },
+          "unavailableNote": "You are not carrying a tablet for anyone here.",
+          "effects": [
+            {
+              "completeContract": {
+                "contract": "contract.road.courier-tablet"
+              }
+            }
+          ],
+          "next": "courier-tablet",
+          "outcome": "Šaggar-abu breaks the seal with his thumb, reads the marks once and calls a boy to take the tablet to the elders."
+        },
+        {
+          "id": "step-away",
+          "intent": "deflect",
+          "text": "Step away from the scale.",
+          "next": null
+        }
+      ]
+    },
+    "drivers-copper-paid": {
+      "text": "He sets the copper beside the scale rather than on it, and writes before he speaks. \"The Aleppo road,\" he says, not asking. \"They are late this year. Tell them the price held.\"\n\nThe silver is counted twice, once by him and once by the boy, and then it is yours.",
+      "beatArt": ["art.emar.shaggar-abu", "art.good.silver"],
+      "choices": [
+        {
+          "id": "drivers-copper-on",
+          "intent": "reveal",
+          "text": "Take the silver.",
+          "next": null
+        }
+      ]
+    },
+    "wool": {
+      "text": "\"Four shekels for a measure of the good weave. I will take your silver and write the sale, with a witness’s name beside it.\" He sets one thumb on the pan. \"If you want it on credit, the price is the same and the name is not. Credit is a name the elders can read.\"\n\nHe leaves the pan where it is; the next word will be either silver or a name.",
+      "beatArt": ["art.emar.shaggar-abu", "art.emar.market"],
+      "choices": [
+        {
+          "id": "buy-the-cloth",
+          "intent": "cost",
+          "text": "Buy a measure of cloth.",
+          "conditions": {
+            "moneyAtLeast": 4
+          },
+          "unavailableNote": "Four shekels buys the measure; you do not have four.",
+          "effects": [
+            {
+              "money": -4
+            },
+            {
+              "items": {
+                "item": "good.textile",
+                "quantity": 1,
+                "cost": 4
+              }
+            }
+          ],
+          "outcome": "The cloth is folded, tied and put in your arms before the silver is cool. Šaggar-abu names the weight aloud so the next stall can hear it.",
+          "next": null
+        },
+        {
+          "id": "ask-for-credit",
+          "intent": "bargain",
+          "text": "Ask for the measure on credit.",
+          "effects": [
+            {
+              "items": {
+                "item": "good.textile",
+                "quantity": 1,
+                "cost": 4
+              }
+            },
+            {
+              "flag": "emar.wool-credit"
+            },
+            {
+              "flag": "emar.market-name-given"
+            },
+            {
+              "promise": {
+                "id": "promise.emar.wool-credit",
+                "character": "char.emar.shaggar-abu",
+                "kind": "debt",
+                "owedBy": "player",
+                "text": "Four shekels for the measure of cloth taken on credit"
+              }
+            },
+            {
+              "relationship": {
+                "character": "char.emar.shaggar-abu",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "outcome": "He writes your name beside the measure and tells the boy to remember your face. The cloth is yours; the line is his.",
+          "next": null
+        },
+        {
+          "id": "ask-about-the-feast",
+          "intent": "probe",
+          "text": "Ask whether the temple needs a measure carried.",
+          "next": "errand"
+        },
+        {
+          "id": "leave-the-wool",
+          "intent": "refuse",
+          "text": "Leave the wool where it is.",
+          "next": null
+        }
+      ]
+    },
+    "errand": {
+      "text": "\"The temple buys a measure for the feast and sends a boy to carry it,\" he says. \"The boy is slow. The feast is not.\"\n\nThe measure is already tied at the end of the counter. He waits to see whether you pick it up.",
+      "beatArt": ["art.emar.shaggar-abu", "art.emar.market"],
+      "choices": [
+        {
+          "id": "take-the-errand",
+          "intent": "help",
+          "text": "Take the measure to the temple.",
+          "conditions": {
+            "not": {
+              "contractStatus": {
+                "contract": "contract.emar.feast-measure"
+              }
+            }
+          },
+          "unavailableNote": "You are already carrying this measure.",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.emar.feast-measure"
+              }
+            },
+            {
+              "journal": {
+                "entry": "journal.emar.feast-measure"
+              }
+            }
+          ],
+          "outcome": "You take the measure. Šaggar-abu writes the temple's name on the cord.",
+          "next": null
+        },
+        {
+          "id": "leave-the-errand",
+          "intent": "deflect",
+          "text": "Leave him to find another carrier.",
+          "next": null
+        }
+      ]
+    },
+    "elders": {
+      "text": "\"The elders are not a court, whatever the Hittite clerks call them. They are the men who have to live beside both parties after the shouting.\" He lifts the balance an inch and sets it down. \"If you have a dispute, bring a witness. If you have a witness, bring a better one.\"\n\nHe lets the balance hang level.",
+      "beatArt": ["art.emar.shaggar-abu", "art.emar.market"],
+      "choices": [
+        {
+          "id": "remember-the-elders",
+          "intent": "probe",
+          "text": "Remember how the elders hear a dispute.",
+          "effects": [
+            {
+              "knowledge": {
+                "fact": "emar.elders-hear-disputes",
+                "source": "told",
+                "reliability": 0.9
+              }
+            }
+          ],
+          "outcome": "You leave knowing the court is not a room but a set of neighbors, and that a witness is worth more than a plea.",
+          "next": null
+        }
+      ],
+      "ending": true
+    },
+    "advice": {
+      "text": "\"You have a question about the line,\" he says, before you ask it. \"Ask it plainly. The market has already heard the rest.\"",
+      "beatArt": ["art.emar.shaggar-abu"],
+      "choices": [
+        {
+          "id": "counsel-ask-credit",
+          "intent": "probe",
+          "text": "How is the line of credit paid?",
+          "next": "advice-credit"
+        },
+        {
+          "id": "counsel-leave-hub",
+          "intent": "deflect",
+          "text": "Nothing. Keep your scale.",
+          "next": null
+        }
+      ]
+    },
+    "advice-credit": {
+      "text": "The tablet comes around so the line faces you. \"Four shekels. The date is under my thumb, and the thumb does not move for a story.\"\n\nHe sets it down again. \"Bring the silver before the feast, or bring me a name the elders will accept in its place. I am not cruel. I am a broker.\"",
+      "beatArt": ["art.emar.shaggar-abu", "art.emar.market"],
+      "choices": [
+        {
+          "id": "counsel-what-if-late",
+          "intent": "probe",
+          "text": "What happens if the feast comes first?",
+          "next": "advice-late"
+        },
+        {
+          "id": "counsel-leave-credit",
+          "intent": "deflect",
+          "text": "Enough. I have the terms.",
+          "next": null
+        }
+      ],
+      "resolves": "promise.emar.wool-credit"
+    },
+    "advice-late": {
+      "text": "\"Then I read the line to the elders, and they decide whether your name is worth more than the cloth.\" He says it as it is. \"Pay it before the feast and the reading never happens.\"",
+      "beatArt": ["art.emar.shaggar-abu"],
+      "choices": [
+        {
+          "id": "counsel-late-understood",
+          "intent": "deflect",
+          "text": "Then I will pay it before the feast.",
+          "next": null
+        }
+      ]
+    },
+    "again-credit": {
+      "text": "Šaggar-abu has your name on the market side of the tablet now. \"The cloth is yours,\" he says. \"The line is mine. Do not make me read it aloud.\"\n\nThe line is four shekels and a date, and the date is still under his thumb.",
+      "choices": [
+        {
+          "id": "ask-feast-errand-again",
+          "text": "Ask whether the temple still needs a measure carried.",
+          "intent": "probe",
+          "next": "errand"
+        },
+        {
+          "id": "pay-the-credit",
+          "text": "Put four shekels on the scale.",
+          "intent": "cost",
+          "conditions": {
+            "all": [
+              {
+                "promiseOpen": "promise.emar.wool-credit"
+              },
+              {
+                "moneyAtLeast": 4
+              }
+            ]
+          },
+          "unavailableNote": "The line is four shekels, and it is not yours to pay now.",
+          "effects": [
+            {
+              "money": -4
+            },
+            {
+              "settlePromise": {
+                "id": "promise.emar.wool-credit"
+              }
+            },
+            {
+              "relationship": {
+                "character": "char.emar.shaggar-abu",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "outcome": "He counts the four shekels twice, then draws his thumb across the line on the tablet. \"Now it is only a mark,\" he says, and turns the tablet back toward the yard.",
+          "next": null
+        },
+        {
+          "id": "leave",
+          "text": "Leave the yard.",
+          "next": null,
+          "intent": "deflect"
+        }
+      ],
+      "beatArt": ["art.emar.shaggar-abu", "art.emar.market"]
+    },
+    "courier-tablet": {
+      "text": "He takes the tablet as it comes. He counts the courier's fee out of a bowl under the table, sets the tablet face down where the boy can reach it, and says: \"The merchants pay for a word to arrive. The pay is for the tablet, not the man.\"",
+      "beatArt": ["art.travel.master-pays"],
+      "choices": [
+        {
+          "text": "Take the fee and go.",
+          "next": null,
+          "id": "courier-tablet-on",
+          "intent": "reveal",
+          "outcome": "The silver is warm from the bowl. He is already looking past you at the next person in the row."
+        }
+      ]
+    }
+  },
+  "entries": [
+    {
+      "when": {
+        "flag": "emar.wool-credit"
+      },
+      "node": "again-credit"
+    },
+    {
+      "when": {
+        "flag": "emar.market-name-given"
+      },
+      "node": "again-credit"
+    }
+  ]
+}

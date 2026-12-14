@@ -29,7 +29,7 @@ Three things were missing.
 
 1. **A pass is a runtime record, not a flag.** `narrative.passes` holds
    `{ id, kind: letter | seal | token | permit, issuer?, authority?, text, grantedDay,
-   revokedDay? }`. It is not cargo (no weight, no price), not a promise (no due day, no
+revokedDay? }`. It is not cargo (no weight, no price), not a promise (no due day, no
    single character) and not an obligation (no debt). Granting the same id twice changes
    nothing; a revoked pass is not silently reissued under the same id.
 2. **Gates are authored inline on their host.** A place or a route may carry
@@ -51,7 +51,7 @@ Three things were missing.
 6. **`ObjectDef` waits for M7-T09.** `DATA_MODEL.md` §3 describes an Object entity for
    tokens, seals and letters. Introducing that entity now would add a content folder, a
    manifest section and registry validation before anything authored needs it. A pass is
-   the right shape today; at T09 a letter becomes an object that *grants* a pass, rather
+   the right shape today; at T09 a letter becomes an object that _grants_ a pass, rather
    than replacing the ledger.
 
 ## Alternatives considered

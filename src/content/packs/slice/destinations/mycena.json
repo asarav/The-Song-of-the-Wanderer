@@ -4,40 +4,100 @@
   "contentVersion": 1,
   "name": "Mycenae",
   "kind": "city",
-  "art": "art.land.levant",
+  "size": "large",
+  "art": "art.mycena.hero",
   "region": "region.aegean",
-  "intro": "The road comes up through the Argolid between olive slopes and dry stone walls, and then the citadel is above you: a wall of enormous blocks, a gate with two lions over it, and a ramp that turns before it lets you in.\\n\\nInside, the palace is smaller than the wall promises and busier than it looks from below. A steward counts jars; a smith argues about tin; a woman in a blue robe waits beside a doorway and does not say for whom.\\n\\nFrom the top of the citadel you can see the whole plain to the sea. This is the far end of the road you have been travelling. It does not feel like an end.",
-  "languages": [
-    "lang.mycenean-greek"
-  ],
-  "mapPosition": {
-    "x": 25,
-    "y": 39
+  "intro": "The road comes up through the Argolid between olive slopes and dry stone walls, and then the citadel is above you: a wall of enormous blocks, a gate with two lions over it, and a ramp that turns before it lets you in. \n\nInside, the palace is smaller than the wall promises and busier than it looks from below. A steward counts jars; a smith argues about tin; a woman in a blue robe waits beside a doorway and does not say for whom. From the top of the citadel you can see the whole plain to the sea. This is the far end of the road you have been traveling. It is not an end.",
+  "waterAccess": {
+    "kind": "dry",
+    "note": "The citadel keeps its cisterns; the lower town has no public well, so a stranger buys a filled skin."
   },
-  "cast": [],
+  "languages": ["lang.mycenean-greek"],
+  "mapPosition": {
+    "x": 25.47,
+    "y": 33.65
+  },
+  "cast": [
+    "char.mycena.klymenos",
+    "char.mycena.elektra",
+    "char.mycena.thrason",
+    "char.mycena.iphigenia",
+    "char.mycena.alkemene",
+    "char.mycena.theano",
+    "char.mycena.kleitos"
+  ],
   "places": [
     {
       "id": "act.mycena.gate",
       "name": "The Lion Gate",
       "kind": "quarter",
       "description": "Cyclopean walls, a ramp that turns, and guards who have seen every kind of arrival.",
-      "actions": [],
-      "art": "art.prologue.gate"
+      "actions": ["passage"],
+      "mapPosition": {
+        "x": 50,
+        "y": 20
+      },
+      "art": "art.mycena.gate",
+      "cast": ["char.mycena.klymenos", "char.mycena.thrason", "char.mycena.kleitos"]
+    },
+    {
+      "id": "act.mycena.house",
+      "name": "The house below the wall",
+      "kind": "quarter",
+      "description": "A low house with an olive press in the yard and a fig tree against the wall. Smoke comes out of the roof hole most of the day.",
+      "actions": ["passage"],
+      "mapPosition": {
+        "x": 38,
+        "y": 32
+      },
+      "art": "art.mycena.court",
+      "cast": ["char.mycena.alkemene", "char.mycena.theano"]
     },
     {
       "id": "act.mycena.market",
       "name": "The lower town market",
       "kind": "market",
       "description": "Oil, wine, wool, pottery and bronze, under the wall and within sight of the road.",
-      "actions": [
-        "trade"
-      ],
-      "art": "art.ugarit.market"
+      "actions": ["trade"],
+      "mapPosition": {
+        "x": 28,
+        "y": 58
+      },
+      "art": "art.mycena.market",
+      "cast": ["char.mycena.elektra"]
+    },
+    {
+      "id": "act.mycena.grave",
+      "name": "The grave circle",
+      "kind": "temple",
+      "description": "A ring of upright stones inside the gate, kept swept. People pass it without turning their heads.",
+      "mapPosition": {
+        "x": 62,
+        "y": 34
+      },
+      "art": "art.mycena.grave",
+      "cast": ["char.mycena.iphigenia"]
+    },
+    {
+      "id": "act.mycena.workshop",
+      "name": "The bronze yard",
+      "kind": "workshop",
+      "description": "A yard of casting pits and broken moulds. The smell of hot metal stays after the fires are banked.",
+      "mapPosition": {
+        "x": 24,
+        "y": 40
+      },
+      "art": "art.mycena.workshop"
     }
   ],
   "market": {
     "priceModifier": 1,
     "goods": [
+      {
+        "item": "good.grain",
+        "basePrice": 3,
+        "stock": 12
+      },
       {
         "item": "good.olive-oil",
         "basePrice": 5,
@@ -60,9 +120,7 @@
       }
     ]
   },
-  "routes": [
-    "route.pylos-mycenae"
-  ],
+  "routes": ["route.pylos-mycenae"],
   "onArrival": "evt.mycena.arrival",
   "provenance": {
     "confidence": "documented",
@@ -73,36 +131,158 @@
     ],
     "notes": "The citadel, Lion Gate and palatial economy are documented. The market, people and prose are invented."
   },
-  "cultures": [
-    "culture.aegean.palace"
-  ],
+  "cultures": ["culture.aegean.palace"],
   "currency": "currency.silver-levant",
-  "beatArt": [
-    "art.land.levant"
-  ],
+  "beatArt": ["art.mycena.hero", "art.mycena.court"],
   "day": {
     "events": [
       {
-        "event": "evt.act1.road-market",
-        "weight": 1
+        "event": "evt.act1.mycena.market",
+        "weight": 2
       },
       {
-        "event": "evt.act1.road-harbour",
+        "event": "evt.act1.mycena.harbor",
+        "weight": 2
+      },
+      {
+        "event": "evt.act1.mycena.temple",
         "weight": 1
       }
     ]
   },
   "night": {
     "art": "art.land.levant",
-    "text": "The gate is shut, the market is empty, and the last lamp is carried in from the road.",
+    "text": "The gate is shut. The hill is quiet except for the dogs, and the last lamp is carried up to the hall.",
     "events": [
       {
-        "event": "evt.act1.road-evening",
+        "event": "evt.act1.mycena.evening",
         "weight": 1
       }
     ],
-    "beatArt": [
-      "art.land.levant"
-    ]
+    "beatArt": ["art.land.levant"]
+  },
+  "geo": {
+    "lon": 22.756,
+    "lat": 37.73
+  },
+  "localPlan": {
+    "note": "The citadel wall with the Lion Gate, the lower town below it.",
+    "wall": [
+      {
+        "x": 22,
+        "y": 70
+      },
+      {
+        "x": 16,
+        "y": 48
+      },
+      {
+        "x": 24,
+        "y": 26
+      },
+      {
+        "x": 42,
+        "y": 14
+      },
+      {
+        "x": 62,
+        "y": 16
+      },
+      {
+        "x": 76,
+        "y": 26
+      },
+      {
+        "x": 80,
+        "y": 46
+      },
+      {
+        "x": 70,
+        "y": 62
+      },
+      {
+        "x": 52,
+        "y": 72
+      },
+      {
+        "x": 34,
+        "y": 74
+      }
+    ],
+    "citadel": [
+      {
+        "x": 34,
+        "y": 26
+      },
+      {
+        "x": 50,
+        "y": 18
+      },
+      {
+        "x": 66,
+        "y": 24
+      },
+      {
+        "x": 72,
+        "y": 36
+      },
+      {
+        "x": 60,
+        "y": 44
+      },
+      {
+        "x": 44,
+        "y": 42
+      },
+      {
+        "x": 34,
+        "y": 36
+      }
+    ],
+    "streets": [
+      [
+        {
+          "x": 50,
+          "y": 22
+        },
+        {
+          "x": 40,
+          "y": 40
+        },
+        {
+          "x": 30,
+          "y": 56
+        }
+      ],
+      [
+        {
+          "x": 52,
+          "y": 22
+        },
+        {
+          "x": 58,
+          "y": 28
+        },
+        {
+          "x": 62,
+          "y": 32
+        }
+      ],
+      [
+        {
+          "x": 34,
+          "y": 46
+        },
+        {
+          "x": 30,
+          "y": 56
+        },
+        {
+          "x": 28,
+          "y": 66
+        }
+      ]
+    ],
+    "towers": 12
   }
 }

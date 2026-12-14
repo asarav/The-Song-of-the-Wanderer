@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.ugarit.law
+dialogue: { { dialogue } }
 ---
 
 # dlg.ugarit.law — conversation card

@@ -8,10 +8,7 @@
     "money": 20,
     "knownDestinations": ["dest.synthetic.expanse"]
   },
-  "commands": [
-    { "type": "advanceTime", "days": 1 },
-    { "kind": "save" }
-  ],
+  "commands": [{ "type": "advanceTime", "days": 1 }, { "kind": "save" }],
   "assert": [
     { "path": "player.location", "equals": "dest.synthetic.expanse" },
     { "path": "calendar.day", "equals": 91 },

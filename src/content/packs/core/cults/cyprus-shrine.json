@@ -2,7 +2,7 @@
   "id": "cult.cyprus.shrine",
   "pack": "pack.core",
   "contentVersion": 1,
-  "name": "The shrine above the harbour",
+  "name": "The shrine above the harbor",
   "religion": "religion.cyprus.harbour",
   "place": "act.cyprus.harbour",
   "powers": ["power.cyprus.great-goddess", "power.cyprus.smith"],

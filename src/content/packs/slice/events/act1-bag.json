@@ -1,0 +1,35 @@
+{
+  "id": "evt.act1.bag",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "world",
+  "title": "The bag on the road",
+  "conditions": {
+    "all": [
+      {
+        "flag": "carries.alkimos-bag"
+      },
+      {
+        "not": {
+          "flag": "act1.seen.bag"
+        }
+      }
+    ]
+  },
+  "priority": 70,
+  "major": true,
+  "once": true,
+  "scene": "dlg.act1.bag",
+  "place": "anywhere",
+  "placeReason": "The bag is opened wherever the traveller halts for the night; the halt is the stage, not a quarter.",
+  "effects": [
+    {
+      "flag": "act1.seen.bag"
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["docs/design/threads-and-climaxes.md §4"],
+    "notes": "The journey with the bag (M9j-T02): the letter, the gift and the porter. Scheduled two days after the promise."
+  }
+}

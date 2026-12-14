@@ -47,9 +47,7 @@
   ],
   "nodes": {
     "advice": {
-      "beatArt": [
-        "art.ugarit.tiro"
-      ],
+      "beatArt": ["art.ugarit.tiro"],
       "text": "He puts the splice down. \"Asking is free,\" he says. \"It is the only thing on this mole that is.\"",
       "choices": [
         {
@@ -57,21 +55,6 @@
           "intent": "probe",
           "text": "What does the crossing take out of me?",
           "next": "advice-toll"
-        },
-        {
-          "id": "counsel-checkpoint",
-          "intent": "probe",
-          "text": "Why would the palace hold a person at the water?",
-          "conditions": {
-            "factionStanding": {
-              "faction": "faction.ugarit.palace",
-              "dimension": "suspicion",
-              "atLeast": 2
-            }
-          },
-          "hiddenWhenUnavailable": true,
-          "next": "advice-checkpoint",
-          "unavailableNote": "You have not drawn enough of the palace's suspicion to ask that safely."
         },
         {
           "id": "counsel-work",
@@ -88,10 +71,7 @@
       ]
     },
     "advice-toll": {
-      "beatArt": [
-        "art.ugarit.tiro",
-        "art.ugarit.mole"
-      ],
+      "beatArt": ["art.ugarit.tiro", "art.ugarit.mole"],
       "text": "\"Fare, grain, and a reserve. The fare is mine to name. The grain is the boat's, one measure and not cargo. The reserve is what keeps you awake and working when the night is wet.\" He turns the rope over. \"And the clerk at the mole takes his own fee before we are let out. That one is not mine, and I cannot wave it away for you.\"\n\nHe says all of it without sympathy, which is how he says things that are true.",
       "choices": [
         {
@@ -109,34 +89,9 @@
       ],
       "resolves": "gate.ugarit-crossing-toll"
     },
-    "advice-checkpoint": {
-      "beatArt": [
-        "art.ugarit.palace-gate",
-        "art.ugarit.mole"
-      ],
-      "text": "\"The palace puts a boat across the water and counts who leaves. A clerk with a board decides whether your name is a name or a question.\"\n\nHe spits over the side and watches the water take it. \"A letter with a seal cuts through. I have carried men with letters and men without. The ones without sat on the mole a long time, and the tide did not care which of them was honest.\"",
-      "choices": [
-        {
-          "id": "counsel-again-checkpoint",
-          "intent": "probe",
-          "text": "Ask something else.",
-          "next": "advice"
-        },
-        {
-          "id": "counsel-leave-checkpoint",
-          "intent": "deflect",
-          "text": "Leave him to the rope.",
-          "next": null
-        }
-      ],
-      "resolves": "gate.ugarit-crossing-checkpoint"
-    },
     "advice-work": {
-      "beatArt": [
-        "art.ugarit.harbour",
-        "art.ugarit.mole"
-      ],
-      "text": "\"Work the quay. A day of your back is a day you are not spending, and the harbor does not ask who is watching you.\"\n\nHe jerks his chin at the water. \"Or carry for a merchant. Amnit pays on the mat and does not call it charity. Either way, get a measure of grain in your hand before you think about the sea. A man who sails hungry arrives owing.\"",
+      "beatArt": ["art.ugarit.harbour", "art.ugarit.mole"],
+      "text": "\"Work the quay. A day of your back is a day you are not spending, and the harbor does not ask who is watching you.\"\n\nHe jerks his chin at the water. \"Or carry for a merchant. Amnit pays on the mat and names it wages. Either way, get a measure of grain in your hand before you think about the sea. A boat will not carry a hungry man's promises.\"",
       "choices": [
         {
           "id": "counsel-again-work",
@@ -153,7 +108,7 @@
       ]
     },
     "greet": {
-      "text": "He is mending a rope that does not need mending, which is what a man does when he is deciding whether to like you. The boat behind him is hauled up and leaking at a seam he has not caulked. \"You want the island. Everyone wants the island, and the island does not want any of us.\"",
+      "text": "He is working a splice between his fingers. He works it as he talks. The boat behind him is hauled up and leaking at a seam he has not caulked. \"You want the island. Everyone wants the island, and the island does not want any of us.\"",
       "choices": [
         {
           "text": "What will it cost?",
@@ -243,13 +198,10 @@
           ]
         }
       ],
-      "beatArt": [
-        "art.ugarit.mole",
-        "art.land.levant"
-      ]
+      "beatArt": ["art.ugarit.mole", "art.land.levant"]
     },
     "again": {
-      "text": "\"The mole is still there. So is the price.\" He does not look up from the rope. The splice in his hands is neat and old, and he is undoing it. \"Say what you came to say before the wind turns.\"",
+      "text": "\"The mole is still there. So is the price.\" His hands stay on the rope. The splice is neat and old, and he is undoing it. \"Say what you came to say before the wind turns.\"",
       "choices": [
         {
           "text": "What about the road inland?",
@@ -327,6 +279,12 @@
           "intent": "reveal"
         },
         {
+          "text": "What about the road inland?",
+          "next": "inland",
+          "id": "ask-inland-road-booked",
+          "intent": "probe"
+        },
+        {
           "text": "What will it cost?",
           "next": "price",
           "id": "what-will-it-cost",
@@ -367,11 +325,8 @@
       ]
     },
     "guide-offer": {
-      "text": "Tiro does not look up from the rope. \"Ilu-habdu is in the bow. He knows the patrol's officer, and the officer knows him. The patrol will not take your word. It will take his.\"\n\nHe pulls the splice tight. \"Two shekels when the patrol is past, or a favor if you know the harbor's forms. If you cannot settle it at the rail, tell him then. He will remember which one you chose.\"",
-      "beatArt": [
-        "art.ugarit.tiro",
-        "art.ugarit.mole"
-      ],
+      "text": "Tiro's hands stay on the rope. \"Ilu-habdu is in the bow. He knows the patrol's officer on the Cyprus crossing, and the officer knows him. The patrol will not take your word. It will take his.\"\n\nHe pulls the splice tight. \"Two shekels when the patrol is past, or a favor if you know the harbor's forms. If you cannot settle it at the rail, tell him then. He will remember which one you chose.\"",
+      "beatArt": ["art.ugarit.tiro", "art.ugarit.mole"],
       "choices": [
         {
           "text": "Pay him two shekels now.",
@@ -400,7 +355,8 @@
           ],
           "next": "guide-hired",
           "id": "guide-silver",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "Ilu-habdu takes the two shekels now and falls in beside Tiro."
         },
         {
           "text": "Promise him two shekels when the patrol is past.",
@@ -434,7 +390,8 @@
           ],
           "next": "guide-hired",
           "id": "guide-promise",
-          "intent": "help"
+          "intent": "help",
+          "outcome": "You promise him two shekels when the patrol is past. They take the road."
         },
         {
           "text": "Offer him a favor instead. You know the harbor's forms.",
@@ -475,7 +432,8 @@
           ],
           "next": "guide-hired",
           "id": "guide-favor",
-          "intent": "probe"
+          "intent": "probe",
+          "outcome": "You offer him a favor instead. You know the harbor's forms. They take the road."
         },
         {
           "text": "Not this crossing.",
@@ -487,10 +445,7 @@
     },
     "guide-hired": {
       "text": "Ilu-habdu listens with his hands still. \"At the rail, then,\" he says. \"When the patrol is past, the wage is due. If it is not settled before the boat is out of sight, say so to my face and not to the harbor.\"\n\nHe goes forward without waiting to be dismissed.",
-      "beatArt": [
-        "art.ugarit.tiro",
-        "art.ugarit.mole"
-      ],
+      "beatArt": ["art.ugarit.tiro", "art.ugarit.mole"],
       "choices": [
         {
           "text": "Let him go forward.",
@@ -502,10 +457,7 @@
     },
     "aim-revise": {
       "text": "Tiro sets the splice down. \"Changing an errand is not free,\" he says. \"Not to me. I will remember that you asked me to hold the boat while you decided again. The harbor will too.\"\n\nHe waits. The cost is not silver; it is the way he will hold you afterward.",
-      "beatArt": [
-        "art.ugarit.tiro",
-        "art.ugarit.mole"
-      ],
+      "beatArt": ["art.ugarit.tiro", "art.ugarit.mole"],
       "choices": [
         {
           "text": "Make the crossing pay.",
@@ -552,7 +504,8 @@
           ],
           "next": null,
           "id": "aim-revise-crossing",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You make the crossing pay."
         },
         {
           "text": "Learn what the scribes write.",
@@ -599,7 +552,8 @@
           ],
           "next": null,
           "id": "aim-revise-letters",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "You learn what the scribes write."
         },
         {
           "text": "Find a house that will stand for me.",
@@ -646,7 +600,8 @@
           ],
           "next": null,
           "id": "aim-revise-house",
-          "intent": "cost"
+          "intent": "cost",
+          "outcome": "Tiro takes the cost out of your standing and names a house that might stand for you."
         },
         {
           "text": "Leave it as it is.",
@@ -668,7 +623,7 @@
       ]
     },
     "price": {
-      "text": "\"**Eight if we hug the shore** and sleep on the boat. **Fourteen if we go straight across** and sleep when we get there. Neither price includes your cargo, and both include my opinion.\" He names the sums the way a man names his children, in order, without affection.",
+      "text": "\"**Eight shekels and five days if we hug the shore** and sleep on the boat. **Fourteen and three days if we go straight across** and sleep when we get there. Neither price includes your cargo, and both include my opinion.\" He names the sums in order, without affection.",
       "choices": [
         {
           "text": "I would sooner work aboard than sit idle.",
@@ -710,12 +665,13 @@
           ],
           "next": null,
           "id": "i-will-think-on",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "Tiro names the two crossings and leaves the choice with you."
         }
       ]
     },
     "work": {
-      "text": "\"Then be at **the mole before the gulls**. Do not bring more than you can carry up a gangplank in the dark. It will not pay your passage; the fare is still the fare. But a man who works is easier to take than one who does not.\"\n\nHe turns away before you can agree, which is how a bargain is closed here. Then, because he cannot help it: \"And **bring your own bread**. The crew is owed wages and I will not have them watching you eat.\"",
+      "text": "\"Then be at **the mole before the gulls**. Do not bring more than you can carry up a gangplank in the dark. It will not pay the whole passage, but I will take **a shekel off the fare** for a hand that works. A man who works is easier to take than one who does not.\"\n\nHe turns away before you can agree, which is how a bargain is closed here. Then, because he cannot help it: \"And **bring your own bread**. The crew is owed wages and I will not have them watching you eat.\"",
       "choices": [
         {
           "text": "Be there before the gulls.",
@@ -725,11 +681,18 @@
             },
             {
               "unlockRoute": "route.ugarit-cyprus"
+            },
+            {
+              "grantKnack": {
+                "id": "knack.road-fare",
+                "reason": "Tiro saw you take a hand's work instead of a passenger's seat"
+              }
             }
           ],
           "next": null,
           "id": "be-there-before-the",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "Tiro takes a shekel off your next fare and tells you what to bring and what to leave behind."
         }
       ]
     }

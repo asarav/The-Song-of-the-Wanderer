@@ -13,17 +13,15 @@ export interface GrantPassInput {
   id: string
   kind: PassKind
   text: string
-  issuer?: PassIssuer
-  authority?: string
+  issuer?: PassIssuer | undefined
+  authority?: string | undefined
 }
 
 type PassContext = Pick<KernelContext, 'state' | 'events'>
 
 /** Whether the traveller holds this pass and has not had it taken back. */
 export function passHeld(state: GameState, id: string): boolean {
-  return state.narrative.passes.some(
-    (pass) => pass.id === id && pass.revokedDay === undefined,
-  )
+  return state.narrative.passes.some((pass) => pass.id === id && pass.revokedDay === undefined)
 }
 
 /**

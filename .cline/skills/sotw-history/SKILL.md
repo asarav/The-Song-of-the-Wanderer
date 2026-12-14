@@ -12,13 +12,13 @@ rules; this is the working procedure.
 
 Write the claim as one sentence in the dossier's evidence ledger, then classify it:
 
-| Category | Test |
-|---|---|
-| `documented` | Direct contemporary evidence, or secure archaeological record |
-| `strongly-supported` | Multiple independent lines, but reconstructed in detail |
-| `plausible` | Consistent with evidence, not demonstrated |
-| `fictional` | Invented people, words, or events |
-| `unresolved` | Ambiguity is deliberate and must survive |
+| Category             | Test                                                          |
+| -------------------- | ------------------------------------------------------------- |
+| `documented`         | Direct contemporary evidence, or secure archaeological record |
+| `strongly-supported` | Multiple independent lines, but reconstructed in detail       |
+| `plausible`          | Consistent with evidence, not demonstrated                    |
+| `fictional`          | Invented people, words, or events                             |
+| `unresolved`         | Ambiguity is deliberate and must survive                      |
 
 If you cannot name the evidence, it is not `documented` or `strongly-supported`.
 

@@ -3,15 +3,10 @@
   "pack": "pack.core",
   "contentVersion": 1,
   "name": "The Levantine year",
-  "regions": [
-    "region.levant",
-    "region.cyprus"
-  ],
+  "regions": ["region.levant", "region.cyprus"],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "Mediterranean agricultural and festival rhythms, general"
-    ],
+    "sources": ["Mediterranean agricultural and festival rhythms, general"],
     "notes": "Months are the engine calendar; the seasons here are a playable approximation."
   }
 }

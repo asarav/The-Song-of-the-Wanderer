@@ -1,0 +1,100 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "dlg.kadesh.teshub.settled",
+  "speaker": "char.kadesh.teshub-milku",
+  "start": "close",
+  "nodes": {
+    "close": {
+      "text": "The ford is open and the tablet is dry. Teshub-milku enters it in the record himself, and the caravan hand walks into the water without looking back.",
+      "choices": [
+        {
+          "id": "carry-it",
+          "intent": "reveal",
+          "text": "Cross the ford after the hand.",
+          "effects": [
+            {
+              "flag": "teshub.arc-closed"
+            }
+          ],
+          "next": "after",
+          "outcome": "The water is colder than the morning."
+        },
+        {
+          "id": "ask-what-the-merchant-keeps",
+          "intent": "probe",
+          "text": "Ask what the merchant keeps.",
+          "next": null,
+          "effects": [
+            {
+              "flag": "teshub.arc-closed"
+            }
+          ],
+          "outcome": "Teshub-milku tells you, and the answer is the jar."
+        }
+      ],
+      "beatArt": ["art.kadesh.ford"]
+    },
+    "after": {
+      "text": "The finding is on the tablet, and the ford will remember it. A porter carries the opened jar up the bank, and the merchant walks beside it, talking.",
+      "choices": [
+        {
+          "id": "let-the-day-close",
+          "intent": "reveal",
+          "text": "Let the day close.",
+          "next": null
+        },
+        {
+          "id": "ask-the-porter-what-he-saw",
+          "intent": "probe",
+          "text": "Ask the porter what he saw.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.kadesh.ford-low"]
+    },
+    "close-after-byblos": {
+      "text": "The officer files the tablet himself, and the caravan hand walks into the water without looking back. Teshub-milku heard about the Byblos tally before you reached the stone, and he says so before you can: \"Two lists at one ford, and now one at another. You carry the same trouble from town to town.\"",
+      "choices": [
+        {
+          "id": "carry-it",
+          "intent": "reveal",
+          "text": "Cross the ford after the hand.",
+          "effects": [
+            {
+              "flag": "teshub.arc-closed"
+            }
+          ],
+          "next": "after",
+          "outcome": "The water is colder than the morning."
+        },
+        {
+          "id": "ask-what-the-merchant-keeps",
+          "intent": "probe",
+          "text": "Ask what the merchant keeps.",
+          "next": null,
+          "effects": [
+            {
+              "flag": "teshub.arc-closed"
+            }
+          ],
+          "outcome": "Teshub-milku tells you, and the answer is the jar."
+        }
+      ],
+      "beatArt": ["art.kadesh.ford"]
+    }
+  },
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Ending scene for an M9 major arc; records the outcome in a flag the arc reads."
+  },
+  "entries": [
+    {
+      "when": {
+        "flag": "abiram.settled"
+      },
+      "node": "close-after-byblos"
+    }
+  ]
+}

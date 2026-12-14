@@ -1,5 +1,5 @@
 ---
-dialogue: dlg.cyprus.tiro
+dialogue: { { dialogue } }
 ---
 
 # dlg.cyprus.tiro — conversation card
