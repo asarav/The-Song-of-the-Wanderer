@@ -9178,7 +9178,8 @@ open question about more escorts stays with the user.
   information half; the palace seal is named a token, not a letter.
 - Six plate reviews re-pinned after reading each against its recorded depiction; `clarity.allowlist.json` stays empty.
 - Verification: `prose:lint` 0, `clarity:audit` 0 errors and 1 pre-existing warning, `card:check` 0,
-  `copy:check` 0, `art:ledger --check` 0, `art:review --strict` 341/341, then one full `pnpm check`.
+  `copy:check` 0, `art:ledger --check` 0, `art:review --strict` 341/341, then one full `pnpm check`:
+  53/53 gates passed in 327.8s.
 
 ## 2026-12-14 — Tarsus ships as the twelfth destination, on its own plates
 
