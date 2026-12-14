@@ -17,7 +17,8 @@ repeats none of the first page's rows. The tasks
 below name the files that change and the finding ids they answer. The shape gates are described in
 the review, once.
 
-**Status:** open · 2026-12-13. The audit portion landed with T16–T18 and is closed. The boxes for T01,
+**Status:** open · 2026-12-13. The audit portion landed with T16–T18 and is closed, and T19 and T20
+closed with it. The file holds nineteen tasks. The boxes for T01,
 T04 and T06–T14 are still unticked, and this file keeps them that way until the work is read. **M10 is
 the active milestone, at M10-T01**; this file is not the milestone being worked. **The storyline
 audit gets no milestone of its own.** An audit is a task in this milestone, as T11–T14 already

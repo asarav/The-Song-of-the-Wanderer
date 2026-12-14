@@ -155,7 +155,7 @@ describes people by what they do not do (353 lines). Playtest R3 and R6 and the 
 are pointed at by id, not filed again. The seven unsound threads are redesigned in
 `docs/design/act-one-threads-rebuilt.md`: one want, one obstacle, the fact the player is told before
 choosing, two or three actions that each change something. Design:
-`docs/design/storyline-review-2026-12-13.md`; work: `docs/milestones/M9o-story-shape.md`, fifteen
+`docs/design/storyline-review-2026-12-13.md`; work: `docs/milestones/M9o-story-shape.md`, nineteen
 tasks. Two wait on your sign-off (O1 the curtain's second question, O2 a refused dying man's road to
 the house) and block nothing else; O3 is answered and the rebuild is ready. Four are audits of the
 families nobody has read: the epilogues, the wild-place interiors, the remaining contracts and the
