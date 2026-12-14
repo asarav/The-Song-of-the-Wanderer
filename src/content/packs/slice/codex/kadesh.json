@@ -1,0 +1,21 @@
+{
+  "id": "codex.kadesh",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "Kadesh",
+  "category": "place",
+  "unlockedBy": {
+    "knowsFact": "dest.kadesh.control"
+  },
+  "text": "A tell above the Orontes ford, its walls following the ground rather than correcting it. Chariots stand by the north gate with their wheels off, counted aloud by a man and a boy.\n\nKadesh has been fought over. The treaty that ended the last war is older than most of the soldiers here, and both Egyptian and Hittite words are understood at the gate. Nobody calls it a frontier. It is a ford, a market and a road north, and whoever holds the tell taxes all three.\n\nThe claim is contested. Egypt and Hatti each hold a part of the treaty, and the garrison holds the ground.",
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Tell Nebi Mend / Kadesh excavation reports, general",
+      "Egyptian-Hittite treaty of c. 1259 BCE, general",
+      "Late Bronze Age Orontes corridor studies, general"
+    ],
+    "notes": "Written from the destination dossier. The place and its situation are that record’s; the prose is this entry’s."
+  },
+  "beatArt": ["art.kadesh.hero", "art.kadesh.market", "art.kadesh.gate"]
+}

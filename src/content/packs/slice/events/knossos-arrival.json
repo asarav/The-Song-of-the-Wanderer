@@ -33,6 +33,13 @@
     },
     {
       "unlockRoute": "route.knossos-pylos"
+    },
+    {
+      "knowledge": {
+        "fact": "dest.knossos.control",
+        "source": "witnessed",
+        "reliability": 0.8
+      }
     }
   ],
   "provenance": {

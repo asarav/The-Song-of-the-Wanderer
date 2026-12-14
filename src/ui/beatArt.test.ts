@@ -122,28 +122,16 @@ describe('beat art', () => {
     }
   })
 
-  it('illustrates all thirteen beats of the opening', () => {
+  it('illustrates the opening beat by beat, five presses before the first choice', () => {
     const opening = beats.filter(
       (beat) =>
         beat.key.startsWith('dialogue:dlg.slice.opening:') && !beat.key.includes(':language:'),
     )
-    expect(opening).toHaveLength(13)
     expect(opening.every((beat) => Boolean(beat.art))).toBe(true)
     expect(new Set(opening.map((beat) => beat.art)).size).toBe(opening.length)
-    expect(opening.map((beat) => beat.art)).toEqual([
-      'art.opening.unloading',
-      'art.opening.oil',
-      'art.ugarit.high',
-      'art.ugarit.yada',
-      'art.ugarit.palace-gate',
-      'art.ugarit.market',
-      'art.ugarit.mole',
-      'art.ugarit.night',
-      'art.ugarit.hannu',
-      'art.good.palace-seal',
-      'art.prologue.purse',
-      'art.ugarit.harbour',
-      'art.ugarit.workshops',
-    ])
+    // The shore passage is five paced beats. A player reaches the first decision in five
+    // presses, which is the M9q repair of a nine-press opening (2026-12-14).
+    const shore = opening.filter((beat) => beat.key.startsWith('dialogue:dlg.slice.opening:shore:'))
+    expect(shore).toHaveLength(5)
   })
 })

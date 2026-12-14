@@ -552,14 +552,14 @@
       "updatedAt": "2026-12-12T16:00:34.763Z"
     },
     "dlg.act1.door": {
-      "hash": "eb73ab9cd74ce504",
-      "reason": "Act I main thread content landed: dialogues, events, characters and places",
-      "updatedAt": "2026-12-12T16:00:34.763Z"
+      "hash": "e0b9538121eac653",
+      "reason": "Act I close-out: R4 settles the main thread as a promise (ADR-0104), seven Codex entries and facts, the dying man's own plate, and a shorter opening.",
+      "updatedAt": "2026-12-14T03:53:41.930Z"
     },
     "dlg.act1.dying-man": {
-      "hash": "6914ac52a41e942a",
-      "reason": "M9q repairs: the landfall exit keeps the bag schedule without the two-day cost.",
-      "updatedAt": "2026-12-14T02:52:44.638Z"
+      "hash": "417c6d6d9ce7162e",
+      "reason": "Act I close-out: R4 settles the main thread as a promise (ADR-0104), seven Codex entries and facts, the dying man's own plate, and a shorter opening.",
+      "updatedAt": "2026-12-14T03:53:41.930Z"
     },
     "dlg.act1.naming": {
       "hash": "cfbbfe5005bd0910",

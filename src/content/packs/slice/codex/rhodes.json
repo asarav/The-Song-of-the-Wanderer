@@ -1,0 +1,20 @@
+{
+  "id": "codex.rhodes",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "Rhodes",
+  "category": "place",
+  "unlockedBy": {
+    "knowsFact": "dest.rhodes.control"
+  },
+  "text": "The island comes up as three ridges and a harbor that faces both ways. Boats from the Anatolian coast lie beside boats from the south, and the yard between them is full of cargo waiting for a wind that will suit somebody.\n\nPeople here speak a Greek that is not the Greek of the mainland courts, and a trade Akkadian that is nobody’s home tongue. A Rhodian master will take a passenger to Knossos and ask, before the fare, whether you have been to Mycenae.\n\nThe sea road bends at Rhodes, though nothing about the harbor says so. The harbors answer to their own masters, and no kingdom holds the whole island.",
+  "provenance": {
+    "confidence": "strongly-supported",
+    "sources": [
+      "Late Bronze Age Aegean maritime exchange, general",
+      "Rhodes / Ialysos Late Bronze Age contacts, general"
+    ],
+    "notes": "Written from the destination dossier. The place and its situation are that record’s; the prose is this entry’s."
+  },
+  "beatArt": ["art.rhodes.hero", "art.rhodes.market", "art.rhodes.shrine"]
+}

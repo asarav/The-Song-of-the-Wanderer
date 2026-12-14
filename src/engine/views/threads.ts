@@ -144,12 +144,11 @@ export function deriveThreads(state: GameState, index: ContentIndex): ThreadView
     const runtime = state.narrative.arcStates[arc.id]
     if (!runtime) continue
     // The director opens every arc when the world starts, but an offscreen beat is not
-    // a quest the traveller has been told about. A row appears after a beat has actually
-    // been presented, or when an older save already knows the owner.
-    const known =
-      runtime.flags['thread.known'] === true ||
-      state.knowledge.characterIndex[arc.owner] !== undefined
-    if (!known) continue
+    // a quest the traveller has been told about. A row appears only after a beat has been
+    // presented. Knowing the owner is not enough: a player who said nothing beyond a
+    // greeting was shown "GIVEN BY Hannu" (G1, R4). Saves older than v25 are backfilled
+    // with the flag by the migration, so nothing is lost.
+    if (runtime.flags['thread.known'] !== true) continue
     const home = homeOf(index, arc.owner)
     if (!home) continue
     const beat = arc.beats.find((entry) => entry.id === runtime.current)

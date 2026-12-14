@@ -1005,6 +1005,13 @@ export const ART: Record<string, ArtAsset> = {
     src: file('travel-wet-rope.jpg'),
     alt: "Two wet hands come up over a trader's gunwale gripping a coil of wet rope, water streaming back into the sea.",
   },
+  'art.travel.dying-man': {
+    id: 'art.travel.dying-man',
+    kind: 'scene',
+    horizon: 'A',
+    src: file('travel-dying-man.jpg'),
+    alt: 'A dying man sits propped against a pale rock face beside a dusty road out of a mudbrick town: a bearded man in a wrapped linen tunic with his palms bound in a stained cloth and one leg wet, a rope-tied cloth bag at his knee. Two barefoot travellers in plain tunics stand over him, one crouching, with a clay water jar and a folded cloak on the ground, a round stone cistern and an olive tree down the road, flat roofs and dry hills beyond.',
+  },
   'art.travel.empty-sea': {
     id: 'art.travel.empty-sea',
     kind: 'scene',

@@ -9046,3 +9046,21 @@ open question about more escorts stays with the user.
 - Baselines: art ledger resealed (1,253 beats, 0 problems; two new passages against `crew-bow` and
   `fishing-hull`), locale 3,256 keys, coverage 688 untried answers, mechanics relocked.
 - T14 and G27 now read done; T01 is the only open M9q row.
+
+## 2026-12-14 — M9q-T01 — Act I closes: the thread is given, the card counts it, the world keeps a record
+
+- R4 settled by ADR-0104: `promise.act1.bag` opens on the bag, settles at Alkmene's door, and the
+  Journal and the Act I card read the same view; an arc row needs `thread.known`; Amnit's answer and
+  note name one rule (share open, one measure of grain). Proof: `src/content/thread-granting.test.ts`.
+- Seven land Codex entries (Byblos, Kadesh, Hattusa, Knossos, Pylos, Rhodes, Mycenae) unlock on a new
+  `dest.<land>.control` fact taught by each arrival; `src/content/codex-lands.test.ts` holds them.
+- The dying man's scene has its own plate `art.travel.dying-man` (two named residuals); the passenger
+  plate returned to `pass`. The opening's shore passage is five beats, not eight, and
+  `src/ui/beatArt.test.ts` now asserts five presses rather than a fixed thirteen-beat list.
+- New fast gate: `pnpm escort:gate` (five steps, about four seconds) and `docs/TOOLING.md` §14.7 say
+  what it covers and what it does not.
+- Verification: browser play — Journal shows the bag thread with "GIVEN BY Alkmene" and no arc rows
+  for unpresented beats; the Act I card reads "1 threads closed or failed"; Codex lists 13 entries
+  with the seven lands; the dying scene loads `travel-dying-man.jpg` at 1248 px; the opening reaches
+  its first choice in seven presses (nine before). `pnpm check:dev` 7/7, `pnpm escort:gate` 5/5.
+- G37 evidence: with the old cargo question the arrival guard fails; G38 untouched (waived).

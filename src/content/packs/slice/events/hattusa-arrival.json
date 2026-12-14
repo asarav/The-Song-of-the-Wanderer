@@ -25,6 +25,13 @@
     },
     {
       "unlockRoute": "route.hattusa-rhodes"
+    },
+    {
+      "knowledge": {
+        "fact": "dest.hattusa.control",
+        "source": "witnessed",
+        "reliability": 0.8
+      }
     }
   ],
   "provenance": {

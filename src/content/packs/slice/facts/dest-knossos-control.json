@@ -1,0 +1,18 @@
+{
+  "id": "dest.knossos.control",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.knossos",
+  "predicate": "control",
+  "value": "mycenae",
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Knossos excavation reports, general",
+      "Linear B tablets from Knossos, general",
+      "Late Bronze Age Aegean palace administration, general"
+    ],
+    "notes": "The palace, the storerooms and the Mycenaean Linear B administration are documented. The factor, the market and the prose are invented."
+  }
+}

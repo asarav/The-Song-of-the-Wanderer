@@ -491,7 +491,7 @@
               }
             ]
           },
-          "unavailableNote": "You have no measure, or no share open.",
+          "unavailableNote": "You need a share open and one measure of grain with you.",
           "effects": [
             {
               "completeContract": {
@@ -600,7 +600,7 @@
               }
             ]
           },
-          "unavailableNote": "You have no measure, or no share open.",
+          "unavailableNote": "You need a share open and one measure of grain with you.",
           "effects": [
             {
               "completeContract": {

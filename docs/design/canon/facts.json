@@ -63,9 +63,51 @@
       ]
     },
     {
+      "id": "dest.byblos.control",
+      "taughtBy": [
+        "evt.byblos.arrival"
+      ]
+    },
+    {
       "id": "dest.cyprus.control",
       "taughtBy": [
         "dlg.cyprus.kinyras.meeting:greet"
+      ]
+    },
+    {
+      "id": "dest.hattusa.control",
+      "taughtBy": [
+        "evt.hattusa.arrival"
+      ]
+    },
+    {
+      "id": "dest.kadesh.control",
+      "taughtBy": [
+        "evt.kadesh.arrival"
+      ]
+    },
+    {
+      "id": "dest.knossos.control",
+      "taughtBy": [
+        "evt.knossos.arrival"
+      ]
+    },
+    {
+      "id": "dest.mycena.control",
+      "taughtBy": [
+        "evt.mycena.arrival"
+      ]
+    },
+    {
+      "id": "dest.pylos.control",
+      "taughtBy": [
+        "evt.pylos.arrival"
+      ]
+    },
+    {
+      "id": "dest.rhodes.control",
+      "taughtBy": [
+        "evt.rhodes.arrival"
       ]
     },
     {

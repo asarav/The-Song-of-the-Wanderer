@@ -1,0 +1,21 @@
+{
+  "id": "codex.mycena",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "Mycenae",
+  "category": "place",
+  "unlockedBy": {
+    "knowsFact": "dest.mycena.control"
+  },
+  "text": "The road comes up through the Argolid between olive slopes and dry stone walls, and then the citadel is above you: a wall of enormous blocks, a gate with two lions over it, and a ramp that turns before it lets you in.\n\nInside, the palace is smaller than the wall promises and busier than it looks from below. A steward counts jars, a smith argues about tin, and a woman in a blue robe waits beside a doorway and keeps her errand to herself.\n\nFrom the top of the citadel you can see the whole plain to the sea. This is the far end of the road you have been traveling, and it is not an end.",
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Mycenae excavation reports, general",
+      "Linear B tablets and Late Helladic IIIA-B pottery, general",
+      "Late Bronze Age Argolid palace economy, general"
+    ],
+    "notes": "Written from the destination dossier. The place and its situation are that record’s; the prose is this entry’s."
+  },
+  "beatArt": ["art.mycena.hero", "art.mycena.gate", "art.mycena.court"]
+}

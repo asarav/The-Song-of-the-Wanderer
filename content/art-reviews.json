@@ -77,6 +77,10 @@
         {
           "passage": "plate:art.byblos.hero",
           "hash": "ab7c636254e8c5a0"
+        },
+        {
+          "passage": "codex:codex.byblos",
+          "hash": "945dc735ebe3e116"
         }
       ],
       "verdict": "residual",
@@ -124,6 +128,10 @@
         {
           "passage": "plate:art.byblos.market",
           "hash": "9f695c8304a4afce"
+        },
+        {
+          "passage": "codex:codex.byblos",
+          "hash": "945dc735ebe3e116"
         }
       ],
       "verdict": "residual",
@@ -245,6 +253,10 @@
         {
           "passage": "plate:art.byblos.temple",
           "hash": "5386f943a37a8d70"
+        },
+        {
+          "passage": "codex:codex.byblos",
+          "hash": "945dc735ebe3e116"
         }
       ],
       "verdict": "residual",
@@ -2671,6 +2683,10 @@
         {
           "passage": "plate:art.hattusa.archive",
           "hash": "b08512c0e889e5ce"
+        },
+        {
+          "passage": "codex:codex.hattusa",
+          "hash": "01e7176c1486f051"
         }
       ],
       "verdict": "residual",
@@ -2698,6 +2714,10 @@
         {
           "passage": "plate:art.hattusa.court",
           "hash": "3c27143f0b87b453"
+        },
+        {
+          "passage": "codex:codex.hattusa",
+          "hash": "01e7176c1486f051"
         }
       ],
       "verdict": "residual",
@@ -2722,6 +2742,10 @@
         {
           "passage": "plate:art.hattusa.hero",
           "hash": "3d84a868b649d70d"
+        },
+        {
+          "passage": "codex:codex.hattusa",
+          "hash": "01e7176c1486f051"
         }
       ],
       "verdict": "residual",
@@ -2799,6 +2823,10 @@
         {
           "passage": "plate:art.hattusa.market",
           "hash": "3b18d6f5bc6b9e8c"
+        },
+        {
+          "passage": "codex:codex.hattusa",
+          "hash": "01e7176c1486f051"
         }
       ],
       "verdict": "pass",
@@ -3074,6 +3102,10 @@
         {
           "passage": "dialogue:dlg.kadesh.teshub-milku.meet:teshub-home",
           "hash": "3a53db2dbbf62a30"
+        },
+        {
+          "passage": "codex:codex.kadesh",
+          "hash": "59104e4749267d1b"
         }
       ],
       "verdict": "pass",
@@ -3096,6 +3128,10 @@
         {
           "passage": "plate:art.kadesh.hero",
           "hash": "03ef8ea9ff15a7c1"
+        },
+        {
+          "passage": "codex:codex.kadesh",
+          "hash": "59104e4749267d1b"
         }
       ],
       "verdict": "pass",
@@ -3141,6 +3177,10 @@
         {
           "passage": "plate:art.kadesh.market",
           "hash": "a0aa9e1ec350d3ae"
+        },
+        {
+          "passage": "codex:codex.kadesh",
+          "hash": "59104e4749267d1b"
         }
       ],
       "verdict": "residual",
@@ -3242,6 +3282,10 @@
         {
           "passage": "plate:art.knossos.hero",
           "hash": "8cc641e1506cd070"
+        },
+        {
+          "passage": "codex:codex.knossos",
+          "hash": "5c6adf7601938d67"
         }
       ],
       "verdict": "residual",
@@ -3292,6 +3336,10 @@
         {
           "passage": "plate:art.knossos.market",
           "hash": "7e6401b08dac073d"
+        },
+        {
+          "passage": "codex:codex.knossos",
+          "hash": "5c6adf7601938d67"
         }
       ],
       "verdict": "residual",
@@ -3358,6 +3406,10 @@
         {
           "passage": "plate:art.knossos.palace",
           "hash": "dfa32c08f1fcd6c5"
+        },
+        {
+          "passage": "codex:codex.knossos",
+          "hash": "5c6adf7601938d67"
         }
       ],
       "verdict": "pass",
@@ -3731,6 +3783,14 @@
         {
           "passage": "ambient:ambient.carchemish.day.gate-loads",
           "hash": "287b5af3349005bd"
+        },
+        {
+          "passage": "dialogue:dlg.act1.dying-man:rock",
+          "hash": "f7596f290145b5bc"
+        },
+        {
+          "passage": "dialogue:dlg.act1.dying-man:promise",
+          "hash": "8d8dbf93b20bd522"
         }
       ],
       "verdict": "pass",
@@ -3936,6 +3996,18 @@
         {
           "passage": "plate:art.mycena.court",
           "hash": "305716b2b8ed75bd"
+        },
+        {
+          "passage": "dialogue:dlg.act1.door:advice",
+          "hash": "b7c21159589248df"
+        },
+        {
+          "passage": "dialogue:dlg.act1.door:advice-bag",
+          "hash": "93a89c0d0c654d62"
+        },
+        {
+          "passage": "codex:codex.mycena",
+          "hash": "034a2b9da8184087"
         }
       ],
       "verdict": "residual",
@@ -4059,6 +4131,10 @@
         {
           "passage": "plate:art.mycena.gate",
           "hash": "8c5e790fdaf7975c"
+        },
+        {
+          "passage": "codex:codex.mycena",
+          "hash": "034a2b9da8184087"
         }
       ],
       "verdict": "residual",
@@ -4139,6 +4215,10 @@
         {
           "passage": "plate:art.mycena.hero",
           "hash": "943804bf28831f0e"
+        },
+        {
+          "passage": "codex:codex.mycena",
+          "hash": "034a2b9da8184087"
         }
       ],
       "verdict": "pass",
@@ -4366,10 +4446,6 @@
       ],
       "reviewedAgainst": [
         {
-          "passage": "dialogue:dlg.slice.opening:shore",
-          "hash": "4e63c2149c0f66dd"
-        },
-        {
           "passage": "journal:journal.slice.opening",
           "hash": "d5275efe5a5429af"
         },
@@ -4398,7 +4474,7 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.slice.opening:shore",
-          "hash": "4e63c2149c0f66dd"
+          "hash": "4738b698633382cd"
         },
         {
           "passage": "plate:art.opening.unloading",
@@ -4558,6 +4634,10 @@
         {
           "passage": "plate:art.pylos.archive",
           "hash": "9590cd2547ba791a"
+        },
+        {
+          "passage": "codex:codex.pylos",
+          "hash": "812af0b8f97a8ef3"
         }
       ],
       "verdict": "residual",
@@ -4619,6 +4699,10 @@
         {
           "passage": "plate:art.pylos.hero",
           "hash": "0a1dc7e61e778561"
+        },
+        {
+          "passage": "codex:codex.pylos",
+          "hash": "812af0b8f97a8ef3"
         }
       ],
       "verdict": "pass",
@@ -4664,6 +4748,10 @@
         {
           "passage": "plate:art.pylos.landing",
           "hash": "29bb8ea50fb58a6b"
+        },
+        {
+          "passage": "codex:codex.pylos",
+          "hash": "812af0b8f97a8ef3"
         }
       ],
       "verdict": "pass",
@@ -4713,6 +4801,10 @@
         {
           "passage": "plate:art.pylos.palace",
           "hash": "3865e43353135bbf"
+        },
+        {
+          "passage": "codex:codex.pylos",
+          "hash": "812af0b8f97a8ef3"
         }
       ],
       "verdict": "residual",
@@ -4820,6 +4912,10 @@
         {
           "passage": "plate:art.rhodes.hero",
           "hash": "7bff0abf7afc1ed5"
+        },
+        {
+          "passage": "codex:codex.rhodes",
+          "hash": "708c0f1d39a4f179"
         }
       ],
       "verdict": "pass",
@@ -4890,6 +4986,10 @@
         {
           "passage": "plate:art.rhodes.market",
           "hash": "da64ac7658c9c60c"
+        },
+        {
+          "passage": "codex:codex.rhodes",
+          "hash": "708c0f1d39a4f179"
         }
       ],
       "verdict": "pass",
@@ -4964,6 +5064,10 @@
         {
           "passage": "plate:art.rhodes.shrine",
           "hash": "9c2b1029e5e811af"
+        },
+        {
+          "passage": "codex:codex.rhodes",
+          "hash": "708c0f1d39a4f179"
         }
       ],
       "verdict": "residual",
@@ -5714,11 +5818,8 @@
           "hash": "c697113070c20ab4"
         }
       ],
-      "verdict": "residual",
-      "residuals": [
-        "serves the dying man's scene with a healthy passenger eating bread, where the words are a man on stone with a split hand and a wet leg",
-        "the dying scene needs its own plate before this seal can pass again"
-      ],
+      "verdict": "pass",
+      "residuals": [],
       "date": "2026-12-14"
     },
     "art.travel.patrol-hail": {
@@ -7651,7 +7752,7 @@
         },
         {
           "passage": "dialogue:dlg.slice.opening:shore",
-          "hash": "4e63c2149c0f66dd"
+          "hash": "4738b698633382cd"
         },
         {
           "passage": "plate:art.ugarit.high",
@@ -7721,7 +7822,7 @@
         },
         {
           "passage": "dialogue:dlg.slice.opening:shore",
-          "hash": "4e63c2149c0f66dd"
+          "hash": "4738b698633382cd"
         },
         {
           "passage": "dialogue:dlg.ugarit.amnit.meeting:advice-board",
@@ -7845,10 +7946,6 @@
           "hash": "22407940aa8e57f7"
         },
         {
-          "passage": "dialogue:dlg.slice.opening:shore",
-          "hash": "4e63c2149c0f66dd"
-        },
-        {
           "passage": "dialogue:dlg.ugarit.ilu-habdu:advice",
           "hash": "cade90262ec8883c"
         },
@@ -7935,7 +8032,7 @@
         },
         {
           "passage": "dialogue:dlg.slice.opening:shore",
-          "hash": "4e63c2149c0f66dd"
+          "hash": "4738b698633382cd"
         },
         {
           "passage": "dialogue:dlg.ugarit.archive.baskets:close",
@@ -8001,10 +8098,6 @@
         {
           "passage": "codex:codex.religion.levant",
           "hash": "6db2e53c4ce79a43"
-        },
-        {
-          "passage": "dialogue:dlg.slice.opening:shore",
-          "hash": "4e63c2149c0f66dd"
         },
         {
           "passage": "dialogue:dlg.ugarit.faction-request:refuse",
@@ -8824,7 +8917,7 @@
         },
         {
           "passage": "dialogue:dlg.slice.opening:shore",
-          "hash": "4e63c2149c0f66dd"
+          "hash": "4738b698633382cd"
         },
         {
           "passage": "dialogue:dlg.ugarit.archive.baskets:lie",
@@ -10060,6 +10153,10 @@
         {
           "passage": "plate:art.rhodes.harbour",
           "hash": "008ee1551f0677c2"
+        },
+        {
+          "passage": "codex:codex.rhodes",
+          "hash": "708c0f1d39a4f179"
         }
       ],
       "verdict": "residual",
@@ -10996,6 +11093,47 @@
       ],
       "verdict": "pass",
       "residuals": []
+    },
+    "art.travel.dying-man": {
+      "depicts": "A dying man sits propped against a pale rock face beside a dusty road out of a mudbrick town: a bearded man in a wrapped linen tunic with his palms bound in a stained cloth and one leg wet, a rope-tied cloth bag at his knee. Two barefoot travellers in plain tunics stand over him, one crouching, with a clay water jar and a folded cloak on the ground, a round stone cistern and an olive tree down the road, flat roofs and dry hills beyond.",
+      "excludes": [
+        "a later-period head covering or footwear",
+        "tiled or chimneyed roofs",
+        "glass or glazing",
+        "iron strap hinges or metal fittings",
+        "text or lettering",
+        "an artist signature",
+        "a modern object",
+        "a photographic or 3D render look"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.act1.dying-man:rock",
+          "hash": "f7596f290145b5bc"
+        },
+        {
+          "passage": "dialogue:dlg.act1.dying-man:meet",
+          "hash": "e53b98a67203a226"
+        },
+        {
+          "passage": "dialogue:dlg.act1.dying-man:names",
+          "hash": "bced774d1d99b1cb"
+        },
+        {
+          "passage": "dialogue:dlg.act1.dying-man:promise",
+          "hash": "8d8dbf93b20bd522"
+        },
+        {
+          "passage": "dialogue:dlg.act1.dying-man:dies",
+          "hash": "17c143c49cb1166b"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "the wound reads heavier than the words need: the blood on the leg and palms is more visible than \"hands split across the palms, one leg wet\"",
+        "the stone reads as a rock face rather than a shoulder of rock beside a walled road, and the cistern is closer than \"a little further down the road\""
+      ],
+      "date": "2026-12-14"
     }
   }
 }

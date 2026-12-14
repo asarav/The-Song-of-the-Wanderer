@@ -1,0 +1,18 @@
+{
+  "id": "dest.kadesh.control",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.kadesh",
+  "predicate": "control",
+  "value": "contested",
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Tell Nebi Mend / Kadesh excavation reports, general",
+      "Egyptian-Hittite treaty of c. 1259 BCE, general",
+      "Late Bronze Age Orontes corridor studies, general"
+    ],
+    "notes": "The tell, the ford and the treaty are documented. The garrison, the market and the prices are authored for play. The treaty divides the claim, which is why the entry reads “contested”."
+  }
+}

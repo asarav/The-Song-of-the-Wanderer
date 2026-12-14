@@ -25,6 +25,13 @@
     },
     {
       "unlockRoute": "route.kadesh-hattusa"
+    },
+    {
+      "knowledge": {
+        "fact": "dest.kadesh.control",
+        "source": "witnessed",
+        "reliability": 0.8
+      }
     }
   ],
   "provenance": {

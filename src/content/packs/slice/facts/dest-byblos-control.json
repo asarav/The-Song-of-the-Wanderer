@@ -1,0 +1,18 @@
+{
+  "id": "dest.byblos.control",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.byblos",
+  "predicate": "control",
+  "value": "egypt",
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Byblos excavation reports and harbor studies, general",
+      "Egyptian and Mesopotamian references to Byblos, general",
+      "Late Bronze Age cedar trade, general"
+    ],
+    "notes": "The harbor, the cedar trade and the long-distance correspondence are documented. The town’s divided answer to the great powers is the dossier’s reading; the clerk and the prices are authored for play."
+  }
+}

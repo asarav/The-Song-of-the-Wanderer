@@ -30,6 +30,13 @@
     },
     {
       "unlockRoute": "route.byblos-kadesh"
+    },
+    {
+      "knowledge": {
+        "fact": "dest.byblos.control",
+        "source": "witnessed",
+        "reliability": 0.8
+      }
     }
   ],
   "provenance": {

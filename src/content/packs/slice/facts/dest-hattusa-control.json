@@ -1,0 +1,18 @@
+{
+  "id": "dest.hattusa.control",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.hattusa",
+  "predicate": "control",
+  "value": "hatti",
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Hattusa / Bogazkoy excavation reports, general",
+      "Hittite cuneiform archives, general",
+      "Bryce, The Kingdom of the Hittites (2005)"
+    ],
+    "notes": "The city, the citadel and the archives are documented. The gate scene and the prose are authored for play."
+  }
+}

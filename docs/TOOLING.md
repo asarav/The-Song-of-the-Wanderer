@@ -661,6 +661,36 @@ raising the factor.
 reads the same `tools/check-tiers.json` the `stage` tier is built from, and named paths
 answer without touching the worktree: `pnpm affected --tier docs/TOOLING.md`.
 
+### 14.7 The escort gate — `pnpm escort:gate`
+
+One command for the escort work, for the same reason the tiers exist: the full gate takes
+five minutes, and signing a job, carrying a person, missing a deadline and finding them again
+needs no art sweep, no 200-year run and no browser. `tools/escort-gate.ts` runs five steps
+at the same time and prints one line per step, the ones that failed with their own output,
+and a single summary line with the wall time.
+
+| Step                    | What it proves                                                                                                                                                                                                           |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| escort tests (`vitest`) | `src/content/slice-escort-land.test.ts` (Nebet, Teshub-milku, Tiwata), `src/content/slice-escort.test.ts` (Sibtu) and `src/engine/contracts.test.ts` (sign, pay once, repeatable reopen, forfeit, traveller set missing) |
+| `content:lint`          | a contract, dialogue, event or item behind an escort that no longer resolves                                                                                                                                             |
+| `model:check`           | a choice id, callback, promise or terminal flag the offer and the turn-in disagree on                                                                                                                                    |
+| `prose:lint`            | an escort line over its voice ceiling, in the wrong POV, or older than its time anchor                                                                                                                                   |
+| `price:check`           | a wage or forfeit named in prose that no money effect pays                                                                                                                                                               |
+
+`--json` prints the same result as one object (`ok`, `seconds`, `tests`, `steps`,
+`notCovered`), so a hook or a CI job can read it.
+
+**Not covered by this gate**, and the run says so before it starts: the full audits
+(`stranded`, `collapse`, `economy`, `honor`, `timeline`, `crime`, `wild`, `power`,
+`explore`), the UI measurement and the accessibility sweep, the art ledger and plate
+ownership, the long simulation, the golden saves and personas, locale extraction and the
+choice-coverage baselines. A change to a contract's price, its route, its collapse fate or
+its plate still needs `pnpm check` (or the audit that owns that area) before a handoff.
+
+Measured 2026-12-14 on this host: **3.5 s wall**, all five steps green, against 45–60 s for
+`pnpm check:dev` and about nine minutes for the full gate. The wall time is set by the
+slowest step, not by their sum, because they run together.
+
 ## Reach analysis — 2026-12-01
 
 `pnpm coverage:reach` resolves each untried answer's whole condition conjunction through the

@@ -12,7 +12,7 @@
   "nodes": {
     "rock": {
       "text": "The road out of town narrows between a wall and a shoulder of rock, and a voice comes from the shade on the far side of it — a man praying out loud to be saved, who stops when he hears footsteps.\n\nHe lies with his back against the stone and a rope-tied bag beside him. His hands are split across the palms, and one leg is wet to the knee. The cistern is a little further down the road, where the town keeps it.",
-      "beatArt": ["art.travel.harbor-prayer", "art.travel.passenger"],
+      "beatArt": ["art.travel.dying-man", "art.land.levant"],
       "choices": [
         {
           "id": "go-to-him",
@@ -32,7 +32,7 @@
     },
     "meet": {
       "text": "His name is Alkimos, he says, and he comes from Mycenae, below the wall; he talks because dying men talk, and he has been saving the words.\n\n\"My mother is called Alkmene. She will not cry in front of you, so do not think she is hard.\" He stops to breathe. \"My grandmother is dying and must not be told. She will ask for me; tell her I am coming.\"",
-      "beatArt": ["art.travel.passenger", "art.travel.words"],
+      "beatArt": ["art.travel.dying-man", "art.travel.words"],
       "choices": [
         {
           "id": "who-else",
@@ -50,7 +50,7 @@
     },
     "names": {
       "text": "\"There is a girl, Iphigenia. Her father will not send her into a house with no son.\" His hand moves toward the bag and stops.\n\n\"My friend Kleitos keeps the gate. He will not believe you. Let him not believe you.\"",
-      "beatArt": ["art.travel.words", "art.travel.passenger"],
+      "beatArt": ["art.travel.words", "art.travel.dying-man"],
       "choices": [
         {
           "id": "take-the-bag-up",
@@ -68,7 +68,7 @@
     },
     "promise": {
       "text": "\"Take the bag to my mother's house. The lowest gate; the house below it, with the olive press in the yard.\" He says the way twice, and the second time he is slower.\n\nHe asks for water. You hold the skin to his mouth and give him what it holds. \"That is enough,\" he says, and after that he stops talking.",
-      "beatArt": ["art.travel.passenger", "art.land.reeds"],
+      "beatArt": ["art.travel.dying-man", "art.land.levant"],
       "choices": [
         {
           "id": "carry-it-home",
@@ -79,6 +79,15 @@
           "effects": [
             {
               "flag": "carries.alkimos-bag"
+            },
+            {
+              "promise": {
+                "id": "promise.act1.bag",
+                "character": "char.mycena.alkemene",
+                "kind": "promise",
+                "owedBy": "player",
+                "text": "Carry Alkimos's bag to his mother's house in Mycenae"
+              }
             }
           ]
         }
@@ -86,7 +95,7 @@
     },
     "dies": {
       "text": "He dies before the light goes. You put the bag on your shoulder and close his eyes with your thumb.\n\nOn the road behind you the rocks keep the day's heat. The bag is lighter than it should be, and the knot in the rope is not one you tied.",
-      "beatArt": ["art.travel.passenger", "art.land.levant"],
+      "beatArt": ["art.travel.dying-man", "art.land.levant"],
       "choices": [
         {
           "id": "go-on-toward-mycenae",

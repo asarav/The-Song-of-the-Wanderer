@@ -1,0 +1,18 @@
+{
+  "id": "dest.mycena.control",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.mycena",
+  "predicate": "control",
+  "value": "mycenae",
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Mycenae excavation reports, general",
+      "Linear B tablets and Late Helladic IIIA-B pottery, general",
+      "Late Bronze Age Argolid palace economy, general"
+    ],
+    "notes": "The citadel, the Lion Gate and the palatial economy are documented. The market, the people and the prose are invented."
+  }
+}

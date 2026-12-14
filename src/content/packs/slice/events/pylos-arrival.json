@@ -33,6 +33,13 @@
     },
     {
       "unlockRoute": "route.pylos-mycenae"
+    },
+    {
+      "knowledge": {
+        "fact": "dest.pylos.control",
+        "source": "witnessed",
+        "reliability": 0.8
+      }
     }
   ],
   "provenance": {

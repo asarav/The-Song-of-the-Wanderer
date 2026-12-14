@@ -1,0 +1,17 @@
+{
+  "id": "dest.rhodes.control",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.rhodes",
+  "predicate": "control",
+  "value": "none",
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "strongly-supported",
+    "sources": [
+      "Late Bronze Age Aegean maritime exchange, general",
+      "Rhodes / Ialysos Late Bronze Age contacts, general"
+    ],
+    "notes": "Aegean and Anatolian traffic through Rhodes is strongly supported in general terms. The harbor, the people and the prices are a composite for play, and no single kingdom holds the island in the authored reading."
+  }
+}

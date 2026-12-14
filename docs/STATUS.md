@@ -7,8 +7,11 @@ passage's days and fares, a booking survives a resume, the Cypriot inn sells a b
 above the difficulty cards, the prologue is five beats, one press gives one outcome, Kinyras' nine
 can be bought, Kadesh work is reachable from its own place card, and six plates were repainted or
 unsealed with their captions. Two rows are closed as not reproducible (the Kadesh market and the
-stealth encounter) and one is withdrawn by the owner (the Rhodes stop length). **T01 is untouched
-and waits on the clarity record's R4 decision.** T14 is closed: a route may name its
+stealth encounter) and one is withdrawn by the owner (the Rhodes stop length). **T01 is done:
+R4 is settled by ADR-0104.** The main thread is `promise.act1.bag`, opened on taking the dying man's
+bag and settled at Alkmene's door, so the Journal shows it with its giver and the Act I card counts
+it; an arc row waits for a presented beat, never a known owner; and Amnit's answer and her refusal
+note name one rule. T14 is closed: a route may name its
 `departureVariant`, and the coast crossing now opens on its own scene (`sea-short-b`) instead of
 repeating the Cyprus opening. Health for this work: `pnpm check:dev` 7/7 gates and
 the full suite in about a minute; the full 53-gate `pnpm check` last passed before this pass.

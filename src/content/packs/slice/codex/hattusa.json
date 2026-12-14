@@ -1,0 +1,21 @@
+{
+  "id": "codex.hattusa",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "Hattusa",
+  "category": "place",
+  "unlockedBy": {
+    "knowsFact": "dest.hattusa.control"
+  },
+  "text": "The road climbs for a long time, and then the city admits that it is there. A wall on a ridge, another wall above it, and a gate with lions and a guard who has watched the road since morning.\n\nThis is the Hittite capital, and the king’s court is above the town. Scribes carry tablets flat between courtyards, a cook argues with a soldier about barley, and the temple below the citadel keeps its own bread.\n\nEverything here is written down. A thing written down is remembered, not proved. Someone with authority wanted it kept.",
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Hattusa / Bogazkoy excavation reports, general",
+      "Hittite cuneiform archives, general",
+      "Bryce, The Kingdom of the Hittites (2005)"
+    ],
+    "notes": "Written from the destination dossier. The place and its situation are that record’s; the prose is this entry’s."
+  },
+  "beatArt": ["art.hattusa.hero", "art.hattusa.market", "art.hattusa.court"]
+}

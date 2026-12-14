@@ -92,6 +92,33 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.act1.door",
+      "node": "advice-bag/counsel-bag-stay",
+      "message": "answer \"counsel-bag-stay\" at node \"advice-bag\" is never chosen by a scenario",
+      "reason": "Act I close-out: the main thread is a promise, the bag hand-over and Alkmene's counsel add answers, the opening merges beats, and seven Codex entries arrive.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.act1.door",
+      "node": "advice/counsel-bag",
+      "message": "answer \"counsel-bag\" at node \"advice\" is never chosen by a scenario",
+      "reason": "Act I close-out: the main thread is a promise, the bag hand-over and Alkmene's counsel add answers, the opening merges beats, and seven Codex entries arrive.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.act1.door",
+      "node": "advice/counsel-door-done",
+      "message": "answer \"counsel-door-done\" at node \"advice\" is never chosen by a scenario",
+      "reason": "Act I close-out: the main thread is a promise, the bag hand-over and Alkmene's counsel add answers, the opening merges beats, and seven Codex entries arrive.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.act1.door",
       "node": "knock/say-his-name",
       "message": "answer \"say-his-name\" at node \"knock\" is never chosen by a scenario",
       "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",

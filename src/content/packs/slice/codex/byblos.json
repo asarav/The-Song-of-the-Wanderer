@@ -1,0 +1,21 @@
+{
+  "id": "codex.byblos",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "Byblos",
+  "category": "place",
+  "unlockedBy": {
+    "knowsFact": "dest.byblos.control"
+  },
+  "text": "The harbor is older than the warehouses around it. Cedar lies in long stacks under reed matting, and the smell of cut timber follows the street up from the water.\n\nKings write to this town for cedar and for the road inland. The Egyptian names on old jars are not history here; they are the ordinary furniture of a port that keeps several accounts of itself. By 1230 BCE the town answers to its own king and to whoever wrote the last letter.\n\nThe Egyptian court keeps a claim here. The town keeps its own count of what it owes and to whom.",
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Byblos excavation reports and harbor studies, general",
+      "Egyptian and Mesopotamian references to Byblos, general",
+      "Late Bronze Age cedar trade, general"
+    ],
+    "notes": "Written from the destination dossier. The place and its situation are that record’s; the prose is this entry’s."
+  },
+  "beatArt": ["art.byblos.hero", "art.byblos.temple", "art.byblos.market"]
+}

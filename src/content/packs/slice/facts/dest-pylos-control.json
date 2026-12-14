@@ -1,0 +1,18 @@
+{
+  "id": "dest.pylos.control",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.pylos",
+  "predicate": "control",
+  "value": "mycenae",
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Pylos / Ano Englianos excavation reports, general",
+      "Linear B tablets from Pylos, general",
+      "Late Bronze Age Messenian palace economy, general"
+    ],
+    "notes": "The palace, the archive and the palatial economy are documented. The harbor scene and the prices are authored for play."
+  }
+}

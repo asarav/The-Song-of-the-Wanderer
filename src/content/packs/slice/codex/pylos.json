@@ -1,0 +1,21 @@
+{
+  "id": "codex.pylos",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "Pylos",
+  "category": "place",
+  "unlockedBy": {
+    "knowsFact": "dest.pylos.control"
+  },
+  "text": "A palace on a ridge above a bay that is almost a lake, inland from a road that turns before it reaches the sea. From the gate you can see the whole Messenian plain; from the archive you can see only the next tablet.\n\nThe kingdom is small and counted carefully. Oil, perfume, wool, bronze and barley move through storerooms that smell of clay and cedar. A scribe writes down a flock of sheep while the shepherd waits, and neither of them thinks this is strange.\n\nThe palace is one of the Mycenaean households, and it answers to Mycenae with a careful steward’s account sent to a distant king.",
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Pylos / Ano Englianos excavation reports, general",
+      "Linear B tablets from Pylos, general",
+      "Late Bronze Age Messenian palace economy, general"
+    ],
+    "notes": "Written from the destination dossier. The place and its situation are that record’s; the prose is this entry’s."
+  },
+  "beatArt": ["art.pylos.hero", "art.pylos.palace", "art.pylos.landing"]
+}

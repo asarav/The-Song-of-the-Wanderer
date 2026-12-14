@@ -33,6 +33,13 @@
     },
     {
       "unlockRoute": "route.rhodes-knossos"
+    },
+    {
+      "knowledge": {
+        "fact": "dest.rhodes.control",
+        "source": "witnessed",
+        "reliability": 0.8
+      }
     }
   ],
   "provenance": {

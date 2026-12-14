@@ -28,8 +28,8 @@ describe('art ownership contract', () => {
     const entries = parseCatalog()
     const sceneTypes = loadSceneTypes()
     // 305 plates at the 2026-12-13 art pass, plus the 26 beat plates authored that day for the
-    // beats that had no plate of their own.
-    expect(entries).toHaveLength(331)
+    // beats that had no plate of their own, plus the dying man's own plate (M9q-T16, 2026-12-14).
+    expect(entries).toHaveLength(332)
     expect(Object.keys(sceneTypes.plates)).toHaveLength(entries.length)
     for (const entry of entries) expect(sceneTypes.plates[entry.id]).toBeTruthy()
   })
@@ -38,7 +38,7 @@ describe('art ownership contract', () => {
     expect(result.stale).toEqual([])
     expect(result.inventoryProblems).toEqual([])
     expect(result.contentProblems).toEqual([])
-    expect(result.shipped).toBe(331)
+    expect(result.shipped).toBe(332)
     expect(result.shippedFailures).toEqual([])
   }, 120_000)
 

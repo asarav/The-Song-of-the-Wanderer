@@ -68,7 +68,7 @@ time or confidence, `cosmetic` is a wording or format wart.
 - **Fix direction:** one short return node per job, or render the `outcome` line in the scene
   log. The counter alone is not a consequence a reader can feel.
 
-## R4 — the main thread is not in the Journal (major, needs a decision)
+## R4 — the main thread is not in the Journal (major) — **decided 2026-12-14**
 
 - **Where:** Journal after the Act I curtain; the Act I card on the map.
 - **Steps:** play `mycena-door` to the curtain (S2), open Journal.
@@ -84,8 +84,11 @@ time or confidence, `cosmetic` is a wording or format wart.
   promise record. `06-s5-checkpoint-sweep.md` has the quotes.
 - **Cause, from outside:** the thread is recorded as flags and journal entries, not as a
   promise record; the card counts promise threads (`src/ui/MapScreen.tsx:991`).
-- **Fix direction:** either record the main thread as a promise, or change the card's line so
-  it does not report a thread count the main thread never enters. This is a design choice.
+- **Decision (ADR-0104):** record the main thread as a promise. Taking the bag opens
+  `promise.act1.bag`, owed to Alkmene; handing it over at her door settles it. The Journal and
+  the Act I card read that record through the same derived view, so the card counts a record
+  that exists. The same ADR says a thread is shown only after it is given, and a refusal names
+  the whole rule it tests. `src/content/thread-granting.test.ts` holds all three.
 
 ## R5 — two date formats on one screen (minor)
 

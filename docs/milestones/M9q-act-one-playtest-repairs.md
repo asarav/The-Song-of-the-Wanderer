@@ -9,14 +9,20 @@ milestone**; this file was the queue behind it.
 
 Findings G1, G31. Owner of the design question: `2026-12-13-browser-pass/05-issues.md` R4.
 
-- [ ] Give a thread its giver at the node that offers it, and create it only on the answer that
+- [x] Give a thread its giver at the node that offers it, and create it only on the answer that
       accepts (G1: P1 — "The gate errand · GIVEN BY Hannu" after saying nothing to him; and "Tell Shipti's
       brother in Ugarit that she has not forgiven him" invented after a promise to collect a tablet).
-- [ ] Make the Act I card count the threads the run closed, failed or left open, and name them
-      (G1: the card read "0 threads closed or failed" after the grain contract was paid).
-- [ ] Let Amnit answer the delivery line when the grain is in the hold, or say what is missing
+      Done 2026-12-14: an arc row needs a presented beat (`thread.known`), never a known owner;
+      old saves are backfilled by the v25 migration.
+- [x] Make the Act I card count the threads the run closed, failed or left open, and name them
+      (G1: the card read "0 threads closed or failed" after the grain contract was paid). Done
+      2026-12-14: the main thread is `promise.act1.bag`, opened on taking the bag and settled at
+      Alkmene's door, so the card counts a real record (ADR-0104).
+- [x] Let Amnit answer the delivery line when the grain is in the hold, or say what is missing
       (G31: P1 — "I have the measure for the share" refused as "You have no measure, or no share open"
-      with two measures carried; the same measures then paid Hannu 18 shekels at the harbour).
+      with two measures carried; the same measures then paid Hannu 18 shekels at the harbour). Done
+      2026-12-14: the answer and the note read one rule, "a share open and one measure of grain".
+      `src/content/thread-granting.test.ts` carries the measure and asserts the answer is available.
 
 ### M9q-T02 — The ending card is an ending, not a receipt
 
@@ -246,6 +252,10 @@ Finding G37, from the supplementary walk (step 75a).
       2026-12-14: the gate officer asks for a name the steward knows, and says the cargo can wait.
       The yard — people whose word is not enough — is now the first thing the scene offers, not the
       fourth version of the same question.
+- Evidence 2026-12-14: the guard would have caught it. Put the Ugarit cargo question back on the
+  Knossos gate and `src/content/arrival-openings.test.ts` fails — "expected [ 'dlg.ugarit.arrival:gate', …(1) ]
+  to have a length of 1 but got 2"; on the authored text it passes 3/3. G38 is waived by the
+  owner and untouched.
 
 ### M9q-T25 — A stop can be left after one node — **withdrawn**
 
@@ -269,7 +279,8 @@ Finding G35. Owner of the design question: the Kadesh destination file.
 Each line says what is true in the game now, not what the plan asked for. Proof is the test or
 audit named in brackets.
 
-- **T01 — open, unchanged.** Waits on the clarity record's R4 decision; G1 and G31 stay with it.
+- **T01 — done.** R4 is settled by ADR-0104: the main thread is a promise record, a thread is shown
+  only after it is given, and a refusal names the whole rule. [src/content/thread-granting.test.ts]
 - **T02 — done.** While the Act I card is open the shell renders no toast or day note, so the
   heading, the counts and the body are one `status` region. [App.m9q.dom.test.tsx] The 1280 x 800
   capture at the smallest text was not taken; the card only appears after the curtain closes.
