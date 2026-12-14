@@ -43,6 +43,7 @@ const artBands = JSON.parse(read('content/art-ownership.json')) as {
   rejectRules?: Record<string, string>
 }
 const artSceneTypes = JSON.parse(read('content/art-scene-types.json')) as {
+  types?: Record<string, string>
   plates?: Record<string, string>
 }
 const artFixtures = JSON.parse(read('tools/fixtures/art-ownership/fixtures.json')) as {
@@ -282,13 +283,20 @@ checkRow(
 
 const bandTypes = Object.entries(artBands.types ?? {})
 const bandKeys = ['meanS', 'paintedS90', 'meanV', 'paper', 'warm', 'cool', 'edge']
+// Each plate names one scene type, so the classified plates and the counts in the bands file
+// have to agree. This was a literal total (331) and it went stale the day the dying man got a
+// plate of his own; the two authored files now check each other instead of a number in code.
+const plateTypes = Object.values(artSceneTypes.plates ?? {})
+const classified = new Map<string, number>()
+for (const type of plateTypes) classified.set(type, (classified.get(type) ?? 0) + 1)
 const artBandsOk =
   bandTypes.length === 6 &&
-  // 305 shipped plates plus the 26 beat plates authored on 2026-12-13.
-  Object.keys(artSceneTypes.plates ?? {}).length === 331 &&
+  plateTypes.length > 0 &&
+  Object.keys(artSceneTypes.types ?? {}).length === bandTypes.length &&
   bandTypes.every(
-    ([, type]) =>
+    ([name, type]) =>
       (type.count ?? 0) > 0 &&
+      classified.get(name) === type.count &&
       (type.light?.acceptedDirections?.length ?? 0) > 0 &&
       Number.isFinite(type.hue?.maxJSD) &&
       bandKeys.every((key) => {

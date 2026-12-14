@@ -9131,3 +9131,10 @@ open question about more escorts stays with the user.
   2.9–3.1 s, so they set the floor; the scans only ever ran beside them.
 - Verification: `art:ledger --check` 0 problems at 1,273 beats, `art:ownership` 332/332, `docs:check`
   clean after `docs:sync`, and both escort gate modes green.
+
+## 2026-12-14 — The full handoff run, green
+
+- First uninterrupted `pnpm check` on `c455f20` failed two of 53 gates. Neither was caused by the escort or tracker work.
+- **`format:check`** named `content/art-ownership.json` and `src/content/packs/slice/dialogues/act1-door.json`. Both were committed with wide arrays that Prettier would put on one line, so the cache hid it until the whole tree was checked. Fixed by running Prettier on the two files; the diff is whitespace only, and `content:lint` still reads 0 errors.
+- **`guardrail-audit`** failed `art-ownership-bands`: it compared the classified plates with the literal `331`. The dying man got a plate of his own in `9e3ec3e`, so the catalog is 332. Fixed at the source: the check now sums the six scene-type counts in `content/art-ownership.json` and compares each with the plates in `content/art-scene-types.json`, so the two authored files check each other and no number in code can go stale.
+- After the fix: `guardrail-audit` 17/17, `format:check` clean, `typecheck`, `content:lint` 0 errors, `art:ledger --check` 0 problems at 1,273 beats, `docs:check` clean.

@@ -13,10 +13,7 @@
   "nodes": {
     "knock": {
       "text": "The house is the one below the lowest gate, with the olive press in the yard and a fig tree against the wall. Smoke comes from the roof hole, and a lamp is already burning inside.\n\nThe door opens before the second knock. A woman is on her knees on the other side of it, still holding the cup of oil she was pouring at the hearth. She looks at your face, and then at the bag.",
-      "beatArt": [
-        "art.mycena.court",
-        "art.mycena.iphigenia"
-      ],
+      "beatArt": ["art.mycena.court", "art.mycena.iphigenia"],
       "choices": [
         {
           "id": "hold-out-the-bag",
@@ -50,10 +47,7 @@
     },
     "known": {
       "text": "She does not weep. She puts the cup down on the threshold stone and stands up, and her hands are steady.\n\n\"He is dead,\" she says. It is not a question. \"Come in before the yard sees the bag.\"",
-      "beatArt": [
-        "art.mycena.court",
-        "art.mycena.market"
-      ],
+      "beatArt": ["art.mycena.court", "art.mycena.market"],
       "choices": [
         {
           "id": "come-inside",
@@ -65,10 +59,7 @@
     },
     "ask": {
       "text": "Inside, the fire is small and the room is swept, and a bed stands behind a hanging cloth.\n\n\"My mother is in that bed,\" she says, \"and she asks for him every evening. She must not be told.\" She looks at the bag on your shoulder. \"Stay until she is gone, then go, and I will not stop you.\"",
-      "beatArt": [
-        "art.mycena.court",
-        "art.mycenae.megaron"
-      ],
+      "beatArt": ["art.mycena.court", "art.mycenae.megaron"],
       "choices": [
         {
           "id": "i-will-be-him",
@@ -126,10 +117,7 @@
     },
     "room": {
       "text": "She takes you to a room behind the press: a bed, a chest, and a peg with a coat on it. The coat is the one from the bag, in a different cloth.\n\n\"His room,\" she says. \"Sleep. In the morning there is work.\" She closes the door, and her steps go back toward the fire.",
-      "beatArt": [
-        "art.mycenae.megaron",
-        "art.mycena.court"
-      ],
+      "beatArt": ["art.mycenae.megaron", "art.mycena.court"],
       "choices": [
         {
           "id": "sit-on-the-bed",
@@ -155,9 +143,7 @@
       "ending": true
     },
     "advice": {
-      "beatArt": [
-        "art.mycena.court"
-      ],
+      "beatArt": ["art.mycena.court"],
       "text": "She keeps one hand on the bag and looks at the street rather than at you. \"Ask,\" she says. \"The yard talks enough without me.\"",
       "choices": [
         {
@@ -180,9 +166,7 @@
       ]
     },
     "advice-bag": {
-      "beatArt": [
-        "art.mycena.court"
-      ],
+      "beatArt": ["art.mycena.court"],
       "text": "\"It was meant to carry him,\" she says. Her hand stays on the knot. \"He went to the coast for a year of trading and did not bring the year back. The pot is honey. He never once came home with honey.\"",
       "choices": [
         {
@@ -198,10 +182,7 @@
   },
   "provenance": {
     "confidence": "fictional",
-    "sources": [
-      "docs/design/threads-and-climaxes.md §4",
-      "docs/design/dossiers/mycena.md §4"
-    ],
+    "sources": ["docs/design/threads-and-climaxes.md §4", "docs/design/dossiers/mycena.md §4"],
     "notes": "The door at Mycenae (M9j-T03). The mother, her ask and the household are invented at a documented citadel; the hearth prayer is a plausible domestic rite."
   },
   "counsel": {
